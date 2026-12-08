@@ -30,7 +30,7 @@ PJR-76N9 の決まりに従い、文書の役割の割り当てと承認の進�
 - `depends_on`:  -
 - `overview`: 駄菓子屋の販売管理システムを題材に、変更要求ログの完成例を示す
 - `path`: `docs/ja/specdojo/samples/pm-change-request-log-sample.md`
-- `result`: `docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060-20261123T081023Z-4402b1f0/result.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060/20261123T081023Z-4402b1f0/result.md`
 
 編集対象（rulebook frontmatter の template 宣言から解決）:
 

@@ -6,7 +6,7 @@ specdojo:
   mode: edit
   status: in_progress
   project_id: prj-0001
-  plan_ref: runs/schedule/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060-20261123T081023Z-4402b1f0/plan.md
+  plan_ref: runs/schedule/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060/20261123T081023Z-4402b1f0/plan.md
   started_at: "2026-11-23T08:10:33.107Z"
   agent: opus-executor
   execution: agent

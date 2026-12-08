@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-vc41-orchestrator-handoff-20261208-split
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-08T13:41:39Z"
   due_on: null
+  completed_at: "2026-12-08T14:13:05Z"
+  conclusion: 受け取った。specdojo-specdojo の新しい Dev Container のセッションで、承認の範囲・進行中・判断待ち・S3PZ の残りを引き継ぐ
 ---
 
 # PJR-VC41 オーケストレーターの引き継ぎ（2026-12-08 分割の後）

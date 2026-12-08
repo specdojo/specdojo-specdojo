@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-d209-worktree-inherit-npm-link
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T22:40:28Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-08T23:41:40Z"
+  conclusion: worktree で link の依存を公開ファイルの写しで引き継ぎ、agent へ渡す規約のパスから絶対パスを無くした。JSEY の smoke とパスの直し方の呼び出しで確かめ、specdojo-cli の develop へ取り込んだ
 ---
 
 # PJR-D209 worktree で npm link の依存を引き継ぐ

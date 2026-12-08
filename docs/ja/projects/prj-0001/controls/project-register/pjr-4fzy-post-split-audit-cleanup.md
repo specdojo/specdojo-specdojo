@@ -52,6 +52,7 @@ PJR-6MVW（Fable）と PJR-BNMA（sol）の再監査、PJR-R2R4 の監査で「�
    - SPL-04（同）: 拡張の親の検証（`repo: vscode`）が無い。
    - SPL-05（PJR-VC41）: 登録簿の event のファイルの 1 行目の `yaml-language-server` の schema のパス（`../../../../../../specdojo/schemas/v1/register-events.schema.yaml`）が、`specdojo-specdojo` では切れている。
    - SPL-06（2026-12-08 の PJR-JSEY の run）: `cli` を変えない `exec run --register` でも、`specdojo-cli` の `develop` に中身の無い merge の commit が入る（例: `6b0cbb4`・`539264b`）。
+   - SPL-07（2026-12-09 の PJR-C9ST の run）: exec の agent の環境が設定する `SPECDOJO_REPO_*` があると、`tests/src/exec/run/pinned-rate-limit.test.ts`（opencode の `--agent` の検査）と `tests/src/exec/pipeline-e2e.integration.test.ts` が 10 件落ちる。変数を外すと通る。executor が手元で流すと失敗と報告して run が waiting になるため、テストを環境変数から切り離す。
 2. 量が多い指摘（NAM-10・SOL-06 など）は、別の todo に分けてよい。分けた場合はその ID を対応結果に書く。
 3. 変えたリポジトリで、`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` が通る。`npm test` の全件は親の検証で確かめる。
 

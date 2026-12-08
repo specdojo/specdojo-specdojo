@@ -1,0 +1,256 @@
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: prj-0001:pm-orchestrator-playbook
+path: docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 84
+graded_at: "2026-12-08T14:29:38.441Z"
+graded_by: sol-review-executor
+content_hash: 7c931d20ce082470cf39cb5b766613c3966b9d92332350482543837b5623a84a
+source_hashes:
+  catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 88
+  planning:
+    score: 83
+  business:
+    score: 100
+  consistency:
+    score: 75
+  architecture:
+    score: 83
+  usability:
+    score: 75
+  implementation:
+    score: 75
+  quality:
+    score: 88
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 2
+    score: 50
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 2
+    score: 50
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 2
+    score: 50
+  vp-ux-user-flow:
+    level: 3
+    score: 75
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 2
+    score: 50
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 7
+  minor: 2
+  note: 0
+findings:
+  - id: F001
+    severity: major
+    rule: vp-pm-plan-feasibility
+    line: 49
+    anchor: >-
+      - 型の schedule では、gate（例: `G-KATA-WAVE-3-first-pass`）の前と release の前に、`exec queue` の 1 段として `npm run docs:build` を 1
+      回流す。並べた run と重ねない。sample の executor にはタスクごとに流させない。
+    message: >-
+      gate と release の前に npm run docs:build を exec queue の1段として予約する一方、本文57行では列に exec run
+      だけを並べると指定しているため、必要なビルドを含む実行順序を組めない。queue で扱える段の種類を統一し、ビルドを予約できない場合の直列実行方法を示す必要がある。
+    message_ja: >-
+      gate と release の前に npm run docs:build を exec queue の1段として予約する一方、本文57行では列に exec run
+      だけを並べると指定しているため、必要なビルドを含む実行順序を組めない。queue で扱える段の種類を統一し、ビルドを予約できない場合の直列実行方法を示す必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 15
+    anchor: >-
+      配布する本文の「提示するコマンドは `npx specdojo` で統一する」は、SpecDojo を依存として導入した利用リポジトリ向けである。本体では `npx specdojo` が別 checkout や npx
+      の複製を起動し得るため、提示・実行とも `npm start --` を使う。運用メモを引く最初のコマンドも `npx specdojo where playbook --project prj-0001`
+      とする（PJR-37Z0）。
+    message: >-
+      本文13行は本体で npx specdojo を使うと指定する一方、この行は別 checkout を起動する危険を理由に npm start — を指定し、本文56行も npx の障害を説明しながら npx で queue
+      を起動させている。対象 checkout の CLI を確実に使う方式と例外を一つに定め、関連する実行例を揃える必要がある。
+    message_ja: >-
+      本文13行は本体で npx specdojo を使うと指定する一方、この行は別 checkout を起動する危険を理由に npm start — を指定し、本文56行も npx の障害を説明しながら npx で queue
+      を起動させている。対象 checkout の CLI を確実に使う方式と例外を一つに定め、関連する実行例を揃える必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 63
+    anchor: >-
+      難しさごとの既定の振り分けは `.specdojo/exec-defaults.yaml` の `routing` にある（hard は opus で代わりは sonnet、medium は sonnet で代わりは
+      opus、easy はローカルの qwen で代わりは sonnet、reporter は gemma26 で代わりは sonnet-reporter）。routing に加えて、次のように選ぶ。
+    message: >-
+      routing の正本を .specdojo/exec-defaults.yaml と示しながら、本文45行で説明した reporter の既定と代替先を再掲している。また本文135行と136行は deliverable
+      grade の pass を完了条件として重ねているため、設定値は正本への参照に、合格条件は一か所にまとめられる。
+    message_ja: >-
+      routing の正本を .specdojo/exec-defaults.yaml と示しながら、本文45行で説明した reporter の既定と代替先を再掲している。また本文135行と136行は deliverable
+      grade の pass を完了条件として重ねているため、設定値は正本への参照に、合格条件は一か所にまとめられる。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 128
+    anchor: >-
+      - 個票の完了条件や作業内容などの章の本文を差し替えるときは、`register update --section <章の名前> --section-file <path>`
+      を使う（[[prj-0001:pjr-7kxw-register-update-section-body|PJR-7KXW]]）。`--section-file`
+      は見出しを含むファイルを受け付けないため、対応結果に小節（「CHANGELOG に書く事項」など）を書くときは個票を直接直して commit する。統合中の run がないこと（`.git/index.lock`
+      がないこと）を確かめ、commit は対象のファイルだけに限る（`commit -- <path>`）。
+    message: >-
+      小節を含む対応結果は個票を直接編集して commit するよう指定しているが、編集先の branch・worktree が示されていない。本文156行では develop
+      での個票変更を禁止しているため、登録簿同期を使う環境で直接編集する場所と、記帳を同期する手順を明示する必要がある。
+    message_ja: >-
+      小節を含む対応結果は個票を直接編集して commit するよう指定しているが、編集先の branch・worktree が示されていない。本文156行では develop
+      での個票変更を禁止しているため、登録簿同期を使う環境で直接編集する場所と、記帳を同期する手順を明示する必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 229
+    anchor: "- `handoff` の起票と close は、登録簿の記帳として `develop` へ `--commit` で直接 commit してよい。"
+    message: >-
+      handoff の起票と close を develop へ直接 commit してよいとする指示は、本文154〜156行の「register ... —commit は専用 register
+      ブランチへ記帳する」「develop で個票とイベントを直接変えない」という指示と矛盾する。handoff にも同期方式を適用するのか、別扱いならどの記録が例外なのかを明確にする必要がある。
+    message_ja: >-
+      handoff の起票と close を develop へ直接 commit してよいとする指示は、本文154〜156行の「register ... —commit は専用 register
+      ブランチへ記帳する」「develop で個票とイベントを直接変えない」という指示と矛盾する。handoff にも同期方式を適用するのか、別扱いならどの記録が例外なのかを明確にする必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-ux-readability
+    line: 13
+    anchor: >-
+      本体の checkout / worktree では、対象のルートで `npm run build` の後、`npx specdojo <コマンドと引数>` を使う（既存 script は `npx
+      specdojo`）。`src/` の変更・merge・ブランチ切り替え後は再度 build する。導入から起動先の確認までの手順は `CONTRIBUTING.md` の「本体の checkout で CLI
+      を起動する」に従う。
+    message: >-
+      同じ1.1節の中で npx specdojo と npm start —
+      の両方を本体での起動方法として指定しており、初見の読者がどちらを採用するか判断できない。通常時の起動方法を節の先頭で一意に示し、別方式が必要な場合だけ適用条件を添える必要がある。
+    message_ja: >-
+      同じ1.1節の中で npx specdojo と npm start —
+      の両方を本体での起動方法として指定しており、初見の読者がどちらを採用するか判断できない。通常時の起動方法を節の先頭で一意に示し、別方式が必要な場合だけ適用条件を添える必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 127
+    anchor: >-
+      - 手直しで合格した型の 090 は `exec reopen` してから流し直す。`exec reopen` は人の actor だけが使えるため、オーケストレーターはスクリプト（`tmp/orchestrator/`
+      に置く）を用意して利用者に流してもらう。持ち主以外の claim の release（`--force`）も同じ（扱いは PJR-E189）。
+    message: >-
+      「合格した型の090」が指す schedule・task の識別方法や参照先がなく、読者が exec reopen の対象を特定する段階で情報を見失う。090 の意味と、該当 task ID
+      を確認できる文書またはコマンドへの導線を添える必要がある。
+    message_ja: >-
+      「合格した型の090」が指す schedule・task の識別方法や参照先がなく、読者が exec reopen の対象を特定する段階で情報を見失う。090 の意味と、該当 task ID
+      を確認できる文書またはコマンドへの導線を添える必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-ops-operability
+    line: 229
+    anchor: "- `handoff` の起票と close は、登録簿の記帳として `develop` へ `--commit` で直接 commit してよい。"
+    message: >-
+      セッションの引き継ぎを develop への直接 commit として案内すると、本文156行に記載された register-branch-guard
+      によって記帳が停止するか、専用ブランチとの同期経路が不明になる。handoff の起票・close を現在の register_sync に沿って実行し、同期状態を確認する手順へ更新する必要がある。
+    message_ja: >-
+      セッションの引き継ぎを develop への直接 commit として案内すると、本文156行に記載された register-branch-guard
+      によって記帳が停止するか、専用ブランチとの同期経路が不明になる。handoff の起票・close を現在の register_sync に沿って実行し、同期状態を確認する手順へ更新する必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-config-validity
+    line: 21
+    anchor: "- 影響がなければ小節に『なし』と書かせる。利用者に影響する変更がある項目は必ずこの節に書いておく。空欄や「_TODO_」のまま `close` しない。"
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+size_metrics:
+  characters: 17615
+  operations_characters: 0
+  operations_ratio: 0

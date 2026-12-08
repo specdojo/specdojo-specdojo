@@ -59,6 +59,16 @@ specdojo:
 - 書き換え: `execution/generated/exec-records.md` と、移す組の `plan.md`・`result.md`。
 - 実行中の run・queue は無く、exec worktree も残っていない（`git worktree list` は専用ブランチの worktree 2 件だけ）。
 
+移した結果（2026-12-09）:
+
+- `--dry-run` を外して流し、run-dirs の段で 1 組を移した。ほかの段は移すものが無く、`failed` も出なかった。`exec-records.md` は git 管理外の生成物のため commit に含まれない。
+- 移した結果を develop へ commit した（`chore(exec): 実行記録を 0.15.0 の置き場と名前へ移す`）。
+- もう一度 `--dry-run` を流すと、どの段も `moves`・`updates` が空で、`deferred` の段も無かった。events の段は移すものが無かったため、exec-events の専用ブランチでの作業（作業内容の 6）は要らなかった。
+- `npx specdojo exec validate --project prj-0001 --records-only` は `OK: run record layout validation passed` で通った。
+- `npx specdojo build --only dashboard --project prj-0001` の後、`execution/generated/exec-records.md` に移した組の plan・result が新しいパス（`.../20261123T081023Z-4402b1f0/plan.md`）で出ている。
+- `missing`・`skipped` は 0 件で、元の置き場に残した記録は無い。
+- 作業内容の 1: この環境の CLI は 0.15.0（specdojo-cli への link）、CI と task worktree は package-lock の 0.15.0 を `npm ci` で入れるため、すべて 0.15.0 以上にそろっている。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

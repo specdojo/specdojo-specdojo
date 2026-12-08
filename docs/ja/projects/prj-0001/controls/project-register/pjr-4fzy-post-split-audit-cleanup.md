@@ -46,6 +46,12 @@ PJR-6MVW（Fable）と PJR-BNMA（sol）の再監査、PJR-R2R4 の監査で「�
    - NEW-11: 配布する `command-reference.md` から prj-0001 の個票への wikilink を本文の説明に替える。
    - SOL-03: ドキュメント構成ガイドに残る job run の `execution/jobs/` の古い説明を、ライフサイクルガイドへの参照にそろえる。
    - SOL-06: カタログの `evidence_refs` が指す re-export（`src/exec/exec.ts` など）を処理の本体へ替え、hash を取り直す。
+   - SPL-01（PJR-S3PZ の対応結果 5.4）: `specdojo-docs-lint changed` が、commit の無いリポジトリで止まる。
+   - SPL-02（同）: 見張りが、複数行の JSON の記録を 1 行ずつ読んで警告する。
+   - SPL-03（同）: Job の checkpoint の seed の置き場（`execution/jobs/seeds/`）と名前（ミリ秒）が、記録の置き場と名前の決まりから漏れている。
+   - SPL-04（同）: 拡張の親の検証（`repo: vscode`）が無い。
+   - SPL-05（PJR-VC41）: 登録簿の event のファイルの 1 行目の `yaml-language-server` の schema のパス（`../../../../../../specdojo/schemas/v1/register-events.schema.yaml`）が、`specdojo-specdojo` では切れている。
+   - SPL-06（2026-12-08 の PJR-JSEY の run）: `cli` を変えない `exec run --register` でも、`specdojo-cli` の `develop` に中身の無い merge の commit が入る（例: `6b0cbb4`・`539264b`）。
 2. 量が多い指摘（NAM-10・SOL-06 など）は、別の todo に分けてよい。分けた場合はその ID を対応結果に書く。
 3. 変えたリポジトリで、`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` が通る。`npm test` の全件は親の検証で確かめる。
 

@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-08T14:51:30Z"
+  completed_at: "2026-12-08T15:05:09Z"
+  conclusion: 変えない。規約の写しのテンプレートへの参照はパスのままとする（agent に渡す参照はパスにそろえる方針のため）
   derived_from:
     - PJR-A9S4
 ---

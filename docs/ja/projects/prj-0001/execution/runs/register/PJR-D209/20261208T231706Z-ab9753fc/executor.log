@@ -1,0 +1,33 @@
+`PJR-D209` の executor 側の作業（作業内容 1〜5）を終えました。関係する単体テストは通りましたが、npm link の写しはまだ実際の run で確かめていません。作業内容 6（統合後に dist を作り直して `--worktree` の run を 1 件流す）はオーケストレーターの担当なので `open` のまま残しています。
+
+**何が変わったか**
+- **link の引き継ぎ**: worktree の準備で `npm ci` を流した後、本体の作業ツリーで symlink・junction になっている依存を、link 先の公開されるファイル一式の実体のコピーで置き換えます。範囲は `npm pack --dry-run --json --ignore-scripts` が返す一覧です。worktree に link は張りません。project と `repos` の両方の worktree が対象です。
+- **依存の不足**: コピーの前に、link 先の `package.json` の `dependencies` が worktree に入っているかを確かめます。足りなければ、依存の名前と直し方を示すエラーで準備を止めます。そのとき worktree の依存は変えません。
+- **複写とログ**: copy-on-write を試し、使えなければ普通の複写にします。依存の名前・ファイル数・方式・時間を `Inherited linked dependency: ...` としてログに出します。link が無ければ何も変わりません。`package-lock.json` と `package.json` には触れません。
+- **設定**: project の `run.inherit_linked_dependencies` で切り替え、既定は `true` です。
+  - 既定を `true` にしたのは、利用者の方針が「本体で link の依存を worktree でも引き継ぐ」で、コピーは worktree の中で完結し隔離が弱まらないためです。
+  - 型・schema・設定リファレンスに足しました。
+- **agent への文面**: `specdojo:<path>` を絶対パスに直す動きをやめました。作業ディレクトリの `node_modules/specdojo/<path>` が実行中の CLI と同じ中身ならそのパスにします。違う・無いときは、文面の末尾の「参照先の本文」にファイルの本文を載せます。commit される規約の写しは今までどおり `specdojo:<path>` で保存するので、ハッシュは変わりません。
+- **ガイド**: exec worktree運用ガイドと plan/resultライフサイクルガイドを新しい動きに合わせました。「同じタスクで依存のリポジトリにも worktree を作っても、その途中の変更は写さない」という制約もガイドに書きました。
+- **個票**: 対応結果（実施内容・設定のキーの理由・成果物・検証・残課題・「CHANGELOG に書く事項」）と関連ドキュメントを書きました。
+
+**検証**
+- 関係する単体テスト 13 ファイル・251 件が通りました。新しい `worktree-linked-deps.test.ts` は次のケースを確かめています。
+  - 写す・写さない・設定で切る・npm workspaces の link はそのまま・依存が足りずに止まる・普通の複写に戻る・パッケージの外を指す一覧を拒む
+  - 設定の読み取り
+- パスの直し方（中身が同じ・違う・無い）は `package-paths.test.ts` と `plan-conventions.test.ts` で確かめています。
+- 変更したファイルへの eslint・`tsc --noEmit`・prettier・markdownlint は指摘なしでした。全件の型検査・lint・テストは親の検証に任せています。
+
+**作業内容 6 の run で確かめてほしいこと**
+- `npm pack --dry-run --json --ignore-scripts` はサンドボックスで実行の許可が出ず、本物の出力を確かめていません。単体テストではファイル一覧を差し替えています。run では次の 3 点を見てください。
+  - worktree の `node_modules/specdojo` が実体のディレクトリであること
+  - `Inherited linked dependency: specdojo` のログが出ること
+  - agent への文面のテンプレートのパスが `node_modules/specdojo/...` であること
+- `--ignore-scripts` のため link 先の `prepack`（build）は流しません。コピーの前に link 先の dist を作り直しておく必要があります。
+- 本文を埋め込んだときは参照が `specdojo:<path>` の表記のまま残ります。schema 検査のコマンドでは、agent が本文を `tmp/` に書き出してそのパスを使うよう文面で案内しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"npm link の依存を npm ci の後に link 先の公開ファイル一式の実体コピーで worktree へ引き継ぐ処理（依存の突き合わせ、copy-on-write と普通の複写への戻り、ログ、設定 run.inherit_linked_dependencies 既定 true）を実装した。specdojo:<path> の絶対パスへの後戻りを、中身の比較と本文の埋め込みに替えた。単体テスト・ガイド・設定リファレンス・schema・個票の対応結果を更新した。作業内容 6（統合後の実地の run）はオーケストレーターの担当として open のまま。","handoff":["作業内容 6（オーケストレーター）: 統合の後に dist を作り直し、specdojo-specdojo から --worktree の run を 1 件流す。worktree の node_modules/specdojo が実体のディレクトリであること、run のログに `Inherited linked dependency: specdojo` が出ること、agent への文面のテンプレートのパスが node_modules/specdojo/... であることを確かめる。","`npm pack --dry-run --json --ignore-scripts` は executor の sandbox では許可が出ず流せなかった。単体テストではファイル一覧を差し替えた。実地の run で実際の一覧（dist・docs が入ること）を確かめる。","引き継ぎは --ignore-scripts のため link 先の prepack（build）を流さない。link 先の dist は事前に作り直しておく前提である。","残課題: 同じタスクで依存のリポジトリにも worktree を作った場合でも、その worktree の途中の変更は写しに反映しない（exec worktree運用ガイドと個票の残課題に記載済み）。","本文の埋め込み時は参照が `specdojo:<path>` 表記のまま残る。schema 検査のコマンドで使うときは、本文を tmp/ に書き出してそのパスを使うよう文面で案内している。","CHANGELOG.md は変えていない。区分と行の文案は個票の「CHANGELOG に書く事項」に記載した（Added と Changed の 2 行）。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/exec/worktree-linked-deps.test.ts tests/src/shared/package-paths.test.ts tests/src/exec/plan-conventions.test.ts tests/src/exec/worktree-async.test.ts tests/src/exec/task-repos tests/src/exec/worktree-ops tests/src/exec/run/edit-outcome-targets.test.ts tests/src/shared/specdojo-config (in cli)","status":"passed","summary":"13 files, 251 tests passed"},{"command":"npx eslint <changed ts files> (in cli)","status":"passed","summary":"no findings on the changed src and test files"},{"command":"npx tsc --noEmit -p tsconfig.json (in cli)","status":"passed","summary":"no type errors"},{"command":"npx prettier --write <changed files> (in cli and project)","status":"passed","summary":"formatted the changed ts, yaml and md files"},{"command":"npx markdownlint <changed md files> (in cli and project)","status":"passed","summary":"no findings on the 3 guides/reference and the ticket"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project repository package.json has no validate:history-links script","reason":"The changed history file (the ticket) is in the project repository, whose package.json does not define validate:history-links."}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

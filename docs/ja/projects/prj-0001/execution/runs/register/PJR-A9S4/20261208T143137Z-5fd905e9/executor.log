@@ -1,0 +1,25 @@
+PJR-A9S4 の修正を入れました。`cli` を変えないタスクが「no product changes in cli」で waiting になることは、もう起きないはずです。追加したテスト 4 件は単体実行で通りました。typecheck・lint・test-unit・test-integration は親の検証待ちです。
+
+**原因と直し方**
+- `editOutcomeFailure` は、規約の節と `[[id]]` を展開した後の plan で対象のリポジトリを判定していました。展開で入る `cli:docs/...` を、`cli` が対象である印と数えていたのが原因です。
+- `cli:src/exec/run/agent-pipeline.ts` に `planTextForTargets` を足しました。`planPath` の plan をファイルのまま、展開する前の状態で読みます。`editOutcomeFailure` は、この文面（frontmatter の `targets` を含む）と個票の `target_path`・`targets` で判定します。
+- plan のファイルが読めないときは、従来どおり展開後のプロンプトで判定します。
+- テストから呼べるように、`editOutcomeFailure` を export しました。
+- `targetedProductRepos` は変えていません。approach の plan は `targets` だけで判定する規則と、`app1: 説明` を数えない規則はそのままです。
+
+**テスト（`cli:tests/src/exec/run/edit-outcome-targets.test.ts`、新規）**
+- PJR-JSEY の run と同じ形の plan で、展開後の文面を直接渡すと `['cli']` が返ることを再現しました。修正後は `cli` が対象にならず、`no product changes` で止まりません。
+- plan の本文に `cli:src/<path>` と書いた場合は、従来どおり止まります。
+- 個票の `targets` に `cli:<path>` がある場合も、従来どおり止まります。
+- plan のファイルが読めないときは、展開後のプロンプトで判定します。
+
+**個票**
+- 作業内容 1〜4 を `done` にしました。
+- 対応結果に、実施内容・「CHANGELOG に書く事項」（区分 Fixed の文案）・残課題を書きました。
+- 作業 5（統合の後の build・`npm link`・PJR-JSEY の `--resume` での確認）はオーケストレーターが行うため、`open` のままにしてあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`editOutcomeFailure` が対象のリポジトリを判定するとき、規約の節と `[[id]]` を展開する前の plan のファイル（`planTextForTargets`）を使うようにした。plan のファイルが読めないときは展開後のプロンプトで判定する。`targetedProductRepos` の規則は変えていない。PJR-A9S4 の 3 件と、ファイルが読めない場合の 1 件のテストを足し、個票の作業内容と対応結果（CHANGELOG の Fixed の文案を含む）を更新した。","handoff":["作業内容の 5: 統合の後、オーケストレーターが specdojo-cli で build と `npm link` をし、PJR-JSEY を `--resume` して `no product changes` で止まらないことを確かめる（利用者の決定 2026-12-08）。","CHANGELOG の Fixed の文案は、個票の対応結果の「CHANGELOG に書く事項」の小節にある。"],"validations":[{"command":"npx vitest run tests/src/exec/run/edit-outcome-targets.test.ts (in cli)","status":"passed","summary":"4 tests passed"},{"command":"npx prettier --check src/exec/run/agent-pipeline.ts tests/src/exec/run/edit-outcome-targets.test.ts (in cli)","status":"passed","summary":"All matched files use Prettier code style (after --write on the test file)"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-a9s4-plan-convention-refs-not-product-targets.md","status":"passed","summary":"ticket table formatted"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-a9s4-plan-convention-refs-not-product-targets.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script missing","reason":"The project repository package.json has no validate:history-links script (npm error Missing script)."}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

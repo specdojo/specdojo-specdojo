@@ -46,9 +46,14 @@ runner は task worktree と `repos` の worktree で `npm ci` を流し、lock 
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                 | 担当                  | 状態 | メモ |
+| --- | ---------------------------------------------------------------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | worktree の依存の導入（`installWorktreeDependencies` と `task-repos.ts`）に、link の依存の写しを足す | executor              | open | -    |
+| 2   | 依存の突き合わせ、copy-on-write の複写、ログを足す                                                   | executor              | open | -    |
+| 3   | 引き継ぎの設定のキーを足し、設定リファレンスに書く                                                   | executor              | open | -    |
+| 4   | `openableSpecdojoPackagePath` の絶対パスへの後戻りをやめ、中身の比較と本文の埋め込みに替える         | executor              | open | -    |
+| 5   | 単体テストとガイドを直す                                                                             | executor              | open | -    |
+| 6   | 統合の後に worktree の run を 1 件流して実地で確かめる                                               | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 

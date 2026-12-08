@@ -18,7 +18,7 @@ specdojo:
 
 ## 1. 概要
 
-task worktree と repos の worktree は npm ci で lock の公開版を入れ直すため、本体で npm link した開発中の依存（specdojo-cli など）が worktree で見えない。link を引き継ぐ仕組みを足す
+runner は task worktree と `repos` の worktree で `npm ci` を流し、lock に書かれた公開版を入れ直す。このため、本体の作業ツリーで npm link した開発中の依存（specdojo-cli など）が worktree で見えず、runner 本体と worktree の中の `specdojo build`・`exec validate` の版が混ざる。本体で link になっている依存は、`npm ci` の後に公開されるファイル一式を worktree へ写して引き継ぐ。link を張らないのは、Windows で worktree を消し損ねた後に junction をたどって link 先の作業ツリーを消す恐れを無くすためである。あわせて、規約の写しの `specdojo:<path>` を agent へ渡すときに絶対パスへ直す後戻り（PJR-C9ST）をやめ、PC やフォルダ名に依存するパスを agent への文面に出さない。
 
 ## 2. 入力
 

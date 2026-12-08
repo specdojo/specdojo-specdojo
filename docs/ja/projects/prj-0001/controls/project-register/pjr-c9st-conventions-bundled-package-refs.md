@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-c9st-conventions-bundled-package-refs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T15:17:55Z"
+  completed_at: "2026-12-08T15:52:45Z"
+  conclusion: exec のテンプレートと schema を実行中の CLI のパッケージから読み、規約の写しに specdojo:`<path>` で記録して渡すときに開けるパスへ直すようにした（specdojo-cli ce6c768）
   derived_from:
     - PJR-A9S4
 ---

@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  completed_at: "2026-12-02T10:20:46Z"
   conclusion: PJR-PCBA と T1Q7 の反映の後の smoke が通った
   autopilot: approved
 ---

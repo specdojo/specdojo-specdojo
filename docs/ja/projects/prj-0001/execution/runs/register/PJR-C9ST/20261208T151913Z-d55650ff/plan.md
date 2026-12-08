@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-08T15:37:59.872Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の実装（worktree に残る cli の変更）はそのまま使い、作り直さない。前回の手元で失敗した tests/src/exec/run/pinned-rate-limit.test.ts と tests/src/exec/pipeline-e2e.integration.test.ts は、オーケストレーターが SPECDOJO_REPO_* を外した環境で C9ST の変更のまま流し、17 件すべて通ることを確かめた（2026-12-09）。親の検証（cli:test-unit・cli:test-integration を含む）も前回すべて通っている。失敗は agent の環境変数によるもので、この項目の失敗ではない。今回は広いテストを流し直さず、追加・更新したテスト 4 ファイルだけを流し、変更の確認と報告を行う。報告の validations に、2 ファイルの扱いを上の事実のとおり書き、failed としない。
+
 `共通規約 sha256:c8fd08dd3497a94a1cde8bf277d71ceac6d4f246d1916a20978cce50b1c9fd9f` `docs/ja/projects/prj-0001/execution/conventions/c8fd08dd3497a94a1cde8bf277d71ceac6d4f246d1916a20978cce50b1c9fd9f.txt`

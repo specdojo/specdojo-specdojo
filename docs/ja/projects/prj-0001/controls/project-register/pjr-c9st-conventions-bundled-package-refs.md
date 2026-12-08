@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T15:17:55Z"
+  block_reason: "executor validation failed or not run: npx vitest run tests/src/exec tests/src/kata tests/src/shared tests/src/job tests/src/docs tests/src/grade tests/src/register tests/src/schedule (in cli)"
   derived_from:
     - PJR-A9S4
 ---

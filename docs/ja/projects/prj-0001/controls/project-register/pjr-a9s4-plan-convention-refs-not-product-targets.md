@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a9s4-plan-convention-refs-not-product-targets
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T14:29:48Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-08T14:47:20Z"
+  conclusion: exec run の対象リポジトリの判定を、規約の写しを取り込む前の plan で行うよう直した（specdojo-cli fdd14f5）
   derived_from:
     - PJR-S3PZ
 ---
@@ -26,7 +28,7 @@ repos で cli を宣言した prj-0001 では、plan の共通の規約の節の
 ## 2. 入力
 
 - 2026-12-08 の PJR-JSEY の smoke（S3PZ の作業 9）で、executor は個票だけを変えて完了したのに、`block_reason`「no product changes in cli although the plan targets it」で waiting になった
-- 原因: exec run の setup が expandPromptRefs(readPlanFile(planPath)) で plan を展開し、共通の規約の節の参照が cli:docs/ja/specdojo/exec-templates/xp-common-conventions-template.md などになる。editOutcomeFailure（cli:src/exec/run/agent-pipeline.ts）がこの展開後の文面を targetedProductRepos（cli:src/exec/executor-outcome-checks.ts）に渡し、本文の `<repo>`:`<path>` の正規表現で cli を対象と判定する。失敗した plan を同じ手順で展開して ['cli'] が返ることを手元で再現した
+- 原因（2026-12-08 に訂正）: plan の共通規約の写し（execution/conventions/`<sha256>.txt`）に、cli:src/shared/plan-templates.ts の conventionsResourceReference がテンプレートの置き場を cli:docs/ja/specdojo/exec-templates/xp-common-conventions-template.md の形で書く。exec run が readPlanFile でこの写しを plan へ取り込み、editOutcomeFailure（cli:src/exec/run/agent-pipeline.ts）がその文面を targetedProductRepos（cli:src/exec/executor-outcome-checks.ts）に渡して cli を対象と判定した。起票の時点では [[specdojo:...]] の展開が原因と書いたが誤りだった
 - 利用者の決定（2026-12-08）: 直した CLI は 0.15.1 の公開の前に、specdojo-cli の npm link で specdojo-specdojo へ当てて先に試す
 
 ## 3. 完了条件

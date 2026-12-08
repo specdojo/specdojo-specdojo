@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-08T14:18:28Z"
+  completed_at: "2026-12-08T21:30:49Z"
+  conclusion: run-dirs の段で 1 組を移して commit した。再度の dry-run は空、records-only の検証と dashboard の一覧も確かめた
 ---
 
 # PJR-NTFS 実行記録を 0.15.0 の置き場と名前へ移す

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a9s4-plan-convention-refs-not-product-targets
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T14:29:48Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-08T14:47:20Z"
+  conclusion: exec run の対象リポジトリの判定を、規約の写しを取り込む前の plan で行うよう直した（specdojo-cli fdd14f5）
   derived_from:
     - PJR-S3PZ
 ---

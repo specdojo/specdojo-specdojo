@@ -96,3 +96,22 @@
       from: '["2026-12-08 の PJR-JSEY の smoke（S3PZ の作業 9）で、executor は個票だけを変えて完了したのに、`block_reason`「no product changes in cli although the plan targets it」で waiting になった","原因: exec run の setup が expandPromptRefs(readPlanFile(planPath)) で plan を展開し、共通の規約の節の参照が cli:docs/ja/specdojo/exec-templates/xp-common-conventions-template.md などになる。editOutcomeFailure（cli:src/exec/run/agent-pipeline.ts）がこの展開後の文面を targetedProductRepos（cli:src/exec/executor-outcome-checks.ts）に渡し、本文の `<repo>`:`<path>` の正規表現で cli を対象と判定する。失敗した plan を同じ手順で展開して [''cli''] が返ることを手元で再現した","利用者の決定（2026-12-08）: 直した CLI は 0.15.1 の公開の前に、specdojo-cli の npm link で specdojo-specdojo へ当てて先に試す"]'
       to: '["2026-12-08 の PJR-JSEY の smoke（S3PZ の作業 9）で、executor は個票だけを変えて完了したのに、`block_reason`「no product changes in cli although the plan targets it」で waiting になった","原因（2026-12-08 に訂正）: plan の共通規約の写し（execution/conventions/`<sha256>.txt`）に、cli:src/shared/plan-templates.ts の conventionsResourceReference がテンプレートの置き場を cli:docs/ja/specdojo/exec-templates/xp-common-conventions-template.md の形で書く。exec run が readPlanFile でこの写しを plan へ取り込み、editOutcomeFailure（cli:src/exec/run/agent-pipeline.ts）がその文面を targetedProductRepos（cli:src/exec/executor-outcome-checks.ts）に渡して cli を対象と判定した。起票の時点では [[specdojo:...]] の展開が原因と書いたが誤りだった","利用者の決定（2026-12-08）: 直した CLI は 0.15.1 の公開の前に、specdojo-cli の npm link で specdojo-specdojo へ当てて先に試す"]'
   previous_event_id: reg_7d6faccda6774d159379d0bf8c42c803
+- v: 1
+  id: reg_daf236c85bb642d4b53d6d9aa1b38874
+  ts: "2026-12-08T14:47:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run（opus-executor）で実装し統合。差分は cli:src/exec/run/agent-pipeline.ts とテスト 1 本だけ、テスト 4 件と親の検証（typecheck・lint・test-unit・test-integration）が通ることを確かめた。npm link した CLI で PJR-JSEY を --resume し、cli を変えないタスクが waiting にならず review まで通ることを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-08"
+    - field: conclusion
+      from: "-"
+      to: exec run の対象リポジトリの判定を、規約の写しを取り込む前の plan で行うよう直した（specdojo-cli fdd14f5）
+  previous_event_id: reg_82991b12caca46f9961a8ac5301dbf5b

@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=./node_modules/specdojo/docs/specdojo/schemas/v1/exec-defaults.schema.yaml
+pipeline:
+  parent_validation_concurrency: 1
+  parent_validations:
+  - id: lint-ts
+    paths:
+    - '{src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}'
+    - eslint.config.js
+    repo: cli
+  - id: lint-md-changed
+    parallel: true
+  - id: lint-md-changed
+    parallel: true
+    repo: cli
+  - id: lint-fm-changed
+    parallel: true
+  - id: lint-fm-changed
+    parallel: true
+    repo: cli
+  - id: lint-md
+    paths:
+    - .markdownlint*
+    - package.json
+    parallel: true
+  - id: lint-fm
+    paths:
+    - .remarkrc*
+    - package.json
+    parallel: true
+  - id: lint-mermaid
+    paths:
+    - docs/*/projects/*/0*/**/*.md
+    parallel: true
+  - id: lint-mermaid
+    paths:
+    - docs/*/specdojo/**/*.md
+    - docs/*/product/**/*.md
+    - docs/*/sample-gcs-product/**/*.md
+    - tools/lint-mermaid.mjs
+    - tools/glob-markdown-files.mjs
+    - packages/docs-site/**
+    parallel: true
+    repo: cli
+  - id: lint-d2
+    paths:
+    - docs/*/projects/*/0*/**/*.md
+    parallel: true
+  - id: lint-d2
+    paths:
+    - docs/*/specdojo/**/*.md
+    - docs/*/product/**/*.md
+    - docs/*/sample-gcs-product/**/*.md
+    - tools/lint-d2.mjs
+    - tools/glob-markdown-files.mjs
+    - packages/docs-site/**
+    parallel: true
+    repo: cli
+  - id: test-docs
+    paths:
+    - docs/ja/specdojo/**
+    - docs/specdojo/**
+    repo: cli
+  - id: test-integration
+    paths:
+    - '{src,tests,tools,scripts,packages}/**'
+    - vitest.*
+    - tsconfig*.json
+    related: true
+    repo: cli
+  - id: validate-schema
+    repo: cli
+  - id: typecheck
+    paths:
+    - '{src,tests,scripts,tools}/**'
+    - packages/docs-lint/**
+    - packages/docs-site/**
+    - tsconfig*.json
+    repo: cli
+  - id: test-unit
+    paths:
+    - '{src,tests,tools,scripts,packages}/**'
+    - vitest.*
+    - tsconfig*.json
+    related: true
+    repo: cli
+  commit_hook_skips:
+  - hook: typecheck
+    covered_by:
+    - cli:typecheck
+  - hook: test
+    covered_by:
+    - cli:test-unit
+    - cli:test-integration
+  mechanical_result: true
+run:
+  register_execution: worktree
+  grade_execution: worktree
+routing:
+  hard:
+    executor_by: opus-executor
+    reporter_by: gemma26-reporter
+    on_rate_limit: fallback
+    fallback_executor_by: sonnet-executor
+    fallback_reporter_by: sonnet-reporter
+  medium:
+    executor_by: sonnet-executor
+    reporter_by: gemma26-reporter
+    on_rate_limit: fallback
+    fallback_executor_by: opus-executor
+    fallback_reporter_by: sonnet-reporter
+  easy:
+    executor_by: sonnet-executor
+    reporter_by: gemma26-reporter
+    on_rate_limit: fallback
+    fallback_executor_by: opus-executor
+    fallback_reporter_by: sonnet-reporter
+rate_limit_detection:
+  exit_codes: []
+  stderr_patterns:
+  - rate limit
+  - '429'
+rate_limit_policy:
+  cooldown_seconds:
+    rate_limit: 900
+  on_non_critical:
+    action: skip
+  on_critical:
+    action: try_next
+    retry:
+      max_attempts: 3
+      initial_wait_seconds: 60
+      backoff_multiplier: 3
+      max_wait_seconds: 600
+    on_exhausted: block
+watch:
+  diagnosis:
+    by: watch-diagnoser
+    max_per_night: 3
+    timeout_seconds: 300
+providers:
+  claude:
+    agent_timeout_seconds: 7200
+    max_concurrency: 5
+    command_template: claude -p --verbose --agent {agent} --model {model} --settings .specdojo/claude/settings.{mode}.json
+    command_params:
+      by_proficiency:
+        frontier: {}
+      by_mode:
+        edit:
+          agent: claude-executor
+        review:
+          agent: claude-review-executor
+        report:
+          agent: claude-reporter
+    rate_limit_detection:
+      stderr_patterns:
+      - rate limit
+      - '429'
+      - overloaded
+      - session limit
+  copilot:
+    agent_timeout_seconds: 7200
+    command_template: copilot -p "$(cat)" --no-color --no-ask-user --model auto --sync-session=off --disable-builtin-mcps --allow-tool write --allow-tool 'shell(git status)' --allow-tool 'shell(git status:*)'
+      --allow-tool 'shell(git diff)' --allow-tool 'shell(git diff:*)' --allow-tool 'shell(git log)' --allow-tool 'shell(git log:*)' --allow-tool 'shell(git show)' --allow-tool 'shell(git show:*)' --allow-tool
+      'shell(npm run)' --allow-tool 'shell(npm run:*)' --allow-tool 'shell(npm test)' --allow-tool 'shell(npm test:*)' --allow-tool 'shell(specdojo:*)' --deny-tool 'shell(git add)' --deny-tool 'shell(git
+      add:*)' --deny-tool 'shell(git commit)' --deny-tool 'shell(git commit:*)' --deny-tool 'shell(git push)' --deny-tool 'shell(git push:*)' --deny-tool 'shell(git reset)' --deny-tool 'shell(git reset:*)'
+      --deny-tool 'shell(specdojo guarded-push)' --deny-tool 'shell(specdojo guarded-push:*)' --deny-tool 'shell(npx specdojo guarded-push)' --deny-tool 'shell(npx specdojo guarded-push:*)'
+    rate_limit_detection:
+      stderr_patterns:
+      - rate limit
+      - '429'
+      - quota
+      - premium request
+  antigravity:
+    max_concurrency: 1
+    command_template: specdojo agent launch --provider antigravity --role {mode} -- --sandbox --model {model} -p "$(cat)"
+    rate_limit_detection:
+      stderr_patterns:
+      - rate limit
+      - '429'
+      - quota
+      - RESOURCE_EXHAUSTED
+  codex:
+    agent_timeout_seconds: 7200
+    max_concurrency: 2
+    command_template: codex exec --ephemeral --sandbox workspace-write -c approval_policy="never" -c sandbox_workspace_write.network_access=false --model {model} -c model_reasoning_effort="{effort}"
+    command_params:
+      by_proficiency:
+        normal:
+          effort: medium
+        expert:
+          effort: high
+        frontier:
+          effort: xhigh
+    rate_limit_detection:
+      stderr_patterns:
+      - rate limit
+      - '429'
+      - session limit
+      - weekly limit
+      - usage limit
+  opencode:
+    agent_timeout_seconds: 5400
+    command_template: opencode run --agent {agent} --model {model}
+    command_params:
+      by_mode:
+        edit:
+          agent: opencode-executor
+        review:
+          agent: opencode-review-executor
+        report:
+          agent: opencode-reporter
+      by_nickname:
+        gemma26-translator:
+          agent: gemma26-translator
+        qwen-expert-executor:
+          agent: opencode-expert-executor
+        gemma-expert-executor:
+          agent: opencode-expert-executor
+        qwen-expert-review-executor:
+          agent: opencode-expert-review-executor
+        gemma-expert-review-executor:
+          agent: opencode-expert-review-executor
+    max_concurrency: 1
+    rate_limit_detection:
+      exit_codes: []
+      stderr_patterns:
+      - timeout
+      - out of memory
+      - model is loading
+    connection_error_detection:
+      stderr_patterns:
+      - Cannot connect to API
+      - ECONNREFUSED
+      - connection refused
+    rate_limit_policy:
+      on_non_critical:
+        action: skip
+      on_critical:
+        action: try_next
+        retry:
+          max_attempts: 3
+          initial_wait_seconds: 120
+          backoff_multiplier: 2
+          max_wait_seconds: 600
+        on_exhausted: block

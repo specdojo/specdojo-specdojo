@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_7a0bbee2d39045af953200cd3fa52923
+  ts: "2026-12-06T04:38:40Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: grade run が中断の合図で済んだ文書を取り込んでから止まるようにする
+    - field: description
+      from: ""
+      to: grade run（worktree）が exec stop などの中断の合図を見ず、強制終了後は同じ --run-id の再実行が要る。合図を受けたら済んだ文書の分を取り込んでから止まるようにする
+    - field: input
+      from: ""
+      to: '["SG6X の完了条件のうち、中断の合図で止まったときの取り込みが未実装のまま残った（2026-12-06、SG6X を close して別に起票すると利用者が判断）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-24"
+    - field: derived_from
+      from: ""
+      to: '["PJR-SG6X"]'
+- v: 1
+  id: reg_f55b7d7734184a748d30660ffd58a9cf
+  ts: "2026-12-06T04:47:11Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が承認した完了条件の案を書く
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_7a0bbee2d39045af953200cd3fa52923
+- v: 1
+  id: reg_ff79e3fb1c3542b0ab87f2912bd3bec8
+  ts: "2026-12-06T04:53:12Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f55b7d7734184a748d30660ffd58a9cf
+- v: 1
+  id: reg_c128245249194cb79eee7a4f8e8522d5
+  ts: "2026-12-06T05:11:44Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ff79e3fb1c3542b0ab87f2912bd3bec8
+- v: 1
+  id: reg_0897be551ff04516a90aea2f94b6bf35
+  ts: "2026-12-06T06:27:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を実装・テスト・実物の grade run で確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 実物の grade run（opus、3 本）で 1 本目の評価中に exec stop --grade を出し、1 本目を終えて取り込み（01c07a0796）、残り 2 本を示して終了コード 76 で止まり、worktree と停止の要求が片付くことを確かめた。2 本の試しでは評価中の最後の文書を終えて取り込むことを確かめた（980d747700）
+  previous_event_id: reg_c128245249194cb79eee7a4f8e8522d5

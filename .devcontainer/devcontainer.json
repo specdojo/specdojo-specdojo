@@ -1,0 +1,138 @@
+{
+  "name": "specdojo",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "remoteUser": "node",
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/specdojo-workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspaces/specdojo-workspace/specdojo-specdojo",
+  "shutdownAction": "none",
+  "init": true,
+
+  // forwardPorts（VS Code 主導の動的トンネル）ではなく appPort（Docker レベルの固定ポート公開）を使う。
+  // Remote SSH 越しに Dev Container を開くネスト構成では、forwardPorts は接続元 VS Code の起動有無に
+  // 転送が依存し、複数クライアントからの接続で母艦側セッションが再接続される問題があったため。
+  "appPort": [5173, 4321],
+  "portsAttributes": {
+    "5173": {
+      "label": "VitePress docs (port 5173)",
+      "onAutoForward": "notify"
+    },
+    "4321": {
+      "label": "SpecDojo Landing Page (port 4321)",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // docs:build（vitepress build）の rendering pages が 8GB ではメモリ不足で
+  // OOM (exit 137) になるため、必要メモリを宣言する。
+  // Codespaces ではマシンサイズ選択に反映され、ローカル Docker Desktop では
+  // 未達時に警告が出る（実際の割り当ては Docker Desktop の Resources 設定で行う）。
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "12gb",
+    "storage": "32gb"
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false,
+      "upgradePackages": false
+    },
+    "ghcr.io/devcontainers-extra/features/yamllint:2": {},
+    "ghcr.io/devcontainers/features/copilot-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {},
+    "ghcr.io/va-h/devcontainers-features/uv:1": {},
+    "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
+      "packages": "ripgrep,fd-find,gh,fzf,yq,shellcheck,shfmt,tmux",
+      "upgradePackages": false
+    }
+  },
+
+  "mounts": [
+    "source=specdojo-git,target=/home/node/.config/git,type=volume",
+    "source=specdojo-claude,target=/home/node/.claude,type=volume",
+    "source=specdojo-codex,target=/home/node/.codex,type=volume",
+    "source=specdojo-copilot,target=/home/node/.copilot,type=volume",
+    "source=specdojo-opencode,target=/home/node/.config/opencode,type=volume",
+    "source=specdojo-opencode-data,target=/home/node/.local/share/opencode,type=volume",
+    "source=specdojo-antigravity,target=/home/node/.config/antigravity,type=volume",
+    "source=specdojo-gemini,target=/home/node/.gemini,type=volume",
+    "source=specdojo-gh,target=/home/node/.config/gh,type=volume",
+    "source=specdojo-emacs-data,target=/home/node/.local/share/emacs,type=volume",
+    "source=specdojo-nvim-data,target=/home/node/.local/share/nvim,type=volume",
+    // exec の worktree と node_modules は、共有フォルダ（virtiofs の bind mount）ではファイルの読み書きが
+    // 遅いため named volume に置く（PJR-TATP）。worktree_base は ../worktrees のままで、ホストで直接
+    // 実行する場合はホストの ../worktrees と node_modules が使われる。持ち主の調整と npm ci は
+    // .devcontainer/prepare-workspace-volumes.sh が行い、ここと同じ場所を並べている。
+    "source=specdojo-worktrees,target=/workspaces/specdojo-workspace/worktrees,type=volume",
+    "source=specdojo-specdojo-nm-root,target=/workspaces/specdojo-workspace/specdojo-specdojo/node_modules,type=volume",
+    "source=specdojo-cli-nm-root,target=/workspaces/specdojo-workspace/specdojo-cli/node_modules,type=volume",
+    // 文書サイトの閲覧用のツリー・cache・ビルドの出力（.vitepress/）も、bind mount では起動が遅いため
+    // named volume に置く。cache のある起動が bind mount の 25.3 秒に対し named volume では 8.4 秒だった（PJR-BNAV）。
+    "source=specdojo-cli-vitepress,target=/workspaces/specdojo-workspace/specdojo-cli/.vitepress,type=volume",
+    "source=specdojo-specdojo-nm-opencode,target=/workspaces/specdojo-workspace/specdojo-specdojo/.opencode/node_modules,type=volume",
+    "source=specdojo-cli-nm-docs-site,target=/workspaces/specdojo-workspace/specdojo-cli/packages/docs-site/node_modules,type=volume",
+    "source=specdojo-cli-nm-docs-lint,target=/workspaces/specdojo-workspace/specdojo-cli/packages/docs-lint/node_modules,type=volume",
+    "source=specdojo-vscode-nm-root,target=/workspaces/specdojo-workspace/specdojo-vscode/node_modules,type=volume",
+    "source=specdojo-prj-0002-nm-root,target=/workspaces/specdojo-workspace/specdojo-prj-0002/node_modules,type=volume",
+    "source=specdojo-prj-0002-nm-docs-site,target=/workspaces/specdojo-workspace/specdojo-prj-0002/packages/docs-site/node_modules,type=volume",
+    "source=specdojo-prj-0002-nm-docs-lint,target=/workspaces/specdojo-workspace/specdojo-prj-0002/packages/docs-lint/node_modules,type=volume",
+    "source=specdojo-prj-0002-nm-vscode-specdojo,target=/workspaces/specdojo-workspace/specdojo-prj-0002/packages/vscode-specdojo/node_modules,type=volume",
+    "source=specdojo-lp-nm-root,target=/workspaces/specdojo-workspace/specdojo-lp/node_modules,type=volume",
+    "source=specdojo-assets-nm-root,target=/workspaces/specdojo-workspace/specdojo-assets/node_modules,type=volume"
+  ],
+
+  "containerEnv": {
+    "GIT_CONFIG_GLOBAL": "/home/node/.config/git/config",
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude",
+    "COPILOT_HOME": "/home/node/.copilot",
+    "OLLAMA_BASE_URL": "http://host.docker.internal:11434",
+    "LOCAL_OPENAI_BASE_URL": "http://host.docker.internal:11434/v1",
+    "COMFYUI_BASE_URL": "http://host.docker.internal:8188",
+    "OPENCODE_DISABLE_AUTO_UPDATE": "1"
+  },
+
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway",
+    "--security-opt=apparmor=unconfined",
+    "--security-opt=seccomp=unconfined"
+  ],
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash .devcontainer/post-start.sh",
+  "postAttachCommand": "bash .devcontainer/kill-stale-vscode.sh; bash .devcontainer/ensure-cron.sh",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "D2.previewLayout": "elk"
+      },
+      "extensions": [
+        "anthropic.claude-code",
+        "streetsidesoftware.code-spell-checker",
+        "mhutchie.git-graph",
+        "openai.chatgpt",
+        "github.copilot",
+        "github.copilot-chat",
+        "CucumberOpen.cucumber-official",
+        "redhat.vscode-yaml",
+        "davidanson.vscode-markdownlint",
+        "usernamehw.errorlens",
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "esbenp.prettier-vscode",
+        "unifiedjs.vscode-remark",
+        "yzhang.markdown-all-in-one",
+        "terrastruct.d2",
+        "vue.volar",
+        "redhat.vscode-xml",
+        "tamasfe.even-better-toml",
+        "astro-build.astro-vscode",
+        "bradlc.vscode-tailwindcss",
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
+}

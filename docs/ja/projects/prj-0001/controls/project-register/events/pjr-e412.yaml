@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e99f47ac2253416c82b20544d2945f51
+  ts: "2026-10-12T06:06:38Z"
+  action: add
+  actor: orchestrator
+  from_status: null
+  to_status: open
+  reason: prj-0002 の PJR-KH17 の run が、specdojo-lp に Prettier がないのに not_applicable を却下されて止まった
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: SPECDOJO_REPO_* で指定したプロダクトリポジトリのコマンドを not_applicable の判定が認識しない
+    - field: description
+      from: ""
+      to: runner は agent に `SPECDOJO_REPO_<NAME>` でプロダクトリポジトリの場所を渡すが、not_applicable の判定（productRepoCommand）は --prefix `<repo>` と `<repo>`:`<path>` しか認識しない。$SPECDOJO_REPO_SPECDOJO_LP/... のコマンドがプロジェクトリポジトリの package.json で判定され、正しい not_applicable が却下されて run が止まる
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-10-12"
+    - field: due
+      from: ""
+      to: "2026-10-31"
+- v: 1
+  id: reg_538c5bc492614e4f861277efcf3d8b49
+  ts: "2026-10-18T16:10:01Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e99f47ac2253416c82b20544d2945f51
+- v: 1
+  id: reg_737333781f3d47088ba5b2a7730c4ed7
+  ts: "2026-10-18T16:29:17Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-10-18T16:13:26.939Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_538c5bc492614e4f861277efcf3d8b49
+- v: 1
+  id: reg_292b24ed0177451f9faa5e10608281b1
+  ts: "2026-10-18T17:53:34Z"
+  action: close
+  actor: claude-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run（codex-expert-executor・gemma26-reporter）の差分・テスト・親検証と、統合後の JSEY を確認した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-10-19"
+    - field: conclusion
+      from: "-"
+      to: $`SPECDOJO_REPO_<NAME>` と ${`SPECDOJO_REPO_<NAME>`} の両方の書き方を、not_applicable の判定でそのプロダクトリポジトリのコマンドとして扱うようにした。長い別の環境変数名と取り違えない。テストとガイドも合わせた
+  previous_event_id: reg_737333781f3d47088ba5b2a7730c4ed7

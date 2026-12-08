@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=../../../../specdojo/schemas/v1/dct.schema.yaml
+id: prj-0001:dct-planning
+type: project
+status: draft
+title: 成果物カタログ（計画）
+rulebook: specdojo:dct-rulebook
+part_of:
+  - prj-0001:dct-index
+project_id: prj-0001
+domain: planning
+base_path: /docs/ja/projects/prj-0001
+groups:
+  - name: 成果物計画
+    base_path: 010-deliverables-catalog
+    deliverables:
+      - local_id: dct-index
+        name: 成果物カタログ索引
+        kind: work
+        depends_on: []
+        overview: 成果物ドメインの分類と索引構造を定義
+        path: dct-index.yaml
+        rulebook: specdojo:dct-index-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/catalog/build.ts
+            purpose: 成果物カタログの読込・検証と索引ビューの組み立て
+        done_criteria:
+          - text: 全ドメインが重複なく適切な分類へ配置されていること
+            roles: [ARC]
+            viewpoint: vp-arc-document-structure
+          - text: 索引ビューとサイドバーから全ドメインへ到達できること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+      - local_id: dct-data-model-ccd
+        name: 成果物カタログ（概念クラス図）
+        kind: work
+        depends_on: [dct-index]
+        overview: 概念クラス図（ccd）の成果物の local_id・種別・依存・配置先・概要・完了条件を、ドメイン別の成果物カタログとして定義する
+        path: dct-data-model-ccd.yaml
+        rulebook: specdojo:dct-rulebook
+        note: ドメイン別カタログ（dct-rulebook）の型の代表。同じ形のほかの dct-*.yaml は代表に含めない
+        evidence_refs:
+          - kind: implementation
+            path: src/catalog/build.ts
+            purpose: 成果物カタログの読込・検証と表示ビューの組み立て
+        done_criteria:
+          - text: 成果物の一覧・依存・配置先がドメインの範囲と食い違わないこと
+            roles: [ARC]
+            viewpoint: vp-arc-document-structure
+          - text: 完了条件から各成果物の確認の観点が読み取れること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+  - name: Schedule 共通計画
+    base_path: schedule
+    deliverables:
+      - local_id: sch-defaults
+        name: スケジュールデフォルト定義
+        kind: work
+        depends_on: []
+        overview: 全トラック共通のカレンダーと開始日を定義
+        path: sch-defaults.yaml
+        rulebook: specdojo:sch-rulebook
+        done_criteria:
+          - text: カレンダー・開始日などのデフォルト設定を承認できること
+            roles: [PO]
+            viewpoint: vp-po-decision-readiness
+          - text: 稼働日・休日などスケジュール前提の設定が確認できること
+            roles: [PM]
+            viewpoint: vp-pm-plan-feasibility
+          - text: schema を通過し設定値の妥当性が確認できること
+            roles: [ARC, QE]
+            viewpoint: vp-arc-document-structure
+      - local_id: sch-milestones
+        name: マイルストーン定義
+        kind: generated
+        depends_on:
+          - sch-strategy-planning
+          - sch-strategy-launch
+          - sch-strategy-data-flow
+        overview: 全トラックの strategy から生成するプロジェクト共通マイルストーン
+        path: sch-milestones.yaml
+        rulebook: specdojo:sch-rulebook
+  - name: Planning トラック
+    base_path: schedule
+    deliverables:
+      - local_id: sch-strategy-planning
+        name: Planning スケジュール戦略定義
+        kind: control
+        depends_on: [sch-defaults]
+        overview: planning strategy 自身を scope 外に保ちつつ計画成果物を展開する bootstrap 制御
+        path: sch-strategy-planning.yaml
+        rulebook: specdojo:sch-rulebook
+      - local_id: sch-track-planning
+        name: Planning スケジュール定義
+        kind: generated
+        depends_on: [sch-strategy-planning]
+        overview: Planning トラックの strategy から生成する詳細スケジュール
+        path: sch-track-planning.yaml
+        rulebook: specdojo:sch-rulebook
+  - name: Launch トラック
+    base_path: schedule
+    deliverables:
+      - local_id: sch-strategy-launch
+        name: Launch スケジュール戦略定義
+        kind: work
+        depends_on: [sch-defaults]
+        overview: Launch トラックのフェーズ・担当・初期状態を定義
+        path: sch-strategy-launch.yaml
+        rulebook: specdojo:sch-rulebook
+        done_criteria:
+          - text: owner_rules・フェーズ定義・initial_state を含む戦略が妥当であること
+            roles: [PM]
+            viewpoint: vp-pm-plan-feasibility
+          - text: schema を通過し scope と設定値が整合していること
+            roles: [ARC, QE]
+            viewpoint: vp-arc-document-structure
+      - local_id: sch-track-launch
+        name: Launch スケジュール定義
+        kind: generated
+        depends_on: [sch-strategy-launch]
+        overview: Launch トラックの strategy から生成する詳細スケジュール
+        path: sch-track-launch.yaml
+        rulebook: specdojo:sch-rulebook
+  - name: Data Flow トラック
+    base_path: schedule
+    deliverables:
+      - local_id: sch-strategy-data-flow
+        name: Data Flow スケジュール戦略定義
+        kind: work
+        depends_on: [sch-defaults]
+        overview: Data Flow トラックのフェーズ・担当・初期状態を定義
+        path: /docs/ja/projects/prj-0001/trash/sch-strategy-data-flow.yaml
+        rulebook: specdojo:sch-rulebook
+        done_criteria:
+          - text: owner_rules・フェーズ定義・initial_state を含む戦略が妥当であること
+            roles: [PM]
+            viewpoint: vp-pm-plan-feasibility
+          - text: schema を通過し scope と設定値が整合していること
+            roles: [ARC, QE]
+            viewpoint: vp-arc-document-structure
+      - local_id: sch-track-data-flow
+        name: Data Flow スケジュール定義
+        kind: generated
+        depends_on: [sch-strategy-data-flow]
+        overview: Data Flow トラックの strategy から生成する詳細スケジュール
+        path: /docs/ja/projects/prj-0001/trash/sch-track-data-flow.yaml
+        rulebook: specdojo:sch-rulebook

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_76454545d229419e8507d3cbf691e1f8
+  ts: "2026-12-07T23:31:36Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 分けた下書きで cli を変える exec run が止まったため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: runner が (in `<repo>`) の形の検証を解釈するようにする
+    - field: description
+      from: ""
+      to: "S3PZ の分けた下書き（staging8、手元だけ）で `exec run` を試したときに見つかった不具合。plan は、`repos` のリポジトリに割り当てた親の検証を `npm run lint:md:changed (in cli)` の形で表示する（`src/exec/parent-validation.ts` の `parentValidationDisplayCommands`）。executor がこの形のまま `not_run`（親が流す）と報告すると、runner の `src/exec/reporter.ts` の `productRepoCommand` が `(in <repo>)` を解釈できず、cli で親の検証が通っていても「executor validation failed or not run: npm run lint:md:changed (in cli)」で止まる。分けた後は、cli を変える run が executor の書き方しだいで止まる。"
+    - field: input
+      from: ""
+      to: '["S3PZ の分けた下書き（staging8）の exec run で見つけた。利用者の『進めてください』（12/8）の範囲で、移す前に直す項目として起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-08"
+    - field: due
+      from: ""
+      to: "2026-12-09"
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ"]'
+- v: 1
+  id: reg_aae8d748eb87467883accff88623887f
+  ts: "2026-12-07T23:34:53Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_76454545d229419e8507d3cbf691e1f8
+- v: 1
+  id: reg_bc473f1e868345b9b31890af5586d0b2
+  ts: "2026-12-07T23:39:19Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_aae8d748eb87467883accff88623887f
+- v: 1
+  id: reg_bd086cdf4a6347b5ae7edd9538734a60
+  ts: "2026-12-08T03:04:47Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた下書き（staging9）で、executor が npm run lint:md:changed (in cli) を親が流すとして報告した run が止まらずに統合まで通った（staging8 では同じ報告で止まっていた）。親の検証もすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-08"
+    - field: conclusion
+      from: "-"
+      to: plan の表示（parentValidationDisplayCommands）と runner の照合（productRepoCommand）を formatRepoSuffixedCommand・parseRepoSuffixedCommand で結び付け、末尾の (in `<repo>`) を repos の宣言のリポジトリのコマンドとして解釈するようにした
+  previous_event_id: reg_bc473f1e868345b9b31890af5586d0b2

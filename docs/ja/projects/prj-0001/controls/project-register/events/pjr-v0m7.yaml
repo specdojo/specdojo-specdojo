@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_7b6da0afcdc1493b8f446eb825957046
+  ts: "2026-12-07T21:31:52Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 分けた下書きで specdojo build と exec run が止まることが分かったため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: カタログの組み立てが repo 付きのパスを解決するようにする
+    - field: description
+      from: ""
+      to: 'S3PZ 作業 17・18 を分けた下書き（staging6、手元だけ）で試したときに見つかった不具合。カタログを `catalog rewrite-repo-paths` で `cli:` 付きにした後、`specdojo build` の `catalog build` の段が、`repos` を宣言しているのに `Undeclared repository "cli" ... (declared: none)` のエラーを 298 件出して止まる。`src/catalog/build.ts` の `buildCatalog` が `validateDctDoc(doc, filePath, knownLocalIds)` を repo の文脈（`repoRoot`・`repoContext`）を渡さずに呼んでいるため。`specdojo build` は exec の worktree の準備でも流れるため、分けた後は `exec run` も準備の段で止まる（下書きで再現）。'
+    - field: input
+      from: ""
+      to: '["S3PZ 作業 17・18 を分けた下書き（staging6）で試して見つけた。利用者の自律の指示（12/7 夜）の範囲で、移す前に直す項目として起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-08"
+    - field: due
+      from: ""
+      to: "2026-12-08"
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ","PJR-VNK4"]'
+- v: 1
+  id: reg_57e4d9dade02496fa65524ed63da2303
+  ts: "2026-12-07T21:33:04Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7b6da0afcdc1493b8f446eb825957046
+- v: 1
+  id: reg_190f21746feb4326883c2cafbdd24f8c
+  ts: "2026-12-07T21:39:00Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_57e4d9dade02496fa65524ed63da2303
+- v: 1
+  id: reg_cdf4e30c32724fa6883ae57ee89b77e2
+  ts: "2026-12-07T22:16:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "分けた下書き（staging7）で、カタログを cli: 付きに書き換えた後の specdojo build が通り、exec run（cli の README を変える試し）が準備から統合まで通った。親の検証もすべて通った"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-08"
+    - field: conclusion
+      from: "-"
+      to: buildCatalog が catalog validate と同じ repo の文脈と repoRoot を validateDctDoc に渡すようにし、repos に宣言した `<repo>`:`<path>` を catalog build でエラーにしない。生成物はパスをコード表記で出すため壊れない
+  previous_event_id: reg_190f21746feb4326883c2cafbdd24f8c

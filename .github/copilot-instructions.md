@@ -1,0 +1,28 @@
+# SpecDojo Project Copilot Instructions
+
+## 1. Project Overview
+
+This repository holds the SpecDojo project records (prj-0001): the project register, execution records, deliverable catalogs, schedules, jobs, routines, and agent settings. The CLI and the kata documents live in the sibling `specdojo-cli` repository, and the VS Code extension in `specdojo-vscode`. Paths written as `cli:<path>` or `vscode:<path>` refer to those repositories (see `repos` in `.specdojo/specdojo.config.json`).
+
+## 2. Working Rules
+
+- Respond in Japanese unless the task explicitly requires another language.
+- Before changing files, read the relevant guide, rulebook, or standard. The guides are installed with the CLI under `node_modules/specdojo/docs/ja/specdojo/`.
+- Keep changes scoped to the requested task.
+- Treat SpecDojo exec plans as task-specific instructions.
+- Do not invent project facts.
+
+## 3. Safety
+
+- Do not read credentials, private keys, `.env`, `.env.*`, or `secrets/`.
+- Do not run destructive Git commands unless explicitly requested.
+- Do not run `git push`. Only the interactive orchestrator may push, through `npx specdojo guarded-push --project <project-id>`, limited to the project integration branch (`develop`) and `feature/<project-id>/*`: show the branch, remote, commit range and count with `--dry-run` first, and get the user's approval for every push. Never push main, tags, or rewritten history. Executors and reporters never use this entry. Pushes to sync branches stay with the specdojo commands (`register ... --commit`, `exec run`, `register branch-push`).
+- Do not commit generated local settings, auth files, session files, or dependency directories.
+
+## 4. Validation
+
+- Markdown lint: `npm run -s lint:md`
+- Frontmatter lint: `npm run lint:fm`
+- Changed files only: `npm run lint:md:changed` and `npm run lint:fm:changed`
+- Diagrams: `npm run lint:mermaid` and `npm run lint:d2`
+- Records and register: `npx specdojo exec validate --project prj-0001 --records-only` and `npx specdojo register build --project prj-0001`

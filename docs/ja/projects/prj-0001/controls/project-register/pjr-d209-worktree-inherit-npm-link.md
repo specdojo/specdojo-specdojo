@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -47,19 +47,71 @@ runner は task worktree と `repos` の worktree で `npm ci` を流し、lock 
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                                 | 担当                  | 状態 | メモ |
-| --- | ---------------------------------------------------------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | worktree の依存の導入（`installWorktreeDependencies` と `task-repos.ts`）に、link の依存の写しを足す | executor              | open | -    |
-| 2   | 依存の突き合わせ、copy-on-write の複写、ログを足す                                                   | executor              | open | -    |
-| 3   | 引き継ぎの設定のキーを足し、設定リファレンスに書く                                                   | executor              | open | -    |
-| 4   | `openableSpecdojoPackagePath` の絶対パスへの後戻りをやめ、中身の比較と本文の埋め込みに替える         | executor              | open | -    |
-| 5   | 単体テストとガイドを直す                                                                             | executor              | open | -    |
-| 6   | 統合の後に worktree の run を 1 件流して実地で確かめる                                               | specdojo-orchestrator | open | -    |
+| No  | 作業                                                                                                 | 担当                  | 状態 | メモ                                                                                                                                                                               |
+| --- | ---------------------------------------------------------------------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | worktree の依存の導入（`installWorktreeDependencies` と `task-repos.ts`）に、link の依存の写しを足す | executor              | done | `cli:src/exec/worktree-linked-deps.ts` を新設し、`installWorktreeDependencies` の `npm ci` の後に呼ぶ。`ensureExecWorktree`・`task-repos.ts`・再開時の導入から主の作業ツリーを渡す |
+| 2   | 依存の突き合わせ、copy-on-write の複写、ログを足す                                                   | executor              | done | 写す前に全 link の `dependencies` を突き合わせて止める。`COPYFILE_FICLONE_FORCE` を試し、失敗後は普通の複写。`Inherited linked dependency: ...` をログに出す                       |
+| 3   | 引き継ぎの設定のキーを足し、設定リファレンスに書く                                                   | executor              | done | `run.inherit_linked_dependencies`（既定 `true`）。型・schema・設定リファレンスに足した                                                                                             |
+| 4   | `openableSpecdojoPackagePath` の絶対パスへの後戻りをやめ、中身の比較と本文の埋め込みに替える         | executor              | done | 中身が同じなら `node_modules/specdojo/<path>`、違う・無いときは本文を文面の末尾に載せる                                                                                            |
+| 5   | 単体テストとガイドを直す                                                                             | executor              | done | `worktree-linked-deps.test.ts` を新設し、`package-paths.test.ts`・`plan-conventions.test.ts` を直した。exec worktree 運用ガイド・plan・result ライフサイクルガイドを直した         |
+| 6   | 統合の後に worktree の run を 1 件流して実地で確かめる                                               | specdojo-orchestrator | open | 統合の後の dist の作り直しと実地の run はオーケストレーターの担当で、executor からは実行できない                                                                                   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- link の引き継ぎ: `installWorktreeDependencies` は、主の作業ツリー（`git worktree list` の先頭）を受け取ると、各 `package-lock.json` の `npm ci` の後に、主の作業ツリーで symlink・junction になっている `node_modules/<name>`（scope 付きを含む）を探す。`npm ci` 自身が link を作った依存（npm workspaces）と壊れた link は対象外とする。
+- 写す範囲は link 先で `npm pack --dry-run --json --ignore-scripts` が返すファイル一覧である。worktree の `node_modules/<name>` を消してから実体のディレクトリとして写す。`npm ci` が入れた入れ子の `node_modules` は退避して戻す。パッケージの外を指す一覧は拒む。
+- 突き合わせ: 写す前に、すべての link 先の `package.json` の `dependencies`（`bundleDependencies` を除く）が、worktree の `node_modules/<dep>` または入れ子の `node_modules/<dep>` にあるかを確かめる。足りなければ、依存の名前と直し方（lock の更新・依存の追加・設定で切る）を示すエラーで止め、worktree の依存は変えない。
+- 複写: 1 件目を `COPYFILE_FICLONE_FORCE` で試し、失敗した後は普通の複写にする。ログに依存の名前・ファイル数・方式（`clone` または `copy`）・時間・link 先を出す。link が無ければログも変更も無い。
+- `package-lock.json` と `package.json` には触れない。
+- パスの直し方: `openableSpecdojoPackagePath` は、作業ディレクトリの `node_modules/specdojo/<path>` の中身が実行中の CLI のファイルと同じなら `node_modules/specdojo/<path>` を、パッケージがリポジトリの中にあれば（SpecDojo 自身のリポジトリ）リポジトリからの相対パスを返し、それ以外は返さない。`renderSpecdojoPackageRefs` は返らない参照を `specdojo:<path>` のまま残し、文面の末尾の「参照先の本文」にファイルの本文を 1 回ずつ載せる。絶対パスは出さない。
+- 規約の写し（`execution/conventions/`）は従来どおり `specdojo:<path>` で保存するため、ハッシュは変わらず、既存の写しも読める（既存の `cli:<path>`・`docs/<path>` の写しのテストはそのまま通る）。
+
+### 5.2. 設定のキー
+
+- キーは project の `run.inherit_linked_dependencies`、既定値は `true` とした。
+- `run` に置いた理由: worktree の準備は project 単位の `run.worktree_base` と同じく run の振る舞いであり、project の worktree と `repos` の worktree をまとめて切り替えられるため。run は project 修飾の task ID（`<project>:<task>`、job では `<project>-<run>`）から project を決める。
+- 既定を `true` にした理由: 利用者の方針が「本体で link になっている依存を worktree でも引き継ぐ」であり、写しは link を張らず worktree の中で完結するため、隔離は `npm ci` だけのときと同じく保たれる。link が無ければ動きは今までと変わらない。
+
+### 5.3. 成果物
+
+- `cli:src/exec/worktree-linked-deps.ts`（新設）
+- `cli:src/exec/worktree.ts`
+- `cli:src/exec/task-repos.ts`
+- `cli:src/exec/worktree-ops-lifecycle.ts`
+- `cli:src/shared/package-paths.ts`
+- `cli:src/shared/plan-conventions.ts`（注釈）
+- `cli:src/shared/plan-templates.ts`（注釈）
+- `cli:src/shared/specdojo-config.ts`
+- `cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`
+- `cli:docs/ja/specdojo/references/specdojo-config-reference.md`
+- `cli:docs/ja/specdojo/guides/exec-worktree-guide.md`
+- `cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`
+- `cli:tests/src/exec/worktree-linked-deps.test.ts`（新設）
+- `cli:tests/src/shared/package-paths.test.ts`
+- `cli:tests/src/exec/plan-conventions.test.ts`
+
+### 5.4. 検証
+
+- 関係する単体テスト（`worktree-linked-deps`・`package-paths`・`plan-conventions`・`worktree-async`・`task-repos`・`worktree-ops`・`edit-outcome-targets`・`specdojo-config`）を executor の中で流し、13 ファイル・251 件が通った。
+- 変更した TypeScript に eslint と `tsc --noEmit`、変更した Markdown に markdownlint を流し、指摘は無かった。型検査・lint・単体テスト・結合テストの全件は親の検証で確かめる。
+
+### 5.5. 残課題
+
+- 同じタスクで依存のリポジトリ（例: `cli`）にも worktree を作った場合でも、写すのは主の作業ツリーの link 先の今の中身であり、その worktree の途中の変更は反映しない。この制約は exec worktree運用ガイドに書いた。
+- `npm pack --dry-run --json --ignore-scripts` の実際の出力は executor の sandbox では流せず、単体テストは一覧を差し替えて確かめた。作業内容の 6 の実地の run で、worktree の `node_modules/specdojo` が実体のディレクトリであること、`Inherited linked dependency: specdojo` のログ、agent への文面のテンプレートのパスが `node_modules/specdojo/...` であることを確かめる。
+- link 先の dist は写す前に作り直されていることが前提である（`--ignore-scripts` のため `prepack` の build は流さない）。
+
+### 5.6. CHANGELOG に書く事項
+
+- 区分: Added
+  - 行の文案: `exec` の worktree の準備で、主の作業ツリーで npm link などの symlink・junction になっている依存を、`npm ci` の後に link 先の公開されるファイル一式の写し（copy-on-write、使えなければ普通の複写）で引き継ぐようにした。依存が足りなければ準備を止める。`run.inherit_linked_dependencies`（既定 `true`）で切り替えられる（PJR-D209）。
+- 区分: Changed
+  - 行の文案: 規約の写しの `specdojo:<path>` を agent・reporter へ渡すとき、絶対パスへ直すのをやめた。作業ディレクトリの `node_modules/specdojo` に同じ中身のファイルがあればそのパス、無ければ本文を文面に載せる（PJR-D209）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:exec-worktree-guide|exec worktree運用ガイド]]
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]

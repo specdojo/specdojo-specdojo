@@ -17,11 +17,14 @@ specdojo:
 
 ## 1. 引き継ぎ元と先
 
-_TODO_: どのセッション・どの LLM から、誰へ引き継ぐかを記載する。
+- 元: `specdojo-specdojo` の新しい Dev Container の Claude Code（Opus 5.5）のオーケストレーターのセッション（2026-12-08 夜）。PJR-VC41 を受け取り、PJR-S3PZ の作業 8〜10 と、そこで見つかった PJR-A9S4 の直しを行った。
+- 先: 次のオーケストレーターのセッション（LLM は問わない）。受け取ったら、受け取った主体を `--by` にして close する。
 
 ## 2. 有効な承認の範囲
 
-_TODO_: 夜の間に close してよい条件、使わない agent など、引き継ぎ先が従う承認の範囲を記載する。長く効くものは playbook や個票の入力へ移す。ない場合は `-` とする。
+- PJR-VC41 の承認の範囲（push は `guarded-push` だけで、送るたびに `--dry-run` で示して承認を得る。旧リポジトリは凍結のまま。claude 3 本・agy 1 本・codex 可・Fable は名前の指定で）を引き継ぐ。
+- 2026-12-08 の利用者の決定: 直した CLI は 0.15.1 の公開の前に、`specdojo-cli` の `npm link` で `specdojo-specdojo` へ当てて試す。今は `node_modules/specdojo` が `specdojo-cli` を指す symlink になっている（`package-lock.json` は変えていない）。
+- この夜に push・公開・feature ブランチの取り込みはしていない。PJR-NTFS（実行記録の移行）は利用者の承認の前のため流していない。
 
 ## 3. 進行中
 
@@ -45,8 +48,21 @@ _TODO_: 夜の間に close してよい条件、使わない agent など、引�
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+- この夜にしたこと:
+  - PJR-A9S4（plan の規約の写しの `cli:docs/...` を対象と数えて、cli を変えない `exec run` がすべて waiting になる不具合）を `exec run` で直し、`specdojo-cli` の `develop`（`fdd14f5`）へ統合して close した。
+  - 直した CLI を `npm link` で当てて PJR-JSEY を `--resume` し、review まで通ったため close した。`grade run`（運用メモ、needs-work 84 点）も通った。
+  - PJR-S3PZ の作業 8・10 を done、9 を in-progress（文書サイトの組み立てのログの警告の確認が残り）にした。
+  - PJR-4FZY に分割の後の指摘 SPL-01〜06 を足した。PJR-30W3（移行の入口が symlink 経由で何もしない）を起票した。
+  - `package.json` の orch の script（移行漏れ）を `feature/prj-0001/orch-npm-scripts`（`a146f92b`）に commit した。push も取り込みもしていない。
+  - オーケストレーターのメモ 60 件を新しいパスへ写し、旧パスを指す 1 件を直した。
+- `specdojo-cli` の `develop` は origin より 4 commit 進んでいる（A9S4 の 2 件と JSEY の中身の無い merge 2 件）。push と 0.15.1 は PJR-ZW0K で利用者が決める。
+- `npm link` を外すか 0.15.0 に戻すと、PJR-A9S4 の不具合が戻る。`exec run` を流す前に `readlink -f node_modules/specdojo` を確かめる。
+- symlink 経由で `node node_modules/specdojo/dist/migrations/migrate-records.js` を流すと何もせずに終わる（PJR-30W3）。PJR-NTFS を流すときは実体のパスから流す。`--dry-run` の見積もりは run-dirs の段で 1 件の移動と 2 件の書き換えだけだった。
+- 朝に利用者へ聞くこと: PJR-ZW0K（0.15.1 と push）、PJR-HCGS（規約の参照の wikilink 化）、PJR-NTFS を流してよいか、S3PZ の利用者の作業（13・20・24）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-s3pz-move-to-split-repos|PJR-S3PZ]]（移す作業）
+- [[prj-0001:pjr-a9s4-plan-convention-refs-not-product-targets|PJR-A9S4]]（この夜の直し）
+- [[prj-0001:pjr-4fzy-post-split-audit-cleanup|PJR-4FZY]]（移した後に直すもの）
+- [[prj-0001:pjr-ntfs-notice-records-migration-0-15|PJR-NTFS]]・[[prj-0001:pjr-30w3-migration-entry-symlink-noop|PJR-30W3]]（実行記録の移行）

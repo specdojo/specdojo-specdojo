@@ -44,7 +44,20 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+移す前の `--dry-run`（2026-12-09、CLI 0.15.0、`node_modules/specdojo` は specdojo-cli への link。入口は symlink を通すと何もしないため実体のパスで流した。PJR-30W3）:
+
+| 段              | moves | updates | missing | skipped | メモ                                          |
+| --------------- | ----- | ------- | ------- | ------- | --------------------------------------------- |
+| run-records     | 0     | 0       | 0       | 0       | -                                             |
+| run-dirs        | 1     | 3       | 0       | 0       | 専用ブランチのファイル 1 件は旧参照のまま読む |
+| item-named-runs | 0     | 0       | 0       | 0       | -                                             |
+| events          | 0     | 0       | 0       | 0       | -                                             |
+| record-layout   | 0     | 0       | 0       | 0       | -                                             |
+| trial-records   | 0     | 0       | 0       | 0       | -                                             |
+
+- run-dirs の移動: `execution/runs/schedule/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060/` の下の `T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060-20261123T081023Z-4402b1f0` を `20261123T081023Z-4402b1f0` へ。
+- 書き換え: `execution/generated/exec-records.md` と、移す組の `plan.md`・`result.md`。
+- 実行中の run・queue は無く、exec worktree も残っていない（`git worktree list` は専用ブランチの worktree 2 件だけ）。
 
 ## 6. 関連ドキュメント
 

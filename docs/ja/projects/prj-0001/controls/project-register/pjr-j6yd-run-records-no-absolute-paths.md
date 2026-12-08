@@ -28,7 +28,17 @@ runner が `execution/` の下へ書く実行記録（`evidence.json`・各ロ�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- runner が `execution/` の下へ書く実行記録（`evidence*.json`・`executor*.log`・`reporter*.log`・`parent-validation-*.log`・`step-*.log`・`job-run.json`・`exec/events`・`exec/trials`・`watch/diagnoses` など）に、その PC の絶対パスを書かない。書く前に次の置き換えを通す。
+  - task worktree のルートは `<worktree>`、本体の作業ツリーのルートは `<repo>`、`repos` の各リポジトリとその worktree は `<repo:<name>>`、実行中の SpecDojo のパッケージのルートは `<specdojo>`、利用者のホームは `~` とする。印の綴りは executor が決め、理由を個票の対応結果に書く。
+  - 置き換えは、ツールの出力（親の検証の lint・vitest・schema 検査の出力など）と agent の出力の文中のパス、JSON の値（`worktree`・`cwd`・`command` など）の両方に効く。
+- runner が記録から読み戻す値（`limit_worktree` など、再開や片付けで場所を引く値）は、印のまま保存し、読むときに今の PC のパスへ解決する。既存の記録の絶対パスも今までどおり読める。
+- 既存の記録は書き換えない。devcontainer の中かどうかで振る舞いを分けない。
+- 人や agent が書く plan・result・個票の本文は置き換えの対象にしない。runner が生成する plan の文面に絶対パスを入れない。
+- 単体テストで、置き換え（worktree・本体・`repos`・パッケージ・ホーム、Windows の区切りと大文字小文字）、読み戻し（印と既存の絶対パスの両方）、置き換え後も記録の JSON が壊れないことを確かめる。
+- 実行記録の置き場と形を説明するガイドに、記録のパスの印を書く。
+- 型検査・lint・単体テストを作業の中で流し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作って区分と行の文案を書く（prj-0001 の運用メモの決まり）。
+- 統合の後、オーケストレーターが dist を作り直し、specdojo-specdojo から `--worktree` の run を 1 件流して、その run が commit した実行記録に `/workspaces/` などの絶対パスが無いことを `git grep` で確かめる。
 
 ## 4. 作業内容
 

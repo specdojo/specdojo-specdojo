@@ -53,6 +53,8 @@ PJR-6MVW（Fable）と PJR-BNMA（sol）の再監査、PJR-R2R4 の監査で「�
    - SPL-05（PJR-VC41）: 登録簿の event のファイルの 1 行目の `yaml-language-server` の schema のパス（`../../../../../../specdojo/schemas/v1/register-events.schema.yaml`）が、`specdojo-specdojo` では切れている。
    - SPL-06（2026-12-08 の PJR-JSEY の run）: `cli` を変えない `exec run --register` でも、`specdojo-cli` の `develop` に中身の無い merge の commit が入る（例: `6b0cbb4`・`539264b`）。
    - SPL-07（2026-12-09 の PJR-C9ST の run）: exec の agent の環境が設定する `SPECDOJO_REPO_*` があると、`tests/src/exec/run/pinned-rate-limit.test.ts`（opencode の `--agent` の検査）と `tests/src/exec/pipeline-e2e.integration.test.ts` が 10 件落ちる。変数を外すと通る。executor が手元で流すと失敗と報告して run が waiting になるため、テストを環境変数から切り離す。
+   - SPL-08（2026-12-09）: `npx specdojo git --project prj-0001 -- -C <プロダクトリポジトリ> <引数>` が `Unknown project: prj-0001` で止まる。`-C` の先のリポジトリ（`specdojo-cli` は `projects` が空）の設定から project を引くため。運用メモと CLAUDE.md が指す、プロダクトリポジトリへの書き込みの入口が分割の後に使えない。
+   - SPL-09（2026-12-09、S3PZ 作業 9）: `specdojo-cli` の `deploy.yml` の stable のビルドで、製品の文書から prj-0001 への wikilink 172 件が `[[...]]` のまま公開された（`[external-links]` の警告 174 件、`[project-nav]` 2 件）。CI が `external_projects` の `../specdojo-specdojo` を置いていないため。`source_url` も存在しない `develop` ブランチを指していた。直しは `specdojo-cli` の `feature/docs-site-project-repo-links`（`dff02c0`、未 push・保護された workflow と設定のため利用者の承認待ち）。next の版は `site/next` ブランチが無く組み立てられていない。
 2. 量が多い指摘（NAM-10・SOL-06 など）は、別の todo に分けてよい。分けた場合はその ID を対応結果に書く。
 3. 変えたリポジトリで、`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` が通る。`npm test` の全件は親の検証で確かめる。
 

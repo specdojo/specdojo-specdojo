@@ -1,0 +1,51 @@
+---
+specdojo:
+  id: prj-0001:pjr-ntfs-notice-records-migration-0-15
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  registered_at: "2026-12-08T14:18:28Z"
+---
+
+# PJR-NTFS 実行記録を 0.15.0 の置き場と名前へ移す
+
+## 1. 概要
+
+実行記録に 0.15.0 より前の置き場や名前が残っている。配布物の移行の入口 `migrate-records.js` で、`docs/ja/projects/prj-0001/execution` の記録を決まった順番で新しい置き場と名前へ移す。
+
+## 2. 入力
+
+- specdojo 0.15.0 の移行のお知らせ `notice:records-migration-0-15` から起票した（この印で同じお知らせを 2 回は起票しない）
+
+## 3. 完了条件
+
+- `--dry-run` の結果（段ごとの `moves`・`updates`・`missing`・`skipped` の件数）を個票の対応結果に書いてから移す。
+- 移した結果を commit する。
+- もう一度 `--dry-run` を流すと、どの段も `moves` と `updates` が空になり、`deferred` の段も無い。
+- `npx specdojo exec validate --project prj-0001 --records-only` が通る。
+- `npx specdojo build --only dashboard --project prj-0001` で実行記録の一覧に移した記録が出る。
+- 移せない記録（plan・result の片方または両方が欠けた組と evidence だけの組は `missing`、形の分からない記録は `skipped`）は元の置き場に残る。残ったものは個票の対応結果に理由を書いて残すか、手で片付ける。
+
+## 4. 作業内容
+
+| No  | 作業                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | 担当 | 状態 | メモ |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---- | ---- |
+| 1   | 同じ project を扱う全員（人・CI・別の clone）の specdojo CLI を 0.15.0 以上にそろえる。古い CLI は移した後の記録を `exec validate --records-only` で名前の違反として扱う。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | -    | open | -    |
+| 2   | 対象 project の `exec run`・`exec queue` を止め、`git worktree list` で残る exec worktree（`exec/` のブランチ）を `exec worktree remove` で片付ける。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | -    | open | -    |
+| 3   | `node node_modules/specdojo/dist/migrations/migrate-records.js --project prj-0001 --dry-run` を流し、段ごとの `moves`・`updates`・`missing`・`skipped` を確かめる。段は run-records → run-dirs → item-named-runs → events → record-layout → trial-records の順で、後の段は今の作業ツリーで見積もるため、前の段が移すと件数が変わる。                                                                                                                                                                                                                                                                                                                                                           | -    | open | -    |
+| 4   | `--dry-run` を外して同じコマンドを流す。各段を移して stage まで行い、commit はしない。ある段が失敗したら、出力の `failed` と標準エラー出力に止まった段と理由が出る。原因を片付けて同じコマンドを流し直す（移し終えた段は何もしない）。                                                                                                                                                                                                                                                                                                                                                                                                                                                         | -    | open | -    |
+| 5   | `git status --porcelain` で 2 文字目が空白でない状態が残っていないことを確かめ、commit する。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | -    | open | -    |
+| 6   | exec-events の専用ブランチ（`sync` か `register_sync`）が有効な project では、統合ブランチで流すと events の段は移さずに `deferred` として手順を示す（統合ブランチで event を移すと `register-branch-guard` が commit を止めるため）。統合ブランチで他の段を commit した後、専用ブランチの worktree（無ければ `npx specdojo register branch-refresh --project prj-0001 --sync exec-events` で用意する）で exec run を止めたまま同じ入口を流す。そこでは events の段だけが移して stage する。その worktree で commit して `npx specdojo register branch-push --project prj-0001 --sync exec-events` で送り、統合ブランチで `npx specdojo register branch-merge --project prj-0001` で取り込む。 | -    | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

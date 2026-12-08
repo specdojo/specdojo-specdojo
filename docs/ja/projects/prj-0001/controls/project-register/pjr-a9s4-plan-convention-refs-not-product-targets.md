@@ -31,13 +31,25 @@ repos で cli を宣言した prj-0001 では、plan の共通の規約の節の
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:src/exec/run/agent-pipeline.ts` の `editOutcomeFailure` が対象のリポジトリを判定するとき、共通の規約の節の取り込み（`readPlanFile` の `expandPlanConventions`）と `[[id]]` の展開（`expandPromptRefs`）で入った `<repo>:<path>` を数えない。判定には、展開する前の plan の本文、plan の frontmatter の `targets`、個票の `target_path`・`targets` を使う。
+- `cli:src/exec/executor-outcome-checks.ts` の `targetedProductRepos` の既存の規則（approach の plan は frontmatter の `targets` だけで判定する、`app1: 説明` は数えない）を変えない。
+- 次の 3 件を確かめるテストを `cli:tests/` に足す。
+  - 規約の節が `cli:docs/ja/specdojo/exec-templates/xp-common-conventions-template.md` に展開される plan（2026-12-08 の PJR-JSEY の run と同じ形）で、`cli` が対象にならず、`cli` に変更が無くても `no product changes` で止まらない。
+  - 展開する前の plan の本文に `cli:src/<path>` と書いた plan では、従来どおり `cli` が対象になる。
+  - 個票の `targets` に `cli:<path>` がある場合も、従来どおり `cli` が対象になる。
+- 変更は `cli:src/exec/` の下と `cli:tests/` の下に限る。`specdojo-specdojo` の文書・設定は変えない。
+- 親の検証（`cli` の typecheck・lint・test-unit・test-integration を含む）が通る。
+- 個票の対応結果の「CHANGELOG に書く事項」の小節に、区分 Fixed の行の文案を書く。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                           | 担当 | 状態 | メモ                                                |
+| --- | -------------------------------------------------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------- |
+| 1   | 失敗した PJR-JSEY の plan と同じ形の入力で、`targetedProductRepos` が `cli` を返すことをテストで再現する       | DEV  | open | 入力の原因の項を参照                                |
+| 2   | `editOutcomeFailure` へ渡す plan を、展開する前の本文に替える（または展開で入った参照を除く）                  | DEV  | open | 対象は `cli:src/exec/run/` の下                     |
+| 3   | 本文や `targets` に `cli:<path>` を書いた場合に、従来どおり対象になるテストを足す                              | DEV  | open | -                                                   |
+| 4   | 対応結果に、実施内容と「CHANGELOG に書く事項」の小節を書く                                                     | DEV  | open | 区分は Fixed                                        |
+| 5   | 統合の後、オーケストレーターが `specdojo-cli` で build と `npm link` をし、PJR-JSEY を `--resume` して確かめる | DEV  | open | 利用者の決定（2026-12-08）。executor の作業ではない |
 
 ## 5. 対応結果
 

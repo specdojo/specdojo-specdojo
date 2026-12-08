@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-05T15:50:19Z"
   due_on: null
+  completed_at: "2026-12-08T13:41:23Z"
+  conclusion: 12/5 の引き継ぎ。内容はその後のセッションで受け取り済みで、2026-12-08 の分割の後の引き継ぎ PJR-2865 に置き換わった
 ---
 
 # PJR-FCFT オーケストレーターの引き継ぎ（2026-12-05 15:50 UTC）

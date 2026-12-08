@@ -18,7 +18,7 @@ specdojo:
 
 ## 1. 概要
 
-evidence.json・各ログ・job-run.json などの実行記録に worktree や cwd の絶対パスが残り、PC やフォルダ名が git に入る。今後の記録ではリポジトリからの相対パスか置き換えの印で書く
+runner が `execution/` の下へ書く実行記録（`evidence.json`・各ログ・`job-run.json`・`exec/trials` など）に、worktree や cwd の絶対パスが残り、PC やフォルダ名が git に入る。主な経路は、親の検証のツールの出力、runner が JSON の値として書くパス、agent の出力である。今後の記録では、書く前にパスを印へ置き換え、読み戻す値は読むときに解決する。既存の記録は直さない。
 
 ## 2. 入力
 

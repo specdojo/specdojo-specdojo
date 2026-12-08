@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:opr-monitoring-sample
+path: ../specdojo-cli/docs/ja/specdojo/samples/opr-monitoring-sample.md
+target: kata
+rubric: grade-rubric-v2
+verdict: pass
+score: 92
+graded_at: "2026-11-23T18:16:22.877Z"
+graded_by: sonnet-review-executor
+content_hash: 4eb86b43d52f66f883dcacced6b291051d2580b3c60bc07b2cad01d6b4e7edc4
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 92
+  business:
+    score: 100
+  architecture:
+    score: 100
+  usability:
+    score: 100
+  implementation:
+    score: 100
+  quality:
+    score: 83
+  consistency:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 3
+    score: 75
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 6
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 58
+    anchor: >-
+      | 恒久対応 | 原因を直し、運用変更作業の手順で本番へ適用する                                                                              |
+      `DEV`  | 次の月次点検まで                                        | 適用の翌営業日に、同じ監視で同じ原因の通知が出ていない                       |
+      変更記録 |
+    message: 恒久対応と誤検知の結果を `PO` へ報告するタイミングや報告先が示されておらず、`opr-index` の月次報告との接続が読み取れない。
+    message_ja: 恒久対応と誤検知の結果を `PO` へ報告するタイミングや報告先が示されておらず、`opr-index` の月次報告との接続が読み取れない。
+  - id: F002
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 57
+    anchor: >-
+      | 暫定対応 | 死活で記録できなければ P1 として障害対応手順へ、夜間バックアップは P2 として `DEV` へ再取得を依頼する                       | `OPS`  |
+      確認を終えたらすぐ                                      | 引継ぎ先の手順へ進んだ記録が障害記録にある。機能を止める場合は下の表に従った | 障害記録 |
+    message: 暫定対応の時限「確認を終えたらすぐ」は pass/fail を判定できないため、「確認完了から 5 分以内」のように数値で示す。
+    message_ja: 暫定対応の時限「確認を終えたらすぐ」は pass/fail を判定できないため、「確認完了から 5 分以内」のように数値で示す。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 73
+    anchor: >-
+      - 閾値の調整: 変更案の登録は月次点検に従う（例: 無応答 5 分を 10 分に延ばす）。閾値は `opd-index` の統制のため、`opd-index`
+      側を改訂してから運用変更作業の手順で適用する。適用後の翌月の月次点検で、誤検知の件数が 3 件未満になったことを確かめる。
+    message: 誤検知の閾値見直しを「月 3 件以上」としているが、`opr-sample` は「月 3 回を超えたら」で、基準が食い違っている。
+    message_ja: 誤検知の閾値見直しを「月 3 件以上」としているが、`opr-sample` は「月 3 回を超えたら」で、基準が食い違っている。
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 54
+    anchor: >-
+      | 段階     |
+      手順                                                                                                                       
+      | 実施者 | 時限                                                    |
+      完了条件                                                                     | 証跡     |
+    message: 日次締めの差異は監視対象（障害対応手順の表で P2 として引き継がれる）だが、アラート対応手順の確認段階に手順と時限がなく、他の 2 対象と扱いが揃っていない。
+    message_ja: 日次締めの差異は監視対象（障害対応手順の表で P2 として引き継がれる）だが、アラート対応手順の確認段階に手順と時限がなく、他の 2 対象と扱いが揃っていない。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 33
+    anchor: ""
+    message: 日次点検の時刻を 9:30 としているが、`opr-sample` の開店前の日次点検は 9:45 からで、差分文書として共通規約と時刻が食い違っている。
+    message_ja: 日次点検の時刻を 9:30 としているが、`opr-sample` の開店前の日次点検は 9:45 からで、差分文書として共通規約と時刻が食い違っている。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 42
+    anchor: >-
+      `opr-index` 参照。アラートが P1・P2 になった後の切り分け・一次対応・復旧は `opr-index` の障害対応手順と [[specdojo:opr-incident-sample|運用手順（障害対応）]]
+      で行い、本書は引き継ぐまでを扱う。次の表は、引き継ぐ優先度と、引き継ぎの時点で障害記録に書いておく内容を示す。
+    message: 障害対応手順の章が template の列構成（初動目標・切り分け・一次対応・復旧・エスカレーション）と異なる引継ぎ表になっており、手順の形式が template と揃っていない。
+    message_ja: 障害対応手順の章が template の列構成（初動目標・切り分け・一次対応・復旧・エスカレーション）と異なる引継ぎ表になっており、手順の形式が template と揃っていない。

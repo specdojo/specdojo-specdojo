@@ -6,7 +6,7 @@ title: 成果物カタログ（システム設計）
 rulebook: specdojo:dct-rulebook
 project_id: prj-0001
 domain: system-design
-base_path: /docs/ja/product/040-system-design
+base_path: cli:docs/ja/product/040-system-design
 
 # PJR-ZP0Bでsysd-<term> rulebook、全体index、重要フロー、横断ルールを整備し、
 # sysd-agent-settingsをprovider別・orchestrator設計へのhubへ再構成した。
@@ -23,7 +23,7 @@ groups:
         rulebook: specdojo:sysd-index-rulebook
         evidence_refs:
           - kind: implementation
-            path: src/specdojo.ts
+            path: cli:src/specdojo.ts
             purpose: CLI の入口でコマンドを組み立て、設計の SSOT への導線の起点となる箇所
         note: PJR-ZP0Bで新設。Configurations種別にagent実行構成のSSOTを登録済み
         done_criteria:
@@ -53,13 +53,13 @@ groups:
         rulebook: specdojo:sysd-critical-flows-rulebook
         evidence_refs:
           - kind: implementation
-            path: src/exec/run/run.ts
+            path: cli:src/exec/run/run.ts
             purpose: agent 並列処理・利用制限後の延期再開を含む exec run の流れ
           - kind: implementation
-            path: src/exec/worktree.ts
+            path: cli:src/exec/worktree.ts
             purpose: worktree の作成と統合の流れ
           - kind: implementation
-            path: src/register/register.ts
+            path: cli:src/register/register.ts
             purpose: register の遷移と ID 衝突の復旧の流れ
         note: PJR-ZP0Bで要否を再評価し、PR承認、worktree統合、register ID衝突復旧、agent並列処理、利用制限後の延期再開の5件を重要フローとして採用した
         done_criteria:
@@ -90,7 +90,7 @@ groups:
         note: PJR-ZP0Bで新設。旧sysd-agent-settings.mdの規範をscp-<カテゴリ>-<連番>形式へ再構成済み
         evidence_refs:
           - kind: implementation
-            path: src/exec/exec.ts
+            path: cli:src/exec/exec.ts
             purpose: exec コマンド入口から到達するrate limit検出・retry/fallback方針、command_template解決の共通規則、worktree分離のライフサイクル規則、append-onlyイベント・reopenの遷移規則
         done_criteria:
           - text: 横断ルールが実装上の制約として確認できること
@@ -119,10 +119,10 @@ groups:
         note: 既存文書のretrofit。横断ルールと運用手順を移設し、5providerとorchestrator設計へのhubへ縮小済み
         evidence_refs:
           - kind: implementation
-            path: src/shared/specdojo-config.ts
+            path: cli:src/shared/specdojo-config.ts
             purpose: AgentProvider（opencode/claude/codex/copilot/antigravity/custom）の型定義
           - kind: implementation
-            path: src/exec/exec.ts
+            path: cli:src/exec/exec.ts
             purpose: exec コマンド入口から到達するmember選択・起動コマンド解決（command_template/command_params）の共通規則、3層（SpecDojo CLI／agent／exec run）の責務分担、非対話実行・worktree割当の制御
         done_criteria: &sysd-term-done-criteria
           - text: 設計トピックの採用理由・制約が業務要件と整合していること
@@ -152,7 +152,7 @@ groups:
         note: 既存文書のretrofit。rulebook参照をspecdojo:sysd-rulebook（PJR-ZP0Bで新設）へ更新する
         evidence_refs:
           - kind: implementation
-            path: src/exec/exec.ts
+            path: cli:src/exec/exec.ts
             purpose: exec コマンド入口から到達するproviders.claudeのcommand_template解決規則
         done_criteria: *sysd-term-done-criteria
 
@@ -167,7 +167,7 @@ groups:
         note: 既存文書のretrofit。rulebook参照をspecdojo:sysd-rulebook（PJR-ZP0Bで新設）へ更新する
         evidence_refs:
           - kind: implementation
-            path: src/exec/exec.ts
+            path: cli:src/exec/exec.ts
             purpose: exec コマンド入口から到達するproviders.codexのcommand_template解決規則
         done_criteria: *sysd-term-done-criteria
 
@@ -183,7 +183,7 @@ groups:
         note: 既存文書のretrofit。rulebook参照をspecdojo:sysd-rulebook（PJR-ZP0Bで新設）へ更新する
         evidence_refs:
           - kind: implementation
-            path: src/exec/exec.ts
+            path: cli:src/exec/exec.ts
             purpose: exec コマンド入口から到達するproviders.opencodeのcommand_template解決規則
         done_criteria: *sysd-term-done-criteria
 
@@ -198,7 +198,7 @@ groups:
         note: 既存文書のretrofit。rulebook参照をspecdojo:sysd-rulebook（PJR-ZP0Bで新設）へ更新する
         evidence_refs:
           - kind: implementation
-            path: src/exec/exec.ts
+            path: cli:src/exec/exec.ts
             purpose: exec コマンド入口から到達するproviders.copilotのcommand_template解決規則
         done_criteria: *sysd-term-done-criteria
 
@@ -212,10 +212,10 @@ groups:
         rulebook: specdojo:sysd-rulebook
         evidence_refs:
           - kind: implementation
-            path: src/exec/agent-config.ts
+            path: cli:src/exec/agent-config.ts
             purpose: providers.antigravityのcommand_templateとcommand_params解決規則
           - kind: implementation
-            path: src/exec/agent-protected-config.ts
+            path: cli:src/exec/agent-protected-config.ts
             purpose: agent指示ディレクトリとroot指示ファイルの固定保護規則
         done_criteria: *sysd-term-done-criteria
 
@@ -247,10 +247,10 @@ groups:
         note: 既存文書のretrofit（現状status=ready）。rulebook参照をspecdojo:sysd-rulebook（PJR-ZP0Bで新設）へ更新する
         evidence_refs:
           - kind: implementation
-            path: src/job/job.ts
+            path: cli:src/job/job.ts
             purpose: Job Definition／job runの概念モデル・生成・実行フロー
           - kind: implementation
-            path: src/routine/routine.ts
+            path: cli:src/routine/routine.ts
             purpose: action.kind＝jobによるjob run起動の委譲規則
         done_criteria: *sysd-term-done-criteria
   - name: デザインシステム（`dss-<term>`）
@@ -263,7 +263,7 @@ groups:
         rulebook: specdojo:dss-rulebook
         evidence_refs:
           - kind: implementation
-            path: packages/docs-site/.vitepress/theme
+            path: cli:packages/docs-site/.vitepress/theme
             purpose: 独自テーマの CSS（custom.css）と Vue 部品（FrontmatterTable・GradeSummary・SidebarToggle）
         done_criteria:
           - text: 部品とレイアウトの型が文書サイトの実装（custom.css と Vue 部品）と食い違わないこと
@@ -281,12 +281,12 @@ groups:
         name: コーディング規約（TypeScript）
         kind: work
         overview: 実装の段で agent が読む TypeScript のコーディング規約の正本と、環境別の薄いラッパーへの対応を定義する
-        path: /.github/instructions/typescript.instructions.md
+        path: cli:.github/instructions/typescript.instructions.md
         rulebook: specdojo:cdr-rulebook
         note: 既存の instructions を cdr の型の代表とする。正本の書き換えは agent の実装の規約を変えるため、型の見直しの段では本体を変えない
         evidence_refs:
           - kind: implementation
-            path: eslint.config.js
+            path: cli:eslint.config.js
             purpose: 規約のうち ESLint で検査している規則（no-explicit-any・consistent-type-imports・no-restricted-imports など）
         done_criteria:
           - text: 規約が実装（tsconfig・ESLint の設定）と食い違わないこと

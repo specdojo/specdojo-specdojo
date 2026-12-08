@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-d209-worktree-inherit-npm-link
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T22:40:28Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-08T23:41:40Z"
+  conclusion: worktree で link の依存を公開ファイルの写しで引き継ぎ、agent へ渡す規約のパスから絶対パスを無くした。JSEY の smoke とパスの直し方の呼び出しで確かめ、specdojo-cli の develop へ取り込んだ
 ---
 
 # PJR-D209 worktree で npm link の依存を引き継ぐ
@@ -109,6 +111,15 @@ runner は task worktree と `repos` の worktree で `npm ci` を流し、lock 
   - 行の文案: `exec` の worktree の準備で、主の作業ツリーで npm link などの symlink・junction になっている依存を、`npm ci` の後に link 先の公開されるファイル一式の写し（copy-on-write、使えなければ普通の複写）で引き継ぐようにした。依存が足りなければ準備を止める。`run.inherit_linked_dependencies`（既定 `true`）で切り替えられる（PJR-D209）。
 - 区分: Changed
   - 行の文案: 規約の写しの `specdojo:<path>` を agent・reporter へ渡すとき、絶対パスへ直すのをやめた。作業ディレクトリの `node_modules/specdojo` に同じ中身のファイルがあればそのパス、無ければ本文を文面に載せる（PJR-D209）。
+
+### 5.7. 統合の後の確かめ（オーケストレーター、2026-12-09）
+
+- 統合先は `specdojo-cli` の `feature/worktree-inherit-npm-link`（`8ef9acc`・`850eb66`）。`develop` は変わらなかった。
+- feature を別の worktree で `npm ci`・`npm run build` し、specdojo-specdojo の `node_modules/specdojo` を一時的にそこへ link して `exec smoke --register PJR-JSEY --targets PJR-D209` を流した。task worktree の準備で `Inherited linked dependency: specdojo in . (999 files, copy, 1226 ms, from ...)` と出て、写しが実体のディレクトリとして入った。この環境（devcontainer の overlay）では copy-on-write は使えず普通の複写に戻った。JSEY は start → review まで通った。
+- パスの直し方は、build した `renderSpecdojoPackageRefs` を、同じ中身の `node_modules/specdojo` を持つ置き場と持たない置き場で呼んで確かめた。前者は `node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、後者は `specdojo:` のまま本文を「参照先の本文」に載せ、どちらも絶対パスを含まなかった。
+- `package.json`・`package-lock.json` は差分に無い。
+- 確かめた後に feature を `develop` へ `--no-ff` で取り込み（`039b9aa`）、本体の dist を作り直し、link を `specdojo-cli` に戻した。push はしていない。
+- 気づいた点: 写しのログ（`from <link 先の絶対パス>`）は run の標準出力にあり、実行記録へ入る場合は PJR-J6YD の置き換えの対象になる。
 
 ## 6. 関連ドキュメント
 

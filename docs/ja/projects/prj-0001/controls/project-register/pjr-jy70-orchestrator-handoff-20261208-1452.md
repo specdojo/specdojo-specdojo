@@ -64,7 +64,7 @@ specdojo:
   - 利用者と決めた方針で PJR-C9ST を起票・実行・close した。exec のテンプレートと schema を実行中の CLI のパッケージから読み、規約の写しには `specdojo:<path>` で記録し、渡すときに `node_modules/specdojo/...` などの開けるパスへ直す（`specdojo-cli` の `ce6c768`）。JSEY の smoke で、新しい写し `a7b288b5` と渡す文面を確かめた。
   - C9ST の run は一度 waiting になった。executor の手元のテスト 10 件の失敗は agent の環境の `SPECDOJO_REPO_*` によるもので、PJR-4FZY に SPL-07 として足した。
   - C9ST の残課題（対応結果 5.3）: doc index の `[[specdojo:<id>]]` が prj-0001 では `cli:` へ引き当たる件、`docs/ja/specdojo/defaults/` を同梱から読むか、`repos` の名前に `specdojo` を予約するか。
-  - `specdojo-cli` の `develop` は origin より 7 commit 進んでいる（A9S4・C9ST と JSEY の merge）。0.15.1 には C9ST も入る。PJR-ZW0K の判断の材料にする。
+  - `specdojo-cli` の `develop` は origin より 6 commit 進んでいる（A9S4・C9ST と JSEY の merge を含む）。0.15.1 には C9ST も入る。PJR-ZW0K の判断の材料にする。
 
 ## 6. 関連ドキュメント
 

@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  block_reason: "no product changes in cli although the plan targets it; executor reported complete; next: specdojo exec run --register PJR-JSEY --worktree --resume --resume-from executor (add --executor-by `<nickname>`…"
   conclusion: PJR-PCBA と T1Q7 の反映の後の smoke が通った
   autopilot: approved
 ---

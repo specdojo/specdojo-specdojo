@@ -50,17 +50,43 @@ prj-0001 は exec のテンプレートを specdojo-cli の作業版から読み
 
 | No  | 作業                                                                                        | 担当 | 状態 | メモ                                          |
 | --- | ------------------------------------------------------------------------------------------- | ---- | ---- | --------------------------------------------- |
-| 1   | exec のテンプレートと schema の解決を、実行中の CLI のパッケージからにする                  | DEV  | open | `template-resolution.ts`・`plan-templates.ts` |
-| 2   | 写しに `specdojo:<path>` で書き、渡すときに開けるパスへ直す                                 | DEV  | open | `plan-conventions.ts` の写しを戻す処理        |
-| 3   | テストを足す（prj-0001 の形、npm・symlink・外のパッケージ、既存の写し）                     | DEV  | open | -                                             |
-| 4   | plan・result ライフサイクルガイドに `specdojo:<path>` を定義する                            | DEV  | open | -                                             |
-| 5   | 対応結果に、CHANGELOG に書く事項と残課題を書く                                              | DEV  | open | -                                             |
-| 6   | 統合の後、オーケストレーターが build し、PJR-JSEY の smoke で実際の写しと渡す文面を確かめる | DEV  | open | executor の作業ではない                       |
+| 1   | exec のテンプレートと schema の解決を、実行中の CLI のパッケージからにする                  | DEV  | done | `template-resolution.ts`・`plan-templates.ts` |
+| 2   | 写しに `specdojo:<path>` で書き、渡すときに開けるパスへ直す                                 | DEV  | done | `plan-conventions.ts` の写しを戻す処理        |
+| 3   | テストを足す（prj-0001 の形、npm・symlink・外のパッケージ、既存の写し）                     | DEV  | done | -                                             |
+| 4   | plan・result ライフサイクルガイドに `specdojo:<path>` を定義する                            | DEV  | done | -                                             |
+| 5   | 対応結果に、CHANGELOG に書く事項と残課題を書く                                              | DEV  | done | -                                             |
+| 6   | 統合の後、オーケストレーターが build し、PJR-JSEY の smoke で実際の写しと渡す文面を確かめる | DEV  | open | executor の作業ではない（統合と build の後）  |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:src/shared/template-resolution.ts`: `docs/ja/specdojo/exec-templates/` と `docs/specdojo/schemas/` を CLI の版と対になる資源とし、候補から宣言したリポジトリの作業版を外した。順は「利用リポジトリ（eject）→ 同梱」のまま。型（rulebook・sample など）の解決は変えていない。
+- `cli:src/shared/package-paths.ts`: `specdojoPackageRef`（パッケージの中のファイルを `specdojo:<path>` にする。SpecDojo 自身のリポジトリ、eject したファイルは対象外）、`openableSpecdojoPackagePath`（`<repo>/node_modules/specdojo` から届けば symlink でも link 側のパス、リポジトリの中なら相対、外なら絶対）、`renderSpecdojoPackageRefs`（文面の `specdojo:docs/...` だけを直す。`[[specdojo:<id>]]` は対象外）を足した。
+- `cli:src/shared/plan-templates.ts`: 規約の写しの参照（テンプレートと `_SCHEMA_REF_`）を、同梱のものは `specdojo:<path>` で書く。写しにしない呼び出しでは、その場で開けるパスへ直す。
+- `cli:src/shared/plan-conventions.ts`: 写しを戻すとき（`expandPlanConventions`・`readPlanFile`）に、plan のリポジトリから開けるパスへ直す。SHA-256 は写しの文面（`specdojo:<path>` のまま）で照合するため、既存の写しも従来どおり読める。
+- `cli:src/exec/executor-outcome-checks.ts`: `targetedProductRepos` は、本文・`targets`・hints の `specdojo:docs/...` を対象と数えない。
+- テスト: `cli:tests/src/shared/package-paths.test.ts`（npm・npm link・pnpm・外のパッケージ、eject との区別、書き換えの範囲）、`cli:tests/src/exec/plan-conventions.test.ts`（外のパッケージの写しと渡す文面、`cli:`・`docs/` で書いた既存の写し、既存の同梱の例の期待値を `specdojo:` へ更新）、`cli:tests/src/kata/working-kata.integration.test.ts`（prj-0001 と同じ形でも写しが `specdojo:<path>`、渡す文面が `node_modules/specdojo/...`、型の参照は `core:` のまま）、`cli:tests/src/exec/run/edit-outcome-targets.test.ts`（`specdojo:<path>` を対象と数えない）。
+- ガイド: `cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md` の「planテンプレート」に、`docs/<path>`・`<repo>:<path>`・`specdojo:<path>` の記法の表と、CLI の版と対になる資源の読み先・渡すときのパスを書いた。
+
+### 5.2. CHANGELOG に書く事項
+
+- 区分: 変更
+  - 文案: 「exec のテンプレートと言語共通の schema を、`repos` で宣言した SpecDojo 本体のリポジトリの作業版ではなく、実行中の CLI のパッケージから読むようにしました（eject したものは従来どおり優先します）。plan の共通規約の写しには、同梱の資源を導入のしかたに依存しない `specdojo:<path>` で書き、agent・reporter へ渡すときに作業ディレクトリから開けるパスへ直します（PJR-C9ST）。」
+- 区分: 移行の注意
+  - 文案: 「`cli:docs/...`・`docs/...` で書いた既存の共通規約の写しは、そのまま読めます。新しく作る plan では、同じ規約でも写しの版（SHA-256）が変わります（PJR-C9ST）。」
+
+### 5.3. 残課題
+
+- doc index の `[[specdojo:<id>]]` は、prj-0001 では宣言したリポジトリの作業版（`cli:docs/...`）へ引き当たる。exec のテンプレート・schema と同じく同梱へそろえるかは未決（完了条件で今回は変えないとした範囲）。型を編集する plan との整合を見て、別の項目で判断する。
+- `docs/ja/specdojo/defaults/` も CLI の版と対になる資源とコードの注記にあるが、完了条件の範囲外のため作業版を優先する順のまま残した。そろえるかは別の項目で判断する。
+- 宣言したリポジトリの名前に `specdojo` を使うと `specdojo:<path>` と見分けにくい。設定の検査で予約するかは別の項目で判断する。
+- 作業内容 6（統合と build の後に PJR-JSEY の smoke で実際の写しと渡す文面を確かめる）はオーケストレーターの作業のため `open` のまま。
+- 1 回目の executor の手元では `tests/src/exec/run/pinned-rate-limit.test.ts` と `tests/src/exec/pipeline-e2e.integration.test.ts` が失敗した。オーケストレーターが `SPECDOJO_REPO_*` を外した環境でこの変更のまま流し、17 件すべて通ることを確かめた（2026-12-09）。失敗は agent の環境変数によるもので、この項目の失敗ではない。親の検証（`cli:test-unit`・`cli:test-integration` を含む）も通っている。
+- 再開した executor は、追加・更新したテスト 4 ファイルを cli のルートを作業ディレクトリにして流せなかった（サンドボックスで cli の worktree への移動に承認が要る）。プロジェクトの worktree を作業ディレクトリにして流すと、テストが前提にする cwd（cli のルート）と食い違い、18 件が失敗した（`working-kata.integration.test.ts` は `docs/ja/specdojo/exec-templates` を cwd から写せない）。これは実行の場所による失敗で、変更の確認にはならない。4 ファイルは親の検証（`cli:test-unit`・`cli:test-integration`）に含まれるため、その結果を正とする。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 由来: [[prj-0001:pjr-a9s4-plan-convention-refs-not-product-targets]]
+- 確かめる場: [[prj-0001:pjr-jsey-exec-run-split-smoke]]
+- 記法の定義: `cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`

@@ -44,7 +44,30 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+移す前の `--dry-run`（2026-12-09、CLI 0.15.0、`node_modules/specdojo` は specdojo-cli への link。入口は symlink を通すと何もしないため実体のパスで流した。PJR-30W3）:
+
+| 段              | moves | updates | missing | skipped | メモ                                          |
+| --------------- | ----- | ------- | ------- | ------- | --------------------------------------------- |
+| run-records     | 0     | 0       | 0       | 0       | -                                             |
+| run-dirs        | 1     | 3       | 0       | 0       | 専用ブランチのファイル 1 件は旧参照のまま読む |
+| item-named-runs | 0     | 0       | 0       | 0       | -                                             |
+| events          | 0     | 0       | 0       | 0       | -                                             |
+| record-layout   | 0     | 0       | 0       | 0       | -                                             |
+| trial-records   | 0     | 0       | 0       | 0       | -                                             |
+
+- run-dirs の移動: `execution/runs/schedule/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060/` の下の `T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060-20261123T081023Z-4402b1f0` を `20261123T081023Z-4402b1f0` へ。
+- 書き換え: `execution/generated/exec-records.md` と、移す組の `plan.md`・`result.md`。
+- 実行中の run・queue は無く、exec worktree も残っていない（`git worktree list` は専用ブランチの worktree 2 件だけ）。
+
+移した結果（2026-12-09）:
+
+- `--dry-run` を外して流し、run-dirs の段で 1 組を移した。ほかの段は移すものが無く、`failed` も出なかった。`exec-records.md` は git 管理外の生成物のため commit に含まれない。
+- 移した結果を develop へ commit した（`chore(exec): 実行記録を 0.15.0 の置き場と名前へ移す`）。
+- もう一度 `--dry-run` を流すと、どの段も `moves`・`updates` が空で、`deferred` の段も無かった。events の段は移すものが無かったため、exec-events の専用ブランチでの作業（作業内容の 6）は要らなかった。
+- `npx specdojo exec validate --project prj-0001 --records-only` は `OK: run record layout validation passed` で通った。
+- `npx specdojo build --only dashboard --project prj-0001` の後、`execution/generated/exec-records.md` に移した組の plan・result が新しいパス（`.../20261123T081023Z-4402b1f0/plan.md`）で出ている。
+- `missing`・`skipped` は 0 件で、元の置き場に残した記録は無い。
+- 作業内容の 1: この環境の CLI は 0.15.0（specdojo-cli への link）、CI と task worktree は package-lock の 0.15.0 を `npm ci` で入れるため、すべて 0.15.0 以上にそろっている。
 
 ## 6. 関連ドキュメント
 

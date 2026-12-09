@@ -9,7 +9,10 @@ specdojo:
   item_type: issue
   item_status: open
   priority: high
+  difficulty: medium
+  owner: DEV
   registered_at: "2026-12-09T14:44:17Z"
+  due_on: "2026-12-09"
 ---
 
 # PJR-AP0P prj-0002 の develop で index の生成が prj-0001 の登録簿の一覧の欠けで止まる
@@ -38,12 +41,21 @@ prj-0002 の develop は prj-0001 の文書を持つが、設定の projects に
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                                                                                 |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | specdojo-cli の `src/docs/doc-index.ts` の `assertControlGeneratedIndexes` が、`docs/` の下のすべての `controls/project-register` に `generated/pjr-index.md` を求め、設定の `projects` を見ていない |
+| 対応策   | 案 B（利用者の承認、2026-12-09）。設定の `projects` にある project の登録簿だけを検査し、`external_projects` や設定に無い project の登録簿は飛ばす。0.15.1 に含める                                  |
+| 依存事項 | 0.15.1 の公開（PJR-W1DB）。prj-0002 の PJR-RF1S・PJR-B3W9 の再開は prj-0002 の側で行う                                                                                                               |
+| 完了条件 | 表の下に書く                                                                                                                                                                                         |
+
+完了条件:
+
+- specdojo-cli の `src/docs/doc-index.ts` の `assertControlGeneratedIndexes` が、`.specdojo/specdojo.config.json` の `projects` にある project（`base_path` と `project_register_path` から求めた登録簿のディレクトリ）だけで `generated/pjr-index.md` を求め、`external_projects` の project や設定に無い project の `controls/project-register` は飛ばす。
+- 設定が無い・読めないときは、今の動き（`docs/` の下のすべての `controls/project-register` を検査する）を保つ。
+- ユニットテストで、設定にある project の一覧が欠けると止まること、設定に無い project の一覧が欠けても止まらないこと、設定が無いときは今の動きのままであることを確かめる。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）が通る。
+- 個票の対応結果に、CHANGELOG の 0.15.1 の節の「不具合修正」に書く 1 行の文案を「CHANGELOG に書く事項」として書く。
+- prj-0002 の作業ツリーで `specdojo build` が通ることは、取り込みの後にオーケストレーターが確かめる。
 
 ## 5. 対応結果
 

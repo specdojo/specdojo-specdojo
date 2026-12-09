@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-12-09T14:28:48Z"
   due_on: "2026-12-17"
+  block_reason: "checkpoint failed: Worktree preparation failed: specdojo build exited with 1 in /workspaces/specdojo-workspace/worktrees/prj-0002-PJR-RF1S/project. Generated docs are gitignored and must be rebuilt pe…"
   derived_from:
     - PJR-B3W9
 ---

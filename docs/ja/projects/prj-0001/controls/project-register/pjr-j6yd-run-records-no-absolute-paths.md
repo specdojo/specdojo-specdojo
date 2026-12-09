@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T22:49:57Z"
   due_on: "2026-12-17"
-  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/plan.md"
 ---
 
 # PJR-J6YD 実行記録に絶対パスを残さない
@@ -44,17 +43,67 @@ runner が `execution/` の下へ書く実行記録（`evidence.json`・各ロ�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                       | 担当                  | 状態 | メモ |
-| --- | -------------------------------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 実行記録を書く箇所を洗い出し、書く前の置き換えを 1 か所に集める            | executor              | open | -    |
-| 2   | 読み戻す値（`limit_worktree` など）を印で保存し、読むときに解決する        | executor              | open | -    |
-| 3   | 単体テストとガイドを直す                                                   | executor              | open | -    |
-| 4   | 統合の後に worktree の run を 1 件流し、記録に絶対パスが無いことを確かめる | specdojo-orchestrator | open | -    |
+| No  | 作業                                                                       | 担当                  | 状態 | メモ                                                                                                                                           |
+| --- | -------------------------------------------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 実行記録を書く箇所を洗い出し、書く前の置き換えを 1 か所に集める            | executor              | done | `cli:src/shared/record-paths.ts` を新設し、evidence・ログ・events・`job-run.json`・trials・watch・pipeline-state・検査の要約の書き込みから呼ぶ |
+| 2   | 読み戻す値（`limit_worktree` など）を印で保存し、読むときに解決する        | executor              | done | `limit_worktree`・`job-run.json`・trial の worktree を読むときに解決する。印の前の絶対パスもそのまま読む                                       |
+| 3   | 単体テストとガイドを直す                                                   | executor              | done | `cli:tests/src/shared/record-paths.test.ts` を足し、ガイドに「記録のパスの印」を足した                                                         |
+| 4   | 統合の後に worktree の run を 1 件流し、記録に絶対パスが無いことを確かめる | specdojo-orchestrator | open | executor は dist の作り直しと実 run を流せない。統合の後にオーケストレーターが確かめる                                                         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 印の綴り
+
+| 印              | root                                                            |
+| --------------- | --------------------------------------------------------------- |
+| `<worktree>`    | task worktree のルート（`exec trial` では各 trial の worktree） |
+| `<repo>`        | 本体の作業ツリーのルート（in-place の run の作業場所もこれ）    |
+| `<repo:<name>>` | `repos` の各リポジトリ（本体の checkout と task worktree）      |
+| `<specdojo>`    | 実行中の SpecDojo のパッケージのルート                          |
+| `~`             | 利用者のホーム                                                  |
+
+- 理由: 完了条件の例の綴りをそのまま使った。山括弧の印はパスの文字に現れないため、絶対パスや相対パスと取り違えない。`~` はシェルの慣用でホームと読める。`<repo:<name>>` は `repos[].name` を持つため、読み戻しで設定から場所を引ける。
+- 印は result へ描くときに既存の処理（`reporterInlineText`）で `&lt;`・`&gt;` にエスケープされ、Markdown を壊さない。
+
+### 5.2. 置き換えの仕組み
+
+- `cli:src/shared/record-paths.ts` に置き換え（`maskRecordPaths`・`maskRecordValue`・`recordJson`・`redactRecordText`）と解決（`resolveRecordPath`・`resolveRecordText`・`resolveRecordValue`）を集めた。
+- root は実行中に登録する。`ensureExecWorktree`・`findExecWorktree`（project の worktree）、`resolveProductRepos`・`toProductWorktree`（`repos`）、`recordExecutorEvidence`・`recordCommandEvidence`・`runParentValidationBatch` が登録する。本体の既定は runner の cwd から引き、ホームとパッケージは既定で持つ。in-place の run で worktree が本体と同じときは `<repo>` のまま。
+- 長い root から先に置き換える。前後がパスの文字に続くとき（`...-review` など）は別のパスとして残す。Windows の root は区切り（`\`・`/`、JSON の `\\`）と大文字小文字を問わない。
+- 鍵の伏せ字（`redactSensitiveText`）の後、切り詰めの前に通す。切り詰めで `/workspaces/spe…` のような断片は残らない。
+
+### 5.3. 置き換える記録
+
+- `evidence*.json`・`executor.log`・`reporter-attempt-*.log`・`parent-validation-attempt-*.log`・`command.*.log`・`step-*.log`（`cli:src/exec/evidence.ts`）、検査の要約（`cli:src/exec/parent-validation.ts`）。agent の報告の各欄も `boundedText` で通る。
+- `exec/events`（`cli:src/exec/events.ts`）、`pipeline-state.json`、`job-run.json`（`cli:src/job/job.ts`）、`exec/trials` の比較と evidence、`watch/` の event と診断、git の失敗ログ（`appendGitFailureLog`）、検証の計測の行。
+- runner が生成する Job の plan のコマンド・入力・対象パスは印で書く（コードの中なので Markdown を壊さない）。人や agent が書く plan・result・個票の本文は変えない。
+
+### 5.4. 読み戻し
+
+- `limit_worktree`: `selectDueDeferredLimitTasks` が読むときに解決する。`exec resume --due` はタスクの worktree（`plannedProjectWorktreePath`）を `<worktree>` に当てる。
+- `job-run.json`: `loadJobRunRecord` がコマンド・入力・冪等キーの印を解決して読む。保存した冪等キーと今の PC の冪等キーの比較が揃う。
+- `exec/trials`: 各 trial の worktree はその trial の `<worktree>` で保存し、`resolveTrialWorktrees` が登録済みの worktree か `<worktree_base>/<branch 名>` へ解決する。
+- 既存の絶対パスはどれもそのまま読める。既存の記録は書き換えない。devcontainer の中かどうかで振る舞いを分けない。
+
+### 5.5. 検証
+
+- 型検査（`npx tsc -p tsconfig.json --noEmit`・`npx tsc -p tsconfig.test.json --noEmit`）、変更した TypeScript の eslint（警告は既存の行数のみ）、ガイドの markdownlint は通った。
+- 単体テスト `cli:tests/src/shared/record-paths.test.ts`（17 件）は通った。worktree・本体・`repos`・パッケージ・ホーム、Windows の区切りと大文字小文字、読み戻し（印と既存の絶対パス）、置き換え後の JSON の妥当性、`limit_worktree` を確かめる。
+- exec・job・shared・routine・register の単体テストは、agent の環境の `SPECDOJO_REPO_*` を外して流し、190 ファイル・3,508 件が通った（3 件は既存の skip）。外さずに流すと `cli:tests/src/exec/run/pinned-rate-limit.test.ts` の 2 件が落ちる。`withAgentExtraRoots` が product root を拾うためで、変更とは関係しない（PJR-4FZY の SPL-07）。
+  - sandbox では `env -u` を使えないため、`SPECDOJO_REPO_*` を消して cwd を cli へ移す包みの設定（作業用の `tmp/` に置き、commit しない）から `vitest.unit.config.ts` を読み込んで流した。
+
+### 5.6. 残課題
+
+- Job のコマンドの先頭の node の実行ファイル（`/usr/local/bin/node` など）はどの root にも入らないため残る。利用者のフォルダ名は含まないが、消すなら別の印（例: `<node>`）を足す。
+- `watch` の対処（remedy）のログのように、子プロセスの出力を直接ファイルへつなぐ記録は置き換えられない。
+- 同じプロセスで複数の task を流すと、登録したどの task worktree も `<worktree>` になる（記録からは区別しない）。
+- 統合の後の実 run での確かめ（作業内容の 4）はオーケストレーターが行う。
+
+### 5.7. CHANGELOG に書く事項
+
+- 区分: Changed
+  - 行の文案: runner が `execution/` の下へ書く実行記録（evidence・各ログ・`job-run.json`・`exec/events`・`exec/trials`・`watch` の記録など）に、その PC の絶対パスを書かないようにした。task worktree は `<worktree>`、本体は `<repo>`、`repos` は `<repo:<name>>`、パッケージは `<specdojo>`、ホームは `~` に置き換え、読み戻す値は読むときに今の PC のパスへ解決する。既存の記録はそのまま読める（PJR-J6YD）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]: 「記録のパスの印」に印の一覧と扱いを書いた。

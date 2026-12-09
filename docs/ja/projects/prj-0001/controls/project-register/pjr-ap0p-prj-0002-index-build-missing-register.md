@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -59,8 +59,11 @@ prj-0002 の develop は prj-0001 の文書を持つが、設定の projects に
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 解決内容: `cli:src/docs/doc-index.ts` の `assertControlGeneratedIndexes` に第 2 引数 `repoRoot` を足し、`.specdojo/specdojo.config.json` の `projects` から求めた登録簿のディレクトリ（`base_path` と `project_register_path`）だけで `generated/pjr-index.md` を求めるようにした。`external_projects` の project や設定に無い project の登録簿は飛ばす。設定が無い・読めない・登録簿を持つ project が無いときは、従来どおり `docs/` の下のすべてを検査する。`cli:src/docs/index-command.ts` の 2 か所の呼び出しは `repoRoot` を渡す。
+- 確認結果: `cli:tests/src/docs/doc-index.test.ts` に、設定にある project の一覧が欠けると止まること、設定に無い project の一覧が欠けても止まらないことを確かめるテストを足した。設定が無い場合は既存のテストが従来の動きを確かめる。`doc-index.test.ts` と `index-command.test.ts` は通った。`typecheck`・`lint-ts`・`test-unit`・`test-integration` は親の検証で確かめる。prj-0002 の作業ツリーでの `specdojo build` は、取り込みの後にオーケストレーターが確かめる。
+- 再発防止策: 登録簿の検査を設定の `projects` に合わせたため、他 project の文書を持つ develop でも止まらない。
+- CHANGELOG に書く事項: `specdojo index build` が、設定の `projects` に無い project（`external_projects` など）の `controls/project-register` に `generated/pjr-index.md` を求めて止まる不具合を修正した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `[[prj-0001:pjr-index]]`

@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-J6YD
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/plan.md
   started_at: "2026-12-09T10:38:56.531Z"
-  completed_at: "2026-12-09T11:10:53.055Z"
+  completed_at: "2026-12-09T11:15:30.203Z"
   agent: opus-executor
-  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/plan.md"
 ---
 
 # Edit Result
@@ -68,3 +67,20 @@ worktree を保持して統合を停止した。対象外の変更を確認し�
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-J6YD` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch                      | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | --------------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-J6YD` | `cli`      | `feature/run-records-no-absolute-paths` | `exec/prj-0001-PJR-J6YD` | merged    | not applicable | `242836b9cde1a083037ff019d7c58ede21f32f05` | 2026-12-09T11:22:08.386Z |
+| `prj-0001:PJR-J6YD` | `vscode`   | `develop`                               | `exec/prj-0001-PJR-J6YD` | unchanged | not applicable | not applicable (no changes)                | 2026-12-09T11:22:08.386Z |
+
+<!-- markdownlint-enable MD013 -->

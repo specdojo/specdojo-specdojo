@@ -32,13 +32,23 @@ specdojo-lp の Hero・「これから」・ページの description の CSpE �
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-lp の次の 3 か所の「Continuous Specification Engineering（CSpE）」が、「継続的仕様工学（Continuous Specification Engineering; CSpE）」の形になっている。日本語の表記を前に出し、英語の名称と略称は括弧の中に `;` で区切って並べる。
+  - Hero の説明の段落（`src/components/sections/Hero.astro`）。
+  - 「これから」の CSpE の本文（`src/components/sections/Roadmap.astro`）。
+  - ページの `description`（`src/pages/index.astro`）。
+- 「これから」の CSpE の見出しが「CSpE（継続的仕様エンジニアリング）」から「CSpE（継続的仕様工学）」に変わり、specdojo-lp の `src` に「継続的仕様エンジニアリング」が残っていない。
+- specdojo-lp の `CHANGELOG.md` の `## Unreleased` に、この変更を 1 行で足している。公開済みの版の節は変えない。
+- 変えるのは、specdojo-lp の上の 3 ファイルと `CHANGELOG.md`、個票の対応結果だけとする。変更は specdojo-lp の `develop` へ入る。
+- specdojo-lp の format-check・lint-md・lint-ts・typecheck・build が、親の検証として通る。executor の sandbox でこれらを流せないときは、evidence の `validations` に `requires_human` と記録してよい（`not_run` にしない）。親の検証として流れたかどうかは、統合の後に orchestrator が run の記録で確かめる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                | 担当                  | 状態 | メモ              |
+| --- | ------------------------------------------------------------------- | --------------------- | ---- | ----------------- |
+| 1   | Hero・「これから」の本文・ページの description の表記を改める       | BA                    | open | -                 |
+| 2   | 「これから」の見出しの訳を「継続的仕様工学」にそろえる              | BA                    | open | -                 |
+| 3   | CHANGELOG の `## Unreleased` に 1 行足す                            | BA                    | open | -                 |
+| 4   | specdojo-lp の検証が親の検証として流れたことを run の記録で確かめる | specdojo-orchestrator | open | PJR-B3W9 の確かめ |
 
 ## 5. 対応結果
 
@@ -46,4 +56,4 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0002:pjr-b3w9-exec-defaults]]: この run で、specdojo-lp の検証が親の検証として流れることを確かめる

@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-08T22:49:57Z"
   due_on: "2026-12-17"
-  block_reason: "executor validation failed or not run: npx vitest run --config vitest.unit.config.ts tests/src/exec tests/src/job tests/src/shared tests/src/routine tests/src/register (in cli)"
+  block_reason: "parent validation failed: lint-md-changed"
 ---
 
 # PJR-J6YD 実行記録に絶対パスを残さない

@@ -2,95 +2,113 @@
 pipeline:
   parent_validation_concurrency: 1
   parent_validations:
-  - id: lint-ts
-    paths:
-    - '{src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}'
-    - eslint.config.js
-    repo: cli
-  - id: lint-md-changed
-    parallel: true
-  - id: lint-md-changed
-    parallel: true
-    repo: cli
-  - id: lint-fm-changed
-    parallel: true
-  - id: lint-fm-changed
-    parallel: true
-    repo: cli
-  - id: lint-md
-    paths:
-    - .markdownlint*
-    - package.json
-    parallel: true
-  - id: lint-fm
-    paths:
-    - .remarkrc*
-    - package.json
-    parallel: true
-  - id: lint-mermaid
-    paths:
-    - docs/*/projects/*/0*/**/*.md
-    parallel: true
-  - id: lint-mermaid
-    paths:
-    - docs/*/specdojo/**/*.md
-    - docs/*/product/**/*.md
-    - docs/*/sample-gcs-product/**/*.md
-    - tools/lint-mermaid.mjs
-    - tools/glob-markdown-files.mjs
-    - packages/docs-site/**
-    parallel: true
-    repo: cli
-  - id: lint-d2
-    paths:
-    - docs/*/projects/*/0*/**/*.md
-    parallel: true
-  - id: lint-d2
-    paths:
-    - docs/*/specdojo/**/*.md
-    - docs/*/product/**/*.md
-    - docs/*/sample-gcs-product/**/*.md
-    - tools/lint-d2.mjs
-    - tools/glob-markdown-files.mjs
-    - packages/docs-site/**
-    parallel: true
-    repo: cli
-  - id: test-docs
-    paths:
-    - docs/ja/specdojo/**
-    - docs/specdojo/**
-    repo: cli
-  - id: test-integration
-    paths:
-    - '{src,tests,tools,scripts,packages}/**'
-    - vitest.*
-    - tsconfig*.json
-    related: true
-    repo: cli
-  - id: validate-schema
-    repo: cli
-  - id: typecheck
-    paths:
-    - '{src,tests,scripts,tools}/**'
-    - packages/docs-lint/**
-    - packages/docs-site/**
-    - tsconfig*.json
-    repo: cli
-  - id: test-unit
-    paths:
-    - '{src,tests,tools,scripts,packages}/**'
-    - vitest.*
-    - tsconfig*.json
-    related: true
-    repo: cli
+    - id: lint-ts
+      paths:
+        - "{src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}"
+        - eslint.config.js
+      repo: cli
+    - id: lint-md-changed
+      parallel: true
+    - id: lint-md-changed
+      parallel: true
+      repo: cli
+    - id: lint-fm-changed
+      parallel: true
+    - id: lint-fm-changed
+      parallel: true
+      repo: cli
+    - id: lint-md
+      paths:
+        - .markdownlint*
+        - package.json
+      parallel: true
+    - id: lint-fm
+      paths:
+        - .remarkrc*
+        - package.json
+      parallel: true
+    - id: lint-mermaid
+      paths:
+        - docs/*/projects/*/0*/**/*.md
+      parallel: true
+    - id: lint-mermaid
+      paths:
+        - docs/*/specdojo/**/*.md
+        - docs/*/product/**/*.md
+        - docs/*/sample-gcs-product/**/*.md
+        - tools/lint-mermaid.mjs
+        - tools/glob-markdown-files.mjs
+        - packages/docs-site/**
+      parallel: true
+      repo: cli
+    - id: lint-d2
+      paths:
+        - docs/*/projects/*/0*/**/*.md
+      parallel: true
+    - id: lint-d2
+      paths:
+        - docs/*/specdojo/**/*.md
+        - docs/*/product/**/*.md
+        - docs/*/sample-gcs-product/**/*.md
+        - tools/lint-d2.mjs
+        - tools/glob-markdown-files.mjs
+        - packages/docs-site/**
+      parallel: true
+      repo: cli
+    - id: test-docs
+      paths:
+        - docs/ja/specdojo/**
+        - docs/specdojo/**
+      repo: cli
+    - id: test-integration
+      paths:
+        - "{src,tests,tools,packages}/**"
+        - vitest.*
+        - tsconfig*.json
+      related: true
+      repo: cli
+    - id: validate-schema
+      repo: cli
+    - id: typecheck
+      paths:
+        - "{src,tests,tools}/**"
+        - packages/docs-lint/**
+        - packages/docs-site/**
+        - tsconfig*.json
+      repo: cli
+    - id: test-unit
+      paths:
+        - "{src,tests,tools,packages}/**"
+        - vitest.*
+        - tsconfig*.json
+      related: true
+      repo: cli
+    - id: typecheck
+      paths:
+        - "{src,test}/**"
+        - tsconfig*.json
+        - package.json
+      repo: vscode
+    - id: lint-ts
+      paths:
+        - "{src,test}/**"
+        - eslint.config.*
+        - package.json
+      repo: vscode
+    - id: test-unit
+      paths:
+        - "{src,test}/**"
+        - tsconfig*.json
+        - package.json
+      repo: vscode
   commit_hook_skips:
-  - hook: typecheck
-    covered_by:
-    - cli:typecheck
-  - hook: test
-    covered_by:
-    - cli:test-unit
-    - cli:test-integration
+    - hook: typecheck
+      covered_by:
+        - cli:typecheck
+    - hook: test
+      covered_by:
+        - cli:test-unit
+        - cli:test-integration
   mechanical_result: true
 run:
   register_execution: worktree
@@ -117,8 +135,8 @@ routing:
 rate_limit_detection:
   exit_codes: []
   stderr_patterns:
-  - rate limit
-  - '429'
+    - rate limit
+    - "429"
 rate_limit_policy:
   cooldown_seconds:
     rate_limit: 900
@@ -154,32 +172,33 @@ providers:
           agent: claude-reporter
     rate_limit_detection:
       stderr_patterns:
-      - rate limit
-      - '429'
-      - overloaded
-      - session limit
+        - rate limit
+        - "429"
+        - overloaded
+        - session limit
   copilot:
     agent_timeout_seconds: 7200
-    command_template: copilot -p "$(cat)" --no-color --no-ask-user --model auto --sync-session=off --disable-builtin-mcps --allow-tool write --allow-tool 'shell(git status)' --allow-tool 'shell(git status:*)'
+    command_template:
+      copilot -p "$(cat)" --no-color --no-ask-user --model auto --sync-session=off --disable-builtin-mcps --allow-tool write --allow-tool 'shell(git status)' --allow-tool 'shell(git status:*)'
       --allow-tool 'shell(git diff)' --allow-tool 'shell(git diff:*)' --allow-tool 'shell(git log)' --allow-tool 'shell(git log:*)' --allow-tool 'shell(git show)' --allow-tool 'shell(git show:*)' --allow-tool
       'shell(npm run)' --allow-tool 'shell(npm run:*)' --allow-tool 'shell(npm test)' --allow-tool 'shell(npm test:*)' --allow-tool 'shell(specdojo:*)' --deny-tool 'shell(git add)' --deny-tool 'shell(git
       add:*)' --deny-tool 'shell(git commit)' --deny-tool 'shell(git commit:*)' --deny-tool 'shell(git push)' --deny-tool 'shell(git push:*)' --deny-tool 'shell(git reset)' --deny-tool 'shell(git reset:*)'
       --deny-tool 'shell(specdojo guarded-push)' --deny-tool 'shell(specdojo guarded-push:*)' --deny-tool 'shell(npx specdojo guarded-push)' --deny-tool 'shell(npx specdojo guarded-push:*)'
     rate_limit_detection:
       stderr_patterns:
-      - rate limit
-      - '429'
-      - quota
-      - premium request
+        - rate limit
+        - "429"
+        - quota
+        - premium request
   antigravity:
     max_concurrency: 1
     command_template: specdojo agent launch --provider antigravity --role {mode} -- --sandbox --model {model} -p "$(cat)"
     rate_limit_detection:
       stderr_patterns:
-      - rate limit
-      - '429'
-      - quota
-      - RESOURCE_EXHAUSTED
+        - rate limit
+        - "429"
+        - quota
+        - RESOURCE_EXHAUSTED
   codex:
     agent_timeout_seconds: 7200
     max_concurrency: 2
@@ -194,11 +213,11 @@ providers:
           effort: xhigh
     rate_limit_detection:
       stderr_patterns:
-      - rate limit
-      - '429'
-      - session limit
-      - weekly limit
-      - usage limit
+        - rate limit
+        - "429"
+        - session limit
+        - weekly limit
+        - usage limit
   opencode:
     agent_timeout_seconds: 5400
     command_template: opencode run --agent {agent} --model {model}
@@ -225,14 +244,14 @@ providers:
     rate_limit_detection:
       exit_codes: []
       stderr_patterns:
-      - timeout
-      - out of memory
-      - model is loading
+        - timeout
+        - out of memory
+        - model is loading
     connection_error_detection:
       stderr_patterns:
-      - Cannot connect to API
-      - ECONNREFUSED
-      - connection refused
+        - Cannot connect to API
+        - ECONNREFUSED
+        - connection refused
     rate_limit_policy:
       on_non_critical:
         action: skip

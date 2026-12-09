@@ -165,7 +165,7 @@ URL-05 の `CHANGELOG.md` の古い URL（`specdojo/specdojo` の compare のリ
 - `specdojo-cli`（`feature/protected-config-cleanup`、取り込み `f14cd47`）: `lefthook.yml` の typecheck の glob から `scripts/**` を外した。vitest の記述ルールの配置の例を `tools/lint-mermaid.mjs`・`tests/tools/lint-mermaid.test.ts` にし、共通 setup が `SPECDOJO_REPO_` で始まる変数も外すことを書いた。`SECURITY.md`・`.github/ISSUE_TEMPLATE/`（bug_report・feature_request・config）・`.github/PULL_REQUEST_TEMPLATE.md` を置いた。
 - `specdojo-vscode`（`feature/protected-config-cleanup`、取り込み `e60b814`）: `package.json` に `typecheck`・`lint:ts`・`test:unit` を足した（手元で 3 つとも通り、単体テストは 41 件）。同じ `SECURITY.md` と雛形を置いた。
 - `specdojo-specdojo`（`feature/prj-0001/protected-config-cleanup`、取り込み `72816195`）: `.specdojo/exec-defaults.yaml` の cli の親の検証の `paths` から `scripts` を外し、`repo: vscode` の `typecheck`・`lint-ts`・`test-unit` を足した。schema の検査は通った。
-- `SECURITY.md` の報告先は GitHub の private vulnerability reporting で、`specdojo-cli`・`specdojo-vscode` とも 2026-12-09 時点で無効（`enabled: false`）。有効にするのは利用者の作業。
+- `SECURITY.md` の報告先は GitHub の private vulnerability reporting で、`specdojo-cli`・`specdojo-vscode` とも 2026-12-09 時点で無効（`enabled: false`）。有効にするのは利用者の作業。2026-12-09 に利用者が両方で有効にし、`gh api repos/specdojo/<repo>/private-vulnerability-reporting` が `{"enabled":true}` を返すことを確かめた。
 - SPL-09 の直し（`feature/docs-site-project-repo-links`）も利用者の承認で `specdojo-cli` の `develop` へ取り込んだ（`741180d`）。文書サイトでの確かめは次の公開のとき。
 
 ## 6. 関連ドキュメント

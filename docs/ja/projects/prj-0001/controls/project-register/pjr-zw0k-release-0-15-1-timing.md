@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-08T14:51:47Z"
+  completed_at: "2026-12-09T21:56:10Z"
+  conclusion: 0.15.1 として今すぐ公開する（2026-12-10 公開済み）
   derived_from:
     - PJR-A9S4
 ---

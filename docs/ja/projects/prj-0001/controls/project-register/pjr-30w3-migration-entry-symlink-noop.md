@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-08T14:50:58Z"
+  completed_at: "2026-12-09T12:07:57Z"
+  conclusion: 移行の入口 4 つの判定を実体のパスで比べる形にした。specdojo-specdojo の node_modules/specdojo の symlink を通した起動で --dry-run の報告が出ることを確かめ、specdojo-cli の develop へ取り込んだ
   derived_from:
     - PJR-NTFS
 ---
@@ -40,12 +42,12 @@ migrate-records.js の入口の判定（import.meta.url と process.argv[1] の�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                     | 担当                  | 状態 | メモ                                      |
-| --- | ------------------------------------------------------------------------ | --------------------- | ---- | ----------------------------------------- |
-| 1   | 移行の入口 4 つの判定を実体のパスで比べる形に直す                        | executor              | done | `cli:src/shared/is-main-module.ts` に集約 |
-| 2   | symlink を通した起動の統合テストを足す                                   | executor              | done | 手元では未実行（親の検証で流す）          |
-| 3   | `tools/` の同じ形の判定を確かめ、直すか理由を書く                        | executor              | done | 直さない。理由は対応結果                  |
-| 4   | 統合の後に symlink を通した起動で `--dry-run` の報告が出ることを確かめる | specdojo-orchestrator | open | 統合後にオーケストレーターが確かめる      |
+| No  | 作業                                                                     | 担当                  | 状態 | メモ                                           |
+| --- | ------------------------------------------------------------------------ | --------------------- | ---- | ---------------------------------------------- |
+| 1   | 移行の入口 4 つの判定を実体のパスで比べる形に直す                        | executor              | done | `cli:src/shared/is-main-module.ts` に集約      |
+| 2   | symlink を通した起動の統合テストを足す                                   | executor              | done | 手元では未実行（親の検証で流す）               |
+| 3   | `tools/` の同じ形の判定を確かめ、直すか理由を書く                        | executor              | done | 直さない。理由は対応結果                       |
+| 4   | 統合の後に symlink を通した起動で `--dry-run` の報告が出ることを確かめる | specdojo-orchestrator | done | symlink を通した起動で報告が出ることを確かめた |
 
 ## 5. 対応結果
 

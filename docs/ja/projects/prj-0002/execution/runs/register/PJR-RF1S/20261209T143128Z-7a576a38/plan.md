@@ -67,4 +67,12 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-09T15:21:55.450Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の run は、specdojo-lp の親の検証 format-check（prettier）で落ちた。文字の中身は正しく、2 ファイルの行の折り返しの位置だけが prettier の形と違う。中身を変えずに、折り返しだけを次の形に直す。
+- `src/components/sections/Hero.astro` の CSpE の段落は、1 行目を「SpecDojo は、継続的仕様工学（Continuous Specification Engineering;」で終え、2 行目を「CSpE）の道場です。」で始める（字下げは前後の行と同じ 8 文字）。
+- `src/components/sections/Roadmap.astro` の CSpE の本文は、「Specification」だけの行を「Specification Engineering;」に改め、次の行を「CSpE）は、」で始める（字下げは前後の行と同じ 6 文字）。ほかの行と CHANGELOG は変えない。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0002/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

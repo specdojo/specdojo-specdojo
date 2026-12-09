@@ -13,7 +13,7 @@ specdojo:
   owner: BA
   registered_at: "2026-12-09T14:28:48Z"
   due_on: "2026-12-17"
-  block_reason: "parent validation failed: specdojo-lp:format-check"
+  block_reason: "resumed executor target path is absent from the cumulative worktree diff: specdojo-lp:CHANGELOG.md (CHANGELOG.md); specdojo exec run --register PJR-RF1S --worktree --resume --resume-from executor (add…"
   derived_from:
     - PJR-B3W9
 ---
@@ -46,14 +46,14 @@ specdojo-lp の Hero・「これから」・ページの description の CSpE �
 
 | No  | 作業                                                                | 担当                  | 状態 | メモ              |
 | --- | ------------------------------------------------------------------- | --------------------- | ---- | ----------------- |
-| 1   | Hero・「これから」の本文・ページの description の表記を改める       | BA                    | open | -                 |
-| 2   | 「これから」の見出しの訳を「継続的仕様工学」にそろえる              | BA                    | open | -                 |
-| 3   | CHANGELOG の `## Unreleased` に 1 行足す                            | BA                    | open | -                 |
+| 1   | Hero・「これから」の本文・ページの description の表記を改める       | BA                    | done | 実施済み          |
+| 2   | 「これから」の見出しの訳を「継続的仕様工学」にそろえる              | BA                    | done | 実施済み          |
+| 3   | CHANGELOG の `## Unreleased` に 1 行足す                            | BA                    | done | 実施済み          |
 | 4   | specdojo-lp の検証が親の検証として流れたことを run の記録で確かめる | specdojo-orchestrator | open | PJR-B3W9 の確かめ |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+Hero・「これから」の本文・description を「継続的仕様工学（Continuous Specification Engineering; CSpE）」の形に改め、「これから」の見出しを「CSpE（継続的仕様工学）」にした。`CHANGELOG.md` の `## Unreleased` に 1 行足した。specdojo-lp の検証は親の検証で流れる。作業 4 は orchestrator が統合後に確かめる。
 
 ## 6. 関連ドキュメント
 

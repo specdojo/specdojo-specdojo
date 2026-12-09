@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-RF1S/20261209T143128Z-7a576a38/plan.md
   started_at: "2026-12-09T14:31:28.283Z"
-  completed_at: "2026-12-09T15:19:34.418Z"
+  completed_at: "2026-12-09T15:22:12.546Z"
   agent: sonnet-executor
-  block_reason: "parent validation failed: specdojo-lp:format-check"
+  block_reason: "resumed executor target path is absent from the cumulative worktree diff: specdojo-lp:CHANGELOG.md (CHANGELOG.md); specdojo exec run --register PJR-RF1S --worktree --resume --resume-from executor (add…"
 ---
 
 # Edit Result

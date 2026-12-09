@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: low
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-07T03:53:54Z"
   due_on: null
+  block_reason: "executor reported incomplete: specdojo-cli で指摘のうち 14 件を直した（SPL-07 は最初に直した。ほかは SPL-01・SPL-02・SPL-08・NAM-08・SPL-03・NEW-07・URL-05・OTH-04・STR-05/NEW-06・NEW-11・SOL-03、NAM-10 は一覧にした）。SPL-09 は別ブランチで済み。NEW-05…"
   derived_from:
     - PJR-6MVW
     - PJR-BNMA

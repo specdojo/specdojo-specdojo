@@ -48,7 +48,7 @@ runner が `execution/` の下へ書く実行記録（`evidence.json`・各ロ�
 | 1   | 実行記録を書く箇所を洗い出し、書く前の置き換えを 1 か所に集める            | executor              | done | `cli:src/shared/record-paths.ts` を新設し、evidence・ログ・events・`job-run.json`・trials・watch・pipeline-state・検査の要約の書き込みから呼ぶ |
 | 2   | 読み戻す値（`limit_worktree` など）を印で保存し、読むときに解決する        | executor              | done | `limit_worktree`・`job-run.json`・trial の worktree を読むときに解決する。印の前の絶対パスもそのまま読む                                       |
 | 3   | 単体テストとガイドを直す                                                   | executor              | done | `cli:tests/src/shared/record-paths.test.ts` を足し、ガイドに「記録のパスの印」を足した                                                         |
-| 4   | 統合の後に worktree の run を 1 件流し、記録に絶対パスが無いことを確かめる | specdojo-orchestrator | open | executor は dist の作り直しと実 run を流せない。統合の後にオーケストレーターが確かめる                                                         |
+| 4   | 統合の後に worktree の run を 1 件流し、記録に絶対パスが無いことを確かめる | specdojo-orchestrator | done | JSEY の smoke で確かめた                                                                                                                       |
 
 ## 5. 対応結果
 
@@ -103,6 +103,13 @@ runner が `execution/` の下へ書く実行記録（`evidence.json`・各ロ�
 
 - 区分: Changed
   - 行の文案: runner が `execution/` の下へ書く実行記録（evidence・各ログ・`job-run.json`・`exec/events`・`exec/trials`・`watch` の記録など）に、その PC の絶対パスを書かないようにした。task worktree は `<worktree>`、本体は `<repo>`、`repos` は `<repo:<name>>`、パッケージは `<specdojo>`、ホームは `~` に置き換え、読み戻す値は読むときに今の PC のパスへ解決する。既存の記録はそのまま読める（PJR-J6YD）。
+
+### 5.8. 統合の後の確かめ（オーケストレーター、2026-12-09）
+
+- run は 3 回止まった。1 回目は executor の手元の単体テスト 2 件が `SPECDOJO_REPO_*` で落ちた（PJR-4FZY の SPL-07）。2 回目はオーケストレーターの再開の指示の文が plan に写されて MD037 に当たった。plan の該当行を直し、3 回目の `--resume` で統合まで通った。
+- 統合先は `specdojo-cli` の `feature/run-records-no-absolute-paths`（`b40b456`・`242836b`）。feature を別の worktree で build し、`node_modules/specdojo` を一時的にそこへ link して `exec smoke --register PJR-JSEY --targets PJR-J6YD` を流した。JSEY は start → review まで通り、その run が commit した記録 6 件（`evidence.json`・`executor.log`・`parent-validation-metrics.jsonl`・`pipeline-state.json`・`plan.md`・`result.md`）に `/workspaces/` と `/home/` の絶対パスは無く、`<repo:cli>` の印が 3 か所に入った。
+- 同じ時刻に commit された PJR-J6YD 自身の記録には絶対パスが残る。直す前の CLI で書かれたもので、既存の記録は直さない方針どおり。
+- `package.json` は差分に無い。確かめた後に feature を `develop` へ `--no-ff` で取り込み（`759f365`）、本体の dist を作り直し、link を戻した。push はしていない。
 
 ## 6. 関連ドキュメント
 

@@ -4,36 +4,49 @@ specdojo:
   type: exec-result
   task_id: PJR-RF1S
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0002
   origin: register
   plan_ref: runs/register/PJR-RF1S/20261209T143128Z-7a576a38/plan.md
   started_at: "2026-12-09T14:31:28.283Z"
-  completed_at: "2026-12-09T15:22:12.546Z"
+  completed_at: "2026-12-09T15:25:24.952Z"
   agent: sonnet-executor
-  block_reason: "resumed executor target path is absent from the cumulative worktree diff: specdojo-lp:CHANGELOG.md (CHANGELOG.md); specdojo exec run --register PJR-RF1S --worktree --resume --resume-from executor (add…"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- LP の Hero、「これから」の本文、およびページの description における CSpE の表記を「継続的仕様工学（Continuous Specification Engineering; CSpE）」に統一し、「これから」の見出しの訳を「継続的仕様工学」に改めました。
-- `CHANGELOG.md` の `## Unreleased` セクションに 1 行追加しました。
-- 個票 `docs/ja/projects/prj-0002/controls/project-register/pjr-rf1s-cspe-japanese-name.md` の作業内容および対応結果を更新しました。
+- CSpE の表記を継続的仕様工学（Continuous Specification Engineering; CSpE）の形に直した 4 ファイルを確認した。今回の再開では specdojo-lp のファイルは変更していない。`target_coverage` の path にリポジトリ名を付けた。
 
 ## 2. 変更ファイル
 
-- `specdojo-lp:CHANGELOG.md`: `## Unreleased` セクションに 1 行追加しました。
+- `specdojo-lp:CHANGELOG.md`: 変更
 - `specdojo-lp:src/components/sections/Hero.astro`: 変更
 - `specdojo-lp:src/components/sections/Roadmap.astro`: 変更
 - `specdojo-lp:src/pages/index.astro`: 変更
 
 ## 3. 申し送り
 
-- 作業 4（specdojo-lp の検証が親の検証として流れたことを run の記録で確かめる）は orchestrator が統合後に実施する。個票では open のまま。
-- 作業4（specdojo-lp の検証が親の検証として流れたことを run の記録で確かめる）は orchestrator が統合後に実施する。個票では open のまま。
+- なし
 
 ## 4. 進め方
 
-対象となる 3 つのファイル（`Hero.astro`, `Roadmap.astro`, `index.astro`）の CSpE 表記を、指示通り「継続的仕様工学（Continuous Specification Engineering; CSpE）」の形式へ変更しました。また、`Roadmap.astro` の見出しについても「継続的仕様工学」へと修正を行いました。あわせて `CHANGELOG.md` への追記と、個票の更新を実施しました。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0002:PJR-RF1S` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------ | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0002:PJR-RF1S` | `specdojo-lp`     | `develop`          | `exec/prj-0002-PJR-RF1S` | merged    | not applicable | `82a4abcef87b1f309d1e9c5b0d2d55773891c949` | 2026-12-09T15:25:32.792Z |
+| `prj-0002:PJR-RF1S` | `specdojo-assets` | `develop`          | `exec/prj-0002-PJR-RF1S` | unchanged | not applicable | not applicable (no changes)                | 2026-12-09T15:25:32.792Z |
+
+<!-- markdownlint-enable MD013 -->

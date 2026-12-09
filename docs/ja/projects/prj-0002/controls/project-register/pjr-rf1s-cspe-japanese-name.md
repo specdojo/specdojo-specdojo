@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-12-09T14:28:48Z"
   due_on: "2026-12-17"
-  block_reason: "resumed executor target path is absent from the cumulative worktree diff: specdojo-lp:CHANGELOG.md (CHANGELOG.md); specdojo exec run --register PJR-RF1S --worktree --resume --resume-from executor (add…"
   derived_from:
     - PJR-B3W9
 ---

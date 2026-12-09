@@ -9,7 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
-  difficulty: medium
+  difficulty: hard
   owner: DEV
   registered_at: "2026-12-07T03:53:54Z"
   due_on: null
@@ -57,12 +57,23 @@ PJR-6MVW（Fable）と PJR-BNMA（sol）の再監査、PJR-R2R4 の監査で「�
    - SPL-09（2026-12-09、S3PZ 作業 9）: `specdojo-cli` の `deploy.yml` の stable のビルドで、製品の文書から prj-0001 への wikilink 172 件が `[[...]]` のまま公開された（`[external-links]` の警告 174 件、`[project-nav]` 2 件）。CI が `external_projects` の `../specdojo-specdojo` を置いていないため。`source_url` も存在しない `develop` ブランチを指していた。直しは `specdojo-cli` の `feature/docs-site-project-repo-links`（`dff02c0`、未 push・保護された workflow と設定のため利用者の承認待ち）。next の版は `site/next` ブランチが無く組み立てられていない。
 2. 量が多い指摘（NAM-10・SOL-06 など）は、別の todo に分けてよい。分けた場合はその ID を対応結果に書く。
 3. 変えたリポジトリで、`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` が通る。`npm test` の全件は親の検証で確かめる。
+4. SPL-07 を最初に直す。Vitest の共通の setup で、`GIT_DIR` などと同じくテストの読み込みの前に `SPECDOJO_REPO_` で始まる環境変数を外し、`tests/repo/` の横断テストで確かめる。直すまでの間、executor が手元で流す単体テストは `SPECDOJO_REPO_` で始まる変数を外して流す。
+5. SPL-09 は直しが `specdojo-cli` の `feature/docs-site-project-repo-links` にあるため、この項目では変えない。対応結果に「別ブランチで済み」と書く。
+6. POL-05（`SECURITY.md`・issue と PR の雛形を置くか）は方針の判断のため、置く案と置かない案の利点と欠点を個票の対応結果と報告の `handoff` に書き、ファイルは置かない。
+7. 保護された設定（`lefthook.yml`・`.specdojo/` の設定・`package.json`・workflow など。NEW-09 と SPL-04 が当たる）は executor が書き換えず、変更の案を個票の対応結果と報告の `handoff` に書く。反映は利用者の承認のもとオーケストレーターが行う。
+8. `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作って区分と行の文案を書く（prj-0001 の運用メモの決まり）。
+9. runner のコードを変えたときは、統合の後にオーケストレーターが dist を作り直して JSEY の smoke を流して確かめる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                            | 担当                  | 状態 | メモ |
+| --- | ----------------------------------------------------------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | SPL-07 を直す（Vitest の共通の setup で `SPECDOJO_REPO_` で始まる変数を外す）                   | executor              | open | -    |
+| 2   | `specdojo-cli` の指摘（NAM・URL・OTH・STR・NEW・SOL・SPL-01〜03・05・06・08）を直すか理由を書く | executor              | open | -    |
+| 3   | POL-05 と保護された設定（NEW-09・SPL-04）の案を書く                                             | executor              | open | -    |
+| 4   | 量が多い指摘を分けたときは、分けた todo の ID を書く                                            | executor              | open | -    |
+| 5   | 統合の後に確かめる（runner を変えたら JSEY の smoke）                                           | specdojo-orchestrator | open | -    |
+| 6   | 保護された設定の案を、利用者の承認のもと反映する                                                | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 

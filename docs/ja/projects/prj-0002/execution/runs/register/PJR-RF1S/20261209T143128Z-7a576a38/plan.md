@@ -75,4 +75,11 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - `src/components/sections/Hero.astro` の CSpE の段落は、1 行目を「SpecDojo は、継続的仕様工学（Continuous Specification Engineering;」で終え、2 行目を「CSpE）の道場です。」で始める（字下げは前後の行と同じ 8 文字）。
 - `src/components/sections/Roadmap.astro` の CSpE の本文は、「Specification」だけの行を「Specification Engineering;」に改め、次の行を「CSpE）は、」で始める（字下げは前後の行と同じ 6 文字）。ほかの行と CHANGELOG は変えない。
 
+## 再開の指示（2026-12-09T15:24:59.799Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 成果物（specdojo-lp の `CHANGELOG.md`・`src/components/sections/Hero.astro`・`src/components/sections/Roadmap.astro`・`src/pages/index.astro`）は完了条件どおりに直っており、prettier の形にも合っている。これらを変えない。
+- 前回の再開は、evidence の `target_coverage` で specdojo-lp のファイルの `path` をリポジトリ名なし（例: `CHANGELOG.md`）で書いたため、runner が差分と照らせず止まった。specdojo-lp のファイルの `path` は、plan の指示どおり `specdojo-lp:CHANGELOG.md` のようにリポジトリ名を付けて書く。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0002/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

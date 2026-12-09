@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
@@ -32,7 +32,7 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 
 | No  | 作業                        | 担当 | 状態 | メモ                                                      |
 | --- | --------------------------- | ---- | ---- | --------------------------------------------------------- |
-| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-D209 の統合後の実行（2026-12-09 08:40 JST）を記録した |
+| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-J6YD の統合後の実行（2026-12-09 20:25 JST）を記録した |
 
 ## 4. 対応結果
 
@@ -153,8 +153,9 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-12-08 23:23 | PJR-VC41 | sonnet-executor        |
 | 2026-12-09 00:50 | PJR-C9ST | sonnet-executor        |
 | 2026-12-09 08:40 | PJR-D209 | sonnet-executor        |
+| 2026-12-09 20:25 | PJR-J6YD | sonnet-executor        |
 
-今回の確認対象は、対象一覧のうち最も新しく統合された PJR-D209 とした（exec commit `8265b3d5`、2026-12-09 08:35 JST）。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
+今回の確認対象は、対象一覧のうち最も新しく統合された PJR-J6YD とした（exec commit `0180cbc6`、2026-12-09 20:22 JST）。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
 
 申し送り: executor が変更した成果物は本個票のみ。親 runner の検証（lint-ts・lint-fm・lint-md・lint-mermaid・lint-d2・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。
 

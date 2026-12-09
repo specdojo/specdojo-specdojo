@@ -9,8 +9,10 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  difficulty: hard
   owner: DEV
   registered_at: "2026-12-09T12:04:48Z"
+  due_on: "2026-12-17"
   derived_from:
     - PJR-4FZY
 ---
@@ -28,13 +30,19 @@ SPL-06。cli を変えない exec run --register でも、specdojo-cli の devel
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 例に挙がった `cli:6b0cbb4`・`cli:539264b` がなぜ cli の develop に入ったかを、それぞれの親・プロダクトのブランチの起点・統合先の位置から確かめ、原因を個票の対応結果に書いている。`productMergeState` が祖先のブランチの merge を飛ばすのに入った理由を含める。
+- cli を変えない `exec run --register` では、プロダクトのリポジトリの統合先に、tree の変わらない merge の commit が入らない。直し方は、merge の前に `git merge-tree` の結果の tree が統合先の tree と同じなら merge しない形を基本とし、原因に合わせて変えてよい。
+- cli を変える run の統合と、統合先の取り込み（`merge integration target before resume` など）の既存の動きは変えない。
+- 中身の無い merge を飛ばす場合と、中身のある merge を行う場合の両方をテストで確かめている。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）が通る。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                        | 担当                  | 状態 | メモ                       |
+| --- | --------------------------------------------------------------------------- | --------------------- | ---- | -------------------------- |
+| 1   | 6b0cbb4・539264b の入り方を履歴で確かめ、原因を書く                         | executor              | open | -                          |
+| 2   | 中身の無い merge を入れないように直し、テストを足す                         | executor              | open | -                          |
+| 3   | feature ブランチを cli の develop へ取り込み、cli を変えない run で確かめる | specdojo-orchestrator | open | 次の cli を変えない run で |
 
 ## 5. 対応結果
 

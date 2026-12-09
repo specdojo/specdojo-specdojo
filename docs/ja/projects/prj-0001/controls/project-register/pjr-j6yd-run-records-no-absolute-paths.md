@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j6yd-run-records-no-absolute-paths
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T22:49:57Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-09T11:27:10Z"
+  conclusion: 実行記録を書く前に絶対パスを印へ置き換え、読み戻す値は読むときに解決するようにした。JSEY の smoke の記録に絶対パスが無いことを確かめ、specdojo-cli の develop へ取り込んだ
 ---
 
 # PJR-J6YD 実行記録に絶対パスを残さない

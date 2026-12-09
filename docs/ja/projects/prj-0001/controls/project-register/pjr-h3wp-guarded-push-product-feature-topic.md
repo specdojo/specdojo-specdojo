@@ -31,7 +31,15 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `guarded-push` は、プロダクトリポジトリ（`--repo <name>`）に限って `feature/<topic>` を受け付ける。`feature/<project-id>/<topic>` も互換のため受け付け続ける。project リポジトリでは今までどおり `feature/<project-id>/<topic>` だけを受け付ける。
+- `<topic>` の形（空でない・`/` を含んでよいか・使える文字）は executor が既存の `hotfix/<topic>` の扱いに合わせて決め、理由を個票の対応結果に書く。
+- 統合ブランチ・`main`・`release/*`・`exec/*`・タグを送らない、早送りの push だけ、`--dry-run` で範囲と件数を示す、という今の安全の検査は変えない。
+- 単体テストで、プロダクトリポジトリの `feature/<topic>` が通ること、project リポジトリの `feature/<topic>` が止まること、`feature/` だけや `main` などが今までどおり止まることを確かめる。
+- コマンドリファレンスの `guarded-push` の説明を新しい範囲に合わせる。
+- 保護された設定・規範の文書（specdojo-specdojo と specdojo-cli の CLAUDE.md・オーケストレーターの定義・運用メモの push の範囲）は executor が書き換えず、直す文面の案を個票の対応結果と報告の `handoff` に書く。反映は利用者の承認のもとオーケストレーターが feature ブランチで行う。
+- 型検査・lint・単体テストを作業の中で流し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作って区分と行の文案を書く（prj-0001 の運用メモの決まり）。
+- 統合の後、オーケストレーターが dist を作り直し、`npx specdojo guarded-push --project prj-0001 --repo cli --dry-run` を `feature/<topic>` のブランチで流して範囲の検査を通ることを確かめる（push は利用者の承認を得てから）。
 
 ## 4. 作業内容
 

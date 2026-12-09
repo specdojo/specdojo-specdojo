@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-h3wp-guarded-push-product-feature-topic
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T23:15:05Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-09T10:38:16Z"
+  conclusion: guarded-push がプロダクトリポジトリの feature/`<topic>`（1 段）を送れるようにした。dry-run で範囲の内外を確かめ、specdojo-cli の develop へ取り込んだ。保護された文書の反映は利用者の承認待ち
 ---
 
 # PJR-H3WP guarded-push でプロダクトリポジトリの feature/`<topic>` を送れるようにする

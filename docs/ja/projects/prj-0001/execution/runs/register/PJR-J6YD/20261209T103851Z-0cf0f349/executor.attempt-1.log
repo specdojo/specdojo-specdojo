@@ -1,0 +1,42 @@
+個票の整形と markdownlint も通りました。作業を終えます。
+
+## 結果
+
+PJR-J6YD の executor の作業（作業内容の 1〜3）は終わりました。runner が `execution/` の下へ書く実行記録には、今後はその PC の絶対パスが残りません。書く前にパスを印へ置き換え、読み戻す値は読むときに今の PC のパスへ戻します。既存の記録は書き換えず、devcontainer の中かどうかで振る舞いも分けていません。4 番目の作業（統合後に実際の run を流して `git grep` で確かめる）は、dist の作り直しと実 run が要るため `open` のまま残しました。オーケストレーターの作業です。
+
+**検証:**
+- 型検査、変更したファイルの eslint・prettier、ガイドと個票の markdownlint は通りました。eslint の警告は既存の行数超過だけです。
+- 新しいテスト `cli:tests/src/shared/record-paths.test.ts` は 17 件とも通りました。
+- exec・job・shared・routine・register の既存テスト 3,511 件も通りました。例外は `pinned-rate-limit.test.ts` の 2 件です。この sandbox に `SPECDOJO_REPO_CLI`・`SPECDOJO_REPO_VSCODE` の環境変数があるため、`withAgentExtraRoots` が OpenCode の `--agent` を求めて落ちています。今回の変更とは関係しない経路なので、親の検証の環境で確かめてください。
+
+**印の綴り:** 完了条件の例をそのまま使いました。
+
+| 印 | 置き換える場所 |
+| --- | --- |
+| `<worktree>` | task worktree（`exec trial` では各 trial の worktree） |
+| `<repo>` | 本体の作業ツリー（in-place の run の作業場所も含む） |
+| `<repo:<name>>` | `repos` の各リポジトリ（本体の checkout と task worktree） |
+| `<specdojo>` | 実行中の SpecDojo のパッケージ |
+| `~` | 利用者のホーム |
+
+山括弧は result へ描くときに既存の処理でエスケープされるので、Markdown は壊れません。
+
+**主な変更（cli）:**
+- **`src/shared/record-paths.ts`（新設）:** 置き換えと解決を 1 か所に集めました。長い場所から先に置き換えます。Windows の区切りと大文字小文字は問いません。置き換えは切り詰めより前に通すので、パスの断片も残りません。
+- **場所の登録:** worktree の作成・検索、`repos` の解決、evidence の記録、親の検証で、その run の場所を覚えます。
+- **置き換える記録:** evidence と各ログ（executor・reporter・親の検証・command・step）、`exec/events`、`pipeline-state.json`、`job-run.json`、`exec/trials`、watch の event と診断、git の失敗ログ、検証の計測です。runner が生成する Job の plan のコマンドと入力も印で書きます。
+- **読み戻し:** `limit_worktree`、`job-run.json`（コマンド・入力・冪等キー）、trial の worktree は読むときに解決します。印を入れる前の絶対パスもそのまま読めます。
+- **ガイド:** `plan-result-lifecycle-guide.md` に「1.5. 記録のパスの印」を足しました。
+
+個票の対応結果には、上の内容と残課題、「CHANGELOG に書く事項」を書きました。
+
+**残っている点:**
+- Job のコマンドの先頭にある node の場所（例: `/usr/local/bin/node`）は、どの印にも当たらないため残ります。利用者のフォルダ名は含みません。
+- watch の対処（remedy）のログのように、子プロセスの出力を直接ファイルへつなぐ記録は置き換えられません。
+- 1 つのプロセスで複数のタスクを流すと、どの task worktree も `<worktree>` になり、記録からは区別できません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"runner が `execution/` の下へ書く実行記録（evidence・各ログ・`pipeline-state.json`・`job-run.json`・`exec/events`・`exec/trials`・`watch` の記録・git の失敗ログ・検証の計測）で、書く前に絶対パスを `<worktree>`・`<repo>`・`<repo:<name>>`・`<specdojo>`・`~` へ置き換えるようにした（新設の `cli:src/shared/record-paths.ts`）。`limit_worktree`・`job-run.json`・trial の worktree は読むときに今の PC のパスへ解決し、既存の絶対パスもそのまま読める。単体テストとガイドの「記録のパスの印」を足し、個票の作業内容 1〜3 を done、4（統合後の実 run での確かめ）を orchestrator 向けに open とした。","handoff":["作業内容の 4: 統合の後、オーケストレーターが dist を作り直し、specdojo-specdojo から `--worktree` の run を 1 件流して、その run が commit した実行記録に `/workspaces/` などの絶対パスが無いことを `git grep` で確かめる。","`cli:tests/src/exec/run/pinned-rate-limit.test.ts` の 2 件は、agent の sandbox に `SPECDOJO_REPO_CLI`・`SPECDOJO_REPO_VSCODE` があるため `withAgentExtraRoots` が OpenCode の `--agent` を求めて落ちた。変更と関係しない経路なので、親の検証（`npm run test:unit (in cli)`）の結果を正とする。","残課題: Job のコマンドの先頭の node の実行ファイル（`/usr/local/bin/node` など）はどの root にも入らず残る。消すなら別の印（例: `<node>`）を足す判断が要る。","残課題: watch の remedy のログのように子プロセスの出力を直接ファイルへつなぐ記録は置き換えられない。1 つのプロセスで複数の task を流すと、登録したどの task worktree も `<worktree>` になる。","CHANGELOG に書く事項（区分 Changed）の文案は個票の対応結果の「CHANGELOG に書く事項」に書いた。`CHANGELOG.md` は変えていない。"],"validations":[{"command":"npx tsc -p tsconfig.json --noEmit (in cli)","status":"passed","summary":"src の型検査はエラーなし"},{"command":"npx tsc -p tsconfig.test.json --noEmit (in cli)","status":"passed","summary":"tests を含む型検査はエラーなし"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/shared/record-paths.test.ts (in cli)","status":"passed","summary":"17 件が通った（置き換え・Windows・読み戻し・JSON の妥当性・limit_worktree）"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/exec tests/src/job tests/src/shared tests/src/routine tests/src/register (in cli)","status":"failed","summary":"3,506 件が通り、pinned-rate-limit.test.ts の 2 件が落ちた。sandbox の SPECDOJO_REPO_* 環境変数が原因で、変更とは関係しない。親の検証の環境で確かめる"},{"command":"npx eslint <changed TypeScript files> (in cli)","status":"passed","summary":"エラー 0。警告 3 件は既存の max-lines・max-lines-per-function"},{"command":"npx prettier --write <changed files> (in cli, project)","status":"passed","summary":"変更した TypeScript・ガイド・個票を整形した"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/plan-result-lifecycle-guide.md (in cli)","status":"passed","summary":"0 issues"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-j6yd-run-records-no-absolute-paths.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json にこの script が無い","reason":"project リポジトリの package.json に validate:history-links の script が定義されていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

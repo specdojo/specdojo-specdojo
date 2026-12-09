@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: high
+  difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T14:38:13Z"
   due_on: "2026-12-09"
@@ -20,7 +21,7 @@ specdojo:
 
 ## 1. 概要
 
-specdojo-cli の Windows の CI（Onboarding / windows-git-bash）で、repo-worktree-paths.test.ts の 3 件と record-paths.test.ts の 4 件が、POSIX の絶対パスの期待値のため失敗する。0.15.1 の公開の PR #1 が止まっている
+specdojo-cli の Windows の CI（`Onboarding / windows-git-bash`）で、ユニットテスト 7 件が POSIX の絶対パス（`/work/...`）を前提にしているため失敗する。0.15.1 の公開の PR #1 がこの必須チェックで止まっている。テストを、実行している OS の絶対パスで組み立てる形に直す。
 
 ## 2. 入力
 
@@ -30,13 +31,19 @@ specdojo-cli の Windows の CI（Onboarding / windows-git-bash）で、repo-wor
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `tests/src/grade/repo-worktree-paths.test.ts` の `read-only agent roots` の 3 件（claude・copilot・opencode）が、Windows でも通る形になっている。テストのルートを `resolve` などで OS の絶対パスから作り、期待値も同じ値から組み立てる。claude の `Edit(...)`・copilot の `write(...)`・opencode の `external_directory` のキーの形は、実装（`src/grade` と `src/orchestrator/launch.ts` の該当の関数）が Windows で返す形に合わせる。
+- `tests/src/shared/record-paths.test.ts` の 4 件（`maskRecordValue / recordJson` の `replaces paths in nested JSON values and keeps the record valid JSON`、`registered roots` の `keeps <repo> for an in-place run ...`・`marks the task worktree and the product repositories of a task`・`applies the replacement after credential redaction`）が、登録するルートと入力の文字列を同じ OS の絶対パスから作る形になっている。
+- 直したテストが、Linux で前と同じ中身を確かめている（期待値の印 `<worktree>`・`<repo>`・`<repo:cli>`・`<specdojo>`・`~` と、置き換えた後の文字列の形は変えない）。
+- `src/` の実装は変えない。実装を変えないと Windows で通せないと分かった場合は、変えずに止めて、理由と変更の案を個票の対応結果に書く。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`（cli）が通る。Windows での確かめは、オーケストレーターが push の後の CI（`Onboarding / windows-git-bash`）で行う。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                               | 担当                  | 状態 | メモ                                  |
+| --- | ---------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------- |
+| 1   | 失敗した 7 件のテストを、OS の絶対パスから組み立てる形に直す                       | executor              | open | `src/` は変えない                     |
+| 2   | Linux で 2 つのテストファイルを流し、前と同じ中身を確かめていることを確かめる      | executor              | open | 親の検証で `test-unit` も通す         |
+| 3   | cli の feature ブランチを develop へ取り込み、push の後に Windows の CI を確かめる | specdojo-orchestrator | open | 通れば PR #1 の公開のスクリプトを再開 |
 
 ## 5. 対応結果
 

@@ -30,7 +30,11 @@ specdojo-cli の Windows の CI（`Onboarding / windows-git-bash`）で、ユニ
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `tests/src/grade/repo-worktree-paths.test.ts` の `read-only agent roots` の 3 件（claude・copilot・opencode）が、Windows でも通る形になっている。テストのルートを `resolve` などで OS の絶対パスから作り、期待値も同じ値から組み立てる。claude の `Edit(...)`・copilot の `write(...)`・opencode の `external_directory` のキーの形は、実装（`src/grade` と `src/orchestrator/launch.ts` の該当の関数）が Windows で返す形に合わせる。
+- `tests/src/shared/record-paths.test.ts` の 4 件（`maskRecordValue / recordJson` の `replaces paths in nested JSON values and keeps the record valid JSON`、`registered roots` の `keeps <repo> for an in-place run ...`・`marks the task worktree and the product repositories of a task`・`applies the replacement after credential redaction`）が、登録するルートと入力の文字列を同じ OS の絶対パスから作る形になっている。
+- 直したテストが、Linux で前と同じ中身を確かめている（期待値の印 `<worktree>`・`<repo>`・`<repo:cli>`・`<specdojo>`・`~` と、置き換えた後の文字列の形は変えない）。
+- `src/` の実装は変えない。実装を変えないと Windows で通せないと分かった場合は、変えずに止めて、理由と変更の案を個票の対応結果に書く。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`（cli）が通る。Windows での確かめは、オーケストレーターが push の後の CI（`Onboarding / windows-git-bash`）で行う。
 
 ## 4. 作業内容
 

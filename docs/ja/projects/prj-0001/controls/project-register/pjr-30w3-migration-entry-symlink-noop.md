@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-08T14:50:58Z"
+  completed_at: "2026-12-09T12:07:57Z"
+  conclusion: 移行の入口 4 つの判定を実体のパスで比べる形にした。specdojo-specdojo の node_modules/specdojo の symlink を通した起動で --dry-run の報告が出ることを確かめ、specdojo-cli の develop へ取り込んだ
   derived_from:
     - PJR-NTFS
 ---

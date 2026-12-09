@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0002:pjr-6178-notice-records-migration-0-15
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-09T13:48:56Z"
+  completed_at: "2026-12-09T13:50:10Z"
+  conclusion: 記録は 0.15 の置き場へ移し終え、残った空の result を消した。dry-run 全段 0 件・validate 通過・doctor のお知らせ消失を確かめた
 ---
 
 # PJR-6178 実行記録を 0.15.0 の置き場と名前へ移す

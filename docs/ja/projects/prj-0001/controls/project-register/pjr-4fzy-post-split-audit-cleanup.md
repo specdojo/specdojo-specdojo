@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4fzy-post-split-audit-cleanup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-07T03:53:54Z"
   due_on: null
+  completed_at: "2026-12-09T12:21:19Z"
+  conclusion: 移した後の監査の指摘 23 件を、直す・分ける・別ブランチで済みに振り分けた。保護された設定と POL-05 は利用者の承認で反映し、各 develop へ取り込んだ
   derived_from:
     - PJR-6MVW
     - PJR-BNMA

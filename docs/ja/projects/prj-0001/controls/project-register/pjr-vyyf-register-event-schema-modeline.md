@@ -39,15 +39,20 @@ SPL-05。event のファイルの 1 行目の yaml-language-server の schema �
 
 ## 4. 作業内容
 
-| No  | 作業                                                                      | 担当                  | 状態 | メモ                         |
-| --- | ------------------------------------------------------------------------- | --------------------- | ---- | ---------------------------- |
-| 1   | schema への相対パスを event の置き場から求める関数を作り、4 か所で使う    | executor              | open | -                            |
-| 2   | ソースのリポジトリと導入したリポジトリの形のユニットテストを足す          | executor              | open | -                            |
-| 3   | feature ブランチを cli の develop へ取り込み、手元で 1 件記帳して確かめる | specdojo-orchestrator | open | specdojo-specdojo で確かめる |
+| No  | 作業                                                                      | 担当                  | 状態 | メモ                           |
+| --- | ------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------ |
+| 1   | schema への相対パスを event の置き場から求める関数を作り、4 か所で使う    | executor              | done | `registerEventsSchemaModeline` |
+| 2   | ソースのリポジトリと導入したリポジトリの形のユニットテストを足す          | executor              | done | events-schema-modeline.test.ts |
+| 3   | feature ブランチを cli の develop へ取り込み、手元で 1 件記帳して確かめる | specdojo-orchestrator | open | specdojo-specdojo で確かめる   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli:src/register/events.ts` に `registerEventsSchemaModeline(eventPath)` を追加し、固定の `REGISTER_EVENTS_SCHEMA_MODELINE` を廃止した。event のファイルから上位の `.git` を持つルートを求め、ルートに `docs/specdojo/schemas/v1/register-events.schema.yaml` があればそれを、なければ `node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml` を相対パスで指す（symlink は解決しない）。
+- `serializeRegisterEvents`・`appendRegisterEvent`・`unionRegisterEventLogs` に任意の `eventPath` を足し、`core.ts`・`renumber.ts`・`create-commands.ts`・`event-merge.ts`（呼び出しは `exec/worktree-ops-merge.ts`）が渡す。同期ブランチの worktree でも、その worktree のルートから求まる。
+- `eventPath` を省くと modeline は付けない（ユニットテストの内部用途のみ）。ルートが見つからない場合も付けない。
+- 既存 event は次の追記で 1 行目が書き直される（テストで確認）。まとめての書き直しはしていない。
+- テスト: `cli:tests/src/register/events-schema-modeline.test.ts`（ソース形・導入形・symlink・追記時の書き直し）。
+- 残課題: 作業 3（cli develop への取り込みと specdojo-specdojo での記帳確認）は orchestrator が行う。
 
 ## 6. 関連ドキュメント
 

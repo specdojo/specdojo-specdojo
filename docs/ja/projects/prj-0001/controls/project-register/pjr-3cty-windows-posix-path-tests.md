@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T14:38:13Z"
   due_on: "2026-12-09"
+  completed_at: "2026-12-09T21:55:00Z"
+  conclusion: "Windows で POSIX の絶対パスを前提にしたテスト 7 件を直し、PR #1 の Windows の CI が通った"
   derived_from:
     - PJR-W1DB
 ---

@@ -20,7 +20,7 @@ specdojo:
 
 ## 1. 概要
 
-specdojo-cli の Windows の CI（Onboarding / windows-git-bash）で、repo-worktree-paths.test.ts の 3 件と record-paths.test.ts の 4 件が、POSIX の絶対パスの期待値のため失敗する。0.15.1 の公開の PR #1 が止まっている
+specdojo-cli の Windows の CI（`Onboarding / windows-git-bash`）で、ユニットテスト 7 件が POSIX の絶対パス（`/work/...`）を前提にしているため失敗する。0.15.1 の公開の PR #1 がこの必須チェックで止まっている。テストを、実行している OS の絶対パスで組み立てる形に直す。
 
 ## 2. 入力
 

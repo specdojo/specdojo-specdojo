@@ -1,0 +1,54 @@
+---
+specdojo:
+  id: prj-0001:pjr-ap0p-prj-0002-index-build-missing-register
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: issue
+  item_status: open
+  priority: high
+  registered_at: "2026-12-09T14:44:17Z"
+---
+
+# PJR-AP0P prj-0002 の develop で index の生成が prj-0001 の登録簿の一覧の欠けで止まる
+
+## 1. 課題内容
+
+prj-0002 の develop は prj-0001 の文書を持つが、設定の projects に prj-0001 が無いため一覧が作られず、specdojo build の index の段が止まる。exec run の worktree の準備も止まり、prj-0002 の run が流せない
+
+## 2. 入力
+
+- 由来: prj-0002:PJR-RF1S の exec run --register --worktree（2026-12-09）が、worktree の準備の specdojo build で止まった。prj-0001:PJR-S3PZ の作業 13 で行った prj-0002 の移動の後の構成で起きる
+- エラー: index build が「Generated project register index is missing or invalid: ja/projects/prj-0001/controls/project-register/generated/pjr-index.md」で exit 1。register build と yaml-pages build は通る
+- 原因: specdojo-specdojo の project/prj-0002/develop は prj-0001 の develop から分かれたため docs/ja/projects/prj-0001 の 27,355 ファイルを持つ。prj-0002 の設定の projects は prj-0002 だけで、prj-0001 は `external_projects` のため register build が prj-0001 の一覧を作らない。index の生成（specdojo-cli の src/docs/doc-index.ts）は docs の下の controls/project-register のすべてに generated/pjr-index.md を求め、除外の設定が無い
+- 選択肢（prj-0002 の indie の判断、2026-12-09）: B を推す。本体の index の生成を、設定に無い project の登録簿を飛ばすように直す。A（prj-0002 の develop から prj-0001 の文書を外す）は prj-0001 の develop の取り込みの運用に関わるため、採るかは prj-0001 で判断する。prj-0002 の文書 9 件に prj-0001 への wikilink がある。C（prj-0002 の projects に prj-0001 を足す）は分担の決まりに反するため採らない
+- 影響: prj-0002 の PJR-RF1S は waiting で、worktree prj-0002-PJR-RF1S を残している。直った版を受け取ったら prj-0002 の側で exec resume する。prj-0002 の PJR-B3W9（親の検証の確かめ）も待つ
+
+## 3. 影響範囲
+
+| 観点         | 影響   |
+| ------------ | ------ |
+| スコープ     | _TODO_ |
+| スケジュール | _TODO_ |
+| コスト       | _TODO_ |
+| 品質         | _TODO_ |
+| 関係者       | _TODO_ |
+
+## 4. 対応方針
+
+| 項目     | 内容   |
+| -------- | ------ |
+| 原因     | _TODO_ |
+| 対応策   | _TODO_ |
+| 依存事項 | _TODO_ |
+| 完了条件 | _TODO_ |
+
+## 5. 対応結果
+
+_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

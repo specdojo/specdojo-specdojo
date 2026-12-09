@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8194b443b716435b935071a1a66fc0fd
+  ts: "2026-10-23T23:38:52Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: LP の plan モードとの対比の文面を直す
+    - field: description
+      from: ""
+      to: PJR-0WFV で LP の「register の考え方」に加えた plan モードとの対比のうち、状態の遷移の行の「会話終了や時間経過とともに消去」を事実に合わせ、主語のない冒頭の一文を読みやすく直す
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: UX
+    - field: registered
+      from: ""
+      to: "2026-10-24"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-0WFV"]'
+- v: 1
+  id: reg_f6bcd3b98ba44ab9acbeb8fcbd7c73cb
+  ts: "2026-10-23T23:39:25Z"
+  action: start
+  actor: qwen-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_8194b443b716435b935071a1a66fc0fd
+- v: 1
+  id: reg_4aeb80406eb749d597a568ef747c7852
+  ts: "2026-10-23T23:53:56Z"
+  action: wait
+  actor: qwen-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "agent exited with non-zero code: executor validation failed or not run: npm run format:check, npm run build"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "agent exited with non-zero code: executor validation failed or not run: npm run format:check, npm run build"
+  previous_event_id: reg_f6bcd3b98ba44ab9acbeb8fcbd7c73cb
+- v: 1
+  id: reg_d4a1a342672c487783f564f3d5b4110b
+  ts: "2026-10-23T23:57:27Z"
+  action: start
+  actor: flash-high-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "agent exited with non-zero code: executor validation failed or not run: npm run format:check, npm run build"
+      to: "-"
+  previous_event_id: reg_4aeb80406eb749d597a568ef747c7852
+- v: 1
+  id: reg_d56291ec7e0a48329977f69a4e680354
+  ts: "2026-10-24T00:10:55Z"
+  action: review
+  actor: flash-high-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d4a1a342672c487783f564f3d5b4110b
+- v: 1
+  id: reg_911e3a6e881b411eae9f664391588393
+  ts: "2026-10-24T00:13:11Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分が完了条件の文と一致し、RegisterTypes.astro だけの変更であること、LP の format:check・typecheck・lint:ts・build と親の検証が通ったことを確かめた。1 回目の qwen-executor は specdojo-lp を読めず止まったため、flash-high-executor で流し直した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-10-24"
+    - field: conclusion
+      from: "-"
+      to: LP の plan モードとの対比で、状態の遷移の行の plan の欄を「状態管理なし」にし、冒頭の段落を「register は、1 件を早く仕上げる道具ではなく、…台帳です。AI ツールの plan モードは段取りの下書きとして、register と補い合います。」に直した（specdojo-lp の 6a6a287）
+  previous_event_id: reg_d56291ec7e0a48329977f69a4e680354

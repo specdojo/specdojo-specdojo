@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_879ace95119b42779d860052465d7419
+  ts: "2026-10-12T04:53:43Z"
+  action: add
+  actor: orchestrator
+  from_status: null
+  to_status: open
+  reason: PJR-HEPK のレビューから、他のツールとの使い分けを LP で説明する必要があると判断した
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: LP に「何に困ったら何を使うか」の使い分けを加える
+    - field: description
+      from: ""
+      to: GitHub Issues・agent の plan・Spec Kit・Kiro・OpenSpec・Beads / Gas Town と SpecDojo を、優劣ではなく困りごとから選べる形で LP に示す。GitHub Issues とは補完関係とし、issue を agent に渡せる具体的な todo へ落とすときに register を使う流れを示す
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-10-12"
+    - field: due
+      from: ""
+      to: "2026-10-31"
+- v: 1
+  id: reg_d88b24327229478f9b4723216d7916f8
+  ts: "2026-10-12T05:19:34Z"
+  action: start
+  actor: codex-expert-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_879ace95119b42779d860052465d7419
+- v: 1
+  id: reg_f1a6bea90a314733b2e13ae657ba33f3
+  ts: "2026-10-12T05:29:37Z"
+  action: review
+  actor: codex-expert-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d88b24327229478f9b4723216d7916f8
+- v: 1
+  id: reg_5874a9d710534162985ea361f4f6b49f
+  ts: "2026-10-12T05:31:52Z"
+  action: start
+  actor: codex-expert-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_f1a6bea90a314733b2e13ae657ba33f3
+- v: 1
+  id: reg_2ff38f6193f9447288b6cf1bfb5d7d3d
+  ts: "2026-10-12T05:38:51Z"
+  action: wait
+  actor: codex-expert-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: 'agent exited with non-zero code: executor validation failed or not run: npx prettier --write "$SPECDOJO_REPO_SPECDOJO_LP/src/pages/index.astro"'
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: 'agent exited with non-zero code: executor validation failed or not run: npx prettier --write "$SPECDOJO_REPO_SPECDOJO_LP/src/pages/index.astro"'
+  previous_event_id: reg_5874a9d710534162985ea361f4f6b49f
+- v: 1
+  id: reg_d0a7a77242bc49cabf4f3cf333ea9448
+  ts: "2026-10-12T06:01:03Z"
+  action: review
+  actor: orchestrator
+  from_status: waiting
+  to_status: review
+  reason: executor 検証の記録形式の判定で run が止まったため、利用者の承認を得て orchestrator が統合した（specdojo-lp 6b431cd）。ビルドは sandbox 外で確認済み
+  changes:
+    - field: status
+      from: waiting
+      to: review
+    - field: block_reason
+      from: 'agent exited with non-zero code: executor validation failed or not run: npx prettier --write "$SPECDOJO_REPO_SPECDOJO_LP/src/pages/index.astro"'
+      to: "-"
+  previous_event_id: reg_2ff38f6193f9447288b6cf1bfb5d7d3d
+- v: 1
+  id: reg_6f8195e92d8f4527904574f5c6016f92
+  ts: "2026-10-12T12:09:39Z"
+  action: close
+  actor: BA
+  from_status: review
+  to_status: done
+  reason: BA が統合の結果とビルドの確認を受けて完了と判断した。2 回目の run は orchestrator が runner の代わりに統合した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-10-12"
+    - field: conclusion
+      from: "-"
+      to: LP に「何に困ったら、何を使う？」の節（困りごと 6 行の表、GitHub Issues との補完関係、日付と出典リンク）を加え、specdojo-lp の main へ統合した（6b431cd）
+  previous_event_id: reg_d0a7a77242bc49cabf4f3cf333ea9448

@@ -29,13 +29,23 @@ migrate-records.js の入口の判定（import.meta.url と process.argv[1] の�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 配布する移行の入口（`cli:src/migrations/` の `migrate-records.ts`・`migrate-run-records.ts`・`migrate-record-layout.ts`・`migrate-trial-records.ts`）は、`node_modules/specdojo` が symlink（npm link・pnpm）を通して起動されても、実体のパスから起動したときと同じに動く。入口の判定は両方のパスの実体（`realpath`）で比べる。判定を 1 か所の関数にまとめるかは executor が決め、理由を個票の対応結果に書く。
+- import されただけのとき（テストや別の入口から読み込まれたとき）は、今までどおり本処理を動かさない。
+- 統合テストで、一時ディレクトリに作った symlink を通して `migrate-records.js --dry-run` を起動すると JSON の報告が出て、実体のパスから起動したときと同じ内容になることを確かめる。ほかの 3 つの入口も同じ形で確かめる。
+- `cli:tools/` の `.mjs`（`check-register-push.mjs` など同じ形の判定を持つもの）は、symlink を通して起動される使い方があるかを確かめ、直すか直さない理由を個票の対応結果に書く。
+- 移行のお知らせや移行の手順を書いた文書に、symlink の環境では実体のパスで流すよう案内している箇所があれば、新しい振る舞いに合わせる。
+- 型検査・lint・単体テストを作業の中で流し、親の検証を通す。executor が手元で流す単体テストは、`SPECDOJO_REPO_` で始まる環境変数を外して流す（PJR-4FZY の SPL-07）。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作って区分と行の文案を書く（prj-0001 の運用メモの決まり）。
+- 統合の後、オーケストレーターが dist を作り直し、specdojo-specdojo で `node node_modules/specdojo/dist/migrations/migrate-records.js --project prj-0001 --dry-run`（symlink を通す起動）が JSON の報告を出すことを確かめる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                     | 担当                  | 状態 | メモ |
+| --- | ------------------------------------------------------------------------ | --------------------- | ---- | ---- |
+| 1   | 移行の入口 4 つの判定を実体のパスで比べる形に直す                        | executor              | open | -    |
+| 2   | symlink を通した起動の統合テストを足す                                   | executor              | open | -    |
+| 3   | `tools/` の同じ形の判定を確かめ、直すか理由を書く                        | executor              | open | -    |
+| 4   | 統合の後に symlink を通した起動で `--dry-run` の報告が出ることを確かめる | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 

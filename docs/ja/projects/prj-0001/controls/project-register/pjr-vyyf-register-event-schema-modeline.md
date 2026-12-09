@@ -9,8 +9,10 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T12:04:11Z"
+  due_on: "2026-12-17"
   derived_from:
     - PJR-4FZY
 ---
@@ -28,13 +30,20 @@ SPL-05。event のファイルの 1 行目の yaml-language-server の schema �
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:src/register/events.ts` の `REGISTER_EVENTS_SCHEMA_MODELINE` の固定の 6 段上のパスをやめ、event のファイルの置き場から schema への相対パスを求めて、1 行目の `yaml-language-server` に書く形になっている。
+- schema の置き場は、ソースのリポジトリ（`docs/specdojo/` を持つ specdojo-cli）では `docs/specdojo/schemas/v1/register-events.schema.yaml`、導入したリポジトリ（specdojo-specdojo など）では `node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml` を指す。`npm link` で `node_modules/specdojo` が symlink のときも、実体のパスへ解決せず、リポジトリのルートからの決まった形で作る。
+- event を書く 4 か所の入口（`register/core.ts`・`register/renumber.ts`・`register/create-commands.ts`・`register/event-merge.ts`）がすべて同じ求め方を使う。同期ブランチの専用 worktree で書くときも、そのリポジトリのルートから求める。
+- ソースのリポジトリと導入したリポジトリの両方の形で、求めたパスが実在の schema を指すことをユニットテストで確かめている。
+- 既存の event のファイルは、次に追記したときに 1 行目が書き直されることを確かめる。まとめての書き直しはこの項目では行わない。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`（cli）が通る。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                      | 担当                  | 状態 | メモ                         |
+| --- | ------------------------------------------------------------------------- | --------------------- | ---- | ---------------------------- |
+| 1   | schema への相対パスを event の置き場から求める関数を作り、4 か所で使う    | executor              | open | -                            |
+| 2   | ソースのリポジトリと導入したリポジトリの形のユニットテストを足す          | executor              | open | -                            |
+| 3   | feature ブランチを cli の develop へ取り込み、手元で 1 件記帳して確かめる | specdojo-orchestrator | open | specdojo-specdojo で確かめる |
 
 ## 5. 対応結果
 

@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-08T14:51:47Z"
+  completed_at: "2026-12-09T21:56:10Z"
+  conclusion: 0.15.1 として今すぐ公開する（2026-12-10 公開済み）
   derived_from:
     - PJR-A9S4
 ---
@@ -28,26 +30,30 @@ specdojo-cli の develop に PJR-A9S4 の直し（fdd14f5）と、PJR-JSEY の�
 
 ## 3. 背景
 
-_TODO_: この確認が必要になった背景、前提、制約を記載する。
+0.15.0 では、repos を宣言した project で cli を変えない `exec run --register` がすべて waiting になる（PJR-A9S4）。直しは specdojo-cli の develop にあり、specdojo-specdojo は npm link で直した CLI を使って回避していた。
 
 ## 4. 回答候補
 
-| 候補 | 内容   | 利点   | 懸念   |
-| ---- | ------ | ------ | ------ |
-| A    | _TODO_ | _TODO_ | _TODO_ |
+| 候補 | 内容                                    | 利点                                | 懸念                                 |
+| ---- | --------------------------------------- | ----------------------------------- | ------------------------------------ |
+| A    | 0.15.1 として今すぐ公開する             | npm link なしで利用者も直しを使える | 公開の手間がかかる                   |
+| B    | 次の版まで待ち、npm link で回避を続ける | 公開の手間を後へまとめられる        | 利用者は 0.15.0 の不具合を踏み続ける |
 
 ## 5. 回答・結論
 
-_TODO_: 回答または採択した方針を記載する。未回答の場合は `-` とする。
+A を採る。PJR-A9S4 の直しを含めて 0.15.1 を今すぐ公開する（PJR-W1DB）。
+
+- specdojo-cli の develop（A9S4 の直し `fdd14f5` を含む）は 2026-12-09 に guarded-push で送り、2026-12-10 に PR #1 で main へ merge し、0.15.1 として npm に公開した。
+- specdojo-specdojo の `feature/prj-0001/orch-npm-scripts`（`a146f92b`）は `project/prj-0001/develop` に取り込み済みで、origin にも送ってある。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 回答者   | _TODO_ |
-| 回答日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
+| 項目     | 内容                                                               |
+| -------- | ------------------------------------------------------------------ |
+| 回答者   | indie                                                              |
+| 回答日   | 2026-12-09                                                         |
+| 承認方式 | commit                                                             |
+| 証跡     | 対話のオーケストレーターのセッションでの利用者の指示（2026-12-09） |
 
 - 承認方式は既定で `commit`（`register close` により `decided` へ遷移）を用いる。
 - 回答が不可逆・高リスク・framework schema 破壊的変更を伴う場合は `PR` 方式で承認し、証跡に PR URL と merge SHA を記載する。

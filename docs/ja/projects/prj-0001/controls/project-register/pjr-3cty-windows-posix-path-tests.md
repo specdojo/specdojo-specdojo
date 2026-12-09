@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T14:38:13Z"
   due_on: "2026-12-09"
+  completed_at: "2026-12-09T21:55:00Z"
+  conclusion: "Windows で POSIX の絶対パスを前提にしたテスト 7 件を直し、PR #1 の Windows の CI が通った"
   derived_from:
     - PJR-W1DB
 ---
@@ -44,11 +46,11 @@ specdojo-cli の Windows の CI（`Onboarding / windows-git-bash`）で、ユニ
 
 ## 4. 作業内容
 
-| No  | 作業                                                                               | 担当                  | 状態 | メモ                                  |
-| --- | ---------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------- |
-| 1   | 失敗した 7 件のテストを、OS の絶対パスから組み立てる形に直す                       | executor              | done | `src/` は変えていない                 |
-| 2   | Linux で 2 つのテストファイルを流し、前と同じ中身を確かめていることを確かめる      | executor              | done | 2 ファイル 29 件が通った              |
-| 3   | cli の feature ブランチを develop へ取り込み、push の後に Windows の CI を確かめる | specdojo-orchestrator | open | 通れば PR #1 の公開のスクリプトを再開 |
+| No  | 作業                                                                               | 担当                  | 状態 | メモ                     |
+| --- | ---------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------ |
+| 1   | 失敗した 7 件のテストを、OS の絶対パスから組み立てる形に直す                       | executor              | done | `src/` は変えていない    |
+| 2   | Linux で 2 つのテストファイルを流し、前と同じ中身を確かめていることを確かめる      | executor              | done | 2 ファイル 29 件が通った |
+| 3   | cli の feature ブランチを develop へ取り込み、push の後に Windows の CI を確かめる | specdojo-orchestrator | done | cli `4be2c33` で通った   |
 
 ## 5. 対応結果
 
@@ -56,6 +58,7 @@ specdojo-cli の Windows の CI（`Onboarding / windows-git-bash`）で、ユニ
 - `src/` は変えていない。置き換えの印と置き換え後の形は変えていない。
 - 確認: Linux で 2 ファイル 29 件が通った。Windows の確認は push の後の CI で行う（作業 3）。
 - 2 回目: `allows reading and denies edits for the opencode agent through its config` の `cwd` を `resolve(root, "../project")` に変え、`beforeEach` の `chdir` に左右されず `root` と同じドライブから作る形にした。同じ `describe` のほかのテストは `resolve` を `root` の定義（収集時）でしか使わず、`chdir` に左右されるパスはない。`src/` は変えていない。
+- Windows の確かめ（作業 3）: cli の develop `4be2c33` の PR #1 の CI で `Onboarding / windows-git-bash` が通った（2026-12-10）。macOS の 1 通りは runner の割り当て待ちで取り消され、流し直して通った。0.15.1 はこの commit を含めて公開した（PJR-W1DB）。
 
 ## 6. 関連ドキュメント
 

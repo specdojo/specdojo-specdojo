@@ -1,0 +1,30 @@
+PJR-H3WP の executor 担当分は完了しました。`guarded-push` は `--repo <name>` で指したプロダクトリポジトリに限り `feature/<topic>` も送れるようになり、`feature/<project-id>/<topic>` もこれまでどおり送れます。project リポジトリの範囲と、安全のための検査（`main`・`release/*`・`exec/*`・タグを送らない、早送りだけ、`--dry-run` での表示）は変えていません。
+
+変更した 2 つのテストファイルを vitest で流し、76 件すべて通りました。型検査・lint・単体テスト全体は親の検証で流れます。
+
+**`<topic>` の形についての判断（個票の 5.2 に理由を記載）**
+- 空でないことと使える文字は、`hotfix/<topic>` と同じ検査にしました。
+- `hotfix/<topic>` と違い、`/` は使えない 1 段の名前に限りました。`/` を許すと他 project の `feature/<other-project-id>/<topic>` まで送れてしまうためです。
+- `feature/<project-id>` そのものも除きました。ブランチ運用標準で禁じられている名前です。
+
+**変更したファイル（cli）**
+- `src/git/guarded-push.ts`：判定の関数 `isProductFeatureTopic` を足しました。
+- `src/commands/guarded-push.ts`：`--repo` の説明に `feature/<topic>` を足しました。
+- `tests/src/git/guarded-push.test.ts`：プロダクトリポジトリの `feature/<topic>` が通り、project リポジトリの `feature/topic`、`feature/` だけ、`main` などが Git を起動する前に止まることを確かめます。
+- `tests/src/git/guarded-push.integration.test.ts`：ローカルのリモートで `feature/login` が送れ、project リポジトリの `feature/topic` が止まることを確かめます。
+- push の範囲を書いた 4 つの文書：コマンドリファレンス、Git ブランチ運用標準、オーケストレーター運用ガイド、ブランチ運用ガイド。コマンドリファレンス以外の 3 つは、説明を揃えるために加えて直しました。
+
+**変更したファイル（project）**
+- 個票：作業内容の 1〜3 を `done` にし、対応結果（実施内容、`<topic>` の形の理由、保護された文書の文面の案、「CHANGELOG に書く事項」、残課題）と関連ドキュメントを書きました。
+
+**残っている作業**
+- 作業内容の 4 は `open` のままです。統合して dist を作り直した後、オーケストレーターが `feature/<topic>` のブランチで `npx specdojo guarded-push --project prj-0001 --repo cli --dry-run` を流して確かめます。push は利用者の承認を得てからです。
+- 保護された文書（両リポジトリの `CLAUDE.md`、`.github/copilot-instructions.md`、オーケストレーターの定義 4 ファイル）は書き換えていません。直す文面の案は個票の 5.3 にあり、承認を得てから feature ブランチで反映する必要があります。
+- 運用メモと release skill には push の範囲を並べた行がないため、変更は要りません。
+- ブランチ運用標準の命名の規則はまだ、プロダクトリポジトリの新しいブランチに project ID を含めるよう求めています。今回直したのは push の範囲の節だけです。`feature/<topic>` を新しく作る名前として正式に認めるなら、別の項目で直す必要があります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"guarded-push now accepts single-segment feature/<topic> for declared product repositories (--repo), keeps feature/<project-id>/<topic>, and leaves the project repository scope and safety checks unchanged. Updated the unit and integration tests, command reference, branching standard, two guides and the ticket.","handoff":["Item 4 of the ticket is open: after integration and dist rebuild, the orchestrator runs `npx specdojo guarded-push --project prj-0001 --repo cli --dry-run` on a feature/<topic> branch, and pushes only after user approval.","Protected docs were not edited. Proposed wording is in ticket section 5.3 for specdojo-specdojo CLAUDE.md, specdojo-cli CLAUDE.md, .github/copilot-instructions.md and the orchestrator definitions (.claude/agents, .github/agents, .agents/specdojo-orchestrator.agent.md, .codex/agents; keep the bodies byte-identical). The orchestrator applies it on a feature branch after user approval.","Decision: product feature/<topic> uses the hotfix/<topic> emptiness and character rules but must be a single segment without `/`, and feature/<project-id> itself is rejected. This keeps other projects' feature/<other-project-id>/<topic> branches out of scope and follows the standard's ban on a terminal feature/<project-id> branch.","CHANGELOG draft (category: 変更): guarded-push --repo <name> can also push a product repository's feature/<topic> (single segment); feature/<project-id>/<topic> is still accepted; the project repository scope is unchanged. It is also in ticket section 5.4.","Optional follow-up: the naming rules in git-branching-standard (the product repository row and the note about existing feature/<topic>) still ask for a project ID in new product feature branches. Changing them is a separate item."],"validations":[{"command":"npx vitest run tests/src/git/guarded-push.test.ts tests/src/git/guarded-push.integration.test.ts (in cli)","status":"passed","summary":"2 files, 76 tests passed"},{"command":"npx prettier --check (changed cli src/tests/docs and the ticket)","status":"passed","summary":"Two files needed formatting; fixed with --write"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-h3wp-guarded-push-product-feature-topic.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script is not defined in the project repository package.json","reason":"package.json of the project repository has no validate:history-links script (npm reported a missing script)"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

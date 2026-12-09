@@ -37,6 +37,11 @@ specdojo-cli の Windows の CI（`Onboarding / windows-git-bash`）で、ユニ
 - `src/` の実装は変えない。実装を変えないと Windows で通せないと分かった場合は、変えずに止めて、理由と変更の案を個票の対応結果に書く。
 - 親の検証で `typecheck`・`lint-ts`・`test-unit`（cli）が通る。Windows での確かめは、オーケストレーターが push の後の CI（`Onboarding / windows-git-bash`）で行う。
 
+2 回目（2026-12-10、push の後の Windows の CI で 1 件残った）:
+
+- `tests/src/grade/repo-worktree-paths.test.ts` の `allows reading and denies edits for the opencode agent through its config` が Windows でも通る。原因は、ファイル全体の `beforeEach` が一時ディレクトリ（Windows の CI では `C:`）へ `chdir` した後に、テストの中の `resolve("/work/project")` が `C:\work\project` になり、`root`（収集の時点の `D:\work\specdojo-cli`）とドライブが分かれて `edit` の相対パスが作れないこと。`cwd` を `root` と同じドライブから組み立てる（例: `resolve(root, "../project")`）。
+- 同じファイルの `read-only agent roots` のほかのテストも、テストの中で `chdir` に左右されるパスを作っていないことを確かめる。`src/` は変えない。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                               | 担当                  | 状態 | メモ                                  |

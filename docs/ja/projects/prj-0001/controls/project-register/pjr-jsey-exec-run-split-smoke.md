@@ -32,7 +32,7 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 
 | No  | 作業                        | 担当 | 状態 | メモ                                                      |
 | --- | --------------------------- | ---- | ---- | --------------------------------------------------------- |
-| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-J6YD の統合後の実行（2026-12-09 20:25 JST）を記録した |
+| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-4FZY の統合後の実行（2026-12-09 21:05 JST）を記録した |
 
 ## 4. 対応結果
 
@@ -154,8 +154,9 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-12-09 00:50 | PJR-C9ST | sonnet-executor        |
 | 2026-12-09 08:40 | PJR-D209 | sonnet-executor        |
 | 2026-12-09 20:25 | PJR-J6YD | sonnet-executor        |
+| 2026-12-09 21:05 | PJR-4FZY | sonnet-executor        |
 
-今回の確認対象は、対象一覧のうち最も新しく統合された PJR-J6YD とした（exec commit `0180cbc6`、2026-12-09 20:22 JST）。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
+今回の確認対象は、対象一覧のうち最も新しく統合された PJR-4FZY とした（exec commit `63f861bb`、2026-12-09 21:01 JST、項目の状態は `review`）。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
 
 申し送り: executor が変更した成果物は本個票のみ。親 runner の検証（lint-ts・lint-fm・lint-md・lint-mermaid・lint-d2・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。
 

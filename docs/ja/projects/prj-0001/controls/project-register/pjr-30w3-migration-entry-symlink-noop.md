@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-08T14:50:58Z"
-  block_reason: "parent validation failed: cli:test-integration"
   derived_from:
     - PJR-NTFS
 ---
@@ -41,16 +40,31 @@ migrate-records.js の入口の判定（import.meta.url と process.argv[1] の�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                     | 担当                  | 状態 | メモ |
-| --- | ------------------------------------------------------------------------ | --------------------- | ---- | ---- |
-| 1   | 移行の入口 4 つの判定を実体のパスで比べる形に直す                        | executor              | open | -    |
-| 2   | symlink を通した起動の統合テストを足す                                   | executor              | open | -    |
-| 3   | `tools/` の同じ形の判定を確かめ、直すか理由を書く                        | executor              | open | -    |
-| 4   | 統合の後に symlink を通した起動で `--dry-run` の報告が出ることを確かめる | specdojo-orchestrator | open | -    |
+| No  | 作業                                                                     | 担当                  | 状態 | メモ                                      |
+| --- | ------------------------------------------------------------------------ | --------------------- | ---- | ----------------------------------------- |
+| 1   | 移行の入口 4 つの判定を実体のパスで比べる形に直す                        | executor              | done | `cli:src/shared/is-main-module.ts` に集約 |
+| 2   | symlink を通した起動の統合テストを足す                                   | executor              | done | 手元では未実行（親の検証で流す）          |
+| 3   | `tools/` の同じ形の判定を確かめ、直すか理由を書く                        | executor              | done | 直さない。理由は対応結果                  |
+| 4   | 統合の後に symlink を通した起動で `--dry-run` の報告が出ることを確かめる | specdojo-orchestrator | open | 統合後にオーケストレーターが確かめる      |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 判定を `cli:src/shared/is-main-module.ts` の `isMainModule(import.meta.url)` にまとめた。`process.argv[1]` と モジュール自身のパスを両方 `realpathSync` で実体にして比べ、解決できないときは `false`（本処理を動かさない）にする。入口 4 つが同じ判定を持っていたため、1 か所にして食い違いを防ぐ。
+- `migrate-records.ts`・`migrate-run-records.ts`・`migrate-record-layout.ts`・`migrate-trial-records.ts` の末尾の判定をこの関数に置き換え、不要になった `pathToFileURL` の import を外した。
+- 統合テスト `cli:tests/src/migrations/migration-entry-symlink.integration.test.ts` を足した。一時ディレクトリに symlink を作り、4 つの入口の `--dry-run` が実体のパスからの起動と同じ内容（入口のパス表記を除く）の報告を出すこと、import されただけでは本処理が動かないことを確かめる。executor の手元ではコマンド実行の承認が得られず未実行で、親の検証（型検査・lint・単体・統合）に任せる。
+- `cli:tools/` の `.mjs`（`check-register-push.mjs` 系・`protect-main-push.mjs` など）は同じ形の判定を持つが、`package.json` の `files` に含まれず配布されない。リポジトリの checkout から hook や npm script で直接起動する開発用で、`node_modules/specdojo` の symlink を通す使い方がないため直さない。
+- 文書: 実体のパスで流すよう案内する箇所は、履歴の個票 `pjr-ntfs-notice-records-migration-0-15`（2026-12-09 時点の実行記録）にだけあり、過去の事実の記録なので変えない。お知らせ・手順の文書に該当箇所は見つからなかった。
+
+### 5.2. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: 移行の入口（`migrate-records.js` ほか 3 つ）が、`node_modules/specdojo` が symlink（npm link・pnpm）のとき何も出力せず終了コード 0 で終わる問題を修正した。入口の判定を実体のパスで比べるようにした。
+
+### 5.3. 残課題
+
+- 作業 4: 統合後にオーケストレーターが dist を作り直し、specdojo-specdojo で symlink を通した `--dry-run` を確かめる。
 
 ## 6. 関連ドキュメント
 

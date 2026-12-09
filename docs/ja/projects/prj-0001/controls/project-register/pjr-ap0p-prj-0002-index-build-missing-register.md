@@ -64,6 +64,15 @@ prj-0002 の develop は prj-0001 の文書を持つが、設定の projects に
 - 再発防止策: 登録簿の検査を設定の `projects` に合わせたため、他 project の文書を持つ develop でも止まらない。
 - CHANGELOG に書く事項: `specdojo index build` が、設定の `projects` に無い project（`external_projects` など）の `controls/project-register` に `generated/pjr-index.md` を求めて止まる不具合を修正した。
 
+オーケストレーターの確かめ（2026-12-10）:
+
+- `src/docs/doc-index.ts` の `assertControlGeneratedIndexes` が、設定の `projects` の登録簿（`getProjectRegisterPath`）だけを検査し、設定が無い・読めないときは全件を検査することを差分で確かめた。呼び出し元は `src/docs/index-command.ts` の 2 か所で、どちらも `repoRoot` を渡す。
+- `tests/src/docs/doc-index.test.ts` で、設定にある登録簿の欠けで止まる・設定に無い登録簿は飛ばす（追加の 1 件）と、設定が無いときの全件検査（既存の 1 件）を確かめている。
+- 親の検証で cli の `lint-ts`・`typecheck`・`test-unit`・`test-integration`・`validate-schema` が通った。
+- 直した CLI を検証用の worktree で組み立て、prj-0002 の作業ツリーで `specdojo build` が通る（index 8,984 件）ことを確かめた。直す前の CLI では同じ作業ツリーで `Generated project register index is missing or invalid` で止まることも確かめた。prj-0001 の作業ツリーでも通る（index 8,830 件）。
+- cli の `feature/register-index-configured-projects` を develop へ取り込み（`b88a4a1`）、CHANGELOG の 0.15.1 の節の不具合修正に 1 行を足した（`3a9d5f8`）。0.15.1 で公開する（PJR-W1DB）。
+- prj-0002 の作業ツリーは cli の作業版へリンクしているため、prj-0002 の PJR-RF1S・PJR-B3W9 は公開を待たずに再開できる。再開は prj-0002 の側で行う。
+
 ## 6. 関連ドキュメント
 
 - `[[prj-0001:pjr-index]]`

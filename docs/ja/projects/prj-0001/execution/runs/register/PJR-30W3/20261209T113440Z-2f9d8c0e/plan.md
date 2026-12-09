@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-09T11:41:27.123Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `cli:test-integration` で、足した `tests/src/migrations/migration-entry-symlink.integration.test.ts` の 4 件が落ちた。symlink を通さない起動（`direct`）も終了コード 1 になっている。`spawnSync` の cwd が一時ディレクトリのため、`--import tsx` が tsx を見つけられないのが原因とみられる。tsx を `sourceRoot` から解決した絶対の URL（例: `pathToFileURL(createRequire(import.meta.url).resolve("tsx"))` などの形）で渡すか、cwd に依存しない起動に直し、失敗したときに `stderr` を検査のメッセージに含める。入口の判定の直しはそのままでよい。手元の単体テストは `SPECDOJO_REPO_` で始まる環境変数を外して流す。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

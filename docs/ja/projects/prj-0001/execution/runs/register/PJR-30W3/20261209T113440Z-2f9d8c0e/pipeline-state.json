@@ -2,31 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-30W3",
   "run_id": "PJR-30W3-20261209T113440Z-2f9d8c0e",
-  "updated_at": "2026-12-09T11:39:53.857Z",
+  "updated_at": "2026-12-09T11:48:59.968Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-09T11:36:28.692Z",
-      "completed_at": "2026-12-09T11:37:50.216Z",
+      "started_at": "2026-12-09T11:41:27.131Z",
+      "completed_at": "2026-12-09T11:41:45.978Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-30W3/20261209T113440Z-2f9d8c0e/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-09T11:38:20.315Z",
-      "completed_at": "2026-12-09T11:39:53.857Z",
+      "attempts": 0,
+      "started_at": "2026-12-09T11:42:15.443Z",
+      "completed_at": "2026-12-09T11:42:15.443Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-30W3/20261209T113440Z-2f9d8c0e/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-09T11:35:39.945Z",
-      "completed_at": "2026-12-09T11:36:28.688Z",
-      "artifact_ref": null
+      "started_at": "2026-12-09T11:42:19.423Z",
+      "completed_at": "2026-12-09T11:48:59.968Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "0ee63e53bb8bfffabfca856b40d21111b38224c3",
+          "merged_at": "2026-12-09T11:48:45.113Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-09T11:48:45.114Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +52,13 @@
   },
   "integration_branches": {
     "cli": "feature/migrate-entry-symlink"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-09T11:41:27.123Z",
+      "notes": [
+        "親の検証の `cli:test-integration` で、足した `tests/src/migrations/migration-entry-symlink.integration.test.ts` の 4 件が落ちた。symlink を通さない起動（`direct`）も終了コード 1 になっている。`spawnSync` の cwd が一時ディレクトリのため、`--import tsx` が tsx を見つけられないのが原因とみられる。tsx を `sourceRoot` から解決した絶対の URL（例: `pathToFileURL(createRequire(import.meta.url).resolve(\"tsx\"))` などの形）で渡すか、cwd に依存しない起動に直し、失敗したときに `stderr` を検査のメッセージに含める。入口の判定の直しはそのままでよい。手元の単体テストは `SPECDOJO_REPO_` で始まる環境変数を外して流す。"
+      ]
+    }
+  ]
 }

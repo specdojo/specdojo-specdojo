@@ -41,13 +41,15 @@ specdojo-cli の Windows の CI（`Onboarding / windows-git-bash`）で、ユニ
 
 | No  | 作業                                                                               | 担当                  | 状態 | メモ                                  |
 | --- | ---------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------- |
-| 1   | 失敗した 7 件のテストを、OS の絶対パスから組み立てる形に直す                       | executor              | open | `src/` は変えない                     |
-| 2   | Linux で 2 つのテストファイルを流し、前と同じ中身を確かめていることを確かめる      | executor              | open | 親の検証で `test-unit` も通す         |
+| 1   | 失敗した 7 件のテストを、OS の絶対パスから組み立てる形に直す                       | executor              | done | `src/` は変えていない                 |
+| 2   | Linux で 2 つのテストファイルを流し、前と同じ中身を確かめていることを確かめる      | executor              | done | 2 ファイル 29 件が通った              |
 | 3   | cli の feature ブランチを develop へ取り込み、push の後に Windows の CI を確かめる | specdojo-orchestrator | open | 通れば PR #1 の公開のスクリプトを再開 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: `cli:tests/src/grade/repo-worktree-paths.test.ts` の `read-only agent roots` は、ルートを `resolve` で作り、claude は `claudeRulePath`、copilot・opencode はバックスラッシュを `/` にした形を期待値にした。`cli:tests/src/shared/record-paths.test.ts` の 4 件は、登録するルートと入力を同じ `resolve` の値から作る形にした。
+- `src/` は変えていない。置き換えの印と置き換え後の形は変えていない。
+- 確認: Linux で 2 ファイル 29 件が通った。Windows の確認は push の後の CI で行う（作業 3）。
 
 ## 6. 関連ドキュメント
 

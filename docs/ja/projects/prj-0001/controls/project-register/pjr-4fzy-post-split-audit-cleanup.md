@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4fzy-post-split-audit-cleanup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-07T03:53:54Z"
   due_on: null
+  completed_at: "2026-12-09T12:21:19Z"
+  conclusion: 移した後の監査の指摘 23 件を、直す・分ける・別ブランチで済みに振り分けた。保護された設定と POL-05 は利用者の承認で反映し、各 develop へ取り込んだ
   derived_from:
     - PJR-6MVW
     - PJR-BNMA
@@ -71,7 +73,7 @@ PJR-6MVW（Fable）と PJR-BNMA（sol）の再監査、PJR-R2R4 の監査で「�
 | 3   | POL-05 と保護された設定（NEW-09・SPL-04）の案を書く                                             | executor              | done | 「方針の判断と保護された設定の案」                                                                                             |
 | 4   | 量が多い指摘を分けたときは、分けた todo の ID を書く                                            | executor              | done | 分けた: PJR-K02Q（NAM-10）・PJR-8FG8（SOL-06）・PJR-VYYF（SPL-05）・PJR-F8KT（SPL-06）                                         |
 | 5   | 統合の後に確かめる（runner を変えたら JSEY の smoke）                                           | specdojo-orchestrator | done | JSEY の smoke で確かめた                                                                                                       |
-| 6   | 保護された設定の案を、利用者の承認のもと反映する                                                | specdojo-orchestrator | open | 利用者の承認待ち。案は対応結果。承認の後にオーケストレーターが feature ブランチで反映する                                      |
+| 6   | 保護された設定の案を、利用者の承認のもと反映する                                                | specdojo-orchestrator | done | 利用者の承認（2026-12-09）で反映した（対応結果）                                                                               |
 
 ## 5. 対応結果
 
@@ -155,6 +157,16 @@ URL-05 の `CHANGELOG.md` の古い URL（`specdojo/specdojo` の compare のリ
 - SPL-05 の直し方の案: `cli:src/register/events.ts` の `REGISTER_EVENTS_SCHEMA_MODELINE` は固定の 6 段上の `docs/specdojo/schemas/` を指し、`docs/specdojo/` を持たない `specdojo-specdojo` では切れる。event のファイルのパスから、`node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml`（ソースのリポジトリでは `docs/specdojo/schemas/...`）への相対パスを求め、`serializeRegisterEvents` に渡す。呼び出しは `register/core.ts`・`register/renumber.ts`・`register/create-commands.ts`・`register/event-merge.ts` の 4 か所。`npm link` の環境で実体のパスに解決しないよう、パスはリポジトリのルートからの決まった形で作る。既存の event は次に追記したときに 1 行目が書き直されるため、同期ブランチでまとめて書き直すかも決める。
 - SPL-06 の調べた範囲: `cli:src/exec/repo-integration.ts` の `productMergeState` は、プロダクトのブランチが統合先の祖先なら merge を飛ばす。それでも空の merge が入ったので、ブランチに統合先に無い commit があったか、作った起点が統合先の祖先でなかったと見られる。`6b0cbb4`・`539264b` の親とプロダクトのブランチの起点を確かめてから直す。直し方の案は、merge の前に `merge-tree` の結果の tree が統合先の tree と同じなら merge しないこと。
 - runner のコード（`src/git/git.ts`・`src/exec/watch-events.ts`・`src/exec/watch-scan.ts`）を変えたため、統合の後に dist を作り直して JSEY の smoke を流す。
+
+### 5.6. 利用者の承認の後の反映（オーケストレーター、2026-12-09）
+
+利用者は POL-05 で置く案を、NEW-09・SPL-04 で推奨の案を選んだ。各リポジトリの feature ブランチで直し、`develop` へ `--no-ff` で取り込んだ（push はしていない）。
+
+- `specdojo-cli`（`feature/protected-config-cleanup`、取り込み `f14cd47`）: `lefthook.yml` の typecheck の glob から `scripts/**` を外した。vitest の記述ルールの配置の例を `tools/lint-mermaid.mjs`・`tests/tools/lint-mermaid.test.ts` にし、共通 setup が `SPECDOJO_REPO_` で始まる変数も外すことを書いた。`SECURITY.md`・`.github/ISSUE_TEMPLATE/`（bug_report・feature_request・config）・`.github/PULL_REQUEST_TEMPLATE.md` を置いた。
+- `specdojo-vscode`（`feature/protected-config-cleanup`、取り込み `e60b814`）: `package.json` に `typecheck`・`lint:ts`・`test:unit` を足した（手元で 3 つとも通り、単体テストは 41 件）。同じ `SECURITY.md` と雛形を置いた。
+- `specdojo-specdojo`（`feature/prj-0001/protected-config-cleanup`、取り込み `72816195`）: `.specdojo/exec-defaults.yaml` の cli の親の検証の `paths` から `scripts` を外し、`repo: vscode` の `typecheck`・`lint-ts`・`test-unit` を足した。schema の検査は通った。
+- `SECURITY.md` の報告先は GitHub の private vulnerability reporting で、`specdojo-cli`・`specdojo-vscode` とも 2026-12-09 時点で無効（`enabled: false`）。有効にするのは利用者の作業。
+- SPL-09 の直し（`feature/docs-site-project-repo-links`）も利用者の承認で `specdojo-cli` の `develop` へ取り込んだ（`741180d`）。文書サイトでの確かめは次の公開のとき。
 
 ## 6. 関連ドキュメント
 

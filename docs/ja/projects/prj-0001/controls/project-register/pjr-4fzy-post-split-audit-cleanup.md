@@ -69,9 +69,9 @@ PJR-6MVW（Fable）と PJR-BNMA（sol）の再監査、PJR-R2R4 の監査で「�
 | 1   | SPL-07 を直す（Vitest の共通の setup で `SPECDOJO_REPO_` で始まる変数を外す）                   | executor              | done | `cli:tests/setup/git-environment.ts` と `cli:tests/repo/vitest-config.test.ts`                                                 |
 | 2   | `specdojo-cli` の指摘（NAM・URL・OTH・STR・NEW・SOL・SPL-01〜03・05・06・08）を直すか理由を書く | executor              | done | 直したものと理由は「指摘ごとの扱い」。NEW-05・NEW-08 のファイルの削除・移動はオーケストレーターが済ませ、再開の run で確かめた |
 | 3   | POL-05 と保護された設定（NEW-09・SPL-04）の案を書く                                             | executor              | done | 「方針の判断と保護された設定の案」                                                                                             |
-| 4   | 量が多い指摘を分けたときは、分けた todo の ID を書く                                            | executor              | open | executor は起票できない。分ける候補（NAM-10・SOL-06・SPL-05・SPL-06）を「残課題」に書いた。起票はオーケストレーター            |
-| 5   | 統合の後に確かめる（runner を変えたら JSEY の smoke）                                           | specdojo-orchestrator | open | `src/git/git.ts`・`src/exec/watch-*.ts` を変えた。dist を作り直して JSEY の smoke を流すのはオーケストレーター                 |
-| 6   | 保護された設定の案を、利用者の承認のもと反映する                                                | specdojo-orchestrator | open | NEW-09・SPL-04 の案の反映は利用者の承認のもとオーケストレーターが行う                                                          |
+| 4   | 量が多い指摘を分けたときは、分けた todo の ID を書く                                            | executor              | done | 分けた: PJR-K02Q（NAM-10）・PJR-8FG8（SOL-06）・PJR-VYYF（SPL-05）・PJR-F8KT（SPL-06）                                         |
+| 5   | 統合の後に確かめる（runner を変えたら JSEY の smoke）                                           | specdojo-orchestrator | done | JSEY の smoke で確かめた                                                                                                       |
+| 6   | 保護された設定の案を、利用者の承認のもと反映する                                                | specdojo-orchestrator | open | 利用者の承認待ち。案は対応結果。承認の後にオーケストレーターが feature ブランチで反映する                                      |
 
 ## 5. 対応結果
 

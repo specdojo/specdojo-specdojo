@@ -1,0 +1,40 @@
+guarded-push で、specdojo-cli の `develop` の先端を `site/next` へ送れるようになりました。fast-forward のときだけ送ります。対象の範囲では、単体テスト 158 件と統合テスト 23 件が通りました。ただし、送るには設定に `site/next` を宣言する必要があり、その反映はまだです。
+
+## 使い方と挙動
+- **送り方**: `--repo cli --branch site/next` と指定すると、ローカルの統合ブランチの先端を、リモートの公開用のブランチへ送ります。
+- **送る条件**: リモートの `site/next` が統合ブランチの祖先のとき（まだ無いときは新規作成）だけ送ります。巻き戻しや分岐になる場合は止まります。
+- **設定**: 公開用のブランチは、新しい設定キー `repos[].preview_branch` で宣言します。統合ブランチと同じ名前や `main` などの予約された名前で宣言すると、設定の読み込みで止まります。
+- **`--from`（新設）**: 送る元を明示するオプションです。統合ブランチ以外を指定すると止まります。`--repo` を付けない送信や、公開用でない送信では使えません。完了条件の「統合ブランチ以外を元にした送信」を止めるため、ここで足しました。
+- **止まる場合**: 宣言していない名前、`preview_branch` を持たないリポジトリ、project のリポジトリ（`--repo` なし）は、範囲の外として止まります。`main`・タグ・`release/*`・`exec/*` は、これまでどおり Git を起動する前に止まります。
+- **表示と照合**: `--dry-run` の表示に送る元の行 `Source: <統合ブランチ> <commit>` が加わりました。`--expect` は送る元の先端と照合し、ライフサイクルのロックもほかの送信と同じく取ります。refspec に見える入力の拒否と、git の stderr を出さない扱いは変えていません。
+
+## 変更したファイル（cli）
+- 実装: `src/shared/preview-branch.ts`（新規、予約名の判定を設定の検査と共有）、`src/shared/specdojo-config.ts`、`src/git/guarded-push.ts`、`src/commands/guarded-push.ts`
+- 設定の schema: `docs/specdojo/schemas/v1/specdojo-config.schema.yaml`
+- テスト: `tests/src/git/guarded-push.test.ts`、`tests/src/git/guarded-push.integration.test.ts`、`tests/src/shared/specdojo-config-repos.test.ts`
+- 文書: `command-reference.md`（guarded-push）と `specdojo-config-reference.md`（新しいキー）を書きました。完了条件にはありませんが、範囲の記述をそろえるため、`git-branching-standard.md`、`orchestrator-operation-guide.md`、`CHANGELOG.md` の Unreleased も更新しました。
+
+project 側は個票 `pjr-j0wp-guarded-push-preview-branch.md` だけを変えました。作業内容の 1〜3 を `done` にし、対応結果と関連ドキュメントを書いています。
+
+## 検証
+- 実施したもの:
+  - 対象範囲の vitest（単体テスト 2 ファイル・統合テスト 1 ファイル）: 通過
+  - `tsc --noEmit`: エラーなし
+  - 変更ファイルの eslint: エラーなし。警告 1 件（`specdojo-config.ts` が 1000 行を超えている。変更前から上限を超えていた）
+  - `prettier --check`: 通過
+- 実施しなかったもの:
+  - `npm run validate:history-links`: project の `package.json` にこの script がないため。
+  - npm script 全体の検査: 親の runner が実行します。
+
+## 残っていること（オーケストレーターが利用者の承認のもとで行う）
+- 次の 3 件は、executor としては変えていません。文面の案を個票の対応結果に書きました。
+  - `.specdojo/specdojo.config.json` の cli の要素に `"preview_branch": "site/next"` を足す。
+  - `CLAUDE.md` の push の範囲に、宣言した公開用のブランチを加える。
+  - 運用メモ「文書サイトの 2 つの版」の `git push origin develop:site/next` と「push は利用者が行う」を、guarded-push の `--dry-run` → 承認 → `--expect` の手順に置き換える。
+- 作業内容の 4（cli の develop への取り込み、上の反映、`--dry-run` での確認）は `open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added repos[].preview_branch and guarded-push fast-forward pushes of a product integration branch tip to the declared preview branch, with --from refusing any other source. Added unit/integration tests and updated the command/config references, branching standard, orchestrator guide and CHANGELOG. Wrote proposals for the protected settings (config, CLAUDE.md, playbook) in the ticket's results section.","handoff":["Not changed by the executor (protected): add `\"preview_branch\": \"site/next\"` to the `cli` element of `projects.prj-0001.repos` in `.specdojo/specdojo.config.json`.","Not changed by the executor (protected): in the CLAUDE.md Safety push sentence, add 'and the publishing branch declared in the config (`repos[].preview_branch`, receiving the integration branch tip by fast-forward)' to the product-repository scope. The proposed wording is in the ticket's results section.","Not changed by the executor: in the playbook section 'two versions of the docs site', replace `git push origin develop:site/next` with `npx specdojo guarded-push --project prj-0001 --repo cli --branch site/next --dry-run`, then run the same arguments with `--expect <Tip SHA>` after approval. Replace 'the user pushes' with 'the orchestrator pushes via guarded-push with approval each time; stable (tags, main) and npm publishing stay with the user'.","Work item 4 (merge into cli develop, apply the settings, rules and playbook changes, confirm with `--dry-run`) remains open for specdojo-orchestrator."],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/git/guarded-push.test.ts tests/src/shared/specdojo-config-repos.test.ts (in cli)","status":"passed","summary":"2 files, 158 tests passed"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/git/guarded-push.integration.test.ts (in cli)","status":"passed","summary":"23 tests passed (including 6 new preview-branch cases)"},{"command":"npx tsc --noEmit -p . (in cli)","status":"passed","summary":"no type errors"},{"command":"npx eslint <changed ts files> (in cli)","status":"passed","summary":"0 errors; 1 warning: specdojo-config.ts exceeds max-lines (it already exceeded 1000 lines before this change)"},{"command":"npx prettier --check <changed files> (in cli)","status":"passed","summary":"all changed files formatted"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script missing in project package.json","reason":"The project repository package.json does not define validate:history-links"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

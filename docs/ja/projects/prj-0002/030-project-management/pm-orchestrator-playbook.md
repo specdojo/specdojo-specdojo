@@ -17,6 +17,7 @@ prj-0002 は、specdojo-lp（`../specdojo-lp`）を作り、公開し、保つ�
 - 2026-11-29 に indie が決めた分担をもとに書いた。分担を変えるとき、または specdojo-assets の project ができたときに書き直す。
 - 「リリースの手順」は、2026-11-29 に indie が決めた進め方をもとに書いた。
 - 「止まったときの再開」と「保護された設定の扱い」は、2026-11-29 に LP の run で止まった事例をもとに書いた。
+- 「ブランチと置き場」と「prj-0001 との分担」の置き場の記述は、2026-12-09 に prj-0002 を specdojo-specdojo へ移した後の構成（prj-0001:PJR-S3PZ、引き継ぎ PJR-479C）と indie の判断をもとに書いた。
 - ほかの章は、まだ書いていない。
 
 ## 2. agent の使い分けと癖
@@ -84,20 +85,36 @@ LP のリリースとは、specdojo-lp の `develop` を `main` へ取り込み�
 
 ## 10. prj-0001 との分担
 
-prj-0002 の作業ツリーは specdojo 本体のリポジトリにあるが、prj-0002 で変えるのは specdojo-lp と prj-0002 の記録だけとする（indie の決定、2026-11-29）。
+prj-0002 の作業ツリーはプロジェクトの文書のリポジトリ specdojo-specdojo にあり、prj-0001 と同じリポジトリを使う。prj-0002 で変えるのは specdojo-lp と prj-0002 の記録だけとする（indie の決定、2026-11-29）。
 
-| 対象                                                                                                                     | 扱う project                             |
-| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| specdojo-lp の変更                                                                                                       | prj-0002                                 |
-| prj-0002 の登録簿・実行の記録・prj-0002 だけに効く設定（`specdojo.config.json` の prj-0002 の項など）                    | prj-0002                                 |
-| specdojo 本体の修正（`src`・`tests`・`docs/ja/specdojo` 配下・README・`package.json`・共有の `exec-defaults.yaml` など） | prj-0001                                 |
-| specdojo-assets の変更                                                                                                   | 別に作る project（できるまでは扱わない） |
+| 対象                                                                                                                                               | 扱う project                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| specdojo-lp の変更                                                                                                                                 | prj-0002                                 |
+| prj-0002 の登録簿・実行の記録・prj-0002 だけに効く設定（`specdojo.config.json` の prj-0002 の項など）                                              | prj-0002                                 |
+| specdojo 本体の修正（specdojo-cli・specdojo-vscode と、specdojo-specdojo の共有の設定（`exec-defaults.yaml`・agent の定義・`package.json` など）） | prj-0001                                 |
+| specdojo-assets の変更                                                                                                                             | 別に作る project（できるまでは扱わない） |
 
 - prj-0002 の作業で specdojo 本体の修正が要るとわかったら、prj-0002 の側では直さず、prj-0001 の登録簿へ `register add --project prj-0001 --commit` で起票する。
 - prj-0001 の同期ブランチの設定は prj-0002 を知らないため、起票で `--from prj-0002:<PJR-XXXX>` は使えない。由来は起票の入力に書く。
 - prj-0001 で直した本体の変更は、prj-0001 の develop を prj-0002 の develop へ取り込んで受け取る。
 - `specdojo.config.json` の prj-0002 の `repos` に specdojo-assets が残っていても、prj-0002 では specdojo-assets を変えない。`repos` から外すかは、specdojo-assets の project を作るときに決める。
 - 本体の修正にあたる項目を prj-0002 で起票していたら、prj-0001 に起票し直し、prj-0002 の項目は移した先を書いて reject する。
-- prj-0002 の develop の設定は、prj-0002 を主（`current_project`）にし、prj-0001 を `external_projects.prj-0001`（既定の置き場 `../specdojo-prj-0001`）として宣言する（PJR-7QR8、2026-12-05）。`--project` を付けないコマンドは prj-0002 を相手に動く。
-- 本体の作業ツリー（`../specdojo`）が prj-0001、linked worktree の `specdojo-prj-0002` が prj-0002 を扱う端末では、prj-0002 の worktree の `.specdojo/specdojo.local.config.json`（git の管理外）で `external_projects.prj-0001.path` を `.` に差し替える。外部の project の置き場は、linked worktree でも主の作業ツリーから解決されるためである。本体の作業ツリーが prj-0002 の端末では、手元の設定は要らない。
+- prj-0002 の develop の設定は、prj-0002 を主（`current_project`）にし、prj-0001 を `external_projects.prj-0001`（置き場 `../specdojo-specdojo`）として宣言する（PJR-7QR8、2026-12-05。置き場は 2026-12-09 の移動で変えた）。`--project` を付けないコマンドは prj-0002 を相手に動く。
+- 主の作業ツリー `specdojo-specdojo` が prj-0001、linked worktree の `specdojo-prj-0002` が prj-0002 を扱う。外部の project の置き場は linked worktree でも主の作業ツリーから解決されるが、`../specdojo-specdojo` は主の作業ツリーそのものを指すため、手元の設定（`.specdojo/specdojo.local.config.json`）は要らない（2026-12-09 に prj-0001 への起票 PJR-AP0P で確かめた）。
 - prj-0001 の develop を取り込むときに `.specdojo/specdojo.config.json` が衝突したら、prj-0002 を主にする形を保って解く。
+
+## 11. ブランチと置き場
+
+prj-0002 の統合ブランチは、specdojo-specdojo の `project/prj-0002/develop` である（2026-12-09 の移動、prj-0001:PJR-S3PZ）。旧リポジトリ specdojo/specdojo の `project/prj-0002/develop` は凍結し、手元の旧 worktree は `../specdojo-prj-0002-old-repo` に残している。旧リポジトリでは作業しない。
+
+| リポジトリ        | 統合ブランチ               | 変更を入れるブランチ                                                   |
+| ----------------- | -------------------------- | ---------------------------------------------------------------------- |
+| specdojo-specdojo | `project/prj-0002/develop` | `feature/prj-0002/<topic>`                                             |
+| specdojo-lp       | `develop`                  | `feature/<topic>`                                                      |
+| specdojo-assets   | `develop`                  | `feature/<topic>`（specdojo-assets の project ができるまでは扱わない） |
+
+- 進め方は git flow とする（indie の判断、2026-12-09）。登録簿の記帳は `project/prj-0002/develop` へ直接 commit する。自分で書く変更は上の表のブランチを切って commit し、確かめてから統合ブランチへ `--no-ff` で取り込む。
+- `exec run --register` は specdojo-lp の変更を、specdojo-lp の `develop` へ統合する。
+- GitHub の ruleset `block-deletion-and-force-push` は `project/prj-*/develop` に効き、`project/prj-0002/develop` の削除と force push を止める。
+- 文書サイトは、specdojo-cli の `deploy.yml` が開発中の版で `project/prj-0002/develop` から prj-0002 の文書を重ねて作る（2026-12-09 時点で cli 3e1af1a、未 push）。
+- prj-0002 では登録簿の同期（`sync`）を使わない（indie の判断、2026-12-09）。旧リポジトリの手元にだけある `feature/prj-0002/register-sync`（dd126f1c33）は作り直さない。prj-0001 と同じ develop にいたころに互いへ安全に起票するためのもので、今は統合ブランチが分かれ、prj-0001 の側の同期と `external_projects` で起票できるためである。

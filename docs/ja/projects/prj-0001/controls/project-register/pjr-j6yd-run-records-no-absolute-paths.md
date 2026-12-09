@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T22:49:57Z"
   due_on: "2026-12-17"
+  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/plan.md"
 ---
 
 # PJR-J6YD 実行記録に絶対パスを残さない

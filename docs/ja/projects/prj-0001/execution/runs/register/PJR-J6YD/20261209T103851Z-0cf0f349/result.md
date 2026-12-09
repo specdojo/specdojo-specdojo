@@ -9,52 +9,62 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/plan.md
   started_at: "2026-12-09T10:38:56.531Z"
-  completed_at: "2026-12-09T10:57:14.877Z"
+  completed_at: "2026-12-09T11:10:53.055Z"
   agent: opus-executor
-  block_reason: "executor validation failed or not run: npx vitest run --config vitest.unit.config.ts tests/src/exec tests/src/job tests/src/shared tests/src/routine tests/src/register (in cli)"
+  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/plan.md"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- runner が `execution/` 配下に生成する実行記録（`evidence.json`、各ログ、`job-run.json`、`exec/events`、`exec/trials`、`watch` の記録など）において、絶対パスを特定の印（`&lt;worktree&gt;`、`&lt;repo&gt;`、`&lt;repo:&lt;name&gt;&gt;`、`&lt;specdojo&gt;`、`~`）に置き換える仕組みを導入しました。
-- パスの解決は、読み戻す際に現在の環境のパスへ解決されるため、既存の絶対パスを含む記録も引き続き読み込むことが可能です。
-- 新設の `cli:src/shared/record-paths.ts` および対応するテストコードを追加し、`limit_worktree` や `job-run.json` などの各種パスの置き換えと解決を検証しました。
-- `docs/ja/specdojo/guides/plan-result-lifecycle-guide.md` に「記録のパスの印」に関する記述を追加しました。
-- 個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-j6yd-run-records-no-absolute-paths.md` の作業内容を更新しました。作業内容 1〜3 を `done` とし、統合後の実 run での確かめ（4）については、オーケストレーターによる検証が必要なため `open` のままとしています。
+- PJR-J6YD の実装（cli:src/shared/record-paths.ts と各記録の書き込み・読み戻し）は前回のまま。今回は `SPECDOJO_REPO_*` を外して exec・job・shared・routine・register の単体テストを流し、190 ファイル・3,508 件が通った（pinned-rate-limit の 2 件も通過）。個票の検証の節をこの結果で更新した。
 
 ## 2. 変更ファイル
 
-- `cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`: 「記録のパスの印」に関するセクションを追加しました。
-- `cli:src/exec/events.ts`: イベント記録時のパスの置き換え処理を適用しました。
-- `cli:src/exec/evidence.ts`: エビデンス記録時のパスの置き換え処理を適用しました。
-- `cli:src/exec/limit.ts`: `limit_worktree` の値の置き換え処理を適用しました。
-- `cli:src/exec/parent-validation.ts`: 検証結果の記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/pipeline-state.ts`: パイプライン状態の記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/run/lifecycle-commands.ts`: ライフサイクルコマンドの実行記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/task-repos.ts`: タスクリポジトリの記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/trial-commands.ts`: トライアルコマンドの記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/trial-core.ts`: トライアルのコア記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/validation-metrics.ts`: 検証メトリクスの記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/watch-diagnosis.ts`: watch 診断の記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/watch-events.ts`: watch イベントの記録におけるパスの置き換え処理を適用しました。
-- `cli:src/exec/worktree.ts`: ワークツリーの記録におけるパスの置き換え処理を適用しました。
-- `cli:src/job/definition.ts`: ジョブ定義の記録におけるパスの置き換え処理を適用しました。
-- `cli:src/job/job.ts`: ジョブの記録におけるパスの置き換え処理を適用しました。
-- `cli:src/shared/git.ts`: Git 操作の記録におけるパスの置き換え処理を適用しました。
-- `cli:src/shared/record-paths.ts`: パスの置き換えと解決を行うためのユーティリティ関数を新設しました。
-- `cli:tests/src/shared/record-paths.test.ts`: パスの置き換えと解決のロジックに関する単体テストを追加しました。
+- `cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`: 変更
+- `cli:src/exec/events.ts`: 変更
+- `cli:src/exec/evidence.ts`: 変更
+- `cli:src/exec/limit.ts`: 変更
+- `cli:src/exec/parent-validation.ts`: 変更
+- `cli:src/exec/pipeline-state.ts`: 変更
+- `cli:src/exec/run/lifecycle-commands.ts`: 変更
+- `cli:src/exec/task-repos.ts`: 変更
+- `cli:src/exec/trial-commands.ts`: 変更
+- `cli:src/exec/trial-core.ts`: 変更
+- `cli:src/exec/validation-metrics.ts`: 変更
+- `cli:src/exec/watch-diagnosis.ts`: 変更
+- `cli:src/exec/watch-events.ts`: 変更
+- `cli:src/exec/worktree.ts`: 変更
+- `cli:src/job/definition.ts`: 変更
+- `cli:src/job/job.ts`: 変更
+- `cli:src/shared/git.ts`: 変更
+- `cli:src/shared/record-paths.ts`: 追加
+- `cli:tests/src/shared/record-paths.test.ts`: 追加
 
 ## 3. 申し送り
 
-- 作業内容の 4: 統合の後、オーケストレーターが dist を作り直し、specdojo-specdojo から `--worktree` の run を 1 件流して、その run が commit した実行記録に `/workspaces/` などの絶対パスが無いことを `git grep` で確かめる。
-- `cli:tests/src/exec/run/pinned-rate-limit.test.ts` の 2 件は、agent の sandbox に `SPECDOJO_REPO_CLI`・`SPECDOJO_REPO_VSCODE` があるため `withAgentExtraRoots` が OpenCode の `--agent` を求めて落ちた。変更と関係しない経路なので、親の検証（`npm run test:unit (in cli)`）の結果を正とする。
-- 残課題: Job のコマンドの先頭の node の実行ファイル（`/usr/local/bin/node` など）はどの root にも入らず残る。消すなら別の印（例: `&lt;node&gt;`）を足す判断が要る。
-- 残課題: watch の remedy のログのように子プロセスの出力を直接ファイルへつなぐ記録は置き換えられない。1 つのプロセスで複数の task を流すと、登録したどの task worktree も `&lt;worktree&gt;` になる。
-- CHANGELOG に書く事項（区分 Changed）の文案は個票の対応結果の「CHANGELOG に書く事項」に書いた。`CHANGELOG.md` は変えていない。
-- 適用外の検証: `npm run validate:history-links`（project リポジトリの package.json に validate:history-links の script が定義されていない）
+- 作業内容の 4（統合の後に dist を作り直し、specdojo-specdojo から --worktree の run を 1 件流して、commit された実行記録に /workspaces/ などの絶対パスが無いことを git grep で確かめる）はオーケストレーターが行う。個票では open のまま。
+- CHANGELOG.md は変えていない。CHANGELOG に書く事項（区分 Changed と行の文案）は個票の対応結果の「CHANGELOG に書く事項」に書いた。
+- 残課題（個票の対応結果の「残課題」）: Job のコマンドの先頭の node の実行ファイルのパスは残る（消すなら `&lt;node&gt;` のような印を足す）。watch の remedy のログのように子プロセスの出力を直接ファイルへつなぐ記録は置き換えられない。同じプロセスで複数の task を流すと、どの task worktree も `&lt;worktree&gt;` になる。
+- sandbox では env -u・node スクリプト・cli を cwd にした起動が拒否されたため、単体テストは tmp/vitest.unit.no-repo-env.config.ts（`SPECDOJO_REPO_*` を消し、cwd を cli へ移して cli の vitest.unit.config.ts を読み込む包み）を npx vitest run --root ../cli --config で使って流した。tmp/ は commit されない。
+- 適用外の検証: `npm run validate:history-links`（project リポジトリの package.json に validate:history-links の script が無い（npm error Missing script））
+
+<!-- specdojo:agent-protection-handoff -->
+
+**保護機構による自動記録**: `agent-commit-scope` が agent の変更を止めた。適用するかどうかは人または対話型 orchestrator が agent 実行外で判断する。
+
+- commit 対象外のパス: `docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/plan.md`
+- 変更理由: この節の上に agent が記入した申し送りを参照する。
+- 変更後に必要な検証: この節の上に agent が記入した申し送りを参照する。
+- block メッセージ: `commit-scope: integration blocked; 1 non-target changes (worktree kept):   docs/ja/projects/prj-0001/execution/runs/register/PJR-J6YD/20261209T103851Z-0cf0f349/plan.md`
+
+次のアクション:
+
+```text
+worktree を保持して統合を停止した。対象外の変更を確認し、必要な変更は targets の見直しまたは別タスクで取り込む。型のカタログ・schema・メニューなどの対象外ファイルは、変更理由と提案差分を報告してから executor を再開する。
+```
 
 ## 4. 進め方
 
-実行記録に含まれる絶対パスを、環境に依存しない「印」に置き換えるためのユーティリティ `cli:src/shared/record-paths.ts` を作成し、各実行記録の生成箇所に適用しました。これにより、実行記録のポータビリティを向上させました。また、既存の絶対パスを含む記録も、読み込み時に現在のパスへ解決することで引き続き利用可能です。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。

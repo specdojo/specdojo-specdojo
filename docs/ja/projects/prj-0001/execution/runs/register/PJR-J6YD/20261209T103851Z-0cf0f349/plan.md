@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-09T10:58:53.511Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回は `tests/src/exec/run/pinned-rate-limit.test.ts` の 2 件が落ちて止まった。原因は agent の環境の `SPECDOJO_REPO_*` で、変更とは関係しない（PJR-4FZY の SPL-07）。実装はそのままでよい。単体テストは `env -u` で `SPECDOJO_REPO_` で始まる変数を外して流し（例: `env $(env | grep -o '^SPECDOJO_REPO_[A-Z0-9_]*' | sed 's/^/-u /') npx vitest run --config vitest.unit.config.ts tests/src/exec tests/src/job tests/src/shared tests/src/routine tests/src/register`）、通った結果を検証として報告する。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

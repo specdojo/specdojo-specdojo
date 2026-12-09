@@ -9,7 +9,10 @@ specdojo:
   item_type: issue
   item_status: open
   priority: high
+  difficulty: medium
+  owner: DEV
   registered_at: "2026-12-09T14:44:17Z"
+  due_on: "2026-12-09"
 ---
 
 # PJR-AP0P prj-0002 の develop で index の生成が prj-0001 の登録簿の一覧の欠けで止まる
@@ -38,12 +41,12 @@ prj-0002 の develop は prj-0001 の文書を持つが、設定の projects に
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                                                                                 |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | specdojo-cli の `src/docs/doc-index.ts` の `assertControlGeneratedIndexes` が、`docs/` の下のすべての `controls/project-register` に `generated/pjr-index.md` を求め、設定の `projects` を見ていない |
+| 対応策   | 案 B（利用者の承認、2026-12-09）。設定の `projects` にある project の登録簿だけを検査し、`external_projects` や設定に無い project の登録簿は飛ばす。0.15.1 に含める                                  |
+| 依存事項 | 0.15.1 の公開（PJR-W1DB）。prj-0002 の PJR-RF1S・PJR-B3W9 の再開は prj-0002 の側で行う                                                                                                               |
+| 完了条件 | 「完了条件」の節に書く                                                                                                                                                                               |
 
 ## 5. 対応結果
 

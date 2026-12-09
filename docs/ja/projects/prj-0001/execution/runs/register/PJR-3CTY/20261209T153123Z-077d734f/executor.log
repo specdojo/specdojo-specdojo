@@ -1,0 +1,15 @@
+`repo-worktree-paths.test.ts` の opencode のテスト 1 件を直しました。このテストは Windows で通る形になっているはずですが、Windows での確認と Linux でのテスト実行はしていません。Windows は push の後の CI で確かめる想定です。Linux のテストと lint は親の検証に任せます。
+
+- **原因:** ファイル全体の `beforeEach` が一時ディレクトリへ `chdir` します。その後で `resolve("/work/project")` を呼ぶと、`root`(収集時に作る)とドライブが分かれる場合があります。そうなると `edit` の相対パスが作れません。
+- **直し方:** `cwd` を `resolve(root, "../project")` に変え、`root` と同じドライブから作るようにしました。期待値の `../specdojo-cli/**` はそのままです。
+- **ほかのテスト:** 同じ `read-only agent roots` の中に、`chdir` に左右されるパスを作るテストはほかにありません。`resolve` を使うのは `root` の定義だけです。
+- **`src/` の実装:** 変えていません。
+- **個票:** 「5. 対応結果」に 2 回目の対応を追記しました。作業 3 は `open` のままで、push の後の CI 確認はオーケストレーターの担当です。
+
+`git status` / `git log` は承認待ちで実行されず、`grep` も止まりました。cli の変更状況は、このセッションでは未確認です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"opencode テストの cwd を root と同じドライブから作る形に修正し、個票の対応結果を更新した。src は未変更。","handoff":["Windows の CI（Onboarding / windows-git-bash）での確認は push の後にオーケストレーターが行う（個票の作業 3）。","テストの実行（cli:test-unit）は親の検証に任せ、executor では実行していない。"],"validations":[{"command":"npm run test:unit (in cli)","status":"not_applicable","reason":"親 runner が実行する検証（pipeline.parent_validations）のため executor では実行しない。"},{"command":"npm run typecheck (in cli)","status":"not_applicable","reason":"親 runner が実行する検証のため executor では実行しない。"},{"command":"npm run lint:ts (in cli)","status":"not_applicable","reason":"親 runner が実行する検証のため executor では実行しない。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

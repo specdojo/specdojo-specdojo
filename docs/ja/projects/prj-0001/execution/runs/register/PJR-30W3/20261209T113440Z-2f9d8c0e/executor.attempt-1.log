@@ -1,0 +1,13 @@
+移行の入口 4 つの判定を実体のパス（`realpath`）で比べる形に直しましたが、単体・統合・型検査は手元で流せていません。コマンド実行の承認が得られず、symlink 経由の `--dry-run` が JSON の報告を出すことも未確認です。
+
+- **入口の修正:** 判定を `cli:src/shared/is-main-module.ts` の `isMainModule(import.meta.url)` にまとめました。4 つの入口は同じ判定を持っていたので、食い違いを避けるため 1 か所にしました。解決できないときは `false` を返し、本処理を動かしません。`migrate-records.ts`・`migrate-run-records.ts`・`migrate-record-layout.ts`・`migrate-trial-records.ts` の末尾をこの関数に置き換えました。
+- **統合テスト:** `cli:tests/src/migrations/migration-entry-symlink.integration.test.ts` を足しました。一時ディレクトリに作った symlink 経由と実体のパスからの `--dry-run` が同じ内容になることを、4 つの入口で確かめます。import されただけのときに本処理を動かさないことも確かめます。
+- **`cli:tools/` の `.mjs`:** 直しませんでした。同じ形の判定は持っていますが、`package.json` の `files` に含まれず配布されません。リポジトリの checkout から直接起動する開発用なので、symlink を通す使い方がないと判断しました。
+- **文書:** 実体のパスで流すよう案内している箇所は、履歴の個票 `pjr-ntfs-notice-records-migration-0-15` だけでした。これは過去の実行記録なので変えていません。
+- **個票:** 作業内容の表を実績に合わせました。作業 1〜3 は `done` にしています。作業 4（統合後に symlink 経由で確かめる）はオーケストレーターの担当なので `open` のままです。対応結果には「CHANGELOG に書く事項」の小節（区分は Fixed）を作りました。`CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"移行の入口 4 つの判定を isMainModule（realpath 比較）に集約し、symlink 経由起動の統合テストを追加した。tools/ は未配布の開発用なので直さず、理由を個票に記載した。テスト・型検査は手元では実行できず、親の検証に任せる。","handoff":["作業 4: 統合後にオーケストレーターが dist を作り直し、specdojo-specdojo で `node node_modules/specdojo/dist/migrations/migrate-records.js --project prj-0001 --dry-run` が JSON の報告を出すことを確かめる。","新規の統合テスト migration-entry-symlink.integration.test.ts と実装は executor の手元で未実行。親の検証（型検査・lint・単体・統合）で確認が必要。失敗した場合は、入口のパス表記の正規化（<ENTRY> 置換）を見直す。","CHANGELOG に書く事項（Fixed）は個票の対応結果 5.2 に記載済み。"],"validations":[{"command":"npm run test:integration (in cli)","status":"not_run","summary":"手元でコマンド実行の承認が得られず未実行。親の検証で流す。"},{"command":"npm run typecheck (in cli)","status":"not_run","summary":"親の検証に任せる。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

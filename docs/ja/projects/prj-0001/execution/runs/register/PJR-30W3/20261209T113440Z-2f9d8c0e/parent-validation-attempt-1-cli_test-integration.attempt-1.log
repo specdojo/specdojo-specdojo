@@ -1,0 +1,77 @@
+parent validation: cli:test-integration
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.15.0 test:integration
+> vitest run --config vitest.integration.config.ts tests/src/migrations/migrate-record-layout.integration.test.ts tests/src/migrations/migrate-records.integration.test.ts tests/src/migrations/migrate-run-records.integration.test.ts tests/src/migrations/migrate-trial-records.integration.test.ts tests/src/migrations/migration-entry-symlink.integration.test.ts tests/src/notice/notice.integration.test.ts
+
+
+ RUN  v5.1.2 <repo:cli>
+
+[parent-validation:test-file] {"event":"start","file":"tests/src/migrations/migration-entry-symlink.integration.test.ts"}
+ ❯ tests/src/migrations/migration-entry-symlink.integration.test.ts (5 tests | 4 failed) 164ms
+   ❯ migration entries started through a symlink (5)
+     × migrate-records reports the same through a symlink as from the real path 44ms
+     × migrate-run-records reports the same through a symlink as from the real path 40ms
+     × migrate-record-layout reports the same through a symlink as from the real path 38ms
+     × migrate-trial-records reports the same through a symlink as from the real path 40ms
+     ✓ does not report as the main module when the module is only imported 0ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/migrations/migration-entry-symlink.integration.test.ts","duration_ms":164}
+[parent-validation:test-file] {"event":"start","file":"tests/src/migrations/migrate-run-records.integration.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/migrations/migrate-record-layout.integration.test.ts"}
+ ✓ tests/src/migrations/migrate-record-layout.integration.test.ts (4 tests) 178ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/migrations/migrate-record-layout.integration.test.ts","duration_ms":178}
+[parent-validation:test-file] {"event":"start","file":"tests/src/notice/notice.integration.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/migrations/migrate-records.integration.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/migrations/migrate-trial-records.integration.test.ts"}
+ ✓ tests/src/migrations/migrate-trial-records.integration.test.ts (2 tests) 51ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/migrations/migrate-trial-records.integration.test.ts","duration_ms":51}
+ ✓ tests/src/notice/notice.integration.test.ts (6 tests) 520ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/notice/notice.integration.test.ts","duration_ms":520}
+ ✓ tests/src/migrations/migrate-records.integration.test.ts (7 tests) 1108ms
+   ✓ migrateRecords with an exec-events sync branch (2)
+     ✓ commits the other stages through the guard, moves the events on the sync branch and takes them in 435ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/migrations/migrate-records.integration.test.ts","duration_ms":1108}
+ ✓ tests/src/migrations/migrate-run-records.integration.test.ts (21 tests) 3232ms
+   ✓ legacy record migration (21)
+     ✓ finishes dry-run with over 1 MiB of tracked paths in other-project 415ms
+     ✓ finishes dry-run with over 1 MiB of tracked paths in target-project 305ms
+     ✓ runs independently with project paths, dry-run, git mv, ordinary readers and layout validation 1375ms
+     ✓ leaves missing pairs in legacy paths with identical dry-run/apply output and passes records-only validation 871ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/migrations/migrate-run-records.integration.test.ts","duration_ms":3232}
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  4 failed | 41 passed (45)
+   Start at  20:38:05
+   Duration  3.64s (tests 59%, transform 33%, import 7%, setup 1%)
+
+
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/src/migrations/migration-entry-symlink.integration.test.ts > migration entries started through a symlink > migrate-records reports the same through a symlink as from the real path
+ FAIL  tests/src/migrations/migration-entry-symlink.integration.test.ts > migration entries started through a symlink > migrate-run-records reports the same through a symlink as from the real path
+ FAIL  tests/src/migrations/migration-entry-symlink.integration.test.ts > migration entries started through a symlink > migrate-record-layout reports the same through a symlink as from the real path
+ FAIL  tests/src/migrations/migration-entry-symlink.integration.test.ts > migration entries started through a symlink > migrate-trial-records reports the same through a symlink as from the real path
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/src/migrations/migration-entry-symlink.integration.test.ts:63:27
+     61|     const direct = run(real, root);
+     62|     const viaLink = run(link, root);
+     63|     expect(direct.status).toBe(0);
+       |                           ^
+     64|     expect(direct.stdout.trim()).not.toBe("");
+     65|     expect(viaLink.status).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

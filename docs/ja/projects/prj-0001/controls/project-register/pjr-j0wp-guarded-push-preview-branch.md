@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -43,17 +43,40 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                             | 担当                  | 状態 | メモ                     |
-| --- | -------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------ |
-| 1   | 公開用のブランチの設定のキーと、guarded-push の送り先の扱いを作る                | executor              | open | -                        |
-| 2   | 許す場合と止まる場合のユニットテスト、コマンドと設定の文書を足す                 | executor              | open | -                        |
-| 3   | 設定・CLAUDE.md・運用メモの案を対応結果に書く                                    | executor              | open | 保護された設定は変えない |
-| 4   | cli の develop へ取り込み、設定・規則・運用メモを反映して `--dry-run` で確かめる | specdojo-orchestrator | open | 反映は利用者の承認の後   |
+| No  | 作業                                                                             | 担当                  | 状態 | メモ                                        |
+| --- | -------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------- |
+| 1   | 公開用のブランチの設定のキーと、guarded-push の送り先の扱いを作る                | executor              | done | `repos[].preview_branch` と `--from` を追加 |
+| 2   | 許す場合と止まる場合のユニットテスト、コマンドと設定の文書を足す                 | executor              | done | -                                           |
+| 3   | 設定・CLAUDE.md・運用メモの案を対応結果に書く                                    | executor              | done | 保護された設定は変えていない                |
+| 4   | cli の develop へ取り込み、設定・規則・運用メモを反映して `--dry-run` で確かめる | specdojo-orchestrator | open | executor の範囲外。反映は利用者の承認の後   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 設定に `repos[].preview_branch` を足した（`cli:src/shared/specdojo-config.ts`・`cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`）。統合ブランチ（省略時は `develop`）と同じ名前、`main`・`master`・`develop`・`HEAD`、`main/`・`master/`・`develop/`・`release/`・`exec/`・`feature/`・`hotfix/`・`project/`・`refs/`・`tags/` で始まる名前、Git のブランチ名として不正な名前は、設定の読み込みで止まる。予約の判定は `cli:src/shared/preview-branch.ts` に置き、guarded-push と共有する。
+- guarded-push（`cli:src/git/guarded-push.ts`・`cli:src/commands/guarded-push.ts`）: `--repo <name> --branch <preview_branch>` で、ローカルの統合ブランチの先端を remote の公開用のブランチへ送る。リモートの公開用のブランチが統合ブランチの先端の祖先のとき（まだ無いときは新規作成）だけ送り、巻き戻し・分岐は送らない。送る元は `--from <branch>` で明示でき、統合ブランチ以外なら止まる。`--from` は `--repo` なしと公開用でない送信では拒否する。
+- 未宣言の名前・`preview_branch` を持たないリポジトリ・project のリポジトリ（`--repo` なし）の公開用のブランチは範囲の外として止まる。`main`・タグ・`release/*`・`exec/*` は、Git を起動する前の形の検査で従来どおり止まる。
+- `--dry-run` と通常の実行の表示に `Source: <統合ブランチ> <commit>` の行を足した（Repository・Branch（送り先）・Remote・Range・Commits・Tip は従来どおり）。`--expect` は送る元の先端と照合し、ライフサイクルのロックはほかの送信と同じく取る。refspec・オプションに見える入力の拒否と、git の stderr を出さない扱いは変えていない。
+- テスト: `cli:tests/src/git/guarded-push.test.ts`（Git 起動前の境界）、`cli:tests/src/git/guarded-push.integration.test.ts`（実際の bare remote で、許す場合と、未宣言・project のリポジトリ・fast-forward でない・統合ブランチ以外が元・設定の誤りで止まる場合）、`cli:tests/src/shared/specdojo-config-repos.test.ts`（設定の検査）。
+- 文書: `cli:docs/ja/specdojo/references/command-reference.md` の guarded-push、`cli:docs/ja/specdojo/references/specdojo-config-reference.md` の `repos` のキー、`cli:docs/ja/specdojo/standards/git-branching-standard.md` の「対話型オーケストレーターの push の範囲」、`cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md`、`cli:CHANGELOG.md` の Unreleased。
+
+### 5.2. 反映の案（オーケストレーターが利用者の承認のもとで反映する）
+
+executor は次を変えていない。
+
+- `.specdojo/specdojo.config.json` の `projects.prj-0001.repos` の `cli` の要素に `"preview_branch": "site/next"` を足す（`integration_branch` の `develop` の次の行）。
+- `CLAUDE.md` の Safety の push の文: 「`project/<project-id>/develop` と `feature/<project-id>/*` の範囲で（プロダクトリポジトリを `--repo <name>` で送るときは、その統合ブランチ・`feature/<project-id>/*`・`feature/<topic>`・`hotfix/<topic>`、および設定で宣言した公開用のブランチ（`repos[].preview_branch`、統合ブランチの先端を fast-forward で送る）の範囲で）」とする。続く「直接の `git push`、main・タグ・履歴を書き換える push は行わない。」は変えない。
+- 運用メモ（`pm-orchestrator-playbook.md`）の「文書サイトの 2 つの版」: コードブロックの `git push origin develop:site/next` を `npx specdojo guarded-push --project prj-0001 --repo cli --branch site/next --dry-run` に替え、承認後は同じ引数で `--dry-run` の代わりに `--expect <Tip の SHA>` を付けて送る、と書く。「push は利用者が行う。」は「push はオーケストレーターが guarded-push で行う。送るたびに `--dry-run` の範囲を示して利用者の承認を得る。stable（タグ・`main`）と npm の公開は利用者が行う。」に替える。fast-forward できないときに利用者に確かめる文は残す。
+- 各環境の権限設定は、`specdojo guarded-push` の入口がすでに承認対象なら変更は要らない。
+
+### 5.3. 残課題
+
+- 作業内容の 4（cli の develop への取り込み、上記の反映、`--dry-run` での確認）はオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]]: guarded-push の節。
+- [[specdojo:specdojo-config-reference|specdojo.config.json リファレンス]]: `repos` のキーの `preview_branch`。
+- [[specdojo:git-branching-standard|Git ブランチ運用標準]]: 対話型オーケストレーターの push の範囲。
+- [[prj-0001:pm-orchestrator-playbook|オーケストレーター運用メモ]]: 文書サイトの 2 つの版（反映先）。

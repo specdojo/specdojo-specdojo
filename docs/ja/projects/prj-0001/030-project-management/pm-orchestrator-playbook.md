@@ -151,19 +151,20 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 - YAML の成果物を変えた項目は、close の前に `specdojo build --only yaml-pages` で表示のページを作り直し、`npx markdownlint-cli2 docs/**/generated/<name>.md` を流す（PJR-TF6F が入るまでの回避策）。
 - skill `specdojo-exec-in-session` の手順で自分の worktree を作ったら、commit の前に `npx tsx src/specdojo.ts build` で生成物（登録簿の一覧など）を作る。作らないと commit の hook の `index-build` が止まる。
 - skill `specdojo-exec-in-session` の手順で `src/` を変えた項目を develop へ merge したら、本体で `npm run build` を流して dist を作り直す。dist が `src/` より古いと、次の run は始まる前に止まる。このリポジトリはパッケージ `specdojo` 自身のため、配る skill の正本には書かず、ここに置く（PJR-09HA）。
-- 別の本体 checkout（`../specdojo-prj-0002` など）でも、そのルートで build し `npm start --` を使う。`npx specdojo` はその作業ツリー自身の `dist/` を使う保証がない（第 1.1 節）。
 - 保護された設定（`.specdojo/`・`package.json`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`CLAUDE.md`・`AGENTS.md`・`lefthook.yml` など）は agent が書けない。変更が要る登録簿項目は、executor に変更案を個票の対応結果と報告の `handoff` に書かせ（result へ直接書ける実行形態だけ result にも）、オーケストレーターが利用者の承認を得て feature ブランチで反映する（PJR-SAZC・PJR-EPQ3）。
 - devcontainer では、exec の worktree（`../worktrees`）と各 `node_modules` が named volume にある（PJR-TATP）。ホストからは container の worktree が見えないため、ホストで `git worktree prune` を流さない（`gc.worktreePruneExpire=never` で `git gc` には消させない）。同じ項目の run を、ホストと container で同時に流さない（worktree が環境ごとに別になる）。ホストで直接動かすときは、ホストで一度 `npm ci` を流す。
 
 ## 8. 別の project との分担
 
 - prj-0002（LP と assets）は `../specdojo-prj-0002` の作業ツリーで、そちらのオーケストレーターが進める。prj-0001 のオーケストレーターは、prj-0002 の作業を代わりに流さない。
+- 2026-12-09 から、prj-0002 も specdojo-specdojo の `project/prj-0002/develop` に置く（PJR-S3PZ 作業 13）。`../specdojo-prj-0002` は specdojo-specdojo の worktree で、旧リポジトリの worktree は `../specdojo-prj-0002-old-repo` に凍結してある。prj-0002 の登録簿は同期を使わない（旧リポジトリの `feature/prj-0002/register-sync` は取り込まれていない）。
+- prj-0002 も git flow で進める。手で変えるものは project リポジトリでは `feature/prj-0002/<topic>`、specdojo-lp・specdojo-assets では `feature/<topic>` で作業し、確かめてから統合ブランチ（`project/prj-0002/develop`・`develop`）へ `--no-ff` で取り込む。
 - 別の project の登録簿へ起票するときは、`register add --project <project-id> --commit` を使う。起票の元は `--from <project-id>:PJR-XXXX` で指す。close などの状態遷移は、その project の作業ツリーで行う。
-- 2026-11-25 から、prj-0001 と prj-0002 で登録簿の同期（`register_sync`）を使う（PJR-T2X5 と同じ日の利用者の判断）。`register ... --commit` と `exec run` は、個票とイベントを専用ブランチ（`project/<project-id>/register`）へ commit して push する。この push と、専用ブランチの初回の作成・止まった同期の復旧（`specdojo register branch-push --project <project-id>`、PJR-M120）は、specdojo のコマンドに任せる。自分で `git push` は打たない。
+- 2026-11-25 から、prj-0001 で登録簿の同期（`register_sync`）を使う（PJR-T2X5 と同じ日の利用者の判断。prj-0002 は 2026-12-09 の移動の時点で同期を使っていない）。`register ... --commit` と `exec run` は、個票とイベントを専用ブランチ（`project/<project-id>/register`）へ commit して push する。この push と、専用ブランチの初回の作成・止まった同期の復旧（`specdojo register branch-push --project <project-id>`、PJR-M120）は、specdojo のコマンドに任せる。自分で `git push` は打たない。
   - prj-0001 から prj-0002 への起票は、設定の `external_projects` の `prj-0002`（`../specdojo-prj-0002`）を通る。prj-0002 から prj-0001 への起票は、prj-0002 の設定の prj-0001 の同期で、`project/prj-0001/register` へ直接記帳される。
   - develop の作業の前に `specdojo register branch-merge --project prj-0001` で専用ブランチを取り込む。develop で個票とイベントを直接変えない（pre-commit の `register-branch-guard` が止める）。
   - 専用ブランチの worktree（`../worktrees/register-prj-0001`）には `node_modules` のリンクを置き、commit の hook が動くようにしてある。
-- prj-0002 の作業ツリーを新しい版に合わせるときは、prj-0002 の develop に main を取り込み、その作業ツリーで `npm ci` と `npm run build` をしてから使う。
+- prj-0002 の作業ツリーの `node_modules/specdojo` は、prj-0001 と同じく `../specdojo-cli` へのリンクにしてある。共有の設定（`.specdojo/exec-defaults.yaml`・agent の定義など）を prj-0001 の develop で変えたときは、prj-0002 の側で `project/prj-0001/develop` を取り込むよう、prj-0002 へ起票して頼む。
 
 - project ID の範囲（2026-12-04 の利用者の判断）: SpecDojo 本体の project ID は `prj-0001`〜`prj-0099` とし、本体だけが使う。本体の文書へ wikilink（`[[prj-0001:...]]`）を張るほかのリポジトリの project は、この範囲を使わない。文書サイトは手元の doc index を先に探すため、ID が重なると相手の文書へ届かず、人が記録を読むときもどちらの project か分からなくなる。登録簿の `--from`・`--depends-on` はリポジトリをまたげない（同じリポジトリの project だけ）。specdojo に起票するだけのリポジトリは、`prj-0001` から振ってよい。
 - 本体の外のプロジェクトリポジトリの名前と配置は、それぞれのリポジトリの運用メモで決める。この public のリポジトリの設定（`external_projects` を含む）と記録には、private のリポジトリの名前・パス・内容を書かない。

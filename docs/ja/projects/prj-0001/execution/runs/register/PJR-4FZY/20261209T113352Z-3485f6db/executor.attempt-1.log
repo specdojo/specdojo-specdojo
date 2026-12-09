@@ -1,0 +1,34 @@
+作業を終えました。`specdojo-cli` で指摘のうち 14 件を直し、SPL-09 は別ブランチで済みとしました。残る 6 件は、別項目に分けるか、オーケストレーターが行います。手元の権限ではファイルを削除・移動できず、NEW-05 は一部だけ、NEW-08 は案だけです。このため `completion_status` は `incomplete` にしています。`specdojo-specdojo` では個票だけを変えました。
+
+**直したもの（`specdojo-cli`）**
+- **SPL-07（最初に対応）**: Vitest の共通 setup で `SPECDOJO_REPO_` で始まる変数を外し、それを確かめるテストを `tests/repo/` に足しました。以降の単体テストは、この変数が残る agent の環境のまま流して通っています。
+- **SPL-01**: commit の無いリポジトリでは、index にあるファイルを追加として検査するようにしました。テストを 2 件足しています。
+- **SPL-02**: `watch/events/` の event は 1 ファイルを 1 件の JSON として読むようにしました。昔の `watch-events.jsonl` は行ごとのままです。テストを 2 件足しています。
+- **SPL-08**: `-C` の先の設定がその project を持たないときは、コマンドを打った作業ツリーの設定を使うようにしました。統合テストを 1 件足しています。
+- **文書の直し**:
+  - NAM-08・SPL-03・NEW-07: ライフサイクルガイドの一覧の追記と、節の並び・H5 の見出しの直し
+  - URL-05: `project-move-guide.md` の URL を今の既定ブランチへ直しました。`CHANGELOG.md` の旧 URL は旧リポジトリのタグを指すので正しく、変えていません。
+  - OTH-04: `tsd-index.md` の版
+  - NEW-11: `command-reference.md` の prj-0001 への wikilink を説明文に置き換え
+  - SOL-03: 構成ガイドの古い説明
+- **STR-05・NEW-06**: `eslint.config.js` に 4 つのディレクトリを足しました。ESLint はエラー 0 件です。
+- **NAM-10**: 1,000 行を超えるファイルは今 9 件で、個票に一覧を載せました。
+
+**オーケストレーターに回すもの**
+- **NEW-05**: `config.mts` からの呼び出しは外しました。`archive-links.ts` とそのテストの削除は権限で拒否されました。
+- **NEW-08**: `tests/src/cli-verb-taxonomy.test.ts` を `tests/repo/` へ移すのも、権限で拒否されました。
+- **保護された設定（NEW-09・SPL-04）**: 案だけを個票に書きました。
+- **POL-05**: 置く案・置かない案・中間の案を個票に書きました。ファイルは置いていません。
+- **別項目に分ける候補**: NAM-10・SOL-06・SPL-05・SPL-06。
+  - SPL-05 は直し方の案を個票に書きました。
+  - SPL-06 は `cli` の git 履歴を手元から読めず、原因を確かめていません。
+  - executor は起票できないため、起票はオーケストレーターに任せます。
+- **JSEY の smoke**: runner のコードを変えたので、統合の後に dist を作り直して流す必要があります。
+
+CHANGELOG の文案は個票の「CHANGELOG に書く事項」に置きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"specdojo-cli で指摘のうち 14 件を直した（SPL-07 は最初に直した。ほかは SPL-01・SPL-02・SPL-08・NAM-08・SPL-03・NEW-07・URL-05・OTH-04・STR-05/NEW-06・NEW-11・SOL-03、NAM-10 は一覧にした）。SPL-09 は別ブランチで済み。NEW-05 は一部だけ、NEW-08 は案だけで、ファイルの削除・移動は executor の権限で拒否されたためオーケストレーターに回した。NEW-09・SPL-04・POL-05 は案を個票に書いた。NAM-10・SOL-06・SPL-05・SPL-06 は別項目に分ける候補。個票の作業内容と対応結果を更新した。","handoff":["NEW-05: specdojo-cli の packages/docs-site/.vitepress/archive-links.ts と tests/packages/docs-site/archive-links.test.ts を削除する（config.mts からの import と呼び出しは外し済み。executor の権限では rm が拒否された）。","NEW-08: specdojo-cli で `git mv tests/src/cli-verb-taxonomy.test.ts tests/repo/cli-verb-taxonomy.test.ts` を行う（import の深さは同じで中身は変えない。executor の権限では mv が拒否された）。","NEW-09（保護された設定の案）: specdojo-cli の lefthook.yml の 56 行目の glob から `scripts/**` を消す。.github/instructions/vitest.instructions.md の配置の例の scripts/validate-templates.ts・tests/scripts/validate-templates.test.ts を tools/lint-mermaid.mjs・tests/tools/lint-mermaid.test.ts に替え、共通 setup の箇条に `SPECDOJO_REPO_` で始まる変数も外すことを足す。specdojo-specdojo の .specdojo/exec-defaults.yaml の test-integration・typecheck・test-unit の paths から scripts を消す。","SPL-04（保護された設定の案）: specdojo-vscode の package.json に typecheck（tsc -p ./ --noEmit）・lint:ts（今の lint と同じ）・test:unit（今の test と同じ）を足す。その後、exec-defaults.yaml の parent_validations に repo: vscode の typecheck・lint-ts・test-unit を足す（paths 案: '{src,test}/**'・tsconfig*.json・package.json）。","POL-05: SECURITY.md・issue と PR の雛形を置くかは利用者が決める。置く案・置かない案・中間の案（SECURITY.md だけを置き、報告先を private vulnerability reporting にする）の利点と欠点を個票の「方針の判断と保護された設定の案」に書いた。ファイルは置いていない。","別項目に分ける候補（executor は起票できない）: NAM-10（1,000 行を超える 9 ファイルの分割。一覧は個票）、SOL-06（カタログの evidence_refs の re-export の参照 65 件を処理の本体へ替え、hash を取り直す）、SPL-05、SPL-06。","SPL-05 の案: cli:src/register/events.ts の REGISTER_EVENTS_SCHEMA_MODELINE は固定の 6 段上を指す。event のファイルのパスから node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml への相対パスを求めて serializeRegisterEvents に渡す。呼び出しは register/core.ts・renumber.ts・create-commands.ts・event-merge.ts の 4 か所。npm link の環境で実体のパスにならないようにし、同期ブランチの既存の event の扱いも決める。","SPL-06: productMergeState は祖先のブランチの merge を飛ばすため、空の merge はブランチに統合先に無い commit があったか、起点が祖先でなかったと見られる。specdojo-cli の 6b0cbb4・539264b の親を確かめてから直す（案: merge-tree の結果の tree が統合先と同じなら merge しない）。","runner のコード（cli:src/git/git.ts・cli:src/exec/watch-events.ts・cli:src/exec/watch-scan.ts）を変えたため、統合の後に dist を作り直して JSEY の smoke を流す。","CHANGELOG の文案（Fixed 3 件・Changed 1 件）は個票の「CHANGELOG に書く事項」にある。CHANGELOG.md 自体は変えていない。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/repo/vitest-config.test.ts tests/src/exec/run/pinned-rate-limit.test.ts (in cli)","status":"passed","summary":"2 files / 14 tests passed（SPECDOJO_REPO_* が残る agent の環境のまま流した）"},{"command":"npx vitest run --config vitest.unit.config.ts tests/tools/lint-changed.test.ts (in cli)","status":"passed","summary":"5 tests passed（SPL-01）"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/exec/watch-scan.test.ts tests/src/exec/watch-control.test.ts tests/src/exec/watch-wait.test.ts (in cli)","status":"passed","summary":"3 files / 60 tests passed（SPL-02）"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/git/git.integration.test.ts (in cli)","status":"passed","summary":"10 tests passed（SPL-08 を含む）"},{"command":"npx eslint 'src/**/*.ts' 'tests/repo/*.ts' (in cli)","status":"passed","summary":"0 errors, 54 warnings（既存の max-lines など）"},{"command":"npm --prefix packages/docs-site run typecheck (in cli)","status":"passed","summary":"config.mts の変更後も型エラーなし"},{"command":"npx prettier --write (changed cli files and ticket)","status":"passed","summary":"変えたファイルを整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-4fzy-post-split-audit-cleanup.md","status":"passed","summary":"違反なし"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json に script が無い","reason":"specdojo-specdojo の package.json に validate:history-links script が無い"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"成果物の変更は個票だけ","reason":"docs/ja/projects/ の変更は登録簿の個票だけで、カタログの成果物を変えていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -16,7 +16,7 @@ prj-0002 は、specdojo-lp（`../specdojo-lp`）を作り、公開し、保つ�
 - 扱う範囲と扱わない範囲は「prj-0001 との分担」に書く。
 - 2026-11-29 に indie が決めた分担をもとに書いた。分担を変えるとき、または specdojo-assets の project ができたときに書き直す。
 - 「リリースの手順」は、2026-11-29 に indie が決めた進め方をもとに書いた。
-- 「止まったときの再開」と「保護された設定の扱い」は、2026-11-29 に LP の run で止まった事例をもとに書いた。
+- 「保護された設定の扱い」は、2026-11-29 に LP の run で止まった事例をもとに書いた。「止まったときの再開」と「close の前の確かめ方」は、2026-12-10 に LP の検査を親の検証にした後の run（PJR-B3W9・PJR-RF1S）をもとに書き直した。
 - 「ブランチと置き場」と「prj-0001 との分担」の置き場の記述は、2026-12-09 に prj-0002 を specdojo-specdojo へ移した後の構成（prj-0001:PJR-S3PZ、引き継ぎ PJR-479C）と indie の判断をもとに書いた。
 - ほかの章は、まだ書いていない。
 
@@ -40,13 +40,19 @@ _TODO_
 
 ## 4. 止まったときの再開
 
-| 止まり方                                                                                     | 原因の例                                                                                                                                                                             | 再開の仕方                                                                                                                                                                                                                                                     |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `executor validation failed or not run` で、LP の検査（`npm run format:check` など）が挙がる | executor の sandbox では specdojo-lp を作業ディレクトリにしたコマンドが承認待ちになり、流せない。executor は `not_run` と記録し、runner はそれを失敗とみなす（PJR-5PM4、2026-11-29） | orchestrator が sandbox の外で、その run の worktree の specdojo-lp で検査を流す。通ったら、`--resume --resume-from executor --resume-note` で、検査を `requires_human` として記録し、`not_run` にしないよう指示する。統合の後に orchestrator が検査を流し直す |
+specdojo-lp の検査（format-check・lint-md・lint-ts・typecheck・build）は、`projects.prj-0002.run.parent_validations` で親の検証として流れる（PJR-B3W9、2026-12-10 に PJR-RF1S の run で確かめた）。executor の sandbox では LP の検査を流せず、executor は `not_run` と記録するが、runner はそれで止まらない。2026-11-29 の回避策（orchestrator が sandbox の外で検査を流してから再開する）は要らない。
+
+| 止まり方                                                                   | 原因の例                                                                                                                                | 再開の仕方                                                                                                                                                  |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parent validation failed: specdojo-lp:<id>`                               | executor は LP の検査を流せないため、整形などの違反が親の検証で初めて分かる。prettier の折り返しの位置の違い（PJR-RF1S、2026-12-10）    | run の記録の親の検証のログで違反の箇所を読み、`--resume --resume-from executor --resume-note` で直し方を具体的に指示する（prettier が求める行の形など）     |
+| `resumed executor target path is absent from the cumulative worktree diff` | executor から再開した run で、executor が `target_coverage` に specdojo-lp のファイルをリポジトリ名なしで書いた（PJR-RF1S、2026-12-10） | 成果物を変えないことと、`target_coverage` の specdojo-lp のファイルを `specdojo-lp:<path>` の形で書くことを `--resume-note` で指示し、executor から再開する |
 
 ## 5. close の前の確かめ方
 
-_TODO_: 統合の後に自分で確かめることを、対象の項目の条件・流すもの・見る結果の組で書く。executor が `requires_human` と報告した検証の扱いを含める。
+- specdojo-lp を変えた項目は、統合の後に specdojo-lp の `develop` で、変わった文言を完了条件と照らして読み、統合前からの差分が完了条件で許したファイルだけであることを確かめる。
+- 親の検証の LP の検査が passed でも、統合の後に specdojo-lp で `npm run format:check`・`npm run lint:md`・`npm run lint:ts`・`npm run typecheck`・`npm run build` を流し直す（PJR-RF1S、2026-12-10）。
+- executor が LP の検査を `not_run` や `requires_human` と報告しても、親の検証の結果を正とする。違いは個票の対応結果に書く。
+- _TODO_: LP 以外の項目（prj-0002 の文書だけを変える項目など）の確かめ方は、まだ書いていない。
 
 ## 6. 保護された設定の扱い
 
@@ -61,7 +67,7 @@ agent が書けない設定の範囲は、`.specdojo/claude/` の executor の�
 
 ## 7. 登録簿項目の完了条件の書き方
 
-- LP の検査（`npm run format:check`・`npm run lint:md`・`npm run typecheck`・`npm run build` など）を完了条件に書くときは、executor の sandbox で流せなければ `requires_human` として記録し、orchestrator が sandbox の外で確かめると書く（「止まったときの再開」）。
+- LP の検査は親の検証として流れるため、完了条件には「specdojo-lp の format-check・lint-md・lint-ts・typecheck・build が親の検証として通る」と書く。executor に流させない。sandbox で流せないときの記録は `not_run` でも止まらない（「止まったときの再開」）。
 - 並べて流すときの衝突を避ける決まりは、まだ書いていない。
 
 ## 8. 落とし穴

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: hard
   owner: DEV
@@ -38,16 +38,38 @@ SPL-06。cli を変えない exec run --register でも、specdojo-cli の devel
 
 ## 4. 作業内容
 
-| No  | 作業                                                                        | 担当                  | 状態 | メモ                       |
-| --- | --------------------------------------------------------------------------- | --------------------- | ---- | -------------------------- |
-| 1   | 6b0cbb4・539264b の入り方を履歴で確かめ、原因を書く                         | executor              | open | -                          |
-| 2   | 中身の無い merge を入れないように直し、テストを足す                         | executor              | open | -                          |
-| 3   | feature ブランチを cli の develop へ取り込み、cli を変えない run で確かめる | specdojo-orchestrator | open | 次の cli を変えない run で |
+| No  | 作業                                                                        | 担当                  | 状態 | メモ                                                                                                                                                                     |
+| --- | --------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | 6b0cbb4・539264b の入り方を履歴で確かめ、原因を書く                         | executor              | open | 原因は run の記録とコードで特定した。executor の sandbox では `specdojo-cli` の `git log` が承認待ちで実行できず、2 つの commit の親の確認が残る（対応結果の「残課題」） |
+| 2   | 中身の無い merge を入れないように直し、テストを足す                         | executor              | done | 再開前の取り込みで fast-forward するよう直し、テストを 2 件足した                                                                                                        |
+| 3   | feature ブランチを cli の develop へ取り込み、cli を変えない run で確かめる | specdojo-orchestrator | open | 次の cli を変えない run で                                                                                                                                               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 原因
+
+- 再開前の取り込み（`syncTaskWorktreesWithIntegrationTargets`、commit message は `merge integration target before resume`）は、プロダクトの exec branch に自分の commit が無くても、統合先を `merge --no-ff` で取り込み、exec branch に merge commit を作っていた。
+- この merge commit は統合先に無いため、統合段の `productMergeState` の判定（exec branch の tip が統合先の祖先か）に当たらず `pending` になる。その結果、統合段が exec branch を `merge --no-ff` で統合先へ戻し、tree の変わらない merge commit が統合先に入る。`productMergeState` が祖先のブランチを飛ばす作りでも空の merge が入ったのは、このためである。
+- `539264b`: [[prj-0001:pjr-jsey-exec-run-split-smoke|PJR-JSEY]] の run（`20261208T142202Z-2851bada`）の記録と合う。attempt 1 は executor 段で blocked（14:23）になり、14:45 に再開して統合した。executor は cli を変えていないと報告し、統合段の記録は cli が `merged`（`539264b`）、vscode が `unchanged` である。vscode は統合先が動いておらず、取り込みが `up-to-date` だったと見られる。cli の `develop` は attempt 1 と再開の間に他の run の統合で進んでいたと見られる。
+- `6b0cbb4`: プロジェクトの run の記録（`pipeline-state.json`）には見つからなかった。同じ経路かは、残課題の確認で確かめる。
+
+### 5.2. 直したこと
+
+- `cli:src/exec/repo-integration-sync.ts`: `syncWorktreeWithIntegrationTarget` に `fastForwardWhenBehind` を足した。exec branch が統合先の祖先（自分の commit が無い）なら、merge commit を作らず `merge --ff-only` で進める。未 commit の変更の退避と戻しはこれまでと同じ。`syncTaskWorktreesWithIntegrationTargets` はプロダクトにだけこれを渡す。
+- exec branch の tip が統合先の first-parent の線上に乗るため、統合段は `unchanged` として merge を飛ばす。後片付けの判定（`isMergedIntoTarget`・`commitsAhead`）も統合済みとして扱う。
+- 変えないもの: exec branch に自分の commit がある場合（cli を変える run）は、これまでどおり merge commit で取り込み、統合段で merge する。プロジェクト側の取り込みと、`ff`・`branch-only` のプロダクトは変えていない。
+- 完了条件の基本案（merge の前に `git merge-tree` の tree が統合先の tree と同じなら merge しない）は採らなかった。統合段だけで飛ばすと、exec branch が統合先の祖先にならないまま残り、後片付けの `productWorktreeRemovalBlockers` と `pendingProductWorktreeChanges` が「統合されていない」と止める。原因の取り込みの段で merge commit を作らないほうが、判定を変えずに済む。
+- テスト（`cli:tests/src/exec/task-repos.integration.test.ts`）: 自分の commit の無い exec branch を fast-forward し、統合段が `unchanged` を記録して統合先の tip が変わらないこと。自分の commit のある exec branch は取り込みで merge commit を作り、統合段で中身のある merge が入ること。手元でこのファイルと再開まわりのテスト（`register-pipeline-e2e-recovery`・`resumed-coverage`）を流し、68 件が通った。`typecheck`・`lint-ts`・`test-unit`・`test-integration` は親の検証で確かめる。
+
+### 5.3. 残課題
+
+- オーケストレーター: `specdojo-cli` で `git log -1 --format='%H %P %s' 6b0cbb4` と `539264b` を見て、それぞれ第 2 親が exec branch 上の `merge integration target before resume` の commit かを確かめる。`6b0cbb4` が別の経路なら、この個票で追う。
+- 修正より前に再開前の取り込みを済ませた run の exec branch には merge commit が残っているため、その run の統合では空の merge がもう一度入りうる。
+- 作業内容 3（feature ブランチの取り込みと、cli を変えない run での確認）はオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-4fzy-post-split-audit-cleanup|PJR-4FZY]]: SPL-06 の指摘と、調べた範囲。
+- [[prj-0001:pjr-jsey-exec-run-split-smoke|PJR-JSEY]]: `539264b` が入った run。
+- [[prj-0001:pjr-6rn3-resume-sync-remerges-integrated-products|PJR-6RN3]]: 統合済みのプロダクトを再開前の取り込みから外した先行の修正。
+- [[prj-0001:pjr-genj-resume-validation-before-develop-sync|PJR-GENJ]]: 再開前の取り込みを入れた修正。

@@ -1,0 +1,17 @@
+Windows で失敗していた 7 件のテストを、実行している OS の絶対パスで組み立てる形に直しました。`src/` は変えていません。Linux では、対象の 2 ファイル 29 件が通りました。Windows での確認はまだで、`Onboarding / windows-git-bash` の CI で行う必要があります。`typecheck`・`lint-ts` は実行していません。親の検証に任せます。
+
+- **`read-only agent roots`（3 件）:** ルートを `resolve("/work/specdojo-cli")` で作りました。claude の期待値は実装と同じ `claudeRulePath` を通した形、copilot と opencode はバックスラッシュを `/` にした形です。opencode の `cwd` も `resolve` にしました。
+- **`record-paths.test.ts`（4 件）:** 登録するルートと入力の文字列を、同じ `resolve` の値から作る形にしました。`<worktree>`・`<repo>`・`<repo:cli>`・`<specdojo>`・`~` の印と、置き換え後の文字列の形は変えていません。
+- **個票:** 作業 1・2 を `done` にし、対応結果を記入しました。作業 3 は `open` のままで、オーケストレーターが push 後に CI で確かめます。
+
+変更したファイルは次のとおりです。
+
+- `cli:tests/src/grade/repo-worktree-paths.test.ts`
+- `cli:tests/src/shared/record-paths.test.ts`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-3cty-windows-posix-path-tests.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"7 件のテストを OS の絶対パス（resolve）から組み立てる形に直した。src は未変更。Linux で 2 ファイル 29 件が通った。","handoff":["Windows での確認は push 後の CI（Onboarding / windows-git-bash）で行う（個票の作業 3）。","typecheck・lint-ts・test-unit は親の検証に任せた。"],"validations":[{"command":"npx vitest run tests/src/shared/record-paths.test.ts tests/src/grade/repo-worktree-paths.test.ts","status":"passed","summary":"2 ファイル 29 件が通った"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

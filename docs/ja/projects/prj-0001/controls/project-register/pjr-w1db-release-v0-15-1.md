@@ -40,7 +40,11 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 範囲: v0.15.0 のタグ（2026-12-08T11:44:04Z）の後に close した 12 件。CHANGELOG の文案は A9S4・C9ST・D209・H3WP・J6YD・30W3・4FZY の 7 件から集め、FCFT・VC41（handoff）・HCGS（question）・NTFS（記録の移行）・JSEY（確かめ）は文案なし。
+- 版: specdojo 0.15.1・`@specdojo/docs-lint` 0.7.1・`@specdojo/docs-site` 0.10.1（cli `8ad3217`、`feature/release-v0.15.1` を develop へ `1cc5018` で取り込み）。
+- `npm run check:release`: 静的な検査 10 段とテスト 6458 件（431 ファイル）が通った。`npm audit --omit=dev --audit-level=high` は 0 件。1 回目は PR の本文ファイルの素の URL（MD034）で止まり、直して流し直した。
+- tarball: 空のリポジトリへ `npm install --save-dev` し、`init --yes --provider claude --no-tmux`・`register add`・`doctor` が通った。WSL と tarball での `exec run --register` は、この環境に WSL と agent の認証が無いため確かめていない。
+- 2026-12-09: 利用者の承認で cli の develop（`208f010..1cc5018`、31 件）を `guarded-push` で送った。PR の本文は cli の `tmp/release-v0.15.1-pr.md`。公開（`publish.mjs`・npm の承認）は利用者が行う。
 
 ## 6. 関連ドキュメント
 

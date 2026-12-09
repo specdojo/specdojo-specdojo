@@ -16,8 +16,6 @@ specdojo:
   derived_from:
     - PJR-6MVW
     - PJR-BNMA
-  depends_on:
-    - PJR-S3PZ
 ---
 
 # PJR-4FZY 移した後でよい監査の指摘をまとめて直す

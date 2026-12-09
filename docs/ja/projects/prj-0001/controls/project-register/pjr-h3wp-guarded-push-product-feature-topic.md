@@ -87,6 +87,16 @@ executor は書き換えていない。利用者の承認のもと、オーケ�
 - 作業内容の 4（統合・dist の作り直しの後、`npx specdojo guarded-push --project prj-0001 --repo cli --dry-run` を `feature/<topic>` のブランチで流して範囲の検査を確かめる）はオーケストレーターが行う。
 - 型検査・lint・単体テスト・結合テストは親の検証で流す。executor は変更した 2 つのテストファイルを vitest で流し、76 件が通った。
 
+### 5.6. 統合の後の確かめ（オーケストレーター、2026-12-09）
+
+- 統合先は `specdojo-cli` の `feature/guarded-push-product-feature-topic`（`9aa2355`・`0092c1b`）。feature を別の worktree で build し、その dist の `guarded-push --project prj-0001 --repo cli --dry-run` を流した。
+  - `feature/worktree-inherit-npm-link`: 範囲に入り、送る範囲（新しいブランチ、origin の develop・main に無い 8 commit）を示して何も送らなかった。
+  - `main`・`feature/prj-0002/topic`: `Branch outside guarded-push scope` で止まった。
+  - project リポジトリ（`--repo` なし）の `feature/topic`: 同じく止まった。
+- guarded-push は runner を通らないため JSEY の smoke は流していない。
+- 確かめた後に feature を `develop` へ `--no-ff` で取り込み（`d24bdb8`）、本体の dist を作り直して、本体でも同じ dry-run が範囲に入ることを確かめた。push はしていない。
+- 5.3 の保護された文書の文面の案は、利用者の承認を得てから specdojo-specdojo の feature ブランチで反映する。specdojo-cli の `CLAUDE.md` は specdojo-cli の feature ブランチで反映する。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:git-branching-standard|Git ブランチ運用標準]]: 「対話型オーケストレーターの push の範囲」を更新した。

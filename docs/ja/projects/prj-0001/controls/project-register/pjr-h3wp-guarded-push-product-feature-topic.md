@@ -19,7 +19,7 @@ specdojo:
 
 ## 1. 概要
 
-公開 OSS のプロダクトリポジトリ（specdojo-cli・specdojo-vscode）では feature/`<topic>` が一般的なため、guarded-push がプロダクトリポジトリに限り feature/`<topic>` を受け付けるようにし、push の範囲を書いた規範の文書を合わせる
+`guarded-push` は、プロダクトリポジトリの feature ブランチとして `feature/<project-id>/<topic>` だけを受け付ける。公開 OSS のプロダクトリポジトリ（specdojo-cli・specdojo-vscode）では `feature/<topic>` が一般的で、`hotfix/<topic>` も project を含まないため、プロダクトリポジトリに限り `feature/<topic>` も受け付ける。project リポジトリはいまのまま。push の安全の要（統合ブランチ以外の main・release・タグを送らない、早送りだけ、dry-run と承認）は変えない。
 
 ## 2. 入力
 

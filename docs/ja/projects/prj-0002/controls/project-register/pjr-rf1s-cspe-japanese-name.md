@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-rf1s-cspe-japanese-name
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-12-09T14:28:48Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-09T15:26:32Z"
+  conclusion: LP の CSpE を「継続的仕様工学（Continuous Specification Engineering; CSpE）」の形にし、見出しの訳をそろえて specdojo-lp の develop へ統合した
   derived_from:
     - PJR-B3W9
 ---

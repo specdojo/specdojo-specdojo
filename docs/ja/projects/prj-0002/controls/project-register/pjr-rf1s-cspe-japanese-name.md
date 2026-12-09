@@ -13,7 +13,7 @@ specdojo:
   owner: BA
   registered_at: "2026-12-09T14:28:48Z"
   due_on: "2026-12-17"
-  block_reason: "checkpoint failed: Worktree preparation failed: specdojo build exited with 1 in /workspaces/specdojo-workspace/worktrees/prj-0002-PJR-RF1S/project. Generated docs are gitignored and must be rebuilt pe…"
+  block_reason: "parent validation failed: specdojo-lp:format-check"
   derived_from:
     - PJR-B3W9
 ---

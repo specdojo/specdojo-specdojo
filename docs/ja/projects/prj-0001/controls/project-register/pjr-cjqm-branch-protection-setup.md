@@ -41,7 +41,17 @@ specdojo:
 
 ## 4. 対応結果
 
--
+2026-12-09: 分割の後の 3 つのリポジトリに、最小限の ruleset を利用者が設定した。この項目の完了条件（統合専用 actor・PR と承認の必須）はまだ満たしていないため open のまま残す。
+
+| リポジトリ        | ruleset                         | 対象                    | 規則                           | 状態   |
+| ----------------- | ------------------------------- | ----------------------- | ------------------------------ | ------ |
+| specdojo-cli      | `block-deletion-and-force-push` | `main`・`develop`       | `deletion`・`non_fast_forward` | active |
+| specdojo-vscode   | `block-deletion-and-force-push` | `main`・`develop`       | `deletion`・`non_fast_forward` | active |
+| specdojo-specdojo | `block-deletion-and-force-push` | `project/prj-*/develop` | `deletion`・`non_fast_forward` | active |
+
+- bypass actor は付けていない。PR の必須は付けないため、runner の統合と `guarded-push` の早送りの push は止まらない。
+- specdojo-specdojo では `project/prj-0001/develop` に規則が効き、`project/prj-0001/sync/register` には効かないことを `gh api .../rules/branches/...` で確かめた（パターンの `*` は `/` をまたがない）。prj-0002 の統合ブランチも同じ ruleset の対象に入る。
+- 完全な形（統合専用 actor・`main` の PR と承認の必須など）は、別の ruleset（例: `require-pr-review`）として、複数人の開発が具体化した時点で足す。
 
 ## 5. 関連ドキュメント
 

@@ -55,6 +55,7 @@ specdojo-cli の Windows の CI（`Onboarding / windows-git-bash`）で、ユニ
 - 実施内容: `cli:tests/src/grade/repo-worktree-paths.test.ts` の `read-only agent roots` は、ルートを `resolve` で作り、claude は `claudeRulePath`、copilot・opencode はバックスラッシュを `/` にした形を期待値にした。`cli:tests/src/shared/record-paths.test.ts` の 4 件は、登録するルートと入力を同じ `resolve` の値から作る形にした。
 - `src/` は変えていない。置き換えの印と置き換え後の形は変えていない。
 - 確認: Linux で 2 ファイル 29 件が通った。Windows の確認は push の後の CI で行う（作業 3）。
+- 2 回目: `allows reading and denies edits for the opencode agent through its config` の `cwd` を `resolve(root, "../project")` に変え、`beforeEach` の `chdir` に左右されず `root` と同じドライブから作る形にした。同じ `describe` のほかのテストは `resolve` を `root` の定義（収集時）でしか使わず、`chdir` に左右されるパスはない。`src/` は変えていない。
 
 ## 6. 関連ドキュメント
 

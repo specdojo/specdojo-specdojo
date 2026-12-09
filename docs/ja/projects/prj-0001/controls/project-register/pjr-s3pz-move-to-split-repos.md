@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: hard
   owner: PM
   registered_at: "2026-12-06T06:31:51Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-09T22:37:50Z"
+  conclusion: prj-0001・prj-0002 を specdojo-specdojo へ、CLI を specdojo-cli へ、拡張を specdojo-vscode へ移し、v0.15.0・v0.15.1 の公開と文書サイトの stable・next の公開まで確かめた。旧リポジトリの archive と旧 URL は PJR-3HA8、完全な branch protection は PJR-CJQM、Marketplace は PJR-0143、残る wikilink 32 件は PJR-G24N で扱う
   derived_from:
     - PJR-DK3Q
   depends_on:

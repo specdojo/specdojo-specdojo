@@ -7,9 +7,10 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: deferred
   priority: low
   registered_at: "2026-10-15T21:59:55Z"
+  conclusion: typescript-eslint（8.75.0、対応範囲 >=4.8.4 <6.1.0）と @astrojs/check（0.9.12、^5.0.0 || ^6.0.0）が TypeScript 7 に対応していない。どちらも TypeScript 7.1 の API を待つ（2026-12-10 に npm で確かめた）。両方の対応範囲に 7 が入ったら reopen して完了条件を書く
 ---
 
 # PJR-V8YJ LP の TypeScript を 7 に上げる

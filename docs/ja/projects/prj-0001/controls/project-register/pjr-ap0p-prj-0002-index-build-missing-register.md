@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T14:44:17Z"
   due_on: "2026-12-09"
+  completed_at: "2026-12-09T15:09:37Z"
 ---
 
 # PJR-AP0P prj-0002 の develop で index の生成が prj-0001 の登録簿の一覧の欠けで止まる

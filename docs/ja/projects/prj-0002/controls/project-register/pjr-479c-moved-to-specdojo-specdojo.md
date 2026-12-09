@@ -7,9 +7,10 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: high
   registered_at: "2026-12-09T13:32:11Z"
+  completed_at: "2026-12-09T13:47:52Z"
   derived_from:
     - prj-0001:PJR-S3PZ
 ---

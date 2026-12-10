@@ -20,7 +20,7 @@ specdojo:
 
 ## 1. 概要
 
-NAM-10。1,000 行を超える src のファイル 9 件を、責務ごとに分ける
+NAM-10。1,000 行を超える src のファイル 9 件のうち、大きい 3 件（specdojo-config.ts・reporter.ts・dashboard.ts）を責務ごとに分ける。残りの 6 件は別の項目へ
 
 ## 2. 入力
 

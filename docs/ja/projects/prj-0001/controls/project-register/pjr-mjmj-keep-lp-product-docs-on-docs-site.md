@@ -29,12 +29,17 @@ prj-0002 の利用者の判断で、specdojo-lp の製品の文書（docs/ja/pro
 
 ## 3. 背景・文脈
 
-_TODO_: このメモを残す理由、関連する経緯、参照時の注意点を記載する。
+prj-0002 の利用者からの依頼の記録。prj-0001 の利用者が 2026-12-10 の案 C（docs.specdojo.org は製品の文書、projects.specdojo.org は project の文書）を決めた後、specdojo-lp は製品のリポジトリなので docs.specdojo.org に残す、という依頼が届いた。
 
 ## 4. フォローアップ
 
-_TODO_: 対応が必要な場合は内容を記載する。参照のみの場合は `-` とする。
+- 2026-12-11 に prj-0001 の利用者が 3 つのお願いをすべて受けた。対応は [[prj-0001:pjr-2tqs-docs-site-drop-prj-0002-overlay|PJR-2TQS]] で行う。
+  - お願い 1: docs.specdojo.org/next から外すのは prj-0002 の project の文書だけにし、specdojo-lp の製品の文書は残す。
+  - お願い 2: specdojo-lp を、prj-0002 の `repos` を通さず、docs.specdojo.org の製品のリポジトリとして取り込む。
+  - お願い 3: サイドバーのメニューを、プロダクト（cli・lp）ごとの区画に分ける。
+- prj-0002 への回答は、この項目の close で伝える（prj-0002 の利用者が prj-0002 のオーケストレーターに読ませる）。外部起票はしない。
 
 ## 5. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-2tqs-docs-site-drop-prj-0002-overlay|PJR-2TQS]]（対応する項目）
+- [[prj-0001:pjr-56gf-project-docs-site|PJR-56GF]]（project の文書のサイト）

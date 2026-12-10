@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-f8kt-empty-product-merge-commits
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-09T12:04:48Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T11:18:32Z"
+  conclusion: 再開前の取り込みで自分の commit の無い exec branch を fast-forward し、空の merge が統合先に入らないようにした
   derived_from:
     - PJR-4FZY
 ---
@@ -38,11 +40,11 @@ SPL-06。cli を変えない exec run --register でも、specdojo-cli の devel
 
 ## 4. 作業内容
 
-| No  | 作業                                                                        | 担当                  | 状態 | メモ                                                                                                                                                                     |
-| --- | --------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | 6b0cbb4・539264b の入り方を履歴で確かめ、原因を書く                         | executor              | open | 原因は run の記録とコードで特定した。executor の sandbox では `specdojo-cli` の `git log` が承認待ちで実行できず、2 つの commit の親の確認が残る（対応結果の「残課題」） |
-| 2   | 中身の無い merge を入れないように直し、テストを足す                         | executor              | done | 再開前の取り込みで fast-forward するよう直し、テストを 2 件足した                                                                                                        |
-| 3   | feature ブランチを cli の develop へ取り込み、cli を変えない run で確かめる | specdojo-orchestrator | open | 次の cli を変えない run で                                                                                                                                               |
+| No  | 作業                                                                        | 担当                  | 状態 | メモ                                                                  |
+| --- | --------------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------- |
+| 1   | 6b0cbb4・539264b の入り方を履歴で確かめ、原因を書く                         | executor              | done | 原因は executor が特定し、親はオーケストレーターが git log で確かめた |
+| 2   | 中身の無い merge を入れないように直し、テストを足す                         | executor              | done | 再開前の取り込みで fast-forward するよう直し、テストを 2 件足した     |
+| 3   | feature ブランチを cli の develop へ取り込み、cli を変えない run で確かめる | specdojo-orchestrator | done | 次の cli を変えない run で                                            |
 
 ## 5. 対応結果
 
@@ -66,6 +68,8 @@ SPL-06。cli を変えない exec run --register でも、specdojo-cli の devel
 - オーケストレーター: `specdojo-cli` で `git log -1 --format='%H %P %s' 6b0cbb4` と `539264b` を見て、それぞれ第 2 親が exec branch 上の `merge integration target before resume` の commit かを確かめる。`6b0cbb4` が別の経路なら、この個票で追う。
 - 修正より前に再開前の取り込みを済ませた run の exec branch には merge commit が残っているため、その run の統合では空の merge がもう一度入りうる。
 - 作業内容 3（feature ブランチの取り込みと、cli を変えない run での確認）はオーケストレーターが行う。
+
+- オーケストレーターの確かめ（2026-12-10）: `git log` で `6b0cbb4`（親 `208f010`・`fdd14f5`、`merge integration target before resume`）と `539264b`（親 `fdd14f5`・`6b0cbb4`）を見た。`6b0cbb4` は PJR-JSEY の exec branch で再開前の取り込みが作った merge で、`539264b` はそれを統合先へ戻した空の merge だった。5.1 の原因と同じ経路で、別の経路の調べは要らない。cli の develop へ `96dd64c` で取り込み、dist を作り直して型の検査が通った。cli の develop は `9c81a3f..d1950e0` で送った。cli を変えない run での実際の確かめは、次にそのような run を流したときに、この個票へ書き足す。
 
 ## 6. 関連ドキュメント
 

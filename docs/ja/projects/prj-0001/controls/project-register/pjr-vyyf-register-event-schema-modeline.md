@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T12:04:11Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T11:18:00Z"
+  conclusion: event のファイルの schema のパスを置き場から求める形にし、specdojo-specdojo・prj-0002 で実在の schema を指すことを確かめた
   derived_from:
     - PJR-4FZY
 ---
@@ -43,7 +45,7 @@ SPL-05。event のファイルの 1 行目の yaml-language-server の schema �
 | --- | ------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------ |
 | 1   | schema への相対パスを event の置き場から求める関数を作り、4 か所で使う    | executor              | done | `registerEventsSchemaModeline` |
 | 2   | ソースのリポジトリと導入したリポジトリの形のユニットテストを足す          | executor              | done | events-schema-modeline.test.ts |
-| 3   | feature ブランチを cli の develop へ取り込み、手元で 1 件記帳して確かめる | specdojo-orchestrator | open | specdojo-specdojo で確かめる   |
+| 3   | feature ブランチを cli の develop へ取り込み、手元で 1 件記帳して確かめる | specdojo-orchestrator | done | specdojo-specdojo で確かめる   |
 
 ## 5. 対応結果
 
@@ -53,6 +55,8 @@ SPL-05。event のファイルの 1 行目の yaml-language-server の schema �
 - 既存 event は次の追記で 1 行目が書き直される（テストで確認）。まとめての書き直しはしていない。
 - テスト: `cli:tests/src/register/events-schema-modeline.test.ts`（ソース形・導入形・symlink・追記時の書き直し）。
 - 残課題: 作業 3（cli develop への取り込みと specdojo-specdojo での記帳確認）は orchestrator が行う。
+
+- オーケストレーターの確かめ（2026-12-10）: cli の develop へ `8432216` で取り込み、F8KT・J0WP と合わせて dist を作り直した。型の検査とこの項目のテストが通った。直した dist の `registerEventsSchemaModeline` で、specdojo-specdojo と prj-0002 の event の置き場から求めたパスが実在の schema（`node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml`）を指すことを確かめた。同期ブランチの専用 worktree には `node_modules` が無いが、書く相対パスは同じで、本体の checkout では解決する。cli の develop は `9c81a3f..d1950e0` で送った。
 
 ## 6. 関連ドキュメント
 

@@ -31,13 +31,19 @@ specdojo-cli の deploy.yml は specdojo-specdojo を clone するだけで生�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:.github/workflows/deploy.yml` で、取り出した specdojo-specdojo（prj-0001）と prj-0002 の文書に、git の管理外の生成物（`generated/` の下の登録簿の一覧・決定の記録・リスクの記録・名簿など、成果物カタログの YAML の表示のページ）を作ってから、stable・next のサイトを組み立てる。生成に使う specdojo の版（project リポジトリに導入した版か、組み立てる側の cli か）と理由を、workflow の注記と個票の対応結果に書く。
+- 生成は取り出した clone の中だけで行い、commit・push しない。生成に失敗した場合は、理由が分かる形で deploy を止める。
+- 2026-12-10 の deploy（cli の run 48420217430）で残った 32 件（`prj-0001:pm-decision-log`・`pjr-index`・`pm-risk-register`・`pm-roles`・`pm-issue-log`・`dct-operations`・`dct-non-functional-requirements`・`dct-business-model-bps`・`dct-architecture`）が、生成物を作った後の手元のビルドで解決されることを確かめ、確かめ方と結果を対応結果に書く。
+- deploy の時間の増え方の見込みを対応結果に書く。
+- 親の検証（cli）と、workflow の文法の検査（actionlint があればそれ、無ければ YAML の構文）が通る。公開した後の確かめは、オーケストレーターが `site/next` の deploy で行う。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                           | 担当                  | 状態 | メモ                           |
+| --- | -------------------------------------------------------------- | --------------------- | ---- | ------------------------------ |
+| 1   | 生成物を作る段を deploy.yml に足し、使う版を決める             | executor              | open | -                              |
+| 2   | 手元で clone から生成物を作り、32 件が解決されることを確かめる | executor              | open | -                              |
+| 3   | cli の develop へ取り込み、`site/next` の deploy で確かめる    | specdojo-orchestrator | open | `site/next` の push は承認の後 |
 
 ## 5. 対応結果
 

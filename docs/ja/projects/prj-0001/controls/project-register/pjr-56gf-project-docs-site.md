@@ -49,6 +49,13 @@ specdojo:
 - workflow の案を、隣に取り出した specdojo-cli（`develop`）の `packages/docs-site` を `npm ci` して、その `bin/specdojo-docs-site.js` で組み立てる形に直す（利用者の判断、案 B）。`@specdojo/docs-site` の次の版の公開の後に、`package.json` に足した公開版で組み立てる形へ戻すことを注記と対応結果に書く。
 - 手元での組み立て直しと、解決されない wikilink が 0 件になることの確かめは、オーケストレーターが行う。
 
+3 回目（2026-12-10、利用者の判断: 公開の形と設定の手順を設計書と運用手順に残す）:
+
+- 設計書 `cli:docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md` の文書配信ゾーンと `PATH-08`〜`PATH-10`・「メモ / 将来課題」を、決まった形に更新する。docs.specdojo.org（製品の文書、specdojo-cli から GitHub Actions で公開、stable と next）と projects.specdojo.org（project の文書、specdojo-specdojo から GitHub Actions で公開）の 2 つのサイト、それぞれの構築の主体・公開の対象と対象外（SpecDojo の文書・製品の文書・private のリポジトリ・plan と result の実行記録）・wikilink の向き先を書く。閲覧の認証は扱わず、PJR-PST5 で扱うことを書く。
+- 運用手順 `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md` を新しく作る。`opr` の rulebook と `opr-agent-cli-update` の形に従い、2 つのサイトについて次を書く: 公開のきっかけ（`v*` のタグ・`site/next`・`project/prj-0001/develop` への push・定期・手動）、workflow の段の要点（隣のリポジトリの取り出し・prj-0002 の重ね・生成物の作成・組み立て・公開）、GitHub の設定（Pages の Source・独自ドメインと verified domain・`github-pages` の environment の公開してよいブランチ）と DNS の設定（CNAME）、docs-site の版の切り替え（案 B から公開版へ）、公開した後の確かめ（未解決の wikilink の件数・`ja/specdojo` と `ja/product` が無いこと・サイドバー）、止まったときの切り分けと戻し方。手順はコマンドと画面の操作で書き、担い手（利用者・オーケストレーター）を手順ごとに書く。
+- 個票の対応結果の 5.4〜5.6 の案と手順は、運用手順を正本にし、個票からは wikilink で参照する。
+- 文書の検査（lint-md・frontmatter・wikilink）が親の検証で通る。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                                                                  | 担当                  | 状態 | メモ                                                                                            |
@@ -58,7 +65,8 @@ specdojo:
 | 3   | workflow・設定・package.json の案と、GitHub・DNS の設定の手順を書く                                                   | executor              | done | 保護された設定は変えず、案を対応結果に書いた                                                    |
 | 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる                                                       | specdojo-orchestrator | open | 反映は利用者の承認の後。先に docs-site の新しい版の公開が要る                                   |
 | 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | done | 対応結果の「2 回目の対応」。docs-site の単体テストは手元で通過                                  |
-| 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | open | -                                                                                               |
+| 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | done | 90 件から 3 件。残りはどこにも無い id への古い参照（対応結果）                                  |
+| 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | open | -                                                                                               |
 
 ## 5. 対応結果
 
@@ -321,6 +329,11 @@ cli の docs-site（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働く）に�
 - テスト: 3 つの場合（古い project 修飾の id、ページの無い SpecDojo の文書、同じ id）と `x-spec-meta` の id・`loadProjectRepoNames` を足した。環境変数を設定しないときの `resolveSiteScope` の値と、既存のステージング・リンクのテストが変わらないことで、docs.specdojo.org の組み立てが変わらないことを確かめる。手元で `tests/packages/docs-site/`（17 ファイル・199 件）と docs-site の typecheck が通った。cli の `typecheck`・`lint-ts`・`test-unit`・`test-integration` は親の検証で確かめる。
 - workflow の案（5.4）は案 B に直した。隣の specdojo-cli（develop）の `packages/docs-site` を `npm ci` し、その `bin/specdojo-docs-site.js` で組み立てる。次の版の公開の後に公開版へ戻すことを workflow の注記と 5.5 に書いた。
 - 手元での組み立て直しと、解決されない wikilink が 0 件（`pm-review-viewpoints-template` の分を除く見込み）になることの確かめは、作業 6 でオーケストレーターが行う。
+
+### 5.9. 2 回目の後の手元の組み立て（オーケストレーター、2026-12-10）
+
+- cli の `feature/project-docs-site`（`34c4fc4`）の docs-site で、5.8 と同じ並びから組み立て直した。152 秒、最大のメモリ約 5.0 GB、ページ 1,966。`ja/specdojo`・`ja/product` は無い。
+- 解決されない wikilink は 90 件から 3 件になった。残りの `[[specdojo:pm-review-viewpoints-template]]`・`[[specdojo:cli-overview-guide]]`・`[[specdojo:catalog-authoring-standard]]` は、cli のどこにも無い id（消した・名前を変えた文書）を古い個票と実行記録が指しているもので、警告が正しい。`[site-scope]` の `tsd-index` の曖昧さの警告は消えた。
 
 ## 6. 関連ドキュメント
 

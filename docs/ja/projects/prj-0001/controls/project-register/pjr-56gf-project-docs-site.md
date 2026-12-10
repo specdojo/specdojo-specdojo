@@ -40,14 +40,25 @@ specdojo:
 - GitHub の設定（specdojo-specdojo の Pages の Source を GitHub Actions にする、独自ドメイン `projects.specdojo.org`、`github-pages` の environment の公開してよいブランチ）と DNS の設定（`projects.specdojo.org` の CNAME を `specdojo.github.io` へ）の手順を、利用者向けに個票の対応結果に書く。
 - cli を変えた場合は、親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）と文書の検査が通る。公開した後の確かめ（サイドバーに prj-0001・prj-0002 が出る、wikilink が外へ向く）はオーケストレーターが行う。
 
+2 回目（2026-12-10、オーケストレーターの手元の組み立てで解決されない wikilink が 90 件残った）:
+
+- project の ID が付いた wikilink（例: `[[prj-0001:cdfd-overview]]`）が project の文書に無く、`repos` のプロダクトの文書に同じ id があるときは、その製品の文書へ向ける（docs.specdojo.org、または `SPECDOJO_DOCS_PRODUCT_LINKS` の GitHub）。分割の前に prj-0001 の中にあった製品の文書を指す古い参照で、80 件ある。
+- docs.specdojo.org にページの無い SpecDojo の文書（例: `[[specdojo:xp-common-conventions-template]]`・`[[specdojo:pm-review-viewpoints-template]]`・`[[specdojo:ifx-file-sample]]`）は、`node_modules/specdojo` の中にあれば specdojo-cli の GitHub の正本へ向ける。どこにも無い id は、今までどおり警告を出す。10 件ある。
+- 同じ id が複数のプロダクトのリポジトリにある（例: `tsd-index` が cli と specdojo-lp にある）ときは、リンクを書いた文書の project が `repos` に宣言しているリポジトリを優先する。それでも決まらないときは、決め打ちせず警告を出す。リポジトリ名の付いた wikilink（`[[specdojo-lp:tsd-index]]`）は今までどおりそのリポジトリを指す。
+- 3 つの場合をユニットテストで確かめ、環境変数を設定しない docs.specdojo.org の組み立ての動きが変わらないことも確かめる。
+- workflow の案を、隣に取り出した specdojo-cli（`develop`）の `packages/docs-site` を `npm ci` して、その `bin/specdojo-docs-site.js` で組み立てる形に直す（利用者の判断、案 B）。`@specdojo/docs-site` の次の版の公開の後に、`package.json` に足した公開版で組み立てる形へ戻すことを注記と対応結果に書く。
+- 手元での組み立て直しと、解決されない wikilink が 0 件になることの確かめは、オーケストレーターが行う。
+
 ## 4. 作業内容
 
-| No  | 作業                                                                          | 担当                  | 状態 | メモ                                                                                                                                                                                          |
-| --- | ----------------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 載せるもの・載せないものとリンク先の扱いを決め、要れば docs-site に設定を足す | executor              | done | cli の docs-site に `SPECDOJO_DOCS_SCOPE=projects` を足した。docs-site の単体テストは手元で通過                                                                                               |
-| 2   | CI と同じ並びの clone から手元で組み立て、結果を書く                          | executor              | open | executor の sandbox はシェルからの書き込み（clone・mkdir・npm ci・build）が承認待ちで止まり、組み立てを流せない。手順は「手元の組み立ての手順」に書いた。オーケストレーターが流して結果を書く |
-| 3   | workflow・設定・package.json の案と、GitHub・DNS の設定の手順を書く           | executor              | done | 保護された設定は変えず、案を対応結果に書いた                                                                                                                                                  |
-| 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる               | specdojo-orchestrator | open | 反映は利用者の承認の後。先に docs-site の新しい版の公開が要る                                                                                                                                 |
+| No  | 作業                                                                                                                  | 担当                  | 状態 | メモ                                                                                            |
+| --- | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------- |
+| 1   | 載せるもの・載せないものとリンク先の扱いを決め、要れば docs-site に設定を足す                                         | executor              | done | cli の docs-site に `SPECDOJO_DOCS_SCOPE=projects` を足した。docs-site の単体テストは手元で通過 |
+| 2   | CI と同じ並びの clone から手元で組み立て、結果を書く                                                                  | executor              | done | executor の sandbox で流せず、オーケストレーターが流した（対応結果の「手元の組み立ての結果」）  |
+| 3   | workflow・設定・package.json の案と、GitHub・DNS の設定の手順を書く                                                   | executor              | done | 保護された設定は変えず、案を対応結果に書いた                                                    |
+| 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる                                                       | specdojo-orchestrator | open | 反映は利用者の承認の後。先に docs-site の新しい版の公開が要る                                   |
+| 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | open | -                                                                                               |
+| 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | open | -                                                                                               |
 
 ## 5. 対応結果
 
@@ -281,6 +292,14 @@ jobs:
 - 公開の前に、cli の変更を含む `@specdojo/docs-site` の版の公開が要る。
 - 公開した後の確かめ（サイドバーに prj-0001・prj-0002 が出る、wikilink が docs.specdojo.org・GitHub へ向く、`ja/specdojo`・`ja/product` が無い）はオーケストレーターが行う。
 - docs.specdojo.org の上のメニューの「プロジェクト」の入口は、公開した後に projects.specdojo.org の prj-overview へ向け直す（cli の `external_projects` の `source_url` か project-nav の変更、別の項目）。
+
+### 5.8. 手元の組み立ての結果（オーケストレーター、2026-12-10）
+
+- 並び: `project/prj-0001/develop` の clone に `project/prj-0002/develop` の prj-0002 を重ね、隣に specdojo-cli（`feature/project-docs-site`）・specdojo-vscode・specdojo-lp を置いた。設定の書き換えは 5.4 の案と同じ。手順は `tmp/orchestrator/56gf/local-build.sh`・`site-build.sh`（git の管理外）。
+- `npm ci --ignore-scripts`・`register build --project prj-0002`・`specdojo build` は、npm の specdojo 0.15.1 で通った。5.3 で心配した段の停止は起きなかった。
+- サイトの組み立て: 157 秒、最大のメモリ（プロセスのまとまりの RSS の合計を 2 秒ごとに測った最大）約 6.4 GB、ページ 1,966。出力は `ja/projects/prj-0001`・`ja/projects/prj-0002` だけで、`ja/specdojo`・`ja/product` は無かった。docs.specdojo.org へのリンクを含むファイルは 2,795。watch-scan の報告の絶対パスのリンクでは止まらなかった。
+- 警告: 解決されない wikilink 90 件（`prj-0001:` の製品の文書への古い参照 80 件、ページの無い `specdojo:` の文書 10 件）、`[site-scope]` 3 件（範囲の表示、vscode に `docs/ja/product` が無い、`tsd-index` が cli と specdojo-lp の両方にある）。2 回目の完了条件で扱う。
+- 利用者の判断（2026-12-10）: docs-site の版は案 B。公開を待たずに、隣に取り出した cli の develop の docs-site で組み立て、次の版の公開の後に公開版へ切り替える。
 
 ## 6. 関連ドキュメント
 

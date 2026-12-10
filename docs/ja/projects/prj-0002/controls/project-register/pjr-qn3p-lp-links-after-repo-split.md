@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -43,16 +43,18 @@ specdojo-lp の src/lib/links.ts が、分割前の旧リポジトリの GitHub 
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当                  | 状態 | メモ               |
-| --- | ------------------------------------------------------ | --------------------- | ---- | ------------------ |
-| 1   | 分割後の文書と GitHub の置き場を確かめ、向け先を決める | DEV                   | open | -                  |
-| 2   | `src/lib/links.ts` の `githubUrl` と `docsBase` を直す | DEV                   | open | -                  |
-| 3   | CHANGELOG の `## Unreleased` に 1 行足す               | DEV                   | open | -                  |
-| 4   | 6 つのリンクが 200 を返すことを確かめる                | specdojo-orchestrator | open | 統合の後に確かめる |
+| No  | 作業                                                   | 担当                  | 状態 | メモ                          |
+| --- | ------------------------------------------------------ | --------------------- | ---- | ----------------------------- |
+| 1   | 分割後の文書と GitHub の置き場を確かめ、向け先を決める | DEV                   | done | PJR-S3PZ の対応結果に従い決定 |
+| 2   | `src/lib/links.ts` の `githubUrl` と `docsBase` を直す | DEV                   | done | 対応結果 5 に記載             |
+| 3   | CHANGELOG の `## Unreleased` に 1 行足す               | DEV                   | done | 1 行追加                      |
+| 4   | 6 つのリンクが 200 を返すことを確かめる                | specdojo-orchestrator | open | 統合の後に確かめる            |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 向け先の決定: PJR-S3PZ で製品のリポジトリは `specdojo/specdojo-cli`、文書サイトは `docs.specdojo.org` に移った。旧 `specdojo/specdojo` は凍結点のまま残るため、`githubUrl` は `https://github.com/specdojo/specdojo-cli`、`docsBase` は `https://docs.specdojo.org/ja/` とした。`_UNDECIDED_` は無い。組織のページ `https://github.com/specdojo` は候補だったが、LP の導線は製品のソースと issue に着くことが目的のため採らなかった。
+- 変更: specdojo-lp の `src/lib/links.ts`（2 行）と `CHANGELOG.md` の `## Unreleased`（1 行）。6 つのリンクのパスは変えていない。
+- 残: 6 つのリンクが 200 を返すことの確認（作業 4）は、統合の後に orchestrator が行う。
 
 ## 6. 関連ドキュメント
 

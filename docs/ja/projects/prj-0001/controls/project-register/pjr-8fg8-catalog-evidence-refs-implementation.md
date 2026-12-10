@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-8fg8-catalog-evidence-refs-implementation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T12:03:47Z"
+  completed_at: "2026-12-10T22:12:51Z"
+  conclusion: re-export を指す 56 件の参照を処理の本体へ替え、catalog validate の re-export の警告は 0 件。baseline が無いため trace confirm の対象は無い
   derived_from:
     - PJR-4FZY
 ---

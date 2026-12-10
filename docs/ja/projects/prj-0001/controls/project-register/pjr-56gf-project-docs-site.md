@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -77,11 +77,11 @@ specdojo:
 | 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | done | 対応結果の「2 回目の対応」。docs-site の単体テストは手元で通過                                  |
 | 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | done | 90 件から 3 件。残りはどこにも無い id への古い参照（対応結果）                                  |
 | 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | done | cli `80538ce` まで。develop へ `ee22635` で取り込み（未 push）                                  |
-| 8   | 4 回目: tsd-docs-site-hosting を書き、opr・ifd・tsd-index・カタログを合わせる                                         | executor              | open | -                                                                                               |
+| 8   | 4 回目: tsd-docs-site-hosting を書き、opr・ifd・tsd-index・カタログを合わせる                                         | executor              | done | 対応結果の「4 回目の対応」。未確定の値は利用者が確かめる                                        |
 
 ## 5. 対応結果
 
-作業 1・3・5・7 を終えた。作業 2（手元の組み立て）は executor の sandbox で流せず、オーケストレーターが流した。作業 4・6 はオーケストレーターと利用者が行う。公開の形・workflow の段・GitHub と DNS の設定・公開した後の確かめは、3 回目から [[opr-docs-site-publishing|運用手順: 文書のサイトの公開]] を正本とする。
+作業 1・3・5・7・8 を終えた。作業 2（手元の組み立て）は executor の sandbox で流せず、オーケストレーターが流した。作業 4・6 はオーケストレーターと利用者が行う。公開の形・workflow の段・GitHub と DNS の設定・公開した後の確かめは、3 回目から [[opr-docs-site-publishing|運用手順: 文書のサイトの公開]] を正本とする。
 
 ### 5.1. 載せるもの・載せないものとリンク先
 
@@ -311,7 +311,7 @@ jobs:
 
 ### 5.6. GitHub と DNS の設定の手順（利用者）
 
-運用手順の「GitHub の設定」「DNS の設定」と、反映の順は「projects.specdojo.org を始める」を正本とする。
+設定値と初期の準備の手順は 4 回目から [[tsd-docs-site-hosting|文書のサイトの公開基盤 技術スタック定義]]、変更の流れは運用手順の「GitHub の設定と DNS の設定」、反映の順は「projects.specdojo.org を始める」を正本とする。
 
 ### 5.7. 申し送り
 
@@ -354,6 +354,19 @@ cli の docs-site（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働く）に�
 - 確かめ: cli の文書の整形（prettier）は executor の sandbox から cli のリポジトリで流せなかった。`lint-md`・frontmatter・mermaid の検査は親の検証で確かめる。
 
 - 3 回目の確かめ（オーケストレーター、2026-12-11 未明）: `cli:docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md`（63 行の変更）と `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`（新規 220 行）を見た。運用手順は 2 つのサイトの公開のきっかけ・workflow の段・GitHub と DNS の設定・docs-site の版の切り替え・公開した後の確かめ・戻し方を、手順ごとに担い手（利用者・オーケストレーター）付きで書いている。8.3 の手順 1 は workflow の全文を「PJR-56GF の対応結果」から取る形のままで、workflow を入れた後はリポジトリの workflow のファイルが正本になる。親の検証が通った。cli の `feature/project-docs-site` を develop へ `ee22635` で取り込んだ（push していない）。
+
+### 5.12. 4 回目の対応（作業 8）
+
+- 技術スタック定義 [[tsd-docs-site-hosting|文書のサイトの公開基盤 技術スタック定義]]（`cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md`、新規、`draft`）: `tsd-rulebook` の本文要件と `tsd-home-mac-dev-server` の書き方に従い、onamae.com（登録）→ Cloudflare（ネームサーバー・DNS・公開の入口）→ GitHub Pages（origin、`actions/deploy-pages`）のつながりの図、各所で持つ設定の一覧（置き場・採用値・確認方法）、初期の準備の手順（ネームサーバーの向け先・verified domain の TXT・サイトごとの CNAME・Pages の有効化・`github-pages` の environment・独自ドメイン・HTTPS の強制）、`dig`・`curl -I`・`gh api` での確かめ、Cloudflare の proxy と証明書の発行・Flexible のモードの転送の繰り返しなどの切り分け、止める・撤去するときの扱いを、担い手（利用者・オーケストレーター）付きで書いた。認証情報と API トークンの値は書いていない。
+- 運用手順 [[opr-docs-site-publishing|運用手順: 文書のサイトの公開]]: 「GitHub の設定」「DNS の設定」の 2 つの節を「GitHub の設定と DNS の設定」1 つにまとめ、手順は `tsd-docs-site-hosting` への参照に替えた。opr にはサイトを足す・ドメインを替えるときの変更の流れだけを残した。必要権限を Cloudflare のゾーンの編集に直し、`based_on` と関連ドキュメントの表に `tsd-docs-site-hosting` を足し、後ろの節の番号を詰めた。
+- 設計書 [[ifd-specdojo|インフラ構成図（SpecDojo実行環境）]]: 構成図の説明の後、配置の表の文書配信ゾーンの行、2 つのサイトの表の前置き、`PATH-10`、「メモ / 将来課題」の文書の構築・公開境界の行から `tsd-docs-site-hosting` へつないだ。frontmatter の `status` は変えていない。
+- `tsd-index`: 一覧に「文書のサイトの公開」の行を足し、補足に `tsd-docs-site-hosting` への導線を足した。
+- 成果物カタログ: `dct-architecture.yaml` のインフラ・技術選定の群に `tsd-docs-site-hosting` を足した（`depends_on` は `ifd-specdojo`、根拠は `cli:.github/workflows/deploy.yml`）。`npx specdojo catalog validate --project prj-0001` が通った（`tsd-docs-site-hosting` への警告は無い。`tsd-specdojo-cli`・`tsd-docs-site` などの文書が無い警告は前から）。
+- 確かめられなかった値（`tsd-docs-site-hosting` の「未確定の値」に `_TODO_` で残した。利用者が確かめて埋める）:
+  - Cloudflare: ゾーンの plan、割り当てられた 2 つのネームサーバーの名前、`docs`・`projects` の CNAME の Proxy status（proxied か DNS only か）、SSL/TLS の暗号化のモード、Always Use HTTPS の有無、DNSSEC の有無。
+  - onamae.com: 契約の更新の扱い（自動更新の有無・期限）、DNSSEC の有無。
+  - GitHub: `specdojo.org` が organization の verified domain になっているか、specdojo-cli の `github-pages` の environment の今の許可。
+- executor の sandbox からは docs.specdojo.org への `curl -I` を流せず、今の proxy の有無を応答の `server:` から確かめられなかった。cli の 4 つの文書は project の worktree から `npx prettier --write` で整形した。
 
 ## 6. 関連ドキュメント
 

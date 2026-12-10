@@ -43,18 +43,19 @@ specdojo-lp の src/lib/links.ts が、分割前の旧リポジトリの GitHub 
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当                  | 状態 | メモ                          |
-| --- | ------------------------------------------------------ | --------------------- | ---- | ----------------------------- |
-| 1   | 分割後の文書と GitHub の置き場を確かめ、向け先を決める | DEV                   | done | PJR-S3PZ の対応結果に従い決定 |
-| 2   | `src/lib/links.ts` の `githubUrl` と `docsBase` を直す | DEV                   | done | 対応結果 5 に記載             |
-| 3   | CHANGELOG の `## Unreleased` に 1 行足す               | DEV                   | done | 1 行追加                      |
-| 4   | 6 つのリンクが 200 を返すことを確かめる                | specdojo-orchestrator | open | 統合の後に確かめる            |
+| No  | 作業                                                   | 担当                  | 状態 | メモ                       |
+| --- | ------------------------------------------------------ | --------------------- | ---- | -------------------------- |
+| 1   | 分割後の文書と GitHub の置き場を確かめ、向け先を決める | DEV                   | done | 実施済み                   |
+| 2   | `src/lib/links.ts` の `githubUrl` と `docsBase` を直す | DEV                   | done | 実施済み                   |
+| 3   | CHANGELOG の `## Unreleased` に 1 行足す               | DEV                   | done | 実施済み                   |
+| 4   | 6 つのリンクが 200 を返すことを確かめる                | specdojo-orchestrator | done | 2026-12-11 に 6 件とも 200 |
 
 ## 5. 対応結果
 
 - 向け先の決定: PJR-S3PZ で製品のリポジトリは `specdojo/specdojo-cli`、文書サイトは `docs.specdojo.org` に移った。旧 `specdojo/specdojo` は凍結点のまま残るため、`githubUrl` は `https://github.com/specdojo/specdojo-cli`、`docsBase` は `https://docs.specdojo.org/ja/` とした。`_UNDECIDED_` は無い。組織のページ `https://github.com/specdojo` は候補だったが、LP の導線は製品のソースと issue に着くことが目的のため採らなかった。
 - 変更: specdojo-lp の `src/lib/links.ts`（2 行）と `CHANGELOG.md` の `## Unreleased`（1 行）。6 つのリンクのパスは変えていない。
-- 残: 6 つのリンクが 200 を返すことの確認（作業 4）は、統合の後に orchestrator が行う。
+- 確かめ（specdojo-orchestrator、2026-12-11）: specdojo-lp の `develop`（762a01d）で、82a4abc からの差分が `src/lib/links.ts` の 2 行と `CHANGELOG.md` の `## Unreleased` の 1 行だけであることを確かめた。`docsBase` から作る 6 つのリンクと `githubUrl` はどれも 200 を返した。向け先は PJR-S3PZ の結論（CLI を specdojo-cli へ移す）と合う。親の検証で specdojo-lp の 5 件が passed になり、統合の後に specdojo-lp で同じ 5 件を流して通った。
+- 残課題: なし。
 
 ## 6. 関連ドキュメント
 

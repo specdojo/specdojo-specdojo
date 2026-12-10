@@ -32,13 +32,23 @@ specdojo-lp の src/lib/links.ts が、分割前の旧リポジトリの GitHub 
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-lp の `src/lib/links.ts` の `githubUrl` と `docsBase` が、分割後の置き場を指している。
+  - `docsBase` は、docs.specdojo.org の同じ文書を指す形にする。
+  - `githubUrl` の向け先は、prj-0001 の分割の方針（PJR-S3PZ）を確かめて決める。
+- `docsBase` から作る 6 つのリンク（quickStartUrl・registerGuideUrl・commandReferenceUrl・overviewGuideUrl・directoryLayoutUrl・orchestratorGuideUrl）が、それぞれ 200 を返す。executor の sandbox では外へつながらないため、統合の後に orchestrator が確かめる。
+- 向け先を決められないときは `_UNDECIDED_` として残し、候補とその理由を個票の対応結果に書く。
+- specdojo-lp の `CHANGELOG.md` の `## Unreleased` に、この変更を 1 行で足している。公開済みの版の節は変えない。
+- 変えるのは、specdojo-lp の `src/lib/links.ts` と `CHANGELOG.md`、個票の対応結果だけとする。変更は specdojo-lp の `develop` へ入る。
+- specdojo-lp の format-check・lint-md・lint-ts・typecheck・build が、親の検証として通る。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                   | 担当                  | 状態 | メモ               |
+| --- | ------------------------------------------------------ | --------------------- | ---- | ------------------ |
+| 1   | 分割後の文書と GitHub の置き場を確かめ、向け先を決める | DEV                   | open | -                  |
+| 2   | `src/lib/links.ts` の `githubUrl` と `docsBase` を直す | DEV                   | open | -                  |
+| 3   | CHANGELOG の `## Unreleased` に 1 行足す               | DEV                   | open | -                  |
+| 4   | 6 つのリンクが 200 を返すことを確かめる                | specdojo-orchestrator | open | 統合の後に確かめる |
 
 ## 5. 対応結果
 
@@ -46,4 +56,4 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0002:pjr-1feh-docs-site-moves-to-projects-site]]: 読んだ際にこの件に気づいた知らせ

@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-mjmj-keep-lp-product-docs-on-docs-site
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-10T14:34:41Z"
+  completed_at: "2026-12-10T22:26:43Z"
+  conclusion: 3 つのお願い（LP の製品の文書を docs.specdojo.org に残す・LP を製品のリポジトリとして直接取り込む・サイドバーをプロダクトごとの区画に分ける）をすべて受けた。対応は PJR-2TQS で行う
 ---
 
 # PJR-MJMJ specdojo-lp の製品の文書を docs.specdojo.org に残し、プロダクトごとのメニューにしてほしい

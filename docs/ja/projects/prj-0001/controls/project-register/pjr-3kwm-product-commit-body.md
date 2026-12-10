@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3kwm-product-commit-body
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-10T11:30:04Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T12:04:43Z"
+  conclusion: "repos[].commit_body で、executor が報告に書いた本文を commit の 1 行目と Refs: の間に入れられるようにした"
   derived_from:
     - PJR-BNMV
 ---
@@ -43,11 +45,11 @@ exec run --register がプロダクトのリポジトリへ積む commit は、1
 
 ## 4. 作業内容
 
-| No  | 作業                                                                   | 担当                  | 状態 | メモ                                                                                                      |
-| --- | ---------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------------------------------------------- |
-| 1   | 設定のキーと、executor の報告の本文の欄、runner での組み立てを作る     | executor              | done | `repos[].commit_body`・`repos[].commit_body_instructions`、報告の `commit_bodies`、統合時の本文の差し込み |
-| 2   | executor への本文の書き方の指示を足し、テストと文書を足す              | executor              | done | 単体テスト・E2E・設定リファレンス・ブランチ運用ガイド・CHANGELOG。テストの実行は親の検証で行う            |
-| 3   | cli の develop へ取り込み、本文を書く設定のリポジトリで run を確かめる | specdojo-orchestrator | open | executor は取り込みと実 agent の run を行えないため、オーケストレーターが行う                             |
+| No  | 作業                                                                   | 担当                  | 状態 | メモ                                                                                                                                                     |
+| --- | ---------------------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 設定のキーと、executor の報告の本文の欄、runner での組み立てを作る     | executor              | done | `repos[].commit_body`・`repos[].commit_body_instructions`、報告の `commit_bodies`、統合時の本文の差し込み                                                |
+| 2   | executor への本文の書き方の指示を足し、テストと文書を足す              | executor              | done | 単体テスト・E2E・設定リファレンス・ブランチ運用ガイド・CHANGELOG。テストの実行は親の検証で行う                                                           |
+| 3   | cli の develop へ取り込み、本文を書く設定のリポジトリで run を確かめる | specdojo-orchestrator | open | 取り込みは済み（cli `cf22744`）。本文を書く設定のリポジトリでの実際の run は、設定を使うプロジェクトが流したときに確かめる（完了条件はテストで確かめた） |
 
 ## 5. 対応結果
 
@@ -65,6 +67,8 @@ exec run --register がプロダクトのリポジトリへ積む commit は、1
 - executor の環境からは cli のリポジトリでコマンドを実行できず、テスト・型検査・lint は実行していない。親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration`・文書の検査）の結果で確かめる。
 - 作業内容の 3（develop への取り込みと、本文を書く設定のリポジトリでの実 run）はオーケストレーターが行う。
 - executor/reporter の pipeline を使わない register の run（単独の agent）は報告を読まないため、本文は入らない（従来の形）。必要なら別項目で扱う。
+
+- オーケストレーターの確かめ（2026-12-10）: 設定（`commit_body`・`commit_body_instructions`）、executor の報告の `commit_bodies`、executor への指示（上流の読み手向け・登録簿の ID と内部の用語を書かない・`Refs:` を書かない・1 行 100 文字まで）、runner での整え方（`Refs:` の行・制御文字・連続する空行を除き、100 文字で折り返す）、再開での保存、省略時に今の形のままであることをコードで確かめた。親の検証 12 件が通った。cli の develop へ `cf22744` で取り込み、dist を作り直して型の検査が通った。
 
 ## 6. 関連ドキュメント
 

@@ -39,12 +39,10 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                 | 担当 | 状態 | メモ                                                                       |
-| --- | ------------------------------------------------------------------------------------ | ---- | ---- | -------------------------------------------------------------------------- |
-| 1   | `dct-data-flow.yaml` の旧グループ分け（アーカイブ）群と `cdfd-uc-deliverable` を外す | PM   | done | 15 件のエントリを削除。`cdfd-uc-schedule` の note から旧 ID の記述も除いた |
-| 2   | `cdfd-uc-register` の `depends_on` を替える                                          | PM   | done | `cdfd-overview` と `cdfd-exec-cycle` に替えた                              |
-| 3   | `dct-plan-data-flow.yaml`・コメント・cli 文書の名残を直す                            | PM   | done | sysd-index ほか cli 文書 7 件                                              |
-| 4   | 検証と grep での確認                                                                 | PM   | done | 結果は対応結果に記載。親の検証は runner が実行                             |
+| No  | 作業                                                                     | 担当                  | 状態 | メモ                                                      |
+| --- | ------------------------------------------------------------------------ | --------------------- | ---- | --------------------------------------------------------- |
+| 1   | カタログ・depends_on・sysd-index などの名残を外し、今の CDFD に合わせる  | executor              | done | 対応結果                                                  |
+| 2   | 名残が履歴と完了済みの schedule 以外に無いこと、検査が通ることを確かめる | specdojo-orchestrator | done | 2026-12-11 未明。対応結果の「オーケストレーターの確かめ」 |
 
 ## 5. 対応結果
 
@@ -67,6 +65,8 @@ specdojo:
 
 - 次のものは残した。完了済みの schedule の strategy・track の説明文（`sch-strategy-data-flow-usage`・`sch-strategy-data-flow-uc-rewrite` と対応する track。track は直接編集しない決まり）と、cli の `cdfd-uc-schedule.md` の `supersedes: cdfd-uc-deliverable`（退避した旧文書との置き換えの記録）。履歴の記述として扱ったが、消すか判断が要る。
 - 検証のうち `doc-index.json` は runner が作り直す。実行記録の `evidence.json` 欠落の警告は、この run の途中のため。
+
+- オーケストレーターの確かめ（2026-12-11 未明）: 15 の id と `data-flow-pdca` を project と cli の文書で探し、個票・実行記録・grade の結果・trash・generated の外では、完了済みの schedule の strategy と track（`sch-strategy-data-flow-uc-rewrite`・`sch-track-data-flow-uc-rewrite`・`sch-strategy-data-flow-usage`・`sch-track-data-flow-usage`）にだけ残ることを確かめた。track は直接編集しない決まりで、完了済みの計画の記録のため残す（申し送りと同じ判断）。`catalog validate` と `exec validate` はエラー無く通った（警告は既存の `bds-index` の `based_on` と、PJR-D209 の run の記録の未 commit の 1 件だけ）。cli の文書の変更は、統合先を指定しなかったため cli の develop へ直接入った（`ae1e478`・`e7e22da`）。
 
 ## 6. 関連ドキュメント
 

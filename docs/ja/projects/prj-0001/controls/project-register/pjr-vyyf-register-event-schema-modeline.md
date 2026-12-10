@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T12:04:11Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T11:18:00Z"
+  conclusion: event のファイルの schema のパスを置き場から求める形にし、specdojo-specdojo・prj-0002 で実在の schema を指すことを確かめた
   derived_from:
     - PJR-4FZY
 ---

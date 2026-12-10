@@ -42,11 +42,11 @@ review の項目を流し直すと、プロダクトのリポジトリに「(run
 
 ## 4. 作業内容
 
-| No  | 作業                                                                | 担当                  | 状態 | メモ                                                                                    |
-| --- | ------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------------------------- |
-| 1   | 設定のキーと、`fixup!` の 1 行目の組み立てを作る                    | executor              | done | `repos[].rerun_commit`（`numbered` / `fixup`）を足した                                  |
-| 2   | 実際のリポジトリで畳めることのテストと、文書を足す                  | executor              | done | `register-rerun-commit.integration.test.ts` と設定の参照・ブランチ運用ガイド・CHANGELOG |
-| 3   | cli の develop へ取り込み、流し直しで `fixup!` になることを確かめる | specdojo-orchestrator | open | 統合と実際の流し直しは run の後にオーケストレーターが行うため、executor は実行できない  |
+| No  | 作業                                                                | 担当                  | 状態 | メモ                                                                                                                                                                |
+| --- | ------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 設定のキーと、`fixup!` の 1 行目の組み立てを作る                    | executor              | done | `repos[].rerun_commit`（`numbered` / `fixup`）を足した                                                                                                              |
+| 2   | 実際のリポジトリで畳めることのテストと、文書を足す                  | executor              | done | `register-rerun-commit.integration.test.ts` と設定の参照・ブランチ運用ガイド・CHANGELOG                                                                             |
+| 3   | cli の develop へ取り込み、流し直しで `fixup!` になることを確かめる | specdojo-orchestrator | open | 取り込みは済み（cli `4e1f5ea`）。設定を使うリポジトリでの実際の流し直しは、そのプロジェクトが流したときに確かめる（結合テストで ff・merge・branch-only を確かめた） |
 
 ## 5. 対応結果
 
@@ -63,6 +63,8 @@ review の項目を流し直すと、プロダクトのリポジトリに「(run
 - 文書: `cli:docs/ja/specdojo/references/specdojo-config-reference.md` の「`repos`のキー」に設定・統合方式ごとの扱い・畳む手順を、`cli:docs/ja/specdojo/guides/branch-workflow-guide.md` の「merge の方式と `Refs:` による追跡」に運用の要点を書き、`cli:CHANGELOG.md` の Unreleased に足した。
 - 単体テスト: `cli:tests/src/exec/register-product-message.test.ts`・`cli:tests/src/shared/specdojo-config-repos.test.ts`・`cli:tests/docs/specdojo/schemas/specdojo-config-schema.test.ts` に足した。
 - 残り: 作業内容の 3（cli の develop への取り込みと、実際の流し直しで `fixup!` になることの確認）はオーケストレーターが行う。
+
+- オーケストレーターの確かめ（2026-12-10）: 1 回目の run は親の検証の `cli:test-unit` で、新しい結合テストの git の補助関数が `gitEnvironment()` を使っていないため `git-environment-isolation.test.ts` に落ち、指示を足して executor から再開して直した。`firstItemCommitSubject`・`planRerunCommit`、統合での `fixup!` の 1 行目と記録への下がる理由の書き込みをコードで確かめた。親の検証が通り、cli の develop へ取り込んで dist を作り直し、型の検査と関係するユニットテスト 58 件が通った。畳んだ後に残る本文は最初の commit の本文だけになる（git の `fixup` の動き）ことを利用者に伝える。
 
 ## 6. 関連ドキュメント
 

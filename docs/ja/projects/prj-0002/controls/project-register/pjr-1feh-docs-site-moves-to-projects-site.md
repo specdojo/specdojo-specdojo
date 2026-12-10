@@ -38,6 +38,7 @@ prj-0001 の利用者の判断（2026-12-10）で、docs.specdojo.org は製品�
 
 - PJR-2TQS（docs.specdojo.org/next からの重ねの撤去）が終わったら、運用メモの「ブランチと置き場」の文書サイトの記述を、projects.specdojo.org から公開する形に書き直す。直したら、移した先を書いてこの note を close する（indie の判断、2026-12-10）。
 - 気づいた別の件（LP のリンクが旧リポジトリの置き場を指す）は PJR-QN3P で扱う。
+- specdojo-lp の製品の文書は、projects.specdojo.org ではなく docs.specdojo.org にプロダクトごとのメニュー（cli・lp）で載せる（indie の判断、2026-12-10）。PJR-2TQS で LP の製品の文書を外さないよう、prj-0001 の PJR-MJMJ で依頼した。
 
 ## 5. 関連ドキュメント
 

@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T22:27:50Z"
   due_on: "2026-12-17"
-  block_reason: "executor reported incomplete: deploy.yml の編集が権限設定で拒否され未反映。版の決定・手元の生成確認・個票の対応結果（段の YAML 案つき）までは完了。"
+  completed_at: "2026-12-10T11:44:50Z"
+  conclusion: deploy.yml で clone の中に register build と yaml-pages build の生成物を作り、prj-0001 への未解決の wikilink を 0 件にした
   derived_from:
     - PJR-S3PZ
 ---
@@ -40,15 +41,20 @@ specdojo-cli の deploy.yml は specdojo-specdojo を clone するだけで生�
 
 ## 4. 作業内容
 
-| No  | 作業                                                           | 担当                  | 状態 | メモ                           |
-| --- | -------------------------------------------------------------- | --------------------- | ---- | ------------------------------ |
-| 1   | 生成物を作る段を deploy.yml に足し、使う版を決める             | executor              | open | -                              |
-| 2   | 手元で clone から生成物を作り、32 件が解決されることを確かめる | executor              | open | -                              |
-| 3   | cli の develop へ取り込み、`site/next` の deploy で確かめる    | specdojo-orchestrator | open | `site/next` の push は承認の後 |
+| No  | 作業                                                           | 担当                  | 状態 | メモ                                                                                      |
+| --- | -------------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------- |
+| 1   | 生成物を作る段を deploy.yml に足し、使う版を決める             | executor              | done | 版は executor が決めた。保護された workflow はオーケストレーターが承認のもとで書いた      |
+| 2   | 手元で clone から生成物を作り、32 件が解決されることを確かめる | executor              | done | clean な clone での確かめはオーケストレーターが行った（executor は clone を作れなかった） |
+| 3   | cli の develop へ取り込み、`site/next` の deploy で確かめる    | specdojo-orchestrator | done | cli の run 48536587967 で 0 件                                                            |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- executor の run（2026-12-10）は、`cli:.github/workflows/deploy.yml` の編集が保護された設定として拒否され、waiting で止まった。executor は生成に使う版（clone の `package-lock.json` が固定する版）を決め、`specdojo build --project <id>` を流す段の案を個票に書いた。
+- オーケストレーターが CI と同じ並び（specdojo-specdojo・prj-0002・cli の clone だけで、specdojo-vscode・specdojo-lp は無い）の clean な clone で試したところ、`specdojo build` 全体は prj-0001・prj-0002 とも catalog build が `evidence_refs` で隣のリポジトリを引いて止まった。`register build --project <id>` と `yaml-pages build` だけなら通り、残っていた 9 種類（`pm-decision-log`・`pjr-index`・`pm-risk-register`・`pm-roles`・`pm-issue-log`・`dct-operations`・`dct-non-functional-requirements`・`dct-business-model-bps`・`dct-architecture`）がすべて生成された。
+- 実施内容: オーケストレーターが利用者の承認のもとで `deploy.yml` に `Generate the project documents for external links` の段を足した（cli `9889376`、develop へ `f4559f6` で取り込み、`d1950e0..f4559f6` で送った）。clone の中で `npm ci --ignore-scripts`・`register build`・`yaml-pages build` を流し、commit・push しない。`set -euo pipefail` で失敗したら deploy を止める。版と、全体の build を使わない理由を注記に書いた。
+- 確認: `site/next` の deploy（cli の run 48536587967）で、生成の段が prj-0001・prj-0002 とも通り、YAML の表示のページは 248・249 件書かれた。prj-0001 への未解決の wikilink は stable・next とも 32 件から 0 件になった。公開されたページ（`cdfd-overview`）で `pm-roles` へのリンクが specdojo-specdojo の GitHub の URL になっていることを確かめた。
+- 時間: 生成の段は約 32 秒（`npm ci` を含む 2 回分）。
+- 別に見つけたこと: specdojo-specdojo の `package-lock.json` はまだ specdojo 0.15.0 を固定している。CI と deploy の生成は 0.15.0 で動く。0.15.1 へ上げるのは別に扱う。
 
 ## 6. 関連ドキュメント
 

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -43,16 +43,31 @@ exec run --register がプロダクトのリポジトリへ積む commit は、1
 
 ## 4. 作業内容
 
-| No  | 作業                                                                   | 担当                  | 状態 | メモ |
-| --- | ---------------------------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 設定のキーと、executor の報告の本文の欄、runner での組み立てを作る     | executor              | open | -    |
-| 2   | executor への本文の書き方の指示を足し、テストと文書を足す              | executor              | open | -    |
-| 3   | cli の develop へ取り込み、本文を書く設定のリポジトリで run を確かめる | specdojo-orchestrator | open | -    |
+| No  | 作業                                                                   | 担当                  | 状態 | メモ                                                                                                      |
+| --- | ---------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------------------------------------------- |
+| 1   | 設定のキーと、executor の報告の本文の欄、runner での組み立てを作る     | executor              | done | `repos[].commit_body`・`repos[].commit_body_instructions`、報告の `commit_bodies`、統合時の本文の差し込み |
+| 2   | executor への本文の書き方の指示を足し、テストと文書を足す              | executor              | done | 単体テスト・E2E・設定リファレンス・ブランチ運用ガイド・CHANGELOG。テストの実行は親の検証で行う            |
+| 3   | cli の develop へ取り込み、本文を書く設定のリポジトリで run を確かめる | specdojo-orchestrator | open | executor は取り込みと実 agent の run を行えないため、オーケストレーターが行う                             |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容（変更はすべて cli リポジトリ）:
+
+- 設定: `repos[].commit_body`（真偽値、既定 `false`）と `repos[].commit_body_instructions`（`commit_body: true` のときだけ、4000 文字まで）を足した。型・読み込み時の検査（`cli:src/shared/specdojo-config.ts`）と schema（`cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`）の両方で検査する。省略時は従来どおり本文が `Refs:` の行だけになる。
+- executor の報告: `commit_bodies`（`{"repo":"<name>","body":"<本文>"}` の配列）を足した。壊れた項目は落とし、同じリポジトリは最後の本文を使う（`cli:src/exec/evidence.ts`、`cli:docs/specdojo/schemas/v1/exec-evidence.schema.yaml`）。
+- executor への指示: `commit_body` のリポジトリがあるときだけ、プロンプトに「Product commit bodies」の節を足す（`cli:src/exec/task-repos.ts`）。上流の読み手に通じる言葉で書くこと、登録簿の ID・個票・plan・result・SpecDojo の内部の用語と `Refs:` の行を書かないこと、1 行 100 文字までを求め、`commit_body_instructions` をリポジトリごとに足す。register の worktree 実行と executor の再開の両方で渡す（`cli:src/exec/run/register-worktree.ts`、`cli:src/exec/run/register-resume.ts`、`cli:src/exec/run/agent-pipeline.ts`）。
+- runner での組み立て: 統合時に executor の evidence から本文を読み（`cli:src/exec/pipeline-state.ts` の `recordedRunCommitBodies`）、`commit_body` のリポジトリの commit だけ 1 行目と `Refs:` の行の間に入れる（`cli:src/exec/register-product-message.ts`）。本文の `Refs:` で始まる行の除去、行末の空白・連続する空行の整理、100 文字での折り返し（空白の位置を優先、日本語は文字数で、サロゲートペアを割らない、箇条書きの続きは字下げ）を行う。merge commit には入れない。本文が無い・空のときは従来の形で commit し、止めない。`Refs: <project-id>:<PJR-XXXX>` は最後に 1 行だけ残り、`countPriorItemCommits` と追跡は変えていない。
+- テスト: `cli:tests/src/exec/register-product-message.test.ts`（本文あり・設定なし・書かなかった・merge・`Refs:` の除去・折り返し）、`cli:tests/src/exec/evidence.test.ts`、`cli:tests/src/exec/task-repos.test.ts`、`cli:tests/src/shared/specdojo-config-repos.test.ts`、`cli:tests/docs/specdojo/schemas/specdojo-config-schema.test.ts`、E2E の `cli:tests/src/exec/register-pipeline-e2e-commit-body.integration.test.ts`（`merge`・`ff`・`branch-only` で本文あり、executor が書かなかった場合、設定しない場合）。
+- 文書: `cli:docs/ja/specdojo/references/specdojo-config-reference.md`（キーの表と本文の書かれ方）、`cli:docs/ja/specdojo/guides/branch-workflow-guide.md`（上流へ PR を出すリポジトリの運用）、`cli:docs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml`、`cli:CHANGELOG.md` の Unreleased。
+
+残課題:
+
+- executor の環境からは cli のリポジトリでコマンドを実行できず、テスト・型検査・lint は実行していない。親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration`・文書の検査）の結果で確かめる。
+- 作業内容の 3（develop への取り込みと、本文を書く設定のリポジトリでの実 run）はオーケストレーターが行う。
+- executor/reporter の pipeline を使わない register の run（単独の agent）は報告を読まないため、本文は入らない（従来の形）。必要なら別項目で扱う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]（`repos[].commit_body` の設定と本文の書かれ方）
+- [[specdojo:branch-workflow-guide]]（プロダクトリポジトリの統合と `Refs:` による追跡）
+- 関連項目: PJR-BNMV（プロダクトの commit とブランチの形を選べるようにした）

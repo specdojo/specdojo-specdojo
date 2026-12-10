@@ -66,7 +66,7 @@ specdojo:
 | 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる                                                       | specdojo-orchestrator | open | 反映は利用者の承認の後。先に docs-site の新しい版の公開が要る                                   |
 | 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | done | 対応結果の「2 回目の対応」。docs-site の単体テストは手元で通過                                  |
 | 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | done | 90 件から 3 件。残りはどこにも無い id への古い参照（対応結果）                                  |
-| 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | done | 対応結果の「3 回目の対応」。文書の検査は親の検証で確かめる                                      |
+| 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | done | cli `80538ce` まで。develop へ `ee22635` で取り込み（未 push）                                  |
 
 ## 5. 対応結果
 
@@ -341,6 +341,8 @@ cli の docs-site（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働く）に�
 - 運用手順 [[opr-docs-site-publishing|運用手順: 文書のサイトの公開]]（`cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`、新規、`draft`）: `opr` の rulebook の 12 の章と `opr-agent-cli-update` の形に従い、公開のきっかけ・workflow の段の要点・projects.specdojo.org を始める順・GitHub の設定・DNS の設定・docs-site の版の切り替え・公開した後の確かめ・戻し方・止まったときの切り分けを、コマンドと画面の操作で、担い手ごとに書いた。`opr-index` と `opd-index` は cli に無いため、インラインコードで置いた。
 - 個票: 5.5・5.6 を運用手順への参照にした。5.4 の workflow の全文は、運用手順の作成ルールが設定の全文を本文に貼ることを禁じるため、反映する中身として個票に残し、段の要点は運用手順を正本とした。見出しの番号の重なり（5.9 が 2 つ）を直した。
 - 確かめ: cli の文書の整形（prettier）は executor の sandbox から cli のリポジトリで流せなかった。`lint-md`・frontmatter・mermaid の検査は親の検証で確かめる。
+
+- 3 回目の確かめ（オーケストレーター、2026-12-11 未明）: `cli:docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md`（63 行の変更）と `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`（新規 220 行）を見た。運用手順は 2 つのサイトの公開のきっかけ・workflow の段・GitHub と DNS の設定・docs-site の版の切り替え・公開した後の確かめ・戻し方を、手順ごとに担い手（利用者・オーケストレーター）付きで書いている。8.3 の手順 1 は workflow の全文を「PJR-56GF の対応結果」から取る形のままで、workflow を入れた後はリポジトリの workflow のファイルが正本になる。親の検証が通った。cli の `feature/project-docs-site` を develop へ `ee22635` で取り込んだ（push していない）。
 
 ## 6. 関連ドキュメント
 

@@ -43,11 +43,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当                  | 状態 | メモ                                                       |
-| --- | ----------------------------------------------------- | --------------------- | ---- | ---------------------------------------------------------- |
-| 1   | 表の行の更新・追加と節の追記を register update に足す | executor              | done | `cli:src/register/ticket-edit.ts` ほかに実装               |
-| 2   | コマンドリファレンスとテストを足す                    | executor              | done | リファレンスと `work-rows.test.ts` を追加                  |
-| 3   | 実物で確かめ、cli の develop へ取り込む               | specdojo-orchestrator | open | executor の範囲外（実物での確かめと develop への取り込み） |
+| No  | 作業                                                  | 担当                  | 状態 | メモ                                                                                              |
+| --- | ----------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------- |
+| 1   | 表の行の更新・追加と節の追記を register update に足す | executor              | done | `cli:src/register/ticket-edit.ts` ほかに実装                                                      |
+| 2   | コマンドリファレンスとテストを足す                    | executor              | done | リファレンスと `work-rows.test.ts` を追加                                                         |
+| 3   | 実物で確かめ、cli の develop へ取り込む               | specdojo-orchestrator | open | 実物で確かめた（対応結果）。cli の develop への取り込みは register のコードのため利用者の承認待ち |
 
 ## 5. 対応結果
 
@@ -69,6 +69,10 @@ specdojo:
 - 運用メモ（`pm-orchestrator-playbook`）に、awk・Python で個票の表を書き換える手順は残っていなかった（`awk` の記載は `exec queue status` の EPIPE 回避のみ）。置き換えは不要。今後の手順は `register update --work-row`・`--work-add`・`--append-file` を案内するとよい。
 - 表の整形は prettier 本体ではなく `displayWidth` による自前の列幅そろえ。全角・半角混在の表は prettier の結果と一致することをテストで確かめたが、特殊な文字幅では差が出うる。close の前の `lint:md` で確かめる。
 - 作業 3（実物での確かめと cli の develop への取り込み）は orchestrator の担当で `open` のまま。
+
+- オーケストレーターの確かめ（2026-12-11）: cli の `feature/register-update-work-rows` を一時の worktree で組み立て、この個票に `--dry-run` で当てた。`--work-row 3 --work-status done --work-memo`（セルの中の `\|` を含む）は行 3 だけを替えて列幅をそろえ直し、`--work-add` は No 4 の行を足し、`--section 対応結果 --append` は末尾に足した。無い行（`--work-row 9`）・無い節・`--work-row` と `--work-add` の同時指定は、書き換えずにエラーで止まった。作業 3 のメモとこの追記は、組み立てた CLI の `--work-row --work-memo --commit` と `--append-file --commit` で実際に書いた。
+- 気づいたこと: `cli:src/register/create-commands.ts` は 1,058 行から 1,165 行（`max-lines` の数え方）に増えた。PJR-QKGN の分ける対象に入っている。
+- cli の develop への取り込みは、register のコードのため利用者の承認を待つ。
 
 ## 6. 関連ドキュメント
 

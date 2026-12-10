@@ -26,6 +26,7 @@ NAM-10 の残り。job.ts・schedule-task.ts・create-commands.ts・register-wor
 
 - 対象: src/exec/run/job.ts・src/exec/run/schedule-task.ts・src/register/create-commands.ts・src/exec/run/register-worktree.ts・src/exec/results.ts・src/exec/parent-validation.ts（PJR-4FZY の NAM-10 の分ける候補）
 - PJR-K02Q と同じく、動きを変えず import の入口を保つ
+- src/register/create-commands.ts は PJR-5P8Q で 1,058 行から 1,165 行に増えた（2026-12-11、feature/register-update-work-rows）
 
 ## 3. 完了条件
 

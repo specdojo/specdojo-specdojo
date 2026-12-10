@@ -1,0 +1,32 @@
+`register update` に、表の行の更新・行の追加・節への追記を足しました。`--batch` でも同じ指定ができます。`typecheck`・`lint-ts`・`test-unit`・`test-integration` は親 runner の検証に任せます。私の手元で通したのは `tsc --noEmit`、`tests/src/register` 全件（42 ファイル 691 件）、eslint（エラーなし）、prettier の確認です。
+
+## 追加した機能
+
+- **行の更新**: `--work-row <No>` で行を指し、`--work-title`・`--work-owner`・`--work-status`・`--work-memo` で列を替えます。列は見出しの名前で探し、セルの中の `\|` は区切りとして扱いません。
+- **行の追加**: `--work-add <作業>` で末尾に足します。No は既存の最大の次で、状態は `open`、メモは `-` が既定です。
+- **節への追記**: `--section <名前> --append <text>`（または `--append-file <path>`）で、節の本文を残したまま末尾に足します。
+- **従来の `--section` / `--section-file` の動きは変えていません。**
+- **エラー時**: 指した行・列・節が無いとき、`--work-row` と `--work-add` の同時指定、`--topic` との併用は、個票を書き換えずに止まります。
+- **記帳**: 変えた行や追記した節は、event に `field: section` として残ります。たとえば `作業内容 row 1: 状態` や `対応結果 appended` です。
+- **`--batch`**: `work_rows`、`work_adds`、`appends` で同じ指定ができます。
+
+## 判断した点
+
+- **表の整形は prettier 本体を通していません。** 同じ設定を同期処理の中で呼べないため、全角の表示幅（`displayWidth`）で列幅をそろえる自前の整形にしました。特殊な文字幅では prettier の結果と差が出るかもしれません。close の前の `lint:md` で確かめてください。
+- **`--append` を使うとき、`--section` は追記先を指します。** `--section-file` とは同時に指定できません。
+- **`--topic` と同時指定するとエラーにします。** ファイル名の変更と行の更新は別々の update に分けてください。
+- **運用メモ（`pm-orchestrator-playbook`）に、awk・Python で表を書き換える手順は残っていませんでした。** `awk` の記載は `exec queue status` の EPIPE 回避の 1 件だけなので、置き換えは不要です。
+
+個票の作業 3（実物での確かめと cli の develop への取り込み）は executor の範囲外なので `open` のままです。
+
+変更した主なファイルは次のとおりです。
+
+- cli: `src/register/ticket-edit.ts`（新規）、`work-table.ts`、`ticket-headings.ts`、`update.ts`、`create-commands.ts`、`batch.ts`
+- cli: `docs/ja/specdojo/references/command-reference.md`、`tests/src/register/work-rows.test.ts`（新規）
+- project: 個票 `pjr-5p8q-register-update-work-rows.md`（作業内容と対応結果）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"register update に --work-row/--work-add/--append(-file) と --batch の work_rows・work_adds・appends を実装。リファレンス・テスト・個票の作業内容と対応結果を更新した。","handoff":["作業 3（実物での確かめと cli の develop への取り込み）は orchestrator の担当で open のまま。","運用メモ pm-orchestrator-playbook に awk・Python で個票の表を書き換える手順は残っておらず、置き換えは不要。今後の手順は register update の --work-row・--work-add・--append-file を案内するとよい。","表の整形は prettier 本体でなく displayWidth による自前の列幅そろえ。特殊な文字幅では差が出うるため、close の前に lint:md で確かめる。","--append 使用時の --section は追記先を指す。--section-file および --topic との併用はエラー。"],"validations":[{"command":"npx tsc --noEmit -p . (in cli)","status":"passed","summary":"型エラーなし"},{"command":"npx vitest run tests/src/register (in cli)","status":"passed","summary":"42 ファイル 691 件が通過"},{"command":"npx eslint src/register tests/src/register/work-rows.test.ts (in cli)","status":"passed","summary":"エラー 0、既存の行数警告のみ"},{"command":"npx prettier --check docs/ja/specdojo/references/command-reference.md tests/src/register/work-rows.test.ts src/register (in cli)","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-5p8q-register-update-work-rows.md","status":"passed","summary":"指摘 0 件"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

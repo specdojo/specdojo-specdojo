@@ -368,6 +368,8 @@ cli の docs-site（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働く）に�
   - GitHub: `specdojo.org` が organization の verified domain になっているか、specdojo-cli の `github-pages` の environment の今の許可。
 - executor の sandbox からは docs.specdojo.org への `curl -I` を流せず、今の proxy の有無を応答の `server:` から確かめられなかった。cli の 4 つの文書は project の worktree から `npx prettier --write` で整形した。
 
+- 4 回目の確かめ（オーケストレーター、2026-12-11）: `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md`（新規 193 行）が、onamae.com（登録）→ Cloudflare（ネームサーバー・DNS・公開の入口）→ GitHub Pages（origin）の構成、採用設定の一覧、初期の準備の手順（ネームサーバー・verified domain・CNAME・Pages）、動作確認を担い手付きで書いていることを見た。確かめられない値（ネームサーバーの名前、契約の更新、proxy の有無、SSL/TLS のモード、DNSSEC）は `_TODO_` で残っている。`opr-docs-site-publishing`・`ifd-specdojo`・`tsd-index` も合わせて直っている。参考: 2026-12-11 に `curl -sI https://docs.specdojo.org/` の応答は `server: GitHub.com` で `cf-ray` が無く、今は Cloudflare の proxy を通っていない（DNS only）と見られる。cli の develop へ `d49dc9e` で取り込んだ（push していない）。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-dk3q-split-product-repository]]: 分割の方針（案 E）。

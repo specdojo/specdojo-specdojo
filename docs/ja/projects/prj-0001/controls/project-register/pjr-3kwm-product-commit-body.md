@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3kwm-product-commit-body
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-10T11:30:04Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T12:04:43Z"
+  conclusion: "repos[].commit_body で、executor が報告に書いた本文を commit の 1 行目と Refs: の間に入れられるようにした"
   derived_from:
     - PJR-BNMV
 ---

@@ -1,0 +1,30 @@
+2 回目の修正を終えました（作業 5）。cli の docs-site の単体テスト（17 ファイル・199 件）と docs-site の typecheck は手元で通っています。手元での組み立て直しと、解決されない wikilink の件数の確かめ（作業 6）はまだです。
+
+**例の id のうち 2 つは、個票の前提と違っていました。** 2026-12-10 に取得して確かめたところ、`ifx-file-sample` と `xp-common-conventions-template` は docs.specdojo.org にページがありました。そのため、この 2 つは GitHub ではなく docs.specdojo.org へ向けました。
+- `ifx-file-sample` が解決されていなかったのは、id がトップレベルではなく `x-spec-meta` の下にあったためです。
+- `xp-common-conventions-template` は文書に id が無いため、ファイル名で `[[specdojo:<ファイル名>]]` として引くようにしました。
+
+**残る警告:** `specdojo:pm-review-viewpoints-template` は `node_modules/specdojo` に無いため、警告がそのまま残ります。作業 6 の 0 件の確かめでは、これを除いて見るか、project の文書の古い参照を直すかを決める必要があります。
+
+**変えた動き**（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働きます）:
+- **古い project の ID 付きの参照:** project の文書に無い `[[prj-0001:cdfd-overview]]` のような参照は、プロダクトの文書の同じ id へ向けます。読み替えるのは、修飾が設定の `projects` にある id のときだけです。`specdojo:` と `<リポジトリ名>:` は今までどおりです。
+- **ページの無い SpecDojo の文書:** id の無い YAML のように docs.specdojo.org にページが作られない文書は、specdojo-cli の GitHub の正本へ向けます。向け先の既定は `https://github.com/specdojo/specdojo-cli/blob/main` で、新しい環境変数 `SPECDOJO_DOCS_SPECDOJO_SOURCE_URL` で変えられます。
+- **同じ id が複数のリポジトリにあるとき:** リンクを書いた文書の project が `repos` に宣言したリポジトリを選びます。それでも決まらないときはリンクにせず、文書と id の組ごとに 1 回警告します。組み立ての始めに id ごとに出していた曖昧の警告は、この警告に置き換えました。
+- **環境変数を設定しないとき:** docs.specdojo.org の組み立ては変わりません。既定値のテストと、既存のステージング・リンクのテストが通ることで確かめています。
+
+**変えたファイル:**
+- `cli:packages/docs-site/.vitepress/site-scope.ts`
+- `cli:packages/docs-site/.vitepress/product-repos.ts`
+- `cli:packages/docs-site/.vitepress/config.mts`
+- `cli:tests/packages/docs-site/site-scope.test.ts`
+- `cli:packages/docs-site/README.md`
+- `cli:CHANGELOG.md`
+- 個票 `pjr-56gf-project-docs-site.md`: 作業 5 を `done` にし、対応結果に「2 回目の対応」の節を足しました。
+
+**workflow の案（個票の 5.4）:** 案 B に直しました。隣に取り出した specdojo-cli（`develop`）の `packages/docs-site` を `npm ci` し、その `bin/specdojo-docs-site.js` で組み立てます。docs-site の次の版を公開した後に公開版へ戻すことは、workflow の注記と 5.5 に書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"docs-site の projects の範囲で、古い project 修飾の id をプロダクトの文書へ向け、id の無い SpecDojo の文書をファイル名と x-spec-meta で引き、ページの無いものは specdojo-cli の GitHub の正本へ向け、同じ id はリンクを書いた文書の project の repos で選ぶようにした（決まらなければ警告）。単体テストを足し、個票の workflow の案を案 B に直した。","handoff":["例に挙がった specdojo:ifx-file-sample と specdojo:xp-common-conventions-template は docs.specdojo.org にページがある（2026-12-10 に取得して確かめた）ため、GitHub ではなく docs.specdojo.org へ向けた。前者は x-spec-meta の id を読めずに解決されていなかった。","specdojo:pm-review-viewpoints-template は node_modules/specdojo に無いため、警告が残る見込み。作業 6 の 0 件の確かめで扱いを決める（project の文書の古い参照を直すか）。","作業 6（手元での組み立て直しと、解決されない wikilink の件数の確かめ）はオーケストレーターが行う。","workflow の案は案 B（隣の specdojo-cli の develop の packages/docs-site を npm ci して bin/specdojo-docs-site.js で組み立てる）。@specdojo/docs-site の次の版の公開の後に package.json へ公開版を足し、npx --no-install specdojo-docs-site build . へ戻す。"],"validations":[{"command":"npx vitest run tests/packages/docs-site/","status":"passed","summary":"cli で 17 ファイル・199 件が通過"},{"command":"npm --prefix packages/docs-site run typecheck","status":"passed","summary":"cli の docs-site の tsc --noEmit が通過"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-56gf-project-docs-site.md","status":"passed","summary":"個票と cli の README・CHANGELOG・変更した ts の整形を確かめた"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-56gf-project-docs-site.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script が無い","reason":"project リポジトリの package.json に validate:history-links の script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

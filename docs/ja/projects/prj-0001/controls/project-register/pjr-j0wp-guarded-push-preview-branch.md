@@ -74,6 +74,12 @@ executor は次を変えていない。
 
 - 作業内容の 4（cli の develop への取り込み、上記の反映、`--dry-run` での確認）はオーケストレーターが行う。
 
+### 5.4. 取り込みと反映の時期（オーケストレーター、2026-12-10）
+
+- cli の develop へ `d1950e0` で取り込み、`9c81a3f..d1950e0` で送った。dist を作り直し、型の検査と guarded-push・設定のテストが通った。
+- 公開済みの 0.15.1 は `repos` の知らないキーをエラーにするため、specdojo-specdojo の設定に `preview_branch` を足すと、npm の 0.15.x を使う specdojo-specdojo の CI が止まる。local の設定は既存の `repos` の要素に `path` 以外を足せない。
+- 利用者の判断（2026-12-10）: 案 A。次の版の公開の後に、設定・`CLAUDE.md`・運用メモへ 5.2 の案を反映する。それまで `site/next` は利用者が送る。この項目は反映と `--dry-run` の確かめまで review のまま残す。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference|コマンドリファレンス]]: guarded-push の節。

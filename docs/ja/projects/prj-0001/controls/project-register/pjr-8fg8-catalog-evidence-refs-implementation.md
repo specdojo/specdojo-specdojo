@@ -36,12 +36,11 @@ SOL-06。カタログの evidence_refs が指す re-export（src/exec/exec.ts �
 
 ## 4. 作業内容
 
-| No  | 作業                                                             | 担当 | 状態 | メモ                                                                     |
-| --- | ---------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------ |
-| 1   | 対象の数え方の確定（`catalog validate` の re-export 判定を使用） | DEV  | done | `cli:src/exec/exec.ts` 56 件、`run/run.ts` 5 件、`worktree-ops.ts` 1 件  |
-| 2   | 参照を定義本体のファイルへ替える                                 | DEV  | done | `dct-*.yaml` 9 ファイル、計 62 件                                        |
-| 3   | `catalog validate`・`trace stale` の実行                         | DEV  | done | 結果は対応結果に記載                                                     |
-| 4   | `trace confirm`（baseline の取り直し）                           | 人   | open | 完了条件により executor は行わない。利用者かオーケストレーターが朝に実施 |
+| No  | 作業                                                       | 担当                  | 状態 | メモ                                                                 |
+| --- | ---------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------- |
+| 1   | re-export を指す参照を処理の本体へ替える                   | executor              | done | 対応結果                                                             |
+| 2   | `catalog validate`・`trace stale` を流して結果を書く       | executor              | done | baseline が 0 件のため `changed` の一覧は出ない                      |
+| 3   | baseline の取り直し（`trace confirm`）を人の確認として行う | specdojo-orchestrator | open | baseline が 1 件も無いため取り直す対象が無い。扱いを利用者に確かめる |
 
 ## 5. 対応結果
 
@@ -70,6 +69,8 @@ SOL-06。カタログの evidence_refs が指す re-export（src/exec/exec.ts �
 - `npx specdojo catalog validate`: re-export の警告は 0 件。残る警告は既存の `based_on` の警告のみで、今回の変更とは無関係。
 - `npx specdojo trace stale`: `checked=0 stale=0 no-baseline=66 not-created=54 unavailable=1`。baseline が無いため `changed`・`added`・`removed` の一覧は出ない。`unavailable` の 1 件は `cli:.github/instructions/typescript.instructions.md` で、既存の問題。
 - `trace confirm` は executor が行わない。人の確認として残す。
+
+- オーケストレーターの確かめ（2026-12-11 未明）: 個票の対応結果と commit（`5f05d653`・`48e5d56c`）を見た。`trace stale` は `no-baseline=66` で、baseline が 1 件も無い。分割の後の grade の結果の置き場の移しで baseline が引き継がれていないか、もともと無かったかを確かめる必要がある。作業 3 の `trace confirm` は取り直す対象が無いため、扱いを利用者に確かめる。
 
 ## 6. 関連ドキュメント
 

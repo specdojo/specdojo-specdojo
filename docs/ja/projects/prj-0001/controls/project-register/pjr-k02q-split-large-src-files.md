@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  difficulty: hard
   owner: DEV
   registered_at: "2026-12-09T12:03:15Z"
   derived_from:
@@ -28,7 +29,11 @@ NAM-10。1,000 行を超える src のファイル 9 件を、責務ごとに分
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 今回は、NAM-10 の 9 件のうち `src/shared/specdojo-config.ts`（1,279 行）・`src/exec/reporter.ts`（1,154 行）・`src/dashboard/dashboard.ts`（1,132 行）の 3 件を分ける。残りの 6 件は、この個票の対応結果に次に分ける候補として残す。
+- 分けた後の各ファイルが、ESLint の `max-lines`（空行・コメントを除く 1,000 行）に当たらない。分け方は責務ごとにし、分けた先のファイル名と責務を対応結果に表で書く。
+- 動きを変えない。公開している関数・型の名前と import の入口（既存の import のパスからの再 export を含む）を保ち、呼び出し側の変更は import の付け替えだけにする。テストの期待値は変えない。
+- 分けたファイルが `eslint.config.js` の `srcFeatureDirectories` などの決まりに合う。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）が通る。
 
 ## 4. 作業内容
 

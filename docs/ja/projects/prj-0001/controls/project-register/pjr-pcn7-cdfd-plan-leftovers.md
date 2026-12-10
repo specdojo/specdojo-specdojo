@@ -39,14 +39,37 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                 | 担当 | 状態 | メモ                                                                       |
+| --- | ------------------------------------------------------------------------------------ | ---- | ---- | -------------------------------------------------------------------------- |
+| 1   | `dct-data-flow.yaml` の旧グループ分け（アーカイブ）群と `cdfd-uc-deliverable` を外す | PM   | done | 15 件のエントリを削除。`cdfd-uc-schedule` の note から旧 ID の記述も除いた |
+| 2   | `cdfd-uc-register` の `depends_on` を替える                                          | PM   | done | `cdfd-overview` と `cdfd-exec-cycle` に替えた                              |
+| 3   | `dct-plan-data-flow.yaml`・コメント・cli 文書の名残を直す                            | PM   | done | sysd-index ほか cli 文書 7 件                                              |
+| 4   | 検証と grep での確認                                                                 | PM   | done | 結果は対応結果に記載。親の検証は runner が実行                             |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- `dct-data-flow.yaml`: 「旧グループ分け（アーカイブ）」群の 14 エントリと、`cdfd-uc-deliverable` を外した。
+- `cdfd-uc-register` の `depends_on` から `cdfd-plan`・`cdfd-do`・`cdfd-check`・`cdfd-action` を外し、`cdfd-overview` と `cdfd-exec-cycle` を残した。本文（cli の `cdfd-uc-register`）が参照している CDFD はこの 2 つだけで、P-07・P-11 の内部を `cdfd-exec-cycle` に委ねているため。
+- `dct-plan-data-flow.yaml`: 入力の note と `exclusions` を、アーカイブ項目を外した状態に合わせた。
+- `dct-data-model-bdd.yaml`・`dct-operations.yaml` のコメントの旧 CDFD 名を、今の CDFD 名に替えた。
+- cli 文書: `sysd-index` の `cdfd-plan`・`cdfd-do` を未作成とする行を、`cdfd-exec-cycle` を含む現行の CDFD に合わせた。`sysd-critical-flows`・`cdsd-sharing`・`sld-specdojo`（`cdfd-reporting` の参照を `cdfd-schedule` の P-09 へ）、`schedule-design-guide`・`id-and-file-naming-standard`・`command-reference`（例の ID）も直した。
+- `data-flow-pdca` の track は、project の `tml-index` 側には残っておらず（`trash` 内のみ）、対応不要だった。
+
+確かめ方と結果:
+
+- `npx specdojo catalog validate --project prj-0001` は通った（エラーなし。`dct-test-specs` などの `based_on` 警告は既存）。
+- `npx specdojo exec validate --project prj-0001` は通った（`validation passed`）。履歴イベントの警告は既存。
+- 15 の id と `data-flow-pdca` を、`trash`・`runs`・`events`・`trials`・`generated`・個票・grade 以外で `grep` した。
+
+残課題・申し送り:
+
+- 次のものは残した。完了済みの schedule の strategy・track の説明文（`sch-strategy-data-flow-usage`・`sch-strategy-data-flow-uc-rewrite` と対応する track。track は直接編集しない決まり）と、cli の `cdfd-uc-schedule.md` の `supersedes: cdfd-uc-deliverable`（退避した旧文書との置き換えの記録）。履歴の記述として扱ったが、消すか判断が要る。
+- 検証のうち `doc-index.json` は runner が作り直す。実行記録の `evidence.json` 欠落の警告は、この run の途中のため。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:dct-data-flow]]
+- [[prj-0001:dct-plan-data-flow]]
+- [[prj-0001:pjr-index]]

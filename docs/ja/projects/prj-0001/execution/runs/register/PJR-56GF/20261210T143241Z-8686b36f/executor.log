@@ -1,0 +1,37 @@
+作業はすべて終わりました。ただし、手を入れた文書の整形（prettier）は sandbox で許可が下りず、流せていません。markdownlint・frontmatter・mermaid・wikilink の検査は、このあと親の検証で確かめます。
+
+**変更したファイル**
+
+- `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`（新規、`draft`）: 2 つのサイトの運用手順です。opr の作成ルールの 12 章の形に従いました。書いた内容は次のとおりで、手順ごとに担い手（利用者かオーケストレーターか）を付けています。
+  - 公開のきっかけと workflow の段の要点
+  - projects.specdojo.org を始める順
+  - GitHub と DNS の設定
+  - docs-site の版の切り替え（案 B から公開版へ）
+  - 公開した後の確かめ（未解決の wikilink の件数、`ja/specdojo`・`ja/product` が 404 になること、サイドバー）
+  - 止まったときの切り分けと戻し方
+- `cli:docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md`（設計書）:
+  - 文書の組み立てを devcontainer から GitHub Actions へ移し、配信先を GitHub Pages の 2 つのサイトにしました。
+  - 2 つのサイトについて、組み立ての主体・公開する対象としない対象・wikilink の向き先を表にしました。
+  - `PATH-08`〜`PATH-10` を決まった形に更新し、閲覧の認証は PJR-PST5 で扱うことを書きました。「メモ / 将来課題」も更新しました。
+  - `status: ready` は変えていません。
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-56gf-project-docs-site.md`（個票）:
+  - 作業 7 を `done` にしました。
+  - 5.5・5.6 は運用手順への参照に置き換えました。
+  - 番号が重なっていた 2 つ目の 5.9 を 5.10 に直し、5.11「3 回目の対応」を足しました。
+
+**確かめてほしい判断**
+
+- **workflow の全文は個票の 5.4 に残しました。** 完了条件は、5.4〜5.6 を運用手順を正本とした参照にすることを求めています。一方で opr の作成ルールは、設定の全文を本文に貼ることを禁じています。そのため段の要点だけを運用手順に書き、全文は反映前の中身として個票に置きました。反映した後は workflow のファイルが全文の正本になります。この扱いでよいか確かめてください。
+- **workflow の案の action の版が古いままです。** 案は `actions/checkout@v5`・`setup-node@v5` を使っていますが、cli の `deploy.yml` は `@v7` です。反映するときに揃えるかを決めてください。
+
+**検証**
+
+- prettier: sandbox で許可が下りず、cli の 2 文書も個票も整形していません。commit のときの lefthook の prettier（`stage_fixed`）で直るかを確かめてください。cli の markdownlint の設定は表の桁揃えを検査しない（`MD060: false`）ため、lint では止まらない見込みです。
+- 個票から新しい運用手順へ張った `[[opr-docs-site-publishing]]` が、prj-0001 の文書の検査で解決されるかは未確認です。検査は隣の `../specdojo-cli` から引くため、新しい文書がそこに入るまで未解決になるかもしれません。
+- `npm run validate:history-links`: このリポジトリの `package.json` に無いため流していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 回目の作業を終えた。設計書 ifd-specdojo を 2 つのサイトの形（構築の主体・公開の対象と対象外・wikilink の向き先・PATH-08〜PATH-10・閲覧の認証は PJR-PST5）に更新し、運用手順 opr-docs-site-publishing を新規作成した。個票は作業 7 を done にし、5.5・5.6 を運用手順への参照にし、5.11 に 3 回目の対応を書き、重なっていた 5.9 の番号を直した。prettier は sandbox で許可が下りず流せていない。","handoff":["個票 5.4 の workflow の全文は、opr の作成ルールが設定の全文を本文に貼ることを禁じるため、反映前の中身として個票に残した。段の要点は運用手順 opr-docs-site-publishing を正本とした。この扱いでよいかを確かめる。","workflow の案は actions/checkout@v5・actions/setup-node@v5 を使い、cli の deploy.yml は @v7。反映するときに揃えるかを決める。","cli の 2 文書と個票の prettier による整形は、executor の sandbox で許可が下りず流せていない。commit のときの lefthook の prettier（stage_fixed）で直るかを確かめる。cli の markdownlint は MD060: false のため、表の桁揃えでは止まらない見込み。","個票から運用手順への [[opr-docs-site-publishing]] は、prj-0001 の文書の検査が隣の ../specdojo-cli から引く。新しい文書がそこに入るまで未解決になることがあるため、統合の後に確かめる。","作業 4（反映と公開、GitHub・DNS の設定）は open のまま残っている。運用手順の「projects.specdojo.org を始める」に従い、利用者の承認のもとでオーケストレーターと利用者が行う。"],"validations":[{"command":"npx --no-install prettier --write ../cli/docs/ja/product/090-operations/opr-docs-site-publishing.md ../cli/docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md","status":"requires_human","summary":"sandbox で許可が下りず流せていない。commit のときの lefthook の prettier で整形されるかを確かめる"},{"command":"npx --no-install prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-56gf-project-docs-site.md","status":"requires_human","summary":"sandbox で許可が下りず流せていない。commit のときの lefthook の prettier で整形されるかを確かめる"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script が無い","reason":"project リポジトリの package.json に validate:history-links の script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

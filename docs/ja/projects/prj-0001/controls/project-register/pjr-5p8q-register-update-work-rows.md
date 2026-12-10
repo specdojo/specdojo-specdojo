@@ -70,6 +70,10 @@ specdojo:
 - 表の整形は prettier 本体ではなく `displayWidth` による自前の列幅そろえ。全角・半角混在の表は prettier の結果と一致することをテストで確かめたが、特殊な文字幅では差が出うる。close の前の `lint:md` で確かめる。
 - 作業 3（実物での確かめと cli の develop への取り込み）は orchestrator の担当で `open` のまま。
 
+- オーケストレーターの確かめ（2026-12-11）: cli の `feature/register-update-work-rows` を一時の worktree で組み立て、この個票に `--dry-run` で当てた。`--work-row 3 --work-status done --work-memo`（セルの中の `\|` を含む）は行 3 だけを替えて列幅をそろえ直し、`--work-add` は No 4 の行を足し、`--section 対応結果 --append` は末尾に足した。無い行（`--work-row 9`）・無い節・`--work-row` と `--work-add` の同時指定は、書き換えずにエラーで止まった。作業 3 のメモとこの追記は、組み立てた CLI の `--work-row --work-memo --commit` と `--append-file --commit` で実際に書いた。
+- 気づいたこと: `cli:src/register/create-commands.ts` は 1,058 行から 1,165 行（`max-lines` の数え方）に増えた。PJR-QKGN の分ける対象に入っている。
+- cli の develop への取り込みは、register のコードのため利用者の承認を待つ。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

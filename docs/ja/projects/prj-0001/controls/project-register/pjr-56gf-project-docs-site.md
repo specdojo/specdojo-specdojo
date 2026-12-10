@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -42,17 +42,251 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                          | 担当                  | 状態 | メモ                     |
-| --- | ----------------------------------------------------------------------------- | --------------------- | ---- | ------------------------ |
-| 1   | 載せるもの・載せないものとリンク先の扱いを決め、要れば docs-site に設定を足す | executor              | open | -                        |
-| 2   | CI と同じ並びの clone から手元で組み立て、結果を書く                          | executor              | open | -                        |
-| 3   | workflow・設定・package.json の案と、GitHub・DNS の設定の手順を書く           | executor              | open | 保護された設定は変えない |
-| 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる               | specdojo-orchestrator | open | 反映は利用者の承認の後   |
+| No  | 作業                                                                          | 担当                  | 状態 | メモ                                                                                                                                                                                          |
+| --- | ----------------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 載せるもの・載せないものとリンク先の扱いを決め、要れば docs-site に設定を足す | executor              | done | cli の docs-site に `SPECDOJO_DOCS_SCOPE=projects` を足した。docs-site の単体テストは手元で通過                                                                                               |
+| 2   | CI と同じ並びの clone から手元で組み立て、結果を書く                          | executor              | open | executor の sandbox はシェルからの書き込み（clone・mkdir・npm ci・build）が承認待ちで止まり、組み立てを流せない。手順は「手元の組み立ての手順」に書いた。オーケストレーターが流して結果を書く |
+| 3   | workflow・設定・package.json の案と、GitHub・DNS の設定の手順を書く           | executor              | done | 保護された設定は変えず、案を対応結果に書いた                                                                                                                                                  |
+| 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる               | specdojo-orchestrator | open | 反映は利用者の承認の後。先に docs-site の新しい版の公開が要る                                                                                                                                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+作業 1・3 を終えた。作業 2（手元の組み立て）は executor の sandbox で流せず、手順だけを書いた。作業 4 はオーケストレーターと利用者が行う。
+
+### 5.1. 載せるもの・載せないものとリンク先
+
+- 載せる: prj-0001 と prj-0002 の `docs/ja/projects/` と、サイトの入口（docs-site が用意する `docs/index.md` と project のトップ）。
+- 載せない: SpecDojo の文書（`node_modules/specdojo` の kata・guide・reference）と、`repos` のプロダクトの文書（cli・vscode・specdojo-lp・specdojo-assets の `docs/ja/product/`）。
+- prj-0002 の LP の製品の文書（specdojo-lp、PJR-FZQA）は載せない。製品の文書は docs.specdojo.org の側に置く分け方（案 C・PJR-W008）を保ち、wikilink は specdojo-lp（public）の GitHub の URL へ向ける。
+- wikilink とリンクの向き先:
+  - `specdojo:` の文書: docs.specdojo.org の同じパスのページ（YAML は yaml-pages の表示のページ `generated/<name>.html`）。
+  - cli の `docs/ja/product/`: docs.specdojo.org の `/ja/product/...`。
+  - vscode・specdojo-lp: 各リポジトリの GitHub のファイル表示。
+  - specdojo-assets（private）: `SPECDOJO_DOCS_PRODUCT_LINKS` に書かないため、リンクを作らず、文書も取り出さない。
+  - サイトから外した実行記録（plan・result）: specdojo-specdojo の各 project のブランチの GitHub のファイル表示。今までの docs-site は specdojo-cli の main へ固定で向けていた。
+
+### 5.2. docs-site に足したもの（cli）
+
+- `cli:packages/docs-site/.vitepress/site-scope.ts`（新規）: 環境変数 `SPECDOJO_DOCS_SCOPE`（`all` が既定、`projects`）・`SPECDOJO_DOCS_PRODUCT_SITE_URL`（既定 `https://docs.specdojo.org/`）・`SPECDOJO_DOCS_PRODUCT_LINKS` を読む。載せない文書の id を外の URL へ引く表、相対の Markdown のリンクの付け替え、doc index の project の文書だけの選び出しを持つ。
+- `cli:packages/docs-site/.vitepress/kata-staging.ts`: `scope: "projects"` では project の文書と入口だけをステージングし、kata とプロダクトの文書を写さない（dev の同期も同じ）。
+- `cli:packages/docs-site/.vitepress/exec-record-links.ts`: 正本の URL を `SPECDOJO_DOCS_SOURCE_REPOSITORY_URL`・`SPECDOJO_DOCS_SOURCE_BRANCH`・`SPECDOJO_DOCS_SOURCE_PROJECT_BRANCHES` で変えられるようにした。
+- `cli:packages/docs-site/.vitepress/config.mts`: projects では SpecDojo の節をサイドバーに作らず、上のメニューの「SpecDojo」を docs.specdojo.org へ向ける。外の URL の表を wikilink・frontmatter のリンクに使う。
+- `cli:tests/packages/docs-site/site-scope.test.ts`（新規）: 環境変数を設定しないとき、範囲・正本の URL・ステージング（kata とプロダクトの文書を載せる）が今までどおりであることを確かめる。docs.specdojo.org の組み立てが変わらないことの確かめはこのテストと、既存の docs-site のテストの通過による。
+- `cli:packages/docs-site/README.md`・`cli:CHANGELOG.md`: 環境変数の説明を足した。
+- 手元の確かめ: docs-site の typecheck（`npm --prefix packages/docs-site run typecheck`）と、`tests/packages/docs-site/` の単体テスト（17 ファイル・194 件）が通った。cli の `typecheck`・`lint-ts`・`test-unit`・`test-integration` は親の検証で確かめる。
+
+### 5.3. 手元の組み立ての手順（作業 2、未実施）
+
+CI と同じ並び（本体の checkout の隣に `specdojo-cli`・`specdojo-vscode`・`specdojo-lp`・`specdojo-prj-0002`）を `tmp/ci/` に作り、公開前の docs-site は cli の作業版から流す。公開した後は `npx --no-install specdojo-docs-site build .` に置き換える。
+
+```sh
+set -euo pipefail
+base="$PWD/tmp/ci"
+mkdir -p "$base"
+git clone --depth 1 --branch project/prj-0001/develop "file://$PWD" "$base/specdojo-specdojo"
+git clone --depth 1 --branch project/prj-0002/develop "file://$PWD" "$base/specdojo-prj-0002"
+git clone --depth 1 --branch develop "file://$SPECDOJO_REPO_CLI" "$base/specdojo-cli"
+git clone --depth 1 --branch develop "file://$SPECDOJO_REPO_VSCODE" "$base/specdojo-vscode"
+git clone --depth 1 https://github.com/specdojo/specdojo-lp.git "$base/specdojo-lp"
+cd "$base/specdojo-specdojo"
+# 以降は workflow の案の「Overlay prj-0002」「Generate the project documents」の段と同じ
+cp -R ../specdojo-prj-0002/docs/ja/projects/prj-0002 docs/ja/projects/
+# ここで workflow の案の「Overlay prj-0002」の node -e をそのまま流す
+npm ci --ignore-scripts
+npx --no-install specdojo register build --project prj-0002
+npx --no-install specdojo build
+npm --prefix "$SPECDOJO_REPO_CLI/packages/docs-site" ci
+export NODE_OPTIONS=--max-old-space-size=8192 SPECDOJO_DOCS_SCOPE=projects
+export SPECDOJO_DOCS_PRODUCT_LINKS='{"cli":"site","vscode":"https://github.com/specdojo/specdojo-vscode/blob/develop","specdojo-lp":"https://github.com/specdojo/specdojo-lp/blob/HEAD"}'
+/usr/bin/time -v node "$SPECDOJO_REPO_CLI/packages/docs-site/bin/specdojo-docs-site.js" build . 2> ../build-time.log
+find .vitepress/dist -name '*.html' | wc -l
+grep -E 'Elapsed|Maximum resident' ../build-time.log
+test ! -e .vitepress/dist/ja/specdojo && test ! -e .vitepress/dist/ja/product && echo "excluded: ok"
+grep -rl 'href="https://docs.specdojo.org/ja/specdojo/' .vitepress/dist | wc -l
+```
+
+書く結果: ページ数（HTML の数）・所要時間（Elapsed）・最大のメモリ（Maximum resident set size）・`ja/specdojo`・`ja/product` が出力に無いこと・docs.specdojo.org へ向いた wikilink の数・`[external-links]`・`[site-scope]` の警告の数。
+
+予想される止まり所:
+
+- `docs/ja/projects/prj-0001/execution/reports/watch-scan/` の 5 つの報告（11/27〜12/07）に、手元の絶対パス（`/workspaces/...`）への Markdown のリンクがある。VitePress の dead link の検査で止まる見込みが高い。止まったら、報告の生成元を直す項目を別に起こし、既存の報告のリンクを相対のパスか wikilink へ直す。
+- `specdojo build` が段のどれかで止まる場合は、`--only register`・`--only yaml-pages`・`--only dashboard`・`--only index` を順に流す形へ替える（PJR-G24N で deploy に入れた形）。prj-0001 の `repos` は public の cli・vscode だけで、private の specdojo-assets は prj-0002 の `repos` にだけあり、prj-0002 は register build だけを流すため、取り出せないリポジトリで止まる段は無い見込み。
+
+### 5.4. workflow の案（`.github/workflows/publish-project-docs.yml`、全文）
+
+```yaml
+name: Publish project documents site
+
+# prj-0001・prj-0002 の project の文書を 1 つのサイトに組み立て、projects.specdojo.org へ公開する（PJR-56GF）。
+# SpecDojo の文書とプロダクトの文書は載せず、wikilink は docs.specdojo.org か各リポジトリの GitHub へ向ける。
+# prj-0002 の文書は project/prj-0002/develop から組み立ての複製の中だけで重ねる（commit しない）。
+# prj-0002 のブランチへは workflow を置かないため、prj-0002 の更新は次の組み立て（prj-0001 への push・定期・手動）で反映される。
+on:
+  push:
+    branches:
+      - project/prj-0001/develop
+  schedule:
+    - cron: "30 18 * * *" # 毎日 03:30 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 実行中の 1 回は止めず、待っている分は最新の 1 回にまとめる。
+concurrency:
+  group: pages-projects
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    steps:
+      # schedule は既定のブランチの workflow で動くため、どのきっかけでも prj-0001 の develop を組み立てる。
+      - uses: actions/checkout@v5
+        with:
+          ref: project/prj-0001/develop
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # repos・external_projects の参照先のうち public のものを、本体の checkout の隣へ取り出す。
+      # CLI は linked worktree でも本体の checkout から ../<name> を解決する（PJR-G24N）。
+      # private の specdojo-assets は取り出さない。
+      - name: Check out the sibling repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent="$(dirname "$GITHUB_WORKSPACE")"
+          git clone --depth 1 --branch develop https://github.com/specdojo/specdojo-cli.git "$parent/specdojo-cli"
+          git clone --depth 1 --branch develop https://github.com/specdojo/specdojo-vscode.git "$parent/specdojo-vscode"
+          git clone --depth 1 https://github.com/specdojo/specdojo-lp.git "$parent/specdojo-lp"
+          if git ls-remote --exit-code --heads https://github.com/specdojo/specdojo-specdojo.git \
+            project/prj-0002/develop >/dev/null; then
+            git clone --depth 1 --branch project/prj-0002/develop \
+              https://github.com/specdojo/specdojo-specdojo.git "$parent/specdojo-prj-0002"
+          fi
+
+      # 設定の書き換えはこの複製の中だけで行い、commit しない。
+      - name: Overlay prj-0002 documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$(dirname "$GITHUB_WORKSPACE")/specdojo-prj-0002/docs/ja/projects/prj-0002"
+          if [ ! -d "$src" ]; then
+            echo "skip: project/prj-0002/develop has no prj-0002"
+            exit 0
+          fi
+          cp -R "$src" docs/ja/projects/
+          node -e '
+            const fs = require("node:fs");
+            const file = ".specdojo/specdojo.config.json";
+            const config = JSON.parse(fs.readFileSync(file, "utf8"));
+            // 同じ ID を external_projects にも持つと設定の検査で止まるため外す。
+            if (config.external_projects) delete config.external_projects["prj-0002"];
+            config.projects["prj-0002"] = {
+              base_path: "docs/ja/projects/prj-0002",
+              project_register_path: "controls/project-register",
+              // wikilink を GitHub へ向けるためだけに宣言する。specdojo-assets（private）は宣言しない。
+              repos: [{ name: "specdojo-lp", path: "../specdojo-lp" }],
+            };
+            fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n");
+          '
+
+      - run: npm ci --ignore-scripts
+
+      # git の管理外の生成物（登録簿の一覧・yaml-pages・dashboard・doc index）を作る（PJR-G24N）。
+      - name: Generate the project documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d docs/ja/projects/prj-0002 ]; then
+            npx --no-install specdojo register build --project prj-0002
+          fi
+          npx --no-install specdojo build
+
+      - name: Install Japanese fonts for mermaid
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+
+      - name: Install pinned D2 CLI
+        run: |
+          sh "$(dirname "$GITHUB_WORKSPACE")/specdojo-cli/.devcontainer/install-d2.sh" "$RUNNER_TEMP/d2-bin"
+          echo "$RUNNER_TEMP/d2-bin" >> "$GITHUB_PATH"
+
+      - name: Resolve system Chrome for puppeteer (mermaid)
+        run: |
+          chrome_path="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium || true)"
+          if [ -z "$chrome_path" ]; then
+            echo "No system Chrome/Chromium found on the runner" >&2
+            exit 1
+          fi
+          echo "PUPPETEER_EXECUTABLE_PATH=$chrome_path" >> "$GITHUB_ENV"
+
+      # ヒープは docs.specdojo.org と同じ 8 GB（PJR-2SRR）。public のリポジトリの ubuntu-latest は 4 vCPU・16 GB。
+      - name: Build the site
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          SPECDOJO_DOCS_SCOPE: projects
+          SPECDOJO_DOCS_PRODUCT_SITE_URL: https://docs.specdojo.org/
+          SPECDOJO_DOCS_PRODUCT_LINKS: '{"cli":"site","vscode":"https://github.com/specdojo/specdojo-vscode/blob/develop","specdojo-lp":"https://github.com/specdojo/specdojo-lp/blob/HEAD"}'
+          SPECDOJO_DOCS_SOURCE_REPOSITORY_URL: https://github.com/specdojo/specdojo-specdojo
+          SPECDOJO_DOCS_SOURCE_BRANCH: project/prj-0001/develop
+          SPECDOJO_DOCS_SOURCE_PROJECT_BRANCHES: '{"prj-0002":"project/prj-0002/develop"}'
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v npx --no-install specdojo-docs-site build . 2> >(tee "$RUNNER_TEMP/build-time.log" >&2)
+          echo "pages: $(find .vitepress/dist -name '*.html' | wc -l)"
+          grep -E 'Elapsed|Maximum resident' "$RUNNER_TEMP/build-time.log"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+```
+
+### 5.5. 設定・package.json・.gitignore の案
+
+- `package.json`: `npm install --save-dev @specdojo/docs-site@^<PJR-56GF を含む版>` を足す。今の公開版 0.10.1 は `SPECDOJO_DOCS_SCOPE` を持たないため、cli の変更を docs-site の新しい版（0.11.0 の見込み）として公開してから足す。
+- `.specdojo/specdojo.config.json`: 変えない。prj-0002 を重ねる設定は workflow の中の複製だけで書き換える。
+- `.gitignore`: 手元で組み立てたときの生成物を外すため、`/.vitepress/dist/`・`/.vitepress/cache/`・`/.vitepress/mermaid/`・`/.vitepress/d2/`・`/.vitepress/kata-staging/` を足す（docs-site の README の推奨どおり）。
+
+### 5.6. GitHub と DNS の設定の手順（利用者）
+
+1. DNS: `specdojo.org` のゾーンに、`projects` の CNAME レコードを `specdojo.github.io` で足す。
+2. specdojo-specdojo の Settings → Pages → Build and deployment の Source を「GitHub Actions」にする。
+3. 同じ画面の Custom domain に `projects.specdojo.org` を入れて Save し、DNS の確認が通った後に「Enforce HTTPS」を有効にする。docs.specdojo.org と同じく、organization の Settings → Pages で `specdojo.org` を verified domain にしておくと、ほかのリポジトリに乗っ取られない。
+4. Settings → Environments → `github-pages` → Deployment branches and tags で「Selected branches and tags」にし、`project/prj-0001/develop` と、定期の実行が動く既定のブランチ（schedule は既定のブランチの workflow で動く）を足す。
+5. workflow を `project/prj-0001/develop` へ入れる。定期の組み立ても動かすなら、同じ workflow を既定のブランチにも置く（checkout は `ref` で develop を組み立てる）。置かない場合は push と手動だけで動く。
+
+### 5.7. 申し送り
+
+- 作業 2 の手元の組み立て（ページ数・所要時間・最大のメモリ・載らなかったものの確かめ）は未実施。オーケストレーターが「手元の組み立ての手順」で流し、この節に結果を書く。
+- 公開の前に、cli の変更を含む `@specdojo/docs-site` の版の公開が要る。
+- 公開した後の確かめ（サイドバーに prj-0001・prj-0002 が出る、wikilink が docs.specdojo.org・GitHub へ向く、`ja/specdojo`・`ja/product` が無い）はオーケストレーターが行う。
+- docs.specdojo.org の上のメニューの「プロジェクト」の入口は、公開した後に projects.specdojo.org の prj-overview へ向け直す（cli の `external_projects` の `source_url` か project-nav の変更、別の項目）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-dk3q-split-product-repository]]: 分割の方針（案 E）。
+- [[prj-0001:pjr-w008-split-docs-site-package]]: 公開サイトと配布物を分けた形。
+- [[prj-0001:pjr-g24n-docs-site-generated-wikilinks]]: 組み立ての前に生成物を作る段と、隣へ取り出す規則。
+- [[prj-0001:pjr-2srr-docs-build-heap-limit]]: 8 GB のヒープの根拠。
+- [[prj-0001:pjr-6xg2-docs-site-next-prj-0002]]: prj-0002 の文書を重ねる形の元。
+- [[prj-0001:pjr-fzqa-docs-site-product-repos]]: プロダクトの文書の取り込み（このサイトでは使わない）。

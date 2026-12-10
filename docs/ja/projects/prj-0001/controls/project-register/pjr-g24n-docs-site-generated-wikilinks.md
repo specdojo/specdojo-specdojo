@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T22:27:50Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: deploy.yml の編集が権限設定で拒否され未反映。版の決定・手元の生成確認・個票の対応結果（段の YAML 案つき）までは完了。"
   derived_from:
     - PJR-S3PZ
 ---

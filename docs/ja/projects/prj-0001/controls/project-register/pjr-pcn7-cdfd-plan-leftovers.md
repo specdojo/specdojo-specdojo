@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pcn7-cdfd-plan-leftovers
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: PM
   registered_at: "2026-12-06T04:48:29Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-10T22:12:17Z"
+  conclusion: カタログ・depends_on・sysd-index などの名残を片付けた。完了済みの schedule の strategy と track に残る id は、終わった計画の記録として履歴と同じ扱いで残す
   derived_from:
     - PJR-6PD7
 ---

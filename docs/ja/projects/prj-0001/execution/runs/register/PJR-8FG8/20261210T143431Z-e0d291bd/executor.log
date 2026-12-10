@@ -1,0 +1,14 @@
+re-export だけのファイルを指す `evidence_refs` の参照 62 件を、定義本体のファイルへ替えました。ただし、4FZY の監査にある 65 件とは 3 件ずれていて、その 3 件は特定できていません。baseline の取り直し(`trace confirm`)は、完了条件どおり行っていません。
+
+- **対象の数え方:** 参照先が `export ... from` だけのファイルを re-export だけとみなしました。`cli:src/exec/exec.ts` が 56 件でした。それを替えた後、`npx specdojo catalog validate` が `run/run.ts` の 5 件と `worktree-ops.ts` の 1 件も警告したため、これも替えました。
+- **`symbol` の無い参照:** 参照はすべて `symbol` が無いファイル全体の参照でした。`purpose` の記述から、`types.ts`、`agent-config.ts`、`strategy.ts`、`events.ts`、`run/in-place.ts` などの本体ファイルを選びました。複数の責務にまたがる `purpose` は先頭の責務で 1 ファイルを選んだので、選び方に異論があれば見直しが要ります。決められずに残した参照はありません。
+- **`catalog validate`:** re-export の警告は 0 件になりました。残る警告は既存の `based_on` の警告のみです。
+- **`trace stale`:** `checked=0 stale=0 no-baseline=66 not-created=54 unavailable=1` でした。baseline が無いため、`changed`・`added`・`removed` の一覧は出ません。`unavailable` の 1 件は `cli:.github/instructions/typescript.instructions.md` で、`specdojo.id` が無いことによるものです。
+
+変更したのは `010-deliverables-catalog` の `dct-*.yaml` 9 ファイルと、個票の作業内容・対応結果です。個票の作業内容では、`trace confirm` の行だけを `open` にして理由を書いてあります。`npm run lint:md` など親の検証は実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"re-export だけのファイルを指す evidence_refs 62 件を定義本体のファイルへ替えた。catalog validate の re-export 警告は 0 件。4FZY の 65 件との差 3 件は未特定。trace stale は baseline が無く changed・added・removed は出ない。trace confirm は人の確認として残した。","handoff":["trace confirm（baseline の取り直し）は executor が行わない。利用者かオーケストレーターが朝に実施する。","4FZY の監査は 65 件だが、今回の判定で替えたのは 62 件（cli:src/exec/exec.ts 56 件、run/run.ts 5 件、worktree-ops.ts 1 件）。差の 3 件は未特定。","複数の責務にまたがる purpose は先頭の責務で 1 ファイルを選んだ。選び方に異論があれば見直しが要る。","trace stale の unavailable 1 件は cli:.github/instructions/typescript.instructions.md で、specdojo.id が無い既存の問題。"],"validations":[{"command":"npx specdojo catalog validate","status":"passed","summary":"re-export の警告は 0 件。残る警告は既存の based_on のみ。"},{"command":"npx specdojo trace stale","status":"passed","summary":"checked=0 stale=0 no-baseline=66 not-created=54 unavailable=1。baseline が無く changed・added・removed は出ない。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

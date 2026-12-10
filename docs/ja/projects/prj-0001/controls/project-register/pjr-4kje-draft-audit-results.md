@@ -18,6 +18,8 @@ specdojo:
 
 ## 1. メモ
 
+移す前の下書き（作業 27）の Fable・sol の監査の指摘と、staging10 の再監査の結果の記録
+
 ### 1.1. 2 つが一致した重い指摘
 
 | No  | 指摘                                                                                                                                                                                              | F              | S              | 重さ   | 直す場所                                                    |
@@ -71,4 +73,7 @@ PJR-S3PZ 作業 27 の結果。2026-12-08 に、完成形の下書き（staging7
 
 ## 5. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-s3pz-move-to-split-repos|PJR-S3PZ]]（指摘の多くを作業表と戻し方に入れて移した。No.3・7・8・9 は作業 10・17・21・22）
+- [[prj-0001:pjr-207x-release-tool-integration-branch|PJR-207X]]（No.4）
+- [[prj-0001:pjr-h6qk-vscode-readme-self-contained|PJR-H6QK]]（No.8 の一部）
+- [[prj-0001:pjr-4fzy-post-split-audit-cleanup|PJR-4FZY]]（No.18 など移した後に直すもの）

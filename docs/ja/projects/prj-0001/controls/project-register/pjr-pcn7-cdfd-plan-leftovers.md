@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: medium
   owner: PM
   registered_at: "2026-12-06T04:48:29Z"
   due_on: "2026-12-24"
@@ -30,7 +31,11 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `dct-data-flow.yaml` から、ファイルの無いエントリ（`cdfd-init`・`cdfd-register-operation`・`cdfd-register-lifecycle`・`cdfd-catalog-planning`・`cdfd-task-execution`・`cdfd-multi-project`・`cdfd-agent-config-operation`・`cdfd-derived-content`・`cdfd-reporting`・`cdfd-onboarding`・`cdfd-plan`・`cdfd-do`・`cdfd-check`・`cdfd-action`・`cdfd-uc-deliverable`）を外す。cli の `docs/ja/product/trash/` にある取り下げた文書は、カタログの `trash` の扱い（`catalog-authoring-standard` の決まり）に合わせる。
+- `cdfd-uc-register` の `depends_on` から `cdfd-plan`・`cdfd-do`・`cdfd-check`・`cdfd-action` を外し、今の CDFD（`cdfd-overview` と、プロセスのまとまりごとの CDFD）のうち実際に前提にしているものへ替える。替える先は文書の中身から決め、理由を対応結果に書く。
+- `sysd-index` の `cdfd-plan`・`cdfd-do` を未作成とする行を、今の CDFD に合わせて直す。`dct-plan-data-flow.yaml` と、`data-flow-pdca` の track（tml-index など）の名残を外す。
+- 直した後に `npx specdojo catalog validate` と `npx specdojo exec validate` が通り、`grep` で上の 15 の id と `data-flow-pdca` が、trash・履歴（個票・実行記録・grade の結果）以外に残っていないことを確かめ、確かめ方と結果を対応結果に書く。
+- 親の検証（文書の検査・schema の検査を含む）が通る。
 
 ## 4. 作業内容
 

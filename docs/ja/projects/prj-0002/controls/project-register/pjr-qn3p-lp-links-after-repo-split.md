@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-qn3p-lp-links-after-repo-split
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-10T14:26:42Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T22:06:18Z"
+  conclusion: LP の GitHub のリンクを specdojo/specdojo-cli に、製品の文書のリンクを docs.specdojo.org/ja/ に向け直し、specdojo-lp の develop へ統合した
   derived_from:
     - PJR-1FEH
 ---

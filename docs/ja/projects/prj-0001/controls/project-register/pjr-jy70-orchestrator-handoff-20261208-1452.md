@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-jy70-orchestrator-handoff-20261208-1452
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-08T14:52:21Z"
   due_on: null
+  completed_at: "2026-12-10T22:14:47Z"
+  conclusion: 受け取った。ZW0K（0.15.1）・HCGS は close、orch-npm-scripts は取り込み済み。MXQB・PST5 は question として開いたまま
 ---
 
 # PJR-JY70 オーケストレーターの引き継ぎ（2026-12-08 14:52 UTC）

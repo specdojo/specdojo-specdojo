@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-8fg8-catalog-evidence-refs-implementation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-09T12:03:47Z"
+  completed_at: "2026-12-10T22:12:51Z"
+  conclusion: re-export を指す 56 件の参照を処理の本体へ替え、catalog validate の re-export の警告は 0 件。baseline が無いため trace confirm の対象は無い
   derived_from:
     - PJR-4FZY
 ---
@@ -36,11 +38,11 @@ SOL-06。カタログの evidence_refs が指す re-export（src/exec/exec.ts �
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当                  | 状態 | メモ                                                                 |
-| --- | ---------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------- |
-| 1   | re-export を指す参照を処理の本体へ替える                   | executor              | done | 対応結果                                                             |
-| 2   | `catalog validate`・`trace stale` を流して結果を書く       | executor              | done | baseline が 0 件のため `changed` の一覧は出ない                      |
-| 3   | baseline の取り直し（`trace confirm`）を人の確認として行う | specdojo-orchestrator | open | baseline が 1 件も無いため取り直す対象が無い。扱いを利用者に確かめる |
+| No  | 作業                                                       | 担当                  | 状態 | メモ                                                                                            |
+| --- | ---------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------- |
+| 1   | re-export を指す参照を処理の本体へ替える                   | executor              | done | 対応結果                                                                                        |
+| 2   | `catalog validate`・`trace stale` を流して結果を書く       | executor              | done | baseline が 0 件のため `changed` の一覧は出ない                                                 |
+| 3   | baseline の取り直し（`trace confirm`）を人の確認として行う | specdojo-orchestrator | done | 対象なし。66 件の文書のどれにも baseline が無く、取り直す記録が無い（2026-12-11、利用者の判断） |
 
 ## 5. 対応結果
 

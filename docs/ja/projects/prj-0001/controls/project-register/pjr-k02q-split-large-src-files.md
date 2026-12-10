@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-k02q-split-large-src-files
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-09T12:03:15Z"
+  completed_at: "2026-12-10T22:13:24Z"
+  conclusion: 3 件を 8 ファイルに分け、cli の develop へ取り込んだ（518c767）。残りの 6 件は別の todo で扱う
   derived_from:
     - PJR-4FZY
 ---
@@ -20,7 +22,7 @@ specdojo:
 
 ## 1. 概要
 
-NAM-10。1,000 行を超える src のファイル 9 件を、責務ごとに分ける
+NAM-10。1,000 行を超える src のファイル 9 件のうち、大きい 3 件（specdojo-config.ts・reporter.ts・dashboard.ts）を責務ごとに分ける。残りの 6 件は別の項目へ
 
 ## 2. 入力
 

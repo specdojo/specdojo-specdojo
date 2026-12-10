@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-4kje-draft-audit-results
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-07T22:34:20Z"
+  completed_at: "2026-12-10T22:14:29Z"
+  conclusion: 指摘は PJR-S3PZ の作業表と戻し方（No.3・7・8・9 は作業 10・17・21・22）、PJR-207X（No.4）、PJR-H6QK（No.8 の一部）、PJR-4FZY（No.18 など）へ移した。S3PZ は close 済み
   derived_from:
     - PJR-S3PZ
 ---
@@ -17,6 +19,8 @@ specdojo:
 # PJR-4KJE 移す前の下書きの監査（作業 27）の結果
 
 ## 1. メモ
+
+移す前の下書き（作業 27）の Fable・sol の監査の指摘と、staging10 の再監査の結果の記録
 
 ### 1.1. 2 つが一致した重い指摘
 
@@ -71,4 +75,7 @@ PJR-S3PZ 作業 27 の結果。2026-12-08 に、完成形の下書き（staging7
 
 ## 5. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-s3pz-move-to-split-repos|PJR-S3PZ]]（指摘の多くを作業表と戻し方に入れて移した。No.3・7・8・9 は作業 10・17・21・22）
+- [[prj-0001:pjr-207x-release-tool-integration-branch|PJR-207X]]（No.4）
+- [[prj-0001:pjr-h6qk-vscode-readme-self-contained|PJR-H6QK]]（No.8 の一部）
+- [[prj-0001:pjr-4fzy-post-split-audit-cleanup|PJR-4FZY]]（No.18 など移した後に直すもの）

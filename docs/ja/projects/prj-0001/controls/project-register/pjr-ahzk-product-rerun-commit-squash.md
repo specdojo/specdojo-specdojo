@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-10T11:30:22Z"
   due_on: "2026-12-17"
-  block_reason: "parent validation failed: cli:test-unit"
   derived_from:
     - PJR-BNMV
   depends_on:
@@ -43,16 +42,30 @@ review の項目を流し直すと、プロダクトのリポジトリに「(run
 
 ## 4. 作業内容
 
-| No  | 作業                                                                | 担当                  | 状態 | メモ                |
-| --- | ------------------------------------------------------------------- | --------------------- | ---- | ------------------- |
-| 1   | 設定のキーと、`fixup!` の 1 行目の組み立てを作る                    | executor              | open | PJR-3KWM の後に流す |
-| 2   | 実際のリポジトリで畳めることのテストと、文書を足す                  | executor              | open | -                   |
-| 3   | cli の develop へ取り込み、流し直しで `fixup!` になることを確かめる | specdojo-orchestrator | open | -                   |
+| No  | 作業                                                                | 担当                  | 状態 | メモ                                                                                    |
+| --- | ------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------------------------- |
+| 1   | 設定のキーと、`fixup!` の 1 行目の組み立てを作る                    | executor              | done | `repos[].rerun_commit`（`numbered` / `fixup`）を足した                                  |
+| 2   | 実際のリポジトリで畳めることのテストと、文書を足す                  | executor              | done | `register-rerun-commit.integration.test.ts` と設定の参照・ブランチ運用ガイド・CHANGELOG |
+| 3   | cli の develop へ取り込み、流し直しで `fixup!` になることを確かめる | specdojo-orchestrator | open | 統合と実際の流し直しは run の後にオーケストレーターが行うため、executor は実行できない  |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 設定: `repos[].rerun_commit` を足した。値は `numbered`（既定。今と同じく `(run N)` を付ける）と `fixup` の 2 つで、amend の形は作らない。型・キー・読み込み時の検査（`cli:src/shared/specdojo-config.ts`）と JSON Schema（`cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`）に入れた。
+- 組み立て（`cli:src/exec/register-product-message.ts`）: `firstItemCommitSubject` が同じ `Refs:` を持つ merge でない commit のうち 1 行目が `fixup!` で始まらない最も古いものの 1 行目を返し、`planRerunCommit`・`resolveRerunCommitPlan` が形を決める。`registerProductMessage` の `fixupOf` で 1 行目を `fixup! <最初の commit の 1 行目>` にする。autosquash の一致のため 100 文字を超えても切り詰めない。本文（PJR-3KWM）と `Refs:` の行は今と同じく入る。数え方は `countPriorItemCommits` のままで、`fixup!` の commit も同じ項目として数える。
+- 最初の commit が見つからないとき（`fixup!` の commit だけが残る場合）は `(run N)` の形で commit し、理由を標準出力と run の `integrate.log` に書く（`cli:src/exec/run/register-worktree.ts`）。
+- 実際のリポジトリのテスト（`cli:tests/src/exec/register-rerun-commit.integration.test.ts`）の結果:
+  - 省略時は `(run 2)` の形のまま。
+  - `ff`・`merge` とも、3 回の統合（1 回目と `fixup!` 2 回）の後、PR 用のブランチで `git rebase -i --autosquash <base>` を実行すると 1 つの commit に畳め、tree は統合先の先端と一致し、メッセージは最初の commit の 1 行目・本文・`Refs:` になる。`merge` では `--rebase-merges` を付けない rebase が merge commit を除いて直線に並べ直すため、merge commit を越えて畳める。統合先（`develop`）は書き換わらない。
+  - `branch-only`: 保持した作業ブランチの上で再開した commit は `fixup!` になり畳める。保持したブランチを統合先へ入れずに統合先から新しく流すと、前の commit が見えず 1 回目の形になる。
+  - 最初の commit がないときは理由付きで `(run 2)` の形に戻る。
+  - テストの `git` の補助関数は、ほかのテストと同じく `gitEnvironment()` の環境に `GIT_SEQUENCE_EDITOR` と `GIT_EDITOR` だけを足して起動する（1 回目は `process.env` から起動し、`cli:tests/src/shared/git-environment-isolation.test.ts` で落ちたため直した）。
+- 本文の扱い: git の autosquash の `fixup` は畳まれる側のメッセージだけを残す。畳んだ後の commit に残るのは最初の commit の本文と `Refs:` の行で、`fixup!` の commit 自身の本文は残らない（`fixup!` の commit には入る）。完了条件の「畳んだ後の commit の本文にも残る」をこの意味と解釈した。`fixup!` 側の本文も残すには `squash!`（畳むときに編集が要る）か `amend!` が要り、利用者の判断（fixup だけ）の外になるため作っていない。
+- 文書: `cli:docs/ja/specdojo/references/specdojo-config-reference.md` の「`repos`のキー」に設定・統合方式ごとの扱い・畳む手順を、`cli:docs/ja/specdojo/guides/branch-workflow-guide.md` の「merge の方式と `Refs:` による追跡」に運用の要点を書き、`cli:CHANGELOG.md` の Unreleased に足した。
+- 単体テスト: `cli:tests/src/exec/register-product-message.test.ts`・`cli:tests/src/shared/specdojo-config-repos.test.ts`・`cli:tests/docs/specdojo/schemas/specdojo-config-schema.test.ts` に足した。
+- 残り: 作業内容の 3（cli の develop への取り込みと、実際の流し直しで `fixup!` になることの確認）はオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-config-reference]]: 設定 `repos[].rerun_commit` と畳む手順の正本。
+- [[specdojo:branch-workflow-guide]]: プロダクトのリポジトリの運用での使い方。
+- 関連項目: PJR-BNMV（派生元）、PJR-3KWM（commit の本文）。

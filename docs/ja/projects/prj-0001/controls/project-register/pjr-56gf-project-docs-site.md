@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -57,12 +57,12 @@ specdojo:
 | 2   | CI と同じ並びの clone から手元で組み立て、結果を書く                                                                  | executor              | done | executor の sandbox で流せず、オーケストレーターが流した（対応結果の「手元の組み立ての結果」）  |
 | 3   | workflow・設定・package.json の案と、GitHub・DNS の設定の手順を書く                                                   | executor              | done | 保護された設定は変えず、案を対応結果に書いた                                                    |
 | 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる                                                       | specdojo-orchestrator | open | 反映は利用者の承認の後。先に docs-site の新しい版の公開が要る                                   |
-| 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | open | -                                                                                               |
+| 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | done | 対応結果の「2 回目の対応」。docs-site の単体テストは手元で通過                                  |
 | 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | open | -                                                                                               |
 
 ## 5. 対応結果
 
-作業 1・3 を終えた。作業 2（手元の組み立て）は executor の sandbox で流せず、手順だけを書いた。作業 4 はオーケストレーターと利用者が行う。
+作業 1・3・5 を終えた。作業 2（手元の組み立て）は executor の sandbox で流せず、オーケストレーターが流した。作業 4・6 はオーケストレーターと利用者が行う。
 
 ### 5.1. 載せるもの・載せないものとリンク先
 
@@ -132,6 +132,9 @@ name: Publish project documents site
 # SpecDojo の文書とプロダクトの文書は載せず、wikilink は docs.specdojo.org か各リポジトリの GitHub へ向ける。
 # prj-0002 の文書は project/prj-0002/develop から組み立ての複製の中だけで重ねる（commit しない）。
 # prj-0002 のブランチへは workflow を置かないため、prj-0002 の更新は次の組み立て（prj-0001 への push・定期・手動）で反映される。
+# docs-site は案 B（2026-12-10）: @specdojo/docs-site の次の版の公開までは、隣に取り出した specdojo-cli（develop）の
+# packages/docs-site で組み立てる。公開の後は package.json に足した公開版の
+# `npx --no-install specdojo-docs-site build .` へ戻し、「Install the docs-site」の段を消す。
 on:
   push:
     branches:
@@ -221,6 +224,10 @@ jobs:
           fi
           npx --no-install specdojo build
 
+      # 案 B: 公開版に PJR-56GF の変更が入るまでの段。lockfile は specdojo-cli の packages/docs-site のもの。
+      - name: Install the docs-site of specdojo-cli (develop)
+        run: npm --prefix "$(dirname "$GITHUB_WORKSPACE")/specdojo-cli/packages/docs-site" ci
+
       - name: Install Japanese fonts for mermaid
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
 
@@ -251,7 +258,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          /usr/bin/time -v npx --no-install specdojo-docs-site build . 2> >(tee "$RUNNER_TEMP/build-time.log" >&2)
+          docs_site="$(dirname "$GITHUB_WORKSPACE")/specdojo-cli/packages/docs-site/bin/specdojo-docs-site.js"
+          /usr/bin/time -v node "$docs_site" build . 2> >(tee "$RUNNER_TEMP/build-time.log" >&2)
           echo "pages: $(find .vitepress/dist -name '*.html' | wc -l)"
           grep -E 'Elapsed|Maximum resident' "$RUNNER_TEMP/build-time.log"
 
@@ -274,7 +282,7 @@ jobs:
 
 ### 5.5. 設定・package.json・.gitignore の案
 
-- `package.json`: `npm install --save-dev @specdojo/docs-site@^<PJR-56GF を含む版>` を足す。今の公開版 0.10.1 は `SPECDOJO_DOCS_SCOPE` を持たないため、cli の変更を docs-site の新しい版（0.11.0 の見込み）として公開してから足す。
+- `package.json`: 案 B の間は変えない（workflow は隣の specdojo-cli の develop の docs-site で組み立てる）。cli の変更を含む docs-site の次の版（0.11.0 の見込み）の公開の後に `npm install --save-dev @specdojo/docs-site@^<その版>` を足し、workflow を公開版の `npx --no-install specdojo-docs-site build .` へ戻す。今の公開版 0.10.1 は `SPECDOJO_DOCS_SCOPE` を持たない。
 - `.specdojo/specdojo.config.json`: 変えない。prj-0002 を重ねる設定は workflow の中の複製だけで書き換える。
 - `.gitignore`: 手元で組み立てたときの生成物を外すため、`/.vitepress/dist/`・`/.vitepress/cache/`・`/.vitepress/mermaid/`・`/.vitepress/d2/`・`/.vitepress/kata-staging/` を足す（docs-site の README の推奨どおり）。
 
@@ -300,6 +308,19 @@ jobs:
 - サイトの組み立て: 157 秒、最大のメモリ（プロセスのまとまりの RSS の合計を 2 秒ごとに測った最大）約 6.4 GB、ページ 1,966。出力は `ja/projects/prj-0001`・`ja/projects/prj-0002` だけで、`ja/specdojo`・`ja/product` は無かった。docs.specdojo.org へのリンクを含むファイルは 2,795。watch-scan の報告の絶対パスのリンクでは止まらなかった。
 - 警告: 解決されない wikilink 90 件（`prj-0001:` の製品の文書への古い参照 80 件、ページの無い `specdojo:` の文書 10 件）、`[site-scope]` 3 件（範囲の表示、vscode に `docs/ja/product` が無い、`tsd-index` が cli と specdojo-lp の両方にある）。2 回目の完了条件で扱う。
 - 利用者の判断（2026-12-10）: docs-site の版は案 B。公開を待たずに、隣に取り出した cli の develop の docs-site で組み立て、次の版の公開の後に公開版へ切り替える。
+
+### 5.9. 2 回目の対応（作業 5）
+
+cli の docs-site（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働く）に次を足した。
+
+- 古い project 修飾の id: project の文書に無い `[[<project-id>:<id>]]` は、プロダクトの文書の同じ id へ向ける。修飾が設定の `projects` の id のときだけ読み替え、`specdojo:`・`<リポジトリ名>:` は今までどおり。
+- SpecDojo の文書: id を持たない文書は `[[specdojo:<ファイル名>]]` で引き、OpenAPI 形式の YAML は `x-spec-meta` の id を読む（yaml-pages と同じ順）。Markdown と id のある YAML は docs.specdojo.org のページへ、ページの作られない id の無い YAML は `SPECDOJO_DOCS_SPECDOJO_SOURCE_URL`（既定 `https://github.com/specdojo/specdojo-cli/blob/main`）の正本へ向ける。package のどこにも無い id は今までどおり警告する。
+- 同じ id が複数のリポジトリにあるとき: リンクを書いた文書の project が `repos` に宣言したリポジトリを選ぶ（project 修飾の id では、続けて修飾の project の `repos` も見る）。決まらないときはリンクにせず、文書と id の組ごとに 1 回 `ambiguous wikilink` を警告する。組み立ての始めに出していた id ごとの曖昧の警告はこの警告に替えた。frontmatter の値は警告せずに同じ規則で引く。
+- 例に挙がった id の確かめ: docs.specdojo.org に `ja/specdojo/samples/generated/ifx-file-sample.html` と `ja/specdojo/exec-templates/xp-common-conventions-template.html` のページがある（2026-12-10 に取得して確かめた）ため、この 2 つは GitHub ではなく docs.specdojo.org へ向く。前者は `x-spec-meta` の id を読めずに解決されていなかった。`specdojo:pm-review-viewpoints-template` は `node_modules/specdojo` に無いため、警告が残る（project の文書の古い参照を直すかは別に決める）。
+- 変えたファイル: `cli:packages/docs-site/.vitepress/site-scope.ts`（`createProductScopeLinkResolver`・`readDocFileId`・`SPECDOJO_DOCS_SPECDOJO_SOURCE_URL`）、`cli:packages/docs-site/.vitepress/product-repos.ts`（project ごとの `repos` の名前を返す `loadProjectRepoNames`）、`cli:packages/docs-site/.vitepress/config.mts`（wikilink と frontmatter のリンクで引き直す）、`cli:tests/packages/docs-site/site-scope.test.ts`、`cli:packages/docs-site/README.md`、`cli:CHANGELOG.md`。
+- テスト: 3 つの場合（古い project 修飾の id、ページの無い SpecDojo の文書、同じ id）と `x-spec-meta` の id・`loadProjectRepoNames` を足した。環境変数を設定しないときの `resolveSiteScope` の値と、既存のステージング・リンクのテストが変わらないことで、docs.specdojo.org の組み立てが変わらないことを確かめる。手元で `tests/packages/docs-site/`（17 ファイル・199 件）と docs-site の typecheck が通った。cli の `typecheck`・`lint-ts`・`test-unit`・`test-integration` は親の検証で確かめる。
+- workflow の案（5.4）は案 B に直した。隣の specdojo-cli（develop）の `packages/docs-site` を `npm ci` し、その `bin/specdojo-docs-site.js` で組み立てる。次の版の公開の後に公開版へ戻すことを workflow の注記と 5.5 に書いた。
+- 手元での組み立て直しと、解決されない wikilink が 0 件（`pm-review-viewpoints-template` の分を除く見込み）になることの確かめは、作業 6 でオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -66,11 +66,11 @@ specdojo:
 | 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる                                                       | specdojo-orchestrator | open | 反映は利用者の承認の後。先に docs-site の新しい版の公開が要る                                   |
 | 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | done | 対応結果の「2 回目の対応」。docs-site の単体テストは手元で通過                                  |
 | 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | done | 90 件から 3 件。残りはどこにも無い id への古い参照（対応結果）                                  |
-| 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | open | -                                                                                               |
+| 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | done | 対応結果の「3 回目の対応」。文書の検査は親の検証で確かめる                                      |
 
 ## 5. 対応結果
 
-作業 1・3・5 を終えた。作業 2（手元の組み立て）は executor の sandbox で流せず、オーケストレーターが流した。作業 4・6 はオーケストレーターと利用者が行う。
+作業 1・3・5・7 を終えた。作業 2（手元の組み立て）は executor の sandbox で流せず、オーケストレーターが流した。作業 4・6 はオーケストレーターと利用者が行う。公開の形・workflow の段・GitHub と DNS の設定・公開した後の確かめは、3 回目から [[opr-docs-site-publishing|運用手順: 文書のサイトの公開]] を正本とする。
 
 ### 5.1. 載せるもの・載せないものとリンク先
 
@@ -132,6 +132,8 @@ grep -rl 'href="https://docs.specdojo.org/ja/specdojo/' .vitepress/dist | wc -l
 - `specdojo build` が段のどれかで止まる場合は、`--only register`・`--only yaml-pages`・`--only dashboard`・`--only index` を順に流す形へ替える（PJR-G24N で deploy に入れた形）。prj-0001 の `repos` は public の cli・vscode だけで、private の specdojo-assets は prj-0002 の `repos` にだけあり、prj-0002 は register build だけを流すため、取り出せないリポジトリで止まる段は無い見込み。
 
 ### 5.4. workflow の案（`.github/workflows/publish-project-docs.yml`、全文）
+
+段の要点・公開のきっかけ・止まったときの切り分けは [[opr-docs-site-publishing|運用手順: 文書のサイトの公開]] を正本とする。運用手順の作成ルールは設定の全文を本文に貼らないため、反映する中身の全文だけをここに残す。反映した後は workflow のファイルが全文の正本になる。
 
 ```yaml
 name: Publish project documents site
@@ -290,17 +292,15 @@ jobs:
 
 ### 5.5. 設定・package.json・.gitignore の案
 
-- `package.json`: 案 B の間は変えない（workflow は隣の specdojo-cli の develop の docs-site で組み立てる）。cli の変更を含む docs-site の次の版（0.11.0 の見込み）の公開の後に `npm install --save-dev @specdojo/docs-site@^<その版>` を足し、workflow を公開版の `npx --no-install specdojo-docs-site build .` へ戻す。今の公開版 0.10.1 は `SPECDOJO_DOCS_SCOPE` を持たない。
-- `.specdojo/specdojo.config.json`: 変えない。prj-0002 を重ねる設定は workflow の中の複製だけで書き換える。
-- `.gitignore`: 手元で組み立てたときの生成物を外すため、`/.vitepress/dist/`・`/.vitepress/cache/`・`/.vitepress/mermaid/`・`/.vitepress/d2/`・`/.vitepress/kata-staging/` を足す（docs-site の README の推奨どおり）。
+運用手順の「運用変更作業」を正本とする。要点だけを残す。
+
+- `package.json`: 案 B の間は変えない。`SPECDOJO_DOCS_SCOPE` を持つ docs-site の次の版（0.11.0 の見込み、今の公開版 0.10.1 は持たない）の公開の後の切り替えは、運用手順の「docs-site の版の切り替え（案 B から公開版へ）」に従う。
+- `.specdojo/specdojo.config.json`: 変えない。prj-0002 を重ねる設定は workflow の中の複製だけで書き換える（運用手順の「workflow の段の要点」）。
+- `.gitignore`: 足す行は運用手順の「projects.specdojo.org を始める」に書いた。
 
 ### 5.6. GitHub と DNS の設定の手順（利用者）
 
-1. DNS: `specdojo.org` のゾーンに、`projects` の CNAME レコードを `specdojo.github.io` で足す。
-2. specdojo-specdojo の Settings → Pages → Build and deployment の Source を「GitHub Actions」にする。
-3. 同じ画面の Custom domain に `projects.specdojo.org` を入れて Save し、DNS の確認が通った後に「Enforce HTTPS」を有効にする。docs.specdojo.org と同じく、organization の Settings → Pages で `specdojo.org` を verified domain にしておくと、ほかのリポジトリに乗っ取られない。
-4. Settings → Environments → `github-pages` → Deployment branches and tags で「Selected branches and tags」にし、`project/prj-0001/develop` と、定期の実行が動く既定のブランチ（schedule は既定のブランチの workflow で動く）を足す。
-5. workflow を `project/prj-0001/develop` へ入れる。定期の組み立ても動かすなら、同じ workflow を既定のブランチにも置く（checkout は `ref` で develop を組み立てる）。置かない場合は push と手動だけで動く。
+運用手順の「GitHub の設定」「DNS の設定」と、反映の順は「projects.specdojo.org を始める」を正本とする。
 
 ### 5.7. 申し送り
 
@@ -330,10 +330,17 @@ cli の docs-site（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働く）に�
 - workflow の案（5.4）は案 B に直した。隣の specdojo-cli（develop）の `packages/docs-site` を `npm ci` し、その `bin/specdojo-docs-site.js` で組み立てる。次の版の公開の後に公開版へ戻すことを workflow の注記と 5.5 に書いた。
 - 手元での組み立て直しと、解決されない wikilink が 0 件（`pm-review-viewpoints-template` の分を除く見込み）になることの確かめは、作業 6 でオーケストレーターが行う。
 
-### 5.9. 2 回目の後の手元の組み立て（オーケストレーター、2026-12-10）
+### 5.10. 2 回目の後の手元の組み立て（オーケストレーター、2026-12-10）
 
 - cli の `feature/project-docs-site`（`34c4fc4`）の docs-site で、5.8 と同じ並びから組み立て直した。152 秒、最大のメモリ約 5.0 GB、ページ 1,966。`ja/specdojo`・`ja/product` は無い。
 - 解決されない wikilink は 90 件から 3 件になった。残りの `[[specdojo:pm-review-viewpoints-template]]`・`[[specdojo:cli-overview-guide]]`・`[[specdojo:catalog-authoring-standard]]` は、cli のどこにも無い id（消した・名前を変えた文書）を古い個票と実行記録が指しているもので、警告が正しい。`[site-scope]` の `tsd-index` の曖昧さの警告は消えた。
+
+### 5.11. 3 回目の対応（作業 7）
+
+- 設計書 [[ifd-specdojo|インフラ構成図（SpecDojo実行環境）]]（`cli:docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md`）: 文書構築を devcontainer から GitHub の側（GitHub Actions）へ移し、文書配信ゾーンを GitHub Pages の 2 つのサイト（docs.specdojo.org・projects.specdojo.org）にした。2 つのサイトの構築の主体・公開の対象と対象外（SpecDojo の文書・製品の文書・private のリポジトリ・plan と result の実行記録）・wikilink の向き先を表にした。`PATH-08`〜`PATH-10` の「仮定」を外し、`PATH-08` の終点を作業リポジトリから GitHub に替え、`PATH-10` に閲覧の認証は持たず PJR-PST5 で扱うことを書いた。「メモ / 将来課題」の文書の構築・公開境界の行を反映前の扱いに替え、閲覧の認証の行を足した。frontmatter の `status`（`ready`）は変えていない。
+- 運用手順 [[opr-docs-site-publishing|運用手順: 文書のサイトの公開]]（`cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`、新規、`draft`）: `opr` の rulebook の 12 の章と `opr-agent-cli-update` の形に従い、公開のきっかけ・workflow の段の要点・projects.specdojo.org を始める順・GitHub の設定・DNS の設定・docs-site の版の切り替え・公開した後の確かめ・戻し方・止まったときの切り分けを、コマンドと画面の操作で、担い手ごとに書いた。`opr-index` と `opd-index` は cli に無いため、インラインコードで置いた。
+- 個票: 5.5・5.6 を運用手順への参照にした。5.4 の workflow の全文は、運用手順の作成ルールが設定の全文を本文に貼ることを禁じるため、反映する中身として個票に残し、段の要点は運用手順を正本とした。見出しの番号の重なり（5.9 が 2 つ）を直した。
+- 確かめ: cli の文書の整形（prettier）は executor の sandbox から cli のリポジトリで流せなかった。`lint-md`・frontmatter・mermaid の検査は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 

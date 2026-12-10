@@ -55,6 +55,16 @@ specdojo:
 - 運用手順 `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md` を新しく作る。`opr` の rulebook と `opr-agent-cli-update` の形に従い、2 つのサイトについて次を書く: 公開のきっかけ（`v*` のタグ・`site/next`・`project/prj-0001/develop` への push・定期・手動）、workflow の段の要点（隣のリポジトリの取り出し・prj-0002 の重ね・生成物の作成・組み立て・公開）、GitHub の設定（Pages の Source・独自ドメインと verified domain・`github-pages` の environment の公開してよいブランチ）と DNS の設定（CNAME）、docs-site の版の切り替え（案 B から公開版へ）、公開した後の確かめ（未解決の wikilink の件数・`ja/specdojo` と `ja/product` が無いこと・サイドバー）、止まったときの切り分けと戻し方。手順はコマンドと画面の操作で書き、担い手（利用者・オーケストレーター）を手順ごとに書く。
 - 個票の対応結果の 5.4〜5.6 の案と手順は、運用手順を正本にし、個票からは wikilink で参照する。
 - 文書の検査（lint-md・frontmatter・wikilink）が親の検証で通る。
+- 4 回目: 文書のサイトを置く基盤の構成と初期の準備（provisioning）の手順を、技術スタック定義 `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md`（id `tsd-docs-site-hosting`、置き場は既存の `tsd-*` に合わせる）として新しく書く。`tsd-rulebook` に従い、既存の `tsd-home-mac-dev-server` の書き方を参考にする。前提は次のとおり（利用者が確かめた事実）:
+  - ドメイン `specdojo.org` は onamae.com（お名前.com）で取得している。
+  - サイトは Cloudflare で公開している（DNS と公開の入口が Cloudflare）。組み立てと配置の元（origin）は、各リポジトリの workflow が `actions/deploy-pages` で配置する GitHub Pages である。
+- `tsd-docs-site-hosting` は、docs.specdojo.org（specdojo-cli）と projects.specdojo.org（specdojo-specdojo）の 2 つのサイトについて、次を担い手（利用者・オーケストレーター）付きで書く。
+  - 構成: onamae.com（登録）→ Cloudflare（ネームサーバー・DNS・公開の入口）→ GitHub Pages（origin）のつながりと、各所で持つ設定の一覧。
+  - 初期の準備の手順: onamae.com でのネームサーバーの Cloudflare への向け先、Cloudflare の DNS レコード（サイトごとの CNAME）、GitHub Pages の有効化・`github-pages` の環境の許可するブランチとタグ・独自ドメイン・HTTPS の強制、反映の確かめ方（`dig`・`curl -I` など）。
+  - 会話や文書で確かめられない値（Cloudflare のアカウント・ゾーンの設定、proxy の有無、SSL/TLS の暗号化のモード、onamae.com の契約の更新の扱いなど）は推測で埋めず `_TODO_` のまま残し、何が足りないかを対応結果に一覧で書く。認証情報や API トークンの値は書かない。
+- `opr-docs-site-publishing` の「GitHub の設定」と「DNS の設定」の手順を `tsd-docs-site-hosting` への参照に替え、opr にはサイトを足す・ドメインを替えるときの変更作業の流れだけを残す。DNS の記述は Cloudflare の前提に合わせて直す。`ifd-specdojo` は構成図から `tsd-docs-site-hosting` へつなぐ。`tsd-index` に `tsd-docs-site-hosting` を足す。
+- 成果物カタログ（prj-0001 の `dct-*.yaml` のうち tsd を持つもの）に `tsd-docs-site-hosting` を足し、`npx specdojo catalog validate` が通る。
+- 親の検証（文書の検査を含む）が通る。
 
 ## 4. 作業内容
 
@@ -67,6 +77,7 @@ specdojo:
 | 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | done | 対応結果の「2 回目の対応」。docs-site の単体テストは手元で通過                                  |
 | 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | done | 90 件から 3 件。残りはどこにも無い id への古い参照（対応結果）                                  |
 | 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | done | cli `80538ce` まで。develop へ `ee22635` で取り込み（未 push）                                  |
+| 8   | 4 回目: tsd-docs-site-hosting を書き、opr・ifd・tsd-index・カタログを合わせる                                         | executor              | open | -                                                                                               |
 
 ## 5. 対応結果
 

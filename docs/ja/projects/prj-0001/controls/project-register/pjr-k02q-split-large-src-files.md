@@ -41,7 +41,7 @@ NAM-10。1,000 行を超える src のファイル 9 件を、責務ごとに分
 | --- | ---------------------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------- |
 | 1   | `specdojo-config.ts`・`reporter.ts`・`dashboard.ts` を責務ごとに分ける | executor              | done | 分けた先は対応結果                                                |
 | 2   | 分けた後の max-lines とテストの不変を確かめる                          | specdojo-orchestrator | done | 2026-12-10 夜。対応結果の「オーケストレーターの確かめ」           |
-| 3   | cli の develop へ取り込み、dist を作り直す                             | specdojo-orchestrator | open | 利用者が朝に確かめてから（runner のコードのため夜は取り込まない） |
+| 3   | cli の develop へ取り込み、dist を作り直す                             | specdojo-orchestrator | done | cli develop へ `518c767` で取り込み、dist を作り直した（未 push） |
 
 ## 5. 対応結果
 
@@ -85,6 +85,8 @@ NAM-10。1,000 行を超える src のファイル 9 件を、責務ごとに分
 - 成果物カタログ（`dct-system-design.yaml`・`dct-data-flow.yaml` など）の参照が `cli:src/shared/specdojo-config.ts`・`cli:src/dashboard/dashboard.ts` を指したままになる。名簿・コマンド・要対応の一覧の処理は分けた先のファイルに移ったため、参照の付け替えと hash の取り直しを [[prj-0001:pjr-8fg8-catalog-evidence-refs-implementation|PJR-8FG8]] で合わせて扱う。
 
 - オーケストレーターの確かめ（2026-12-10 夜）: cli の `feature/split-large-src-files` を一時の worktree に取り出し、分けた 8 ファイル（`specdojo-config.ts`・`specdojo-config-commands.ts`・`specdojo-members.ts`・`specdojo-project-paths.ts`・`reporter.ts`・`reporter-validation-applicability.ts`・`dashboard.ts`・`action-required.ts`）に ESLint の `max-lines`（1,000 行、空行・コメントを除く）を当てて、当たらないことを確かめた。`tests/` の差分は無く、テストの期待値は変わっていない。親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration`）は run で通った。develop への取り込みは朝に利用者が確かめてから行う。
+
+- 取り込みの確かめ（オーケストレーター、2026-12-11）: cli の develop へ `518c767` で `--no-ff` で取り込み、`npm run build` で dist を作り直した。取り込んだ develop で `tsc --noEmit` が通り、`vitest run tests/src` は 367 ファイル・5,841 件が通った（3 件は skip）。
 
 ## 6. 関連ドキュメント
 

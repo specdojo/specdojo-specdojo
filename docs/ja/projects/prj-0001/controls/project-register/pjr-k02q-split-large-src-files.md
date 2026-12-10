@@ -37,13 +37,11 @@ NAM-10。1,000 行を超える src のファイル 9 件を、責務ごとに分
 
 ## 4. 作業内容
 
-| No  | 作業                                                                     | 担当                  | 状態 | メモ                                                                       |
-| --- | ------------------------------------------------------------------------ | --------------------- | ---- | -------------------------------------------------------------------------- |
-| 1   | `src/shared/specdojo-config.ts` を責務ごとに分ける                       | executor              | done | 「分けた先のファイルと責務」                                               |
-| 2   | `src/exec/reporter.ts` を責務ごとに分ける                                | executor              | done | 同上                                                                       |
-| 3   | `src/dashboard/dashboard.ts` を責務ごとに分ける                          | executor              | done | 同上                                                                       |
-| 4   | 残りの 6 件を次に分ける候補として残す                                    | executor              | done | 「次に分ける候補」                                                         |
-| 5   | `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）で確かめる | specdojo-orchestrator | open | 親の検証で確かめる。executor の sandbox では ESLint・Vitest を起動できない |
+| No  | 作業                                                                   | 担当                  | 状態 | メモ                                                              |
+| --- | ---------------------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------- |
+| 1   | `specdojo-config.ts`・`reporter.ts`・`dashboard.ts` を責務ごとに分ける | executor              | done | 分けた先は対応結果                                                |
+| 2   | 分けた後の max-lines とテストの不変を確かめる                          | specdojo-orchestrator | done | 2026-12-10 夜。対応結果の「オーケストレーターの確かめ」           |
+| 3   | cli の develop へ取り込み、dist を作り直す                             | specdojo-orchestrator | open | 利用者が朝に確かめてから（runner のコードのため夜は取り込まない） |
 
 ## 5. 対応結果
 
@@ -85,6 +83,8 @@ NAM-10。1,000 行を超える src のファイル 9 件を、責務ごとに分
 
 - executor の sandbox では ESLint・Vitest・tsc を起動できなかったため、`max-lines` に当たらないこと、未使用の import が無いこと、テストが通ることは親の検証（`cli:typecheck`・`cli:lint-ts`・`cli:test-unit`・`cli:test-integration`）で確かめる。
 - 成果物カタログ（`dct-system-design.yaml`・`dct-data-flow.yaml` など）の参照が `cli:src/shared/specdojo-config.ts`・`cli:src/dashboard/dashboard.ts` を指したままになる。名簿・コマンド・要対応の一覧の処理は分けた先のファイルに移ったため、参照の付け替えと hash の取り直しを [[prj-0001:pjr-8fg8-catalog-evidence-refs-implementation|PJR-8FG8]] で合わせて扱う。
+
+- オーケストレーターの確かめ（2026-12-10 夜）: cli の `feature/split-large-src-files` を一時の worktree に取り出し、分けた 8 ファイル（`specdojo-config.ts`・`specdojo-config-commands.ts`・`specdojo-members.ts`・`specdojo-project-paths.ts`・`reporter.ts`・`reporter-validation-applicability.ts`・`dashboard.ts`・`action-required.ts`）に ESLint の `max-lines`（1,000 行、空行・コメントを除く）を当てて、当たらないことを確かめた。`tests/` の差分は無く、テストの期待値は変わっていない。親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration`）は run で通った。develop への取り込みは朝に利用者が確かめてから行う。
 
 ## 6. 関連ドキュメント
 

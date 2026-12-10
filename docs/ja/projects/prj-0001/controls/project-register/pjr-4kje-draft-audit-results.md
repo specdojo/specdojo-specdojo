@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-4kje-draft-audit-results
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-07T22:34:20Z"
+  completed_at: "2026-12-10T22:14:29Z"
+  conclusion: 指摘は PJR-S3PZ の作業表と戻し方（No.3・7・8・9 は作業 10・17・21・22）、PJR-207X（No.4）、PJR-H6QK（No.8 の一部）、PJR-4FZY（No.18 など）へ移した。S3PZ は close 済み
   derived_from:
     - PJR-S3PZ
 ---

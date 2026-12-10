@@ -1,0 +1,47 @@
+PJR-AHZK の cli 側の作業は終わりました。プロダクトのリポジトリごとに、項目を流し直したときの commit を `fixup!` の形にでき、PR の前に `git rebase -i --autosquash` で最初の commit に畳めます。新しいテストファイルを単体で流して全件通り、型検査も通りました。`npm test` 系の一式と文書の検査は、このあと親の検証で流れます。作業内容の 3（cli の develop への取り込みと、実際の流し直しでの確認）はオーケストレーターの担当なので `open` のまま残しています。
+
+**決めたこと**
+- 設定の名前は `repos[].rerun_commit` にしました。値は `numbered`（既定。今と同じく 1 行目に `(run N)` を付ける）と `fixup` の 2 つです。前の commit に畳む amend の形は作っていません（2026-12-10 の判断どおり）。
+- `fixup` では 1 行目を `fixup! <同じ項目の最初の commit の 1 行目>` にします。
+  - 「最初の commit」は、同じ `Refs:` を持つ merge でない commit のうち、1 行目が `fixup!` で始まらない最も古いものです。
+  - autosquash が一致を見つけられるよう、100 文字を超えても切り詰めません。
+  - 本文と `Refs:` の行、流し直しの数え方は今と同じです。
+- 最初の commit が見つからないときは `(run N)` の形で commit し、理由を標準出力と run の `integrate.log` に書きます。
+
+**実際のリポジトリでのテストの結果**
+- 設定を省略したときは `(run 2)` の形のままです。
+- `ff` と `merge` のどちらでも、3 回統合した後に PR 用のブランチで `rebase -i --autosquash` すると 1 つの commit に畳めました。統合先の `develop` は書き換わりません。`merge` では、`--rebase-merges` を付けない rebase が merge commit を外して並べ直すので、merge commit を越えて畳めます。
+- `branch-only` では、保持した作業ブランチの上で再開した commit は畳めます。保持したブランチを統合先へ入れずに新しく流すと、前の commit が見えないため 1 回目の形になります。
+- 最初の commit がないときは、理由を残して `(run 2)` の形に戻ります。
+
+**判断が要る点：本文の扱い**
+完了条件の「畳んだ後の commit の本文にも残る」は、「最初の commit の本文と `Refs:` の行が残る」という意味だと解釈しました。git の `fixup` は畳まれる側のメッセージだけを残すため、`fixup!` の commit 自身の本文は畳んだ後に消えます。流し直し側の本文も残すには `squash!` か `amend!` が要りますが、どちらも「fixup だけを入れる」判断の外になるので作っていません。この解釈でよいか確かめてください。個票の対応結果にも同じことを書きました。
+
+**変更したファイル**
+- cli の実装:
+  - `cli:src/shared/specdojo-config.ts`
+  - `cli:src/exec/register-product-message.ts`
+  - `cli:src/exec/run/register-worktree.ts`
+- cli の設定スキーマ: `cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`
+- cli のテスト:
+  - 新規 `cli:tests/src/exec/register-rerun-commit.integration.test.ts`
+  - `cli:tests/src/exec/register-product-message.test.ts`
+  - `cli:tests/src/shared/specdojo-config-repos.test.ts`
+  - `cli:tests/docs/specdojo/schemas/specdojo-config-schema.test.ts`
+- cli の文書:
+  - `cli:docs/ja/specdojo/references/specdojo-config-reference.md`
+  - `cli:docs/ja/specdojo/guides/branch-workflow-guide.md`
+  - `cli:CHANGELOG.md`
+- 個票: `docs/ja/projects/prj-0001/controls/project-register/pjr-ahzk-product-rerun-commit-squash.md`（作業内容の表・対応結果・関連ドキュメント）
+
+**検証**
+- 新しいテストファイルは単体で 5 件、変更した既存テストは単体で 147 件と 65 件、すべて通りました。`tsc --noEmit` も通りました。
+- 変更した TS ファイルへの eslint はエラーなしです。`register-worktree.ts` と `specdojo-config.ts` に行数の上限超えの警告が出ます。以前から上限を超えているファイルで、今回足した約 20 行で少し増えました。
+- 変更した Markdown は prettier と markdownlint で問題なしでした。
+- `validate:history-links` は、project の `package.json` にそのスクリプトがないため流していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added repos[].rerun_commit (numbered default, fixup) to cli. A fixup rerun commit gets the subject 'fixup! <first item commit subject>'. When the first commit is missing, the runner falls back to (run N) and logs the reason. Real-repository tests show that rebase -i --autosquash folds the commits for ff, merge (across merge commits) and branch-only resume. Updated the config reference, the branch workflow guide, the CHANGELOG and the ticket. Ticket row 3 (develop integration and a real rerun check) is left open for the orchestrator.","handoff":["Ticket work row 3 is still open for specdojo-orchestrator: integrate the change into cli develop, then rerun a review item and confirm its product commit becomes 'fixup! ...'.","Interpretation to confirm: git autosquash 'fixup' keeps only the target's message. The folded commit keeps the first commit's body and Refs: line; the fixup! commit's own body is dropped (it is present in the fixup! commit before folding). The completion criterion 'remains in the body of the folded commit' was read as the first commit's body. Keeping the rerun body as well would need squash! or amend!, which is outside the user's 'fixup only' decision.","branch-only: a fresh run cut from the integration branch while the retained branch is unmerged sees no prior commit, so it uses the first-run shape. Only a resume on the retained branch produces fixup! commits.","eslint reports max-lines / max-lines-per-function warnings (no errors) in cli:src/exec/run/register-worktree.ts and cli:src/shared/specdojo-config.ts. Both files were already over the limits; this change adds about 20 lines."],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/register-rerun-commit.integration.test.ts (in cli)","status":"passed","summary":"5 tests passed (numbered default, fixup with ff and merge folded by autosquash, branch-only resume, missing-first-commit fallback)"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/exec/register-product-message.test.ts tests/src/shared/specdojo-config-repos.test.ts (in cli)","status":"passed","summary":"147 tests passed"},{"command":"npx vitest run --config vitest.docs.config.ts tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (in cli)","status":"passed","summary":"65 tests passed"},{"command":"npx tsc --noEmit -p . (in cli)","status":"passed","summary":"no type errors"},{"command":"npx eslint <changed ts files> (in cli)","status":"passed","summary":"0 errors; only max-lines warnings in files that were already over the limit"},{"command":"npx prettier --write <changed files> (in cli and project)","status":"passed","summary":"changed files formatted"},{"command":"npx markdownlint-cli2 CHANGELOG.md docs/ja/specdojo/references/specdojo-config-reference.md docs/ja/specdojo/guides/branch-workflow-guide.md (in cli)","status":"passed","summary":"0 issues"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-ahzk-product-rerun-commit-squash.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script not present","reason":"The project repository package.json has no validate:history-links script (npm reports a missing script)."}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

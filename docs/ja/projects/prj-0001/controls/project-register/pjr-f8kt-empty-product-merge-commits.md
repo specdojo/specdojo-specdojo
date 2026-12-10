@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-f8kt-empty-product-merge-commits
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-09T12:04:48Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T11:18:32Z"
+  conclusion: 再開前の取り込みで自分の commit の無い exec branch を fast-forward し、空の merge が統合先に入らないようにした
   derived_from:
     - PJR-4FZY
 ---

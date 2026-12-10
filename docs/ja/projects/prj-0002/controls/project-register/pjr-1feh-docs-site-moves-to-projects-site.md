@@ -28,12 +28,18 @@ prj-0001 の PJR-56GF で、specdojo-specdojo から project の文書のサイ�
 
 ## 3. 背景・文脈
 
-_TODO_: このメモを残す理由、関連する経緯、参照時の注意点を記載する。
+prj-0001 の利用者の判断（2026-12-10）で、docs.specdojo.org は製品の文書だけにし、prj-0002 の文書は projects.specdojo.org で読むことになった。prj-0002 の側への影響を確かめるために残す。
+
+- 2026-12-10 に確かめた時点で、prj-0002 の文書・運用メモ・実行記録・specdojo-lp に `docs.specdojo.org` の URL は無く、直す URL は無い。
+- 運用メモの「ブランチと置き場」には、specdojo-cli の `deploy.yml` が `project/prj-0002/develop` から prj-0002 の文書を重ねるという記述があり、PJR-2TQS の後に古くなる。
+- specdojo-lp の製品の文書（`docs/ja/product` の 2 件）は、今は `deploy.yml` で docs.specdojo.org/next に重ねられており、PJR-2TQS で外れる。
 
 ## 4. フォローアップ
 
-_TODO_: 対応が必要な場合は内容を記載する。参照のみの場合は `-` とする。
+- PJR-2TQS（docs.specdojo.org/next からの重ねの撤去）が終わったら、運用メモの「ブランチと置き場」の文書サイトの記述を、projects.specdojo.org から公開する形に書き直す。直したら、移した先を書いてこの note を close する（indie の判断、2026-12-10）。
+- 気づいた別の件（LP のリンクが旧リポジトリの置き場を指す）は PJR-QN3P で扱う。
 
 ## 5. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0002:pm-orchestrator-playbook]]: PJR-2TQS の後に書き直す運用メモ
+- [[prj-0002:pjr-qn3p-lp-links-after-repo-split]]: 読んだ際に気づいた LP のリンクの件

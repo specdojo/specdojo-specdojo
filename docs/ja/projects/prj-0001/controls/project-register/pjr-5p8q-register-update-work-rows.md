@@ -43,15 +43,32 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当                  | 状態 | メモ |
-| --- | ----------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 表の行の更新・追加と節の追記を register update に足す | executor              | open | -    |
-| 2   | コマンドリファレンスとテストを足す                    | executor              | open | -    |
-| 3   | 実物で確かめ、cli の develop へ取り込む               | specdojo-orchestrator | open | -    |
+| No  | 作業                                                  | 担当                  | 状態 | メモ                                                       |
+| --- | ----------------------------------------------------- | --------------------- | ---- | ---------------------------------------------------------- |
+| 1   | 表の行の更新・追加と節の追記を register update に足す | executor              | done | `cli:src/register/ticket-edit.ts` ほかに実装               |
+| 2   | コマンドリファレンスとテストを足す                    | executor              | done | リファレンスと `work-rows.test.ts` を追加                  |
+| 3   | 実物で確かめ、cli の develop へ取り込む               | specdojo-orchestrator | open | executor の範囲外（実物での確かめと develop への取り込み） |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- `register update` に `--work-row <No>`（`--work-title`・`--work-owner`・`--work-status`・`--work-memo`）、`--work-add <作業>`、`--section <名前> --append <text>` / `--append-file <path>` を追加した。表の列は見出しの名前で探し、`\|` はセルの中の文字として扱う（解析は `work-table.ts` の `locateWorkTable`・`splitTableRow` を共通化）。
+- 指した行・列・章が無い、`--work-row` と `--work-add` の同時指定、`--topic` との併用は、個票を書き換えずにエラーにする。書き換えた表は表示幅をそろえて書き、`--dry-run` は `-`/`+` の差分だけを示す。
+- 記帳は `field: section` に `作業内容 row 1: 状態`・`作業内容 row 3 added`・`対応結果 appended` を残す。`--batch` は `work_rows`・`work_adds`・`appends` を受ける。既存の `--section`・`--section-file` の動きは変えていない。
+
+成果物:
+
+- `cli:src/register/ticket-edit.ts`（新規）、`cli:src/register/work-table.ts`、`cli:src/register/ticket-headings.ts`、`cli:src/register/update.ts`、`cli:src/register/create-commands.ts`、`cli:src/register/batch.ts`。
+- `cli:docs/ja/specdojo/references/command-reference.md` の `register update` にオプションと例を追記。
+- `cli:tests/src/register/work-rows.test.ts`（行の更新、列の並びの違う表、セルの中の `\|`、行の追加、追記、見つからないときのエラー、`--dry-run`）。`tests/src/register` は 42 ファイル 691 件が通った。
+
+残課題:
+
+- 親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration`）は親 runner の結果を正とする。executor の手元では `tsc --noEmit` と `tests/src/register` の全件が通った。
+- 運用メモ（`pm-orchestrator-playbook`）に、awk・Python で個票の表を書き換える手順は残っていなかった（`awk` の記載は `exec queue status` の EPIPE 回避のみ）。置き換えは不要。今後の手順は `register update --work-row`・`--work-add`・`--append-file` を案内するとよい。
+- 表の整形は prettier 本体ではなく `displayWidth` による自前の列幅そろえ。全角・半角混在の表は prettier の結果と一致することをテストで確かめたが、特殊な文字幅では差が出うる。close の前の `lint:md` で確かめる。
+- 作業 3（実物での確かめと cli の develop への取り込み）は orchestrator の担当で `open` のまま。
 
 ## 6. 関連ドキュメント
 

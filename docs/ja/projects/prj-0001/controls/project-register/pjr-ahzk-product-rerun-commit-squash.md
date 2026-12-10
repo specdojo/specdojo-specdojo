@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ahzk-product-rerun-commit-squash
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-10T11:30:22Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T12:57:52Z"
+  conclusion: "repos[].rerun_commit: fixup で、流し直しのプロダクトの commit を fixup! にし、rebase --autosquash で畳めるようにした"
   derived_from:
     - PJR-BNMV
   depends_on:

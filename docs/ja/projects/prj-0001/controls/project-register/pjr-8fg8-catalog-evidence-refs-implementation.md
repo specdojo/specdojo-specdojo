@@ -36,14 +36,44 @@ SOL-06。カタログの evidence_refs が指す re-export（src/exec/exec.ts �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                             | 担当 | 状態 | メモ                                                                     |
+| --- | ---------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------ |
+| 1   | 対象の数え方の確定（`catalog validate` の re-export 判定を使用） | DEV  | done | `cli:src/exec/exec.ts` 56 件、`run/run.ts` 5 件、`worktree-ops.ts` 1 件  |
+| 2   | 参照を定義本体のファイルへ替える                                 | DEV  | done | `dct-*.yaml` 9 ファイル、計 62 件                                        |
+| 3   | `catalog validate`・`trace stale` の実行                         | DEV  | done | 結果は対応結果に記載                                                     |
+| 4   | `trace confirm`（baseline の取り直し）                           | 人   | open | 完了条件により executor は行わない。利用者かオーケストレーターが朝に実施 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 対象の数え方: 参照先のファイルが `export ... from` だけで構成されるものを re-export だけとみなした（`catalog validate` の警告と一致）。`cli:src/exec/exec.ts` 56 件を替えたところ、`catalog validate` が `run/run.ts`（5 件）と `worktree-ops.ts`（1 件）も re-export だけと警告したため、これも替えた。替えた合計は 62 件で、4FZY の監査の 65 件とは一致しない。差の 3 件は未特定。
+- 参照はすべて `symbol` の無いファイル全体の参照だった。purpose の記述から次のとおり選んだ。
+  - `cli:src/exec/types.ts`: mode・task・milestone の型。
+  - `cli:src/exec/role-types.ts`: ロールコード。
+  - `cli:src/exec/agent-config.ts`: provider・member・`command_template` の解決。
+  - `cli:src/exec/strategy.ts`: Schedule 戦略。
+  - `cli:src/exec/events.ts`: 実行イベント。
+  - `cli:src/exec/evidence.ts`: evidence。
+  - `cli:src/exec/limit.ts`: rate limit。
+  - `cli:src/exec/plans-generation.ts`: plan・result の scaffold。
+  - `cli:src/exec/worktree.ts`・`cli:src/exec/worktree-ops-lifecycle.ts`: worktree。
+  - `cli:src/exec/repo-integration-git.ts`: Git 操作。
+  - `cli:src/exec/validate-records.ts`: 実行入力検証。
+  - `cli:src/exec/queue.ts`: cycle・auto。
+  - `cli:src/exec/run/agent.ts`: agent 起動。
+  - `cli:src/exec/run/register-mode.ts`: 登録項目の実行。
+  - `cli:src/exec/run/schedule-mode.ts`: Schedule task の実行。
+  - `cli:src/exec/run/job.ts`: routine から委譲された実行。
+  - `cli:src/exec/run/in-place.ts`: 実行の流れ全体。
+  - `cli:src/exec/run/shared.ts`: 並列処理・延期再開。
+  - `cli:src/exec/schedule/ready.ts`・`cli:src/exec/schedule/cpm.ts`・`cli:src/exec/schedule/progress.ts`・`cli:src/exec/schedule/schedule.ts`: Schedule の算出。
+- 複数の責務にまたがる purpose は先頭の責務で 1 ファイルを選んだ。例は `dct-data-model-bdd.yaml` の plan と result を併記した参照で、`plans-generation.ts` を選んだ。result 側の `results.ts` は含まない。決められずに残した参照は無い。
+- `npx specdojo catalog validate`: re-export の警告は 0 件。残る警告は既存の `based_on` の警告のみで、今回の変更とは無関係。
+- `npx specdojo trace stale`: `checked=0 stale=0 no-baseline=66 not-created=54 unavailable=1`。baseline が無いため `changed`・`added`・`removed` の一覧は出ない。`unavailable` の 1 件は `cli:.github/instructions/typescript.instructions.md` で、既存の問題。
+- `trace confirm` は executor が行わない。人の確認として残す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- PJR-4FZY の対応結果（元の指摘）。
+- `prj-0001:dct-test-specs`
+- `prj-0001:dct-data-model-bdd`
+- `prj-0001:dct-system-design`

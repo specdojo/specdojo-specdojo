@@ -1,0 +1,32 @@
+作業 8（4 回目）を終えました。`tsd-docs-site-hosting` を新しく書き、opr・ifd・`tsd-index`・カタログをそれに合わせました。`npx specdojo catalog validate --project prj-0001` と prettier の確かめは通りました。lint-md・frontmatter・wikilink の検査は、親の検証で確かめます。
+
+**変えたファイル**
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md`（新規、`draft`）: onamae.com（登録）→ Cloudflare（ネームサーバー・DNS・公開の入口）→ GitHub Pages（origin）のつながりの図と、各所で持つ設定の一覧（置き場・採用値・確かめ方）を書きました。
+  - 初期の準備の手順: ネームサーバーの向け先、verified domain の TXT、サイトごとの CNAME、Pages の有効化、`github-pages` の environment、独自ドメインと HTTPS の強制。
+  - 確かめ方（`dig`・`curl -I`・`gh api`）、止まったときの切り分け、止める・撤去するときの扱い。
+  - どの手順にも担い手（利用者・オーケストレーター）を付けました。認証情報の値は書いていません。
+- `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`: 「GitHub の設定」と「DNS の設定」を 1 つの節にまとめ、手順は tsd への参照に替えました。opr に残したのは、サイトを足す・ドメインを替えるときの変更の流れだけです。ほかに次を直しました。
+  - 必要権限を Cloudflare のゾーンの編集にしました。
+  - `based_on` と関連ドキュメントの表に tsd を足しました。
+  - 後ろの節の番号を詰め、古い節名を指していた参照を直しました。
+- `cli:docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md`: 構成図の説明・配置の表・2 つのサイトの表の前置き・`PATH-10`・「メモ / 将来課題」から tsd へつなぎました。`status` は変えていません。
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-index.md`: 一覧に「文書のサイトの公開」の行を、補足に tsd への導線を足しました。
+- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-architecture.yaml`: `tsd-docs-site-hosting` を足しました。
+- 個票: 作業 8 を `done` にし、「4 回目の対応」（5.12）を足しました。5.6 の参照先を tsd に替えました。
+
+**利用者に確かめてもらう値**
+会話と文書から分からなかった値は、推測で埋めずに tsd の「未確定の値」に `_TODO_` で残しました。
+- Cloudflare: ゾーンの plan、ネームサーバーの名前、CNAME を proxy に通すか、SSL/TLS の暗号化のモード、Always Use HTTPS の有無、DNSSEC の有無。
+- onamae.com: 契約の更新（自動更新の有無・期限）、DNSSEC の有無。
+- GitHub: `specdojo.org` が verified domain になっているか、specdojo-cli の `github-pages` の environment の今の許可。
+
+この sandbox からは公開中のサイトへ `curl` を流せませんでした。そのため、いま proxy を通しているかは応答からも確かめられていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"作業 8（4 回目）を終えた。cli に `tsd-docs-site-hosting`（onamae.com→Cloudflare→GitHub Pages の構成・設定の一覧・初期の準備・確かめ・切り分け・撤去、担い手付き）を新しく書いた。`opr-docs-site-publishing` の GitHub・DNS の手順を tsd への参照に替えて変更の流れだけを残し、`ifd-specdojo`・`tsd-index`・`dct-architecture.yaml` を合わせた。確かめられなかった値は `_TODO_` で残した。個票の作業 8 を done にし、対応結果 5.12 を書いた。","handoff":["`tsd-docs-site-hosting` の「未確定の値」は利用者が確かめて埋める: Cloudflare（ゾーンの plan、ネームサーバーの名前、`docs`・`projects` の CNAME を proxy に通すか、SSL/TLS の暗号化のモード、Always Use HTTPS の有無、DNSSEC の有無）、onamae.com（契約の更新・自動更新の有無と期限、DNSSEC の有無）、GitHub（`specdojo.org` が verified domain になっているか、specdojo-cli の `github-pages` の environment の今の許可）。",
+"executor の sandbox からは docs.specdojo.org への `curl -I` を流せず、今の proxy の有無を応答の `server:` から確かめられなかった。オーケストレーターが `curl -sI https://docs.specdojo.org/` と `dig +short docs.specdojo.org` で確かめると、`_TODO_` の一部を埋められる。",
+"cli の変更（新規 `tsd-docs-site-hosting.md`、`opr-docs-site-publishing.md`・`ifd-specdojo.md`・`tsd-index.md` の更新）は cli の task worktree にある。commit と develop への取り込みはオーケストレーターが行う。",
+"個票の作業 4（反映と公開の後の確かめ）は、引き続きオーケストレーターと利用者の作業として open のまま。"],"validations":[{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全 dct が OK。`tsd-docs-site-hosting` への警告は無い（`tsd-specdojo-cli`・`tsd-docs-site` などの文書が無い警告は以前から）"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-56gf-project-docs-site.md ../cli/docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md ../cli/docs/ja/product/030-architecture/020-infrastructure/tsd-index.md ../cli/docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md ../cli/docs/ja/product/090-operations/opr-docs-site-publishing.md docs/ja/projects/prj-0001/010-deliverables-catalog/dct-architecture.yaml","status":"passed","summary":"cli の 4 文書を --write で整形した後、6 ファイルすべてが Prettier の書式に合った"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json にこの script が無い","reason":"script validate:history-links が package.json に存在しない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

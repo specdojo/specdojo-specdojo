@@ -1,0 +1,35 @@
+実装・テスト・文書・個票の更新まで終えました。ただし、cli のリポジトリではコマンドの実行に承認が要り、テスト・型検査・lint は一度も流していません。結果は親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration`・文書の検査）で確かめます。
+
+**動き**
+- 設定 `repos[].commit_body` を `true` にしたリポジトリでは、executor が報告の `commit_bodies` 欄に書いた本文を、commit の 1 行目と `Refs:` の行の間に入れます。
+- 本文の言語や書き方の決まりは `repos[].commit_body_instructions` で足せます（`commit_body: true` のときだけ、4000 文字まで）。
+- 設定しないリポジトリ、executor が本文を書かなかった commit、merge commit は今と同じ形です。本文が無くても止めません。
+- `Refs: <project-id>:<ID>` はどの設定でも最後に 1 行だけ残り、`countPriorItemCommits` と追跡は変えていません。
+
+**executor への指示**
+本文の依頼は、`commit_body` を設定したリポジトリがあるときだけ出します。本文は上流の読み手に通じる言葉で書き、登録簿の ID・個票・plan・result・SpecDojo の内部の用語と `Refs:` の行を書かないよう求めます。新規の run と executor の再開の両方で渡します。
+
+**本文の整え方**
+- 本文中の `Refs:` で始まる行を取り除きます。
+- 行末の空白と連続する空行を整えます。
+- 1 行を 100 文字以内に折り返し、commitlint の `body-max-line-length` を破らないようにします。
+
+**変更ファイル（すべて cli）**
+- 本体: `cli:src/shared/specdojo-config.ts`、`cli:src/exec/evidence.ts`、`cli:src/exec/pipeline-state.ts`、`cli:src/exec/task-repos.ts`、`cli:src/exec/register-product-message.ts`、`cli:src/exec/run/agent-pipeline.ts`、`cli:src/exec/run/register-worktree.ts`、`cli:src/exec/run/register-resume.ts`
+- schema: `cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`、`cli:docs/specdojo/schemas/v1/exec-evidence.schema.yaml`
+- テスト: 単体テスト 5 ファイルを更新し、E2E を `cli:tests/src/exec/register-pipeline-e2e-commit-body.integration.test.ts` として新しく作りました。E2E は `merge`・`ff`・`branch-only` で本文が入る場合、executor が書かなかった場合、設定しない場合を確かめます。偽の executor `exec-commit-body` は `cli:tests/src/exec/register-pipeline-e2e-fixture.ts` に足しました。
+- 文書: `cli:docs/ja/specdojo/references/specdojo-config-reference.md`、`cli:docs/ja/specdojo/guides/branch-workflow-guide.md`、`cli:docs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml`、`cli:CHANGELOG.md`（Unreleased）
+- 個票: 作業内容の 1・2 を `done` にし、対応結果と関連ドキュメントを書きました。作業内容の 3 は `open` のままです。
+
+**整形について**
+cli の変更には prettier をかけられませんでした。設定リファレンスの表は手で揃えています（MD060 は無効なので、ずれても lint は落ちません）。
+
+**残っていること**
+- cli の develop への取り込みと、本文を書く設定のリポジトリでの実 run は、オーケストレーターが行います（個票の作業内容の 3）。
+- executor/reporter の pipeline を使わない register の run は報告を読まないため、本文は入らず今と同じ形です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli で `repos[].commit_body`・`repos[].commit_body_instructions` の設定、executor の報告の `commit_bodies` 欄、本文の書き方の指示、統合時の本文の差し込みと整え（`Refs:` の行の除去・100 文字での折り返し）を実装した。merge commit と、本文を書かない・書かなかった場合は今と同じ形。単体テスト・E2E（merge/ff/branch-only）、設定リファレンス・ブランチ運用ガイド・evidence の仕様・CHANGELOG を更新し、個票の作業内容と対応結果を記入した。cli ではコマンドを実行できず、テスト・型検査・lint は親の検証に委ねる。","handoff":["個票の作業内容の 3（cli の develop への取り込みと、`repos[].commit_body: true` のリポジトリでの実 run の確認）はオーケストレーターが行う。","executor の環境からは cli のリポジトリでコマンド（vitest・prettier）を実行できず、テスト・型検査・lint・整形は executor では確かめていない。親の検証（typecheck・lint-ts・test-unit・test-integration・文書の検査）の結果で確かめる。cli の変更ファイルの prettier 整形は commit hook に委ねる。","executor/reporter の pipeline を使わない register の run（単独の agent）は報告を読まないため、本文は入らない（今と同じ形）。必要なら別項目で扱う。","executor の再開では evidence.json が最後の試行で上書きされるため、本文は最後の試行の報告にあるものだけが使われる（再開時の executor への指示にも同じ節が入る）。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-3kwm-product-commit-body.md","status":"passed","summary":"個票を整形した"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"プロジェクトの package.json に script が無い","reason":"project リポジトリの package.json に validate:history-links の script が定義されていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

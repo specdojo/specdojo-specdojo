@@ -1,0 +1,31 @@
+I split all three files by responsibility in `cli`. I haven't been able to run the type check (after the last change), ESLint or the tests on the finished code, so `max-lines` and test results still depend on the parent validations. The only check I could run, Prettier, passes on the ticket and on all eight changed source files. I ran the type check once early and it passed, but that was only partway through the first file.
+
+| Original file | Now | Split out to |
+| --- | --- | --- |
+| `src/shared/specdojo-config.ts` | 991 lines | `specdojo-project-paths.ts` (project document paths), `specdojo-members.ts` (member roster and actor checks), `specdojo-config-commands.ts` (`config` / `project` commands) |
+| `src/exec/reporter.ts` | 652 lines | `reporter-validation-applicability.ts` (deciding which executor validations apply), 748 lines |
+| `src/dashboard/dashboard.ts` | 951 lines | `action-required.ts` (action-required list, ranked candidates to start next, ticket links), 397 lines |
+
+Line counts include blank lines and comments, so every file is already under the 1,000-line limit by that measure.
+
+- **Behaviour:** I moved code blocks as they were and changed no logic. Each original file re-exports everything it used to export, so existing import paths still work. I didn't change any callers or tests.
+- **Folders and import rules:** the new files sit in existing feature folders (`shared`, `exec`, `dashboard`), so `srcFeatureDirectories` and the direction rules don't change.
+- **Circular imports:** new files import only types from their original file, except `specdojo-config-commands.ts`, which imports `loadConfig` and similar functions. That loop has the same shape as ones that already existed (`viewpoints-scaffold.ts` and others already import `specdojo-config`). The two tests that mock `specdojo-config` don't use the moved code.
+- **New exports:** a few previously private functions are now exported so the original file can call them back (e.g. `assertProtectedAgentMembersPath`, `isProjectConfig`, `dateOnlyMs`). The original files don't re-export these.
+- **Ticket:** I filled in the task table, results (the split table, the six remaining candidates, open issues) and related documents in `pjr-k02q-split-large-src-files.md`. Row 5 (parent validations) stays `open` with the reason noted.
+
+Changed files:
+- `cli:src/shared/specdojo-config.ts`, `cli:src/shared/specdojo-project-paths.ts` (new), `cli:src/shared/specdojo-members.ts` (new), `cli:src/shared/specdojo-config-commands.ts` (new)
+- `cli:src/exec/reporter.ts`, `cli:src/exec/reporter-validation-applicability.ts` (new)
+- `cli:src/dashboard/dashboard.ts`, `cli:src/dashboard/action-required.ts` (new)
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-k02q-split-large-src-files.md`
+
+Open issues:
+- The catalog entries (`dct-system-design.yaml`, `dct-data-flow.yaml` and others) still point to `cli:src/shared/specdojo-config.ts` and `cli:src/dashboard/dashboard.ts`, but some of that code now lives in the new files. I left them alone; updating those references and their hashes belongs with PJR-8FG8.
+- Scratch files remain under `tmp/` in the project worktree. They are excluded from commits.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Split three cli source files by responsibility: specdojo-config.ts became itself plus three modules (project paths, member roster, config/project commands), reporter.ts moved its validation-applicability code to its own module, and dashboard.ts moved the action-required list to action-required.ts. All files are under 1,000 lines; existing exports are kept by re-export, and no callers or tests changed. The ticket now records the split, the six remaining candidates, and open issues.","handoff":["ESLint, Vitest and tsc could not be started from the executor sandbox (permission denied). A tsc run partway through the work passed, but the parent validations (`cli:typecheck`, `cli:lint-ts`, `cli:test-unit`, `cli:test-integration`) must confirm no `max-lines` warnings, no unused imports, and passing tests. Total line counts: `specdojo-config.ts` 991, `specdojo-members.ts` 353, `specdojo-project-paths.ts` 86, `specdojo-config-commands.ts` 304, `reporter.ts` 652, `reporter-validation-applicability.ts` 748, `dashboard.ts` 951, `action-required.ts` 397.","The catalog entries (`dct-system-design.yaml`, `dct-data-flow.yaml` and others) still point to `cli:src/shared/specdojo-config.ts` and `cli:src/dashboard/dashboard.ts`. The member-roster, command and action-required code now lives in the new files, so updating those references and their hashes should be handled with PJR-8FG8. Not changed in this task.","Remaining candidates to split next (recorded in the ticket): `src/exec/run/job.ts`, `src/exec/run/schedule-task.ts`, `src/register/create-commands.ts`, `src/exec/run/register-worktree.ts`, `src/exec/results.ts`, `src/exec/parent-validation.ts`."],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-k02q-split-large-src-files.md","status":"passed","summary":"Ticket formatting passes after prettier --write"},{"command":"npx prettier --check <8 changed cli src files>","status":"passed","summary":"All split cli source files use Prettier code style (dashboard.ts reformatted with --write)"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script not defined","reason":"The project repository package.json has no validate:history-links script"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

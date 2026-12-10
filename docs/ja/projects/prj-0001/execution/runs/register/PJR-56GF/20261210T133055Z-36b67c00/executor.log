@@ -1,0 +1,48 @@
+docs-site に「project の文書だけを載せる」組み立てを足し、workflow・設定の案と GitHub・DNS の手順を個票に書きました。ただし、手元で CI と同じ並びから組み立てる作業 2 は流せていません。この sandbox ではシェルからの書き込み（`git clone`・`mkdir`・`npm ci`・build）がすべて承認待ちで止まるためです。そのため、ページ数・所要時間・最大のメモリはまだ分かっていません。個票の作業 2 は `open` のまま理由を書きました。
+
+**cli の docs-site に足したもの**
+- `SPECDOJO_DOCS_SCOPE=projects` で組み立てると、`docs/<locale>/projects/` と入口のページだけを載せます。SpecDojo の文書と `repos` のプロダクトの文書は載せません。
+- それらへの wikilink とリンクの向き先は次のとおりです。
+  - SpecDojo の文書と cli の製品の文書: docs.specdojo.org の同じパスのページ
+  - vscode・specdojo-lp: 各リポジトリの GitHub のファイル表示
+  - `SPECDOJO_DOCS_PRODUCT_LINKS` に書かないリポジトリ（private の specdojo-assets）: リンクを作らず、文書も取り出しません
+- サイトから外した実行記録（plan・result）は、`SPECDOJO_DOCS_SOURCE_*` で specdojo-specdojo の各 project のブランチへ向けられるようにしました。今までは specdojo-cli の main に固定されていました。
+- 環境変数を何も設定しないときの組み立ては従来どおりで、docs.specdojo.org は変わりません。これは新しいテストで確かめています。
+- docs-site の typecheck と、docs-site の単体テスト（17 ファイル・194 件）は手元で通りました。
+
+**決めたこと:** prj-0002 の LP の製品の文書（specdojo-lp）は載せず、GitHub へリンクします。製品の文書は docs.specdojo.org 側に置く分け方を保つためです。
+
+**個票に書いたもの**
+- 手元で組み立てる手順（ページ数・所要時間・最大のメモリ・載らなかったものの確かめ方を含む）
+- workflow の全文:
+  - prj-0001 の develop への push・手動・毎日 03:30 JST の定期で動き、続けて流れた分は 1 回にまとめます。
+  - prj-0002 は組み立ての複製の中だけで重ね、commit しません。
+  - ヒープは 8 GB です。public のリポジトリの標準の runner は 4 vCPU・16 GB なので足ります。
+- `package.json`・`.gitignore` の案（`specdojo.config.json` は変えません）
+- 利用者向けの GitHub・DNS の手順
+
+**反映の前に要ること**
+- 公開中の docs-site 0.10.1 にはこの機能がありません。cli の変更を新しい版（0.11.0 の見込み）として公開してから `package.json` に足す必要があります。
+- 定期の組み立ては既定のブランチにある workflow でしか動きません。定期も動かすなら、同じ workflow を既定のブランチにも置く必要があります。
+- 組み立ては止まる見込みが高いです。prj-0001 の watch-scan の報告 5 件に、手元の絶対パス（`/workspaces/...`）へのリンクがあるためです。VitePress の dead link 検査に掛かる見込みが高く、手元の組み立てで確かめてください。
+
+変更したファイル:
+- project: `docs/ja/projects/prj-0001/controls/project-register/pjr-56gf-project-docs-site.md`
+- cli:
+  - `packages/docs-site/.vitepress/site-scope.ts`（新規）
+  - `packages/docs-site/.vitepress/kata-staging.ts`
+  - `packages/docs-site/.vitepress/exec-record-links.ts`
+  - `packages/docs-site/.vitepress/config.mts`
+  - `tests/packages/docs-site/site-scope.test.ts`（新規）
+  - `packages/docs-site/README.md`
+  - `CHANGELOG.md`
+
+出典:
+- [Supported runners and hardware resources](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+- [GitHub-hosted runners: Double the power for open source](https://github.blog/2024-01-17-github-hosted-runners-double-the-power-for-open-source/)
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added a projects-only scope to cli @specdojo/docs-site (SPECDOJO_DOCS_SCOPE=projects; SpecDojo and product docs are not staged; wikilinks and links go to docs.specdojo.org or the declared GitHub URLs; private repos are never linked; exec-record source URL is configurable per project). Unit tests show the default build is unchanged. The ticket now has the inclusion and link policy, the full workflow proposal, the package.json and .gitignore proposals, and the GitHub and DNS steps for the user. Work item 2 (local CI-like build) is still open because shell writes are blocked in the executor sandbox; its procedure is in the ticket.","handoff":["Work item 2 is not done: run the local CI-like build with the procedure in the ticket section 手元の組み立ての手順 and record page count, elapsed time, max RSS, the absence of ja/specdojo and ja/product in the output, and the warning counts in the ticket. The executor sandbox could not run git clone, mkdir, npm ci or the build.","Release the cli docs-site change as a new @specdojo/docs-site version (probably 0.11.0) before adding it to the project package.json; the published 0.10.1 does not support SPECDOJO_DOCS_SCOPE.","Protected changes to apply after user approval: add .github/workflows/publish-project-docs.yml (full text in the ticket), add the @specdojo/docs-site devDependency, and add the /.vitepress/{dist,cache,mermaid,d2,kata-staging}/ entries to .gitignore. .specdojo/specdojo.config.json does not change; the prj-0002 overlay is only applied inside the CI copy.","Risk: 5 watch-scan reports under docs/ja/projects/prj-0001/execution/reports/watch-scan/ link to absolute local paths (/workspaces/...). The VitePress dead-link check will probably stop the build; if it does, fix the links and the report generator in a separate item.","schedule only fires from the workflow on the default branch: to run the daily build, put the same workflow on the default branch too (checkout uses ref project/prj-0001/develop) and allow that branch in the github-pages environment.","After publishing, point the docs.specdojo.org top-menu project entry at projects.specdojo.org (separate item)."],"validations":[{"command":"npm --prefix packages/docs-site run typecheck (in cli)","status":"passed","summary":"tsc -p .vitepress/tsconfig.json --noEmit passed"},{"command":"npm run test:unit -- tests/packages/docs-site/ (in cli)","status":"passed","summary":"17 files, 194 tests passed (including new site-scope.test.ts). The authoritative full test:unit run is by the parent."},{"command":"npx prettier --check <changed md/ts files>","status":"passed","summary":"Ticket and site-scope.ts were reformatted with prettier --write; the other changed cli files already conformed"},{"command":"Local CI-like docs site build (clone layout + specdojo build + specdojo-docs-site build with 8 GB heap)","status":"requires_human","summary":"Shell writes (git clone/mkdir/npm ci/build) are blocked in the executor sandbox. The orchestrator should run the procedure in the ticket section 手元の組み立ての手順 and record the results."},{"command":"npm run validate:history-links","status":"not_applicable","reason":"The project package.json has no validate:history-links script"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

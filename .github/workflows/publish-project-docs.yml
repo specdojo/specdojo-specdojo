@@ -147,6 +147,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # 約 2,000 ページ・200 MB の成果物は、GitHub の同期（syncing_files）に 6〜10 分以上かかり、
+      # 既定の 10 分で打ち切られることがある（2026-12-11 に 3 回）。30 分まで待つ。
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          timeout: 1800000

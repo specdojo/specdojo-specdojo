@@ -1,0 +1,47 @@
+routine の記録を `sync/routine` へ記帳する機能と、複数のマシンで同じ回を取り合う仕組みを cli に入れました。新しい結合テスト 6 件は 3 回流して 3 回とも通りました。cli の develop への取り込み（作業内容の 4 行目）はオーケストレーターの担当なので、`open` のまま残しています。
+
+**決めたこと**
+- **範囲:** `execution_path` の `reports/`・`watch/`・`routines/` です。`routines/` には失敗の記録と取り合いの印 `routines/leases/<routine-id>/<回>.json` が入ります。
+- **`runs/job/` は範囲から外しました:** review 付きの Job は、run の記録を成果と一緒に review の worktree で commit して develop へ merge します。範囲に入れると、その commit を `register-branch-guard` が止めてしまいます。
+- **取り合いの回:** cron の routine は予定の時刻、interval の routine は区切りの始まりで数えるので、どのマシンでも同じ回になります。手動の `--id` は直近の回を取ります。
+- **期限:** 既定は `6h` です。何時間もかかる routine（agent の exec のサイクル、夜の結合テスト）を流している間はほかのマシンが取らず、止まったマシンの毎日の回はその日のうちに取り直せる長さにしました。routine ごとに `policy.lease_ttl` で変えられます。
+- **remote に届かないとき:** その回は実行せず、標準エラー出力に `warning:` を出して端末側の履歴にも残します。終了コードは 0 です。
+- **`--force`:** 取り合いを飛ばして実行し、完了の印と履歴に `forced: true` を残します。
+- **既存の仕組みとの関係:** `sync` が無効な project と `register_sync` は、今までどおり作業ツリーに書きます。
+- **取り込み:** `branch-merge` は、routine のブランチがまだ無ければ飛ばし（`absent`）、取り込む内容と同じ作業ツリーの写しを片づけてから merge します。まだ記帳していない写しがあれば、取り込みだけを見送ります（`deferred`）。
+- **guard:** `branch-guard` は、routine のブランチが手元にできてから routine の範囲を調べます。ブランチができる前に 0.15 の記録の移行が develop でこれらの記録を動かしても止めないためです。
+
+**確かめた中で直したこと**
+同じ remote へ同時に push すると、git は `fetch first` ではなく `[remote rejected] (incorrect old value provided)` で拒みます。これを「取り合いに負けた」と見分けていなかったので、この形と `cannot lock ref` も負けとして扱うようにしました。
+
+**判断してほしい点**
+- **作業ツリーに写しが残ること（_ASSUMPTION_）:** 記録は毎回 commit して push しますが、作業ツリーの写しは `branch-merge` まで残します。見張り（`orchestrator watch-scan`）が前の events と比べて差分だけを足すので、すぐ消すと取り込むまで同じ止まりを毎回書き足すためです。完了条件の「作業ツリーに残さず」をこう解釈しました。すぐ消す必要があるかを判断してください。
+- **in-place の Job の記録:** `runs/job/` を外したので、`job-nightly-integration-tests` など in-place の Job の run の記録は今までどおり作業ツリーに残ります。別の項目で扱いを決めるのがよいと考えます。
+- **見張りの停止の印:** `watch/watch-control.json` も範囲に入ります。routine のブランチができた後は develop で直接 commit できず、次の `routine run` で送られます。
+
+**prj-0001 への反映の案（`.specdojo/` は変えていません）**
+`sync.enabled: true` なので既定の `project/prj-0001/sync/routine` が使われ、設定を変える必要はありません。
+1. cli を取り込んだ後、`tools/specdojo-pre-commit.mjs` を雛形に合わせる（`specdojo update` など）。
+2. ブランチは最初の `routine run` が作って push します。先に作るなら `specdojo register branch-push --project prj-0001 --sync routine` を承認のうえで流す。
+3. ブランチができる前に、作業ツリーに残っている範囲の記録を develop で commit するか、最初の `routine run` で記帳する。
+4. 同じホスト名で複数の環境から cron を流すなら、`SPECDOJO_ROUTINE_HOST` でマシンの名前を分ける。
+
+**変更したファイル**
+- cli（コード・雛形・schema）:
+  - 追加: `src/routine/sync.ts`
+  - 変更: `src/routine/routine.ts`、`src/routine/definition.ts`、`src/routine/failure.ts`、`src/shared/specdojo-config.ts`、`src/shared/register-branch.ts`、`src/shared/register-merge.ts`、`src/shared/github-actions-scaffold.ts`、`src/register/branch-push.ts`、`src/register/branch-refresh.ts`、`src/register/branch-commands.ts`、`src/register/push-check.ts`、`src/exec/smoke.ts`
+  - 雛形と schema: `templates/lefthook/tools/specdojo-pre-commit.mjs`、`docs/specdojo/schemas/v1/specdojo-config.schema.yaml`、`docs/specdojo/schemas/v1/routine.schema.yaml`
+- cli（文書）: `docs/ja/specdojo/references/specdojo-config-reference.md`、`docs/ja/specdojo/references/command-reference.md`、`CHANGELOG.md`
+- cli（テスト）:
+  - 追加: `tests/src/routine/routine-sync.integration.test.ts`、`tests/src/routine/sync.test.ts`
+  - 3 本目のブランチを期待に足したもの: `tests/src/register/sync-branches.integration.test.ts`、`sync-worktree-root.integration.test.ts`、`sync-lock-batch.integration.test.ts`、`branch-push.test.ts`
+- project: `docs/ja/projects/prj-0001/controls/project-register/pjr-xzzm-routine-sync-branch-lease.md`（作業内容と対応結果を記入）
+
+**検証**
+同期と routine にかかわる結合テスト 34 ファイル（343 件）と、関係する単体テスト 84 ファイルが手元で通りました。開発中に `tsc --noEmit` と `eslint` も流し、型の誤りはなく、eslint は `registerRoutineCommands` の長さの警告 1 件だけでした（この関数は変更前から上限の 200 行を超えています）。親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration` と文書の検査）は runner が流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"routine の記録（execution_path の reports/・watch/・routines/）を sync/routine へ記帳し、回ごとの「実行中」の印を fast-forward だけの push で取り合う仕組みを cli に入れた。期限（policy.lease_ttl、既定 6h）、--force、remote に届かないときの警告、sync 無効時の従来どおりの動作を含む。branch-merge・push・refresh・guard・check と GitHub Actions・lefthook の雛形も routine を扱う。新しい結合テスト 6 件は 3 回流して安定。設定とコマンドのリファレンス、CHANGELOG、個票を更新した。runs/job/ は review 付きの Job が develop へ merge するため範囲から外した。","handoff":["_ASSUMPTION_: 「記録を作業ツリーに残さず」は、毎回の記帳で sync/routine へ commit・push し、作業ツリーの写しは `register branch-merge` の取り込みで片づける、と解した。写しを残すのは、見張り（`orchestrator watch-scan`）が前の events と比べて差分だけを足すためで、すぐ消すと取り込むまで同じ止まりを毎回書き足す。写しをすぐ消す必要があるかは利用者が判断する。","`runs/job/` は routine の範囲の外にした。review 付きの Job は run の記録を成果と一緒に review の worktree で commit して develop へ merge するため、範囲に入れると `register-branch-guard` がその commit を止める。そのため in-place の Job（`job-nightly-integration-tests` など）の run の記録は今までどおり作業ツリーに残る。扱いは別の項目で決めることを提案する。","`watch/watch-control.json`（見張りの停止の印）も routine の範囲に入る。routine のブランチができた後は develop で直接 commit できず、次の `routine run` の記帳で送られる。","prj-0001 への反映の案（`.specdojo/` は変えていない。`sync.enabled: true` なので既定の `project/prj-0001/sync/routine` が使われ、設定の変更は要らない）: (1) cli を取り込んだ後、`specdojo update` などで `tools/specdojo-pre-commit.mjs` を雛形に合わせる。(2) routine のブランチは最初の `routine run` が作って push する。先に作るなら `specdojo register branch-push --project prj-0001 --sync routine` を承認のうえで流す。(3) ブランチができる前に、作業ツリーに残る範囲の記録を develop で commit するか、最初の `routine run` で記帳する。(4) 同じホスト名で複数の環境から cron を流すなら `SPECDOJO_ROUTINE_HOST` でマシンの名前を分ける。","作業内容の 4 行目（確かめて cli の develop へ取り込む）は specdojo-orchestrator の担当のため `open` のまま残した。"],"validations":[{"command":"npx vitest run -c vitest.integration.config.ts tests/src/routine/routine-sync.integration.test.ts","status":"passed","summary":"6 件とも通過（2 つの複製の同時実行で片方だけ実行、完了済みの回の飛ばしと --force、期限内は飛ばし期限切れは取り直し、remote に届かないとき、sync 無効、branch-merge の取り込み）。3 回流して安定"},{"command":"npx vitest run -c vitest.integration.config.ts (同期と routine にかかわる 34 ファイル)","status":"passed","summary":"343 件通過。既存の期待のうち 3 本目のブランチを足すものを更新した"},{"command":"npx vitest run -c vitest.unit.config.ts (routine・shared・register など 84 ファイル)","status":"passed","summary":"新しい tests/src/routine/sync.test.ts を含めて通過。branch-push.test.ts の --sync の値の文言を更新した"},{"command":"npx prettier --write (変更した cli のファイルと個票)","status":"passed","summary":"整形済み。cli の CHANGELOG と 2 つのリファレンスは prettier --check で差分なし"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xzzm-routine-sync-branch-lease.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json にこのスクリプトが無い","reason":"project repository's package.json does not define validate:history-links"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

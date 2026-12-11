@@ -4,69 +4,74 @@ specdojo:
   type: exec-result
   task_id: PJR-XZZM
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-XZZM/20261211T144412Z-5ce46cf7/plan.md
   started_at: "2026-12-11T14:44:19.011Z"
-  completed_at: "2026-12-11T15:08:44.587Z"
+  completed_at: "2026-12-11T15:14:43.527Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:typecheck"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- routine の記録（`execution_path` の `reports/`・`watch/`・`routines/`）を `sync/routine` へ記帳し、回ごとの「実行中」の印を fast-forward だけの push で取り合う仕組みを `cli` に実装しました。
-- 期限（`policy.lease_ttl`、既定 6h）、`--force`、remote に届かないときの警告、`sync` 無効時の従来どおりの動作を含んでいます。
-- `branch-merge`・`push`・`refresh`・`guard`・`check` と GitHub Actions・`lefthook` の雛形も `routine` を扱うように更新しました。
-- 新しい結合テスト 6 件は 3 回の実行を経て安定しています。
-- 設定とコマンドのリファレンス、`CHANGELOG`、および個票を更新しました。
-- `runs/job/` は `review` 付きの Job が `develop` へ `merge` するため、今回の `sync/routine` の範囲からは除外しています。
+- Fixed the cli:typecheck failure (TS2741): added `forced` and `lease` to `routine.test.ts`. Added `forced` and the `lease` skip reason to `routine-run.schema.yaml` so the schema matches the type, and to the data-model YAML and the operation guide. `npx tsc -b --noEmit` and `routine.test.ts` (39 tests) pass locally.
 
 ## 2. 変更ファイル
 
-- `cli:CHANGELOG.md`: `CHANGELOG` を更新しました。
-- `cli:docs/ja/specdojo/references/command-reference.md`: `command-reference.md` を更新しました。
-- `cli:docs/ja/specdojo/references/specdojo-config-reference.md`: `specdojo-config-reference.md` を更新しました。
-- `cli:docs/specdojo/schemas/v1/routine.schema.yaml`: `routine.schema.yaml` を更新しました。
-- `cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`: `specdojo-config.schema.yaml` を更新しました。
-- `cli:src/exec/smoke.ts`: `smoke.ts` を更新しました。
-- `cli:src/register/branch-commands.ts`: `branch-commands.ts` を更新しました。
-- `cli:src/register/branch-push.ts`: `branch-push.ts` を更新しました。
-- `cli:src/register/branch-refresh.ts`: `branch-refresh.ts` を更新しました。
-- `cli:src/register/push-check.ts`: `push-check.ts` を更新しました。
-- `cli:src/routine/definition.ts`: `definition.ts` を更新しました。
-- `cli:src/routine/failure.ts`: `failure.ts` を更新しました。
-- `cli:src/routine/routine.ts`: `routine.ts` を更新しました。
-- `cli:src/shared/github-actions-scaffold.ts`: `github-actions-scaffold.ts` を更新しました。
-- `cli:src/shared/register-branch.ts`: `register-branch.ts` を更新しました。
-- `cli:src/shared/register-merge.ts`: `register-merge.ts` を更新しました。
-- `cli:src/shared/specdojo-config.ts`: `specdojo-config.ts` を更新しました。
-- `cli:templates/lefthook/tools/specdojo-pre-commit.mjs`: `specdojo-pre-commit.mjs` を更新しました。
-- `cli:tests/src/register/branch-push.test.ts`: `branch-push.test.ts` を更新しました。
-- `cli:tests/src/register/sync-branches.integration.test.ts`: `sync-branches.integration.test.ts` を更新しました。
-- `cli:tests/src/register/sync-lock-batch.integration.test.ts`: `sync-lock-batch.integration.test.ts` を更新しました。
-- `cli:tests/src/register/sync-worktree-root.integration.test.ts`: `sync-worktree-root.integration.test.ts` を更新しました。
-- `cli:src/routine/sync.ts`: `sync.ts` を新規作成しました。
-- `cli:tests/src/routine/routine-sync.integration.test.ts`: `routine-sync.integration.test.ts` を新規作成しました。
-- `cli:tests/src/routine/sync.test.ts`: `sync.test.ts` を新規作成しました。
+- `cli:CHANGELOG.md`: 変更
+- `cli:docs/ja/product/010-business-specs/020-data-model/bdd-routine-definition.yaml`: 変更
+- `cli:docs/ja/specdojo/guides/routine-operation-guide.md`: 変更
+- `cli:docs/ja/specdojo/references/command-reference.md`: 変更
+- `cli:docs/ja/specdojo/references/specdojo-config-reference.md`: 変更
+- `cli:docs/specdojo/schemas/v1/routine-run.schema.yaml`: 変更
+- `cli:docs/specdojo/schemas/v1/routine.schema.yaml`: 変更
+- `cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`: 変更
+- `cli:src/exec/smoke.ts`: 変更
+- `cli:src/register/branch-commands.ts`: 変更
+- `cli:src/register/branch-push.ts`: 変更
+- `cli:src/register/branch-refresh.ts`: 変更
+- `cli:src/register/push-check.ts`: 変更
+- `cli:src/routine/definition.ts`: 変更
+- `cli:src/routine/failure.ts`: 変更
+- `cli:src/routine/routine.ts`: 変更
+- `cli:src/shared/github-actions-scaffold.ts`: 変更
+- `cli:src/shared/register-branch.ts`: 変更
+- `cli:src/shared/register-merge.ts`: 変更
+- `cli:src/shared/specdojo-config.ts`: 変更
+- `cli:templates/lefthook/tools/specdojo-pre-commit.mjs`: 変更
+- `cli:tests/src/register/branch-push.test.ts`: 変更
+- `cli:tests/src/register/sync-branches.integration.test.ts`: 変更
+- `cli:tests/src/register/sync-lock-batch.integration.test.ts`: 変更
+- `cli:tests/src/register/sync-worktree-root.integration.test.ts`: 変更
+- `cli:tests/src/routine/routine.test.ts`: 変更
+- `cli:src/routine/sync.ts`: 追加
+- `cli:tests/src/routine/routine-sync.integration.test.ts`: 追加
+- `cli:tests/src/routine/sync.test.ts`: 追加
 
 ## 3. 申し送り
 
-- `_ASSUMPTION_:` 「記録を作業ツリーに残さず」は、毎回の記帳で `sync/routine` へ `commit`・`push` し、作業ツリーの写しは `register branch-merge` の取り込みで片づける、と解した。写しを残すのは、見張り（`orchestrator watch-scan`）が前の `events` と比べて差分だけを足すためで、すぐ消すと取り込むまで同じ止まりを毎回書き足す。写しをすぐ消す必要があるかは利用者が判断する。
-- `runs/job/` は `routine` の範囲の外にした。`review` 付きの Job は `run` の記録を成果と一緒に `review` の `worktree` で `commit` して `develop` へ `merge` するため、範囲に入れると `register-branch-guard` がその `commit` を止める。そのため in-place の Job（`job-nightly-integration-tests` など）の `run` の記録は今までどおり作業ツリーに残る。扱いは別の項目で決めることを提案する。
-- `watch/watch-control.json`（見張りの停止の印）も `routine` の範囲に入る。`routine` のブランチができた後は `develop` で直接 `commit` できず、次の `routine run` の記帳で送られる。
-- `prj-0001` への反映の案（`.specdojo/` は変えていない。`sync.enabled: true` なので既定の `project/prj-0001/sync/routine` が使われ、設定の変更は要らない）: (1) `cli` を取り込んだ後、`specdojo update` などで `tools/specdojo-pre-commit.mjs` を雛形に合わせる。(2) `routine` のブランチは最初の `routine run` が作って `push` する。先に作るなら `specdojo register branch-push --project prj-0001 --sync routine` を承認を得て流す。(3) ブランチができる前に、作業ツリーに残る範囲の記録は `develop` で `commit` するか、最初の `routine run` で記帳する。(4) 同じホスト名の複数の環境で `cron` を流すなら、`SPECDOJO_ROUTINE_HOST` でマシンの名前を分ける。
-- 作業内容の 4 行目（確かめて `cli` の `develop` へ取り込む）は `specdojo-orchestrator` の担当のため `open` のまま残した。
-- `_ASSUMPTION_:` 「記録を作業ツリーに残さず」は、毎回の記帳で sync/routine へ commit・push し、作業ツリーの写しは `register branch-merge` の取り込みで片づける、と解した。写しを残すのは、見張り（`orchestrator watch-scan`）が前の events と比べて差分だけを足すためで、すぐ消すと取り込むまで同じ止まりを毎回書き足す。写しをすぐ消す必要があるかは利用者が判断する。
-- `runs/job/` は routine の範囲の外にした。review 付きの Job は run の記録を成果と一緒に review の worktree で commit して develop へ merge するため、範囲に入れると `register-branch-guard` がその commit を止める。そのため in-place の Job（`job-nightly-integration-tests` など）の run の記録は今までどおり作業ツリーに残る。扱いは別の項目で決めることを提案する。
-- `watch/watch-control.json`（見張りの停止の印）も routine の範囲に入る。routine のブランチができた後は develop で直接 commit できず、次の `routine run` の記帳で送られる。
-- prj-0001 への反映の案（`.specdojo/` は変えていない。`sync.enabled: true` なので既定の `project/prj-0001/sync/routine` が使われ、設定の変更は要らない）: (1) cli を取り込んだ後、`specdojo update` などで `tools/specdojo-pre-commit.mjs` を雛形に合わせる。(2) routine のブランチは最初の `routine run` が作って push する。先に作るなら `specdojo register branch-push --project prj-0001 --sync routine` を承認のうえで流す。(3) ブランチができる前に、作業ツリーに残る範囲の記録を develop で commit するか、最初の `routine run` で記帳する。(4) 同じホスト名で複数の環境から cron を流すなら `SPECDOJO_ROUTINE_HOST` でマシンの名前を分ける。
-- 作業内容の 4 行目（確かめて cli の develop へ取り込む）は specdojo-orchestrator の担当のため `open` のまま残した。
-- 適用外の検証: `npm run validate:history-links`（project repository's package.json does not define validate:history-links）
+- Work table row 4 (merging into cli develop) is the orchestrator's job and stays `open`. The ticket's 残課題と判断 section still holds the earlier notes (the `_ASSUMPTION_` that clearing the working-tree copies is for the user to decide, how Job run records under `runs/job/` are handled, and proposed changes to the prj-0001 settings).
 
 ## 4. 進め方
 
-新しい同期の種類として `routine` を導入し、`sync/routine` ブランチへの fast-forward push を通じて、複数の実行環境間での実行権の取り合い（lease 制御）を実現しました。これにより、作業ツリーに残り続ける実行記録を安全に同期し、二重起動を防ぐことができます。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-XZZM` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch                  | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ----------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-XZZM` | `cli`      | `feature/routine-sync-branch-lease` | `exec/prj-0001-PJR-XZZM` | merged    | not applicable | `f5edbd47b941417068931a8596655aa6cdbe3f66` | 2026-12-11T15:21:42.683Z |
+| `prj-0001:PJR-XZZM` | `vscode`   | `develop`                           | `exec/prj-0001-PJR-XZZM` | unchanged | not applicable | not applicable (no changes)                | 2026-12-11T15:21:42.683Z |
+
+<!-- markdownlint-enable MD013 -->

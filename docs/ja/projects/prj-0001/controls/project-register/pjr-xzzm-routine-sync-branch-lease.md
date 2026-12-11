@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xzzm-routine-sync-branch-lease
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-11T14:37:51Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T15:26:58Z"
+  conclusion: 同期の種類 routine（reports/・watch/）と、sync/routine への fast-forward の push での実行の取り合い・期限（既定 6h）・--force を足した。runs/job/ は範囲の外で、扱いは別の項目で決める
   commit_type: feat
   commit_scope: routine
 ---

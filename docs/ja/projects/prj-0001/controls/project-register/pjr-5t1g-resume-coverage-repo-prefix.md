@@ -9,8 +9,10 @@ specdojo:
   item_type: issue
   item_status: open
   priority: medium
+  difficulty: medium
   owner: DEV
   registered_at: "2026-12-11T14:19:00Z"
+  due_on: "2026-12-12"
   derived_from:
     - PJR-YYHB
   commit_type: fix
@@ -21,32 +23,28 @@ specdojo:
 
 ## 1. 課題内容
 
-再開の確かめ（evidence.ts）が、変わったファイルの一覧の cli: 付きのパスと、executor が報告した対象の対応の接頭辞なしのパスを比べ、変えた対象を変えていないと判断して waiting にする
+`exec run --register --resume --resume-from executor` の確かめが、プロダクトのリポジトリのファイルを変えた対象を「変わっていない」と判断し、run を `waiting` にする。変わったファイルの一覧（evidence の `changes`）は `cli:docs/...` のように接頭辞つきで持つが、executor が報告する対象ごとの対応（target coverage）の `path` は `docs/...` のように接頭辞なしで書かれることがあり、照らし合わせで一致しない。
 
 ## 2. 入力
 
-- 2026-12-11 の PJR-YYHB の 2 回目（--resume --resume-from executor）で起きた。`block_reason:` resumed executor target path is absent from the cumulative worktree diff: cli:docs/ja/product/090-operations/opr-docs-site-publishing.md (docs/ja/product/090-operations/opr-docs-site-publishing.md)
+- 2026-12-11 の PJR-YYHB の 2 回目（--resume --resume-from executor）で起きた。`block_reason` は resumed executor target path is absent from the cumulative worktree diff で、対象は cli:docs/ja/product/090-operations/opr-docs-site-publishing.md、対応の path は docs/ja/product/090-operations/opr-docs-site-publishing.md
 - evidence.json の changes は cli:docs/... の形、`target_coverage` の path は docs/... の形だった。比べるのは cli:src/exec/evidence.ts の changedEvidencePaths と、その後の changedPaths.has(path)
-- 直し方の案: 対象の接頭辞（cli: など）から、対応の path を同じ接頭辞付きにそろえてから比べる。接頭辞付きで書かれた path もそのまま通す
+- 利用者の判断（2026-12-11）: 次のリリース（0.16.0）に入れる
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+- プロダクトのリポジトリ（`repos`）のファイルを対象に含む項目を、executor から再開したとき。直しが済んでいても止まり、報告のパスに `cli:` を付けるよう指示して再開し直す手間がかかる。
+- project のリポジトリだけを対象にする項目には影響しない。
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+- executor からの再開の確かめ（`cli:src/exec/evidence.ts` の対象ごとの対応と、変わったファイルの一覧の照らし合わせ）で、プロダクトのリポジトリの対象（`cli:` などの接頭辞つき）の対応の `path` が接頭辞なし（そのリポジトリからの相対のパス）で書かれていても、対象の接頭辞でそろえて一致させる。接頭辞つきで書かれた `path` も今までどおり通す。
+- project のリポジトリの対象（接頭辞なし）の扱いは変えない。違うリポジトリのファイルを指す `path`（対象と接頭辞が食い違うもの）は、今までどおり一致させない。
+- PJR-YYHB の 2 回目で起きた形（`changes` が `cli:docs/...`、対応の `path` が `docs/...`）を再現するユニットテストを足し、通ることを確かめる。接頭辞つきの `path`・project の対象・接頭辞の食い違いの場合も確かめる。
+- `cli:CHANGELOG.md` の `[Unreleased]` の不具合修正に、利用者の目線で 1 行足す。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）が通る。
+
+作業の分担: executor が直してテストと CHANGELOG を足し、オーケストレーターが確かめて cli の develop へ取り込む。
 
 ## 5. 対応結果
 

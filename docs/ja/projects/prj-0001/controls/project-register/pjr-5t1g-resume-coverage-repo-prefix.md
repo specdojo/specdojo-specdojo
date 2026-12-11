@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -48,8 +48,10 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- `cli:src/exec/evidence.ts` の `validateResumedTargetCoverage` で、対象が `<repo>:` 接頭辞つきで対応の `path` が接頭辞なしのとき、対象の接頭辞を付けて変わったファイルの一覧と照らすようにした。接頭辞つきの `path`・接頭辞なしの対象は従来どおり。別の接頭辞の `path`（例: 対象 `cli:` に `vscode:...`）は一致させない。
+- `cli:tests/src/exec/evidence.test.ts` に 4 ケースのユニットテストを足し、`cli:CHANGELOG.md` の `[Unreleased]` の不具合修正に 1 行足した。
+- テストの実行は親の検証（`test-unit` など）で確かめる。executor のサンドボックスでは実行していない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `PJR-YYHB`（発生元）。

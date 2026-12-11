@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5t1g-resume-coverage-repo-prefix
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-11T14:19:00Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T14:46:16Z"
+  conclusion: executor からの再開の確かめで、対応の path を対象の接頭辞でそろえて照らすようにした（cli 95904f6、未 push）
   derived_from:
     - PJR-YYHB
   commit_type: fix
@@ -51,6 +53,8 @@ specdojo:
 - `cli:src/exec/evidence.ts` の `validateResumedTargetCoverage` で、対象が `<repo>:` 接頭辞つきで対応の `path` が接頭辞なしのとき、対象の接頭辞を付けて変わったファイルの一覧と照らすようにした。接頭辞つきの `path`・接頭辞なしの対象は従来どおり。別の接頭辞の `path`（例: 対象 `cli:` に `vscode:...`）は一致させない。
 - `cli:tests/src/exec/evidence.test.ts` に 4 ケースのユニットテストを足し、`cli:CHANGELOG.md` の `[Unreleased]` の不具合修正に 1 行足した。
 - テストの実行は親の検証（`test-unit` など）で確かめる。executor のサンドボックスでは実行していない。
+
+- オーケストレーターの確かめ（2026-12-11 夜）: 差分（`cli:src/exec/evidence.ts` の 8 行、`cli:tests/src/exec/evidence.test.ts` の 39 行、`cli:CHANGELOG.md` の 1 行）を見た。対象の接頭辞（`cli:` など）を、接頭辞の無い対応の `path` に付けてから照らす。接頭辞つきの `path`・project の対象は今までどおり。YYHB の 2 回目の形（対応の `path` が `docs/...`、変わったファイルが `cli:docs/...`）を再現するテストと、接頭辞の食い違う `path` が通らない場合のテストがある。親の検証が通った。cli の develop へ `95904f6` で取り込み、`tests/src/exec/evidence.test.ts` の 19 件が通った（push していない）。
 
 ## 6. 関連ドキュメント
 

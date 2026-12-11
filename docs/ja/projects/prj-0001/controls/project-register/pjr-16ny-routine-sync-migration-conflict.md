@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: indie
   registered_at: "2026-12-11T22:19:23Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T22:38:45Z"
+  conclusion: "A: cli で直し、0.16.0 の前に入れる"
   derived_from:
     - PJR-XZZM
 ---

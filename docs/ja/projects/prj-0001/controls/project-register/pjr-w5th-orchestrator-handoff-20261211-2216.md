@@ -17,11 +17,13 @@ specdojo:
 
 ## 1. 引き継ぎ元と先
 
-_TODO_: どのセッション・どの LLM から、誰へ引き継ぐかを記載する。
+- 元: `specdojo-specdojo` の Claude Code（Opus 5.5）の対話型オーケストレーター（2026-12-11 の昼から 12-12 の未明）。
+- 先: 次のオーケストレーターのセッション（LLM は問わない）。受け取ったら、受け取った主体を `--by` にして close する。
 
 ## 2. 有効な承認の範囲
 
-_TODO_: 夜の間に close してよい条件、使わない agent など、引き継ぎ先が従う承認の範囲を記載する。長く効くものは playbook や個票の入力へ移す。ない場合は `-` とする。
+- push は `guarded-push` だけで、送るたびに `--dry-run` で範囲を示して利用者の承認を得る。`site/next` への push は J0WP の設定の反映（リリースの後）まで利用者が行う。
+- 12-11 夜の利用者の指示「リリース前に加えて。期限は明日。後は自律的に極力先まで」の範囲（cli の develop への手元の取り込み・全件のテスト・完了条件を確かめたものの close）は使い終わった。リリース（`publish.mjs`・タグ）・push・保護された設定・GitHub の設定は承認が要る。
 
 ## 3. 進行中
 
@@ -46,7 +48,14 @@ _TODO_: 夜の間に close してよい条件、使わない agent など、引�
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+- 12-11 にしたこと（要点）: 56GF（projects.specdojo.org の公開、Cloudflare は DNS only）・2TQS（docs.specdojo.org を製品の文書だけに、LP を製品として取り込み）・PH4E・5P8Q（`register update --work-row`・`--work-add`・`--append-file`）・M53W（skill・本文・CHANGELOG・update の判定）・5T1G・QKGN・XZZM（routine の同期ブランチと実行の取り合い）を close。KCVA（docs-site の公開版への切り替え）を起票。
+- 次のリリースの準備は整っている: specdojo 0.16.0・`@specdojo/docs-site` 0.11.0 の案。cli の develop（`1265226`）で dist・型・ESLint（エラー 0）・ユニット 5,791 件・結合 845 件が通った。CHANGELOG の Unreleased は M53W と YYHB の分まで足してある。
+- 未 push（2026-12-12 未明）: cli の develop `33d7bd6..1265226`（14 件）、project の develop `306dada8..` の記帳（60 件あまり）。
+- YYHB は review のまま: 成果物は約 43 MB（gzip）で目安を満たしたが、個票のページは約 200 KB で 100 KB の目安に届かない。サイドバーの残りは grade の結果 139 本・夜の報告 26 本など。close するか、同じ扱いを grade の結果と報告にも広げる項目を起こすかを利用者が決める。cli の develop には取り込み済み。
+- QKGN の対応結果 5.2 に、成果物カタログの `evidence_refs` の参照先の案が 2 件ある（反映は利用者の判断）。
+- XZZM の範囲の外の `runs/job/`（in-place の Job の実行記録）は、今も作業ツリーに残る。扱いは別の項目で決める。sync/routine を使い始めるまでは、routine の記録をオーケストレーターが手で commit している（`8ef46433`・`ffa84fa2`）。
+- projects.specdojo.org の配置は、待ち時間を 30 分に延ばした（`12939608`）。12-11 に GitHub の同期が 10 分を超えて 3 回打ち切られた。
+- リリースの後にすること: J0WP の設定の反映、KCVA、lockfile の更新、stable の docs.specdojo.org の確かめ。
 
 ## 6. 関連ドキュメント
 

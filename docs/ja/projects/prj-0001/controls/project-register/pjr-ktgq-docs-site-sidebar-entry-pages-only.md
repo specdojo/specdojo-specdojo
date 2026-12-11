@@ -41,6 +41,8 @@ YYHB で個票を外した後も、個票のページは約 200 KB（サイド�
 - 親の検証で `typecheck`・`lint-ts`・`test-unit`（cli）と文書の検査が通る。
 - オーケストレーターが、取り込んだ docs-site で prj-0001 を手元で組み立て、個票のページ（`pjr-56gf`）が 100 KB 未満であることを確かめる。
 
+- 2 回目（2026-12-12）: 1 回目（cli `9a74b96`、grade の結果と報告をまとめた）の後、オーケストレーターの手元の組み立てで個票のページは約 140 KB だった。生成物の区画（`schedule/generated`・`execution/generated`・`010-deliverables-catalog/generated`・`routines/generated`・`jobs/generated`）も入口へまとめ、それぞれの一覧のページが作られて入口からすべて開けることを単体テストで確かめる。CHANGELOG の行と対応結果に、まとめた区画と理由を足す。
+
 ## 4. 作業内容
 
 | No  | 作業                                                           | 担当                  | 状態 | メモ                                                                        |
@@ -48,6 +50,7 @@ YYHB で個票を外した後も、個票のページは約 200 KB（サイド�
 | 1   | grade の結果・報告などをサイドバーの入口にまとめ、テストを書く | executor              | done | `section-entry-pages.ts` を追加し config・kata-staging へ接続。テストあり。 |
 | 2   | CHANGELOG を足す                                               | executor              | done | YYHB の行に追記。                                                           |
 | 3   | 取り込み、手元で組み立てて大きさを確かめる                     | specdojo-orchestrator | open | executor は組み立てと大きさの測定をしない（オーケストレーターの担当）。     |
+| 4   | 生成物の区画も入口にまとめる（2 回目）                         | -                     | open | -                                                                           |
 
 ## 5. 対応結果
 

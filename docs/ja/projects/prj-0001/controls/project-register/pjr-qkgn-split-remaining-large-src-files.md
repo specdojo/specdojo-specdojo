@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qkgn-split-remaining-large-src-files
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-10T22:15:01Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T15:26:27Z"
+  conclusion: 残りの 6 件を 13 ファイルに分け、どれも max-lines に当たらない。テストの期待値は変えていない。カタログの evidence_refs の参照先の案 2 件は対応結果 5.2（反映は利用者の判断）
   derived_from:
     - PJR-K02Q
   commit_type: refactor

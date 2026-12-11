@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-11T14:03:48Z"
   due_on: "2026-12-12"
-  block_reason: "parent validation failed: cli:typecheck"
+  block_reason: "resumed executor target path is absent from the cumulative worktree diff: cli:docs/ja/product/090-operations/opr-docs-site-publishing.md (docs/ja/product/090-operations/opr-docs-site-publishing.md); s…"
   derived_from:
     - PJR-56GF
   commit_type: perf

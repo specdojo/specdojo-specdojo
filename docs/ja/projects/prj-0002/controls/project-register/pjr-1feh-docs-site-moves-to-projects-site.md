@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0002:pjr-1feh-docs-site-moves-to-projects-site
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-10T12:58:44Z"
+  completed_at: "2026-12-11T13:34:27Z"
+  conclusion: "運用メモの「ブランチと置き場」へ移した（prj-0002 の文書は projects.specdojo.org、LP の製品の文書は docs.specdojo.org の「プロダクト: lp」）"
   derived_from:
     - prj-0001:PJR-56GF
 ---

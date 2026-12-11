@@ -39,14 +39,16 @@ docs.specdojo.org の LP の入口のページの見出しが「プロダクト:
 
 ## 4. 作業内容
 
-| No  | 作業                                                | 担当                  | 状態 | メモ |
-| --- | --------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 入口のページの見出しを label から作り、テストを足す | executor              | open | -    |
-| 2   | 確かめて cli の develop へ取り込む                  | specdojo-orchestrator | open | -    |
+| No  | 作業                                                | 担当                  | 状態 | メモ                                       |
+| --- | --------------------------------------------------- | --------------------- | ---- | ------------------------------------------ |
+| 1   | 入口のページの見出しを label から作り、テストを足す | executor              | done | 実装とテストを追加。検証は親の検査に委ねる |
+| 2   | 確かめて cli の develop へ取り込む                  | specdojo-orchestrator | open | executor の範囲外                          |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli:packages/docs-site/.vitepress/product-repos.ts` の `defaultIndexPage` に `label` を渡せるようにし、見出しをサイドバーの区画と同じ `productSectionText(label ?? repoName)` で作る。本文のリポジトリ名の説明は変えない。
+- `cli:tests/packages/docs-site/product-repos.test.ts` に label がある場合のテストを追加した。label が無い場合は既存のテストが引き続き確かめる。
+- 残課題: 作業 2（develop への取り込み）はオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 

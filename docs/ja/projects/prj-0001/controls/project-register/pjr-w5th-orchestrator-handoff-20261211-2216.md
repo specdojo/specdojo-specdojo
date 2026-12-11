@@ -41,10 +41,8 @@ specdojo:
 
 ## 4. 判断待ち
 
-- 開いている question:
-  - [[prj-0001:pjr-9c2b-cross-orchestrator-coordination|PJR-9C2B]] project 間の起票で他の orchestrator に指示し、統括 orchestrator を置くか
-  - [[prj-0001:pjr-mxqb-gui-wireframe-design-rules|PJR-MXQB]] GUI のワイヤーフレームとデザインのルールをどの型で定めるか
-  - [[prj-0001:pjr-pst5-docs-site-auth-and-delivery|PJR-PST5]] 文書サイトの閲覧の認証と配信（構築環境・配信先・公開範囲）をどうするか
+- [[prj-0001:pjr-16ny-routine-sync-migration-conflict|PJR-16NY]]: routine の同期への移行で、手で commit した routine の記録が `register branch-merge`（add/add）と `branch-guard --range` を止めている。解くまでは、project の develop の push と routine のブランチの取り込みが通らない見込み。推奨は A（cli で直す）。
+- PJR-YYHB の close するかどうか（「注意点」を参照）。
 
 ## 5. 注意点
 

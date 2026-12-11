@@ -1,0 +1,40 @@
+I've finished the two executor tasks. Task 3 is still open: the `deploy.yml` change still has to be applied, and you have to approve it first. Nothing is live on `/next/` until that is applied and `site/next` is moved forward.
+
+**What changed in docs-site (cli)**
+
+None of these variables are set in the default build or in the `SPECDOJO_DOCS_SCOPE=projects` build, so both behave as before. Tests check this.
+
+- **`SPECDOJO_DOCS_PRODUCT_REPOS`**: declares specdojo-lp as a product repo without going through prj-0002's `repos`. I used an environment variable because cli's config has no projects, and adding a new top-level config item would mean changing the CLI's config types and validation. If the repo isn't on disk, the build warns and skips it rather than stopping.
+- **Sidebar sections per product**: `SPECDOJO_DOCS_PRODUCT_LABEL` sets the heading of cli's own section, and a `label` field in the variable above sets the imported repo's heading. The headings read "プロダクト: cli" and "プロダクト: lp". The URL stays `/ja/product/specdojo-lp/`.
+- **`SPECDOJO_DOCS_PROJECT_SITE_URL`**: points the top-menu "プロジェクト" entry and `[[prj-0001:...]]` / `[[prj-0002:...]]` wikilinks at the rendered pages on projects.specdojo.org. I left `source_url` in cli's config alone and remap in docs-site instead:
+  - Inside the CLI, only config validation reads `source_url`. `exec` and `register` don't use it.
+  - Plan/result exec records, grade work files, `trash/` docs and ids inside YAML aren't on projects.specdojo.org, so those links still need to go to GitHub through `source_url`.
+
+The code changes are in `product-repos.ts`, `external-links.ts` and `config.mts`, and the docs-site README now explains the new variables. New tests are in `product-repos.test.ts` and `external-links.test.ts`.
+
+**Docs updated (cli)**
+
+- `ifd-specdojo`: what docs.specdojo.org publishes and where its wikilinks point, plus a dashed wikilink line from docs.specdojo.org to projects.specdojo.org in the diagram.
+- `opr-docs-site-publishing`: what the site publishes, the notes on the build steps, and a new check after publishing for `/next/`.
+
+**Ticket**
+
+The ticket has the work table, results and related documents filled in. Its results section has the full text of the proposed `deploy.yml` changes:
+- The overlay that copies `project/prj-0002/develop` into the next build and adds prj-0002 to `projects` is removed.
+- The `project/prj-0001/develop` and `project/prj-0002/develop` clones stay, but only so wikilinks can be looked up. Nothing from them is published.
+- specdojo-lp is now cloned in the checkout step.
+- Both the stable and next builds get the three variables.
+
+**Checks**
+
+- In the sandbox, the four affected docs-site test files passed (71 tests), and the docs-site typecheck passed.
+- A run over the whole docs-site test folder had 4 failures in other files (`d2`, `layout-top-height`, `sidebar-kata`). They looked for files under the project repo instead of cli because the tests were run from the project directory. The parent runner's results are the ones that count.
+- Prettier: the changed files pass, and cli's `format:check` flags only `.github/dependabot.yml`, which I didn't touch. markdownlint passed on the ticket. `catalog validate` printed OK (with warnings for cli docs it can't see).
+- I didn't run markdownlint on the edited cli docs: the sandbox needed approval for it. The parent runner's lint-md covers them.
+- The new projects.specdojo.org link logic hasn't run in a real build, so only the unit tests cover it.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"docs-site に SPECDOJO_DOCS_PRODUCT_REPOS・SPECDOJO_DOCS_PRODUCT_LABEL・SPECDOJO_DOCS_PROJECT_SITE_URL を足し、specdojo-lp の取り込み・プロダクトごとのサイドバーの区画・projects.specdojo.org への入口と wikilink を実装した（未設定時は既定・projects の組み立てとも従来どおりで、ユニットテストで確認）。ifd-specdojo・opr-docs-site-publishing・docs-site の README を合わせ、deploy.yml の変える段の全文の案を個票の対応結果に書いた。作業 3（deploy.yml の反映と /next/ の確かめ）はオーケストレーターに残る。","handoff":["作業 3（オーケストレーター）: 個票の「`deploy.yml` の案」を利用者の承認のもとで `cli:.github/workflows/deploy.yml` へ反映する（prj-0002 を重ねる段と、設定の `projects` に prj-0002 を足す書き換えを外す。checkout の段で specdojo-lp を `$RUNNER_TEMP/specdojo-lp` へ取り出す。stable と next の `env` に `SPECDOJO_DOCS_PRODUCT_REPOS`・`SPECDOJO_DOCS_PRODUCT_LABEL`・`SPECDOJO_DOCS_PROJECT_SITE_URL` を足す）。その後 `site/next` を進めて `/next/` を組み立て、opr-docs-site-publishing の「公開した後の確かめ」の 5 を行う（`/next/ja/projects/prj-0002/` が 404、`/next/ja/product/specdojo-lp/` がある、サイドバーが「プロダクト: cli」「プロダクト: lp」、上のメニューと wikilink が projects.specdojo.org）。","判断（個票の対応結果にも記載）: 製品のリポジトリの宣言は docs-site の環境変数 `SPECDOJO_DOCS_PRODUCT_REPOS` にした。cli の設定に project が無く、`repos` は project の下にしか書けず、新しいトップレベルの項目を足すと CLI の設定の型・検査に影響するため。`source_url` は変えず、docs-site で `SPECDOJO_DOCS_PROJECT_SITE_URL` によって読み替える。CLI 内で `source_url` を読むのは設定の検査だけだが、サイトのページの URL の形が「リポジトリ相対のパスを足す」の契約に合わず、サイトに載らない実行記録・trash・YAML の中の id は GitHub へ向け続ける必要があるため。","stable の組み立ては、リリースのタグの docs-site がこれらの変数を持つまで無視して従来どおりになる（タグを切った後に stable にも lp の区画と projects.specdojo.org への向き先が出る）。","executor の sandbox で `tests/packages/docs-site` 全体を流したところ、cwd 依存の 4 件（`d2`・`layout-top-height`・`sidebar-kata`）が project リポジトリの cwd で失敗した。今回の変更とは無関係で、親の `test:unit`（cli）の結果を正とする。"],"validations":[{"command":"npm --prefix cli exec -- vitest run --root cli tests/packages/docs-site/product-repos.test.ts tests/packages/docs-site/external-links.test.ts tests/packages/docs-site/project-nav.test.ts tests/packages/docs-site/site-scope.test.ts","status":"passed","summary":"4 files, 71 tests passed"},{"command":"npm --prefix cli/packages/docs-site run typecheck","status":"passed","summary":"tsc -p .vitepress/tsconfig.json --noEmit passed"},{"command":"npm --prefix cli run format:check","status":"passed","summary":"Changed files pass; only the pre-existing, unchanged .github/dependabot.yml is flagged"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-2tqs-docs-site-drop-prj-0002-overlay.md","status":"passed","summary":"Formatted with prettier --write and markdownlint-cli2 reported 0 issues"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"OK: dct-index.yaml (only pre-existing based_on warnings for cli docs)"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script is absent from the project repository package.json","reason":"The project repository package.json has no validate:history-links script (npm reported a missing script)"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

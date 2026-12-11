@@ -30,7 +30,16 @@ XZZM の取り込みの後、develop に手で commit した routine の記録�
 
 ## 3. 背景
 
-_TODO_: この確認が必要になった背景、前提、制約を記載する。
+- 状況（2026-12-12 未明）: XZZM を取り込んで dist を作り直したため、cron の routine は 12-11 16:00 UTC から `sync/routine` へ記帳している。その前に、オーケストレーターが routine の記録を develop へ手で commit していた（`8ef46433`・`ffa84fa2`）。
+- 起きていること:
+  - `register branch-merge` が `reports/watch-scan/watch-scan-20261211T150000Z.md` の add/add で止まる。develop の手の版と routine のブランチの版が違う。
+  - `register branch-guard --range 306dada8..HEAD` が、手の 2 件の commit の routine の範囲のファイルで失敗する。このため、project の develop の push（pre-push）も通らない見込み。
+  - 衝突は手で解かず、index を空に戻して止めた。
+- 選択肢:
+  - A: cli で直す。branch-guard は、routine の同期を使い始める前の commit を対象から外す。branch-merge は、routine の範囲の add/add を routine のブランチの版で解く。履歴は書き換えない。
+  - B: 手の 2 件を develop の履歴から外す（rebase）。履歴を書き換えるため、利用者の承認が要る。
+  - C: 今回に限り、guard を飛ばして push し、衝突は routine の版で手で解く。
+- 推奨: A。履歴を書き換えず、ほかの利用者が同じ移行で同じ形に当たるのを防げる。リリースの前に入れるかを決めてほしい。
 
 ## 4. 回答候補
 

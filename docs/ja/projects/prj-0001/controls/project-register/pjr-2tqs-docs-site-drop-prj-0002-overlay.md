@@ -154,6 +154,9 @@ SPECDOJO_DOCS_PROJECT_SITE_URL: https://projects.specdojo.org/
 - 作業 3（オーケストレーター）: 上の案を利用者の承認のもとで `deploy.yml` へ反映し、この変更を含む develop を `site/next` へ進めて `/next/` を組み立て、[[opr-docs-site-publishing|運用手順: 文書のサイトの公開]] の「公開した後の確かめ」の 5 を行う。
 - 親の検証（cli の `typecheck`・`lint-ts`・`test-unit`・`test-integration` と文書の検査）の結果は runner の記録を正とする。
 
+- `/next/` の確かめ（オーケストレーター、2026-12-11、cli の deploy の run 48784438521、`site/next` は `dbd7d4c`）: build と deploy が通った。`/next/ja/projects/prj-0001/`・`/next/ja/projects/prj-0002/` は 404 で project の文書は載っていない。`/next/ja/product/specdojo-lp/` は 200 で、LP の `tsd-index`・`tsd-cloudflare-workers` が載る。サイドバーは cli の文書で「プロダクト: cli」、LP の文書で「プロダクト: lp」の区画になる。上のメニューの「プロジェクト」は `https://projects.specdojo.org/ja/projects/prj-0001/020-project-definition/prj-overview.html` を指し、製品の文書の `[[prj-0001:...]]`（例: `bps-derived-project-scoped`）は projects.specdojo.org の個票のページを指す。
+- 気づいたこと: LP の入口のページの見出しは「プロダクト: specdojo-lp」で、サイドバーの「プロダクト: lp」と呼び方が揃っていない。動きの問題ではないため、この項目では直さない。stable は次のリリースまで今の版のまま。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-mjmj-keep-lp-product-docs-on-docs-site|PJR-MJMJ]]（prj-0002 からの依頼。この項目で対応する）

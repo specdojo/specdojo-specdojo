@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6w0g-routine-sync-migration-tolerance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-11T22:39:12Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T23:58:59Z"
+  conclusion: branch-merge は routine の範囲の衝突を routine の版で解き、branch-guard は routine のブランチを初めて取り込む前の commit の routine の記録を違反にしない（cli 991a3ae、未 push）。prj-0001 の guard と merge が通った
   derived_from:
     - PJR-16NY
 ---
@@ -39,12 +41,12 @@ sync/routine を使い始める前に develop へ commit した routine の記�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                      | 担当                  | 状態 | メモ                                                                                                 |
-| --- | ------------------------------------------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------------------------------------- |
-| 1   | branch-merge で routine の範囲の衝突を routine の版で解く                 | executor              | done | `cli:src/shared/register-merge.ts` の `resolveRoutineConflicts`                                      |
-| 2   | branch-guard の範囲の検査で移行の前の commit を外し、結合テストで確かめる | executor              | done | `routineIntakeDetector` と `cli:tests/src/register/register-routine-migration.integration.test.ts`   |
-| 3   | リファレンスと CHANGELOG を書く                                           | executor              | done | command-reference の branch-merge・branch-guard の段落と `[Unreleased]` の不具合修正                 |
-| 4   | cli の develop へ取り込み、prj-0001 で merge と guard を確かめる          | specdojo-orchestrator | open | executor は cli の取り込みと prj-0001 の実リポジトリでの実行ができないため、オーケストレーターが行う |
+| No  | 作業                                                                      | 担当                  | 状態 | メモ                                                                                                                                                                                                                          |
+| --- | ------------------------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | branch-merge で routine の範囲の衝突を routine の版で解く                 | executor              | done | `cli:src/shared/register-merge.ts` の `resolveRoutineConflicts`                                                                                                                                                               |
+| 2   | branch-guard の範囲の検査で移行の前の commit を外し、結合テストで確かめる | executor              | done | `routineIntakeDetector` と `cli:tests/src/register/register-routine-migration.integration.test.ts`                                                                                                                            |
+| 3   | リファレンスと CHANGELOG を書く                                           | executor              | done | command-reference の branch-merge・branch-guard の段落と `[Unreleased]` の不具合修正                                                                                                                                          |
+| 4   | cli の develop へ取り込み、prj-0001 で merge と guard を確かめる          | specdojo-orchestrator | done | 差分（境目は履歴で判定・routine の範囲の衝突だけを routine の版で解く）と結合テスト 2 件を確かめ、cli の develop へ 991a3ae で取り込んだ（未 push）。prj-0001 で branch-guard --range 306dada8..HEAD と branch-merge が通った |
 
 ## 5. 対応結果
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-m53w-release-prep-register-update-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-11T13:36:08Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T14:00:33Z"
+  conclusion: register update の新しいオプションを、オーケストレーターの本文と 3 つの skill（写しは orchestrator:sync で生成）・CHANGELOG に反映し、update が設定のキーの書き方（repos[].・projects[].）の行も設定の手直しとして示すようにした（cli 8b17d68 ほか）
   derived_from:
     - PJR-5P8Q
   commit_type: docs

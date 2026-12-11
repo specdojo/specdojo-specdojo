@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6w0g-routine-sync-migration-tolerance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-11T22:39:12Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T23:58:59Z"
+  conclusion: branch-merge は routine の範囲の衝突を routine の版で解き、branch-guard は routine のブランチを初めて取り込む前の commit の routine の記録を違反にしない（cli 991a3ae、未 push）。prj-0001 の guard と merge が通った
   derived_from:
     - PJR-16NY
 ---

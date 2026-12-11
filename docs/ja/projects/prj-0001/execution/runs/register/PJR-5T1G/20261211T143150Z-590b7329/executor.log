@@ -1,0 +1,13 @@
+executor からの再開の確かめで、プロダクトのリポジトリの対象の対応の `path` が接頭辞なしでも一致するように直しました。テストは書きましたが、実行していません。サンドボックスでは動かさず、親の検証に任せています。
+
+- **修正:** `cli:src/exec/evidence.ts` の `validateResumedTargetCoverage` を変えました。対象が `cli:` のような接頭辞つきで、対応の `path` が接頭辞なしのとき、対象の接頭辞を付けて変わったファイルの一覧（`cli:docs/...` の形）と照らします。
+- **今までどおりの扱い:** 接頭辞つきの `path` と、接頭辞なしの対象（project のリポジトリ）は変えていません。対象と違う接頭辞の `path`（対象 `cli:` に `vscode:...`）は一致させません。
+- **テスト:** `cli:tests/src/exec/evidence.test.ts` に 4 ケースを足しました。PJR-YYHB の 2 回目で起きた形、接頭辞つきの `path`、project の対象、接頭辞の食い違いです。
+- **CHANGELOG:** `cli:CHANGELOG.md` の `[Unreleased]` の不具合修正に、利用者の目線で 1 行足しました。
+- **個票:** 個票の「対応結果」と「関連ドキュメント」を埋めました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Qualified unprefixed target_coverage paths with the target's repo prefix in validateResumedTargetCoverage; added unit tests and a CHANGELOG line; updated the ticket.","handoff":["The new unit tests were not run in the agent sandbox. Confirm them through the parent validations (cli:test-unit, cli:typecheck, cli:lint-ts, cli:test-integration)."],"validations":[{"command":"npm run test:unit (in cli)","status":"not_run","summary":"Parent validation; the result from the parent runner is authoritative."}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

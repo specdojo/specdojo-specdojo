@@ -370,6 +370,10 @@ cli の docs-site（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働く）に�
 
 - 4 回目の確かめ（オーケストレーター、2026-12-11）: `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md`（新規 193 行）が、onamae.com（登録）→ Cloudflare（ネームサーバー・DNS・公開の入口）→ GitHub Pages（origin）の構成、採用設定の一覧、初期の準備の手順（ネームサーバー・verified domain・CNAME・Pages）、動作確認を担い手付きで書いていることを見た。確かめられない値（ネームサーバーの名前、契約の更新、proxy の有無、SSL/TLS のモード、DNSSEC）は `_TODO_` で残っている。`opr-docs-site-publishing`・`ifd-specdojo`・`tsd-index` も合わせて直っている。参考: 2026-12-11 に `curl -sI https://docs.specdojo.org/` の応答は `server: GitHub.com` で `cf-ray` が無く、今は Cloudflare の proxy を通っていない（DNS only）と見られる。cli の develop へ `d49dc9e` で取り込んだ（push していない）。
 
+- workflow の反映（オーケストレーター、2026-12-11）: 利用者の承認を得て `.github/workflows/publish-project-docs.yml`（5.4 の案のまま）と `.gitignore` の 5 行を `feature/prj-0001/publish-project-docs`（`20ff7d09`）で入れ、`project/prj-0001/develop` へ取り込んで push した（`0893bf48`）。cli の develop（`9a8a5c1`）も先に push した。
+- 最初の実行（run 48771184534、push のきっかけ）: build は通った（2 分 46 秒、最大のメモリ約 4.8 GB、ページ 1,970、解決されない wikilink は 5.10 と同じ 3 件）。deploy は specdojo-specdojo の Pages が未設定のため 404 で止まった。利用者が GitHub と DNS を設定した後に手動で実行する。
+- tsd-docs-site-hosting に方針の値（DNS only・DNSSEC を使わない・ネームサーバー）を書き、外から見えない値を「非公開で管理する値」に分けた（cli `e496765`）。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-dk3q-split-product-repository]]: 分割の方針（案 E）。

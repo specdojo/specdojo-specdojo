@@ -68,16 +68,16 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                                                  | 担当                  | 状態 | メモ                                                                                            |
-| --- | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------- |
-| 1   | 載せるもの・載せないものとリンク先の扱いを決め、要れば docs-site に設定を足す                                         | executor              | done | cli の docs-site に `SPECDOJO_DOCS_SCOPE=projects` を足した。docs-site の単体テストは手元で通過 |
-| 2   | CI と同じ並びの clone から手元で組み立て、結果を書く                                                                  | executor              | done | executor の sandbox で流せず、オーケストレーターが流した（対応結果の「手元の組み立ての結果」）  |
-| 3   | workflow・設定・package.json の案と、GitHub・DNS の設定の手順を書く                                                   | executor              | done | 保護された設定は変えず、案を対応結果に書いた                                                    |
-| 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる                                                       | specdojo-orchestrator | open | 反映は利用者の承認の後。先に docs-site の新しい版の公開が要る                                   |
-| 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | done | 対応結果の「2 回目の対応」。docs-site の単体テストは手元で通過                                  |
-| 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | done | 90 件から 3 件。残りはどこにも無い id への古い参照（対応結果）                                  |
-| 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | done | cli `80538ce` まで。develop へ `ee22635` で取り込み（未 push）                                  |
-| 8   | 4 回目: tsd-docs-site-hosting を書き、opr・ifd・tsd-index・カタログを合わせる                                         | executor              | done | 対応結果の「4 回目の対応」。未確定の値は利用者が確かめる                                        |
+| No  | 作業                                                                                                                  | 担当                  | 状態 | メモ                                                                                                                                        |
+| --- | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 載せるもの・載せないものとリンク先の扱いを決め、要れば docs-site に設定を足す                                         | executor              | done | cli の docs-site に `SPECDOJO_DOCS_SCOPE=projects` を足した。docs-site の単体テストは手元で通過                                             |
+| 2   | CI と同じ並びの clone から手元で組み立て、結果を書く                                                                  | executor              | done | executor の sandbox で流せず、オーケストレーターが流した（対応結果の「手元の組み立ての結果」）                                              |
+| 3   | workflow・設定・package.json の案と、GitHub・DNS の設定の手順を書く                                                   | executor              | done | 保護された設定は変えず、案を対応結果に書いた                                                                                                |
+| 4   | 案を反映し、利用者が GitHub・DNS を設定した後に公開して確かめる                                                       | specdojo-orchestrator | done | workflow を反映し（0893bf48）、利用者の GitHub・DNS・Enforce HTTPS の設定の後に公開して確かめた（run 48773123895）。docs-site は案 B のまま |
+| 5   | 2 回目: 古い project の ID 付きの参照・ページの無い SpecDojo の文書・同じ id の扱いを直し、workflow の案を案 B に直す | executor              | done | 対応結果の「2 回目の対応」。docs-site の単体テストは手元で通過                                                                              |
+| 6   | 2 回目: 手元で組み立て直し、解決されない wikilink が 0 件になることを確かめる                                         | specdojo-orchestrator | done | 90 件から 3 件。残りはどこにも無い id への古い参照（対応結果）                                                                              |
+| 7   | 3 回目: 設計書 ifd-specdojo を更新し、運用手順 opr-docs-site-publishing を作る                                        | executor              | done | cli `80538ce` まで。develop へ `ee22635` で取り込み（未 push）                                                                              |
+| 8   | 4 回目: tsd-docs-site-hosting を書き、opr・ifd・tsd-index・カタログを合わせる                                         | executor              | done | 対応結果の「4 回目の対応」。未確定の値は利用者が確かめる                                                                                    |
 
 ## 5. 対応結果
 

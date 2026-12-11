@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-11T12:58:30Z"
+  completed_at: "2026-12-11T13:20:47Z"
+  conclusion: "取り込んだ製品の入口のページの見出しを、サイドバーと同じ productSectionText で「プロダクト: `<label>`」にした（cli fa79f64）"
   derived_from:
     - PJR-2TQS
   commit_type: fix

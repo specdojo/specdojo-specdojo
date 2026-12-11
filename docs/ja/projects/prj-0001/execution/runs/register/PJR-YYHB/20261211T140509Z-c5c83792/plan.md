@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-11T14:15:47.791Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の cli:typecheck が失敗した。`packages/docs-site/.vitepress/register-item-paths.ts` の 1 行目の相対の import に拡張子 `.js` を付ける（TS2835）。`tests/packages/docs-site/register-item-paths.test.ts` の 38 行目の引数に型を書く（TS7006）。直した後に `npx tsc -b --noEmit` が通ることを確かめる。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

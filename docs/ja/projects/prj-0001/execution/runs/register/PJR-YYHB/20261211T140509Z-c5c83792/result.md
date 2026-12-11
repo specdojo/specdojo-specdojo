@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-YYHB/20261211T140509Z-c5c83792/plan.md
   started_at: "2026-12-11T14:05:15.977Z"
-  completed_at: "2026-12-11T14:12:21.032Z"
+  completed_at: "2026-12-11T14:16:15.815Z"
   agent: sonnet-executor
-  block_reason: "parent validation failed: cli:typecheck"
+  block_reason: "resumed executor target path is absent from the cumulative worktree diff: cli:docs/ja/product/090-operations/opr-docs-site-publishing.md (docs/ja/product/090-operations/opr-docs-site-publishing.md); s…"
 ---
 
 # Edit Result

@@ -1,0 +1,41 @@
+修正を入れ、関連する結合テスト 4 ファイル（20 件）が手元ですべて通りました。cli の develop への取り込みと、prj-0001 での確認（作業内容の 4）はオーケストレーターの担当のため、まだ行っていません。そのため `completion_status` は `complete` にしています。
+
+**`register branch-merge`**
+- routine のブランチの merge が衝突し、衝突したファイルがすべて routine の範囲にあるときは、routine のブランチの版で解いて取り込みを終えます。add/add も含みます。routine 側で消したファイルは削除します。
+- 解いたファイルは `Resolved conflicts with <sync-branch> version ...` の行に出します。
+- register・exec-events の範囲の衝突と、範囲の外の衝突は今までどおり中止して止まります。
+- 解いた merge の commit は `--no-verify` で作ります。衝突のない merge と同じく pre-commit hook を通さないためです。prettier の `stage_fixed` が routine の版を書き換えると、guard が直接の変更と判定してしまいます。
+
+**`register branch-guard --range`**
+- 移行の前かどうかは時刻ではなく履歴で判定します。commit の履歴に routine のブランチの取り込みの merge がなければ、routine の範囲のファイルを違反にしません。これで、routine のブランチの最初の記帳より後に手で入れた ffa84fa2 も外れます。
+- 取り込みの merge とは、2 つ目以降の親が routine のブランチ自身の commit で、1 つ目の親の祖先でない merge です。
+- routine のブランチ自身の commit は、routine の ref の first-parent の連なりのうち、ブランチを作った元の commit より上の部分とみなします。こうしないと、feature へ develop を取り込んだ merge を取り込みと取り違えます。
+- 取り込みの後の commit の直接の変更は、今までどおり違反になります。
+
+**取り込みがまだ一度もない間の扱い**
+- 完了条件の「初めて取り込まれるより前」のとおり、その間は `--range` で routine の範囲を見ません。
+- その間の新しい直接の変更は、pre-commit の `--staged` の検査が今までどおり止めます。
+
+**結合テスト**
+- 手元の bare リポジトリを remote にした新しいテスト（`cli:tests/src/register/register-routine-migration.integration.test.ts`）で、手で commit した記録を routine の最初の記帳の前と後に 1 件ずつ用意しました。
+- 次の点を確かめています。
+  - 取り込みの前の guard と、add/add を routine の版で解く `branch-merge` が通る。
+  - 移行の前からの範囲の guard が通る。
+  - 取り込みの後の直接の commit だけが違反になる。
+  - register の範囲の衝突は今までどおり止まる。
+
+リファレンスと CHANGELOG の `[Unreleased]` にも、移行の前の記録の扱いを書きました。個票の作業内容 1〜3 を `done` にし、対応結果と関連ドキュメントを埋めています。
+
+変更したファイル：
+- `cli:src/shared/register-merge.ts`
+- `cli:src/register/branch-commands.ts`
+- `cli:tests/src/register/register-routine-migration.integration.test.ts`（新規）
+- `cli:docs/ja/specdojo/references/command-reference.md`
+- `cli:CHANGELOG.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-6w0g-routine-sync-migration-tolerance.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"branch-merge は routine の範囲の衝突（add/add を含む）を routine のブランチの版で解いて、解いたファイルを出力する。branch-guard --range は、routine の取り込みの merge を履歴に含まない commit の routine の範囲を違反にしない。結合テストを足し、リファレンス・CHANGELOG・個票を更新した。cli の取り込みと prj-0001 での確認（作業内容の 4）はオーケストレーターに残す。","handoff":["作業内容の 4: 取り込んだ cli で、prj-0001 の `register branch-merge` と `register branch-guard --range 306dada8..HEAD` が通ることをオーケストレーターが確かめる。branch-merge は watch-scan-20261211T150000Z.md などを routine の版で解き、`Resolved conflicts ...` の行に出すはずである。","境目の判定: commit の履歴に routine の取り込みの merge（2 つ目以降の親が routine のブランチ自身の commit で、1 つ目の親の祖先でないもの）がなければ、移行の前として routine の範囲を外す。取り込みがまだ一度もない間は、range の検査は routine の範囲を見ない。その間の直接の変更は `--staged` の pre-commit の検査が止める。","解いた merge の commit は `--no-verify` で作る（衝突のない merge と同じく pre-commit hook を通さない。prettier の `stage_fixed` が routine の版を書き換えると guard の違反になるため）。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/register/register-routine-migration.integration.test.ts tests/src/register/register-branch-merge.integration.test.ts tests/src/routine/routine-sync.integration.test.ts tests/src/register/multi-developer.integration.test.ts","status":"passed","summary":"cli で関連する結合テスト 4 ファイル 20 件が通過（親の test-integration の全体実行が正）"},{"command":"npx prettier --write src/shared/register-merge.ts src/register/branch-commands.ts tests/src/register/register-routine-migration.integration.test.ts","status":"passed","summary":"cli の変更した TypeScript を整形"},{"command":"npx prettier --check CHANGELOG.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"cli の変更した Markdown は整形済み"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-6w0g-routine-sync-migration-tolerance.md","status":"passed","summary":"個票を整形"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json にこの script がない","reason":"project リポジトリの package.json に validate:history-links の script が存在しない（npm error Missing script）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

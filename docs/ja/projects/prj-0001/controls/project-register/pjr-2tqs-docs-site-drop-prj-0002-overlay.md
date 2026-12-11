@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2tqs-docs-site-drop-prj-0002-overlay
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-10T12:13:29Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-11T12:58:15Z"
+  conclusion: docs.specdojo.org/next から prj-0002 の project の文書を外し、specdojo-lp を製品のリポジトリとして取り込んだ。サイドバーはプロダクト（cli・lp）ごとの区画、メニューと project への wikilink は projects.specdojo.org を指す。stable には次のリリースで出る
   depends_on:
     - PJR-56GF
 ---

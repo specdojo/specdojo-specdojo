@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-10T21:59:21Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-11T11:12:00Z"
+  conclusion: register update に --work-row・--work-add・--append(-file) を足し、cli の develop へ取り込んだ（9a8a5c1）
   commit_type: feat
   commit_scope: register
 ---
@@ -43,11 +45,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当                  | 状態 | メモ                                                                                              |
-| --- | ----------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------- |
-| 1   | 表の行の更新・追加と節の追記を register update に足す | executor              | done | `cli:src/register/ticket-edit.ts` ほかに実装                                                      |
-| 2   | コマンドリファレンスとテストを足す                    | executor              | done | リファレンスと `work-rows.test.ts` を追加                                                         |
-| 3   | 実物で確かめ、cli の develop へ取り込む               | specdojo-orchestrator | open | 実物で確かめた（対応結果）。cli の develop への取り込みは register のコードのため利用者の承認待ち |
+| No  | 作業                                                  | 担当                  | 状態 | メモ                                                                                       |
+| --- | ----------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------ |
+| 1   | 表の行の更新・追加と節の追記を register update に足す | executor              | done | `cli:src/register/ticket-edit.ts` ほかに実装                                               |
+| 2   | コマンドリファレンスとテストを足す                    | executor              | done | リファレンスと `work-rows.test.ts` を追加                                                  |
+| 3   | 実物で確かめ、cli の develop へ取り込む               | specdojo-orchestrator | done | 実物で確かめ、cli の develop へ 9a8a5c1 で取り込んだ。tests/src/register は 691 件が通った |
 
 ## 5. 対応結果
 

@@ -9,8 +9,10 @@ specdojo:
   item_type: todo
   item_status: open
   priority: high
+  difficulty: medium
   owner: DEV
   registered_at: "2026-12-11T14:03:48Z"
+  due_on: "2026-12-12"
   derived_from:
     - PJR-56GF
   commit_type: perf
@@ -31,13 +33,20 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `SPECDOJO_DOCS_SCOPE=projects` の組み立て（projects.specdojo.org）で、サイドバーの「プロジェクト登録簿」の下に個票（`controls/project-register/pjr-*.md`）を 1 件ずつ並べない。登録簿の一覧（`pjr-index`）と集計ビュー（`pjr-views-by-*`）への入口は今までどおり残す。個票のページそのものは組み立てて公開し、一覧・集計ビュー・wikilink・検索から開ける。
+- 既定の組み立て（docs.specdojo.org・`/next/`）と、手元の `docs:dev` の動きは変えない。どの範囲の組み立てで外すかを、`cli:packages/docs-site/.vitepress/` の既存の除外（`exec-record-paths.ts` の実行記録の除外など）と同じ形で 1 か所に定め、理由をコメントに書く。
+- 個票のページを開いたとき、サイドバーで「プロジェクト登録簿」の区画が開き、一覧への入口が見える（どこにいるかが分かる）。前後のページ（prev / next）のリンクが、外した個票の間で壊れない。
+- 外すことを、サイドバーを組み立てる関数のユニットテストで確かめる。projects の範囲では個票の項目が無く一覧の入口がある場合と、既定の範囲では今までどおり個票が並ぶ場合の両方を確かめる。
+- 手元での組み立て直しと、個票のページの大きさ・成果物の大きさの確かめは、オーケストレーターが行う（目安: 個票のページが 100 KB 未満、成果物が 50 MB 未満）。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）と文書の検査が通る。運用手順 `opr-docs-site-publishing` の、サイドバーと配置の待ち時間（30 分に延ばした件）の記述を合わせる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                      | 担当                  | 状態 | メモ |
+| --- | --------------------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | projects の範囲でサイドバーから個票を外し、テストを足す   | executor              | open | -    |
+| 2   | 運用手順の記述を合わせる                                  | executor              | open | -    |
+| 3   | 手元で組み立てて大きさを確かめ、cli の develop へ取り込む | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 

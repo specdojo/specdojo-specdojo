@@ -40,6 +40,8 @@ prj-0001 の利用者の判断（2026-12-10）で、docs.specdojo.org は製品�
 - 気づいた別の件（LP のリンクが旧リポジトリの置き場を指す）は PJR-QN3P で扱う。
 - specdojo-lp の製品の文書は、projects.specdojo.org ではなく docs.specdojo.org にプロダクトごとのメニュー（cli・lp）で載せる（indie の判断、2026-12-10）。PJR-2TQS で LP の製品の文書を外さないよう、prj-0001 の PJR-MJMJ で依頼した。
 
+- PJR-MJMJ の 3 つの依頼は prj-0001 の利用者がすべて受け、PJR-2TQS で反映された（2026-12-11 close）。確かめた結果（2026-12-11）: <https://docs.specdojo.org/next/ja/projects/prj-0002/> は 404、<https://docs.specdojo.org/next/ja/product/specdojo-lp/> は 200、<https://projects.specdojo.org/ja/projects/prj-0002/> と運用メモのページは 200。LP の製品の文書が stable に出るのは cli の次のリリースから。運用メモの「ブランチと置き場」は書き直し済み（2881e792）。
+
 ## 5. 関連ドキュメント
 
 - [[prj-0002:pm-orchestrator-playbook]]: PJR-2TQS の後に書き直す運用メモ

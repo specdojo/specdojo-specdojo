@@ -1,0 +1,37 @@
+6 ファイルはどれも責務ごとに分け終え、どのファイルも `max-lines` の上限（空行・コメントを除いて 1,000 行）を下回る見込みです。ただし typecheck・lint-ts・単体テスト・結合テストはまだ流しておらず、親の検証で確かめる必要があります。
+
+**分割の内容（cli）**
+
+処理の本体は書き換えずに範囲ごと移し、元のファイルから公開名を再 export しています。呼び出し側とテストは変えていません。
+
+| 元のファイル | 移した先 | 移したもの | 分割後の行数（空行・コメント除く） |
+| --- | --- | --- | --- |
+| `cli:src/exec/run/job.ts` | `cli:src/exec/run/job-command.ts`（新規） | command Job の実行（`runCommandJobMode`） | 839 / 275 |
+| `cli:src/exec/run/schedule-task.ts` | `cli:src/exec/run/schedule-integrate.ts`（新規） | 統合の段（commit・merge・merge 済みの後処理・`integrationBlockReason` など） | 908 / 288 |
+| `cli:src/register/create-commands.ts` | `cli:src/register/update-command.ts`、`cli:src/register/command-options.ts`（新規） | `registerUpdateCommand` と、add・update で共有するオプション処理・`--batch` | 402 / 677 / 124 |
+| `cli:src/exec/run/register-worktree.ts` | `cli:src/exec/run/register-finalize.ts`（新規） | 成果物の統合と状態遷移（`finalizeRegisterWorktreeRun`） | 558 / 540 |
+| `cli:src/exec/results.ts` | `cli:src/exec/result-reporter-body.ts`（新規） | reporter の出力から result の本文を描く部分と `APPROACH_SECTION_HEADING` | 600 / 445 |
+| `cli:src/exec/parent-validation.ts` | `cli:src/exec/parent-validation-gate.ts`（新規） | 親の検証の同時実行の枠 | 921 / 102 |
+
+- **動きへの影響:** `schedule-task.ts` は 900 行を超える `runPreparedTask` 1 つが中心なので、関数の中の統合の段を 3 つの関数（`finishAlreadyMergedIntegration`・`commitTaskWorktrees`・`mergeTaskWorktrees`）に切り出して呼び出しに置き換えました。どれも局所の状態を書き換えず、渡す値も後から代入し直されないため、動きは変わらないはずです。
+- **`parent-validation.ts`:** 実際の行数は 1,065 行ありますが、空行・コメントを除くと 921 行です。
+- **配置と依存:** 新しいファイルはすべて既存のディレクトリに置いたので、`srcFeatureDirectories` と依存の向きの決まりはそのままです。新しいファイルは元のファイルを読まないので、循環は増えていません。
+
+**個票の更新**
+
+- 作業内容の 1 行目を `done` にしました。2 行目（develop への取り込み）はオーケストレーターの担当なので `open` のままです。
+- 対応結果に、分けた先のファイルと責務の表・残課題を書き、関連ドキュメントの `_TODO_` を埋めました。
+- 再 export だけのファイルは新しく作っていません。
+- カタログの `evidence_refs` が指す 2 件については、参照先の案を個票に書きました。カタログ自体は変えていません。
+
+**検証**
+
+- 変えた cli の 13 ファイルと個票に prettier をかけ、`results.ts` と `result-reporter-body.ts` の 2 件が整形されました。個票は prettier の検査と markdownlint を通っています。
+- ESLint・tsc・テストは sandbox で流していません。分割で使わなくなった import は grep で照合して外しました。行数は空行と `//` コメント行を除いた概数で、元ファイルを同じ方法で数えた値は PJR-K02Q の個票の値と一致しています。
+- `npm run validate:history-links` は、このリポジトリの `package.json` にスクリプトがないため対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli の 6 ファイル（`job.ts`・`schedule-task.ts`・`create-commands.ts`・`register-worktree.ts`・`results.ts`・`parent-validation.ts`）を責務ごとに分け、新しいファイル 7 件（`job-command.ts`・`schedule-integrate.ts`・`update-command.ts`・`command-options.ts`・`register-finalize.ts`・`result-reporter-body.ts`・`parent-validation-gate.ts`）を作った。元のファイルは移した公開名を再 export し、import の入口を保った。呼び出し側とテストは変えていない。空行と `//` コメントを除いた行数の概数は、どのファイルも 1,000 行より少ない（最大は `parent-validation.ts` の 921 行）。個票 `pjr-qkgn-split-remaining-large-src-files.md` の作業内容・対応結果・関連ドキュメントを更新した。","handoff":["`max-lines` に当たらないこと、未使用の import が無いこと、テストの期待値が変わらないことは、親の検証（`cli:typecheck`・`cli:lint-ts`・`cli:test-unit`・`cli:test-integration`）で確かめる。executor は ESLint・tsc・Vitest を流していない。行数は空行と `//` コメントの行を除いた grep の概数で、元のファイルの数は PJR-K02Q の個票の値と一致した。","`schedule-task.ts` は `runPreparedTask` の finalize の中の統合の段を、局所の状態を書き換えない 3 つの関数（`finishAlreadyMergedIntegration`・`commitTaskWorktrees`・`mergeTaskWorktrees`、`cli:src/exec/run/schedule-integrate.ts`）として切り出し、呼び出しに置き換えた。引数は呼び出しの時点の値で、どれも以後に代入し直されない。取り込みの前に差分を確かめるとよい。","成果物カタログの参照の案（カタログは変えていない）: `prj-0001:dct-data-model-stsd` の `cli:src/register/create-commands.ts` は起票の処理だけを持つようになった。update の処理は `cli:src/register/update-command.ts` へ移ったため、update 用の参照を足す案。`prj-0001:dct-test-specs` の `cli:src/exec/run/job.ts`（2 か所）は入口の `runJobMode` が残るため有効。必要なら `cli:src/exec/run/job-command.ts` を足す。再 export だけのファイルは新しく作っていない。","個票の作業内容の 2 行目（確かめて cli の develop へ取り込む、specdojo-orchestrator）は `open` のまま残した。"],"validations":[{"command":"npx prettier --write (cli の変えた 13 ファイルと個票)","status":"passed","summary":"`results.ts`・`result-reporter-body.ts`・個票を整形した。ほかの 11 ファイルは変化なし"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-qkgn-split-remaining-large-src-files.md","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-qkgn-split-remaining-large-src-files.md","status":"passed","summary":"指摘なし"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"このスクリプトが project の package.json に無い","reason":"project repository の package.json に validate:history-links スクリプトが定義されていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

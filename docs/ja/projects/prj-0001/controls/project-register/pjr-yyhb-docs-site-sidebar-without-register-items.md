@@ -42,15 +42,19 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                      | 担当                  | 状態 | メモ |
-| --- | --------------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | projects の範囲でサイドバーから個票を外し、テストを足す   | executor              | open | -    |
-| 2   | 運用手順の記述を合わせる                                  | executor              | open | -    |
-| 3   | 手元で組み立てて大きさを確かめ、cli の develop へ取り込む | specdojo-orchestrator | open | -    |
+| No  | 作業                                                      | 担当                  | 状態 | メモ                                                                                         |
+| --- | --------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------------- |
+| 1   | projects の範囲でサイドバーから個票を外し、テストを足す   | executor              | done | `register-item-paths.ts` を足し `config.mts` の `transformSidebar` から呼ぶ。テスト 9 件通過 |
+| 2   | 運用手順の記述を合わせる                                  | executor              | done | `opr-docs-site-publishing` の組み立て・公開の段に追記                                        |
+| 3   | 手元で組み立てて大きさを確かめ、cli の develop へ取り込む | specdojo-orchestrator | open | オーケストレーターの担当（executor は組み立て直しと取り込みをしない）                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: `SPECDOJO_DOCS_SCOPE=projects` の組み立てでだけ、サイドバーから個票（`controls/project-register/pjr-*.md`）の項目を外した。`pjr-index` と `pjr-views-by-*` への入口は残し、「プロジェクト登録簿」の区画は `collapsed: false` にして、個票のページを開いても一覧への入口が見えるようにした。外す規則は `cli:packages/docs-site/.vitepress/register-item-paths.ts` の 1 か所に定め、理由をコメントに書いた。既定の範囲と `docs:dev` は変えていない。
+- prev / next: 個票はサイドバーの項目に無いため、VitePress はそのページに prev / next を出さない（リンクは壊れない）。個票のページ自体は従来どおり組み立てる。
+- テスト: `cli:tests/packages/docs-site/register-item-paths.test.ts` で、projects の範囲では個票が無く一覧の入口がある場合と、既定の範囲では 4 項目が残る場合を確かめた。
+- 運用手順: `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md` の「workflow の段の要点」に、サイドバーの扱いと、配置の待ち時間を 30 分に延ばした件を書いた。
+- 残課題: 手元での組み立て直しと、個票のページ（目安 100 KB 未満）・成果物（目安 50 MB 未満）の大きさの確かめ、cli の develop への取り込みは、オーケストレーターが行う。`transformSidebar` の呼び出しは実際の組み立てで確かめていない（純粋関数のテストのみ）。
 
 ## 6. 関連ドキュメント
 

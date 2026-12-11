@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xzzm-routine-sync-branch-lease
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-11T14:37:51Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T15:26:58Z"
+  conclusion: 同期の種類 routine（reports/・watch/）と、sync/routine への fast-forward の push での実行の取り合い・期限（既定 6h）・--force を足した。runs/job/ は範囲の外で、扱いは別の項目で決める
   commit_type: feat
   commit_scope: routine
 ---
@@ -43,12 +45,12 @@ cron の routine の記録（報告・job の実行記録・watch の記録）�
 
 ## 4. 作業内容
 
-| No  | 作業                                                         | 担当                  | 状態 | メモ                                                                    |
-| --- | ------------------------------------------------------------ | --------------------- | ---- | ----------------------------------------------------------------------- |
-| 1   | 同期の種類 routine と routine の記帳を足す                   | executor              | done | `SYNC_BRANCH_KINDS` に `routine` を足し、範囲・記帳・取り込みを実装した |
-| 2   | 実行の取り合いと期限・`--force` を足し、結合テストで確かめる | executor              | done | `cli:src/routine/sync.ts` と結合テスト 6 件（3 回流して安定）           |
-| 3   | 設定とコマンドのリファレンス・CHANGELOG を書く               | executor              | done | 設定・コマンドのリファレンスと `[Unreleased]` に書いた                  |
-| 4   | 確かめて cli の develop へ取り込む                           | specdojo-orchestrator | open | executor の担当外。親の検証の後にオーケストレーターが取り込む           |
+| No  | 作業                                                         | 担当                  | 状態 | メモ                                                                                                                                                                                                                |
+| --- | ------------------------------------------------------------ | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 同期の種類 routine と routine の記帳を足す                   | executor              | done | `SYNC_BRANCH_KINDS` に `routine` を足し、範囲・記帳・取り込みを実装した                                                                                                                                             |
+| 2   | 実行の取り合いと期限・`--force` を足し、結合テストで確かめる | executor              | done | `cli:src/routine/sync.ts` と結合テスト 6 件（3 回流して安定）                                                                                                                                                       |
+| 3   | 設定とコマンドのリファレンス・CHANGELOG を書く               | executor              | done | 設定・コマンドのリファレンスと `[Unreleased]` に書いた                                                                                                                                                              |
+| 4   | 確かめて cli の develop へ取り込む                           | specdojo-orchestrator | done | 差分と結合テストの 6 つの場合を確かめ、cli の develop へ 1265226 で取り込んだ。取り込んだ develop（cli 1265226）で dist・型・ESLint（エラー 0）・ユニット 5,791 件・結合 845 件が通った（2026-12-12 未明、未 push） |
 
 ## 5. 対応結果
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qkgn-split-remaining-large-src-files
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-10T22:15:01Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T15:26:27Z"
+  conclusion: 残りの 6 件を 13 ファイルに分け、どれも max-lines に当たらない。テストの期待値は変えていない。カタログの evidence_refs の参照先の案 2 件は対応結果 5.2（反映は利用者の判断）
   derived_from:
     - PJR-K02Q
   commit_type: refactor
@@ -40,10 +42,10 @@ NAM-10 の残り。job.ts・schedule-task.ts・create-commands.ts・register-wor
 
 ## 4. 作業内容
 
-| No  | 作業                               | 担当                  | 状態 | メモ                                                                                   |
-| --- | ---------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------- |
-| 1   | 6 件のファイルを責務ごとに分ける   | executor              | done | 2026-12-11 の executor の run で 6 件を分けた。分けた先は対応結果の表                  |
-| 2   | 確かめて cli の develop へ取り込む | specdojo-orchestrator | open | executor は commit・取り込みをしない。親の検証の結果を見てオーケストレーターが取り込む |
+| No  | 作業                               | 担当                  | 状態 | メモ                                                                                                                                                                                                                          |
+| --- | ---------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 6 件のファイルを責務ごとに分ける   | executor              | done | 2026-12-11 の executor の run で 6 件を分けた。分けた先は対応結果の表                                                                                                                                                         |
+| 2   | 確かめて cli の develop へ取り込む | specdojo-orchestrator | done | 差分で 6 件の max-lines と tests の不変を確かめ、cli の develop へ 9ef9108 で取り込んだ。取り込んだ develop（cli 1265226）で dist・型・ESLint（エラー 0）・ユニット 5,791 件・結合 845 件が通った（2026-12-12 未明、未 push） |
 
 ## 5. 対応結果
 

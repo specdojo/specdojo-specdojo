@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-56gf-project-docs-site
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-10T12:13:06Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-11T11:52:14Z"
+  conclusion: projects.specdojo.org に prj-0001・prj-0002 の project の文書を公開した（workflow publish-project-docs.yml、Cloudflare の DNS only の CNAME、Enforce HTTPS）。設計書・運用手順・tsd-docs-site-hosting を書いた。docs-site は案 B（cli の develop）のままで、公開版への切り替えは別の todo で行う。解決されない wikilink の 3 件は、どこにも無い id を古い記録が指すもので直さない
 ---
 
 # PJR-56GF specdojo-specdojo から project の文書のサイトを公開する

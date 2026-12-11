@@ -43,17 +43,55 @@ cron の routine の記録（報告・job の実行記録・watch の記録）�
 
 ## 4. 作業内容
 
-| No  | 作業                                                         | 担当                  | 状態 | メモ |
-| --- | ------------------------------------------------------------ | --------------------- | ---- | ---- |
-| 1   | 同期の種類 routine と routine の記帳を足す                   | executor              | open | -    |
-| 2   | 実行の取り合いと期限・`--force` を足し、結合テストで確かめる | executor              | open | -    |
-| 3   | 設定とコマンドのリファレンス・CHANGELOG を書く               | executor              | open | -    |
-| 4   | 確かめて cli の develop へ取り込む                           | specdojo-orchestrator | open | -    |
+| No  | 作業                                                         | 担当                  | 状態 | メモ                                                                    |
+| --- | ------------------------------------------------------------ | --------------------- | ---- | ----------------------------------------------------------------------- |
+| 1   | 同期の種類 routine と routine の記帳を足す                   | executor              | done | `SYNC_BRANCH_KINDS` に `routine` を足し、範囲・記帳・取り込みを実装した |
+| 2   | 実行の取り合いと期限・`--force` を足し、結合テストで確かめる | executor              | done | `cli:src/routine/sync.ts` と結合テスト 6 件（3 回流して安定）           |
+| 3   | 設定とコマンドのリファレンス・CHANGELOG を書く               | executor              | done | 設定・コマンドのリファレンスと `[Unreleased]` に書いた                  |
+| 4   | 確かめて cli の develop へ取り込む                           | specdojo-orchestrator | open | executor の担当外。親の検証の後にオーケストレーターが取り込む           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 同期の種類: `cli:src/shared/specdojo-config.ts` の `SYNC_BRANCH_KINDS` を `register`・`exec-events`・`routine` にし、設定の schema に `sync.branches.routine.branch`（既定 `project/<project-id>/sync/routine`）を足した。種類の選び方を否定（「register 以外」など）から種類の一致へ直し、3 本のブランチ名の重複を拒む。`register_sync`（互換）には routine のブランチを作らない。
+- routine のブランチの範囲（`cli:src/shared/register-branch.ts` の `routineRecordScope`）: `execution_path` の次の 3 つ。register・exec-events と重ならない。
+  - `reports/`: 朝報告（夜のオーケストレーター・夜の結合テスト・trace stale・見張り）。
+  - `watch/`: 見張りの events・diagnoses・`watch-control.json`。
+  - `routines/`: job run の無い失敗の記録（`routines/failures/`）と取り合いの印（`routines/leases/<routine-id>/<回>.json`）。
+- 範囲から外したもの: `runs/job/`。review 付きの Job は run の記録を成果と一緒に review の worktree で commit し、develop へ merge する（`cli:src/exec/run/job.ts`）。範囲に入れると、その commit を `register-branch-guard` が止める。
+- 取り合い（`cli:src/routine/sync.ts`）: 回ごとに routine のブランチを fetch し、印が無いか期限切れなら「実行中」の印（マシンの名前・pid・取った時刻・期限）を commit して force なしで push する。push が通ったマシンだけが実行する。拒まれたら（`fetch first`・`non-fast-forward`、同時の push の `incorrect old value provided`・`cannot lock ref`）印の commit を外して取り直し、取られた回は飛ばす。完了の印がある回はどのマシンも実行しない。回は、cron では予定の時刻、interval では区切りの始まり（Unix 時刻の 0 から）、手動の `--id` では直近の予定の時刻を使う。
+- 期限: routine の `policy.lease_ttl`（`<整数><m|h|d|w>`）で決め、既定は `6h`。何時間もかかる routine（agent の exec のサイクル・夜の結合テスト）を流している間に別のマシンが取らず、止まったマシンの毎日の回をその日のうちに取り直せる長さにした。
+- 記帳: 回が終わると、作業ツリーの範囲の記録と「完了」の印（結果・終わった時刻）を、register と同じロックと専用 worktree の仕組み（`inRegisterBranchSync`・`pushRegisterBranch`）で commit して push する。30 日より前の印は記帳のときに消す。最初の実行が `register branch-push` と同じ処理でブランチを作り、送れなかった記帳も送る。
+- remote に届かないとき: その回を実行せず、標準エラー出力に `warning:` を出し、端末側の履歴に `skip_reason: lease`・`retry_pending: true` を残す（終了コード 0）。`--force` は取り合いを飛ばし、完了の印と履歴に `forced: true` を残す。`sync` が無効な project は今までどおり作業ツリーに書く。
+- 取り込みと検査: `register branch-merge` は routine のブランチを 3 番目に取り込む。ブランチがまだ無ければ `absent` で飛ばし、取り込む内容と同じ作業ツリーの写しを片づけてから merge する。違う中身の写しが残れば `deferred` で見送る。`branch-guard` は routine のブランチが手元（ローカルかリモート追跡）にできてから routine の範囲を調べる。0.15 の記録の移行が develop で範囲の記録を動かすのを止めないためである。`branch-refresh` はまだ無い routine のブランチを飛ばす。`branch-push`・`branch-check`・GitHub Actions の雛形・lefthook の pre-commit の雛形も `routine` を扱う。
+- 文書: `cli:docs/ja/specdojo/references/specdojo-config-reference.md` の `sync` の節、`cli:docs/ja/specdojo/references/command-reference.md` の `routine` と `register branch-merge` の節、`cli:CHANGELOG.md` の `[Unreleased]` に書いた。
+
+### 5.2. 確かめたこと
+
+- 結合テスト `cli:tests/src/routine/routine-sync.integration.test.ts`（手元の bare リポジトリを remote にする）。6 件とも通り、3 回流して安定していた。
+  - 2 つの複製で同じ回を同時に流すと、片方だけが実行し、記録と完了の印が remote に載る。
+  - 完了済みの回は飛ばし、`--force` だけが流し直して `forced` を残す。
+  - 期限内の「実行中」の印は飛ばし、期限切れの印は取り直す。
+  - remote に届かないときは実行せず、警告と履歴を残す。
+  - `sync` が無効なら作業ツリーに書く。
+  - `register branch-merge` が記録を取り込み、写しを片づける。
+- 単体テスト `cli:tests/src/routine/sync.test.ts`（回の名前・`lease_ttl`・push の拒否の見分け）を足した。既存のテストで 3 本目のブランチを期待に足した（`sync-branches`・`sync-worktree-root`・`sync-lock-batch`・`branch-push`）。
+- 再開（1 回目の親の検証で `typecheck` が失敗）: `cli:tests/src/routine/routine.test.ts` の履歴の鍵に `forced`、skip の内訳に `lease` を足した。schema との一致のテストが通るよう、`cli:docs/specdojo/schemas/v1/routine-run.schema.yaml` に `forced`（boolean）と `skip_reason` の `lease` を足し、データモデル `cli:docs/ja/product/010-business-specs/020-data-model/bdd-routine-definition.yaml` と `cli:docs/ja/specdojo/guides/routine-operation-guide.md` にも同じ値を書いた。`npx tsc -b --noEmit` と `routine.test.ts`（39 件）が手元で通った。
+- 同期と routine にかかわる結合テスト 34 ファイル（343 件）と、関係する単体テスト 84 ファイルが手元で通った。親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration` と文書の検査）は runner が流す。
+
+### 5.3. 残課題と判断
+
+- _ASSUMPTION_: 「記録を作業ツリーに残さず」は、記録を毎回の記帳で専用ブランチへ commit・push し、作業ツリーの写しは `register branch-merge` の取り込みで片づける、と解した。写しを消さないのは、見張り（`orchestrator watch-scan`）が前の events と比べて差分だけを足すためで、消すと取り込みまで同じ止まりを毎回書き足す。次の行動: 写しを即座に消す要否は利用者が判断する。
+- `runs/job/` は範囲の外のため、in-place の Job（`job-nightly-integration-tests` など）の run の記録は今までどおり作業ツリーに残る。次の行動: Job の run の記録の扱いを別の項目で決める。
+- `watch/watch-control.json`（見張りの停止の印）も routine の範囲に入る。routine のブランチができた後は、`orchestrator watch-pause` などで変えた印を develop で直接 commit できず、次の `routine run` の記帳で送られる。
+- prj-0001 の設定（`.specdojo/`）は変えていない。`sync.enabled: true` のため既定の `project/prj-0001/sync/routine` が使われ、設定の変更は要らない。反映の案は次のとおり。
+  - cli を取り込んだ後、`specdojo update` などで prj-0001 の `tools/specdojo-pre-commit.mjs` を雛形に合わせる（`routine` のブランチを同期ブランチとして見分けるため）。GitHub Actions の雛形は既定の名前を `project/*/sync/**` で除くため変わらない。
+  - routine のブランチは最初の `routine run` が作って push する。先に作るなら `specdojo register branch-push --project prj-0001 --sync routine` を承認を得て流す。
+  - ブランチができる前に、作業ツリーに残る範囲の記録は develop で commit するか、最初の `routine run` で記帳する。ブランチができると develop での直接の commit は guard が止める。
+  - 同じホスト名の複数の環境で cron を流すなら、`SPECDOJO_ROUTINE_HOST` で印のマシンの名前を分ける。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-config-reference|設定リファレンス]]（`sync` のキー）
+- [[specdojo:command-reference|コマンドリファレンス]]（`routine`・`register branch-merge`）

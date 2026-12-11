@@ -52,6 +52,8 @@ specdojo:
 - `cli:tests/src/exec/evidence.test.ts` に 4 ケースのユニットテストを足し、`cli:CHANGELOG.md` の `[Unreleased]` の不具合修正に 1 行足した。
 - テストの実行は親の検証（`test-unit` など）で確かめる。executor のサンドボックスでは実行していない。
 
+- オーケストレーターの確かめ（2026-12-11 夜）: 差分（`cli:src/exec/evidence.ts` の 8 行、`cli:tests/src/exec/evidence.test.ts` の 39 行、`cli:CHANGELOG.md` の 1 行）を見た。対象の接頭辞（`cli:` など）を、接頭辞の無い対応の `path` に付けてから照らす。接頭辞つきの `path`・project の対象は今までどおり。YYHB の 2 回目の形（対応の `path` が `docs/...`、変わったファイルが `cli:docs/...`）を再現するテストと、接頭辞の食い違う `path` が通らない場合のテストがある。親の検証が通った。cli の develop へ `95904f6` で取り込み、`tests/src/exec/evidence.test.ts` の 19 件が通った（push していない）。
+
 ## 6. 関連ドキュメント
 
 - `PJR-YYHB`（発生元）。

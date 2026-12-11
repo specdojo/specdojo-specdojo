@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-11T14:37:51Z"
   due_on: "2026-12-12"
-  block_reason: "parent validation failed: cli:typecheck"
   commit_type: feat
   commit_scope: routine
 ---

@@ -374,6 +374,10 @@ cli の docs-site（`SPECDOJO_DOCS_SCOPE=projects` のときだけ働く）に�
 - 最初の実行（run 48771184534、push のきっかけ）: build は通った（2 分 46 秒、最大のメモリ約 4.8 GB、ページ 1,970、解決されない wikilink は 5.10 と同じ 3 件）。deploy は specdojo-specdojo の Pages が未設定のため 404 で止まった。利用者が GitHub と DNS を設定した後に手動で実行する。
 - tsd-docs-site-hosting に方針の値（DNS only・DNSSEC を使わない・ネームサーバー）を書き、外から見えない値を「非公開で管理する値」に分けた（cli `e496765`）。
 
+- 手動の実行（run 48773123895、2026-12-11）: build と deploy が通った。利用者が Pages（Source は GitHub Actions、Custom domain は `projects.specdojo.org`）、`github-pages` の環境（`project/prj-0001/develop`）、Cloudflare の `projects` の CNAME（DNS only）を設定した後。
+- 公開した後の確かめ（運用手順の「公開した後の確かめ」、HTTP で）: 解決されない wikilink は 3 件で前の回と同じ。`/ja/specdojo/`・`/ja/product/` は 404。prj-0001 の入口が開き、サイドバーに prj-0001 と prj-0002 が出る。製品の文書への wikilink は docs.specdojo.org を指す。docs.specdojo.org の stable と `/next/` は 200。
+- 残り: HTTPS の証明書が未発行（GitHub の画面の DNS の確かめが、CNAME を足す前の否定の応答の覚え（SOA の最小値 1800 秒）で失敗していたため）。利用者が「Check again」で通した後に Enforce HTTPS を有効にする。docs.specdojo.org に新しい製品の文書（`tsd-docs-site-hosting` など）はまだ無く、そこへの wikilink は次のリリースか `site/next` の更新まで 404 になる。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-dk3q-split-product-repository]]: 分割の方針（案 E）。

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5t1g-resume-coverage-repo-prefix
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-11T14:19:00Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T14:46:16Z"
+  conclusion: executor からの再開の確かめで、対応の path を対象の接頭辞でそろえて照らすようにした（cli 95904f6、未 push）
   derived_from:
     - PJR-YYHB
   commit_type: fix

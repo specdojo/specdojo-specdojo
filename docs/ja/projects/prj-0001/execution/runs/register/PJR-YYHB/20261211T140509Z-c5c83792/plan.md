@@ -72,4 +72,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 親の検証の cli:typecheck が失敗した。`packages/docs-site/.vitepress/register-item-paths.ts` の 1 行目の相対の import に拡張子 `.js` を付ける（TS2835）。`tests/packages/docs-site/register-item-paths.test.ts` の 38 行目の引数に型を書く（TS7006）。直した後に `npx tsc -b --noEmit` が通ることを確かめる。
 
+## 再開の指示（2026-12-11T14:20:01.525Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の再開で型のエラーは直り、`npx tsc -b --noEmit` は通る。runner は対象ごとの対応（target coverage）の `path` を、変わったファイルの一覧（`cli:` などの接頭辞つき）と照らす。cli のファイルの対応の `path` は `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md` のように `cli:` を付けて書く。コードは変えなくてよい。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

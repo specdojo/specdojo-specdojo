@@ -4,44 +4,49 @@ specdojo:
   type: exec-result
   task_id: PJR-YYHB
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-YYHB/20261211T140509Z-c5c83792/plan.md
   started_at: "2026-12-11T14:05:15.977Z"
-  completed_at: "2026-12-11T14:16:15.815Z"
+  completed_at: "2026-12-11T14:22:21.191Z"
   agent: sonnet-executor
-  block_reason: "resumed executor target path is absent from the cumulative worktree diff: cli:docs/ja/product/090-operations/opr-docs-site-publishing.md (docs/ja/product/090-operations/opr-docs-site-publishing.md); s…"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- projects.specdojo.org のサイドバーから個票を 1 件ずつ並べるのをやめ、登録簿の一覧の入口だけにするための変更を行いました。
-- 具体的には、`packages/docs-site/.vitepress/register-item-paths.ts` を新規作成して `projects` の範囲でサイドバーから個票を外すロジックを実装し、`config.mts` に組み込みました。
-- また、`tests/packages/docs-site/register-item-paths.test.ts` を新規作成して、このロジックが正しく動作することを検証しました。
-- 運用手順書 `docs/ja/product/090-operations/opr-docs-site-publishing.md` に、サイドバーの扱いと配置の待ち時間を 30 分に延ばした旨を追記しました。
-- 個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-yyhb-docs-site-sidebar-without-register-items.md` を更新しました。
+- サイドバーから個票を外す変更は、前回までに入っています。今回は、`cli:` を付けたパスで `target_coverage` を作り直しました。対象の運用文書（`opr-docs-site-publishing.md`）の4項目に PJR-YYHB の記述があることを確認しました。ただし `git status` と差分が承認待ちで止まったため、差分に含まれるかは確認できていません。型エラーは前回までに直り、`npx tsc -b --noEmit` が通っています。
 
 ## 2. 変更ファイル
 
-- `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`: 運用手順書の「workflow の段の要点」に、サイドバーの扱いと、配置の待ち時間を 30 分に延ばした件を追記しました。
-- `cli:packages/docs-site/.vitepress/config.mts`: 新規作成された `register-item-paths.ts` を使用するように設定を変更しました。
-- `cli:packages/docs-site/.vitepress/register-item-paths.ts`: `projects` の範囲において、サイドバーから個票を外して一覧の入口のみにするための `filterRegisterItems` 関数を含むファイルを新規作成しました。
-- `cli:tests/packages/docs-site/register-item-paths.test.ts`: `register-item-paths.ts` の動作を検証するためのテストファイルを新規作成しました。
+- `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`: 変更
+- `cli:packages/docs-site/.vitepress/config.mts`: 変更
+- `cli:packages/docs-site/.vitepress/register-item-paths.ts`: 追加
+- `cli:tests/packages/docs-site/register-item-paths.test.ts`: 追加
 
 ## 3. 申し送り
 
-- 個票の作業 3（手元の組み立て直しと、個票のページ 100 KB 未満・成果物 50 MB 未満の確かめ、`cli` の `develop` への取り込み）はオーケストレーターの担当で `open` のままです。
-- `transformSidebar` への組み込みは実際の組み立てで確かめておらず、純粋関数の `filterRegisterItems` のテストのみです。
-- 個票のページは項目がサイドバーに無いため `prev` / `next` は出ませんが、リンクは壊れません。プロジェクト登録簿の区画は `collapsed:false` で常に開くようになります。
-- `cli` の変更: `packages/docs-site/.vitepress/register-item-paths.ts`（新規）、`config.mts`、`tests/packages/docs-site/register-item-paths.test.ts`（新規）。`project` の変更は個票のみです。
-- 個票の作業 3（手元の組み立て直しと、個票のページ 100 KB 未満・成果物 50 MB 未満の確かめ、cli の develop への取り込み）はオーケストレーターの担当で open のまま。
-- transformSidebar への組み込みは実際の組み立てで確かめておらず、純粋関数 filterRegisterItems のテストのみ。
-- 個票のページは項目がサイドバーに無いため prev / next は出ない（リンクは壊れない）。プロジェクト登録簿の区画は collapsed:false で常に開く。
-- cli の変更: packages/docs-site/.vitepress/register-item-paths.ts（新規）、config.mts、tests/packages/docs-site/register-item-paths.test.ts（新規）、docs/ja/product/090-operations/opr-docs-site-publishing.md。project の変更は個票のみ。
+- `git status` と差分を承認待ちで確認できませんでした。運用文書の差分への反映は、runner の target coverage の照合で確かめてください。
 
 ## 4. 進め方
 
-サイドバーの肥大化を防ぐため、`projects` 範囲の個票をサイドバーから除外するロジックを `register-item-paths.ts` として実装し、`config.mts` から呼び出すように変更しました。あわせて、この変更に伴う運用手順の更新と、実装のユニットテストを作成しました。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-YYHB` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch                                 | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | -------------------------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-YYHB` | `cli`      | `feature/docs-site-sidebar-without-register-items` | `exec/prj-0001-PJR-YYHB` | merged    | not applicable | `5e34365db33a4b1443d4a2c5285ddbbe1324e0d6` | 2026-12-11T14:29:35.830Z |
+| `prj-0001:PJR-YYHB` | `vscode`   | `develop`                                          | `exec/prj-0001-PJR-YYHB` | unchanged | not applicable | not applicable (no changes)                | 2026-12-11T14:29:35.830Z |
+
+<!-- markdownlint-enable MD013 -->

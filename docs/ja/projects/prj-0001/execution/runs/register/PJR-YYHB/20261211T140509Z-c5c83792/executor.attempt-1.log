@@ -1,0 +1,16 @@
+`SPECDOJO_DOCS_SCOPE=projects` の組み立てでだけ、サイドバーから個票を 1 件ずつ並べるのをやめました。実際の組み立ては走らせていないため、`transformSidebar` への組み込みは確かめられていません。個票のページと成果物の大きさの確かめ、cli の develop への取り込みは、個票の作業 3 としてオーケストレーターの担当です。
+
+- **除外の規則:** `cli:packages/docs-site/.vitepress/register-item-paths.ts` に 1 か所で定め、理由をコメントに書きました。`pjr-index` と `pjr-views-by-*` は外さず、「プロジェクト登録簿」の区画は `collapsed: false` にしています。
+- **組み込み:** `config.mts` の `transformSidebar` の最後に `filterRegisterItems` を呼びます。既定の範囲（docs.specdojo.org・`/next/`）と `docs:dev` は変えていません。
+- **prev / next:** 個票はサイドバーの項目に無いため、VitePress はそのページに prev / next を出しません。リンクが壊れることはありません。個票のページ自体は従来どおり組み立てます。
+- **テスト:** `cli:tests/packages/docs-site/register-item-paths.test.ts` を足しました。projects の範囲では個票が無く一覧の入口が残ることと、既定の範囲では 4 項目がそのまま残ることを確かめています。
+- **運用手順:** `opr-docs-site-publishing` の「workflow の段の要点」に、サイドバーの扱いと配置の待ち時間を 30 分に延ばした件を書きました。
+- **個票:** 作業内容の 1・2 を `done` にし、作業 3 は `open` のまま理由を書きました。対応結果も埋めています。
+
+`cli` の `tests/packages/docs-site` の vitest（18 ファイル・225 件）が通り、prettier も通りました。`tsc --noEmit` はエラーを出していません。`npm run lint:ts` と `npm run test:integration` などの `lint-md` 系は親の検証に任せました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"projects の範囲でサイドバーから個票を外す関数を足して transformSidebar に組み込み、テスト・運用手順・個票を更新した。","handoff":["個票の作業 3（手元の組み立て直しと、個票のページ 100 KB 未満・成果物 50 MB 未満の確かめ、cli の develop への取り込み）はオーケストレーターの担当で open のまま。","transformSidebar への組み込みは実際の組み立てで確かめておらず、純粋関数 filterRegisterItems のテストのみ。","個票のページは項目がサイドバーに無いため prev / next は出ない（リンクは壊れない）。プロジェクト登録簿の区画は collapsed:false で常に開く。","cli の変更: packages/docs-site/.vitepress/register-item-paths.ts（新規）、config.mts、tests/packages/docs-site/register-item-paths.test.ts（新規）、docs/ja/product/090-operations/opr-docs-site-publishing.md。project の変更は個票のみ。"],"validations":[{"command":"npx vitest run tests/packages/docs-site (in cli)","status":"passed","summary":"18 ファイル 225 件通過（新規 register-item-paths のテスト 9 件を含む）"},{"command":"npx prettier --check docs/ja/product/090-operations/opr-docs-site-publishing.md packages/docs-site/.vitepress/config.mts (in cli)","status":"passed","summary":"整形済み"},{"command":"npx tsc --noEmit (in cli)","status":"passed","summary":"エラー出力なし"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-yyhb-docs-site-sidebar-without-register-items.md","status":"passed","summary":"指摘なし"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

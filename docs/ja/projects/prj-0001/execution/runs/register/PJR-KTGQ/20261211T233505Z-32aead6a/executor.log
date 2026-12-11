@@ -1,0 +1,18 @@
+grade の結果と報告のサイドバー項目を、一覧ページへの入口 1 件にまとめる実装は入れました。ただ、個票のページが 100 KB 未満になったかは未確認です。この環境では組み立てと測定をしていないので、オーケストレーターが手元で組み立てて測ってください。
+
+実行したのは `tests/packages/docs-site` の単体テストで、228 件が通りました。tsc の型検査は出力が空で、エラーはありませんでした。親の検証（`lint-ts`・文書の検査など）は未実行で、runner が行います。
+
+- **まとめる処理:** `SPECDOJO_DOCS_SCOPE=projects` のときだけ、`execution/grade/` と `execution/reports/` の区画を、サイドバーでは「一覧」の入口 1 件にします。既定の組み立てと `docs:dev` は変わりません。実装は `cli:packages/docs-site/.vitepress/section-entry-pages.ts` で、`config.mts` に接続しました。
+- **一覧のページ:** `cli:packages/docs-site/.vitepress/kata-staging.ts` が、projects の範囲で各 project の `index.md` を作ります。利用側に同じファイルがあれば作りません。まとめたページ（`.md`）は一覧のページからすべて開けます。
+- **テスト:** `cli:tests/packages/docs-site/section-entry-pages.test.ts` を追加しました。projects の範囲で外れること、入口が残ること、既定の範囲で変わらないこと、一覧のページが作られることを確かめます。
+- **CHANGELOG:** `cli:CHANGELOG.md` の `[Unreleased]` の YYHB の行に追記しました。
+- **個票:** 作業 1・2 を `done`、作業 3 を `open` にして、対応結果を書きました。
+
+- **100 KB に届かない場合:** 届かなければ、`schedule/generated/` や `execution/generated/` の区画も同じ仕組みでまとめる必要があります。その場合は、どれをまとめたかと理由を対応結果に書いてください。今回はこの 2 区画しかまとめていません。
+- **一覧に載らないもの:** grade の結果の `.yaml` は一覧のページに載せていません。YAML の表示ページは別の仕組みで作られるためです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"projects の範囲で grade の結果と報告の区画をサイドバーの入口 1 件にまとめ、一覧のページを組み立てで作る処理を追加した。単体テスト（docs-site 全 228 件）は通過、CHANGELOG と個票も更新した。個票のページが 100 KB 未満になったかは未確認で、オーケストレーターの手元の組み立てで確かめる。","handoff":["作業 3: 取り込んだ docs-site で prj-0001 を手元で組み立て、個票のページ（pjr-56gf）が 100 KB 未満か確かめる（オーケストレーターの担当）。","100 KB 未満に届かなければ、schedule/generated・execution/generated などの区画を collapseSectionItems の SECTION_ENTRY_DIRS に足し、まとめた区画と理由を個票の対応結果に書く。","grade の結果の .yaml は一覧のページに載せていない（YAML の表示ページは別の仕組みで生成されるため）。"],"validations":[{"command":"npx vitest run tests/packages/docs-site","status":"passed","summary":"19 files / 228 tests passed"},{"command":"npx tsc --noEmit -p packages/docs-site/.vitepress/tsconfig.json","status":"passed","summary":"no errors"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

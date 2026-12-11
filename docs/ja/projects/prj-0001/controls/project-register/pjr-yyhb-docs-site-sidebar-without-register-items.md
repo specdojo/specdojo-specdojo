@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-11T14:03:48Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-11T23:34:15Z"
+  conclusion: 個票をサイドバーから外し、成果物は約 43 MB（gzip）になった（cli 064de82）。個票のページの 100 KB の目安は PJR-KTGQ へ引き継ぐ
   derived_from:
     - PJR-56GF
   commit_type: perf

@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-10T21:59:21Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-11T11:12:00Z"
+  conclusion: register update に --work-row・--work-add・--append(-file) を足し、cli の develop へ取り込んだ（9a8a5c1）
   commit_type: feat
   commit_scope: register
 ---

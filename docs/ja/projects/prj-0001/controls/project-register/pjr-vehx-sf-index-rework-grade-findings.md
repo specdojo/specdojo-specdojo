@@ -103,6 +103,8 @@ specdojo:
 
 2 回目の再 grade の結果（2026-11-17、orchestrator が `grade run --target deliverable --by sol-review-executor` で実行）: needs-work、85 点。指摘は 8 件（major 6・minor 2）。完了条件は 5 件中 1 件。major の多くは BPS との対応付けの未了（BPS は未作成、PJR-AK5V）と、P-14 の状態遷移記録の SF-REG-01 と SF-EXEC-01・SF-ROUT-02 の境界。結果の正本は `docs/ja/projects/prj-0001/execution/grade/results/sf-index.yaml`。
 
+2026-12-13 の再 grade（PJR-P003 の確定の作業、orchestrator、sol-review-executor）: needs-work 86、完了条件 5 件中 1 件（未達 DC-001・002・004・005）、major 3。major は orchestrator の watch 系のコマンドの割り当て（F004）と、BPS の依存の欠け（F011・F012、PJR-AK5V の留保）。rulebook も needs-work 97（major 1、判断の重複 F001）。BPS の欠けと PO・QE の承認の証跡は executor の手直しで解けないため、次の回は流さず、確定の段（T-KATA-WAVE-1-sf-index-140）とともに利用者の判断に回す。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-tn43-user-decisions-pending]]

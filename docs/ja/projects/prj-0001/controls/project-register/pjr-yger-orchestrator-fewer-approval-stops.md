@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-12T00:06:46Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-12T00:13:34Z"
+  conclusion: auto モードの前提を今の構成に直し、古い許可を消し、任せる範囲を運用メモ 12 章に書いた
 ---
 
 # PJR-YGER オーケストレーターが許可を求める場面を減らす（auto モードの前提・古い許可・任せる範囲）

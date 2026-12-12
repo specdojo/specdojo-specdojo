@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-11T11:52:29Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-12T06:37:15Z"
+  conclusion: projects.specdojo.org を npm の公開版 @specdojo/docs-site 0.11.0 で組み立てるよう切り替えた
   derived_from:
     - PJR-56GF
   commit_type: ci

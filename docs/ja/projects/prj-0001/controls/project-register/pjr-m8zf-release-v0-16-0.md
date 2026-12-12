@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-m8zf-release-v0-16-0
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-12T00:44:50Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-12T04:34:58Z"
+  conclusion: specdojo 0.16.0 と @specdojo/docs-site 0.11.0 を公開した。WSL の導入確認は indie の判断で省いた
 ---
 
 # PJR-M8ZF v0.16.0（specdojo 0.16.0・@specdojo/docs-site 0.11.0）を公開する

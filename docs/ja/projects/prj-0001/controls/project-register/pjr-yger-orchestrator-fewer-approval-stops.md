@@ -39,7 +39,7 @@ specdojo:
 | --- | --------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | `autoMode.environment` を今の構成に直す | specdojo-orchestrator | done | autoMode.environment の信頼するリポジトリ・作業場所・sync の自動 push・guarded-push の範囲を今の構成に直した（直す前の写しは tmp/orchestrator/perm/settings.before.json） |
 | 2   | 古い allow を消す                       | specdojo-orchestrator | done | ~/.claude/settings.json の allow を 38 件から 1 件（npx vitest）にした。プロジェクトの .claude/settings.json は変えていない                                               |
-| 3   | 運用メモに任せる範囲を書く              | specdojo-orchestrator | open | -                                                                                                                                                                         |
+| 3   | 運用メモに任せる範囲を書く              | specdojo-orchestrator | done | 運用メモに「任せる範囲と聞く操作」の章を足し、project の develop へ 54904ccd で取り込んだ（markdownlint・prettier が通った、未 push）                                     |
 
 ## 5. 対応結果
 

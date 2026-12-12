@@ -84,20 +84,27 @@ Claude Code の subagent・agent teams は 1 回のセッションの中の協�
 
 ## 5. 回答・結論
 
-_TODO_: 回答または採択した方針を記載する。未回答の場合は `-` とする。
+B → C を段階的に進める。論点 6 は 6-2 とする（indie、2026-12-12）。
+
+- まず B（受信箱と受け手の起こし方）を作る。よそから来た未処理の項目を一覧にし、routine で受け手のオーケストレーターを非対話で起こす。受け手に許すのは仕分け（question・handoff の起票、優先度の案）だけで、実行の承認（autopilot）と close は人に残す。
+- C（統括のオーケストレーター）を目標とする。統括の権限（起票・優先度・催促）・上限（往復の深さ・1 日の起票数・費用）・名簿の名前は、B を回した後に別の decision で決める。
+- 統括の管理の置き場は、登録簿に新しい種類を足さない。統括用の project を置き、全体計画は epic、マイルストンは schedule の `sch-milestones.yaml`（数が少なければ epic の `due_on` で代えてよい）、各 project への指示は `--from` 付きの外部の todo で組む。既存の種類で表せないもの（指示の受諾・却下の区別など）が出たら、種類を足す decision を起票する。
+- D（統括に承認まで任せる）は採らない。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 回答者   | _TODO_ |
-| 回答日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
+| 項目     | 内容                                                          |
+| -------- | ------------------------------------------------------------- |
+| 回答者   | indie                                                         |
+| 回答日   | 2026-12-12                                                    |
+| 承認方式 | commit（`register close` により `decided` へ遷移）            |
+| 証跡     | オーケストレーターとの対話で、推奨の 2 点（B → C、6-2）を承認 |
 
 - 承認方式は既定で `commit`（`register close` により `decided` へ遷移）を用いる。
 - 回答が不可逆・高リスク・framework schema 破壊的変更を伴う場合は `PR` 方式で承認し、証跡に PR URL と merge SHA を記載する。
 
 ## 7. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]: project 間の起票、epic、夜間の orchestrator と autopilot の承認。
+- [[specdojo:sch-rulebook|Schedule ルールブック]]: `sch-milestones.yaml` のマイルストン。
+- [[prj-0001:pm-orchestrator-playbook|オーケストレーター運用メモ]]: prj-0002 の作業を代わりにしない規則。

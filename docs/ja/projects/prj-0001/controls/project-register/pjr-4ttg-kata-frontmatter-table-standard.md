@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-4ttg-kata-frontmatter-table-standard
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T15:00:35Z"
+  completed_at: "2026-12-12T15:12:37Z"
+  conclusion: 標準に章の名前・推奨 Frontmatter 項目の表の形・禁止事項の表の形を書き、bac・bdd・cdfd-d2 を手本として書き換えた（cli feature/kata e3a28ac）。残りの対象は対応結果の一覧のとおり
   derived_from:
     - PJR-5W18
   commit_type: docs
@@ -40,13 +42,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当                  | 状態 | メモ                                                                                                                |
-| --- | -------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------- |
-| 1   | 標準に表の形と章の名前を書く                 | DEV                   | done | 標準に「章の名前」「推奨 Frontmatter 項目の章の形」「禁止事項の章の形」の小節を追加し、標準自身の禁止事項も表にした |
-| 2   | 手本の 3 件（bac・bdd・cdfd-d2）を書き換える | DEV                   | done | 中身は移しただけ。cdfd-d2 は `本文構成（標準テンプレ）` を `本文要件` に改名                                        |
-| 3   | 残りの書き換えの対象の一覧を作る             | DEV                   | done | 対応結果の「残りの書き換え対象」に記載                                                                              |
-| 4   | 検査と親の検証                               | DEV                   | open | `lint:md`・`lint:fm`・`validate:schema` は親 runner の検証で実行する。executor は流していない                       |
-| 5   | 実物での確かめと close                       | specdojo-orchestrator | open | executor の担当外                                                                                                   |
+| No  | 作業                                         | 担当                  | 状態 | メモ                                                                                                                                       |
+| --- | -------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | 標準に表の形と章の名前を書く                 | DEV                   | done | 標準に「章の名前」「推奨 Frontmatter 項目の章の形」「禁止事項の章の形」の小節を追加し、標準自身の禁止事項も表にした                        |
+| 2   | 手本の 3 件（bac・bdd・cdfd-d2）を書き換える | DEV                   | done | 中身は移しただけ。cdfd-d2 は `本文構成（標準テンプレ）` を `本文要件` に改名                                                               |
+| 3   | 残りの書き換えの対象の一覧を作る             | DEV                   | done | 対応結果の「残りの書き換え対象」に記載                                                                                                     |
+| 4   | 検査と親の検証                               | DEV                   | done | 親の検証で prettier・lint:md:changed・lint:fm:changed が通過。validate:schema はオーケストレーターが feature/kata で流し通過（2026-12-13） |
+| 5   | 実物での確かめと close                       | specdojo-orchestrator | done | 完了条件 6 項目を feature/kata の差分と対応結果で確かめた                                                                                  |
 
 ## 5. 対応結果
 

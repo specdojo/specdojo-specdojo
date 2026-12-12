@@ -42,15 +42,55 @@ rulebook-authoring-standard の章の名前・推奨 Frontmatter 項目の表・
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当                  | 状態 | メモ |
-| --- | -------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 入力の rulebook を標準の形に書き換える | DEV                   | open | -    |
-| 2   | 差分と検査での確かめと close           | specdojo-orchestrator | open | -    |
+| No  | 作業                                   | 担当                  | 状態 | メモ                                                  |
+| --- | -------------------------------------- | --------------------- | ---- | ----------------------------------------------------- |
+| 1   | 入力の rulebook を標準の形に書き換える | DEV                   | done | 13 件を書き換え、整形と `lint:md`・`lint:fm` を確認   |
+| 2   | 差分と検査での確かめと close           | specdojo-orchestrator | open | オーケストレーターの担当のため、executor は着手しない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+cli の worktree で、次の 13 件の `docs/ja/specdojo/rulebooks/<name>-rulebook.md` を書き換えた。中身は変えず、形だけをそろえた。
+
+- 対象: `prj-assumptions-constraints-dependencies`・`prj-charter`・`prj-comparison-of-alternatives`・`prj-issues-and-approach`・`prj-overview`・`prj-scope`・`prj-stakeholder-register`・`prj-success-criteria-and-acceptance-criteria`・`sac`・`sch`・`tml`・`mip-index`・`mtp`
+- 推奨 Frontmatter 項目: 冒頭 1 文に標準とスキーマを正本とする旨を置き、表（項目・値・必須・説明）の行を `type`・`rulebook`・任意の項目に絞った。`prj-charter`・`prj-overview`・`prj-scope` の小節（設定内容・推奨ルール）は 1 つの章にまとめ、`id`・`status` の行は共通の項目のため外した。
+- 章の名前: `prj-charter`・`prj-issues-and-approach`・`prj-scope`・`sch`・`tml` の「本文構成（標準テンプレ）」を「本文要件」に変えた。
+- 禁止事項: 表の見出しを「禁止事項・理由」にそろえた。`sch`・`tml` は箇条書きを表にした。
+- 整形は `npx prettier --write`、検査は cli で `npm run lint:md`・`npm run lint:fm` が通った。`npm run validate:schema` はオーケストレーターが流す。
+
+### 5.2. 推奨 Frontmatter 項目の章が無い rulebook
+
+章を足していない。`sch`・`tml` の 2 件が該当する。
+
+### 5.3. 理由を起こせず `-` とした禁止事項
+
+既存の記述に理由が無く、推測で書かなかった。
+
+- `sch`: 「`depends_on` を省略する」「`pm-roles.yaml` に存在しない Role code を `owner` に書く」「`scope.catalogs[].path` に相対パスを使う」「intent の欠落などを暫定値で補って strategy を生成する」
+- `tml`: 「`depends_on` を省略する」「`tracks[]` に定義されていない track id を `depends_on` に書く」「`depends_on` の向きと `order` の大小を矛盾させる」「`tml-index.yaml` を複数置く、または分割する」「`dashboard build` の生成物を直接編集する」
+
+### 5.4. 既存の記述と schema の食い違い
+
+見つけていない（schema との照合は行っていない）。
+
+### 5.5. 章名を参照している他の文書
+
+変えていない。
+
+- `docs/ja/specdojo/standards/sample-authoring-standard.md` の「対応 rulebook の `本文構成（標準テンプレ）` に従い」は、5 件で章名が「本文要件」に変わったため食い違う。
+- 過去の plan・result にも同じ章名の記述がある。履歴のため対象外とする。
+- 13 件の rulebook の中の自己参照は無かった。
+
+### 5.6. CHANGELOG に書く事項
+
+なし（利用者への影響は無い。rulebook の章の形の整理のみ）。
+
+### 5.7. 申し送り
+
+- `prj-issues-and-approach` の推奨 Frontmatter 項目の章には、記述例の YAML ブロックを残した（中身を変えないため）。
+- `sac` の `based_on` は必須のため、表でも必須（○）にした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]]

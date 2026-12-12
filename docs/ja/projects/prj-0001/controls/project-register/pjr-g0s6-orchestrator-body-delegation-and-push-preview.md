@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T00:26:36Z"
   due_on: "2026-12-12"
+  block_reason: "agent exited with non-zero code: agent-config-write: protected configuration changes detected; paths=cli:.claude/agents/specdojo-orchestrator.md, cli:.codex/agents/specdojo-orchestrator.toml, cli:.git…"
   derived_from:
     - PJR-YGER
 ---

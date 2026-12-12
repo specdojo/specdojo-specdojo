@@ -40,18 +40,56 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当                  | 状態 | メモ |
-| --- | -------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 標準に表の形と章の名前を書く                 | DEV                   | open | -    |
-| 2   | 手本の 3 件（bac・bdd・cdfd-d2）を書き換える | DEV                   | open | -    |
-| 3   | 残りの書き換えの対象の一覧を作る             | DEV                   | open | -    |
-| 4   | 検査と親の検証                               | DEV                   | open | -    |
-| 5   | 実物での確かめと close                       | specdojo-orchestrator | open | -    |
+| No  | 作業                                         | 担当                  | 状態 | メモ                                                                                                                |
+| --- | -------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------- |
+| 1   | 標準に表の形と章の名前を書く                 | DEV                   | done | 標準に「章の名前」「推奨 Frontmatter 項目の章の形」「禁止事項の章の形」の小節を追加し、標準自身の禁止事項も表にした |
+| 2   | 手本の 3 件（bac・bdd・cdfd-d2）を書き換える | DEV                   | done | 中身は移しただけ。cdfd-d2 は `本文構成（標準テンプレ）` を `本文要件` に改名                                        |
+| 3   | 残りの書き換えの対象の一覧を作る             | DEV                   | done | 対応結果の「残りの書き換え対象」に記載                                                                              |
+| 4   | 検査と親の検証                               | DEV                   | open | `lint:md`・`lint:fm`・`validate:schema` は親 runner の検証で実行する。executor は流していない                       |
+| 5   | 実物での確かめと close                       | specdojo-orchestrator | open | executor の担当外                                                                                                   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli/docs/ja/specdojo/standards/rulebook-authoring-standard.md` に次を追加した。
+  - 「章の名前」: 位置づけの章は `位置づけ` / `位置づけと用語定義`、本文の要件の章は `本文要件`、推奨 Frontmatter 項目の章は `推奨 Frontmatter 項目` の 1 つだけとする。
+  - 「推奨 Frontmatter 項目の章の形」: 冒頭 1 文でメタ情報標準と schema を参照し、列を「項目・値・必須・説明」、行を `type` の値・`rulebook` の ID・型で使う任意の項目と関係に限る。記法の型は表を置かず、独立 YAML の型は固有の必須キーも表に含める。
+  - 「禁止事項の章の形」: 列は「禁止事項・理由」の表。標準自身の禁止事項も表にし、章の名前の違反を 1 行足した。
+- 手本 3 件を書き換えた（`cli/docs/ja/specdojo/rulebooks/`）。
+  - `bac-rulebook.md`（Markdown の型）: 推奨 Frontmatter 項目を表にし、禁止事項を表にした。
+  - `bdd-rulebook.md`（独立 YAML の型）: 既存の表の列を「項目・値・必須・説明」に直し、固有の必須キーを残した。禁止事項を表にした。
+  - `cdfd-d2-rulebook.md`（記法の型）: 推奨 Frontmatter 項目を「表を置かず主の rulebook に従う」1 文にし、`本文構成（標準テンプレ）` を `本文要件` に改名した。禁止事項の表から `<!-- prettier-ignore -->` を外した。
+
+### 5.2. 既存の記述と schema の食い違い
+
+- 確認できた食い違いはない。bac の `type: requirement`・bdd の `type: data` は既存の記述のまま移した。schema（`bdd.schema.yaml` など）との照合は親の `validate:schema` で行う。
+- _ASSUMPTION_: bdd の禁止事項の「理由」は既存の見出し語（二重管理・不整合など）から短く起こした。既存の記述に理由の文がなかったため。
+
+### 5.3. 残りの書き換え対象
+
+`cli/docs/ja/specdojo/rulebooks/` の `*-rulebook.md` は 113 件（`*-rulebook.md` の合計）。手本 3 件と、移行方針だけの廃止の型 4 件（cld・cstd・dec・ntp）を除いた 106 件が対象。次の件数は見出しの正規表現（grep）で数えた。
+
+| 直しの種類                                                                               | 件数 | ファイル（`-rulebook.md` を省く）                                                                                                                                                                                                                                                               |
+| ---------------------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 章の名前: `本文構成（標準テンプレ）` を `本文要件` へ                                    | 19   | `prj-issues-and-approach`・`etc-index`・`dct`・`cdfd-mermaid-sequence`・`tml`・`cdfd-d2-sequence`・`pm-communication-plan`・`sch`・`opd`・`nfr-reliability`・`opr-index`・`nfr-integrity`・`pjr`・`opd-index`・`pm-change-request-log`・`cdfd-mermaid`・`prj-scope`・`prj-charter`・`stc-index` |
+| 章の名前: `推奨メタ項目`・`推奨 Frontmatter・メタ情報項目` を `推奨 Frontmatter 項目` へ | 4    | `ifx-file`・`dct`・`pm-members`・`pm-roles`                                                                                                                                                                                                                                                     |
+| 章の名前: `位置づけ（他ドキュメントとの関係）` を `位置づけ` へ                          | 7    | `utc-index`・`utc`・`itc`・`atc-index`・`stc`・`stc-index`・`etc`                                                                                                                                                                                                                               |
+| 禁止事項: 箇条書きなどを「禁止事項・理由」の表へ                                         | 59   | 禁止事項の章に `禁止事項` と `理由` の列の表を持たないもの（手本 3 件と廃止の 4 件を除く）。表を持つ 47 件は列名と形の確認だけ                                                                                                                                                                  |
+| 推奨 Frontmatter 項目: 共通の項目を表から外し、列を「項目・値・必須・説明」へ            | 全件 | 章を持つ全 rulebook。記法の型（`*-mermaid-*`・`cdfd-d2-sequence` など）は表を外して 1 文にする。独立 YAML の型（dct・sch など）は固有の必須キーを残す                                                                                                                                           |
+
+- 備考: `dct` は上の 3 つの章の名前の行のうち 2 つ（`本文構成`・`推奨メタ項目`）に当たる。章の名前の直しと同時に、章番号と章への参照（`本文構成（標準テンプレ）` を指す本文・標準・exec テンプレ）も直す。
+- 備考: 推奨 Frontmatter 項目の章を持たない rulebook（`本文要件` が 4 章にあるもの）は、章を足すか省略理由を書くかの判断が要る。件数は後続の項目で数える。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: なし
+- 文案: なし（rulebook の記述標準と 3 件の rulebook の書式の変更で、利用者の使い方に影響しない）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]]
+- [[specdojo:bac-rulebook]]
+- [[specdojo:bdd-rulebook]]
+- [[specdojo:cdfd-d2-rulebook]]
+- [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]

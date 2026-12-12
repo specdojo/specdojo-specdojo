@@ -33,13 +33,13 @@ YYHB で個票を外した後も、個票のページは約 200 KB（サイド�
 - `SPECDOJO_DOCS_SCOPE=projects` の組み立てで、サイドバーに次を 1 件ずつ並べず、それぞれの一覧のページへの入口だけにする。`cli:packages/docs-site/.vitepress/register-item-paths.ts` と同じく、サイドバーの項目だけを減らし、ページ自体は組み立てて公開する。
   - `execution/grade/` の grade の結果
   - `execution/reports/` の報告（夜のオーケストレーター・結合テスト・trace stale・見張り）
-- 上の 2 つだけで個票のページが 100 KB 未満に届かない場合は、ほかの生成物の区画（`schedule/generated/`・`execution/generated/` のガントの図など）も同じように入口へまとめる。どれをまとめたかと理由を対応結果に書く。
+- 上の 2 つだけで個票のページのサイドバーが十分に小さくならない場合は、ほかの生成物の区画（`schedule/generated/`・`execution/generated/` のガントの図など）も同じように入口へまとめる。どれをまとめたかと理由を対応結果に書く。
 - まとめた区画の一覧のページがなければ、組み立ての中で作る（`SPECDOJO_DOCS_SCOPE=projects` のときだけ）。入口からまとめたページをすべて開ける。
 - 既定の組み立て（docs.specdojo.org・`/next/`）と `docs:dev` のサイドバーは変えない。
 - 単体テストで、projects の範囲で外れること・入口が残ること・既定の範囲で変わらないことを確かめる。
 - `cli:CHANGELOG.md` の `[Unreleased]` の YYHB の行に、まとめた区画を足す。
 - 親の検証で `typecheck`・`lint-ts`・`test-unit`（cli）と文書の検査が通る。
-- オーケストレーターが、取り込んだ docs-site で prj-0001 を手元で組み立て、個票のページ（`pjr-56gf`）が 100 KB 未満であることを確かめる。
+- オーケストレーターが、取り込んだ docs-site で prj-0001 を手元で組み立て、個票のページ（`pjr-56gf`）のサイドバーが 40 KB 未満であることを確かめる（2026-12-12、PJR-9Q4R の決定で 100 KB 未満のページ全体の目安から改めた。本文の大きい個票はページ全体で 100 KB を超えてよい）。
 
 - 2 回目（2026-12-12）: 1 回目（cli `9a74b96`、grade の結果と報告をまとめた）の後、オーケストレーターの手元の組み立てで個票のページは約 140 KB だった。生成物の区画（`schedule/generated`・`execution/generated`・`010-deliverables-catalog/generated`・`routines/generated`・`jobs/generated`）も入口へまとめ、それぞれの一覧のページが作られて入口からすべて開けることを単体テストで確かめる。CHANGELOG の行と対応結果に、まとめた区画と理由を足す。
 

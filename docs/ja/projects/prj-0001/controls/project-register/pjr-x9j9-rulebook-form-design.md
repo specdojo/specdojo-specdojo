@@ -42,15 +42,53 @@ rulebook-authoring-standard の章の名前・推奨 Frontmatter 項目の表・
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当                  | 状態 | メモ |
-| --- | -------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 入力の rulebook を標準の形に書き換える | DEV                   | open | -    |
-| 2   | 差分と検査での確かめと close           | specdojo-orchestrator | open | -    |
+| No  | 作業                                   | 担当                  | 状態 | メモ                                                                               |
+| --- | -------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------------------- |
+| 1   | 入力の rulebook を標準の形に書き換える | DEV                   | done | cli の 11 件を書き換え、prettier で表を整形した                                    |
+| 2   | 差分と検査での確かめと close           | specdojo-orchestrator | open | オーケストレーターの担当（`npm run validate:schema` を含む）のため open のまま残す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+cli の `docs/ja/specdojo/rulebooks/` にある 11 件を書き換えた（中身は変えていない）。
+
+- 推奨 Frontmatter 項目: 冒頭の 1 文で共通の項目の正本を参照し、列を「項目・値・必須・説明」とする表に置き換えた。行は `type` の値、`rulebook` の ID、任意の項目とその関係の 3 種類。対象は imp-business・imp-data・imp-interface・imp-operations・sysd・sysd-critical-flows・sysd-cross-cutting-policy・sysd-index・tsd・tsd-index・sld。
+- 禁止事項: 箇条書きだった imp-business・imp-data・imp-interface・imp-operations・sysd-critical-flows・sysd-index を「禁止事項・理由」の表にした。sld は列名「禁止パターン」を「禁止事項」へ改めた。sysd・sysd-cross-cutting-policy・tsd・tsd-index は表で理由の列もあり、変更なし。
+- 章の名前: 11 件とも標準どおりで、変えていない。このため、ほかの文書の章名参照への影響はない。
+- sld の Frontmatter 記述例（YAML のコードブロック）は、中身を変えないため残した。
+
+### 5.2. 理由を起こせなかった禁止事項の行
+
+既存の記述に理由が無く、推測で書かず理由の列を `-` にした行。
+
+- imp-business: 「本文要件と異なる列名で同じ項目を書く」「担当に個人名や連絡先を書く」
+- imp-data・imp-interface: 「影響あり・要対応だけで判定を済ませる」「影響分析サマリの尺度・観点と異なる判定を混在させる」「本文要件と異なる列名」「担当（・調整先）に個人名や連絡先」
+- imp-operations: 上記 4 行に加え「見送り・代替を、再評価条件と期限なしで記載する」
+- sysd-critical-flows: 「保存前に完了扱いする、根拠のない retry・補償・自動再開を指示する」「一般名称や glob だけで参照を済ませる」「テストファイルの存在を網羅・成功の証拠とする」「未決事項の影響等を省く、機械の動作主体と人間の一次対応を混同する」
+- sysd-index: 「未作成・廃止済みの文書や存在しないコマンドを現行の導線として示す」「対象システムの実例を全案件の必須構成にする」
+
+同一文書内の別の章から起こした行（理由に出典の章を示したもの）: imp-business・imp-data・imp-interface・imp-operations・sysd-critical-flows の最大 5 件の行、sysd-index の先頭 2 行。
+
+### 5.3. 推奨 Frontmatter 項目の章が無い rulebook
+
+11 件すべてに章がある。章を足したものはない。
+
+### 5.4. 既存の記述と schema の食い違い
+
+調べておらず、直していない。`based_on` の必須（○）は、既存の「記載する」「列挙する」の指示に合わせて ○ とした。schema 上の必須かどうかは未確認。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: なし
+- 利用者への影響は無い（rulebook の章の形を標準にそろえただけで、規則の中身は変えていない）。
+
+### 5.6. 残課題
+
+- `npm run lint:md`・`npm run lint:fm` は親の検証で確かめる。`npm run validate:schema` はオーケストレーターが流す。
+- 統合先は cli の feature/kata。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:rulebook-authoring-standard]]
+- [[specdojo:document-metadata-standard]]

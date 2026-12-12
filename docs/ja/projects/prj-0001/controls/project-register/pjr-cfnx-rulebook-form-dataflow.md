@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cfnx-rulebook-form-dataflow
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-12T16:59:46Z"
+  completed_at: "2026-12-12T17:56:05Z"
+  conclusion: 対象の rulebook を標準の章の名前・推奨 Frontmatter 項目の表・禁止事項の表にそろえた（cli feature/kata）。置き場の判断が要る残りは後続の todo で扱う
   derived_from:
     - PJR-5W18
   depends_on:
@@ -42,10 +44,10 @@ rulebook-authoring-standard の章の名前・推奨 Frontmatter 項目の表・
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当                  | 状態 | メモ                                                                     |
-| --- | -------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------ |
-| 1   | 入力の rulebook を標準の形に書き換える | DEV                   | done | 14 件を確認し 13 件を書き換えた（dct-index は変更なし）                  |
-| 2   | 差分と検査での確かめと close           | specdojo-orchestrator | open | executor の担当外。`validate:schema` と close はオーケストレーターが行う |
+| No  | 作業                                   | 担当                  | 状態 | メモ                                                                                                                                                                |
+| --- | -------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 入力の rulebook を標準の形に書き換える | DEV                   | done | 14 件を確認し 13 件を書き換えた（dct-index は変更なし）                                                                                                             |
+| 2   | 差分と検査での確かめと close           | specdojo-orchestrator | done | 形の機械的な照合、対象外のファイルの変更なし、validate:schema・lint:fm・markdownlint の通過を確かめた（2026-12-13）。章の中の置き場の判断が要る残りは後続の todo へ |
 
 ## 5. 対応結果
 

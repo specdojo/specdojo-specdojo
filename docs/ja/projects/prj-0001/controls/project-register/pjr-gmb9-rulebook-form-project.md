@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-gmb9-rulebook-form-project
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-12T17:01:33Z"
+  completed_at: "2026-12-12T17:58:06Z"
+  conclusion: 対象の rulebook を標準の章の名前・推奨 Frontmatter 項目の表・禁止事項の表にそろえた（cli feature/kata）。置き場の判断が要る残りは後続の todo で扱う
   derived_from:
     - PJR-5W18
   depends_on:
@@ -42,10 +44,10 @@ rulebook-authoring-standard の章の名前・推奨 Frontmatter 項目の表・
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当                  | 状態 | メモ                                                  |
-| --- | -------------------------------------- | --------------------- | ---- | ----------------------------------------------------- |
-| 1   | 入力の rulebook を標準の形に書き換える | DEV                   | done | 13 件を書き換え、整形と `lint:md`・`lint:fm` を確認   |
-| 2   | 差分と検査での確かめと close           | specdojo-orchestrator | open | オーケストレーターの担当のため、executor は着手しない |
+| No  | 作業                                   | 担当                  | 状態 | メモ                                                                                                                                                                |
+| --- | -------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 入力の rulebook を標準の形に書き換える | DEV                   | done | 13 件を書き換え、整形と `lint:md`・`lint:fm` を確認                                                                                                                 |
+| 2   | 差分と検査での確かめと close           | specdojo-orchestrator | done | 形の機械的な照合、対象外のファイルの変更なし、validate:schema・lint:fm・markdownlint の通過を確かめた（2026-12-13）。章の中の置き場の判断が要る残りは後続の todo へ |
 
 ## 5. 対応結果
 

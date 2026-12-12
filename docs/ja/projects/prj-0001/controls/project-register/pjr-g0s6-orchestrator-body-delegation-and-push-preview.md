@@ -52,7 +52,7 @@ specdojo:
 | 1   | 本文に push の範囲の示し方と記帳の流し方を書く       | executor              | done | -    |
 | 2   | 本文に任された範囲の運び方を書き、ラッパーを作り直す | executor              | done | -    |
 | 3   | CHANGELOG を足す                                     | executor              | done | -    |
-| 4   | 取り込み、運用メモの重なりを除く                     | specdojo-orchestrator | open | -    |
+| 4   | 取り込み、運用メモの重なりを除く                     | specdojo-orchestrator | done | -    |
 
 ## 5. 対応結果
 

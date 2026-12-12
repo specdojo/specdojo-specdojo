@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-12T06:22:40Z"
-  block_reason: "parent validation failed: cli:test-unit"
   commit_type: feat
 ---
 
@@ -46,14 +45,50 @@ routine ごとに lease の有無を選べるようにし、remote へ送るの�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                          | 担当 | 状態 | メモ                                                                                                                                             |
+| --- | --------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | routine ごとの lease 選択と同期先の分離       | DEV  | done | `policy.lease` を追加。取得・完了の印だけを従来の routine ブランチへ送る。                                                                       |
+| 2   | Job・見張り・routine の失敗記録のローカル保存 | DEV  | done | commit 対象から除外し、review 付き Job の記録を統合後も呼び出し元へ残す。                                                                        |
+| 3   | 日次報告の公開と取り込み                      | DEV  | done | `routine publish` と専用の報告ブランチを追加。同日・複数 clone の競合でも公開は 1 commit。                                                       |
+| 4   | 回帰テストの追加・更新                        | DEV  | done | bare remote の取り合い・日次公開・lease の統合除外・旧記録の互換、ローカル記録の読み返しを検査するケースを追加。実行は親 runner の検証に委ねる。 |
+| 5   | 設計・リファレンス・運用手順の整合            | DEV  | done | CLI の関連文書と `.gitignore` 雛形を更新。prj-0001 の定義・設定への反映案は下記に記録。                                                          |
+| 6   | 整形・静的検査                                | DEV  | done | executor の検証結果は evidence へ記録。型検査・単体・結合・schema・文書検査は指定済みの親検証で判定する。                                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 決定と実装
+
+- routine 定義の `policy.lease`（boolean、既定 `true`）で取り合いを選ぶ。発火・重複実行の扱いは routine ごとの性質で決まるため、project の共通設定ではなく既存の `policy` に置いた。`false` の回は、`--force` の有無によらず取得・完了の印を作らず、remote に届かなくても動く。同じ clone 内の実行ロックは維持する。
+- lease は既存の `sync.branches.routine.branch`（既定 `project/prj-0001/sync/routine`）に残し、新しい commit は `routines/leases/` の取得・完了の印だけに限定した。fast-forward の push による取り合いを維持し、取得 token の変わった回の完了は拒否する。完了の印は 30 日で消す処理を廃止し、期限切れ後も二重実行を防ぐ。
+- 報告は別ブランチ `<branches.routine.branch>-reports`（既定 `project/prj-0001/sync/routine-reports`）へ送る。統合ブランチから新しく作るので、従来の routine ブランチに未統合の lease commit があっても報告の祖先に入らない。`register branch-merge`・`branch-refresh` と `branch-push --sync routine` はこの報告ブランチを扱い、lease ブランチを取り込まない。
+- 公開契機は専用コマンド `routine publish --project <id> [--date YYYY-MM-DD]` とした。夜間 Job の構成に依存せず、外部スケジューラから夜間処理の最後に呼べる。UTC 当日が既定の公開枠で、報告と公開済みの印を 1 commit にする。同じ日の再実行と clone 間競合は追加 commit を作らず、後から増えた報告は翌日の公開に回す。変更が無ければ commit しない。複数 clone では公開担当の clone に報告を集める。
+- Job の実行・review 記録（`runs/job/`）、見張りの events・diagnoses と制御記録（`watch/`）、routine の失敗記録は、既存パスに手元の記録として保存して `.gitignore` で除外する。既存の読み手・参照パスを変えずに idempotency・checkpoint・見張りの読み返しを維持できるため、別の local state パスへ移さない。review 付き Job は成果物だけを commit・review し、受理後に変更した手元の記録を呼び出し元へ写してから worktree を撤去する。未受理なら記録と worktree を保持する。
+- `config init` の除外雛形を、既定の配置と任意の `execution_path` の両方に対応させた。追跡済みの旧 lease・watch・Job 記録は履歴を書き換えず残せる。guard の routine 範囲は報告だけなので、旧記録が統合済みでも取り込みと range 検査を止めない。
+
+### 検証の対応
+
+CLI の `routine-sync.integration.test.ts` に、lease のみの送信、2 clone の取り合い、lease なしの実行と通信不要、日次報告の競合・翌日への持ち越し、lease commit が統合履歴に入らないこと、古い完了の印の保持、見張りの記録の読み返しと `exec watch` のケースを用意した。旧記録の互換は `register-routine-migration.integration.test.ts`、review 付き Job の記録の非追跡・統合後の idempotency は `job-worktree.integration.test.ts` で検査する。checkpoint と noop の復元は既存の Job テストを維持する。実際の型検査・lint・単体・結合・schema・文書検査の合否は親 runner が evidence に追記する。
+
+再開時の親検証 `test-unit` の失敗は、実装漏れではなく旧仕様の期待値が残っていたためと判断した。`recordRoutineFailure` は今回のローカル保存方針に合わせて Git の add・commit を呼ばなくなったため、`execution.test.ts` の該当テスト名と期待値を修正した。Job Run の無い失敗の JSON が手元に保存されること、Git を呼ばないこと、ローカルロックが解放されることを確認する。実装は変更せず、再実行は親 runner に委ねる。
+
+### prj-0001 への反映案（オーケストレーターへの申し送り）
+
+以下は本 executor では変更していない。個票の完了条件に従い、オーケストレーターが利用者の承認を得て反映する。
+
+1. `routines/rtn-dashboard-refresh.yaml` と `routines/rtn-exec-watch-scan.yaml` の既存 `policy` に `lease: false` を追加する。その他の routine は既定の lease を維持する。
+2. specdojo-specdojo の `.gitignore` に `docs/**/execution/watch/`、`docs/**/execution/runs/job/`、`docs/**/execution/routines/failures/` を追加する。追跡済みのこれらの記録は、手元のファイルを保持して index から外す commit を用意する。過去の履歴は書き換えない。lease の印は専用ブランチで commit が必要なので、一律の ignore 対象にはしない。
+3. 報告を公開する clone を決め、夜間処理の最後に `npx specdojo routine publish --project prj-0001` を 1 日 1 回実行し、その後 `register branch-merge` で取り込む。同じ UTC 日の後続更新は翌日の公開へ回る。旧 routine ブランチだけにある未統合報告は、報告ファイルだけを公開担当の作業ツリーへ写して日次公開し、旧ブランチ全体は merge しない。
+4. CLI 更新はすべての実行 clone にそろえてから routine を再開する。Job の idempotency と checkpoint は clone ごとの記録を使うため、clone 間の二重実行防止が必要な routine の lease は外さない。
+
+### CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: routine ごとに `policy.lease` で取り合いを選択できるようにし、lease の印を統合しない専用ブランチに分離。Job・見張りの実行記録はローカル保存とし、報告は `routine publish` で 1 日 1 commit にまとめて公開する。
+- 移行の注意: 全 clone の CLI を更新し、除外雛形の適用と既存記録の追跡解除、日次報告の公開担当・起動設定を確認する。旧 routine ブランチの未統合報告はファイルだけを移し、ブランチ全体を merge しない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]] — `routine` と `register branch-merge` の動作・移行手順。
+- [[specdojo:specdojo-config-reference|設定リファレンス]] — `sync` のブランチと同期範囲。
+- [[specdojo:routine-operation-guide|routine 運用ガイド]] — Job review、lease と日次公開。
+- [[sysd-job-execution|Job 実行設計]] — 手元の Run・review 記録と読み返し。

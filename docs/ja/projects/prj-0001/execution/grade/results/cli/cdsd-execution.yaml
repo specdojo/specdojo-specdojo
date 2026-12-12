@@ -1,16 +1,16 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../../specdojo-specdojo/node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: cdsd-execution
-path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/cdsd-execution.md
+path: ../../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/cdsd-execution.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 91
-graded_at: "2026-12-05T00:38:17.277Z"
-graded_by: neon-review-executor
+score: 89
+graded_at: "2026-12-12T16:02:31.679Z"
+graded_by: sol-review-executor
 content_hash: 67814299f3947b06305fe12d78a2d0b045ffe04fbf5dbe4544ab08cde93d552a
 source_hashes:
-  catalog-entry: e9ef8da68ed30edfd73ce4fb1cea5ae7b73de5c1da3881635df34e9921dd4ebf
+  catalog-entry: ffc7ba7f52a6b7062f8b9c8fb9e281662f31ce04d2f8728a29b6b48ea34c9541
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bdd-exec-event: f10984af4984066cabf88d5830e4c70b2f88cf7664f4c8889d17a0ec4e48ed54
@@ -18,9 +18,9 @@ source_hashes:
   dependency:bdd-exec-plan-result: a76b9b0c8c4ad28eb027a3d77a04ccbbf402adc82d7c3a68fbe930b74abe6bb6
   dependency:bdd-exec-state: b2ad0dccd0fb90596c6bbfd97ea48a9203b812c84f31ec22a86dfde08d638e3e
   dependency:bdd-job-run: f263cc71309f9d65c1662098ca71bff4a958d4bad78961b743f06cc6da5460e0
-  dependency:bdd-routine-definition: d81a7f5cbbc69c81659180a8f5f6fc3b91a6074adda73ce6a2855b0c5f2ba415
+  dependency:bdd-routine-definition: 51a128bc48001c35855d2bdb55a955b663ee9f89b5c56f540db78830c521d8b0
   dependency:bdd-worktree-branch: 19b498480dcb7d236ccf4fb7b2e5055d206c1e4912da26bb94288ab2faa4284b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -37,7 +37,7 @@ categories:
   architecture:
     score: 92
   usability:
-    score: 88
+    score: 75
   implementation:
     score: 100
   quality:
@@ -77,8 +77,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 1
+    score: 25
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -126,8 +126,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 9
+  major: 2
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -178,7 +178,7 @@ findings:
     cause:
       type: document
   - id: F004
-    severity: minor
+    severity: major
     rule: vp-arc-conciseness
     line: 120
     anchor: >-
@@ -248,6 +248,25 @@ findings:
       type: document
   - id: F009
     severity: minor
+    rule: vp-dev-testability
+    line: 102
+    anchor: >-
+      | job run 履歴                          | `npm run validate:schema:job-run` で job run の記録を schema 検証する。checkpoint
+      の前進を Run の状態と照合する          | 終了コード 0。checkpoint が成功または変化なしの attempt
+      でだけ進んでいる                                                                   | Run と checkpoint を確認し、完了済みの Run
+      を書き換えずに再実行する |
+    message: >-
+      `npm run validate:schema:job-run` の実行場所と検証対象を明示してください。prj-0001 の管理リポジトリの `package.json` には同 script がなく、CLI リポジトリ側の
+      script は自身の `docs/ja/**/execution/jobs/runs/*.json` だけを `—allow-empty`
+      付きで検査します。2リポジトリ構成でも管理側の実記録を対象にし、検証件数を確認できる正本手順への参照が必要です。
+    message_ja: >-
+      `npm run validate:schema:job-run` の実行場所と検証対象を明示してください。prj-0001 の管理リポジトリの `package.json` には同 script がなく、CLI リポジトリ側の
+      script は自身の `docs/ja/**/execution/jobs/runs/*.json` だけを `—allow-empty`
+      付きで検査します。2リポジトリ構成でも管理側の実記録を対象にし、検証件数を確認できる正本手順への参照が必要です。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
     rule: vp-qe-verifiability
     line: 96
     anchor: >-
@@ -264,7 +283,7 @@ findings:
       を誤って不合格にします。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 111
@@ -279,6 +298,22 @@ findings:
       は業務の受入確認に含めない方針のため、誤った参照と矛盾する記述を削除してください。
     cause:
       type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 82
+    anchor: >-
+      | 実行状態                       |
+      [[bdd-exec-state\|業務データ辞書（実行状態・計画情報）]]                                                                                     
+      | 状態の値の集合（未着手・作業中・保留・完了・取消）、依存の充足と Ready の一致      |
+    message: >-
+      実行状態の「作業中・保留・取消」を、参照先 `bdd-exec-state.yaml` が定義する
+      `doing`＝実行中、`blocked`＝中断中、`cancelled`＝中止に合わせるか、値との対応を併記してください。「状態の値の集合」を照合する行で別名だけを使うと、正式な状態名との対応を読み手が推測することになります。
+    message_ja: >-
+      実行状態の「作業中・保留・取消」を、参照先 `bdd-exec-state.yaml` が定義する
+      `doing`＝実行中、`blocked`＝中断中、`cancelled`＝中止に合わせるか、値との対応を併記してください。「状態の値の集合」を照合する行で別名だけを使うと、正式な状態名との対応を読み手が推測することになります。
+    cause:
+      type: document
 done_criteria:
   satisfied: 3
   total: 3
@@ -288,5 +323,7 @@ size_metrics:
   sample: specdojo:cdsd-sample
   sample_characters: 4062
   sample_ratio: 2
+  previous_characters: 8142
+  growth_ratio: 1
   operations_characters: 2591
   operations_ratio: 0.32

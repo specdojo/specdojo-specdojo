@@ -1,12 +1,12 @@
-# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-specdojo/node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: prj-0001:pm-raci
 path: docs/ja/projects/prj-0001/030-project-management/pm-raci.md
 target: deliverable
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
 score: 95
-graded_at: "2026-11-15T22:04:48.195Z"
+graded_at: "2026-12-12T16:17:29.413Z"
 graded_by: sol-review-executor
 content_hash: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
 source_hashes:
@@ -14,9 +14,9 @@ source_hashes:
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 0dfcda0848e7a3c34e36da9dfb892ca2b6a3186f870750012492f1beee3ccc56
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 6
   note: 0
 findings:
   - id: F001
@@ -147,6 +147,19 @@ findings:
       type: document
   - id: F002
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 64
+    anchor: "- 実行主体と兼務は [[prj-0001:pm-members|メンバー定義]] で管理し、本書へ個人名や agent 名を記載しない。"
+    message: >-
+      実行主体全体を prj-0001:pm-members で管理するとしているが、docs/ja/projects/prj-0001/030-project-management/pm-members.yaml
+      は人間だけを列挙し、コメントで agent の定義先を .specdojo/agent-members.yaml と明示している。人間と agent の割り当て先を分け、両方の正本を参照できるようにする。
+    message_ja: >-
+      実行主体全体を prj-0001:pm-members で管理するとしているが、docs/ja/projects/prj-0001/030-project-management/pm-members.yaml
+      は人間だけを列挙し、コメントで agent の定義先を .specdojo/agent-members.yaml と明示している。人間と agent の割り当て先を分け、両方の正本を参照できるようにする。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
     rule: vp-arc-conciseness
     line: 12
     anchor: "| 記号 | 意味                     |"
@@ -160,7 +173,23 @@ findings:
       project-specific decision information, and the one-A and agent restrictions are already stated in line 5.
     cause:
       type: document
-  - id: F003
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 61
+    anchor: >-
+      - Schedule の `owner` は [[specdojo:people-and-organization-definition-standard|人と組織の定義標準]] の「Schedule
+      への担当展開」に従う。WBS の明示 `owner` を先に確認し、未指定の作成作業は主担当の `R` とする。承認・レビュー・外部待ちを別の Task / Milestone に分けた場合は、対応する `A` または `C`
+      を `owner` にできる。
+    message: >-
+      標準への参照に続く WBS の明示 owner 優先、未指定時の R 採用、別 Task / Milestone での A・C
+      許容は、specdojo:people-and-organization-definition-standard 第7.1節の再掲である。共通手順は参照に置き換え、この節には対象プロジェクトの照合先と修正経路を残す。
+    message_ja: >-
+      標準への参照に続く WBS の明示 owner 優先、未指定時の R 採用、別 Task / Milestone での A・C
+      許容は、specdojo:people-and-organization-definition-standard 第7.1節の再掲である。共通手順は参照に置き換え、この節には対象プロジェクトの照合先と修正経路を残す。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 66
@@ -177,7 +206,7 @@ findings:
       definitions so the permitted correction target is internally consistent.
     cause:
       type: document
-  - id: F004
+  - id: F006
     severity: minor
     rule: vp-ops-operability
     line: 66
@@ -198,3 +227,10 @@ done_criteria:
   satisfied: 4
   total: 4
   detail_ref: prj-0001:pm-raci-grade-criteria
+size_metrics:
+  characters: 2958
+  sample: specdojo:pm-raci-sample
+  sample_characters: 3055
+  sample_ratio: 0.97
+  operations_characters: 408
+  operations_ratio: 0.14

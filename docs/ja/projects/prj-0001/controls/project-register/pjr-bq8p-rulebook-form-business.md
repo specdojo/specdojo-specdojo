@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-bq8p-rulebook-form-business
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-12T16:59:30Z"
+  completed_at: "2026-12-12T17:20:54Z"
+  conclusion: 対象の rulebook を標準の章の名前・推奨 Frontmatter 項目の表・禁止事項の表にそろえた（cli feature/kata）
   derived_from:
     - PJR-5W18
   depends_on:

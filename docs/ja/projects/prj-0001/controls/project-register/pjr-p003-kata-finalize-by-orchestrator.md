@@ -45,6 +45,8 @@ C を採る。kata-wave-1・kata-wave-3・project-kata・business-specs-kata-2 �
 - 11 月から止まっている claim は解放してからやり直す。cli の変更は `feature/kata` へ入れる。
 - 範囲の外の確定の段は、これまでどおり人が確定する。
 
+- 追記（2026-12-13、indie）: 同じ stsd-task-execution を確定する stsd-pilot（PJR-3APD）の確定の段 1 件も範囲に含める。project-kata の確定の段は 4 件（prj-assumptions-constraints-dependencies・prj-comparison-of-alternatives を含む）とする。止まっていた indie の claim 9 件は indie が解放した。
+
 ## 5. 採択理由
 
 - 人が確定の段を進める時間が取れず、kata の epic が 11 月から閉じられない（indie、2026-12-12〜13）。

@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T00:26:36Z"
   due_on: "2026-12-12"
-  block_reason: "agent exited with non-zero code: agent-config-write: protected configuration changes detected; paths=cli:.claude/agents/specdojo-orchestrator.md, cli:.codex/agents/specdojo-orchestrator.toml, cli:.git…"
+  completed_at: "2026-12-12T00:41:39Z"
+  conclusion: オーケストレーターの本文に、push の範囲の示し方・記帳を混ぜないこと・任された範囲の運び方を書いた（cli e30c39f、未 push）。運用メモは prj-0001 の事情だけにした
   derived_from:
     - PJR-YGER
 ---

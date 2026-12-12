@@ -46,7 +46,7 @@ specdojo:
 | 2   | 手本の 3 件（bac・bdd・cdfd-d2）を書き換える | DEV                   | done | 中身は移しただけ。cdfd-d2 は `本文構成（標準テンプレ）` を `本文要件` に改名                                                               |
 | 3   | 残りの書き換えの対象の一覧を作る             | DEV                   | done | 対応結果の「残りの書き換え対象」に記載                                                                                                     |
 | 4   | 検査と親の検証                               | DEV                   | done | 親の検証で prettier・lint:md:changed・lint:fm:changed が通過。validate:schema はオーケストレーターが feature/kata で流し通過（2026-12-13） |
-| 5   | 実物での確かめと close                       | specdojo-orchestrator | open | executor の担当外                                                                                                                          |
+| 5   | 実物での確かめと close                       | specdojo-orchestrator | done | 完了条件 6 項目を feature/kata の差分と対応結果で確かめた                                                                                  |
 
 ## 5. 対応結果
 

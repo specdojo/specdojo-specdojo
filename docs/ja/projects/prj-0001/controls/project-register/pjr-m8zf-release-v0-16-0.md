@@ -36,15 +36,15 @@ routine の同期ブランチと実行の取り合い、projects のサイトの
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当                  | 状態 | メモ                                                                                   |
-| --- | -------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------- |
-| 1   | CHANGELOG の節と版の更新（feature ブランチ） | specdojo-orchestrator | done | cli の feature/prj-0001/release-v0.16.0 に 6218901 で commit した（M53W の行を足した） |
-| 2   | `npm ci`・`check:release`・audit             | specdojo-orchestrator | open | -                                                                                      |
-| 3   | `npm pack` の導入確認（手元）                | specdojo-orchestrator | open | -                                                                                      |
-| 4   | WSL の導入確認                               | indie                 | open | -                                                                                      |
-| 5   | develop への取り込みと push、PR の本文       | specdojo-orchestrator | open | -                                                                                      |
-| 6   | `publish.mjs` の実行と npm の公開の承認      | indie                 | open | -                                                                                      |
-| 7   | 公開後の確かめ                               | specdojo-orchestrator | open | -                                                                                      |
+| No  | 作業                                         | 担当                  | 状態 | メモ                                                                                                                                              |
+| --- | -------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | CHANGELOG の節と版の更新（feature ブランチ） | specdojo-orchestrator | done | cli の feature/prj-0001/release-v0.16.0 に 6218901 で commit した（M53W の行を足した）                                                            |
+| 2   | `npm ci`・`check:release`・audit             | specdojo-orchestrator | done | cli の release ブランチで npm ci（packages/* も）の後、check:release（テスト 6,643 件）と npm audit --omit=dev --audit-level=high（0 件）が通った |
+| 3   | `npm pack` の導入確認（手元）                | specdojo-orchestrator | open | -                                                                                                                                                 |
+| 4   | WSL の導入確認                               | indie                 | open | -                                                                                                                                                 |
+| 5   | develop への取り込みと push、PR の本文       | specdojo-orchestrator | open | -                                                                                                                                                 |
+| 6   | `publish.mjs` の実行と npm の公開の承認      | indie                 | open | -                                                                                                                                                 |
+| 7   | 公開後の確かめ                               | specdojo-orchestrator | open | -                                                                                                                                                 |
 
 ## 5. 対応結果
 

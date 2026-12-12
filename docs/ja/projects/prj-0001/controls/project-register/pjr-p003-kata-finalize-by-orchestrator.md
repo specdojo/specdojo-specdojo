@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-p003-kata-finalize-by-orchestrator
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-12T15:07:16Z"
+  completed_at: "2026-12-12T15:08:13Z"
+  conclusion: 4 つの kata の epic の確定の段に限り、grade ＋ オーケストレーターの判断で確定する（Human Finalize 実行標準の例外）
 ---
 
 # PJR-P003 kata の残りの確定の段を、grade とオーケストレーターの判断で完了する

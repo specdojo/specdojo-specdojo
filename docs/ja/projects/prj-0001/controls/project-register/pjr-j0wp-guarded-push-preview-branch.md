@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j0wp-guarded-push-preview-branch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-09T22:29:24Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-12T06:36:02Z"
+  conclusion: guarded-push で cli の develop を site/next へ fast-forward で送れるようにし、設定・規則・運用メモへ反映した
   derived_from:
     - PJR-S3PZ
 ---

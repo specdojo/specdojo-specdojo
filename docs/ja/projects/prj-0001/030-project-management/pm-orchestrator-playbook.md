@@ -178,13 +178,13 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 文書サイトは、本番（`/specdojo/`）と開発中の版（`/specdojo/next/`）を並べて公開する（PJR-98HS）。
 
 - 本番は、`main` に入っている最新のリリースタグの文書を公開する。リリースのタグを push すると、`.github/workflows/deploy.yml` が本番と開発中の版の両方をビルドして公開する。
-- 開発中の版は、公開用のブランチ `site/next` の文書を公開する。開発中の機能の文書を見せたいときに、`specdojo-cli` の `develop` から fast-forward して push する（develop の commit のたびには更新しない）。`specdojo-cli` で流す。
+- 開発中の版は、公開用のブランチ `site/next` の文書を公開する。開発中の機能の文書を見せたいときに、`specdojo-cli` の `develop` から fast-forward して push する（develop の commit のたびには更新しない）。設定の `repos[].preview_branch` に `site/next` を宣言してある（PJR-J0WP）。
 
 ```bash
-git push origin develop:site/next
+npx specdojo guarded-push --project prj-0001 --repo cli --branch site/next --dry-run
 ```
 
-- push は利用者が行う。`site/next` を fast-forward できないとき（develop の履歴が書き換わったなど）は、利用者に確かめてから扱いを決める。
+- push はオーケストレーターが guarded-push で行う。送るたびに `--dry-run` の範囲を示して利用者の承認を得て、承認後は同じ引数で `--dry-run` の代わりに `--expect <Tip の SHA>` を付けて送る。stable（タグ・`main`）と npm の公開は利用者が行う。`site/next` を fast-forward できないとき（develop の履歴が書き換わったなど）は、利用者に確かめてから扱いを決める。
 - 開発中の版は全ページに帯を出し、`noindex` で検索エンジンに載せない。docs-site の環境変数 `SPECDOJO_DOCS_CHANNEL=next`・`SPECDOJO_DOCS_BASE=/specdojo/next/` でビルドする。
 - GitHub Pages の環境 `github-pages` の公開を許すブランチに、`site/next` を足してある（`main` と `v*` のタグに加えて）。
 

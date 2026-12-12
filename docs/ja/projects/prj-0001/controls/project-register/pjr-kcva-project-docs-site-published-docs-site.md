@@ -43,7 +43,13 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+projects.specdojo.org の組み立てを、npm の公開版 `@specdojo/docs-site` 0.11.0 へ切り替えた（2026-12-12、オーケストレーター）。
+
+- `package.json` の devDependencies に `@specdojo/docs-site` の `^0.11.0` を足し、`specdojo` を `^0.16.0` へ上げて lockfile を更新した（`ec47eb53`）。
+- `.github/workflows/publish-project-docs.yml` から「Install the docs-site of specdojo-cli (develop)」の段を消し、組み立ての行を `npx --no-install specdojo-docs-site build .` にした。D2 の導入は隣の specdojo-cli の `.devcontainer/install-d2.sh` のまま。先頭の案 B の注記を直した。
+- develop へ `a367d69b` で取り込み、indie の承認のもと `aa0faf1d..51651fc6` を guarded-push で送った。push で動いた run 48941914861 の build と deploy が成功した（2,004 ページ、組み立て 1 分 19 秒、最大常駐 4.2 GB）。
+- 公開した後の確かめ: 未解決の wikilink は前の回（run 48920065416）と同じ 3 件で、中身も一致した。`/ja/specdojo/` と `/ja/product/` は 404、prj-0001・prj-0002 の入口は 200、報告の区画の一覧のページが出て、SpecDojo の文書への wikilink は docs.specdojo.org を指している。
+- 開発用の依存を含めた `npm audit` には vitepress の vite の high が 1 件ある。`--omit=dev` は 0 件で、このリポジトリに audit の関門は無い。
 
 ## 6. 関連ドキュメント
 

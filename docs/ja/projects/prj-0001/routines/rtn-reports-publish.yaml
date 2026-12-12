@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../specdojo/schemas/v1/routine.schema.yaml
+# 手元の routine の報告（reports/）を 1 日 1 回まとめて報告のブランチへ公開する（PJR-EKTN）。
+# develop への取り込みはオーケストレーターが register branch-merge で行う。
+id: rtn-reports-publish
+name: 報告の日次の公開
+description: 毎日 7:00（Asia/Tokyo）に、手元の報告を 1 commit にまとめて報告のブランチへ送る。夜の統合テスト（4:00）と追跡の朝報告（6:00）の後に動く。
+enabled: true
+trigger:
+  cron: "0 7 * * *"
+  timezone: Asia/Tokyo
+policy:
+  missed_run: skip
+  overlap: skip
+action:
+  kind: specdojo
+  args: [routine, publish]

@@ -4,9 +4,8 @@ name: Publish project documents site
 # SpecDojo の文書とプロダクトの文書は載せず、wikilink は docs.specdojo.org か各リポジトリの GitHub へ向ける。
 # prj-0002 の文書は project/prj-0002/develop から組み立ての複製の中だけで重ねる（commit しない）。
 # prj-0002 のブランチへは workflow を置かないため、prj-0002 の更新は次の組み立て（prj-0001 への push・定期・手動）で反映される。
-# docs-site は案 B（2026-12-10）: @specdojo/docs-site の次の版の公開までは、隣に取り出した specdojo-cli（develop）の
-# packages/docs-site で組み立てる。公開の後は package.json に足した公開版の
-# `npx --no-install specdojo-docs-site build .` へ戻し、「Install the docs-site」の段を消す。
+# docs-site は package.json の公開版（@specdojo/docs-site 0.11.0 以降、SPECDOJO_DOCS_SCOPE を持つ版）で組み立てる（PJR-KCVA）。
+# 隣の specdojo-cli は wikilink の解決先と D2 の導入の script のために取り出す。
 on:
   push:
     branches:
@@ -96,10 +95,6 @@ jobs:
           fi
           npx --no-install specdojo build
 
-      # 案 B: 公開版に PJR-56GF の変更が入るまでの段。lockfile は specdojo-cli の packages/docs-site のもの。
-      - name: Install the docs-site of specdojo-cli (develop)
-        run: npm --prefix "$(dirname "$GITHUB_WORKSPACE")/specdojo-cli/packages/docs-site" ci
-
       - name: Install Japanese fonts for mermaid
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
 
@@ -130,8 +125,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          docs_site="$(dirname "$GITHUB_WORKSPACE")/specdojo-cli/packages/docs-site/bin/specdojo-docs-site.js"
-          /usr/bin/time -v node "$docs_site" build . 2> >(tee "$RUNNER_TEMP/build-time.log" >&2)
+          /usr/bin/time -v npx --no-install specdojo-docs-site build . 2> >(tee "$RUNNER_TEMP/build-time.log" >&2)
           echo "pages: $(find .vitepress/dist -name '*.html' | wc -l)"
           grep -E 'Elapsed|Maximum resident' "$RUNNER_TEMP/build-time.log"
 

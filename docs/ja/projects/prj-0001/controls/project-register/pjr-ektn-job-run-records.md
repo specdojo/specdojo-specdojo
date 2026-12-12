@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ektn-job-run-records
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-12T06:22:40Z"
+  completed_at: "2026-12-12T09:31:26Z"
+  conclusion: routine ごとに policy.lease で取り合いを選べるようにし、lease の印は統合しない routine のブランチだけへ送る。job・見張り・routine の失敗の記録は手元に置いて git に入れず、報告は routine publish で 1 日 1 commit の sync/routine-reports へ送る（cli develop 7bb67a6、未 push・未リリース）
   commit_type: feat
 ---
 

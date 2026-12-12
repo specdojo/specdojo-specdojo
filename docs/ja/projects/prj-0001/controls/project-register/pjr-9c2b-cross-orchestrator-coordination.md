@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9c2b-cross-orchestrator-coordination
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: BA
   registered_at: "2026-12-09T22:11:29Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-12T14:45:52Z"
+  conclusion: B（受信箱と受け手の起こし方）から始め C（統括）を目標に段階的に進める。統括の置き場は新しい種類を足さず統括用 project＋epic＋sch-milestones＋外部 todo で組む。D は採らない
 ---
 
 # PJR-9C2B project 間の起票で他の orchestrator に指示し、統括 orchestrator を置くか

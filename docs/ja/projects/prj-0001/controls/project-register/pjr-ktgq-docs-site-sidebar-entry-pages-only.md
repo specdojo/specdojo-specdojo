@@ -50,7 +50,7 @@ YYHB で個票を外した後も、個票のページは約 200 KB（サイド�
 | 1   | grade の結果・報告などをサイドバーの入口にまとめ、テストを書く | executor              | done | `section-entry-pages.ts` を追加し config・kata-staging へ接続。テストあり。 |
 | 2   | CHANGELOG を足す                                               | executor              | done | YYHB の行に追記。                                                           |
 | 3   | 取り込み、手元で組み立てて大きさを確かめる                     | specdojo-orchestrator | open | executor は組み立てと大きさの測定をしない（オーケストレーターの担当）。     |
-| 4   | 生成物の区画も入口にまとめる（2 回目）                         | -                     | open | -                                                                           |
+| 4   | 生成物の区画も入口にまとめる（2 回目）                         | executor              | done | 5 区画を `SECTION_ENTRY_DIRS` に追加。テストあり。                          |
 
 ## 5. 対応結果
 
@@ -58,6 +58,7 @@ YYHB で個票を外した後も、個票のページは約 200 KB（サイド�
 - 一覧のページは `kata-staging.ts` の projects の範囲で、各 project のステージングに `index.md` として作る（利用側に同じファイルがあれば作らない）。入口からまとめたページ（`.md`）をすべて開ける。
 - 既定の範囲では項目を変えない。テストは `cli:tests/packages/docs-site/section-entry-pages.test.ts`。`cli:CHANGELOG.md` を更新した。
 - 上の 2 つ以外の区画（`schedule/generated/` など）はまとめていない。100 KB 未満に届くかは手元の組み立てで確かめる必要があり、届かなければ区画を足す。
+- 2 回目: 1 回目の後も個票のページが約 140 KB だったため、生成物の区画 `execution/generated`・`schedule/generated`・`010-deliverables-catalog/generated`・`routines/generated`・`jobs/generated` も入口へまとめた（手元の内訳で件数の多い区画）。各区画に一覧の `index.md` を projects の範囲で作り、入口からすべて開ける。単体テストで入口化と一覧の生成を確かめた。CHANGELOG の YYHB の行にも足した。上の「まとめていない」は 1 回目の時点の記述。
 - 残課題: 作業 3 はオーケストレーターが行う。grade の結果の `.yaml` は一覧のページに載せていない（YAML の表示のページは別の仕組みで生成されるため）。
 
 ## 6. 関連ドキュメント

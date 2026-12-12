@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-12T00:06:46Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-12T00:13:34Z"
+  conclusion: auto モードの前提を今の構成に直し、古い許可を消し、任せる範囲を運用メモ 12 章に書いた
 ---
 
 # PJR-YGER オーケストレーターが許可を求める場面を減らす（auto モードの前提・古い許可・任せる範囲）
@@ -35,11 +37,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                    | 担当                  | 状態 | メモ |
-| --- | --------------------------------------- | --------------------- | ---- | ---- |
-| 1   | `autoMode.environment` を今の構成に直す | specdojo-orchestrator | open | -    |
-| 2   | 古い allow を消す                       | specdojo-orchestrator | open | -    |
-| 3   | 運用メモに任せる範囲を書く              | specdojo-orchestrator | open | -    |
+| No  | 作業                                    | 担当                  | 状態 | メモ                                                                                                                                                                      |
+| --- | --------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `autoMode.environment` を今の構成に直す | specdojo-orchestrator | done | autoMode.environment の信頼するリポジトリ・作業場所・sync の自動 push・guarded-push の範囲を今の構成に直した（直す前の写しは tmp/orchestrator/perm/settings.before.json） |
+| 2   | 古い allow を消す                       | specdojo-orchestrator | done | ~/.claude/settings.json の allow を 38 件から 1 件（npx vitest）にした。プロジェクトの .claude/settings.json は変えていない                                               |
+| 3   | 運用メモに任せる範囲を書く              | specdojo-orchestrator | done | 運用メモに「任せる範囲と聞く操作」の章を足し、project の develop へ 54904ccd で取り込んだ（markdownlint・prettier が通った、未 push）                                     |
 
 ## 5. 対応結果
 

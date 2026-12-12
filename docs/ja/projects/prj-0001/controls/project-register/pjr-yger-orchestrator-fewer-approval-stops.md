@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: easy
   owner: DEV
   registered_at: "2026-12-12T00:06:46Z"
   due_on: "2026-12-12"
@@ -28,13 +29,17 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `~/.claude/settings.json` の `autoMode.environment` の信頼するリポジトリと作業場所を今の構成（`/workspaces/specdojo-workspace` の `specdojo-specdojo`・`specdojo-cli`・`specdojo-vscode`・`specdojo-lp`・`specdojo-prj-0002` と、それぞれの `origin`）に直す。`sync` のブランチへの push を specdojo のコマンドが行うこと、`guarded-push` の範囲を書く。直す前の写しを残す。
+- `~/.claude/settings.json` の `permissions.allow` から、旧パス・一度きりのコマンドの項目を消す。プロジェクトの `.claude/settings.json`（保護された設定）は変えない。
+- 運用メモ（`pm-orchestrator-playbook`）に、利用者が「推奨で」と任せたときに聞かずに進める範囲と、引き続き聞く操作（push・リリース・保護された設定・運用の例外）を書く。担当・期限の決め方も書く。`npm run lint:md` が通る。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                    | 担当                  | 状態 | メモ |
+| --- | --------------------------------------- | --------------------- | ---- | ---- |
+| 1   | `autoMode.environment` を今の構成に直す | specdojo-orchestrator | open | -    |
+| 2   | 古い allow を消す                       | specdojo-orchestrator | open | -    |
+| 3   | 運用メモに任せる範囲を書く              | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 

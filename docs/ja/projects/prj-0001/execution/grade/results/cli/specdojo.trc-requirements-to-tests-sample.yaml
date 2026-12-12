@@ -1,19 +1,19 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../../specdojo-specdojo/node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:trc-requirements-to-tests-sample
-path: ../specdojo-cli/docs/ja/specdojo/samples/trc-requirements-to-tests-sample.md
+path: ../../specdojo-cli/docs/ja/specdojo/samples/trc-requirements-to-tests-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 96
-graded_at: "2026-11-30T01:36:42.878Z"
-graded_by: opus-review-executor
+score: 95
+graded_at: "2026-12-12T15:50:47.764Z"
+graded_by: sol-review-executor
 content_hash: 199a6fb9061765f2ddab7b2842dc6d4bd3025a1c76b752dbcfad8044cb96febc
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -139,9 +139,46 @@ findings:
       AC-05・AC-02 を `stc-stock-update`（`tests/system/stock-update/`）と
       `stc-credit-balance`（`tests/system/credit-balance/`）の両方に割り当てており、つけ残高の総合テストの置き場所が抜けているため、`tests/system/credit-balance/`
       にもつけ購入・入金と残高照合の総合テストを作り tag を付けることを書き加える。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 74
+    anchor: >-
+      | `prj-success-criteria-and-acceptance-criteria-sample
+      SC-07`                                                                                                                          
+      | 対応テストがない         | 両代表の答えの一致を確かめる自動化しないケースを `atc-stock-credit-check` の表に書き、要求列に SC-07
+      を入れる                                                          | 再生成で該当行が `充足` になる             |
+    message: >-
+      自動化しないケースの要求列に「SC-07 を入れる」とだけ指示しているが、rulebook は `@req:` を省略できないと定め、生成処理も裸の `SC-07`
+      を対応として読まないため、`@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07` を記入することを明記し、再生成後も未着手のままになる誤記を防ぐ。
+    message_ja: >-
+      自動化しないケースの要求列に「SC-07 を入れる」とだけ指示しているが、rulebook は `@req:` を省略できないと定め、生成処理も裸の `SC-07`
+      を対応として読まないため、`@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07` を記入することを明記し、再生成後も未着手のままになる誤記を防ぐ。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 63
+    anchor: 優先する要求項目と理由は次のとおり。
+    message: >-
+      優先順位と業務上の理由を生成対象の「充足状況サマリ」に置いているが、rulebook
+      と生成処理が前の版から引き継ぐのは「目的と適用範囲」「ギャップと対応方針」「変更履歴と更新ルール」の3章だけであり、再生成するとこの判断情報が失われるため、優先順位と理由を「ギャップと対応方針」へ移す。
+    message_ja: >-
+      優先順位と業務上の理由を生成対象の「充足状況サマリ」に置いているが、rulebook
+      と生成処理が前の版から引き継ぐのは「目的と適用範囲」「ギャップと対応方針」「変更履歴と更新ルール」の3章だけであり、再生成するとこの判断情報が失われるため、優先順位と理由を「ギャップと対応方針」へ移す。
+  - id: F005
+    severity: minor
+    rule: vp-ops-operability
+    line: 86
+    anchor: "- 受入・総合テストのコードで `@req:` tag が追加・変更・削除された、またはテストが有効・無効（`skip`・`fixme`）に変わった。"
+    message: >-
+      再生成の契機にテストコードの tag や状態の変更だけを挙げ、自動化しないケースの追加・削除と要求列の変更を含めていないため、`atc-＜term＞` の手動ケースを変更した場合も再生成することを追記し、SC-07
+      などの対応追加・削除がマトリクスとサマリへ反映されない状態を防ぐ。
+    message_ja: >-
+      再生成の契機にテストコードの tag や状態の変更だけを挙げ、自動化しないケースの追加・削除と要求列の変更を含めていないため、`atc-＜term＞` の手動ケースを変更した場合も再生成することを追記し、SC-07
+      などの対応追加・削除がマトリクスとサマリへ反映されない状態を防ぐ。
 size_metrics:
   characters: 5018
-  previous_characters: 4445
-  growth_ratio: 1.13
+  previous_characters: 5018
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

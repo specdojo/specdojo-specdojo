@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ktgq-docs-site-sidebar-entry-pages-only
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-11T23:33:39Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-12T00:22:37Z"
+  conclusion: projects の組み立てで grade の結果・報告・生成物 5 区画をサイドバーの一覧への入口にまとめた。個票のページのサイドバーは約 32 KB、成果物は約 31 MB（cli a84c67e、未 push）
   derived_from:
     - PJR-YYHB
 ---

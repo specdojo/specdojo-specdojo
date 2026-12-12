@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-4ttg-kata-frontmatter-table-standard
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T15:00:35Z"
+  completed_at: "2026-12-12T15:12:37Z"
+  conclusion: 標準に章の名前・推奨 Frontmatter 項目の表の形・禁止事項の表の形を書き、bac・bdd・cdfd-d2 を手本として書き換えた（cli feature/kata e3a28ac）。残りの対象は対応結果の一覧のとおり
   derived_from:
     - PJR-5W18
   commit_type: docs

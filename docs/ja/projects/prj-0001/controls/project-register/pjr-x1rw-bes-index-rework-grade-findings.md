@@ -75,6 +75,8 @@ specdojo:
 
 2 回目の再 grade の結果（2026-11-17、orchestrator が `grade run --target deliverable --by sol-review-executor` で実行）: needs-work、90 点。指摘は 7 件（major 1・minor 6）。完了条件は 4 件中 2 件（DC-003 ARC・DC-004 QE が未達）。major の F005 は、元の領域との対応付け、PO の範囲の承認、QE の網羅の確認のレビューの証跡を求める。結果の正本は `docs/ja/projects/prj-0001/execution/grade/results/bes-index.yaml`。
 
+2026-12-13 の再 grade（PJR-P003 の確定の作業、orchestrator、sol-review-executor）: needs-work 87、完了条件 4 件中 1 件（未達 DC-002 PO・DC-003 ARC・DC-004 QE）、major 1（F014: PO のスコープ承認・QE の網羅の確認の証跡）。BPS の欠けと PO・QE の承認の証跡は executor の手直しで解けないため、次の回は流さず、確定の段（T-KATA-WAVE-1-bes-index-140）とともに利用者の判断に回す。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-tn43-user-decisions-pending]]

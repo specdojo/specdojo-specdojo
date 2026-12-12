@@ -48,12 +48,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当 | 状態 | メモ                                                 |
-| --- | ------------------------------------------------------ | ---- | ---- | ---------------------------------------------------- |
-| 1   | 最新の grade の指摘を取り込んで直す                    | ARC  | done | executor が実施（対応結果を参照）                    |
-| 2   | grade し直して結果を書く                               | ARC  | done | 2026-11-16 orchestrator が grade（needs-work 90 点） |
-| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | ARC  | done | 2026-11-17 executor が F001〜F006 を取り込んだ       |
-| 4   | 直した後に grade し直して結果を書く（次の回）          | ARC  | done | 2026-11-17 の 2 回目の再 grade で pass               |
+| No  | 作業                                                   | 担当 | 状態   | メモ                                                           |
+| --- | ------------------------------------------------------ | ---- | ------ | -------------------------------------------------------------- |
+| 1   | 最新の grade の指摘を取り込んで直す                    | ARC  | done   | executor が実施（対応結果を参照）                              |
+| 2   | grade し直して結果を書く                               | ARC  | done   | 2026-11-16 orchestrator が grade（needs-work 90 点）           |
+| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | ARC  | done   | 2026-11-17 executor が F001〜F006 を取り込んだ                 |
+| 4   | 直した後に grade し直して結果を書く（次の回）          | ARC  | done   | 2026-11-17 の 2 回目の再 grade で pass                         |
+| 5   | 2026-12-13 の回: major 2 件の手直しと再 grade          | ARC  | review | pass 94・major 0。比率 28% で上限 20% を超え、利用者の判断待ち |
 
 ## 5. 対応結果
 
@@ -86,6 +87,14 @@ specdojo:
 - 残課題: 再 grade（`grade run --target deliverable`）は orchestrator が流す（作業内容の No 4 を open のまま残した）。[[prj-0001:sld-specdojo]] の追加候補の記述の更新は同書の担当へ申し送る。
 
 2 回目の再 grade の結果（2026-11-17、orchestrator が `grade run --target deliverable --by sol-review-executor` で実行）: pass、95 点。指摘は 4 件（すべて minor）。完了条件は 3 件中 3 件を満たす。結果の正本は `docs/ja/projects/prj-0001/execution/grade/results/cdsd-execution.yaml`。
+
+2026-12-13 の回の結果（PJR-P003 の確定の差し戻し、executor と orchestrator）:
+
+- 実施内容（executor）: F004・F007 の 2 件を直し、重複の削除と正本への参照への置き換えで本文を縮めた（cli `feature/kata` の dde11d4）。minor は本文を足さず、見送ったものを run の result の申し送りに記録した（F002・F010 は PM、F001・F012 は ARC、F008・F009 は QE が扱いを決める）。`status` は変えていない。
+- 再 grade（orchestrator、2026-12-13、`feature/kata` の内容を in-place で grade、sol-review-executor）: pass、94 点。major 0・minor 8。完了条件は 3 件中 3 件。
+- 大きさ: 文字数は 8,142 字から 7,152 字（上限 7,500 字の内）。運用の記述の比率は 32% から 28% で、この回の上限 20% を超えた（grade の major の基準 30% の内）。
+- 未達の理由: executor は、比率を 20% 以下にするには「照合手順と受入条件」の検証の手順と合格条件という判断に要る内容を削る必要があると報告した。PJR-0T83 の決まりに従い、利用者が上限を見直すまで再実行しない。
+- 次に決めること（利用者）: この回の比率の上限を 30% 未満へ見直して close するか、検証の手順を別の文書へ移す回を足すか。
 
 ## 6. 関連ドキュメント
 

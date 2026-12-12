@@ -29,6 +29,8 @@ worktree で grade すると、結果と完了条件の path が ../../specdojo-
 - bes-index・sf-index・cdsd-execution の完了条件が別ハッシュのファイルとして重なり、PJR-H9JD の worktree の準備が specdojo build（yaml-pages）の Duplicate document ID で止まった
 - オーケストレーターが記録を in-place の形へ戻し、古い完了条件 3 件を外して commit した（fix(grade) の commit）。CLI の直しはまだ
 
+- 追記（2026-12-13）: in-place の grade は path を `../specdojo-cli/…`、schema の行を `node_modules/specdojo/…` への正しい深さで書く。worktree の grade は両方を worktree の場所から数え、深さがずれる。完了条件のファイル名は path の sha256 の先頭 10 桁のため、path がずれると別ファイルになる。記録は in-place の形へ直し、ファイル名も付け替えた（fix(grade) の 2 件目の commit）
+
 ## 3. 影響範囲
 
 | 観点         | 影響   |

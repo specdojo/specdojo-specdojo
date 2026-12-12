@@ -35,11 +35,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                    | 担当                  | 状態 | メモ |
-| --- | --------------------------------------- | --------------------- | ---- | ---- |
-| 1   | `autoMode.environment` を今の構成に直す | specdojo-orchestrator | open | -    |
-| 2   | 古い allow を消す                       | specdojo-orchestrator | open | -    |
-| 3   | 運用メモに任せる範囲を書く              | specdojo-orchestrator | open | -    |
+| No  | 作業                                    | 担当                  | 状態 | メモ                                                                                                                                                                      |
+| --- | --------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `autoMode.environment` を今の構成に直す | specdojo-orchestrator | done | autoMode.environment の信頼するリポジトリ・作業場所・sync の自動 push・guarded-push の範囲を今の構成に直した（直す前の写しは tmp/orchestrator/perm/settings.before.json） |
+| 2   | 古い allow を消す                       | specdojo-orchestrator | open | -                                                                                                                                                                         |
+| 3   | 運用メモに任せる範囲を書く              | specdojo-orchestrator | open | -                                                                                                                                                                         |
 
 ## 5. 対応結果
 

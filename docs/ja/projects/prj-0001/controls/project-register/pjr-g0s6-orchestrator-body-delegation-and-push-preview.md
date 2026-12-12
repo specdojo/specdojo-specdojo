@@ -56,7 +56,9 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- executor の run（2026-12-12）で `cli:.agents/specdojo-orchestrator.agent.md` を直した。「基本方針」の push の段落に、`--dry-run` の単独実行・送信の直前の読み取りだけの再確認・記帳を混ぜないことを足した。「基本方針」と「承認の聞き方」に、任された範囲の運び方（聞かずに進める操作・引き続き聞く操作・担当と期限の決め方）を足した。`cli:CHANGELOG.md` の `[Unreleased]` に 1 行足した。
+- `npm run orchestrator:sync` が 4 環境のラッパー（保護された設定）も作り直したため、`agent-config-write` で止まった。`exec handoff apply` は差分が切れていて当てられなかったため、利用者の承認のもと、オーケストレーターが worktree の 12 ファイルを cli の `feature/orchestrator-body-delegation` へ写して commit した（`66688e3`）。本文とラッパーの一致の検査（20 対象）とそのテスト、markdownlint・prettier が通った。worktree は対応結果を写してから `exec worktree remove --force` で片づけた。
+- cli の develop へ `e30c39f` で取り込み、dist を作り直して、ユニット 5,796 件・結合 847 件が通った（未 push）。運用メモの「任せる範囲と聞く操作」を、本文と重ならない prj-0001 の事情だけにした（project の develop `2908fcb5`、未 push）。
 
 ## 6. 関連ドキュメント
 

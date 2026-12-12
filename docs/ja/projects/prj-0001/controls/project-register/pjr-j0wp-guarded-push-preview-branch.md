@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j0wp-guarded-push-preview-branch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-09T22:29:24Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-12T06:36:02Z"
+  conclusion: guarded-push で cli の develop を site/next へ fast-forward で送れるようにし、設定・規則・運用メモへ反映した
   derived_from:
     - PJR-S3PZ
 ---
@@ -43,12 +45,12 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                             | 担当                  | 状態 | メモ                                        |
-| --- | -------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------- |
-| 1   | 公開用のブランチの設定のキーと、guarded-push の送り先の扱いを作る                | executor              | done | `repos[].preview_branch` と `--from` を追加 |
-| 2   | 許す場合と止まる場合のユニットテスト、コマンドと設定の文書を足す                 | executor              | done | -                                           |
-| 3   | 設定・CLAUDE.md・運用メモの案を対応結果に書く                                    | executor              | done | 保護された設定は変えていない                |
-| 4   | cli の develop へ取り込み、設定・規則・運用メモを反映して `--dry-run` で確かめる | specdojo-orchestrator | open | executor の範囲外。反映は利用者の承認の後   |
+| No  | 作業                                                                             | 担当                  | 状態 | メモ                                                                                             |
+| --- | -------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------ |
+| 1   | 公開用のブランチの設定のキーと、guarded-push の送り先の扱いを作る                | executor              | done | `repos[].preview_branch` と `--from` を追加                                                      |
+| 2   | 許す場合と止まる場合のユニットテスト、コマンドと設定の文書を足す                 | executor              | done | -                                                                                                |
+| 3   | 設定・CLAUDE.md・運用メモの案を対応結果に書く                                    | executor              | done | 保護された設定は変えていない                                                                     |
+| 4   | cli の develop へ取り込み、設定・規則・運用メモを反映して `--dry-run` で確かめる | specdojo-orchestrator | done | 0.16.0 の公開の後に設定・規則・運用メモへ反映し（b2178661）、site/next への --dry-run で確かめた |
 
 ## 5. 対応結果
 
@@ -79,6 +81,11 @@ executor は次を変えていない。
 - cli の develop へ `d1950e0` で取り込み、`9c81a3f..d1950e0` で送った。dist を作り直し、型の検査と guarded-push・設定のテストが通った。
 - 公開済みの 0.15.1 は `repos` の知らないキーをエラーにするため、specdojo-specdojo の設定に `preview_branch` を足すと、npm の 0.15.x を使う specdojo-specdojo の CI が止まる。local の設定は既存の `repos` の要素に `path` 以外を足せない。
 - 利用者の判断（2026-12-10）: 案 A。次の版の公開の後に、設定・`CLAUDE.md`・運用メモへ 5.2 の案を反映する。それまで `site/next` は利用者が送る。この項目は反映と `--dry-run` の確かめまで review のまま残す。
+
+### 5.5. 反映（オーケストレーター、2026-12-12）
+
+- 0.16.0 の公開の後、5.2 の案を反映した（`b2178661`、develop へ `a367d69b`、indie の承認のもと guarded-push で送った）。設定の cli の `repos` に `"preview_branch": "site/next"` を足し、`CLAUDE.md`・`AGENTS.md`・`.github/copilot-instructions.md` の push の範囲に公開用のブランチを足した。`AGENTS.md` は `--repo` の範囲を持たない古い文面だったため、`CLAUDE.md` と同じ範囲にそろえた。運用メモの「文書サイトの 2 つの版」を guarded-push で送る形に替えた。
+- `npx specdojo guarded-push --project prj-0001 --repo cli --branch site/next --dry-run` が `Source: develop 60326b9`・`Range: fa79f64..60326b9`・`Commits: 32` を表示し、何も送らずに終わった。`site/next` への実際の送信は、必要になったときに利用者の承認を得て行う。
 
 ## 6. 関連ドキュメント
 

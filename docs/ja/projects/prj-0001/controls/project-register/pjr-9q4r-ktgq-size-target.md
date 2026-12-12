@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: indie
   registered_at: "2026-12-12T00:15:27Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-12T00:21:19Z"
+  conclusion: "A: 目安をサイドバー 40 KB 未満に改めて KTGQ を完了とする"
   derived_from:
     - PJR-KTGQ
 ---

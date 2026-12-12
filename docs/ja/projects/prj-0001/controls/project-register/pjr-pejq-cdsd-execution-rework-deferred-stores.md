@@ -42,6 +42,10 @@ specdojo:
 - `npm run lint:md`・`npm run lint:fm`・`npm run validate:schema`・`npm run validate:catalog` と親の検証が通っている。
 - 次の回（2026-11-16 の再 grade の指摘を取り込む回、0.8.0 の後）: `docs/ja/projects/prj-0001/execution/grade/results/cdsd-execution.yaml` の未解消の指摘（major を優先）と未達の完了条件を取り込んで直し、作業内容の表を実績に合わせる。再 grade（`grade run --target deliverable`）は orchestrator が流すため、executor は理由をメモに書いてその行を open のまま残す。
 
+- 2026-12-13 の回（PJR-P003 の確定の差し戻し）: 2026-12-12 の grade（needs-work 89、完了条件 3/3）の major 2 件だけを直す。F004 は「生成済みの state・Ready と実行状態の分担（決定）」の言い直しと、形式違反の実行 event が全コマンドを止める旨の 3 か所の重複を 1 か所へまとめる。F007 は運用・検証の記述の再掲を、ドキュメントメタ情報標準などの正本への参照に置き換える。minor と範囲外の指摘は本文を足さず、指摘 ID・範囲外とする理由・次に扱いを決める人を個票の対応結果に記録する。
+- 同じ回の大きさ: 修正前は grade の文字数で 8,142 字、運用の記述の比率 32%。修正後は 7,500 字以下、比率 20% 以下とし、grade の `size_metrics` で同じ方法で測る。上限を超えたら追記を止め、重複を削る・まとめる・正本への参照にする。判断に要る背景・制約・例外を削らないと収まらない場合は、理由と必要な量を記録する。
+- 同じ回の確かめ: 成果物の `status` は変えない。再 grade はオーケストレーターが流すため、executor は流さない。`npm run lint:md`・`npm run lint:fm` と親の検証が通っている。
+
 ## 4. 作業内容
 
 | No  | 作業                                                   | 担当 | 状態 | メモ                                                 |

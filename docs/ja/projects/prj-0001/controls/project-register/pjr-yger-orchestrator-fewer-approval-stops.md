@@ -1,0 +1,45 @@
+---
+specdojo:
+  id: prj-0001:pjr-yger-orchestrator-fewer-approval-stops
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  owner: DEV
+  registered_at: "2026-12-12T00:06:46Z"
+  due_on: "2026-12-12"
+---
+
+# PJR-YGER オーケストレーターが許可を求める場面を減らす（auto モードの前提・古い許可・任せる範囲）
+
+## 1. 概要
+
+夜間などにセッションが権限の確認と判断待ちで止まる。auto モードの信頼するリポジトリが旧構成のまま、allow に古い 38 件、運用メモに任せる範囲が無い。前提を今の構成に直し、古い許可を消し、任せる範囲を運用メモに書く
+
+## 2. 入力
+
+- 利用者の指摘（2026-12-12）: 夜間の実行などでも許可が必要な場面で止まる。必要以上に許可を求めている。
+- 利用者の決定（2026-12-12）: 提案の 3 つ（autoMode.environment の更新、古い allow の削除、運用メモへの任せる範囲の追記）を起票して進める。実装はオーケストレーターが行う。
+- 調べた事実: sync の 3 本のブランチは自動で push 済み（未 push 0）。cron で有効な routine は dashboard・watch-scan・夜の結合テスト・trace stale の 4 つで、agent を使う routine は 11/28 から止めている。
+
+## 3. 完了条件
+
+- _TODO_: 完了と判断できる具体的な条件を記載する。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

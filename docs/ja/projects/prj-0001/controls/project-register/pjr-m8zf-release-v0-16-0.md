@@ -27,13 +27,24 @@ routine の同期ブランチと実行の取り合い、projects のサイトの
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:CHANGELOG.md` の `## [0.16.0] - 2026-12-12` に、v0.15.1 の後に close した項目のうち利用者に影響する変更がすべて入り、`## [Unreleased]` が空になっている。
+- `specdojo` の版が 0.16.0、`@specdojo/docs-site` が 0.11.0 になり、docs-lint は 0.7.1 のまま。
+- `npm ci`（`packages/*` も）の後に `npm run check:release` と `npm audit --omit=dev --audit-level=high` が通る。
+- `npm pack` した tarball を空のリポジトリに入れ、`init`・`register add`・`exec run --register` と、この版で変えた機能（`register update --work-row` など）が動く。WSL の導入確認は利用者が行い、結果を対応結果に残す。
+- 利用者が `tools/release/publish.mjs` で PR・タグ・npm の公開を進め、npm の `latest` が 0.16.0 になり、provenance と GitHub Pages の deploy の完了を確かめる。
+- npm から入れた 0.16.0 で導入を確かめる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当                  | 状態 | メモ |
+| --- | -------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | CHANGELOG の節と版の更新（feature ブランチ） | specdojo-orchestrator | open | -    |
+| 2   | `npm ci`・`check:release`・audit             | specdojo-orchestrator | open | -    |
+| 3   | `npm pack` の導入確認（手元）                | specdojo-orchestrator | open | -    |
+| 4   | WSL の導入確認                               | indie                 | open | -    |
+| 5   | develop への取り込みと push、PR の本文       | specdojo-orchestrator | open | -    |
+| 6   | `publish.mjs` の実行と npm の公開の承認      | indie                 | open | -    |
+| 7   | 公開後の確かめ                               | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 

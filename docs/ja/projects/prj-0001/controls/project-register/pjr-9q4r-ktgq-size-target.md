@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: indie
   registered_at: "2026-12-12T00:15:27Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-12T00:21:19Z"
+  conclusion: "A: 目安をサイドバー 40 KB 未満に改めて KTGQ を完了とする"
   derived_from:
     - PJR-KTGQ
 ---
@@ -42,19 +44,18 @@ specdojo:
 
 ## 5. 回答・結論
 
-_TODO_: 回答または採択した方針を記載する。未回答の場合は `-` とする。
+A を採る。KTGQ の完了条件の目安を「個票のページのサイドバーが 40 KB 未満」に改め、今の状態で完了とする。本文の大きい個票が 100 KB を超えるのは受け入れる。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 回答者   | _TODO_ |
-| 回答日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
+| 項目     | 内容                                     |
+| -------- | ---------------------------------------- |
+| 回答者   | indie                                    |
+| 回答日   | 2026-12-12                               |
+| 承認方式 | commit                                   |
+| 証跡     | オーケストレーターとの対話（2026-12-12） |
 
 - 承認方式は既定で `commit`（`register close` により `decided` へ遷移）を用いる。
-- 回答が不可逆・高リスク・framework schema 破壊的変更を伴う場合は `PR` 方式で承認し、証跡に PR URL と merge SHA を記載する。
 
 ## 7. 関連ドキュメント
 

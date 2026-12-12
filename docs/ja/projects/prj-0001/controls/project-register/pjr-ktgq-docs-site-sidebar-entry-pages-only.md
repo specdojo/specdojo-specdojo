@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ktgq-docs-site-sidebar-entry-pages-only
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-11T23:33:39Z"
   due_on: "2026-12-12"
+  completed_at: "2026-12-12T00:22:37Z"
+  conclusion: projects の組み立てで grade の結果・報告・生成物 5 区画をサイドバーの一覧への入口にまとめた。個票のページのサイドバーは約 32 KB、成果物は約 31 MB（cli a84c67e、未 push）
   derived_from:
     - PJR-YYHB
 ---
@@ -33,24 +35,24 @@ YYHB で個票を外した後も、個票のページは約 200 KB（サイド�
 - `SPECDOJO_DOCS_SCOPE=projects` の組み立てで、サイドバーに次を 1 件ずつ並べず、それぞれの一覧のページへの入口だけにする。`cli:packages/docs-site/.vitepress/register-item-paths.ts` と同じく、サイドバーの項目だけを減らし、ページ自体は組み立てて公開する。
   - `execution/grade/` の grade の結果
   - `execution/reports/` の報告（夜のオーケストレーター・結合テスト・trace stale・見張り）
-- 上の 2 つだけで個票のページが 100 KB 未満に届かない場合は、ほかの生成物の区画（`schedule/generated/`・`execution/generated/` のガントの図など）も同じように入口へまとめる。どれをまとめたかと理由を対応結果に書く。
+- 上の 2 つだけで個票のページのサイドバーが十分に小さくならない場合は、ほかの生成物の区画（`schedule/generated/`・`execution/generated/` のガントの図など）も同じように入口へまとめる。どれをまとめたかと理由を対応結果に書く。
 - まとめた区画の一覧のページがなければ、組み立ての中で作る（`SPECDOJO_DOCS_SCOPE=projects` のときだけ）。入口からまとめたページをすべて開ける。
 - 既定の組み立て（docs.specdojo.org・`/next/`）と `docs:dev` のサイドバーは変えない。
 - 単体テストで、projects の範囲で外れること・入口が残ること・既定の範囲で変わらないことを確かめる。
 - `cli:CHANGELOG.md` の `[Unreleased]` の YYHB の行に、まとめた区画を足す。
 - 親の検証で `typecheck`・`lint-ts`・`test-unit`（cli）と文書の検査が通る。
-- オーケストレーターが、取り込んだ docs-site で prj-0001 を手元で組み立て、個票のページ（`pjr-56gf`）が 100 KB 未満であることを確かめる。
+- オーケストレーターが、取り込んだ docs-site で prj-0001 を手元で組み立て、個票のページ（`pjr-56gf`）のサイドバーが 40 KB 未満であることを確かめる（2026-12-12、PJR-9Q4R の決定で 100 KB 未満のページ全体の目安から改めた。本文の大きい個票はページ全体で 100 KB を超えてよい）。
 
 - 2 回目（2026-12-12）: 1 回目（cli `9a74b96`、grade の結果と報告をまとめた）の後、オーケストレーターの手元の組み立てで個票のページは約 140 KB だった。生成物の区画（`schedule/generated`・`execution/generated`・`010-deliverables-catalog/generated`・`routines/generated`・`jobs/generated`）も入口へまとめ、それぞれの一覧のページが作られて入口からすべて開けることを単体テストで確かめる。CHANGELOG の行と対応結果に、まとめた区画と理由を足す。
 
 ## 4. 作業内容
 
-| No  | 作業                                                           | 担当                  | 状態 | メモ                                                                                                                                                                                                               |
-| --- | -------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | grade の結果・報告などをサイドバーの入口にまとめ、テストを書く | executor              | done | `section-entry-pages.ts` を追加し config・kata-staging へ接続。テストあり。                                                                                                                                        |
-| 2   | CHANGELOG を足す                                               | executor              | done | YYHB の行に追記。                                                                                                                                                                                                  |
-| 3   | 取り込み、手元で組み立てて大きさを確かめる                     | specdojo-orchestrator | open | cli の develop へ a84c67e で取り込んだ（未 push）。手元の組み立てで個票のページ約 106 KB（サイドバー約 32 KB）、成果物約 31 MB。取り込んだ develop で全件のテストが通った。100 KB の目安の扱いは PJR-9Q4R で決める |
-| 4   | 生成物の区画も入口にまとめる（2 回目）                         | executor              | done | 5 区画を `SECTION_ENTRY_DIRS` に追加。テストあり。                                                                                                                                                                 |
+| No  | 作業                                                           | 担当                  | 状態 | メモ                                                                                                                                                        |
+| --- | -------------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | grade の結果・報告などをサイドバーの入口にまとめ、テストを書く | executor              | done | `section-entry-pages.ts` を追加し config・kata-staging へ接続。テストあり。                                                                                 |
+| 2   | CHANGELOG を足す                                               | executor              | done | YYHB の行に追記。                                                                                                                                           |
+| 3   | 取り込み、手元で組み立てて大きさを確かめる                     | specdojo-orchestrator | done | cli の develop へ a84c67e で取り込んだ（未 push）。サイドバー約 32 KB（目安 40 KB 未満を満たす）、ページ全体約 106 KB、成果物約 31 MB。全件のテストが通った |
+| 4   | 生成物の区画も入口にまとめる（2 回目）                         | executor              | done | 5 区画を `SECTION_ENTRY_DIRS` に追加。テストあり。                                                                                                          |
 
 ## 5. 対応結果
 

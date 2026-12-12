@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: cdsd-execution
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/cdsd-execution.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 89
-graded_at: "2026-12-12T16:02:31.679Z"
+verdict: pass
+score: 94
+graded_at: "2026-12-12T16:53:55.530Z"
 graded_by: sol-review-executor
-content_hash: 67814299f3947b06305fe12d78a2d0b045ffe04fbf5dbe4544ab08cde93d552a
+content_hash: d72e8e5d43255db56bce2245317ce6c3f3b52e2f2f5a5cb536bbb8a8e6c50274
 source_hashes:
   catalog-entry: ffc7ba7f52a6b7062f8b9c8fb9e281662f31ce04d2f8728a29b6b48ea34c9541
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -33,11 +33,11 @@ categories:
   business:
     score: 100
   consistency:
-    score: 75
+    score: 88
   architecture:
     score: 92
   usability:
-    score: 75
+    score: 94
   implementation:
     score: 100
   quality:
@@ -77,8 +77,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-conciseness:
-    level: 1
-    score: 25
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -98,8 +98,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -126,16 +126,16 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 10
+  major: 0
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 119
+    line: 109
     anchor: >-
-      | 保管場所一覧の追加候補との照合（申し送り）       | 実行状態・実行 plan と実行 result・実行 evidence・task worktree
+      | 保管場所一覧の追加候補との照合（申し送り）      | 実行状態・実行 plan と実行 result・実行 evidence・task worktree
       は本書へ登録済みだが、[[sld-specdojo\|保管場所一覧（SpecDojo）]] は未登録の追加候補として記載している |
       同書の追加候補の記述を本書の名称へ更新し、対応を照合する                                                              |
       [[sld-specdojo\|保管場所一覧（SpecDojo）]] の「CDSD 追加候補の正式登録と対応表の更新」 |
@@ -152,10 +152,9 @@ findings:
     rule: vp-arc-technical-constraints
     line: 50
     anchor: >-
-      | 実行状態         | 実行 event と Schedule の依存から再構成する派生情報                         | 直接編集しない。着手・完了・差し戻しの可否は保存済みの生成物ではなく実行
-      event から都度判定する。訂正が必要な場合は実行 event
-      を追記して状態を変える                                                                                                                                               
-      | task の owner Role（遷移の追記） | QE       |
+      | 実行状態         | 実行 event と Schedule の依存から再構成する派生情報                         | 直接編集しない。可否は保存済みの生成物ではなく実行 event
+      から都度判定し、訂正は実行 event の追記で行う                                                                        | task の owner
+      Role（遷移の追記） | QE       |
     message: >-
       実行状態の生成元に Schedule 戦略の `initial_state.completed_deliverables` を補ってください。`src/exec/core.ts` の
       `loadValidatedExecState` は `src/exec/schedule/initial.ts` が生成する初期完了状態へ event を適用するため、「実行 event と Schedule
@@ -169,75 +168,51 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 111
+    line: 39
     anchor: >-
-      文書の整形・Markdown・Frontmatter 検査も実施し、上記の確認と区別してコマンド・対象・結果を実行記録に残す。導入済みのコマンドは [[specdojo:cdsd-rulebook|概念データストア定義
-      作成ルール]] の「検証と受入条件」を参照する。
-    message: 文書の整形・Markdown・Frontmatter 検査に関する記述は共通のリポジトリ検証の領域であり、業務の受入確認から削除して簡潔化してください。
-    message_ja: 文書の整形・Markdown・Frontmatter 検査に関する記述は共通のリポジトリ検証の領域であり、業務の受入確認から削除して簡潔化してください。
+      実行状態は実行 event から判定のたびに再構成する task 単位の状態である。生成して保存した state・Ready の一式は再生成の時点を持つ別の派生情報であり、着手・完了の判定には使わないため区別する。実行 plan
+      と実行 result は同じ run に属するが、作成者と書き換えの制約が異なるため分ける。
+    message: >-
+      前回指摘した「決定」行と形式違反の3か所重複は解消したため、major
+      は継続しません。残る軽微な重複として、39行の最初の2文は50行の生成元・利用制約を繰り返しています。生成済みの一式が再生成時点を持つという補足を50行へ統合し、39行には plan と result
+      を分ける理由だけを残してください。
+    message_ja: >-
+      前回指摘した「決定」行と形式違反の3か所重複は解消したため、major
+      は継続しません。残る軽微な重複として、39行の最初の2文は50行の生成元・利用制約を繰り返しています。生成済みの一式が再生成時点を持つという補足を50行へ統合し、39行には plan と result
+      を分ける理由だけを残してください。
     cause:
       type: document
   - id: F004
-    severity: major
+    severity: minor
     rule: vp-arc-conciseness
-    line: 120
-    anchor: >-
-      | 生成済みの state・Ready と実行状態の分担（決定） | 判定に使う実行状態は本書、生成済みの一式は活用と共有で扱う。分担を変えると両 CDSD
-      と生成処理の説明に波及する                                                          |
-      分担を変える場合は変更要求として扱う                                                                                  | 本書と
-      [[cdsd-sharing\|概念データストア定義（活用と共有）]]                            |
+    line: 1
+    anchor: "# 概念データストア定義（プロジェクト実行）"
     message: >-
-      「生成済みの state・Ready と実行状態の分担（決定）」は1.1章・2章末尾（39行）・3.1章（50行）と同一の境界判断の言い直しであり未決事項でもないため削除または統合してください。あわせて形式違反の実行 event
-      が全コマンドを止め追記で解消しない旨の3か所（49・67・118行）での重複も簡潔にまとめてください。
+      大きさの指標: 本文が宣言された sample（specdojo:cdsd-sample）の 1.76 倍（7,152 字、sample は 4,062 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      「生成済みの state・Ready と実行状態の分担（決定）」は1.1章・2章末尾（39行）・3.1章（50行）と同一の境界判断の言い直しであり未決事項でもないため削除または統合してください。あわせて形式違反の実行 event
-      が全コマンドを止め追記で解消しない旨の3か所（49・67・118行）での重複も簡潔にまとめてください。
-    cause:
-      type: document
+      大きさの指標: 本文が宣言された sample（specdojo:cdsd-sample）の 1.76 倍（7,152 字、sample は 4,062 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 104
-    anchor: "`--records-only` が欠落としない run の配置は次の4通りであり、これ以外で plan・result・evidence のいずれかが欠けた run は欠落として報告される。"
+    line: 1
+    anchor: "# 概念データストア定義（プロジェクト実行）"
     message: >-
-      `—records-only` が欠落としない4通りの配置条件の列挙（104〜109行）は概念データストアの管理境界を超える検証実装の詳細であるため、`bdd-exec-plan-result`
-      等の正本参照へ置き換えて簡潔化してください。
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,975 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      `—records-only` が欠落としない4通りの配置条件の列挙（104〜109行）は概念データストアの管理境界を超える検証実装の詳細であるため、`bdd-exec-plan-result`
-      等の正本参照へ置き換えて簡潔化してください。
-    cause:
-      type: document
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,975 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 概念データストア定義（プロジェクト実行）"
-    message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdsd-sample）の 2 倍（8,142 字、sample は 4,062 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdsd-sample）の 2 倍（8,142 字、sample は 4,062 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F007
-    severity: major
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 概念データストア定義（プロジェクト実行）"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 32%（2,591 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 32%（2,591 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F008
     severity: minor
     rule: vp-dev-testability
     line: 100
     anchor: >-
-      | 定期処理定義                          | `specdojo routine validate`
-      で定義を検証する                                                                             | 終了コード 0
-      で、出力のエラー件数が0                                                                                                      
-      | 定義を修正して再検証する                                            |
+      | 定期処理定義、Job Definition          | `specdojo routine validate`、`specdojo job validate`
+      で定義を検証する                                                    | どちらも終了コード 0
+      で、出力のエラー件数が0                                                                                                                                                         
+      | 定義を修正して再検証する。合格まで Run を生成しない                 |
     message: >-
       `routine 実行状態` の確認手順と期待結果を追加してください。`src/routine/routine.ts` の `routine validate` は定義だけを検証し、本文86行で照合対象とした直前結果・due
       判定を確認しません。状態の参照方法と、`stsd-routine-run` の規則および委譲先結果に照らす合格条件、不一致時の担当を示す必要があります。
@@ -246,15 +221,15 @@ findings:
       判定を確認しません。状態の参照方法と、`stsd-routine-run` の規則および委譲先結果に照らす合格条件、不一致時の担当を示す必要があります。
     cause:
       type: document
-  - id: F009
+  - id: F007
     severity: minor
     rule: vp-dev-testability
-    line: 102
+    line: 101
     anchor: >-
       | job run 履歴                          | `npm run validate:schema:job-run` で job run の記録を schema 検証する。checkpoint
       の前進を Run の状態と照合する          | 終了コード 0。checkpoint が成功または変化なしの attempt
-      でだけ進んでいる                                                                   | Run と checkpoint を確認し、完了済みの Run
-      を書き換えずに再実行する |
+      でだけ進んでいる                                                                                                                             
+      | Run と checkpoint を確認し、完了済みの Run を書き換えずに再実行する |
     message: >-
       `npm run validate:schema:job-run` の実行場所と検証対象を明示してください。prj-0001 の管理リポジトリの `package.json` には同 script がなく、CLI リポジトリ側の
       script は自身の `docs/ja/**/execution/jobs/runs/*.json` だけを `—allow-empty`
@@ -265,14 +240,15 @@ findings:
       付きで検査します。2リポジトリ構成でも管理側の実記録を対象にし、検証件数を確認できる正本手順への参照が必要です。
     cause:
       type: document
-  - id: F010
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 96
     anchor: >-
       | 実行状態                              | `specdojo exec status --state done` で実行 event から再構成した完了の task を一覧し、complete
-      を記録した task と照合する | 終了コード 0。complete を記録し、その後に差し戻し・取消のない task がすべて一覧に出て、それ以外は出ない                                   
-      | 該当 event と task を特定し、訂正の遷移を追記する                   |
+      を記録した task と照合する | 終了コード 0。complete を記録し、その後に差し戻し・取消のない task
+      がすべて一覧に出て、それ以外は出ない                                                                                               |
+      該当 event と task を特定し、訂正の遷移を追記する                   |
     message: >-
       「complete を記録した task 以外は出ない」という合格条件に、Schedule 戦略の初期完了状態を含めてください。`src/exec/commands.ts` の status は
       `loadValidatedExecState` を使い、`src/exec/schedule/initial.ts` が event なしで設定した done も一覧に出すため、現在の条件では正常な初期完了 task
@@ -281,37 +257,6 @@ findings:
       「complete を記録した task 以外は出ない」という合格条件に、Schedule 戦略の初期完了状態を含めてください。`src/exec/commands.ts` の status は
       `loadValidatedExecState` を使い、`src/exec/schedule/initial.ts` が event なしで設定した done も一覧に出すため、現在の条件では正常な初期完了 task
       を誤って不合格にします。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 111
-    anchor: >-
-      文書の整形・Markdown・Frontmatter 検査も実施し、上記の確認と区別してコマンド・対象・結果を実行記録に残す。導入済みのコマンドは [[specdojo:cdsd-rulebook|概念データストア定義
-      作成ルール]] の「検証と受入条件」を参照する。
-    message: >-
-      `cdsd-rulebook` の「検証と受入条件」には整形・Markdown・Frontmatter 検査コマンドの記載がなく、同書「共通の運用」でも文書整形・lint
-      は業務の受入確認に含めない方針のため、誤った参照と矛盾する記述を削除してください。
-    message_ja: >-
-      `cdsd-rulebook` の「検証と受入条件」には整形・Markdown・Frontmatter 検査コマンドの記載がなく、同書「共通の運用」でも文書整形・lint
-      は業務の受入確認に含めない方針のため、誤った参照と矛盾する記述を削除してください。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 82
-    anchor: >-
-      | 実行状態                       |
-      [[bdd-exec-state\|業務データ辞書（実行状態・計画情報）]]                                                                                     
-      | 状態の値の集合（未着手・作業中・保留・完了・取消）、依存の充足と Ready の一致      |
-    message: >-
-      実行状態の「作業中・保留・取消」を、参照先 `bdd-exec-state.yaml` が定義する
-      `doing`＝実行中、`blocked`＝中断中、`cancelled`＝中止に合わせるか、値との対応を併記してください。「状態の値の集合」を照合する行で別名だけを使うと、正式な状態名との対応を読み手が推測することになります。
-    message_ja: >-
-      実行状態の「作業中・保留・取消」を、参照先 `bdd-exec-state.yaml` が定義する
-      `doing`＝実行中、`blocked`＝中断中、`cancelled`＝中止に合わせるか、値との対応を併記してください。「状態の値の集合」を照合する行で別名だけを使うと、正式な状態名との対応を読み手が推測することになります。
     cause:
       type: document
 done_criteria:
@@ -319,11 +264,24 @@ done_criteria:
   total: 3
   detail_ref: cdsd-execution-grade-criteria
 size_metrics:
-  characters: 8142
+  characters: 7152
   sample: specdojo:cdsd-sample
   sample_characters: 4062
-  sample_ratio: 2
+  sample_ratio: 1.76
   previous_characters: 8142
-  growth_ratio: 1
-  operations_characters: 2591
-  operations_ratio: 0.32
+  growth_ratio: 0.88
+  operations_characters: 1975
+  operations_ratio: 0.28
+evidence_baseline:
+  recorded_at: "2026-12-12T16:53:55.530Z"
+  method: grade
+  run_id: pejq-regrade-20261213
+  by: sol-review-executor
+  content_hash: d72e8e5d43255db56bce2245317ce6c3f3b52e2f2f5a5cb536bbb8a8e6c50274
+  refs:
+    - path: cli:src/exec/events.ts
+      hash: 63d795839a89d673ea8e63f99af88e28512b4d0886a61d5e078e462a6f04300f
+    - path: cli:src/routine/routine.ts
+      hash: 7c94eb8709977b3b756f69bd8c147baa0401b5ba67091941883b206d517017fd
+    - path: cli:src/job/job.ts
+      hash: 3850c72a831ad47888491c5b5a607c15420542e482b82d500c818e1489f01f81

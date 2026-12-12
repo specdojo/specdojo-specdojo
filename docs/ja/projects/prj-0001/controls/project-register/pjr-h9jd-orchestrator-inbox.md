@@ -44,13 +44,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当                  | 状態 | メモ                                                                                                                                 |
-| --- | ---------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | 受信箱の判定と一覧を設計して作る         | DEV                   | done | 判定の定義と理由は対応結果の「受信箱の判定」。`register build` が `generated/pjr-inbox.md` を作る                                    |
-| 2   | 仕分けのコマンドと、許す操作の制限を作る | DEV                   | done | `orchestrator inbox-triage` と `register triage`。拒否と二重の仕分けの防止を単体テストで確かめた                                     |
-| 3   | routine の例と文書を書く                 | DEV                   | done | cli の `templates/routines/rtn-orchestrator-inbox-triage.yaml`（`enabled: false`）、登録簿運用ガイド・コマンドリファレンス           |
-| 4   | 検査と親の検証                           | DEV                   | done | 型検査・ESLint・markdownlint・関係する単体テスト（40 ファイル 717 件）を executor で通した。全体の検査は親の検証で流す               |
-| 5   | 実物での確かめと close                   | specdojo-orchestrator | open | executor は実際の agent を起こせない（利用枠と名簿の agent が要る）。名簿の読み取り専用の agent を決めた後、オーケストレーターが行う |
+| No  | 作業                                     | 担当                  | 状態 | メモ                                                                                                                                                                                                                                                                                                 |
+| --- | ---------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 受信箱の判定と一覧を設計して作る         | DEV                   | done | 判定の定義と理由は対応結果の「受信箱の判定」。`register build` が `generated/pjr-inbox.md` を作る                                                                                                                                                                                                    |
+| 2   | 仕分けのコマンドと、許す操作の制限を作る | DEV                   | done | `orchestrator inbox-triage` と `register triage`。拒否と二重の仕分けの防止を単体テストで確かめた                                                                                                                                                                                                     |
+| 3   | routine の例と文書を書く                 | DEV                   | done | cli の `templates/routines/rtn-orchestrator-inbox-triage.yaml`（`enabled: false`）、登録簿運用ガイド・コマンドリファレンス                                                                                                                                                                           |
+| 4   | 検査と親の検証                           | DEV                   | done | 型検査・ESLint・markdownlint・関係する単体テスト（40 ファイル 717 件）を executor で通した。全体の検査は親の検証で流す                                                                                                                                                                               |
+| 5   | 実物での確かめと close                   | specdojo-orchestrator | open | 2026-12-13 orchestrator: 差分・対応結果・親の検証（typecheck・unit・integration・docs・validate:schema など全通過）を確かめた。実物の仕分けは、event の新しい値（triage・origin_project）を今の CLI が読めないため、この変更を含む版を出して prj-0001 の CLI をそろえ、名簿の agent を決めてから行う |
 
 ## 5. 対応結果
 

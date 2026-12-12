@@ -68,4 +68,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-12T09:18:19.494Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `test-unit` で、`tests/src/routine/execution.test.ts` の「records a failure without a job run in Git and releases its local lock」が落ちた（git の呼び出しが 2 回の見込みに対し 0 回）。routine の失敗の記録を git に入れなくした今回の変更による意図どおりの変化なら、テストの名前と見込みを新しい動き（失敗の記録は手元に書き、git を呼ばない、手元のロックは放す）に合わせて直す。実装の漏れなら実装を直す。どちらと判断したかと理由を個票の対応結果に書く。ほかの変更は増やさない。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-s0ea-cbt-test-code-revise
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-13T17:05:16Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-13T18:19:51Z"
+  conclusion: cbt-test-code の 4 文書を grade とレビューの指摘で手直しした（1 回目）。再 grade（run cbt-r1-regrade）で 4 文書とも pass（rulebook 97・sample 98・recipe 100・template 100）、major なし、rulebook・sample は 5,000 字以内。残る minor 3 件は ready に上げる前の回で扱う
   derived_from:
     - PJR-ZQB8
 ---

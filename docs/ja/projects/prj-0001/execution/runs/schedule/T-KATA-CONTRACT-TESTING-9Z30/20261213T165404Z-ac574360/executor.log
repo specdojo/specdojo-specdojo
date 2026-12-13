@@ -1,0 +1,38 @@
+**判定は `incomplete` です。** 型4つの評価結果はすべて最新ですが、sample の grade が `needs-work` のため、このタスクは完了にできません。
+
+**評価結果の鮮度**
+- 4つの対象（sample・rulebook・recipe・template）について、`npx specdojo grade list --target kata --path <対象> --changed-only` を判定の前と直前の2回実行しました。どちらも出力はありませんでした。sample には `--incomplete` も実行し、出力はありませんでした。
+- 評価結果ファイル（サイドカー）は4つとも存在します。`grade-stale`・`grade-unavailable`・`changed-during-review` には当たりません。
+
+| 対象 | verdict | score | finding |
+| --- | --- | --- | --- |
+| sample | `needs-work` | 92 | major 1 / minor 2 |
+| rulebook | `pass` | 93 | minor 5 |
+| recipe | `pass` | 95 | minor 3 |
+| template | `pass` | 98 | minor 1 |
+
+**判断の根拠**
+- plan は、型の整備を含む schedule の完了に、すべての型の `pass` を求めています。`needs-work` は `incomplete` と決められているため、sample の結果だけで未完了になります。
+- sample の major F003 が完了を妨げます。rulebook は `based_on` に `cbt-contracts` を必須としていますが、sample の `based_on` には `specdojo:cbt-contracts-sample` がありません。sample の Frontmatter（7〜13行目）を読み、実際に無いことを確認しました。これは rulebook の必須要素の欠落で、完了条件 DC-001・DC-002 に直結します。
+- PJR-76N9 の決まりは守られています。sample の本文に、文書の役割の割り当てや承認の進み具合の記述はありません。人の確認の記録の表にある「確かめる役割」（店主代表、未定の本部窓口）は、確認を担う役割を示すもので、文書の役割の割り当てではないと判断しました。
+- 完了条件 DC-004〜DC-009 と cbt-policy との整合の観点は、grade の該当観点で level 4 です。これを事実として採り、評価し直していません。
+
+**改善の指示**
+1. sample の `based_on` に `specdojo:cbt-contracts-sample` を足し、概要にあるインラインコードでの参照（`cbt-contracts`）を `[[specdojo:cbt-contracts-sample|...]]` の wikilink に直します（F003）。
+2. 後方互換の行が前提にしている、未同梱の `ifx-api-kinuya-products.yaml` の公開版への依存を扱います。「メモ / 将来課題」に影響する行と決まるまでの扱いを書くか、決まるまで後方互換の行から外します（sample F001）。
+3. 確かめ方の一覧にもメモにも無い2つの前提を扱います。「商品マスタの取得の要求・応答」と「印刷の 1 回の起動の長さ」（`execution.timeout_seconds`）です。両立性の行を足すか、メモに理由と扱いを書きます（sample F002）。
+4. 相手の保証が手に入らないときの扱いが型どうしで食い違っています。rulebook は相手の契約のテストに委ねるとし、sample・recipe は人が照合するとしています。どちらかに揃えます（rulebook F003、recipe F003）。
+5. ほかの minor も直します。
+   - rulebook: 理由を書く場所、人の確認の記録の列の定義、「正本」の二通りの意味。
+   - recipe: 記録の項目に日付を加える、工程名で分けていないことを確かめる項目を足す。
+   - template: 種類と手段に書ける値をコメントに添える。
+6. 直したあと、`--target kata` で grade をやり直し、4つすべて `pass` を確かめます。
+
+**確認できなかった範囲**
+- このタスクの前に行われた edit タスクの実行記録は、宣言された入力の中に無く、特定できませんでした。
+- 宣言外の文書は読んでいません。
+- lint などの検査は親 runner が実行するため、ここでは実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の判定は incomplete。型4つ（sample・rulebook・recipe・template）の評価結果は最新で、`npx specdojo grade list --target kata --path <対象> --changed-only` を判定の前と直前の2回実行し、どちらも出力なし。sample には `--incomplete` も実行し出力なし。サイドカーは4つとも存在する。sample が `needs-work`（score 92、major 1 / minor 2）で、rulebook は `pass`（93、minor 5）、recipe は `pass`（95、minor 3）、template は `pass`（98、minor 1）。型の整備を含む schedule の追加完了条件はすべての型の `pass` を求め、`needs-work` は `incomplete` とされるため未完了。sample の F003（major）は、rulebook が必須とする `based_on` の `specdojo:cbt-contracts-sample` が無い件で、sample の Frontmatter 7〜13行目で実際に無いことを確認した。rulebook の必須要素の欠落で DC-001・DC-002 に直結し、完了を妨げる。PJR-76N9 は守られている: 本文に文書の役割の割り当てや承認の進み具合の記述は無く、人の確認の記録の表の「確かめる役割」は確認を担う役割で、文書の役割の割り当てではない。DC-004〜DC-009 と cbt-policy 整合の観点は grade の該当観点が level 4 で、事実として採った。確認できなかった範囲: 先行する edit タスクの実行記録は宣言された入力に無く特定できなかった。宣言外の文書は読んでいない。lint などの検査は親 runner に任せた。","handoff":["sample の `based_on` に `specdojo:cbt-contracts-sample` を足し、概要のインラインコード参照 `cbt-contracts` を `[[specdojo:cbt-contracts-sample|...]]` の wikilink に直す（sample F003、major）","sample の後方互換の行が前提にする、未同梱の `ifx-api-kinuya-products.yaml` の公開版への依存をメモ / 将来課題に書くか、決まるまで後方互換の行から外す（sample F001）","sample の前提の行「商品マスタの取得の要求・応答」と「印刷の 1 回の起動の長さ」（`execution.timeout_seconds`）に、両立性の行を足すかメモに理由と扱いを書く（sample F002）","相手の保証が手に入らないときの扱いを rulebook（相手の契約のテストに委ねる）と sample・recipe（人が照合する）で揃える（rulebook F003・recipe F003）","rulebook の minor を直す: 理由を書く場所の明記、人の確認の記録の列の定義、「正本」の二通りの意味の言い分け（F001・F004・F005）","recipe の minor を直す: 記録の項目に日付を加え、工程名で分けていないことの確認を仕上げチェックに足す（F001・F002）","template の確かめ方の一覧のコメントに、種類と手段に書ける値を添える（template F001）","直したあと `--target kata` で grade をやり直し、4つすべて `pass` を確かめる"],"validations":[{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/samples/cbt-consistency-sample.md --changed-only","status":"passed","summary":"出力なし（評価結果は最新）。判定の前と直前の2回実行した"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/rulebooks/cbt-consistency-rulebook.md --changed-only","status":"passed","summary":"出力なし（評価結果は最新）。2回実行した"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/recipes/cbt-consistency-recipe.md --changed-only","status":"passed","summary":"出力なし（評価結果は最新）。2回実行した"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/templates/cbt-consistency-template.md --changed-only","status":"passed","summary":"出力なし（評価結果は最新）。2回実行した"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/samples/cbt-consistency-sample.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了）"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,38 @@
+`validate:history-links` は project の `package.json` にないため実行対象外です。
+
+## 実施結果
+
+PJR-6M34 の作業は完了しました。テストの実装の型の rulebook を cli に新しく作り、新しい rulebook を足すと直す必要のある一覧も直しました。親の検証（`lint:md`・`validate:schema`・`npm test` など）と型の grade はまだ流していません。前者は親の runner、後者はオーケストレーターが run の後に行います。
+
+### 変更したファイル
+
+- **`cli:docs/ja/specdojo/rulebooks/cbt-test-code-rulebook.md`（新規）**
+  - ID は `specdojo:cbt-test-code-rulebook`、`status: draft`、`deliverable_type: test`。
+  - `sample` は `specdojo:cbt-test-code-sample`、`recipe`・`template` は `undecided`。
+  - 成果物の本文は「概要・テストの名前と契約・テストダブル・相手に前提とする契約の記録・状態の指定とレポート・メモ / 将来課題」の章にしました。
+  - 記述ガイドには、必須の 4 章ごとに判断の基準と良い例・悪い例を書きました。
+  - cbt-policy の定義・段・関門は参照するだけで、言い直していません。下位の用語は新しく作らず、ケースの一覧の書き写しや工程ごとの章も置いていません（禁止事項に書きました）。
+  - 大きさは grade の数え方で 4,163 字で、5,000 字以内です。
+- **`cli:docs/ja/specdojo/defaults/pm-review-viewpoints.yaml`**
+  - `vp-ba-business-value` と `vp-arc-single-responsibility` の `confirmed_default` に、新しい rulebook の ID を足しました。
+  - 判断は既存の cbt の型 3 つと同じです。src・tests・成果物カタログには cbt の型の一覧がなく、ほかに直す一覧はありませんでした（grep で確認）。
+- **個票 `pjr-6m34-cbt-test-code-rulebook.md`**
+  - 作業内容の表と対応結果を書きました。対応結果には、今の工程別の型から引き継いだ内容、引き継がなかった内容とその理由、関連ドキュメントを含めます。
+  - 作業内容の表のうち、親の検証と型の grade の行は理由を書いて `open` のまま残しています。
+
+### 判断を仮置きした点
+
+- この型の範囲は、すべての段のテストコードに共通する書き方としました。smoke に固有の環境とデータの扱いは cbt-smoke に従います。個票に `_ASSUMPTION_` として残しています。段ごとに型を分けたい場合は、sample を作る前に見直してください。
+- 記述標準が rulebook 本文に具体的なクラス名を書くことを禁じているため、良い例ではクラス名を使わず一般的な言葉にしました。
+
+### 検証
+
+- 新しい rulebook と個票の markdownlint：問題 0 件
+- prettier：整形済み
+- `validate:history-links`：project の `package.json` にこのスクリプトがないため対象外
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli に cbt-test-code-rulebook（specdojo:cbt-test-code-rulebook、draft、4,163 字）を作り、pm-review-viewpoints.yaml の confirmed_default 2 か所に足し、個票の作業内容・対応結果・関連ドキュメントを更新した。親の検証と型の grade は run 後に親の runner とオーケストレーターが行う。","handoff":["型の grade は run の後にオーケストレーターが流す（executor は行わない）。sample（specdojo:cbt-test-code-sample）・recipe・template は後の schedule（PJR-1D7Y）で作る。","_ASSUMPTION_: 成果物の型の範囲を、cbt-smoke と同じくすべての段のテストコードに共通の書き方とした（smoke に固有の環境とデータは cbt-smoke に従う）。段ごとに型を分けたい場合は sample の段の前に見直す。","大きさは grade の数え方（frontmatter と表の区切り行を除き、空白を除く）で 4,163 字。","今の工程別の型から引き継いだ内容と、引き継がなかった内容とその理由は、個票の対応結果に書いた。","`docs/**/generated/` は git 管理外。`pm-review-viewpoints` の表示のページが古いまま lint で問題になるときは yaml-pages を作り直す。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/specdojo/rulebooks/cbt-test-code-rulebook.md (in cli)","status":"passed","summary":"0 issues"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-6m34-cbt-test-code-rulebook.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write (rulebook, pm-review-viewpoints.yaml, ticket)","status":"passed","summary":"整形済み（yaml は変更なし）"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json にスクリプトがない","reason":"project リポジトリの package.json に validate:history-links スクリプトが定義されていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

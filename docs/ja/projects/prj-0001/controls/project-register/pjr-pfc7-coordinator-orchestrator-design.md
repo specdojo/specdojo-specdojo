@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pfc7-coordinator-orchestrator-design
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-13T11:44:32Z"
   due_on: "2026-12-16"
+  completed_at: "2026-12-13T11:53:44Z"
+  conclusion: 統括オーケストレーターの設計の文書 coordinator-orchestrator-guide を cli feature/coordinator に作った。coordinator collect・plan draft・plan approve・grant、計画は prj-0000 の decision、承認の参照と上限は相手の register update で検査、予約名ごとの許す操作、移し方と結合テストの観点、子の todo 9 件の分け方を決めた
   derived_from:
     - PJR-FRTY
 ---

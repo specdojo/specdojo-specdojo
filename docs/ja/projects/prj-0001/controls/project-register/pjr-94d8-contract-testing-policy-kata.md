@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: BA
@@ -95,6 +95,20 @@ PJR-878A で、工程別の 13 種類の試験の型を Contract-Based Testing �
 - 大きさの数え方: 上記のとおり grade の指標の数え方では 5,000 字以内だが、表の区切り行を含めると rulebook は超える。個票の完了条件の「空白を除いて」がどちらを指すかを、close の前にオーケストレーターが確かめる。全体の数え方なら、用語定義の表を短くするなどで削る。
 - 成果物カタログ・成果物リファレンス（`deliverables-reference`）・track への登録と、今の 13 種類を deprecated にする作業は、この項目の範囲外（PJR-ZQB8 の後の段）。
 - 用語定義の出典は書誌情報（著者・題名・年）で書いた。URL は PJR-878A の関連ドキュメントにある。
+
+2 回目の実施内容（2026-12-13、executor。run 94d8-kata-20261213 の型の grade の指摘への手直し）:
+
+- rulebook の「段と関門」: 契約の整合の段の関門を「両立性・詳細化・後方互換が合格（型検査・schema 検証・schema の差分検査の失敗 0 件、検査で測れないものは確認の記録あり）、妥当性の確認の記録あり」にした。
+- rulebook の「ファイル命名・ID規則」: `local_id` を `cbt-policy` とし、`id` はプロジェクトの文書で `<project-id>:cbt-policy`、プロダクトの文書で `cbt-policy` と分けた（[[specdojo:id-and-file-naming-standard|ドキュメントIDおよびファイル命名標準]] のプロダクト文書・プロジェクト文書の ID に合わせた）。
+- rulebook の規則の置き場: 「用語の対応」の「対応表は作らない」と、位置づけの「契約を書き写さず」を除き、禁止事項の行を「V 字モデルの工程との対応表や、工程ごとの章を立てる」に改めた。全体方針から、禁止事項と同じ意味の「下位の用語を新しく作らない」「ケースの一覧を書き写さない」を除いた（ケースの正本はテストコードとする文は全体方針に残した）。
+- sample の契約の分け方: 表を「保証（販売管理 CLI）・前提（本部 API）・前提（`receipt-print`）」の 3 列にし、本部 API の商品マスタの取得・売上の登録の契約（schema、同じ取引 ID の再送の 409、未登録の 400、429 の `Retry-After`）を足した。正本は概要と表の前の文で、保証は BAC・SAC・CLI 仕様、前提は相手ごとの I/F 仕様（[[specdojo:ifx-api-sample|本部売上登録API]]、`ifx-api-kinuya-products.yaml`、[[specdojo:ifx-cmd-sample|レシート印刷コマンド連携仕様]]）と示した。`based_on` に `specdojo:ifx-api-sample` を足した。
+- sample の段: 売上の登録の受付の確認（201・409）と結果不明（500・応答の欠落）の保持と再送の停止は自分が保証する契約のテスト、本部の応答そのものは相手に前提とする契約のテストで確かめると書いた。結果不明のときの受付照会は本部 API で未決のため、メモに _UNDECIDED_ として足した（[[specdojo:clis-sample|販売管理 CLI 仕様]] のメモと同じ扱い）。
+- sample の 30 秒の上限: 同期・保証の行に「30 秒を超えたら子プロセスと子孫を終了し、自動の再試行を止めて印字結果不明とする」（印刷コマンド連携仕様の `timeout_action`）を書き、自分が保証する契約のテストで終わらない `receipt-print` の代役を起動して確かめると書いた。
+- sample の関門: 契約の整合の段に「`receipt-print` の版が `>=1.0.0 <2.0.0` に入る」と、本部 API の OpenAPI の差分検査を足した。
+- sample の環境: 検証環境と smoke は `config/store-config.yaml` の検証用の設定で本部の検証用の店舗に接続し、試験の取引は取引番号の連番 `9000` 以降で識別して終えたら消す（手順の正本は架空参照名 `kinuya-test-data-runbook`）と書いた。連番の範囲と参照名は sample のための架空の取り決めである。
+- 大きさ（grade の数え方。frontmatter と表の区切り行を除き空白を除く。frontmatter の分は見積もりで引いた）: rulebook 約 4,670 字、sample 約 2,950 字で、どちらも 5,000 字以内。
+- 表の列の揃え: sandbox から prettier を実行できなかったため、手直しした表は揃えていない。commit 時の hook（`lefthook.yml` の prettier `--write`）が整形する。markdownlint の表の揃えの規則（MD060）は cli では無効である。
+- 型の grade の再実行は、run の後にオーケストレーターが行う（executor は行わない）。
 
 ## 6. 関連ドキュメント
 

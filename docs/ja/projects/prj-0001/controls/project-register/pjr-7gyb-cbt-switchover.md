@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-13T18:34:18Z"
+  completed_at: "2026-12-13T22:18:22Z"
+  conclusion: "案 A: 13 種類を deprecated にし、カタログと文書の参照を CBT の型へ切り替える。test-docs generate は今の形で残し、作り直しは別の todo"
   derived_from:
     - PJR-ZQB8
 ---
@@ -46,23 +48,21 @@ specdojo:
 
 ## 4. 決定内容
 
-_TODO_: 採択した内容を明確に記載する。
+案 A を採る。
+
+- 今の試験の型 13 種類（tsp-index・utc-index・utc・itc-index・itc・stc-index・stc・etc-index・etc・atc-index・atc・trc-requirements-to-tests・imp-test）を deprecated にする。
+- 成果物カタログ（雛形 `dct-test-specs-template.yaml`、prj-0001 の `dct-test-specs.yaml`・`dct-impact-analysis.yaml`）と文書の参照を、Contract-Based Testing の 5 種類の型へ切り替える。
+- `test-docs generate`（experimental）は今の形のまま残し、deprecated の型に従うことをコマンドリファレンスに明記する。新しい型に合わせた作り直しは、別の todo で扱う。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 型の切り替え（文書とカタログ）と生成の道具の作り直しは独立に進められ、新しい型は draft でも grade が 20 文書すべて pass している。
+- `test-docs generate` は experimental のため、deprecated の型に従う期間を明記すれば利用者は迷わない。
+- 生成の形（対象別の文書をやめるかなど）は、新しい型を実プロジェクトで使った結果を見て決めるのがよい。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
-- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。
+- 2026-12-14、indie が推奨の案 A を承認した（オーケストレーターとの対話）。
 
 ## 7. 影響範囲とフォローアップ
 

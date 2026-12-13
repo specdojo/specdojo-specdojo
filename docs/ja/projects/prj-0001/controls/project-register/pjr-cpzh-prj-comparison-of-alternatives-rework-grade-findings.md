@@ -74,7 +74,7 @@ prj-comparison-of-alternatives を最新の grade の指摘で直す
 | 8   | 直した後に grade し直して結果を書く（4 回目）          | specdojo-orchestrator | done | 4 回目の再 grade（y5ac-cpzh-regrade-20261213）: needs-work 88、major 4（F001・F004・F005・F006）、DC-002（PO）未達    |
 | 9   | 4 回目の再 grade の指摘を取り込んで直す（5 回目）      | PM                    | done | executor が実施（run の result の申し送りを参照）                                                                     |
 | 10  | 直した後に grade し直して結果を書く（5 回目）          | specdojo-orchestrator | done | 5 回目の再 grade: needs-work 93、完了条件 4 件中 4 件、major 2（F003 は利用者の判断で受け入れ、F004 は 6 回目で直す） |
-| 11  | 5 回目の再 grade の F004 を直す（6 回目）              | PM                    | open | -                                                                                                                     |
+| 11  | 5 回目の再 grade の F004 を直す（6 回目）              | PM                    | done | executor が F004 を直した                                                                                             |
 | 12  | 直した後に grade し直して結果を書く（6 回目）          | specdojo-orchestrator | open | -                                                                                                                     |
 
 ## 5. 対応結果
@@ -137,6 +137,8 @@ prj-comparison-of-alternatives を最新の grade の指摘で直す
 3 回目の再 grade の結果（2026-11-17、orchestrator が `grade run --target deliverable --by sol-review-executor` で実行）: needs-work、95 点。指摘は 4 件（major 1・minor 3）。完了条件は 4 件中 4 件を満たす。major の F002 は 2 回目と同じ文面で、各セルの根拠が未解消とする。3 回目で未判定を分け、判定の根拠と集約規則の節と High の根拠の表を足したが、Middle・Low のセルの根拠を求めているとみられる。4 回目を流すか、カタログの完了条件を満たしたとして close するかを利用者が判断する。結果の正本は `docs/ja/projects/prj-0001/execution/grade/results/prj-0001.prj-comparison-of-alternatives.yaml`。
 
 利用者の判断（2026-11-17、indie）: 4 回目は流さずに close する。カタログの完了条件は 4 件中 4 件を満たしている。残る F002 は完了条件の外の観点（vp-qe-verifiability）の指摘で、これに合わせて直すほど文書が膨らみ（手直し前 27KB から 75KB）、読みにくくなるため受け入れる。読みやすさのための構成の見直しは、目的が違うため別の todo として起票する。grade の指摘への対応で文書が膨らむ運用の問題は、別の issue として起票する。
+
+6 回目の結果（2026-12-13）: executor が比較試行の案の選び方の規則と結果表を合わせた（F004）。再 grade（orchestrator、run cpzh-regrade6-20261213、sol-review-executor）は needs-work 97、完了条件 4 件中 4 件、major 1・minor 2。残る major は F003（すべてのセルの根拠）だけで、利用者（indie）の判断（2026-12-13、根拠は採否を左右するセルに限る）により受け入れた。本文は 11,741 字（前回比 1.01）。
 
 ## 6. 関連ドキュメント
 

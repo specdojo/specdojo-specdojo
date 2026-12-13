@@ -1,0 +1,30 @@
+PJR-4H83 の実装は cli の `feature/coordinator` 向けの worktree で終わりました。私が実行した範囲の検査とテストはすべて通っていますが、全体の `npm test` などの親の検証はこれからです。
+
+**作ったもの**
+- **`register update --approval-ref <project>:PJR-XXXX`**: `--by coordinator-orchestrator` で `--autopilot approved` を付けるときは必須です。参照は update event に新しく足した欄 `approval_ref` に残します。
+  - 既存の `reason` に入れず欄を分けたのは、`reason` が人も書く自由記述で、collect の `autopilot.approval_ref` や監査を文字列の解析に頼らせないためです。
+- **相手の側の検査**: 完了条件の検査を記帳の前にすべて行い、どれかに当たれば理由をまとめて終了コード 1 で拒否します。参照先の計画は `coordinated_by` の宣言から統括の登録簿の Git の refs を引いて読むので、同じリポジトリでも別のリポジトリでも同じ形です。
+- **委譲**: 別の project への `update` は、`coordinator-orchestrator` の autopilot だけの更新（`--commit` 必須）に限って通します。
+  - 別のリポジトリなら相手の CLI に委ね、参照は相手から見た統括の別名に書き換えて渡します。
+  - 相手の CLI が `--approval-ref` を持たなければ、警告して渡しません。ほかの `update` は今までどおり拒否します。
+- **`coordinator grant`**: 計画の各項目に付与を 1 件ずつ委ね、`granted`・`skipped`・`refused` と理由を出します。
+  - 上限は統括の設定 `coordinator.limits.daily_autopilot`（既定 10）です。その日の付与を管理する全 project の event から数え、届いたら残りを `refused` にします。
+  - `plan draft` の上限も同じ設定を読むように直しました。
+  - 終了コードは、拒否なしで 0、`refused` があれば 2、計画を使えないときは 1 です。
+- **テスト**: 単体テスト 14 件と、一時の 2 つの Git リポジトリでの結合テスト 5 件を足しました。完了条件に挙がっている成功と拒否の場合、同じ ID の別のリポジトリの項目を取り違えないことまで確かめています。
+- **文書**: コマンドリファレンス（新しい節「coordinator grant」ほか）、設定リファレンス（`coordinator.limits`）、設計の文書を直しました。
+- **個票**: 作業内容の表と対応結果を書きました。`CHANGELOG.md` は変えず、区分 Added と行の文案を個票に書いています。
+
+**設計の文書の案から変えたところ**
+相手の側では 1 日の上限を確かめていません。相手は自分の project の event しか読めず、全体の数を数えられないためです。上限は統括の側（`plan draft` と `grant`）だけで止めるように文書を書き直しました。相手の側にも上限を持たせるかは、5 番の子（統括の本文と agent の設定）で決める必要があります。
+
+**残っていること**
+- 作業内容の表の 7 行目（親の検証）は `open` のままです。executor は全体の `npm test` を走らせないためです。
+- `--approval-ref` は `--batch` の項目には書けません。付与は 1 件ずつ委ねるので要らないと判断しました。
+- `npm run validate:history-links` は project 側の `package.json` に無いので実行できませんでした。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-4H83: cli に register update --approval-ref（update event の approval_ref 欄、記帳前の相手の側の検査）、coordinator-orchestrator の autopilot 更新に限った同じリポジトリの別の project・別のリポジトリへの委譲、coordinator grant（granted・skipped・refused、coordinator.limits.daily_autopilot、既定 10）を実装した。plan draft の上限も同じ設定を読む。単体テスト 14 件と 2 リポジトリの結合テスト 5 件を足し、コマンドリファレンス・設定リファレンス・設計の文書を直し、個票の作業内容と対応結果を書いた。","handoff":["個票の完了条件「親の検証（`npm test` を含む）が通る」は親 runner の検証で確かめる。個票の作業内容の表の 7 行目（親の検証）は理由をメモに書いて `open` のまま残した。","`CHANGELOG.md` は変えていない。区分: Added。行の文案: `coordinator grant` と `register update --approval-ref` を追加した。承認済みの実行計画の各項目に、同じリポジトリの別の project や別のリポジトリの project の autopilot を `coordinator-orchestrator` の名で付け、参照を update event の `approval_ref` に残す。相手の側は承認・要約値・期限・計画の表・`coordinated_by`・項目の状態と依存を記帳の前に確かめ、1 日の上限は `coordinator.limits.daily_autopilot`（既定 10）で数える。","event の欄の判断: 既存の `reason` ではなく専用の欄 `approval_ref`（update の event だけ、形は `<project>:PJR-XXXX`）を `RegisterEventV1`・`validateRegisterEventShape`・`register-events.schema.yaml` に足した。理由: `reason` は人も書く自由記述なので、collect の `autopilot.approval_ref` と監査が文字列の解析に頼らないようにするため。計画の要約値は今までどおり close の `reason` の先頭に置く。","設計の文書の旧案（相手の側が `coordinated_by` に上限を写して小さい方を使う）は採らなかった。相手の側は自分の project の event しか読めず全体の数を数えられないため、1 日の上限は統括の側（`plan draft` と `grant`）だけで確かめる。相手の側にも上限を持たせるかは、FRTY の 5 番の子（統括の本文と agent の設定）で決める。","`--approval-ref` は `--batch` と一緒に使えない（UPDATE_ITEM_OPTIONS で拒否する）。統括の付与は 1 件ずつ委ねるので不要と判断した。","cli の変更は `--integration-branch cli=feature/coordinator` で統合する（個票の入力のとおり）。"],"validations":[{"command":"npx tsc -b --noEmit (in cli)","status":"passed","summary":"エラーなし"},{"command":"npx eslint src/coordinator src/register/autopilot-update.ts src/register/cross-project.ts src/register/external-project.ts src/register/update-command.ts tests/src/coordinator (in cli)","status":"passed","summary":"エラー 0 件。警告 3 件は update-command.ts の関数の行数（max-lines-per-function）で、もとからある種類"},{"command":"npx prettier --write <changed cli and project files>","status":"passed","summary":"変更したソース・テスト・schema・Markdown を整形した"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/coordinator-orchestrator-guide.md docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/references/specdojo-config-reference.md (in cli)","status":"passed","summary":"0 件"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-4h83-coordinator-grant.md","status":"passed","summary":"0 件"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/register tests/src/coordinator tests/src/shared (in cli)","status":"passed","summary":"72 ファイル、1251 件が通過"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/coordinator tests/src/register (in cli)","status":"passed","summary":"18 ファイル、142 件が通過（新しい grant.integration.test.ts の 5 件を含む）"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリの package.json に無いスクリプト","reason":"project リポジトリの package.json に validate:history-links スクリプトが無い（lint:md、lint:md:changed、lint:fm、lint:fm:changed、lint:mermaid、lint:d2 だけで、いずれも親が実行する）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

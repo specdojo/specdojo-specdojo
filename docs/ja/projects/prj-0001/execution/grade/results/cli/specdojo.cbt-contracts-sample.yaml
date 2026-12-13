@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-contracts-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-13T16:20:21.940Z"
-graded_by: opus-review-executor
-content_hash: 9411ffcbcb9a6871c25618cff832cdcc1c5d993395e4edc0a7cc0888f5500500
+score: 93
+graded_at: "2026-12-13T18:10:41.570Z"
+graded_by: sol-review-executor
+content_hash: f26112561fb05b66eda99d4249b392d1eac78125ecce3f83afbcacf0758d9231
 categories:
   purpose:
     score: 100
@@ -17,7 +17,7 @@ categories:
   planning:
     score: 100
   business:
-    score: 92
+    score: 100
   architecture:
     score: 100
   usability:
@@ -51,8 +51,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -104,83 +104,86 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
-  note: 1
+  minor: 5
+  note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 13
+    rule: vp-qe-verifiability
+    line: 27
     anchor: >-
-      | CLI の終了コード             | 保証         | 構文           | [[specdojo:clis-sample\|CLI
-      仕様]]「終了時の判断」                                   |
-      止まった事象ごとの終了コードが、仕様の区分と一致する                                                | 自分が保証する契約のテスト           |
-      `tests/integration/exit-codes/`        |
+      | 会計確定の取りこぼし         | 保証         | サービスの品質 | [[specdojo:sac-sample\|SAC]]
+      `SAC-PERF-02`                                         |
+      送った会計と販売記録の件数が一致する                                                          | シナリオの契約のテスト（リリース前） |
+      `tests/perf/sac-perf-02.test.ts`       |
     message: >-
-      テスト方針の「契約の分け方」の構文の組には、保証の「コマンドの引数」と、前提（receipt-print）の「引数の渡し方」が挙がっている。しかし契約一覧には、それに当たる行も、載せない理由のメモもない。正本の箇所（CLI
-      仕様・receipt-print-reference の「ファイル印刷」など）を指す行を足すか、載せない理由をメモ / 将来課題に書く。
+      「会計確定の取りこぼし」は件数一致だけを確かめる表現だが、正本の SAC-PERF-02
+      は取引番号の一致と欠落・重複がないことを合格条件としている。件数だけでは欠落と重複が相殺された結果も合格になるため、正本の判定方法に従って取引単位の欠落・重複がないことを確かめる要約に直す。
     message_ja: >-
-      テスト方針の「契約の分け方」の構文の組には、保証の「コマンドの引数」と、前提（receipt-print）の「引数の渡し方」が挙がっている。しかし契約一覧には、それに当たる行も、載せない理由のメモもない。正本の箇所（CLI
-      仕様・receipt-print-reference の「ファイル印刷」など）を指す行を足すか、載せない理由をメモ / 将来課題に書く。
+      「会計確定の取りこぼし」は件数一致だけを確かめる表現だが、正本の SAC-PERF-02
+      は取引番号の一致と欠落・重複がないことを合格条件としている。件数だけでは欠落と重複が相殺された結果も合格になるため、正本の判定方法に従って取引単位の欠落・重複がないことを確かめる要約に直す。
   - id: F002
     severity: minor
-    rule: vp-qe-verifiability
-    line: 15
+    rule: vp-qe-omissions-consistency
+    line: 35
     anchor: >-
-      | 本部の受付の確認             | 保証         | 振る舞い       | [[specdojo:clis-sample\|CLI 仕様]]「代表的な表示と利用者の次の手」の「売上登録失敗」 |
-      201・409 を受けた会計だけを確定と通知し、500 と応答の欠落は結果不明として保持して自動で送り直さない | 自分が保証する契約のテスト           |
-      `tests/integration/sale-registration/` |
+      | 印字完了の報告               | 前提         | 振る舞い       | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]] `exit_codes` の
+      `0`              | exit 0 の結果 JSON が、対象の取引の印字完了を示す                                             |
+      相手に前提とする契約のテスト         | `tests/contract/receipt-print/`        |
     message: >-
-      「本部の受付の確認」の確かめることに、3 つの命題が 1 行に入っている（201・409 だけ確定と通知する、500 と応答の欠落を結果不明として保持する、自動で送り直さない）。recipe の「1
-      つの命題」に合わないので、受付の確認と、結果不明の保持・再送の停止に行を分けるか、1 つの事後条件に言い直す。
+      印刷コマンド連携仕様の error_handling.retry と malformed_output_action にある、送信前ビジーだけを上限付きで自動再試行する契約、および結果 JSON
+      の欠落・解析失敗・対象不一致などを結果不明として自動再試行しない契約に対応する保証の行がない。結果 JSON の構造や exit 0
+      の前提の行では呼び出し元の処理を確認できないため、それぞれの行を足すか、載せない理由をメモに書く。
     message_ja: >-
-      「本部の受付の確認」の確かめることに、3 つの命題が 1 行に入っている（201・409 だけ確定と通知する、500 と応答の欠落を結果不明として保持する、自動で送り直さない）。recipe の「1
-      つの命題」に合わないので、受付の確認と、結果不明の保持・再送の停止に行を分けるか、1 つの事後条件に言い直す。
+      印刷コマンド連携仕様の error_handling.retry と malformed_output_action にある、送信前ビジーだけを上限付きで自動再試行する契約、および結果 JSON
+      の欠落・解析失敗・対象不一致などを結果不明として自動再試行しない契約に対応する保証の行がない。結果 JSON の構造や exit 0
+      の前提の行では呼び出し元の処理を確認できないため、それぞれの行を足すか、載せない理由をメモに書く。
   - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 33
+    line: 28
     anchor: >-
-      | 印刷の 1 回の起動の長さ      | 前提         | 同期           | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
-      `execution.timeout_seconds`        | 1
-      回の起動が上限の秒数以内に終了コードを返す                                                        | 相手に前提とする契約のテスト         |
-      `tests/contract/receipt-print/`        |
+      | 売上登録の要求・応答         | 前提         | 構文           | [[specdojo:ifx-api-sample\|売上登録 API]]
+      `createSale`                             | 要求と各応答コードの応答が、仕様の schema
+      に合う                                              | 相手に前提とする契約のテスト         | `tests/contract/hq-sales/`            
+      |
     message: >-
-      テスト方針の同期・前提（receipt-print）にある「同時起動は店舗端末全体で 1 件」（印刷コマンド連携仕様
-      `execution.max_parallel`）が、契約一覧にも該当なしの組にもない。同期の行を足すか、載せない理由をメモ / 将来課題に書き、方針の分け方と食い違わないようにする。
+      売上登録 API createSale の 401・403 には、店舗端末が送り直さず開発担当の確認へ引き渡す約束があるが、対応する保証の行も載せない理由もない。「売上登録の要求・応答」は schema
+      の確認なので代替にならない。認証・認可失敗時の処理を確かめる行を足すか、除外理由をメモに書く。
     message_ja: >-
-      テスト方針の同期・前提（receipt-print）にある「同時起動は店舗端末全体で 1 件」（印刷コマンド連携仕様
-      `execution.max_parallel`）が、契約一覧にも該当なしの組にもない。同期の行を足すか、載せない理由をメモ / 将来課題に書き、方針の分け方と食い違わないようにする。
+      売上登録 API createSale の 401・403 には、店舗端末が送り直さず開発担当の確認へ引き渡す約束があるが、対応する保証の行も載せない理由もない。「売上登録の要求・応答」は schema
+      の確認なので代替にならない。認証・認可失敗時の処理を確かめる行を足すか、除外理由をメモに書く。
   - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 15
+    line: 31
     anchor: >-
-      | 本部の受付の確認             | 保証         | 振る舞い       | [[specdojo:clis-sample\|CLI 仕様]]「代表的な表示と利用者の次の手」の「売上登録失敗」 |
-      201・409 を受けた会計だけを確定と通知し、500 と応答の欠落は結果不明として保持して自動で送り直さない | 自分が保証する契約のテスト           |
-      `tests/integration/sale-registration/` |
+      | 印刷の引数の渡し方           | 前提         | 構文           | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
+      `files.inputs`                   | 入力ファイルの渡し方が仕様の定めに合う                                                        |
+      相手に前提とする契約のテスト         | `tests/contract/receipt-print/`        |
     message: >-
-      「本部の受付の確認」の正本は CLI 仕様「売上登録失敗」だが、その箇所に 201・409・500・応答の欠落の扱いは書かれておらず、売上登録 API `createSale`
-      の各応答にある。正本の箇所をその約束が書かれた場所に合わせるか、確かめることを CLI 仕様の記載の範囲に言い直す。
+      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
+      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
     message_ja: >-
-      「本部の受付の確認」の正本は CLI 仕様「売上登録失敗」だが、その箇所に 201・409・500・応答の欠落の扱いは書かれておらず、売上登録 API `createSale`
-      の各応答にある。正本の箇所をその約束が書かれた場所に合わせるか、確かめることを CLI 仕様の記載の範囲に言い直す。
+      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
+      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
   - id: F005
-    severity: note
+    severity: minor
     rule: vp-qe-kata-conformance
-    line: 28
+    line: 38
     anchor: >-
-      | 印刷の結果 JSON              | 前提         | 構文           | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
-      `streams.stdout`                   | 結果 JSON が `receipt-print-reference`
-      の「結果」の構造に合う                                       | 相手に前提とする契約のテスト         |
-      `tests/contract/receipt-print/`        |
+      | 印刷の 1 回の起動の長さ      | 前提         | 同期           | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
+      `execution.timeout_seconds`      | 1 回の起動が上限の秒数以内に終了コードを返す                                                  |
+      相手に前提とする契約のテスト         | `tests/contract/receipt-print/`        |
     message: >-
-      rulebook の記述ガイドの良い例は「印刷の結果 JSON」の正本を「印刷コマンド連携仕様「結果の形式」」、確かめることを「終了コードと結果 JSON の項目」としている。sample
-      の同じ行（`streams.stdout`、結果 JSON の構造だけ）とずれており、連携仕様に「結果の形式」の箇所もないので、Kata の中で例をそろえる。
+      execution.timeout_seconds は呼び出しの上限時間であり、error_handling.timeout_action
+      は上限で呼び出し元が子プロセスと子孫を終了する責務を定めている。「上限の秒数以内に終了コードを返す」という相手の保証は正本にないため、強制終了時も通常の終了コードが返る前提を置かず、時間上限の契約と呼び出し元の終了処理に整合する表現へ直す。
     message_ja: >-
-      rulebook の記述ガイドの良い例は「印刷の結果 JSON」の正本を「印刷コマンド連携仕様「結果の形式」」、確かめることを「終了コードと結果 JSON の項目」としている。sample
-      の同じ行（`streams.stdout`、結果 JSON の構造だけ）とずれており、連携仕様に「結果の形式」の箇所もないので、Kata の中で例をそろえる。
+      execution.timeout_seconds は呼び出しの上限時間であり、error_handling.timeout_action
+      は上限で呼び出し元が子プロセスと子孫を終了する責務を定めている。「上限の秒数以内に終了コードを返す」という相手の保証は正本にないため、強制終了時も通常の終了コードが返る前提を置かず、時間上限の契約と呼び出し元の終了処理に整合する表現へ直す。
 size_metrics:
-  characters: 3860
+  characters: 4549
+  previous_characters: 3860
+  growth_ratio: 1.18
   operations_characters: 0
   operations_ratio: 0

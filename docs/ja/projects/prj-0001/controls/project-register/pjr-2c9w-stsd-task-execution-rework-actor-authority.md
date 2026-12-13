@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-15T12:22:46Z"
-  completed_at: "2026-11-16T14:54:09Z"
   conclusion: stsd-task-execution を grade の指摘で直し、再 grade で pass（96 点、完了条件 5/5）になった。成果物の確定は人の 140 で行う
   depends_on:
     - PJR-M495
@@ -46,14 +45,21 @@ specdojo:
 - `npm run lint:md`・`npm run lint:fm`・`npm run validate:schema`・`npm run validate:catalog` と親の検証が通っている。
 - 次の回（2026-11-16 の再 grade の指摘を取り込む回、0.8.0 の後）: `docs/ja/projects/prj-0001/execution/grade/results/prj-0001.stsd-task-execution.yaml` の未解消の指摘（major を優先）と未達の完了条件を取り込んで直し、作業内容の表を実績に合わせる。再 grade（`grade run --target deliverable`）は orchestrator が流すため、executor は理由をメモに書いてその行を open のまま残す。
 
+- 2026-12-13 の回（未決の 2 点の利用者の判断を取り込む回）: 利用者（indie）は 2026-12-13 に、`cli:docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md` の未決の 2 点を次のとおり決めた。次をすべて満たす。
+  - 1 点目（上流の `bdd-exec-state`・`bdd-exec-event` との食い違い）: 統合済みの実装の今の動きを正とし、両辞書を作るときは辞書を実装（と本書）に合わせる。この判断を本文に決めた内容として書き、`_UNDECIDED_` の目印を外す。辞書の作成と照合は辞書を作る側の作業として残し、追跡先を書く。
+  - 2 点目（担当アクターを claim の持ち主とし、移すのは人間の引き取り指定に限る権限の規則、`T-05`〜`T-12`）: 業務の規則としてこのまま確定する（実装は PJR-M495・PJR-T4G3 で済んでいる）。この判断を本文に決めた内容として書き、`_UNDECIDED_` の目印を外す。追跡先の PJR-TN43 の記述は、決定済みとして残す。
+  - 決定者（indie）と日付（2026-12-13）を本文に残す。ほかの節の内容は変えない。新しい未決の目印（`_TODO_`・`_ASSUMPTION_`・`_UNDECIDED_`）を足さない。
+  - 成果物の `status` は変えない（確定は PJR-P003 によりオーケストレーターが行う）。`npm run lint:md`・`npm run lint:fm` と親の検証が通る。
+
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当 | 状態 | メモ                                                 |
-| --- | ------------------------------------------------------ | ---- | ---- | ---------------------------------------------------- |
-| 1   | 最新の grade の指摘を取り込んで直す                    | ARC  | done | executor が実施（対応結果を参照）                    |
-| 2   | grade し直して結果を書く                               | ARC  | done | 2026-11-16 orchestrator が grade（needs-work 92 点） |
-| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | ARC  | done | executor が実施（対応結果を参照）                    |
-| 4   | 直した後に grade し直して結果を書く（次の回）          | ARC  | done | 2026-11-16 の 2 回目の再 grade で pass               |
+| No  | 作業                                                    | 担当 | 状態 | メモ                                                 |
+| --- | ------------------------------------------------------- | ---- | ---- | ---------------------------------------------------- |
+| 1   | 最新の grade の指摘を取り込んで直す                     | ARC  | done | executor が実施（対応結果を参照）                    |
+| 2   | grade し直して結果を書く                                | ARC  | done | 2026-11-16 orchestrator が grade（needs-work 92 点） |
+| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回）  | ARC  | done | executor が実施（対応結果を参照）                    |
+| 4   | 直した後に grade し直して結果を書く（次の回）           | ARC  | done | 2026-11-16 の 2 回目の再 grade で pass               |
+| 5   | 未決の 2 点の利用者の判断を本文へ取り込む（2026-12-13） | ARC  | open | -                                                    |
 
 ## 5. 対応結果
 

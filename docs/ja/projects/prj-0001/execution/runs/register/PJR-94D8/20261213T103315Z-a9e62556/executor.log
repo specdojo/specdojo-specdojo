@@ -1,0 +1,35 @@
+作業を終えました。cli リポジトリに Contract-Based Testing のテスト方針の型（rulebook と sample）を新しく作り、個票の対応結果も書きました。ただし rulebook は、数え方によって 5,000 字の上限を超えます。grade の大きさの指標と同じ数え方（frontmatter と表の区切り行を除く）なら rulebook 4,629 字、sample 2,223 字で収まります。ファイル全体を数えると rulebook は 5,514 字です。完了条件の「空白を除いて」がどちらを指すか、close の前に決めてください。全体の数え方なら、用語定義の表などを削る必要があります。
+
+**選んだ ID:** `cbt-policy`（`specdojo:cbt-policy-rulebook`・`specdojo:cbt-policy-sample`）。`cbt` は Contract-Based Testing の頭字語で、今の型や cli の既存の ID と重なりません。`tsp-<term>` は今の `tsp-index` の分割用の名前なので避けました。後続の型（契約一覧・契約の整合性の確認・smoke・テストの実装）も `cbt-<term>` で並べられます。
+
+**変更したファイル:**
+- `cli:docs/ja/specdojo/rulebooks/cbt-policy-rulebook.md`（新規、`draft`）
+  - 定義の 1 文と、確立した 1 つの方法論ではないこと。
+  - 4 階層と保証・前提（出典つきで、新しい用語は作っていません）。
+  - 5 つの段と関門。Pact などの Contract Testing は「相手に前提とする契約のテスト」の段に置きました。
+  - 受入の妥当性は人が確かめること、非機能は流す頻度だけを分けること、探索的テストは契約の書き足しにつなげること。
+  - ケースの正本はテストコードであること、V 字モデルとの用語の対応 4 行。
+- `cli:docs/ja/specdojo/samples/cbt-policy-sample.md`（新規、`draft`）
+  - 題材は駄菓子屋きぬやの販売管理 CLI と、それが呼ぶ外部コマンド `receipt-print` です。個票の例は「外部の API を呼ぶ CLI」でしたが、Sample 記述標準が共通の題材以外を禁じているためです。
+- `cli:docs/ja/specdojo/defaults/pm-review-viewpoints.yaml`
+  - 2 つの観点（`vp-ba-business-value`・`vp-arc-single-responsibility`）の `confirmed_default` に新しい rulebook を足しました。足さないと、rulebook を追加したときに観点ごとの扱いを検査する単体テストが落ちます。
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-94d8-contract-testing-policy-kata.md`
+  - 対応結果と関連ドキュメントを書きました。引き継いだ内容・引き継がなかった内容とその理由も含みます。
+
+**検証:**
+- prettier の検査は、個票と cli の 3 ファイルで通りました。
+- 変更した YAML は schema の検査で valid でした。
+- project には `validate:history-links` のスクリプトがないため、該当なしです。
+- 観点の扱いの検査は、権限がなく単独では流せませんでした。親の cli の `test:unit` に含まれるテストが確かめます。
+- `lint:md`・`validate:schema` などは親の検証に任せています。
+
+**残っていること:**
+- 型の grade はオーケストレーターが run の後に流します。
+- 成果物カタログ・リファレンス・track への登録と、今の 13 種類を deprecated にする作業はこの項目の範囲外（PJR-ZQB8 の後の段）です。
+- 作業用のファイル `cli:tmp/size.ts` は、削除の権限がなく残っています。`tmp/` は commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli に Contract-Based Testing のテスト方針の型（specdojo:cbt-policy-rulebook / specdojo:cbt-policy-sample、どちらも draft）を新しく作り、pm-review-viewpoints.yaml の 2 つの観点の `confirmed_default` へ新しい rulebook を足し、個票の対応結果と関連ドキュメントを書いた。大きさは grade の指標の数え方で rulebook 4,629 字・sample 2,223 字。","handoff":["大きさの数え方: grade の指標 `countSizeCharacters` と同じく frontmatter と表の区切り行を除くと rulebook 4,629 字・sample 2,223 字。ファイル全体を空白だけ除いて数えると rulebook 5,514 字・sample 3,190 字で、rulebook は 5,000 字を超える。完了条件の「空白を除いて」がどちらを指すかを close の前にオーケストレーターが確かめる。全体の数え方なら用語定義の表などを削る。","型そのもの（rulebook と sample の組）の grade は、run の後にオーケストレーターが流して pass を確かめる（executor は行っていない）。","選んだ ID: `cbt-policy`。今の型（tsp・utc・itc・etc・stc・atc・trc・imp-test）と重ならない。`tsp-<term>` は今の `tsp-index` の分割用の名前の空間なので避けた。後続の型も `cbt-<term>` で並べられる。","sample の題材は、Sample 記述標準が共通の題材（駄菓子屋きぬや）以外を禁じるため、きぬやの販売管理 CLI と外部コマンド `receipt-print` にした（個票の例「外部の API を呼ぶ CLI」と同じ形）。","付随の変更: cli:docs/ja/specdojo/defaults/pm-review-viewpoints.yaml の `vp-ba-business-value` と `vp-arc-single-responsibility` の `confirmed_default` に specdojo:cbt-policy-rulebook を足した。足さないと viewpoint-document-kinds-check の単体テストが落ちる。単独の実行は sandbox で許可されず、親の cli:test-unit（tests/src/docs/viewpoint-document-kinds-check.test.ts）が確かめる。","範囲外: 成果物カタログ・deliverables-reference・track への登録と、今の 13 種類の型を deprecated にする作業は PJR-ZQB8 の後の段で行う。","作業用のファイル cli:tmp/size.ts が残っている（削除の権限がなかった。tmp/ は commit の対象外）。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-94d8-contract-testing-policy-kata.md","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npx prettier --check docs/ja/specdojo/rulebooks/cbt-policy-rulebook.md docs/ja/specdojo/samples/cbt-policy-sample.md docs/ja/specdojo/defaults/pm-review-viewpoints.yaml (in cli)","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npm run validate:schema:file -- --modeline docs/ja/specdojo/defaults/pm-review-viewpoints.yaml (in cli)","status":"passed","summary":"pm-review-viewpoints.yaml: valid"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json にスクリプトがない","reason":"project リポジトリの package.json に validate:history-links のスクリプトがない（cli にはあるが、cli では履歴ファイルを変更していない）"},{"command":"npm run validate:catalog (in cli)","status":"not_applicable","summary":"catalog に関わる変更がない","reason":"変更は cli の docs/ja/specdojo/ と project の登録簿の個票だけで、docs/ja/projects/ 配下の成果物は変更していない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qygz-coordinator-collect
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T12:04:13Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-13T12:36:13Z"
+  conclusion: coordinator.manages・coordinated_by の設定と検査、Git の refs から同じ形で読む coordinator collect（表・JSON・--status、unreadable の行）を作った（cli feature/coordinator）。2 つのリポジトリの結合テストで同じ ID を取り違えないことを確かめた
   derived_from:
     - PJR-FRTY
 ---

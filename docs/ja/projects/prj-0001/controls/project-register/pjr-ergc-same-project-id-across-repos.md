@@ -104,6 +104,8 @@ specdojo:
 - `origin_repository` を schema で受け付けるのは、この変更を含む版から。古い CLI のコードは知らない項目を拒まないため、event を読むことはできる。ただし古い版の `register-events.schema.yaml`（`additionalProperties: false`）で event を検査すると、この項目は拒否される。リリースの際は、CHANGELOG に「受け手の全 clone の CLI をそろえる」旨の移行の注意を足すかを判断する（0.17.0 の `origin_project` と同じ扱い）。
 - 実例の PJR-TDCD（coderdojo-lessons-specdojo から起票済み）は記録を持たないため、受信箱に載らないまま残る。遡って直すかは利用者が判断する。
 
+- オーケストレーターの確認（2026-12-13）: 親の検証（cli の typecheck・lint-ts・test-unit・test-integration、project の文書の検査）がすべて通り、結合テスト same-project-id-across-repos（2 つの一時のリポジトリの両方に prj-0001）が選ばれて通ったことを parent-validation-metrics で確かめた。起票元の記録・`--from` の書き換え・受信箱の表示・記録の無い古い起票の扱いはこのテストと inbox.test.ts、wikilink の区別と曖昧の警告は external-links.test.ts にある。CHANGELOG は変えず、5.4 の文案をリリースのときに使う。cli の develop へ --no-ff で取り込んだ（fcf445c）。TDCD を遡って直すかは利用者の判断として残す。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:register-operation-guide|登録簿運用ガイド]]: 別リポジトリへの起票と受信箱の節を更新した。

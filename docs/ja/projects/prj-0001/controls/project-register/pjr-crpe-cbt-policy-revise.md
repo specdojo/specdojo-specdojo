@@ -46,14 +46,29 @@ cbt-policy の recipe の grade（needs-work、major 3 件）と sample の mino
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                        | 担当 | 状態 | メモ                                                    |
+| --- | --------------------------- | ---- | ---- | ------------------------------------------------------- |
+| 1   | recipe の F001〜F003 を直す | BA   | done | `cbt-policy-recipe.md`                                  |
+| 2   | sample の F001・F002 を直す | BA   | done | `cbt-policy-sample.md`                                  |
+| 3   | 型の grade の再実行         | -    | open | executor は行わない。run の後にオーケストレーターが行う |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+recipe（cli の `docs/ja/specdojo/recipes/cbt-policy-recipe.md`）:
+
+- F001（`vp-arc-conciseness`）: 品質と契約の対応、該当なしと未調査の区別、段の行の項目の確認条件を、レビュー観点の表へ集めた。作成手順の 3・8、深掘り手順、仕上げチェックの重複を削り、深掘り手順は未対応の解き方だけにした。
+- F002（`vp-qe-verifiability`）: 関門の判定の観点を、自動はレポートの数値、人の確認は対象の契約 ID と妥当と判断した結果の記録があり、不適合・保留では通らない形に改めた。
+- F003（`vp-qe-kata-conformance`）: 作成手順 4 に、契約の整合・自分が保証する契約のテスト・相手に前提とする契約のテスト・シナリオの契約のテスト・smoke の 5 段の順序と、前段の関門を通ってから次段で合否を決める関係を追加した。シナリオの妥当性は契約の整合の関門に結ぶと書いた。観点に「段の順序」を追加した。
+
+sample（cli の `docs/ja/specdojo/samples/cbt-policy-sample.md`）:
+
+- F001（`vp-pm-control-reporting`）: 第 6 章の表に担当（QE・BA・BA）と追跡先（PJR 登録候補、未同梱）の列を足した。
+- F002（`vp-qe-kata-conformance`）: 契約の整合の段に、保証と前提の両立（呼出順序・再送条件・時間切れの扱い）の突き合わせを、確かめること・道具・関門の条件へ足した。
+- smoke の道筋の順序（PJR-FJAR の書き方）は変えていない。`status` は `draft` のまま。rulebook・template は未変更で、直しに rulebook の変更は要らなかった。
+
+直さなかった finding はない。型の grade の再実行は、run の後にオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:cbt-policy-recipe]]
+- [[specdojo:cbt-policy-sample]]

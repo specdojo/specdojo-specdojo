@@ -1,0 +1,27 @@
+worktree で grade しても、結果と完了条件の `path`、schema の行、完了条件のファイル名のハッシュを、元の作業ツリーから数えるようにしました。worktree の grade の通し実行は executor では起動できず、していません。ここまでの確認は `npx tsc --noEmit` の型検査と、新しいテスト 2 件の実行です。
+
+**原因**
+- `grade run --worktree` は作業ディレクトリを worktree へ移して動きます。
+- `repoRelativePath` は `specdojoRootDir()` から数えるため、プロダクトリポジトリの文書の `path` が `../../specdojo-cli/…` になっていました。
+- 完了条件と結果のファイル名のハッシュも同じ関数を使うので、別ファイルになっていました。
+- schema の行も、記録の位置と schema の位置の両方を worktree 側から数えていました。
+
+**直し方**
+- `cli:src/grade/record-root.ts` を新しく足しました。worktree の run の間だけ、worktree の根と元の作業ツリーの根を保持します。`toRecordPath` は worktree 内のパスを元の作業ツリーの同じ位置へ写します。外側のパスはそのまま返します。
+- `repoRelativePath` を、この写しを通して元の作業ツリーの根から数えるようにしました。
+- 結果と完了条件の schema の行を作る `renderGradeResult` と `renderDoneCriteriaDetail` も、同じ写しを通します。
+- `runGradeInWorktree` は `chdir` の直後に設定し、`finally` で解除します。
+- 読み取りの解決（`resolveSafeMarkdownPath`）と、安全確認に使う `relativePathFromRoot` は変えていません。
+- 既存の記録は書き換えていません。
+
+**テストと個票**
+- テストは `cli:tests/src/grade/record-root.test.ts` に足しました。プロダクトリポジトリの文書の `path` とハッシュが worktree と in-place で一致することを確かめます。project と同じリポジトリの文書の形が変わらないことも確かめます。実際の `grade run` は通していません。
+- 個票の対応結果に、原因・直し方・「CHANGELOG に書く事項」・確認を書きました。影響範囲の表も埋めました。`CHANGELOG.md` は変えていません。
+
+親の検証（`test-integration` など）はこの結果には入っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"worktree の grade でも、記録の path・schema の行・完了条件のファイル名のハッシュを元の作業ツリーから数えるようにした。テストを追加し、個票の対応結果を記入した。","handoff":["worktree の grade の通し実行は executor では起動できず、未実施。親の検証で test-integration を確認してほしい。","resolveSafeMarkdownPath の読み取り側は変更していない。worktree で ../specdojo-cli/… 形式の path を読み戻す動作は、declaredRepositoryPathFromMainCheckout の既存のフォールバックに依存する。実際の grade run --worktree で確認してほしい。","個票の「作業内容」の表は個票に存在しない。個票の対応結果に CHANGELOG に書く事項（Fixed）を記載済み。"],"validations":[{"command":"npx tsc --noEmit (cli)","status":"passed","summary":"型エラーなし"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/grade/record-root.test.ts (cli)","status":"passed","summary":"2 件通過"},{"command":"grade run --worktree の通し実行","status":"requires_human","summary":"agent を起動する実行のため executor では行えない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v6a8-coordinator-skill
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T12:05:03Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-13T14:11:28Z"
+  conclusion: 統括の skill の本文・claude と codex の権限設定の案・運用メモの雛形を templates/coordinator/ に作り、対話型オーケストレーターの本文に足す文の案（予約名・plan approve の記録）を対応結果に書いた（cli feature/coordinator）。.agents/skills への配置と本文への反映は保護された設定のため利用者の承認のもと行う
   derived_from:
     - PJR-FRTY
   depends_on:

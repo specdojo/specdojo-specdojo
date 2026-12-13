@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-94d8-contract-testing-policy-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-13T10:29:03Z"
   due_on: "2026-12-16"
+  completed_at: "2026-12-13T11:31:18Z"
+  conclusion: Contract-Based Testing のテスト方針の型 cbt-policy（rulebook・sample）を cli feature/kata に作った。3 回目の型の grade で rulebook 100・sample 98 の pass（minor 2 件は後続の型の整備で扱う）
   derived_from:
     - PJR-ZQB8
 ---

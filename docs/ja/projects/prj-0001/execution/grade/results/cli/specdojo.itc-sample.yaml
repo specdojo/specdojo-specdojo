@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 95
-graded_at: "2026-12-12T15:39:12.866Z"
+graded_at: "2026-12-13T08:25:07.331Z"
 graded_by: sol-review-executor
-content_hash: 4af835316df02b48b1ea256d9e765f252649c0e75b15c544857bccd26b9251d1
+content_hash: 2aff3572914dca70f9c02246fb6172529dd459d25ccf535663835da6bb15cf4d
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 4
   note: 0
 findings:
   - id: F001
@@ -150,6 +150,21 @@ findings:
       生成の手段を「rulebook の『生成の手順』による手作業（生成のコマンドは未実装）」としているが、現行 itc-rulebook の「生成の手順」は `npx specdojo test-docs generate
       —config ＜設定のパス＞` と CI での `—check` を定めており、sample
       が現在の生成方法の完成例になっていない。コマンドで生成する例へ更新するか、旧手順による過去の生成記録であることと現行手順への移行を明示して、参照先と揃える必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 35
+    anchor: >-
+      | 応答欠落時の照合待ちの識別     | 保存後の応答を破棄すると、要求元が `awaiting-reconciliation` を識別して再送せず、DB に販売記録1件・在庫3個が残る | 有効 | `passed` |
+      `tests/it/sales-checkout/reconciliation.it.test.ts` |
+    message: >-
+      itc-index-sample の「対象外・除外理由（共通）」は例外を適用するテスト名に置き換えた Stub
+      と応答の種類を出すと定めているが、このテスト名には応答の破棄だけがあり、「内部結合テスト共通の境界/依存の扱い」で例外として認めた要求元と記録サービスの間の Stub が示されていない。テストコードの名前に応答破棄用 Stub
+      を明記して再生成し、例外の適用方法を一覧から確認できるようにする必要がある。
+    message_ja: >-
+      itc-index-sample の「対象外・除外理由（共通）」は例外を適用するテスト名に置き換えた Stub
+      と応答の種類を出すと定めているが、このテスト名には応答の破棄だけがあり、「内部結合テスト共通の境界/依存の扱い」で例外として認めた要求元と記録サービスの間の Stub が示されていない。テストコードの名前に応答破棄用 Stub
+      を明記して再生成し、例外の適用方法を一覧から確認できるようにする必要がある。
 size_metrics:
   characters: 2092
   previous_characters: 2092

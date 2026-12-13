@@ -41,6 +41,13 @@ prj-comparison-of-alternatives を最新の grade の指摘で直す
 - 次の回（2026-11-16 の再 grade の指摘を取り込む回、0.8.0 の後）: `docs/ja/projects/prj-0001/execution/grade/results/prj-0001.prj-comparison-of-alternatives.yaml` の未解消の指摘（major を優先）と未達の完了条件を取り込んで直し、作業内容の表を実績に合わせる。再 grade（`grade run --target deliverable`）は orchestrator が流すため、executor は理由をメモに書いてその行を open のまま残す。
 - 3 回目の実行（2026-11-17、2 回目の再 grade の指摘を取り込む回）: `docs/ja/projects/prj-0001/execution/grade/results/prj-0001.prj-comparison-of-alternatives.yaml` の major のうち、F003（各セルの根拠）を直す。未確認を Middle とする規則を改め、確認済みの中間評価と未判定を分け、各セルに根拠資料の該当箇所または観察結果と確認作業を記録し、未判定の採否への扱いを定める。作業内容の表を実績に合わせる。再 grade は orchestrator が流すため、executor はその行を open のまま残す。
 
+- 4 回目の実行（2026-12-13、PJR-P003 の確定の差し戻しを取り込む回）: 利用者（indie）は 2026-12-13 に、比較表の根拠は採否を左右するセルに限って求めると決めた。次をすべて満たす。
+  - [[prj-0001:prj-comparison-of-alternatives]] で、採った案と次点の案の各セルに、根拠（資料の該当箇所または観察の結果）と確かめた作業を書く（grade の F004）。
+  - それ以外の案のセルは、根拠を求めない。確かめていないセルは「未判定」と書き、確かめたうえでの中間の評価（Middle）と分ける。未判定のセルが採否に影響しないことを、集約の規則に沿って示す。
+  - 根拠の範囲を採否を左右するセルに限る決まりを、評価の方法の記述に 1 か所で書く。
+  - 本文は手直しの前より大きく増やさないことを目安にし（grade の大きさの指標の上限の内）、増えた分は対応結果に理由を書く。
+  - 成果物の `status` は変えない。`npm run lint:md`・`npm run lint:fm`・`npm run validate:catalog` と親の検証が通る。再 grade は orchestrator が流すため、executor は作業内容の表のその行を open のまま残す。
+
 ## 4. 作業内容
 
 | No  | 作業                                                   | 担当 | 状態 | メモ                                                                |

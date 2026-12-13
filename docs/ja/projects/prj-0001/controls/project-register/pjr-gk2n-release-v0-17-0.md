@@ -27,7 +27,12 @@ routine の記録の最小化（EKTN）、project 間の受信箱（H9JD）、�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:CHANGELOG.md` の `## [0.17.0] - <公開日>` に、v0.16.0 の後に close した項目のうち利用者に影響する変更（PJR-EKTN・PJR-H9JD・PJR-1SK1・PJR-SNAT と、rulebook の書き方をそろえた PJR-5W18 の各回・PJR-4TTG）がすべて入り、`## [Unreleased]` が空になっている。
+- `specdojo` の版が 0.17.0 になり、`@specdojo/docs-site`（0.11.0）と docs-lint（0.7.1）は変更が無いため版を変えない。
+- `npm ci`（`packages/*` も）の後に `npm run check:release` と `npm audit --omit=dev --audit-level=high` が通る。
+- `npm pack` した tarball を空のリポジトリに入れ、`init`・`register add`・`exec run --register` と、この版で変えた機能（`config init` の `.gitignore` の報告の除外、`register build` の `pjr-inbox.md`、`orchestrator inbox-triage --dry-run`、`routine publish`）が動く。WSL の導入確認は利用者が行い、結果を個票に記録する。
+- 利用者が `tools/release/publish.mjs` で PR・タグ・npm の公開を進め、npm の `latest` が 0.17.0 になり、provenance と GitHub Pages の deploy の完了を確かめる。
+- npm から入れた 0.17.0 で導入を確かめる。
 
 ## 4. 作業内容
 

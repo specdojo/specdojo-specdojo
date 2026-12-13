@@ -1,0 +1,21 @@
+統括の skill の本文・agent の設定の案・運用メモの雛形を、cli の `templates/coordinator/` に作りました。設計ガイドと個票も直しました。`npm test` と `lint:md:changed` などの親の検証は、実行していません。実行したのは `prettier --write` と、新しい Markdown 3 ファイルへの `markdownlint-cli2`(指摘 0 件)だけです。
+
+- **skill の本文の案**: `skills/coordinator-orchestrator/SKILL.md` です。完了条件の流れ(`collect` → 1 日分を選ぶ → `plan draft --input` → 承認待ち → `grant` → 翌朝の `collect`)に、許さない操作と上限、question の起票先を足しました。起票先は統括の project です。
+- **agent の設定の案(claude)**: `claude/settings.coordinator.json` です。書き込みは `prj-0000` の `base_path` と `tmp/` に限りました。Bash では `git push`・`guarded-push`・`git tag`・`npm publish`・`register close`・`coordinator plan approve` を拒否します。完了条件にない `exec` と `gh` も拒否にしています。
+- **agent の設定の案(codex)**: `codex/coordinator.rules` です。同じ拒否を `prefix_rule` で表しました。書き込みの範囲は、codex 側の sandbox の `writable_roots` で絞ります。
+- **運用メモの雛形**: `pm-coordinator-playbook-template.md` です。`playbook scaffold` の運用メモの template と同じ章立てです。
+- **README**: `README.md` に配置先と環境ごとの表し方を書きました。
+- **設計ガイド**: 子の todo の 5 番に作成済みと書きました。上限の節の「相手の側で上限を持たせるか」は「持たせない」と確定させました。許さない操作の節には環境ごとの設定の案を足しています。
+- **個票**: 作業内容の表と対応結果を更新しました。`CHANGELOG.md` の区分は Added で、行の文案も個票に書いています。
+
+`templates/coordinator/` は `config scaffold` の自動コピー対象ではありません。`.agents/skills/` や `.claude/` への配置は保護された設定のため、人が行います。
+
+対話型オーケストレーターの本文に足す文の案は、個票の対応結果と下の `handoff` に書きました。内容は、PJR-GZHN の `--by` 予約名の文案、会話で承認した計画を `plan approve --by <人>` で記録する文、予約名 `coordinator-orchestrator` の説明の文です。本文と各環境のラッパーは変えていません。
+
+`daily_issues` と `max_derivation_depth` は、設計ガイドを根拠に skill の目安として書きました。実装されているかは未確認です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"統括の skill の本文・claude と codex の agent 設定の案・運用メモの雛形を cli の templates/coordinator/ に作成し、設計ガイドと個票を更新した。親の検証は親 runner の担当。","handoff":["対話型オーケストレーターの本文に足す文の案は個票の対応結果に記載済み。(1) PJR-GZHN の `--by` 予約名の文案、(2) 会話で承認した計画を `coordinator plan approve --by <人>` で記録する文、(3) 予約名 `coordinator-orchestrator` の説明の文。本文と各環境のラッパーは保護された設定のため人が反映する。","CHANGELOG.md は変更していない。区分は Added。文案: 統括オーケストレーターの配布の雛形(skill の本文・claude と codex の権限設定の案・運用メモの雛形)を `templates/coordinator/` に追加。","skill の本文の `.agents/skills/` への配置、環境ごとのラッパー、`--settings` への組み込みは保護された設定のため人が行う(子の todo の 7 番)。","`coordinator.limits.daily_issues` と `max_derivation_depth` は設計ガイドを根拠に skill の目安として書いた。実装されているかは未確認。","cli の変更は --integration-branch cli=feature/coordinator で統合する。"],"validations":[{"command":"npm run lint:md:changed (in cli)","status":"not_run","summary":"親 runner の検証に任せた。agent 内では npx markdownlint-cli2 を新規 3 ファイルに実行し、指摘は 0 件だった。"},{"command":"npm run test:unit (in cli)","status":"not_run","summary":"親 runner が実行する。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

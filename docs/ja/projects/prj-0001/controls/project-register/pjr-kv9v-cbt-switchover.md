@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-13T22:18:55Z"
   due_on: "2026-12-17"
+  block_reason: "integrate failed: cli: cli: commit failed: git-lock-warning: secret-scan: 0 files, 0 findings; tests/fixtures/d.yaml; Test Files  448 passed / 1 skipped (449); Tests  6704 passed / 5 skipped (6709); i…"
   derived_from:
     - PJR-7GYB
 ---

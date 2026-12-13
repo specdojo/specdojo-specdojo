@@ -93,6 +93,8 @@ B → C を段階的に進める。論点 6 は 6-2 とする（indie、2026-12-
 - 統括の管理の置き場は、登録簿に新しい種類を足さない。統括用の project を置き、全体計画は epic、マイルストンは schedule の `sch-milestones.yaml`（数が少なければ epic の `due_on` で代えてよい）、各 project への指示は `--from` 付きの外部の todo で組む。既存の種類で表せないもの（指示の受諾・却下の区別など）が出たら、種類を足す decision を起票する。
 - D（統括に承認まで任せる）は採らない。
 
+- 2026-12-13（indie）: B の回し方は、仕分けの routine を有効にせず、受け手のオーケストレーターがセッションの始めと作業の区切りに受信箱を読む形にする（PJR-5425）。`register triage`・`orchestrator inbox-triage`・routine の雛形は、人がしばらく開かない project 向けの任意のものとして残す。
+
 ## 6. 承認
 
 | 項目     | 内容                                                          |

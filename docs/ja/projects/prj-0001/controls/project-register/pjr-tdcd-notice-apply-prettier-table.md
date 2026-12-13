@@ -8,8 +8,11 @@ specdojo:
     - prj-0001:pjr-index
   item_type: issue
   item_status: open
-  priority: medium
+  priority: high
+  difficulty: medium
+  owner: DEV
   registered_at: "2026-12-13T05:39:30Z"
+  commit_type: fix
 ---
 
 # PJR-TDCD notice apply --commit が作る個票の作業内容の表が prettier の整形どおりでなく commit が止まる
@@ -36,12 +39,25 @@ specdojo:
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                                                                                                             |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | `cli:src/notice/notice.ts` の `noticeBatchItem` が作業内容の表を列幅をそろえずに組み立て、`register add --batch` がそのまま個票へ書くため、prettier の整形と食い違う。`cli:src/register/ticket-edit.ts` の表の整形を通っていない |
+| 対応策   | 次の「対応策」の一覧のとおり                                                                                                                                                                                                     |
+| 依存事項 | なし                                                                                                                                                                                                                             |
+| 完了条件 | 次の「完了条件」の一覧のとおり                                                                                                                                                                                                   |
+
+対応策:
+
+- 個票へ書く表を、`ticket-edit.ts` の表の整形（列幅を prettier と同じ規則でそろえる）で整える。notice の表だけで直すか、`register add` が `--section`・`--batch` の節を書くときに表を整える共通の箇所で直すかは executor が決め、理由を対応結果に書く。
+
+完了条件:
+
+- `notice apply --commit`（records-migration-0-15 など、作業内容の表を持つお知らせ）が作る個票が、`npx prettier --check` を通る。テストで、作った個票を prettier の `check` で確かめる。
+- `register add` の `--section`・`--section-file`・`--batch` で表を含む節を書いたときも個票が `prettier --check` を通るかを確かめ、通らない形があれば同じ整形で直す。直さないものは理由を対応結果に書く。
+- 日本語を含むセル（全角の文字）でも、prettier と同じ列幅になる。
+- 既にある個票の書き換えの動き（`register update --work-row` など）は変えない。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）と文書の検査が通る。
 
 ## 5. 対応結果
 

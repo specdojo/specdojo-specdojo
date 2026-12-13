@@ -7,12 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: deferred
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-15T12:22:46Z"
-  conclusion: stsd-task-execution を grade の指摘で直し、再 grade で pass（96 点、完了条件 5/5）になった。成果物の確定は人の 140 で行う
+  conclusion: 利用者の判断（2026-12-13、indie）で、specdojo-cli の成果物の精度上げは kata の改善の後に回す。未決の 2 点の判断（実装を正とする・権限の規則をこのまま確定する）は完了条件に記録済みで、再開時にそのまま流す
   depends_on:
     - PJR-M495
     - PJR-T4G3

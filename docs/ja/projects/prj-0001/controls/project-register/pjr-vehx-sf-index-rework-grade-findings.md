@@ -47,13 +47,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当 | 状態 | メモ                                                 |
-| --- | ------------------------------------------------------ | ---- | ---- | ---------------------------------------------------- |
-| 1   | 最新の grade の指摘を取り込み、P-06 の境界を直す       | ARC  | done | executor が実施（対応結果を参照）                    |
-| 2   | テスト対象との対応表を足す                             | ARC  | done | executor が実施（対応結果を参照）                    |
-| 3   | grade し直して結果を書く                               | ARC  | done | 2026-11-16 orchestrator が grade（needs-work 80 点） |
-| 4   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | ARC  | done | 2026-11-17 executor が実施（対応結果を参照）         |
-| 5   | 直した後に grade し直して結果を書く（次の回）          | ARC  | open | 2026-11-17 の 2 回目の再 grade で needs-work         |
+| No  | 作業                                                   | 担当 | 状態 | メモ                                                                                                 |
+| --- | ------------------------------------------------------ | ---- | ---- | ---------------------------------------------------------------------------------------------------- |
+| 1   | 最新の grade の指摘を取り込み、P-06 の境界を直す       | ARC  | done | executor が実施（対応結果を参照）                                                                    |
+| 2   | テスト対象との対応表を足す                             | ARC  | done | executor が実施（対応結果を参照）                                                                    |
+| 3   | grade し直して結果を書く                               | ARC  | done | 2026-11-16 orchestrator が grade（needs-work 80 点）                                                 |
+| 4   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | ARC  | done | 2026-11-17 executor が実施（対応結果を参照）                                                         |
+| 5   | 直した後に grade し直して結果を書く（次の回）          | ARC  | done | 2026-11-17 needs-work 85、2026-12-13（P003）needs-work 86。残る major は BPS（PJR-AK5V）と承認の証跡 |
 
 ## 5. 対応結果
 
@@ -104,6 +104,8 @@ specdojo:
 2 回目の再 grade の結果（2026-11-17、orchestrator が `grade run --target deliverable --by sol-review-executor` で実行）: needs-work、85 点。指摘は 8 件（major 6・minor 2）。完了条件は 5 件中 1 件。major の多くは BPS との対応付けの未了（BPS は未作成、PJR-AK5V）と、P-14 の状態遷移記録の SF-REG-01 と SF-EXEC-01・SF-ROUT-02 の境界。結果の正本は `docs/ja/projects/prj-0001/execution/grade/results/sf-index.yaml`。
 
 2026-12-13 の再 grade（PJR-P003 の確定の作業、orchestrator、sol-review-executor）: needs-work 86、完了条件 5 件中 1 件（未達 DC-001・002・004・005）、major 3。major は orchestrator の watch 系のコマンドの割り当て（F004）と、BPS の依存の欠け（F011・F012、PJR-AK5V の留保）。rulebook も needs-work 97（major 1、判断の重複 F001）。BPS の欠けと PO・QE の承認の証跡は executor の手直しで解けないため、次の回は流さず、確定の段（T-KATA-WAVE-1-sf-index-140）とともに利用者の判断に回す。
+
+利用者の判断（2026-12-13、indie）: 手直しの作業はここで終える。残る major（BPS の依存の欠け・PO と QE の承認の証跡）は executor の手直しでは解けないため、確定の段（T-KATA-WAVE-1-sf-index-140）は BPS ができるまで保留し、追跡は PJR-AK5V の留保で行う。
 
 ## 6. 関連ドキュメント
 

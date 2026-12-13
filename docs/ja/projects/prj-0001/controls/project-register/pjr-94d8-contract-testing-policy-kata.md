@@ -52,8 +52,41 @@ PJR-878A で、工程別の 13 種類の試験の型を Contract-Based Testing �
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容（2026-12-13、executor。cli リポジトリの task worktree で編集）:
+
+- 成果物: `cli:docs/ja/specdojo/rulebooks/cbt-policy-rulebook.md`（`specdojo:cbt-policy-rulebook`）と `cli:docs/ja/specdojo/samples/cbt-policy-sample.md`（`specdojo:cbt-policy-sample`）を新しく作った。どちらも `status: draft`、`deliverable_type`・`type` は `test`、recipe と template は `undecided`。
+- 付随の変更: rulebook を追加すると `src/docs/viewpoint-document-kinds-check.ts` の検証が判断の漏れを報告するため、`cli:docs/ja/specdojo/defaults/pm-review-viewpoints.yaml` の `vp-ba-business-value` と `vp-arc-single-responsibility` の `confirmed_default` に `specdojo:cbt-policy-rulebook` を足した（どちらも既定どおり適用する判断。index ではなく 1 つの主題の文書のため、単一責務の観点の除外には入れない）。
+- 選んだ ID と理由: `cbt-policy`。`cbt` は Contract-Based Testing の頭字語で、今の型（`tsp`・`utc`・`itc`・`etc`・`stc`・`atc`・`trc`・`imp-test`）と cli の docs の既存の ID のどれとも重ならない（grep で確認）。`tsp-<term>` は今の `tsp-index` の分割方針の名前の空間なので避けた。後続の型（契約一覧・契約の整合性の確認・smoke・テストの実装）も `cbt-<term>` で並べられる。
+- 完了条件との対応: 定義の 1 文と「既存の方法論を組み合わせる SpecDojo の呼び方で、確立した 1 つの方法論ではない」は rulebook の全体方針。4 階層と保証・前提は用語定義（出典つき）と本文要件の契約の分け方。段の順・関門の既定・Contract Testing（Pact など）が相手に前提とする契約のテストの段に当たることは本文要件の段と関門。受入＝シナリオの契約のテストと、妥当性（validation）は人が契約の整合の段で確かめることは段と関門・人が確かめるもの。非機能＝サービスの品質の契約と頻度だけを分けることは契約の分け方・段と関門、探索的テストを契約の書き足しにつなげることは人が確かめるもの。ケースの正本はテストコードで書き写さないことは全体方針と禁止事項。V 字モデルは対応表を作らず、用語の対応の 4 行だけを置いた。
+- 大きさ（空白を除く。grade の大きさの指標 `countSizeCharacters` と同じく、frontmatter と表の区切り行を除いて数えた）: rulebook 4,629 字、sample 2,223 字。表の区切り行と frontmatter も含めたファイル全体では rulebook 5,514 字・sample 3,190 字で、rulebook は全体の数え方では 5,000 字を超える。
+- sample の題材: 個票の作業内容は「例: 外部の API を呼ぶ CLI」としていたが、[[specdojo:sample-authoring-standard|Sample 記述標準]] が共通の業務文脈（駄菓子屋きぬや）以外の題材を禁じるため、きぬやの販売管理 CLI と外部コマンド `receipt-print`（既存の CLI 仕様・印刷コマンド連携仕様の sample）を対象にした。外部を呼ぶ CLI という形は同じである。
+
+引き継いだ内容:
+
+- [[specdojo:tsp-index-rulebook|テスト戦略・方針 作成ルール]] から: ケースと具体値の正本はテストコード・結果の正本はテストのレポートで、文書にケースを書き写さないこと。関門（入口／出口条件）を pass / fail で決められる形で書くこと。人が確かめるもの（自動化しないもの）とその理由。テストダブルの選択の考え方（相手の契約の確認には実物や検証機を使う）。
+- 単体テストカタログの型（`utc-index`）の「単体テスト共通の境界/依存の扱い」から: 外部の API・サービスをテストダブルで制御する考え方。テスト方針には、手の内でない型を直接テストダブルにしない（Only mock types you own）と、相手の契約の記録でテストダブルと実物を突き合わせることだけを置いた。
+
+引き継がず、後続の型へ回した内容:
+
+- `utc-index`・`itc-index` の「テストコードの共通規則」（`describe` に観点名、テスト名に条件と期待値、`skip`・`todo` の扱い、JUnit XML のレポート）と、依存ごと（DB・時刻・乱数・ファイル）のテストダブルの使い分け: vitest の書き方の決まりで、PJR-878A の組み直しの範囲の表でテストの実装の型に移すとしたため。テスト方針の rulebook では「テスト名＝契約」に当たる記述を sample の「シナリオ名をテスト名にする」の 1 か所に留めた。
+
+引き継がなかった内容と理由:
+
+- テストレベルの一覧・レベルごとの入口／出口条件の表・観点/条件設計の共通原則（定義粒度・分類・判定軸）: PJR-878A の決定どおり工程で分けず、段と契約の階層に置き換えたため。観点の立て方は後続の契約一覧の型で扱う。
+- 不具合管理方針・品質メトリクス: 契約と段の定義に直接かからず、5,000 字に収めるため。要るなら後続の型か改訂で足す。
+- `<level>c-<term>` をテストコードとレポートから生成する仕組み: ケースの一覧そのものを文書に持たない方針にしたため。
+- `imp-test`: 変更要求のテストへの影響調査の型で、テストコードの共通規則は持っていなかった。テスト方針から引き継ぐ内容はない。
+
+残課題・次の作業:
+
+- 型そのもの（rulebook と sample の組）の grade は、run の後にオーケストレーターが流して pass を確かめる（executor は行わない）。
+- 大きさの数え方: 上記のとおり grade の指標の数え方では 5,000 字以内だが、表の区切り行を含めると rulebook は超える。個票の完了条件の「空白を除いて」がどちらを指すかを、close の前にオーケストレーターが確かめる。全体の数え方なら、用語定義の表を短くするなどで削る。
+- 成果物カタログ・成果物リファレンス（`deliverables-reference`）・track への登録と、今の 13 種類を deprecated にする作業は、この項目の範囲外（PJR-ZQB8 の後の段）。
+- 用語定義の出典は書誌情報（著者・題名・年）で書いた。URL は PJR-878A の関連ドキュメントにある。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-878a-contract-based-testing-kata|PJR-878A]]（試験の型を Contract-Based Testing の考え方で組み直すか。決定の根拠）
+- [[specdojo:tsp-index-rulebook|テスト戦略・方針 作成ルール]]（引き継ぎ元の今の型）
+- [[specdojo:sample-authoring-standard|Sample 記述標準]]（sample の題材の根拠）
+- 新しい型: `specdojo:cbt-policy-rulebook`・`specdojo:cbt-policy-sample`（cli リポジトリ。まだ project の参照先には入っていないためインラインコードで書く）

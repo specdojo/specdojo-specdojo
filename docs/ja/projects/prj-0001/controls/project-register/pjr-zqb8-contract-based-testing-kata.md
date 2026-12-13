@@ -33,7 +33,10 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 4. 完了の判断の基準
 
-- _TODO_: 子項目と schedule を確認して、人が完了を判断できる基準を記載する。
+- テスト方針・契約一覧・契約の整合性の確認・smoke・テストの実装の 5 種類の型について、rulebook・sample・recipe・template がそろっている。
+- 型そのもの（rulebook と sample の組）を grade し、pass している。
+- 参照元（成果物カタログ・track・型の一覧）が新しい型に合っている。
+- 今の工程別の試験の型 13 種類が deprecated になっている。
 
 ## 5. 子項目
 

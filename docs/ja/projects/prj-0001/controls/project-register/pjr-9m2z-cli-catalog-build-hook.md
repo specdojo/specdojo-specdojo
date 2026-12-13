@@ -48,7 +48,9 @@ cli には project の設定が無く、docs/ja/specdojo/templates/dct-*.yaml �
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- cli の `feature/prj-0001/cli-catalog-build-hook` で、`lefthook.yml` の `catalog-build` の glob を `docs/**/dct-*.yaml` から `docs/ja/projects/**/dct-*.yaml` に絞り、理由をコメントに書いた（commit `a464acf`）。develop へ `--no-ff` で取り込んだ（`84faa11`）。ほかの hook は変えていない。
+- 対応の経路: 未統合の PJR-KV9V と範囲が重なり `exec run` で流せなかったため、利用者（indie）がオーケストレーターを実装者に指定し、オーケストレーターが直した（2026-12-14）。
+- 確かめたこと: 取り込みの commit は hook を通った。cli には `docs/ja/projects` が無いため、雛形の変更で `catalog-build` は動かない。
 
 ## 6. 関連ドキュメント
 

@@ -47,14 +47,35 @@ schedule kata-contract-testing の型の grade とレビューで出た cbt-cons
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                           | 担当               | 状態 | メモ                                                    |
+| --- | ---------------------------------------------- | ------------------ | ---- | ------------------------------------------------------- |
+| 1   | 4 文書の grade の finding と 9Z30 の指摘を直す | BA                 | done | 下の対応結果のとおり                                    |
+| 2   | 型の grade の再実行                            | オーケストレーター | open | executor は行わない。run の後にオーケストレーターが行う |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+対応した finding（文書の ID は `specdojo:cbt-consistency-*`）:
+
+- sample F003（major、9Z30 の F003）: `based_on` に `specdojo:cbt-contracts-sample` を足し、概要の参照を wikilink にした。
+- sample F001: 後方互換の行から未同梱の `ifx-api-kinuya-products.yaml` を外し `ifx-api-sample` へ寄せ、商品マスタの依存を「メモ / 将来課題」に影響する行・決まるまでの扱いとともに足した。
+- sample F002: 商品マスタの取得と印刷の起動の長さ（`execution.timeout_seconds`）を、行を置かない理由と決まるまでの扱いとともにメモに足した。
+- rulebook F001: 理由は該当行の「合否の決め方」の列に添えると明記した（`妥当性` は省く）。
+- rulebook F002: sample 側の `based_on` で解消した。rulebook の必須の範囲は変えない。
+- rulebook F003・recipe F003: 手に入らない相手の保証の扱いを「相手に前提とする契約のテストに委ねる」に統一した（rulebook・sample のメモ・recipe の問いと良い例）。
+- rulebook F004: 人の確認の記録の列を表で定義した。
+- rulebook F005: 検査結果・人の判断の置き場は「正の記録」とし、「正本」は突き合わせる文書に限った。
+- recipe F001: 仕上げチェックに工程名で分けていない項目を足した。
+- recipe F002: 問い・深掘り手順・レビュー観点に日付を足した。
+- template F001: 確かめ方の一覧のコメントに種類・手段の許可値を足した。
+
+9Z30 の「未充足事項・改善指示」はすべて上の対応に含まれ、直さなかったものはない。
+
+残課題: 型の grade の再実行（作業内容の 2）。親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test`）は親 runner が行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:cbt-consistency-rulebook]]
+- [[specdojo:cbt-consistency-sample]]
+- [[specdojo:cbt-consistency-recipe]]
+- [[specdojo:cbt-consistency-template]]
+- [[specdojo:cbt-contracts-sample]]

@@ -29,7 +29,10 @@ catalog validate が、pm-quality-management-plan の based_on の prj-success-c
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `npx specdojo catalog validate --project prj-0001` の `pm-quality-management-plan` の error（based_on の `prj-0001:prj-success-criteria-and-acceptance-criteria` が depends_on の推移閉包に無い）が無くなる。
+- 直し方は、品質管理計画が成功基準・受入基準を根拠にすることが正しければ `dct-project-management.yaml` の `pm-quality-management-plan` の `depends_on` に成功基準・受入基準の文書を足す（カタログの参照の書式に従う）。根拠でなければ文書の frontmatter の `based_on` から外す。どちらにしたかと理由を対応結果に書く。
+- ほかの成果物・カタログの項目は変えない。
+- 親の検証が通る。`CHANGELOG.md` は変えない。
 
 ## 4. 作業内容
 

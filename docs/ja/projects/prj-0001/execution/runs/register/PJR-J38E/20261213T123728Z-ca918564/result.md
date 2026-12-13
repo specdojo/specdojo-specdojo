@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-J38E
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-J38E/20261213T123728Z-ca918564/plan.md
   started_at: "2026-12-13T12:37:43.446Z"
-  completed_at: "2026-12-13T12:44:57.153Z"
+  completed_at: "2026-12-13T13:30:13.837Z"
   agent: sonnet-executor
-  block_reason: "parent validation failed: cli:lint-ts"
 ---
 
 # Edit Result

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-m9h2-coordinator-orchestrator
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: BA
   registered_at: "2026-12-13T11:37:08Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-13T11:41:24Z"
+  conclusion: ① 計画の一括承認で統括に autopilot の付与を預ける。close・push・リリースは預けない。上限は 1 日 10 件・project ごとに同時 2 件。予約名 coordinator-orchestrator。置き場は specdojo-specdojo の prj-0000 で、新しいリポジトリへ移せる設計にする
   derived_from:
     - PJR-9C2B
 ---

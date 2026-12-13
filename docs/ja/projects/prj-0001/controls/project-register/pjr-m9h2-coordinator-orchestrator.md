@@ -71,6 +71,8 @@ specdojo:
 - 名簿の予約名は `coordinator-orchestrator` とする。
 - 置き場は specdojo-specdojo の中の統括用の project（`prj-0000`）とし、新しいリポジトリへ移せる設計（管理する project を `projects`・`external_projects` の宣言で同じ形で読む、統括の記録は統括の project の中だけに置く、移せることを結合テストで確かめる）にする。
 
+- 2026-12-13（indie）: 上限の「project ごとに同時 2 件」は、付与して終わっていない項目の数では数えず、夜間実行の並列数（orchestrator night の --parallel）とする。実際の同時の実行は rate limit で絞られるため、付与は 1 日 10 件の上限だけで絞る。計画の承認は、利用者が会話で承認し、対話型のオーケストレーターが plan approve --by <人> で記録する。
+
 ## 5. 採択理由
 
 - 利用者の指示の手間を、project ごとの指示から 1 日 1 回の計画の承認へ減らしつつ、実行の承認を人に残す 9C2B の線を保てるため。② は統括の判断の実績を見てから広げる。

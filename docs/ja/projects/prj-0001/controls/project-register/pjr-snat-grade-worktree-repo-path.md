@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T16:25:15Z"
+  block_reason: "parent validation failed: cli:test-integration, cli:typecheck"
   derived_from:
     - PJR-P003
   commit_type: fix

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -38,14 +38,26 @@ routine 運用ガイド・コマンドリファレンス・設定リファレン
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                  | 担当      | 状態 | メモ                                                |
+| --- | ----------------------------------------------------------------------------------------------------- | --------- | ---- | --------------------------------------------------- |
+| 1   | 運用ガイド・コマンドリファレンス・設定リファレンスに手元の状態の報告の扱いを追記                      | DEV       | done | cli の 3 文書を更新                                 |
+| 2   | `config init` の既定の除外と `execution_path` 別の除外に 3 つの報告の置き場を追加し、単体テストを更新 | DEV       | done | `specdojo-gitignore.ts` と対応テスト                |
+| 3   | 除外した報告が `routine publish` の対象にならない結合テストを追加                                     | DEV       | done | `routine-sync.integration.test.ts`                  |
+| 4   | 親の検証（typecheck・lint-ts・test-unit・test-integration・文書の検査）の実行                         | 親 runner | open | executor はサンドボックスで実行しない。親が実行する |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+手元の状態の報告と共有の状態の報告の区別を 3 文書に書き、`config init` の既定の除外へ `watch-scan`・`night-orchestrator`・`trace-stale` の報告の置き場を足した。
+
+- 変更ファイル（cli）: `docs/ja/specdojo/guides/routine-operation-guide.md`、`docs/ja/specdojo/references/command-reference.md`、`docs/ja/specdojo/references/specdojo-config-reference.md`、`src/shared/specdojo-gitignore.ts`、`tests/src/shared/specdojo-gitignore.test.ts`、`tests/src/routine/routine-sync.integration.test.ts`
+- `CHANGELOG.md` は変えていない。
+- 親の検証は executor では実行していない。結合テストの新規ケースは親の `test-integration` で確かめる。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Added（0.17.0）
+- 行の文案: `config init` の既定の `.gitignore` に、見張り・night-orchestrator・trace stale の報告の置き場を追加。手元の状態の報告は公開せず、`routine publish` は共有の状態の報告に限る扱いを運用ガイド・コマンドリファレンス・設定リファレンスに追記。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `prj-0001:pjr-index`

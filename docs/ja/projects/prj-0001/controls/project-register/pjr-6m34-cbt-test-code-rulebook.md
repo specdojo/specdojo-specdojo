@@ -30,7 +30,14 @@ cbt-policy に沿って、テストの実装の型の rulebook を作る。中�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- cli の `docs/ja/specdojo/rulebooks/cbt-test-code-rulebook.md` が新しく作られ、ID は `specdojo:cbt-test-code-rulebook`、`status: draft`。frontmatter の `sample` は `specdojo:cbt-test-code-sample`、`recipe`・`template` は `undecided` とする（後の schedule で作る）。
+- 中身: vitest などのテストコードの書き方の決まり（テストの名前と契約の対応、テストダブルの扱い、相手に前提とする契約の記録の更新、レポートの出し方）を決める型。imp-test と各 index の「テストコードの共通規則」を引き継ぐ
+- cbt-policy の定義・用語・段・関門を言い直さず参照する。出典のない下位の用語を新しく作らない。ケースの一覧を文書に書き写さない。V 字モデルの工程ごとに章を立てない。
+- Rulebook 記述標準の章立てに合わせ、記述ガイドに章ごとの判断の基準と良い例・悪い例を書く。今の工程別の型（tsp-index・utc・itc・stc・etc・atc・trc-requirements-to-tests・imp-test）から引き継いだ内容と、引き継がなかった内容とその理由を対応結果に書く。
+- grade の数え方（frontmatter と表の区切り行を除き空白を除く）で 5,000 字以内に収まっている。
+- `pm-review-viewpoints.yaml` など、新しい rulebook を足すと直す必要のある一覧を直している。
+- 親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test` を含む）が通る。
+- 型の grade は、run の後にオーケストレーターが流す（executor は行わない）。sample・recipe・template はこの項目では作らない。
 
 ## 4. 作業内容
 

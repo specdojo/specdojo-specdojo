@@ -31,7 +31,12 @@ coordinator collect の結果を使い、project をまたいで進み具合を�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `coordinator collect` の結果を使い、管理する project をまたいで進み具合を見る表示を作る。既存の `dashboard build` を広げるか、統括の project の generated に新しいビューを作るかを executor が決め、理由を対応結果に書く。
+- 表示に、project ごとの open・in-progress・waiting・review の件数、期限を過ぎた項目、依存で止まっている項目、autopilot の付いた項目、受信箱の未仕分けの件数が出る。
+- 同じ ID の別のリポジトリの project を別の行として表示する。
+- 単体テストで表示の中身を確かめている。
+- コマンドリファレンスと設計の文書の該当の節が直されている。
+- 親の検証（`npm test` を含む）が通る。`CHANGELOG.md` は変えず、対応結果に区分と行の文案を書く。
 
 ## 4. 作業内容
 

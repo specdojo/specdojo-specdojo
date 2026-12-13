@@ -1,0 +1,28 @@
+契約一覧の sample `cli:docs/ja/specdojo/samples/cbt-contracts-sample.md` を新しく作りました。整形と markdownlint は問題 0 件です。`lint:md`・`lint:fm` などの検査はこのあと親の runner が流すので、ここでは流していません。
+
+**中身**
+- **章**: rulebook のとおり「概要」「契約一覧」「該当なしの組」「メモ / 将来課題」の順に置きました。題材は cbt-policy-sample と同じ販売管理 CLI です。
+- **契約一覧**: 21 行です。並びは保証 → 前提、その中で構文 → 振る舞い → 同期 → サービスの品質の順です。
+  - 正本は文書の ID と、その中の見出し・要件の ID・キーで示しました（例: `BAC-01`、`SAC-PERF-01`、`createSale` の `409`、`error_handling.timeout_action`）。
+  - 目標値・schema・ケースは書き写していません。独自の契約 ID も付けていません。
+- **該当なしの組**: サービスの品質・前提の組だけです。本部 API と `receipt-print` それぞれについて、テスト方針と同じ理由を書きました。
+- **メモ / 将来課題**: 次の 3 件を置きました。
+  - `_UNDECIDED_`: 結果不明のときの本部の受付照会
+  - `_UNDECIDED_`: 商品マスタの I/F 仕様（未同梱）
+  - `_ASSUMPTION_`: 会計確定の応答の合格基準は仮置き
+- 文書の役割の割り当てや承認の進み具合は書いていません。参照した sample はテスト方針・BAC・SAC・CLI 仕様と、2 つの I/F 仕様（売上登録 API・印刷コマンド連携仕様）で、同じ track のほかの新しい sample は見ていません。rulebook は変えていません。
+
+**確かめられなかったこと**
+- 字数は 5,000 字以内に収まる見込みですが、grade と同じ数え方の実測はできていません。数えるスクリプトの実行が承認待ちで通らず、空白と `-` を除いて数えた概算が約 4,014 字（frontmatter 込み）でした。
+- 作業用に置いた `tmp/count.cjs` は、削除が承認待ちで残っています。`tmp/` 配下は commit の対象外です。
+
+**決めてほしいこと（`handoff` にも書きました）**
+- **在庫の行**: テスト方針は在庫引当を「自分が保証する契約のテスト」で確かめるとしています。一方で正本の `BAC-02` はシナリオの契約の行にしかしていません。同じ正本の項目を、同じ階層のまま段ごとに別の行にしてよいかを rulebook の「契約一覧の列」に書き足すことを提案します。
+- **印刷の同時起動**: テスト方針にある「同時起動は 1 件」（`execution.max_parallel`）は、相手に確かめる命題として書けなかったので行にしていません。行にするなら、保証か前提かの分け方を決める必要があります。
+- **テストの置き場**: `tests/contract/`・`tests/scenario/`・`tests/perf/`・`tests/consistency/` は、テスト方針の sample にないパスを仮に置いたものです。テストコードの sample とそろえるか確かめてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Created cli:docs/ja/specdojo/samples/cbt-contracts-sample.md following specdojo:cbt-contracts-rulebook, with 21 contract rows (guarantee/assumption x 4 layers), the not-applicable pairs, and memo rows using _UNDECIDED_/_ASSUMPTION_. The rulebook was not changed. Prettier and markdownlint pass. The approximate size is about 4,014 characters (frontmatter included, by tr/wc); the exact grade-style count did not run because the counting script needed approval. The scratch file tmp/count.cjs was left in place because its deletion needed approval; tmp/ is excluded from commits.","handoff":["Proposed rulebook change (cbt-contracts-rulebook, the section on contract-list columns): state whether one source item at the same layer may be split into rows per stage. Example: the policy checks stock allocation in the stage for contracts the CLI guarantees, but its only source, `BAC-02`, is listed only as a scenario-contract row in the sample.","The policy's limit of one concurrent receipt-print run (`execution.max_parallel`) is not a row, because it could not be written as a proposition to check against the other side. Decide whether it is a guarantee or an assumption, and whether to add a row.","Test locations under tests/contract/, tests/scenario/, tests/perf/ and tests/consistency/ are assumed paths that cbt-policy-sample does not declare. Check them against the test-code sample when the track is reviewed together.","The size limit of 5,000 characters was only approximated (about 4,014 characters by tr/wc, frontmatter included); the exact grade-style count did not run because the counting script needed approval.","Scratch file tmp/count.cjs in the project worktree could not be deleted because deletion needed approval; it is under tmp/, which is excluded from commits."],"validations":[{"command":"npx prettier --write docs/ja/specdojo/samples/cbt-contracts-sample.md (in cli)","status":"passed","summary":"Formatted the new sample"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/samples/cbt-contracts-sample.md (in cli)","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"No history file changed","reason":"Only a product sample under cli docs/ja/specdojo/samples was changed; no plan/result/ticket history file was edited"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

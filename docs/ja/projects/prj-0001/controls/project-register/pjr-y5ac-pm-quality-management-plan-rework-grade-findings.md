@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: PM
   registered_at: "2026-11-15T12:32:23Z"
-  conclusion: pm-quality-management-plan を grade の指摘で 3 回直し、再 grade で pass（100 点、完了条件 3/3）になった。成果物の確定は人の 140 で行う
+  completed_at: "2026-12-13T05:45:08Z"
+  conclusion: 例外の扱いを上位の文書に合わせ、再 grade は pass 89・major 0。残る QE の確認は確定の段で扱う
   commit_type: docs
   commit_scope: pm
   approach: fully-guided
@@ -54,18 +55,18 @@ pm-quality-management-plan を最新の grade の指摘で直す
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当                  | 状態 | メモ                                                                                                       |
-| --- | ------------------------------------------------------ | --------------------- | ---- | ---------------------------------------------------------------------------------------------------------- |
-| 1   | 最新の grade の指摘を取り込んで直す                    | PM                    | done | executor が実施（対応結果を参照）                                                                          |
-| 2   | grade し直して結果を書く                               | PM                    | done | 2026-11-16 orchestrator が grade（needs-work 93 点）                                                       |
-| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | PM                    | done | 2026-11-17 executor が F001〜F005 を取り込んだ（対応結果を参照）                                           |
-| 4   | 直した後に grade し直して結果を書く（次の回）          | PM                    | done | 2026-11-17 の 2 回目の再 grade で needs-work                                                               |
-| 5   | 2 回目の再 grade の指摘を取り込んで直す（3 回目）      | PM                    | done | 2026-11-17 executor が F001〜F003 を取り込んだ（対応結果を参照）                                           |
-| 6   | 直した後に grade し直して結果を書く（3 回目）          | PM                    | done | 2026-11-17 の 3 回目の再 grade で pass                                                                     |
-| 7   | 確定の差し戻しを取り込んで直す（4 回目、2026-12-13）   | PM                    | done | executor が実施（run の result の申し送りを参照）                                                          |
-| 8   | 直した後に grade し直して結果を書く（4 回目）          | specdojo-orchestrator | done | 4 回目の再 grade（y5ac-cpzh-regrade-20261213）: needs-work 86、major 1（F010 の _TODO_）、DC-003（QE）未達 |
-| 9   | 4 回目の再 grade の指摘を取り込んで直す（5 回目）      | PM                    | open | -                                                                                                          |
-| 10  | 直した後に grade し直して結果を書く（5 回目）          | specdojo-orchestrator | open | -                                                                                                          |
+| No  | 作業                                                   | 担当                  | 状態 | メモ                                                                                                            |
+| --- | ------------------------------------------------------ | --------------------- | ---- | --------------------------------------------------------------------------------------------------------------- |
+| 1   | 最新の grade の指摘を取り込んで直す                    | PM                    | done | executor が実施（対応結果を参照）                                                                               |
+| 2   | grade し直して結果を書く                               | PM                    | done | 2026-11-16 orchestrator が grade（needs-work 93 点）                                                            |
+| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | PM                    | done | 2026-11-17 executor が F001〜F005 を取り込んだ（対応結果を参照）                                                |
+| 4   | 直した後に grade し直して結果を書く（次の回）          | PM                    | done | 2026-11-17 の 2 回目の再 grade で needs-work                                                                    |
+| 5   | 2 回目の再 grade の指摘を取り込んで直す（3 回目）      | PM                    | done | 2026-11-17 executor が F001〜F003 を取り込んだ（対応結果を参照）                                                |
+| 6   | 直した後に grade し直して結果を書く（3 回目）          | PM                    | done | 2026-11-17 の 3 回目の再 grade で pass                                                                          |
+| 7   | 確定の差し戻しを取り込んで直す（4 回目、2026-12-13）   | PM                    | done | executor が実施（run の result の申し送りを参照）                                                               |
+| 8   | 直した後に grade し直して結果を書く（4 回目）          | specdojo-orchestrator | done | 4 回目の再 grade（y5ac-cpzh-regrade-20261213）: needs-work 86、major 1（F010 の未解決の目印）、DC-003（QE）未達 |
+| 9   | 4 回目の再 grade の指摘を取り込んで直す（5 回目）      | PM                    | done | executor が公開不適合の行の未決の目印を外した                                                                   |
+| 10  | 直した後に grade し直して結果を書く（5 回目）          | specdojo-orchestrator | done | pass 89、major 0。DC-003（QE）未達                                                                              |
 
 ## 5. 対応結果
 
@@ -119,6 +120,8 @@ pm-quality-management-plan を最新の grade の指摘で直す
   - 再観測でも未達のときは、`PO` が改善の継続・範囲の縮小・中止を判断する形にした。
 
 3 回目の再 grade の結果（2026-11-17、orchestrator が `grade run --target deliverable --by sol-review-executor` で実行）: pass、100 点。指摘は 0 件。完了条件は 3 件中 3 件を満たす。結果の正本は `docs/ja/projects/prj-0001/execution/grade/results/prj-0001.pm-quality-management-plan.yaml`。
+
+5 回目の結果（2026-12-13）: executor が「公開不適合の扱い」の `_TODO_` を外し、上位文書に定めがないため例外の対象にしないことを決めた内容として書いた。再 grade（orchestrator、run y5ac-cpzh-regrade5-20261213、sol-review-executor）は pass 89、major 0・minor 9、完了条件は 3 件中 2 件（未達は DC-003 QE）。本文は 5,609 字（前回比 1.00）、運用の記述の比率は 16%。残る QE の確認は確定の段で扱う。
 
 ## 6. 関連ドキュメント
 

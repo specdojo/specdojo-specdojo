@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T12:08:24Z"
   due_on: "2026-12-15"
-  block_reason: "executor reported incomplete: dct-kata.yaml に cbt-policy-sample と新しい 4 種類の型（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）の sample を足し、sch-strategy-kata-contract-testing.yaml を作って schedule bui…"
   derived_from:
     - PJR-ZQB8
 ---

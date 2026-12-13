@@ -35,15 +35,15 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                       | 担当                  | 状態    | メモ                                                                                                        |
-| --- | ------------------------------------------ | --------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| 1   | 範囲の項目の close の確かめと起票          | specdojo-orchestrator | done    | v0.17.0 の版の更新の後に close した項目を register event から集めた（XSZY・FC4N・TDCD と文書の手直し 5 件） |
-| 2   | CHANGELOG の 0.17.1 の節と版の更新         | DEV                   | open    | -                                                                                                           |
-| 3   | npm ci と check:release・npm audit         | specdojo-orchestrator | open    | -                                                                                                           |
-| 4   | npm pack の導入確認（手元）                | specdojo-orchestrator | open    | -                                                                                                           |
-| 5   | develop への取り込みと PR 本文             | specdojo-orchestrator | open    | -                                                                                                           |
-| 6   | WSL の導入確認                             | indie                 | skipped | indie の判断で 0.17.1 でも省いた（2026-12-13）。手元の npm pack の導入確認（作業 4）だけで公開へ進む        |
-| 7   | push・PR・タグ・npm の公開と公開後の確かめ | indie                 | open    | -                                                                                                           |
+| No  | 作業                                       | 担当                  | 状態    | メモ                                                                                                                                |
+| --- | ------------------------------------------ | --------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 範囲の項目の close の確かめと起票          | specdojo-orchestrator | done    | v0.17.0 の版の更新の後に close した項目を register event から集めた（XSZY・FC4N・TDCD と文書の手直し 5 件）                         |
+| 2   | CHANGELOG の 0.17.1 の節と版の更新         | DEV                   | done    | cli feature/prj-0001/release-v0.17.1 5b317cb。TDCD・XSZY の 2 件（不具合修正）。FC4N と文書の手直しは利用者に影響しないため入れない |
+| 3   | npm ci と check:release・npm audit         | specdojo-orchestrator | open    | -                                                                                                                                   |
+| 4   | npm pack の導入確認（手元）                | specdojo-orchestrator | open    | -                                                                                                                                   |
+| 5   | develop への取り込みと PR 本文             | specdojo-orchestrator | open    | -                                                                                                                                   |
+| 6   | WSL の導入確認                             | indie                 | skipped | indie の判断で 0.17.1 でも省いた（2026-12-13）。手元の npm pack の導入確認（作業 4）だけで公開へ進む                                |
+| 7   | push・PR・タグ・npm の公開と公開後の確かめ | indie                 | open    | -                                                                                                                                   |
 
 ## 5. 対応結果
 

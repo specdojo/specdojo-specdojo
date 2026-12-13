@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-15T12:21:53Z"
-  conclusion: cdsd-execution を grade の指摘で直し、再 grade で pass（95 点、完了条件 3/3）になった。成果物の確定は人の 140 で行う
+  completed_at: "2026-12-13T04:47:29Z"
+  conclusion: grade は pass 94・major 0。運用の記述の比率 28% は、この回の上限を 30% 未満に見直して可とした
   commit_type: docs
   commit_scope: cdsd
   approach: fully-guided

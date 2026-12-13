@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-KV9V
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-KV9V/20261213T222135Z-e80af15c/plan.md
   started_at: "2026-12-13T22:21:42.858Z"
-  completed_at: "2026-12-13T22:39:49.986Z"
+  completed_at: "2026-12-13T22:57:57.254Z"
   agent: opus-executor
-  block_reason: "integrate failed: cli: cli: commit failed: git-lock-warning: secret-scan: 0 files, 0 findings; tests/fixtures/d.yaml; Test Files  448 passed / 1 skipped (449); Tests  6704 passed / 5 skipped (6709); i…"
 ---
 
 # Edit Result
@@ -87,3 +86,20 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-KV9V` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------ | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-KV9V` | `cli`      | `develop`          | `exec/prj-0001-PJR-KV9V` | merged    | not applicable | `912b316316c3a29bda10f9f0844a166c608e353f` | 2026-12-13T23:05:13.729Z |
+| `prj-0001:PJR-KV9V` | `vscode`   | `develop`          | `exec/prj-0001-PJR-KV9V` | unchanged | not applicable | not applicable (no changes)                | 2026-12-13T23:05:13.729Z |
+
+<!-- markdownlint-enable MD013 -->

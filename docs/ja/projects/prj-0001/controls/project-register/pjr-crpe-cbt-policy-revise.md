@@ -44,6 +44,12 @@ cbt-policy の recipe の grade（needs-work、major 3 件）と sample の mino
 - 親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test` を含む）が通る。
 - 型の grade の再実行は、run の後にオーケストレーターが行う（executor は行わない）。
 
+2 回目（2026-12-14 の再 grade、run cbt-policy-r1-regrade の指摘への手直し）:
+
+- recipe の「テストダブルと環境」の問いに、自分が保証する契約のテストで代役にする自分の型・部品を選び、手の内でない外部の型を直接テストダブルにしていないことを確かめる問いと具体化のコツが入っている（rulebook の「テストダブルと環境」の決まり、grade の F001 major）。
+- 1 回目で直した点（確認の条件のレビュー観点への集約、関門の不適合・保留の扱い、5 段の扱い）を崩していない。直すのは recipe だけ。
+- 型の grade の再実行は、run の後にオーケストレーターが行う（executor は行わない）。
+
 ## 4. 作業内容
 
 | No  | 作業                        | 担当 | 状態 | メモ                                                    |

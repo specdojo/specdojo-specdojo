@@ -1,0 +1,50 @@
+## レビュー結果: T-KATA-CONTRACT-TESTING-JKB8（smoke の型の grade とレビュー）
+
+**判定: `complete-with-findings`。** 4 つの型（rulebook・recipe・sample・template）はどれも `--target kata` で `pass`、評価結果も最新で、9 つの完了条件を満たしています。minor の finding が計 16 件残りますが、完了は妨げません。成果物も result も変更していません。
+
+### 1. 評価結果の確認
+
+4 つの型それぞれについて、`npx specdojo grade list --target kata --path <対象> --changed-only` と `--incomplete` を実行しました。どれも出力なし、つまり最新で、評価も未完了ではありません。判定を書く直前に `--changed-only` をもう一度実行し、やはり出力なしでした。
+
+| 型 | `verdict` | `score` | minor の件数 |
+| --- | --- | --- | --- |
+| `cli:docs/ja/specdojo/samples/cbt-smoke-sample.md` | `pass` | 93 | 3 |
+| `cli:docs/ja/specdojo/rulebooks/cbt-smoke-rulebook.md` | `pass` | 89 | 7 |
+| `cli:docs/ja/specdojo/recipes/cbt-smoke-recipe.md` | `pass` | 93 | 4 |
+| `cli:docs/ja/specdojo/templates/cbt-smoke-template.md` | `pass` | 98 | 2 |
+
+4 件とも blocker・major は 0 件です。
+
+### 2. 判断根拠
+
+- **DC-001・DC-003（章立てと禁止事項）:** sample は rulebook の 5 章を同じ順で持ち、道筋の表は 5.1 の 5 列どおりです。テストの手順の書き写し、分岐・異常・境界の持ち込み、本番の業務記録への接続など、禁止事項に当たる記述はありません。
+- **DC-004（テスト方針を言い直さない）:** 環境の隔離と後始末は「テスト方針の『テストダブルと環境』に従う」と参照で済ませています。関門の条件は、テスト方針の smoke の関門（失敗 0 件、失敗したら前の版に戻す）に、`skip`・未実行・再実行の数え方を足したものです。数え方は rulebook 5.2 に根拠があります。
+- **DC-006（ケースの正本はテストコード）:** ケースは書き写さず、`tests/smoke/cash-sale.test.ts` のテスト名で指しています。
+- **DC-007（5,000 字以内）:** 評価結果の字数は sample が 1204 字、rulebook が 3379 字で、どちらも収まっています。
+- **DC-008・DC-009（道筋と合否、環境）:** 道筋は `→` で順に並び、観測点は終了コードと識別子の一致です。合否はレポートの件数で pass / fail が決まります。版・接続先・データの準備・後始末が書かれ、smoke に重ねた契約の中身もありません。
+- **DC-002・DC-005:** grade の評価をそのまま事実として用いました（該当する観点は level 3〜4）。
+- **PJR-76N9（役割の割り当てと承認の進み具合）:** 4 ファイルを「承認・担当・責任者」などで検索しました。見つかったのは、rulebook の「承認はドキュメントメタ情報標準に従う」という規則への参照と、recipe の情報の取り出し元の記述だけです。役割の割り当ても承認の進み具合も、本文にはありません。
+- **実行記録:** sample・recipe・template を作る先行の edit（XSJ8・XY2K・6D7F）は、result がどれも complete です。
+
+### 3. 未充足事項・改善指示
+
+未充足の事項はありません。残っている finding は、人が確定する前に次の 3 点をそろえることを勧めます。
+
+1. **`based_on` に `cbt-contracts` が必須かどうか:** rulebook の表では必須（○）ですが、5.1 では契約一覧は根拠の一つの選択肢です（rulebook F005、sample F002、recipe F002）。必須か条件付きかを rulebook で決め、sample と recipe の仕上げチェックをそれに合わせます。今回の完了条件は章立てと表が対象なので、完了は妨げないと判断しました。
+2. **メモの表の列名と粒度:** rulebook は「影響する道筋」、template は「影響する章・道筋」、sample は「影響する章」で、三者が食い違っています（sample F003、rulebook F006、template F002）。
+3. **概要の書き方:** rulebook は 1〜3 文の文章、template は箇条書きです（rulebook F004、template F001）。
+
+grade が扱っていない点を 1 つ補足します。テスト方針の sample（`specdojo:cbt-policy-sample`）は smoke の道筋を「本部の受付の確認 → 会計の確定 → 印字 → 記録の照合」と書いています。一方、smoke の sample は「会計の確定と本部の受付」とまとめています。rulebook F007 が指摘したのは rulebook と sample の間の順序だけで、テスト方針の側にも同じずれがあります。直すときは、テスト方針の sample の書き方もそろえることを勧めます。
+
+### 4. approach（fully-guided）に応じた確認
+
+磨き込みの結果は、先行の edit の実行記録と評価結果で確かめました。宣言の欠けた参照ファイル（`_MISSING_`）は、「併せて適用する rulebook」だけです。必要な rulebook・recipe・sample はそろっています。型そのものを整える点は、上の改善指示にまとめました。
+
+### 5. 確認できなかった範囲
+
+- rulebook が定義の出どころとする `specdojo:cbt-policy-rulebook` は宣言された文書ではないため、読んでいません。出典のない下位の用語がないか（DC-005）は、grade の評価（`vp-ux-language-consistency` は 4 件とも level 4）に頼っています。
+- rulebook を直接作った edit の実行記録は、今回の検索では見つかりませんでした。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: complete-with-findings。rulebook・recipe・sample・template の 4 つの型はどれも --target kata で pass（score は 89・93・93・98）。grade list の --changed-only と --incomplete は 4 件とも出力なしで、評価結果は最新、評価は完了済み。判定直前の再確認でも変化なし。blocker・major は 0 件。DC-001〜DC-009 は満たしている：章立てと道筋の表は rulebook どおり、禁止事項に当たる記述なし、テスト方針は参照で済ませている、ケースの正本はテストコード、字数は sample 1204 字・rulebook 3379 字、合否は pass / fail で決まる、環境と後始末の記述あり。PJR-76N9 の確認：4 ファイルの本文に役割の割り当てや承認の進み具合はない。sample・recipe・template を作る先行の edit（XSJ8・XY2K・6D7F）は result が complete。minor の finding は計 16 件残るが、完了は妨げない。人が確定する前に、based_on の cbt-contracts が必須かどうか、メモの表の列名、概要の書き方をそろえることを勧める。grade が扱っていない補足：テスト方針の sample の smoke の道筋の順序（本部の受付の確認 → 会計の確定）が smoke の sample の書き方とずれている。確認できなかった範囲：specdojo:cbt-policy-rulebook は宣言された文書ではないため読んでおらず、DC-005 は grade の評価に頼っている。rulebook を直接作った edit の実行記録は見つけられなかった。","handoff":["人が確定する前に、rulebook の based_on の表で cbt-contracts が必須（○）なのか、道筋が契約一覧の行を根拠にするときだけ要るのかを決め、sample の based_on と recipe の仕上げチェックをそれに合わせる（rulebook F005、sample F002、recipe F002）。","メモ / 将来課題の表の列名と記入の粒度を、rulebook（影響する道筋）・template（影響する章・道筋）・sample（影響する章）の間でそろえる（sample F003、rulebook F006、template F002）。","概要の書き方（1〜3 文の文章か、箇条書きか）を rulebook と template でそろえる（rulebook F004、template F001）。","テスト方針の sample の smoke の行は道筋を「本部の受付の確認 → 会計の確定 → 印字 → 記録の照合」と書き、smoke の sample は「会計の確定と本部の受付」とまとめている。rulebook F007 を直すときは、テスト方針の sample の書き方もそろえる。"],"validations":[{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/samples/cbt-smoke-sample.md --changed-only","status":"passed","summary":"出力なし（最新）。判定直前の再実行でも出力なし"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/rulebooks/cbt-smoke-rulebook.md --changed-only","status":"passed","summary":"出力なし（最新）。判定直前の再実行でも出力なし"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/recipes/cbt-smoke-recipe.md --changed-only","status":"passed","summary":"出力なし（最新）。判定直前の再実行でも出力なし"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/templates/cbt-smoke-template.md --changed-only","status":"passed","summary":"出力なし（最新）。判定直前の再実行でも出力なし"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/samples/cbt-smoke-sample.md --incomplete","status":"passed","summary":"出力なし（評価は完了済み）"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/rulebooks/cbt-smoke-rulebook.md --incomplete","status":"passed","summary":"出力なし（評価は完了済み）"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/recipes/cbt-smoke-recipe.md --incomplete","status":"passed","summary":"出力なし（評価は完了済み）"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/templates/cbt-smoke-template.md --incomplete","status":"passed","summary":"出力なし（評価は完了済み）"}]}
+</specdojo_executor_evidence>

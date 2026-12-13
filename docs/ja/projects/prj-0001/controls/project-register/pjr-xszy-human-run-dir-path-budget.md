@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-xszy-human-run-dir-path-budget
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T01:23:27Z"
+  completed_at: "2026-12-13T03:48:49Z"
+  conclusion: 固定の名前の run を `<項目>`/fixed/ にし、claim が上限を超える記録を作らずに止まるようにした。prj-0001 の既存の記録も移した
 ---
 
 # PJR-XSZY 人の確定の run のフォルダーがタスクの ID を繰り返し、長い ID で path の上限を超える

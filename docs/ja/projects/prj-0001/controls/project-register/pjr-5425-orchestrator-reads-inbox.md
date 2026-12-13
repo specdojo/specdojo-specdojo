@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5425-orchestrator-reads-inbox
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T10:44:39Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-13T11:17:48Z"
+  conclusion: doctor が受信箱の件数を project ごとに出し、運用ガイドで受信箱を読むことを主な経路にした（cli develop 8f4e351）。本文の文案は個票にある
   derived_from:
     - PJR-9C2B
   depends_on:

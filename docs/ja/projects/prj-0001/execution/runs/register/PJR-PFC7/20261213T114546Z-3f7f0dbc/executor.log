@@ -1,0 +1,27 @@
+統括オーケストレーターの設計の文書を cli に新しく作り、個票の対応結果も書きました。src・tests・保護された設定は変えていません。prettier と markdownlint は両方のファイルで通りました。文書の検査を含む親の検証は、まだ動かしていません。
+
+**成果物**
+- ファイルは cli の `docs/ja/specdojo/guides/coordinator-orchestrator-guide.md` です。ID は `specdojo:coordinator-orchestrator-guide`、`status` は `draft` のままです。
+- 完了条件の項目（コマンド、まとめて読む方法、計画と承認の記録、autopilot の検査と許さない操作の止め方、予約名、置き場と移し方、実行のされ方、上限の案、子の todo の分け方）を章に分けて書きました。
+
+**設計の要点**
+- **コマンド**: `coordinator collect`・`coordinator plan draft`・`coordinator plan approve`・`coordinator grant` の 4 つを新しく足す案です。実行は既存の夜間の routine から `orchestrator night`・`exec run --register` へつなぎます。
+- **計画と承認**: 計画は `prj-0000` の decision として起票し、登録簿に新しい種類は足しません（9C2B のとおり）。承認は、人が decision を close して `decided` にすることで表します。統括は close できないので、計画を自分で承認することもできません。
+- **autopilot の検査**: 正となる検査は、相手の project の `register update --approval-ref` で行います。1 日 10 件は、全 project を読める `grant` の側で数えます。
+
+**今の実装で確かめたこと**
+- 別の project・別のリポジトリへ書けるのは `register add --commit` だけでした。統括が autopilot を付ける入口が今は無いので、子の todo 4 で作ります。
+- 予約名は、どの操作でも、exec の `--by` でも通ります。そこで「予約名ごとに許す操作の表を持つ」設計にしました。
+- 確かめた根拠のファイルと関数は、個票の対応結果に書いています。
+
+**利用者に決めてほしいこと**
+- 「project ごとに同時 2 件」を何で数えるかが決まっていません。設計の案では、付与してまだ終わっていない項目の数で数えます。この数え方だと、1 晩に流れるのは project ごとに 2 件だけです。夜間実行の `--parallel` で数える案もあります。
+- 計画が改ざんされていないかを確かめる sha256 の値は、event の既存の `reason` の欄に入れ、event の schema は変えない前提にしました。専用の欄が要るなら decision を起票します。
+- 新しいガイドは、文書サイトのサイドバー（cli の `packages/docs-site/.vitepress/sidebar-config.ts`）にまだ載せていません。
+- prj-0001 の夜間の routine を有効にするかを決める必要があります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli に統括オーケストレーターの設計の文書（cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md、ID specdojo:coordinator-orchestrator-guide、status は draft）を新しく作り、PJR-PFC7 の個票の対応結果と関連ドキュメントを書いた。設計の文書には、コマンド、全 project をまたいだ読み方、決定事項の項目として残す計画と承認、autopilot の検査と許さない操作の止め方、予約名、置き場と移し方と結合テストの観点、実行のされ方、上限の案、子の todo の分け方 9 件を書いた。今の実装の autopilot・夜間実行・routine・external_projects・予約名・project をまたぐ書き込みを読み、根拠のファイルと関数を対応結果に書いた。src・tests・保護された設定は変えていない。","handoff":["_UNDECIDED_: 「project ごとに同時 2 件」を、付与してまだ終わっていない項目の数（設計の案。1 晩に project ごとに 2 件しか流れない）で数えるか、夜間実行の `--parallel` で数えるか。子の todo 4 の起票時か実績を見て、利用者が決める。","_ASSUMPTION_: 計画の sha256 の値は、event の既存の `reason` の欄（先頭の `plan-digest=sha256:...`）に入れ、event の schema は変えない。専用の欄（`approval_ref`・`plan_digest`）が要るなら decision を起票する。","新しいガイドを文書サイトのサイドバー（cli:packages/docs-site/.vitepress/sidebar-config.ts）に載せていない。設計の段の文書なので、実装の子の todo で載せるかを決める。","子の todo 9 件（設計の文書の「子の todo の分け方の案」）は、PJR-FRTY の子として `register add --type todo --from PJR-FRTY` で起票する。起票はオーケストレーターの作業。","prj-0001 の rtn-night-approved-register（今は `enabled: false`）を有効にするかは、子の todo 9 で利用者が決める。","PJR-PFC7 の個票の「作業内容」は表ではなく番号付きのリストのため、状態の列を更新していない。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/guides/coordinator-orchestrator-guide.md (in cli)","status":"passed","summary":"新しいガイドを整形した"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/coordinator-orchestrator-guide.md (in cli)","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-pfc7-coordinator-orchestrator-design.md","status":"passed","summary":"unchanged（整形済み）"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-pfc7-coordinator-orchestrator-design.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json にスクリプトが無い","reason":"project リポジトリの package.json に validate:history-links のスクリプトが定義されていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

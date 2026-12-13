@@ -40,6 +40,11 @@ register update --approval-ref と project・リポジトリをまたぐ委譲�
 - コマンドリファレンス（`register update --approval-ref`、`coordinator grant`）、設定リファレンス（`coordinator.limits`）、設計の文書の該当の節が直されている。
 - 親の検証（`npm test` を含む）が通る。`CHANGELOG.md` は変えず、対応結果に区分と行の文案を書く。
 
+2 回目（2026-12-13、オーケストレーターの確認の指摘）:
+
+- 相手の CLI が `--approval-ref` を持たないとき、`delegateExternalRegisterUpdate` は承認の参照を外して渡すのではなく、警告して付与そのものを渡さない（`grant` の出力ではその項目を `refused`、理由は相手の CLI の版）。承認の参照の無い `--autopilot approved` を `coordinator-orchestrator` の名で送り出す経路が無いことを、単体テスト（今の「warns and drops --approval-ref」のテストを置き換える）で確かめている。
+- 親の検証（`npm test` を含む）が通る。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                                 | 担当 | 状態 | メモ                                                                                  |

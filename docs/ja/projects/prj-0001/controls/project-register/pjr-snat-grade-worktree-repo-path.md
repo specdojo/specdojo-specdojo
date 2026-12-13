@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-snat-grade-worktree-repo-path
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T16:25:15Z"
+  completed_at: "2026-12-13T00:41:01Z"
+  conclusion: grade run --worktree の記録の path・schema の行・完了条件のファイル名を、元の作業ツリーから数えるようにした（cli develop 4792814、src/grade/record-root.ts）。1 回目は import 漏れで親の検証が落ち、executor からの再開で直した
   derived_from:
     - PJR-P003
   commit_type: fix

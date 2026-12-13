@@ -8,10 +8,12 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-frontmatter-table
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-12T14:59:58Z"
+  completed_at: "2026-12-13T00:30:54Z"
+  conclusion: rulebook 108 件の章の名前・推奨 Frontmatter 項目の表・禁止事項の表を決まりどおりにそろえた（cli feature/kata）。残りは PJR-RSPH
 ---
 
 # PJR-5W18 rulebook の章の形と名前をそろえる（Frontmatter の表・禁止事項の表・章の名前）
@@ -40,7 +42,9 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+- 完了の根拠（2026-12-13、specdojo-orchestrator が確かめ、indie が「この件がなおれば close」と判断）: 決まり（rulebook-authoring-standard の章の名前・推奨 Frontmatter 項目の章の形・禁止事項の章の形）を PJR-4TTG で書き、2 回目で 2 章の名前に `用語定義` を足した。rulebook 108 件を THEM・BQ8P・CFNX・785S・B7KW・PN5J・GMB9・X9J9 の 8 回で書き換え、各回を確かめて close した。
+- 機械での照合（feature/kata）: 小さくなった rulebook は無く（最小 -9 文字）、規則を消した形跡は無い。markdownlint と `validate:schema` が通る。
+- 残課題: PJR-RSPH（推奨 Frontmatter 項目の章が無い 8 件、記法の型の 1 文の言い回し 5 件、章の中の箇条書きの規則 3 件、ほかの文書の古い章名の参照）。今の形より悪くなったものは無いため、0.17.0 は RSPH を残して出す。
 
 ## 7. 関連ドキュメント
 

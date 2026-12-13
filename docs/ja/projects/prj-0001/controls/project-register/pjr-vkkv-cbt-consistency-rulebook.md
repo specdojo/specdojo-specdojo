@@ -30,7 +30,14 @@ cbt-policy に沿って、契約の整合性の確認の型の rulebook を作�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- cli の `docs/ja/specdojo/rulebooks/cbt-consistency-rulebook.md` が新しく作られ、ID は `specdojo:cbt-consistency-rulebook`、`status: draft`。frontmatter の `sample` は `specdojo:cbt-consistency-sample`、`recipe`・`template` は `undecided` とする（後の schedule で作る）。
+- 中身: 契約どうしの食い違い（両立性・詳細化・版の間の後方互換、シナリオの契約の妥当性）を何で確かめるか（型・schema・文書間の照合・トレース・人の確認の記録）を決める型。trc-requirements-to-tests の一部を引き継ぐ
+- cbt-policy の定義・用語・段・関門を言い直さず参照する。出典のない下位の用語を新しく作らない。ケースの一覧を文書に書き写さない。V 字モデルの工程ごとに章を立てない。
+- Rulebook 記述標準の章立てに合わせ、記述ガイドに章ごとの判断の基準と良い例・悪い例を書く。今の工程別の型（tsp-index・utc・itc・stc・etc・atc・trc-requirements-to-tests・imp-test）から引き継いだ内容と、引き継がなかった内容とその理由を対応結果に書く。
+- grade の数え方（frontmatter と表の区切り行を除き空白を除く）で 5,000 字以内に収まっている。
+- `pm-review-viewpoints.yaml` など、新しい rulebook を足すと直す必要のある一覧を直している。
+- 親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test` を含む）が通る。
+- 型の grade は、run の後にオーケストレーターが流す（executor は行わない）。sample・recipe・template はこの項目では作らない。
 
 ## 4. 作業内容
 

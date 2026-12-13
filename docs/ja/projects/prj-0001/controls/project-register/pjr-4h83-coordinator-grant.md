@@ -56,6 +56,7 @@ register update --approval-ref と project・リポジトリをまたぐ委譲�
 | 5   | 単体テストと結合テスト（一時の 2 つの Git リポジトリ）を書く                         | DEV  | done | `grant.test.ts`（14 件）、`grant.integration.test.ts`（5 件）                         |
 | 6   | コマンドリファレンス・設定リファレンス・設計の文書を直す                             | DEV  | done | 「21.3. coordinator grant」ほか                                                       |
 | 7   | 親の検証（`npm test` を含む）                                                        | -    | open | executor は全体の `npm test` を走らせない。親の検証で確かめる                         |
+| 8   | 2 回目: 古い相手の CLI へは付与を渡さず `refused` にする（テスト・文書を含む）       | DEV  | done | `cli:src/register/external-project.ts`・`grant.test.ts`・`grant.integration.test.ts`  |
 
 ## 5. 対応結果
 
@@ -80,6 +81,15 @@ register update --approval-ref と project・リポジトリをまたぐ委譲�
 - `docs/specdojo/schemas/v1/register-events.schema.yaml`・`docs/specdojo/schemas/v1/specdojo-config.schema.yaml`
 - `tests/src/coordinator/grant.test.ts`（新規）・`tests/src/coordinator/grant.integration.test.ts`（新規）・`tests/src/shared/coordinator-config.test.ts`
 - `docs/ja/specdojo/references/command-reference.md`・`docs/ja/specdojo/references/specdojo-config-reference.md`・`docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`
+
+2 回目（2026-12-13、オーケストレーターの確認の指摘）の対応:
+
+- `delegateExternalRegisterUpdate` は、相手の CLI の help に `--approval-ref` が無いとき、参照を外して渡すのをやめ、警告（相手の版と項目の ID を含む）を出して `register update` を送り出さずに終了コード 1 にした。`grant` は stderr を理由に取るため、その項目は `refused`、理由に相手の CLI の版が出る。上の「委譲」の箇条の「警告して渡さない」はこの動きに置き換わる。
+- あわせて、`--autopilot approved` で `--approval-ref` が無い（空白だけを含む）委譲は、相手の CLI を起動する前に拒否するようにした（相手の側の検査は `buildUpdateMutation` の中で、委譲より後に走るため）。
+- 単体テスト: 「warns and drops --approval-ref」を「warns and withholds the whole grant」に置き換え（終了コード 1、警告の文言、版と help の問い合わせのほかに `register update` を送り出していないこと）、参照の無い付与はどちらの版の相手にも送り出さないテストを足した。
+- 結合テスト: other の CLI を `--approval-ref` を知らない版（0.40.0）の stub に差し替え、`grant` で hub の項目は `granted`、other の項目は版を理由に `refused`、終了コード 2、stub に update が届かず、other の event が増えないことを確かめた。
+- 文書: コマンドリファレンスの `register update --approval-ref` の段落と、設計の文書の「付与のときの検査」の実装での決め事を直した。
+- 検証（executor）: `tsc -b --noEmit`、`eslint`・`prettier`（変えたファイル）、`markdownlint-cli2`（変えた文書 2 件）、`tests/src/coordinator/grant.test.ts`（15 件）、`tests/src/coordinator/grant.integration.test.ts`（6 件）が通った。全体の `npm test` は親の検証で確かめる。
 
 `CHANGELOG.md` は変えていない。区分と行の文案:
 

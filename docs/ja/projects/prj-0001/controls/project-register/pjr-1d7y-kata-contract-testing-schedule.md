@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1d7y-kata-contract-testing-schedule
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T12:08:24Z"
   due_on: "2026-12-15"
+  completed_at: "2026-12-13T14:30:46Z"
+  conclusion: "dct-kata.yaml に cbt-policy と新しい 4 種類の型（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）の sample を足し、strategy sch-strategy-kata-contract-testing から track（18 タスク: cbt-policy の recipe・template、新しい型ごとに sample・recipe・template・型の grade とレビュー）を作った。新しい型の rulebook は todo（C10Q ほか）で先に作った"
   derived_from:
     - PJR-ZQB8
 ---

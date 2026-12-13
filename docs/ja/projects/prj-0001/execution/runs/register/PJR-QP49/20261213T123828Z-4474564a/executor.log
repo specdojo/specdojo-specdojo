@@ -1,0 +1,35 @@
+PJR-QP49 の `coordinator plan draft` と `plan approve`、計画の期限・要約値を確かめる関数、コマンドリファレンスの章を cli の worktree に作りました。cli の親の検証（`npm test`）は未実行です。
+
+## 実装したこと
+
+- **`plan draft`** は、統括が選んだ項目と理由の YAML を `coordinator collect` の結果と照らし、統括の project に「`<YYYY-MM-DD>` の実行計画」の decision を起票します。
+  - 決定内容の表（順・`ref`・`repository`・理由・難しさ）、入力の章（collect の実行時刻と各 project の読んだ commit）、`derived_from`（統括の epic）を書きます。
+  - collect に無い項目、`open` でない項目、依存が止めている項目、1 日 10 件を超える案は、理由をまとめて出して拒否します。`--dry-run` もあります。
+  - 完了条件に無い拒否を 3 つ足しました。todo・issue でない項目、重複・0 件・実在しない日付、同じ日付の計画がすでにある場合です。
+- **`plan approve`** は、決定内容の表を正規化した sha256 を `plan-digest=sha256:<hex>` として `--reason` の先頭に入れ、`register close`（`decided`）します。`--by` が名簿の人でなければ拒否し、`coordinator-orchestrator` などの予約名も拒否します。期限切れの計画と `open` でない計画も拒否します。
+- **4 番の子（grant）向けの関数** は `cli:src/coordinator/plan.ts` から export しました。`planValidUntil`・`isPlanValid`・`computePlanDigest`・`verifyPlanDigest` などです。期限は題の日付の翌日 0 時（`run.register_date_timezone`）です。
+- **上限の記述の修正**: 設計の文書の上限の表、`_UNDECIDED_`、設定例、結合テストの観点を、PJR-M9H2 の追記（project ごとの同時件数は夜間実行の並列数に任せる）に合わせました。計画の上限の検査は 1 日 10 件だけです。
+- **既存の不具合の修正**: `register add --commit` が、ロックの持ち主を決める段で `coordinator-orchestrator` を拒否していました。ロックの持ち主の解決だけ検査を外す `registerLockActor` を足しました。各 mutation の検査はそのままです。
+
+## 検証
+
+executor 側では、次が通りました。
+
+- 型検査
+- eslint
+- prettier
+- cli の `lint:md:changed` と `lint:fm:changed`
+- `test:docs`（567 件）
+- 単体テスト（71 ファイル、1237 件）
+- `tests/src/coordinator` の結合テスト（8 件）。そのうち `plan.integration.test.ts`（5 件）は、実際の個票と event で起票・承認・拒否を確かめます。
+- `plan.test.ts`（13 件）は、起票の書式、拒否の各場合、要約値の一致と不一致、人でない承認の拒否を確かめます。
+
+project 側の個票に対する `npm run validate:history-links` は、project リポジトリにそのスクリプトが無く実行できませんでした。`lint:md:changed` は実行しましたが、出力は実行コマンドの表示だけで、結果は確かめていません。
+
+個票には作業内容の表と対応結果を書きました。対応結果に `CHANGELOG.md` の区分（Added）と行の文案を入れてあり、`CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"coordinator plan draft/approve、期限・要約値の検証関数、コマンドリファレンスの章、単体・結合テストを cli に実装し、設計文書の上限の記述を直した。register add --commit が予約名 coordinator-orchestrator をロックの段で拒否する不具合も直した。個票の作業内容と対応結果を更新した。","handoff":["cli の変更は --integration-branch cli=feature/coordinator で統合すること。","親の検証（全体の npm test）は未実行。executor は対象のテストと lint だけを走らせた。","CHANGELOG.md は変えていない。区分は Added、行の文案は個票の対応結果に書いた。","計画の 1 日 10 件の検査は固定値（PLAN_DAILY_LIMIT）。coordinator.limits.daily_autopilot の設定の読み込みは 4 番の子（grant）で行う。","plan draft は --epic を省略すると open の epic が 1 つのときだけその epic を使う。epic が複数あるときは --epic の指定が要る。","plan draft の起票の owner は PO、priority は high に固定した。変えたい場合は設計を決めてから直す。","project リポジトリに validate:history-links のスクリプトが無く、個票に対しては実行できなかった。"],"validations":[{"command":"npx tsc -b --noEmit (in cli)","status":"passed","summary":"型検査が通った"},{"command":"npx eslint src/commands src/coordinator src/register/core.ts src/register/register.ts tests/src/coordinator (in cli)","status":"passed","summary":"指摘なし"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/coordinator tests/src/register tests/src/shared (in cli)","status":"passed","summary":"71 ファイル、1237 件が通った"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/coordinator (in cli)","status":"passed","summary":"2 ファイル、8 件が通った"},{"command":"npm run validate:history-links","status":"not_applicable","reason":"project リポジトリの package.json に validate:history-links のスクリプトが無く、実行できなかった。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

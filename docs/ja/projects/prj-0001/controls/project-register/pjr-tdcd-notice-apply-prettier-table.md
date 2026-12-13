@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -61,7 +61,26 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- 表の整形を `cli:src/register/table-format.ts` へ切り出し（`formatTable`）、本文中の表をそろえる `formatMarkdownTables` を足した。コードブロックの中と表でない行は変えない。列幅は `displayWidth` で測るため、全角の文字でも prettier と同じになる。
+- `cli:src/register/section.ts` の `replaceTicketSections` が、章の本文を書く前に `formatMarkdownTables` を通す。
+- 共通の箇所で直した理由: `notice` だけを直すと、`register add` と `register update` の `--section`・`--section-file`・`--batch` で表を含む節を書く形が同じ食い違いを残す。`noticeBatchItem` は `--batch` の節を通るので、これで直る。
+- `register update --work-row` などの `applyWorkEdit` は `replaceTicketSection`（単数）を通らず、整形も変えていないため動きは同じ。
+
+### 5.2. 確認結果
+
+- `cli:tests/src/register/table-format.test.ts` を追加した。日本語を含む表、コードブロック内の表、`noticeBatchItem` の作業内容の表を、`prettier.check` で確かめる。
+- `npx vitest run tests/src/register tests/src/notice` が 47 ファイル・733 件で通った。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 行の文案: `notice apply --commit` と、`register add`・`register update` の `--section`・`--section-file`・`--batch` が、表を含む節を prettier の整形どおりの列幅で書くようにした（pre-commit の prettier の検査で commit が止まる問題を直した）。
+
+### 5.4. 申し送り
+
+- `typecheck`・`lint-ts`・`test-integration` は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 

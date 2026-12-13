@@ -1,0 +1,13 @@
+`doctor` に受信箱の行を足し、運用ガイドとコマンドリファレンスを直しました。`inbox.test.ts` の 18 件は通りました。`npm test` と lint は親の検証に任せています。
+
+- **`doctor`**: `inboxDoctorChecks` を足しました。設定の各 project の受信箱に項目があるとき、`[!!] inbox <project-id>` を 1 行出します。この行には件数と `pjr-inbox.md` の読み方を付けます。件数は `register build` と同じ `collectRegisterInboxEntries` で数えるので、判定は二重になりません。0 件の project は出さず、終了コードも変えません。
+- **テスト**: `cli:tests/src/register/inbox.test.ts` に、項目なし・項目あり・仕分け済み（`triage` event あり）の 3 つの場合を確かめるテストを足しました。
+- **ドキュメント**: 登録簿運用ガイドの受信箱の節は、オーケストレーターがセッションの始めと作業の区切りに読む形を主な経路に書き直しました。routine は人がしばらく開かない project 向けの任意の手段にしています。コマンドリファレンスの `doctor` と `CHANGELOG.md` の未リリースの節にも足しました。
+- **個票**: 対応結果に実施内容と、オーケストレーター本文に足す文の案を書きました。
+- **未実施**: 本文（`.agents/specdojo-orchestrator.agent.md`）と各環境のラッパーは保護された設定なので変えていません。反映は、オーケストレーターが利用者の承認のもと feature ブランチで行ってください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"doctor に受信箱の行（inboxDoctorChecks）と単体テストを追加し、運用ガイド・コマンドリファレンス・CHANGELOG・個票を更新した。オーケストレーター本文の文案は個票と handoff に記載した。","handoff":["オーケストレーター本文（`.agents/specdojo-orchestrator.agent.md`）の「セッションの始めと終わり」に足す文の案: (1) セッションの始めに `npx specdojo doctor` を流し、`[!!] inbox <project-id>` が出た project は `generated/pjr-inbox.md` を読む。(2) 項目の close や run の終わりなど作業の区切りにも `doctor` で受信箱の件数を見る。(3) 読んだ項目は、優先度を決めて着手する、question を起票する、却下するのどれかにし、仕分けた項目は `register triage` で記録して受信箱から外す。本文と各環境のラッパーは保護された設定のため未変更。反映はオーケストレーターが利用者の承認のもと feature ブランチで行う。","`npm test` は親の検証に任せた。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/register/inbox.test.ts","status":"passed","summary":"1 file, 18 tests passed (doctor の受信箱の行のテストを含む)"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

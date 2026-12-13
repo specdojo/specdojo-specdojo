@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T15:00:35Z"
-  completed_at: "2026-12-12T15:12:37Z"
   conclusion: 標準に章の名前・推奨 Frontmatter 項目の表の形・禁止事項の表の形を書き、bac・bdd・cdfd-d2 を手本として書き換えた（cli feature/kata e3a28ac）。残りの対象は対応結果の一覧のとおり
   derived_from:
     - PJR-5W18
@@ -39,6 +38,16 @@ specdojo:
 - 残りの書き換えの対象の一覧（直しの種類ごとのファイル名と件数）を個票の対応結果に書く。移行方針だけの廃止の型（cld・cstd・dec・ntp）は対象外とする。
 - `lint:md`・`lint:fm`・`validate:schema` を流し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作って区分と行の文案を書く。利用者への影響が無ければ『なし』と書く。
+
+2 回目（2026-12-13、位置づけの章に「用語定義」だけの場合を足す）:
+
+- rulebook-authoring-standard の 4 章の表の 2 章の行と、「章の名前」の小節を直す。2 章の名前は中身に合わせて `位置づけと用語定義`（両方を書く）・`位置づけ`（用語定義を置かない）・`用語定義`（他の文書との関係を書かず、用語の定義だけを置く）の 3 つから選ぶと書く。2 章には規則（どう書くか）を置かず、本文要件か記述ガイドに置くと書く。標準の禁止事項の表に関係する行があれば合わせる。
+- 次の 4 件の 2 章の名前を `用語定義` に改める: stsd-rulebook・sch-rulebook・ifd-mermaid-rulebook・stsd-mermaid-rulebook。stsd-mermaid の 2 章にある分岐の描き方の規則の 1 文（「同じイベントによる分岐は疑似状態を置かず…」）は、同じ rulebook の本文要件か記述ガイドの、分岐を扱う箇所へ移す。
+- 手本の cdfd-d2-rulebook と cdfd-mermaid-rulebook の 2 章を `用語定義` に改める。2 章にある名付けの規則（ノード ID と表示ラベルの付け方、イベントの文の形）は、同じ rulebook の記述ガイド（命名の箇所があればそこ）へ移し、2 章には用語の意味（ノード ID・表示ラベル・見直し・イベントなど）だけを残す。cdfd-mermaid から cdfd-d2 の章を名前で参照している箇所（「位置づけと用語定義」）は新しい章の名前に直す。
+- ほかの rulebook・sample・文書で、上の 6 件の 2 章を章の名前で参照している箇所があれば新しい名前に直す（`git grep` で確かめ、見つけた箇所と直した箇所を対応結果に書く）。上の 6 件以外の rulebook の 2 章は変えない。
+- 中身は移すだけとし、規則の意味を変えない。移した文と移した先を対応結果に書く。
+- `lint:md`・`lint:fm` を流し、親の検証を通す。`validate:schema` はオーケストレーターが feature/kata で流す。
+- `CHANGELOG.md` は変えず、対応結果の「CHANGELOG に書く事項」に 2 回目の文案を足す。
 
 ## 4. 作業内容
 

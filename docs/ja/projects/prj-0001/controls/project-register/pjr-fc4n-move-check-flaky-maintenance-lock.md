@@ -27,22 +27,35 @@ tests/src/project/move-check.integration.test.ts の snapshot は listFilesRecur
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                                               |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| スコープ     | `cli:src/shared/fs.ts` の `listFilesRecursive` と move-check の結合テスト                          |
+| スケジュール | 0.17.1 に含める                                                                                    |
+| コスト       | 小さい                                                                                             |
+| 品質         | CI が flaky で落ちて公開が止まるのを防ぐ。一覧の途中で消えるファイルがあるリポジトリでの例外も防ぐ |
+| 関係者       | DEV                                                                                                |
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                                                                                                              |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | `cli:src/shared/fs.ts` の `listFilesRecursive` は `readdirSync` で得た名前を順に `statSync` する。その間に git の自動の maintenance が `.git/objects/maintenance.lock` を消すと `ENOENT` で例外になり、テストの snapshot が落ちる |
+| 対応策   | 次の「対応策」の一覧のとおり                                                                                                                                                                                                      |
+| 依存事項 | なし                                                                                                                                                                                                                              |
+| 完了条件 | 次の「完了条件」の一覧のとおり                                                                                                                                                                                                    |
+
+対応策:
+
+- `listFilesRecursive` が、`readdirSync` と `statSync` の間に消えた項目（`ENOENT`）を飛ばして続ける。それ以外のエラーは今までどおり投げる。
+- `cli:tests/src/project/move-check.integration.test.ts` の snapshot は、`.git` の下を辿らずに一覧を作る（辿ってから外すのをやめる）。
+
+完了条件:
+
+- `listFilesRecursive` が、一覧の途中で消えた項目（`statSync` が `ENOENT`）を飛ばし、残りの項目を返す。`ENOENT` 以外のエラー（`EACCES` など）は今までどおり投げる。
+- unit テストで、`statSync` の前に項目が消える場合（`node:fs` の差し替えなどで再現する）に例外にならず、残りの項目を返すことを確かめる。
+- move-check の結合テストの snapshot が `.git` の下を辿らない。snapshot が比べる中身（`.git` の外のファイル・HEAD・refs・status・worktree）は変えない。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、利用者に影響があるか（区分と行の文案、または「書かない」とその理由）を書く。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）と文書の検査が通る。
 
 ## 5. 対応結果
 

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-xszy-human-run-dir-path-budget
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T01:23:27Z"
+  completed_at: "2026-12-13T03:48:49Z"
+  conclusion: 固定の名前の run を `<項目>`/fixed/ にし、claim が上限を超える記録を作らずに止まるようにした。prj-0001 の既存の記録も移した
 ---
 
 # PJR-XSZY 人の確定の run のフォルダーがタスクの ID を繰り返し、長い ID で path の上限を超える
@@ -88,6 +90,11 @@ execution: human のタスクを claim すると result が runs/schedule/`<task
 ```markdown
 - `execution: human` のタスクなどを claim したときの result が `runs/<出どころ>/<タスク ID>/<タスク ID>/` とタスク ID を繰り返し、長いタスク ID で push の前の検査（path-too-long、160 文字）に止まっていた不具合を直しました。固定の名前の run は `runs/<出どころ>/<タスク ID>/fixed/` に作り、文書 ID と claim し直しで同じ result を使い直す扱いは変えません。作る result が 160 文字を超えるときは、claim がイベントも記録も書かずに止まります。昔の `<タスク ID>/<タスク ID>/` はそのまま読め、`exec shorten-run-dirs`（記録の移行の入口の `run-dirs` 段）で `fixed/` へ移せます（PJR-XSZY）。
 ```
+
+### 5.5. オーケストレーターの確かめ
+
+- 親の検証（`typecheck`・`lint-ts`・`test-unit`・`test-integration` と文書の検査）が通ったことを確かめ、cli の `feature/prj-0001/human-run-dir` を develop へ `--no-ff` で取り込んだ（cli 25da988）。`CHANGELOG.md` は変わっていない。
+- cli develop の build で、prj-0001 に `exec shorten-run-dirs --dry-run`（12 件を移す）を流してから本実行し、`<項目>/<項目>/` の 12 件を `fixed/` へ移した。申し送りの `20261212T162108Z-human` も手で `fixed/` へ移した（9c2daa44）。移した後の `exec validate` は通った。
 
 ## 6. 関連ドキュメント
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4h83-coordinator-grant
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T12:04:47Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-13T13:51:59Z"
+  conclusion: register update --approval-ref（event の approval_ref）、相手の側の承認・要約値・期限・計画の表・coordinated_by・状態と依存の検査、別の project・リポジトリへの委譲、coordinator grant と 1 日の上限（coordinator.limits.daily_autopilot）を作った。2 回目で、--approval-ref を持たない相手の CLI へは付与を渡さないように直した（cli feature/coordinator）
   derived_from:
     - PJR-FRTY
   depends_on:

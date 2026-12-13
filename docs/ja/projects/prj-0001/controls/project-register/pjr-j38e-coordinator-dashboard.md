@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j38e-coordinator-dashboard
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T12:05:53Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-13T13:51:31Z"
+  conclusion: collect の結果を使う coordinator dashboard を作った（project ごとの状態別の件数・期限超過・依存の止まり・autopilot・受信箱、同じ ID の別のリポジトリは別の行）。既存の dashboard build は広げなかった（cli feature/coordinator）
   derived_from:
     - PJR-FRTY
   depends_on:

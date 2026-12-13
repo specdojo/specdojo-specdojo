@@ -1,0 +1,25 @@
+`cli:docs/ja/specdojo/samples/cbt-consistency-sample.md` を新しく作りました。Prettier と markdownlint はどちらも通りました（指摘 0 件）。lint・型検査・テストなどの残りの検査は親の runner が流すので、ここでは実行していません。
+
+**中身**
+- rulebook の本文要件どおり、「概要」「確かめ方の一覧」「人の確認の記録」「メモ / 将来課題」の 4 章です。
+- 題材は `cbt-policy-sample` と同じ販売管理 CLI です。突き合わせは次の 7 行です。
+  - **両立性 4 行:** 販売記録と本部売上登録API の要求の schema、本部 API の応答と CLI の受付結果の扱い、印刷の結果 JSON の形、配置する `receipt-print` の版。
+  - **詳細化 1 行:** BAC-01〜03 と `SAC-PERF-01`・`SAC-PERF-02` を、契約一覧の行とトレースで突き合わせます。
+  - **後方互換 1 行:** 本部 API の公開した版と変更後の版を、OpenAPI の差分検査で比べます。
+  - **妥当性 1 行:** BAC-01〜03 を店主代表が確かめ、確認の記録に残します。
+- 大きさは空白と表の区切り行を除いて約 2,200 字（frontmatter 込み）で、5,000 字以内に収まっています。
+- 文書を作る・確かめる・承認する役割の割り当てや、承認の進み具合は書いていません（PJR-76N9）。「人の確認の記録」の確かめる役割は、rulebook が求める記録の中身として書いています。
+
+**決めきれなかったところ**
+- **`based_on` に `cbt-contracts` を入れていません。** rulebook は `cbt-contracts` を求めていますが、plan が同じ track のほかの新しい型の sample を参照しないよう求めているためです。本文ではバッククォートで仮に置いています。
+- **CI のジョブ名と記録の置き場は、例として仮に決めた名前です。** `contract-check`・`typecheck`・`deploy-check`・`trace-check`・`openapi-diff` のジョブ名と、確認の記録の置き場 `records/contract-review/` が該当します。根拠となる文書には決まりがありません。
+- **本部 API の互換を破る変更を判断する役割は `_UNDECIDED_` のままです。** `ifx-api-sample` で本部側の窓口が決まっていないためです。
+- **rulebook は変えていません。** 変更案は次のとおりです。
+  - 「推奨 Frontmatter 項目」の `based_on` に、テスト方針の sample だけを書いてよい場合を足す。
+  - 配置する版の範囲の検査をどの手段に分類するかを書き足す。今回は `schema 検証` として扱いました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Created cli:docs/ja/specdojo/samples/cbt-consistency-sample.md per cbt-consistency-rulebook (4 sections, 7 comparison rows covering compatibility/refinement/backward-compatibility/validity), about 2,200 chars including frontmatter (excluding whitespace and table separator rows); prettier and markdownlint passed.","handoff":["`based_on` omits `cbt-contracts`: the rulebook requires it, but the plan forbids referencing other new-type samples in the same track. Add `specdojo:cbt-contracts-sample` to `based_on` after that sample is finalized.","The CI job names (`contract-check`, `typecheck`, `deploy-check`, `trace-check`, `openapi-diff`) and the confirmation-record location `records/contract-review/` are illustrative assumptions not defined by any source document.","The role that judges breaking changes to the HQ API is left `_UNDECIDED_` because ifx-api-sample has not identified the HQ contact.","Rulebook change proposal (not applied): in 推奨 Frontmatter 項目, allow `based_on` to cite only the policy sample, and state which 手段 a deployed-version-range check belongs to (this sample treats it as `schema 検証`)."],"validations":[{"command":"npx prettier --write docs/ja/specdojo/samples/cbt-consistency-sample.md (in cli)","status":"passed","summary":"formatted"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/samples/cbt-consistency-sample.md (in cli)","status":"passed","summary":"0 issues"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

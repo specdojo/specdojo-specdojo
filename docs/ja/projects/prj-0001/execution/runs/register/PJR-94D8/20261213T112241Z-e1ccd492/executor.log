@@ -1,0 +1,31 @@
+3 回目の指摘への手直しは全部終わりましたが、表の列の揃えと型の grade はまだ残っています。prettier は sandbox から動かせず（2 回目と同じ）、grade は executor の担当ではないためです。
+
+**rulebook**（`cli:docs/ja/specdojo/rulebooks/cbt-policy-rulebook.md`）
+- 「契約の整合」の段の関門を「シナリオの契約を妥当と判断した確認の記録がある（不適合・判断の保留の記録では通さない）」に改めました。
+
+**sample**（`cli:docs/ja/specdojo/samples/cbt-policy-sample.md`）
+- **関門の文言:** rulebook に合わせ「BAC-01〜BAC-03 を店主代表が妥当と判断した記録がある」にしました。
+- **429 の扱い:** 本部側の前提と CLI 側の保証に分けました。書き方は `ifx-api-sample.yaml` の 429 の説明に合わせています。
+  - 本部の前提は「利用制限のときは未受付として 429 と `Retry-After`（秒数）を返す」です。相手に前提とする契約のテストの段で確かめます。
+  - CLI の保証は「自動の再送を止め、`Retry-After` の秒数の後に店番の操作で同じ取引 ID を再送する」です。自分が保証する契約のテストの段で確かめます。
+- **smoke:** 道筋を「本部の受付の確認 → 会計の確定 → 印字 → 記録の照合」の順にしました。
+
+**個票**（`pjr-94d8-contract-testing-policy-kata.md`）
+- 対応結果に 3 回目の実施内容を足しました。result は編集していません。
+
+**字数（grade の数え方）**
+- rulebook は 4,687 字、sample は 3,043 字で、どちらも 5,000 字以内です。
+- `countSizeCharacters` と同じ規則（空白・表の区切り行・frontmatter を除く）で `grep`・`tr`・`wc` を使って数えました。
+- `countSizeCharacters` そのものは実行できていません。
+
+**検証**
+- 手直しした表は列が揃っていません。commit 時の hook（prettier `--write`）が整形する前提です。
+- `npm run validate:history-links` はこのリポジトリに script がないため、対象外です。
+- markdownlint などの検査は親の runner が流します。
+- `tmp/count.mjs` は使えずに残った作業用のファイルですが、`tmp/` 配下なので commit されません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 回目の指摘に合わせて直した。rulebook は契約の整合の関門で、妥当と判断した記録がない場合（不適合・判断の保留）を通さないようにした。sample は関門の文言を rulebook に合わせ、429 を本部の前提と CLI の保証に分けてそれぞれ確かめる段を書き、smoke の道筋を本部の受付の確認から始まる順にした。個票の対応結果に 3 回目を足した。grade の数え方で rulebook 4,687 字、sample 3,043 字。表の列の揃えは commit 時の hook に任せる。","handoff":["型そのもの（rulebook と sample の組）の grade の再実行は、run の後にオーケストレーターが行う（executor は行わない）。","sandbox から prettier を実行できなかったため、手直しした表（rulebook の段と関門、sample の契約の分け方と段と関門）は列が揃っていない。commit 時の hook（prettier `--write`）で整形されることを確かめる。","字数は grade の `countSizeCharacters` と同じ規則（空白・表の区切り行・frontmatter を除く）で grep・tr・wc を使って数えた（rulebook 4,687 字、sample 3,043 字）。`countSizeCharacters` そのものは実行していないため、grade の size の指標で確かめる。"],"validations":[{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変更したが、検査の script がない","reason":"project リポジトリの package.json に validate:history-links の script がない"},{"command":"npx prettier --write (cli の rulebook と sample)","status":"requires_human","summary":"sandbox で承認が要り実行できない。commit 時の lefthook の prettier --write で整形されることを確かめる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

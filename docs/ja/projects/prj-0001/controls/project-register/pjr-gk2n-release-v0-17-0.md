@@ -44,11 +44,16 @@ routine の記録の最小化（EKTN）、project 間の受信箱（H9JD）、�
 | 4   | npm pack の導入確認（手元）                | specdojo-orchestrator | done    | 0.17.0 の tarball で init・register add・register build（pjr-inbox.md）・.gitignore の報告の除外・orchestrator inbox-triage --dry-run・routine publish --help・doctor が通った。exec run --register --dry-run は名簿が無いため実行の手前で止まる（前回と同じ） |
 | 5   | develop への取り込みと PR 本文             | specdojo-orchestrator | done    | cli develop d04ebdc。PR 本文は cli の tmp/release-v0.17.0-pr.md                                                                                                                                                                                                |
 | 6   | WSL の導入確認                             | indie                 | skipped | indie の判断で 0.17.0 でも省いた（2026-12-13）。手元の npm pack の導入確認（作業 4）だけで公開へ進む                                                                                                                                                           |
-| 7   | push・PR・タグ・npm の公開と公開後の確かめ | indie                 | open    | develop の guarded-push の承認の後、publish.mjs を流す                                                                                                                                                                                                         |
+| 7   | push・PR・タグ・npm の公開と公開後の確かめ | indie                 | done    | PR #3 merge・タグ v0.17.0・npm 公開（latest 0.17.0、provenance あり）・Pages deploy を確かめた。CI の flaky は job の再実行で通した（PJR-FC4N）                                                                                                                |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- cli の CHANGELOG・版（0.17.0）を更新し、check:release・npm audit・npm pack の導入確認を通して develop（d04ebdc）へ取り込んだ。
+- indie が `tools/release/publish.mjs` で PR #3 の merge・タグ `v0.17.0`・npm の公開を進めた。PR の checks は、develop への push の run（49050561732）の test が flaky な `tests/src/project/move-check.integration.test.ts`（`.git/objects/maintenance.lock` の ENOENT）で落ちて 2 回止まり、失敗した job の再実行で通った。この flaky は PJR-FC4N で直す。
+- 公開の workflow（49055760314）と GitHub Pages の deploy が成功し、indie の stage approve の後、npm の `latest` が 0.17.0 になり、provenance（SLSA v1）が付いていることを確かめた（gitHead c22c047）。
+- npm から `npx -y specdojo@0.17.0 --version` が 0.17.0 を返すことを確かめた。空のリポジトリへの導入は権限で止まったため、同じ内容の tarball での手元の導入確認（作業 4）で代えた。
+- WSL の導入確認は indie の判断で省いた（作業 6）。
+- 残課題: 人の確定の run のフォルダーの名前（PJR-XSZY）と flaky なテスト（PJR-FC4N）を 0.17.1 で直す。受信箱の振り分けの実地の確かめは PJR-A5AP。
 
 ## 6. 関連ドキュメント
 

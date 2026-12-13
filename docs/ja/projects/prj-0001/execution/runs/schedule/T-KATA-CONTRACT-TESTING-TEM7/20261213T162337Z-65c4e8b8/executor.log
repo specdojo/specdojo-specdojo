@@ -1,0 +1,45 @@
+契約一覧の型（rulebook・recipe・template・sample の 4 つ）のレビューを終えました。判定案は `complete-with-findings` です。4 つとも評価結果は最新で `pass`。完了条件 DC-001〜DC-009 はすべて満たしており、残っている finding はどれも完了を妨げません。
+
+## 評価結果の確認
+
+- 4 つそれぞれに `npx specdojo grade list --target kata --path <評価対象> --changed-only` と `--incomplete` を実行し、どちらも出力は空でした。判定の直前に `--changed-only` をもう一度実行しても空だったので、評価結果は最新で、レビュー中の変更もありません（`--incomplete` は最初に 1 回だけ実行）。
+- 評価結果サイドカー（`docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-contracts-*.yaml`）は 4 本とも存在し、読み取れました。
+- 結果は次のとおりで、blocker と major はどれも 0 件です。
+
+| 型 | verdict | score | 指摘 | 文字数（grade の数え方） |
+| --- | --- | --- | --- | --- |
+| rulebook | `pass` | 95 | minor 3 | 2763 |
+| recipe | `pass` | 90 | minor 6 | 4110 |
+| sample | `pass` | 92 | minor 4・note 1 | 3860 |
+| template | `pass` | 99 | minor 1 | 616 |
+
+## 判断根拠
+
+- **DC-001・DC-008（章立てと表）**: sample は rulebook が定める 4 章（概要・契約一覧・該当なしの組・メモ / 将来課題）を順に置いています。契約一覧は 7 列の表で、保証か前提か・4 階層・正本・テストの置き場が行ごとに分かります。4 階層と保証・前提の組（前提は相手ごと）を数えると、行がない組は「サービスの品質・前提」の 2 つだけで、どちらも「該当なしの組」に理由が書かれています。
+- **DC-004・DC-005（cbt-policy との関係）**: rulebook は、契約・4 階層・保証と前提・段・関門の定義を cbt-policy-rulebook に任せ、言い直していません。sample の概要もテスト方針の sample を指すだけです。使っている用語（組・正本・置き場・該当なし）はどれもテスト方針の rulebook・sample で使われている語で、出典のない下位の用語は見当たりませんでした。
+- **DC-006・DC-009（書き写しをしない）**: 確かめることの欄は要約と参照にとどまっています。目標値（P95 の 2 秒、版の範囲、30 秒）と schema の中身は sample に書き写されておらず、テストの置き場は `tests/` 配下を指しています。
+- **DC-007（5,000 字以内）**: rulebook 2763 字、sample 3860 字で、どちらも 5,000 字以内です。
+- **DC-002・DC-003（Sample 記述標準・禁止事項）**: grade の `vp-qe-kata-conformance` が level 3 で、指摘は minor か note だけでした。禁止事項に当たるものは見つかっていません。
+- **PJR-76N9（役割の割り当てと承認の進み具合を本文に書かない）**: 4 つの本文に、文書の役割の割り当ても承認の進み具合もありません。rulebook は承認の扱いを「ドキュメントメタ情報標準に従う」と参照するだけです。
+- **先行する作業**: 同じ schedule で sample・recipe・template をそれぞれ整備した edit の実行（P7YW・0VQZ・1D3S）は、どれも `complete` でした。このうち sample を整備した P7YW の result には、Prettier と markdownlint を通過したことが書かれています。
+
+## 未充足事項と改善指示
+
+未充足事項はありません。改善指示は次の 4 点です。
+
+1. **同じずれを 3 か所で指摘されている（いちばん優先）**: rulebook F003・sample F005・recipe の階層の分け方の良い例は、同じ食い違いを指しています。rulebook の記述ガイドの良い例は「印刷の結果 JSON」の正本を「結果の形式」とし、終了コードと結果 JSON をまとめて 1 行にしています。一方 sample は正本を `streams.stdout` とし、recipe は exit 0 の意味を振る舞いの別の行に分けています。rulebook の良い例を sample の行にそろえるのが近道です。
+2. **sample の網羅が欠けている（F001・F003）**: テスト方針の「契約の分け方」に挙がっている「コマンドの引数」「引数の渡し方」「同時起動は店舗端末全体で 1 件」が、契約一覧にも該当なしの組にもありません。行を足すか、載せない理由をメモ / 将来課題に書く必要があります。
+3. **sample の「本部の受付の確認」の行（F002・F004）**: 1 行に 3 つの命題が入っています。また、正本として挙げた CLI 仕様の箇所に、201・409・500 の扱いが書かれていません。
+4. **その他の minor**: rulebook F001・F002、recipe F001〜F006、template F001 は、次の型の手直しでまとめて扱えます。
+
+人が確定する前に確かめてほしいのは、1. のずれの解消です。ここは型の利用者が最初に参考にする例だからです。もう 1 点、テスト方針の sample の `max_parallel`（同時起動の上限）を、契約一覧でどう扱うかも決めておく必要があります。
+
+## 確かめられなかったこと
+
+- Sample 記述標準と共通サンプル文脈（駄菓子屋のプロジェクト）は、宣言された文書に入っていないため直接読んでいません。DC-002 は grade の判定をそのまま事実として使いました。
+- `based_on` の文書（BAC・SAC・CLI 仕様・I/F 仕様の sample）は開いていません。そのため、sample の各行の正本の箇所が実在するかは、grade の finding に頼っています。
+- 先行する edit の実行記録は result のテキストで確かめただけで、検査を自分でやり直してはいません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review 判定案: complete-with-findings。鮮度確認: 4 型すべてで `npx specdojo grade list --target kata --path <評価対象> --changed-only` と `--incomplete` の出力が空。判定直前の `--changed-only` の再確認も空で、評価結果は最新、review 中の変更なし。grade は rulebook pass/95（minor 3）、recipe pass/90（minor 6）、sample pass/92（minor 4・note 1）、template pass/99（minor 1）で、blocker・major は 0。DC-001〜DC-009 の照合: 章立てと 7 列の表あり。該当なしの組はサービスの品質・前提（本部 API・`receipt-print`）の 2 つで、どちらも理由あり。定義は cbt-policy-rulebook を参照し、言い直していない。出典のない下位の用語なし。目標値・schema の書き写しなし。ケースはテストコードの `tests/` に置く。grade の文字数は rulebook 2763・sample 3860 で 5,000 字以内。PJR-76N9: 役割の割り当てと承認の進み具合は本文になし。先行する edit（P7YW sample・0VQZ recipe・1D3S template）はいずれも complete。P7YW の result に Prettier・markdownlint の通過が記載されている。改善指示: (1) rulebook F003・sample F005・recipe の階層の分け方の良い例は同じずれ（結果 JSON の正本の箇所と、終了コードの扱い）なので、rulebook の良い例を sample の行にそろえる。(2) sample の網羅の欠け（コマンドの引数・引数の渡し方・`max_parallel`）は、行を足すか、載せない理由をメモに書く。(3) sample の「本部の受付の確認」の行は、命題を分け、正本の箇所を直す。(4) 残りの minor は次の手直しでまとめて扱う。確認できなかった範囲: Sample 記述標準と共通サンプル文脈は宣言された文書に入っていないため読んでいない（DC-002 は grade の判定を事実として使った）。`based_on` の BAC・SAC・CLI 仕様・I/F 仕様の sample は開いておらず、正本の箇所が実在するかは grade の finding に頼った。先行する edit の検査は再実行していない。","handoff":["人が確定する前に確かめること: rulebook の記述ガイドの良い例「印刷の結果 JSON」（正本「結果の形式」・終了コードと結果 JSON をまとめた 1 行）が、sample（`streams.stdout`・結果 JSON の構造だけ）とも、recipe（exit 0 を振る舞いの別の行に分ける）とも食い違っている。Kata の中で例をそろえる手直しが要る（rulebook F003・sample F005）。","sample の契約一覧に、テスト方針の「契約の分け方」にある「コマンドの引数」（構文・保証）、「引数の渡し方」（構文・前提 `receipt-print`）、「同時起動は店舗端末全体で 1 件」（同期・前提 `receipt-print`）の行も、載せない理由もない（sample F001・F003）。行を足すか、メモ / 将来課題に理由を書く。","sample の「本部の受付の確認」の行: 確かめることを 1 つの命題に分ける。正本の箇所を CLI 仕様「売上登録失敗」から、約束が書かれた場所（`createSale` の各応答など）に合わせる（sample F002・F004）。","残りの minor（rulebook F001・F002、recipe F001〜F006、template F001）は、次の型の手直しでまとめて扱う。"],"validations":[{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/samples/cbt-contracts-sample.md --changed-only","status":"passed","summary":"出力なし（最新）。判定直前の再確認でも出力なし"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/samples/cbt-contracts-sample.md --incomplete","status":"passed","summary":"出力なし（評価パイプライン完了）"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/rulebooks/cbt-contracts-rulebook.md --changed-only","status":"passed","summary":"出力なし（最新）。判定直前の再確認でも出力なし"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/rulebooks/cbt-contracts-rulebook.md --incomplete","status":"passed","summary":"出力なし（評価パイプライン完了）"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/recipes/cbt-contracts-recipe.md --changed-only","status":"passed","summary":"出力なし（最新）。判定直前の再確認でも出力なし"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/recipes/cbt-contracts-recipe.md --incomplete","status":"passed","summary":"出力なし（評価パイプライン完了）"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/templates/cbt-contracts-template.md --changed-only","status":"passed","summary":"出力なし（最新）。判定直前の再確認でも出力なし"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/templates/cbt-contracts-template.md --incomplete","status":"passed","summary":"出力なし（評価パイプライン完了）"}]}
+</specdojo_executor_evidence>

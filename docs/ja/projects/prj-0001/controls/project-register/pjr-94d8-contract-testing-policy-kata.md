@@ -118,6 +118,15 @@ PJR-878A で、工程別の 13 種類の試験の型を Contract-Based Testing �
 - 表の列の揃え: sandbox から prettier を実行できなかったため、手直しした表は揃えていない。commit 時の hook（`lefthook.yml` の prettier `--write`）が整形する。markdownlint の表の揃えの規則（MD060）は cli では無効である。
 - 型の grade の再実行は、run の後にオーケストレーターが行う（executor は行わない）。
 
+3 回目の実施内容（2026-12-13、executor。run 94d8-kata-r2-20261213 の型の grade の指摘への手直し）:
+
+- rulebook の「段と関門」: 契約の整合の段の関門の妥当性の条件を「シナリオの契約を妥当と判断した確認の記録がある（不適合・判断の保留の記録では通さない）」にした。sample の関門も「BAC-01〜BAC-03 を店主代表が妥当と判断した記録がある」に合わせた。
+- sample の 429 の扱い: 同期の行で、本部 API の前提を「利用制限のときは未受付として 429 と `Retry-After`（秒数）を返す」、CLI の保証を「429 では自動の再送を止め、`Retry-After` の秒数の後に店番の操作で同じ取引 ID を再送する」に分けた（[[specdojo:ifx-api-sample|本部売上登録API]] の 429 の説明に合わせた）。保証は自分が保証する契約のテストの段、前提（429 と `Retry-After` を返すこと）は相手に前提とする契約のテストの段で確かめると、段と関門の表に書いた。
+- sample の smoke: 道筋を「本部の受付の確認 → 会計の確定 → 印字 → 記録の照合」の順にした。
+- 大きさ（grade の数え方。frontmatter と表の区切り行を除き空白を除く）: rulebook 4,687 字、sample 3,043 字で、どちらも 5,000 字以内。
+- 表の列の揃え: sandbox から prettier を実行できなかったため、手直しした表は揃えていない。commit 時の hook（prettier `--write`）が整形する。
+- 型の grade の再実行は、run の後にオーケストレーターが行う（executor は行わない）。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-878a-contract-based-testing-kata|PJR-878A]]（試験の型を Contract-Based Testing の考え方で組み直すか。決定の根拠）

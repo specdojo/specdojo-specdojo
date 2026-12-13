@@ -50,8 +50,20 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- `cli:src/doctor/doctor.ts` に `inboxDoctorChecks` を足し、`specdojo doctor` が設定の各 project の受信箱に項目があるとき `[!!] inbox <project-id>` の 1 行（件数と `pjr-inbox.md` の読み方）を出すようにした。件数は `register build` と同じ `collectRegisterInboxEntries` で数え、0 件の project は出さない。
+- `cli:tests/src/register/inbox.test.ts` に、項目なし・項目あり・仕分け済み（`triage` event あり）の出力の単体テストを足し、通ることを確かめた。
+- 登録簿運用ガイドの受信箱の節を、オーケストレーターがセッションの始めと作業の区切りに読む形を主な経路に書き直し、routine を任意の手段に位置づけ直した。コマンドリファレンスの `doctor` と `CHANGELOG.md` の未リリースの節に足した。
+
+オーケストレーター本文（`.agents/specdojo-orchestrator.agent.md`）の「セッションの始めと終わり」に足す文の案（保護された設定のため executor は変更しない。反映はオーケストレーターが利用者の承認のもと feature ブランチで行う）:
+
+- セッションの始めに `npx specdojo doctor` を流し、`[!!] inbox <project-id>` が出た project は `generated/pjr-inbox.md` を読む。
+- 項目の close や run の終わりなど作業の区切りにも、`doctor` で受信箱の件数を見る。長いセッションで途中に届いた項目を見落とさないため。
+- 読んだ項目は、優先度を決めて着手する、question を起票する、却下するのどれかにする。仕分けた項目は `register triage` で記録して受信箱から外す。
+
+残課題: `npm test` は親の検証に任せる。上記の本文への反映は未実施。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 親の項目: `PJR-9C2B`、依存: `PJR-ERGC`（登録簿の項目 ID）。

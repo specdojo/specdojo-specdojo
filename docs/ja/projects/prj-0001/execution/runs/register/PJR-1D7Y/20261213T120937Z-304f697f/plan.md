@@ -71,4 +71,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 新しい 4 種類の型の rulebook（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code、いずれも draft）は todo（C10Q・VKKV・JND2・6M34）で作り、cli の develop へ取り込んだ（d567fda）。cli の作業ツリーを統合先に合わせれば catalog validate の宣言した rulebook の実在の検査は通るはず。strategy から rulebook を作る段（040）を外し、新しい型は sample を作る → recipe を作る → template を作る → 型の grade → review、cbt-policy は recipe と template の段だけにして、schedule build で track を作り直す。sample の段の説明には、rulebook はこの段で変えず、直すべき点は変更案として result に書くことを入れる。catalog validate・exec validate・validate:schema・lint:md を通す
 
+## 再開の指示（2026-12-13T14:27:08.067Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の作業（strategy から 040 を外し track を 18 タスクで作り直した）は作業ツリーに残っている。止まった理由の catalog validate の pm-quality-management-plan の error は、PJR-SV9H で develop を直した（depends_on に成功基準・受入基準を足した）。作業ツリーを統合先に合わせた後、catalog validate・exec validate・validate:schema・lint:md が通ることを確かめ、残りの差分があれば直して完了する。strategy と track の中身は変えなくてよい
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

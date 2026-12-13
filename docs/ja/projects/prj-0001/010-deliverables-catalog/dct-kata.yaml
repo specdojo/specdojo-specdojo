@@ -2327,3 +2327,180 @@ groups:
           - text: 状態遷移図のコードが stsd-mermaid-rulebook の記法に沿っていること
             roles: [DEV]
             viewpoint: vp-dev-testability
+
+      # Contract-Based Testing の型（PJR-878A・PJR-ZQB8）。cbt-policy は土台の型で、この波では recipe・template だけを作る
+      # （PJR-94D8）。新しい 4 種類の sample は互いを参照せず、cbt-policy-sample を参照するため depends_on はそれだけにする（PJR-1D7Y）。
+      - local_id: cbt-policy-sample
+        name: テスト方針（Contract-Based Testing）の完成例
+        kind: work
+        depends_on: []
+        overview: 駄菓子屋の販売管理 CLI を題材に、Contract-Based Testing のテスト方針の完成例を示す
+        path: cbt-policy-sample.md
+        rulebook: specdojo:cbt-policy-rulebook
+        done_criteria:
+          - text: rulebook の章立てと必須の表に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: Sample 記述標準と共通サンプル文脈（駄菓子屋のプロジェクト）に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: rulebook の禁止事項に当たらないこと
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: recipe が問いと作成手順に責務を絞り、rulebook の定義・用語・段・関門を言い直していないこと
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: template が rulebook の必須の章・表の列名とそろい、説明や sample の値を写していないこと
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: grade の数え方で rulebook・sample とも 5,000 字以内に収まっていること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+
+      - local_id: cbt-contracts-sample
+        name: 契約一覧（Contract-Based Testing）の完成例
+        kind: work
+        depends_on:
+          - cbt-policy-sample
+        overview: 駄菓子屋の販売管理 CLI を題材に、テストの対象とする契約の一覧の完成例を示す
+        path: cbt-contracts-sample.md
+        rulebook: specdojo:cbt-contracts-rulebook
+        done_criteria:
+          - text: rulebook の章立てと必須の表に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: Sample 記述標準と共通サンプル文脈（駄菓子屋のプロジェクト）に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: rulebook の禁止事項に当たらないこと
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: cbt-policy の定義・用語・段・関門を言い直さず参照していること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: cbt-policy にない下位の用語を、出典なしに作っていないこと
+            roles: [QE]
+            viewpoint: vp-ux-language-consistency
+          - text: ケースの一覧を書き写さず、ケースの正本をテストコードに置いていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: grade の数え方で rulebook・sample とも 5,000 字以内に収まっていること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: 契約ごとに、保証か前提か、Beugnard の 4 階層のどれか、正本の文書、テストの置き場が表で分かること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: 契約の中身（schema・条件の値）を書き写さず、正本の文書を参照していること
+            roles: [ARC]
+            viewpoint: vp-arc-cross-document-consistency
+
+      - local_id: cbt-consistency-sample
+        name: 契約の整合性の確認（Contract-Based Testing）の完成例
+        kind: work
+        depends_on:
+          - cbt-policy-sample
+        overview: 駄菓子屋の販売管理 CLI を題材に、契約どうしの食い違いを何で確かめるかの完成例を示す
+        path: cbt-consistency-sample.md
+        rulebook: specdojo:cbt-consistency-rulebook
+        done_criteria:
+          - text: rulebook の章立てと必須の表に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: Sample 記述標準と共通サンプル文脈（駄菓子屋のプロジェクト）に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: rulebook の禁止事項に当たらないこと
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: cbt-policy の定義・用語・段・関門を言い直さず参照していること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: cbt-policy にない下位の用語を、出典なしに作っていないこと
+            roles: [QE]
+            viewpoint: vp-ux-language-consistency
+          - text: ケースの一覧を書き写さず、ケースの正本をテストコードに置いていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: grade の数え方で rulebook・sample とも 5,000 字以内に収まっていること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: 両立性・詳細化・版の間の後方互換ごとに、確かめる手段（型検査・schema の検証や差分検査・文書間の照合・トレース）と合否の基準が分かること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+          - text: 検査で測れないもの（シナリオの契約の妥当性など）について、人が確かめた記録と、それを関門でどう扱うかが分かること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+
+      - local_id: cbt-smoke-sample
+        name: smoke（Contract-Based Testing）の完成例
+        kind: work
+        depends_on:
+          - cbt-policy-sample
+        overview: 駄菓子屋の販売管理 CLI を題材に、通しで確かめる最小の道筋と関門の条件の完成例を示す
+        path: cbt-smoke-sample.md
+        rulebook: specdojo:cbt-smoke-rulebook
+        done_criteria:
+          - text: rulebook の章立てと必須の表に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: Sample 記述標準と共通サンプル文脈（駄菓子屋のプロジェクト）に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: rulebook の禁止事項に当たらないこと
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: cbt-policy の定義・用語・段・関門を言い直さず参照していること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: cbt-policy にない下位の用語を、出典なしに作っていないこと
+            roles: [QE]
+            viewpoint: vp-ux-language-consistency
+          - text: ケースの一覧を書き写さず、ケースの正本をテストコードに置いていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: grade の数え方で rulebook・sample とも 5,000 字以内に収まっていること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: 通しで確かめる最小の道筋が順に示され、smoke に入る条件と合否が pass / fail で判定できること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+          - text: smoke の環境・検証用のデータ・試験の後処理が分かり、契約のテストで確かめることを smoke に重ねていないこと
+            roles: [OPS]
+            viewpoint: vp-ops-operability
+
+      - local_id: cbt-test-code-sample
+        name: テストの実装（Contract-Based Testing）の完成例
+        kind: work
+        depends_on:
+          - cbt-policy-sample
+        overview: 駄菓子屋の販売管理 CLI を題材に、vitest で契約のテストを書く決まりの完成例を示す
+        path: cbt-test-code-sample.md
+        rulebook: specdojo:cbt-test-code-rulebook
+        done_criteria:
+          - text: rulebook の章立てと必須の表に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: Sample 記述標準と共通サンプル文脈（駄菓子屋のプロジェクト）に沿っていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: rulebook の禁止事項に当たらないこと
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: cbt-policy の定義・用語・段・関門を言い直さず参照していること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: cbt-policy にない下位の用語を、出典なしに作っていないこと
+            roles: [QE]
+            viewpoint: vp-ux-language-consistency
+          - text: ケースの一覧を書き写さず、ケースの正本をテストコードに置いていること
+            roles: [QE]
+            viewpoint: vp-qe-kata-conformance
+          - text: grade の数え方で rulebook・sample とも 5,000 字以内に収まっていること
+            roles: [ARC]
+            viewpoint: vp-arc-conciseness
+          - text: テスト名と契約の対応、代役の扱い（手の内でない型を直接代役にしない）、相手の契約の記録の更新の決まりが分かること
+            roles: [DEV]
+            viewpoint: vp-dev-implementation-readiness
+          - text: 決まりごとの良い例・悪い例が短いテストコードの断片で示され、テストを書く手掛かりになること
+            roles: [DEV]
+            viewpoint: vp-dev-testability

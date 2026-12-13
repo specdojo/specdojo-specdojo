@@ -39,14 +39,28 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                    | 担当 | 状態 | メモ                                                                                   |
+| --- | ------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------- |
+| 1   | 3 つの Git リポジトリで 6 つの観点を確かめる結合テスト  | DEV  | done | `cli:tests/src/coordinator/move.integration.test.ts`。executor の手元で 2 件とも通った |
+| 2   | 移す手順の不足を設計の文書に直す                        | DEV  | done | 「新しいリポジトリへ移す」の 3・4 に別名の名前の決め方を足した                         |
+| 3   | 親の検証（`npm test`・`test-integration` を含む）を通す | DEV  | open | executor のサンドボックスでは実行しない。親の runner の検証の結果で確かめる            |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 結合テスト `cli:tests/src/coordinator/move.integration.test.ts` を足した。一時のディレクトリに repo-a（統括 `prj-0000` と `prj-0001`）・repo-b（`prj-0002` と、`coordinated_by` の無い同じ ID の別の `prj-0001`）・repo-c（移す先）を作り、別のリポジトリへの付与は相手の `dist/specdojo.js`（この cli の src を tsx で起動する入口）に委ねる。観点ごとの確かめは次のとおり。
+  - 同じ形で読む: repo-a の `prj-0000` の collect が `prj-0001`（repo-a）と `prj-0002`（repo-b）を同じ列で出す。
+  - 同じ ID の取り違え: 付与は `manages` で宣言した repo-a の `prj-0001` にだけ届き、repo-b の `prj-0001:PJR-AAA1` は add のまま。移した後の repo-c で 2 つの `prj-0001` を別名で並べると、別の行（repo-a・repo-b）として読む。
+  - 移した後の読み取り: repo-c の collect の `ref` と `repository` の並びが移す前と同じ。
+  - 移した後の付与: 移す前に付けた `approval_ref`（repo-a は `prj-0000:`、repo-b は `coordinator:`）を相手の側の検査（`checkAutopilotApproval`）が repo-c から読める。移した後の計画で repo-a・repo-b の両方へ付与できる。
+  - 宣言の誤り: `coordinated_by` の無い repo-b の `prj-0001` への直接の付与を拒否する。書き方の違う path（`../repo-a/`）で同じ project に解決される `manages` の 2 つの値を読む前に止める。
+  - 上限と承認: 承認の無い計画・期限切れを移した後も拒否し、1 日の上限（4）は移す前に付けた 2 件を repo-a・repo-b の event から数え、移した後の計画の 3 件のうち 2 件を付与し 3 件目を拒否する。
+- 移す手順は設計の文書の「新しいリポジトリへ移す」のとおり、テストの中でファイルの移動（`docs/prj-0000` の写しと元からの `git rm`）と設定の書き換えで行った。
+- 手順の不足: 元のリポジトリで新しいリポジトリを指す別名を移す前の `coordinated_by.project` の値（`prj-0000`）と違う名前にすると、移す前に付けた `approval_ref`（`prj-0000:PJR-XXXX`）が統括を指さなくなり、相手の側の検査が拒否する（テストで確かめた）。また `projects` に `prj-0000` を残したままでは同じ名前の別名を置けない。設計の文書 [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]] の「新しいリポジトリへ移す」の 3・4 に、別名の名前を移す前の値にそろえることと、その理由を足した。「移せることを確かめる結合テストの観点」にテストのファイルと、重ねない既存のテストを書いた。
+- 既存の QYGZ（collect）・QP49（計画）・4H83（付与）の結合テストと重なる確かめ（同じリポジトリの宣言の重複・読めない project・要約値の不一致・人でない close・古い相手の CLI・11 件目など）は重ねず、テストの冒頭のコメントで参照した。
+- `CHANGELOG.md` は変えていない。親の検証（`npm test`・`test-integration` を含む）は親の runner が行う。テストを cwd に頼らず動かすため、cli のルートは `import.meta.url` から求めた。
+- 残課題: なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]]（設計の正本。「新しいリポジトリへ移す」を直した）
+- [[specdojo:project-move-guide|プロジェクト移行ガイド]]（移す手順の元）

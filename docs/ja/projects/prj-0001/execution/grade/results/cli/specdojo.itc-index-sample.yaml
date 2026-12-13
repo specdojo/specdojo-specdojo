@@ -1,19 +1,19 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:itc-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/itc-index-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-11-30T00:57:53.792Z"
-graded_by: opus-review-executor
-content_hash: 5871ecb48db9b79729f6a278cae7a5b49de8350c7e5e7b2c1d9b2823e0bee016
+score: 88
+graded_at: "2026-12-13T08:29:52.865Z"
+graded_by: sol-review-executor
+content_hash: 9eab019f963abb835b92ea22eaee05cd7cae0f90d5ab167997cc530ac7492529
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 92
   business:
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 92
+    score: 83
   consistency:
     score: 75
 viewpoints:
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -90,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -101,7 +101,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -144,6 +144,17 @@ findings:
       への置き換えは例外ではなく原則なので、この文を削るか、依存の表（内部結合テスト共通の境界/依存の扱い）の規則へ移してください。
   - id: F004
     severity: minor
+    rule: vp-arc-conciseness
+    line: 141
+    anchor: "- 観点: 最上位の `describe` に「観点の立て方（共通）」の観点名を付ける。"
+    message: >-
+      第9章の観点名とテスト名の規則は rulebook 6.9
+      の再掲で、観点名は本文67行とも重複しています。また、143行の失敗時ログの指定は133行と重複しています。共通規則は参照に置き換え、ログ方針は一方へ集約し、第9章には本システム固有の出力先などを残してください。
+    message_ja: >-
+      第9章の観点名とテスト名の規則は rulebook 6.9
+      の再掲で、観点名は本文67行とも重複しています。また、143行の失敗時ログの指定は133行と重複しています。共通規則は参照に置き換え、ログ方針は一方へ集約し、第9章には本システム固有の出力先などを残してください。
+  - id: F005
+    severity: minor
     rule: vp-dev-implementation-readiness
     line: 132
     anchor: >-
@@ -156,7 +167,16 @@ findings:
     message_ja: >-
       並列実行で「CI のジョブごとに DB スキーマを `it_＜CI run 番号＞` で分け」るとしていますが、同じ CI run の複数ジョブは run
       番号が同じなのでスキーマ名が重なります。ジョブ識別子を含めるなど、ジョブごとに一意になる命名に直してください。
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 102
+    anchor: >-
+      | 回復した記録と取得時点の一致／取得の途中失敗         | テスト戦略・方針の明示要求。不完全なコピーを復元可能と通知すると記録を回復できない | `itc-backup-restore` |
+      なし                 | 取得時点と回復後の販売・在庫・つけの件数を DB で観測する                 |
+    message: 保全・復元では「回復した記録と取得時点の一致」を保証しますが、備考の観測対象は販売・在庫・つけの件数だけです。同じ件数でも金額・数量・残高などが変わった復元を検出できるよう、識別子と主要項目の値も取得時点と比較する共通基準を明記してください。
+    message_ja: 保全・復元では「回復した記録と取得時点の一致」を保証しますが、備考の観測対象は販売・在庫・つけの件数だけです。同じ件数でも金額・数量・残高などが変わった復元を検出できるよう、識別子と主要項目の値も取得時点と比較する共通基準を明記してください。
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 144
@@ -167,7 +187,7 @@ findings:
     message_ja: >-
       DB の停止・接続断のテストは自動化せず `itc-sales-checkout` の「自動化しないテストのケース」に書くとしていますが、観点の表では `itc-credit-balance` にも「DB
       停止時の照会拒否」があります。この主担当の term には自動化しないケースの置き場がないので、term ごとに置き場を決めるか、自動化の可否を書き分けてください。
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 22
@@ -180,7 +200,7 @@ findings:
     message_ja: >-
       テストレベルの表で ST の責務に「性能」があり、同時に非機能テストの責務も「応答時間」になっています。対象外の表の代替も「非機能テスト（ST の性能測定）」と書かれ、性能の責務が ST
       と非機能テストのどちらにあるか判定できないので、どちらか一方にそろえてください。
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
     line: 165
@@ -193,7 +213,22 @@ findings:
     message_ja: >-
       「PJR-32BZ の実装までは rulebook の「生成の手順」で生成し」とありますが、itc-index-rulebook に「生成の手順」の節はありません。rulebook
       に実在する節を参照するか、生成の手順をどこで定めるかを書き直してください。
+  - id: F010
+    severity: minor
+    rule: vp-ops-operability
+    line: 165
+    anchor: >-
+      | 生成のコマンドの導入                                 | 手作業の生成では、検査の漏れや表の写し間違いが残りうる | PJR-32BZ の実装までは rulebook
+      の「生成の手順」で生成し、生成の前提に手作業と書く     | PM へ課題として報告                                       |
+    message: >-
+      「PJR-32BZ の実装までは rulebook の「生成の手順」で生成し」とありますが、itc-index-rulebook に「生成の手順」の節はありません。rulebook
+      に実在する節を参照するか、生成の手順をどこで定めるかを書き直してください。
+    message_ja: >-
+      「PJR-32BZ の実装までは rulebook の「生成の手順」で生成し」とありますが、itc-index-rulebook に「生成の手順」の節はありません。rulebook
+      に実在する節を参照するか、生成の手順をどこで定めるかを書き直してください。
 size_metrics:
   characters: 7159
+  previous_characters: 7159
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

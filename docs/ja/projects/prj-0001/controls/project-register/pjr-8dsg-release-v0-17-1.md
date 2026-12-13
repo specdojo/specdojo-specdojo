@@ -26,13 +26,24 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:CHANGELOG.md` の `## [0.17.1] - <公開日>` に、v0.17.0 の版の更新（2026-12-13 00:42Z）の後に close した項目のうち利用者に影響する変更（PJR-XSZY・PJR-TDCD）が入り、`## [Unreleased]` が空になっている。PJR-FC4N（テストだけの修正）と、文書の手直しの項目（PEJQ・VEHX・X1RW・Y5AC・CPZH）は利用者に影響しないため入れない。
+- `specdojo` の版が 0.17.1 になり、`@specdojo/docs-site`（0.11.0）と docs-lint（0.7.1）は変更が無いため版を変えない。
+- `npm ci`（`packages/*` も）の後に `npm run check:release` と `npm audit --omit=dev --audit-level=high` が通る。
+- `npm pack` した tarball を空のリポジトリに入れ、`init`・`register add` と、この版で変えた機能（表を含む節を書いた個票が `prettier --check` を通る、`notice apply --dry-run`、`exec shorten-run-dirs --dry-run`）が動く。WSL の導入確認は利用者が行うか省くかを決め、結果を個票に記録する。
+- 利用者が `tools/release/publish.mjs` で PR・タグ・npm の公開を進め、npm の `latest` が 0.17.1 になり、provenance と GitHub Pages の deploy の完了を確かめる。
+- npm から入れた 0.17.1 で導入を確かめる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                       | 担当                  | 状態 | メモ                                                                                                        |
+| --- | ------------------------------------------ | --------------------- | ---- | ----------------------------------------------------------------------------------------------------------- |
+| 1   | 範囲の項目の close の確かめと起票          | specdojo-orchestrator | done | v0.17.0 の版の更新の後に close した項目を register event から集めた（XSZY・FC4N・TDCD と文書の手直し 5 件） |
+| 2   | CHANGELOG の 0.17.1 の節と版の更新         | DEV                   | open | -                                                                                                           |
+| 3   | npm ci と check:release・npm audit         | specdojo-orchestrator | open | -                                                                                                           |
+| 4   | npm pack の導入確認（手元）                | specdojo-orchestrator | open | -                                                                                                           |
+| 5   | develop への取り込みと PR 本文             | specdojo-orchestrator | open | -                                                                                                           |
+| 6   | WSL の導入確認                             | indie                 | open | -                                                                                                           |
+| 7   | push・PR・タグ・npm の公開と公開後の確かめ | indie                 | open | -                                                                                                           |
 
 ## 5. 対応結果
 

@@ -41,6 +41,12 @@ pm-quality-management-plan を最新の grade の指摘で直す
 - 次の回（2026-11-16 の再 grade の指摘を取り込む回、0.8.0 の後）: `docs/ja/projects/prj-0001/execution/grade/results/prj-0001.pm-quality-management-plan.yaml` の未解消の指摘（major を優先）と未達の完了条件を取り込んで直し、作業内容の表を実績に合わせる。再 grade（`grade run --target deliverable`）は orchestrator が流すため、executor は理由をメモに書いてその行を open のまま残す。
 - 3 回目の実行（2026-11-17、2 回目の再 grade の指摘を取り込む回）: `docs/ja/projects/prj-0001/execution/grade/results/prj-0001.pm-quality-management-plan.yaml` の major のうち、F001〜F003 を直す。公開後 6・9・24 か月の判定時期に未達が確定したとき、当初の未達を保ったまま、条件ごとの再観測の時期・必要な観測期間・再合格条件と、期限後の是正の手順（PM の計画、PO の判断、BA の証跡の更新、QE の再確認）を定める。PO が決めるべき値は推測で埋めず、期限付きの留保として追跡先をつなぐ。作業内容の表を実績に合わせる。再 grade は orchestrator が流すため、executor はその行を open のまま残す。
 
+- 4 回目の実行（2026-12-13、PJR-P003 の確定の差し戻しを取り込む回）: 利用者（indie）は 2026-12-13 に、例外の扱いを上位の文書に合わせると決めた。次をすべて満たす。
+  - [[prj-0001:pm-quality-management-plan]] の例外の扱いを、[[prj-0001:pm-plan]] の統合管理方針の品質の行と [[prj-0001:prj-success-criteria-and-acceptance-criteria]] の判定手順に合わせ、必須の SC・AC が未達のときは「是正・期限付きの例外・Not GO」のいずれかを記録して扱うと書く（grade の F002・F004）。期限付きの例外を認める条件・期限・承認者・記録先は上位の文書の記述に従い、上位の文書に無いことは足さない。公開不適合の扱いを上位の文書が定めていなければ、本書の今の扱いを保ち、その旨を対応結果に書く。
+  - 「QE が確認を確定し PO が判断する、出口条件やレビューの合格は GO を代替しない」旨の繰り返し（F003）を、品質ゲートの章の冒頭の 1 か所にまとめる。
+  - 上位の文書（pm-plan・成功の基準）は変えない。本文は手直しの前より増やさないことを目安にし、増えた分は対応結果に理由を書く。
+  - 成果物の `status` は変えない。`npm run lint:md`・`npm run lint:fm`・`npm run validate:catalog` と親の検証が通る。再 grade は orchestrator が流すため、executor は作業内容の表のその行を open のまま残す。
+
 ## 4. 作業内容
 
 | No  | 作業                                                   | 担当 | 状態 | メモ                                                             |

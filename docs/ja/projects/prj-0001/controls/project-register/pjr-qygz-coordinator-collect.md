@@ -29,7 +29,13 @@ coordinator.manages・coordinated_by の設定と検査を足し、同じリポ�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 設定に `projects.<id>.coordinator.manages`（同じリポジトリの project ID か `external_projects` の別名の並び）と `projects.<id>.coordinated_by.project` が足され、設定の schema と設定リファレンスに説明がある。`manages` の 2 つの値が同じ `(project_id, repository)` に解決される設定と、解決できない値は、`coordinator collect` の前に理由とともに拒否される。
+- `coordinator collect --project <統括の project>` が、`manages` の各 project の項目を、同じリポジトリのものも別のリポジトリのものも Git の refs（統合ブランチと、`sync` を有効にした project の register のブランチ）から同じ形で読む。作業ツリーの途中の変更に左右されない。
+- 出力は設計の文書の「出力の列」の列を持つ。`--format json` と表の形があり、`--status` で状態を絞れる。読めない project は `unreadable` の行と理由を出し、他の project は読み続ける。表示の ID は `<label>:PJR-XXXX`（同じリポジトリなら project ID、別のリポジトリなら別名）。
+- 依存が止めているかの判定は `registerDependencyBlockReason` と同じ判定、受信箱に載っているかは `collectRegisterInboxEntries` と同じ判定を使い、判定を二重に持たない。
+- 単体テストと、一時の 2 つの Git リポジトリ（片方に統括と prj-0001、もう片方に同じ ID の prj-0001）を使う結合テストで、同じ形で読むこと・同じ ID を取り違えないこと・宣言の誤りの拒否・読めない project の扱いを確かめている。
+- コマンドリファレンスに `coordinator collect` の章があり、設計の文書の該当の節が実装に合わせて直されている。
+- 親の検証（`npm test` を含む）が通る。`CHANGELOG.md` は変えず、対応結果に区分と行の文案を書く。
 
 ## 4. 作業内容
 

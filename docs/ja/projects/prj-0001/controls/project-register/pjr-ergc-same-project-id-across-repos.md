@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ergc-same-project-id-across-repos
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T05:43:14Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-13T10:57:10Z"
+  conclusion: 起票元のリポジトリを origin_repository に残し、受信箱・--from・wikilink で別のリポジトリの同じ ID の project を区別できるようにした（cli develop fcf445c、0.18.0 に入れる）
   derived_from:
     - PJR-H9JD
     - PJR-5B42

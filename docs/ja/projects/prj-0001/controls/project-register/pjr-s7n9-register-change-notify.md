@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-13T22:20:24Z"
+  completed_at: "2026-12-13T22:20:58Z"
+  conclusion: "案 A: PTY のラッパー＋specdojo の監視。注入は決まった短い通知だけ・待ち受けのときだけ・読み取りのきっかけに限り、区切りでの確認も残す"
   derived_from:
     - PJR-FRTY
 ---

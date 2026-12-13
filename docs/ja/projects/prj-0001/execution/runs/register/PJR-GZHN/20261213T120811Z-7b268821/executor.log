@@ -1,0 +1,21 @@
+予約名 `coordinator-orchestrator` の追加と、予約名ごとに許す操作の表を実装しました。変更は cli の worktree にあります。`specdojo-config.test.ts` の単体テスト 43 件は通りました。親の検証（`npm test` や typecheck など）は実行していません。
+
+- **予約名と表**: `RESERVED_REGISTER_ACTORS` に `coordinator-orchestrator` を足し、`src/shared/specdojo-members.ts` に許す操作の表 `RESERVED_ACTOR_PERMISSIONS` を置きました。登録簿の `--by` では受け付けます。既存の 3 つの予約名は全操作を許し、振る舞いは変わりません。
+- **`coordinator-orchestrator` が通す操作**:
+  - 他の project への `add`（todo・question・note）。
+  - autopilot だけを変える `update`。
+  - 統括の project の中の epic・decision・todo の `add` と `update`。
+- **拒否**: それ以外の操作は、記帳の前に例外で止まります。`registerEventActor` に操作の引数を足し、`add`（`create-commands.ts`）と `update`（`update-command.ts`）では操作を渡しています。他のコマンドは操作を渡していないので、`coordinator-orchestrator` は既定で拒否されます。このときエラーの文の操作名は `(unspecified)` になります。
+- **exec**: `assertValidExecActor` は `coordinator-orchestrator` を拒否し、エラー文の候補一覧にも並べません。
+- **統括の project の判定**: 設定の project に `coordinator` の宣言があるかで見ています。宣言の形は設計の別の子で決まるため、今は有無だけです。
+- **テスト**: `tests/src/shared/specdojo-config.test.ts` に、許す操作・拒否する操作・既存の予約名・exec での拒否を足しました。
+- **文書**: `command-reference.md`・`register-operation-guide.md`・`exec-operation-guide.md` の予約名の説明を直しました。
+- **個票**: 作業内容と対応結果を更新しました。`CHANGELOG.md` の区分と文案、オーケストレーター本文に足す文の案も個票に書いています。
+
+設計の文書（`coordinator-orchestrator-guide`）の「現状」の表は、予約名が操作を問わず通るという古い記述のままです。設計の正本なので触れていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"coordinator-orchestrator を予約名に追加し、予約名ごとの許す操作の表と登録簿 add/update の判定、exec の --by での拒否、単体テスト、3 文書の説明、個票の対応結果を実装・更新した。","handoff":["CHANGELOG.md の案（変更しない）: 区分 Added。文案: register の --by に予約名 coordinator-orchestrator を追加し、予約名ごとに許す操作を絞る仕組みを導入（exec の --by では受け付けない）。","オーケストレーター本文の --by の予約名の記述に足す文の案（本文と各環境のラッパーは保護された設定のため人が反映する）: 「--by の予約名には、統括オーケストレーター用の coordinator-orchestrator がある。許す操作は、他の project への add（todo・question・note）、autopilot だけの update、統括の project の中の epic・decision・todo の add と update に限る。exec の --by では使えない。」","統括の project の判定は設定の project の coordinator の宣言の有無だけを見ている。宣言の形は設計の別の子で足す。","登録簿の transition など他のコマンドは操作名を渡しておらず、coordinator-orchestrator には既定で拒否される。エラーの文の操作名は (unspecified) になる。必要なら各コマンドの名前を渡す。","coordinator-orchestrator-guide の現状の表には、予約名が操作を問わず通る旨の古い記述が残る。設計の正本のため触れていない。","親の検証（npm test、typecheck、lint を含む）は親 runner が実行する。"],"validations":[{"command":"npx vitest run tests/src/shared/specdojo-config.test.ts (in cli)","status":"passed","summary":"43 件が通った"},{"command":"npm run typecheck (in cli)","status":"not_run","summary":"親 runner の検査として実行される","reason":"親の検証に含まれる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

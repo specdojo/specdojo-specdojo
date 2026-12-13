@@ -42,14 +42,22 @@ specdojo:
 - `npm run lint:md`・`npm run lint:fm`・`npm run validate:catalog` と親の検証が通っている。
 - 次の回（2026-11-16 の再 grade の指摘を取り込む回、0.8.0 の後）: `docs/ja/projects/prj-0001/execution/grade/results/bes-index.yaml` の未解消の指摘（major を優先）と未達の完了条件を取り込んで直し、作業内容の表を実績に合わせる。再 grade（`grade run --target deliverable`）は orchestrator が流すため、executor は理由をメモに書いてその行を open のまま残す。
 
+- 2026-12-13 の回（PO の範囲の承認を取り込む回）: 利用者（indie、PO）は 2026-12-13 に、bes-index の範囲を「14 という数」ではなく「概念データフロー図（`cdfd-overview`）のプロセス領域に従う（2026-12-13 時点で 14 領域）」という決め方として承認した。領域を増やすことは、図の変更としてそのつど PO が判断する。次をすべて満たす。
+  - `cli:docs/ja/product/010-business-specs/030-business-model/bes-index.md` の未決事項の表の「一覧の範囲」の行を、数を固定しない書き方（範囲は図のプロセス領域に従い、2026-12-13 時点で 14 領域。領域の追加は図の変更として PO が判断し、本書は見直しの契機の記述に従って照らし直す）に改める。冒頭の範囲の記述も、数を固定したと読めないように合わせる。
+  - 同じ表の「PO・QE の確認証跡」の行に、上の PO の承認（2026-12-13、indie）を記録する。QE のカバレッジの確認は実施済みとせず、未実施のまま残す。
+  - `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bes.yaml` の `bes-index` の `overview` と冒頭のコメントにある「10」の領域の記述を、図のプロセス領域に従う書き方に直し、bes-index の「成果物カタログとの範囲の差」の行を解消済みにする。カタログのほかの項目は変えない。
+  - 成果物の `status` は `draft` のまま変えない。`npm run lint:md`・`npm run lint:fm`・`npm run validate:catalog` と親の検証が通る。再 grade は orchestrator が流すため、executor は作業内容の表のその行を open のまま残す。
+
 ## 4. 作業内容
 
-| No  | 作業                                                    | 担当 | 状態 | メモ                                                 |
-| --- | ------------------------------------------------------- | ---- | ---- | ---------------------------------------------------- |
-| 1   | 最新の grade の指摘を取り込み、テストの網羅の確認を足す | ARC  | done | executor が実施（対応結果を参照）                    |
-| 2   | grade し直して結果を書く                                | ARC  | done | 2026-11-16 orchestrator が grade（needs-work 94 点） |
-| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回）  | ARC  | done | 2026-11-17 executor が実施（対応結果の次の回を参照） |
-| 4   | 直した後に grade し直して結果を書く（次の回）           | ARC  | open | 2026-11-17 の 2 回目の再 grade で needs-work         |
+| No  | 作業                                                                     | 担当                  | 状態 | メモ                                                                           |
+| --- | ------------------------------------------------------------------------ | --------------------- | ---- | ------------------------------------------------------------------------------ |
+| 1   | 最新の grade の指摘を取り込み、テストの網羅の確認を足す                  | ARC                   | done | executor が実施（対応結果を参照）                                              |
+| 2   | grade し直して結果を書く                                                 | ARC                   | done | 2026-11-16 orchestrator が grade（needs-work 94 点）                           |
+| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回）                   | ARC                   | done | 2026-11-17 executor が実施（対応結果の次の回を参照）                           |
+| 4   | 直した後に grade し直して結果を書く（次の回）                            | ARC                   | done | 2026-11-17 needs-work 90、2026-12-13（P003）needs-work 87。PO・QE の証跡が残る |
+| 5   | 2026-12-13 の回: PO の範囲の承認の記録と、範囲・カタログの書き方の手直し | ARC                   | open | -                                                                              |
+| 6   | 2026-12-13 の回の後に grade し直して結果を書く                           | specdojo-orchestrator | open | -                                                                              |
 
 ## 5. 対応結果
 

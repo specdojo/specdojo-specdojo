@@ -1,0 +1,16 @@
+`notice apply --commit` が作る個票は、作業内容の表が prettier の整形どおりの列幅になります。これで pre-commit の prettier の検査では止まりません。`register add` と `register update` の `--section`・`--section-file`・`--batch` で表を含む節を書いたときも同じです。
+
+`tests/src/register` と `tests/src/notice` は 47 ファイル・733 件がすべて通りました。`tsc --noEmit` もエラーなしです。`typecheck`・`lint-ts`・`test-integration` と文書の検査は親の検証に任せたので、ここでは実行していません。
+
+- **直した場所:** 表の整形を新しい `cli:src/register/table-format.ts` に切り出しました。章の本文を書く前に、その中の表を整形します。コードブロックの中と表でない行は変えません。
+- **共通の箇所で直した理由:** notice の表だけを直すと、`register add`・`register update` の `--section` 系で表を含む節を書く形が同じ食い違いを残します。`noticeBatchItem` は `--batch` の節を通るので、共通の箇所で直せば notice の個票も直ります。
+- **全角の文字:** 列幅は表示幅で測っています。日本語を含むセルでも prettier と同じ幅になり、テストで確かめました。
+- **既存の動き:** `register update --work-row` などは、整形の関数を切り出しただけで動きは変えていません。
+- **テスト:** `cli:tests/src/register/table-format.test.ts` を追加しました。日本語の表、コードブロック内の表、`noticeBatchItem` の作業内容の表を `prettier.check` で確かめます。
+- **個票:** 対応結果に解決内容・確認結果・「CHANGELOG に書く事項」の小節（区分 Fixed と行の文案）を書きました。`CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"表の整形を table-format.ts へ切り出し、replaceTicketSections が章の本文の表を prettier 同等の列幅へそろえるようにした。notice apply と register add/update の --section 系で表を含む節を書いた個票が prettier --check を通る。テストを追加し、個票の対応結果を記入した。","handoff":["typecheck・lint-ts・test-integration（cli）と文書の検査は親の検証で確かめる。","CHANGELOG.md は変えていない。個票の対応結果 5.3 に区分 Fixed と行の文案を書いた。"],"validations":[{"command":"npx vitest run tests/src/register tests/src/notice (in cli)","status":"passed","summary":"47 ファイル・733 件が通った"},{"command":"npx tsc --noEmit -p . (in cli)","status":"passed","summary":"エラーなし"},{"command":"npx prettier --check src/register tests/src/register/table-format.test.ts (in cli)","status":"passed","summary":"テストファイルを --write で整形後は整形済み"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

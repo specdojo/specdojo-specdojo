@@ -1,0 +1,46 @@
+**判定: `complete-with-findings`。** 型の 4 つの文書（rulebook・recipe・sample・template）の評価結果は最新で、すべて `pass` です。blocker と major はありません。残る finding はすべて minor（合計 19 件）で、どれも完了を止めません。
+
+## 評価結果の確認
+
+- **鮮度**: 4 つの対象それぞれに `npx specdojo grade list --target kata --path <対象> --changed-only` と `--incomplete` を実行し、どれも出力は空でした。4 つのサイドカーも `docs/ja/projects/prj-0001/execution/grade/results/cli/` にあります。判定の直前に `--changed-only` を再実行し、出力は空のままでした。review 中に変更はありません。
+
+| 対象 | verdict | score | finding |
+| --- | --- | --- | --- |
+| sample | pass | 93 | minor 5 |
+| rulebook | pass | 88 | minor 8 |
+| recipe | pass | 93 | minor 4 |
+| template | pass | 95 | minor 2 |
+
+- **字数**（grade の数え方）: rulebook 4163 字、sample 2182 字で、どちらも 5,000 字以内です（DC-007）。
+
+## 判断根拠
+
+- **DC-001〜003（章立て・サンプルの決まり・禁止事項）**: 評価結果の判定をそのまま使いました。章立ての食い違い・`based_on` の不足・template との不一致は minor の finding として残りますが、必須の章が欠けているわけではありません。禁止事項（ケースの一覧の書き写し、独自の `case_id`、工程名で章を分けること）にも当たりません。
+- **DC-004・005（cbt-policy を言い直さない・出典のない用語を作らない）**: rulebook は全体方針で「テスト方針の定義に従い、言い直さない」と述べています。段・関門・用語は cbt-policy-rulebook とテスト方針のサンプルのものと一致しています。言い直しが 1 か所（記録の形式の例、rulebook F003）、定義のない「代役」「前提の契約」（rulebook F008）は grade の指摘済みで、minor です。
+- **DC-006（ケースの正本はテストコード）**: rulebook の全体方針と禁止事項で、ケースの正本をテストコードに置いています。sample にケースの一覧はありません。
+- **DC-008（テスト名と契約・代役・記録の更新）**: sample の各章で読み取れます。
+  - テスト名と契約の対応は「テストの名前と契約」の表にあります。
+  - `fetch` を直接差し替えない決まりは「テストダブル」の表にあり、方針サンプルの決まりと一致します。
+  - 記録を先に直す手順は「相手に前提とする契約の記録」に番号付きであります。
+- **DC-009（良い例・悪い例のテストコードの断片）**: grade の `vp-dev-testability`（level 3、pass）を事実として使いました。テスト名と止め方の例はコードの断片ですが、rulebook の記述ガイドの「テストダブル」と「相手に前提とする契約の記録」の例は文章だけです。改善の指示として残します。
+- **PJR-76N9（役割の割り当て・承認の進み具合を本文に書かない）**: 4 つの文書を grep して確かめました。rulebook の「承認」はメタ情報標準へ任せる一文だけで、recipe の「運用担当者への確認」は情報の取り出し元です。役割の割り当てや承認の進み具合を書いた本文はありません。
+- **先行する edit の実行記録**: A8BD（sample）、HZ6K（recipe）、FGCQ（template）は、いずれも status が complete です。対象外の変更が混じった記録は見つかりませんでした。
+
+## 改善の指示（完了を妨げない）
+
+1. 契約一覧のサンプルがまだないため、sample の `based_on` に `cbt-contracts` がありません（sample F002、rulebook F006）。サンプルができたら足すか、仮の参照名だと注記してください。
+2. 「代役」と「テストダブル」の用語を揃え、記録の形式の例はテスト方針への参照に置き換えてください（rulebook F003・F008）。
+3. 再実行の設定（`retry` の数値）の要件を rulebook と template に足してください（rulebook F005、template F001）。
+4. rulebook の記述ガイドの「テストダブル」「相手に前提とする契約の記録」の良い例・悪い例を、短いテストコードの断片にすることを勧めます（DC-009 の観点）。
+5. 確定の前に人が確かめる点:
+   - rulebook の良い例 `it.skip("用紙切れで終了コード 3 を受ける…")` が印刷コマンドの連携仕様と合っているか。A8BD の記録は、用紙切れは exit 1 で、exit 3 は定義がないと指摘しています。
+   - 連携仕様のサンプル（`ifx-cmd-sample`）は宣言された文書ではないため、この review では確かめていません。
+
+## 確認できなかった範囲
+
+- 連携仕様のサンプル（`ifx-cmd-sample`）と契約一覧のサンプル（`cbt-contracts-sample`）は宣言された文書ではないため、読んでいません。
+- 先行する edit で親の runner が流した検証の個々の結果は、実行記録の文面だけで確かめました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: complete-with-findings. Grade results for all four kata documents of cbt-test-code (rulebook, recipe, sample, template) are fresh: `grade list --target kata --changed-only` and `--incomplete` printed nothing for all four, before and just before the verdict. All four are verdict `pass` (rulebook 88 / minor 8, recipe 93 / minor 4, sample 93 / minor 5, template 95 / minor 2), with blocker 0 and major 0. DC-001 to DC-003: used the grade judgment as fact; the template mismatch, the missing `based_on` entry and the chapter differences are minor findings, and no prohibition is hit. DC-004 and DC-005: the stages, gates and terms match cbt-policy-rulebook and cbt-policy-sample. The one restatement (rulebook F003) and the undefined terms 代役 and 前提の契約 (rulebook F008) are minor findings. DC-006: the case source of truth is the test code. DC-007: rulebook 4163 and sample 2182 characters, both within 5,000. DC-008: the name-to-contract table, not replacing `fetch` directly, and the numbered record-update steps are all in the sample. DC-009: used the grade result for `vp-dev-testability` (level 3) as fact; the test-name and skip examples are code fragments, but the rulebook's examples for test doubles and counterpart contract records are prose only, so this is recorded as an improvement. PJR-76N9: grep over the four files found no role assignments or approval progress in the body. The rulebook mentions 承認 only to delegate it to the metadata standard. Preceding edit runs A8BD, HZ6K and FGCQ all have status complete, and no out-of-scope change was found. 確認できなかった範囲: `ifx-cmd-sample` and `cbt-contracts-sample` are not declared documents, so they were not read. The individual results of parent-runner validations in the preceding edits were checked only from the run-record text.","handoff":["Improvement: when `cbt-contracts-sample` exists, add it to the sample's `based_on` and turn the body reference into a link. Until then, add a note that it is a placeholder reference name (sample F002, rulebook F006).","Improvement: in the rulebook, unify the terms 代役 and テストダブル (or define 代役 once), and replace the record-format examples (Pact, OpenAPI) with a reference to the test policy (rulebook F003, F008).","Improvement: add the retry setting (a number) to the rulebook's 状態の指定とレポート acceptance criteria and to the template (rulebook F005, template F001).","Improvement (DC-009 view): rewrite the good and bad examples in the rulebook writing-guide sections for test doubles and counterpart contract records as short test-code fragments.","Before human confirmation: check whether the rulebook good example `it.skip(\"用紙切れで終了コード 3 を受ける…\")` agrees with `ifx-cmd-sample`. The A8BD run record says paper-out is exit 1 there and exit 3 is not defined. This review could not verify it because that document is not declared."],"validations":[{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/samples/cbt-test-code-sample.md --changed-only","status":"passed","summary":"No output (fresh); re-run before the verdict also printed nothing"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/rulebooks/cbt-test-code-rulebook.md --changed-only","status":"passed","summary":"No output (fresh); re-run before the verdict also printed nothing"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/recipes/cbt-test-code-recipe.md --changed-only","status":"passed","summary":"No output (fresh); re-run before the verdict also printed nothing"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/templates/cbt-test-code-template.md --changed-only","status":"passed","summary":"No output (fresh); re-run before the verdict also printed nothing"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/samples/cbt-test-code-sample.md --incomplete","status":"passed","summary":"No output (grade pipeline complete)"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/rulebooks/cbt-test-code-rulebook.md --incomplete","status":"passed","summary":"No output (grade pipeline complete)"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/recipes/cbt-test-code-recipe.md --incomplete","status":"passed","summary":"No output (grade pipeline complete)"},{"command":"npx specdojo grade list --target kata --path cli:docs/ja/specdojo/templates/cbt-test-code-template.md --incomplete","status":"passed","summary":"No output (grade pipeline complete)"}]}
+</specdojo_executor_evidence>

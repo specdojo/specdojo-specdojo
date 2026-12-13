@@ -54,18 +54,18 @@ pm-quality-management-plan を最新の grade の指摘で直す
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当                  | 状態 | メモ                                                                                                       |
-| --- | ------------------------------------------------------ | --------------------- | ---- | ---------------------------------------------------------------------------------------------------------- |
-| 1   | 最新の grade の指摘を取り込んで直す                    | PM                    | done | executor が実施（対応結果を参照）                                                                          |
-| 2   | grade し直して結果を書く                               | PM                    | done | 2026-11-16 orchestrator が grade（needs-work 93 点）                                                       |
-| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | PM                    | done | 2026-11-17 executor が F001〜F005 を取り込んだ（対応結果を参照）                                           |
-| 4   | 直した後に grade し直して結果を書く（次の回）          | PM                    | done | 2026-11-17 の 2 回目の再 grade で needs-work                                                               |
-| 5   | 2 回目の再 grade の指摘を取り込んで直す（3 回目）      | PM                    | done | 2026-11-17 executor が F001〜F003 を取り込んだ（対応結果を参照）                                           |
-| 6   | 直した後に grade し直して結果を書く（3 回目）          | PM                    | done | 2026-11-17 の 3 回目の再 grade で pass                                                                     |
-| 7   | 確定の差し戻しを取り込んで直す（4 回目、2026-12-13）   | PM                    | done | executor が実施（run の result の申し送りを参照）                                                          |
-| 8   | 直した後に grade し直して結果を書く（4 回目）          | specdojo-orchestrator | done | 4 回目の再 grade（y5ac-cpzh-regrade-20261213）: needs-work 86、major 1（F010 の _TODO_）、DC-003（QE）未達 |
-| 9   | 4 回目の再 grade の指摘を取り込んで直す（5 回目）      | PM                    | done | executor が _TODO_ を外した                                                                                |
-| 10  | 直した後に grade し直して結果を書く（5 回目）          | specdojo-orchestrator | done | pass 89、major 0。DC-003（QE）未達                                                                         |
+| No  | 作業                                                   | 担当                  | 状態 | メモ                                                                                                            |
+| --- | ------------------------------------------------------ | --------------------- | ---- | --------------------------------------------------------------------------------------------------------------- |
+| 1   | 最新の grade の指摘を取り込んで直す                    | PM                    | done | executor が実施（対応結果を参照）                                                                               |
+| 2   | grade し直して結果を書く                               | PM                    | done | 2026-11-16 orchestrator が grade（needs-work 93 点）                                                            |
+| 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回） | PM                    | done | 2026-11-17 executor が F001〜F005 を取り込んだ（対応結果を参照）                                                |
+| 4   | 直した後に grade し直して結果を書く（次の回）          | PM                    | done | 2026-11-17 の 2 回目の再 grade で needs-work                                                                    |
+| 5   | 2 回目の再 grade の指摘を取り込んで直す（3 回目）      | PM                    | done | 2026-11-17 executor が F001〜F003 を取り込んだ（対応結果を参照）                                                |
+| 6   | 直した後に grade し直して結果を書く（3 回目）          | PM                    | done | 2026-11-17 の 3 回目の再 grade で pass                                                                          |
+| 7   | 確定の差し戻しを取り込んで直す（4 回目、2026-12-13）   | PM                    | done | executor が実施（run の result の申し送りを参照）                                                               |
+| 8   | 直した後に grade し直して結果を書く（4 回目）          | specdojo-orchestrator | done | 4 回目の再 grade（y5ac-cpzh-regrade-20261213）: needs-work 86、major 1（F010 の未解決の目印）、DC-003（QE）未達 |
+| 9   | 4 回目の再 grade の指摘を取り込んで直す（5 回目）      | PM                    | done | executor が _TODO_ を外した                                                                                     |
+| 10  | 直した後に grade し直して結果を書く（5 回目）          | specdojo-orchestrator | done | pass 89、major 0。DC-003（QE）未達                                                                              |
 
 ## 5. 対応結果
 

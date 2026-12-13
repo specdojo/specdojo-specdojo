@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6m34-cbt-test-code-rulebook
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-13T12:26:01Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-13T14:13:21Z"
+  conclusion: cbt-test-code の rulebook を cli feature/kata に draft で作った（7 章、cbt-policy を参照し定義を言い直さない、5,000 字以内）。型の grade は sample が要るため、schedule kata-contract-testing の型の grade の段で rulebook と sample の組で行う
   derived_from:
     - PJR-ZQB8
 ---

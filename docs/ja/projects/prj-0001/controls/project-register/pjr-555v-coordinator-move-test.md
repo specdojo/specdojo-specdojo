@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-555v-coordinator-move-test
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T12:05:20Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-13T14:11:43Z"
+  conclusion: 3 つの Git リポジトリで統括の project を移す結合テストを作り、同じ形で読む・同じ ID の取り違え・移した後の読み取りと付与・宣言の誤り・上限と承認を確かめた。既存の結合テストと重なる確かめは参照にした（cli feature/coordinator）
   derived_from:
     - PJR-FRTY
   depends_on:

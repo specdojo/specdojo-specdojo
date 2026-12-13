@@ -1,0 +1,30 @@
+2 回目の手直しで求められた項目は、すべて rulebook と sample に入れました。ただし、変更した表の列揃えと、sample の正確な文字数はまだ確かめていません。sandbox からは prettier も計数用のスクリプトも実行できなかったためです。
+
+**rulebook（`cli:docs/ja/specdojo/rulebooks/cbt-policy-rulebook.md`）**
+- 「契約の整合」の段の関門を、両立性・詳細化・版の間の後方互換が合格であることにしました。判定には型検査・schema 検証・schema の差分検査の失敗 0 件を使い、検査で測れないものは確認の記録で判定します。
+- ID の規則を、`local_id` は `cbt-policy`、`id` はプロジェクトの文書で `<project-id>:cbt-policy`、プロダクトの文書で `cbt-policy` と分けました。
+- 「位置づけと用語定義」の章から規則（対応表を作らない・契約を書き写さない）を外し、禁止事項の 1 行にまとめました。全体方針からは、禁止事項と同じ意味の 2 文を除きました。
+
+**sample（`cli:docs/ja/specdojo/samples/cbt-policy-sample.md`）**
+- 契約の表に本部 API（商品マスタの取得・売上の登録）の列を足し、保証と前提を分けて正本を示しました。`based_on` に `specdojo:ifx-api-sample` を足しました。
+- 売上の登録で受付（201・409）を確かめてから会計確定を通知すること、受付の結果が分からないとき（500・応答なし）は自動で送り直さないことを、どの段で確かめるかを書きました。
+- 印刷コマンドの 30 秒の上限について、子プロセスと子孫を終了して自動の再試行を止めることと、それを確かめる段を書きました。
+- 関門に `receipt-print` の版の制約（`>=1.0.0 <2.0.0`）への適合と、本部 API の OpenAPI の差分検査を足しました。
+- smoke と環境に、検証用の接続の設定、試験の取引の識別と後処理を書きました。連番 `9000` 以降と参照名 `kinuya-test-data-runbook` は、sample のために作った架空の取り決めです。
+
+**大きさ**
+grade の数え方では rulebook が約 4,670 字、sample が約 2,950 字で、どちらも 5,000 字以内の見込みです。frontmatter の分は見積もりで引いています。
+
+**検証とあなたに確かめてほしいこと**
+- 表の列揃えは commit 時の hook（prettier `--write`）に任せています。cli では表の揃えの規則（MD060）は無効なので、lint では落ちません。
+- 型の grade の再実行は、run の後にオーケストレーターが行う作業です。sample の正確な文字数もそこで確かめられます。
+- `npm run validate:history-links` は project にスクリプトがなく、対象外として記録しました。
+- 未使用の `tmp/fmt-94d8.mjs` は、削除に承認が要るため残っています（`tmp/` は commit の対象外です）。
+
+個票の対応結果に 2 回目の実施内容を追記しました。result は編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の grade 指摘に合わせて rulebook と sample を手直しした。rulebook: 契約の整合の段の関門（両立性・詳細化・後方互換と判定に使う検査・確認の記録）、`local_id` とプロジェクト・プロダクトの `id` の区別、規則を禁止事項へ集めた。sample: 本部 API の契約（保証・前提・正本）と売上の登録の受付・結果不明を確かめる段、30 秒の上限の保証と段、`receipt-print` の版の関門、検証用の接続と試験の取引の識別・後処理を足した。個票の対応結果に 2 回目の実施内容を追記した。","handoff":["型そのもの（`specdojo:cbt-policy-rulebook` と `specdojo:cbt-policy-sample` の組）の grade の再実行は、run の後にオーケストレーターが行い pass を確かめる（executor は行わない）。","大きさは grade の数え方（frontmatter と表の区切り行を除き空白を除く）で rulebook 約 4,670 字・sample 約 2,950 字（frontmatter 分は見積もりで差し引き）。grade の `size_metrics` で正確な値を確かめる。","sandbox から prettier を実行できなかったため、手直しした表の列は揃えていない。commit 時の hook（cli の `lefthook.yml` の prettier `--write`）で整形される。cli の markdownlint は MD060 が無効。","sample の試験の取引の識別（取引番号の連番 `9000` 以降）と後処理の手順の参照名 `kinuya-test-data-runbook` は、sample のために作った架空の取り決めである。","未使用の作業用スクリプト `tmp/fmt-94d8.mjs`（project worktree の `tmp/`、commit 対象外）は削除に承認が要るため残っている。"],"validations":[{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json に script がない（Missing script）","reason":"project リポジトリの package.json に `validate:history-links` script が存在しない"},{"command":"npx prettier --check (cli の変更した 2 ファイル)","status":"not_run","summary":"sandbox で prettier の実行に承認が要り、実行できなかった。commit 時の hook が整形する"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -92,10 +92,26 @@ specdojo:
 - 備考: `dct` は上の 3 つの章の名前の行のうち 2 つ（`本文構成`・`推奨メタ項目`）に当たる。章の名前の直しと同時に、章番号と章への参照（`本文構成（標準テンプレ）` を指す本文・標準・exec テンプレ）も直す。
 - 備考: 推奨 Frontmatter 項目の章を持たない rulebook（`本文要件` が 4 章にあるもの）は、章を足すか省略理由を書くかの判断が要る。件数は後続の項目で数える。
 
-### 5.4. CHANGELOG に書く事項
+### 5.4. 2 回目（2 章に「用語定義」だけの場合を足す）
+
+- 標準（`cli/docs/ja/specdojo/standards/rulebook-authoring-standard.md`）: 4 章の表の 2 章の行を「位置づけ系の章」とし、`章の名前` の小節に 3 つの名前（`位置づけと用語定義`・`位置づけ`・`用語定義`）の使い分けと「2 章に規則を置かない」を書いた。禁止事項の表の章の名前の行を直し、「2 章に規則を置く」の行を足した。
+- 2 章を `用語定義` へ改名した 6 件: stsd・sch・ifd-mermaid・stsd-mermaid・cdfd-d2・cdfd-mermaid（`-rulebook.md`）。
+- 移した文と移した先:
+  - stsd-mermaid: 「同じイベントによる分岐は疑似状態を置かず…」の 1 文を、記述ガイドの「分岐と自己遷移」の箇条書き先頭へ移した。
+  - cdfd-d2: ノード ID・表示ラベルの付け方、イベントの文の形を新設の記述ガイド「ノード ID と表示ラベルの付け方」へ移した。2 章にはノード ID・表示ラベル・見直し・イベントの意味だけを残した。
+  - cdfd-mermaid: 表示ラベルの領域 ID 併記、ノード ID と表示ラベルの分け方、イベントの文の形を記述ガイド「ノードとコンテナ」の先頭へ移した。2 章にはノード ID・表示ラベルの意味と、見直しの参照だけを残した。
+- 章名で参照していた箇所と直した箇所:
+  - cdfd-mermaid の 2 章にあった cdfd-d2 への参照「位置づけと用語定義」を「用語定義」に直した。
+  - cdfd-d2-sequence の「ノード ID と表示ラベルの付け方」の参照先を、cdfd-d2 の「ノード ID と表示ラベルの付け方」に直した。
+  - cdfd-mermaid-sequence の同じ参照先を、cdfd-mermaid の「ノードとコンテナ」に直した。
+  - 上の 6 件を章名で参照するほかの箇所は、`grep` で見つからなかった。
+- _ASSUMPTION_: cdfd-d2 に命名の箇所がなかったため、記述ガイドの末尾に 6.7 を新設した。
+- `validate:schema` はオーケストレーターが feature/kata で流す。
+
+### 5.5. CHANGELOG に書く事項
 
 - 区分: なし
-- 文案: なし（rulebook の記述標準と 3 件の rulebook の書式の変更で、利用者の使い方に影響しない）。
+- 文案: なし（rulebook の記述標準と rulebook の書式の変更で、利用者の使い方に影響しない）。2 回目も同じ。
 
 ## 6. 関連ドキュメント
 

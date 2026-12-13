@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: PM
   registered_at: "2026-11-15T12:32:23Z"
-  conclusion: pm-quality-management-plan を grade の指摘で 3 回直し、再 grade で pass（100 点、完了条件 3/3）になった。成果物の確定は人の 140 で行う
+  completed_at: "2026-12-13T05:45:08Z"
+  conclusion: 例外の扱いを上位の文書に合わせ、再 grade は pass 89・major 0。残る QE の確認は確定の段で扱う
   commit_type: docs
   commit_scope: pm
   approach: fully-guided

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sv9h-pm-qmp-catalog-depends
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-13T14:21:11Z"
   due_on: "2026-12-14"
+  completed_at: "2026-12-13T14:26:05Z"
+  conclusion: pm-quality-management-plan の depends_on に成功基準・受入基準を足し、catalog validate の error を無くした
   derived_from:
     - PJR-ZQB8
 ---

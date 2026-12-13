@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T05:39:30Z"
+  completed_at: "2026-12-13T06:24:42Z"
+  conclusion: 個票へ書く章の表を prettier の整形どおりにそろえるようにした（cli develop へ取り込み済み）。0.17.1 で公開する
   commit_type: fix
 ---
 

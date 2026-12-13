@@ -82,6 +82,10 @@ specdojo:
 
 - `typecheck`・`lint-ts`・`test-integration` は親の検証で確かめる。
 
+### 5.5. オーケストレーターの確かめ
+
+- 差分を読み、`register add`（`applyTicketSections`）・`register update`・`--batch`（notice の起票を含む）がすべて `replaceTicketSections` を通って表を整えることを確かめた。親の検証（cli の `typecheck`・`lint-ts`・`test-unit`・`test-integration`）は通った。cli の `feature/prj-0001/notice-table-format` を develop へ `--no-ff` で取り込んだ。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

@@ -75,7 +75,7 @@ prj-comparison-of-alternatives を最新の grade の指摘で直す
 | 9   | 4 回目の再 grade の指摘を取り込んで直す（5 回目）      | PM                    | done | executor が実施（run の result の申し送りを参照）                                                                     |
 | 10  | 直した後に grade し直して結果を書く（5 回目）          | specdojo-orchestrator | done | 5 回目の再 grade: needs-work 93、完了条件 4 件中 4 件、major 2（F003 は利用者の判断で受け入れ、F004 は 6 回目で直す） |
 | 11  | 5 回目の再 grade の F004 を直す（6 回目）              | PM                    | done | executor が F004 を直した                                                                                             |
-| 12  | 直した後に grade し直して結果を書く（6 回目）          | specdojo-orchestrator | open | -                                                                                                                     |
+| 12  | 直した後に grade し直して結果を書く（6 回目）          | specdojo-orchestrator | done | needs-work 97、完了条件 4 件中 4 件。残る F003 は利用者の判断で受け入れ                                               |
 
 ## 5. 対応結果
 

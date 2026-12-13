@@ -56,7 +56,7 @@ specdojo:
 | 2   | grade し直して結果を書く                                                 | ARC                   | done | 2026-11-16 orchestrator が grade（needs-work 94 点）                           |
 | 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回）                   | ARC                   | done | 2026-11-17 executor が実施（対応結果の次の回を参照）                           |
 | 4   | 直した後に grade し直して結果を書く（次の回）                            | ARC                   | done | 2026-11-17 needs-work 90、2026-12-13（P003）needs-work 87。PO・QE の証跡が残る |
-| 5   | 2026-12-13 の回: PO の範囲の承認の記録と、範囲・カタログの書き方の手直し | ARC                   | open | -                                                                              |
+| 5   | 2026-12-13 の回: PO の範囲の承認の記録と、範囲・カタログの書き方の手直し | ARC                   | done | executor が実施（cli feature/kata ad92123・prj-0001 b39dfb0f）                 |
 | 6   | 2026-12-13 の回の後に grade し直して結果を書く                           | specdojo-orchestrator | open | -                                                                              |
 
 ## 5. 対応結果
@@ -84,6 +84,12 @@ specdojo:
 2 回目の再 grade の結果（2026-11-17、orchestrator が `grade run --target deliverable --by sol-review-executor` で実行）: needs-work、90 点。指摘は 7 件（major 1・minor 6）。完了条件は 4 件中 2 件（DC-003 ARC・DC-004 QE が未達）。major の F005 は、元の領域との対応付け、PO の範囲の承認、QE の網羅の確認のレビューの証跡を求める。結果の正本は `docs/ja/projects/prj-0001/execution/grade/results/bes-index.yaml`。
 
 2026-12-13 の再 grade（PJR-P003 の確定の作業、orchestrator、sol-review-executor）: needs-work 87、完了条件 4 件中 1 件（未達 DC-002 PO・DC-003 ARC・DC-004 QE）、major 1（F014: PO のスコープ承認・QE の網羅の確認の証跡）。BPS の欠けと PO・QE の承認の証跡は executor の手直しで解けないため、次の回は流さず、確定の段（T-KATA-WAVE-1-bes-index-140）とともに利用者の判断に回す。
+
+2026-12-13 の回（PO の範囲の承認を取り込む回）:
+
+- 実施内容（executor、cli `feature/kata` の ad92123、prj-0001 の b39dfb0f）: bes-index の冒頭と「一覧の範囲」の行を、範囲は概念データフロー図のプロセス領域に従う（2026-12-13 時点で 14 領域）書き方にした。「PO・QE の確認証跡」の行に PO（indie）の承認（2026-12-13）を記録し、QE の確認は未実施のまま残した。成果物カタログ `dct-business-model-bes.yaml` の `bes-index` の概要と冒頭のコメントの「10」を、図に従う書き方に直し、「成果物カタログとの範囲の差」の行を解消済みにした。`status` は `draft` のまま。
+- 再 grade（orchestrator、2026-12-13、`feature/kata` の内容を in-place で grade、sol-review-executor、run x1rw-regrade-20261213）: needs-work 85。完了条件は 4 件中 2 件（DC-002 PO が満たされた。未達は DC-003 ARC・DC-004 QE）。major は 1 件（F012: 元の領域との対応付けと QE の網羅の確認の証跡）、minor 15 件。運用の記述の比率は 17%。
+- 利用者の判断（2026-12-13、indie）: 手直しの作業はここで終える。残る ARC・QE の確認は executor の手直しでは解けないため、確定の段（T-KATA-WAVE-1-bes-index-140）は QE の確認と PJR-AK5V の留保が済むまで保留する。
 
 ## 6. 関連ドキュメント
 

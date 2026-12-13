@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-13T18:34:18Z"
+  completed_at: "2026-12-13T22:18:22Z"
+  conclusion: "案 A: 13 種類を deprecated にし、カタログと文書の参照を CBT の型へ切り替える。test-docs generate は今の形で残し、作り直しは別の todo"
   derived_from:
     - PJR-ZQB8
 ---

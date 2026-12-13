@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:utc-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/utc-index-sample.md
@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 87
-graded_at: "2026-11-30T01:06:55.485Z"
-graded_by: opus-review-executor
-content_hash: 9c56b45ba9d7ac6bad63eecd5fe53df94623109ec36101fb7eb7e071105c6adb
+graded_at: "2026-12-13T08:55:10.225Z"
+graded_by: sol-review-executor
+content_hash: d0d0516447e6a7a581d9a71c6e15a47a484458d33d15da540b83be44806f428c
 categories:
   purpose:
     score: 100
@@ -101,7 +101,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -130,6 +130,17 @@ findings:
       の対象外の典型例にあるブラウザ互換・端末差分を総合テストへ回す判断も対象外の表にないため、部品のテストを動かす描画環境を1つ書き、ブラウザ・端末の差を対象外の表に加える。
   - id: F003
     severity: minor
+    rule: vp-arc-technical-constraints
+    line: 104
+    anchor: 非同期・並行性の扱いは、初期リリースの単体テスト対象が同期処理だけのため当てはまらない。並行処理を扱う確認は総合テスト（性能測定）に置く。
+    message: >-
+      「単体テスト対象が同期処理だけ」として非同期の扱いを対象外にしているが、100行では API
+      の遅延応答による部品表示を確認対象にしているため、非同期応答の完了待ちと遅延を制御する方法を示し、総合テストへ委ねる並行処理の確認と区別する。
+    message_ja: >-
+      「単体テスト対象が同期処理だけ」として非同期の扱いを対象外にしているが、100行では API
+      の遅延応答による部品表示を確認対象にしているため、非同期応答の完了待ちと遅延を制御する方法を示し、総合テストへ委ねる並行処理の確認と区別する。
+  - id: F004
+    severity: minor
     rule: vp-dev-testability
     line: 114
     anchor: >-
@@ -141,7 +152,7 @@ findings:
     message_ja: >-
       CI 整備前は「DEV が手元で全件を実行したレポート」を使うとしているが、実行するコマンド（例: Vitest を `—reporter=junit` で全件実行）と出力先が `reports/unit/junit.xml`
       と同じかが書かれておらず、生成の前提に使うレポートの形と合格の判定（失敗 0 件）が DEV ごとにぶれるため、整備前に手元で実行するコマンドと出力先・判定を書き足す。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 29
@@ -152,7 +163,7 @@ findings:
     message_ja: >-
       分割の目安「1 term の観点が 15 以上、テストが 50 件以上になった場合」は読点でつないでおり、両方を満たす場合か一方で足りるかが判定できず、rulebook はどちらか一方を分割候補としているため、「観点が 15
       以上、またはテストが 50 件以上」と条件の関係を明示する。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 36
@@ -168,7 +179,7 @@ findings:
       対象外の表の後で「例外を適用する term は、対象の表の『依存の扱い』に適用した例外と依存の制御方法を書く」としているが、`utc-sales-checkout` の行は「`receipt-print` は
       Mock」だけで印刷要求データへの変換の例外を適用することが書かれておらず、会計の部品を含むのにテストごとのストアの扱いも `utc-sale-input`
       の行と違って書かれていないため、適用する例外名とストアの扱いを書き足す。
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
     line: 120
@@ -179,7 +190,7 @@ findings:
     message_ja: >-
       テストコードの書き方の例は最上位の `describe` を「請求額計算と在庫引当の正しさ」とし、「観点の立て方（共通）」で別の観点として挙げた `請求額計算の正しさ` と `在庫引当の正しさ` をまとめており、rulebook
       の「1観点=1合否命題」に反し、テスト名も請求額と在庫数の 2 つの期待値を含むため、例を `在庫引当の正しさ` の1観点・1期待値（在庫が0個になり負にならない）に絞る。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 113
@@ -190,7 +201,7 @@ findings:
     message_ja: >-
       テスト名の規則「＜条件＞と、＜期待値＞」は山括弧付きプレースホルダを素のまま書いており、本文の他の箇所（`utc-＜term＞` など）がインラインコードで書く表記と揃わず Markdown
       記述ルールにも反するため、`＜条件＞と、＜期待値＞` のようにインラインコードで囲む。
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-ops-release-readiness
     line: 139
@@ -207,5 +218,7 @@ findings:
       PJR（リスク登録簿・決定記録など）へ転送先を明記して引き継ぎラベルを外すことを書き足す。
 size_metrics:
   characters: 5165
+  previous_characters: 5165
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

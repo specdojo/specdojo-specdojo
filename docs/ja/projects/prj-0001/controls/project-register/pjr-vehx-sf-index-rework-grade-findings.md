@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-15T11:12:09Z"
+  completed_at: "2026-12-13T04:58:52Z"
+  conclusion: 手直しは済んだ。残る major は BPS の未作成と承認の証跡で、確定の段は PJR-AK5V の留保として BPS の作成まで保留する
   depends_on:
     - PJR-AK5V
   commit_type: docs

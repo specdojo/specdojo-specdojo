@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:trc-requirements-to-tests-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/trc-requirements-to-tests-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 96
-graded_at: "2026-11-30T15:26:25.703Z"
-graded_by: opus-review-executor
-content_hash: ceaf71aef57cecba0a673a591c39c6506f50721bc50efe28b882194753d6b750
+verdict: needs-work
+score: 90
+graded_at: "2026-12-13T08:40:48.416Z"
+graded_by: sol-review-executor
+content_hash: 3131071a74ee4b32489915305c8fdf0c1fb07d77d35cb1f4b043ae2dd5740604
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 88
   quality:
-    score: 92
+    score: 75
   consistency:
     score: 100
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -72,11 +72,11 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
@@ -103,12 +103,12 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 1
+  minor: 6
   note: 0
 findings:
   - id: F001
-    severity: minor
+    severity: major
     rule: vp-arc-conciseness
     line: 19
     anchor: >-
@@ -123,7 +123,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 68
+    line: 70
     anchor: "| 備考       | 判定に使った各テストの状態（有効・`skip` など）                                                             |"
     message: >-
       標準列「備考」は対応テストがない行に書く値を定めておらず、`specdojo test-docs generate`（`render.ts` の `matrixRow`）は `-` を出力する一方 sample は `なし`
@@ -132,6 +132,44 @@ findings:
       標準列「備考」は対応テストがない行に書く値を定めておらず、`specdojo test-docs generate`（`render.ts` の `matrixRow`）は `-` を出力する一方 sample は `なし`
       と書いているため、手作業の生成と結果が揃うよう対応テストがないときの値（コマンドに合わせて `-`）を明記してください。
   - id: F003
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 53
+    anchor: >-
+      2. 対応を集める: 受入テスト・総合テストのコードから `@req:` tag を、自動化しないケースの表から「要求」列を、すべて集め、要求文書 ID・項目 ID・テスト（パスとテスト名）・段・状態（有効、または
+      `skip`・`fixme`・`todo`）を取り出す。下位項目（例: `BAC-01` の `C-01`）を指す tag は上位の項目 ID への対応とする。
+    message: >-
+      手順2はコードからtagと状態を集めると説明していますが、実際の `generate.ts` の `readRecords` は設定の `catalogs[].reports` に指定したPlaywright
+      JSONまたはJUnit XMLを読み、ソースを直接走査しません。コード変更を反映したレポートの作成・更新と設定への指定を生成の前提に加え、古いレポートのまま再生成して対応漏れを見逃さない手順にしてください。
+    message_ja: >-
+      手順2はコードからtagと状態を集めると説明していますが、実際の `generate.ts` の `readRecords` は設定の `catalogs[].reports` に指定したPlaywright
+      JSONまたはJUnit XMLを読み、ソースを直接走査しません。コード変更を反映したレポートの作成・更新と設定への指定を生成の前提に加え、古いレポートのまま再生成して対応漏れを見逃さない手順にしてください。
+  - id: F004
+    severity: minor
+    rule: vp-dev-testability
+    line: 50
+    anchor: >-
+      `specdojo test-docs generate`（コマンドリファレンスの
+      `test-docs`）が次の手順を実行します。手作業で生成する場合も同じ手順に従い、手作業で生成したことを「トレース対象の前提」に書きます。生成後は `specdojo test-docs generate --check`
+      で、生成元との差が無いことを確かめます。差があるときは本書の表を直さず、生成し直します。
+    message: >-
+      確認手順の `specdojo test-docs generate —check` は必須の `—config ＜設定のパス＞` がないため、`command.ts`
+      の引数検査で終了し生成元との差分を確認できません。生成と確認の実行例に同じ設定パスを指定する形を示してください。
+    message_ja: >-
+      確認手順の `specdojo test-docs generate —check` は必須の `—config ＜設定のパス＞` がないため、`command.ts`
+      の引数検査で終了し生成元との差分を確認できません。生成と確認の実行例に同じ設定パスを指定する形を示してください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 81
+    anchor: "| `一部充足` | 対応テストが 1 件以上あるが、割り当てられた段のいずれかにない、または有効でない（`skip`・`fixme` など） |"
+    message: >-
+      同じ要求・段に有効なテスト1件と `skip` のテスト1件がある場合、「有効でない」という一部充足の条件と「有効な対応テストがある」という充足の条件の両方に読めます。`analyze.ts` の `traceRow`
+      に合わせ、一部充足になるのは割り当てた段で有効な対応テストが1件もない場合であり、各段に1件以上あれば充足になると明記してください。
+    message_ja: >-
+      同じ要求・段に有効なテスト1件と `skip` のテスト1件がある場合、「有効でない」という一部充足の条件と「有効な対応テストがある」という充足の条件の両方に読めます。`analyze.ts` の `traceRow`
+      に合わせ、一部充足になるのは割り当てた段で有効な対応テストが1件もない場合であり、各段に1件以上あれば充足になると明記してください。
+  - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
     line: 26
@@ -148,10 +186,10 @@ findings:
       sample のギャップと対応方針（sample 88 行目）が自動化しないケースの要求列に「SC-07 を入れる」と書き、本書が必須とする `@req:＜要求文書ID＞:＜項目ID＞` の書式（省くと
       `readManualCases` が読まない）と食い違うため、sample を `@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07`
       を書く形に直してください。
-  - id: F004
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 106
+    line: 108
     anchor: >-
       - **判断基準**:
       ギャップはマトリクスから転記し、対応方針にはどのテストコードまたは要求文書をどう直せば再生成で解消と判定できるかを書くこと。優先して直す要求項目には、業務上の影響など判断の理由を添えます。担当・期限は登録簿で追跡し、本ビューに列を設けません。
@@ -162,8 +200,8 @@ findings:
       本書は優先する要求項目と理由をギャップと対応方針に書きサマリは件数だけとした（42・106 行目）が、sample は生成される充足状況サマリ（sample 77〜81
       行目）に優先する要求項目と理由を残しており、再生成で消える箇所を手書きする例になっているため、sample の優先の理由をギャップと対応方針へ移してください。
 size_metrics:
-  characters: 6407
-  previous_characters: 6352
-  growth_ratio: 1.01
+  characters: 6411
+  previous_characters: 6407
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: easy
   owner: DEV
@@ -36,14 +36,15 @@ catalog validate が、pm-quality-management-plan の based_on の prj-success-c
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                     | 担当 | 状態 | メモ                                             |
+| --- | -------------------------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------ |
+| 1   | `dct-project-management.yaml` の `pm-quality-management-plan` の `depends_on` に成功基準・受入条件を足す | DEV  | done | catalog validate で該当 error が消えたことを確認 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`dct-project-management.yaml` の `pm-quality-management-plan` の `depends_on` に `prj-success-criteria-and-acceptance-criteria` を追加した。本文が成功基準・受入条件を合格基準の正としており `based_on` は正しいため、文書側は変えずカタログ側を直した。`npx specdojo catalog validate --project prj-0001` で該当 error が無いことを確認した。残課題なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pm-quality-management-plan]]
+- [[prj-0001:prj-success-criteria-and-acceptance-criteria]]

@@ -47,6 +47,11 @@ pm-quality-management-plan を最新の grade の指摘で直す
   - 上位の文書（pm-plan・成功の基準）は変えない。本文は手直しの前より増やさないことを目安にし、増えた分は対応結果に理由を書く。
   - 成果物の `status` は変えない。`npm run lint:md`・`npm run lint:fm`・`npm run validate:catalog` と親の検証が通る。再 grade は orchestrator が流すため、executor は作業内容の表のその行を open のまま残す。
 
+- 5 回目の実行（2026-12-13、4 回目の再 grade の指摘を取り込む回）: 4 回目の再 grade（run y5ac-cpzh-regrade-20261213、needs-work 86）の major は F010（未解決の `_TODO_`）だけだった。次をすべて満たす。
+  - 「公開不適合の扱い」の行の `_TODO_` を外し、「上位文書に定めがないため例外の対象にしない。上位文書が例外を定めたときは、その変更に合わせて本書を見直す」を決めた内容として書く。新しい未決の目印（`_TODO_`・`_ASSUMPTION_`・`_UNDECIDED_`）を足さない。
+  - 4 回目の例外の扱い（必須の SC・AC は上位の文書に合わせて是正・期限付きの例外・Not GO）は変えない。minor は本文を増やさずに直せるものだけ直し、見送ったものは対応結果に書く。
+  - 本文は 4 回目より増やさない。成果物の `status` は変えない。`npm run lint:md`・`npm run lint:fm` と親の検証が通る。再 grade は orchestrator が流すため、executor は作業内容の表のその行を open のまま残す。
+
 ## 4. 作業内容
 
 | No  | 作業                                                   | 担当                  | 状態 | メモ                                                             |
@@ -57,7 +62,7 @@ pm-quality-management-plan を最新の grade の指摘で直す
 | 4   | 直した後に grade し直して結果を書く（次の回）          | PM                    | done | 2026-11-17 の 2 回目の再 grade で needs-work                     |
 | 5   | 2 回目の再 grade の指摘を取り込んで直す（3 回目）      | PM                    | done | 2026-11-17 executor が F001〜F003 を取り込んだ（対応結果を参照） |
 | 6   | 直した後に grade し直して結果を書く（3 回目）          | PM                    | done | 2026-11-17 の 3 回目の再 grade で pass                           |
-| 7   | 確定の差し戻しを取り込んで直す（4 回目、2026-12-13）   | PM                    | open | -                                                                |
+| 7   | 確定の差し戻しを取り込んで直す（4 回目、2026-12-13）   | PM                    | done | executor が実施（run の result の申し送りを参照）                |
 | 8   | 直した後に grade し直して結果を書く（4 回目）          | specdojo-orchestrator | open | -                                                                |
 
 ## 5. 対応結果

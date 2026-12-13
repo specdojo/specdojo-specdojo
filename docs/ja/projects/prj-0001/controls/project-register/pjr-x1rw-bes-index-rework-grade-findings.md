@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-x1rw-bes-index-rework-grade-findings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-15T11:12:24Z"
+  completed_at: "2026-12-13T05:13:16Z"
+  conclusion: PO の範囲の承認（図のプロセス領域に従う）を記録し、範囲とカタログの書き方を直した。残る ARC・QE の確認は確定の段で扱う
   commit_type: docs
   commit_scope: bes
   approach: fully-guided

@@ -55,23 +55,22 @@ A と B に共通する組み立て（各要素は既存の用語で定義し、
 
 ## 4. 決定内容
 
-_TODO_: 採択した内容を明確に記載する。
+- 選択肢 A を採る。「Contract-Based Testing」を試験の型の全体をまとめる名前として使い、契約を軸に型を組み直す。まとめの名前は既存の方法論を組み合わせる SpecDojo の呼び方で、確立した 1 つの方法論ではないことを定義に書く。下位の用語は新しく作らない。
+- 契約の階層は Beugnard ほか「Making Components Contract Aware」（IEEE Computer、1999）の 4 階層（構文・振る舞い・同期・サービスの品質）に従う。構文は静的な契約、振る舞いと同期は動的な契約、サービスの品質は非機能の契約に当たる。
+- 受入はシナリオの契約のテストとして扱う（ATDD・BDD、Specification by Example の Given-When-Then のシナリオ）。smoke とは分ける。シナリオの契約そのものが妥当か（validation）は人が確かめ、契約自体の整合性を確かめる段に置く。
+- 性能・セキュリティなどの非機能も、サービスの品質の契約（目標値・守るべき条件）として契約のテストに含める。負荷試験など commit ごとに流せないものは、流す頻度だけを分ける。探索的テストは契約に対するテストではなく、見つかったことを契約の書き足しにつなげるものとして位置づける。
+- V 字モデルの工程との対応表は作らない。テスト方針の rulebook に用語の対応を数行だけ書く。工程ごとのビューが必要になったら、そのとき別に起票する。
+- PJR-ABY4 の試験の型 13 種類は ready に上げない。2026-12-13 の型の grade の結果は組み直しの材料として使う。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 名前を付けると試験の型の要点を一言で示せ、既存の言葉（AutoTest の contract-based testing）なので造語に見えない。
+- 受入・非機能・静的と動的の分け方を、既存の出典（ATDD・BDD、Beugnard の 4 階層）で説明でき、独自の概念を作らずに済む。
+- V 字モデルの対応表は SpecDojo の運用に要らず、後から足せるため、型を軽く保つ方を採った。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
-- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。
+- indie が 2026-12-13 に承認した（選択肢 A、受入はシナリオの契約のテスト、非機能はサービスの品質の契約、V 字モデルの対応表は作らず用語の対応だけ書く）。
 
 ## 7. 影響範囲とフォローアップ
 
@@ -93,3 +92,5 @@ _TODO_: 採択した内容を明確に記載する。
 - Contract-Driven Development: <https://www.infoq.com/articles/contract-driven-development>
 - Only mock types you own: <https://testing.googleblog.com/2020/07/testing-on-toilet-dont-mock-types-you.html>
 - Testing Trophy（静的な検査を土台に置く）: <https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications>
+- Making Components Contract Aware（Beugnard ほか、IEEE Computer、1999）: <https://doi.org/10.1109/2.774917>
+- Specification by Example（Gojko Adzic）: <https://gojko.net/books/specification-by-example/>

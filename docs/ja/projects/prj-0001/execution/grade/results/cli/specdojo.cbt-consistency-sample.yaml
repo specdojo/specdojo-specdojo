@@ -4,18 +4,18 @@ document: specdojo:cbt-consistency-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-consistency-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 92
-graded_at: "2026-12-13T16:50:43.774Z"
-graded_by: opus-review-executor
-content_hash: 97040a0669e2ad64c480941ec5e14acb882764cec3275df8474421b46334ab3f
+verdict: pass
+score: 93
+graded_at: "2026-12-13T18:08:55.102Z"
+graded_by: sol-review-executor
+content_hash: 602ee1ac7962414273c89e23afb511aba88c3402205c5b490166c6fd7b926e71
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 92
+    score: 100
   business:
     score: 100
   architecture:
@@ -42,8 +42,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -75,14 +75,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,52 +103,51 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 2
+  major: 0
+  minor: 3
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-pm-dependency-risk
+    rule: vp-qe-verifiability
     line: 18
     anchor: >-
-      | 本部 API の I/F
-      仕様（売上登録・`ifx-api-kinuya-products.yaml`）の公開した版と変更後の版                                                            |
-      後方互換 | schema の差分検査 | 互換を破る差分 0 件。MAJOR を上げた版は確認の記録があること                              | 正本の変更時         | CI の
-      `openapi-diff` ジョブのレポート   |
+      | 本部 API の I/F 仕様（[[specdojo:ifx-api-sample\|売上登録
+      API]]）の公開した版と変更後の版                                                           | 後方互換 | schema の差分検査 | 互換を破る差分 0
+      件。MAJOR を上げた版は確認の記録があること                              | 正本の変更時         | CI の `openapi-diff` ジョブのレポート   |
     message: >-
-      後方互換の行は `ifx-api-kinuya-products.yaml` の公開版を前提にしていますが、契約一覧ではこの仕様が未同梱で箇所も _UNDECIDED_ のため、比べられる版がありません。この依存を「メモ /
-      将来課題」に影響する行・決まるまでの扱いとともに書くか、商品マスタを決まるまで後方互換の行から外してください。
+      後方互換の合否条件は「互換を破る差分 0 件」を必須とする一方、本文28行目には非互換変更を合意で許す判断があります。窓口確定後に合意済みの MAJOR
+      変更を合格にできるか判断できるよう、差分0件の条件と、対象版・差分を特定した許可記録による例外の関係を明記してください。
     message_ja: >-
-      後方互換の行は `ifx-api-kinuya-products.yaml` の公開版を前提にしていますが、契約一覧ではこの仕様が未同梱で箇所も _UNDECIDED_ のため、比べられる版がありません。この依存を「メモ /
-      将来課題」に影響する行・決まるまでの扱いとともに書くか、商品マスタを決まるまで後方互換の行から外してください。
+      後方互換の合否条件は「互換を破る差分 0 件」を必須とする一方、本文28行目には非互換変更を合意で許す判断があります。窓口確定後に合意済みの MAJOR
+      変更を合格にできるか判断できるよう、差分0件の条件と、対象版・差分を特定した許可記録による例外の関係を明記してください。
   - id: F002
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 36
-    anchor: "| _UNDECIDED_: 結果不明のときの本部の受付照会の操作 | 本部売上登録API の応答と受付結果の扱いの両立性 | 相手の保証が文書にないため行を置かない。照合は人が行い、決まったら両立性の行を足す |"
-    message: >-
-      契約一覧の前提の行「商品マスタの取得の要求・応答」と「印刷の 1
-      回の起動の長さ」（`execution.timeout_seconds`）が、確かめ方の一覧にもメモにもありません。両立性の行を足すか、相手の保証が手に入らない理由と決まるまでの扱いをメモに書いてください。
-    message_ja: >-
-      契約一覧の前提の行「商品マスタの取得の要求・応答」と「印刷の 1
-      回の起動の長さ」（`execution.timeout_seconds`）が、確かめ方の一覧にもメモにもありません。両立性の行を足すか、相手の保証が手に入らない理由と決まるまでの扱いをメモに書いてください。
-  - id: F003
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 5
+    line: 16
     anchor: >-
-      販売管理 CLI の契約一覧（`cbt-contracts`）の行を、[[specdojo:cbt-policy-sample|販売管理 CLI テスト方針]]
-      の契約の整合の段で、どの突き合わせをどの手段で確かめるかを示す。検査は CLI のリポジトリの CI で流し、人の確認の記録はリポジトリの `records/contract-review/` に置く。
+      | レシート印刷コマンド連携仕様の `version_constraint` と、店舗端末に配置する `receipt-print`
+      の版                                                     | 両立性   | schema 検証       | 配置の記録の版が `>=1.0.0 <2.0.0`
+      に入らない検証の失敗 0 件                              | 配置のたび           | CI の `deploy-check` ジョブのレポート   |
+    message: 契約一覧の前提「印刷の引数の渡し方」（`files.inputs`）と「印刷の同時起動」（`execution.max_parallel`）が、確かめ方の一覧にもメモにもありません。各前提について両立性の突き合わせを追加するか、静的に確かめられない理由・影響・相手に前提とする契約のテストへ委ねる扱いをメモに記載してください。
+    message_ja: 契約一覧の前提「印刷の引数の渡し方」（`files.inputs`）と「印刷の同時起動」（`execution.max_parallel`）が、確かめ方の一覧にもメモにもありません。各前提について両立性の突き合わせを追加するか、静的に確かめられない理由・影響・相手に前提とする契約のテストへ委ねる扱いをメモに記載してください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 17
+    anchor: >-
+      | [[specdojo:bac-sample\|業務受入条件]] の BAC-01〜BAC-03、[[specdojo:sac-sample\|システム受入条件]] の `SAC-PERF-01`・`SAC-PERF-02`
+      と、契約一覧の行 | 詳細化   | トレース          | 上位の各項目に契約一覧の行が 1 つ以上あり、存在しない ID の参照とテストの無い契約が 0 件 | commit ごと          | CI の
+      `trace-check` ジョブのレポート    |
     message: >-
-      rulebook は `based_on` に `cbt-contracts` を必須としていますが、sample の Frontmatter の `based_on` に
-      `specdojo:cbt-contracts-sample` がなく、概要もインラインコードで指すだけです。`based_on` に足し、概要の参照を
-      `[[specdojo:cbt-contracts-sample|...]]` の wikilink にしてください。
+      詳細化の対応先が単に「契約一覧の行」とされており、参照先には BAC・SAC 自体を正本とするシナリオ行もあるため、上位項目の再掲だけで条件を満たせます。rulebook 5.1 が求める I/F
+      仕様・部品などの下位契約への分解を確認できるよう、対応先を下位契約の行に限定することを合否条件に明記してください。
     message_ja: >-
-      rulebook は `based_on` に `cbt-contracts` を必須としていますが、sample の Frontmatter の `based_on` に
-      `specdojo:cbt-contracts-sample` がなく、概要もインラインコードで指すだけです。`based_on` に足し、概要の参照を
-      `[[specdojo:cbt-contracts-sample|...]]` の wikilink にしてください。
+      詳細化の対応先が単に「契約一覧の行」とされており、参照先には BAC・SAC 自体を正本とするシナリオ行もあるため、上位項目の再掲だけで条件を満たせます。rulebook 5.1 が求める I/F
+      仕様・部品などの下位契約への分解を確認できるよう、対応先を下位契約の行に限定することを合否条件に明記してください。
 size_metrics:
-  characters: 1937
+  characters: 2244
+  previous_characters: 1937
+  growth_ratio: 1.16
   operations_characters: 0
   operations_ratio: 0

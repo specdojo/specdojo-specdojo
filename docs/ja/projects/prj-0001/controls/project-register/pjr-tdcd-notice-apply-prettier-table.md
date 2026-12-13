@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T05:39:30Z"
+  completed_at: "2026-12-13T06:24:42Z"
+  conclusion: 個票へ書く章の表を prettier の整形どおりにそろえるようにした（cli develop へ取り込み済み）。0.17.1 で公開する
   commit_type: fix
 ---
 
@@ -81,6 +83,10 @@ specdojo:
 ### 5.4. 申し送り
 
 - `typecheck`・`lint-ts`・`test-integration` は親の検証で確かめる。
+
+### 5.5. オーケストレーターの確かめ
+
+- 差分を読み、`register add`（`applyTicketSections`）・`register update`・`--batch`（notice の起票を含む）がすべて `replaceTicketSections` を通って表を整えることを確かめた。親の検証（cli の `typecheck`・`lint-ts`・`test-unit`・`test-integration`）は通った。cli の `feature/prj-0001/notice-table-format` を develop へ `--no-ff` で取り込んだ。
 
 ## 6. 関連ドキュメント
 

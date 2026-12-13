@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: specdojo-orchestrator
   registered_at: "2026-12-13T06:25:32Z"
   due_on: "2026-12-13"
+  completed_at: "2026-12-13T07:12:29Z"
+  conclusion: 0.17.1 を npm へ公開し（latest・provenance・Pages を確認）、npm から入れた版で導入を確かめた
 ---
 
 # PJR-8DSG specdojo 0.17.1 をリリースする

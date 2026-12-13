@@ -43,11 +43,15 @@ specdojo:
 | 4   | npm pack の導入確認（手元）                | specdojo-orchestrator | done    | 0.17.1 の tarball で init・register add（表を含む節が prettier --check を通る）・notice apply --dry-run・exec shorten-run-dirs --dry-run・doctor が通った |
 | 5   | develop への取り込みと PR 本文             | specdojo-orchestrator | done    | cli develop 7cce78f。PR 本文は cli の tmp/release-v0.17.1-pr.md                                                                                           |
 | 6   | WSL の導入確認                             | indie                 | skipped | indie の判断で 0.17.1 でも省いた（2026-12-13）。手元の npm pack の導入確認（作業 4）だけで公開へ進む                                                      |
-| 7   | push・PR・タグ・npm の公開と公開後の確かめ | indie                 | open    | -                                                                                                                                                         |
+| 7   | push・PR・タグ・npm の公開と公開後の確かめ | indie                 | done    | PR・タグ v0.17.1・npm 公開（latest 0.17.1、provenance あり）・Pages deploy を確かめた                                                                     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- cli の CHANGELOG・版（0.17.1）を更新し、check:release（静的検査 11 段・テスト 6,694 件）・npm audit（0 件）・npm pack の導入確認を通して develop（7cce78f）へ取り込んだ。
+- indie が `tools/release/publish.mjs` で PR・タグ `v0.17.1`・npm の公開を進め、stage approve の後、npm の `latest` が 0.17.1 になり、provenance（SLSA v1）が付いていることを確かめた（gitHead 567a800）。公開の workflow と GitHub Pages の deploy も成功した。
+- npm から入れた 0.17.1（`npx -y specdojo@0.17.1`）で、`--version`・`config init`・日本語の表を含む節を書いた `register add`（個票が `prettier --check` を通る）・`doctor` が通ることを空のフォルダーで確かめた。
+- WSL の導入確認は indie の判断で省いた（作業 6）。
+- 残課題: 同じ ID の project を区別する PJR-ERGC は 0.18.0 で扱う。
 
 ## 6. 関連ドキュメント
 

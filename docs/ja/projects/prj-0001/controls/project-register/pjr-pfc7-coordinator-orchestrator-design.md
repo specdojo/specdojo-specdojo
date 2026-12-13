@@ -54,8 +54,54 @@ PJR-M9H2 で、統括オーケストレーター（coordinator-orchestrator）�
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+成果物: cli の `docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`（ID `specdojo:coordinator-orchestrator-guide`、`type: guide`、`status: draft`）を新しく作った。ガイド記述標準の英語名・導入ブロック 3 つ・章番号に合わせ、prettier と markdownlint を通した。
+
+設計の要点（詳細は設計の文書）:
+
+- コマンドは `coordinator` の群として新しく足す。`coordinator collect`（全 project の項目の一覧、表と JSON）・`coordinator plan draft`（計画の decision を `prj-0000` に起票）・`coordinator plan approve`（人の `--by` だけで `register close`、計画の表の sha256 を close の `reason` に残す）・`coordinator grant`（計画の項目に autopilot を付ける）。実行は既存の `rtn-night-approved-register` → `orchestrator night` → `exec run --register`。
+- 読み方: 統括の設定 `coordinator.manages` に、同じリポジトリの project ID と `external_projects` の別名を同じ並びで書き、どちらも Git の refs から読む。`(project_id, repository)` を鍵にし、同じ ID の別のリポジトリの project を取り違えない（ERGC）。
+- 計画と承認: 計画は `prj-0000` の decision とし、新しい種類を足さない（9C2B）。承認は人による `decided` への close。
+- 付与の検査: 相手の側の `register update --autopilot approved --approval-ref prj-0000:PJR-XXXX --by coordinator-orchestrator` が、参照先の decided・人の close・要約値・期限・計画に載っていること・`coordinated_by` の宣言・同時 2 件を確かめる。1 日 10 件は全 project を読む `grant` が数える。許さない操作は、予約名ごとに許す操作の表（登録簿のコマンド）、exec の `--by` で受け付けないこと、統括の agent の設定の 3 か所で止める。
+- 置き場と移し方: specdojo-specdojo の設定例（`prj-0000` と `coordinated_by`）、`project move` の手順で移して `manages`・`coordinated_by`・`external_projects` を書き換える手順、結合テストの観点 6 つ。
+- 上限の案: 統括の起票 1 日 10 件、`derived_from` の連鎖 2 段、計画の案の agent の起動 1 日 1 回。
+
+子の todo の分け方の案（設計の文書の「子の todo の分け方の案」と同じ）:
+
+| 順  | タイトル                                        | 依存 | 難しさ |
+| --- | ----------------------------------------------- | ---- | ------ |
+| 1   | 予約名 `coordinator-orchestrator` と許す操作    | なし | medium |
+| 2   | 管理する project の宣言と `coordinator collect` | なし | hard   |
+| 3   | 実行計画の decision と承認の記録                | 2    | medium |
+| 4   | 承認つきの autopilot の付与                     | 1・3 | hard   |
+| 5   | 統括の本文（skill）と agent の設定              | 4    | medium |
+| 6   | 移せることの結合テスト                          | 2・4 | hard   |
+| 7   | `prj-0000` の初期設定と routine                 | 5    | medium |
+| 8   | 複数の project の dashboard                     | 2    | medium |
+| 9   | 1 日分を通して確かめる                          | 6・7 | medium |
+
+今の実装で確かめた振る舞いと根拠:
+
+- autopilot: `src/register/update-command.ts` の `--autopilot` の検査（todo・issue だけ、`--by`・`--reason` を event に残す）。`src/register/events.ts` の `RegisterEventV1` に承認の参照の欄は無い。
+- 夜間実行: `src/orchestrator/night.ts` の `selectApprovedNightItems`（approved の open の todo・issue を ID 順）と `runNightOrchestrator`（1 つの project だけ、`exec run --register --worktree --post-review --parallel`）、`addDerivedApprovalIssue`（`--by night-orchestrator` の派生の issue）。
+- routine: prj-0001 の `routines/rtn-night-approved-register.yaml`（`enabled: false`、2026-11-28 から停止）と `jobs/job-night-approved-register.yaml`。
+- 予約名: `src/shared/specdojo-members.ts` の `RESERVED_REGISTER_ACTORS`・`resolveRegisterActor`（予約名は操作を問わず通る）・`assertValidExecActor`（exec の `--by` でも通る）。
+- project をまたぐ書き込み: `src/register/cross-project.ts` の `assertCrossProjectMutationAllowed`・`resolveCrossProjectMutationTarget`（`add --commit` だけ。別のリポジトリへの `update` は拒否）。
+- external_projects: `src/register/external-project.ts` の `delegateExternalRegisterAdd`・`repositoryName`（相手の CLI へ委ね `origin_repository` を渡す）、`src/register/derivation.ts` の `externalItemIds`（相手の refs から読む）、`src/register/inbox.ts` の `registerItemOriginProjects`・`registerOriginLabelFromConfig`。
+- `project move`: プロジェクト移行ガイドのとおり `--check` だけ。
+
+src・tests・保護された設定は変えていない。
+
+残課題:
+
+- _UNDECIDED_: 「project ごとに同時 2 件」を、付与して終わっていない項目の数（設計の案）と夜間実行の `--parallel` のどちらで数えるか。案のままだと 1 晩に project ごとに 2 件しか流れないため、子 4 の起票時か実績を見て利用者が決める。
+- _ASSUMPTION_: 計画の要約値は event の既存の `reason` に入れ、event の schema を変えない。専用の欄（`approval_ref`・`plan_digest`）が要れば decision を起票する。
+- 新しいガイドを文書サイトのサイドバー（cli の `packages/docs-site/.vitepress/sidebar-config.ts`）に載せていない。設計の段の文書のため、実装の子の todo で載せるかを決める。
+- prj-0001 の夜間の routine を有効にするかは、子 9 で利用者が決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-m9h2-coordinator-orchestrator|PJR-M9H2]]: 承認の預け方・許す操作・上限・予約名・置き場の決定（根拠）。
+- [[prj-0001:pjr-9c2b-cross-orchestrator-coordination|PJR-9C2B]]: 統括の管理の置き場の決定（根拠）。
+- [[prj-0001:pjr-frty-coordinator-orchestrator|PJR-FRTY]]: 親の epic（追跡先）。
+- [[prj-0001:pjr-ergc-same-project-id-across-repos|PJR-ERGC]]・[[prj-0001:pjr-5425-orchestrator-reads-inbox|PJR-5425]]: 同じ ID の project の区別と受信箱（前提）。
+- cli の `specdojo:coordinator-orchestrator-guide`: この項目の成果物（影響先）。

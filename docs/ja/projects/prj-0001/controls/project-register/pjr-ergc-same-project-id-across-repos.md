@@ -12,6 +12,7 @@ specdojo:
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T05:43:14Z"
+  due_on: "2026-12-17"
   derived_from:
     - PJR-H9JD
     - PJR-5B42

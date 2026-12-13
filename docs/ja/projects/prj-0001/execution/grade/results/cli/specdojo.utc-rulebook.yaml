@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:utc-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/utc-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 95
-graded_at: "2026-11-30T01:35:21.384Z"
-graded_by: opus-review-executor
-content_hash: 5c00f2b51150ea7436ff72f98a4adedcd46f4c4c1e63a39ea13c4433c1f03ecf
+verdict: needs-work
+score: 91
+graded_at: "2026-12-13T08:49:36.779Z"
+graded_by: sol-review-executor
+content_hash: fe30250da8c2951e3e1d7466e44c2a09dcd9f97764bc010d335ba75f0c2cd10a
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 88
   quality:
-    score: 92
+    score: 83
   consistency:
     score: 100
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,8 +103,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 7
+  major: 2
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -126,9 +126,9 @@ findings:
       「template は PJR-WYTX で扱う」としているが PJR-WYTX は 2026-11-29 に done で閉じており template は `undecided` のまま残っているため、template
       の要否判断を追う現行の登録簿項目または判断予定へ書き換えるべきである。
   - id: F003
-    severity: minor
+    severity: major
     rule: vp-arc-conciseness
-    line: 120
+    line: 122
     anchor: "- **悪い例**: 自動化したテストのケースを表に書き写す（テストコードと二重管理になる）。"
     message: >-
       「自動化しないテストのケース」の悪い例「自動化したテストのケースを表に書き写す」は全体方針（9・10 行目）と禁止事項（130
@@ -139,7 +139,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 100
+    line: 102
     anchor: 1. テストを実行して JUnit XML のレポートを出力する（Vitest は `--reporter=junit`）。
     message: >-
       生成の手順の「JUnit XML のレポートを出力する（Vitest は `—reporter=junit`）」は `utc-index`
@@ -150,14 +150,14 @@ findings:
   - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 68
+    line: 70
     anchor: "| 4    | 実行結果のサマリ           | ○    | テストの一覧と自動化しないテストのケース     |"
     message: 「実行結果のサマリ」の集計の形式（区分＝自動化したテスト／自動化しないテストのケース、結果の列と合計）が定められておらず手作業でも生成コマンドでも出力がぶれるため、テストの一覧と同様に列の定義を本文要件に追加すべきである。
     message_ja: 「実行結果のサマリ」の集計の形式（区分＝自動化したテスト／自動化しないテストのケース、結果の列と合計）が定められておらず手作業でも生成コマンドでも出力がぶれるため、テストの一覧と同様に列の定義を本文要件に追加すべきである。
   - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 98
+    line: 100
     anchor: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。"
     message: >-
       生成の手順は `specdojo test-docs generate` による生成を前提とし同コマンドはコマンドリファレンスに存在するが、`specdojo:utc-sample`
@@ -166,6 +166,43 @@ findings:
       生成の手順は `specdojo test-docs generate` による生成を前提とし同コマンドはコマンドリファレンスに存在するが、`specdojo:utc-sample`
       の「生成の前提」は「生成のコマンドは未実装」と書いており Kata 間で矛盾するため、sample の生成の手段をコマンド生成（または手作業を選んだ理由）に揃えるべきである。
   - id: F007
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 83
+    anchor: "| 結果         | レポートの `passed`・`failed`・`skipped`。レポートにないテストは `未実行`            |"
+    message: >-
+      「レポートにないテストは `未実行`」と定めているが、現行の生成処理は `src/test-docs/generate.ts` の `readRecords` でレポートだけを読み、`reports.ts` は JUnit
+      XML の `testcase`
+      だけからテストを作るため、レポートから漏れたテストは一覧にもサマリにも現れない。全テストの列挙と実行結果を突合する入力・手順を対応実装とともに整えるか、検出範囲と代替の確認手順を明記すべきである。
+    message_ja: >-
+      「レポートにないテストは `未実行`」と定めているが、現行の生成処理は `src/test-docs/generate.ts` の `readRecords` でレポートだけを読み、`reports.ts` は JUnit
+      XML の `testcase`
+      だけからテストを作るため、レポートから漏れたテストは一覧にもサマリにも現れない。全テストの列挙と実行結果を突合する入力・手順を対応実装とともに整えるか、検出範囲と代替の確認手順を明記すべきである。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 73
+    anchor: "- 「概要」には、責務のまとまり・根拠仕様・テストコードの場所・依存の扱いを対象の表から写す。"
+    message: >-
+      `utc-index-rulebook` は個別対象固有の対象外・除外理由を `utc-＜term＞`
+      側へ記載するよう求めるが、本書は手書きを自動化しないケースだけに限定し、概要の生成元にも対象外・除外理由を指定していないため、当該情報を保持できる入力項目と転記先を定義するか、上位 rulebook の記載先を揃えるべきである。
+    message_ja: >-
+      `utc-index-rulebook` は個別対象固有の対象外・除外理由を `utc-＜term＞`
+      側へ記載するよう求めるが、本書は手書きを自動化しないケースだけに限定し、概要の生成元にも対象外・除外理由を指定していないため、当該情報を保持できる入力項目と転記先を定義するか、上位 rulebook の記載先を揃えるべきである。
+  - id: F009
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 57
+    anchor: >-
+      | `part_of`  | 集約ドキュメント                                      | 任意 | 内容が多く分割する場合に、`utc-index` の対象の表で term
+      を分け、集約ドキュメントに所属させる |
+    message: >-
+      任意の `part_of` を認めているが、現行の `src/test-docs/render.ts` の `renderTermDocument` は Frontmatter を再構築するときに `part_of`
+      を出力せず、本書にも生成元の指定がないため、集約への所属が再生成で失われる。生成設定または既存 Frontmatter から引き継ぐ経路を定義し、生成処理と整合させるべきである。
+    message_ja: >-
+      任意の `part_of` を認めているが、現行の `src/test-docs/render.ts` の `renderTermDocument` は Frontmatter を再構築するときに `part_of`
+      を出力せず、本書にも生成元の指定がないため、集約への所属が再生成で失われる。生成設定または既存 Frontmatter から引き継ぐ経路を定義し、生成処理と整合させるべきである。
+  - id: F010
     severity: minor
     rule: vp-ops-release-readiness
     line: 14
@@ -177,8 +214,8 @@ findings:
       `specdojo:utc-sample` の整合は解消したが、`recipe`・`template` が `undecided` のままのため、ready 化前に `recipe`・`template` の要否判断（完全
       ID・`not-needed` のいずれか）を済ませる必要がある。
 size_metrics:
-  characters: 4393
-  previous_characters: 4339
-  growth_ratio: 1.01
+  characters: 4409
+  previous_characters: 4393
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

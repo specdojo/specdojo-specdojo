@@ -1,0 +1,49 @@
+---
+specdojo:
+  id: prj-0001:pjr-gk2n-release-v0-17-0
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: high
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-13T00:41:40Z"
+---
+
+# PJR-GK2N v0.17.0（specdojo 0.17.0）を公開する
+
+## 1. 概要
+
+routine の記録の最小化（EKTN）、project 間の受信箱（H9JD）、手元の状態の報告の扱い（1SK1）、grade の worktree の記録のパスの修正（SNAT）、rulebook の書き方の統一（5W18）を含む 0.17.0 を公開する
+
+## 2. 入力
+
+- indie の判断（2026-12-13）: SNAT・H9JD・kata（feature/kata）を 0.17.0 に含める。push の手前まで（手順 1〜8 の取り込みと PR 本文の用意）はオーケストレーターが進め、push・公開は戻ってから承認する
+- WSL の導入確認は利用者が戻ってから行う。オーケストレーターは devcontainer の空のリポジトリで確かめる
+
+## 3. 完了条件
+
+- `cli:CHANGELOG.md` の `## [0.17.0] - <公開日>` に、v0.16.0 の後に close した項目のうち利用者に影響する変更（PJR-EKTN・PJR-H9JD・PJR-1SK1・PJR-SNAT と、rulebook の書き方をそろえた PJR-5W18 の各回・PJR-4TTG）がすべて入り、`## [Unreleased]` が空になっている。
+- `specdojo` の版が 0.17.0 になり、`@specdojo/docs-site`（0.11.0）と docs-lint（0.7.1）は変更が無いため版を変えない。
+- `npm ci`（`packages/*` も）の後に `npm run check:release` と `npm audit --omit=dev --audit-level=high` が通る。
+- `npm pack` した tarball を空のリポジトリに入れ、`init`・`register add`・`exec run --register` と、この版で変えた機能（`config init` の `.gitignore` の報告の除外、`register build` の `pjr-inbox.md`、`orchestrator inbox-triage --dry-run`、`routine publish`）が動く。WSL の導入確認は利用者が行い、結果を個票に記録する。
+- 利用者が `tools/release/publish.mjs` で PR・タグ・npm の公開を進め、npm の `latest` が 0.17.0 になり、provenance と GitHub Pages の deploy の完了を確かめる。
+- npm から入れた 0.17.0 で導入を確かめる。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -59,8 +59,22 @@ tests/src/project/move-check.integration.test.ts の snapshot は listFilesRecur
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+解決内容:
+
+- `cli:src/shared/fs.ts` の `listFilesRecursive` が、`statSync` で `ENOENT` になった項目を飛ばす。それ以外のエラーは投げる。あわせて `exclude` オプションを足した。
+- `cli:tests/src/project/move-check.integration.test.ts` の snapshot は `exclude` で `.git` を辿らない。比べる中身は変えていない。
+- `cli:tests/src/shared/fs.test.ts` を新設した。壊れたシンボリックリンクで消えた項目を再現し、例外にならず残りを返すことと、`exclude` で辿らないことを確かめる。
+
+確認結果: 新設の unit テストは通過した。`typecheck`・`lint-ts`・`test-unit`・`test-integration` は親の検証で確かめる。
+
+再発防止策: 一覧の途中で消える項目があっても例外にならない。
+
+CHANGELOG に書く事項:
+
+- 区分: Fixed。
+- 文案: 「`project move --check` の結合テストが、git の自動の maintenance で消えるロックファイルにより時々落ちる問題を直した（`listFilesRecursive` が一覧の途中で消えた項目を飛ばす）。」
+- 利用者への影響: 内部のファイル一覧の安定化のみで、コマンドの挙動は変わらない。書くかどうかは公開時に判断する。`CHANGELOG.md` は変えていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- なし

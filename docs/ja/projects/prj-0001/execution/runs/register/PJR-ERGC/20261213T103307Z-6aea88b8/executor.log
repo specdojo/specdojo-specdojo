@@ -1,0 +1,31 @@
+PJR-ERGC は完了です。lessons と dojo という 2 つの一時リポジトリの両方に prj-0001 を置く結合テストを足し、通りました。`typecheck`・`lint-ts` と単体・結合テストの全体はまだ流していません。この 4 つと文書の検査は、このあと親の runner が流します。
+
+**区別のしかた**
+- **起票元:** add event に新しい項目 `origin_repository` を足し、`origin_project` と組で残します。中身は起票元のリポジトリのディレクトリ名（例: `coderdojo-lessons-specdojo`）です。これがあれば、受け手と同じ ID の project から来た項目も受信箱に載ります。
+- **受信箱の表示:** 受け手の `external_projects` に起票元を指す別名があれば別名で、無ければ `prj-0001@coderdojo-lessons-specdojo` の形で出します。
+- **`--from`・`derived_from`:** 外部の同じ ID の項目は、受け手から見た別名で `lessons:PJR-XXXX` と書きます。送り手が `--from prj-0001:PJR-XXXX` と書くと、相手の設定から別名を引いて置き換えます。相手に別名が無いときは、取り違えを防ぐため起票前に止まります。
+- **wikilink:** `[[<別名>:<id>]]` で外部の文書を引けるようにしました。手元と外部の両方にある `[[prj-0001:<id>]]` は手元へリンクし、別名の形を示す警告を出します。
+- **今までの記録:** `origin_repository` の無いものは、従来どおり project ID だけで判定します。
+- **古い相手の CLI:** 相手の CLI が `--origin-repository` を持つかは、版の番号ではなく相手の `register add --help` で確かめます。次の版の番号がまだ決まっていないためです。持たない相手には警告して渡しません。この場合、同じ ID の起票元は受信箱に載りません。
+
+**変更したファイル**
+- cli の実装: `src/register/events.ts`、`create-commands.ts`、`cross-project.ts`、`external-project.ts`、`inbox.ts`
+- cli の schema: `docs/specdojo/schemas/v1/register-events.schema.yaml`
+- 文書サイト: `packages/docs-site/.vitepress/external-links.ts`、`config.mts`
+- 文書: 登録簿運用ガイド、設定リファレンス、コマンドリファレンス
+- テスト: `inbox.test.ts`、`external-links.test.ts` に追加し、結合テスト `same-project-id-across-repos.integration.test.ts` を新しく作りました。
+- 個票: 影響範囲、対応結果（設計の判断、確認結果、「CHANGELOG に書く事項」の区分と文案、申し送り）、関連ドキュメントを埋めました。`CHANGELOG.md` は変えていません。
+
+**手元で流した確認**
+- cli `tests/src/register` の単体テスト 31 ファイル（589 件）、文書サイトの `external-links`・`project-nav` のテスト、結合テストの `same-project-id-across-repos`・`external-project`・`derivation-external` は、すべて通りました。
+- 変更したファイルは prettier と markdownlint を通りました。
+
+**判断が要る点**
+- 古い版の `register-events.schema.yaml` で event を検査すると、`origin_repository` は拒否されます。古い CLI でも event 自体は読めます。リリースの際に、CHANGELOG へ「受け手の全 clone の CLI をそろえる」旨の注意を足すかを決めてください。
+- 実例の PJR-TDCD は記録を持たないため、受信箱に載らないままです。遡って直すかを決めてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-ERGC: add events now record origin_repository with origin_project, so an item from a project with the same ID in another repository appears in the inbox. Inbox origins are shown by the receiver's external_projects alias, or as <project>@<repository> when there is no alias. When delegating, --from/--depends-on refs to the caller's own same-ID project are rewritten to the target's alias for the caller; without such an alias the add stops before writing. The docs site resolves [[<alias>:<id>]] and warns about ambiguous project-qualified wikilinks. Records without origin_repository are read as before. The register guide, config reference and command reference are updated, with unit tests and a two-repository integration test. The ticket's response section (including the CHANGELOG draft) is filled in; CHANGELOG.md is unchanged.","handoff":["When releasing, decide whether to add a CHANGELOG migration note telling users to update the CLI on every clone of the receiver: an older register-events.schema.yaml (additionalProperties: false) rejects the new origin_repository field in schema validation, though older CLI code can still read the events (same handling as origin_project in 0.17.0). The proposed CHANGELOG line (category: 不具合修正) is in the ticket's 対応結果 > CHANGELOG に書く事項 subsection.","PJR-TDCD (already filed from coderdojo-lessons-specdojo without origin_repository) still does not appear in the inbox; the user decides whether to fix it retroactively.","The target's support for --origin-repository is detected by probing its `register add --help` instead of a version constant, because the next release number is not decided yet."],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/register (in cli)","status":"passed","summary":"31 files, 589 tests passed"},{"command":"npx vitest run --config vitest.unit.config.ts tests/packages/docs-site/external-links.test.ts tests/packages/docs-site/project-nav.test.ts (in cli)","status":"passed","summary":"docs-site external links and project nav tests passed, including the new alias and ambiguity tests"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/register/same-project-id-across-repos.integration.test.ts tests/src/register/external-project.integration.test.ts tests/src/register/derivation-external.integration.test.ts (in cli)","status":"passed","summary":"New two-repository prj-0001 integration test and existing external register tests passed"},{"command":"npx prettier --check (changed cli src/tests/docs-site/schema files)","status":"passed","summary":"All changed files use Prettier code style"},{"command":"npx markdownlint-cli2 (changed cli docs and the ticket)","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script is not defined in the project repository package.json","reason":"package.json of the project repository has no validate:history-links script"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

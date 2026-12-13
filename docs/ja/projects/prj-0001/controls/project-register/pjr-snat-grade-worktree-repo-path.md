@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -33,13 +33,13 @@ worktree で grade すると、結果と完了条件の path が ../../specdojo-
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                 |
+| ------------ | ---------------------------------------------------- |
+| スコープ     | cli の grade（記録の path・schema の行・ファイル名） |
+| スケジュール | 0.17.0 に含める                                      |
+| コスト       | 小（変更 4 ファイルとテスト 1 件）                   |
+| 品質         | worktree の grade の記録が in-place と一致する       |
+| 関係者       | DEV                                                  |
 
 ## 4. 対応方針
 
@@ -61,8 +61,29 @@ worktree で grade すると、結果と完了条件の path が ../../specdojo-
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 原因
+
+`grade run --worktree` は作業ディレクトリを worktree へ移して走る。`repoRelativePath`（`cli:src/grade/targets.ts`）は `specdojoRootDir()` から数えるため、プロダクトリポジトリの文書の `path` が worktree の場所からの相対（`../../specdojo-cli/…`）になった。完了条件・結果のファイル名のハッシュ（`gradePlanFilename`・`doneCriteriaDetailId`）も同じ関数を使うため別ファイルになった。schema の行は `relative(dirname(記録), resolveSpecdojoPath(...))` で、記録の位置も schema の位置も worktree 側から数えていた。
+
+### 5.2. 直し方
+
+- `cli:src/grade/record-root.ts` を足し、worktree の run の間だけ「worktree の根と元の作業ツリーの根」を保持する。`toRecordPath` は worktree 内のパスを元の作業ツリーの同じ位置へ写し、外側のパスはそのまま返す。
+- `repoRelativePath` を元の作業ツリーの根から数えるようにした。`path`・ファイル名のハッシュが in-place と一致する。
+- 結果と完了条件の schema の行（`renderGradeResult`・`renderDoneCriteriaDetail`）も同じ写しを通す。
+- `runGradeInWorktree` が `chdir` の直後に設定し、`finally` で解除する。読み取りの解決（`resolveSafeMarkdownPath`）と安全確認用の `relativePathFromRoot` は変えていない。
+- テスト `cli:tests/src/grade/record-root.test.ts`: worktree と in-place で path とハッシュが一致すること、同じリポジトリの文書の形が変わらないことを確かめる。
+- 既存の記録は書き換えていない。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `grade run --worktree` が、プロダクトリポジトリの文書の `path`・schema の行・完了条件のファイル名を worktree の場所から数えていたため、in-place と別のファイルができ yaml-pages build が Duplicate document ID で止まっていた。元の作業ツリーから数えるよう直した。
+
+### 5.4. 確認
+
+- `npx tsc --noEmit` と新規テストは通った。`test-integration` 等は親の検証で行う。
+- worktree の grade の通し実行は executor が起動できないため行っていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `prj-0001:pjr-snat-grade-worktree-repo-path`

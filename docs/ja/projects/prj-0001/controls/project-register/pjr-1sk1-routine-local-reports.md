@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1sk1-routine-local-reports
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T00:08:43Z"
+  completed_at: "2026-12-13T00:31:54Z"
+  conclusion: routine 運用ガイド・コマンドリファレンス・設定リファレンスに手元の状態の報告と共有の状態の報告の分け方を書き、config init の既定の除外に見張り・night-orchestrator・trace stale の報告を足した（cli develop c9d1a25）。除外した報告が公開されないことを結合テストで確かめる
 ---
 
 # PJR-1SK1 手元の状態の報告を公開から外す案内と除外の雛形をそろえる

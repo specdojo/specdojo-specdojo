@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qp49-coordinator-plan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T12:04:30Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-13T13:01:48Z"
+  conclusion: coordinator plan draft・plan approve、要約値と期限の検証関数を作り、設計の文書の上限の記述を M9H2 の追記に合わせた（cli feature/coordinator）。register add --commit が予約名をロックの段で拒否する不具合も直した
   derived_from:
     - PJR-FRTY
   depends_on:

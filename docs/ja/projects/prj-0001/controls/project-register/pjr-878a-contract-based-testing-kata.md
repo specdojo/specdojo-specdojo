@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-878a-contract-based-testing-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   registered_at: "2026-12-13T08:32:05Z"
+  completed_at: "2026-12-13T10:23:33Z"
+  conclusion: 選択肢 A（Contract-Based Testing で試験の型を組み直す）。契約は Beugnard の 4 階層、受入はシナリオの契約のテスト、非機能はサービスの品質の契約、V 字モデルの対応表は作らない
   derived_from:
     - PJR-ABY4
 ---

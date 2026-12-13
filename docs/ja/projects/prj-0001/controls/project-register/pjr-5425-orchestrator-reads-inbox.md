@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5425-orchestrator-reads-inbox
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T10:44:39Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-13T11:17:48Z"
+  conclusion: doctor が受信箱の件数を project ごとに出し、運用ガイドで受信箱を読むことを主な経路にした（cli develop 8f4e351）。本文の文案は個票にある
   derived_from:
     - PJR-9C2B
   depends_on:
@@ -63,6 +65,8 @@ specdojo:
 - 読んだ項目は、優先度を決めて着手する、question を起票する、却下するのどれかにする。仕分けた項目は `register triage` で記録して受信箱から外す。
 
 残課題: `npm test` は親の検証に任せる。上記の本文への反映は未実施。
+
+- オーケストレーターの確認（2026-12-13）: `inboxDoctorChecks` が `register build` と同じ `collectRegisterInboxEntries` で数え、0 件の project を出さないこと、単体テストが項目あり・無し・仕分け済みの 3 つの場合を 1 つのテストで確かめていること、運用ガイド・コマンドリファレンス・CHANGELOG の差分、本文の文案（対応結果）を読んで確かめた。親の検証は通った。cli の develop へ --no-ff で取り込んだ（8f4e351）。本文への反映は、利用者の承認のもとオーケストレーターが別に行う。
 
 ## 6. 関連ドキュメント
 

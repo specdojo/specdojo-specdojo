@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-CRPE",
+  "run_id": "PJR-CRPE-20261213T182846Z-2adc19a1",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-13T18:30:11.294Z",
+    "completed_at": "2026-12-13T18:30:31.915Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-crpe-cbt-policy-revise.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/specdojo/recipes/cbt-policy-recipe.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-crpe-cbt-policy-revise.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/specdojo/recipes/cbt-policy-recipe.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": ".../controls/project-register/pjr-crpe-cbt-policy-revise.md    |  2 ++\n .../PJR-CRPE/20261213T182846Z-2adc19a1/pipeline-state.json     | 10 +++++-----\n 2 files changed, 7 insertions(+), 5 deletions(-)\n[cli]\ndocs/ja/specdojo/recipes/cbt-policy-recipe.md | 2 ++\n 1 file changed, 2 insertions(+)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run lint:md",
+      "status": "not_run",
+      "summary": "親の runner が実行する検証のため、executor では実行していない。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-crpe-cbt-policy-revise\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: review\n  priority: high\n  difficulty: medium\n  owner: BA\n  registered_at: \"2026-12-13T17:06:03Z\"\n  due_on: \"2026-12-17\"\n  derived_from:\n    - PJR-ZQB8\n  depends_on:\n    - PJR-FJAR\n---\n\n# PJR-CRPE Contract-Based Testing の型 cbt-policy（テスト方針）の\n… output omitted …\n道具・関門の条件へ足した。\n- smoke の道筋の順序（PJR-FJAR の書き方）は変えていない。`status` は `draft` のまま。rulebook・template は未変更で、直しに rulebook の変更は要らなかった。\n\n2 回目（再 grade の F001 major）: recipe の「テストダブルと環境」の問いに、自分が保証する契約のテストで代役にするのは自分の型・部品で、手の内でない外部の型を直接代役にしていないかを確かめる問いを足した。コツに、間に自分の型を置いてその型を代役にする具体化を足した。1 回目の直し（確認条件の集約、関門の不適合・保留の扱い、5 段）は変えていない。直したのは recipe だけで、rulebook の変更は要らない。\n\n直さなかった finding はない。型の grade の再実行は、run の後にオーケストレーターが行う。\n\n## 6. 関連ドキュメント\n\n- \\[\\[specdojo:cbt-policy-recipe]]\n- \\[\\[specdojo:cbt-policy-sample]]"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: specdojo:cbt-policy-recipe\n  type: recipe\n  status: draft\n  rulebook: specdojo:cbt-policy-rulebook\n  sample: specdojo:cbt-policy-sample\n---\n\n# テスト方針（Contract-Based Testing）作成レシピ\n\nContract-Based Testing Policy Writing Recipe\n\nどの契約をどの段で確かめ、どの関門を通れば先へ進めるかを、テストのレポートから合否を決められる形で書くための作り方を示す。\n\n## 1. このレシピの使い方\n\n- テスト方針は、受入条件・非機能要件・I/F 仕様が約束する品質（Why）を引き継ぎ、確かめる契約の分け方と段ごとの関門（What）を決め、道具・テストダブル・流す頻度・人の確\n… output omitted …\n内容 |\n| - | - |\n| 品質から契約へ | 概要の品質がすべて契約の表に結び付き、契約ごとに正本の ID があるか。空いた升に「該当なし」の理由があり、*TODO* と混ざっていないか |\n| 契約から段へ | 契約の表の各升が、確かめる段か人が確かめるもののどちらかに結び付くか |\n| 段の順序 | 5 段が順にそろい、各行に道具・関門の条件・流す頻度があるか。前段の関門を通ってから次段で合否を決める関係になっているか |\n| 関門の判定 | 自動の関門は、レポートの数値から決められるか。人の確認は、対象の契約 ID と妥当と判断した結果が記録され、不適合・保留の記録では通らないか |\n| 代役と実物 | 代役を使う段ごとに、実物と突き合わせる記録・環境・頻度があるか |\n| 委譲の境界 | ケース・具体値をテストコードに、契約の中身を正本に任せ、本文に写していないか |\n\n## 8. 仕上げチェック\n\n- 契約の表に空欄がない。\n- 「十分に」「適切に」「問題なく」が関門の条件に残っていない。\n- 未決の前提ごとに、影響する章と決まるまでの扱いがある。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 631 file(s), 136 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 110 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 631 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 9ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/specdo\n… output omitted …\n.56s (transform 55%, tests 30%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.17.1 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.17.1 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "recipe の「テストダブルと環境」に、自分の型を代役にする問いとコツ（F001 major）を追加し、個票の対応結果に 2 回目の分を追記した。",
+  "completion_status": "complete",
+  "handoff": [
+    "型の grade の再実行は、run の後にオーケストレーターが行う。",
+    "rulebook の変更は要らなかった。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-CRPE/20261213T182846Z-2adc19a1/executor.log",
+      "bytes": 2065,
+      "truncated": false
+    }
+  ]
+}

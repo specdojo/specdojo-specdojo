@@ -1,0 +1,43 @@
+PJR-555V の結合テストを足しました。executor の手元で 2 件とも通っています。同じ日に 2 つ目の計画を確かめるところまでは済み、残りは親の runner の検証（`npm test`・`test-integration`・`lint:ts`・`typecheck` など）です。
+
+**作ったテスト**（`cli:tests/src/coordinator/move.integration.test.ts`）
+
+一時のディレクトリに 3 つの Git リポジトリを作ります。
+
+- **repo-a**：統括の `prj-0000` と `prj-0001`
+- **repo-b**：`prj-0002` と、`coordinated_by` の無い同じ ID の別の `prj-0001`
+- **repo-c**：移す先
+
+別のリポジトリへの付与は、相手の `dist/specdojo.js`（この cli の src を tsx で起動する入口）に委ねます。移す手順は設計の文書の「新しいリポジトリへ移す」のとおり、ファイルを写して元から `git rm` し、設定を書き換えて行います。
+
+6 つの観点の確かめ方は次のとおりです。
+
+| 観点 | 確かめたこと |
+| --- | --- |
+| 同じ形で読む | repo-a の `prj-0001` と repo-b の `prj-0002` を同じ列で読む |
+| 同じ ID の取り違え | 付与は宣言した repo-a の `prj-0001` にだけ届く。移した後は 2 つの `prj-0001` を別の行で読む |
+| 移した後の読み取り | repo-c からの collect の `ref` の並びが移す前と同じ |
+| 移した後の付与 | 移す前に付けた `approval_ref` を相手の側の検査が repo-c から読める。移した後の計画で repo-a・repo-b の両方へ付与できる |
+| 宣言の誤り | `coordinated_by` の無い project への付与を拒否する。書き方の違う path（`../repo-a/`）で同じ project を指す `manages` を、読む前に止める |
+| 上限と承認 | 承認の無い計画と期限切れを拒否する。上限は移す前に付けた分も数え、移した後の計画の 3 件目を拒否する |
+
+既存の QYGZ・QP49・4H83 の結合テストと重なる確かめは重ねず、テストの冒頭のコメントで参照しました。cli のルートは cwd ではなく `import.meta.url` から求めています。
+
+**手順の不足と設計の文書の修正**（`cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`）
+
+移す先を指す別名を移す前の値（`prj-0000`）と違う名前にすると、移す前に付けた `approval_ref` が統括を指さなくなり、相手の側の検査が拒否します。テストでもこれを確かめました。また、`projects` に `prj-0000` を残したままでは同じ名前の別名を置けません。「新しいリポジトリへ移す」の 3・4 に、別名の名前をそろえることとその理由を足しました。あわせて、冒頭の実装状況の文と「移せることを確かめる結合テストの観点」に、このテストのことを書きました。
+
+**個票**（`docs/ja/projects/prj-0001/controls/project-register/pjr-555v-coordinator-move-test.md`）
+
+作業内容・対応結果・関連ドキュメントを埋めました。作業内容の 3 行目（親の検証）は、executor が実行しないため `open` のまま理由を書いています。`CHANGELOG.md` は変えていません。
+
+**確かめられなかったこと**
+
+- 新しいテストファイルの prettier はサンドボックスで実行できませんでした。commit 時のフック（`prettier --write`）か親の `lint:ts` で確かめる必要があります。
+- 作業用に置いた `tmp/run-int.sh` は削除できずに残っています。`tmp/` は commit から外れます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 つの Git リポジトリで 6 つの観点を確かめる結合テスト cli:tests/src/coordinator/move.integration.test.ts を足し、手元で 2 件とも通った。移す手順で見つかった不足（移す先を指す別名を移す前の coordinated_by.project の値にそろえないと、古い approval_ref が拒否される）を設計の文書の「新しいリポジトリへ移す」に足し、個票の作業内容と対応結果を埋めた。","handoff":["親の検証（npm test・test-integration・lint:ts・typecheck を含む）で、新しいテスト cli:tests/src/coordinator/move.integration.test.ts が通ることを確かめる。個票の作業内容の 3 行目は、それまで open のまま。","新しいテストファイルの prettier はサンドボックスで実行できなかった。commit 時のフック（prettier --write）か親の lint:ts で確かめる。","作業用のスクリプト tmp/run-int.sh が project リポジトリに残っている（tmp/ は commit から外れる）。"],"validations":[{"command":"npx vitest run --root <cli> --config vitest.integration.config.ts tests/src/coordinator/move.integration.test.ts","status":"passed","summary":"cli の vitest で新しい結合テストを実行し、2 tests passed（7.2s）"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-555v-coordinator-move-test.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-555v-coordinator-move-test.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json に script が無い","reason":"project リポジトリの package.json に validate:history-links の script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

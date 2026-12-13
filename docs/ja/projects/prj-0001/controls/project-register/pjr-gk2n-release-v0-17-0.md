@@ -43,6 +43,7 @@ routine の記録の最小化（EKTN）、project 間の受信箱（H9JD）、�
 | 3   | npm ci と check:release・npm audit | specdojo-orchestrator | done | check:release の静的検査 10 段とテスト 6,677 件が通り、npm audit は 0 件（2026-12-13）                                                                                                                                                                         |
 | 4   | npm pack の導入確認（手元）        | specdojo-orchestrator | done | 0.17.0 の tarball で init・register add・register build（pjr-inbox.md）・.gitignore の報告の除外・orchestrator inbox-triage --dry-run・routine publish --help・doctor が通った。exec run --register --dry-run は名簿が無いため実行の手前で止まる（前回と同じ） |
 | 5   | develop への取り込みと PR 本文     | specdojo-orchestrator | done | cli develop d04ebdc。PR 本文は cli の tmp/release-v0.17.0-pr.md                                                                                                                                                                                                |
+| 6   | WSL の導入確認                     | indie                 | open | -                                                                                                                                                                                                                                                              |
 
 ## 5. 対応結果
 

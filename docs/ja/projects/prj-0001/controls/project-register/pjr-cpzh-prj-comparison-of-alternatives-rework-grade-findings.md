@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: PM
   registered_at: "2026-11-15T12:32:36Z"
-  conclusion: 3 回の手直しでカタログの完了条件 4 件をすべて満たした（95 点）。残る F002 は受け入れ、読みやすさの見直しは別の todo で行う
+  completed_at: "2026-12-13T06:04:01Z"
+  conclusion: 採否を左右するセルに根拠を書き、試行の案の選び方を結果表と合わせた。再 grade は 97 点・完了条件 4 件中 4 件。残る F003 は利用者の判断で受け入れた
   commit_type: docs
   commit_scope: pm
   approach: fully-guided

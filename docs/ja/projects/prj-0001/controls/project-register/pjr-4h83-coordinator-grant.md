@@ -32,7 +32,13 @@ register update --approval-ref と project・リポジトリをまたぐ委譲�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `register update` に `--approval-ref <project>:PJR-XXXX` が足され、`--by coordinator-orchestrator` の `--autopilot approved` では必須になる。参照は event に残る（event の schema に欄を足すか既存の欄に入れるかを executor が決め、理由を対応結果に書く）。
+- 相手の側（項目のある project の `register update`）が、設計の文書の「付与のときの検査」のうち次を確かめ、どれかに当たらなければ記帳の前に終了コード 1 で拒否する: 参照先が `decided` で close の主体が名簿の人、要約値が一致（QP49 の関数を使う）、期限内、対象の `ref` と `repository` が計画の表にある、相手の project の設定の `coordinated_by` が参照先の project と同じ、対象が todo・issue で `open`、依存が止めていない。参照先の計画は `coordinated_by` の宣言から統括の登録簿の Git の refs を引いて読む（同じリポジトリでも別のリポジトリでも同じ形）。
+- 同じリポジトリの別の project・別のリポジトリの project へ、`register update --autopilot approved --approval-ref` を委ねる入口がある（今は `add` だけが別の project へ書ける）。許すのは `coordinator-orchestrator` の `--autopilot approved|-` と `--approval-ref` だけで、ほかの `update` は今までどおり拒否する。別のリポジトリへは `register add` と同じく相手の CLI に委ね、相手の CLI が `--approval-ref` を持たなければ警告して渡さない。
+- `coordinator grant --project <統括の project> --plan <計画の ID> [--dry-run]` が、計画の各項目に付与を 1 件ずつ委ね、`granted`・`skipped`・`refused` と理由を出す。上限は統括の設定 `coordinator.limits.daily_autopilot`（既定 10）を読み、その日に `coordinator-orchestrator` が付与した数（管理する全 project の event から数える）が上限に届いたら残りを `refused` にする。同時の数の上限は設けない（PJR-M9H2 の追記）。QP49 の固定値 `PLAN_DAILY_LIMIT` も同じ設定を読むように直す。
+- 単体テストと結合テスト（一時の 2 つの Git リポジトリ）で、付与の成功、承認の無い計画・要約値の不一致・期限切れ・人でない close・計画に無い項目・`coordinated_by` の不一致・open でない項目・依存の止まり・11 件目の拒否、同じ ID の別のリポジトリの project を取り違えないことを確かめている。
+- コマンドリファレンス（`register update --approval-ref`、`coordinator grant`）、設定リファレンス（`coordinator.limits`）、設計の文書の該当の節が直されている。
+- 親の検証（`npm test` を含む）が通る。`CHANGELOG.md` は変えず、対応結果に区分と行の文案を書く。
 
 ## 4. 作業内容
 

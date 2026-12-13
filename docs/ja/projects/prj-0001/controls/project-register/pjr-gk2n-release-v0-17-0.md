@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T00:41:40Z"
+  completed_at: "2026-12-13T03:45:02Z"
+  conclusion: 0.17.0 を npm へ公開し（latest・provenance・Pages を確認）、npm から入れた版で導入を確かめた
 ---
 
 # PJR-GK2N v0.17.0（specdojo 0.17.0）を公開する

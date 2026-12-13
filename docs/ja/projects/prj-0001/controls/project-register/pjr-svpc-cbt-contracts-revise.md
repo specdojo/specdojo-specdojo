@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-svpc-cbt-contracts-revise
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-13T17:03:30Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-13T18:19:06Z"
+  conclusion: cbt-contracts の 4 文書を grade とレビューの指摘で手直しした（1 回目）。再 grade（run cbt-r1-regrade）で 4 文書とも pass（rulebook 98・sample 93・recipe 97・template 100）、major なし、rulebook・sample は 5,000 字以内。残る minor 9 件は ready に上げる前の回で扱う
   derived_from:
     - PJR-ZQB8
 ---

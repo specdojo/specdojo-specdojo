@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gzhn-coordinator-actor
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T12:03:55Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-13T12:35:56Z"
+  conclusion: 予約名 coordinator-orchestrator と予約名ごとの許す操作の表を足し、exec の --by では拒否するようにした（cli feature/coordinator）。操作名を渡さないコマンドは既定で拒否する。本文の文の案は、統括の本文（V6A8）と合わせて反映する
   derived_from:
     - PJR-FRTY
 ---

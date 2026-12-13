@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-fc4n-move-check-flaky-maintenance-lock
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-13T01:35:19Z"
+  completed_at: "2026-12-13T04:02:56Z"
+  conclusion: listFilesRecursive が一覧の途中で消えた項目を飛ばし、move-check の snapshot は .git を辿らない
 ---
 
 # PJR-FC4N project move --check の結合テストが .git の maintenance.lock の消滅で時々落ちる

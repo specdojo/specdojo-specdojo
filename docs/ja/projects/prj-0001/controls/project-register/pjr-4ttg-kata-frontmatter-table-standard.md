@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T15:00:35Z"
-  conclusion: 標準に章の名前・推奨 Frontmatter 項目の表の形・禁止事項の表の形を書き、bac・bdd・cdfd-d2 を手本として書き換えた（cli feature/kata e3a28ac）。残りの対象は対応結果の一覧のとおり
+  completed_at: "2026-12-13T00:30:21Z"
+  conclusion: "2 回目: 2 章の名前に「用語定義」を足し（3 つから選ぶ・2 章に規則を置かない）、stsd・sch・ifd-mermaid・stsd-mermaid・cdfd-d2・cdfd-mermaid の 2 章を改めて規則を記述ガイドへ移した（cli feature/kata 9cc9a7e）"
   derived_from:
     - PJR-5W18
   commit_type: docs

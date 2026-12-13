@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-13T22:48:25Z"
+  completed_at: "2026-12-13T22:54:33Z"
+  conclusion: cli の catalog-build の glob を docs/ja/projects/** に絞った（a464acf、develop 84faa11）
   derived_from:
     - PJR-KV9V
 ---

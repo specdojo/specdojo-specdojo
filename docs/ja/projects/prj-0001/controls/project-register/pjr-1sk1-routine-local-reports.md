@@ -28,7 +28,13 @@ routine 運用ガイド・コマンドリファレンス・設定リファレン
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:docs/ja/specdojo/guides/routine-operation-guide.md` に、routine の報告を「手元の状態の報告」（その clone の作業ツリー・実行の記録を読んで書く報告）と「共有の状態の報告」に分ける考え方を書く。手元の状態の報告は lease を取らず clone ごとに流し、`.gitignore` で外して `routine publish` で公開しない。`routine publish` で公開するのは共有の状態の報告だけとする。origin の状態の検査（統合テストなど）は CI に任せる。見張り（watch-scan）・night-orchestrator・`trace stale --report` の報告は手元の状態の報告であること、Job が書く報告はその Job の中身で決めることを書く。
+- 同じガイドに、すでに追跡している報告は登録簿の守り（`register branch-guard`）の範囲のため統合ブランチで index から外せず、追跡を続ける（新しい報告だけが除外で手元に残る）ことを書く。
+- `cli:docs/ja/specdojo/references/command-reference.md` の `routine publish` の節と、`cli:docs/ja/specdojo/references/specdojo-config-reference.md` の `sync`（報告のブランチ）の説明を、上の扱いに合わせる。
+- `config init` が `.gitignore` へ足す既定の除外（`src/shared/specdojo-gitignore.ts`）に、見張り・night-orchestrator・trace stale の報告の置き場（`docs/**/execution/reports/watch-scan/`・`docs/**/execution/reports/night-orchestrator/`・`docs/**/execution/reports/trace-stale/`）を足す。任意の `execution_path` の配置でも同じ報告の置き場が除外されるようにする。既定の除外の一覧を確かめている単体テストを合わせる。
+- 除外した報告が `routine publish` の対象にならないこと（git status に出ない報告は公開されない）を、結合テストで確かめる。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 親の検証で `typecheck`・`lint-ts`・`test-unit`・`test-integration`（cli）と文書の検査が通る。
 
 ## 4. 作業内容
 

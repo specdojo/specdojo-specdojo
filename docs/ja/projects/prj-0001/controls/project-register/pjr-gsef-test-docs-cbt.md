@@ -24,6 +24,7 @@ PJR-7GYB で別項目にした生成の作り直し。生成する文書の形�
 ## 2. 入力
 
 - PJR-7GYB（2026-12-14、indie 承認）で、test-docs generate は今の形で残し、作り直しは別の todo で扱うと決めた
+- PJR-KV9V の残課題: 要求の ID の tag の書式（@req:`<要求文書ID>`:`<項目ID>`）の正本を trc-requirements-to-tests-rulebook から CBT の型（cbt-test-code など）へ移すかも、ここで合わせて決める
 
 ## 3. 完了条件
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kv9v-cbt-switchover
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-13T22:18:55Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-13T23:06:26Z"
+  conclusion: 13 種類（rulebook・sample の 26 ファイル）を deprecated にし CBT への案内を入れ、カタログの雛形・prj-0001 のカタログ・文書の参照を CBT の 5 種類へ切り替えた。test-docs は注記だけ。pm-review-viewpoints・nfr の sample の stc 参照・tag の書式の正本は理由つきで残し、残課題は別項目
   derived_from:
     - PJR-7GYB
 ---

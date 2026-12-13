@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-crpe-cbt-policy-revise
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-13T17:06:03Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-13T18:33:09Z"
+  conclusion: cbt-policy の recipe と sample を 2 回の手直しで直した。再 grade で recipe は pass 100（finding なし、2 回目）、sample は pass 100（1 回目）。rulebook・template は 100 のまま触れていない
   derived_from:
     - PJR-ZQB8
   depends_on:

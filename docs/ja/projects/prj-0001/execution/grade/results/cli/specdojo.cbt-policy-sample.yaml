@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:cbt-policy-sample
+path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-policy-sample.md
+target: kata
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 91
+graded_at: "2026-12-13T11:03:00.810Z"
+graded_by: sol-review-executor
+content_hash: 937a8e891cc76d3c4a9c247c99fa3f4340466acb583f17f95911bd7fff8fd756
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 94
+  planning:
+    score: 92
+  business:
+    score: 83
+  architecture:
+    score: 92
+  usability:
+    score: 100
+  implementation:
+    score: 100
+  quality:
+    score: 75
+  consistency:
+    score: 100
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 3
+    score: 75
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 2
+    score: 50
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-qe-kata-conformance:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 3
+    score: 75
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 5
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 34
+    anchor: "- 開発環境では検証用 DB に実接続し、印刷はテストダブルにする。検証環境では店舗プリンタの検証機に実接続する。本番の業務記録には接続しない。"
+    message: >-
+      参照先の CLI 仕様では商品マスタ取得と売上登録に本部 API を使うが、環境方針には DB とプリンタしかなく、API の実接続・テストダブル・対象外のどれを選ぶか不明である。後続の環境準備と日程を判断できるよう、API
+      の扱いと必要な依存先を示す。
+    message_ja: >-
+      参照先の CLI 仕様では商品マスタ取得と売上登録に本部 API を使うが、環境方針には DB とプリンタしかなく、API の実接続・テストダブル・対象外のどれを選ぶか不明である。後続の環境準備と日程を判断できるよう、API
+      の扱いと必要な依存先を示す。
+  - id: F002
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 26
+    anchor: >-
+      | 相手に前提とする契約のテスト | `receipt-print` の終了コードと結果 JSON                          | vitest、契約の記録
+      `kinuya-receipt-print-contract`、店舗プリンタの検証機 | 契約の記録に対する検証の失敗 0 件                                             | 記録へは
+      commit ごと、検証機へは夜間        |
+    message: >-
+      相手に前提とする契約の検証対象が receipt-print だけで、参照先の CLI 仕様にある本部売上登録の受付確認・受付結果不明時の扱いを確かめる段が示されていない。会計の維持を印字失敗時だけで判断しないよう、本部 API
+      の検証を段に割り当てるか、別方針で保証する範囲と参照先を明示する。
+    message_ja: >-
+      相手に前提とする契約の検証対象が receipt-print だけで、参照先の CLI 仕様にある本部売上登録の受付確認・受付結果不明時の扱いを確かめる段が示されていない。会計の維持を印字失敗時だけで判断しないよう、本部 API
+      の検証を段に割り当てるか、別方針で保証する範囲と参照先を明示する。
+  - id: F003
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 34
+    anchor: "- 開発環境では検証用 DB に実接続し、印刷はテストダブルにする。検証環境では店舗プリンタの検証機に実接続する。本番の業務記録には接続しない。"
+    message: 本番の業務記録には接続しないと定める一方、28行目では店舗端末に配置した版で会計を確定する。両条件を満たす接続先が不明なため、smoke 時に使う検証用データ領域または接続設定を示す。
+    message_ja: 本番の業務記録には接続しないと定める一方、28行目では店舗端末に配置した版で会計を確定する。両条件を満たす接続先が不明なため、smoke 時に使う検証用データ領域または接続設定を示す。
+  - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 24
+    anchor: >-
+      | 契約の整合                   | 型と schema の一致、`receipt-print` の版の制約、シナリオの妥当性 | 型検査、schema
+      検証、店主代表によるシナリオの確認                        | 型検査・schema 検証の失敗 0 件、BAC-01〜BAC-03 を店主代表が確かめた記録がある | commit
+      ごと（妥当性はシナリオを変えたとき） |
+    message: >-
+      確認対象に receipt-print の版の制約を挙げているが、関門条件は型検査・schema 検証・シナリオ確認記録だけで、実行する版が制約に適合することを要求していない。版制約への適合確認を関門条件に加え、schema
+      が正しくても対象版が不適合なら不合格になるようにする。
+    message_ja: >-
+      確認対象に receipt-print の版の制約を挙げているが、関門条件は型検査・schema 検証・シナリオ確認記録だけで、実行する版が制約に適合することを要求していない。版制約への適合確認を関門条件に加え、schema
+      が正しくても対象版が不適合なら不合格になるようにする。
+  - id: F005
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 11
+    anchor: >-
+      | 階層           | 自分が保証する契約（販売管理 CLI）                                           |
+      相手に前提とする契約（`receipt-print`）                      | 正本                                 |
+    message: >-
+      契約表の外部依存が receipt-print に限定され、適用先の clis-sample が使う本部商品マスタ・売上登録 API との契約が分類されていない。CLI 全体のテスト方針を示す完成例として整合するよう、API
+      の保証・前提と正本を追加するか、この sample が扱う範囲と別方針への接続を明示する。
+    message_ja: >-
+      契約表の外部依存が receipt-print に限定され、適用先の clis-sample が使う本部商品マスタ・売上登録 API との契約が分類されていない。CLI 全体のテスト方針を示す完成例として整合するよう、API
+      の保証・前提と正本を追加するか、この sample が扱う範囲と別方針への接続を明示する。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 15
+    anchor: >-
+      | 同期           | 会計を確定してから印刷を頼む。印字に失敗しても会計を取り消さない             | 同時起動は店舗端末全体で 1 件、1 回の起動は 30 秒まで        | CLI
+      仕様、印刷コマンド連携仕様       |
+    message: 30秒の起動上限を相手に前提とする契約だけに置いているが、参照先の印刷コマンド連携仕様では、呼び出し元が30秒で子プロセスとその子孫を終了し、結果不明時の自動再試行を止める責務を持つ。この呼び出し元の保証と検証する段を示し、相手が時間内に終了する前提だけで済ませないようにする。
+    message_ja: 30秒の起動上限を相手に前提とする契約だけに置いているが、参照先の印刷コマンド連携仕様では、呼び出し元が30秒で子プロセスとその子孫を終了し、結果不明時の自動再試行を止める責務を持つ。この呼び出し元の保証と検証する段を示し、相手が時間内に終了する前提だけで済ませないようにする。
+  - id: F007
+    severity: minor
+    rule: vp-ops-operability
+    line: 28
+    anchor: >-
+      | smoke                        | 店舗端末に配置した版で、会計確定 → 印字 → 記録の照合が通るか     | vitest の
+      `kinuya-smoke`、店舗端末                                       | 失敗 0
+      件。失敗したら前の版に戻す                                             | 配置のたび                                  |
+    message: 配置ごとの smoke で会計確定と印字を行うが、試験取引の識別方法と、次回実行に向けたデータの扱いがない。本番業務記録への非接続方針を守って継続実行できるよう、検証用取引の準備・識別・後処理の手順または参照先を示す。
+    message_ja: 配置ごとの smoke で会計確定と印字を行うが、試験取引の識別方法と、次回実行に向けたデータの扱いがない。本番業務記録への非接続方針を守って継続実行できるよう、検証用取引の準備・識別・後処理の手順または参照先を示す。
+size_metrics:
+  characters: 2223
+  operations_characters: 0
+  operations_ratio: 0

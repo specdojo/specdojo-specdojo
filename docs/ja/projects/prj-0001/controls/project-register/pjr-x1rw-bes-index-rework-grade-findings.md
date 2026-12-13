@@ -57,7 +57,7 @@ specdojo:
 | 3   | 2026-11-16 の再 grade の指摘を取り込んで直す（次の回）                   | ARC                   | done | 2026-11-17 executor が実施（対応結果の次の回を参照）                           |
 | 4   | 直した後に grade し直して結果を書く（次の回）                            | ARC                   | done | 2026-11-17 needs-work 90、2026-12-13（P003）needs-work 87。PO・QE の証跡が残る |
 | 5   | 2026-12-13 の回: PO の範囲の承認の記録と、範囲・カタログの書き方の手直し | ARC                   | done | executor が実施（cli feature/kata ad92123・prj-0001 b39dfb0f）                 |
-| 6   | 2026-12-13 の回の後に grade し直して結果を書く                           | specdojo-orchestrator | open | -                                                                              |
+| 6   | 2026-12-13 の回の後に grade し直して結果を書く                           | specdojo-orchestrator | done | needs-work 85、DC-002（PO）を満たした。未達は DC-003 ARC・DC-004 QE            |
 
 ## 5. 対応結果
 

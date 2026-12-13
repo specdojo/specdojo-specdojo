@@ -8,10 +8,12 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-frontmatter-table
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-12T14:59:58Z"
+  completed_at: "2026-12-13T00:30:54Z"
+  conclusion: rulebook 108 件の章の名前・推奨 Frontmatter 項目の表・禁止事項の表を決まりどおりにそろえた（cli feature/kata）。残りは PJR-RSPH
 ---
 
 # PJR-5W18 rulebook の章の形と名前をそろえる（Frontmatter の表・禁止事項の表・章の名前）

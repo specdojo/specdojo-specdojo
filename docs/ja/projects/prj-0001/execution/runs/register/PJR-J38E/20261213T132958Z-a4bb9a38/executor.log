@@ -1,0 +1,25 @@
+`coordinator dashboard` コマンドを追加しました。管理する project をまたぐ進み具合を、`coordinator collect` の結果から Markdown の表で出します。新しい単体テスト 3 件は通り、prettier と eslint も通りました。`npm test` を含む親の検証は、executor の範囲外なので未実行です。
+
+- **方式の判断**: 既存の `dashboard build` は 1 つの project の生成物を作る仕組みで、リポジトリをまたいで読めません。そのため広げず、`collect` と同じ読み方を使う別のコマンドにしました。この理由は個票の対応結果とリファレンスに書いてあります。
+- **使い方**: `--project`、`--today <YYYY-MM-DD>`、`--format table|json` が使えます。何も書き込みません。
+- **表示内容**:
+  - project ごとに、`open`・`in-progress`・`waiting`・`review` の件数を出します。
+  - 期限超過、依存で止まっている項目、autopilot が approved の項目は、件数と ref を併記します。
+  - 受信箱の未仕分けは件数だけを出します。
+  - 同じ ID の project が別のリポジトリにあっても、別の行になります。
+  - 読めない project は理由を行に出し、終了コードは 2 です。
+- **文書**: コマンドリファレンスに 21.4 節を足し、設計ガイドのコマンド表に 1 行足しました。
+- **個票**: `pjr-j38e-coordinator-dashboard.md` の作業内容と対応結果を埋めました。親の検証の行だけ `open` のままで、理由は「親 runner が実行する」と書いてあります。`CHANGELOG.md` は変えず、区分 `Added` と行の文案を対応結果に書きました。
+- **変更ファイル**:
+  - `cli:src/coordinator/dashboard.ts`（新規）
+  - `cli:src/commands/coordinator.ts`
+  - `cli:tests/src/coordinator/dashboard.test.ts`（新規）
+  - `cli:docs/ja/specdojo/references/command-reference.md`
+  - `cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`
+  - 個票 `pjr-j38e-coordinator-dashboard.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"coordinator dashboard コマンドを cli に追加し、単体テスト・リファレンス・設計ガイド・個票を更新した。親の検証は親 runner が実行する。","handoff":["方式: 既存の dashboard build は広げず、collect の結果を使う新コマンド coordinator dashboard を追加した（理由は個票の対応結果に記載）。","CHANGELOG.md は変更していない。区分 Added、行案: `coordinator dashboard`: 管理する project をまたぐ進み具合（状態別の件数・期限超過・依存で停止・autopilot・受信箱）を表で出す。","親の検証（npm test を含む）は親 runner の実行を待つ。cli の変更は --integration-branch cli=feature/coordinator で統合する。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/coordinator/dashboard.test.ts","status":"passed","summary":"3 tests passed"},{"command":"npx eslint src/coordinator/dashboard.ts src/commands/coordinator.ts tests/src/coordinator/dashboard.test.ts","status":"passed","summary":"no findings"},{"command":"npx prettier --write (changed files)","status":"passed","summary":"all unchanged"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

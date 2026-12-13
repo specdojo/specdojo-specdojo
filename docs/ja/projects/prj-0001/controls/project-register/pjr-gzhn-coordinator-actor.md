@@ -39,14 +39,41 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                        | 担当 | 状態 | メモ                                                                                                    |
+| --- | --------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------- |
+| 1   | 予約名と許す操作の表を `src/shared/specdojo-members.ts` に足す              | DEV  | done | `RESERVED_ACTOR_PERMISSIONS`・`assertRegisterActorMayPerform`。exec は `assertValidExecActor` で拒否    |
+| 2   | 登録簿の `add`・`update` に操作を渡し、他の操作は既定で拒否する             | DEV  | done | `registerEventActor(opts, operation)`。操作を渡さない呼び出しは `coordinator-orchestrator` に拒否される |
+| 3   | 単体テストを足す                                                            | DEV  | done | `tests/src/shared/specdojo-config.test.ts`                                                              |
+| 4   | コマンドリファレンス・登録簿運用ガイド・exec 運用ガイドの予約名の説明を直す | DEV  | done | 3 文書                                                                                                  |
+| 5   | 親の検証（`npm test` など）                                                 | DEV  | open | executor では実行しない。親 runner が実行する                                                           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実装（cli の `feature/coordinator` で統合する）:
+
+- `RESERVED_REGISTER_ACTORS` に `coordinator-orchestrator` を追加。予約名ごとの許す操作の表 `RESERVED_ACTOR_PERMISSIONS` を持つ形にし、既存の 3 つは全操作を許す。
+- `coordinator-orchestrator` は、他の project への `add`（todo・question・note）、`update` の autopilot だけの変更、統括の project の中の epic・decision・todo の `add` と `update` だけを通す。他の操作は、操作を渡さない呼び出しも含めて、記帳の前に例外（終了コード 1）で拒否する。
+- 統括の project は、設定の project に `coordinator` の宣言があるかで判定する。宣言の形は設計の別の子で足すため、今は存在の有無だけを見る。
+- `assertValidExecActor` は `coordinator-orchestrator` を拒否し、エラーの一覧にも並べない。
+- 単体テストで、許す操作・拒否する操作・既存の予約名・exec での拒否を確認した（`specdojo-config.test.ts` 43 件が通る）。
+- 文書: `command-reference.md`・`register-operation-guide.md`・`exec-operation-guide.md` の予約名の説明を直した。
+
+`CHANGELOG.md` の区分と文案（変更しない）:
+
+- 区分: Added
+- 文案: `register` の `--by` に予約名 `coordinator-orchestrator` を追加し、予約名ごとに許す操作を絞る仕組みを導入（`exec` の `--by` では受け付けない）。
+
+オーケストレーターの本文の `--by` の予約名の記述に足す文の案（本文と各環境のラッパーは保護された設定のため人が反映する）:
+
+- 「`--by` の予約名には、統括オーケストレーター用の `coordinator-orchestrator` がある。許す操作は、他の project への `add`（todo・question・note）、autopilot だけの `update`、統括の project の中の epic・decision・todo の `add` と `update` に限る。`exec` の `--by` では使えない。」
+
+残課題:
+
+- 親の検証（`npm test` を含む）は親 runner が実行する。
+- 登録簿の他のコマンド（transition など）は操作名を渡していない。既定で拒否されるため、エラーの文の操作名は `(unspecified)` になる。必要なら各コマンドの名前を渡す。
+- 設計の文書の「現状」の表（`coordinator-orchestrator-guide`）は、今回の実装で古くなった記述（予約名は操作を問わず通る等）を含む。設計の正本のため触れていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `specdojo:coordinator-orchestrator-guide`
+- [[prj-0001:pjr-gzhn-coordinator-actor]]

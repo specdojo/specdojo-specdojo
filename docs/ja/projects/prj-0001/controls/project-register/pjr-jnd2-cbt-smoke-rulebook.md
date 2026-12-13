@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: hard
   owner: BA
@@ -41,14 +41,47 @@ cbt-policy に沿って、smokeの型の rulebook を作る。中身: 配置し�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                              | 担当               | 状態 | メモ                                                                                                                               |
+| --- | ----------------------------------------------------------------------------------------------------------------- | ------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | cbt-policy・cbt-contracts と、引き継ぎ元の stc・atc（対象別と index）・tsp-index を読み、smoke の型の範囲を決める | BA                 | done | 引き継いだもの・引き継がなかったものは対応結果に書いた                                                                             |
+| 2   | cli に `docs/ja/specdojo/rulebooks/cbt-smoke-rulebook.md` を新しく作る                                            | BA                 | done | `status: draft`、`sample` は `specdojo:cbt-smoke-sample`、`recipe`・`template` は `undecided`                                      |
+| 3   | 新しい rulebook を足すと直す一覧を直す                                                                            | BA                 | done | cli の `pm-review-viewpoints.yaml` の `confirmed_default` 2 か所（`vp-ba-business-value`・`vp-arc-single-responsibility`）に足した |
+| 4   | 字数を確かめ、整形する                                                                                            | BA                 | done | 空白・frontmatter・表の区切り行を除いて約 3,300 字（上限 5,000 字）。prettier で整形                                               |
+| 5   | 型の grade                                                                                                        | オーケストレーター | open | 個票の完了条件どおり run の後にオーケストレーターが流す。executor は行わない                                                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- cli に `specdojo:cbt-smoke-rulebook`（`docs/ja/specdojo/rulebooks/cbt-smoke-rulebook.md`、`status: draft`）を新しく作った。章は Rulebook 記述標準の標準章構成（全体方針・位置づけ・ファイル命名・ID規則・推奨 Frontmatter 項目・本文要件・記述ガイド・禁止事項）に合わせた。
+- 成果物 `cbt-smoke` の本文は、概要・道筋・関門の条件・環境とテストのデータ・メモ / 将来課題とした。道筋は 1 行 1 本の表（道筋・通る部品と相手・観測点・根拠の契約・テストの置き場）で、主要な業務の成果ごとに最短の 1 本、配置した部品と相手を全体で 1 回以上通すことを最小の基準にした。
+- 契約・段・関門・smoke テストの定義は cbt-policy を参照し、言い直していない。下位の用語は新しく作らず、ケースの一覧を書き写さず、工程ごとの章を立てていない。記述ガイドは本文の 3 つの章（道筋・関門の条件・環境とテストのデータ）ごとに判断の基準と良い例・悪い例を置いた。
+- cli の `docs/ja/specdojo/defaults/pm-review-viewpoints.yaml` の `confirmed_default` 2 か所に `specdojo:cbt-smoke-rulebook` を足した。cbt を参照するほかの一覧（成果物カタログ・テストなど）は cli に無いことを確かめた。
+
+### 5.2. 引き継いだ内容
+
+- stc-index の「総合テスト共通の境界/環境の扱い」から: 環境の版と設定の固定、テストのデータの namespace・初期化・後始末の共通化、DB の状態・ログの相関 ID などの観測点、CI run・レポートの証跡。
+- atc-index の「受入テストの環境/データ/外部依存の扱い」から: リリース候補の版（ビルド番号・タグ）と結果の紐づけ、値の列挙をデータセットの ID の参照へ寄せること、本番の業務記録への影響を排除すること。atc の「未実施・判定保留を pass に数えない」を、`skip`・未実行・再実行で通ったテストを合格に数えない関門の条件にした。
+- atc-index の条件の立て方の「代表（業務成果が成立する最短経路）」を、道筋を主要な業務の成果ごとに最短の 1 本にする基準にした。
+- tsp-index のスモークの定義（基本動作の成立を確かめる簡易テスト）は、cbt-policy が ISTQB の定義を参照するため、そちらに従った。
+
+### 5.3. 引き継がなかった内容と理由
+
+- stc・atc の生成したビュー（テストの一覧・実行結果のサマリ・生成の手順、`test-docs generate`）: ケースと結果の正本はテストコードとレポートで、smoke の文書は道筋の要約だけを持つため。
+- stc・atc の優先度（P0〜P2）と優先度別の合格基準: smoke の関門は cbt-policy の既定で失敗 0 件のため、優先度で分けない。
+- stc・atc の要求の tag（`@req:`）と `relations.verifies`・utc・itc・etc の対象の表・trc-requirements-to-tests: 契約と正本の対応は契約一覧と契約の整合性の確認の型が扱う。smoke は「根拠の契約」の列で参照するだけにした。
+- stc・atc の自動化しないケース（`case_id`・手順・証跡）と atc の判定の流れ・条件付き受入: 人が確かめるものは cbt-policy の「人が確かめるもの」が扱い、受入はシナリオの契約のテストの段（PJR-878A の決定で smoke と分けた）のため。
+- stc・atc の観点・条件の立て方、分割の基準、対象外の表、テストコードの共通規則と imp-test: 分岐・異常・境界は前の段で確かめ smoke に入れないため、またテストコードの書き方はテストの実装の型（PJR-6M34）が扱うため。
+- stc の外部依存の sandbox・スタブでの再現: smoke は配置した環境が実際につなぐ先で確かめるため、テストダブルで流すことを禁止事項にした。
+
+### 5.4. 残課題
+
+- 型の grade は run の後にオーケストレーターが流す。sample（`specdojo:cbt-smoke-sample`）・recipe・template は PJR-1D7Y の schedule で作る。
+- cli の `docs/ja/specdojo/defaults/generated/pm-review-viewpoints.md` は git 管理外の生成物のため直していない。表示を合わせるには yaml-pages を作り直す。
+- 親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test` を含む）は runner が流す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-878a-contract-based-testing-kata|PJR-878A]]（Contract-Based Testing を採る決定）
+- [[prj-0001:pjr-1d7y-kata-contract-testing-schedule|PJR-1D7Y]]（型の schedule）
+- cli の `specdojo:cbt-policy-rulebook`・`specdojo:cbt-contracts-rulebook`・`specdojo:cbt-smoke-rulebook`（project 側の specdojo には未収録のためバッククォートで記載）

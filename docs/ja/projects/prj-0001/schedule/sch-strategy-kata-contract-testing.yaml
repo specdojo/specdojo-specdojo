@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/sch-strategy.schema.yaml
+kind: strategy
+id: prj-0001:sch-strategy-kata-contract-testing
+type: project
+status: draft
+title: スケジュール戦略（Contract-Based Testing の型）
+rulebook: specdojo:sch-rulebook
+track: kata-contract-testing
+# PJR-878A の決定と土台の型 cbt-policy（PJR-94D8）に沿って、契約一覧・契約の整合性の確認・smoke・テストの実装の
+# 4 種類の型の sample・recipe・template を作り、cbt-policy には recipe・template を足す（PJR-ZQB8 の epic、PJR-1D7Y で用意）。
+# 新しい型の rulebook（draft）は todo（PJR-C10Q・PJR-VKKV・PJR-JND2・PJR-6M34）で先に作ったため、この track に rulebook の段は置かない。
+# 新しく作る段も、宣言済みで未作成のファイルを新しく作れる *-maintenance の approach を使う（*-authoring は register 専用、
+# bootstrap は型一式を 1 つのタスクで作るため段を分けられない）。型の grade は review の段の前に runner が rulebook と
+# sample の組で流す。型ごとの段の鎖が互いに待たずに並べて流れるよう phase_gates を置かず、カタログの depends_on は
+# sample が本文で参照する関係（cbt-policy-sample）だけにする。人の確定は track に入れない。
+scope:
+  catalogs:
+    - id: prj-0001:dct-kata
+      path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml
+      local_ids:
+        - cbt-policy-sample
+        - cbt-contracts-sample
+        - cbt-consistency-sample
+        - cbt-smoke-sample
+        - cbt-test-code-sample
+  include_kinds:
+    - work
+approach_rules:
+  - local_ids:
+      - cbt-policy-sample
+      - cbt-contracts-sample
+      - cbt-consistency-sample
+      - cbt-smoke-sample
+      - cbt-test-code-sample
+    intent: improve-kata
+    kata_target: rulebook
+phase_sets:
+  sample-create-pass:
+    - id: sample-create
+      name: sample を作る
+      execution: agent
+      mode: edit
+      approach: sample-maintenance
+      agent_pipeline:
+        stages:
+          - stage_role: executor
+            proficiency: expert
+          - stage_role: reporter
+            proficiency: normal
+      task_suffix: "050"
+      duration_days: 0.5
+      description:
+        "todo で作った rulebook（cli の docs/ja/specdojo/rulebooks/`<型の ID>-rulebook.md`）に沿い、sample を共通サンプル文脈（駄菓子屋のプロジェクト）の完成例として、rulebook が宣言するパスに新しく作る。この sample が成果物そのものなので、成果物の done_criteria をこの段で満たす。題材は cbt-policy-sample と同じ販売管理 CLI とし、cbt-policy-sample と既存の sample（clis-sample・ifx-api-sample・ifx-cmd-sample など）を参照する。同じ track で作るほかの新しい型の sample は参照しない。rulebook はこの段で変更せず、合わせて直すべき点は変更案として result に書く。
+
+        cbt-policy の定義・用語・段・関門は言い直さずに参照し、出典のない下位の用語を作らず、ケースの一覧を書き写さない。grade の数え方で 5,000 字以内に収める。[[specdojo:sample-authoring-standard|Sample 記述標準]]（docs/ja/specdojo/standards/sample-authoring-standard.md）に従い、利用者が決める値は推測で埋めず `_UNDECIDED_` で残す。
+
+        PJR-76N9 の決まりに従い、sample の本文に文書の役割の割り当て（作る・確かめる・承認する役割）と承認の範囲・留保・差し戻しの進み具合を書かない。
+
+        "
+  recipe-create-pass:
+    - id: recipe-create
+      name: recipe を作る
+      execution: agent
+      mode: edit
+      approach: recipe-maintenance
+      agent_pipeline:
+        stages:
+          - stage_role: executor
+            proficiency: expert
+          - stage_role: reporter
+            proficiency: normal
+      task_suffix: "055"
+      duration_days: 0.25
+      description:
+        "rulebook と sample に沿い、rulebook が宣言するパスに recipe を新しく作る。問いと作成手順に責務を絞り、rulebook と cbt-policy の規則・定義を言い直さない。rulebook と sample はこの段で変更しない。[[specdojo:recipe-authoring-standard|Recipe 記述標準]]（docs/ja/specdojo/standards/recipe-authoring-standard.md）に従う。
+
+        PJR-76N9 の決まりに従い、文書の役割の割り当てと承認の進み具合を書かせる問いや手順を置かない。
+
+        "
+  template-create-pass:
+    - id: template-create
+      name: template を作る
+      execution: agent
+      mode: edit
+      approach: template-maintenance
+      agent_pipeline:
+        stages:
+          - stage_role: executor
+            proficiency: expert
+          - stage_role: reporter
+            proficiency: normal
+      task_suffix: "060"
+      duration_days: 0.25
+      description:
+        "rulebook と sample に沿い、rulebook が宣言するパスに template を新しく作る。骨組みに責務を絞り、必須の章・項目・表の列名をそろえ、説明や sample の値を写さない。rulebook・sample・recipe はこの段で変更しない。[[specdojo:template-authoring-standard|Template 記述標準]]（docs/ja/specdojo/standards/template-authoring-standard.md）に従う。
+
+        PJR-76N9 の決まりに従い、文書の役割の割り当てと承認の進み具合の記入欄を置かない。
+
+        "
+  review-pass:
+    - id: review
+      name: 型の grade とレビュー
+      execution: agent
+      mode: review
+      approach: fully-guided
+      agent_pipeline:
+        stages:
+          - stage_role: executor
+            proficiency: normal
+          - stage_role: reporter
+            proficiency: normal
+      task_suffix: "090"
+      duration_days: 0.25
+      description:
+        "review の前に、runner が rulebook と sample の組（rulebook が宣言する recipe・template を含む）を grade の --target kata で評価する。この評価結果と、対応する rulebook・sample・recipe・template を読み、章構成・判断基準・例の充実度・相互整合と、cbt-policy との整合（定義・用語・段・関門を言い直していないか、出典のない下位の用語がないか）をレビューする。sample の done_criteria だけで完了としない。成果物・型は変更せず、指摘と根拠を review result に残す。
+
+        PJR-76N9 の決まりに従い、文書の役割の割り当てと承認の進み具合が本文にないことも確かめる。人の確定はこの track に入れず、確定の前に確かめるべき点は review result に書く。
+
+        "
+default_phase_sets:
+  - phase_set: sample-create-pass
+  - phase_set: recipe-create-pass
+  - phase_set: template-create-pass
+  - phase_set: review-pass
+owner_rules:
+  - local_ids:
+      - cbt-contracts-sample
+      - cbt-consistency-sample
+      - cbt-smoke-sample
+      - cbt-test-code-sample
+    owner: QE
+    phase_overrides:
+      - phase: sample-create
+        agent:
+          executor: opus-executor
+          reporter: gemma26-reporter
+      - phase: recipe-create
+        agent:
+          executor: opus-executor
+          reporter: gemma26-reporter
+      - phase: template-create
+        agent:
+          executor: opus-executor
+          reporter: gemma26-reporter
+      - phase: review
+        agent:
+          executor: opus-review-executor
+          reporter: gemma26-reporter
+  - local_ids:
+      - cbt-policy-sample
+    owner: QE
+    phase_sets:
+      - phase_set: recipe-create-pass
+      - phase_set: template-create-pass
+    phase_overrides:
+      - phase: recipe-create
+        agent:
+          executor: opus-executor
+          reporter: gemma26-reporter
+      - phase: template-create
+        agent:
+          executor: opus-executor
+          reporter: gemma26-reporter

@@ -1,0 +1,51 @@
+カタログ・strategy・track はできましたが、このタスクは未完了（`incomplete`）として返します。新しく足した 5 件で `npx specdojo catalog validate` が失敗し、直し方は私では決められないためです。
+
+**失敗する理由:** カタログ検証は、宣言した rulebook が実在することを求めます。`cbt-policy-rulebook` は cli の feature/kata にしかなく、この環境の cli worktree にも `node_modules/specdojo` にもありません。新しい 4 種類の rulebook は、track の 040 の段で作るものなので、まだどこにもありません。
+
+- `rulebook: undecided` にすると検証は通ります。ただし rulebook の段の plan が作る先を決められず（`unresolved`）止まるので、代わりにはなりません。
+- pre-commit の hook も同じ検証を流すため、このままだと runner の commit も止まるはずです。
+- `pm-quality-management-plan` の error は前からあるもので、今回の変更とは関係ありません。
+
+**決めてほしいこと（どれか一つ）:**
+- **A:** 新しい 4 種類の rulebook を、register の `rulebook-authoring` で先に作る。track は sample の段から始めるよう strategy を組み替える。
+- **B:** schedule で作る予定の未作成の rulebook は、カタログ検証で警告に留めるよう cli を直す（別の項目で起票）。
+- **C:** 宣言のまま commit し、040 の段が rulebook を作るまで検証の失敗を許す（推奨しません）。
+
+**track を流す前に必要なこと:**
+- cbt-policy の rulebook は recipe・template を `undecided` と宣言しています。このままだと `cbt-policy-sample` の 055・060 が止まり、それを待つ新しい 4 本の 040 も進みません。先に cli の feature/kata で `cbt-policy-recipe`・`cbt-policy-template` を宣言する必要があります。
+- track のタスクは、cli の統合先を feature/kata にして流してください。
+
+**作ったもの:**
+- **カタログ（`dct-kata.yaml`）:** 新しい型 4 種類と `cbt-policy-sample` を足しました。owner は今の試験の型にならって QE です。
+- **型の ID:** `cbt-contracts`・`cbt-consistency`・`cbt-smoke`・`cbt-test-code` です。テストの実装は、`implementation` が影響調査の `imp-` と紛れるため `test-code` にしました。理由は個票に書いています。
+- **`done_criteria`:** 型に共通の 3 条件に、cbt-policy に沿う 4 条件と型に固有の 2 条件を足しました。
+- **strategy と track:** `sch-strategy-kata-contract-testing.yaml` を作り、`schedule build` で track（22 タスク）を生成しました。track は手で編集していません。
+  - 段は rulebook（040）→ sample（050）→ recipe（055）→ template（060）→ 型の grade とレビュー（090）で、`cbt-policy` は 055・060 だけです。
+  - 段の説明すべてに PJR-76N9 の決まりを入れ、agent は `phase_overrides[].agent` で指定どおりに割り当てました。
+
+**決めたこと:**
+- **approach:** 既存の `*-maintenance` を流用し、新しい approach は足していません。作る先のファイルが未作成なら新しく作れるためです。`*-authoring` は register 専用、`bootstrap` は型一式を 1 タスクで作るので、段を分けられません。
+- **型の grade:** 独立の段にせず、review の前に runner が流す既存の仕組みに任せました。
+- **`depends_on`:** `cbt-policy-sample` だけにしました。新しい型どうしは互いを参照しないので、4 本は並べて流れます。ただし `schedule build` の結び方により、4 本とも `cbt-policy` の recipe の段（055）を待ちます。
+- **`sch-milestones.yaml`:** `schedule build` を流すたびに、先頭の modeline が実在する node_modules のパスに書き直されます。一度手で戻しましたが、作り直しでまた書き直されたので、生成されたまま残しました。strategy の modeline も同じパスにしています。
+- **CHANGELOG:** 変えていません。対応結果の「CHANGELOG に書く事項」は「なし」です。
+
+**検証:**
+- `npx specdojo exec validate --project prj-0001` は通りました。
+- `npm run validate:schema` はこのリポジトリになく、代わりの schema 検証も sandbox では承認が要って流せませんでした。`task_suffix`・`phase_suffix` が文字列のままであることは目で確かめたので、残りは親の検証で確かめてください。
+- 個票は markdownlint と prettier を通しました。schedule のタスクは実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"dct-kata.yaml に cbt-policy-sample と新しい 4 種類の型（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）の sample を足し、sch-strategy-kata-contract-testing.yaml を作って schedule build で track（22 タスク）を生成した。exec validate は通ったが、catalog validate が未作成の rulebook の宣言 5 件を error にする。カタログ検証は rulebook の実在を求め、maintenance 系の approach は宣言済みで未作成のパスを作るため両立しない。直し方はオーケストレーターの判断が要る。","handoff":["`npx specdojo catalog validate` が失敗する。新しく足した 5 件で『declared rulebook document id does not exist』になる（`specdojo:cbt-policy-rulebook` は cli の feature/kata にしかなく、この環境の cli worktree と `node_modules/specdojo` にはない。新しい 4 種類の rulebook はまだどこにもない）。pre-commit の `catalog-validate` も同じ理由で commit を止めるはず。選択肢: A＝新しい 4 種類の rulebook を register の `rulebook-authoring` で先に作り、strategy を sample の段から始めるよう組み替える。B＝schedule で作る予定の未作成の rulebook をカタログ検証で警告に留めるよう cli を直す（別の項目で起票）。C＝宣言のまま commit し、040 の段が rulebook を作るまで検証の失敗を許す（推奨しない）。`rulebook: undecided` にすると検証は通るが、040 の plan が `unresolved` になり止まる。",
+"`dct-project-management.yaml` の `pm-quality-management-plan` の catalog validate の error（based_on が `depends_on` の推移閉包に含まれない）は前からあるもので、この項目では触っていない。",
+"cbt-policy の rulebook は recipe・template を `undecided` と宣言している（PJR-94D8）。このままでは `cbt-policy-sample` の 055・060 の plan が `unresolved` で止まり、それを待つ新しい 4 種類の 040 も進まない。track を流す前に、cli の feature/kata で `cbt-policy-recipe`・`cbt-policy-template` を宣言する。",
+"track のタスクは cli の統合先を feature/kata にして流す（この項目の cli worktree には cbt-policy がない）。",
+"決めたこと: approach は既存の `rulebook-maintenance`・`sample-maintenance`・`recipe-maintenance`・`template-maintenance` を流用した（plan は未作成の対象を `missing` として宣言のパスに作る）。`*-authoring` は register 専用、`bootstrap` は型一式を 1 タスクで作るため使わなかった。型の grade は独立の段にせず、review の段の前に runner が `--target kata` で流す仕組みに任せた。`depends_on` は `cbt-policy-sample` だけにし、新しい型どうしは互いを参照しないと段の説明に書いた。そのため 4 本の 040 は cbt-policy の 055 を待つ。",
+"型の ID: `cbt-contracts`（契約一覧）・`cbt-consistency`（契約の整合性の確認。cbt-policy の段の名前「契約の整合」にそろえた）・`cbt-smoke`・`cbt-test-code`（テストの実装。`implementation` は `imp-`（影響調査）や製品の実装と紛れるため避けた）。owner は今の試験の型と同じ QE。",
+"cbt-policy の recipe・template を含む型の grade は track の段に入れていない。作った後にオーケストレーターが `grade run --target kata` で流す。",
+"`schedule build` は実行のたびに `sch-milestones.yaml` 先頭の modeline を node_modules/specdojo のパスに書き直す。一度手で戻したが、作り直しでまた書き直されたため、生成されたまま残した。strategy の modeline も track と同じ実在するパスにした（既存の strategy・track が使う `../../../../specdojo/schemas` はこのリポジトリでは実在しない）。",
+"`npm run validate:schema` はプロジェクトにない。sandbox から `specdojo-docs-lint yaml-schema` と node のスクリプトを流せなかったため、strategy と track の schema 検証は親の検証かオーケストレーターが確かめる。`task_suffix`・`phase_suffix` が引用符つきの文字列のままであることは目で確かめた。",
+"CHANGELOG に書く事項: なし（個票の対応結果に記載）。"],"validations":[{"command":"npx specdojo exec validate --project prj-0001","status":"passed","summary":"OK: validation passed（警告は過去のイベントの無視だけ）"},{"command":"npx specdojo catalog validate --project prj-0001","status":"failed","summary":"dct-kata.yaml の新しい 5 件で declared rulebook document id does not exist（rulebook がまだない）。dct-project-management.yaml の error は前からある"},{"command":"npx specdojo schedule build --project prj-0001 --track kata-contract-testing --force","status":"passed","summary":"sch-track-kata-contract-testing.yaml を生成（22 タスク）"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml docs/ja/projects/prj-0001/schedule/sch-track-kata-contract-testing.yaml","status":"passed","summary":"個票を --write で整形した後、全ファイルが整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md","status":"passed","summary":"指摘なし"},{"command":"npm run validate:schema","status":"not_applicable","reason":"プロジェクトの package.json に validate:schema のスクリプトがない（cli の validate:schema は親が流す）"},{"command":"npm run validate:history-links","status":"not_applicable","reason":"プロジェクトの package.json に validate:history-links のスクリプトがない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

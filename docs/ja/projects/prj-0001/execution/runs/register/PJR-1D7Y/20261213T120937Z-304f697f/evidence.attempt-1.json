@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-1D7Y",
+  "run_id": "PJR-1D7Y-20261213T120937Z-304f697f",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-13T12:13:08.576Z",
+    "completed_at": "2026-12-13T12:22:18.772Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-track-kata-contract-testing.yaml",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-track-kata-contract-testing.yaml",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": ".../010-deliverables-catalog/dct-kata.yaml         | 177 +++++++++++++++++++++\n .../pjr-1d7y-kata-contract-testing-schedule.md     |  66 +++++++-\n .../20261213T120937Z-304f697f/pipeline-state.json  |  10 +-\n .../projects/prj-0001/schedule/sch-milestones.yaml |   2 +-\n 4 files changed, 244 insertions(+), 11 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx specdojo exec validate --project prj-0001",
+      "status": "passed",
+      "summary": "OK: validation passed（警告は過去のイベントの無視だけ）"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "failed",
+      "summary": "dct-kata.yaml の新しい 5 件で declared rulebook document id does not exist（rulebook がまだない）。dct-project-management.yaml の error は前からある"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo schedule build --project prj-0001 --track kata-contract-testing --force",
+      "status": "passed",
+      "summary": "sch-track-kata-contract-testing.yaml を生成（22 タスク）"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml docs/ja/projects/prj-0001/schedule/sch-track-kata-contract-testing.yaml",
+      "status": "passed",
+      "summary": "個票を --write で整形した後、全ファイルが整形済み"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md",
+      "status": "passed",
+      "summary": "指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "プロジェクトの package.json に validate:schema のスクリプトがない（cli の validate:schema は親が流す）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "プロジェクトの package.json に validate:history-links のスクリプトがない"
+    }
+  ],
+  "final_message": "dct-kata.yaml に cbt-policy-sample と新しい 4 種類の型（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）の sample を足し、sch-strategy-kata-contract-testing.yaml を作って schedule build で track（22 タスク）を生成した。exec validate は通ったが、catalog validate が未作成の rulebook の宣言 5 件を error にする。カタログ検証は rulebook の実在を求め、maintenance 系の approach は宣言済みで未作成のパスを作るため両立しない。直し方はオーケストレーターの判断が要る。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "`npx specdojo catalog validate` が失敗する。新しく足した 5 件で『declared rulebook document id does not exist』になる（`specdojo:cbt-policy-rulebook` は cli の feature/kata にしかなく、この環境の cli worktree と `node_modules/specdojo` にはない。新しい 4 種類の rulebook はまだどこにもない）。pre-commit の `catalog-validate` も同じ理由で commit を止めるはず。選択肢: A＝新しい 4 種類の rulebook を register の `rulebook-authoring` で先に作り、strategy を sample の段から始めるよう組み替える。B＝schedule で作る予定の未作成の rulebook をカタログ検証で警告に留めるよう cli を直す（別の項目で起票）。C＝宣言のまま commit し、040 の段が rulebook を作るまで検証の失敗を許す（推奨しない）。`rulebook: undecided` にすると検証は通るが、040 の plan が `unresolved` になり止まる。",
+    "`dct-project-management.yaml` の `pm-quality-management-plan` の catalog validate の error（based_on が `depends_on` の推移閉包に含まれない）は前からあるもので、この項目では触っていない。",
+    "cbt-policy の rulebook は recipe・template を `undecided` と宣言している（PJR-94D8）。このままでは `cbt-policy-sample` の 055・060 の plan が `unresolved` で止まり、それを待つ新しい 4 種類の 040 も進まない。track を流す前に、cli の feature/kata で `cbt-policy-recipe`・`cbt-policy-template` を宣言する。",
+    "track のタスクは cli の統合先を feature/kata にして流す（この項目の cli worktree には cbt-policy がない）。",
+    "決めたこと: approach は既存の `rulebook-maintenance`・`sample-maintenance`・`recipe-maintenance`・`template-maintenance` を流用した（plan は未作成の対象を `missing` として宣言のパスに作る）。`*-authoring` は register 専用、`bootstrap` は型一式を 1 タスクで作るため使わなかった。型の grade は独立の段にせず、review の段の前に runner が `--target kata` で流す仕組みに任せた。`depends_on` は `cbt-policy-sample` だけにし、新しい型どうしは互いを参照しないと段の説明に書いた。そのため 4 本の 040 は cbt-policy の 055 を待つ。",
+    "型の ID: `cbt-contracts`（契約一覧）・`cbt-consistency`（契約の整合性の確認。cbt-policy の段の名前「契約の整合」にそろえた）・`cbt-smoke`・`cbt-test-code`（テストの実装。`implementation` は `imp-`（影響調査）や製品の実装と紛れるため避けた）。owner は今の試験の型と同じ QE。",
+    "cbt-policy の recipe・template を含む型の grade は track の段に入れていない。作った後にオーケストレーターが `grade run --target kata` で流す。",
+    "`schedule build` は実行のたびに `sch-milestones.yaml` 先頭の modeline を node_modules/specdojo のパスに書き直す。一度手で戻したが、作り直しでまた書き直されたため、生成されたまま残した。strategy の modeline も track と同じ実在するパスにした（既存の strategy・track が使う `../../../../specdojo/schemas` はこのリポジトリでは実在しない）。",
+    "`npm run validate:schema` はプロジェクトにない。sandbox から `specdojo-docs-lint yaml-schema` と node のスクリプトを流せなかったため、strategy と track の schema 検証は親の検証かオーケストレーターが確かめる。`task_suffix`・`phase_suffix` が引用符つきの文字列のままであることは目で確かめた。",
+    "CHANGELOG に書く事項: なし（個票の対応結果に記載）。"
+  ],
+  "block_reason": "executor reported incomplete: dct-kata.yaml に cbt-policy-sample と新しい 4 種類の型（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）の sample を足し、sch-strategy-kata-contract-testing.yaml を作って schedule build で track（22 タスク）を生成した。exec validate は通ったが、catalog validate が未作成の rulebook の宣言 5 件を error にする。カタログ検証は rulebook の実在を求め、maintenance 系の approach は宣言済みで未作成のパスを作るため両立しない。直し方はオーケストレーターの判断が要る。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1D7Y/20261213T120937Z-304f697f/executor.attempt-1.log",
+      "bytes": 11217,
+      "truncated": false
+    }
+  ]
+}

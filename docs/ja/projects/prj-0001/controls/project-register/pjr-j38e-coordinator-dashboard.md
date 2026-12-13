@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -40,14 +40,22 @@ coordinator collect の結果を使い、project をまたいで進み具合を�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                    | 担当      | 状態 | メモ                                                                                                                    |
+| --- | ------------------------------------------------------------------------------------------------------- | --------- | ---- | ----------------------------------------------------------------------------------------------------------------------- |
+| 1   | `coordinator dashboard` の実装（`cli:src/coordinator/dashboard.ts`、`cli:src/commands/coordinator.ts`） | DEV       | done | `collect` の結果を project（label）ごとに数え直す                                                                       |
+| 2   | 単体テスト（`cli:tests/src/coordinator/dashboard.test.ts`）                                             | DEV       | done | 件数・期限超過・依存停止・autopilot・受信箱・同 ID 別リポジトリの別行・表の形                                           |
+| 3   | コマンドリファレンスの 21.4 節と設計ガイドの表を追記                                                    | DEV       | done | `cli:docs/ja/specdojo/references/command-reference.md`、`cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md` |
+| 4   | 親の検証（`npm test` を含む）                                                                           | 親 runner | open | executor は実行できないため親 runner が実行する                                                                         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 方式の判断: 既存の `dashboard build` は 1 つの project の生成物を作り、リポジトリをまたぐ読み方を持たない。広げずに、`collect` の読み方を使う新しいコマンド `coordinator dashboard` を作った（`--project`・`--today`・`--format table|json`）。表は Markdown で標準出力へ出し、ファイルは書かない。
+- 表示: project（label）ごとに `open`・`in-progress`・`waiting`・`review` の件数、期限超過、依存で停止、autopilot が approved、受信箱の未仕分けの件数。同じ ID で別のリポジトリの project は label が違うため別の行になる。読めない project は理由を行に出し、終了コード 2。
+- 単体テスト 3 件が通ることを確認した。lint・prettier も通った。
+- `CHANGELOG.md` は変えていない。区分と行の文案: 区分 `Added`、行「`coordinator dashboard`: 管理する project をまたぐ進み具合（状態別の件数・期限超過・依存で停止・autopilot・受信箱）を表で出す」。
+- 残課題: 親の検証（`npm test` を含む）は親 runner の実行を待つ。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:coordinator-orchestrator-guide]]
+- [[specdojo:command-reference]]

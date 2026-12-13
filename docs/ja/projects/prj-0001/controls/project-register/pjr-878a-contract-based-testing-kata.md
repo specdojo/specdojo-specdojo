@@ -84,4 +84,10 @@ _TODO_: 採択した内容を明確に記載する。
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-aby4-kata-wave-3|PJR-ABY4]]（試験の型の整備 第 3 波）
+- Contract-Based Design: <https://nowpublishers.com/article/DownloadSummary/EDA-053>、<https://www.arxiv.org/pdf/0706.1456>
+- Design by Contract と contract-based testing（AutoTest）: <https://www.academia.edu/82538690/Programs_That_Test_Themselves>
+- Contract Testing・Consumer-Driven Contracts: <https://martinfowler.com/bliki/ContractTest.html>、<https://www.martinfowler.com/articles/consumerDrivenContracts.html>
+- Contract-Driven Development: <https://www.infoq.com/articles/contract-driven-development>
+- Only mock types you own: <https://testing.googleblog.com/2020/07/testing-on-toilet-dont-mock-types-you.html>
+- Testing Trophy（静的な検査を土台に置く）: <https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications>

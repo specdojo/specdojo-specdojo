@@ -29,7 +29,13 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `coordinator-orchestrator` が登録簿の予約名（`RESERVED_REGISTER_ACTORS`）に足され、登録簿の `--by` で受け付けられる。
+- 予約名ごとに許す操作の表を持つ形になり、`coordinator-orchestrator` に許すのは設計の文書の「許さない操作を止める場所」と「予約名 `coordinator-orchestrator` の扱い」のとおり（他の project への `add` の todo・question・note、`update` の `--autopilot approved|-`、統括の project の中の epic・decision・todo の起票と `update`）だけで、close・reject・defer・reopen など他の操作は記帳の前に終了コード 1 で拒否される。`--approval-ref` は 4 番の子で足すため、この項目では扱わない。
+- 既存の予約名（`SpecDojo`・`specdojo-orchestrator`・`night-orchestrator`）は今の振る舞いのまま全部の操作を許す。
+- exec の記帳の `--by`（`assertValidExecActor`）は `coordinator-orchestrator` を拒否する。
+- 単体テストで、許す操作・拒否する操作・既存の予約名の振る舞い・exec での拒否を確かめている。
+- オーケストレーターの本文の `--by` の予約名の記述に足す文の案が、個票の対応結果と報告の `handoff` に書かれている（本文と各環境のラッパーは保護された設定を含むため executor は変えない）。コマンドリファレンス・登録簿運用ガイドの予約名の説明が直されている。
+- 親の検証（`npm test` を含む）が通る。`CHANGELOG.md` は変えず、対応結果に区分と行の文案を書く。
 
 ## 4. 作業内容
 

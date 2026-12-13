@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-h9jd-orchestrator-inbox
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-12T14:46:13Z"
+  completed_at: "2026-12-13T00:17:25Z"
+  conclusion: project 間の受信箱（origin_project・pjr-inbox.md・register triage）と orchestrator inbox-triage、既定で無効の routine の例を feature/orchestrator-inbox に作った。0.17.0 に含める。実際の agent での確かめは PJR-A5AP
   derived_from:
     - PJR-9C2B
   commit_type: feat

@@ -30,7 +30,14 @@ PJR-7GYB の案 A。13 種類を deprecated にし、成果物カタログの雛
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- cli の今の試験の型 13 種類（tsp-index・utc-index・utc・itc-index・itc・stc-index・stc・etc-index・etc・atc-index・atc・trc-requirements-to-tests・imp-test）の rulebook・sample（recipe・template があればそれも）の `status` が `deprecated` になり、本文の先頭近くに代わりの Contract-Based Testing の型（`specdojo:cbt-policy-rulebook` など）への案内がある。ファイルは消さない。
+- cli の成果物カタログの雛形 `docs/ja/specdojo/templates/dct-test-specs-template.yaml` が、CBT の 5 種類の型（cbt-policy・cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）で試験の成果物を宣言している。`dct-impact-analysis-template.yaml` の試験の型への参照も新しい型に合っている。
+- prj-0001 の `010-deliverables-catalog/dct-test-specs.yaml`・`dct-impact-analysis.yaml` が雛形と同じ形で新しい型に切り替わっている（`dct-kata.yaml` の今の 13 種類の行は、型の管理として残してよい）。
+- cli の文書の参照が新しい型に合っている: `deliverables-reference.md`、`document-metadata-standard.md`、`pm-review-viewpoints.yaml`、sac・imp・nfr の sample と `trc-requirements-to-specs-rulebook.md`・`sac-rulebook.md` の参照。今の 13 種類を案内している箇所は新しい型へ置き換え、残す理由があるものは対応結果に書く。
+- `command-reference.md` の `test-docs` の章に、生成する文書が deprecated の型に従うことと、新しい型に合わせた作り直しが別の項目で予定されていることが書かれている。`src/test-docs` のコードとテストは変えない。
+- prj-0001 の schedule（kata-wave-3・kata-review-all・sch-milestones）は過去の記録のため変えない。
+- `npx specdojo catalog validate --project prj-0001` が通る。
+- 親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test` を含む）が通る。
 
 ## 4. 作業内容
 

@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-13T14:14:43.868Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 新しい 4 種類の型の rulebook（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code、いずれも draft）は todo（C10Q・VKKV・JND2・6M34）で作り、cli の develop へ取り込んだ（d567fda）。cli の作業ツリーを統合先に合わせれば catalog validate の宣言した rulebook の実在の検査は通るはず。strategy から rulebook を作る段（040）を外し、新しい型は sample を作る → recipe を作る → template を作る → 型の grade → review、cbt-policy は recipe と template の段だけにして、schedule build で track を作り直す。sample の段の説明には、rulebook はこの段で変えず、直すべき点は変更案として result に書くことを入れる。catalog validate・exec validate・validate:schema・lint:md を通す
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-13T12:13:08.576Z",
-    "completed_at": "2026-12-13T12:22:18.772Z",
+    "started_at": "2026-12-13T14:14:43.888Z",
+    "completed_at": "2026-12-13T14:18:10.369Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -21,10 +21,6 @@
       "status": "M"
     },
     {
-      "path": "docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
-      "status": "M"
-    },
-    {
       "path": "docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml",
       "status": "??"
     },
@@ -35,15 +31,7 @@
   ],
   "attempt_changes": [
     {
-      "path": "docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml",
-      "status": "M"
-    },
-    {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
       "status": "M"
     },
     {
@@ -56,75 +44,261 @@
     }
   ],
   "diff_summary": {
-    "files_changed": 5,
-    "summary": ".../010-deliverables-catalog/dct-kata.yaml         | 177 +++++++++++++++++++++\n .../pjr-1d7y-kata-contract-testing-schedule.md     |  66 +++++++-\n .../20261213T120937Z-304f697f/pipeline-state.json  |  10 +-\n .../projects/prj-0001/schedule/sch-milestones.yaml |   2 +-\n 4 files changed, 244 insertions(+), 11 deletions(-)"
+    "files_changed": 4,
+    "summary": ".../010-deliverables-catalog/dct-kata.yaml         | 177 +++++++++++++++++++++\n .../pjr-1d7y-kata-contract-testing-schedule.md     |  62 +++++++-\n .../20261213T120937Z-304f697f/pipeline-state.json  |  30 ++--\n .../PJR-1D7Y/20261213T120937Z-304f697f/plan.md     |   6 +\n 4 files changed, 255 insertions(+), 20 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
       "command": "npx specdojo exec validate --project prj-0001",
       "status": "passed",
-      "summary": "OK: validation passed（警告は過去のイベントの無視だけ）"
+      "summary": "OK: validation passed（警告は過去のイベントの無視と、未作成の sample の宣言だけ）"
     },
     {
       "source": "executor",
       "command": "npx specdojo catalog validate --project prj-0001",
       "status": "failed",
-      "summary": "dct-kata.yaml の新しい 5 件で declared rulebook document id does not exist（rulebook がまだない）。dct-project-management.yaml の error は前からある"
+      "summary": "cbt の rulebook 5 件の error は消えた。以前からある `pm-quality-management-plan` の based_on の error が 1 件残る（この項目では触っていない）"
     },
     {
       "source": "executor",
       "command": "npx specdojo schedule build --project prj-0001 --track kata-contract-testing --force",
       "status": "passed",
-      "summary": "sch-track-kata-contract-testing.yaml を生成（22 タスク）"
-    },
-    {
-      "source": "executor",
-      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml docs/ja/projects/prj-0001/schedule/sch-track-kata-contract-testing.yaml",
-      "status": "passed",
-      "summary": "個票を --write で整形した後、全ファイルが整形済み"
-    },
-    {
-      "source": "executor",
-      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md",
-      "status": "passed",
-      "summary": "指摘なし"
+      "summary": "18 タスクで生成した。`retired_task_ids` を取り除いた後にもう一度 build し、同じ内容になることを確かめた"
     },
     {
       "source": "executor",
       "command": "npm run validate:schema",
       "status": "not_applicable",
-      "summary": "",
-      "reason": "プロジェクトの package.json に validate:schema のスクリプトがない（cli の validate:schema は親が流す）"
+      "summary": "親の検証で確かめる",
+      "reason": "プロジェクトの package.json にこのスクリプトがない。cli の validate:schema は親の検証が流す"
     },
     {
       "source": "executor",
-      "command": "npm run validate:history-links",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml",
+      "status": "passed",
+      "summary": "整形した"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
       "status": "not_applicable",
-      "summary": "",
-      "reason": "プロジェクトの package.json に validate:history-links のスクリプトがない"
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 lint:md:changed\n> node tools/lint-changed.mjs md\n\nlint:md:changed: no changed files"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\nlint:fm:changed: no changed files"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.17.1 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.17.1 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.17.1 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "dct-kata.yaml に cbt-policy-sample と新しい 4 種類の型（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）の sample を足し、sch-strategy-kata-contract-testing.yaml を作って schedule build で track（22 タスク）を生成した。exec validate は通ったが、catalog validate が未作成の rulebook の宣言 5 件を error にする。カタログ検証は rulebook の実在を求め、maintenance 系の approach は宣言済みで未作成のパスを作るため両立しない。直し方はオーケストレーターの判断が要る。",
-  "completion_status": "incomplete",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-1d7y-kata-contract-testing-schedule.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
+      "status": "unchanged",
+      "reason": "schedule build が書き換えた先頭の modeline はこの項目と関係がないため元に戻した。この track のマイルストーンは追加されないため、ほかに変更はない"
+    },
+    {
+      "target": "docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/schedule/sch-strategy-kata-contract-testing.yaml",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/projects/prj-0001/schedule/sch-track-kata-contract-testing.yaml",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/schedule/sch-track-kata-contract-testing.yaml",
+      "reason": ""
+    }
+  ],
+  "final_message": "再開の指示どおり strategy から rulebook の段（040）を外し、新しい型は sample→recipe→template→型の grade とレビュー、cbt-policy は recipe と template だけにして、schedule build で track を 18 タスクで作り直した。前の試行の下書きの 040 の ID が残っていた `retired_task_ids` は手で取り除き、もう一度 build して同じ内容になることを確かめた。exec validate は通った。catalog validate は cbt の rulebook 5 件の error が消えたが、以前からある `pm-quality-management-plan` の error が 1 件残る。個票の作業内容と対応結果を更新した。",
+  "completion_status": "complete",
   "handoff": [
-    "`npx specdojo catalog validate` が失敗する。新しく足した 5 件で『declared rulebook document id does not exist』になる（`specdojo:cbt-policy-rulebook` は cli の feature/kata にしかなく、この環境の cli worktree と `node_modules/specdojo` にはない。新しい 4 種類の rulebook はまだどこにもない）。pre-commit の `catalog-validate` も同じ理由で commit を止めるはず。選択肢: A＝新しい 4 種類の rulebook を register の `rulebook-authoring` で先に作り、strategy を sample の段から始めるよう組み替える。B＝schedule で作る予定の未作成の rulebook をカタログ検証で警告に留めるよう cli を直す（別の項目で起票）。C＝宣言のまま commit し、040 の段が rulebook を作るまで検証の失敗を許す（推奨しない）。`rulebook: undecided` にすると検証は通るが、040 の plan が `unresolved` になり止まる。",
-    "`dct-project-management.yaml` の `pm-quality-management-plan` の catalog validate の error（based_on が `depends_on` の推移閉包に含まれない）は前からあるもので、この項目では触っていない。",
-    "cbt-policy の rulebook は recipe・template を `undecided` と宣言している（PJR-94D8）。このままでは `cbt-policy-sample` の 055・060 の plan が `unresolved` で止まり、それを待つ新しい 4 種類の 040 も進まない。track を流す前に、cli の feature/kata で `cbt-policy-recipe`・`cbt-policy-template` を宣言する。",
-    "track のタスクは cli の統合先を feature/kata にして流す（この項目の cli worktree には cbt-policy がない）。",
-    "決めたこと: approach は既存の `rulebook-maintenance`・`sample-maintenance`・`recipe-maintenance`・`template-maintenance` を流用した（plan は未作成の対象を `missing` として宣言のパスに作る）。`*-authoring` は register 専用、`bootstrap` は型一式を 1 タスクで作るため使わなかった。型の grade は独立の段にせず、review の段の前に runner が `--target kata` で流す仕組みに任せた。`depends_on` は `cbt-policy-sample` だけにし、新しい型どうしは互いを参照しないと段の説明に書いた。そのため 4 本の 040 は cbt-policy の 055 を待つ。",
-    "型の ID: `cbt-contracts`（契約一覧）・`cbt-consistency`（契約の整合性の確認。cbt-policy の段の名前「契約の整合」にそろえた）・`cbt-smoke`・`cbt-test-code`（テストの実装。`implementation` は `imp-`（影響調査）や製品の実装と紛れるため避けた）。owner は今の試験の型と同じ QE。",
-    "cbt-policy の recipe・template を含む型の grade は track の段に入れていない。作った後にオーケストレーターが `grade run --target kata` で流す。",
-    "`schedule build` は実行のたびに `sch-milestones.yaml` 先頭の modeline を node_modules/specdojo のパスに書き直す。一度手で戻したが、作り直しでまた書き直されたため、生成されたまま残した。strategy の modeline も track と同じ実在するパスにした（既存の strategy・track が使う `../../../../specdojo/schemas` はこのリポジトリでは実在しない）。",
-    "`npm run validate:schema` はプロジェクトにない。sandbox から `specdojo-docs-lint yaml-schema` と node のスクリプトを流せなかったため、strategy と track の schema 検証は親の検証かオーケストレーターが確かめる。`task_suffix`・`phase_suffix` が引用符つきの文字列のままであることは目で確かめた。",
+    "`cbt-policy` と新しい 4 種類（`cbt-contracts`・`cbt-consistency`・`cbt-smoke`・`cbt-test-code`）の rulebook は、いずれも frontmatter の recipe・template を `undecided` と宣言している。このままでは 055・060 の plan が `unresolved` で止まり、`cbt-policy-sample` の 055 を待つ新しい 4 種類の 050 も進まない。track を流す前に、cli で `<型の ID>-recipe`・`<型の ID>-template` を宣言する（この項目では cli を変えていない）。",
+    "track のタスクは、cbt の rulebook がある cli の統合先（feature/kata または develop）で流す。",
+    "完了条件の「rulebook を作る」段は、再開の指示（rulebook は todo の C10Q・VKKV・JND2・6M34 で作成済み）で置き換わった。track は 18 タスク（新しい型 4×4、cbt-policy 2）。前の試行の下書きの 040 の task ID は commit されていないため、`retired_task_ids` から取り除いた。",
+    "`npx specdojo catalog validate` に残る error は、以前からある `dct-project-management.yaml` の `pm-quality-management-plan` の 1 件だけ（この項目では触っていない）。",
+    "`npm run validate:schema` はプロジェクトになく、sandbox から schema 検証を流せなかった。strategy と track の schema は親の検証（cli の `validate:schema`）かオーケストレーターが確かめる。",
+    "`schedule build` は `sch-milestones.yaml` 先頭の modeline を書き換える。この項目と関係がないため元に戻し、差分はない。",
     "CHANGELOG に書く事項: なし（個票の対応結果に記載）。"
   ],
-  "block_reason": "executor reported incomplete: dct-kata.yaml に cbt-policy-sample と新しい 4 種類の型（cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）の sample を足し、sch-strategy-kata-contract-testing.yaml を作って schedule build で track（22 タスク）を生成した。exec validate は通ったが、catalog validate が未作成の rulebook の宣言 5 件を error にする。カタログ検証は rulebook の実在を求め、maintenance 系の approach は宣言済みで未作成のパスを作るため両立しない。直し方はオーケストレーターの判断が要る。",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1D7Y/20261213T120937Z-304f697f/executor.log",
-      "bytes": 11217,
+      "bytes": 8199,
+      "truncated": false
+    },
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1D7Y/20261213T120937Z-304f697f/reporter-attempt-1.stderr.log",
+      "bytes": 57,
       "truncated": false
     }
   ]

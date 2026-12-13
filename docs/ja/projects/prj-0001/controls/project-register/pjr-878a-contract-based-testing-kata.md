@@ -82,6 +82,8 @@ _TODO_: 採択した内容を明確に記載する。
 - PJR-ABY4: 組み直す場合、今の 13 種類の rulebook を ready に上げない。2026-12-13 の型の grade（run aby4-kata-inplace-20261213）の結果は、組み直しの材料として使う。
 - A・B を採る場合: kata の整備の epic を起票し、新しい型の rulebook・sample・recipe・template を作り、型そのもの（rulebook と sample の組）を grade する。今の 13 種類は、新しい型の確定後に deprecated にする。参照元（成果物カタログ・track・型の一覧）を合わせて直す。
 
+- 2026-12-13 の型の grade（run aby4-kata-inplace-20261213、in-place、sol-review-executor）の結果: 試験の型 13 種類の rulebook と sample の 26 件のうち 23 件が pass（87〜98 点）、rulebook の 3 件（tsp-index 94・trc-requirements-to-tests 90・utc 91）が needs-work（major 計 4 件）。major には、tsp-index の「ケースの正本がテストコードか対象別カタログか」が参照先の標準と食い違う指摘、trc の同じ判断の 3 か所での言い直しが含まれ、組み直しの材料になる。`--worktree` の grade は PJR-QQRN の退行で使えなかった。
+
 ## 8. 関連ドキュメント
 
 - [[prj-0001:pjr-aby4-kata-wave-3|PJR-ABY4]]（試験の型の整備 第 3 波）

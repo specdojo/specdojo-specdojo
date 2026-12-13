@@ -36,11 +36,12 @@ routine の記録の最小化（EKTN）、project 間の受信箱（H9JD）、�
 
 ## 4. 作業内容
 
-| No  | 作業                               | 担当                  | 状態 | メモ                                                                                                                            |
-| --- | ---------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | _TODO_                             | _TODO_                | open | -                                                                                                                               |
-| 2   | CHANGELOG の 0.17.0 の節と版の更新 | DEV                   | done | cli feature/prj-0001/release-v0.17.0 a3cf39f。EKTN・H9JD・1SK1・SNAT・5W18/4TTG の文案を集めた。docs-site・docs-lint は変更なし |
-| 3   | npm ci と check:release・npm audit | specdojo-orchestrator | done | check:release の静的検査 10 段とテスト 6,677 件が通り、npm audit は 0 件（2026-12-13）                                          |
+| No  | 作業                               | 担当                  | 状態 | メモ                                                                                                                                                                                                                                                           |
+| --- | ---------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | _TODO_                             | _TODO_                | open | -                                                                                                                                                                                                                                                              |
+| 2   | CHANGELOG の 0.17.0 の節と版の更新 | DEV                   | done | cli feature/prj-0001/release-v0.17.0 a3cf39f。EKTN・H9JD・1SK1・SNAT・5W18/4TTG の文案を集めた。docs-site・docs-lint は変更なし                                                                                                                                |
+| 3   | npm ci と check:release・npm audit | specdojo-orchestrator | done | check:release の静的検査 10 段とテスト 6,677 件が通り、npm audit は 0 件（2026-12-13）                                                                                                                                                                         |
+| 4   | npm pack の導入確認（手元）        | specdojo-orchestrator | done | 0.17.0 の tarball で init・register add・register build（pjr-inbox.md）・.gitignore の報告の除外・orchestrator inbox-triage --dry-run・routine publish --help・doctor が通った。exec run --register --dry-run は名簿が無いため実行の手前で止まる（前回と同じ） |
 
 ## 5. 対応結果
 

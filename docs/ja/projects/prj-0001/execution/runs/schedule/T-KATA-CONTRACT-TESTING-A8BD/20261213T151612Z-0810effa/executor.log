@@ -1,0 +1,27 @@
+sample を新規作成しました。作成先は `cli:docs/ja/specdojo/samples/cbt-test-code-sample.md` です。rulebook とテスト方針の sample は変更していません。整形の検査は通りましたが、markdownlint と frontmatter の検査はまだ流していません。この後に親の runner が流します。
+
+**sample の中身**
+
+- **章立て:** `cbt-test-code-rulebook` の本文要件どおり、概要・テストの名前と契約・テストダブル・相手に前提とする契約の記録・状態の指定とレポート・メモ / 将来課題の 6 章です。
+- **題材:** テスト方針の sample と同じ駄菓子屋の販売管理 CLI で、道具はすべての段で vitest です。値はテスト方針、`clis-sample`、`ifx-api-sample`、`ifx-cmd-sample` に合わせました。たとえば試験の取引番号は `9000` 以降、`receipt-print` の版は `>=1.0.0 <2.0.0`、上限は 30 秒、本部 API は 409・429 です。
+- **書かなかったこと:** テスト方針の定義・段・関門は参照にとどめて言い直していません。ケースの一覧、人物名、文書の役割の割り当て、承認の進み具合も書いていません。
+- **未決の値:** CI のレポートの保存期間は利用者が決める値なので、推測で埋めずに `_UNDECIDED_` として残しました。
+- **長さ:** 4,588 字です。表の整形とメタ情報を含めて数えており、上限の 5,000 字に収まっています。
+
+**rulebook と合わない点（変更案）**
+
+1. rulebook は `based_on` に `cbt-policy` と `cbt-contracts` の両方を必須としています。しかし契約一覧の sample はまだなく、plan でも同じ track の新しい型の sample は参照しないことになっています。そこで `based_on` はテスト方針の sample だけにし、本文では契約一覧を `` `cbt-contracts` `` と仮置きしました。契約一覧の sample ができたら `based_on` と本文のリンクに足す必要があります。
+2. rulebook の記述ガイド（状態の指定とレポート）の良い例「用紙切れで終了コード 3」が、レシート印刷の sample と食い違っています。そちらでは送信開始後の用紙切れは exit 1 です。テスト方針の sample でも、用紙切れは人が確かめるものに分けています。良い例を、未決事項の `it.todo` を使う例などに差し替えることを提案します。sample では、結果不明の会計の照会を `it.todo` で止める例を使いました。
+
+**検証**
+
+- 整形: `npx prettier --write` のあと `npx prettier --check` で問題なしでした。cli 側の prettier は実行の承認が下りなかったため、プロジェクト側の prettier を使いました。
+- markdownlint・frontmatter の検査: 指示どおりここでは流さず、親の runner に任せています。
+
+result ファイルは編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Created cli:docs/ja/specdojo/samples/cbt-test-code-sample.md with the rulebook's six chapters, using the same sales-management CLI as cbt-policy-sample. 4,588 characters. The rulebook was not changed; the points that disagree with it are in handoff as change proposals.","handoff":["Rulebook change proposal: cbt-test-code-rulebook requires `based_on` to include `cbt-policy` and `cbt-contracts`, but cbt-contracts-sample does not exist yet and the plan forbids referencing other new samples in the same track. The sample's `based_on` lists only specdojo:cbt-policy-sample, and the body refers to the contract list as a placeholder (`cbt-contracts`). Once cbt-contracts-sample exists, add it to `based_on` and turn the body reference into a link.","Rulebook change proposal: the good example in the rulebook's writing guide for 状態の指定とレポート (status and reports), `it.skip(\"用紙切れで終了コード 3 を受ける…\")`, disagrees with ifx-cmd-sample, where paper-out after printing starts is exit 1 (`permanent_failure`) and exit 3 is not defined, and with cbt-policy-sample, which puts paper-out under 人が確かめるもの (things people check). Proposal: replace it with an example that pauses a test with `it.todo` until an open decision is made. The sample uses that kind of `it.todo` example."],"validations":[{"command":"npx prettier --check <repo:cli>/docs/ja/specdojo/samples/cbt-test-code-sample.md","status":"passed","summary":"Ran prettier --write and then --check with the project repository's prettier; no formatting issues"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-13T12:08:24Z"
   due_on: "2026-12-15"
+  block_reason: "executor validation failed or not run: npx specdojo catalog validate --project prj-0001"
   derived_from:
     - PJR-ZQB8
 ---

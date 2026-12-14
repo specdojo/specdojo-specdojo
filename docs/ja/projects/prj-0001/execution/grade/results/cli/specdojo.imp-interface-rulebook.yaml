@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:imp-interface-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/imp-interface-rulebook.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 100
-graded_at: "2026-11-23T15:48:09.857Z"
-graded_by: sonnet-review-executor
-content_hash: c8c0838b40eb06425d49dcfc031f6e0abf2b03429639580bcda960110be71833
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 89
+graded_at: "2026-12-14T15:10:19.264Z"
+graded_by: sol-review-executor
+content_hash: fcc6f94340090fcd8b35b298736dbae375acf9fba366c65d01ad55fb381c4192
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 75
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -75,14 +75,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,14 +103,54 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
+  major: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 17
+    anchor: >-
+      - 反映先: 判断結果は [[specdojo:ifx-index-rulebook|外部システムI/F一覧 作成ルール]] に従う I/F 一覧と各 I/F
+      仕様（`ifx-*`）へ反映し、「影響詳細一覧」の備考に適用先カタログの成果物 ID を示す。
+    message: 「影響詳細一覧」の備考に成果物 ID を示す指示は92行にもあるため、位置づけには反映先との関係だけを残し、記載指示を記述ガイドへ集約すると判断情報を失わず重複を減らせる。
+    message_ja: 「影響詳細一覧」の備考に成果物 ID を示す指示は92行にもあるため、位置づけには反映先との関係だけを残し、記載指示を記述ガイドへ集約すると判断情報を失わず重複を減らせる。
+  - id: F002
+    severity: major
+    rule: vp-qe-verifiability
+    line: 82
+    anchor: "- 高: 互換性が壊れて連携先の改修が必須、または連携停止が業務を止める。中: 高に該当せず、連携先の設定変更・段階導入・手順追加で吸収できる。低: 高・中に該当せず、現行の連携で継続できる。"
+    message: 3観点を個別評価する指定に対し、高・中・低の条件が共通の文章に混在しているため、既存互換性を保った連携先改修や、連携は継続するが誤った値が波及する場合の判定を決められない。契約互換性・障害波及・連携先調整それぞれに高・中・低の条件を定義し、最大値を再現可能に算出できるようにする必要がある。
+    message_ja: 3観点を個別評価する指定に対し、高・中・低の条件が共通の文章に混在しているため、既存互換性を保った連携先改修や、連携は継続するが誤った値が波及する場合の判定を決められない。契約互換性・障害波及・連携先調整それぞれに高・中・低の条件を定義し、最大値を再現可能に算出できるようにする必要がある。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 96
+    anchor: "| 判断根拠 | 「互換性: 中（新項目は任意）、障害波及: 高（集計差異が出る）。最大値規則により高」 | 「影響あり。要対応」 |"
+    message: 判断根拠の良い例には連携先調整の判定がなく、81行・91行で求める3観点の評価が揃っていない。また「集計差異が出る」だけでは82行の高の条件との対応が分からないため、3観点すべての事実と判定条件を示してから最大値を記載する例へ修正する必要がある。
+    message_ja: 判断根拠の良い例には連携先調整の判定がなく、81行・91行で求める3観点の評価が揃っていない。また「集計差異が出る」だけでは82行の高の条件との対応が分からないため、3観点すべての事実と判定条件を示してから最大値を記載する例へ修正する必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 128
+    anchor: >-
+      | 「影響あり」「要対応」だけで判定を済ませる                                                           | -                             
+      |
+    message: >-
+      禁止事項表の128〜131行は理由が「-」となっており、Rulebook
+      記述標準の「1行に1つの禁止事項と、その理由を書く」を満たさない。判断根拠の追跡、尺度の統一、列名の統一、個人情報の抑制など、各禁止事項の理由を記載する必要がある。
+    message_ja: >-
+      禁止事項表の128〜131行は理由が「-」となっており、Rulebook
+      記述標準の「1行に1つの禁止事項と、その理由を書く」を満たさない。判断根拠の追跡、尺度の統一、列名の統一、個人情報の抑制など、各禁止事項の理由を記載する必要がある。
+  - id: F005
     severity: minor
     rule: vp-ops-release-readiness
     line: 1
     anchor: "# 影響調査（I/F）作成ルール"
     message: "`recipe` と `template` が undecided のままで、`target_format` の宣言もない。ready にする前に、これらを決めるか、作らないなら作らないと明記すべきである。"
     message_ja: "`recipe` と `template` が undecided のままで、`target_format` の宣言もない。ready にする前に、これらを決めるか、作らないなら作らないと明記すべきである。"
+size_metrics:
+  characters: 3618
+  operations_characters: 0
+  operations_ratio: 0

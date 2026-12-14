@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 93
-graded_at: "2026-12-13T18:10:41.570Z"
+graded_at: "2026-12-14T15:14:29.305Z"
 graded_by: sol-review-executor
-content_hash: f26112561fb05b66eda99d4249b392d1eac78125ecce3f83afbcacf0758d9231
+content_hash: 981f871e05021233ad8c72f63bcc80785d706788363071faebee8575a8202087
 categories:
   purpose:
     score: 100
@@ -104,18 +104,16 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-qe-verifiability
-    line: 27
+    line: 60
     anchor: >-
-      | 会計確定の取りこぼし         | 保証         | サービスの品質 | [[specdojo:sac-sample\|SAC]]
-      `SAC-PERF-02`                                         |
-      送った会計と販売記録の件数が一致する                                                          | シナリオの契約のテスト（リリース前） |
-      `tests/perf/sac-perf-02.test.ts`       |
+      | 会計確定の取りこぼし | 自分         | サービスの品質 | [[specdojo:sac-sample\|SAC]] `SAC-PERF-02` | 送った会計と販売記録の件数が一致する      |
+      シナリオの契約のテスト（リリース前） | `tests/perf/sac-perf-02.test.ts` |
     message: >-
       「会計確定の取りこぼし」は件数一致だけを確かめる表現だが、正本の SAC-PERF-02
       は取引番号の一致と欠落・重複がないことを合格条件としている。件数だけでは欠落と重複が相殺された結果も合格になるため、正本の判定方法に従って取引単位の欠落・重複がないことを確かめる要約に直す。
@@ -125,11 +123,11 @@ findings:
   - id: F002
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 35
+    line: 43
     anchor: >-
-      | 印字完了の報告               | 前提         | 振る舞い       | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]] `exit_codes` の
-      `0`              | exit 0 の結果 JSON が、対象の取引の印字完了を示す                                             |
-      相手に前提とする契約のテスト         | `tests/contract/receipt-print/`        |
+      | 印字完了の報告             | 相手         | 振る舞い | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]] `exit_codes` の
+      `0`              | exit 0 の結果 JSON が、対象の取引の印字完了を示す                                | 相手の契約のテスト |
+      `tests/contract/receipt-print/`      |
     message: >-
       印刷コマンド連携仕様の error_handling.retry と malformed_output_action にある、送信前ビジーだけを上限付きで自動再試行する契約、および結果 JSON
       の欠落・解析失敗・対象不一致などを結果不明として自動再試行しない契約に対応する保証の行がない。結果 JSON の構造や exit 0
@@ -141,12 +139,11 @@ findings:
   - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 28
+    line: 27
     anchor: >-
-      | 売上登録の要求・応答         | 前提         | 構文           | [[specdojo:ifx-api-sample\|売上登録 API]]
-      `createSale`                             | 要求と各応答コードの応答が、仕様の schema
-      に合う                                              | 相手に前提とする契約のテスト         | `tests/contract/hq-sales/`            
-      |
+      | 売上登録の要求・応答         | 相手         | 構文     | [[specdojo:ifx-api-sample\|売上登録 API]] `createSale`                 |
+      要求と各応答コードの応答が、仕様の schema に合う                                              | 相手の契約のテスト |
+      `tests/contract/hq-sales/`             |
     message: >-
       売上登録 API createSale の 401・403 には、店舗端末が送り直さず開発担当の確認へ引き渡す約束があるが、対応する保証の行も載せない理由もない。「売上登録の要求・応答」は schema
       の確認なので代替にならない。認証・認可失敗時の処理を確かめる行を足すか、除外理由をメモに書く。
@@ -155,35 +152,90 @@ findings:
       の確認なので代替にならない。認証・認可失敗時の処理を確かめる行を足すか、除外理由をメモに書く。
   - id: F004
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 31
+    rule: vp-qe-omissions-consistency
+    line: 23
     anchor: >-
-      | 印刷の引数の渡し方           | 前提         | 構文           | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
-      `files.inputs`                   | 入力ファイルの渡し方が仕様の定めに合う                                                        |
-      相手に前提とする契約のテスト         | `tests/contract/receipt-print/`        |
+      | 本部の受付の確認             | 自分         | 振る舞い | [[specdojo:ifx-api-sample\|売上登録 API]] `createSale` の `201`・`409` |
+      201・409 を受けた会計だけを確定と通知する                                                     | 自分の契約のテスト |
+      `tests/integration/sale-registration/` |
     message: >-
-      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
-      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
+      売上登録 API createSale の 201・409 が定める sale_id の保存と、400 が定める details.field に従った入力訂正に対応する自分の契約の行も除外理由もない。受付の通知、応答
+      schema、未登録商品の応答の行ではこれらの処理を確認できないため、保存と入力訂正の契約を行にするか、載せない理由をメモに書く。
     message_ja: >-
-      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
-      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
+      売上登録 API createSale の 201・409 が定める sale_id の保存と、400 が定める details.field に従った入力訂正に対応する自分の契約の行も除外理由もない。受付の通知、応答
+      schema、未登録商品の応答の行ではこれらの処理を確認できないため、保存と入力訂正の契約を行にするか、載せない理由をメモに書く。
   - id: F005
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 38
+    rule: vp-qe-omissions-consistency
+    line: 17
     anchor: >-
-      | 印刷の 1 回の起動の長さ      | 前提         | 同期           | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
-      `execution.timeout_seconds`      | 1 回の起動が上限の秒数以内に終了コードを返す                                                  |
-      相手に前提とする契約のテスト         | `tests/contract/receipt-print/`        |
+      | 販売実績の控え   | 自分         | 構文 | [[specdojo:clis-sample\|CLI 仕様]]「出力情報」           | 会計確定で作る控えが
+      `kinuya-sales-record-schema` に合う | 自分の契約のテスト | `tests/unit/sales-record/`      |
+    message: >-
+      CLI 仕様の「出力情報」と「代表的な表示と利用者の次の手」にある、取引セッションを保存してから成功を通知する契約と、保存失敗時に成功を通知せず反映状態を保持する契約に対応する行も除外理由もない。終了コードと販売実績の
+      schema の確認では状態保存や通知順序を確認できないため、該当する自分の契約を追加するか、除外理由をメモに書く。
+    message_ja: >-
+      CLI 仕様の「出力情報」と「代表的な表示と利用者の次の手」にある、取引セッションを保存してから成功を通知する契約と、保存失敗時に成功を通知せず反映状態を保持する契約に対応する行も除外理由もない。終了コードと販売実績の
+      schema の確認では状態保存や通知順序を確認できないため、該当する自分の契約を追加するか、除外理由をメモに書く。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 41
+    anchor: >-
+      | 印刷の引数の渡し方         | 相手         | 構文     | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
+      `files.inputs`                   | 入力ファイルの渡し方が仕様の定めに合う                                           | 相手の契約のテスト |
+      `tests/contract/receipt-print/`      |
+    message: >-
+      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
+      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
+    message_ja: >-
+      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
+      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
+  - id: F007
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 45
+    anchor: >-
+      | 印刷の 1 回の起動の長さ    | 相手         | 同期     | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
+      `execution.timeout_seconds`      | 1 回の起動が上限の秒数以内に終了コードを返す                                     | 相手の契約のテスト |
+      `tests/contract/receipt-print/`      |
     message: >-
       execution.timeout_seconds は呼び出しの上限時間であり、error_handling.timeout_action
       は上限で呼び出し元が子プロセスと子孫を終了する責務を定めている。「上限の秒数以内に終了コードを返す」という相手の保証は正本にないため、強制終了時も通常の終了コードが返る前提を置かず、時間上限の契約と呼び出し元の終了処理に整合する表現へ直す。
     message_ja: >-
       execution.timeout_seconds は呼び出しの上限時間であり、error_handling.timeout_action
       は上限で呼び出し元が子プロセスと子孫を終了する責務を定めている。「上限の秒数以内に終了コードを返す」という相手の保証は正本にないため、強制終了時も通常の終了コードが返る前提を置かず、時間上限の契約と呼び出し元の終了処理に整合する表現へ直す。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 28
+    anchor: >-
+      | 商品マスタの取得の要求・応答 | 相手         | 構文     | `ifx-api-kinuya-products.yaml`（箇所は _UNDECIDED_）                   |
+      要求と応答が、仕様の schema に合う                                                            | 相手の契約のテスト |
+      `tests/contract/hq-products/`          |
+    message: >-
+      商品マスタ取得の正本 ifx-api-kinuya-products.yaml は本文74行で未同梱とされているが、rulebook
+      が行への掲載を認める例外は「正本の文書はあるが箇所が未確定」の場合である。正本自体が未同梱の契約行はいったん外し、仕様が用意されるまでの追加予定と扱いをメモに残す。
+    message_ja: >-
+      商品マスタ取得の正本 ifx-api-kinuya-products.yaml は本文74行で未同梱とされているが、rulebook
+      が行への掲載を認める例外は「正本の文書はあるが箇所が未確定」の場合である。正本自体が未同梱の契約行はいったん外し、仕様が用意されるまでの追加予定と扱いをメモに残す。
+  - id: F009
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 44
+    anchor: >-
+      | 印刷の同時起動             | 相手         | 同期     | [[specdojo:ifx-cmd-sample\|印刷コマンド連携仕様]]
+      `execution.max_parallel`         | 同時起動が仕様の上限の件数を超えない                                             | 相手の契約のテスト |
+      `tests/contract/receipt-print/`      |
+    message: >-
+      execution.max_parallel
+      は店舗端末全体で同時起動を制限する条件だが、この行は「相手の契約のテスト」で相手が上限を守ることを確かめる形になっている。連携仕様には相手が多重起動を拒否する保証はないため、呼び出し元が起動数を制御する自分の契約として確認できるよう整理し、テスト方針側の分類との対応も合わせる。
+    message_ja: >-
+      execution.max_parallel
+      は店舗端末全体で同時起動を制限する条件だが、この行は「相手の契約のテスト」で相手が上限を守ることを確かめる形になっている。連携仕様には相手が多重起動を拒否する保証はないため、呼び出し元が起動数を制御する自分の契約として確認できるよう整理し、テスト方針側の分類との対応も合わせる。
 size_metrics:
-  characters: 4549
-  previous_characters: 3860
-  growth_ratio: 1.18
-  operations_characters: 0
-  operations_ratio: 0
+  characters: 4720
+  previous_characters: 4549
+  growth_ratio: 1.04
+  operations_characters: 418
+  operations_ratio: 0.09

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8vwe-cbt-revise-after-terms
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-14T15:30:06Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-14T17:16:47Z"
+  conclusion: 言い換えの後の grade の major を 3 回の手直しで直した（印字の完了状態・印字失敗で会計を失わない段、導通テストの照合先を cbt-smoke の道筋の表へ分けて recipe・sample・template を同期、recipe の判断の繰り返しを問いへ集約）。CBT の 20 文書すべて grade pass（最低 93）
   derived_from:
     - PJR-ZQB8
 ---

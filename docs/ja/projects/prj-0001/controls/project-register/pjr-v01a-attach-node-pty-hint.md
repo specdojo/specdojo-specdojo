@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -39,14 +39,22 @@ node-pty が読めず通知なしの launch に切り替わるとき、通知が
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                        | 担当 | 状態 | メモ                             |
+| --- | --------------------------------------------------------------------------- | ---- | ---- | -------------------------------- |
+| 1   | `attach` の `launch` への切り替えに、通知が届かないことと直し方の案内を足す | DEV  | done | `cli:src/orchestrator/attach.ts` |
+| 2   | `doctor` に `node-pty` の確かめを足す                                       | DEV  | done | 読めなくても警告のみ             |
+| 3   | 読めるとき・読めないときのテストを足す                                      | DEV  | done | テストの実行は親の検証           |
+| 4   | 統括のガイドとコマンドリファレンスに反映する                                | DEV  | done | -                                |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `attach`: `node-pty` を読めないとき、register の変化が通知されないことと直し方を stderr に出す。読み込みの誤りは 1 行目だけを示す。
+- `doctor`: `node-pty` の行を足した。読めないときは警告と直し方を出し、終了コードは変えない。
+- 文書: 統括のガイドの `PTY` の節に環境ごとの前提を書き、コマンドリファレンスの `orchestrator attach` の切り替えの説明を合わせた。
+- 成果物: `cli:src/orchestrator/attach.ts`、`cli:src/doctor/doctor.ts`、`cli:src/commands/doctor.ts`、`cli:tests/src/orchestrator/attach.test.ts`、`cli:tests/src/doctor/doctor.test.ts`、`cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`、`cli:docs/ja/specdojo/references/command-reference.md`。
+- 残課題: npm は `optionalDependencies` の導入に失敗すると package を取り除くため、その場合は `npm rebuild node-pty` では直らない。案内には「`node-pty` 自体が無ければ `specdojo` を入れ直す」を添えた。Alpine などの実機では確かめていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]]
+- [[prj-0001:pjr-481x-orchestrator-attach]]

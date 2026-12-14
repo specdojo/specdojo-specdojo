@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -39,14 +39,21 @@ PJR-KV9V で deprecated にした試験の型 13 種類を、文書サイトの�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                           | 担当 | 状態 | メモ                                    |
+| --- | -------------------------------------------------------------- | ---- | ---- | --------------------------------------- |
+| 1   | 型のメニューに deprecated の小分類を足し、旧試験の型を並べる   | DEV  | done | `cli` の `sidebar-kata.ts` と設定を変更 |
+| 2   | 小分類への配置と、設定の無い分類で出ないことのテストを追加する | DEV  | done | テストの実行は親の検証で行う            |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 分類の設定に `deprecated`（表示名と rulebook 名）を書くと、その型と、rulebook から辿れる recipe・sample・template を分類の末尾の小分類に置くようにした。
+- 「テスト」の分類に「旧試験の型（deprecated）」を設定し、13 種類を並べた。13 種類には recipe・template が無いため、小分類はルールとサンプルのメニューに出る。
+- 成果物は次の 3 ファイル。
+  - `cli:packages/docs-site/.vitepress/sidebar-kata.ts`
+  - `cli:packages/docs-site/.vitepress/sidebar-kata-config.ts`
+  - `cli:tests/packages/docs-site/sidebar-kata.test.ts`
+- 残課題: `site/next` への公開は本タスクに含めていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `PJR-KV9V`: 13 種類の試験の型を deprecated にした項目。

@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-14T13:32:39Z"
   due_on: "2026-12-17"
-  block_reason: "executor reported incomplete: cli の成果物は未変更。executor では sed・perl・node による一括置換が承認待ちで実行できず、数百箇所の手作業は文書間の食い違いを招くため中断した。個票の作業内容・対応結果に置換の規則と残作業を記録した。"
   derived_from:
     - PJR-ZQB8
 ---

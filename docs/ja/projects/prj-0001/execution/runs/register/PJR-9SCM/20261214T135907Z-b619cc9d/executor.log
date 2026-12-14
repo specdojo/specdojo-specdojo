@@ -1,0 +1,30 @@
+統括のガイドに「register の変化の通知」の章（9 章）を足し、設計の作業は終わりました。src・テスト・`package.json` は変えていません。prettier と markdownlint はガイドと個票の両方で 0 件でした。`npm run lint:md` を含む残りの検証は、このあと runner が行います。
+
+決めたことは次のとおりです。
+
+- **コマンド**: 既存の `watch`（ファイルの変化でビルド）と `orchestrator watch-*`（止まりの見張り）とぶつかるので、`watch` の名前は使いません。代わりに次の 2 つにしました。
+  - `orchestrator attach`: TUI を PTY で包んで起動します。起動の組み立ては今の `orchestrator launch` と共通にします。
+  - `register changes`: 通知を受けたオーケストレーターが変化の中身を読むコマンドです。`attach` の中の監視も同じ部品を使います。
+- **検知**: Git の ref の commit だけを 30 秒ごとに読み、変わったときだけ event を比べます。変化が続いたら 60 秒分を 1 回の通知にまとめます。どこまで読んだかの記録は Git の共通ディレクトリの下に置くので、commit されず、保護された `.specdojo/` にも書きません。オーケストレーター自身の起票や遷移は通知しません。
+- **通知の文面**: 1 行だけです。中身は件数、設定から取る project のラベル、確かめるコマンドで、個票の題や本文は入れません。
+- **待ち受けの見分け方**: 入力中でない（最後のキーから 5 秒）、出力が 2 秒止まっている、画面がそのプロバイダーの待ち受けの形、の 3 つがそろったときだけ注入します。最初に対応するのは claude で、見分けの形が決まっていないプロバイダーには注入しません。
+- **`node-pty`**: `optionalDependencies` に置きます。入らない環境では `launch` と同じ起動で TUI をそのまま立ち上げ、区切りでの `doctor` の確認に頼ります。`package.json` への追加は、実装の todo で利用者の承認のもとオーケストレーターが行う、とガイドに書きました。
+- **実装の分け方**: 監視 → claude のラッパー → codex・opencode → 通しの確認、の 4 つの todo に分け、それぞれの完了条件の案を付けました。
+
+次の 3 点は設計の中で決め切れておらず、ガイドと個票に残課題として書いています。
+
+- claude・codex・opencode の待ち受けと承認の確認の画面の形は、まだ実機で確かめていません。実装の todo の完了条件で実機の画面から決めます。
+- 画面の見分けは、制御文字を除いた出力の末尾で足りると仮定しています（`_ASSUMPTION_`）。足りなければ `@xterm/headless` などの依存の追加をあなたに諮ります。
+- 実装の 4 つの todo はまだ起票していません。起票はオーケストレーターが行います。
+
+個票の作業内容の表と対応結果も埋めました。登録簿の状態と frontmatter は変えていません。
+
+変更したファイル:
+- `cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-9scm-register-change-notify-design.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli の feature/coordinator の統括のガイドに「register の変化の通知」の章を足した。内容は構成・コマンドの形（orchestrator attach と register changes）・検知・通知の文面・待ち受けの見分け方・PTY（node-pty）・安全・実装の 4 つの todo の案。src・テスト・package.json は変えていない。個票の作業内容と対応結果も更新した。","handoff":["_ASSUMPTION_: 待ち受けの画面は、制御文字を除いた出力の末尾で見分ける。足りなければ @xterm/headless などの依存の追加を利用者に諮る（ガイドの「待ち受けの見分け方」に記載）。","claude・codex・opencode の待ち受け・承認の確認・処理中の画面の型は実機で決める必要がある。実装の todo（順 2・3）の完了条件に入れた。","package.json への node-pty（optionalDependencies）の追加は、実装の todo（順 2）で利用者の承認のもとオーケストレーターが行う。","ガイドの「実装の分け方の案」の 4 つの todo（監視の部品と register changes → orchestrator attach の PTY のラッパー（claude）→ codex・opencode の待ち受けの見分け → 通しの確認）の起票は、オーケストレーターが PJR-S7N9 の子として行う。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/guides/coordinator-orchestrator-guide.md (in cli)","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/coordinator-orchestrator-guide.md (in cli)","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-9scm-register-change-notify-design.md","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-9scm-register-change-notify-design.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリに script が無い","reason":"project リポジトリの package.json に validate:history-links の script が無い（npm run が missing script で失敗した）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

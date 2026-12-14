@@ -71,4 +71,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 実装と対象のテストは前回の実行で済んでいる。親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test`）は executor の後に runner が流すため、executor では流さず、完了の判定に含めない。足りないものが無ければ作業を変えずに complete と報告する
 
+## 再開の指示（2026-12-14T14:37:44.135Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の再開で、検証の欄に ・・ を not_run と書いたため、runner が失敗として止めた。executor が流していないコマンドは検証の欄に書かない（親の検証は runner が別に流して記録する）。executor が流したテスト（新しい単体・結合テスト、・）だけを書き、作業は変えずに complete と報告する
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

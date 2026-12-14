@@ -1,0 +1,32 @@
+`register changes` コマンドと変化を数える監視の部品を cli に作りました。完了条件はすべて満たしていますが、`npm run lint:ts`・`npm run typecheck`・`npm test` などの親の検証はまだ通っていないため、`incomplete` として報告します。sandbox で流したのは、新しいテストと既存の coordinator・register のテストだけです。
+
+**cli に作ったもの**（`package.json` は変えていません）
+- **監視の部品**（`src/register/changes.ts`）: 名前は案のままです。`coordinator collect` と同じ選び方で ref を決め、各 ref の commit だけを先に読みます。カーソルと同じ commit の project は event を読みません。作業ツリーは読まず、`git fetch` もしません。
+  - 数えるもの: 新しい項目（`add`）、状態の遷移（`start`・`wait`・`review`・`close`・`reject`・`defer`・`reopen` と、状態を変える `update`）、受信箱に新しく載った項目。
+  - 数えないもの: 欄の書き換えだけの `update`、`triage`、`renumber` など。
+  - 統括の project（`coordinator.manages` を持つ）では、管理する全 project を `coordinator collect` と同じ鍵とラベルで読みます。
+  - 読めない project は `unreadable` として出し、カーソルの位置は残します。
+  - 次の `orchestrator attach` 用に、何も書き込まない入口 `checkRegisterChanges` を用意しました。
+- **カーソル**（`src/register/changes-cursor.ts`）: `<git-common-dir>/specdojo/register-changes/<project_id>.json` に置き、`.specdojo/` は書きません。カーソルの無い初回は今の位置を覚えるだけで、変化は数えません。カーソルを別のファイルに分けたのは、`register.ts` との循環 import を避けるためです。
+- **自分の変化を既読にする仕組み**: `register ... --commit` の commit の後に、環境変数 `SPECDOJO_REGISTER_CHANGES_CURSOR` があれば、その commit で足した event の ID をカーソルへ既読として書きます。書けなくても警告を出すだけで、commit は止めません。
+- **コマンド**（`src/register/changes-command.ts`）: `specdojo register changes --project <id> [--format table|json] [--no-ack]` です。
+  - 終了コードは 0（すべて読めた）・2（読めない project がある）・1（宣言や引数の誤り）です。
+  - `--no-ack` のときはカーソルを書きません。
+  - 安定度は `experimental` にしました。
+- **ドキュメント**:
+  - コマンドリファレンスの register の章と安定度の表に `register changes` を載せました。
+  - ガイドの「検知」の表のカーソルの行には、受信箱の項目・既読の event の ID・初回の扱いを書き足しました。
+- **テスト**:
+  - 単体テスト `tests/src/register/changes.test.ts`: 完了条件にある場面（新規・遷移・受信箱・欄の書き換えだけの update・読めない project・カーソルの無い初回・`--no-ack`）に加え、ref が同じときに読まないことと自分の event の既読も確かめます。
+  - 結合テスト `tests/src/register/changes.integration.test.ts`: 2 つのリポジトリにまたがる統括の読み取りを確かめます。
+
+**判断が要る点**
+- 他の project から受信箱に来た新しい起票は、「新規」と「受信箱」の両方で 1 件ずつ数えます。ガイドの通知文の例が、種類ごとの件数の和で総数を出しているためです。1 件にまとめるかは、2 段目の `orchestrator attach` で決めてください。
+
+**個票**（`pjr-r9mt-register-changes.md`）は、作業内容・対応結果・関連ドキュメントを埋めました。作業内容の 5 行目（親の検証）は、runner が流すため `open` のまま残しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"`register changes` コマンドと監視の部品（`src/register/changes.ts`）・カーソル（`src/register/changes-cursor.ts`）・`register --commit` の後に自分の event を既読にする処理を cli に作り、コマンドリファレンス・安定度の表・ガイドを更新した。完了条件はすべて満たしたが、親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test`）は sandbox で流していないため incomplete とする。sandbox で流したのは、新しい単体・結合テストと既存の `tests/src/coordinator`・`tests/src/register` のテストだけで、すべて通った。個票の作業内容の 5 行目（親の検証）は open のまま。","handoff":["親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test` を含む）はまだ通っていない。runner の結果を正とし、通ったら個票の作業内容の 5 行目を `done` にする。","_ASSUMPTION_: 他の project から受信箱に来た新しい起票は、「新規」と「受信箱」の両方で 1 件ずつ数える（ガイドの通知文の例が種類ごとの件数の和で総数を出すため）。1 件にまとめるかは、2 段目の `orchestrator attach` で決める。","カーソルを `src/register/changes-cursor.ts` に分けたのは、`register.ts` との循環 import を避けるため（部品の名前 `src/register/changes.ts` は案のまま）。","後続: 2 段目の `orchestrator attach` は、書き込みをしない `checkRegisterChanges` を `--interval` ごとに呼び、子プロセスの環境変数 `SPECDOJO_REGISTER_CHANGES_CURSOR` に `registerChangesCursorPath(rootDir, projectId)` を渡す。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/register/changes.test.ts tests/src/shared/command-stability.test.ts","status":"passed","summary":"13 tests passed"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/register/changes.integration.test.ts","status":"passed","summary":"2 tests passed (2 つのリポジトリの統括の読み取り・自分の commit の既読・--no-ack・読めない project の終了コード 2)"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/coordinator","status":"passed","summary":"16 tests passed"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/coordinator tests/src/register","status":"passed","summary":"634 tests passed"},{"command":"npx tsc --noEmit -p tsconfig.json (in cli)","status":"passed","summary":"エラーなし"},{"command":"npx eslint <changed ts files> (in cli)","status":"passed","summary":"指摘なし"},{"command":"npx prettier --write <changed files>","status":"passed","summary":"整形した（cli の変更ファイルと個票）"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-r9mt-register-changes.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリの package.json に script が無い","reason":"Missing script: validate:history-links in the project repository package.json"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -4,11 +4,11 @@ document: specdojo:cbt-smoke-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-smoke-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 88
-graded_at: "2026-12-14T15:18:23.994Z"
+verdict: pass
+score: 99
+graded_at: "2026-12-14T16:16:47.917Z"
 graded_by: sol-review-executor
-content_hash: 40948abc51c441808945aaaa51a2f0de6774b280784c9067d02b00f8bb900eb7
+content_hash: c68a9295bcfa970a4efbf52fb0151b0d5f96e17ea8078117194aec2650b37190
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 50
+    score: 100
   consistency:
     score: 100
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -72,17 +72,17 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,51 +103,28 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 0
+  major: 0
+  minor: 1
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-dev-testability
-    line: 13
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 17
     anchor: >-
-      | 取引の開始 → 商品の明細の追加 → 会計の確定と本部の受付 → レシートの印字 → 控えと受付の照合 | 店舗端末の販売管理 CLI、本部の商品マスタの取得と売上の登録（検証用の店舗）、店舗プリンタの
-      `receipt-print`（すべて実物） | 各コマンドの終了コード 0、販売記録の控えが 1 件、本部の受付の `sale_id` が控えと一致、印字の結果 JSON の取引番号が控えと一致 |
-      [[specdojo:bac-sample\|BAC]] の BAC-01 の C-01 | `tests/smoke/cash-sale.test.ts` の `現金販売を確定して記録を照合する` |
+      - 合否: `kinuya-smoke` のレポートで失敗 0 件、`skip` 0 件、未実行 0 件のとき合格とする。再実行で通ったテストは合格に数えない。印字は、終了コード 0 だけでは合格にせず、結果 JSON
+      が対象の取引の印字完了を示すことを必須とする。印字未完了・結果不明・結果 JSON の欠落は失敗とする。
     message: >-
-      印字の期待結果が結果 JSON の取引番号一致までで、印字完了状態の確認が欠けている。販売 CLI は印字未完了でも終了コード0になるため、テストで確認する receipt-print の終了コード0と結果 JSON
-      の印字完了状態を観測点に明記し、未完了・結果不明を失敗にする必要がある。
+      「印字は、終了コード 0 だけでは合格にせず、結果 JSON
+      が対象の取引の印字完了を示すことを必須とする」は、13行の観測点にある終了コード・取引番号一致・印字完了の条件と重複している。この部分を道筋の観測点への参照にまとめ、未完了・結果不明・結果 JSON
+      欠落を失敗にする条件は残すことで、判定情報を失わず重複を減らせる。
     message_ja: >-
-      印字の期待結果が結果 JSON の取引番号一致までで、印字完了状態の確認が欠けている。販売 CLI は印字未完了でも終了コード0になるため、テストで確認する receipt-print の終了コード0と結果 JSON
-      の印字完了状態を観測点に明記し、未完了・結果不明を失敗にする必要がある。
-  - id: F002
-    severity: major
-    rule: vp-qe-verifiability
-    line: 13
-    anchor: >-
-      | 取引の開始 → 商品の明細の追加 → 会計の確定と本部の受付 → レシートの印字 → 控えと受付の照合 | 店舗端末の販売管理 CLI、本部の商品マスタの取得と売上の登録（検証用の店舗）、店舗プリンタの
-      `receipt-print`（すべて実物） | 各コマンドの終了コード 0、販売記録の控えが 1 件、本部の受付の `sale_id` が控えと一致、印字の結果 JSON の取引番号が控えと一致 |
-      [[specdojo:bac-sample\|BAC]] の BAC-01 の C-01 | `tests/smoke/cash-sale.test.ts` の `現金販売を確定して記録を照合する` |
-    message: 結果 JSON の取引番号が控えと一致しても、印字完了とは限らない。印字未完了や結果不明を合格から除外できるよう、取引番号一致に加えて結果 JSON が印字完了を示すことを必須の合格条件にする必要がある。
-    message_ja: 結果 JSON の取引番号が控えと一致しても、印字完了とは限らない。印字未完了や結果不明を合格から除外できるよう、取引番号一致に加えて結果 JSON が印字完了を示すことを必須の合格条件にする必要がある。
-  - id: F003
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 13
-    anchor: >-
-      | 取引の開始 → 商品の明細の追加 → 会計の確定と本部の受付 → レシートの印字 → 控えと受付の照合 | 店舗端末の販売管理 CLI、本部の商品マスタの取得と売上の登録（検証用の店舗）、店舗プリンタの
-      `receipt-print`（すべて実物） | 各コマンドの終了コード 0、販売記録の控えが 1 件、本部の受付の `sale_id` が控えと一致、印字の結果 JSON の取引番号が控えと一致 |
-      [[specdojo:bac-sample\|BAC]] の BAC-01 の C-01 | `tests/smoke/cash-sale.test.ts` の `現金販売を確定して記録を照合する` |
-    message: >-
-      適用先の specdojo:ifx-cmd-sample は、印字済みの判定に終了コード0だけでなく stdout の対象取引と完了状態の確認を求めているが、本 sample
-      の観測点には完了状態の確認がない。テスト方針の相手契約とも整合するよう、印字結果 JSON の完了状態を照合する条件を追加する必要がある。
-    message_ja: >-
-      適用先の specdojo:ifx-cmd-sample は、印字済みの判定に終了コード0だけでなく stdout の対象取引と完了状態の確認を求めているが、本 sample
-      の観測点には完了状態の確認がない。テスト方針の相手契約とも整合するよう、印字結果 JSON の完了状態を照合する条件を追加する必要がある。
+      「印字は、終了コード 0 だけでは合格にせず、結果 JSON
+      が対象の取引の印字完了を示すことを必須とする」は、13行の観測点にある終了コード・取引番号一致・印字完了の条件と重複している。この部分を道筋の観測点への参照にまとめ、未完了・結果不明・結果 JSON
+      欠落を失敗にする条件は残すことで、判定情報を失わず重複を減らせる。
 size_metrics:
-  characters: 1260
-  previous_characters: 1264
-  growth_ratio: 1
+  characters: 1370
+  previous_characters: 1260
+  growth_ratio: 1.09
   operations_characters: 0
   operations_ratio: 0

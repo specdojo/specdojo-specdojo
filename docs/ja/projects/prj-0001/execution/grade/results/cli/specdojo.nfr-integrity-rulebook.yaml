@@ -1,19 +1,19 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-integrity-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/nfr-integrity-rulebook.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 98
-graded_at: "2026-11-23T15:12:48.546Z"
-graded_by: sonnet-review-executor
-content_hash: 589e1011897a63256836977eeac62d4798b6a07f20e8222c9e7a2d5aa3faa636
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 90
+graded_at: "2026-12-14T23:23:23.517Z"
+graded_by: sol-review-executor
+content_hash: 5b71316a7fb1ec091b9500c78aed259645a0aeffed9427c5e304581d2e76a7bf
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -21,20 +21,20 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -90,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
     level: 4
     score: 100
@@ -103,16 +103,64 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
+  major: 1
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-po-decision-readiness
+    line: 12
+    anchor: >-
+      - _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample は「本文要件」の 5 章に揃っていないため、sample を揃えることと、同じ構成を NFR 分冊で共通の
+      template にできるかの判断を、本書を `ready` にする前提条件とする。
+    message: >-
+      参考資料の sample は現在「概要（対象・目的）」から「関連ドキュメント導線」までの5章に揃っている。「sample は『本文要件』の 5 章に揃っていない」という記述を更新し、完了した整備と、recipe・template
+      の要否判断として残る論点を区別する必要がある。
+    message_ja: >-
+      参考資料の sample は現在「概要（対象・目的）」から「関連ドキュメント導線」までの5章に揃っている。「sample は『本文要件』の 5 章に揃っていない」という記述を更新し、完了した整備と、recipe・template
+      の要否判断として残る論点を区別する必要がある。
+  - id: F002
+    severity: major
+    rule: vp-arc-conciseness
+    line: 97
+    anchor: "| 認証・認可・アクセス監査の要件を本書で定義する | `nfr-security-safety` と二重管理になるため |"
+    message: >-
+      認証・認可・アクセス監査を nfr-security-safety
+      に置く判断が本文5・23・97行、実装手段を品質基準にしない判断が10・77・98行でそれぞれ3回繰り返されている。責務境界は位置づけの表へ、実装手段の扱いは具体例と理由が残る箇所へまとめ、導入・全体方針・禁止事項で同じ判断を言い直す記述を整理する必要がある。
+    message_ja: >-
+      認証・認可・アクセス監査を nfr-security-safety
+      に置く判断が本文5・23・97行、実装手段を品質基準にしない判断が10・77・98行でそれぞれ3回繰り返されている。責務境界は位置づけの表へ、実装手段の扱いは具体例と理由が残る箇所へまとめ、導入・全体方針・禁止事項で同じ判断を言い直す記述を整理する必要がある。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 42
+    anchor: >-
+      | `part_of`  | `nfr-index`                       | 任意 |
+      分冊として属する入口を示す                                                   |
+    message: >-
+      本文22行では nfr-index に「part_of で属する」と定めている一方、Frontmatter の part_of
+      は任意になっている。所属を必須とするか、所属を省略できる条件を示すかを決め、両方の記述を一致させる必要がある。
+    message_ja: >-
+      本文22行では nfr-index に「part_of で属する」と定めている一方、Frontmatter の part_of
+      は任意になっている。所属を必須とするか、所属を省略できる条件を示すかを決め、両方の記述を一致させる必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 24
+    anchor: "| `sac-*` / `cbt-contracts` | 完全性要件の受入条件と、サービスの品質の契約・テストへの索引                                 | 必須           |"
+    message: >-
+      「sac-* / cbt-contracts」を一括して必須とし、88行でもその指定に従わせている一方、83行では sac-* を「受入条件を設ける場合」に限定している。cbt-contracts の必須導線と sac-*
+      の条件付き導線を分け、受入条件を設けない場合の扱いを明確にする必要がある。
+    message_ja: >-
+      「sac-* / cbt-contracts」を一括して必須とし、88行でもその指定に従わせている一方、83行では sac-* を「受入条件を設ける場合」に限定している。cbt-contracts の必須導線と sac-*
+      の条件付き導線を分け、受入条件を設けない場合の扱いを明確にする必要がある。
+  - id: F005
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 12
     anchor: >-
-      - _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample は「本文構成（標準テンプレ）」の 5 章に揃っていないため、sample を揃えることと、同じ構成を NFR 分冊で共通の
+      - _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample は「本文要件」の 5 章に揃っていないため、sample を揃えることと、同じ構成を NFR 分冊で共通の
       template にできるかの判断を、本書を `ready` にする前提条件とする。
     message: >-
       Frontmatter の `recipe` / `template` が `undecided` のままで、Kata の rulebook / recipe / sample / template
@@ -120,3 +168,29 @@ findings:
     message_ja: >-
       Frontmatter の `recipe` / `template` が `undecided` のままで、Kata の rulebook / recipe / sample / template
       の対応関係が定まっていない。ready 化の前に、recipe と template を作成するか不要と判断して Frontmatter を確定する必要がある。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 16
+    anchor: >-
+      NFR の検証は、[[specdojo:nfr-index-rulebook|非機能要件インデックス 作成ルール]] の「関連ドキュメント導線」に従い、`cbt-contracts`
+      の「サービスの品質」の行と、その行のテストへ接続する。
+    message: >-
+      Rulebook
+      記述標準は「位置づけ」の章に規則を置かず、本文要件か記述ガイドへ置くよう定めている。本章の検証先への接続指示と表の必須・任意指定は「関連ドキュメント導線」の記述ガイドへ移し、位置づけには文書間の関係を残す必要がある。
+    message_ja: >-
+      Rulebook
+      記述標準は「位置づけ」の章に規則を置かず、本文要件か記述ガイドへ置くよう定めている。本章の検証先への接続指示と表の必須・任意指定は「関連ドキュメント導線」の記述ガイドへ移し、位置づけには文書間の関係を残す必要がある。
+  - id: F007
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 12
+    anchor: >-
+      - _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample は「本文要件」の 5 章に揃っていないため、sample を揃えることと、同じ構成を NFR 分冊で共通の
+      template にできるかの判断を、本書を `ready` にする前提条件とする。
+    message: ready 化の前提に掲げた sample の5章構成への整備は、現在の参考資料では完了している。公開前確認で未完了事項を正しく判定できるよう、この条件を完了済みとして整理し、ready 化までに残る条件を更新する必要がある。
+    message_ja: ready 化の前提に掲げた sample の5章構成への整備は、現在の参考資料では完了している。公開前確認で未完了事項を正しく判定できるよう、この条件を完了済みとして整理し、ready 化までに残る条件を更新する必要がある。
+size_metrics:
+  characters: 2979
+  operations_characters: 300
+  operations_ratio: 0.1

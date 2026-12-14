@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dxjk-cbt-contracts-grouping
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-14T13:33:12Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-14T15:29:37Z"
+  conclusion: cbt-contracts の契約一覧を相手・接点ごとの 5 節（CLI の入出力・本部 API・印刷コマンド・受入のシナリオ・サービスの品質）に分け、26 行は不変。rulebook に節の分け方の決まりと良い例・悪い例。再 grade（cbt-terms-regrade）で 4 文書とも pass（98・93・97・100）
   derived_from:
     - PJR-ZQB8
   depends_on:

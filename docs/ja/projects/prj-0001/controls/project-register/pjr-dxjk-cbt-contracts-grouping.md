@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: BA
@@ -41,14 +41,24 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                  | 担当               | 状態 | メモ                                                      |
+| --- | ----------------------------------------------------- | ------------------ | ---- | --------------------------------------------------------- |
+| 1   | rulebook に接点ごとの節の決まりと良い例・悪い例を追加 | BA                 | done | 本文要件・列の節・記述ガイド                              |
+| 2   | sample の 26 行を 5 つの節に分割                      | BA                 | done | 行の中身は不変、行の増減なし                              |
+| 3   | template と recipe を節の形に更新                     | BA                 | done | -                                                         |
+| 4   | 型の grade の再実行                                   | オーケストレーター | open | run の後にオーケストレーターが行う（executor は行わない） |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- rulebook: 契約一覧を相手・接点ごとの小見出しの節に分ける決まり、節の分け方の判断基準と良い例・悪い例を追加した。各節の表は同じ列で、「自分か相手か」と「階層」を残す。
+- sample: 26 行を CLI の入出力（3）・本部 API（9）・印刷コマンド（9）・受入のシナリオ（3）・サービスの品質（2）の節に分けた。行の増減・変更はない。
+- template・recipe: 接点の節の形（節の複製、節内の並び順）に合わせた。
+- 文字数（5,000 字以内）は executor では測れないため、grade 時にオーケストレーターが確かめる。
+- 残課題: 型の grade の再実行。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:cbt-contracts-rulebook]]
+- [[specdojo:cbt-contracts-sample]]
+- [[specdojo:cbt-contracts-template]]
+- [[specdojo:cbt-contracts-recipe]]

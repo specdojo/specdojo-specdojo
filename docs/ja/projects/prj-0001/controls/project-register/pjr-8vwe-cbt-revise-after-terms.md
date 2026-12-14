@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: BA
@@ -63,6 +63,8 @@ specdojo:
 | 2   | cbt-smoke の sample（F001〜F003）の手直し                                   | BA                 | done | 印字完了状態を観測点と合格条件にし、未完了・結果不明を失敗にした                    |
 | 3   | cbt-test-code の recipe（F002, F001）・rulebook（F003, F002, F001）の手直し | BA                 | done | 本文の rulebook 参照を廃し tag 書式を例で示した。導通テストの照合先を道筋の表にした |
 | 4   | 型の grade の再実行                                                         | オーケストレーター | open | executor は行わない（run の後にオーケストレーターが行う）                           |
+| 5   | 2 回目: cbt-policy の recipe（F001）の手直し                                | BA                 | done | 代役と実物の照合・空いた升の判断を「各章の書き方」の問いに集め、他は参照にした      |
+| 6   | 2 回目: cbt-test-code の rulebook・recipe・sample・template の照合先の同期  | BA                 | done | 導通テストは道筋の表、ほかは契約一覧で照合する形にそろえた                          |
 
 ## 5. 対応結果
 
@@ -71,7 +73,11 @@ specdojo:
 - cbt-smoke-sample F001〜F003: 観測点に終了コード 0 と結果 JSON の印字完了を足し、関門の条件で未完了・結果不明・結果 JSON の欠落を失敗にした。
 - cbt-test-code-recipe F002: 本文の rulebook への参照を除き、tag の書式を `@req:<要求文書ID>:<項目ID>` の例で示した。minor F001: 配置検査の実行コマンド・失敗条件・再実行の問いを足した。
 - cbt-test-code-rulebook F003: 導通テストの最上位名と置き場の照合先を道筋の表とし、CI の検査もその表で判定する規則を本文要件に置いた。minor F002（位置づけの規則を本文要件へ移動）と F001（見出し順をテンプレートへ委譲）も直した。
-- 残課題: 変更後の表の桁揃えと字数（5,000 字以内）は executor では整形コマンドを流せず未確認。親の検証と、型の grade の再実行で確かめる。
+- 2 回目 cbt-policy-recipe F001: 空いた升の扱いは「契約の分け方」の問い、代役と実物の照合は「代役と環境」の問いに 1 か所ずつ集めた。作成手順・深掘り手順・仕上げチェックは問いを指し、レビュー観点と良い例の表の重複した行は削った。
+- 2 回目 cbt-test-code-rulebook F002・recipe F001: recipe の入力の表・名前の問い・CI の検査・深掘り手順、sample の対応表と `check:test-placement` の条件、template の対応表に、道筋の表との照合を足した。
+- 2 回目 cbt-test-code-rulebook F001（minor）: 禁止事項を導通テスト以外に限り、ID と正本の結び付けに道筋の表の行を足した。
+- 2 回目で合わせて直した minor: sample の F001（置き場の例を契約一覧の `tests/integration/sale-registration/` に一致）、template の F002（テスト名と tag の対応先列を固定記述にした）。template の F001（minor）は今回の指摘の箇所ではないため直していない。
+- 残課題: 型の grade の再実行と、grade の数え方での字数（rulebook・sample の 5,000 字以内）の確認は、run の後にオーケストレーターが行う。直前の grade の値は rulebook 4,687 字・sample 2,515 字で、今回の増分は小さい。
 
 ## 6. 関連ドキュメント
 

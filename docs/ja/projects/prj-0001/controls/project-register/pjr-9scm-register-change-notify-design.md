@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9scm-register-change-notify-design
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-14T13:39:42Z"
+  completed_at: "2026-12-14T14:13:06Z"
+  conclusion: "統括のガイドに「register の変化の通知」の章を設計した（cli feature/coordinator eba58f0）: orchestrator attach（PTY）と register changes、ref の commit を安く比べる検知とカーソル、件数だけの 1 行の通知（bracketed paste）、入力中・出力・画面の 3 条件の待ち受け、node-pty を optionalDependencies に置き無ければ launch へ切り替え、実装の 4 段の分け方"
   derived_from:
     - PJR-S7N9
 ---

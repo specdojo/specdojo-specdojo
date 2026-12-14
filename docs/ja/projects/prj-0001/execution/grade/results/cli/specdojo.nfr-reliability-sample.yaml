@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-reliability-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-reliability-sample.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 98
-graded_at: "2026-11-23T15:19:15.495Z"
-graded_by: sonnet-review-executor
-content_hash: 44aaaf41d47af11aece0bc3b62eed3b43e5f096c3f9d6e5c14fd79126f11f200
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 90
+graded_at: "2026-12-14T23:48:40.776Z"
+graded_by: sol-review-executor
+content_hash: f044be0da4e795ab6cc18fd47ee6469f49acb501497c01faa01fc0a69485e22c
 categories:
   purpose:
     score: 100
@@ -17,7 +17,7 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 83
   architecture:
     score: 100
   usability:
@@ -25,9 +25,9 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 75
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,8 +51,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -72,14 +72,14 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
-  vp-qe-verifiability:
     level: 3
     score: 75
+  vp-qe-verifiability:
+    level: 2
+    score: 50
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 4
     score: 100
@@ -103,21 +103,75 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
-  note: 0
+  major: 2
+  minor: 3
+  note: 1
 findings:
   - id: F001
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 41
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 43
     anchor: >-
       | `nfr-rel-001` | 会計の記録処理が失敗しない                                   | 障害率 = 失敗した会計処理件数 ÷
-      全会計処理件数（暦月）。失敗は、確定操作の後に記録が残らなかった処理とする           | _UNDECIDED_: ○○% 以下    |
-      決まるまでは件数を記録するだけとし、達成・未達を判定しない                              |
+      全会計処理件数（暦月）。失敗は、確定操作の後に記録が残らなかった処理とする                           | _UNDECIDED_: ○○% 以下    |
+      決まるまでは件数を記録するだけとし、pass・fail を判定しない。_ASSUMPTION_: 試用期間の終了時に試用中の件数から基準値を決め、`dec-reliability-criteria` に記録する |
+    message: 対象処理にはつけの記録と在庫数の更新も含まれますが、記録失敗の障害率は会計だけを対象とし、つけは瞬断時の成功率、在庫更新は不正入力防止以外の受入基準がありません。通常時につけ・在庫更新だけが失敗する場合を判定できる基準を追加するか、会計処理の指標に含まれる範囲と判定方法を明記してください。
+    message_ja: 対象処理にはつけの記録と在庫数の更新も含まれますが、記録失敗の障害率は会計だけを対象とし、つけは瞬断時の成功率、在庫更新は不正入力防止以外の受入基準がありません。通常時につけ・在庫更新だけが失敗する場合を判定できる基準を追加するか、会計処理の指標に含まれる範囲と判定方法を明記してください。
+  - id: F002
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理システム 信頼性要件"
     message: >-
-      `nfr-rel-001` の基準が `_UNDECIDED_: ○○% 以下` で、`nfr-rel-004`（line=44）の `○○ 時間以上` も同様のため pass / fail
-      を判定できません。基準を確定する期限や判断契機（試用期間の終了時点など）を備考に明記するか、暫定の数値基準を `_ASSUMPTION_` として置くべきです。
+      大きさの指標: 文書の運用・検証の章が本文の 23%（981 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      `nfr-rel-001` の基準が `_UNDECIDED_: ○○% 以下` で、`nfr-rel-004`（line=44）の `○○ 時間以上` も同様のため pass / fail
-      を判定できません。基準を確定する期限や判断契機（試用期間の終了時点など）を備考に明記するか、暫定の数値基準を `_ASSUMPTION_` として置くべきです。
+      大きさの指標: 文書の運用・検証の章が本文の 23%（981 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F003
+    severity: minor
+    rule: vp-dev-testability
+    line: 55
+    anchor: >-
+      | `nfr-rel-002` | テスト           | 検証用の環境で通信を 10 秒・30 秒・59 秒切り、その間に会計とつけを各 10
+      件確定して、回線が戻った後の記録件数を数える                   | リリース前のサービスの品質の契約のテスト                 | `QE`               |
+      `cbt-contracts` の 本書 / `nfr-rel-002` の行のテスト |
+    message: >-
+      瞬断試験は回線復帰後に記録件数を数えるとありますが、確認する時点や待機上限がなく、記録されない処理をいつ fail
+      とするか決まりません。回線復帰から記録完了までの許容時間、または検証時の観測期限と未完了時の扱いを定めてください。
+    message_ja: >-
+      瞬断試験は回線復帰後に記録件数を数えるとありますが、確認する時点や待機上限がなく、記録されない処理をいつ fail
+      とするか決まりません。回線復帰から記録完了までの許容時間、または検証時の観測期限と未完了時の扱いを定めてください。
+  - id: F004
+    severity: major
+    rule: vp-qe-verifiability
+    line: 54
+    anchor: >-
+      | `nfr-rel-001` | 監視             | アプリが記録する会計処理のエラー件数と全件数を月次で集計する。店番担当が障害記録に残した「確定したのに残らなかった」件数を分子に加える |
+      月次の運用レビュー                                       | `OPS`              |
+      `sac-reliability`                                    |
+    message: 障害率の分子は「確定操作の後に記録が残らなかった処理」ですが、測定方法はアプリのエラー件数に店番担当の申告件数を加えるため、再試行で成功したエラーや同じ失敗の二重計上が入り得ます。処理を識別して最終的に記録されなかった会計だけを1件と数え、アプリ記録と申告の重複を除く集計方法を明記してください。
+    message_ja: 障害率の分子は「確定操作の後に記録が残らなかった処理」ですが、測定方法はアプリのエラー件数に店番担当の申告件数を加えるため、再試行で成功したエラーや同じ失敗の二重計上が入り得ます。処理を識別して最終的に記録されなかった会計だけを1件と数え、アプリ記録と申告の重複を除く集計方法を明記してください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 45
+    anchor: >-
+      | `nfr-rel-003` | アプリが営業中に異常終了しない                               | MTBF（平均故障間隔） = 対象時間の合計 ÷
+      アプリの異常終了の回数（暦月）。異常終了は、操作中にアプリが閉じる、または応答しなくなる事象 | _UNDECIDED_: ○○ 時間以上 | 決まるまでは回数を記録するだけとし、基準値は `nfr-rel-001`
+      と同じ時期に決める。異常終了の後の記録の再開は可用性要件の RTO（目標復旧時間）で扱う                  |
+    message: MTBF は異常終了が0回の月に除算できず、43行の障害率と44行の成功率も対象処理が0件なら定義できません。各指標について、分母が0の場合の表示と pass・fail・判定対象外の扱いを定めてください。
+    message_ja: MTBF は異常終了が0回の月に除算できず、43行の障害率と44行の成功率も対象処理が0件なら定義できません。各指標について、分母が0の場合の表示と pass・fail・判定対象外の扱いを定めてください。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 23
+    anchor: >-
+      | 対象処理             | 会計（販売記録の登録）、つけの記録、在庫数の更新                               |
+      分母に含める                                         |
+    message: 適用範囲表は会計・つけ・在庫更新をまとめて「分母に含める」としていますが、43行の障害率の分母は会計だけ、44行の成功率の分母は瞬断中の会計・つけだけです。この表は集計対象にできる処理の範囲を示し、実際の分母は要件ごとの指標に従うことを明記してください。
+    message_ja: 適用範囲表は会計・つけ・在庫更新をまとめて「分母に含める」としていますが、43行の障害率の分母は会計だけ、44行の成功率の分母は瞬断中の会計・つけだけです。この表は集計対象にできる処理の範囲を示し、実際の分母は要件ごとの指標に従うことを明記してください。
+size_metrics:
+  characters: 4180
+  operations_characters: 981
+  operations_ratio: 0.23

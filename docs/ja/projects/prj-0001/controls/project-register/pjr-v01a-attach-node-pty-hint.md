@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-v01a-attach-node-pty-hint
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-14T22:19:29Z"
+  completed_at: "2026-12-14T22:33:18Z"
+  conclusion: node-pty が読めないときの attach の案内（通知が届かないことと直し方）、doctor の node-pty の確かめ（読めなければ警告、終了コードは変えない）、統括のガイドの環境ごとの前提を feature/coordinator に足した（7a4b391）
   derived_from:
     - PJR-481X
 ---

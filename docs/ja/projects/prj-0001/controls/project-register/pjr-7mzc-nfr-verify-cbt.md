@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-7mzc-nfr-verify-cbt
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-13T23:06:39Z"
+  completed_at: "2026-12-14T23:54:27Z"
+  conclusion: nfr の 8 種類と index の rulebook・sample の検証先を、deprecated の総合テスト（stc）から cbt-contracts の「サービスの品質」の行とそれを確かめるテストへ切り替えた（cli 7bbd4a7）。grade（rubric v3）の needs-work は大半が切り替えと別の既存の内容の指摘で、別の todo で扱う
   derived_from:
     - PJR-KV9V
 ---

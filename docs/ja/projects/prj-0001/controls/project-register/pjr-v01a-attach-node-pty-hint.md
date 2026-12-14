@@ -29,7 +29,13 @@ node-pty が読めず通知なしの launch に切り替わるとき、通知が
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `orchestrator attach` が `node-pty` を読めずに `launch` へ切り替えるとき、stderr の案内が次を示している。
+  - register の変化の通知が届かないこと。
+  - 直し方。Linux（WSL・devcontainer を含む）では、ビルドの道具（Debian 系は `sudo apt install build-essential python3`）を入れて `npm rebuild node-pty` する。組み立て済みのバイナリが無い環境（Alpine など）であることも分かるようにする。
+- `specdojo doctor` が `node-pty` を読めるかを確かめ、読めないときは警告として 1 行と直し方を出している。読めないことで `doctor` を失敗（終了コード 1）にしない。`optionalDependencies` のため、無いことは誤りではない。
+- 統括のガイド（`docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`）の attach の節に、環境ごとの前提を書いている。`node-pty` 1.2.0-beta.19 は Windows・macOS・Linux の x64・arm64 向けの組み立て済みのバイナリを同梱し、ビルドが要らないこと。それ以外の環境ではビルドの道具が要り、無ければ通知なしで起動すること。
+- 案内と `doctor` の確かめは、`node-pty` の読み込みを差し替えたテストで確かめている（読めるとき・読めないとき）。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
 
 ## 4. 作業内容
 

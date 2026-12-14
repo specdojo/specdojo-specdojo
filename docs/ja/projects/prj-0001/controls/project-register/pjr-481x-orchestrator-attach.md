@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-481x-orchestrator-attach
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-14T14:13:36Z"
+  completed_at: "2026-12-14T16:35:20Z"
+  conclusion: "orchestrator attach を feature/coordinator に作った（fa9ee59）: node-pty で TUI を包み、R9MT の部品で変化を数え、3 条件の待ち受けのときだけ決まった 1 行を bracketed paste で注入。2 回目で claude の型を 2.1.341 の実機の録りに合わせ（罫線に挟まれた ❯ の入力欄）、承認の確認に enter to confirm、tmux の DCS を除去。node-pty が無いときは launch へ切り替え"
   derived_from:
     - PJR-S7N9
   depends_on:

@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-14T14:13:20Z"
+  block_reason: "executor validation failed or not run: npm test (in cli)"
   derived_from:
     - PJR-S7N9
 ---

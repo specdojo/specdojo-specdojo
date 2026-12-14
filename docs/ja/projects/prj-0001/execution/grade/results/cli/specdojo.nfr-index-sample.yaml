@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-index-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-11-23T15:10:34.013Z"
-graded_by: sonnet-review-executor
-content_hash: 604c5152205f8c94af4999ac0b6eb19d9a9d91cd6a121c1090ec3d3a49f0c139
+score: 94
+graded_at: "2026-12-14T23:37:44.527Z"
+graded_by: sol-review-executor
+content_hash: 7bc9b490c585c223fc19bd532ec62b2a96ff73078acd7b9cc03c2e22295164c3
 categories:
   purpose:
     score: 88
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 100
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -75,11 +75,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -101,22 +101,44 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 3
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-po-decision-readiness
-    line: 26
-    anchor: "## 3. 分冊ドキュメント一覧（ID/参照先）"
-    message: 備考欄の `_UNDECIDED_`（営業時間外の緊急連絡手段）に、決定のタイミングや次の行動がなく、PO が保留か承認かを判断しにくい。可用性の行のように、同時に決める文書などを添える。
-    message_ja: 備考欄の `_UNDECIDED_`（営業時間外の緊急連絡手段）に、決定のタイミングや次の行動がなく、PO が保留か承認かを判断しにくい。可用性の行のように、同時に決める文書などを添える。
+    line: 37
+    anchor: >-
+      | 性能           | `nfr-performance`     | `nfr-performance.md`     | _UNDECIDED_:
+      会計確定の応答時間の目標値。決まるまでサービスの品質の契約のテストは仮置き基準で測る |
+    message: 会計確定の応答時間について、目標値が決まるまでの測定方法はあるが、いつ目標値を決めるかが示されていない。負荷測定結果の確認後や受入条件の確定時など、決定のタイミングと次の行動を添える。
+    message_ja: 会計確定の応答時間について、目標値が決まるまでの測定方法はあるが、いつ目標値を決めるかが示されていない。負荷測定結果の確認後や受入条件の確定時など、決定のタイミングと次の行動を添える。
   - id: F002
     severity: minor
-    rule: vp-arc-conciseness
-    line: 36
+    rule: vp-qe-omissions-consistency
+    line: 67
     anchor: >-
-      | 機密性・安全性 | `nfr-security-safety` | `nfr-security-safety.md` | 監査ログの保管期間 1
-      年は運用方針と揃える                                       |
-    message: 分冊一覧の備考欄に、分冊側が正本とする目標値（監査ログの保管期間 1 年）を再掲している。要求本文や目標値を再掲しない方針と矛盾するため、「運用方針と揃える」だけにするか、値を削る。
-    message_ja: 分冊一覧の備考欄に、分冊側が正本とする目標値（監査ログの保管期間 1 年）を再掲している。要求本文や目標値を再掲しない方針と矛盾するため、「運用方針と揃える」だけにするか、値を削る。
+      | 保守性         | `cbt-contracts` の [[specdojo:nfr-maintainability-sample\|保守性要件]] / `nfr-mnt-001`〜`nfr-mnt-005`
+      の各行と検証先                                                                                                                        
+      |
+      `opd-index`、`opr-incident`、`opr-change`                                                                                      
+      | （なし）                   |
+    message: 判断記録列の複数の `（なし）` と操作性の運用列の `（なし）` に理由がない。rulebook 6.5に従い、個別の判断記録や運用導線が不要なのか、未整備なのかを区別できる理由を表または共通の注記に添える。
+    message_ja: 判断記録列の複数の `（なし）` と操作性の運用列の `（なし）` に理由がない。rulebook 6.5に従い、個別の判断記録や運用導線が不要なのか、未整備なのかを区別できる理由を表または共通の注記に添える。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 49
+    anchor: >-
+      | 追加       | オフライン時の記録を独立したカテゴリとして扱う | 本書のカテゴリ一覧・分冊一覧・導線、新分冊、検証する `sac-*`・`cbt-contracts` の該当行とテスト   | 新分冊が
+      `part_of` で本書に属し、導線表の検証列が `（なし）` でない       |
+    message: >-
+      「オフライン時の記録を独立したカテゴリとして扱う」という追加例は、8カテゴリを固定で列挙するrulebook
+      6.2と本文の8カテゴリ構成に整合しない。既定の8カテゴリ内で不足している分冊を追加する例に置き換えるなど、カテゴリ構成を守る変更例にする。
+    message_ja: >-
+      「オフライン時の記録を独立したカテゴリとして扱う」という追加例は、8カテゴリを固定で列挙するrulebook
+      6.2と本文の8カテゴリ構成に整合しない。既定の8カテゴリ内で不足している分冊を追加する例に置き換えるなど、カテゴリ構成を守る変更例にする。
+size_metrics:
+  characters: 4454
+  operations_characters: 0
+  operations_ratio: 0

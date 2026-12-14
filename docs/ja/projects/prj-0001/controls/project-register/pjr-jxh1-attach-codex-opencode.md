@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-jxh1-attach-codex-opencode
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-14T16:51:12Z"
+  completed_at: "2026-12-14T17:15:07Z"
+  conclusion: codex 0.177.4 と opencode 1.19.6 の待ち受け・処理中の型を実機の録りから attach-idle に足した（890ebc9）。承認の確認（codex・opencode）と opencode の応答後の画面・重ね表示は公開のソースからの仮の型で、_ASSUMPTION_ として 4 段目で実機確認
   derived_from:
     - PJR-S7N9
   depends_on:

@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-14T14:13:20Z"
-  block_reason: "executor reported incomplete: `register changes` コマンドと監視の部品（`src/register/changes.ts`）・カーソル（`src/register/changes-cursor.ts`）・`register --commit` の後に自分の event を既読にする処理を cli に作り、コマンドリファレンス・安定度の表・ガイドを更新…"
   derived_from:
     - PJR-S7N9
 ---

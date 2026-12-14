@@ -43,6 +43,18 @@ specdojo:
 - 親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test` を含む）が通る。親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない（executor が流したものだけを書く）。
 - 型の grade の再実行は、run の後にオーケストレーターが行う（executor は行わない）。
 
+2 回目（2026-12-15 の再 grade、run cbt-8vwe-regrade の指摘への手直し）:
+
+- cbt-policy の recipe の F001（major）: 代役と実物を照合する記録・環境・頻度の判断と、空いた升の扱いを、「各章の書き方」の該当する問いに 1 か所ずつ集め、深掘り手順と仕上げチェックでは繰り返さずその問いを指す。1 回目で直していなかったため、今回は必ず直す。
+- cbt-test-code の rulebook で決めた照合先の分岐（シナリオ以外の契約のテストは契約一覧、導通テストは cbt-smoke の道筋の表）に、同じ型の recipe・sample・template を合わせている（rulebook の F002 major、recipe の F001 major）。
+  - recipe の入力の表・名前の問い・CI の検査・深掘り手順に、導通テストの名前と置き場を道筋の表と照合する手順がある。
+  - sample の名前の対応表と `check:test-placement` の失敗の条件が、導通テストを道筋の表で照合し、契約一覧に無いことを理由に落とさない。
+  - template の対応表に、両方の照合先の行がある。
+- cbt-test-code の rulebook の F001（minor）: 契約一覧に無い `describe` と同じ契約の複数の置き場を禁じる箇所と、シナリオ以外を契約一覧だけに結び付ける箇所を、導通テスト以外に限るか、導通テストは道筋の表に対応すると明記している。
+- 直すのは cli の `docs/ja/specdojo/{rulebooks,samples,recipes,templates}/cbt-policy-recipe.md` と `cbt-test-code-*.md` に限る。1 回目で pass になった cbt-policy の sample と cbt-smoke の sample は変えない。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
+- 型の grade の再実行は、run の後にオーケストレーターが行う。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                        | 担当               | 状態 | メモ                                                                                |

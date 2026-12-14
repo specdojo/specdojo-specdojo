@@ -29,7 +29,13 @@ PJR-KV9V で deprecated にした試験の型 13 種類を、文書サイトの�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 文書サイトの型のメニュー（`packages/docs-site/.vitepress/sidebar-kata.ts`・`sidebar-kata-config.ts`）で、「テスト」の分類の末尾に deprecated の小分類（表示名は「旧試験の型（deprecated）」）があり、PJR-KV9V で deprecated にした 13 種類がその中に並んでいる。13 種類は `atc`・`atc-index`・`etc`・`etc-index`・`itc`・`itc-index`・`stc`・`stc-index`・`utc`・`utc-index`・`tsp-index`・`imp-test`・`trc-requirements-to-tests`。
+- 各種類の下には、今の有効な型と同じく、その rulebook から辿れる sample などの文書が並ぶ。
+- 「テスト」の分類の通常の項目は CBT の 5 種類のままで、deprecated の型は通常の項目に混ざらない。
+- 仕組みは設定で開く形にする。分類の設定に deprecated の小分類（表示名と並べる型の名前）を書いたときだけ、その型を status に関わらず小分類へ置く。書いていない分類では、今までどおり deprecated の型をメニューに出さない。`pm-issue-log` など、ほかの deprecated の型の扱いは変えない。
+- `sidebar-kata-config.ts` の先頭の説明に、deprecated の小分類の書き方を足している。
+- `tests/packages/docs-site/sidebar-kata.test.ts` に、小分類に置かれること、設定の無い分類の deprecated の型が出ないことのテストを足している。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
 
 ## 4. 作業内容
 

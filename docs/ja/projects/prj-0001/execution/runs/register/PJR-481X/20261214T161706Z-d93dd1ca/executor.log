@@ -1,0 +1,27 @@
+I fixed the claude idle detection so it matches your Claude Code 2.1.341 recordings, and the recorded screens now classify correctly. The 47 tests in the attach and launch files pass. The runner still needs to run the full parent checks (`lint:ts`, `typecheck`, `npm test`), and I couldn't run ESLint from here.
+
+**What changed in the cli:**
+- **Idle pattern (`attach-idle.ts`):** claude counts as waiting only when a `❯` line sits between two `─` rule lines and a line below says `shift+tab to cycle`. A `❯` on its own no longer counts, because the trust dialog has `❯ No, exit` too. I dropped the old `? for shortcuts` pattern, set `verifiedVersion` to `2.1.341` and pointed the source at the recordings.
+- **Confirmation pattern:** added `enter to confirm` and `esc to cancel`, so the trust dialog is no longer treated as idle.
+- **Screen model:** the old one didn't parse the tmux passthrough (`ESC P tmux; … ESC \`), so `tmux;` was printed over the prompt line. The new parser drops DCS, OSC and similar strings, and handles the doubled `ESC` inside tmux passthrough. It also holds a sequence or emoji cut at a chunk boundary until the next chunk, so no `�` appears and the `─` rows stay whole.
+- **Terminal height (`attach.ts`):** absolute cursor positions now use the real terminal height, passed in at startup and on `SIGWINCH`. Before, the model assumed 50 rows while the PTY could have fewer.
+
+**What the tests now show (`attach.test.ts`, 17 → 28):**
+- Each recording is classified as the README says: trust dialog as confirm, the three idle screens as idle, the two busy screens as busy.
+- The tmux recording's prompt line has no `tmux;`. Feeding the recordings in odd-sized byte or character chunks gives the same screen with no `�`.
+- `typed.txt` looks idle on screen alone; the typed-character count is what blocks injection.
+- Streaming the recordings through attach, nothing is injected during the trust dialog or busy screens, and exactly one notice goes in at the tmux idle prompt.
+- The round-1 behaviour (three conditions, fixed one line, bracketed paste, fallback without `node-pty`, exit codes) still passes.
+
+I also updated the ticket: work items 2, 4 and 7 are revised, item 8 is new, and the round-2 results are recorded. Item 6 (adding the `[specdojo]` handling to the skill template and playbook) stays open for you to apply with approval.
+
+**Worth knowing:**
+- `busy.txt`, `busy-streaming.txt` and `done.txt` show `v2.1.346` in their header; Claude Code probably updated mid-recording. The pattern matches both versions.
+- The full path from injection to the orchestrator reading the notice still needs a live check in the PJR-S7N9 step.
+- Scratch files are left in `cli/tmp/` (git-ignored); removing them needed approval I couldn't get here.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"claude idle detection now matches the Claude Code 2.1.341 recordings: prompt box between rule lines with shift+tab to cycle on the line below, enter to confirm and esc to cancel added as confirmation, verifiedVersion 2.1.341. The screen model drops DCS (tmux passthrough) and OSC and joins split chunks and surrogates. Tests in attach.test.ts went from 17 to 28; the attach and launch test files pass (47). Ticket work table and results updated.","handoff":["Item 6 of the ticket is still open: adding the rule that `[specdojo]` lines are only a trigger to read (to the coordinator skill template and the prj-0001 playbook) is a protected-configuration change for the orchestrator to apply with user approval. The proposed wording is in the ticket's results section.","The busy.txt, busy-streaming.txt and done.txt recordings show v2.1.346 in their header (Claude Code probably updated during recording). The pattern matches both. The full path from injection to the orchestrator reading the notice still needs a live check in the PJR-S7N9 step.","_ASSUMPTION_: the screen model does not handle character width, line wrapping or scroll regions. If live use misclassifies screens, propose adding a dependency such as `@xterm/headless` to the user."],"validations":[{"command":"npx vitest run --root <cli> tests/src/orchestrator/attach.test.ts tests/src/orchestrator/launch.test.ts","status":"passed","summary":"2 files, 47 tests passed (attach.test.ts has 28, including the classification of the 2.1.341 recordings)"},{"command":"npx prettier --write (changed cli ts files and the ticket md)","status":"passed","summary":"Formatted attach-idle.ts, attach.ts, attach.test.ts and pjr-481x-orchestrator-attach.md"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"The script is not defined","reason":"The project repository's package.json has no validate:history-links script (npm error Missing script)"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

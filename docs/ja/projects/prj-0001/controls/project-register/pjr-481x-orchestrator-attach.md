@@ -38,7 +38,7 @@ node-pty で TUI を包む orchestrator attach を作り、待ち受けのとき
 - 「待ち受けの見分け方」の 3 条件（入力中でない・出力が静か・画面が待ち受け）がそろったときだけ注入し、注入の直前にもう一度確かめる。claude の型を `src/orchestrator/attach-idle.ts`（案）の表に置く。型は実機の画面で決めるのが望ましいが、executor の環境で claude を PTY で起動して画面を写せないときは、Claude Code の公開の表示から仮の型を置き、`_ASSUMPTION_` と実機で確かめる段（通しの確認の todo）を対応結果に書く。型の無いプロバイダーでは注入せず、起動のときに 1 行知らせる。
 - 単体テスト: 録った（または作った）出力の列で、入力中・処理中・承認の確認の途中に注入しないこと、待ち受けで 1 回だけ注入すること、変化が続いたら件数を足すこと、`node-pty` が無いときの切り替え、終了コード。`node-pty` は差し替えられる形にしてテストで本物を要らなくする。
 - 統括の skill の雛形（`templates/coordinator/skills/coordinator-orchestrator/SKILL.md`）と prj-0001 の運用メモに、`[specdojo]` の目印の行は読み取りのきっかけとして扱うと書く案を対応結果に書く（保護された設定・運用メモの反映は利用者の承認のもとで行う）。コマンドリファレンスに `orchestrator attach` が載っている。
-- 親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test` を含む）が通る。
+- 親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test` を含む）が通る。親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない（executor が流したテストだけを書く）。
 
 ## 4. 作業内容
 

@@ -1,17 +1,17 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-usability-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/nfr-usability-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-11-23T15:24:30.028Z"
-graded_by: sonnet-review-executor
-content_hash: 5a4411a29b6ae3c09c479265e9407bee21560337c242a113433f1e64dbeaecb6
+score: 92
+graded_at: "2026-12-14T23:34:19.553Z"
+graded_by: sol-review-executor
+content_hash: 0f3fe39b29d72512e0beb434631f99db0d0164877a618a1d6abd0cfc6cb8121e
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 94
   planning:
@@ -21,20 +21,20 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 3
     score: 75
@@ -104,10 +104,28 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 6
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 11
+    anchor: >-
+      - **共通の運用**: 役割の割り当ては適用先のメンバー定義に、`status` の昇格と承認、改訂と廃止、未決事項の登録簿への引き継ぎは
+      [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従い、本書と成果物で言い直さない。文書の整形・lint はリポジトリの検証で扱い、成果物の測定・検証方法に含めない。
+    message: "`recipe`・`template` の要否が未判断のため、判断するタイミングと、それまでは本文要件・sample を用いる方針を示すか、判断事項を管理する登録簿の参照先を示してください。"
+    message_ja: "`recipe`・`template` の要否が未判断のため、判断するタイミングと、それまでは本文要件・sample を用いる方針を示すか、判断事項を管理する登録簿の参照先を示してください。"
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 47
+    anchor: >-
+      「操作性要件一覧」の標準 5 列は `id` / `内容` / `指標` / `基準` / `備考` の順とする。`基準` は数値と単位、または網羅条件（`100%`）で書き、`備考`
+      に対象利用者・対象操作を絞り込む。率の指標は、分母（操作回数・タスク数・利用者数のどれか）と数え方を `指標` または `備考` に書く。
+    message: 率の分母を「操作回数・タスク数・利用者数のどれか」に限定すると、65行で推奨する対処方法含有率の「エラー表示の総数」などを表せません。表示項目数や操作種類数も含め、指標に応じた母集団と数え方を記す規定にしてください。
+    message_ja: 率の分母を「操作回数・タスク数・利用者数のどれか」に限定すると、65行で推奨する対処方法含有率の「エラー表示の総数」などを表せません。表示項目数や操作種類数も含め、指標に応じた母集団と数え方を記す規定にしてください。
+  - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
     line: 1
@@ -118,7 +136,21 @@ findings:
     message_ja: >-
       The Frontmatter `recipe` and `template` are both `undecided`, so the rulebook and its matching recipe and template
       are not set up; create them or say in the body when they will be decided.
-  - id: F002
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 72
+    anchor: "- **良い例**: 「`nfr-usb-001` ／ ユーザビリティテスト（新任 5 名×主要タスク） ／ リリース前受入試験 ／ UX・QA」"
+    message: 判定者の良い例にある `QA` は、組織定義とロール一覧作成ルールの標準 Role code に含まれていません。適用先のメンバー定義へ接続できるよう、品質確認の標準コード `QE` に修正してください。
+    message_ja: 判定者の良い例にある `QA` は、組織定義とロール一覧作成ルールの標準 Role code に含まれていません。適用先のメンバー定義へ接続できるよう、品質確認の標準コード `QE` に修正してください。
+  - id: F005
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 72
+    anchor: "- **良い例**: 「`nfr-usb-001` ／ ユーザビリティテスト（新任 5 名×主要タスク） ／ リリース前受入試験 ／ UX・QA」"
+    message: 良い例の `UX・QA` は、標準の品質確認ロール `QE` や対応 sample の表記と揃っていません。`QA` を `QE` に統一し、判定者を同じ Role code で読めるようにしてください。
+    message_ja: 良い例の `UX・QA` は、標準の品質確認ロール `QE` や対応 sample の表記と揃っていません。`QA` を `QE` に統一し、判定者を同じ Role code で読めるようにしてください。
+  - id: F006
     severity: minor
     rule: vp-ops-release-readiness
     line: 1
@@ -129,3 +161,7 @@ findings:
     message_ja: >-
       Moving to `ready` depends on fixing the sample's structure and on `recipe` / `template` being `undecided`, but
       these open items are not explained; record what remains to be done for `ready`, or hand it to the register.
+size_metrics:
+  characters: 2649
+  operations_characters: 197
+  operations_ratio: 0.07

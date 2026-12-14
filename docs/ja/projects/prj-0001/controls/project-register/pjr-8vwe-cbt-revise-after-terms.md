@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: BA
@@ -72,6 +72,7 @@ specdojo:
 | 4   | 型の grade の再実行                                                         | オーケストレーター | open | executor は行わない（run の後にオーケストレーターが行う）                           |
 | 5   | 2 回目: cbt-policy の recipe（F001）の手直し                                | BA                 | done | 代役と実物の照合・空いた升の判断を「各章の書き方」の問いに集め、他は参照にした      |
 | 6   | 2 回目: cbt-test-code の rulebook・recipe・sample・template の照合先の同期  | BA                 | done | 導通テストは道筋の表、ほかは契約一覧で照合する形にそろえた                          |
+| 7   | 3 回目: cbt-test-code の recipe（F001）の手直し                             | BA                 | done | 相手の契約の記録の判断を「各章の書き方」の問いに集め、他の章は問いを指す形にした    |
 
 ## 5. 対応結果
 
@@ -84,6 +85,7 @@ specdojo:
 - 2 回目 cbt-test-code-rulebook F002・recipe F001: recipe の入力の表・名前の問い・CI の検査・深掘り手順、sample の対応表と `check:test-placement` の条件、template の対応表に、道筋の表との照合を足した。
 - 2 回目 cbt-test-code-rulebook F001（minor）: 禁止事項を導通テスト以外に限り、ID と正本の結び付けに道筋の表の行を足した。
 - 2 回目で合わせて直した minor: sample の F001（置き場の例を契約一覧の `tests/integration/sale-registration/` に一致）、template の F002（テスト名と tag の対応先列を固定記述にした）。template の F001（minor）は今回の指摘の箇所ではないため直していない。
+- 3 回目 cbt-test-code-recipe F001: 相手ごとの記録・版・実物との突き合わせの判断を「各章の書き方」の「相手の契約の記録」の問いに 1 か所で残し、作成手順・深掘り手順・レビュー観点・仕上げチェックは問いを指す形にした。変えたのは `cli:docs/ja/specdojo/recipes/cbt-test-code-recipe.md` だけ。
 - 残課題: 型の grade の再実行と、grade の数え方での字数（rulebook・sample の 5,000 字以内）の確認は、run の後にオーケストレーターが行う。直前の grade の値は rulebook 4,687 字・sample 2,515 字で、今回の増分は小さい。
 
 ## 6. 関連ドキュメント

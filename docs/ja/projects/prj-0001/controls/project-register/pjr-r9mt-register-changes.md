@@ -29,7 +29,13 @@ Git の ref から register の変化（新規・遷移・受信箱）をカー�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- cli の `feature/coordinator` の `docs/ja/specdojo/guides/coordinator-orchestrator-guide.md` の「register の変化の通知」の章（PJR-9SCM） の「検知」の表のとおりに、`src/register/changes.ts`（案の名前。変えるなら理由を対応結果に書く）が ref から変化（新しい項目・状態の遷移・受信箱の項目）を数える。作業ツリーは読まず、`git fetch` をしない。ref の commit がカーソルと同じなら event を読まない。
+- カーソルを `<git-common-dir>/specdojo/register-changes/<project_id>.json` に置き、worktree をまたいで 1 つにする。保護された `.specdojo/` を書かない。
+- 統括の project（`coordinator.manages` を持つ）では、管理する全 project を `coordinator collect` と同じ鍵とラベルで読む。
+- 自分の変化を既読にする仕組み（環境変数で渡したカーソルの置き場へ、ラッパーの中の `register` のコマンドが自分の commit した event を書く）がある。
+- `specdojo register changes --project <id> [--format table|json] [--no-ack]` があり、終了コードは章の表のとおり（0・1・2）。コマンドリファレンスに載っている。
+- 単体テスト: 新規・遷移・受信箱・欄の書き換えだけの update を数えないこと・読めない project・カーソルの無い初回・`--no-ack`。結合テスト: 2 つのリポジトリの統括の読み取り。
+- 親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test` を含む）が通る。`package.json` は変えない。
 
 ## 4. 作業内容
 

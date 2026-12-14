@@ -12,7 +12,7 @@ specdojo:
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-14T14:13:20Z"
-  block_reason: "executor reported incomplete: `register changes` コマンドと監視の部品（`src/register/changes.ts`）・カーソル（`src/register/changes-cursor.ts`）・`register --commit` の後に自分の event を既読にする処理を cli に作り、コマンドリファレンス・安定度の表・ガイドを更新…"
+  block_reason: "executor validation failed or not run: npm test (in cli)"
   derived_from:
     - PJR-S7N9
 ---

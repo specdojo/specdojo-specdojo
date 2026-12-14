@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/recipes/cbt-consistency-recipe.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-13T17:53:49.585Z"
+score: 93
+graded_at: "2026-12-14T14:51:21.484Z"
 graded_by: sol-review-executor
-content_hash: 7d75147521d0be250e1f2aaa07efbae50ab584a9e2216e829d2e16e1d6cb92ec
+content_hash: 884c997ef3d5a465f2a74e41f1e5156dc392906175f2d9cfbd8c494f453af74a
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -104,37 +104,55 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-arc-conciseness
+    line: 107
+    anchor: 6. 人の確認の記録の行ごとに、版・判断・役割・日付・根拠と、不適合と保留の行き先がそろっているかを確かめる。
+    message: 深掘り手順6とレビュー観点の「記録の完結」（129行）は、版・判断・役割・日付・根拠・不適合と保留の行き先という同じ確認項目を重複して列挙している。項目一覧はレビュー観点にまとめ、深掘り手順では不足した根拠や行き先をどう補うかを示すことで、判断情報を保ったまま重複を減らせる。
+    message_ja: 深掘り手順6とレビュー観点の「記録の完結」（129行）は、版・判断・役割・日付・根拠・不適合と保留の行き先という同じ確認項目を重複して列挙している。項目一覧はレビュー観点にまとめ、深掘り手順では不足した根拠や行き先をどう補うかを示すことで、判断情報を保ったまま重複を減らせる。
+  - id: F002
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 128
-    anchor: "| 合否の判定     | 合否の決め方が、レポートの件数か確認の記録の判断だけで pass / fail を決められるか                    |"
+    anchor: "| 合否の判定     | 合否の決め方が、レポートの件数か確認の記録の判断だけで pass / fail を決められるか                        |"
     message: >-
       レビュー観点と仕上げチェックには、人の確認の記録が対象の版と一致し、判断が「妥当」の場合だけ関門を通す確認がない。rulebook
       が禁止する不適合・保留・別版の記録での通過を見逃さないよう、この条件を確認項目に加えるべきである。
     message_ja: >-
       レビュー観点と仕上げチェックには、人の確認の記録が対象の版と一致し、判断が「妥当」の場合だけ関門を通す確認がない。rulebook
       が禁止する不適合・保留・別版の記録での通過を見逃さないよう、この条件を確認項目に加えるべきである。
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
     line: 35
     anchor: 6. 候補ごとに、検査の結果から合否を決められる手段を先に選ぶ。検査で測れないものだけを `文書間の照合` か `人の確認の記録` にし、測れない理由をメモに残す。
     message: rulebook は検査で測れない理由を該当行の「合否の決め方」列に添えるよう求めるが、作成手順はメモに残すよう指示しているため、理由を記載する先を同列に揃え、シナリオの契約の妥当性では理由の記載を省けることも示すべきである。
     message_ja: rulebook は検査で測れない理由を該当行の「合否の決め方」列に添えるよう求めるが、作成手順はメモに残すよう指示しているため、理由を記載する先を同列に揃え、シナリオの契約の妥当性では理由の記載を省けることも示すべきである。
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
     line: 34
     anchor: 5. シナリオの契約を並べ、`妥当性` の突き合わせの候補にする。
     message: シナリオの契約を候補にした後も手順6では全候補から機械検査を優先して選ぶため、rulebook が「妥当性」の手段を「人の確認の記録」に固定する条件が伝わらない。シナリオの妥当性は人の確認の記録を選ぶ分岐を明記すべきである。
     message_ja: シナリオの契約を候補にした後も手順6では全候補から機械検査を優先して選ぶため、rulebook が「妥当性」の手段を「人の確認の記録」に固定する条件が伝わらない。シナリオの妥当性は人の確認の記録を選ぶ分岐を明記すべきである。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 125
+    anchor: "| 契約一覧の網羅 | 契約一覧の相手の行・上位の契約・公開した版のある契約・シナリオの契約が、表の行かメモのどちらかに現れるか |"
+    message: >-
+      「契約一覧の網羅」はシナリオの契約も表の行かメモのどちらかにあればよい条件になっているが、rulebook
+      はシナリオの契約に「妥当性」の行を置くことを求めている。メモで代替できる対象と必須の行を区別し、シナリオをメモだけに残してもレビューを通過する表現を修正すべきである。
+    message_ja: >-
+      「契約一覧の網羅」はシナリオの契約も表の行かメモのどちらかにあればよい条件になっているが、rulebook
+      はシナリオの契約に「妥当性」の行を置くことを求めている。メモで代替できる対象と必須の行を区別し、シナリオをメモだけに残してもレビューを通過する表現を修正すべきである。
 size_metrics:
-  characters: 4278
-  previous_characters: 4213
-  growth_ratio: 1.02
+  characters: 4289
+  previous_characters: 4278
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

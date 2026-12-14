@@ -1,0 +1,544 @@
+個票に比較案と推奨案 A＋T1 を記載しました。契約・道筋と結果を結ぶ派生レポートを生成し、tag 書式の正本を `cbt-test-code` へ移す案です。採択は利用者に申し送ります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-GSEF 個票のみを編集し、生成物の3案、tagの正本の2案、推奨理由、出力の形、検査の限界、移行時の注意点を記載した。","handoff":["利用者が生成物 A／B／C、tag の正本 T1／T2、CI 証跡の形式を選択する。推奨は A＋T1（契約一覧・導通の道筋と結果を結ぶ JSON／Markdown の派生レポート、tag 書式の正本を cbt-test-code-rulebook へ移管）。","採択後に決定内容を記録し、個票へ実装の完了条件を追加する。今回の範囲は提案作成で、CLI の実装・型・設定の変更は未実施。","result は編集していない。reporter／runner は個票の対応結果と本申し送りを反映し、親検証の結果を追記する。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-gsef-test-docs-cbt.md","status":"passed","summary":"変更した個票を整形した。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード0。未作成文書の `based_on` に関する警告あり。"},{"command":"git diff --check","status":"passed","summary":"差分の空白エラーなし。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴リンク検査は非適用。","reason":"project の package.json に対応する script がない。"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.177.4
+--------
+workdir: <worktree>
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, <repo:cli>, <repo:vscode>]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a276d1-3509-7913-ad96-a3040f23f4d8
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-gsef-20261214t230748z-6372eaa7
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-GSEF
+  name: "test-docs generate を Contract-Based Testing の型に合わせて作り直す案を出す"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-GSEF test-docs generate を Contract-Based Testing の型に合わせて作り直す案を出す
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-GSEF「test-docs generate を Contract-Based Testing の型に合わせて作り直す案を出す」に対応する。
+
+PJR-7GYB で別項目にした生成の作り直し。生成する文書の形を新しい型に合わせる案を出し、利用者が決める
+
+## 2. 対象項目
+
+- `id`: PJR-GSEF
+- `type`: todo
+- `priority`: medium
+- `owner`: DEV
+- `due`: _TODO_
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-gsef-test-docs-cbt.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-GSEF/20261214T230748Z-6372eaa7/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- PJR-7GYB（2026-12-14、indie 承認）で、test-docs generate は今の形で残し、作り直しは別の todo で扱うと決めた
+- PJR-KV9V の残課題: 要求の ID の tag の書式（@req:`<要求文書ID>`:`<項目ID>`）の正本を trc-requirements-to-tests-rulebook から CBT の型（cbt-test-code など）へ移すかも、ここで合わせて決める
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: cli:lint-ts, lint-md-changed, cli:lint-md-changed, lint-fm-changed, cli:lint-fm-changed, lint-md, lint-fm, lint-mermaid, cli:lint-mermaid, lint-d2, cli:lint-d2, cli:test-docs, cli:test-integration, cli:validate-schema, cli:typecheck, cli:test-unit, vscode:typecheck, vscode:lint-ts, vscode:test-unit (npm run lint:ts (in cli), npm run lint:md:changed, npm run lint:md:changed (in cli), npm run lint:fm:changed, npm run lint:fm:changed (in cli), npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:mermaid (in cli), npm run lint:d2, npm run lint:d2 (in cli), npm run test:docs (in cli), npm run test:integration (in cli), npm run validate:schema (in cli), npm run typecheck (in cli), npm run test:unit (in cli), npm run typecheck (in vscode), npm run lint:ts (in vscode), npm run test:unit (in vscode)). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}]}
+</specdojo_executor_evidence>
+
+# Task repositories
+
+This task spans several repositories. The working directory is the project repository worktree. The product repositories are checked out as separate worktrees of the same task:
+
+- `cli`: <repo:cli> (environment variable `SPECDOJO_REPO_CLI`)
+- `vscode`: <repo:vscode> (environment variable `SPECDOJO_REPO_VSCODE`)
+
+Edit product files under those absolute paths (or via the environment variables); paths relative to the working directory refer to the project repository only. When reporting a product file (for example in target_coverage), write it as `<repo>:<path>` relative to that repository root, e.g. `cli:src/index.ts`. Do not commit or change Git configuration in any repository.
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票・共通規約と関連設計を確認し、現行の生成処理と CBT の型の差分を整理して提案にまとめます。executor の範囲で文書を編集・検証し、利用者の判断事項を申し送ります。
+
+exec
+/bin/bash -lc "pwd && rg --files -g AGENTS.md -g package.json -g lefthook.yml -g '*gsef*' -g '*7gyb*' -g '*kv9v*' -g '*cbt*' -g '*test-docs*' -g '*orchestrator-playbook*' -g '*common-conventions*' -g '*specdojo.config.json'" in <worktree>
+ succeeded in 0ms:
+<worktree>
+package.json
+lefthook.yml
+AGENTS.md
+docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md
+docs/ja/projects/prj-0001/execution/queues/20261214-cbt-terms.json
+docs/ja/projects/prj-0001/execution/queues/cbt-sched-b.json
+docs/ja/projects/prj-0001/execution/queues/20261214-cbt-revise-1.json
+docs/ja/projects/prj-0001/execution/queues/cbt-sched-a3.json
+docs/ja/projects/prj-0001/execution/queues/cbt-sched-a.json
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-policy-template.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-policy-recipe.yaml
+docs/ja/projects/prj-0001/execution/grade/results/prj-0001.pm-orchestrator-playbook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-policy-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-test-code-template.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-smoke-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-test-code-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-test-code-recipe.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-smoke-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-consistency-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-consistency-recipe.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-test-code-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-smoke-recipe.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-contracts-recipe.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.pm-orchestrator-playbook-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-policy-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-consistency-template.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.pm-orchestrator-playbook-template.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-consistency-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-contracts-template.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.pm-orchestrator-playbook-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-contracts-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-contracts-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.cbt-smoke-template.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-crpe-cbt-policy-revise.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-c10q-cbt-contracts-rulebook.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-32bz-test-docs-generator.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-s0ea-cbt-test-code-revise.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-9170-orchestrator-playbook-kata-docs.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-s7jj-prj-0001-orchestrator-playbook.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-vkkv-cbt-consistency-rulebook.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-6m34-cbt-test-code-rulebook.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-6ck8-test-scope-standard-cbt.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-5mny-cbt-terms.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-gsef-test-docs-cbt.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-jnd2-cbt-smoke-rulebook.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-fjar-cbt-smoke-revise.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-kv9v-cbt-switchover.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-n8zh-test-docs-generated-from-code.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-dxjk-cbt-contracts-grouping.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-8vwe-cbt-revise-after-terms.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-q8r2-cbt-consistency-revise.md
+docs/ja/projects/prj-0001/controls/project-register/events/pjr-gsef.yaml
+docs/ja/projects/prj-0001/controls/project-register/events/pjr-kv9v.yaml
+docs/ja/projects/prj-0001/controls/project-register/events/pjr-7gyb.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-g6nt-orchestrator-playbook-where.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-2p7c-orchestrator-playbook-kata.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-svpc-cbt-contracts-revise.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-wa3r-exec-plan-common-conventions-reference.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-7gyb-cbt-switchover.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-7mzc-nfr-verify-cbt.md
+docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/parent-validation-attempt-1-test-docs.attempt-1.log
+docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261202T141921Z-3ca31aa3/parent-validation-attempt-1-test-docs.log
+docs/ja/projects/prj-0001/execution/runs/register/PJR-K3N0/20261201T144305Z-9e32962f/parent-validation-attempt-1-test-docs.attempt-1.log
+docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-5-opr-batch-sample-050/20261123T180329Z-b5aca654/parent-validation-attempt-1-test-docs.attempt-2.log
+docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-5-opr-batch-sample-050/20261123T180329Z-b5aca654/parent-validation-attempt-2-test-docs.attempt-1.log
+docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-5-opr-batch-sample-050/20261123T180329Z-b5aca654/parent-validation-attempt-1-test-docs.attempt-1.log
+docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-REVIEW-CALIBRATION-opr-sample-120/20261124T041837Z-62e42db3/parent-validation-attempt-1-test-docs.log
+
+exec
+/bin/bash -lc 'cat node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md' in <worktree>
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+exec
+/bin/bash -lc 'cat docs/ja/projects/prj-0001/controls/project-register/pjr-7gyb-cbt-switchover.md docs/ja/projects/prj-0001/controls/project-register/pjr-kv9v-cbt-switchover.md' in <worktree>
+ succeeded in 0ms:
+---
+specdojo:
+  id: prj-0001:pjr-7gyb-cbt-switchover
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: decision
+  item_status: decided
+  priority: high
+  owner: PO
+  registered_at: "2026-12-13T18:34:18Z"
+  completed_at: "2026-12-13T22:18:22Z"
+  conclusion: "案 A: 13 種類を deprecated にし、カタログと文書の参照を CBT の型へ切り替える。test-docs generate は今の形で残し、作り直しは別の todo"
+  derived_from:
+    - PJR-ZQB8
+---
+
+# PJR-7GYB Contract-Based Testing への切り替えで、今の試験の型 13 種類と test-docs generate をどう扱うか
+
+## 1. 背景
+
+2026-12-14 未明に、Contract-Based Testing の 5 種類の型（cbt-policy・cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）の rulebook・sample・recipe・template が cli develop にそろい、型の grade は 20 文書すべて pass になった（major なし、`status: draft`）。epic PJR-ZQB8 の完了の判断の基準のうち、残るのは「参照元が新しい型に合っている」と「今の工程別の試験の型 13 種類が deprecated になっている」の 2 つである。
+
+今の 13 種類（tsp-index・utc-index・utc・itc-index・itc・stc-index・stc・etc-index・etc・atc-index・atc・trc-requirements-to-tests・imp-test）は、文書だけでなく次からも参照されている。
+
+- cli の `test-docs generate`（experimental）: テストのレポートと tag から `<level>-<term>` の文書（utc・itc など）と `trc-requirements-to-tests` を生成し、その章と列は今の rulebook に従う（`src/test-docs/render.ts`・`tags.ts`、テスト `tests/src/test-docs/generate.test.ts`）。
+- 成果物カタログの雛形 `dct-test-specs-template.yaml` と、prj-0001 の `dct-test-specs.yaml`・`dct-impact-analysis.yaml`: 試験の成果物を今の 13 種類で宣言している。
+- 文書: `deliverables-reference.md`・`command-reference.md`・`document-metadata-standard.md`・`pm-review-viewpoints.yaml`、sac・imp・nfr の sample の参照、prj-0001 の schedule（kata-wave-3・kata-review-all・sch-milestones）。
+
+`test-docs generate` を新しい型に合わせるかどうかは、生成する文書の形（対象別の文書をやめ、契約一覧とレポートを正本にするか）に関わり、オーケストレーターだけでは決められない。
+
+## 2. 入力
+
+- PJR-ZQB8 の完了の判断の基準: 参照元が新しい型に合っている・今の 13 種類が deprecated になっている
+- PJR-878A（2026-12-13、indie 承認）で工程別の 13 種類を 5 種類ほどへ組み直すと決めた。PJR-ABY4 の 13 種類は ready に上げない
+
+## 3. 検討した選択肢
+
+| 案  | 内容                                                                                                                                                                                                  | 利点                                                                            | 欠点                                                                    |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| A   | 13 種類を deprecated にし、カタログの雛形と文書の参照を新しい型へ切り替える。`test-docs generate` は今の形のまま experimental で残し、deprecated の型に従うと明記する。生成の作り直しは別の項目にする | 型の切り替えがすぐ終わり、0.18.0 で新しい型を案内できる。コードの変更が要らない | `test-docs generate` が deprecated の型に従う期間が残る                 |
+| B   | A に加え、`test-docs generate` を新しい型に合わせて作り直す（対象別の文書をやめ、契約一覧の行とレポートの結果を突き合わせるトレースだけを生成する、など）                                             | 型と道具が揃う。cbt-test-code の「テストコードが正本」と一致する                | 生成の形の設計が要り、src・テストの変更が大きい。epic の close が遅れる |
+| C   | 13 種類は deprecated にせず並べて残し、新しい型を試験的に案内する。切り替えは 0.19.0 以降に決める                                                                                                     | 既存の利用者への影響がない                                                      | 2 系統の型が並び、どちらを使うか迷う。PJR-878A の「組み直す」と合わない |
+
+推奨は案 A。型の切り替え（文書とカタログ）と生成の道具の作り直しは独立に進められ、新しい型は draft でも grade がすべて pass している。`test-docs generate` は experimental のため、deprecated の型に従う期間を明記すれば利用者は迷わない。生成の作り直し（案 B の部分）は、新しい型を実プロジェクトで使った結果を見て別に決めるのがよい。
+
+## 4. 決定内容
+
+案 A を採る。
+
+- 今の試験の型 13 種類（tsp-index・utc-index・utc・itc-index・itc・stc-index・stc・etc-index・etc・atc-index・atc・trc-requirements-to-tests・imp-test）を deprecated にする。
+- 成果物カタログ（雛形 `dct-test-specs-template.yaml`、prj-0001 の `dct-test-specs.yaml`・`dct-impact-analysis.yaml`）と文書の参照を、Contract-Based Testing の 5 種類の型へ切り替える。
+- `test-docs generate`（experimental）は今の形のまま残し、deprecated の型に従うことをコマンドリファレンスに明記する。新しい型に合わせた作り直しは、別の todo で扱う。
+
+## 5. 採択理由
+
+- 型の切り替え（文書とカタログ）と生成の道具の作り直しは独立に進められ、新しい型は draft でも grade が 20 文書すべて pass している。
+- `test-docs generate` は experimental のため、deprecated の型に従う期間を明記すれば利用者は迷わない。
+- 生成の形（対象別の文書をやめるかなど）は、新しい型を実プロジェクトで使った結果を見て決めるのがよい。
+
+## 6. 承認
+
+- 2026-12-14、indie が推奨の案 A を承認した（オーケストレーターとの対話）。
+
+## 7. 影響範囲とフォローアップ
+
+| 項目       | 内容   |
+| ---------- | ------ |
+| 影響範囲   | _TODO_ |
+| 必要な対応 | _TODO_ |
+| 追跡先     | _TODO_ |
+
+## 8. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+---
+specdojo:
+  id: prj-0001:pjr-kv9v-cbt-switchover
+  type: project
+  status: ready
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: done
+  priority: high
+  difficulty: hard
+  owner: BA
+  registered_at: "2026-12-13T22:18:55Z"
+  due_on: "2026-12-17"
+  completed_at: "2026-12-13T23:06:26Z"
+  conclusion: 13 種類（rulebook・sample の 26 ファイル）を deprecated にし CBT への案内を入れ、カタログの雛形・prj-0001 のカタログ・文書の参照を CBT の 5 種類へ切り替えた。test-docs は注記だけ。pm-review-viewpoints・nfr の sample の stc 参照・tag の書式の正本は理由つきで残し、残課題は別項目
+  derived_from:
+    - PJR-7GYB
+---
+
+# PJR-KV9V 試験の型 13 種類を deprecated にし、参照を Contract-Based Testing の型へ切り替える
+
+## 1. 概要
+
+PJR-7GYB の案 A。13 種類を deprecated にし、成果物カタログの雛形・prj-0001 のカタログ・文書の参照を CBT の 5 種類の型へ切り替える。test-docs generate は変えず注記だけ
+
+## 2. 入力
+
+- PJR-7GYB（2026-12-14、indie 承認）で案 A に決めた。今の型の参照元は 7GYB の背景に挙げたもの
+- CBT の 5 種類の型は cli develop にあり、20 文書すべて grade pass（status は draft）
+
+## 3. 完了条件
+
+- cli の今の試験の型 13 種類（tsp-index・utc-index・utc・itc-index・itc・stc-index・stc・etc-index・etc・atc-index・atc・trc-requirements-to-tests・imp-test）の rulebook・sample（recipe・template があればそれも）の `status` が `deprecated` になり、本文の先頭近くに代わりの Contract-Based Testing の型（`specdojo:cbt-policy-rulebook` など）への案内がある。ファイルは消さない。
+- cli の成果物カタログの雛形 `docs/ja/specdojo/templates/dct-test-specs-template.yaml` が、CBT の 5 種類の型（cbt-policy・cbt-contracts・cbt-consistency・cbt-smoke・cbt-test-code）で試験の成果物を宣言している。`dct-impact-analysis-template.yaml` の試験の型への参照も新しい型に合っている。
+- prj-0001 の `010-deliverables-catalog/dct-test-specs.yaml`・`dct-impact-analysis.yaml` が雛形と同じ形で新しい型に切り替わっている（`dct-kata.yaml` の今の 13 種類の行は、型の管理として残してよい）。
+- cli の文書の参照が新しい型に合っている: `deliverables-reference.md`、`document-metadata-standard.md`、`pm-review-viewpoints.yaml`、sac・imp・nfr の sample と `trc-requirements-to-specs-rulebook.md`・`sac-rulebook.md` の参照。今の 13 種類を案内している箇所は新しい型へ置き換え、残す理由があるものは対応結果に書く。
+- `command-reference.md` の `test-docs` の章に、生成する文書が deprecated の型に従うことと、新しい型に合わせた作り直しが別の項目で予定されていることが書かれている。`src/test-docs` のコードとテストは変えない。
+- prj-0001 の schedule（kata-wave-3・kata-review-all・sch-milestones）は過去の記録のため変えない。
+- `npx specdojo catalog validate --project prj-0001` が通る。
+- 親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test` を含む）が通る。
+
+## 4. 作業内容
+
+| No  | 作業                                                                                                               | 担当   | 状態 | メモ                                                                                         |
+| --- | ------------------------------------------------------------------------------------------------------------------ | ------ | ---- | -------------------------------------------------------------------------------------------- |
+| 1   | 13 種類の rulebook・sample を `deprecated` にし、冒頭に後継の CBT の型への案内を書く                               | BA     | done | 26 ファイル。recipe・template は 13 種類とも無い。ファイルは消していない                     |
+| 2   | 雛形 `dct-test-specs-template.yaml` を CBT の 5 種類に、`dct-impact-analysis-template.yaml` から `imp-test` を外す | BA     | done | テストへの影響は `cbt-contracts` の行とテストの見直しとして扱う                              |
+| 3   | prj-0001 の `dct-test-specs.yaml`・`dct-impact-analysis.yaml` を雛形と同じ形に切り替える                           | BA     | done | `trc-requirements-to-specs` は試験の型ではないため残した                                     |
+| 4   | cli の文書の参照を新しい型へ切り替える                                                                             | BA     | done | 残したものは対応結果に書いた                                                                 |
+| 5   | `command-reference.md` の `test-docs` の章に注記を足す                                                             | BA     | done | `src/test-docs` のコードとテストは変えていない                                               |
+| 6   | `npx specdojo catalog validate --project prj-0001` を通す                                                          | BA     | done | 全カタログ OK（警告は未作成の文書の `based_on` だけ）                                        |
+| 7   | 親の検証（`npm run lint:md`・`npm run validate:schema`・`npm test` を含む）                                        | runner | open | executor の sandbox では流さない決まりのため、親の runner が流す。結果は result の検証に載る |
+
+## 5. 対応結果
+
+PJR-7GYB の案 A に沿って、試験の型 13 種類を `deprecated` にし、参照を Contract-Based Testing（CBT）の 5 種類の型へ切り替えた。`src/test-docs` のコードとテスト、prj-0001 の schedule（kata-wave-3・kata-review-all・sch-milestones）は変えていない。
+
+実施内容と変更したファイル:
+
+- deprecated 化（cli）: `rulebooks/` と `samples/` の `tsp-index`・`utc-index`・`utc`・`itc-index`・`itc`・`stc-index`・`stc`・`etc-index`・`etc`・`atc-index`・`atc`・`trc-requirements-to-tests`・`imp-test` の 26 ファイル。`status` を `deprecated` にし、rulebook は英語の副題の後、sample は H1 の後に、非推奨の理由（0.18.0 から）・後継の型・ファイルを残す理由を書いた。後継の対応は PJR-878A の移り先の表に従った（`tsp-index` → `cbt-policy`、各 index → `cbt-policy`・`cbt-contracts`（stc・atc の index は `cbt-smoke` も）、`utc`・`itc`・`etc` → `cbt-contracts`・`cbt-test-code`、`stc`・`atc` → `cbt-contracts`・`cbt-smoke`、`trc-requirements-to-tests` → `cbt-consistency`、`imp-test` → `cbt-contracts`・`cbt-test-code`）。
+- カタログの雛形（cli）: `dct-test-specs-template.yaml` を CBT の 5 種類の成果物（`depends_on` は `cbt-policy` → `cbt-contracts` → 残り 3 種類）で書き直した。`dct-impact-analysis-template.yaml` から `imp-test` を外し、`imp-business` の QE の完了条件を「見直す契約一覧（cbt-contracts）の行とテスト」にした。
+- prj-0001 のカタログ: `dct-test-specs.yaml` を雛形と同じ 5 種類にし、`trc-requirements-to-specs` のトレーサビリティの群だけを残した。`dct-impact-analysis.yaml` から `imp-test` を外し、共有の完了条件の QE の文を雛形に合わせた。
+- cli の文書: `deliverables-reference.md`（テストの章を CBT の 5 行に、影響調査から `imp-test` の行を外す）、`document-metadata-standard.md`（`relations` の例と影響追跡の「テスト仕様・受入条件」）、`id-and-file-naming-standard.md`（prefix の表を `cbt-` 1 行に）、`directory-layout-reference.md`（`080-test-specs` と `050-impact-analysis` の木）、`sac-rulebook.md`・`trc-requirements-to-specs-rulebook.md`・`imp-interface-rulebook.md`・`imp-operations-rulebook.md`、`sac-sample.md`・`nfr-performance-sample.md`・`nfr-usability-sample.md`・`imp-business-sample.md`・`imp-data-sample.md`・`imp-interface-sample.md`・`pm-orchestrator-playbook-sample.md`、`civic-tech-starter-guide.md`、`test-document-scope-standard.md`（冒頭に、本標準が非推奨の 13 種類の書き分けであることと CBT の案内を足した）、`CHANGELOG.md`（Unreleased の「非推奨」）、docs-site のメニュー `packages/docs-site/.vitepress/sidebar-kata-config.ts`（テストの群を CBT の 5 種類に、`imp-test`・`trc-requirements-to-tests` とその表示名を外した。非推奨の型はメニューの組み立てが自動で外す）。
+- `command-reference.md` の `test-docs` の章: 生成する文書が従う rulebook が非推奨になったこと、`test-docs generate`（experimental）は今の形のまま残すこと、新しい型に合わせた作り直しは別の項目で予定していることを書いた。
+
+残したもの（理由）:
+
+- `pm-review-viewpoints.yaml` の 13 種類の rulebook ID: 観点の `document_kinds` の判断漏れの検査（PJR-VJP8、`viewpoint-document-kinds-check`）が `rulebooks/` のすべての rulebook を include・exclude・`confirmed_default` のどれかに載せることを求め、非推奨の `cld-rulebook` も載っているため。CBT の 5 種類は既に載っており、変更は要らなかった。
+- `trc-requirements-to-tests-rulebook` への参照（`cbt-test-code-rulebook`・`cbt-consistency-rulebook`・`cbt-test-code-recipe`）: 要求の ID の tag の書式（`@req:<要求文書ID>:<項目ID>`）の正本がこの rulebook にあり、`test-docs generate` も同じ書式を読むため。CBT の型は grade pass 済みのため本タスクでは変えず、非推奨の rulebook の冒頭にその旨を書いた。
+- nfr の sample の `stc-*` の ID（`nfr-index-sample`・`nfr-reliability-sample`・`nfr-availability-sample`・`nfr-integrity-sample`・`nfr-security-safety-sample`）と「総合テスト」などの工程の言葉: nfr の各 rulebook（`nfr-index-rulebook` の章名「関連ドキュメント導線（SAC/STC/OPD/OPR/DEC）」など）が検証先を `sac-*` / `stc-*` と定めており、sample だけを変えると rulebook と食い違うため。廃止された sample への wikilink（`stc-sample`・`tsp-index-sample`）は新しい型へ付け替えた。工程の言葉は `cbt-policy-rulebook` の「用語の対応」で言い換えられる。
+- prj-0001 の `sch-strategy-kata-slim-2.yaml`・`sch-track-kata-slim-2.yaml`: `dct-test-specs.yaml` と `dct-impact-analysis.yaml` から外した `local_id`（`tsp-index`・`utc-catalog`・`imp-test` など）を `scope` に持つ。kata-slim（PJR-MNM5）は done の過去の記録のため変えていない。この strategy から track を作り直すと「local_id was not found in the catalog」で止まる。
+
+残課題:
+
+- `nfr-*-rulebook` の検証先 `stc-*` を CBT の契約一覧（`cbt-contracts`）へ切り替えるかを、別の項目で決める（nfr の 8 種類の rulebook と sample に及ぶ）。
+- `test-document-scope-standard` を非推奨にするか、CBT の型の書き分けに書き直すかを決める（参照元は非推奨の `tsp-index-rulebook` と docs-site のメニューだけ）。
+- tag の書式の正本を `trc-requirements-to-tests-rulebook` から CBT の型（`cbt-test-code` など）へ移すかを、`test-docs generate` の作り直しの項目で合わせて決める。
+
+## 6. 関連ドキュメント
+
+- 根拠: [[prj-0001:pjr-7gyb-cbt-switchover|PJR-7GYB]]（案 A の決定）、[[prj-0001:pjr-878a-contract-based-testing-kata|PJR-878A]]（新しい型の移り先）、[[prj-0001:pjr-zqb8-contract-based-testing-kata|PJR-ZQB8]]（epic）
+- 影響先: [[specdojo:cbt-policy-rulebook|テスト方針（Contract-Based Testing）作成ルール]]、[[specdojo:deliverables-reference|成果物リファレンス]]、[[specdojo:dct-test-specs-template|成果物カタログ（テスト）の雛形]]、[[prj-0001:dct-test-specs|prj-0001 の成果物カタログ（テスト）]]、[[prj-0001:dct-impact-analysis|prj-0001 の成果物カタログ（影響調査）]]
+
+exec
+/bin/bash -lc 'cat AGENTS.md package.json .specdojo/specdojo.config.json lefthook.yml docs/ja/projects/prj-0001/controls/project-register/pjr-gsef-test-docs-cbt.md' in <worktree>
+ succeeded in 0ms:
+# Agent Instructions
+
+## Language
+
+- 回答は原則として日本語で行う。
+
+## Project Policy
+
+- 変更前に関連する設計書を確認する。
+- タスクに関係しない変更を行わない。
+- prj-0001 を扱う対話型オーケストレーターは、作業の前に `npx specdojo where playbook --project prj-0001` で引いた運用メモ（`docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md`）を読む。
+
+## Safety
+
+- 認証情報、秘密鍵、`.env`、`secrets/` を読み込まない。
+- 破壊的変更や `git push` を行わない。push は、対話型オーケストレーターに限り `npx specdojo guarded-push --project <project-id>` で行う。`project/<project-id>/develop` と `feature/<project-id>/*` の範囲で（プロダクトリポジトリを `--repo <name>` で送るときは、その統合ブランチ・`feature/<project-id>/*`・`feature/<topic>`・`hotfix/<topic>`、および設定で宣言した公開用のブランチ（`repos[].preview_branch`、統合ブランチの先端を fast-forward で送る）の範囲で）、先に `--dry-run` で送るブランチ・remote・commit の範囲と件数を示し、送るたびに利用者の承認を得る。直接の `git push`、main・タグ・履歴を書き換える push は行わない。executor・reporter はこの入口も使わない。登録簿などの同期専用ブランチへの push は、specdojo のコマンド（`register ... --commit`・`exec run`・`register branch-push`）に任せる。
+{
+  "name": "specdojo-specdojo",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "scripts": {
+    "lint:md": "specdojo-docs-lint markdownlint 'docs/**/*.md' '*.md'",
+    "lint:md:changed": "specdojo-docs-lint changed md",
+    "lint:fm": "specdojo-docs-lint remark \"docs/**/*.{md,mdx}\" --quiet --frail",
+    "lint:fm:changed": "specdojo-docs-lint changed fm",
+    "lint:mermaid": "specdojo-docs-lint mermaid 'docs/**/*.md'",
+    "lint:d2": "specdojo-docs-lint d2 'docs/**/*.md'",
+    "format": "prettier --write '**/*.{json,yaml,yml,md}'",
+    "format:check": "prettier --check '**/*.{json,yaml,yml,md}'",
+    "prepare": "node tools/install-lefthook.mjs",
+    "pre-commit": "lefthook run pre-commit",
+    "orch:opus": "npx specdojo orchestrator

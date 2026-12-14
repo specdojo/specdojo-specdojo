@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1fyb-sidebar-deprecated-test-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-14T22:41:49Z"
+  completed_at: "2026-12-14T23:17:12Z"
+  conclusion: 文書サイトの型のメニューの分類の設定に deprecated の小分類を書けるようにし、テストの分類の末尾に「旧試験の型（deprecated）」として PJR-KV9V の 13 種類を置いた（64ff06d）。設定の無い分類の deprecated の型は今までどおり出さない
   derived_from:
     - PJR-KV9V
 ---

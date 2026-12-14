@@ -44,14 +44,19 @@ PJR-S7N9 の決定（PTY のラッパー＋specdojo の監視）に沿い、コ�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                                                                            | 担当 | 状態 | メモ                                                                         |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------- |
+| 1   | 既存のコマンド（`watch`・`orchestrator launch`・`orchestrator watch-*`・`doctor` の受信箱の確認・`existingRegisterRefs`）を確かめ、名前と振る舞いの前提を決める | DEV  | done | `watch` の名前は使わず、`orchestrator attach` と `register changes` にした   |
+| 2   | cli の統括のガイドに「register の変化の通知」の章を足す（構成・コマンドの形・検知・通知の文面・待ち受けの見分け方・PTY・安全・実装の分け方）                    | DEV  | done | 「決まっていること」に PJR-S7N9 の行を足し、子の todo の章を 10 に繰り下げた |
+| 3   | prettier と markdownlint をガイドにかける                                                                                                                       | DEV  | done | 0 件。`npm run lint:md` を含む親の検証は runner が行う                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: cli の `feature/coordinator` の `docs/ja/specdojo/guides/coordinator-orchestrator-guide.md` に「register の変化の通知」の章を足した。PTY のラッパーは `orchestrator attach`（起動の組み立てを `orchestrator launch` と共通にする）、監視は `register changes`（読み取りのコマンドと `attach` の中の部品を兼ねる）とした。カーソルは Git の共通ディレクトリの下に置き、間隔は 30 秒、まとめる時間は 60 秒を既定値とした。通知の文面は件数・設定のラベル・確かめるコマンドだけとし、待ち受けは入力中でない・出力が静か・画面の型の 3 つで見分ける（claude が最初）。`node-pty` は `optionalDependencies` に置き、無い環境では `launch` と同じ起動に切り替えて `doctor` の確認に頼る。実装は 4 つの todo の案（監視 → claude のラッパー → codex・opencode → 通しの確認）に分け、それぞれの完了条件の案を書いた。
+- 成果物: `cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`。src・テスト・`package.json` は変えていない。
+- 残課題: _ASSUMPTION_ 画面の見分けは制御文字を除いた出力の末尾で行う。足りなければ `@xterm/headless` などの依存の追加を利用者に諮る（ガイドに記載）。claude・codex・opencode の画面の型は実機で決める必要があり、実装の todo の完了条件に入れた。`package.json` への `node-pty` の追加は、実装の todo で利用者の承認のもとオーケストレーターが行う。実装の 4 つの todo の起票はオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-s7n9-register-change-notify|PJR-S7N9 register の変化をオーケストレーターの TUI へ伝える方式]]: 根拠の決定
+- [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]]: 設計を書き足した先（cli の `feature/coordinator`）

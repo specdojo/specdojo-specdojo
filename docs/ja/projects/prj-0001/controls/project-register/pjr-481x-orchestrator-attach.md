@@ -31,7 +31,14 @@ node-pty で TUI を包む orchestrator attach を作り、待ち受けのとき
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `node-pty` は、run の前にオーケストレーターが `feature/coordinator` の `package.json` の `optionalDependencies` と `package-lock.json` に足しておく（利用者の承認済み。executor は `package.json` を変えない）。
+- cli の `feature/coordinator` の `docs/ja/specdojo/guides/coordinator-orchestrator-guide.md` の「register の変化の通知」の章（PJR-9SCM） の「コマンドの形」「PTY」の表のとおりに、`specdojo orchestrator attach` がある。起動の組み立ては `orchestrator launch` と共通にし、起動だけを PTY へ替える。`launch` は変えない。
+- 端末の大きさ（起動と `SIGWINCH`）・raw モードの入出力・`SIGTERM`・`SIGHUP` の受け渡し・終了コード（子のまま、シグナルなら 128 + 番号）を扱う。`node-pty` が読めないときと、標準入出力が端末でないときは、stderr に 1 行出して `launch` と同じ起動に切り替える。
+- 間隔ごとに PJR-R9MT（監視の部品）の部品で変化を数え、まとめる時間のあいだの変化を 1 回の通知にし、章の「通知の文面」の決まった 1 行だけを bracketed paste で注入して Enter を送る。項目の題・本文・主体は入れない。
+- 「待ち受けの見分け方」の 3 条件（入力中でない・出力が静か・画面が待ち受け）がそろったときだけ注入し、注入の直前にもう一度確かめる。claude の型を `src/orchestrator/attach-idle.ts`（案）の表に置く。型は実機の画面で決めるのが望ましいが、executor の環境で claude を PTY で起動して画面を写せないときは、Claude Code の公開の表示から仮の型を置き、`_ASSUMPTION_` と実機で確かめる段（通しの確認の todo）を対応結果に書く。型の無いプロバイダーでは注入せず、起動のときに 1 行知らせる。
+- 単体テスト: 録った（または作った）出力の列で、入力中・処理中・承認の確認の途中に注入しないこと、待ち受けで 1 回だけ注入すること、変化が続いたら件数を足すこと、`node-pty` が無いときの切り替え、終了コード。`node-pty` は差し替えられる形にしてテストで本物を要らなくする。
+- 統括の skill の雛形（`templates/coordinator/skills/coordinator-orchestrator/SKILL.md`）と prj-0001 の運用メモに、`[specdojo]` の目印の行は読み取りのきっかけとして扱うと書く案を対応結果に書く（保護された設定・運用メモの反映は利用者の承認のもとで行う）。コマンドリファレンスに `orchestrator attach` が載っている。
+- 親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test` を含む）が通る。
 
 ## 4. 作業内容
 

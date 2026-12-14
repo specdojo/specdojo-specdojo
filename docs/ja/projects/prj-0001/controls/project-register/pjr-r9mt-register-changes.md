@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-r9mt-register-changes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-14T14:13:20Z"
+  completed_at: "2026-12-14T14:49:12Z"
+  conclusion: register changes と監視の部品（src/register/changes.ts・changes-cursor.ts・changes-command.ts）を feature/coordinator に作った（ae7dc4f）。ref の commit を比べて event を読み、カーソルは git-common-dir の下、統括では manages の全 project、自分の event は環境変数のカーソルで既読、終了コード 0・1・2。単体 7 件・結合 2 件
   derived_from:
     - PJR-S7N9
 ---

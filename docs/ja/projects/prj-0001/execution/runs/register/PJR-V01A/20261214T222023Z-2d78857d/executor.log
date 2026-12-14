@@ -1,0 +1,16 @@
+作業は終わり、いまは最後の報告をまとめています。
+
+`orchestrator attach` の案内と `doctor` の `node-pty` の確かめを足し、テストと文書も合わせて更新しました。テスト・型検査・lint は親の runner に任せ、ここでは実行していません。
+
+- **`attach`:** `node-pty` を読めないとき、register の変化が通知されないことと直し方を stderr に出します。
+- **`doctor`:** `node-pty` の行を足しました。読めないときは警告と直し方を出し、終了コードは変えません。
+- **文書:** 統括のガイドに環境ごとの前提を書き、コマンドリファレンスの説明を合わせました。
+- **個票:** 作業内容の表と対応結果を更新しました。
+
+`npm rebuild node-pty` では直らない場合があります。npm は `optionalDependencies` の導入に失敗すると、そのパッケージを取り除くためです。そのため案内には「`node-pty` 自体が無ければ `specdojo` を入れ直す」を添えました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`orchestrator attach` が `node-pty` を読めずに `launch` へ切り替えるときの案内、`doctor` の `node-pty` の確かめ (警告のみ)、読み込みを差し替えたテスト、統括のガイドとコマンドリファレンス、個票を更新した。テスト・型検査・lint は親の検証に任せ、executor では実行していない。変更ファイル: `cli:src/orchestrator/attach.ts`、`cli:src/doctor/doctor.ts`、`cli:src/commands/doctor.ts`、`cli:tests/src/orchestrator/attach.test.ts`、`cli:tests/src/doctor/doctor.test.ts`、`cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`、`cli:docs/ja/specdojo/references/command-reference.md`、`docs/ja/projects/prj-0001/controls/project-register/pjr-v01a-attach-node-pty-hint.md`。","handoff":["npm は `optionalDependencies` の導入に失敗すると package を取り除くため、その場合は `npm rebuild node-pty` では直らない。案内には「`node-pty` 自体が無ければ `specdojo` を入れ直す」を添えた。","Alpine などの組み立て済みバイナリが無い実機では、案内の手順で直ることを確かめていない。"],"validations":[{"command":"npx prettier --check (changed cli files and ticket)","status":"passed","summary":"指摘のあった 2 ファイルと個票は `--write` で整形し、他の変更ファイルは指摘なし。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全 dct が OK。`based_on` の文書が見つからない WARN は、今回の変更と無関係。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行を試みたが script が無い。","reason":"プロジェクトリポジトリの `package.json` に `validate:history-links` script が無い。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

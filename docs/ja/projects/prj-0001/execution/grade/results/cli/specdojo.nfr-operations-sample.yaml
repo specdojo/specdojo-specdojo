@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-operations-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-operations-sample.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 94
-graded_at: "2026-11-23T19:18:51.469Z"
-graded_by: sonnet-review-executor
-content_hash: 9231eeda3b9d09dcd5164c78c743ac669c8cf597039cf2d92fc5901c0f416e03
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 86
+graded_at: "2026-12-14T23:44:55.028Z"
+graded_by: sol-review-executor
+content_hash: 7504302de6f2654e0c748eeb57ee6e381bf7041265699343067fe382821a63ef
 categories:
   purpose:
     score: 88
@@ -17,17 +17,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 83
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
     score: 83
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,8 +51,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -103,8 +103,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 2
+  minor: 6
   note: 0
 findings:
   - id: F001
@@ -113,35 +113,91 @@ findings:
     line: 23
     anchor: >-
       | 時間外     | 休業日と閉店後の異常は記録だけ残し、翌営業日の 9:30 の確認で扱う。_UNDECIDED_:
-      営業時間外の緊急連絡手段                                                               |
+      営業時間外の緊急連絡手段                                                                               |
     message: 未決事項（営業時間外の緊急連絡手段、バックアップ成功率の基準値）の決定者と決定時期、および未決のままの影響範囲が示されていません。PO が保留か承認かを判断するために、未決事項を一覧にして書く必要があります。
     message_ja: 未決事項（営業時間外の緊急連絡手段、バックアップ成功率の基準値）の決定者と決定時期、および未決のままの影響範囲が示されていません。PO が保留か承認かを判断するために、未決事項を一覧にして書く必要があります。
   - id: F002
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 45
+    anchor: >-
+      | `nfr-ops-005` | バックアップ | バックアップから記録を戻せることを確かめる           | 復元演習で販売件数が本番と一致した割合       | 月 1 回以上の演習で
+      100%                                                   | 前日分を検証用の環境へ戻す                                           |
+    message: >-
+      nfr-ops-005
+      の復元成功条件は販売件数の一致だけで、保全対象の在庫とつけ残高、および販売内容の正しさを確認しません。販売件数が同じまま金額や残高が欠落・変化していても合格するため、対象業務ごとの復元後の照合項目と合格条件を定義し、測定方法にも対応付ける必要があります。
+    message_ja: >-
+      nfr-ops-005
+      の復元成功条件は販売件数の一致だけで、保全対象の在庫とつけ残高、および販売内容の正しさを確認しません。販売件数が同じまま金額や残高が欠落・変化していても合格するため、対象業務ごとの復元後の照合項目と合格条件を定義し、測定方法にも対応付ける必要があります。
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 42
+    anchor: >-
+      | `nfr-ops-002` | 監視         | 記録に影響しない通知で `OPS` の初動を空回りさせない  | 死活の誤検知の件数                           | 月次で 3
+      件未満                                                            | 3
+      件以上なら閾値を見直す                                             |
+    message: nfr-ops-002 の備考「3 件以上なら閾値を見直す」は、同じ行の合否基準と本文58行の未達時対応から読み取れる内容の重複です。備考の記述を削り、閾値変更案と変更管理の扱いを第4章に集約しても判断情報は失われません。
+    message_ja: nfr-ops-002 の備考「3 件以上なら閾値を見直す」は、同じ行の合否基準と本文58行の未達時対応から読み取れる内容の重複です。備考の記述を削り、閾値変更案と変更管理の扱いを第4章に集約しても判断情報は失われません。
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理システム 運用要件"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 24%（1,228 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 24%（1,228 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
-    line: 43
+    line: 60
     anchor: >-
-      | `nfr-ops-003` | バックアップ | 夜間バックアップを毎日取る                           | バックアップ成功率                           |
-      _UNDECIDED_: 月次で ○○% 以上                                               | 算出は「測定・検証方法」の測定方法に従う    |
-    message: nfr-ops-003 の基準が `_UNDECIDED_`（○○%）のままで pass / fail を判定できません。暫定値を `_ASSUMPTION_` として置くか、決定期限を明示する必要があります。
-    message_ja: nfr-ops-003 の基準が `_UNDECIDED_`（○○%）のままで pass / fail を判定できません。暫定値を `_ASSUMPTION_` として置くか、決定期限を明示する必要があります。
-  - id: F003
+      | `nfr-ops-004` | 失敗した日ごとに、再取得の成功記録の時刻が当日の閉店前かを確かめる                               | 月次点検                          
+      | `OPS`  | 再取得が続けて失敗した原因を `DEV` が調べ、障害記録に残す              |
+    message: >-
+      nfr-ops-004 はバックアップ失敗がゼロの月に分母がゼロとなり、100%達成か対象外かを判定できません。nfr-ops-001・008・009
+      も対象の停止・異常がゼロの場合の扱いを定め、判定結果と対象件数の記録方法を明示する必要があります。
+    message_ja: >-
+      nfr-ops-004 はバックアップ失敗がゼロの月に分母がゼロとなり、100%達成か対象外かを判定できません。nfr-ops-001・008・009
+      も対象の停止・異常がゼロの場合の扱いを定め、判定結果と対象件数の記録方法を明示する必要があります。
+  - id: F006
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 44
+    anchor: >-
+      | `nfr-ops-004` | バックアップ | 失敗した夜間バックアップを当日のうちに取り直す       | 失敗日のうち当日閉店までに再取得できた割合   | 月次で
+      100%                                                                | 失敗は 9:30
+      の確認で見つける                                         |
+    message: >-
+      nfr-ops-003 は暦日単位で毎日バックアップを取る一方、本文23行では休業日の異常を翌営業日まで扱わず、nfr-ops-004
+      は失敗当日の閉店までの再取得を100%要求しています。休業日に失敗した場合は確認が翌営業日となり、その日に閉店時刻もないため基準を満たせません。対象日、失敗日の定義、休業日の確認・再取得期限を整合させる必要があります。
+    message_ja: >-
+      nfr-ops-003 は暦日単位で毎日バックアップを取る一方、本文23行では休業日の異常を翌営業日まで扱わず、nfr-ops-004
+      は失敗当日の閉店までの再取得を100%要求しています。休業日に失敗した場合は確認が翌営業日となり、その日に閉店時刻もないため基準を満たせません。対象日、失敗日の定義、休業日の確認・再取得期限を整合させる必要があります。
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
     line: 23
     anchor: >-
       | 時間外     | 休業日と閉店後の異常は記録だけ残し、翌営業日の 9:30 の確認で扱う。_UNDECIDED_:
-      営業時間外の緊急連絡手段                                                               |
+      営業時間外の緊急連絡手段                                                                               |
     message: >-
       rulebook 第1章の「sample は本文要件の5章に揃っていない」という記述が、5章に揃った現在の sample と食い違っています。rulebook の前提条件の記述を更新し、sample
       と型宣言の整合を取る必要があります。（rulebook の該当記述は本文の行番号を基準にできないため、sample 側の未決事項の章位置を参照行としました。）
     message_ja: >-
       rulebook 第1章の「sample は本文要件の5章に揃っていない」という記述が、5章に揃った現在の sample と食い違っています。rulebook の前提条件の記述を更新し、sample
       と型宣言の整合を取る必要があります。（rulebook の該当記述は本文の行番号を基準にできないため、sample 側の未決事項の章位置を参照行としました。）
-  - id: F004
+  - id: F008
     severity: minor
     rule: vp-ops-release-readiness
     line: 37
-    anchor: 次の表は、4 領域の要件と、pass / fail を判定する基準を示す。基準が `_UNDECIDED_` の要件は、決まるまで「測定・検証方法」の暫定の扱いで判定する。
+    anchor: 次の表は、4 領域の要件と、pass / fail を判定する基準を示す。基準が `_UNDECIDED_` の要件は、値が決まるまで基準の欄に併記した暫定の基準で判定する。
     message: draft から ready へ移行する条件（`_UNDECIDED_` の解消と、`_ASSUMPTION_` の基準値の確認）が示されていません。公開前確認の観点で、ready 条件を一行で示す必要があります。
     message_ja: draft から ready へ移行する条件（`_UNDECIDED_` の解消と、`_ASSUMPTION_` の基準値の確認）が示されていません。公開前確認の観点で、ready 条件を一行で示す必要があります。
+size_metrics:
+  characters: 5050
+  operations_characters: 1228
+  operations_ratio: 0.24

@@ -40,6 +40,16 @@ node-pty で TUI を包む orchestrator attach を作り、待ち受けのとき
 - 統括の skill の雛形（`templates/coordinator/skills/coordinator-orchestrator/SKILL.md`）と prj-0001 の運用メモに、`[specdojo]` の目印の行は読み取りのきっかけとして扱うと書く案を対応結果に書く（保護された設定・運用メモの反映は利用者の承認のもとで行う）。コマンドリファレンスに `orchestrator attach` が載っている。
 - 親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test` を含む）が通る。親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない（executor が流したテストだけを書く）。
 
+2 回目（2026-12-15、オーケストレーターが Claude Code 2.1.341 の実機の画面を `node-pty` で録って照らした結果への手直し）:
+
+- 録りは cli の `tests/fixtures/orchestrator-attach/claude-2.1.341/`（`README.txt` に各ファイルの画面と見分けるべき状態）にある。仮の型では `idle.txt`・`done.txt`・`idle-in-tmux.txt` が待ち受けにならず（「? for shortcuts」は 2.1.341 の画面に出ない）、claude では一度も注入されない。
+- claude の待ち受けの型を実機に合わせている: 罫線（`─` の行）に挟まれた `❯` の入力欄があり、下の行に `shift+tab to cycle` があり、`esc to interrupt` が無いとき。`❯` だけでは待ち受けにしない（信頼の確認の画面にも `❯ No, exit` がある）。`verifiedVersion` を `2.1.341` にし、出典を録りのファイルにする。
+- 承認の確認の型に、信頼の確認などの `enter to confirm`・`esc to cancel` を足している。
+- 画面の模型が、tmux のパススルー（DCS: `ESC P` から `ESC \` まで）とほかの DCS・OSC を取り除く。`idle-in-tmux.txt` の入力欄の行に `tmux;` が残らない。罫線の行が途中の文字で欠けない（`�` が出ない）。
+- 単体テスト: 録りのファイルを読み、`trust-dialog.txt` は承認の確認、`idle.txt`・`done.txt`・`idle-in-tmux.txt` は待ち受け、`busy.txt`・`busy-streaming.txt` は処理中と見分ける。`typed.txt` は画面だけでは待ち受けと見分けられないため、打った文字の数（入力の追跡）で注入しないことを確かめる。
+- 1 回目の振る舞い（3 条件、決まった 1 行、bracketed paste、`node-pty` が無いときの切り替え）を崩さない。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
+
 ## 4. 作業内容
 
 | No  | 作業                                                        | 担当         | 状態 | メモ                                                                                                    |

@@ -1,19 +1,19 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-availability-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-availability-sample.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 97
-graded_at: "2026-11-23T15:04:12.406Z"
-graded_by: sonnet-review-executor
-content_hash: 8a9ae9c1b5942b1bac6ab8e083ed5e19454bcc9bf54201044a3b03d1c64643db
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 85
+graded_at: "2026-12-14T23:36:16.167Z"
+graded_by: sol-review-executor
+content_hash: c84f4317b2898043a7ece528bbaf1a018bd6187d220fa2d32f45eafb217d7bdb
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 83
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -75,11 +75,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
     level: 4
     score: 100
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -103,25 +103,65 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 4
+  minor: 1
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 77
+    line: 82
     anchor: >-
-      | _UNDECIDED_: ホスティング環境の SLA         | 自システムの稼働率の目標と整合するか判断できない。SLA が目標を下回る場合は冗長化の要否を見直す |
+      | _UNDECIDED_: ホスティング環境の SLA         | 単一構成のまま運用する。SLA が稼働率の目標を下回る場合は冗長化の要否を見直す                   |
       `nfr-avl-001`、`nfr-avl-002` |
-    message: 未決事項の「当面の扱い」の一部は、可用性要件一覧の基準欄の暫定判定と重複している。参照に置き換えれば短くできる。
-    message_ja: 未決事項の「当面の扱い」の一部は、可用性要件一覧の基準欄の暫定判定と重複している。参照に置き換えれば短くできる。
+    message: 「単一構成のまま運用する」は38行の技術前提と重複している。当面の構成は同要件の技術前提への参照に置き換え、ここには SLA が目標を下回る場合の見直し条件を残すと、判断情報を失わず短くできる。
+    message_ja: 「単一構成のまま運用する」は38行の技術前提と重複している。当面の構成は同要件の技術前提への参照に置き換え、ここには SLA が目標を下回る場合の見直し条件を残すと、判断情報を失わず短くできる。
   - id: F002
-    severity: minor
+    severity: major
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理システム 可用性要件"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 30%（1,218 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 30%（1,218 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F003
+    severity: major
     rule: vp-qe-verifiability
-    line: 65
+    line: 51
     anchor: >-
-      | 運用方針       | [[specdojo:opd-index-sample\|運用方針・設計（全体構成）]]                      |
-      監視・アラート方針、バックアップ・リストア方針           |
-    message: 暫定判定の基準が 6 章に集約されておらず、基準未確定の間にどの要件で pass / fail が確定的に出るかを一覧で確認しにくい。
-    message_ja: 暫定判定の基準が 6 章に集約されておらず、基準未確定の間にどの要件で pass / fail が確定的に出るかを一覧で確認しにくい。
+      | `nfr-avl-003` |
+      復元したデータの最後の記録の時刻と、障害が起きた時刻の差を測る。月次の復元演習では、前日のバックアップを検証用の環境へ戻し、販売件数が本番と一致するかも確かめる                                                  
+      | 演習ごと・障害ごと | 受入前の復元試験、運用後は月次点検         |
+    message: 復元データの最後の記録時刻は、取引がない時間帯にはバックアップが保証する復旧時点と一致しない。また、前日のバックアップの販売件数を比較時点未指定の本番と照合すると、正常な復元でも当日追加分により不一致になる。復旧時点を確認する証跡と暫定基準との比較方法を定め、件数照合はバックアップと同じ時点の本番記録を比較対象にする必要がある。
+    message_ja: 復元データの最後の記録時刻は、取引がない時間帯にはバックアップが保証する復旧時点と一致しない。また、前日のバックアップの販売件数を比較時点未指定の本番と照合すると、正常な復元でも当日追加分により不一致になる。復旧時点を確認する証跡と暫定基準との比較方法を定め、件数照合はバックアップと同じ時点の本番記録を比較対象にする必要がある。
+  - id: F004
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 15
+    anchor: 障害時は、記録を 30 分たっても再開できなければ `PO` が紙の販売控えへの切替を決める。`OPS` は障害の度合いを判定し、復旧を確かめる。データを復元するかは `PO` が決める。
+    message: >-
+      紙への切替を「30 分たっても再開できなければ PO
+      が決める」とする一方、41行は停止中も販売を続けて転記漏れ0件を求め、83〜84行も故障・通信断の間は紙で販売を続けるとしている。停止から切替までの取引を何に記録するかがなく、短時間の停止では紙への切替条件にも達しない。最初の30分を含む記録方法と、即時記録開始・PO
+      の切替判断の関係を統一する必要がある。
+    message_ja: >-
+      紙への切替を「30 分たっても再開できなければ PO
+      が決める」とする一方、41行は停止中も販売を続けて転記漏れ0件を求め、83〜84行も故障・通信断の間は紙で販売を続けるとしている。停止から切替までの取引を何に記録するかがなく、短時間の停止では紙への切替条件にも達しない。最初の30分を含む記録方法と、即時記録開始・PO
+      の切替判断の関係を統一する必要がある。
+  - id: F005
+    severity: major
+    rule: vp-ops-operability
+    line: 15
+    anchor: 障害時は、記録を 30 分たっても再開できなければ `PO` が紙の販売控えへの切替を決める。`OPS` は障害の度合いを判定し、復旧を確かめる。データを復元するかは `PO` が決める。
+    message: >-
+      障害直後に店番担当が紙で記録を始めてよいか、30分後の PO の判断を待つかが明示されていない。PO に連絡できない場合も含め、記録を開始する条件と PO
+      が判断する範囲を定め、停止中の転記漏れ0件を運用で守れるようにする必要がある。
+    message_ja: >-
+      障害直後に店番担当が紙で記録を始めてよいか、30分後の PO の判断を待つかが明示されていない。PO に連絡できない場合も含め、記録を開始する条件と PO
+      が判断する範囲を定め、停止中の転記漏れ0件を運用で守れるようにする必要がある。
+size_metrics:
+  characters: 4025
+  operations_characters: 1218
+  operations_ratio: 0.3

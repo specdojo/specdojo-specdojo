@@ -27,7 +27,12 @@ nfr の 8 種類の rulebook と sample が検証先として deprecated の stc
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 方針は PJR-878A の決定（非機能はサービスの品質の契約）に従う。nfr の 8 種類の rulebook と sample（`nfr-index` を含む、cli の `docs/ja/specdojo/rulebooks/nfr-*.md`・`docs/ja/specdojo/samples/nfr-*.md`）で、検証先として deprecated の総合テスト（`stc`・`stc-index`）を指す記述を、cbt-contracts の契約一覧の「サービスの品質」の行と、その行を確かめるテスト（cbt-test-code）へ切り替えている。
+- sample の検証先の例が、cbt-contracts の sample の「サービスの品質」の節の行と矛盾しない。新しい契約の ID を作るときは、cbt-contracts の rulebook の ID の書き方に従う。
+- 切り替えの後、nfr の rulebook・sample に deprecated の試験の型（`stc`・`stc-index`・`atc`・`itc`・`utc`・`etc`・`tsp-index` とその index）への参照が残っていない（`grep` の結果を対応結果に書く）。
+- nfr の rulebook の判断の基準（何を非機能の要求として書くか）は変えない。検証先の記述の切り替えに限る。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
+- 型の grade は、run の後にオーケストレーターが行う。
 
 ## 4. 作業内容
 

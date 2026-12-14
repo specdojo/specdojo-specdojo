@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-index-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/nfr-index-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-11-23T15:10:59.560Z"
-graded_by: sonnet-review-executor
-content_hash: 0377991e16aca2a8eefa49fe69ac38a727d41fa6f87fc33d005c77cdc3a1de43
+score: 92
+graded_at: "2026-12-14T23:21:29.304Z"
+graded_by: sol-review-executor
+content_hash: 764f9a622afc21a0f869207b5ed0095219f64f77d9564b19189198723243a3eb
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   quality:
     score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -101,7 +101,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 7
   note: 0
 findings:
   - id: F001
@@ -115,6 +115,17 @@ findings:
     message_ja: 作成後に実行する検証（`npm run lint:md`、`npm run lint:fm`、`npm run validate:schema` のどれを対象とするか）への参照がなく、担当者が確認手順を本書から辿れない。
   - id: F002
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 11
+    anchor: "- **変更の起点**: 分冊の追加・統廃合・改定では `nfr-index` を最初に更新します。"
+    message: >-
+      分冊の改定でも `nfr-index` を必ず最初に更新するとしている一方、本文71行では
+      ID・参照先が変わらない改定の一覧更新を不要としている。導線などにも変更がない場合の扱いを明示し、最初に行うのが更新か更新要否の確認かを統一する必要がある。
+    message_ja: >-
+      分冊の改定でも `nfr-index` を必ず最初に更新するとしている一方、本文71行では
+      ID・参照先が変わらない改定の一覧更新を不要としている。導線などにも変更がない場合の扱いを明示し、最初に行うのが更新か更新要否の確認かを統一する必要がある。
+  - id: F003
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 13
     anchor: >-
@@ -122,7 +133,40 @@ findings:
       にできるかを論点として判断します。判断までは本文要件と sample を作成の拠り所とします。
     message: recipe・template が `undecided` のままで Kata 一式が未完成であり、決定時期と判断者の記述がないため、サンプルと rulebook の整合以外の Kata 整合を確認できない。
     message_ja: recipe・template が `undecided` のままで Kata 一式が未完成であり、決定時期と判断者の記述がないため、サンプルと rulebook の整合以外の Kata 整合を確認できない。
-  - id: F003
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 59
+    anchor: "- 8カテゴリを固定で列挙し、カテゴリごとに「目的」と「代表指標」を短く示します。"
+    message: >-
+      8カテゴリを固定し、本文27行では1分冊1カテゴリを原則としているが、sample
+      の変更例は独立カテゴリの追加、信頼性と完全性の統合、性能分冊の分割を示している。固定カテゴリを維持したまま許される変更と例外条件を定め、sample の変更例と整合させる必要がある。
+    message_ja: >-
+      8カテゴリを固定し、本文27行では1分冊1カテゴリを原則としているが、sample
+      の変更例は独立カテゴリの追加、信頼性と完全性の統合、性能分冊の分割を示している。固定カテゴリを維持したまま許される変更と例外条件を定め、sample の変更例と整合させる必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 37
+    anchor: "| `based_on` | NFR 策定の根拠                | 任意 | 業務仕様・アーキテクチャ方針・運用方針だけを列挙する |"
+    message: >-
+      `based_on` を業務仕様・アーキテクチャ方針・運用方針だけに限定しているが、sample は `specdojo:prj-overview-sample`
+      も直接の根拠として宣言している。プロジェクト概要を根拠にできるかを明確にし、許容範囲と sample の宣言を一致させる必要がある。
+    message_ja: >-
+      `based_on` を業務仕様・アーキテクチャ方針・運用方針だけに限定しているが、sample は `specdojo:prj-overview-sample`
+      も直接の根拠として宣言している。プロジェクト概要を根拠にできるかを明確にし、許容範囲と sample の宣言を一致させる必要がある。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 79
+    anchor: "- 未作成の契約一覧やテストは仮置きと明示し、導線がない場合は `（なし）` と理由を示します。"
+    message: >-
+      導線がない場合は `（なし）` と理由を必須としているが、sample の関連ドキュメント導線には理由のない `（なし）` が複数ある。作成時の拠り所が必須条件と食い違うため、理由の記載規則と sample
+      を整合させる必要がある。
+    message_ja: >-
+      導線がない場合は `（なし）` と理由を必須としているが、sample の関連ドキュメント導線には理由のない `（なし）` が複数ある。作成時の拠り所が必須条件と食い違うため、理由の記載規則と sample
+      を整合させる必要がある。
+  - id: F007
     severity: minor
     rule: vp-ops-release-readiness
     line: 13
@@ -131,3 +175,7 @@ findings:
       にできるかを論点として判断します。判断までは本文要件と sample を作成の拠り所とします。
     message: ready 化の前提（recipe・template の要否を決めること）が明示されておらず、ready 化の判断条件を読み取れない。
     message_ja: ready 化の前提（recipe・template の要否を決めること）が明示されておらず、ready 化の判断条件を読み取れない。
+size_metrics:
+  characters: 3012
+  operations_characters: 0
+  operations_ratio: 0

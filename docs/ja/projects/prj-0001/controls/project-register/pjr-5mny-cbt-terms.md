@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5mny-cbt-terms
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-14T13:32:39Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-14T13:59:40Z"
+  conclusion: "CBT の型の用語を言い換えた: 段の名前を自分の契約のテスト・相手の契約のテストに、列を自分か相手かに、テストダブルを代役（説明つき）に、smoke を導通テスト（smoke テスト、ISTQB の出典）に。ID・ファイル名は不変。型の grade のやり直しは PJR-DXJK の後にまとめて行う"
   derived_from:
     - PJR-ZQB8
 ---

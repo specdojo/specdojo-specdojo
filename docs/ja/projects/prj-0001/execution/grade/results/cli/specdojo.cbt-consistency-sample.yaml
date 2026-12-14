@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 93
-graded_at: "2026-12-13T18:08:55.102Z"
+graded_at: "2026-12-14T15:12:10.713Z"
 graded_by: sol-review-executor
-content_hash: 602ee1ac7962414273c89e23afb511aba88c3402205c5b490166c6fd7b926e71
+content_hash: 873130d55c7baa7bd4fa26b075fb4ccd0b797859e2a23ee00a0b7af0e2081d28
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -133,6 +133,20 @@ findings:
     message_ja: 契約一覧の前提「印刷の引数の渡し方」（`files.inputs`）と「印刷の同時起動」（`execution.max_parallel`）が、確かめ方の一覧にもメモにもありません。各前提について両立性の突き合わせを追加するか、静的に確かめられない理由・影響・相手に前提とする契約のテストへ委ねる扱いをメモに記載してください。
   - id: F003
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 14
+    anchor: >-
+      | 本部売上登録API の応答（201・409・400・429）と [[specdojo:clis-sample\|販売管理 CLI 仕様]]「入力情報」の受付結果の扱い                             
+      | 両立性   | 型検査            | OpenAPI から生成した応答の型に対する型検査の失敗 0 件                                    | commit
+      ごと          | CI の `typecheck` ジョブのレポート      |
+    message: >-
+      API 応答の両立性の対象が201・409・400・429に限られ、正本の `createSale`
+      に定義された401・403・500が一覧にもメモにもありません。契約一覧の「売上登録の要求・応答」は各応答コードを対象としているため、これらの応答も突き合わせに含めるか、対象から外す理由・影響・確認を委ねる先をメモに記載してください。
+    message_ja: >-
+      API 応答の両立性の対象が201・409・400・429に限られ、正本の `createSale`
+      に定義された401・403・500が一覧にもメモにもありません。契約一覧の「売上登録の要求・応答」は各応答コードを対象としているため、これらの応答も突き合わせに含めるか、対象から外す理由・影響・確認を委ねる先をメモに記載してください。
+  - id: F004
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 17
     anchor: >-
@@ -145,9 +159,18 @@ findings:
     message_ja: >-
       詳細化の対応先が単に「契約一覧の行」とされており、参照先には BAC・SAC 自体を正本とするシナリオ行もあるため、上位項目の再掲だけで条件を満たせます。rulebook 5.1 が求める I/F
       仕様・部品などの下位契約への分解を確認できるよう、対応先を下位契約の行に限定することを合否条件に明記してください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 38
+    anchor: >-
+      | 印刷の 1 回の起動の長さ（`execution.timeout_seconds`） | 印刷の 1 回の起動の長さの両立性                | 実行時にしか測れず、schema
+      で突き合わせられないため行を置かない。相手の契約のテストに委ね、手段が決まったら行を足す                         |
+    message: 参照するテスト方針は、契約の整合の関門で呼出順序・再送条件・時間切れの扱いの不整合0件を記録するよう求めていますが、本書にはこれらの契約条件を照合する行がありません。実行時間の測定を相手の契約のテストに委ねる扱いだけではこの関門を具体化できないため、条件どうしの両立性を確認する手段・合否条件・記録先を追加してください。
+    message_ja: 参照するテスト方針は、契約の整合の関門で呼出順序・再送条件・時間切れの扱いの不整合0件を記録するよう求めていますが、本書にはこれらの契約条件を照合する行がありません。実行時間の測定を相手の契約のテストに委ねる扱いだけではこの関門を具体化できないため、条件どうしの両立性を確認する手段・合否条件・記録先を追加してください。
 size_metrics:
-  characters: 2244
-  previous_characters: 1937
-  growth_ratio: 1.16
+  characters: 2231
+  previous_characters: 2244
+  growth_ratio: 0.99
   operations_characters: 0
   operations_ratio: 0

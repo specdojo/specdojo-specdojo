@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: BA
@@ -42,14 +42,27 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                              | 担当               | 状態 | メモ                                                                                                                                                             |
+| --- | --------------------------------------------------------------------------------- | ------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 言い換えの対象箇所の洗い出し                                                      | BA                 | done | cli の対象 22 ファイルを grep し、置換の規則（自分の契約・相手の契約・代役・導通テスト）を決めた                                                                 |
+| 2   | 20 文書・`dct-test-specs-template.yaml`・`imp-interface` の言い換えと定義の手直し | BA                 | done | 再開の指示に従い一括置換を使わず、cbt-policy の rulebook から文書ごとに編集の道具で直した                                                                        |
+| 3   | 改めた章名・H1 を参照する文書の追従                                               | BA                 | done | `deliverables-reference`・`directory-layout-reference`・`pm-orchestrator-playbook-sample`・非推奨の `atc`/`stc` の rulebook 4 本のリンク名を新しい名前に合わせた |
+| 4   | 文字数と `status` の確認                                                          | BA                 | done | 空白と表の区切り行を除いた概算で、rulebook・sample はすべて 5,000 字以内（最大は cbt-policy の rulebook で本文約 4,840 字）。`status` は `draft` のまま          |
+| 5   | 型の grade の再実行                                                               | オーケストレーター | open | 完了条件のとおり run の後にオーケストレーターが行う。executor は実行しない                                                                                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+cli の Contract-Based Testing の型の言い換えを終えた。
+
+- cbt-policy の rulebook: 用語定義に「自分の契約・相手の契約」（出典の保証・前提に当たると明記）、「代役（テストダブル、test double）」（stub・mock・fake と、外部のサービスを毎回のテストで呼べないため使うこと）、「導通テスト（smoke テスト）」（ISTQB の出典と、疎通確認より広いこと）を置いた。段の名前・用語の対応の章・本文を新しい名前に合わせ、章「テストダブルと環境」を「代役と環境」に改めた。段の順序・関門・禁止事項の意味は変えていない。
+- cbt-contracts: 列「保証か前提か」を「自分か相手か」に、値を `自分`／`相手` に変えた（rulebook・sample・recipe・template）。template のプレースホルダ `_GUARANTEE_OR_ASSUMPTION_` は `_OWN_OR_COUNTERPART_` に改めた（ほかに参照なし）。
+- cbt-consistency: 「前提の行」を「相手の行」、「相手の保証」を「相手が示す約束」と言い換えた。
+- cbt-smoke: rulebook・recipe の H1 と sample の H1 を「導通テスト」にし、本文の smoke を導通テストにした。型の ID `cbt-smoke`・ファイル名・`kinuya-smoke`・`tests/smoke/`・取引番号の接頭辞 `smoke-` は変えていない。
+- cbt-test-code: 章「テストダブル」を「代役」、「相手に前提とする契約の記録」を「相手の契約の記録」に改め、rulebook・recipe の冒頭と sample の章の冒頭に代役の説明と要る理由を置いた。
+- `dct-test-specs-template.yaml`（`cbt-smoke` の `name` を「導通テスト」に）と `imp-interface` の rulebook・sample も合わせた。
+- grep の結果: 「自分が保証する契約」「相手に前提とする契約」「保証か前提か」は cli の `docs/ja/specdojo` に残っていない（`generated/` を除く）。「テストダブル」は用語定義・出典と、各型で代役を最初に説明する箇所（`代役（テストダブル）`）だけに残る。非推奨の `itc`・`utc` の型の「テストダブル」は対象外として残した。
+- 変えた文書は prettier で整形した。型の grade の再実行は run の後にオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-index]]

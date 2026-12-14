@@ -4,11 +4,11 @@ document: specdojo:cbt-smoke-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-smoke-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 100
-graded_at: "2026-12-13T18:11:41.232Z"
+verdict: needs-work
+score: 88
+graded_at: "2026-12-14T15:18:23.994Z"
 graded_by: sol-review-executor
-content_hash: 34cd36629f8fa1b4ce0c63fd35ad97ecd2f195f816188e5bf058d0f80846457b
+content_hash: 40948abc51c441808945aaaa51a2f0de6774b280784c9067d02b00f8bb900eb7
 categories:
   purpose:
     score: 100
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 50
   consistency:
     score: 100
 viewpoints:
@@ -72,17 +72,17 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-omissions-consistency:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,13 +103,51 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
+  major: 3
   minor: 0
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: major
+    rule: vp-dev-testability
+    line: 13
+    anchor: >-
+      | 取引の開始 → 商品の明細の追加 → 会計の確定と本部の受付 → レシートの印字 → 控えと受付の照合 | 店舗端末の販売管理 CLI、本部の商品マスタの取得と売上の登録（検証用の店舗）、店舗プリンタの
+      `receipt-print`（すべて実物） | 各コマンドの終了コード 0、販売記録の控えが 1 件、本部の受付の `sale_id` が控えと一致、印字の結果 JSON の取引番号が控えと一致 |
+      [[specdojo:bac-sample\|BAC]] の BAC-01 の C-01 | `tests/smoke/cash-sale.test.ts` の `現金販売を確定して記録を照合する` |
+    message: >-
+      印字の期待結果が結果 JSON の取引番号一致までで、印字完了状態の確認が欠けている。販売 CLI は印字未完了でも終了コード0になるため、テストで確認する receipt-print の終了コード0と結果 JSON
+      の印字完了状態を観測点に明記し、未完了・結果不明を失敗にする必要がある。
+    message_ja: >-
+      印字の期待結果が結果 JSON の取引番号一致までで、印字完了状態の確認が欠けている。販売 CLI は印字未完了でも終了コード0になるため、テストで確認する receipt-print の終了コード0と結果 JSON
+      の印字完了状態を観測点に明記し、未完了・結果不明を失敗にする必要がある。
+  - id: F002
+    severity: major
+    rule: vp-qe-verifiability
+    line: 13
+    anchor: >-
+      | 取引の開始 → 商品の明細の追加 → 会計の確定と本部の受付 → レシートの印字 → 控えと受付の照合 | 店舗端末の販売管理 CLI、本部の商品マスタの取得と売上の登録（検証用の店舗）、店舗プリンタの
+      `receipt-print`（すべて実物） | 各コマンドの終了コード 0、販売記録の控えが 1 件、本部の受付の `sale_id` が控えと一致、印字の結果 JSON の取引番号が控えと一致 |
+      [[specdojo:bac-sample\|BAC]] の BAC-01 の C-01 | `tests/smoke/cash-sale.test.ts` の `現金販売を確定して記録を照合する` |
+    message: 結果 JSON の取引番号が控えと一致しても、印字完了とは限らない。印字未完了や結果不明を合格から除外できるよう、取引番号一致に加えて結果 JSON が印字完了を示すことを必須の合格条件にする必要がある。
+    message_ja: 結果 JSON の取引番号が控えと一致しても、印字完了とは限らない。印字未完了や結果不明を合格から除外できるよう、取引番号一致に加えて結果 JSON が印字完了を示すことを必須の合格条件にする必要がある。
+  - id: F003
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 13
+    anchor: >-
+      | 取引の開始 → 商品の明細の追加 → 会計の確定と本部の受付 → レシートの印字 → 控えと受付の照合 | 店舗端末の販売管理 CLI、本部の商品マスタの取得と売上の登録（検証用の店舗）、店舗プリンタの
+      `receipt-print`（すべて実物） | 各コマンドの終了コード 0、販売記録の控えが 1 件、本部の受付の `sale_id` が控えと一致、印字の結果 JSON の取引番号が控えと一致 |
+      [[specdojo:bac-sample\|BAC]] の BAC-01 の C-01 | `tests/smoke/cash-sale.test.ts` の `現金販売を確定して記録を照合する` |
+    message: >-
+      適用先の specdojo:ifx-cmd-sample は、印字済みの判定に終了コード0だけでなく stdout の対象取引と完了状態の確認を求めているが、本 sample
+      の観測点には完了状態の確認がない。テスト方針の相手契約とも整合するよう、印字結果 JSON の完了状態を照合する条件を追加する必要がある。
+    message_ja: >-
+      適用先の specdojo:ifx-cmd-sample は、印字済みの判定に終了コード0だけでなく stdout の対象取引と完了状態の確認を求めているが、本 sample
+      の観測点には完了状態の確認がない。テスト方針の相手契約とも整合するよう、印字結果 JSON の完了状態を照合する条件を追加する必要がある。
 size_metrics:
-  characters: 1264
-  previous_characters: 1204
-  growth_ratio: 1.05
+  characters: 1260
+  previous_characters: 1264
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-14T13:38:11.848Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 一括置換（sed・perl・node のスクリプト）は使わず、文書ごとに編集の道具で直す。まず cbt-policy の rulebook の用語定義と用語の対応を直し、それに合わせて残りの文書を 1 つずつ直す。型の ID（`cbt-smoke`）・ファイル名・テスト名（`kinuya-smoke` など）・出典の用語の smoke は変えない。直した後に、旧い言い方（自分が保証する契約・相手に前提とする契約・保証か前提か）が本文に残っていないことを grep で確かめる
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

@@ -31,7 +31,13 @@ codex 0.177.4 と opencode 1.19.6 の実機の画面の録りから待ち受け�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 録りは cli の `tests/fixtures/orchestrator-attach/codex-0.177.4/` と `opencode-1.19.6/`（各 `README.txt` に画面と見分けるべき状態）にある。claude の型（PJR-481X の 2 回目、`claude-2.1.341/`）と同じ形で、`src/orchestrator/attach-idle.ts` の表に codex と opencode の型を足している。
+- codex: 処理中は `esc to interrupt`（処理中でも下の行に `? for shortcuts` が残るため、処理中を先に見る）、待ち受けは罫線に挟まれた `›` の入力欄と `? for shortcuts`。承認の確認の型は録りが無いため、Codex CLI の公開の表示から仮に置き、`_ASSUMPTION_` と実機で確かめる段（4 段目）を対応結果に書く。`verifiedVersion` を `0.177.4` にする。
+- opencode: 処理中は `esc interrupt`（`to` が無い）、待ち受けは `┃` の枠の入力欄と `tab agents` の行があり `esc interrupt` が無いとき。権限の確認の型は録りが無いため仮に置き、`_ASSUMPTION_` を書く。`verifiedVersion` を `1.19.6` にする。
+- opencode は変わった升だけを書き直す描き方のため、処理中の表示が消えたことを出力の末尾だけで見分けられるかを確かめていない（応答が終わった後の画面は録れていない）。今の画面の模型で処理中から待ち受けへ戻れるかを、録りの `busy.txt` の後に表示を消す出力を足した作りの列で単体テストし、戻れないなら注入しない側に倒す（誤って注入しない）ことを確かめる。端末の画面を組み立て直す部品（`@xterm/headless` など）が要ると分かったら、依存の追加の案として対応結果に書く（`package.json` は変えない）。
+- 単体テスト: 録りのファイルで、codex の `idle.txt`・`done.txt` は待ち受け、`busy.txt`・`busy-streaming.txt` は処理中、opencode の `idle.txt` は待ち受け、`busy.txt`・`busy-streaming.txt` は処理中。`typed.txt` は入力の追跡で注入しない。型の無いプロバイダーでは注入しないことを崩さない。
+- `orchestrator attach` の起動のときの「通知はこのプロバイダーに未対応」の知らせが、codex・opencode では出なくなる。コマンドリファレンスとガイドの「待ち受けの見分け方」の表を合わせている。
+- 親の検証（`npm run lint:ts`・`npm run typecheck`・`npm test` を含む）が通る。親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
 
 ## 4. 作業内容
 

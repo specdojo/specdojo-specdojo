@@ -4,46 +4,60 @@ specdojo:
   type: exec-result
   task_id: PJR-NBS8
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-NBS8/20261215T155207Z-ed3f2f79/plan.md
   started_at: "2026-12-15T15:53:22.167Z"
-  completed_at: "2026-12-15T16:10:37.134Z"
+  completed_at: "2026-12-15T16:19:19.138Z"
   agent: sol-executor
-  block_reason: "parent validation failed: cli:test-docs"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- grade run において、複数の評価役（provider）を並列に実行し、結果の書き込みのみを直列に行う機能を実装しました。
-- CLI の実行・中断制御、provider 枠管理、および回帰テストを追加しました。
-- コマンドリファレンス、CHANGELOG、および個票を更新しました。
+- CHANGELOG を変更前に戻して文案を個票へ移動。再開判定から parallel を除外し、並列数の増加・減少・省略による再開と評価役変更の拒否をテスト化。コマンドリファレンスに説明を追記した。
 
 ## 2. 変更ファイル
 
-- `cli:CHANGELOG.md`: Unreleased セクションに PJR-NBS8 としての変更内容を追加しました。
-- `cli:docs/ja/specdojo/references/command-reference.md`: grade run の枠指定方法、上限待機、直列書き込み、停止と再開、および fallback の範囲に関する記述を追加しました。
-- `cli:src/commands/cli-program.ts`: CLI コマンドの登録処理を更新しました。
-- `cli:src/exec/stop-command.ts`: 実行停止コマンドのロジックを更新しました。
-- `cli:src/grade/command-run.ts`: grade run コマンドの引数処理と実行ロジックを更新しました。
-- `cli:src/grade/interruption.ts`: 実行中断に関する制御ロジックを実装しました。
-- `cli:src/grade/run.ts`: 並列実行と直列書き込みを組み合わせた grade run のコアロジックを実装しました。
-- `cli:src/shared/agent-plan.ts`: エージェントの実行計画に関するデータ構造を更新しました。
-- `cli:tests/src/grade/interruption.test.ts`: 実行中断に関するテストを追加しました。
-- `cli:tests/src/grade/run-worktree.integration.test.ts`: worktree を利用した統合テストを追加しました。
-- `cli:tests/src/grade/run.test.ts`: grade run の基本動作に関するテストを追加しました。
-- `cli:src/exec/grade-agent.ts`: grade 実行用エージェントのロジックを実装しました。
-- `cli:tests/src/exec/grade-agent.test.ts`: grade エージェントのユニットテストを追加しました。
-- `cli:tests/src/grade/run-parallel.test.ts`: 並列実行に関するテストを追加しました。
+- `cli:docs/ja/specdojo/references/command-reference.md`: 変更
+- `cli:src/commands/cli-program.ts`: 変更
+- `cli:src/exec/stop-command.ts`: 変更
+- `cli:src/grade/command-run.ts`: 変更
+- `cli:src/grade/interruption.ts`: 変更
+- `cli:src/grade/run.ts`: 変更
+- `cli:src/shared/agent-plan.ts`: 変更
+- `cli:tests/src/grade/interruption.test.ts`: 変更
+- `cli:tests/src/grade/run-worktree.integration.test.ts`: 変更
+- `cli:tests/src/grade/run.test.ts`: 変更
+- `cli:src/exec/grade-agent.ts`: 追加
+- `cli:tests/src/exec/grade-agent.test.ts`: 追加
+- `cli:tests/src/grade/run-parallel.test.ts`: 追加
 
 ## 3. 申し送り
 
-- 実 agent CLI による混在評価は起動していない。実環境で確認する場合は、利用枠を消費するため利用者側で個票の指定例を実際の nickname に置き換え、停止・再開と実行数を確認する。
-- 適用外の検証: `npm run validate:history-links`（project の package.json に該当 script がない。）
+- 親検証のテスト・型検査・lint は指示どおり executor 内では実行していない。追加した回帰テストを含め、親 runner で検証する。result は編集していない。
+- 実 agent CLI による混在評価は未実施。必要に応じて利用者側で実際の nickname を指定し、同時実行数と停止・再開を確認する。利用枠を消費するため、この確認事項は個票の対応結果にも記録している。
+- 対象 `cli:CHANGELOG.md` は未変更: 再開指示に従い追加行を取り除き、変更前の内容へ戻した。文案と区分（追加）は個票の対応結果へ移した。
 
 ## 4. 進め方
 
-1. `cli:src/grade/run.ts` を中心に、複数の provider を並列に走らせつつ、結果の書き込み（`grade`）のみを直列に行う仕組みを実装しました。 2. 実行の中断と再開を適切に制御できるよう、`cli:src/grade/interruption.ts` を作成しました。 3. 実装した機能の妥当性を確認するため、`cli:tests/src/grade/run-parallel.test.ts` や `cli:tests/src/exec/grade-agent.test.ts` などのテストコードを追加しました。 4. 最後に、`cli:docs/ja/specdojo/references/command-reference.md` および `cli:CHANGELOG.md` を更新し、個票 `docs/ja/projects/prj-0001/controls/project-register/pbnr-nbs8-grade-parallel-graders.md` を完了状態に更新しました。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-NBS8` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch       | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------------ | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-NBS8` | `cli`      | `feature/grade-parallel` | `exec/prj-0001-PJR-NBS8` | merged    | not applicable | `a52cd3212095954a418dfe24d5c0a4930764ffdd` | 2026-12-15T16:26:42.842Z |
+| `prj-0001:PJR-NBS8` | `vscode`   | `develop`                | `exec/prj-0001-PJR-NBS8` | unchanged | not applicable | not applicable (no changes)                | 2026-12-15T16:26:42.842Z |
+
+<!-- markdownlint-enable MD013 -->

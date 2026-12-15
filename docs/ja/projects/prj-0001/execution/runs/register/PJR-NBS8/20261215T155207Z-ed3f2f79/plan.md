@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-15T16:14:03.392Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 実装は完了条件に沿っている。次の 2 点だけを直す。ほかは変えない。(1) `CHANGELOG.md` は項目では変えない決まりのため、cli の `CHANGELOG.md` を変更前の内容に戻す。足した行の文案は、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分（追加）と一緒に移す。対応結果の中の「CHANGELOG の Unreleased に追加した」という記述も直す。(2) `src/grade/run.ts` の `REQUEST_EXCLUDED_OPTIONS` に `parallel` を足し、同じ `--run-id` の再開で並べる数だけを変えられるようにする（評価役の `--by` の扱いは今のまま）。並べる数を変えた再開が通るテストを `tests/src/grade/run-parallel.test.ts` に足し、コマンドリファレンスの再開の説明に 1 文で書く。前回の親の検証 `cli:test-docs` の失敗は負荷による偶然で、オーケストレーターが手元で流し直して通ることを確かめた。そのための修正はしない。親の検証は executor の後に runner が流す。流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

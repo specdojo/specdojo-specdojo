@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-15T22:01:48.008Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の残作業だった cli の `docs/ja/specdojo/samples/opr-sample.md` と、project の `tmp/prettier-check.txt` は、利用者の承認のもとオーケストレーターが削除した。文書の直しは済んでいる。最後の残作業が片付いたことを確かめ、個票の作業内容と対応結果をその事実に合わせて直し、完了条件をすべて満たすかを見て報告する。新しい直しを広げず、試行のファイルを作らない。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

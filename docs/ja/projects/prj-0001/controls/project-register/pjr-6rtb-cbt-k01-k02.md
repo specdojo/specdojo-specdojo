@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-6rtb-cbt-k01-k02
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-15T09:59:43Z"
+  completed_at: "2026-12-15T10:39:04Z"
+  conclusion: "K-01（人が行うテストの記録: policy の人が確かめるもの、contracts の列、test-code の節、consistency の数え方）と K-02（test-code のケースの選び方）を CBT の型に足し、recipe・sample・template と nfr-usability の sample を揃えた（cli 2c03886）。cbt-test-code の rulebook は 6,485 字で 5,000 字を超える（理由は対応結果）"
   derived_from:
     - PJR-CMZ2
 ---

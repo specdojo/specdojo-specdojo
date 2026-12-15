@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-15T11:48:40Z"
   due_on: "2026-12-15"
+  completed_at: "2026-12-15T14:08:44Z"
+  conclusion: specdojo@0.18.0 を公開した（latest、provenance あり）。Windows の CI で落ちたテストは PJR-ZACP で直した。npm から入れた版で init・doctor・register changes・attach を確かめた。WSL の導入確認は未実施
 ---
 
 # PJR-B4BP 0.18.0 をリリースする

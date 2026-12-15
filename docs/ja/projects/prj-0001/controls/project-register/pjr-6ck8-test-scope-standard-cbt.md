@@ -34,6 +34,13 @@ specdojo:
 - 案を決める判断は利用者が行う。この run ではファイルを変えない。決まったら、直す完了条件を足す。
 - 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
 
+2 回目（2026-12-15、indie が案 A を承認）:
+
+- `test-document-scope-standard`（cli の `docs/ja/specdojo/standards/test-document-scope-standard.md`）の `status` を `deprecated` にし、冒頭に Contract-Based Testing の型（[[specdojo:cbt-policy-rulebook]] と各型の「位置づけ」）への案内を置いている。旧本文は残す（deprecated の旧試験の型が参照する責務の境界を保つため）。
+- 文書サイトの「標準」のメニュー（`packages/docs-site/.vitepress/sidebar-config.ts`）で、この標準を通常の項目から外し、「標準」の末尾の deprecated の小分類（表示名は「旧（deprecated）」）に置いている。PJR-1FYB の型のメニューと同じく、deprecated だと分かる置き方にする。
+- ほかの標準の並びと表示は変えない。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
+
 ## 4. 作業内容
 
 | No  | 作業                                       | 担当 | 状態 | メモ                                                                       |

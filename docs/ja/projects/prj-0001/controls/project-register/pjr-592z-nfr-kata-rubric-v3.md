@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-592z-nfr-kata-rubric-v3
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T09:10:17Z"
+  completed_at: "2026-12-15T16:27:34Z"
+  conclusion: nfr の型を 5 回の手直しで直し、rulebook 2 件と sample 8 件がすべて grade で pass になった（89〜100 点）。関連する opr-backup-restore・opr-incident の sample も pass。cli の develop へ取り込んだ（未リリース）。opr-index・opr の以前からの食い違いは PJR-4JYK、大きさの指標の数え方は PJR-P0GT に分けた
   derived_from:
     - PJR-7MZC
 ---

@@ -26,7 +26,9 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- skill `prj-0001-release` の手順で 0.18.0 を準備している: CHANGELOG の 0.18.0 の節（0.17.1 の後に close した 53 件の「CHANGELOG に書く事項」と Unreleased の行を取り込み）、版の更新、`npm run check:release` と `npm audit --omit=dev --audit-level=high` の通過、`npm pack` の tarball での導入の確認、develop への取り込みと push、PR の本文ファイル。
+- 利用者が `node tools/release/publish.mjs --version 0.18.0 --body <PR本文ファイル>` で PR・merge・タグ・公開の workflow を流し、npm stage を 2FA で承認する。
+- 公開の後、npm から入れた 0.18.0 で `doctor`・`orchestrator attach`・`register changes` を確かめ、結果を対応結果に書く。WSL の導入確認は利用者が行えるときに行い、行わなければその旨を書く。
 
 ## 4. 作業内容
 

@@ -35,6 +35,8 @@ PJR-CMZ2 の抜けの残りの 4 件を CBT の型に足す
 - 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
 - 型の grade の再実行は、run の後にオーケストレーターが行う。
 
+- PJR-6FRM の D4（2026-12-15 indie 承認）: [[specdojo:cbt-smoke-rulebook]] の「テストの置き場」の列の説明と良い例に、最上位の `describe` の名前を必須と書き足している（sample は既にそうなっている）。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

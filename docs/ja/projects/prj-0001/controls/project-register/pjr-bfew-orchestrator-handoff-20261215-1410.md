@@ -59,4 +59,6 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-b4bp-release-v0-18-0|PJR-B4BP]]（0.18.0 のリリース）
+- [[prj-0001:pjr-m6vj-test-docs-cbt-stage1|PJR-M6VJ]]・[[prj-0001:pjr-nbs8-grade-parallel-graders|PJR-NBS8]]・[[prj-0001:pjr-dad0-attach-e2e-check|PJR-DAD0]]・[[prj-0001:pjr-592z-nfr-kata-rubric-v3|PJR-592Z]]
+- [[prj-0001:pjr-cmz2-cbt-gap-analysis|PJR-CMZ2]]（旧試験の型と CBT の突き合わせ）・[[prj-0001:pjr-6frm-test-docs-cbt-report-design|PJR-6FRM]]（派生レポートの設計）

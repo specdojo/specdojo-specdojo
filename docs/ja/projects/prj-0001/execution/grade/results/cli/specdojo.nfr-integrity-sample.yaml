@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-integrity-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 87
-graded_at: "2026-12-14T23:40:04.042Z"
+score: 88
+graded_at: "2026-12-15T10:01:08.209Z"
 graded_by: sol-review-executor
-content_hash: 28d6aeae13d44196264598175b32985c6ceb55612e337393fe278997e7779713
+content_hash: 3549878097cfdbac23ae1f7d49c47d98a88034492d1137c7e79aa1828e961ff1
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 88
   quality:
-    score: 67
+    score: 75
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,39 +104,55 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 6
-  note: 1
+  minor: 7
+  note: 0
 findings:
   - id: F001
-    severity: note
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 39
+    anchor: >-
+      - 誰が記録を参照・操作できるか、操作者の認証とアクセスの監査は `nfr-security-safety`
+      に定める。本書は記録の変更が漏れなく履歴に残り、履歴を経ない変更を検知できることだけを定める。本書の監査証跡（記録の変更履歴、7 年保持）は、`nfr-security-safety` の監査ログ（ログインや権限の操作の記録、1
+      年保管）とは別の記録とする。
+    message: >-
+      アクセス監査の正本を `nfr-security-safety` としながら、その監査ログの「1
+      年保管」を本書にも再掲している。保管期間の変更時に二重更新が必要になるため、この数値は削除して正本への参照に置き換え、本書には記録の種類と責務の違いを残す。
+    message_ja: >-
+      アクセス監査の正本を `nfr-security-safety` としながら、その監査ログの「1
+      年保管」を本書にも再掲している。保管期間の変更時に二重更新が必要になるため、この数値は削除して正本への参照に置き換え、本書には記録の種類と責務の違いを残す。
+  - id: F002
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理システム 非機能要件 / 完全性"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 26%（1,061 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 29%（1,195 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 26%（1,061 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 29%（1,195 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 41
     anchor: 監査証跡には、販売記録・在庫調整・つけの入金と訂正のすべての変更について、操作者の nickname・操作日時・対象記録・変更前の値・変更後の値・変更理由を残す。保持期間は記録の発生日から 7 年とする。
     message: 在庫数の対象には入荷による増減を含めているが、監査証跡を残す操作の列挙には入荷がなく、入荷時の在庫変更を履歴に残す実装かどうかが分かれる。入荷を含む在庫数の全変更を監査対象として明記する。
     message_ja: 在庫数の対象には入荷による増減を含めているが、監査証跡を残す操作の列挙には入荷がなく、入荷時の在庫変更を履歴に残す実装かどうかが分かれる。入荷を含む在庫数の全変更を監査対象として明記する。
-  - id: F003
+  - id: F004
     severity: major
     rule: vp-dev-testability
     line: 62
-    anchor: 整合性チェックは、閉店後に当日分の整合性境界と監査証跡を照合し、違反の件数と対象の記録を一覧にする確認とする。要件ごとの検証方法は次の表のとおりとする。
+    anchor: >-
+      整合性チェックは、閉店後に整合性境界と監査証跡を照合し、違反の件数と対象の記録を一覧にする確認とする。照合の対象期間は、営業日ごとに判定する要件（`nfr-int-001`・`nfr-int-002`・`nfr-int-004`）では当日分、月次で判定する要件（`nfr-int-003`・`nfr-int-005`）では当月
+      1 日から月末までの全取引・全変更とする。
     message: >-
-      整合性チェックを「当日分」の照合と定義している一方、`nfr-int-003`
-      は月末の同チェックで月次の重複件数を判定するため、この手順では月末以外に発生した重複を見逃す。要件ごとに照合対象期間を定め、月次の重複検証では当月全体の取引を確認できる手順を示す。
+      前回指摘の当日分だけを照合する問題は当月全体の指定により解消しているが、同じ取引番号の記録が前月と当月に 1 件ずつある場合、当月内の照合だけでは `nfr-int-003`
+      の重複を検知できない。当月の販売記録を過去分の同一取引番号とも照合する手順と、月をまたぐ重複の試験を追加する。
     message_ja: >-
-      整合性チェックを「当日分」の照合と定義している一方、`nfr-int-003`
-      は月末の同チェックで月次の重複件数を判定するため、この手順では月末以外に発生した重複を見逃す。要件ごとに照合対象期間を定め、月次の重複検証では当月全体の取引を確認できる手順を示す。
-  - id: F004
+      前回指摘の当日分だけを照合する問題は当月全体の指定により解消しているが、同じ取引番号の記録が前月と当月に 1 件ずつある場合、当月内の照合だけでは `nfr-int-003`
+      の重複を検知できない。当月の販売記録を過去分の同一取引番号とも照合する手順と、月をまたぐ重複の試験を追加する。
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 57
@@ -145,7 +161,7 @@ findings:
       分子は監査証跡の必須項目が欠けた変更件数、分母は販売記録・在庫調整・つけの入金と訂正の全変更件数 |
     message: 監査証跡欠落率の分母となる変更件数が0件の月について、0%と扱うか対象外とするかが未定義で、合否を一意に判定できない。分母が0件の場合の判定規則を追加する。
     message_ja: 監査証跡欠落率の分母となる変更件数が0件の月について、0%と扱うか対象外とするかが未定義で、合否を一意に判定できない。分母が0件の場合の判定規則を追加する。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 57
@@ -154,27 +170,16 @@ findings:
       分子は監査証跡の必須項目が欠けた変更件数、分母は販売記録・在庫調整・つけの入金と訂正の全変更件数 |
     message: "`nfr-int-005` は重要記録のすべての変更を対象とするが、分母の列挙には、対象データに含まれる入荷による在庫変更が明示されていない。監査証跡の対象操作と分母を、入荷を含む在庫数の全変更に揃える。"
     message_ja: "`nfr-int-005` は重要記録のすべての変更を対象とするが、分母の列挙には、対象データに含まれる入荷による在庫変更が明示されていない。監査証跡の対象操作と分母を、入荷を含む在庫数の全変更に揃える。"
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 89
+    line: 87
     anchor: >-
       | 契約とテスト                                  |
       `cbt-contracts`（未作成）                                                                        | 「サービスの品質」の
       `nfr-int-001`〜`nfr-int-006` の各行。自動化する検証の置き場の例は `tests/quality/integrity/`、人による確認は「測定・検証方法」の記録先 |
     message: "`cbt-contracts` の行では「必須・任意」欄に検証先の説明が入り、rulebook が必須とする導線の区分が示されていない。検証先の説明を「確かめる内容」欄へ移し、「必須・任意」欄に必須と記載する。"
     message_ja: "`cbt-contracts` の行では「必須・任意」欄に検証先の説明が入り、rulebook が必須とする導線の区分が示されていない。検証先の説明を「確かめる内容」欄へ移し、「必須・任意」欄に必須と記載する。"
-  - id: F007
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 1
-    anchor: "# 駄菓子屋きぬや 販売管理システム 非機能要件 / 完全性"
-    message: >-
-      rulebook の `_UNDECIDED_`（sample が 5 章に揃っていないという記述）が、5 章に揃った現在の sample と食い違っている。rulebook の記述を更新し、recipe と template
-      の要否を判断する必要がある。
-    message_ja: >-
-      rulebook の `_UNDECIDED_`（sample が 5 章に揃っていないという記述）が、5 章に揃った現在の sample と食い違っている。rulebook の記述を更新し、recipe と template
-      の要否を判断する必要がある。
   - id: F008
     severity: minor
     rule: vp-ops-release-readiness
@@ -185,6 +190,8 @@ findings:
     message: ready 化に必要な条件（オフライン時の入力方針と整合性チェックの実行方式の決定、保持期間の根拠の確定）が明示されていない。
     message_ja: ready 化に必要な条件（オフライン時の入力方針と整合性チェックの実行方式の決定、保持期間の根拠の確定）が明示されていない。
 size_metrics:
-  characters: 4016
-  operations_characters: 1061
-  operations_ratio: 0.26
+  characters: 4097
+  previous_characters: 4016
+  growth_ratio: 1.02
+  operations_characters: 1195
+  operations_ratio: 0.29

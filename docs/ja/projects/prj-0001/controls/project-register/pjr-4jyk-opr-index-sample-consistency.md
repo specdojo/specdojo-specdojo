@@ -57,7 +57,7 @@ opr-index と opr の sample がどちらも共通の手順の正本を宣言し
 | 3   | 分冊 7 つの参照を `opr-index-sample` へ替え、`DEV` の権限と上限の数え方を揃える        | DEV                | done | `opr-monitoring-sample` には `based_on` を足した                              |
 | 4   | `opr-sample` の案内を trash に置き、`opr-rulebook` の宣言と trash のパスのテストを直す | DEV                | done | 案内の `status` は `deprecated`                                               |
 | 5   | `docs/ja/specdojo/samples/opr-sample.md` を削除する                                    | オーケストレーター | done | 利用者の承認のもとで削除した。executor がファイルのないことを確かめた         |
-| 6   | 型の grade を再実行して major の解消を確かめる                                         | オーケストレーター | open | executor は grade を起動できない。run の後に行う                              |
+| 6   | 型の grade を再実行して major の解消を確かめる                                         | オーケストレーター | done | run `kata-opr-canon-1216`。opr-index は major 0 件                            |
 
 ## 5. 対応結果
 
@@ -118,6 +118,13 @@ major を直した箇所に関わる minor も直した。`opr-index-sample` の
 
 - `opr-batch-sample` は上限を「1 日 2 回」と書いている。回数は同じだが、数え方の単位を「同じ取得日につき」に揃えると読み違えがなくなる。
 - `opr-incident-sample`・`opr-change-sample`・`opr-monitoring-sample` は `DEV` の権限を「管理者の権限」とだけ書いている。ホスティング環境の管理者権限であり、販売管理システムの保守の区分とは別であることを書くとよい。特に `opr-change-sample` では、`DEV` が適用後の確認で販売・在庫・つけを記録する。`opd-access-control-sample` は、緊急権限を除き `DEV` に記録の変更を許していない。
+
+オーケストレーターの確かめ（2026-12-16）:
+
+- 親の検証（型検査・単体・統合・文書のテスト・schema・lint）がすべて通った。
+- grade の run `kata-opr-canon-1216`（評価者は `sol-review-executor`）で、`opr-index-sample` は 96 点で pass し、major は 0 件になった。`opr-change-sample` 94 点・`opr-monitoring-sample` 88 点・`opr-incident-sample` 86 点も pass した。
+- `opr-batch-sample` は 86 点で needs-work（major 5 件）だった。指摘された箇所の問題は今回の変更の前からあり、本項目の完了条件の外のため、別の todo に分けた。
+- `opr-access-control-sample`・`opr-backup-restore-sample`・`opr-support-sample` は grade していない。
 
 ## 6. 関連ドキュメント
 

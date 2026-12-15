@@ -30,7 +30,10 @@ PJR-CMZ2 の抜けの残りの 4 件を CBT の型に足す
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-CMZ2 の対応結果「抜けと足す案」の K-03（導通テスト以外の環境とデータ）、K-05（回帰の範囲）、K-06（提出する試験の記録。任意の章）、K-09（契約の候補の不足）を、その案のとおり Contract-Based Testing の型（cli の `docs/ja/specdojo/{rulebooks,recipes,samples,templates}/cbt-*.md`） に足している。K-06 の材料には PJR-6FRM の派生レポートと K-01 の記録を挙げる。
+- recipe・sample・template を同じ変更で揃えている。rulebook・sample は 5,000 字以内を保つ。status は draft のまま。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
+- 型の grade の再実行は、run の後にオーケストレーターが行う。
 
 ## 4. 作業内容
 

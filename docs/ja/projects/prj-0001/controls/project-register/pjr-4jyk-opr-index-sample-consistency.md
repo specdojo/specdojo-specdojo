@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-4jyk-opr-index-sample-consistency
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T16:11:04Z"
+  completed_at: "2026-12-15T22:32:38Z"
+  conclusion: 運用手順の共通の見本を opr-index-sample に一本化し、分冊 7 つの参照を付け替え、opr-sample を非推奨にした。cli の develop に取り込み済み
   derived_from:
     - PJR-592Z
 ---

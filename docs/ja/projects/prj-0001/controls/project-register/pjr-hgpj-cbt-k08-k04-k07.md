@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-hgpj-cbt-k08-k04-k07
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: QA
   registered_at: "2026-12-15T10:00:29Z"
+  completed_at: "2026-12-15T11:21:09Z"
+  conclusion: K-08（contracts の検査の母集団の表・対象外と担保先の列）、K-04（policy の関門の例外）、K-07（test-code の内部の部品のテストの置き場、照合の外は 1 か所）を CBT の型に足し、cbt-test-code の recipe の major 2 件（判断の繰り返し、本文から rulebook への参照）も直した（cli ef2fbda）
   derived_from:
     - PJR-CMZ2
   depends_on:

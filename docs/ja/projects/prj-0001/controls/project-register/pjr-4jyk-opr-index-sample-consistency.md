@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T16:11:04Z"
-  block_reason: "executor reported incomplete: 運用手順の共通の見本を `opr-index-sample` に一本化し、分冊 7 つの参照・権限・上限の数え方、trash の案内、`opr-rulebook` の宣言、trash のパスのテスト、個票を直した。旧 `docs/ja/specdojo/samples/opr-sample.md` の削除は、executor の `rm`…"
   derived_from:
     - PJR-592Z
 ---

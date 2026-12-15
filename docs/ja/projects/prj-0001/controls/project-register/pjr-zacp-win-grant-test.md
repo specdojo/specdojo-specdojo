@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zacp-win-grant-test
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-15T13:09:02Z"
   due_on: "2026-12-15"
+  completed_at: "2026-12-15T13:35:44Z"
+  conclusion: "grant.test.ts で platformSpawn を platform に依らず包み直さない形へ差し替え、Windows でも偽の実行役が --version・--help を読めるようにした（cli ed71554、テストだけ）。Windows での通過は PR #5 の CI で確かめる"
   derived_from:
     - PJR-B4BP
 ---

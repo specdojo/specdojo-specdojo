@@ -1,0 +1,23 @@
+`opr-batch-sample` の major 5 件を直し、紙の控えの転記の照合の担当を方針どおり `DEV` に揃えました。major が解消したかどうかは、まだ grade で確かめていません。
+
+**変更したファイル**
+
+- `cli:docs/ja/specdojo/samples/opr-batch-sample.md`
+  - F001・F004: 自動の取得の `run_id` が 1 件もなく、実行中でもない状態を「未実行」（0 回）とした。上限は手動の取得の回数（1 回まで）で判定するので、上限到達とは読み違えない。
+  - F002: `closing_date` は世代の名前とし、取り出す時点は別に「取得日の翌日 0 時」を指定する形にした。過去の時点を取り出せることは `_ASSUMPTION_` として書き、前提の確認と模擬にも加えた。
+  - F010: 損失の判断と転記の対象は、`opr-backup-restore-sample` の「復元」への参照にした。
+  - F011: 再実行が成功しても完了の条件に合わない場合の、優先度・担当・進み先の表を加えた。
+  - 関わる minor の F005・F006 も直した。
+- `cli:docs/ja/specdojo/samples/opr-incident-sample.md`: 照合の手順・表・報告・復元後の照合を `DEV` に揃えた（F012・F013）。P1 へ移る条件は `opr-batch-sample` への参照にした（F015）。
+- `cli:docs/ja/specdojo/samples/opr-index-sample.md`: 照合の担当と、未実行・見送りの扱いを上の 2 件に合わせた。
+- 個票 `pjr-canx-opr-batch-sample-majors.md`: 作業内容と対応結果を更新した。
+
+`opr-backup-restore-sample.md` はもともと照合が `DEV` で食い違いがないため、変えていません。方針の文書と `CHANGELOG.md` も変えていません。
+
+作業用の空のファイル `tmp/canx.py` が残っています。削除のコマンドが許可されなかったためで、`tmp/` は commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"opr-batch-sample の major 5 件（F001・F002・F004・F010・F011）を直し、紙の控えの転記の照合の担当を opr-incident-sample と opr-index-sample で DEV に揃えた。変更ファイルは cli:docs/ja/specdojo/samples/opr-batch-sample.md、cli:docs/ja/specdojo/samples/opr-incident-sample.md、cli:docs/ja/specdojo/samples/opr-index-sample.md と個票。opr-backup-restore-sample.md は照合の担当がもともと DEV で食い違いがないため変更なし。","handoff":["直した sample の grade の再実行と major の解消の確認は、オーケストレーターが行う（個票の作業 3 は open のまま）。","opr-batch-sample の F002 は、ホスティング環境がデータベースの変更履歴から過去の時点を取り出せるという `_ASSUMPTION_` を前提にしている。","作業用の空のファイル `tmp/canx.py` が worktree に残っている（削除のコマンドが許可されなかった。`tmp/` は commit の対象外）。"],"validations":[{"command":"npx prettier --write (変更した Markdown 4 件)","status":"passed","summary":"個票と sample 3 件を整形した"},{"command":"npx markdownlint (変更した Markdown 4 件)","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate","status":"passed","summary":"全 catalog が OK。`based_on` を検証する文書が見つからない旨の WARN が出たが、変更した文書についてのものはない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project の package.json に `validate:history-links` script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

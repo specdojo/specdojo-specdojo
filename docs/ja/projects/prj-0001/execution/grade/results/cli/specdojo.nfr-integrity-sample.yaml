@@ -4,11 +4,11 @@ document: specdojo:nfr-integrity-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-integrity-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 86
-graded_at: "2026-12-15T15:31:14.004Z"
+verdict: pass
+score: 89
+graded_at: "2026-12-15T15:58:45.657Z"
 graded_by: sol-review-executor
-content_hash: d4d9b2e7c366328b6587fde7c8613044152f312c44c83c12c41bf032a6f2b438
+content_hash: 1cdb606a3c91053678c37e5c6967b93cba86eecba2ea1a245516da74eb7c163f
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 100
   implementation:
     score: 88
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -103,39 +103,29 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 7
-  note: 0
+  major: 0
+  minor: 6
+  note: 1
 findings:
   - id: F001
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 68
-    anchor: >-
-      | nfr-int-003 | 整合性チェック（当月全体と過去の月の全販売記録を合わせて取引番号の重複を調べる）、契約のテスト（`cbt-contracts` の 本書 / `nfr-int-003`
-      の行）（会計確定の二重送信を再現する。前月に記録した取引番号と同じ番号の取引を当月に送り、月をまたぐ重複も検知することを確かめる） | 月末の閉店後、初期リリースの受入試験                 | 重複件数が 0
-      件                                    | OPS・QE            |
-    message: 62行で定義した月次の重複照合手順を、68行の測定手段でも「当月全体と過去の月の全販売記録を合わせて取引番号の重複を調べる」と再掲している。68行は整合性チェックへの参照と二重送信・月またぎの試験条件に絞り、照合範囲の定義を62行に集約する。
-    message_ja: 62行で定義した月次の重複照合手順を、68行の測定手段でも「当月全体と過去の月の全販売記録を合わせて取引番号の重複を調べる」と再掲している。68行は整合性チェックへの参照と二重送信・月またぎの試験条件に絞り、照合範囲の定義を62行に集約する。
-  - id: F002
-    severity: major
+    severity: note
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理システム 非機能要件 / 完全性"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 31%（1,305 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 31%（1,289 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 31%（1,305 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 31%（1,289 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 41
     anchor: 監査証跡には、販売記録・在庫調整・つけの入金と訂正のすべての変更について、操作者の nickname・操作日時・対象記録・変更前の値・変更後の値・変更理由を残す。保持期間は記録の発生日から 7 年とする。
     message: 在庫数の対象には入荷による増減を含めているが、監査証跡を残す操作の列挙には入荷がなく、入荷時の在庫変更を履歴に残す実装かどうかが分かれる。入荷を含む在庫数の全変更を監査対象として明記する。
     message_ja: 在庫数の対象には入荷による増減を含めているが、監査証跡を残す操作の列挙には入荷がなく、入荷時の在庫変更を履歴に残す実装かどうかが分かれる。入荷を含む在庫数の全変更を監査対象として明記する。
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-dev-testability
     line: 62
@@ -148,7 +138,7 @@ findings:
     message_ja: >-
       前回指摘の月をまたぐ重複は、過去月との照合手順と試験の追加により解消している。一方、`nfr-int-004`
       の照合対象を「当日分」とする記述では、32行の累計残高の一致を確認する際に前日までの残高・取引をどう参照するかが明確でない。前日繰越残高と当日の増減、または全期間の累計を使う手順を明記し、前日以前の未払残高がある試験ケースを追加する。
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-qe-verifiability
     line: 57
@@ -157,7 +147,7 @@ findings:
       分子は監査証跡の必須項目が欠けた変更件数、分母は販売記録・在庫調整・つけの入金と訂正の全変更件数 |
     message: 監査証跡欠落率の分母となる変更件数が0件の月について、0%と扱うか対象外とするかが未定義で、合否を一意に判定できない。分母が0件の場合の判定規則を追加する。
     message_ja: 監査証跡欠落率の分母となる変更件数が0件の月について、0%と扱うか対象外とするかが未定義で、合否を一意に判定できない。分母が0件の場合の判定規則を追加する。
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 57
@@ -166,7 +156,7 @@ findings:
       分子は監査証跡の必須項目が欠けた変更件数、分母は販売記録・在庫調整・つけの入金と訂正の全変更件数 |
     message: "`nfr-int-005` は重要記録のすべての変更を対象とするが、分母の列挙には、対象データに含まれる入荷による在庫変更が明示されていない。監査証跡の対象操作と分母を、入荷を含む在庫数の全変更に揃える。"
     message_ja: "`nfr-int-005` は重要記録のすべての変更を対象とするが、分母の列挙には、対象データに含まれる入荷による在庫変更が明示されていない。監査証跡の対象操作と分母を、入荷を含む在庫数の全変更に揃える。"
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
     line: 87
@@ -176,7 +166,7 @@ findings:
       `nfr-int-001`〜`nfr-int-006` の各行。自動化する検証の置き場の例は `tests/quality/integrity/`、人による確認は「測定・検証方法」の記録先 |
     message: "`cbt-contracts` の行では「必須・任意」欄に検証先の説明が入り、rulebook が必須とする導線の区分が示されていない。検証先の説明を「確かめる内容」欄へ移し、「必須・任意」欄に必須と記載する。"
     message_ja: "`cbt-contracts` の行では「必須・任意」欄に検証先の説明が入り、rulebook が必須とする導線の区分が示されていない。検証先の説明を「確かめる内容」欄へ移し、「必須・任意」欄に必須と記載する。"
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-ops-release-readiness
     line: 45
@@ -186,8 +176,8 @@ findings:
     message: ready 化に必要な条件（オフライン時の入力方針と整合性チェックの実行方式の決定、保持期間の根拠の確定）が明示されていない。
     message_ja: ready 化に必要な条件（オフライン時の入力方針と整合性チェックの実行方式の決定、保持期間の根拠の確定）が明示されていない。
 size_metrics:
-  characters: 4224
-  previous_characters: 4218
+  characters: 4208
+  previous_characters: 4224
   growth_ratio: 1
-  operations_characters: 1305
+  operations_characters: 1289
   operations_ratio: 0.31

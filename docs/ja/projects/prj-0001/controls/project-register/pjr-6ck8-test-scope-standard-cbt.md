@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-6ck8-test-scope-standard-cbt
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-13T23:06:56Z"
+  completed_at: "2026-12-15T09:32:02Z"
+  conclusion: "案 A で直した: test-document-scope-standard を deprecated にし、冒頭で CBT の型へ案内（旧本文は保持）、文書サイトの「標準」のメニューでは末尾の「旧（deprecated）」の小分類へ移した（cli 60e6800）"
   derived_from:
     - PJR-KV9V
 ---

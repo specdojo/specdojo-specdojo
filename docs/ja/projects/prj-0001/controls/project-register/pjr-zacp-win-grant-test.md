@@ -29,7 +29,12 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `tests/src/coordinator/grant.test.ts` の `delegateExternalRegisterUpdate (PJR-4H83)` のテストが、Windows（CI の Onboarding / windows-git-bash）でも通る。原因は、製品のコードが相手の `specdojo` の起動を `platformSpawn` で Windows の起動用のファイル（`npx.cmd` など）を `cmd.exe /d /s /c "…"` に包み直すため、テストの偽の実行役が引数の並びから `--version`・`--help` を見つけられず、版が分からないとして止まること（失敗の記録: <https://github.com/specdojo/specdojo-cli/actions/runs/49544172239/job/152540950295>）。
+- 直すのはテストだけで、製品のコード（`src/register/external-project.ts`・`src/shared/platform-spawn.ts`）は変えない。直し方は、テストの中で platform を Linux 相当に固定する（`platformSpawn` を包み直さないものに差し替える、または同じ効果のある方法）か、偽の実行役が包まれた引数（1 つの文字列）も読めるようにする。最後の呼び出しの引数を確かめる期待値が、どちらの platform でも成り立つようにする。
+- 同じ形（偽の実行役が `args.includes(...)` で引数を読む）で、Windows で同じように落ちるテストがほかにあれば、同じく直す。見つけた範囲を対応結果に書く。
+- 手元（Linux）で `tests/src/coordinator/grant.test.ts` が通る。Windows で通るかは CI で確かめるため、対応結果にその旨を書く。
+- 0.18.0 の公開を止めている直しのため、CHANGELOG に書く事項は「なし」とする。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
 
 ## 4. 作業内容
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cmz2-cbt-gap-analysis
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-15T09:29:44Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-15T09:45:29Z"
+  conclusion: "旧試験の型の判断の項目 109 行を CBT の型に当て、受け止め 49・意図して捨てた 27・抜け 33 行。型は 5 種類で足りるが中身に 9 件の抜け（高: K-01 人が行うテスト、K-02 ケースの選び方。中: K-03〜K-08。低: K-09）。採否は利用者が決める"
   derived_from:
     - PJR-ZQB8
 ---

@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/cbt-test-code-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-15T09:53:06.280Z"
+score: 98
+graded_at: "2026-12-15T12:49:21.621Z"
 graded_by: sol-review-executor
-content_hash: 8cc383c0cf93f5f37e74ebaee2b4c730011e718392839ea76ee580e60d9f4678
+content_hash: 006c168692e21a35253263d1e3cf177d81daa1941648839f7526ca122a03059f
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 100
   implementation:
     score: 100
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -104,55 +104,38 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 2
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-conciseness
-    line: 37
+    rule: vp-qe-kata-conformance
+    line: 59
     anchor: >-
-      見出しの順はテンプレートに従う。導通テストのテストコードも、名前・代役・記録・状態の指定は本書に従う。ただし、最上位の `describe`
-      と置き場の照合先は契約一覧でなく導通テストの文書（`cbt-smoke`）の道筋の表とし、CI の検査もこの表で判定する。
+      - 書式: `@req:<要求文書ID>:<項目ID>`（例: `@req:bac-checkout:BAC-01`）。`@req:` を省いた形と空白区切りは `specdojo test-docs generate`
+      が読めない。
     message: >-
-      導通テストの最上位の describe と置き場を道筋の表で照合する規定は「テストの名前と契約」の本文50行に、CI
-      での照合は本文57行に定義されている。本文要件冒頭では導通テストも適用対象であることを残して同小節を参照し、例外規定の重複をまとめると、判断情報を失わず更新箇所を減らせる。
+      tag の ＜要求文書ID＞ が test-docs generate の requirements[].id（省略時は Frontmatter の id から名前空間を除いた値）であることを明記する。例示の
+      bac-checkout では動くが、要求文書の完全 ID を使って @req:prj-0001:bac-checkout:BAC-01 と書くと、現在の解析処理は文書を prj-0001、項目を bac-checkout
+      と解釈して参照を解決できない。コマンドリファレンスにある ID の定義へ参照を加え、規範の要求文書IDと生成設定の対応を明確にする。
     message_ja: >-
-      導通テストの最上位の describe と置き場を道筋の表で照合する規定は「テストの名前と契約」の本文50行に、CI
-      での照合は本文57行に定義されている。本文要件冒頭では導通テストも適用対象であることを残して同小節を参照し、例外規定の重複をまとめると、判断情報を失わず更新箇所を減らせる。
+      tag の ＜要求文書ID＞ が test-docs generate の requirements[].id（省略時は Frontmatter の id から名前空間を除いた値）であることを明記する。例示の
+      bac-checkout では動くが、要求文書の完全 ID を使って @req:prj-0001:bac-checkout:BAC-01 と書くと、現在の解析処理は文書を prj-0001、項目を bac-checkout
+      と解釈して参照を解決できない。コマンドリファレンスにある ID の定義へ参照を加え、規範の要求文書IDと生成設定の対応を明確にする。
   - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
     line: 37
-    anchor: >-
-      見出しの順はテンプレートに従う。導通テストのテストコードも、名前・代役・記録・状態の指定は本書に従う。ただし、最上位の `describe`
-      と置き場の照合先は契約一覧でなく導通テストの文書（`cbt-smoke`）の道筋の表とし、CI の検査もこの表で判定する。
+    anchor: 本文は次の見出しをこの順で置く。
     message: >-
-      前回の recipe・sample・template が導通テストを契約一覧だけで照合する問題は解消している。ただし、本書は最上位の describe と置き場を cbt-smoke
-      の道筋表で照合する一方、cbt-smoke-rulebook の「テストの置き場」の列定義はファイルまたはディレクトリだけで、照合するテスト名の記載を明示していない。現在の sample
-      にはファイルと名前がそろい運用できるため軽微とし、参照先の列定義にも照合する名前を明記して、許容される道筋表から名前が欠けないようにする。
+      Frontmatter で template を宣言しているが、本文要件の冒頭が見出し順を本書で規定している。rulebook-authoring-standard の「標準章構成」は見出し順と骨組みを template
+      の正本としているため、冒頭を宣言済み template に従う記述へ変更し、表には各章の目的・必須区分・受入条件を残す。現在の順序は template と一致しているが、順序変更時の更新先が二重になることを防ぐ必要がある。
     message_ja: >-
-      前回の recipe・sample・template が導通テストを契約一覧だけで照合する問題は解消している。ただし、本書は最上位の describe と置き場を cbt-smoke
-      の道筋表で照合する一方、cbt-smoke-rulebook の「テストの置き場」の列定義はファイルまたはディレクトリだけで、照合するテスト名の記載を明示していない。現在の sample
-      にはファイルと名前がそろい運用できるため軽微とし、参照先の列定義にも照合する名前を明記して、許容される道筋表から名前が欠けないようにする。
-  - id: F003
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 53
-    anchor: >-
-      - 書式: `@req:<要求文書ID>:<項目ID>`（例: `@req:bac-checkout:BAC-01`）。`@req:` は省かない。空白区切りの `<要求文書ID> <項目ID>` は `specdojo
-      test-docs generate` が読めないため使わない。
-    message: >-
-      tag の ＜要求文書ID＞ が test-docs generate の requirements[].id（省略時は Frontmatter の id から名前空間を除いた値）であることを明記する。例示の
-      bac-checkout では動くが、要求文書の完全 ID を使って @req:prj-0001:bac-checkout:BAC-01 と書くと、現在の解析処理は文書を prj-0001、項目を bac-checkout
-      と解釈して参照を解決できない。コマンドリファレンスにある ID の定義へ参照を加え、規範の要求文書IDと生成設定の対応を明確にする。
-    message_ja: >-
-      tag の ＜要求文書ID＞ が test-docs generate の requirements[].id（省略時は Frontmatter の id から名前空間を除いた値）であることを明記する。例示の
-      bac-checkout では動くが、要求文書の完全 ID を使って @req:prj-0001:bac-checkout:BAC-01 と書くと、現在の解析処理は文書を prj-0001、項目を bac-checkout
-      と解釈して参照を解決できない。コマンドリファレンスにある ID の定義へ参照を加え、規範の要求文書IDと生成設定の対応を明確にする。
+      Frontmatter で template を宣言しているが、本文要件の冒頭が見出し順を本書で規定している。rulebook-authoring-standard の「標準章構成」は見出し順と骨組みを template
+      の正本としているため、冒頭を宣言済み template に従う記述へ変更し、表には各章の目的・必須区分・受入条件を残す。現在の順序は template と一致しているが、順序変更時の更新先が二重になることを防ぐ必要がある。
 size_metrics:
-  characters: 5102
-  previous_characters: 4719
-  growth_ratio: 1.08
+  characters: 5091
+  previous_characters: 5102
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

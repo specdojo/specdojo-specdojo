@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-15T09:11:27Z"
+  block_reason: "executor reported incomplete: PJR-6FRM の設計（設定、表の読み方、収集一覧、版のそろえ方、照合と診断、出力、`--check`、再利用部品、実装の 5 段、受入の例 10 件、利用者の判断 7 件）を個票に書き終えた。vitest の試行で `cli` の worktree にできた `.vitest/` と `tmp/cbt-probe/` を、削除コマンド…"
   derived_from:
     - PJR-GSEF
 ---

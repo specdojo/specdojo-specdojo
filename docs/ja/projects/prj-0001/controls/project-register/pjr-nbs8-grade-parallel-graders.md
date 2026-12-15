@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-15T12:44:18Z"
-  block_reason: "parent validation failed: cli:test-docs"
 ---
 
 # PJR-NBS8 grade run で複数の文書を評価役を振り分けて並べて評価できるようにする

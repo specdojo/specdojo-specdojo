@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 86
-graded_at: "2026-12-15T15:49:25.001Z"
+graded_at: "2026-12-15T22:21:44.012Z"
 graded_by: sol-review-executor
-content_hash: a302243e79cbd30cb2c5895361631584122c927aed4637002485ab7f72227c00
+content_hash: 57945a7144228021dcfdde66dad16cd83beaf7914ec6635e7d95d39d2eb5b4fd
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 14
+  minor: 17
   note: 0
 findings:
   - id: F001
@@ -232,12 +232,47 @@ findings:
       が照合する。復元時の照合責任者と役割分担を明記し、両手順の接続を揃える。
   - id: F013
     severity: minor
+    rule: vp-qe-kata-conformance
+    line: 77
+    anchor: 5. `OPS` が、控えの通し番号とシステムの記録を一対一に突き合わせ、未転記と重複が無いことを確かめたうえで、件数・合計金額を比べる。すべて一致したら照合済みとし、控えのつづりに照合した日付を書く。
+    message: >-
+      通常復旧時の転記照合を `OPS` に割り当てているが、判断根拠の `opd-index-sample` 6章は `DEV`
+      が件数と金額を照合すると定めている。通常復旧でも照合担当を方針に合わせるか、担当を変更する方針改訂との対応を明示する。
+    message_ja: >-
+      通常復旧時の転記照合を `OPS` に割り当てているが、判断根拠の `opd-index-sample` 6章は `DEV`
+      が件数と金額を照合すると定めている。通常復旧でも照合担当を方針に合わせるか、担当を変更する方針改訂との対応を明示する。
+  - id: F014
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 63
+    anchor: >-
+      | 販売の記録を紙の販売控えへ切り替える | P1 で、気付いてから 30 分たっても `OPS` が再開を確かめられない | `PO`     | `OPS` が販売とつけを 1 件ずつ記録できることを確かめ、`PO`
+      が戻すと決めた |
+    message: >-
+      復帰確認を「`OPS` が販売とつけを 1 件ずつ記録できることを確かめ」としているが、25行では `OPS`
+      を閲覧権限とし、権限方針でも運用区分に販売・つけの記録を認めていない。63行と76行に、記録操作は店番担当、結果の確認は `OPS` と明記し、許可された権限で実行できる手順にする。
+    message_ja: >-
+      復帰確認を「`OPS` が販売とつけを 1 件ずつ記録できることを確かめ」としているが、25行では `OPS`
+      を閲覧権限とし、権限方針でも運用区分に販売・つけの記録を認めていない。63行と76行に、記録操作は店番担当、結果の確認は `OPS` と明記し、許可された権限で実行できる手順にする。
+  - id: F015
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 113
+    anchor: "`opr-index` 参照。夜間バックアップの失敗は P2 として扱い、上限に達して翌朝も失敗した場合は本書の P1 の手順へ移る。"
+    message: >-
+      夜間バックアップから P1 へ移る条件を再実行上限到達後の翌朝の失敗だけにしているが、`opr-batch-sample`
+      4章・7.2節はデータ不整合の可能性がある場合も直ちに本書へ引き継ぐ。本書にもその受入条件と、再実行を待たず P1 の対応を始めることを追記する。
+    message_ja: >-
+      夜間バックアップから P1 へ移る条件を再実行上限到達後の翌朝の失敗だけにしているが、`opr-batch-sample`
+      4章・7.2節はデータ不整合の可能性がある場合も直ちに本書へ引き継ぐ。本書にもその受入条件と、再実行を待たず P1 の対応を始めることを追記する。
+  - id: F016
+    severity: minor
     rule: vp-ux-language-consistency
     line: 44
     anchor: 店番担当は、気付いた時刻・画面の状態・優先度を障害記録の用紙に書いてから連絡する。次の表は、優先度ごとの初動の期限と、切り分けから復旧までの操作を示す。初動の期限の起点は、障害記録に書いた「気付いた時刻」とする。
     message: 「障害記録の用紙」と、課題管理の「障害記録」（11 章）が別媒体にもかかわらず同じ語で、紙から課題管理へ誰がいつ転記するかが未定義のため、用語を分け、転記者（`OPS`）と時点を追記する。
     message_ja: 「障害記録の用紙」と、課題管理の「障害記録」（11 章）が別媒体にもかかわらず同じ語で、紙から課題管理へ誰がいつ転記するかが未定義のため、用語を分け、転記者（`OPS`）と時点を追記する。
-  - id: F014
+  - id: F017
     severity: minor
     rule: vp-ops-operability
     line: 89
@@ -249,8 +284,8 @@ findings:
       検知直後から全販売を控え、正式な切替前に復旧した場合も転記・照合する手順により、前回の記録漏れの major 指摘は解消している。一方、29 行ではタブレットを交換できるまで紙で営業するとしているが、4.4
       は転記・照合と日次締めの持越しを翌朝の開店前までしか扱っていない。交換が翌朝に間に合わない場合の営業継続、締めの保留、営業日ごとの控えの管理を、PO の判断時点とともに追記する。
 size_metrics:
-  characters: 5967
-  previous_characters: 5605
-  growth_ratio: 1.06
+  characters: 6063
+  previous_characters: 5967
+  growth_ratio: 1.02
   operations_characters: 0
   operations_ratio: 0

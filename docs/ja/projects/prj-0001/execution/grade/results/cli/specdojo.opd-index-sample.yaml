@@ -1,13 +1,13 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../worktrees/cli-grade-parallel/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opd-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opd-index-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 88
-graded_at: "2026-12-15T15:44:08.354Z"
-graded_by: sol-review-executor
+verdict: pass
+score: 90
+graded_at: "2026-12-15T16:38:58.176Z"
+graded_by: opus-review-executor
 content_hash: 671e3f918e4040387fd32470824b3631d76f41580b113daf165216039f334528
 categories:
   purpose:
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 83
   consistency:
     score: 75
 viewpoints:
@@ -78,8 +78,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -100,9 +100,9 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 6
-  note: 0
+  major: 0
+  minor: 7
+  note: 1
 findings:
   - id: F001
     severity: minor
@@ -137,22 +137,29 @@ findings:
     message: 章9は店番担当とDEVのアカウントを認めているが、棚卸しでは有効なアカウントを店番担当の一覧だけと一致させるため、正当なDEVのアカウントも差異になる。保守作業中のDEVを含む照合対象と合格条件を示すべきである。
     message_ja: 章9は店番担当とDEVのアカウントを認めているが、棚卸しでは有効なアカウントを店番担当の一覧だけと一致させるため、正当なDEVのアカウントも差異になる。保守作業中のDEVを含む照合対象と合格条件を示すべきである。
   - id: F005
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 118
-    anchor: >-
-      日次締めを翌朝へ持ち越す場合も、締め直しを待たず閉店後にバックアップを取る。RPO を前日の閉店時点とする間は、復元で失う当日分のうち、障害に気付いた直後から紙の販売控えに書いた分だけを転記して戻す。_ASSUMPTION_:
-      障害前の当日の取引は戻さず、許容する損失とする。
-    message: 本文は障害前の当日取引を復元せず許容損失とする一方、参照先のopr-index-sampleの復元手順は「紙の控えと日次締め記録から当日分を転記する」としているため、戻す取引の範囲と使用する証跡を方針・手順で統一すべきである。
-    message_ja: 本文は障害前の当日取引を復元せず許容損失とする一方、参照先のopr-index-sampleの復元手順は「紙の控えと日次締め記録から当日分を転記する」としているため、戻す取引の範囲と使用する証跡を方針・手順で統一すべきである。
-  - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
     line: 88
     anchor: "- 紙の販売控えに切り替えた記録は、復旧後に店番担当が転記し、`DEV` が件数と金額を照合する。"
     message: 本文は転記後の件数・金額の照合をDEVの担当とするが、参照先のopr-incident-sampleの転記・照合手順ではOPSが実施するため、実施者を統一するか、両者の確認範囲の違いを明示すべきである。
     message_ja: 本文は転記後の件数・金額の照合をDEVの担当とするが、参照先のopr-incident-sampleの転記・照合手順ではOPSが実施するため、実施者を統一するか、両者の確認範囲の違いを明示すべきである。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 7
+    anchor: 次の表は、`PO`（Project Owner）が決める運用上の未決事項と、決まるまでの扱いを示す。決まるまでは、該当する行の目標で達成・未達を判定しない。
+    message: 本文は未決の間「該当する行の目標で達成・未達を判定しない」とするが、nfr-availability-sampleのnfr-avl-002・nfr-avl-003とopr-index-sampleは、翌営業日の開店までの復旧と前日の閉店時点への復元を暫定の基準として合否を判定するため、RTO・RPOは暫定値で判定することを明記し、判定しない対象を稼働率に限るべきである。
+    message_ja: 本文は未決の間「該当する行の目標で達成・未達を判定しない」とするが、nfr-availability-sampleのnfr-avl-002・nfr-avl-003とopr-index-sampleは、翌営業日の開店までの復旧と前日の閉店時点への復元を暫定の基準として合否を判定するため、RTO・RPOは暫定値で判定することを明記し、判定しない対象を稼働率に限るべきである。
   - id: F007
+    severity: note
+    rule: vp-qe-kata-conformance
+    line: 118
+    anchor: >-
+      日次締めを翌朝へ持ち越す場合も、締め直しを待たず閉店後にバックアップを取る。RPO を前日の閉店時点とする間は、復元で失う当日分のうち、障害に気付いた直後から紙の販売控えに書いた分だけを転記して戻す。_ASSUMPTION_:
+      障害前の当日の取引は戻さず、許容する損失とする。
+    message: 前回のmajorの指摘（障害前の当日取引の扱いの食い違い）は、opr-index-sampleが「障害前の当日の取引は戻さない」とし、転記を気付いた直後からの紙の控えに限ったため解消しており、残る食い違いは照合の実施者と暫定判定の扱いだけなので重大度をminorへ引き下げる。
+    message_ja: 前回のmajorの指摘（障害前の当日取引の扱いの食い違い）は、opr-index-sampleが「障害前の当日の取引は戻さない」とし、転記を気付いた直後からの紙の控えに限ったため解消しており、残る食い違いは照合の実施者と暫定判定の扱いだけなので重大度をminorへ引き下げる。
+  - id: F008
     severity: minor
     rule: vp-ops-operability
     line: 114
@@ -161,5 +168,7 @@ findings:
     message_ja: バックアップの保管期間が未決の間に既存のバックアップを保持するか削除できるかが不明なため、決定までの保存・削除の扱いを示すべきである。
 size_metrics:
   characters: 5573
+  previous_characters: 5573
+  growth_ratio: 1
   operations_characters: 341
   operations_ratio: 0.06

@@ -1,0 +1,24 @@
+`orchestrator attach` は標準出力の `resize` でも端末の大きさの変更を受けるようになり、experimental に変えて CHANGELOG にも足しました。34 秒の件は、コードの待ちだけでは説明できず、設計どおりと判断しました。直しは入れていません。
+
+実行したのは `npx vitest run tests/src/orchestrator/attach.test.ts tests/src/shared` だけで、691 件が通りました。親の検証は runner が流します。
+
+- **大きさの変更**: `src/orchestrator/attach.ts` で、`SIGWINCH` と標準出力の `resize` を同じ処理に束ねました。PTY の大きさと待ち受けの見分けの行数を更新し、同じ大きさなら何もしません。終了時には `resize` の購読を外します。
+- **34 秒の件**:
+  - 試した設定は `--interval 5s --coalesce 5s` です。
+  - 消した後の待ちは、入力の静けさ 5 秒と、500 ms ごとの待ち受けの確認 2 回（約 1 秒）で、最大約 7 秒です。出力の静けさ 2 秒は 5 秒の中に収まります。
+  - まとめる時間は打っている間に過ぎていて、監視の間隔は通知の待ちに入りません。
+  - 34 秒は、起票から数えた値か、消す操作が長引いて 5 秒の静けさが数え直された値のどちらかが妥当です。実地の計時が残っておらず、断定はしていません。
+- **リリース準備**:
+  - `src/shared/command-stability.ts` に `"orchestrator attach": "experimental"` を足しました。
+  - コマンドリファレンスの区分の表にも同じ行を足しました。これが無いと区分の表の一致テストが落ちます。
+  - `CHANGELOG.md` の Unreleased に、`orchestrator attach`・`register changes`・`doctor` の `node-pty` の確かめ・`node-pty` 1.2.0-beta.19（`optionalDependencies`）を足しました。
+- **テスト**: `tests/src/orchestrator/attach.test.ts` に 2 件足しました。`resize` を受けて同じ大きさは 1 回だけ反映する件と、打ちかけを消した後 6.5 秒までに通知が入る件です。テスト用の標準出力は `EventEmitter` に変えました。
+- **個票**: `pjr-qsyp-attach-resize-release-prep.md` の作業内容の表（4 行、すべて `done`）と対応結果を埋めました。
+
+34 秒の実機での再現と、Windows 実機での確かめは人の手で残っています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"attach が標準出力の resize でも大きさの変更を受けるようにし、attach を experimental にして CHANGELOG とコマンドリファレンスの区分の表を更新した。34 秒の件は、コードの待ちは最大約 7 秒で設計どおりと判断し、個票の対応結果に理由を書いた。テストを 2 件足した。","handoff":["34 秒の実機での再現は未了。コードの待ちは最大約 7 秒で、34 秒は起票からの計時、または消す操作が長引いた場合が妥当（断定はしていない）。","Windows 実機での大きさの変更の確かめは人の手で行う。","親の検証（lint・typecheck・test 全体）は runner が流す。"],"validations":[{"command":"npx vitest run tests/src/orchestrator/attach.test.ts tests/src/shared","status":"passed","summary":"42 ファイル・691 件が通過"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

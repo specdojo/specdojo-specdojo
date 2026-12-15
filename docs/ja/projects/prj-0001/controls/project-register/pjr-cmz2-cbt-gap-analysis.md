@@ -30,7 +30,13 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- deprecated の旧試験の型 13 種類（`atc`・`atc-index`・`etc`・`etc-index`・`itc`・`itc-index`・`stc`・`stc-index`・`utc`・`utc-index`・`tsp-index`・`imp-test`・`trc-requirements-to-tests`）の rulebook と sample の判断の項目（何を書かせ、何を判断させていたか）を洗い出し、Contract-Based Testing の 5 種類の型（[[specdojo:cbt-policy-rulebook]]・[[specdojo:cbt-contracts-rulebook]]・[[specdojo:cbt-consistency-rulebook]]・[[specdojo:cbt-smoke-rulebook]]・[[specdojo:cbt-test-code-rulebook]] とその recipe・sample・template）に 1 つずつ当てた対応の表を、個票の対応結果に書いている。
+- 表の各行は、旧の型と節、判断の項目、CBT での扱いの 3 つの分類（受け止めている＝CBT の型と節を示す／意図して捨てた＝テストコード・レポートなどへ移した理由を示す／抜けている）、根拠を持つ。
+- 少なくとも次の観点を確かめ、表か別の節で結論を書いている: 自動化しないテスト（人が行う手順と記録、自動化しない理由）、契約から出てこないテスト（探索的なテスト、利用者による使い勝手の確認）、ケースの設計の技法（境界値・同値分割など）、人が読む試験の記録を求められる場面（試験仕様書・成績書）、テストの環境とデータの準備、回帰の範囲の決め方（影響調査）、要求からテストまでのトレーサビリティ。
+- 「抜けている」ものごとに、CBT の型へ足す案（どの型のどの節に何を足すか）と、足さない場合の影響を書き、優先度（高・中・低）を付けている。PJR-PJ44・PJR-6FRM で扱う範囲と重なるものは、その旨を書く。
+- 全体の結論（CBT の 5 種類で足りるか、何を足せば足りるか）を冒頭に書いている。
+- この run ではファイルを変えない。案を採るかは利用者が決める。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
 
 ## 4. 作業内容
 

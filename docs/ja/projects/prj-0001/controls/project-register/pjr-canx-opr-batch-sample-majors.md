@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -41,16 +41,29 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当               | 状態 | メモ                             |
-| --- | ------------------------------------------------------ | ------------------ | ---- | -------------------------------- |
-| 1   | `opr-batch-sample` の major 5 件を直す                 | DEV                | open | -                                |
-| 2   | 転記の照合の担当を `DEV` に揃える                      | DEV                | open | -                                |
-| 3   | 直した sample の grade を流して major の解消を確かめる | オーケストレーター | open | executor は grade を起動できない |
+| No  | 作業                                                   | 担当               | 状態 | メモ                                                 |
+| --- | ------------------------------------------------------ | ------------------ | ---- | ---------------------------------------------------- |
+| 1   | `opr-batch-sample` の major 5 件を直す                 | DEV                | done | F001・F002・F004・F010・F011 を直した                |
+| 2   | 転記の照合の担当を `DEV` に揃える                      | DEV                | done | `opr-incident-sample` と `opr-index-sample` を直した |
+| 3   | 直した sample の grade を流して major の解消を確かめる | オーケストレーター | open | executor は grade を起動できない                     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+変更したのは cli の `docs/ja/specdojo/samples/` の 3 件で、方針の文書、`opr-backup-restore-sample.md`、`CHANGELOG.md` は変えていない。
+
+- `opr-batch-sample.md`
+  - F001・F004: 同じ取得日の `run_id` が 1 件もなく実行中でもない状態を「未実行」とし、自動の取得を 0 回と数える。上限は手動の取得の回数（1 回まで）で判定するため、未実行を上限到達と読まない。手動の取得もできない場合は「見送り」として上限到達と分けた。
+  - F002: 取得日（`closing_date`）は世代の名前とし、取り出す時点は別の指定（取得日の翌日 0 時）にした。ホスティング環境が変更履歴から過去の時点を取り出せることを `_ASSUMPTION_` に書き、前提の確認と模擬に加えた。
+  - F010: 損失の判断と転記の対象は、`opr-backup-restore-sample` の「復元」への参照にした。
+  - F011: 完了の条件を満たさない場合の優先度・担当・進み先の表を加えた。手動の取得は上限のため、取り直さない。
+  - major を直す箇所に関わる minor として、F005（取得中に記録が止まる場合は見送る）と F006（前提の確認に実行ログのエラーを加える）も直した。
+- `opr-incident-sample.md`: 転記の照合、差の特定、P1 の報告、復元後の転記の照合を `DEV` に揃えた（F012・F013）。紙の販売控えの参照権限に `DEV` を足した。夜間バックアップから P1 へ移る条件は `opr-batch-sample` への参照にした（F015）。
+- `opr-index-sample.md`: P1 の復旧の完了条件に照合の担当 `DEV` を書き、未実行と見送りの扱いを `opr-batch-sample` に合わせた。
+- `opr-backup-restore-sample.md` は、もともと転記の照合が `DEV` で食い違いがないため変えていない。
+
+残課題は、直した sample の grade の再実行（オーケストレーターが行う）だけである。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 直した文書: [[specdojo:opr-batch-sample|運用手順（バッチ再実行）]]、[[specdojo:opr-incident-sample|運用手順（障害対応）]]、[[specdojo:opr-index-sample|運用手順（全体構成）]]
+- 根拠: [[specdojo:opd-index-sample|運用方針・設計（全体構成）]]、[[specdojo:opr-backup-restore-sample|運用手順（バックアップ確認・リストア）]]

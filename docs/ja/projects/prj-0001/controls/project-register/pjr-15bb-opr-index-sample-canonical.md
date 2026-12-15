@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-15bb-opr-index-sample-canonical
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-15T16:45:02Z"
+  completed_at: "2026-12-15T21:47:52Z"
+  conclusion: 案 A を採択。運用手順の共通の見本は opr-index-sample を正本にし、分冊 7 つの参照先を付け替える。直しは PJR-4JYK で行う
   derived_from:
     - PJR-4JYK
 ---

@@ -18,9 +18,6 @@ PACKAGE_DIRS=(
   "$WORKSPACE_ROOT/specdojo-cli/packages/docs-lint"
   "$WORKSPACE_ROOT/specdojo-vscode"
   "$WORKSPACE_ROOT/specdojo-prj-0002"
-  "$WORKSPACE_ROOT/specdojo-prj-0002/packages/docs-site"
-  "$WORKSPACE_ROOT/specdojo-prj-0002/packages/docs-lint"
-  "$WORKSPACE_ROOT/specdojo-prj-0002/packages/vscode-specdojo"
   "$WORKSPACE_ROOT/specdojo-lp"
   "$WORKSPACE_ROOT/specdojo-assets"
 )

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-15T11:48:40Z"
   due_on: "2026-12-15"
+  completed_at: "2026-12-15T14:08:44Z"
+  conclusion: specdojo@0.18.0 を公開した（latest、provenance あり）。Windows の CI で落ちたテストは PJR-ZACP で直した。npm から入れた版で init・doctor・register changes・attach を確かめた。WSL の導入確認は未実施
 ---
 
 # PJR-B4BP 0.18.0 をリリースする
@@ -32,9 +34,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                              | 担当                  | 状態 | メモ                             |
+| --- | ----------------------------------------------------------------- | --------------------- | ---- | -------------------------------- |
+| 1   | CHANGELOG の 0.18.0 の節・版の更新・develop への取り込み          | specdojo-orchestrator | done | -                                |
+| 2   | check:release・npm audit・npm pack の導入確認・PR の本文          | specdojo-orchestrator | done | テストの時間切れは流し直しで通過 |
+| 3   | Windows の CI で落ちたテストの直し                                | specdojo-orchestrator | done | PJR-ZACP                         |
+| 4   | publish.mjs で PR・merge・タグ・公開の workflow、npm stage の承認 | indie                 | done | -                                |
+| 5   | npm から入れた 0.18.0 の確かめ                                    | specdojo-orchestrator | done | WSL の導入確認は未実施           |
 
 ## 5. 対応結果
 

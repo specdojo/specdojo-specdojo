@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-15T13:18:46.490Z",
-    "completed_at": "2026-12-15T13:19:20.553Z",
+    "started_at": "2026-12-15T13:24:18.158Z",
+    "completed_at": "2026-12-15T13:24:30.070Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -23,32 +23,28 @@
   ],
   "attempt_changes": [
     {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-zacp-win-grant-test.md",
-      "status": "M"
-    },
-    {
       "path": "cli:tests/src/coordinator/grant.test.ts",
       "status": "M"
     }
   ],
   "diff_summary": {
     "files_changed": 2,
-    "summary": ".../controls/project-register/pjr-zacp-win-grant-test.md       | 10 +++++++---\n .../PJR-ZACP/20261215T131546Z-bb55d07a/pipeline-state.json     | 10 +++++-----\n 2 files changed, 12 insertions(+), 8 deletions(-)\n[cli]\ntests/src/coordinator/grant.test.ts | 10 ++++++++++\n 1 file changed, 10 insertions(+)"
+    "summary": ".../project-register/pjr-zacp-win-grant-test.md    | 10 ++++--\n .../20261215T131546Z-bb55d07a/pipeline-state.json  | 38 +++++++++++-----------\n .../PJR-ZACP/20261215T131546Z-bb55d07a/plan.md     |  6 ++++\n 3 files changed, 32 insertions(+), 22 deletions(-)\n[cli]\ntests/src/coordinator/grant.test.ts | 11 +++++++++++\n 1 file changed, 11 insertions(+)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx vitest run tests/src/coordinator/grant.test.ts (in cli)",
-      "status": "passed",
-      "summary": "1 file, 15 tests passed"
+      "command": "npm run lint:ts (in cli)",
+      "status": "not_run",
+      "summary": "親の検証（runner）が実行する。executor は流していない。"
     },
     {
       "id": "lint-ts",
       "source": "runner",
       "repo": "cli",
       "command": "npm run lint:ts",
-      "status": "failed",
-      "summary": "exit 1: > specdojo@0.18.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  344:8  warning  Function 'registerCatalogCommands' has too many lines (264). Maximum allowed is 200      max-lines-per-function\n  639:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  275:8  warning  Async fun\n… output omitted …\ngenerate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/tests/src/coordinator/grant.test.ts\n  35:46  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports\n\n✖ 46 problems (1 error, 45 warnings)"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  344:8  warning  Function 'registerCatalogCommands' has too many lines (264). Maximum allowed is 200      max-lines-per-function\n  639:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  275:8  warning  Async fun\n… output omitted …\n8  warning  Function 'buildScheduleTrack' has too many lines (503). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n✖ 45 problems (0 errors, 45 warnings)"
     },
     {
       "id": "lint-md-changed",
@@ -72,7 +68,7 @@
       "repo": "project",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-zacp-win-grant-test\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: high\n  difficulty: easy\n  owner: DEV\n  registered_at: \"2026-12-15T13:09:02Z\"\n  due_on: \"2026-12-15\"\n  derived_from:\n    - PJR-B4BP\n---\n\n# PJR-ZACP coordinator grant のテストを Windows の起動の包み直しでも通るように直す\n\n## 1. 概要\n\n0.18.0 の公開の CI（Win\n… output omitted …\n のみ |\n\n## 5. 対応結果\n\n- `cli:tests/src/coordinator/grant.test.ts` に `vi.mock` を足し、`platformSpawn` を platform に依らず包み直さない形へ固定した。偽の実行役が `--version`・`--help` を読め、最後の呼び出しの引数の期待値も両 platform で成り立つ。製品のコードは変えていない。\n- 同じ形（偽の実行役が `args.includes(\"--version\")` / `args.includes(\"--help\")` で引数を読む）は `cli` の `tests` を検索し、`grant.test.ts` のみだった。\n- 手元（Linux）で `grant.test.ts` の 15 件が通った。Windows で通るかは CI（Onboarding / windows-git-bash）で確かめる。\n- CHANGELOG に書く事項は「なし」。\n\n## 6. 関連ドキュメント\n\n- 上位の登録簿: `prj-0001:pjr-index`"
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
     },
     {
       "id": "lint-fm-changed",
@@ -151,7 +147,7 @@
       "repo": "cli",
       "command": "npm run test:integration",
       "status": "passed",
-      "summary": "full run (no related test found for the changed files): exit 0: > specdojo@0.18.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/routine/routine-sync.integration.test.ts\"}\n[parent-validation:test-file] {\"event\"\n… output omitted …\nject/test/register -> project/test/register\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id …",
+      "summary": "full run (no related test found for the changed files): exit 0: > specdojo@0.18.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/local-project-hooks.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"sta\n… output omitted …\nlved to /tmp/specdojo-repo-resolver-it-kECtkx/app3). Operations using this repository will fail.\nWARN: projects.prj-test.repos[1].path \"../app2\" does not exist (repository \"app2\", resolved to /tmp/specdojo-repo-resolver-it-kECtkx/wt/PJR-MULTI/app2). Operations using this repository will fail.\nWARN: projects.prj-test.repos[2].path \"../app3\" does not exist (repository \"app3\", resolved to /tmp/specdojo-repo-resolver-it-kECtkx/wt/PJR…",
       "test_selection": {
         "mode": "full",
         "reason": "no related test found for the changed files"
@@ -179,7 +175,7 @@
       "repo": "cli",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "related tests only (1 of 350 test files depend on the changed files): exit 0: > specdojo@0.18.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/src/coordinator/grant.test.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/coordinator/grant.test.ts\"}\n ✓ tests/src/coordinator/grant.test.ts (15 tests) 29ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/coordinator/grant.test.ts\",\"duration_ms\":29}\n\n Test Files  1 passed (1)\n      Tests  15 passed (15)\n   Start at  22:21:31\n   Duration  764ms (transform 77%, import 14%, setup 5%, tests 4%)",
+      "summary": "related tests only (1 of 350 test files depend on the changed files): exit 0: > specdojo@0.18.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/src/coordinator/grant.test.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/coordinator/grant.test.ts\"}\n ✓ tests/src/coordinator/grant.test.ts (15 tests) 40ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/coordinator/grant.test.ts\",\"duration_ms\":40}\n\n Test Files  1 passed (1)\n      Tests  15 passed (15)\n   Start at  22:26:35\n   Duration  435ms (transform 50%, import 33%, tests 11%, setup 5%, worker 1%)",
       "test_selection": {
         "mode": "related",
         "reason": "1 of 350 test files depend on the changed files",
@@ -567,29 +563,27 @@
       "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "grant.test.ts で platformSpawn を包み直さない形に固定し、Linux で 15 件が通った。個票を更新した。Windows での合否は CI で確かめる。",
-  "completion_status": "complete",
-  "handoff": [
-    "Windows での通過は CI の Onboarding / windows-git-bash で確かめる。",
-    "CHANGELOG に書く事項はなし。"
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-zacp-win-grant-test.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-zacp-win-grant-test.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/coordinator/grant.test.ts",
+      "status": "changed",
+      "path": "cli:tests/src/coordinator/grant.test.ts",
+      "reason": ""
+    }
   ],
+  "final_message": "grant.test.ts の import() 型注釈を import type * as PlatformSpawnModule に置き換えた。lint は親の検証で確認する。",
+  "completion_status": "complete",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZACP/20261215T131546Z-bb55d07a/executor.log",
-      "bytes": 1919,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZACP/20261215T131546Z-bb55d07a/parent-validation-attempt-1-cli_lint-ts.log",
-      "bytes": 7590,
-      "truncated": false
-    },
-    {
-      "kind": "agent-output-excerpt",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZACP/20261215T131546Z-bb55d07a/reporter-attempt-1.stderr.log",
-      "bytes": 57,
+      "bytes": 1723,
       "truncated": false
     }
   ]

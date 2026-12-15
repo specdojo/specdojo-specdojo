@@ -69,6 +69,14 @@ PJR-7MZC の後の grade で needs-work になった nfr の rulebook 2 件と s
 - 上のほかの指摘（比率の指標を含む）は直さない。
 - 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。型の grade の再実行は、run の後にオーケストレーターが行う。
 
+5 回目（2026-12-16 の再 grade、run `kata-rework-1216-2` の指摘。4 回目の条件で入れた在庫の照合の誤りを正すための回）:
+
+- 直すのは cli の `docs/ja/specdojo/samples/` の `opr-backup-restore-sample.md`・`nfr-availability-sample.md` の 2 文書だけとする。
+- `opr-backup-restore-sample` の F005: 在庫の照合の比較元を、棚との在庫差の調整を終えた後の商品ごとの在庫数にしている。日次締め・在庫の調整・バックアップの取得の順序を `opr-index-sample` と矛盾しない形で書き、調整後の在庫数がどの記録に残るかを `_ASSUMPTION_` で決めている。本番の復元・演習・`nfr-availability-sample` の判定が同じ比較元を使い、正常なバックアップが不合格にならない。
+- `nfr-availability-sample` の F001・F002 が行を挙げた重複だけを、「適用範囲・除外条件」への参照に置き換えている。算出式・停止時間の集計・前提条件との対応は残す。
+- ほかの指摘は直さない。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。型の grade の再実行は、run の後にオーケストレーターが行う。
+
 ## 4. 作業内容
 
 | No  | 作業                                                       | 担当               | 状態 | メモ                                                    |

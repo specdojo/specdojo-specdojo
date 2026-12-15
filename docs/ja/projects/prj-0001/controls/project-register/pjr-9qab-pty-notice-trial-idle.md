@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-15T10:07:53Z"
+  completed_at: "2026-12-15T10:21:57Z"
+  conclusion: orchestrator attach の通知の実地の確認（PJR-DAD0）のために作った試しの記録。確認を終えた
 ---
 
 # PJR-9QAB PTY 通知の試し（idle）

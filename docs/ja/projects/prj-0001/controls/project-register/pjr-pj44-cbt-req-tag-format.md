@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-pj44-cbt-req-tag-format
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T09:10:52Z"
+  completed_at: "2026-12-15T10:20:40Z"
+  conclusion: 要求の tag の書式・付け方・検査の意味の正本を cbt-test-code の rulebook に移し、cbt-consistency と trc-requirements-to-tests は参照に替えた（cli 66f4056）。grade で cbt-test-code の recipe に残った major 2 件は、同じ recipe を直す PJR-HGPJ に移した
   derived_from:
     - PJR-GSEF
 ---

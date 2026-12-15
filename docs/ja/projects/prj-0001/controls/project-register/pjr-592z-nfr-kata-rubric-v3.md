@@ -38,6 +38,14 @@ PJR-7MZC の後の grade で needs-work になった nfr の rulebook 2 件と s
 - 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
 - 型の grade の再実行は、run の後にオーケストレーターが行う。
 
+2 回目（2026-12-15 の再 grade、run `kata-592z-pj44-grade` の指摘）:
+
+- `nfr-availability` の sample の major 4 件を直している: 紙の控えと転記結果を通し番号などで一対一に照合し未転記・重複が無いことを判定に入れる。障害直後に紙へ記録を始める時期を、関連する `opr-incident-sample` の手順と揃える。RTO・RPO の起点と終点・復旧時点の証跡を `opr-backup-restore-sample` と揃える。前日の閉店時点へ戻すことで失う障害前の当日取引を、別の証跡で戻すのか許容する損失とするのかを明示する。関連する sample を直す必要があれば、その sample も直す（どちらに揃えたかを対応結果に書く）。
+- `nfr-integrity` の sample: 月をまたぐ同じ取引番号の重複を検知できるように、過去分との照合と、月をまたぐ重複の試験を足す。
+- `nfr-performance`・`nfr-security-safety` の sample: 運用・検証の章の比率（30% 超）を、共通の正本にある運用の記述の再掲を参照に置き換えて下げる。業務の検証（要件の測定方法）は残す。
+- 1 回目に pass した文書は変えない（関連する sample を揃える場合を除く）。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
+
 ## 4. 作業内容
 
 | No  | 作業                                                       | 担当               | 状態 | メモ                                                    |

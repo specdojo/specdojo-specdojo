@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-gsef-test-docs-cbt
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-13T22:19:27Z"
+  completed_at: "2026-12-15T09:09:52Z"
+  conclusion: test-docs generate の作り直しは案 A（契約一覧・導通テストの表とテストの収集一覧・レポートを突き合わせた CI の派生レポートだけを作る）、要求 tag の正本は T1（cbt-test-code の rulebook へ移す）に決めた。tag の移管と案 A の設計は別の todo で扱う
   derived_from:
     - PJR-7GYB
 ---

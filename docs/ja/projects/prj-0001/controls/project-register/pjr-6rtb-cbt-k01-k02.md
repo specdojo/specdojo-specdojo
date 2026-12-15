@@ -28,7 +28,12 @@ PJR-CMZ2 の抜けの高の 2 件。人が行うテストの手順・合格の�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-CMZ2 の対応結果「抜けと足す案」の K-01（人が行うテストの手順・合格の条件・記録）と K-02（ケースの選び方）を、その案のとおり Contract-Based Testing の型（cli の `docs/ja/specdojo/{rulebooks,recipes,samples,templates}/cbt-*.md`） に足している。K-01 は policy「人が確かめるもの」・contracts「契約一覧の列」・test-code「本文要件」の節「人が行うテストの記録」・test-code「テストの名前と契約」と consistency「確かめ方の一覧の列」の 4 か所、K-02 は test-code「本文要件」の節「ケースの選び方」。
+- 人が確かめる行は記録のファイルを対応するテストとして数え、対象の版に合格の記録がなければ関門の合格に数えないことが、test-code と consistency で矛盾なく書かれている。ケースの一覧は文書に書かない決まりは変えない。
+- recipe・sample・template を同じ変更で揃えている。nfr-usability の sample が人の確認を cbt-contracts の行につなぐ食い違い（PJR-CMZ2 の申し送り）が解消している。
+- rulebook・sample は 5,000 字以内を保つ（超えるなら対応結果に字数と理由を書く）。status は draft のまま。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
+- 型の grade の再実行は、run の後にオーケストレーターが行う。
 
 ## 4. 作業内容
 

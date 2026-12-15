@@ -28,7 +28,9 @@ imp-data の rulebook の位置づけがテストの反映先を deprecated の 
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- [[specdojo:imp-data-rulebook]]（cli の `docs/ja/specdojo/rulebooks/imp-data-rulebook.md`）の「位置づけ」で、テストへの反映先が deprecated の `itc-*` になっている参照を、Contract-Based Testing の契約一覧（[[specdojo:cbt-contracts-rulebook]]）などの今の型へ付け替えている。imp-data の sample・recipe・template にも同じ参照があれば揃える。
+- cli の `docs/ja/specdojo/` で、deprecated でない型から旧試験の型（`atc`・`etc`・`itc`・`stc`・`utc` とその index、`tsp-index`・`imp-test`・`trc-requirements-to-tests`）への参照がほかに残っていないかを grep で確かめ、結果を対応結果に書く。残っていれば同じく付け替える。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
 
 ## 4. 作業内容
 

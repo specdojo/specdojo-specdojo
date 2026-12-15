@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-98j1-imp-data-test-ref
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-15T10:02:17Z"
+  completed_at: "2026-12-15T11:12:38Z"
+  conclusion: imp-data の rulebook と、grep で見つかった sysd-critical-flows の rulebook・sample・template の旧試験の型への参照を CBT の型へ付け替えた（cli 13049cc）
   derived_from:
     - PJR-CMZ2
 ---

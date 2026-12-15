@@ -1,19 +1,19 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opr-monitoring-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-monitoring-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-11-23T18:16:22.877Z"
-graded_by: sonnet-review-executor
-content_hash: 4eb86b43d52f66f883dcacced6b291051d2580b3c60bc07b2cad01d6b4e7edc4
+score: 88
+graded_at: "2026-12-15T22:26:54.388Z"
+graded_by: sol-review-executor
+content_hash: ee74ea664896b429d72a5690863a968f786c382dd629b94fc262718154f6e01b
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 92
   business:
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 83
+    score: 75
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -104,61 +104,101 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-control-reporting
-    line: 58
+    line: 56
     anchor: >-
-      | 恒久対応 | 原因を直し、運用変更作業の手順で本番へ適用する                                                                              |
-      `DEV`  | 次の月次点検まで                                        | 適用の翌営業日に、同じ監視で同じ原因の通知が出ていない                       |
-      変更記録 |
+      | 恒久対応 |
+      原因を直し、運用変更作業の手順で本番へ適用する                                                                                                                                                
+      | `DEV`  | 次の月次点検まで                                        |
+      適用の翌営業日に、同じ監視で同じ原因の通知が出ていない                                     | 変更記録 |
     message: 恒久対応と誤検知の結果を `PO` へ報告するタイミングや報告先が示されておらず、`opr-index` の月次報告との接続が読み取れない。
     message_ja: 恒久対応と誤検知の結果を `PO` へ報告するタイミングや報告先が示されておらず、`opr-index` の月次報告との接続が読み取れない。
   - id: F002
     severity: minor
-    rule: vp-qe-verifiability
-    line: 57
+    rule: vp-arc-conciseness
+    line: 122
     anchor: >-
-      | 暫定対応 | 死活で記録できなければ P1 として障害対応手順へ、夜間バックアップは P2 として `DEV` へ再取得を依頼する                       | `OPS`  |
-      確認を終えたらすぐ                                      | 引継ぎ先の手順へ進んだ記録が障害記録にある。機能を止める場合は下の表に従った | 障害記録 |
-    message: 暫定対応の時限「確認を終えたらすぐ」は pass/fail を判定できないため、「確認完了から 5 分以内」のように数値で示す。
-    message_ja: 暫定対応の時限「確認を終えたらすぐ」は pass/fail を判定できないため、「確認完了から 5 分以内」のように数値で示す。
+      | 方針 | [[specdojo:opd-monitoring-sample\|運用方針・設計（監視）]]              |
+      測定元・通知の手段・初動の時限を確かめる                            | 作成済 |
+    message: 監視方針の用途は概要、障害対応の用途は第4章、バッチ再実行の用途は第7章ですでに説明しているため、関連文書表の該当行は各章への参照に置き換える。rulebook 第6.12節に従い、同じリンクと目的の再掲を減らせる。
+    message_ja: 監視方針の用途は概要、障害対応の用途は第4章、バッチ再実行の用途は第7章ですでに説明しているため、関連文書表の該当行は各章への参照に置き換える。rulebook 第6.12節に従い、同じリンクと目的の再掲を減らせる。
   - id: F003
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 73
+    rule: vp-dev-testability
+    line: 113
     anchor: >-
-      - 閾値の調整: 変更案の登録は月次点検に従う（例: 無応答 5 分を 10 分に延ばす）。閾値は `opd-index` の統制のため、`opd-index`
-      側を改訂してから運用変更作業の手順で適用する。適用後の翌月の月次点検で、誤検知の件数が 3 件未満になったことを確かめる。
-    message: 誤検知の閾値見直しを「月 3 件以上」としているが、`opr-sample` は「月 3 回を超えたら」で、基準が食い違っている。
-    message_ja: 誤検知の閾値見直しを「月 3 件以上」としているが、`opr-sample` は「月 3 回を超えたら」で、基準が食い違っている。
+      手順を新しく書いたときや改訂したときは、検証用の環境で死活の応答を止めて通知が届くこと、バックアップの成功記録がない状態で 9:30 の確認が P2 へ進むことを 1
+      回ずつ模擬する。模擬の結果は月次点検の記録に、確認日・確認環境・対象手順・`ticket_id`・合否を残す。
+    message: 第2章では検証用環境の停止を「通知しない」としているが、第8章と本行では同環境からの通知到達を確認する。模擬時に通知を有効にする試験用監視設定と通知先を示し、通常の検証環境の扱いとの違いを明確にする。
+    message_ja: 第2章では検証用環境の停止を「通知しない」としているが、第8章と本行では同環境からの通知到達を確認する。模擬時に通知を有効にする試験用監視設定と通知先を示し、通常の検証環境の扱いとの違いを明確にする。
   - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 55
+    anchor: >-
+      | 暫定対応 | 死活で記録できなければ P1 として障害対応手順へ、夜間バックアップは P2 として `DEV`
+      へ再取得を依頼する                                                                                          | `OPS`  |
+      確認を終えたらすぐ                                      | 引継ぎ先の手順へ進んだ記録が障害記録にある。機能を止める場合は機能を止める判断の表に従った | 障害記録 |
+    message: 暫定対応の時限「確認を終えたらすぐ」は pass/fail を判定できないため、「確認完了から 5 分以内」のように数値で示す。
+    message_ja: 暫定対応の時限「確認を終えたらすぐ」は pass/fail を判定できないため、「確認完了から 5 分以内」のように数値で示す。
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 54
     anchor: >-
-      | 段階     |
-      手順                                                                                                                       
-      | 実施者 | 時限                                                    |
-      完了条件                                                                     | 証跡     |
+      | 確認     | 死活は店番担当に電話し、販売・つけを 1
+      件ずつ記録できるかを確かめる。夜間バックアップは実行結果の記録で失敗か未実行かを見る                                                                    |
+      `OPS`  | 死活は通知から 10 分以内、夜間バックアップは 10:00 まで | 障害か誤検知かを決め、障害なら優先度を障害記録に書いた                                     |
+      障害記録 |
     message: 日次締めの差異は監視対象（障害対応手順の表で P2 として引き継がれる）だが、アラート対応手順の確認段階に手順と時限がなく、他の 2 対象と扱いが揃っていない。
     message_ja: 日次締めの差異は監視対象（障害対応手順の表で P2 として引き継がれる）だが、アラート対応手順の確認段階に手順と時限がなく、他の 2 対象と扱いが揃っていない。
-  - id: F005
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 33
-    anchor: ""
-    message: 日次点検の時刻を 9:30 としているが、`opr-sample` の開店前の日次点検は 9:45 からで、差分文書として共通規約と時刻が食い違っている。
-    message_ja: 日次点検の時刻を 9:30 としているが、`opr-sample` の開店前の日次点検は 9:45 からで、差分文書として共通規約と時刻が食い違っている。
   - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 42
+    line: 40
     anchor: >-
       `opr-index` 参照。アラートが P1・P2 になった後の切り分け・一次対応・復旧は `opr-index` の障害対応手順と [[specdojo:opr-incident-sample|運用手順（障害対応）]]
       で行い、本書は引き継ぐまでを扱う。次の表は、引き継ぐ優先度と、引き継ぎの時点で障害記録に書いておく内容を示す。
     message: 障害対応手順の章が template の列構成（初動目標・切り分け・一次対応・復旧・エスカレーション）と異なる引継ぎ表になっており、手順の形式が template と揃っていない。
     message_ja: 障害対応手順の章が template の列構成（初動目標・切り分け・一次対応・復旧・エスカレーション）と異なる引継ぎ表になっており、手順の形式が template と揃っていない。
+  - id: F007
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 34
+    anchor: >-
+      | 日次（9:30） | 夜間バックアップの実行結果の記録と、閉店後に届いた死活の通知の履歴を見る         | `OPS`  | 当日分の成功記録がある。ない、または応答なしの記録があればアラート対応手順へ進んだ |
+      日次点検の記録 |
+    message: >-
+      夜間バックアップの完了条件を「当日分の成功記録」としているが、現行の `opr-index-sample`
+      と監視方針は「前日の閉店後」の取得を確認する。成功記録の対象を前日の営業日・取得日で指定し、当日分の記録を要求する誤読を防ぐ。
+    message_ja: >-
+      夜間バックアップの完了条件を「当日分の成功記録」としているが、現行の `opr-index-sample`
+      と監視方針は「前日の閉店後」の取得を確認する。成功記録の対象を前日の営業日・取得日で指定し、当日分の記録を要求する誤読を防ぐ。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 64
+    anchor: >-
+      | タブレットでの記録全体 | 死活の通知から 30 分たっても記録を再開できない | `PO`         | 紙の販売控えへ切り替え、復旧後に転記する（障害対応手順） | 販売・在庫・つけを各 1
+      件記録でき、転記を照合した |
+    message: 紙への切替を「死活の通知から30分」とし、再開条件には `PO` の判断を含めていないが、参照先の障害対応方針・手順は気付いた時刻を起点とし、正式な切替後に戻す判断を `PO` が行う。起点と再開の判断条件を参照先に合わせる。
+    message_ja: 紙への切替を「死活の通知から30分」とし、再開条件には `PO` の判断を含めていないが、参照先の障害対応方針・手順は気付いた時刻を起点とし、正式な切替後に戻す判断を `PO` が行う。起点と再開の判断条件を参照先に合わせる。
+  - id: F009
+    severity: minor
+    rule: vp-ops-operability
+    line: 57
+    anchor: >-
+      | 誤検知   | 死活は、店番担当が 1 件記録でき、5 分後の再確認でも応答があれば、障害記録に「誤検知」と、考えられる原因を書いて終える。夜間バックアップの誤検知は `opr-index` のアラート対応手順の条件で終える
+      | `OPS`  | 確認の時限と同じ                                        |
+      障害記録に「誤検知」と原因があり、回復の通知が届いている                                   | 障害記録 |
+    message: 夜間バックアップの誤検知にも共通の完了条件「回復の通知が届いている」が適用されるが、その通知を確認する手順がない。死活とバックアップの完了条件を分け、バックアップは実行成功と対象取得日の一致を確認して閉じられるようにする。
+    message_ja: 夜間バックアップの誤検知にも共通の完了条件「回復の通知が届いている」が適用されるが、その通知を確認する手順がない。死活とバックアップの完了条件を分け、バックアップは実行成功と対象取得日の一致を確認して閉じられるようにする。
+size_metrics:
+  characters: 5365
+  operations_characters: 0
+  operations_ratio: 0

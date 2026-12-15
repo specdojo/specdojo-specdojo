@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qsyp-attach-resize-release-prep
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T10:27:24Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-15T11:00:22Z"
+  conclusion: attach が SIGWINCH と標準出力の resize の両方で大きさの変更を受けるようにし（同じ大きさは冪等）、attach を experimental にして CHANGELOG の Unreleased に attach・register changes・doctor の node-pty・node-pty 1.2.0-beta.19 を足した（feature/coordinator a06c90e）。34 秒はコード上の待ち（最大約 7 秒）では説明できず、実機の計時が無いため直しは入れていない
   derived_from:
     - PJR-DAD0
 ---

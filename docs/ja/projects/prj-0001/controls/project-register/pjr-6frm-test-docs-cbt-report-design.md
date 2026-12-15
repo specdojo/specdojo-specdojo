@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-6frm-test-docs-cbt-report-design
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-15T09:11:27Z"
+  completed_at: "2026-12-15T09:39:13Z"
+  conclusion: test-docs の CBT 向けの派生レポートの設計（設定・表の読み方・収集一覧・版のそろえ方・照合と診断・出力・--check・再利用部品）と、実装の 5 段・受入の例 10 件・利用者が決める D1〜D7 を個票に書いた。次は D1〜D7 の決定と段 1 の起票
   derived_from:
     - PJR-GSEF
 ---

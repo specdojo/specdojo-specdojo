@@ -1,21 +1,21 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opr-incident-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-incident-sample.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 91
-graded_at: "2026-11-23T18:25:32.007Z"
-graded_by: sonnet-review-executor
-content_hash: 3cc58ac1c8dd2de1e929664ce65add7549dae17f301b48a6bf864f985fa85a77
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 87
+graded_at: "2026-12-15T14:58:03.762Z"
+graded_by: sol-review-executor
+content_hash: 13f4fdd2dc7314c717b5aa3103ba34dc67ddea80bb58a1fa5e14811f6ac36662
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
-    score: 100
+    score: 83
   business:
     score: 100
   architecture:
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 92
+    score: 83
   consistency:
     score: 75
 viewpoints:
@@ -39,14 +39,14 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 4
     score: 100
   vp-pm-control-reporting:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-business-value:
     level: 4
     score: 100
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -103,18 +103,48 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 7
+  major: 1
+  minor: 12
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-conciseness
-    line: 53
-    anchor: "- 店番担当は、気付いた時刻・画面の状態・優先度を障害記録の用紙に書いてから連絡する。"
-    message: 4.1 末尾の箇条書き（「気付いた時刻を障害記録に書く」）は、直前の導入文で初動期限の起点として既に述べられているため、導入文に統合するか参照に置き換えて重複を除く。
-    message_ja: 4.1 末尾の箇条書き（「気付いた時刻を障害記録に書く」）は、直前の導入文で初動期限の起点として既に述べられているため、導入文に統合するか参照に置き換えて重複を除く。
+    rule: vp-pm-plan-feasibility
+    line: 95
+    anchor: "| P1     | 原因、影響した業務、切替の時間、照合の結果 | `PO`     | 復旧した当日の閉店まで、口頭と連絡帳 | `OPS` が恒久対応を課題として課題管理に登録し、`DEV` が直す |"
+    message: P1 の復旧後報告を「復旧した当日の閉店まで」としているが、4.4 では転記・照合が当日中に終わらない場合も扱っている。閉店後に復旧した場合にも実行できるよう、翌営業日の開店前などの報告期限を追記する。
+    message_ja: P1 の復旧後報告を「復旧した当日の閉店まで」としているが、4.4 では転記・照合が当日中に終わらない場合も扱っている。閉店後に復旧した場合にも実行できるよう、翌営業日の開店前などの報告期限を追記する。
   - id: F002
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 38
+    anchor: >-
+      | 月次           | 当月の障害記録から、優先度ごとの件数、気付いてから連絡までの時間、優先度を上げた件を数える | `OPS`    | 3 つの値を月次点検の記録に書き、優先度を上げた件があれば `PO`
+      へ報告した | 月次点検の記録 |
+    message: 月次点検で「気付いてから連絡までの時間」を集計するが、4.1 の初動記録と11章の最低限残す識別子には連絡した時刻がない。集計を再現できるよう、連絡時刻と記録者を障害記録の必須項目として定める。
+    message_ja: 月次点検で「気付いてから連絡までの時間」を集計するが、4.1 の初動記録と11章の最低限残す識別子には連絡した時刻がない。集計を再現できるよう、連絡時刻と記録者を障害記録の必須項目として定める。
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 46
+    anchor: >-
+      | 優先度 | 条件（守る業務）                                           | 初動目標                              |
+      切り分け（`DEV`）                                      | 一次対応（店番担当）                                                  |
+      復旧の完了条件                                                          | エスカレーション                                |
+    message: >-
+      4.1 の表は、正本である `opr-sample` の P1〜P3
+      の初動目標・切り分け・一次対応・復旧条件の共通部分を再掲している。共通部分は正本への参照に置き換え、本書固有のタブレット故障、在庫調整の保留、優先度の引上げなどの差分を残す。
+    message_ja: >-
+      4.1 の表は、正本である `opr-sample` の P1〜P3
+      の初動目標・切り分け・一次対応・復旧条件の共通部分を再掲している。共通部分は正本への参照に置き換え、本書固有のタブレット故障、在庫調整の保留、優先度の引上げなどの差分を残す。
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 150
+    anchor: "| 手順 | [[specdojo:opr-access-control-sample\\|運用手順（権限・アカウント）]]       | P1 の復旧で緊急権限へ区分を上げ、戻す手順を確かめる        | 作成済 |"
+    message: 緊急権限の手順へのリンクと利用目的が2章・9章・12章で繰り返されている。12章の当該行は「アカウント付与・剥奪手順 参照」などの章参照に置き換え、同じ導線の再掲を除く。
+    message_ja: 緊急権限の手順へのリンクと利用目的が2章・9章・12章で繰り返されている。12章の当該行は「アカウント付与・剥奪手順 参照」などの章参照に置き換え、同じ導線の再掲を除く。
+  - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 48
@@ -123,7 +153,14 @@ findings:
       分で再開できなければ紙の販売控えへ切り替える | 販売・在庫・つけを各 1 件記録でき、紙の控えの転記を件数と金額で照合した | `OPS` が 15 分以内に応答しなければ `PO`         |
     message: P1 の切り分け欄は確認の順序だけで、各確認項目の正常・異常の判定基準（見る画面や表示）がないため、`DEV` が実行できるよう判定基準を追記する。
     message_ja: P1 の切り分け欄は確認の順序だけで、各確認項目の正常・異常の判定基準（見る画面や表示）がないため、`DEV` が実行できるよう判定基準を追記する。
-  - id: F003
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 76
+    anchor: 6. 照合の後、店番担当がつけの返済を残高へ反映する。照合前に反映しないことで二重の反映を防ぐ。
+    message: つけの返済は件数・金額の照合後に残高へ反映するが、反映後の残高の確認条件がない。返済の未反映や二重反映を検出できるよう、顧客ごとに反映前残高から控えの返済額を差し引いた値と一致することを完了条件に加える。
+    message_ja: つけの返済は件数・金額の照合後に残高へ反映するが、反映後の残高の確認条件がない。返済の未反映や二重反映を検出できるよう、顧客ごとに反映前残高から控えの返済額を差し引いた値と一致することを完了条件に加える。
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 48
@@ -136,16 +173,7 @@ findings:
     message_ja: >-
       4.1 は P1 で「30 分で再開できなければ店番担当が紙の販売控えへ切り替える」とし、4.2 は同じ切替を `PO` の判断としている。誰が切り替えるかが読み手に曖昧なため、4.1 を「`PO` の判断（15
       分連絡不能なら店番担当）」の趣旨に揃える。
-  - id: F004
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 132
-    anchor: >-
-      | 障害記録       | プロジェクトの課題管理                 | _UNDECIDED_ | `OPS`、`DEV`、`PO`    |
-      `ticket_id`、優先度、気付いた時刻、復旧した時刻      |
-    message: 証跡表の保管期間がすべて `_UNDECIDED_` で、手順上の扱い（消さない）は概要の表に書かれているのが紙の販売控えと障害記録だけである。連絡帳・変更記録・月次点検の記録の扱いも明記する。
-    message_ja: 証跡表の保管期間がすべて `_UNDECIDED_` で、手順上の扱い（消さない）は概要の表に書かれているのが紙の販売控えと障害記録だけである。連絡帳・変更記録・月次点検の記録の扱いも明記する。
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-kata-conformance
     line: 46
@@ -155,7 +183,7 @@ findings:
       復旧の完了条件                                                          | エスカレーション                                |
     message: 4.1 の表は template の列（初動目標、切り分け、一次対応、復旧、エスカレーション）に「条件（守る業務）」列を足し、「復旧」を「復旧の完了条件」に変えている。template の列名に合わせるか、差異の理由を明示する。
     message_ja: 4.1 の表は template の列（初動目標、切り分け、一次対応、復旧、エスカレーション）に「条件（守る業務）」列を足し、「復旧」を「復旧の完了条件」に変えている。template の列名に合わせるか、差異の理由を明示する。
-  - id: F006
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
     line: 1
@@ -166,10 +194,43 @@ findings:
     message_ja: >-
       Frontmatter の `based_on` が `opd-incident-management-sample` だけである。本文では `opd-index`・`opd-access-control`
       を判断根拠として参照しているため、直接利用した成果物として `based_on` に追加するか、参照を外す。
-  - id: F007
+  - id: F010
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 86
+    anchor: "- 夜間バックアップは転記前の状態を取得する。転記後の状態は翌日の夜間バックアップで取得されたことを、翌朝の日次点検で確かめる。"
+    message: >-
+      夜間バックアップが転記前の状態を取得するとしているが、`opr-sample` と `opr-backup-restore-sample`
+      は日次締め後の取得を定め、本書4.4は転記・照合後まで日次締めを待つとしている。締めを持ち越す場合の取得順序と対象日を明示し、参照先の手順と揃える。
+    message_ja: >-
+      夜間バックアップが転記前の状態を取得するとしているが、`opr-sample` と `opr-backup-restore-sample`
+      は日次締め後の取得を定め、本書4.4は転記・照合後まで日次締めを待つとしている。締めを持ち越す場合の取得順序と対象日を明示し、参照先の手順と揃える。
+  - id: F011
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 107
+    anchor: "`opr-index` 参照。P1 でデータが失われて復元した場合の当日分の転記と照合は、本書の「紙の販売控えへの切替と転記・照合」の手順 4〜7 と同じ方法で行う。"
+    message: >-
+      復元後の転記・照合を本書4.3の手順4〜7に従わせると照合者は `OPS` になるが、参照先から導かれる `opr-backup-restore-sample` の復元手順5では `DEV`
+      が照合する。復元時の照合責任者と役割分担を明記し、両手順の接続を揃える。
+    message_ja: >-
+      復元後の転記・照合を本書4.3の手順4〜7に従わせると照合者は `OPS` になるが、参照先から導かれる `opr-backup-restore-sample` の復元手順5では `DEV`
+      が照合する。復元時の照合責任者と役割分担を明記し、両手順の接続を揃える。
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
-    line: 53
-    anchor: "- 店番担当は、気付いた時刻・画面の状態・優先度を障害記録の用紙に書いてから連絡する。"
+    line: 44
+    anchor: 店番担当は、気付いた時刻・画面の状態・優先度を障害記録の用紙に書いてから連絡する。次の表は、優先度ごとの初動の期限と、切り分けから復旧までの操作を示す。初動の期限の起点は、障害記録に書いた「気付いた時刻」とする。
     message: 「障害記録の用紙」と、課題管理の「障害記録」（11 章）が別媒体にもかかわらず同じ語で、紙から課題管理へ誰がいつ転記するかが未定義のため、用語を分け、転記者（`OPS`）と時点を追記する。
     message_ja: 「障害記録の用紙」と、課題管理の「障害記録」（11 章）が別媒体にもかかわらず同じ語で、紙から課題管理へ誰がいつ転記するかが未定義のため、用語を分け、転記者（`OPS`）と時点を追記する。
+  - id: F013
+    severity: major
+    rule: vp-ops-operability
+    line: 56
+    anchor: 次の表は、止める・切り替える・戻す操作ごとに、行う条件と判断者を示す。判断者が決めるまで、店番担当は営業と現金での販売を続ける。
+    message: 判断者が決めるまで現金販売を続け、紙への切替は障害に気付いてから30分後を条件としているが、システムへ記録できない間の販売をどこに控えるかが定義されていない。検知直後から全販売を一時控えに記録し、正式な紙への切替時または復旧時に転記・照合する手順を定め、切替待ちの記録漏れを防ぐ。
+    message_ja: 判断者が決めるまで現金販売を続け、紙への切替は障害に気付いてから30分後を条件としているが、システムへ記録できない間の販売をどこに控えるかが定義されていない。検知直後から全販売を一時控えに記録し、正式な紙への切替時または復旧時に転記・照合する手順を定め、切替待ちの記録漏れを防ぐ。
+size_metrics:
+  characters: 5605
+  operations_characters: 0
+  operations_ratio: 0

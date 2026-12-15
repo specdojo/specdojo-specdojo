@@ -28,7 +28,15 @@ PJR-7MZC の後の grade で needs-work になった nfr の rulebook 2 件と s
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 型の grade（run `cbt-7mzc-grade`、rubric v3）で needs-work になった nfr の 11 文書の major の指摘を直している。指摘は prj-0001 の `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.nfr-*.yaml` にある。対象は `nfr-integrity`・`nfr-security-safety` の rulebook と、`nfr-availability`・`nfr-integrity`・`nfr-maintainability`・`nfr-operations`・`nfr-performance`・`nfr-reliability`・`nfr-security-safety`・`nfr-usability` の sample（cli の `docs/ja/specdojo/rulebooks/`・`docs/ja/specdojo/samples/`）。
+- rulebook の判断の繰り返しは、正本の箇所に 1 回だけ書き、ほかは参照にする。
+- sample の運用・検証の章の比率の指摘は、共通の正本にある運用の記述の再掲を参照に置き換えて減らす。業務の検証（要件の測定方法）は残す。
+- sample の測定方法・判定の指摘（照合の時点・期間、期限の判定、母数、復元後の照合項目など）は、要件の基準と測定方法が一意に合否を決められるように直す。要件の基準の値そのものは変えない。直し方に業務の判断が要るものは `_ASSUMPTION_` を付けて対応結果に書く。
+- PJR-7MZC で切り替えた検証先（cbt-contracts の「サービスの品質」の行）は変えない。
+- minor の指摘は、major を直す箇所に関わるものだけ直す。
+- 対応結果に、指摘ごとの直した箇所を表で書く。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
+- 型の grade の再実行は、run の後にオーケストレーターが行う。
 
 ## 4. 作業内容
 

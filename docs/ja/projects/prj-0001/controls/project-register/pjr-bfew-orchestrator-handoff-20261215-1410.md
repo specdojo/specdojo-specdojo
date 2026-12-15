@@ -47,7 +47,15 @@ specdojo:
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+- 0.18.0 を公開した（PJR-B4BP）。統括オーケストレーター・`orchestrator attach`・`register changes`・Contract-Based Testing の型を含む。
+- 残っている作業（優先の順）:
+  1. CBT・nfr の型の grade の残り（26 文書のうち 15 文書が済み）。同じ run-id で再開する: `npx specdojo grade run --target kata --run-id kata-cbt-k-and-592z-grade --project prj-0001 --in-place --commit --if-busy wait`（選んだ文書は run-id に残っている。足りなければ `tmp/orchestrator/runs/grade-cbt-final.sh` の `--path` を使う）。済んだ結果の needs-work と、PJR-592Z（review のまま）の close の判断もここで行う。
+  2. PJR-M6VJ（test-docs の CBT 向けの派生レポートの段 1、hard）。`--executor-by agy-opus-executor --fallback-executor-by opus-executor` で流す予定だった。
+  3. PJR-NBS8（grade の並列化、hard）。利用者は claude 3・codex 1・agy 2 で並べたい（agy は上限 1 に注意）。
+  4. PJR-DAD0 の残り（codex・opencode での attach、tmux、Mac・Windows の実際の端末でのキー操作と大きさの変更）。claude では確かめ済み。
+- `cbt-test-code` の rulebook が 6,485 字で 5,000 字を超えている（PJR-6RTB の対応結果）。grade の結果を見て分けるかを決める。
+- 作業用の worktree が残っている: `worktrees/cli-release-0.18.0`（`feature/prj-0001/release-v0.18.0`、取り込み済み）、`worktrees/prj-playbook-agy`（取り込み済み）、`worktrees/cli-feature-coordinator`（develop へ取り込み済み）。片付けてよい。
+- 間違えやすい点: `--depends-on` の先が review のままだと run が始まらない。同じ `docs/ja/specdojo` の範囲の run は並べると scope で止まる。grade は project ごとに 1 本ずつで、in-place の grade の最中は index に結果が載ったままになり、`register branch-merge` と統合を止める。
 
 ## 6. 関連ドキュメント
 

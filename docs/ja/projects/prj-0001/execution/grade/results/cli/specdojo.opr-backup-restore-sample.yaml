@@ -1,21 +1,21 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opr-backup-restore-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-backup-restore-sample.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 98
-graded_at: "2026-11-23T18:41:40.623Z"
-graded_by: sonnet-review-executor
-content_hash: 81d3e582c1cddbe65b033a4392fd7e15351211042ffef08da225b93510e81c8f
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 85
+graded_at: "2026-12-15T14:55:12.604Z"
+graded_by: sol-review-executor
+content_hash: 5353908c717f07556516d5bd86def9dd2c5ad62568034ecd4dc71a0d5b1373f6
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   architecture:
@@ -25,9 +25,9 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 100
+    score: 67
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -45,8 +45,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-control-reporting:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-business-value:
     level: 4
     score: 100
@@ -75,14 +75,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -103,21 +103,73 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 3
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-pm-control-reporting
+    line: 96
+    anchor: >-
+      | 所要時間が目標を超える                   | 超えた時間と、時間がかかった手順を復元演習の記録に書く                        | 2
+      か月続けて超える                     | `PO`。RTO の値または復元の手順の見直しを決める                         |
+    message: RTO超過は復元演習の記録に書くことだけを定めているが、99行ではエスカレーション時に障害記録のticket_idも添えることを求めている。2か月連続で超過した場合に誰が障害記録を起票するか、または演習記録だけで報告するかを定め、報告に必要な証跡をそろえられるようにする。
+    message_ja: RTO超過は復元演習の記録に書くことだけを定めているが、99行ではエスカレーション時に障害記録のticket_idも添えることを求めている。2か月連続で超過した場合に誰が障害記録を起票するか、または演習記録だけで報告するかを定め、報告に必要な証跡をそろえられるようにする。
+  - id: F002
+    severity: minor
     rule: vp-arc-conciseness
-    line: 55
+    line: 53
     anchor: "### 6.1. 確認"
     message: 6.1 の確認の実施条件・手順・完了条件は、点検手順の表の日次（開店前）の行とほぼ重複している。どちらかを他方への参照に置き換えれば、判断情報を失わずにまとめられる。
     message_ja: 6.1 の確認の実施条件・手順・完了条件は、点検手順の表の日次（開店前）の行とほぼ重複している。どちらかを他方への参照に置き換えれば、判断情報を失わずにまとめられる。
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 53
-    anchor: 取得は夜間バックアップが閉店後の日次締めの後に自動で 1 日 1 回行い、同じ日付の取得は同じ世代を上書きする。確認・復元・演習は次のとおりとする。
+    line: 65
+    anchor: 3. `DEV` が戻す世代を本番へ復元し、開始と終了の時刻を障害記録に書く。
     message: 復元と取得確認に使うホスティング環境の機能名または操作の入口（別紙への参照でも可）を一言示すと、第三者が復元手順を再現しやすくなる。
     message_ja: 復元と取得確認に使うホスティング環境の機能名または操作の入口（別紙への参照でも可）を一言示すと、第三者が復元手順を再現しやすくなる。
+  - id: F004
+    severity: major
+    rule: vp-qe-verifiability
+    line: 82
+    anchor: >-
+      | 記録を失う範囲が目標に収まる（RPO） | 復元したデータの最新の販売記録の時刻を見る                   | 前日の日次締めの時刻以降である（RPO
+      が決まるまで）                         |
+    message: 最新の販売記録の時刻が日次締め時刻以降であることは、締めまでの記録が復元された条件にならない。例えば最終販売が17:50、締めが18:00なら、全記録が戻っていても不合格になる。復元した日次締めのclosing_dateと完了状態、締めまでの記録の照合などで復旧時点を判定し、95行の不合格条件も同じ基準へ修正する。
+    message_ja: 最新の販売記録の時刻が日次締め時刻以降であることは、締めまでの記録が復元された条件にならない。例えば最終販売が17:50、締めが18:00なら、全記録が戻っていても不合格になる。復元した日次締めのclosing_dateと完了状態、締めまでの記録の照合などで復旧時点を判定し、95行の不合格条件も同じ基準へ修正する。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 36
+    anchor: >-
+      | 月次           | バックアップ確認・リストア手順の演習を行う                             | `DEV`    |
+      演習の判定基準の表の全行に結果があり、不合格の行はエスカレーションした | 復元演習の記録、月次点検の記録 |
+    message: 月次演習の完了条件は不合格の行をすべてエスカレーションすることとしているが、6.4では再演習でも不一致、翌月も同じ結果、2か月連続超過などをエスカレーション条件としている。初回不合格は一次対応と記録で完了できるのかを明示し、両表の完了条件を一致させる。
+    message_ja: 月次演習の完了条件は不合格の行をすべてエスカレーションすることとしているが、6.4では再演習でも不一致、翌月も同じ結果、2か月連続超過などをエスカレーション条件としている。初回不合格は一次対応と記録で完了できるのかを明示し、両表の完了条件を一致させる。
+  - id: F006
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 68
+    anchor: 6. 店番担当が販売・在庫・つけを各 1 件記録できることを確かめ、記録を再開する。
+    message: opr-access-control-sampleの6章は、アカウントと権限区分も復元時点へ戻る前提で、OPSが取得後の権限変更を照合し、戻ってしまった付与・剥奪をやり直すと定めている。本書の復元手順はこの処置を経ず記録を再開できるため、剥奪済みアカウントが有効なままになる。該当手順への参照とOPSの確認完了を、復元後の再開条件に組み込む。
+    message_ja: opr-access-control-sampleの6章は、アカウントと権限区分も復元時点へ戻る前提で、OPSが取得後の権限変更を照合し、戻ってしまった付与・剥奪をやり直すと定めている。本書の復元手順はこの処置を経ず記録を再開できるため、剥奪済みアカウントが有効なままになる。該当手順への参照とOPSの確認完了を、復元後の再開条件に組み込む。
+  - id: F007
+    severity: major
+    rule: vp-ops-operability
+    line: 70
+    anchor: 完了条件は、手順 4 と手順 5 の値がすべて一致し、手順 6 の 3 件を記録できたこととする。一致しない場合は、1 つ前の世代で手順 3 からやり直すかを `PO` が決める。
+    message: 1つ前の世代から手順3をやり直しても、手順4は前日の日次締めとの一致を要求し、手順5は切替後の当日分しか転記しない。古い世代が前日締めより前の状態なら、その間の記録を補えず復旧完了に到達できない。世代に応じた照合基準と不足期間の補完方法を定め、前日締めまで戻せない場合はPOへ判断を戻す分岐を追加する。
+    message_ja: 1つ前の世代から手順3をやり直しても、手順4は前日の日次締めとの一致を要求し、手順5は切替後の当日分しか転記しない。古い世代が前日締めより前の状態なら、その間の記録を補えず復旧完了に到達できない。世代に応じた照合基準と不足期間の補完方法を定め、前日締めまで戻せない場合はPOへ判断を戻す分岐を追加する。
+  - id: F008
+    severity: minor
+    rule: vp-ops-operability
+    line: 68
+    anchor: 6. 店番担当が販売・在庫・つけを各 1 件記録できることを確かめ、記録を再開する。
+    message: 本番で販売・在庫・つけを各1件記録して確認する際、確認用データの入力条件と取り消し・原状回復が定義されていない。実取引を使う条件、または確認用の3件を取り消して在庫・つけ残高を戻す手順を示し、確認操作が営業記録に残らないようにする。
+    message_ja: 本番で販売・在庫・つけを各1件記録して確認する際、確認用データの入力条件と取り消し・原状回復が定義されていない。実取引を使う条件、または確認用の3件を取り消して在庫・つけ残高を戻す手順を示し、確認操作が営業記録に残らないようにする。
+size_metrics:
+  characters: 5242
+  operations_characters: 0
+  operations_ratio: 0

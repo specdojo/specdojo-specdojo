@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-m6vj-test-docs-cbt-stage1
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-15T10:03:32Z"
+  completed_at: "2026-12-15T15:51:06Z"
+  conclusion: test-docs の CBT 向けの入力の形と読み手（段 1）を実装し、cli の develop へ取り込んだ（未リリース）。レポートの出力は段 5 まで作らない
   derived_from:
     - PJR-6FRM
   depends_on:

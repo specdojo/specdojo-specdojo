@@ -59,6 +59,16 @@ PJR-7MZC の後の grade で needs-work になった nfr の rulebook 2 件と s
 - 要件の基準の値、`_UNDECIDED_` の値は変えない。新しい業務の判断には `_ASSUMPTION_` を付け、対応結果に書く。
 - 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。型の grade の再実行は、run の後にオーケストレーターが行う。
 
+4 回目（2026-12-16 の再 grade、run `kata-rework-1216` の指摘。手直しはこの回で終える）:
+
+- 直すのは cli の `docs/ja/specdojo/samples/` の `opr-backup-restore-sample.md`・`opr-index-sample.md`・`opr-sample.md`・`nfr-availability-sample.md`・`nfr-integrity-sample.md`・`nfr-performance-sample.md` の 6 文書だけとする。
+- `opr-backup-restore-sample` の F004: 本番の復元の照合と演習の合格条件の両方に、商品ごとの在庫数の照合（比較元と合格条件）がある。在庫の比較元が日次締めの記録にないときは、何と比べるかを `_ASSUMPTION_` で決め、対応結果に書く。`nfr-availability-sample` の復旧時点の判定が同じ照合を指している。
+- `opr-backup-restore-sample` の F006: 復元のどの分岐（古い世代へ戻す場合を含む）でも、システムへの新しい記録を止めてから復元を始める。
+- `opr-index-sample` と `opr-sample` の復元の手順の転記の文を、`opd-index-sample` の方針（障害前の当日の取引は戻さず、気付いた直後から紙の控えに書いた分だけを転記する）に揃えている。ほかの箇所は変えない。
+- `nfr-availability-sample` の F001、`nfr-integrity-sample` の F001、`nfr-performance-sample` の F001 が行を挙げた重複を、参照に置き換えるか削っている。要件の測定方法・判定の情報は失わない。
+- 上のほかの指摘（比率の指標を含む）は直さない。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。型の grade の再実行は、run の後にオーケストレーターが行う。
+
 ## 4. 作業内容
 
 | No  | 作業                                                       | 担当               | 状態 | メモ                                                    |

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-eq46-cbt-rework-1215-grade
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T15:07:32Z"
+  completed_at: "2026-12-15T15:50:51Z"
+  conclusion: 3 文書とも型の grade が pass（run kata-rework-1216。recipe 97・rulebook 93・sample 95）。cli の develop へ取り込んだ
   derived_from:
     - PJR-592Z
 ---
@@ -48,7 +50,7 @@ cbt-consistency の rulebook と cbt-test-code の recipe・sample の major（�
 | 1   | `cbt-consistency` の rulebook の F002 を直す               | DEV                | done | 判断は「全体方針」の 1 か所に残し、記述ガイドと禁止事項は参照に置き換えた                                                                       |
 | 2   | `cbt-test-code` の recipe の F001・F003 を直す             | DEV                | done | 内部の部品の置き場は「テストの名前と契約」の問いに集約し、深掘り・レビューの重複を削った。人の記録の問いに項目と 4 状態と最新結果の判断を足した |
 | 3   | `cbt-test-code` の sample の F001・F002・F006・F008 を直す | DEV                | done | 版の変更は契機、実施は次の許可された時間帯とし、待つ間は合格に数えないと書いた                                                                  |
-| 4   | 型の grade の再実行                                        | オーケストレーター | open | executor は流さない。run の後にオーケストレーターが行う                                                                                         |
+| 4   | 型の grade の再実行                                        | オーケストレーター | done | executor は流さない。run の後にオーケストレーターが行う                                                                                         |
 
 ## 5. 対応結果
 

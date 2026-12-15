@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../../worktrees/cli-grade-parallel/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opr-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-index-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 87
-graded_at: "2026-12-15T16:42:24.580Z"
+verdict: pass
+score: 96
+graded_at: "2026-12-15T22:23:34.743Z"
 graded_by: sol-review-executor
-content_hash: 31beb0b75651bb68b2dd3b539777c8197f357ea9ed89f508928fd75d98b9c434
+content_hash: 505c4425d3920ff61f5082a89876fcc554a00638ca7c25e75f5dc1c1e45c1e38
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 100
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 100
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -72,17 +72,17 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ux-readability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -100,69 +100,39 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 5
+  major: 0
+  minor: 2
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-conciseness
-    line: 75
+    rule: vp-qe-omissions-consistency
+    line: 57
     anchor: >-
-      | 確認         | 店番担当                                 | 開店前                                   |
-      日次点検で成功表示を見る                                                                           |
-      前日の閉店後の日時で成功表示がある                                                       | 日次点検の記録 |
-    message: バックアップ確認の行は37行の日次点検と実施者・開始条件・操作・証跡が重複している。「前日の閉店後の日時」という判定条件を37行へ統合し、この行を日次点検への参照に置き換えれば、判断情報を保ったまま重複を減らせる。
-    message_ja: バックアップ確認の行は37行の日次点検と実施者・開始条件・操作・証跡が重複している。「前日の閉店後の日時」という判定条件を37行へ統合し、この行を日次点検への参照に置き換えれば、判断情報を保ったまま重複を減らせる。
+      店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する。次の表は、優先度ごとの連絡の期限と、切り分けから復旧までの要点を示す。紙の販売控えへの切替と転記・照合の操作は
+      [[specdojo:opr-incident-sample|運用手順（障害対応）]] に従う。
+    message: >-
+      店番担当に連絡前の障害記録への記入を求めているが、162行の保存先は課題管理で、参照権限に店番担当が含まれていない。店番担当が記入する一次受付用紙と OPS
+      による課題管理への転記を明示するなど、記録の手順と証跡の権限を整合させる必要がある。
+    message_ja: >-
+      店番担当に連絡前の障害記録への記入を求めているが、162行の保存先は課題管理で、参照権限に店番担当が含まれていない。店番担当が記入する一次受付用紙と OPS
+      による課題管理への転記を明示するなど、記録の手順と証跡の権限を整合させる必要がある。
   - id: F002
     severity: minor
-    rule: vp-qe-verifiability
-    line: 93
-    anchor: "| P1 への引上げ | その自動取得の成功記録が翌朝の開店前にもなければ、手動の再実行をせずに `OPS` が P1 として `PO` へ上げる                          |"
-    message: P1 引上げの判定対象が「その自動取得」とだけ示されているため、成功ログのどの closing_date を照合するかを明記し、上限到達日・次の自動取得の取得日・判定する朝の対応を日付例で確認できるようにする必要がある。
-    message_ja: P1 引上げの判定対象が「その自動取得」とだけ示されているため、成功ログのどの closing_date を照合するかを明記し、上限到達日・次の自動取得の取得日・判定する朝の対応を日付例で確認できるようにする必要がある。
-  - id: F003
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 92
-    anchor: "| 上限到達時    | その取得日の取得はやめ、P2 のまま店頭の記録を続ける。`OPS` が `PO` へ報告し、当日の閉店後の自動取得（次の取得日の 1 回目）を待つ |"
-    message: 上限到達時の「当日の閉店後の自動取得（次の取得日の 1 回目）」は、いつの取得日の 1 回目か読み取りにくい。翌朝 P1 へ上げる判定が、どの取得日の成功記録を指すかを日付で明記する必要がある。
-    message_ja: 上限到達時の「当日の閉店後の自動取得（次の取得日の 1 回目）」は、いつの取得日の 1 回目か読み取りにくい。翌朝 P1 へ上げる判定が、どの取得日の成功記録を指すかを日付で明記する必要がある。
-  - id: F004
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 7
-    anchor: >-
-      各作業の共通の手順と、証跡・優先度・承認の規約の正本は [[specdojo:opr-sample|運用手順]]
-      である。本書は、作業ごとの開始条件・実施者・完了条件の要点と参照先だけを示す。要点が正本と食い違う場合は正本に従い、`OPS` が本書を直す。判断基準と目標値は
-      [[specdojo:opd-index-sample|運用方針・設計（全体構成）]] に従う。
-    message: >-
-      適用 rulebook は opr-index に共通規約と証跡の正本を置く構成を定めているが、本書は opr-sample
-      を正本とし、140行でも証跡の必須識別子と検証方法を委ねている。完成例を使う際に正本を配置する文書を誤認するため、rulebook と一致する責務分担に揃え、関連する分冊の参照関係も整合させる必要がある。
-    message_ja: >-
-      適用 rulebook は opr-index に共通規約と証跡の正本を置く構成を定めているが、本書は opr-sample
-      を正本とし、140行でも証跡の必須識別子と検証方法を委ねている。完成例を使う際に正本を配置する文書を誤認するため、rulebook と一致する責務分担に揃え、関連する分冊の参照関係も整合させる必要がある。
-  - id: F005
-    severity: minor
-    rule: vp-ux-readability
-    line: 92
-    anchor: "| 上限到達時    | その取得日の取得はやめ、P2 のまま店頭の記録を続ける。`OPS` が `PO` へ報告し、当日の閉店後の自動取得（次の取得日の 1 回目）を待つ |"
-    message: 「その取得日」「当日」「次の取得日」「翌朝」が連続するため、失敗した世代と次に待つ世代の対応を読み解く必要がある。上限到達後の待機と P1 引上げを、取得日を示した一つの日付例で説明する必要がある。
-    message_ja: 「その取得日」「当日」「次の取得日」「翌朝」が連続するため、失敗した世代と次に待つ世代の対応を読み解く必要がある。上限到達後の待機と P1 引上げを、取得日を示した一つの日付例で説明する必要がある。
-  - id: F006
-    severity: minor
     rule: vp-ops-operability
-    line: 93
-    anchor: "| P1 への引上げ | その自動取得の成功記録が翌朝の開店前にもなければ、手動の再実行をせずに `OPS` が P1 として `PO` へ上げる                          |"
+    line: 57
+    anchor: >-
+      店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する。次の表は、優先度ごとの連絡の期限と、切り分けから復旧までの要点を示す。紙の販売控えへの切替と転記・照合の操作は
+      [[specdojo:opr-incident-sample|運用手順（障害対応）]] に従う。
     message: >-
-      上限到達後に P2 を継続する期間と P1 へ上げる朝について、対象の取得日が相対表現に依存している。OPS が実行ログから同じ判断を再現できるよう、待機する世代の closing_date
-      と成功確認の期限を対応づける必要がある。
+      店番担当は障害記録を書いてから連絡する手順だが、162行の課題管理には店番担当の参照権限がなく、分冊で使う障害記録の用紙の入手先や OPS
+      への受渡しも本書から分からない。記録不能時にも初動を進められるよう、一次記録の媒体・置き場所・転記担当を示す必要がある。
     message_ja: >-
-      上限到達後に P2 を継続する期間と P1 へ上げる朝について、対象の取得日が相対表現に依存している。OPS が実行ログから同じ判断を再現できるよう、待機する世代の closing_date
-      と成功確認の期限を対応づける必要がある。
+      店番担当は障害記録を書いてから連絡する手順だが、162行の課題管理には店番担当の参照権限がなく、分冊で使う障害記録の用紙の入手先や OPS
+      への受渡しも本書から分からない。記録不能時にも初動を進められるよう、一次記録の媒体・置き場所・転記担当を示す必要がある。
 size_metrics:
-  characters: 7805
+  characters: 9280
   previous_characters: 7805
-  growth_ratio: 1
+  growth_ratio: 1.19
   operations_characters: 0
   operations_ratio: 0

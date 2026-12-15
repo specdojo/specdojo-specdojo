@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 93
-graded_at: "2026-12-14T15:12:10.713Z"
+graded_at: "2026-12-15T12:53:04.864Z"
 graded_by: sol-review-executor
-content_hash: 873130d55c7baa7bd4fa26b075fb4ccd0b797859e2a23ee00a0b7af0e2081d28
+content_hash: d9f10eaf4acb3cc3bca6962fe7e412da95dafc36c6630c2e265e73bc79b0e7a1
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 6
   note: 0
 findings:
   - id: F001
@@ -114,7 +114,9 @@ findings:
     anchor: >-
       | 本部 API の I/F 仕様（[[specdojo:ifx-api-sample\|売上登録
       API]]）の公開した版と変更後の版                                                           | 後方互換 | schema の差分検査 | 互換を破る差分 0
-      件。MAJOR を上げた版は確認の記録があること                              | 正本の変更時         | CI の `openapi-diff` ジョブのレポート   |
+      件。MAJOR
+      を上げた版は確認の記録があること                                                                                                                                                                      
+      | 正本の変更時         | CI の `openapi-diff` ジョブのレポート   |
     message: >-
       後方互換の合否条件は「互換を破る差分 0 件」を必須とする一方、本文28行目には非互換変更を合意で許す判断があります。窓口確定後に合意済みの MAJOR
       変更を合格にできるか判断できるよう、差分0件の条件と、対象版・差分を特定した許可記録による例外の関係を明記してください。
@@ -128,7 +130,9 @@ findings:
     anchor: >-
       | レシート印刷コマンド連携仕様の `version_constraint` と、店舗端末に配置する `receipt-print`
       の版                                                     | 両立性   | schema 検証       | 配置の記録の版が `>=1.0.0 <2.0.0`
-      に入らない検証の失敗 0 件                              | 配置のたび           | CI の `deploy-check` ジョブのレポート   |
+      に入らない検証の失敗 0
+      件                                                                                                                                                                      
+      | 配置のたび           | CI の `deploy-check` ジョブのレポート   |
     message: 契約一覧の前提「印刷の引数の渡し方」（`files.inputs`）と「印刷の同時起動」（`execution.max_parallel`）が、確かめ方の一覧にもメモにもありません。各前提について両立性の突き合わせを追加するか、静的に確かめられない理由・影響・相手に前提とする契約のテストへ委ねる扱いをメモに記載してください。
     message_ja: 契約一覧の前提「印刷の引数の渡し方」（`files.inputs`）と「印刷の同時起動」（`execution.max_parallel`）が、確かめ方の一覧にもメモにもありません。各前提について両立性の突き合わせを追加するか、静的に確かめられない理由・影響・相手に前提とする契約のテストへ委ねる扱いをメモに記載してください。
   - id: F003
@@ -137,8 +141,9 @@ findings:
     line: 14
     anchor: >-
       | 本部売上登録API の応答（201・409・400・429）と [[specdojo:clis-sample\|販売管理 CLI 仕様]]「入力情報」の受付結果の扱い                             
-      | 両立性   | 型検査            | OpenAPI から生成した応答の型に対する型検査の失敗 0 件                                    | commit
-      ごと          | CI の `typecheck` ジョブのレポート      |
+      | 両立性   | 型検査            | OpenAPI から生成した応答の型に対する型検査の失敗 0
+      件                                                                                                                                                                            
+      | commit ごと          | CI の `typecheck` ジョブのレポート      |
     message: >-
       API 応答の両立性の対象が201・409・400・429に限られ、正本の `createSale`
       に定義された401・403・500が一覧にもメモにもありません。契約一覧の「売上登録の要求・応答」は各応答コードを対象としているため、これらの応答も突き合わせに含めるか、対象から外す理由・影響・確認を委ねる先をメモに記載してください。
@@ -147,19 +152,34 @@ findings:
       に定義された401・403・500が一覧にもメモにもありません。契約一覧の「売上登録の要求・応答」は各応答コードを対象としているため、これらの応答も突き合わせに含めるか、対象から外す理由・影響・確認を委ねる先をメモに記載してください。
   - id: F004
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 15
+    anchor: >-
+      | [[specdojo:ifx-cmd-sample\|レシート印刷コマンド連携仕様]] の結果 JSON の形と、販売管理 CLI 仕様「入力情報」の印字結果の判断                         |
+      両立性   | schema 検証       | 契約の記録 `kinuya-receipt-print-contract` の例の、結果の schema に対する検証の失敗 0
+      件                                                                                                                                         
+      | commit ごと          | CI の `contract-check` ジョブのレポート |
+    message: >-
+      契約一覧の「印字完了の報告」（`exit_codes` の0）と「用紙切れの報告」（`exit_codes` の1）について、終了コードの意味と販売 CLI 側の印字結果の判断を照合する行がありません。結果 JSON の
+      schema 検証だけでは終了コードと完了状態の対応を確認できないため、両立性の突き合わせを追加するか、確認を委ねる理由・影響・委譲先をメモに記載してください。
+    message_ja: >-
+      契約一覧の「印字完了の報告」（`exit_codes` の0）と「用紙切れの報告」（`exit_codes` の1）について、終了コードの意味と販売 CLI 側の印字結果の判断を照合する行がありません。結果 JSON の
+      schema 検証だけでは終了コードと完了状態の対応を確認できないため、両立性の突き合わせを追加するか、確認を委ねる理由・影響・委譲先をメモに記載してください。
+  - id: F005
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 17
     anchor: >-
       | [[specdojo:bac-sample\|業務受入条件]] の BAC-01〜BAC-03、[[specdojo:sac-sample\|システム受入条件]] の `SAC-PERF-01`・`SAC-PERF-02`
-      と、契約一覧の行 | 詳細化   | トレース          | 上位の各項目に契約一覧の行が 1 つ以上あり、存在しない ID の参照とテストの無い契約が 0 件 | commit ごと          | CI の
-      `trace-check` ジョブのレポート    |
+      と、契約一覧の行 | 詳細化   | トレース          | 上位の各項目（契約一覧の検査の母集団）に契約一覧の行が 1 つ以上あり、存在しない ID の参照とテストの無い契約が 0 件（人が確かめる行は
+      `records/manual-tests/` の記録のファイルを対応するテストに数え、合格かは行の段の関門で見る） | commit ごと          | CI の `trace-check` ジョブのレポート    |
     message: >-
       詳細化の対応先が単に「契約一覧の行」とされており、参照先には BAC・SAC 自体を正本とするシナリオ行もあるため、上位項目の再掲だけで条件を満たせます。rulebook 5.1 が求める I/F
       仕様・部品などの下位契約への分解を確認できるよう、対応先を下位契約の行に限定することを合否条件に明記してください。
     message_ja: >-
       詳細化の対応先が単に「契約一覧の行」とされており、参照先には BAC・SAC 自体を正本とするシナリオ行もあるため、上位項目の再掲だけで条件を満たせます。rulebook 5.1 が求める I/F
       仕様・部品などの下位契約への分解を確認できるよう、対応先を下位契約の行に限定することを合否条件に明記してください。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
     line: 38
@@ -169,8 +189,8 @@ findings:
     message: 参照するテスト方針は、契約の整合の関門で呼出順序・再送条件・時間切れの扱いの不整合0件を記録するよう求めていますが、本書にはこれらの契約条件を照合する行がありません。実行時間の測定を相手の契約のテストに委ねる扱いだけではこの関門を具体化できないため、条件どうしの両立性を確認する手段・合否条件・記録先を追加してください。
     message_ja: 参照するテスト方針は、契約の整合の関門で呼出順序・再送条件・時間切れの扱いの不整合0件を記録するよう求めていますが、本書にはこれらの契約条件を照合する行がありません。実行時間の測定を相手の契約のテストに委ねる扱いだけではこの関門を具体化できないため、条件どうしの両立性を確認する手段・合否条件・記録先を追加してください。
 size_metrics:
-  characters: 2231
-  previous_characters: 2244
-  growth_ratio: 0.99
+  characters: 2310
+  previous_characters: 2231
+  growth_ratio: 1.04
   operations_characters: 0
   operations_ratio: 0

@@ -28,7 +28,13 @@ PJR-GSEF の T1。@req の tag の書式と検査の意味の正本を deprecate
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-GSEF の決定（2026-12-15、indie が案 A と T1 を承認）に従い、要求の tag（`@req:<要求文書ID>:<項目ID>`）の書式と検査の意味の正本を、[[specdojo:cbt-test-code-rulebook]] の「テストの名前と契約」の節に移している。文字列の書式と既存の読取の互換は保ち、シナリオの契約のテストだけに付ける。複数の tag、annotation、下位の項目を上位の項目へ対応させる規則も移す。
+- [[specdojo:cbt-consistency-rulebook]] は、この検査を関門で使う場所だけを定め、書式は cbt-test-code を参照している。
+- deprecated の `trc-requirements-to-tests-rulebook` には旧生成向けの規則を残し、共通の tag の書式は cbt-test-code を参照させている。旧文書全体の生成手順や手動ケースの規則は cbt-test-code に持ち込まない。
+- cbt-test-code の recipe・sample・template が rulebook と矛盾しない（触れていれば揃える）。
+- `test-docs generate` の実装（`src/test-docs/`）は変えない。コマンドリファレンスの test-docs の注記が tag の書式の正本を指していれば、cbt-test-code に付け替える。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
+- 型の grade の再実行は、run の後にオーケストレーターが行う。
 
 ## 4. 作業内容
 

@@ -1,0 +1,20 @@
+5 回目の指摘（F005、F001・F002）を cli の 2 文書で直し、個票の対応結果を更新しました。lint・schema などの検証は流していません。prettier だけ 2 文書に実行しました。
+
+**`opr-backup-restore-sample`（F005）**
+- 夜間バックアップは、日次締めと在庫の調整を終えた後に取ると書きました。
+- 在庫の比較元は、日次締めの記録に残る調整後の商品ごとの在庫数にしました。
+- 本番の復元の手順 4、古い世代へ戻す分岐、演習の「在庫数が戻る」の行を、同じ比較元に揃えました。
+
+**`nfr-availability-sample`**
+- `nfr-avl-003` の在庫数の照合先を、復元・演習と同じ調整後の在庫数にしました。
+- F001 では、`nfr-avl-001` の対象時間を「適用範囲・除外条件」の対象時間帯への参照に置き換えました。
+- F002 では、未決事項の通信断の行の停止の算入を、同じ章への参照に置き換えました。
+- 算出式、停止時間の集計、ACD-A02・ACD-D03 への対応は残しています。
+
+`opr-index` には手を入れていません。そのため、調整後に取得するという順序は `_ASSUMPTION_` として個票に書きました。調整を終える前に取った世代は在庫数が合わず、手順 4 の不一致として「前日の締めまで戻せないとき」の分岐に入ります。`PO` の確認が要ります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"5回目の指摘（F005、F001・F002）を opr-backup-restore-sample と nfr-availability-sample で直し、個票の対応結果を更新した。","handoff":["`_ASSUMPTION_`: 在庫の調整を終えた時点で、調整後の商品ごとの在庫数が日次締めの記録に残り、夜間バックアップは調整を終えた後に取る。`opr-index` は変えていないため `PO` の確認が要る。","型の grade の再実行はオーケストレーターが行う。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/samples/opr-backup-restore-sample.md docs/ja/specdojo/samples/nfr-availability-sample.md","status":"passed","summary":"cli の 2 文書を整形した"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

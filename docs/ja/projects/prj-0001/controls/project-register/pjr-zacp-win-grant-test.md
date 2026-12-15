@@ -38,14 +38,18 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                            | 担当 | 状態 | メモ                        |
+| --- | --------------------------------------------------------------- | ---- | ---- | --------------------------- |
+| 1   | `grant.test.ts` で `platformSpawn` を包み直さない形に差し替える | DEV  | done | 製品のコードは変更なし      |
+| 2   | 同じ形で落ちるテストがほかにないか探す                          | DEV  | done | 該当は `grant.test.ts` のみ |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli:tests/src/coordinator/grant.test.ts` に `vi.mock` を足し、`platformSpawn` を platform に依らず包み直さない形へ固定した。偽の実行役が `--version`・`--help` を読め、最後の呼び出しの引数の期待値も両 platform で成り立つ。製品のコードは変えていない。
+- 同じ形（偽の実行役が `args.includes("--version")` / `args.includes("--help")` で引数を読む）は `cli` の `tests` を検索し、`grant.test.ts` のみだった。
+- 手元（Linux）で `grant.test.ts` の 15 件が通った。Windows で通るかは CI（Onboarding / windows-git-bash）で確かめる。
+- CHANGELOG に書く事項は「なし」。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 上位の登録簿: `prj-0001:pjr-index`

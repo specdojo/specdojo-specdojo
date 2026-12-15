@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-eq46-cbt-rework-1215-grade
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T15:07:32Z"
+  completed_at: "2026-12-15T15:50:51Z"
+  conclusion: 3 文書とも型の grade が pass（run kata-rework-1216。recipe 97・rulebook 93・sample 95）。cli の develop へ取り込んだ
   derived_from:
     - PJR-592Z
 ---

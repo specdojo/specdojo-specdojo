@@ -1,19 +1,19 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../worktrees/cli-grade-parallel/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opr-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 94
-graded_at: "2026-12-15T16:09:07.887Z"
+score: 92
+graded_at: "2026-12-15T16:40:20.553Z"
 graded_by: sol-review-executor
-content_hash: b02d9fcb576a82409ad53e295ac90085a97e67580e6cf36a193e8622f57844aa
+content_hash: fe49b944e3cbe5f776c9117eb3fe18152394b2b5dfff86a60cbda1532a172af1
 categories:
   purpose:
     score: 88
   operations:
-    score: 94
+    score: 81
   planning:
     score: 100
   business:
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -93,8 +93,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -103,8 +103,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 2
+  major: 2
+  minor: 3
   note: 0
 findings:
   - id: F001
@@ -117,19 +117,26 @@ findings:
     message: 未決事項の表に、決定者（Role code）と決定の期限または判断タイミングの列を足し、PO が承認・保留を判断する際の次アクションを読み取れるようにする必要がある。
     message_ja: 未決事項の表に、決定者（Role code）と決定の期限または判断タイミングの列を足し、PO が承認・保留を判断する際の次アクションを読み取れるようにする必要がある。
   - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 78
+    anchor: "- 確認: 店番担当が日次点検で、取得日時が前日の閉店後になっている成功表示を見る。表示がなければアラート対応手順の夜間バックアップへ進む。"
+    message: バックアップの成功表示を確認し、表示がなければアラート対応へ進む記述は38行の日次点検と同じである。ここは日次点検への参照に置き換え、確認操作と分岐の更新箇所を一つにまとめられる。
+    message_ja: バックアップの成功表示を確認し、表示がなければアラート対応へ進む記述は38行の日次点検と同じである。ここは日次点検への参照に置き換え、確認操作と分岐の更新箇所を一つにまとめられる。
+  - id: F003
     severity: major
     rule: vp-qe-kata-conformance
-    line: 7
+    line: 79
     anchor: >-
-      判断基準と目標値は [[specdojo:opd-index-sample|運用方針・設計（全体構成）]] に従い、本書は手順だけを書く。手順群の入口は
-      [[specdojo:opr-index-sample|運用手順（全体構成）]] とする。分冊 `opr-<term>` は本書の証跡・優先度・承認の規約を参照し、差分の手順だけを書く。
+      - 復元: P1 でデータが失われ、`PO` が復元を決めた場合に `DEV` が行う。最新の成功したバックアップを本番へ戻し、障害前の当日の取引は戻さず、気付いた直後から紙の控えに書いた分だけを転記する。次の 2
+      つを別々に照合し、両方が一致すれば完了とする。`DEV` は照合ごとの結果を障害記録に残す。
     message: >-
-      本書を共通手順の正本としながら、同じく正本を宣言する `opr-index-sample` を入口として案内している。入口側の9章ではアカウント付与・剥奪の実施者が `DEV`、本書113行では `OPS`
-      となり、参照経路によって担当が変わる。入口から共通規約の正本を一意に参照できる構成に整理し、担当・証跡・分冊の対応を揃える必要がある。
+      復元を「次の2つ」の照合が一致すれば完了としているが、参照先の opr-backup-restore-sample 6.2節は商品ごとの在庫照合、OPS
+      による復元後の権限確認・再適用、販売・在庫・つけ各1件の記録確認も完了条件としている。本書の完了宣言を分冊の全条件への参照に置き換えるか、条件を揃え、参照経路で復元完了の判定が変わらないようにする必要がある。
     message_ja: >-
-      本書を共通手順の正本としながら、同じく正本を宣言する `opr-index-sample` を入口として案内している。入口側の9章ではアカウント付与・剥奪の実施者が `DEV`、本書113行では `OPS`
-      となり、参照経路によって担当が変わる。入口から共通規約の正本を一意に参照できる構成に整理し、担当・証跡・分冊の対応を揃える必要がある。
-  - id: F003
+      復元を「次の2つ」の照合が一致すれば完了としているが、参照先の opr-backup-restore-sample 6.2節は商品ごとの在庫照合、OPS
+      による復元後の権限確認・再適用、販売・在庫・つけ各1件の記録確認も完了条件としている。本書の完了宣言を分冊の全条件への参照に置き換えるか、条件を揃え、参照経路で復元完了の判定が変わらないようにする必要がある。
+  - id: F004
     severity: minor
     rule: vp-ops-release-readiness
     line: 11
@@ -138,7 +145,22 @@ findings:
       決まるまでの手順上の扱い                                 | 影響する章                           |
     message: 未決事項の表に、ready 化の前に解消すべき項目と確認者を示す記述（または列）が無く、ready 化の判断基準が読み取れない。
     message_ja: 未決事項の表に、ready 化の前に解消すべき項目と確認者を示す記述（または列）が無く、ready 化の判断基準が読み取れない。
+  - id: F005
+    severity: major
+    rule: vp-ops-operability
+    line: 79
+    anchor: >-
+      - 復元: P1 でデータが失われ、`PO` が復元を決めた場合に `DEV` が行う。最新の成功したバックアップを本番へ戻し、障害前の当日の取引は戻さず、気付いた直後から紙の控えに書いた分だけを転記する。次の 2
+      つを別々に照合し、両方が一致すれば完了とする。`DEV` は照合ごとの結果を障害記録に残す。
+    message: >-
+      販売件数・つけ残高と紙の転記結果だけで復元完了にすると、在庫の不一致やバックアップ取得後に停止したアカウントの復活を残したまま終了できる。在庫照合と OPS
+      による権限の復旧確認を再開前の必須手順とし、販売・在庫・つけの記録確認を終えてから復元を完了する流れを明示する必要がある。
+    message_ja: >-
+      販売件数・つけ残高と紙の転記結果だけで復元完了にすると、在庫の不一致やバックアップ取得後に停止したアカウントの復活を残したまま終了できる。在庫照合と OPS
+      による権限の復旧確認を再開前の必須手順とし、販売・在庫・つけの記録確認を終えてから復元を完了する流れを明示する必要がある。
 size_metrics:
-  characters: 7487
+  characters: 8031
+  previous_characters: 7487
+  growth_ratio: 1.07
   operations_characters: 0
   operations_ratio: 0

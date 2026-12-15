@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -38,14 +38,20 @@ PJR-GSEF の T1。@req の tag の書式と検査の意味の正本を deprecate
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                    | 担当 | 状態 | メモ                                                            |
+| --- | --------------------------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------- |
+| 1   | cbt-test-code の rulebook へ tag の書式・付け方・下位項目・検査の意味を移す             | DEV  | done | 「テストの名前と契約」に追記                                    |
+| 2   | cbt-consistency・旧型 trc-requirements-to-tests・コマンドリファレンスを参照へ付け替える | DEV  | done | 旧型の生成手順・手動ケースの規則は残した                        |
+| 3   | recipe・sample・template の整合を確かめる                                               | DEV  | done | recipe の 1 文を正本の記述に揃えた。sample・template は矛盾なし |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 変更は cli リポジトリの `docs/ja/specdojo/` 配下の rulebook 3 本（cbt-test-code・cbt-consistency・trc-requirements-to-tests）、recipe（cbt-test-code）、コマンドリファレンスの test-docs の注記。`src/test-docs/` は変えていない。
+- 旧型の手順 2 にある下位項目の規則は、生成手順の一部として残した。正本は cbt-test-code に移した。
+- 親の検証と型の grade の再実行は、runner とオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:cbt-test-code-rulebook]]
+- [[specdojo:cbt-consistency-rulebook]]
+- [[specdojo:trc-requirements-to-tests-rulebook]]

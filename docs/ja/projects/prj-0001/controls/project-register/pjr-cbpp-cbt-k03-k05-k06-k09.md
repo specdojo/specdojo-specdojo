@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cbpp-cbt-k03-k05-k06-k09
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: QA
   registered_at: "2026-12-15T10:01:15Z"
+  completed_at: "2026-12-15T11:34:09Z"
+  conclusion: K-03（policy の環境とデータ、秘密情報・個人情報）、K-05（回帰の範囲）、K-06（任意の章「提出する試験の記録」）、K-09（契約の候補）と、D4（cbt-smoke の置き場に最上位の describe の名前を必須）を CBT の型に足した（cli 2875700、0.18.0 に含む）
   derived_from:
     - PJR-CMZ2
   depends_on:

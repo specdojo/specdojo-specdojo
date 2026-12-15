@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-15bb-opr-index-sample-canonical
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-15T16:45:02Z"
+  completed_at: "2026-12-15T21:47:52Z"
+  conclusion: 案 A を採択。運用手順の共通の見本は opr-index-sample を正本にし、分冊 7 つの参照先を付け替える。直しは PJR-4JYK で行う
   derived_from:
     - PJR-4JYK
 ---
@@ -46,20 +48,20 @@ opr-index の rulebook は共通規約の正本を opr-index に置くと定め�
 
 ## 5. 回答・結論
 
-_TODO_: 回答または採択した方針を記載する。未回答の場合は `-` とする。
+- A を採択する。運用手順の共通の見本は `opr-index-sample` を正本とし、`opr-sample` が持つ共通の手順・規約の中身を移す。分冊 7 つの参照先は `opr-index-sample` へ付け替える。
+- `opr-index` の rulebook（共通規約と証跡を `opr-index` に置く）は変えない。
+- 見本の直しは [[prj-0001:pjr-4jyk-opr-index-sample-consistency|PJR-4JYK]] で行う。復元の完了条件への在庫数の照合と復元後の権限の確認の追加も、そこで合わせて行う。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 回答者   | _TODO_ |
-| 回答日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は既定で `commit`（`register close` により `decided` へ遷移）を用いる。
-- 回答が不可逆・高リスク・framework schema 破壊的変更を伴う場合は `PR` 方式で承認し、証跡に PR URL と merge SHA を記載する。
+| 項目     | 内容                                                          |
+| -------- | ------------------------------------------------------------- |
+| 回答者   | indie                                                         |
+| 回答日   | 2026-12-16                                                    |
+| 承認方式 | commit                                                        |
+| 証跡     | 対話での回答「1,2とも推奨通りでお願いします。」（2026-12-16） |
 
 ## 7. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 起票元と見本の直し: [[prj-0001:pjr-4jyk-opr-index-sample-consistency|PJR-4JYK]]
+- 対象の見本: [[specdojo:opr-index-sample|運用手順（全体構成）]]、[[specdojo:opr-sample|運用手順]]

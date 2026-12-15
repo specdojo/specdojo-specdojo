@@ -36,6 +36,18 @@ opr-index と opr の sample がどちらも共通の手順の正本を宣言し
 - 直すのは cli の `docs/ja/specdojo/samples/` の `opr-index-sample.md`・`opr-sample.md` だけとする。ほかの文書を直す必要が出たら、対応結果に書いて止める。
 - 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。型の grade の再実行は、run の後にオーケストレーターが行う。
 
+2 回目（2026-12-16、[[prj-0001:pjr-15bb-opr-index-sample-canonical|PJR-15BB]] の決定）。上の「正本をどちらか 1 つに決める」「直すのは 2 ファイルだけ」の 2 つの条件は、次の条件で置き換える。
+
+- 共通の手順と、証跡・優先度・承認の規約の正本を `opr-index-sample` にしている。`opr-sample` だけにあった手順・規約・未決事項のうち要るものを移し、同じ事実を 2 か所に書いていない。`opr-index` の rulebook の「本文要件」と「記述ガイド」を満たす。rulebook の定めは変えない。
+- 復元の完了条件が、`opr-backup-restore-sample` の本番の復元の完了条件（販売件数・つけ残高・在庫数の照合、`OPS` による復元後の権限の確認、記録の確認、紙の控えからの転記の照合）と食い違わない。全条件を写さず、分冊への参照で満たしてよい。
+- 分冊 7 つの sample（`opr-access-control`・`opr-backup-restore`・`opr-batch`・`opr-change`・`opr-incident`・`opr-monitoring`・`opr-support`）の `based_on`・本文・関連文書の表の参照が、`opr-sample` から `opr-index-sample` へ替わっている。参照した先に、分冊が頼る規約が実際にある。
+- `opr-sample` は、前例の `opd-sample` と同じ形で非推奨にしている。`docs/ja/specdojo/trash/opr-sample.md` に `status: deprecated` の短い案内を置き、`docs/ja/specdojo/samples/opr-sample.md` は無くす。案内は `opr-index-sample` と分冊 7 つを指す。`opr-rulebook` の Frontmatter の `sample` の宣言から `specdojo:opr-sample` を外している。
+- `git grep "opr-sample"` に残るのが、trash の案内と、架空のデータとして名前を使うテスト（`tests/packages/docs-site/sidebar-kata.test.ts`・`tests/src/grade/kata-documents.test.ts`・`tests/src/kata/kata.test.ts`）だけである。trash のパスを列挙するテストがあれば合わせて直す。
+- 夜間バックアップの上限に達した後の扱いが、取得日を入れた日付の例 1 つで読み取れる（grade の run `kata-opr-index-sol-1216` の F002・F003・F005・F006）。日次点検と重なるバックアップの確認の行は、参照 1 つにまとめている（同 F001）。
+- `opr-batch-sample` の再実行の上限の数え方が「同じ取得日につき」に揃っている。`opr-incident-sample`・`opr-change-sample`・`opr-monitoring-sample` の `DEV` の権限が、ホスティング環境の管理者の権限と、販売管理システムの保守の区分とを区別して読め、`opd-access-control-sample` の方針と食い違わない。
+- 直すのは上に挙げた sample・`opr-rulebook` の Frontmatter・trash の案内・trash のパスのテストだけとする。`CHANGELOG.md` は変えず、入れるとよい文の案を対応結果に書く。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。grade の再実行はオーケストレーターが行う。
+
 ## 4. 作業内容
 
 | No  | 作業                                                     | 担当               | 状態 | メモ                                             |

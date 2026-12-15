@@ -1,33 +1,33 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opr-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-index-sample.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 98
-graded_at: "2026-11-23T10:10:35.096Z"
-graded_by: sonnet-review-executor
-content_hash: 6135d5c5bcb253813af42e04121782f86c5b9b948472f63bc2029bee8d01559a
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 79
+graded_at: "2026-12-15T16:06:14.096Z"
+graded_by: sol-review-executor
+content_hash: 19726450289cd8943f38e8baf5ab4369d9a171c46e0529c69db6570eb82d7518
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
-    score: 100
+    score: 83
   business:
-    score: 100
+    score: 83
   architecture:
-    score: 100
+    score: 88
   usability:
     score: 100
   implementation:
-    score: 100
+    score: 63
   quality:
-    score: 92
+    score: 67
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -39,8 +39,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-pm-dependency-risk:
     level: 4
     score: 100
@@ -51,35 +51,35 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -90,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -100,16 +100,121 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
+  major: 7
+  minor: 5
   note: 0
 findings:
   - id: F001
+    severity: major
+    rule: vp-pm-plan-feasibility
+    line: 99
+    anchor: "| 上限到達時   | P2 のまま記録を続け、閉店後の日次締めの後にもう一度取得する。翌朝も失敗なら P1 へ上げる |"
+    message: 再実行の上限を「1 日あたり 2 回」としながら、上限到達時に同じ日の閉店後にもう一度取得するため、許容される実行回数が矛盾する。閉店後の取得を上限に含めるか、別枠の定期実行とするかを明示し、回数と順序を統一する必要がある。
+    message_ja: 再実行の上限を「1 日あたり 2 回」としながら、上限到達時に同じ日の閉店後にもう一度取得するため、許容される実行回数が矛盾する。閉店後の取得を上限に含めるか、別枠の定期実行とするかを明示し、回数と順序を統一する必要がある。
+  - id: F002
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 121
+    anchor: >-
+      | 申請     | `OPS`  | 店番を始める、または店番をやめる       | 対象の役割と権限の種類（記録・閲覧・管理者）を権限の記録に書く | 権限の記録に申請の日付がある           | 権限の記録  
+      |
+    message: 117行ではアカウントの対象に DEV を含めているが、申請条件と剥奪期限は店番の開始・終了しか扱っていない。DEV の保守開始・終了に対応する申請条件、付与期限、剥奪期限を追加するか、実行できる手順へ参照を設ける必要がある。
+    message_ja: 117行ではアカウントの対象に DEV を含めているが、申請条件と剥奪期限は店番の開始・終了しか扱っていない。DEV の保守開始・終了に対応する申請条件、付与期限、剥奪期限を追加するか、実行できる手順へ参照を設ける必要がある。
+  - id: F003
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 85
+    anchor: >-
+      | 復元演習 | `OPS`    | 月次点検、検証用の環境が使える             |
+      前日のバックアップを検証用の環境へ戻し、販売件数を本番と比べる                                                       | 件数が一致し、作業の開始から終了までの時間を記録した
+      | 復元演習の記録 |
+    message: 復元演習では OPS が検証環境へバックアップを戻すが、23行で示す OPS の権限は点検用の閲覧だけである。検証環境で必要な復元権限、または DEV に復元操作を依頼する分担を追記する必要がある。
+    message_ja: 復元演習では OPS が検証環境へバックアップを戻すが、23行で示す OPS の権限は点検用の閲覧だけである。検証環境で必要な復元権限、または DEV に復元操作を依頼する分担を追記する必要がある。
+  - id: F004
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 123
+    anchor: "| 実施     | `DEV`  | 承認がある。剥奪は店番をやめた日のうち | 記録の権限を付与する、またはアカウントを無効にする             | 付与・剥奪した日時を権限の記録に書いた | 権限の記録   |"
+    message: 申請では記録・閲覧・管理者の権限を指定できるが、実施操作は記録権限の付与だけで、検証も記録画面へ入れるかしか確認しない。申請された権限の種類ごとの設定操作と、許可・禁止する操作の確認条件を定義する必要がある。
+    message_ja: 申請では記録・閲覧・管理者の権限を指定できるが、実施操作は記録権限の付与だけで、検証も記録画面へ入れるかしか確認しない。申請された権限の種類ごとの設定操作と、許可・禁止する操作の確認条件を定義する必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 109
+    anchor: >-
+      | 適用         | `DEV`    | 承認があり、閉店後である                     | 本番へ適用し、事前確認と同じ 3 件の記録を行う                | 3
+      件とも記録できた                             | 変更記録 |
+    message: 本番で販売・在庫・つけを各 1 件記録する確認について、確認用データの取消しや業務集計からの除外が示されていない。売上・在庫・つけ残高に確認操作が残らない処理と、その確認を追記する必要がある。
+    message_ja: 本番で販売・在庫・つけを各 1 件記録する確認について、確認用データの取消しや業務集計からの除外が示されていない。売上・在庫・つけ残高に確認操作が残らない処理と、その確認を追記する必要がある。
+  - id: F006
+    severity: major
+    rule: vp-qe-verifiability
+    line: 84
+    anchor: >-
+      | 復元     | `DEV`    | P1 でデータが失われた、`PO` が復元を決めた | 最新の成功したバックアップを本番へ戻し、障害前の当日の取引は戻さず、気付いた直後から紙の控えに書いた分だけを転記する |
+      前日の販売件数と転記した件数・金額が一致する         | 障害記録       |
+    message: 復元の完了条件「前日の販売件数と転記した件数・金額が一致する」は、前日分の復元確認と当日分の転記確認を混在させ、金額の比較先も示していない。前日分はバックアップ時点の件数と復元後の件数、転記分は紙の控えと転記結果の件数・合計金額をそれぞれ照合する条件に分ける必要がある。
+    message_ja: 復元の完了条件「前日の販売件数と転記した件数・金額が一致する」は、前日分の復元確認と当日分の転記確認を混在させ、金額の比較先も示していない。前日分はバックアップ時点の件数と復元後の件数、転記分は紙の控えと転記結果の件数・合計金額をそれぞれ照合する条件に分ける必要がある。
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
-    line: 46
+    line: 85
     anchor: >-
-      | 日次 | 店番担当 | 閉店後、日次締めを終えた           | 人気商品の在庫数を棚と照らし、欠品した商品を記録する                     |
-      対象商品すべてで在庫数が一致するか、差を調整して記録した     | 欠品記録       |
-    message: 日次の在庫確認の対象「人気商品」の範囲(品目の一覧や選定基準)が定義されておらず、「対象商品すべて」の一致を判定できないため、対象品目を具体化する必要がある。
-    message_ja: 日次の在庫確認の対象「人気商品」の範囲(品目の一覧や選定基準)が定義されておらず、「対象商品すべて」の一致を判定できないため、対象品目を具体化する必要がある。
+      | 復元演習 | `OPS`    | 月次点検、検証用の環境が使える             |
+      前日のバックアップを検証用の環境へ戻し、販売件数を本番と比べる                                                       | 件数が一致し、作業の開始から終了までの時間を記録した
+      | 復元演習の記録 |
+    message: 復元演習で前日のバックアップの販売件数を本番と比較する際、本番側の集計対象日が指定されていない。当日の記録追加による差を復元失敗と判定しないよう、両環境で比較する日付と集計範囲を固定する必要がある。
+    message_ja: 復元演習で前日のバックアップの販売件数を本番と比較する際、本番側の集計対象日が指定されていない。当日の記録追加による差を復元失敗と判定しないよう、両環境で比較する日付と集計範囲を固定する必要がある。
+  - id: F008
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 125
+    anchor: >-
+      | 棚卸し   | `OPS`  | 月次点検                               | 有効なアカウントの一覧と店番担当の一覧を比べる                 |
+      差がない。差があれば剥奪の申請を出した | 棚卸しの記録 |
+    message: >-
+      アカウントの対象には DEV も含まれるのに、有効なアカウント全体を店番担当の一覧だけと比較し、差があれば剥奪申請するため、正当な DEV のアカウントも剥奪対象になる。保守作業中の DEV
+      を照合対象に含め、役割ごとの有効条件で判定する必要がある。
+    message_ja: >-
+      アカウントの対象には DEV も含まれるのに、有効なアカウント全体を店番担当の一覧だけと比較し、差があれば剥奪申請するため、正当な DEV のアカウントも剥奪対象になる。保守作業中の DEV
+      を照合対象に含め、役割ごとの有効条件で判定する必要がある。
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 152
+    anchor: >-
+      | 権限の記録     | プロジェクトの課題管理               | _UNDECIDED_                               | `OPS`、`PO`           |
+      `ticket_id`、権限の種類          |
+    message: 123行では DEV が付与・剥奪日時を権限の記録へ書くが、この証跡の参照権限に DEV が含まれていない。実施者が対象の申請・承認を確認して結果を記録できる権限、または OPS が記録する分担を明示する必要がある。
+    message_ja: 123行では DEV が付与・剥奪日時を権限の記録へ書くが、この証跡の参照権限に DEV が含まれていない。実施者が対象の申請・承認を確認して結果を記録できる権限、または OPS が記録する分担を明示する必要がある。
+  - id: F010
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 23
+    anchor: "| 権限     | 店番担当は記録の権限、`DEV` は管理者権限、`OPS` は点検に使う閲覧の権限を持つ。共有のアカウントは使わない |"
+    message: >-
+      参照先の opd-access-control-sample は、通常の DEV を記録変更のできない保守区分とし、アカウント管理を OPS の運用区分に割り当てているが、本書は DEV を管理者、OPS
+      を閲覧とし、123行でも DEV に付与・剥奪を行わせている。権限の前提と実施者を参照先の方針に合わせ、記録変更が必要な場合の緊急権限の承認・失効手順への導線を設ける必要がある。
+    message_ja: >-
+      参照先の opd-access-control-sample は、通常の DEV を記録変更のできない保守区分とし、アカウント管理を OPS の運用区分に割り当てているが、本書は DEV を管理者、OPS
+      を閲覧とし、123行でも DEV に付与・剥奪を行わせている。権限の前提と実施者を参照先の方針に合わせ、記録変更が必要な場合の緊急権限の承認・失効手順への導線を設ける必要がある。
+  - id: F011
+    severity: major
+    rule: vp-ops-operability
+    line: 99
+    anchor: "| 上限到達時   | P2 のまま記録を続け、閉店後の日次締めの後にもう一度取得する。翌朝も失敗なら P1 へ上げる |"
+    message: 1 日 2 回の再実行上限に達した後も閉店後に追加取得する指示があり、上限を守って停止すべきか再実行すべきか判断できない。上限到達後の停止・次回実行の条件と、翌朝に P1 へ上げる判定対象を明示する必要がある。
+    message_ja: 1 日 2 回の再実行上限に達した後も閉店後に追加取得する指示があり、上限を守って停止すべきか再実行すべきか判断できない。上限到達後の停止・次回実行の条件と、翌朝に P1 へ上げる判定対象を明示する必要がある。
+  - id: F012
+    severity: minor
+    rule: vp-ops-operability
+    line: 44
+    anchor: >-
+      | 日次 | 店番担当 | 開店前（所要 5 分）                | タブレットでログインし、前日の日次締めと夜間バックアップの成功表示を見る                           |
+      両方の成功表示がある。ない場合はアラート対応手順へ進んだ                                                  | 日次点検の記録 |
+    message: 前日の日次締めと夜間バックアップのどちらの成功表示がなくてもアラート対応へ進むが、同章には日次締め失敗の対応がない。日次締めだけが失敗した場合は、7章の再操作と障害対応の P2 へ進む分岐を明記する必要がある。
+    message_ja: 前日の日次締めと夜間バックアップのどちらの成功表示がなくてもアラート対応へ進むが、同章には日次締め失敗の対応がない。日次締めだけが失敗した場合は、7章の再操作と障害対応の P2 へ進む分岐を明記する必要がある。
+size_metrics:
+  characters: 6753
+  operations_characters: 0
+  operations_ratio: 0

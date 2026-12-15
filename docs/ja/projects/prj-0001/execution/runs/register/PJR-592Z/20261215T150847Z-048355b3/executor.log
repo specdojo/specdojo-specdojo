@@ -1,0 +1,34 @@
+PJR-592Z の 3 回目の指摘に対応しました。cli の sample 6 文書と `opd-index-sample` の復元後の転記の文を直し、指摘ごとの直した箇所を個票の対応結果に表で書きました。要件の基準の値と `_UNDECIDED_` の値は変えていません。
+
+**変更ファイル**（cli は `docs/ja/specdojo/samples/` の下）
+
+- `nfr-availability-sample.md`・`opr-incident-sample.md`:
+  - 紙の控えは、記録できないと気付いた直後から書くことに揃えました。
+  - 30 分後の切替は、システムへの記録を止める判断としました。
+- `nfr-availability-sample.md`・`opr-backup-restore-sample.md`:
+  - 復旧時点は、日次締めの記録と、締めまでの販売件数・つけ残高の照合で判定します。
+  - RTO・RPO の起点・終点・証跡を揃え、演習で測らない範囲を書きました。
+- `opr-backup-restore-sample.md`:
+  - 復元後の権限の確認を、記録を再開する条件に入れました。
+  - 前日の締めまで戻せないときに `PO` の判断へ戻す分岐を加えました。
+- `opd-index-sample.md`: 障害前の当日の取引は戻さず、許容する損失としました。
+- `nfr-integrity-sample.md`・`nfr-performance-sample.md`・`nfr-security-safety-sample.md`:
+  - 指摘された重複を削りました。
+  - `nfr-perf-003` は、取引番号の欠落と重複がどちらも 0 件であることを合格条件に加えました。
+  - `nfr-sec-004` は、対象月にやめた全員の停止日を確かめる方法に変えました。
+- 個票 `pjr-592z-nfr-kata-rubric-v3.md`: 対応結果、加えた業務の判断、残課題を書きました。
+
+**検証**
+
+prettier の整形と `catalog validate` は通りました。`catalog validate` の警告は、どれも今回変えていない文書が見つからないというものです。型の grade は再実行していません。
+
+**残っていること**
+
+- 加えた業務の判断（`_ASSUMPTION_`）は、`PO` の確認が要ります。
+- 範囲外の `opr-sample` に、以前の扱いが 2 か所残っています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-592Z の 3 回目の完了条件に対応した。cli の sample 6 文書（nfr-availability、nfr-integrity、nfr-performance、nfr-security-safety、opr-backup-restore、opr-incident）と opd-index-sample の復元後の転記の文を直し、紙の控えの開始条件、復旧時点の判定、RTO・RPO の起点・終点・証跡、復元後の権限の確認、前日の締めまで戻せないときの `PO` への分岐を揃えた。要件の基準の値と `_UNDECIDED_` の値は変えていない。指摘ごとの直した箇所は個票の対応結果に表で書いた。","handoff":["型の grade の再実行は、run の後にオーケストレーターが行う。運用・検証の章の比率の指標が残ることは、3 回目の未達にしない（個票の完了条件）。","`PO` の確認が要る業務の判断（`_ASSUMPTION_`）: (1) 紙の控えは記録できないと気付いた直後から書き、転記と照合はその全件を対象とする。30 分後の切替は、紙を正式な記録にしてシステムへの記録を止める判断とする。(2) 切替の前に再開したときは、`PO` の決定を待たず `OPS` の確認でシステムの記録へ戻す。(3) 復元で失う障害前の当日の取引は戻さず、許容する損失とする。(4) 前日の締めまで戻せないときは、古い世代へ戻すか、戻さず紙で営業を続けるかを `PO` がその都度決める。古い世代へ戻した場合の RPO は未達と記録する。(5) 日次締めを翌朝へ持ち越し、完了した締めの記録がない世代も同じ分岐で扱い、月次の演習は翌週の休業日に回す。","今回の範囲外の `opr-sample` に以前の扱いが残っている。「障害対応手順」の P1 の一次対応（30 分後に紙へ切り替える）と、「バックアップ確認・リストア手順」の復元（日次締め記録からも当日分を転記する）の 2 か所で、別の項目で揃えるかを決める。"],"validations":[{"command":"npx prettier --write（変更した Markdown 8 ファイル）","status":"passed","summary":"cli の sample 7 文書と個票を整形した。最後の編集の後、cli の 7 文書は --check で整形済みと確かめ、個票は --write で整形し直した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全 dct が OK。警告は今回変えていない文書の based_on を検証する文書が見つからないというものだけ"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変更したが、project リポジトリに script がない","reason":"project リポジトリの package.json に validate:history-links の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

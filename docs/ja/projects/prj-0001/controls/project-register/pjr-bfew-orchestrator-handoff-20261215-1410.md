@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-bfew-orchestrator-handoff-20261215-1410
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-15T14:10:03Z"
   due_on: null
+  completed_at: "2026-12-15T14:34:59Z"
+  conclusion: 新しいセッションのオーケストレーターが受け取り、CBT・nfr の grade の残りから再開する
 ---
 
 # PJR-BFEW オーケストレーターの引き継ぎ（2026-12-15 14:10 UTC）

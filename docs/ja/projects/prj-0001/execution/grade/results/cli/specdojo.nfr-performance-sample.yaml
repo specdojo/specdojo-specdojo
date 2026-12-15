@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-performance-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 95
-graded_at: "2026-12-15T10:07:47.376Z"
+score: 92
+graded_at: "2026-12-15T14:50:16.727Z"
 graded_by: sol-review-executor
-content_hash: f15147258b39f50d14822b9edc43dd7cfca7affb565041d74cc10b6857416907
+content_hash: 9f3bda9b70693585004cf21bbd08ce1882bf3882545b24c899d6225312fcd7b7
 categories:
   purpose:
     score: 100
@@ -23,9 +23,9 @@ categories:
   usability:
     score: 83
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 92
+    score: 83
   consistency:
     score: 100
 viewpoints:
@@ -69,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 3
+  minor: 4
   note: 0
 findings:
   - id: F001
@@ -112,9 +112,8 @@ findings:
     rule: vp-arc-conciseness
     line: 62
     anchor: >-
-      会計確定の P95 と処理量は [[specdojo:cbt-contracts-sample|契約一覧]] の既存の 2 行を使う。それ以外は本システム用の
-      `cbt-contracts`（未作成）の「サービスの品質」に行を置く例とする。テスト名と結果の記録は [[specdojo:cbt-test-code-sample|テストの実装の決まり]]
-      に従う。基準値や負荷条件を変えたときは、次の表の文書を見直す。
+      会計確定の P95 と処理量は [[specdojo:cbt-contracts-sample|契約一覧]] の既存の 2 行を使い、それ以外は
+      `cbt-contracts`（未作成）の「サービスの品質」に行を置く例とする。テスト名と結果の記録は [[specdojo:cbt-test-code-sample|テストの実装の決まり]] に従う。
     message: >-
       会計確定のP95・処理量を既存の契約行で扱い、残りを未作成の `cbt-contracts`
       に置く説明は、72〜73行の表と重複している。この割り当てを表に集約し、本文にはテスト名・結果記録の参照など固有の情報を残すと、判断情報を失わずに簡潔にできる。
@@ -127,12 +126,23 @@ findings:
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理システム 性能要件"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 36%（1,691 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 36%（1,645 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 36%（1,691 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 36%（1,645 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F003
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 82
+    anchor: "| _UNDECIDED_: ピーク時の処理件数（販売実績がない）   | 60 件/時で試験し、試用開始後の販売記録で最大の 1 時間の件数を確かめて見直す  | `nfr-perf-001`〜`nfr-perf-003` |"
+    message: >-
+      ピーク時の処理件数が決まったときに直す要件IDが `nfr-perf-001`〜`nfr-perf-003` に限定されているが、54〜55行の `nfr-perf-004`・`nfr-perf-005`
+      も同じピーク負荷下で測定する。両要件を更新対象に含め、負荷変更時に対応する契約・テストの計測条件も見直せるようにする。
+    message_ja: >-
+      ピーク時の処理件数が決まったときに直す要件IDが `nfr-perf-001`〜`nfr-perf-003` に限定されているが、54〜55行の `nfr-perf-004`・`nfr-perf-005`
+      も同じピーク負荷下で測定する。両要件を更新対象に含め、負荷変更時に対応する契約・テストの計測条件も見直せるようにする。
+  - id: F004
     severity: minor
     rule: vp-qe-verifiability
     line: 56
@@ -143,9 +153,9 @@ findings:
       最も長い完了時間が基準以内。基準が `_UNDECIDED_` の間は暫定の判定で決める                                                  |
     message: 日次締め試験の「ピーク時の試行で1日分の記録」は、何時間・何件の販売記録と在庫・つけの記録を用意するかが定まらず、52行の1時間60件の試行から同じデータ量を再現できない。基準確定まで用いる暫定の1日分の件数または生成規則を明記する。
     message_ja: 日次締め試験の「ピーク時の試行で1日分の記録」は、何時間・何件の販売記録と在庫・つけの記録を用意するかが定まらず、52行の1時間60件の試行から同じデータ量を再現できない。基準確定まで用いる暫定の1日分の件数または生成規則を明記する。
-  - id: F004
+  - id: F005
     severity: minor
-    rule: vp-qe-verifiability
+    rule: vp-qe-kata-conformance
     line: 53
     anchor: >-
       | `nfr-perf-003`                 | `nfr-perf-001`
@@ -160,8 +170,8 @@ findings:
       `nfr-perf-003` の合格条件は送信件数と保存件数の一致だけなので、ある会計の欠落と別の会計の重複が相殺されても合格になる。参照先の `SAC-PERF-02`
       と同様に、送信した取引番号と保存記録を照合し、欠落・重複がともに0件であることを合格条件に加える。
 size_metrics:
-  characters: 4689
-  previous_characters: 4994
-  growth_ratio: 0.94
-  operations_characters: 1691
+  characters: 4530
+  previous_characters: 4689
+  growth_ratio: 0.97
+  operations_characters: 1645
   operations_ratio: 0.36

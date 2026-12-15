@@ -4,11 +4,11 @@ document: specdojo:opr-backup-restore-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-backup-restore-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 88
-graded_at: "2026-12-15T16:03:40.074Z"
+verdict: pass
+score: 92
+graded_at: "2026-12-15T16:26:54.004Z"
 graded_by: sol-review-executor
-content_hash: 2c83de28e0371584774bda90a78bddef9b9c8838550f899e835f70e363ecd44b
+content_hash: 0f01fc3136cf1e97262ab5fa30fde4d1cf03351adad5f12264d56630f94c0de2
 categories:
   purpose:
     score: 100
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 75
+    score: 92
   consistency:
     score: 75
 viewpoints:
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -103,8 +103,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 7
+  major: 0
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -143,18 +143,18 @@ findings:
     message: 復元と取得確認に使うホスティング環境の機能名または操作の入口（別紙への参照でも可）を一言示すと、第三者が復元手順を再現しやすくなる。
     message_ja: 復元と取得確認に使うホスティング環境の機能名または操作の入口（別紙への参照でも可）を一言示すと、第三者が復元手順を再現しやすくなる。
   - id: F005
-    severity: major
-    rule: vp-qe-verifiability
-    line: 90
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 116
     anchor: >-
-      | 在庫数が戻る                        | 復元したデータの商品ごとの在庫数と、前日の日次締めの記録の在庫数を比べる                     |
-      全商品で一致する                                                                                                       |
+      `opr-index` 参照。RTO・RPO・保管期間が決まって取得の頻度や保管の設定を変える場合は、`opr-index`
+      の運用変更作業に従う。承認者と実施条件は「アプリの版の更新」と同じとし、変更後の最初の夜間バックアップの成功表示を完了条件に加える。
     message: >-
-      本番復元の手順4と演習は在庫数を日次締め時点の記録と比べるが、参照先の opr-index
-      は日次締めの後に棚との在庫差を調整すると定めている。その調整後に取得した正常なバックアップも締め時点の在庫数とは一致せず、不合格になりうる。日次締め・在庫調整・バックアップ取得の順序と比較元をそろえ、取得時点の正しい在庫数を本番復元と演習の両方で判定できるようにする。
+      バックアップの取得頻度・保管設定の変更を opr-index
+      の運用変更作業へ委ねているが、参照先の戻し方は直前のアプリの版または変更前の価格に限られる。変更前の設定を残す方法と、変更後の初回取得に失敗した場合などに設定を戻す条件・操作、またはそれを扱う手順への参照を示す。
     message_ja: >-
-      本番復元の手順4と演習は在庫数を日次締め時点の記録と比べるが、参照先の opr-index
-      は日次締めの後に棚との在庫差を調整すると定めている。その調整後に取得した正常なバックアップも締め時点の在庫数とは一致せず、不合格になりうる。日次締め・在庫調整・バックアップ取得の順序と比較元をそろえ、取得時点の正しい在庫数を本番復元と演習の両方で判定できるようにする。
+      バックアップの取得頻度・保管設定の変更を opr-index
+      の運用変更作業へ委ねているが、参照先の戻し方は直前のアプリの版または変更前の価格に限られる。変更前の設定を残す方法と、変更後の初回取得に失敗した場合などに設定を戻す条件・操作、またはそれを扱う手順への参照を示す。
   - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
@@ -185,8 +185,8 @@ findings:
     message: 本番で販売・在庫・つけを各1件記録して確認する際、確認用データの入力条件と取り消し・原状回復が定義されていない。実取引を使う条件、または確認用の3件を取り消して在庫・つけ残高を戻す手順を示し、確認操作が営業記録に残らないようにする。
     message_ja: 本番で販売・在庫・つけを各1件記録して確認する際、確認用データの入力条件と取り消し・原状回復が定義されていない。実取引を使う条件、または確認用の3件を取り消して在庫・つけ残高を戻す手順を示し、確認操作が営業記録に残らないようにする。
 size_metrics:
-  characters: 6911
-  previous_characters: 6742
-  growth_ratio: 1.03
+  characters: 6990
+  previous_characters: 6911
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

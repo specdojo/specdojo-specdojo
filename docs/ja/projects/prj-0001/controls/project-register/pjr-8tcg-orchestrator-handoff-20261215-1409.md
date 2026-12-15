@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-15T14:09:41Z"
   due_on: null
+  completed_at: "2026-12-15T14:10:49Z"
+  conclusion: 同じ時刻に重複して作った handoff。PJR-BFEW を使う
 ---
 
 # PJR-8TCG オーケストレーターの引き継ぎ（2026-12-15 14:09 UTC）

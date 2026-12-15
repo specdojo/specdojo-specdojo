@@ -17,11 +17,13 @@ specdojo:
 
 ## 1. 引き継ぎ元と先
 
-_TODO_: どのセッション・どの LLM から、誰へ引き継ぐかを記載する。
+2026-12-15 の Claude Code（Opus 5.5）の対話のオーケストレーターのセッションから、利用者（indie）がリセットした後の新しいセッションのオーケストレーターへ引き継ぐ。
 
 ## 2. 有効な承認の範囲
 
-_TODO_: 夜の間に close してよい条件、使わない agent など、引き継ぎ先が従う承認の範囲を記載する。長く効くものは playbook や個票の入力へ移す。ない場合は `-` とする。
+- 利用者が「推奨で」「お願いします」と言った範囲は、起票 → 実行 → 確かめ → close → 手元の `--no-ff` の取り込みまで進めてよい。push・リリース・外部の設定・保護された設定・履歴の書き換え・好みの判断は、その都度聞く。
+- prj-0002 の作業はしない。
+- agy は SpecDojo の run に使ってよい（PJR-HB6X・PJR-X0TD。運用メモの「agent の使い分けと癖」を 12/15 に直した）。同時に 1 本まで。利用者は claude・codex・agy を混ぜて使うことを望んでいる。
 
 ## 3. 進行中
 
@@ -45,8 +47,18 @@ _TODO_: 夜の間に close してよい条件、使わない agent など、引�
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+- 0.18.0 を公開した（PJR-B4BP）。統括オーケストレーター・`orchestrator attach`・`register changes`・Contract-Based Testing の型を含む。
+- 残っている作業（優先の順）:
+  1. CBT・nfr の型の grade の残り（26 文書のうち 15 文書が済み）。同じ run-id で再開する: `npx specdojo grade run --target kata --run-id kata-cbt-k-and-592z-grade --project prj-0001 --in-place --commit --if-busy wait`（選んだ文書は run-id に残っている。足りなければ `tmp/orchestrator/runs/grade-cbt-final.sh` の `--path` を使う）。済んだ結果の needs-work と、PJR-592Z（review のまま）の close の判断もここで行う。
+  2. PJR-M6VJ（test-docs の CBT 向けの派生レポートの段 1、hard）。`--executor-by agy-opus-executor --fallback-executor-by opus-executor` で流す予定だった。
+  3. PJR-NBS8（grade の並列化、hard）。利用者は claude 3・codex 1・agy 2 で並べたい（agy は上限 1 に注意）。
+  4. PJR-DAD0 の残り（codex・opencode での attach、tmux、Mac・Windows の実際の端末でのキー操作と大きさの変更）。claude では確かめ済み。
+- `cbt-test-code` の rulebook が 6,485 字で 5,000 字を超えている（PJR-6RTB の対応結果）。grade の結果を見て分けるかを決める。
+- 作業用の worktree が残っている: `worktrees/cli-release-0.18.0`（`feature/prj-0001/release-v0.18.0`、取り込み済み）、`worktrees/prj-playbook-agy`（取り込み済み）、`worktrees/cli-feature-coordinator`（develop へ取り込み済み）。片付けてよい。
+- 間違えやすい点: `--depends-on` の先が review のままだと run が始まらない。同じ `docs/ja/specdojo` の範囲の run は並べると scope で止まる。grade は project ごとに 1 本ずつで、in-place の grade の最中は index に結果が載ったままになり、`register branch-merge` と統合を止める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-b4bp-release-v0-18-0|PJR-B4BP]]（0.18.0 のリリース）
+- [[prj-0001:pjr-m6vj-test-docs-cbt-stage1|PJR-M6VJ]]・[[prj-0001:pjr-nbs8-grade-parallel-graders|PJR-NBS8]]・[[prj-0001:pjr-dad0-attach-e2e-check|PJR-DAD0]]・[[prj-0001:pjr-592z-nfr-kata-rubric-v3|PJR-592Z]]
+- [[prj-0001:pjr-cmz2-cbt-gap-analysis|PJR-CMZ2]]（旧試験の型と CBT の突き合わせ）・[[prj-0001:pjr-6frm-test-docs-cbt-report-design|PJR-6FRM]]（派生レポートの設計）

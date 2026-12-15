@@ -1,0 +1,25 @@
+PJR-6FRM の段 1（入力の形と読み手）を cli に実装し、テストと個票を書きました。**テスト・型検査・ESLint は流しておらず、コードもまだ一度も実行していません。** 動くかどうかは親の検証で決まります。
+
+worktree には途中まで書かれた実装があったので、残りを足して仕上げました。git の差分表示が権限で止まったため、もとの変更との境目は確かめていません。
+
+## できたこと
+- **設定:** `kind` がなければ旧形式、`kind: cbt-report` と `version: 1` なら CBT 向けとして読みます。知らない値や、`catalogs`・`trace` との混在は、直すキーを示して止めます。
+- **表:** 契約一覧・要求の母集団・道筋の表を列名で読み、誤りはファイルと行で示します。
+- **収集一覧と実行の記録:** schema 2 つと読み手を足しました。
+- **終了コード:** CBT 向けの検査不能は 2、旧形式は 1 のままです。
+- **テスト:** sample の全行、誤りの場所、受入の例 E2・E9 を書きました。旧形式の既存テストは変えていません。
+
+CBT 向けの設定で `test-docs generate` を流すと、今は入力を読んだところで「レポートはまだ作れない」と示し、終了コード 2 で止まります。何も書き込みません。
+
+## 設計から変えた点と、表せないもの
+- 母集団の正本が契約一覧の表に移ったため、設定の `requirements` は `path`・`id`・`item_pattern` だけにしました。
+- 人が行うテストは記録の置き場だけを設定で表せます。対象の版と結果は、型に機械で読む書式がないため表せません。
+
+## 残っているもの
+誤って project の worktree に `tmp/ticket-placeholder.txt`（空行だけ）を作りました。「試行のファイルを作らない」という条件に反します。削除は権限で止まったので、worktree を片付けるときに消してください。commit には入りません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-6FRM の段 1 を cli の `src/test-docs/` に実装した。設定の `kind` の振り分け、CBT 向けの設定、契約一覧・母集団・道筋の表の読み取り、収集一覧と実行の記録の schema と読み手、共通部品の切り出し、終了コード 2 を含む。sample の全行、誤りの場所、E2・E9 のテストを書いた。テスト・型検査・ESLint は executor では流しておらず、コードも未実行のため、動作の確認は親の検証による。変更は cli の `src/test-docs/`、`tests/src/test-docs/`、`docs/specdojo/schemas/v1/test-inventory.schema.yaml`、`docs/specdojo/schemas/v1/test-run.schema.yaml`、`vitest.docs.config.ts` と、project の PJR-M6VJ の個票。worktree には途中までの実装があり、それに足して仕上げた。","handoff":["段 3: 母集団の表の文書 ID は `specdojo.id` の全体で持つ。tag の短縮 ID とは、要求文書の `fullId` と `docId` で結ぶ。母集団にも外すにもない項目（検討漏れ）の診断の種別は設計にないため、足すかを決める。","段 3: 置き場が入れ子の行に同じ契約名があるときの `ambiguous-contract` は、テストと結ぶときに判定する。","段 4: 実行の記録は schema と読み手だけを作った。`suites` の名前・環境との突き合わせ、導通テストでの `deployed_version` の必須、SHA-256 の確認は段 4 で行う。","段 4 の前に決めること: 人が行うテストの記録（K-01）の対象の版と結果は、型に機械で読む書式がないため設定と schema で表せない。読むなら `cbt-test-code` の型で「実施ごとの結果」の表の列を決める。決めるまでは記録のファイルの有無だけを示し、合格に数えない。","照合の外の置き場（K-07）は設定の `internal_tests` で表す。テストの実装の文書にある同じ置き場の行とは突き合わせない。","設計の「`requirements` は旧形式と同じ項目」は、K-08 で母集団の正本が契約一覧の表に移ったため、`path`・`id`・`item_pattern` だけに変えた。","今の `test-docs generate` は、CBT 向けの設定では入力を読んだ後、レポートをまだ作れないと示して終了コード 2 で止まる。段 5 で出力に置き換え、コマンドリファレンスと CHANGELOG に載せる。","後始末: executor が誤って project の worktree に `tmp/ticket-placeholder.txt`（空行だけ）を作った。完了条件の「試行のファイルを作らない」に反する。削除は権限で止まった。commit には入らないため、worktree を片付けるときに消す。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-m6vj-test-docs-cbt-stage1.md ../cli/src/test-docs ../cli/tests/src/test-docs ../cli/docs/specdojo/schemas/v1/test-inventory.schema.yaml ../cli/docs/specdojo/schemas/v1/test-run.schema.yaml ../cli/vitest.docs.config.ts","status":"passed","summary":"変更したファイルはすべて整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-m6vj-test-docs-cbt-stage1.md","status":"passed","summary":"個票に指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。`based_on` を検証する文書が見つからないという WARN は、この変更で触れていない成果物のもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリでは対象外","reason":"個票を変更した project リポジトリの `package.json` に `validate:history-links` の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

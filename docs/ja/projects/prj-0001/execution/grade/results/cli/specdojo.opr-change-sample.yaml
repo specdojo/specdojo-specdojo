@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opr-change-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-change-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 96
-graded_at: "2026-11-23T18:42:17.972Z"
-graded_by: sonnet-review-executor
-content_hash: 3bf2083a4cd00435cb10025a77216fe65bc0408d3cc46b5a68c9cf42ab3eb767
+score: 94
+graded_at: "2026-12-15T22:18:52.625Z"
+graded_by: sol-review-executor
+content_hash: 2eece50f69a11c7e38524baf7fdf84314a0ca339d1a6c23d7845f22c1c5aa18e
 categories:
   purpose:
     score: 100
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 100
+    score: 92
   consistency:
     score: 75
 viewpoints:
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 4
   note: 0
 findings:
   - id: F001
@@ -112,25 +112,34 @@ findings:
     rule: vp-dev-change-impact
     line: 87
     anchor: >-
-      ロールバック条件に当たったら、`DEV`
-      は原因を調べる前に直前の版や変更前の価格へ戻す。戻した後に適用の確認と同じ操作をして、変更前と同じく記録できれば戻しの完了とし、戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、適用前の手動バックアップから復元する。
+      ロールバック条件に当たったら、`DEV` は原因を調べる前に直前の版または変更前の価格へ戻す。戻した後、適用の手順の「確認」と同じ操作を同じ分担で行う。変更前と同じく記録できれば戻しの完了とし、`DEV`
+      が戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、適用前の手動バックアップから復元する。
     message: 手動バックアップから復元する手順の参照先（`opr-index` のバックアップ・リストア手順または `opr-backup-restore`）を明記し、導線表にも追加すると、変更が復元手順へ与える影響を追えるようになる。
     message_ja: 手動バックアップから復元する手順の参照先（`opr-index` のバックアップ・リストア手順または `opr-backup-restore`）を明記し、導線表にも追加すると、変更が復元手順へ与える影響を追えるようになる。
   - id: F002
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 81
-    anchor: "5. 適用: `DEV` が閉店後に、データの形が変わる版なら手動のバックアップを取ってから適用し、適用の開始・終了の時刻と版を変更記録に書く。"
-    message: 適用の手順 step 5 が「閉店後」としており、変更種別の表の緊急変更（営業時間中も可、電話承認）と矛盾する。緊急変更の例外（事前周知を省略、検証と承認の扱い）を明記すること。
-    message_ja: 適用の手順 step 5 が「閉店後」としており、変更種別の表の緊急変更（営業時間中も可、電話承認）と矛盾する。緊急変更の例外（事前周知を省略、検証と承認の扱い）を明記すること。
+    rule: vp-qe-verifiability
+    line: 72
+    anchor: "| 日次締めの金額や件数の計算が変わるか           | 締めの合計や差の出し方が変わる               | 翌朝の確認に日次締めの照合を加える |"
+    message: 日次締めの照合について、比較する期待値、確認する担当、一致しない場合の扱いを定め、翌朝の照合が終わるまで変更記録を完了にしないことを適用手順へ反映する必要がある。
+    message_ja: 日次締めの照合について、比較する期待値、確認する担当、一致しない場合の扱いを定め、翌朝の照合が終わるまで変更記録を完了にしないことを適用手順へ反映する必要がある。
   - id: F003
     severity: minor
+    rule: vp-qe-verifiability
+    line: 87
+    anchor: >-
+      ロールバック条件に当たったら、`DEV` は原因を調べる前に直前の版または変更前の価格へ戻す。戻した後、適用の手順の「確認」と同じ操作を同じ分担で行う。変更前と同じく記録できれば戻しの完了とし、`DEV`
+      が戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、適用前の手動バックアップから復元する。
+    message: 価格のロールバック後は、変更前の価格と一致することを完了条件にする必要がある。「確認」と同じ操作では変更後の変更記録との照合になり、「記録できれば」だけでは価格が戻ったことを判定できないため、比較元と合格条件を明記すること。
+    message_ja: 価格のロールバック後は、変更前の価格と一致することを完了条件にする必要がある。「確認」と同じ操作では変更後の変更記録との照合になり、「記録できれば」だけでは価格が戻ったことを判定できないため、比較元と合格条件を明記すること。
+  - id: F004
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 97
-    anchor: "`OPS` は、`opr-index` の月次点検で変更記録から集計した当月の変更件数・ロールバックの件数とその理由を `PO` へ報告する。"
-    message: >-
-      「変更の適用件数とロールバックの件数は `opr-index` の月次点検で集計する」とあるが、`opr-sample` の月次点検の行にその項目はない。集計の責任を本書の運用変更作業に寄せるか、`opr-index`
-      側に項目を追加すること。
-    message_ja: >-
-      「変更の適用件数とロールバックの件数は `opr-index` の月次点検で集計する」とあるが、`opr-sample` の月次点検の行にその項目はない。集計の責任を本書の運用変更作業に寄せるか、`opr-index`
-      側に項目を追加すること。
+    line: 81
+    anchor: "5. 適用: `DEV` が閉店後に適用し、開始・終了の時刻と版を変更記録に書く。データの形が変わる版は、適用の前に手動のバックアップを取る。"
+    message: 適用の手順 step 5 が「閉店後」としており、変更種別の表の緊急変更（営業時間中も可、電話承認）と矛盾する。緊急変更の例外（事前周知を省略、検証と承認の扱い）を明記すること。
+    message_ja: 適用の手順 step 5 が「閉店後」としており、変更種別の表の緊急変更（営業時間中も可、電話承認）と矛盾する。緊急変更の例外（事前周知を省略、検証と承認の扱い）を明記すること。
+size_metrics:
+  characters: 4463
+  operations_characters: 483
+  operations_ratio: 0.11

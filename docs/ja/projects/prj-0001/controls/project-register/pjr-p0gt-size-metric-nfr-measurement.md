@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-p0gt-size-metric-nfr-measurement
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-15T15:08:09Z"
+  completed_at: "2026-12-15T21:48:38Z"
+  conclusion: 案 C を採択。大きさの指標の数え方は変えず、手直しは評価者が行を挙げた重複だけを対象にする
   derived_from:
     - PJR-592Z
 ---

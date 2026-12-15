@@ -1,0 +1,18 @@
+2 回目の指摘の 4 件を cli の sample 6 件に反映しました。個票の対応結果にも追記しています。型の grade は再実行していないので、直った確認はまだありません。
+
+- **`nfr-availability-sample`:**
+  - **紙の控えの照合:** 控えの通し番号と転記した記録を一対一で照合し、未転記・重複が 0 件であることを判定に入れました。
+  - **切替の時期:** `opr-incident-sample` に揃えました。P1 で 30 分再開できなければ `PO` が紙へ切り替え、`PO` に 15 分以内に連絡がつかなければ店番担当が切り替えます。`_ASSUMPTION_` を付けています。
+  - **RTO・RPO:** RTO は、復元を伴うとき `opr-backup-restore-sample` の復元と照合を終えた後の記録再開を終点にしました。RPO の証跡は、バックアップの実行記録と、復元したデータの最新の販売記録の時刻です。
+  - **障害前の当日取引:** 別の証跡では戻さず、許容する損失と明示しました。`_ASSUMPTION_` を付けています。
+- **関連 sample:** `opr-incident-sample` の手順 5 を、通し番号での一対一の照合に揃えました。`opr-backup-restore-sample` は、RPO の行と復元手順 5 を、切替後の当日分だけ紙の控えから転記する形に揃えました。
+- **`nfr-integrity-sample`:** `nfr-int-003` を、過去の月の全販売記録との照合による重複検知にしました。前月と同じ取引番号を当月に送る月またぎの試験も足しています。
+- **`nfr-performance-sample`・`nfr-security-safety-sample`:** 運用・検証の章の再掲と説明文を削りました。要件の測定方法は変えていません。比率は文字数を再計測しておらず、30% 以下になったかは grade で確かめます。
+
+prettier は 6 文書に流しました。親の検証は runner が流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の指摘を cli の sample 6 件（availability・integrity・performance・security-safety と関連の opr-incident・opr-backup-restore）と個票の対応結果へ反映した。","handoff":["`nfr-availability-sample`: 紙への切替時期は `opr-incident-sample`（30 分で PO、15 分連絡不能で店番担当）に揃えた（_ASSUMPTION_）。","`nfr-availability-sample`: 障害前の当日取引は別の証跡で戻さず許容する損失とした（_ASSUMPTION_）。`opr-backup-restore-sample` の RPO の行と復元手順 5 を揃えた。","`nfr-performance-sample`・`nfr-security-safety-sample` の運用・検証の章の比率は文字数を再計測しておらず、型の grade の再実行（オーケストレーター）で確かめる。","型の grade の再実行は未実施（個票の作業内容 4 は open のまま）。"],"validations":[{"command":"npx prettier --write (cli の変更した sample 6 件)","status":"passed","summary":"6 文書を整形した"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

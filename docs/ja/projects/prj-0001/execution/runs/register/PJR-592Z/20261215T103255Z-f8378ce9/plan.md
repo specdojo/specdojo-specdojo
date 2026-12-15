@@ -68,4 +68,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 2026-12-15T10:22:52.345Z: `PJR-592Z` は `PJR-6RTB` の統合を待った。重複: `project:docs/ja/specdojo/rulebooks <> project:docs/ja/specdojo`。
 
+## 再開の指示（2026-12-15T10:40:48.633Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `cli:lint-md-changed` が MD056 で失敗した。`nfr-availability-sample.md` の 63 行目の表のセルで、wikilink の表示名の区切りの縦棒がエスケープされず列がずれている。表のセルの中の wikilink は `[[id\|表示名]]` と書く。ほかの表のセルの wikilink も同じか確かめて直す。親の検証は executor の後に runner が流す。流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

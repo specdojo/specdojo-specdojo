@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -38,14 +38,21 @@ attach が標準出力の resize でも大きさの変更を受けるように�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                        | 担当 | 状態 | メモ                                                         |
+| --- | ----------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| 1   | 標準出力の `resize` でも大きさの変更を受ける                | DEV  | done | `attach.ts` の `applyResize`。同じ大きさなら何もしない       |
+| 2   | 打ちかけを消してから通知までの 34 秒の原因を読み解く        | DEV  | done | 下の対応結果。コードの待ちは最大約 7 秒で、意図どおり        |
+| 3   | `orchestrator attach` を experimental にし CHANGELOG に足す | DEV  | done | `command-stability.ts`・コマンドリファレンスの表・Unreleased |
+| 4   | テストを足す                                                | DEV  | done | `attach.test.ts` に 2 件。attach と shared のテストは通過    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 大きさの変更: `cli:src/orchestrator/attach.ts` で `SIGWINCH` と標準出力の `resize` の両方を `applyResize` に束ねた。PTY とアイドル判定の行数を更新し、同じ大きさなら何もしない（二重の知らせは冪等）。終了時に購読を外す。`AttachOutput` に任意の `on`・`off` を足した。
+- 34 秒の読み解き: 試した設定は `--interval 5s --coalesce 5s`。消した後の待ちは、入力の静けさ 5 秒（`inputQuietMs`、最後のキーから。1 文字消すたびに数え直す）、出力の静けさ 2 秒（5 秒の中に収まる）、500ms ごとの確かめを 2 回続けて待ち受け（約 1 秒）の合計で、最大約 7 秒。まとめる時間（5 秒）は打っている間に過ぎており、監視の間隔は通知の待ちに入らない（`firstSeenAt` は一度付けば残る）。コードの待ちだけでは 34 秒にならず、設計の意図どおり。既存テスト（Ctrl+U の後、4 秒は入らず 6 秒で入る）と足したテスト（消去の後 4.9 秒は入らず、6.5 秒までに入る）が裏づける。34 秒は、起票の時点から数えた、または消す操作が長引いて 5 秒の静けさが数え直された、のどちらかが妥当。実地の計時は残っていないため断定せず、直しは入れない。
+- リリース準備: `command-stability.ts` に `"orchestrator attach": "experimental"` を足し、コマンドリファレンスの区分の表も合わせた。`CHANGELOG.md` の Unreleased に `orchestrator attach`・`register changes`・`doctor` の `node-pty` の確かめ・`node-pty` 1.2.0-beta.19（`optionalDependencies`）を足した。
+- 検証: attach と shared のテスト（691 件）が通過。親の検証は runner が流す。
+- 残課題: 34 秒の実機での再現と、Windows 実機での確かめは人の手。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 元の確かめ: `prj-0001:pjr-dad0-attach-e2e-check`

@@ -46,6 +46,19 @@ PJR-7MZC の後の grade で needs-work になった nfr の rulebook 2 件と s
 - 1 回目に pass した文書は変えない（関連する sample を揃える場合を除く）。
 - 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。
 
+3 回目（2026-12-15 の再 grade、run `kata-cbt-k-and-592z-grade` の指摘）:
+
+- 指摘の正本は、prj-0001 の grade の結果（`specdojo.nfr-availability-sample`・`specdojo.nfr-integrity-sample`・`specdojo.nfr-performance-sample`・`specdojo.nfr-security-safety-sample`・`specdojo.opr-backup-restore-sample`・`specdojo.opr-incident-sample` の各 YAML、`execution/grade/results/cli/` の下）とする。直すのは cli の `docs/ja/specdojo/samples/` のこの 6 文書と、`opd-index-sample.md` の復元後の転記の文だけとする。
+- 紙の控えの開始: 店番担当は、記録できないと気付いた直後から全販売を紙の販売控えに書く。30 分後の切替の判断は、紙を正式な記録にしてシステムへの記録を止める判断とし、転記と照合の対象は気付いた直後からの控えとする（`_ASSUMPTION_` を付ける）。`nfr-availability-sample` の概要・要件・未決事項と、`opr-incident-sample`・`opr-backup-restore-sample` の手順で、この開始条件と転記の対象が一致している（availability の F001・F006・F010、incident の F007・F013）。
+- 復旧時点の判定: 「最新の販売記録の時刻が日次締め以降」をやめ、復元した日次締めの記録（対象日と完了の状態）と、締めまでの販売件数・つけ残高の照合で決める。最後の販売が締めより前の日と、販売が 0 件の日でも正しく合否が決まる。`nfr-availability-sample` と `opr-backup-restore-sample` の演習の合格条件・不合格の扱いが同じ基準になっている（availability の F005、backup-restore の F004）。
+- RTO・RPO の起点・終点・証跡が、`nfr-availability-sample` と `opr-backup-restore-sample` で一致している。演習で測る範囲が本番の障害と違うときは、何を測り何を測らないかを書いている（availability の F008）。
+- 障害前の当日分: 復元で失う障害前の当日の取引は戻さず許容する損失とする。`opd-index-sample` の復元後の転記の文をこれに揃え、ほかの箇所は変えない（availability の F007・F009）。
+- 復元の手順: 復元で権限が戻ることへの対処（`opr-access-control-sample` の手順への参照と、`OPS` の確認の完了）を記録の再開の条件に入れている。1 つ前の世代へ戻すときの照合の基準と、前日の締めまで戻せないときに `PO` の判断へ戻す分岐がある（backup-restore の F006・F007）。
+- 簡潔さ: 結果の `vp-arc-conciseness` の minor が行を挙げて示した重複（availability の F002・F003、integrity の F001、performance の F001、security-safety の F004・F005）だけを参照に置き換える。運用・検証の章の比率の数字を下げる目的で、要件の測定方法・判定の記述を削ったり、見出しの名前を変えたり、ほかの章へ移したりしない。比率の指標が残ることは、この回の未達にしない。
+- `nfr-performance-sample` の F005（欠落と重複の相殺）と `nfr-security-safety-sample` の F009（期限後に停止した退任者の見逃し）は、合否を誤らせるため合わせて直す。それ以外の minor は直さず、対応結果に書かなくてよい。
+- 要件の基準の値、`_UNDECIDED_` の値は変えない。新しい業務の判断には `_ASSUMPTION_` を付け、対応結果に書く。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。試行のファイルを作らない。型の grade の再実行は、run の後にオーケストレーターが行う。
+
 ## 4. 作業内容
 
 | No  | 作業                                                       | 担当               | 状態 | メモ                                                    |

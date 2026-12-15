@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-11T22:16:06Z"
   due_on: null
+  completed_at: "2026-12-15T14:09:24Z"
+  conclusion: 12/15 のセッションで内容は引き継ぎ済み。新しい handoff に置き換える
 ---
 
 # PJR-W5TH オーケストレーターの引き継ぎ（2026-12-11 22:16 UTC）

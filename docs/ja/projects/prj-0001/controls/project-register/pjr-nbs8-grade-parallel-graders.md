@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-nbs8-grade-parallel-graders
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-15T12:44:18Z"
+  completed_at: "2026-12-15T16:44:49Z"
+  conclusion: grade run に --parallel と --by の繰り返しを実装し、cli の develop へ取り込んだ（未リリース）。project の CLI（0.17.1）では、次の版を入れるまで使えない
 ---
 
 # PJR-NBS8 grade run で複数の文書を評価役を振り分けて並べて評価できるようにする

@@ -43,14 +43,21 @@ cbt-consistency の rulebook と cbt-test-code の recipe・sample の major（�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                       | 担当               | 状態 | メモ                                                                                                                                            |
+| --- | ---------------------------------------------------------- | ------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `cbt-consistency` の rulebook の F002 を直す               | DEV                | done | 判断は「全体方針」の 1 か所に残し、記述ガイドと禁止事項は参照に置き換えた                                                                       |
+| 2   | `cbt-test-code` の recipe の F001・F003 を直す             | DEV                | done | 内部の部品の置き場は「テストの名前と契約」の問いに集約し、深掘り・レビューの重複を削った。人の記録の問いに項目と 4 状態と最新結果の判断を足した |
+| 3   | `cbt-test-code` の sample の F001・F002・F006・F008 を直す | DEV                | done | 版の変更は契機、実施は次の許可された時間帯とし、待つ間は合格に数えないと書いた                                                                  |
+| 4   | 型の grade の再実行                                        | オーケストレーター | open | executor は流さない。run の後にオーケストレーターが行う                                                                                         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 変更は cli の 3 文書だけ（`docs/ja/specdojo/rulebooks/cbt-consistency-rulebook.md`・`docs/ja/specdojo/recipes/cbt-test-code-recipe.md`・`docs/ja/specdojo/samples/cbt-test-code-sample.md`）。`status` は `draft` のまま。
+- recipe の本文は、足した分より削った分が多く、7,858 字を超えない見込み（概算で約 8 字減。字数の実測は親の検証かオーケストレーターの grade で確かめる）。
+- 残課題: minor（recipe の F004・F005、sample の F004・F005・F007、rulebook の F001・F003〜F005）は同じ箇所を直す場合以外は直していない。型の grade の再実行はオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `specdojo:cbt-consistency-rulebook`
+- `specdojo:cbt-test-code-recipe`
+- `specdojo:cbt-test-code-sample`

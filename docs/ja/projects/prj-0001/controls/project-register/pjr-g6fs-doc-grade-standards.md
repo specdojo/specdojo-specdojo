@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-g6fs-doc-grade-standards
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: rejected
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T14:43:03Z"
   due_on: null
+  completed_at: "2026-12-16T14:54:58Z"
+  conclusion: PJR-VD9B に置き換え、schedule の track doc-grade-1216 で文書ごとに進める
   derived_from:
     - PJR-C5HG
   commit_type: docs

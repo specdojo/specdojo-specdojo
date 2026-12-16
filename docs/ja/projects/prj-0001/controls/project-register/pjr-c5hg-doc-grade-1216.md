@@ -31,18 +31,10 @@ specdojo:
 
 ## 3. 範囲（track と domain）
 
-- track は `doc-grade-1216`。対象は cli の `docs/ja/specdojo/` の guide・standard・reference・philosophy のうち、非推奨でなく grade の記録がないもの（2026-12-16 の時点で 47 件）と、PJR-MJBS で分ける approach のリファレンスとする。
-- 子 todo は、採点の物差しになる standard を先に済ませ、その後に guide と reference を進める。
-- 採点する agent と直す agent は別のモデルにする。Claude の opus と agy の Gemini（carbon）を組み合わせる。
-
-| 子                        | 件数 | 採点                     | 手直し            |
-| ------------------------- | ---- | ------------------------ | ----------------- |
-| standard と philosophy    | 16   | `carbon-review-executor` | `opus-executor`   |
-| guide（はじめに・型・流） | 10   | `opus-review-executor`   | `carbon-executor` |
-| guide（技の運用）         | 9    | `opus-review-executor`   | `carbon-executor` |
-| guide（exec と schedule） | 8    | `carbon-review-executor` | `opus-executor`   |
-| reference                 | 5    | `opus-review-executor`   | `carbon-executor` |
-| 定期の採点に入れる        | -    | -                        | `opus-executor`   |
+- track は `doc-grade-1216`、domain は `framework-docs`。対象は cli の `docs/ja/specdojo/` の guide・standard・reference・philosophy のうち、非推奨でなく grade の記録がないもの（2026-12-16 の時点で 47 件）と、PJR-MJBS で分ける approach のリファレンスとする。
+- 登録簿の項目ではまとまりごとに直す形をやめ、成果物カタログに載せて schedule で 1 件ずつ進める（2026-12-16、indie の承認）。
+- 採点の物差しになる standard を先に採点して直し、その後に guide と reference を進める。
+- 直す agent と採点する agent は別のモデルにし、Claude の opus と agy の Gemini（carbon）を組み合わせる。
 
 対象外: 型（rulebook・recipe・sample・template）、英語の翻訳、規範の決まりそのものの変更。決まりを変えないと解けない指摘は、直さずに集めて利用者の判断に回す。
 

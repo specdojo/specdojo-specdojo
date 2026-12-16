@@ -103,6 +103,11 @@ PJR-SNAT で記録のパスを元の作業ツリーから数えるようにし�
 - 区分: Fixed
 - 文案: `grade run --worktree` で、プロダクトリポジトリの文書を採点できなくなっていた不具合（0.17.0 から）を直した。grader に渡す文書・rulebook・sample のパスと、採点の後の結果の読み取りが worktree から辿れず、すべて失敗していた。記録に残すパスは変わらない。
 
+### 5.5. オーケストレーターの確認（2026-12-16）
+
+- 実際の agent（`opus-review-executor`）で `grade run --worktree` を流し、cli の `opr-access-control-sample` を採点できた（pass、90 点）。plan に並ぶ 9 つのパスはすべて作業ツリーから開けた。
+- cli の develop へ取り込み（`7814229`）、型検査と関係するテストが通った。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-snat-grade-worktree-repo-path]]: 退行の元になった、記録のパスの数え方の変更。

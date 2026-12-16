@@ -1,0 +1,32 @@
+`test-docs` の CBT 派生レポートの段 5(出力と公開)を実装し、個票の作業内容と対応結果を埋めました。型検査・eslint・テスト・schema 検証は流しておらず、CLI の動作も確かめていません。合否は親の検証で決まります。
+
+**実装した内容**
+- `kind: cbt-report` の `test-docs generate` が、`cbt-report.json` と、その JSON だけから描く `cbt-report.md` を書きます。
+- `--check`、`--fail-on`、終了コード 0/1/2 は設計のとおりです。検査不能のときは何も書きません。
+- 段 4 の申し送りを受けて、`missing-attempt` と `run-error` の診断を足しました。テストに結べない失敗があるファイルの行は `all_passed` を偽にします。
+- 旧形式の `generate` は、生成できたときだけ標準エラーに非推奨の案内を 1 行出します。案内には「0.21.0 以降で外す」と書いています。
+
+**設計に足した主な点**
+- vitest の捕まえられなかった誤りも `run-error` に数えます。失敗の文面が出力に入るのを防ぐためです。
+- レポートのテストファイルが絶対パスなら、検査不能とします。
+- 残りの違いと理由は、個票の「設計に足したこと」にあります。
+
+**変更したファイル**
+- cli の新規ファイル:
+  - `src/test-docs/cbt/` の `report.ts`・`report-markdown.ts`・`generate.ts`
+  - `docs/specdojo/schemas/v1/cbt-report.schema.yaml`
+  - `tests/src/test-docs/cbt/` の `generate.test.ts`・`generate.integration.test.ts`
+- cli の既存ファイル:
+  - `src/test-docs/command.ts`
+  - `src/test-docs/cbt/` の `types.ts`・`run-report.ts`・`runs.ts`・`results.ts`・`match.ts`・`load.ts`・`evaluate.ts`・`repository-state.ts`
+  - 関連する既存テスト 4 ファイル
+  - `command-reference.md`・`deliverables-reference.md`
+- project: PJR-XJ16 の個票。CHANGELOG の文案も入れました。
+
+**検証**
+- 変更した文書の整形と `markdownlint` はエラーなしでした。コードも整形済みです。
+- `npx specdojo catalog validate` は全カタログが OK でした。`based_on` の対象文書が見つからないという警告は出ますが、今回変更したファイルに関するものはありません。
+
+<specdojo_executor_evidence>{"completion_status":"complete","final_message":"test-docs の CBT 派生レポートの段 5 を実装した。cbt-report.json と cbt-report.md の出力、JSON schema、--check・--fail-on・終了コード、missing-attempt と run-error、旧形式の非推奨の案内、E1〜E10 のテスト、コマンドリファレンス、個票の対応結果を書いた。型検査・eslint・テスト・schema 検証は executor では流しておらず、CLI の実動作も未確認で、合否は親の検証で決まる。","handoff":["executor の環境では CLI とテストを流せなかった。実物の vitest を使う通しのテストも、親の検証で初めて流れる。","コマンドリファレンスの GitHub Actions の例は、実際の CI で流していない。","テスト名は収集一覧のまま出力に載る。表駆動のテストの名前に具体値を書けば出力にも入るため、コマンドリファレンスに注意を書いた。","`run-error` は、ファイルが分からなければどの行の `all_passed` も変えない。既定では検査が失敗になるが、`--fail-on` で外したときは診断も読む必要がある。","`missing-attempt` は、1 回目に始まらなかったジョブを 2 回目で初めて流したときにも出る。記録だけでは紛失と見分けられない。","案内の版（0.21.0 以降）は段 5 を 0.19.0 で出す前提。出す版が変われば `command.ts`・コマンドリファレンス・個票の CHANGELOG の文案を直す。","作業内容の No 3（差分を読み、実物の入力で確かめて develop へ入れる）はオーケストレーターの担当のため open のまま。"],"validations":[{"command":"npx prettier --write（cli の src/test-docs・tests/src/test-docs・cbt-report.schema.yaml・command-reference.md・deliverables-reference.md、project の個票）","status":"passed","summary":"整形に成功した。","reason":""},{"command":"npx markdownlint（command-reference.md・deliverables-reference.md・個票）","status":"passed","summary":"エラーなし。","reason":""},{"command":"npx specdojo catalog validate","status":"passed","summary":"全カタログが OK。based_on の対象文書が見つからない警告は出るが、今回変更したファイルに関するものはない。","reason":""},{"command":"specdojo test-docs generate の手動実行","status":"not_run","summary":"CLI の実動作は確かめていない。","reason":"executor の環境で tsx による CLI の実行が許可されなかった。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票に Markdown リンクの記法がないことは grep で確かめた。","reason":"project の package.json にこの script がない。"}]}</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

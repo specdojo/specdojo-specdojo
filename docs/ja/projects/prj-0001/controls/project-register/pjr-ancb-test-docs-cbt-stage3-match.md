@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ancb-test-docs-cbt-stage3-match
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T13:08:32Z"
   due_on: null
+  completed_at: "2026-12-16T14:52:14Z"
+  conclusion: テストの一覧を契約一覧・道筋・要求と照合し、診断を返す処理を cli の develop に入れた
   derived_from:
     - PJR-6FRM
   commit_type: feat
@@ -48,11 +50,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                              | 担当               | 状態 | メモ                                                      |
-| --- | ------------------------------------------------- | ------------------ | ---- | --------------------------------------------------------- |
-| 1   | 完了条件の機能を実装する                          | DEV                | done | `cbt/match.ts`・`cbt/match-context.ts`                    |
-| 2   | 完了条件のテストを書く                            | DEV                | done | executor は流していない。合否は親の検証で決まる           |
-| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | open | executor は行えない。完了後にオーケストレーターが受け持つ |
+| No  | 作業                                              | 担当               | 状態 | メモ                                                         |
+| --- | ------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------ |
+| 1   | 完了条件の機能を実装する                          | DEV                | done | `cbt/match.ts`・`cbt/match-context.ts`                       |
+| 2   | 完了条件のテストを書く                            | DEV                | done | executor は流していない。合否は親の検証で決まる              |
+| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | done | 実物の入力で確かめ、cli の develop へ取り込んだ（`6d02c8a`） |
 
 ## 5. 対応結果
 
@@ -92,6 +94,12 @@ specdojo:
 - 段 4: `counted` が真でも、正本が未確定の行を含む。`all_passed` に数えるかは段 4 で決める。
 - 段 4: 道筋の行は、頻度のない導通テストの `suites` にだけ結ぶ。道筋の表に頻度の列がないため。
 - 段 5: 入れ子の置き場の `ambiguous-contract` では、テストをどちらの行にも結ばない。内側の行にほかのテストがなければ `contract-untested` も出る。
+
+### 5.4. オーケストレーターの確認（2026-12-16）
+
+- 見本の契約一覧・道筋と、cli 自身の実物の一覧（6,971 件）を照合し、一覧にない `describe`、同じ名前のテスト 41 件、収集されていないファイル 2 件を示した。
+- 申し送りの判断: 正本が未確定の行は `unknown-source` にせず（段 5 で直す）、`all_passed` にも数えない（段 4）。
+- cli の develop へ取り込み（`6d02c8a`）、型検査と関係するテストが通った。
 
 ## 6. 関連ドキュメント
 

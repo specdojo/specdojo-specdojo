@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dz5q-test-docs-cbt-stage2-collect
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T13:08:13Z"
   due_on: null
+  completed_at: "2026-12-16T14:51:23Z"
+  conclusion: vitest と Playwright のテストの一覧を集める test-docs collect を cli の develop に入れた
   derived_from:
     - PJR-6FRM
   commit_type: feat
@@ -53,7 +55,7 @@ test-docs collect で、vitest と Playwright のテストの一覧を道具に�
 | --- | ------------------------------------------------- | ------------------ | ---- | ---------------------------------------------------------------------- |
 | 1   | 完了条件の機能を実装する                          | DEV                | done | `cbt/collect.ts`・`cbt/collect-vitest.ts`・`cbt/collect-playwright.ts` |
 | 2   | 完了条件のテストを書く                            | DEV                | done | executor は流していない。合否は親の検証で決まる                        |
-| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | open | executor の後にオーケストレーターが行う                                |
+| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | done | 実物の入力で確かめ、cli の develop へ取り込んだ（`6d02c8a`）           |
 
 ## 5. 対応結果
 
@@ -92,6 +94,12 @@ test-docs collect で、vitest と Playwright のテストの一覧を道具に�
 - 未確認: Playwright の `repeatEach` が 2 以上の出力は、実物がなく確かめていない。
 - `dirty` は未追跡のファイルも数える。書き出し先を `.gitignore` に入れていないと、次の収集から真になる。そのときは原因のファイルを警告に出す。
 - 段 5: 上の制約と、vitest がテストのファイル・setup・globalSetup を読み込むことを、コマンドリファレンスに書く。
+
+### 5.5. オーケストレーターの確認（2026-12-16）
+
+- 実物の Playwright 1.66.0 の出力から 20 件を正しく集め、`.only`・分割・絞り込み・壊れた出力・実行結果は、どれも終了コード 2 で止まり書き込まなかった。
+- cli 自身の vitest から 6,971 件を 39 秒で集めた。
+- cli の develop へ取り込み（`6d02c8a`）、型検査と関係するテストが通った。
 
 ## 6. 関連ドキュメント
 

@@ -1,0 +1,57 @@
+---
+specdojo:
+  id: prj-0001:pjr-3t94-traceability-generated-view-docs
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  difficulty: easy
+  owner: DEV
+  registered_at: "2026-12-16T14:15:44Z"
+  due_on: null
+  commit_type: docs
+  commit_scope: docs
+---
+
+# PJR-3T94 トレーサビリティの対応表が自動生成であることと置き場の説明を、文書の間で揃える
+
+## 1. 概要
+
+対応表の置き場が成果物リファレンスとコマンドリファレンスで食い違うため、生成するビューであることと推奨の置き場を揃える
+
+## 2. 入力
+
+- 成果物リファレンスは controls/generated/traceability、コマンドリファレンスの例は docs/ja/specs/trace と書いている。indie は前者に揃える案を承認した
+- 2026-12-16、indie が起票から実行、cli の手元の develop への取り込み、close までを承認した。push とリリースは含まない
+
+## 3. 完了条件
+
+- 要求から仕様・テストへの対応表が、手で作る成果物ではなく生成するビューであることと、生成に使うコマンドが、成果物リファレンスのトレーサビリティの説明から読み取れる。要求→仕様は `specdojo trace specs`、要求→テストは Contract-Based Testing の型と派生レポートとする。
+- 派生レポートはまだ実装の途中のため、今の版で使えない機能を使えるように書かない。非推奨の `trc-requirements-to-tests` を勧めない。
+- 対応表の推奨の置き場が、成果物リファレンスの `controls/generated/traceability/`（プロジェクトの直下）に揃っている。コマンドリファレンスの `trace specs` の設定の例の `out`、`trc-requirements-to-specs-rulebook`、ディレクトリの配置の説明が食い違わない。出力先を設定の `out` で変えられることは残す。
+- 生成した対応表の ID の決まり（プロジェクト固有なら `<project-id>:` を付ける）が、上の置き場と合っている。
+- トラック設計ガイド、ドキュメント構成ガイド、ID・ファイル命名標準、全体概要ガイドを読み、対応表を手で編集する正本や独立したトラックのように読める記述があれば直している。なければ、確かめた文書を対応結果に書く。
+- 直すのは文書だけとする。`src/` とテストは変えない。
+- `CHANGELOG.md` は変えず、対応結果の「CHANGELOG に書く事項」に、区分と利用者向けの行の文案を書いている。
+- 英語の翻訳（`docs/en/`）、依存、`package.json` は変えない。試行のファイルを残さない。
+- 上に挙げた範囲の外を直す必要が出たら、直さずに対応結果へ書く。決めていないことが要るなら、推測で決めずに止める。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。grade は run の後にオーケストレーターが流す。
+
+## 4. 作業内容
+
+| No  | 作業                                                 | 担当               | 状態 | メモ |
+| --- | ---------------------------------------------------- | ------------------ | ---- | ---- |
+| 1   | 完了条件の内容を直す                                 | DEV                | open | -    |
+| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -47,15 +47,49 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                 | 担当               | 状態 | メモ |
-| --- | ---------------------------------------------------- | ------------------ | ---- | ---- |
-| 1   | 完了条件の内容を直す                                 | DEV                | open | -    |
-| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | -    |
+| No  | 作業                                                 | 担当               | 状態 | メモ                                                   |
+| --- | ---------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------ |
+| 1   | 完了条件の内容を直す                                 | DEV                | done | 決めたことは「対応結果」。テストの実行は親の検証が行う |
+| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | run の後の作業のため、executor は実行しない            |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`specdojo trace specs` が作る `trc-requirements-to-specs` から手で書く章をなくし、要求文書・仕様の文書・生成の設定だけから全体を作るようにした。変更はすべて cli リポジトリにある。
+
+- 生成（`src/trace/specs-render.ts`・`specs-generate.ts`・`specs-config.ts`・`specs-types.ts`）: 設定に `purpose`・`out_of_scope`（`target` と `reason`）・`status` を足した。「ギャップと対応方針」を「ギャップ」に改め、`充足` でない要求ごとの充足状況と理由、直し方・担当・期限を登録簿で管理する旨の文を出す。「変更履歴と更新ルール」はなくした。
+- 停止（`src/trace/specs-handwritten.ts`・`command.ts`）: 出力先に手書きの章が残っていれば、`--check` の有無によらず、書き込まずに終了コード 2 で止め、章ごとの移す先と流し直す手順を標準エラー出力に出す。
+- 型と文書: `trc-requirements-to-specs` の rulebook と sample、コマンドリファレンスの `trace specs` の節を新しい形に揃えた。
+- 検査の種別、`--fail-on` の既定、充足状況の判定、マトリクスの列は変えていない。
+
+### 5.1. 決めたこと
+
+- 「目的と適用範囲」は前の形と章の名前が同じため、章の冒頭に必ず置く定型の文（「本書は `specdojo trace specs` が…から作る」）で、生成した章と手書きの章を見分ける。設定の `purpose` を変えたときに、前の生成物を手書きと誤らないためである。
+- 前の形の仮置き（`_TODO_` で始まる行、未記入のギャップの表、`なし`）だけの章は、手書きとみなさず上書きする。ギャップの表は、1 行でも書き換えた列があれば手書きとして止める。
+- 停止の案内には、前の版の `status` が設定の値と違うときだけ、その旨も出す。手書きの章がなく `status` だけが違う文書は止めず、設定の値（既定は `draft`）になる。
+- 設定に `out_of_scope` を書かないときは「対象外の指定はない」と出し、母集団外の項目があれば「トレース対象の前提」を参照させる。
+- どの要求項目にも対応しない仕様は要求ではないため「ギャップ」には出さず、「トレースマトリクス」の 2 つ目の表に残した。
+
+### 5.2. テスト
+
+- `tests/src/trace/specs-generate.test.ts`: 前の版の有無で結果が同じこと、設定の目的・対象外・`status`、既定の文、ギャップの理由、手書きの章での停止（`--check` と終了コード 2 を含む）、仮置きだけの前の版の上書き、設定の誤りを足した。
+- `tests/src/trace/specs-sample.test.ts`（新規）: コマンドリファレンスの設定の例から生成した結果と sample が、`id` を除いて一致することを確かめる。文書を読むため `vitest.docs.config.ts` の対象にも足した。
+- 期待値を変えた既存のテスト: 「手書きの章と `status` を前の版から引き継ぐ」ことを期待する 1 件をやめ、前の版に影響されないことを確かめるテストに置き換えた。引き継ぎをなくしたため。
+
+### 5.3. 残課題
+
+- executor の環境では CLI とテストを実行していない。動きは親の検証（unit・docs）と、作業内容の 2 で確かめる。
+- 範囲の外のため直していない点: prj-0001 のカタログ `dct-test-specs.yaml` の `trc-requirements-to-specs` は `kind: work` のままである。手で書く章がなくなったため、`generated` に改めるかを判断する。
+- 型の grade は run の後にオーケストレーターが流す。
+- 作業用の `tmp/docs.py`・`tmp/trial.mjs` は、削除に承認が要り project の worktree に残った。commit の対象外で、worktree と一緒に消える。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Changed
+- 行の文案: `specdojo trace specs` は、要求から仕様へのトレース（`trc-requirements-to-specs`）の全体を、要求文書・仕様の文書・設定だけから生成します。前の版の章と `status` は引き継ぎません。目的は設定の `purpose`、対象外とその理由は `out_of_scope`、状態は `status`（既定は `draft`）に書きます。「ギャップと対応方針」は、充足していない要求の理由を示す「ギャップ」に変わり、「変更履歴と更新ルール」はなくなりました。出力先に手で書いた章が残っているときは、書き込まずに終了コード 2 で止まり、移す先を示します（PJR-9195）。
+- 区分: Changed
+- 行の文案: `trc-requirements-to-specs` の rulebook と sample を、手で書く章のない形に改めました（PJR-9195）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-9937-trc-specs-generated|PJR-9937 要求→仕様のトレースを、仕様の文書の relations.satisfies から生成できるようにする]]
+- 影響先: [[specdojo:trc-requirements-to-specs-rulebook|トレーサビリティ（要求→仕様）作成ルール]]、[[specdojo:trc-requirements-to-specs-sample|駄菓子屋きぬや 要求と仕様の対応（初期リリース）]]、[[specdojo:command-reference|CLIコマンドリファレンス]]

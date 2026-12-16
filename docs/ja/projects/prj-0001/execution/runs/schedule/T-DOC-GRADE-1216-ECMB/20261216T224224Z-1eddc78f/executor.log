@@ -1,0 +1,73 @@
+確認の結果、verdict は **`incomplete`** を推します。前段の磨き込み自体に問題はありません。ただし、最新の grade が完了条件 4 件のうち 3 件（DC-001・DC-002・DC-004）を未充足と判定しています。
+
+## 評価結果の確認
+
+- 鮮度は、`npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/rulebook-authoring-standard.md` に `--changed-only` と `--dependency-changed` を付けて確かめました。どちらも、最初と verdict を決める直前の 2 回とも出力なしで、評価結果は最新です。
+- `--incomplete` も出力なしでした。オプションなしでは対象のパスが出るため、パスの指定違いによる空出力ではありません。
+- 対象文書の SHA-256（`5cba1fed…`）は、サイドカーの `content_hash` と一致します。
+- grade は `needs-work`、89 点（前回 84 点）です。finding は blocker 0、major 1（前回 3）、minor 10（前回 12）です。
+- `done_criteria` は 1/4 充足で、充足は DC-003 だけです。
+
+## 判断根拠
+
+**直す前の版との比較**
+- `node_modules/specdojo` の同じ文書は、SHA-256（`fb5c0030…`）が前回の grade の `content_hash` と一致します。これを直す前の版として差分を取りました。
+- 変更は plan の範囲内で、`id`・`status`・見出しの名前は変わっていません。
+
+**直した箇所と実装・正本の照合（いずれも一致）**
+- `includes` の説明（ID 配列、自分自身は含めない、1 段だけ）は、`rulebook-frontmatter.schema.yaml` と `cli:src/kata/kata.ts` の `declaredIncludeIds` に合います。
+- ID 規則の参照先 `型の文書のID`・`型の文書のlocal-id` は、ID・ファイル命名標準に実在します。
+- 削った `type` 照合の詳細は、ドキュメントメタ情報標準の `共通原則` にあります。
+- `サンプル` 章の経過措置は廃止されました。`docs/ja/specdojo/rulebooks` に該当章は 0 件で、実態に合います。
+
+**決まりの意味と情報の欠落**
+- `禁止事項` から除いた 7 行の規則は、`見出しレベルと章番号の原則`・`標準章構成`（`章の名前` を含む）・`記述ガイド` に残っています。
+- 意味の変更や、判断に要る情報の欠落は見つかりませんでした。
+
+**先行タスク `T-DOC-GRADE-1216-CRQ6` の実行記録**
+- 変更は対象文書 1 件だけです。
+- runner の検査は、適用対象がすべて `passed`、残りは変更種別による `not_applicable` です。
+
+**前回の指摘 15 件の扱い**
+- 前回の F011（`基本方針` の章がない）を修正不要とした判断は妥当です。`standard-authoring-standard.md` の例外規定に合います。
+- 前回の F007 は判断待ちのまま、今回の F007 として残っています。
+
+## 未充足事項・改善指示
+
+残った finding の本文は、どれも直す前の版からあったものです。前段の修正が生んだものではありません。
+
+| 分類 | finding | 完了条件 | 指示 |
+| --- | --- | --- | --- |
+| 直し漏れ | F001 | DC-001・DC-004 | `deliverable_type`・`status`・`target_format` の許可値の列挙を削り、正本への参照にする |
+| 直し漏れ | F008 | DC-001 | 「2 章」を `位置づけ系の章` に改める（2 か所） |
+| 直し漏れ | F004 | DC-002 | 観点定義への ID 追加と検証の対象を、`rulebooks/` 直下の同梱 rulebook に限ると書く |
+| 直し漏れ | F002 | DC-004 | index と `project` の分類規則の再掲を削り、記法部品も種別を宣言する規則だけを残す |
+| 直し漏れ | F003 | DC-004 | 共通事項を上位の SSOT とする方針を 1 か所にまとめる |
+| 直し漏れ | F005・F010 | 直結しない | `lint:fm`・`lint:md` の実行を 1 行で示す。共通ラベルのコロンの要否を `standard-authoring-standard.md` にそろえる |
+| 直し漏れ（集約） | F006 | DC-001・DC-002・DC-004 | 上の F001〜F004・F008 を直せば解消する見込み |
+| 判断が要る | F007 | 直結しない | 必須の章を省略できるかを決める |
+| 判断が要る | F009 | 直結しない | 各 rulebook に書く役割分担の範囲を決める |
+| 誤検出 | F011（major） | 直結しない | 文書の修正は不要 |
+
+- **F004**: `collectRulebookIds` は指定ディレクトリの直下しか読まず、指摘は実装と合います。
+- **F007**: `cnd-mermaid`・`cxd-mermaid`・`cpd-mermaid` の各 rulebook は、必須の 3 章を持っていません。選択肢は次の 3 つです。
+  - (A) 省略は `任意` の章だけとし、3 件に章を足す。
+  - (B) 省略は `任意` の章だけとし、`includes` で適用する記法の rulebook を例外とする。
+  - (C) 必須の章も、理由を書けば省略できるとする。
+- **F009**: 選択肢は次の 2 つです。
+  - (A) 系統固有の追従対象と、共通の分担と異なる担当だけを書く。
+  - (B) 系統ごとに役割分担をすべて書く。
+- **F011**: 該当行は共通ラベルの定義で、インラインコードになっています。`cli:src/grade/plan.ts` の検査がインラインコードを除かずに `_TODO_`・`_ASSUMPTION_` を探すため検出されます。直すなら検査側です。
+
+## approach に応じた確認
+
+- fully-guided の磨き込みは、対象文書に行われています。
+- rulebook・recipe・sample は `_MISSING_` で、その扱いは先行 result に残っています。対象は standard で、型の整備は求めません。
+
+## 確認できなかった範囲
+
+- 製品リポジトリの git 履歴と作業ツリーの状態は、コマンドに承認が要るため見ていません。対象外の変更がないことは、先行タスクの evidence の `changes` と `diff_summary` で確かめました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の推奨 verdict は `incomplete`。評価結果は最新（`--changed-only`・`--dependency-changed` は最初と判断直前の 2 回とも出力なし、`--incomplete` も出力なし、対象文書の SHA-256 が `content_hash` と一致）。grade は `needs-work`、89 点（前回 84 点）、blocker 0 / major 1 / minor 10。`done_criteria` は 1/4 充足で、DC-001・DC-002・DC-004 が未充足のため完了条件を満たさない。直す前の版（`node_modules/specdojo` の同文書。SHA-256 が前回の `content_hash` と一致）と比べ、前段の修正は schema・`cli:src/kata/kata.ts`・ID・ファイル命名標準・ドキュメントメタ情報標準と合い、決まりの意味の変更や判断に要る情報の欠落は見つからなかった。`id`・`status`・見出しの名前も変わっていない。先行タスク T-DOC-GRADE-1216-CRQ6 の変更は対象文書 1 件で、適用対象の runner 検査はすべて passed。残った finding の本文は、どれも直す前の版からあったもの。分類: 直し漏れ = F001・F002・F003・F004・F005・F008・F010 と集約の F006、判断が要る = F007・F009、誤検出 = F011（共通ラベルの定義のインラインコードを `cli:src/grade/plan.ts` の検査が未解決の目印として検出）。approach の確認: fully-guided の磨き込みは行われており、rulebook・recipe・sample の `_MISSING_` の扱いは先行 result に記録がある。確認できなかった範囲: 製品リポジトリの git 履歴と作業ツリーの状態（コマンドに承認が要るため）。対象外の変更がないことは先行タスクの evidence の `changes` と `diff_summary` で確かめた。","handoff":["直し漏れ（完了条件に直結。再計画の対象）: F001 は `deliverable_type`・`status`・`target_format` の許可値の列挙を削り、schema とドキュメントメタ情報標準への参照にする（DC-001・DC-004）。F008 は「2 章」を `位置づけ系の章` に改める（2 か所、DC-001）。F004 は `pm-review-viewpoints.yaml` への ID 追加と検証の対象を `docs/ja/specdojo/rulebooks/` 直下の同梱 rulebook に限ると明記する（DC-002）。F002 は index と `project` の分類規則の再掲を削り、記法部品も種別を宣言する規則だけを残す（DC-004）。F003 は共通事項を上位の SSOT とする方針を 1 か所にまとめる（DC-004）。F006 はこれらの集約で、5 件を直せば解消する見込み。","直し漏れ（完了条件には直結しない）: F005 は `運用ルール` に `npm run lint:fm` と `npm run lint:md` の実行を 1 行で示す。F010 は共通ラベルのコロンの要否を `standard-authoring-standard.md` の `記述ガイド` にそろえる（`_CONTEXT_:` だけコロン必須）。","判断が要る F007: `標準章構成` の「不要な章は省略可」と、表の必須（○）の指定が食い違う。`cnd-mermaid-rulebook`・`cxd-mermaid-rulebook`・`cpd-mermaid-rulebook` は `ファイル命名・ID規則`・`本文要件`・`記述ガイド` を持たないことを確認した。選択肢は (A) 省略は `任意` の章だけとし 3 件に章を足す、(B) 省略は `任意` の章だけとし `includes` で適用する記法の rulebook を例外とする、(C) 必須の章も理由を書けば省略できると明記する。","判断が要る F009: 改訂・廃止の担当 Role code はドキュメントメタ情報標準に従うとする記述と、各 rulebook が役割分担を定義するとする記述の境界が決まっていない。選択肢は (A) rulebook には系統固有の追従対象と、共通の分担と異なる担当だけを書く、(B) 系統ごとに役割分担をすべて書く。rulebook に求める記載の範囲が変わるため、人の判断を受けてから直す。","誤検出 F011（major）: 該当行は共通ラベルの定義で、インラインコードになっている。`cli:src/grade/plan.ts` の `vp-qe-config-validity` の機械検査が、インラインコードを除かずに `_TODO_`・`_ASSUMPTION_` を探すために出る。文書の修正は不要。検査側でコード例を除く改善は、別の項目として起票を検討する。","他文書の追従候補: `sample-authoring-standard.md` に、対応 rulebook の `本文構成（標準テンプレ）` に従うという古い章名の参照が残ることを確認した。現行の章名は `本文要件`。本タスクの対象外。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/rulebook-authoring-standard.md --changed-only","status":"passed","summary":"最初と判断直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/rulebook-authoring-standard.md --dependency-changed","status":"passed","summary":"最初と判断直前の 2 回とも出力なし。依存の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/rulebook-authoring-standard.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了済み"}]}
+</specdojo_executor_evidence>

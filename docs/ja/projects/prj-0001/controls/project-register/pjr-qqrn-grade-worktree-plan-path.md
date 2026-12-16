@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -59,8 +59,52 @@ PJR-SNAT で記録のパスを元の作業ツリーから数えるようにし�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+記録に残すパスと、作業ディレクトリから開くパスを分けた。変更は cli の `src/grade/` と `tests/src/grade/` だけで、依存と `package.json` は変えていない。
+
+- `repoRelativePath`: 記録・照合・表示用。従来どおり元の作業ツリーから数える。
+- `workingRelativePath`（新設）: 作業ディレクトリから数える。agent に渡すパスと git に渡すパスに使う。
+- `resolveRecordPath`（新設）: 記録のパスを、worktree から開ける絶対パスへ戻す。`resolveSafeMarkdownPath` も、記録のパスをこの関数で解決する。
+
+観測した失敗のうち、plan のパスが開けない件のほかに、runner の側にも次の 3 つがあり、合わせて直した。
+
+- 採点の反映の後に結果を読み直すとき、記録のパスを worktree から開いて `ENOENT` になる。
+- 回答の検証で文書のメタ情報を読めず、`document_kinds` を持つ観点の組が plan とずれる。
+- `--incomplete` で、前の失敗の状態を記録のパスで引けず、プロダクトリポジトリの文書を拾えない。
+
+### 5.2. パスを使う箇所の分け方
+
+| 用途                       | 箇所                                                                                                                                                                              | 使うもの                                       |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| 記録・照合                 | 結果・完了条件・失敗の状態・`run.json` の文書のパス、plan と完了条件のファイル名と ID のハッシュ、完了条件と `--kata` の結果を引くキー、`grade apply` の対象の照合、reporter plan | `repoRelativePath`                             |
+| 表示                       | エラー文の文書名、翻訳用コマンドの出力、文書の種類の判定（文字列だけを見る）                                                                                                      | `repoRelativePath`                             |
+| executor が読む            | executor plan の評価対象・参考資料（rulebook・sample など）・良い実例・埋め込み資料の見出し・表題                                                                                 | `workingRelativePath`                          |
+| runner が開く・git に渡す  | plan ファイルのパス、反映で変えたファイル、失敗の状態のファイル、`grade list` の一覧                                                                                              | `workingRelativePath`                          |
+| 記録のパスから文書を開く   | `run.ts` の採点の前後の読み取り、`apply.ts` の回答の検証、`pipeline-state.ts` の状態の照合、`command-apply.ts` の照合                                                             | `resolveSafeMarkdownPath`・`resolveRecordPath` |
+| 記録のパスを経由しなくした | `markdown.ts`・`command-inspect.ts`・`command-apply.ts` の結果の読み取り                                                                                                          | 絶対パス                                       |
+
+戻り値を作業ディレクトリからそのまま開く箇所は残っていない。reporter plan は文書を開かず、JSON の `path` が記録のパスと照合されるため、記録のパスのままにした。`--in-place` では 2 つの数え方が同じ値になり、plan と記録の内容は変わらない。
+
+### 5.3. 確認
+
+テストは追加したが、executor では流していない（`typecheck`・`lint-ts`・`test-unit`・`test-integration` は親の検証で流れる）。
+
+- `run-worktree-paths.integration.test.ts`（新設）: 実際の worktree で採点し、並列 1 と 2 のそれぞれで次を見る。
+  - plan に並ぶ文書が、プロダクトリポジトリと project のリポジトリの両方で、worktree から正しい実体に解決できる。
+  - 結果と完了条件のファイル名と中身が、採点の時刻を除いて `--in-place` と一致する。
+  - 文書の埋め込みと、失敗の後の `--incomplete` での拾い直しが worktree で動く（並列 1 だけ）。
+- `record-root.test.ts`: 2 つの数え方と、記録のパスから実体へ戻す変換を見る。
+
+実際の agent での `grade run --worktree` の確かめは、run の後にオーケストレーターが行う。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `grade run --worktree` で、プロダクトリポジトリの文書を採点できなくなっていた不具合（0.17.0 から）を直した。grader に渡す文書・rulebook・sample のパスと、採点の後の結果の読み取りが worktree から辿れず、すべて失敗していた。記録に残すパスは変わらない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-snat-grade-worktree-repo-path]]: 退行の元になった、記録のパスの数え方の変更。
+- [[prj-0001:pjr-aby4-kata-wave-3]]: 失敗を観測した採点。
+- [[prj-0001:pjr-nbs8-grade-parallel-graders]]: 並列の採点。

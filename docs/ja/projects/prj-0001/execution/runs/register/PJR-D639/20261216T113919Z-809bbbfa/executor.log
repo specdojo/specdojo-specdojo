@@ -1,0 +1,21 @@
+`orchestrator attach` の不具合 2 点を直しました。単体テスト・型検査・lint は親の検証に任せるため流しておらず、直した動きはコードを読んで確かめただけです。
+
+**直した内容**
+- **待ち受けの見分け**: claude の入力欄の上の罫線に限り、右端の名前（日本語や空白を含む）を許しました。処理中・承認の確認の型と、codex・opencode の型は変えていません。
+- **端末の自動応答**: OSC・DCS・APC などの応答と CSI の応答を、塊に分かれて届いた場合も打った文字に数えません。
+- **Enter と Esc**: kitty のキーの報告で届く修飾なしの Enter は、数を 0 に戻します。Esc だけを押した後に打った文字も数えます。
+
+**変更ファイル**
+- `cli:src/orchestrator/attach-idle.ts`
+- `cli:tests/src/orchestrator/attach.test.ts`（2.1.348 の録りと、tmux の応答を合わせたテストを追加）
+- `cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`
+- `cli:CHANGELOG.md`
+- PJR-D639 の個票（作業内容と対応結果）
+
+`--agent` つき・tmux の中での実地の確かめ（個票の作業 3）は、オーケストレーターの担当として `open` のまま残しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"claude の入力欄の上の罫線の右端に名前が付いた画面を待ち受けと見分け、端末の自動応答（OSC・DCS・APC など・CSI）を塊に分かれて届いた場合も打った文字に数えないようにした。kitty の修飾なしの Enter は数を 0 に戻し、Esc の後に打った文字も数える。変更ファイルは cli:src/orchestrator/attach-idle.ts、cli:tests/src/orchestrator/attach.test.ts、cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md、cli:CHANGELOG.md と PJR-D639 の個票。単体テスト・型検査・lint は executor では流しておらず、親の検証で確かめる。","handoff":["`--agent` つき・tmux の中で通知が入ることの実地の確かめ（個票の作業 3）は、run の後にオーケストレーターが行う。個票では `open` のまま残した。","応答が届いた時刻は今までどおり最後の入力の時刻に含める。端末の応答・フォーカス・マウスの報告の後も 5 秒は注入しない。","kitty のキーの報告で届く Ctrl+C（`ESC [ 99;5 u`）と Ctrl+U（`ESC [ 117;5 u`）は、今までと同じく数を 0 に戻さない。報告で送る端末では、下書きを Ctrl+U で消しても次の Enter まで通知が入らない。直すかは実地の確かめの後に決める。","claude 2.1.348 の録りは待ち受けの 1 つだけで、処理中と承認の確認は 2.1.341 の録りで確かめた型のまま。"],"validations":[{"command":"npx prettier --write cli:src/orchestrator/attach-idle.ts cli:tests/src/orchestrator/attach.test.ts cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md cli:CHANGELOG.md","status":"passed","summary":"4 ファイルを整形した。guide の表の列幅だけが変わった"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-d639-attach-idle-agent-label.md","status":"passed","summary":"個票を整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。対象の文書が見つからないという警告は、このタスクで変えていないカタログの行に対するもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"個票のある project リポジトリの package.json に `validate:history-links` script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

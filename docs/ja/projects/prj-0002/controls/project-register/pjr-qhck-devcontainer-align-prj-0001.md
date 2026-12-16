@@ -30,13 +30,18 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `.devcontainer` の内容が `project/prj-0001/develop` と一致し、`git diff` で差が出ない。
+- `.devcontainer` に `specdojo-prj-0002/packages` と `terrastruct.d2` の記述が残っていない。
+- `devcontainer.json` を JSONC として読み込め、`prepare-workspace-volumes.sh` が `bash -n` の構文の検査を通る。
+- dev container を作り直した後、`packages/` が作られず、`git status` に `packages` の差分が出ない（利用者が作り直し、オーケストレーターが確かめる）。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                           | 担当                  | 状態 | メモ                                           |
+| --- | -------------------------------------------------------------- | --------------------- | ---- | ---------------------------------------------- |
+| 1   | `.devcontainer` の 2 ファイルを prj-0001 の develop に合わせる | specdojo-orchestrator | open | 保護された設定。利用者の承認済み（2026-12-16） |
+| 2   | dev container を作り直す                                       | 利用者                | open | 作業 1 の取り込みの後                          |
+| 3   | 作り直した後の `packages` の有無と差分を確かめる               | specdojo-orchestrator | open | -                                              |
 
 ## 5. 対応結果
 
@@ -44,4 +49,4 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-dad0-attach-e2e-check|PJR-DAD0]]（起票の元）

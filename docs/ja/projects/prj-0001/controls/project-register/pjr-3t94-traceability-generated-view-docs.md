@@ -43,15 +43,46 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                 | 担当               | 状態 | メモ |
-| --- | ---------------------------------------------------- | ------------------ | ---- | ---- |
-| 1   | 完了条件の内容を直す                                 | DEV                | open | -    |
-| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | -    |
+| No  | 作業                                                 | 担当               | 状態 | メモ                                                            |
+| --- | ---------------------------------------------------- | ------------------ | ---- | --------------------------------------------------------------- |
+| 1   | 完了条件の内容を直す                                 | DEV                | done | cli の文書 4 件を直した                                         |
+| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | run の後にオーケストレーターが行うため、executor では実行しない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+直した cli の文書は次の 4 件である。
+
+- [[specdojo:deliverables-reference|成果物リファレンス]]: 対応表が手で作る成果物ではなく生成する派生ビューであることを明記した。要求→仕様は `specdojo trace specs`、要求→テストは Contract-Based Testing の型とし、派生レポートは実装中で今の版では生成できないと書いた。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]: `trace specs` の設定の例の `out` を `controls/generated/traceability/` に変え、`id` に `<project-id>:` を付けることと、`out` で出力先を変えられることを書いた。
+- [[specdojo:trc-requirements-to-specs-rulebook|トレーサビリティ（要求→仕様）作成ルール]]: 推奨の置き場を足し、文書 ID の決まりを置き場に合わせた。
+- [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]: 「専用のサブディレクトリは作りません」が `traceability/` と食い違って読めたため、対象を旧 sch-assessment に限り、`traceability/` に置くことを書いた。
+
+設定の例の `id` は YAML のコメントで示した。例から生成した結果を sample と照合するテスト（`tests/src/trace/specs-sample.test.ts`）が、`<project-id>:` の付かない既定の `id` を前提とするためである。
+
+### 5.2. 確かめて変更しなかった文書
+
+- [[specdojo:track-design-guide|トラック設計ガイド]]: 独立トラックとせず、派生ビューとして生成すると書いてある。
+- [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]]: トレース表を ID 参照から導出する派生ビューとし、手編集の SSOT にしないと書いてある。
+- [[specdojo:specdojo-overview-guide|全体概要ガイド]]: 対応表を手で編集する正本や独立トラックとする記述はない。
+- [[specdojo:directory-layout-reference|ディレクトリ配置リファレンス]]: `controls/generated/traceability/` を生成する任意のビューの置き場としており、揃っている。
+- [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]: 対応表を派生ビューとし、手編集の SSOT を作らないと書いてある。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: 変更
+- 文案: 要求から仕様・テストへの対応表が手で作る成果物ではなく生成するビューであることを成果物リファレンスに明記し、推奨の置き場を `controls/generated/traceability/` に揃えました。コマンドリファレンスの `trace specs` の設定の例と、`trc-requirements-to-specs` の rulebook の置き場・文書 ID の説明も合わせています。出力先は今までどおり設定の `out` で変えられ、コマンドの動作は変わりません（PJR-3T94）。
+
+### 5.4. 残課題
+
+次の 3 件は範囲の外のため直していない。
+
+- prj-0001 の成果物カタログ（`dct-test-specs.yaml`）は、`trc-requirements-to-specs` を `080-test-specs/070-traceability/` の `kind: work` の成果物として宣言している（文書は未作成）。`out` をプロダクト仕様の置き場に変える形として rulebook では認められるが、推奨の置き場とは違う。宣言を外すか残すかを決める必要がある。
+- コマンドリファレンスの `test-docs generate` の例の `trace.out` は `docs/ja/projects/prj-0001/trc-requirements-to-tests.md` のままである。非推奨の型の生成の例のため、派生レポートの実装のときに見直す。
+- cli と本リポジトリの `.gitignore` は `docs/**/generated/*` を除外するため、推奨の置き場の対応表は Git に残らない。CI の新しい checkout で `trace specs --check` を使うなら、先に生成するか `out` を変える必要がある。対応表を追跡するかの決まりは、確かめた文書にはない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:cbt-test-code-rulebook|テストの実装（Contract-Based Testing）作成ルール]]
+- [[specdojo:cbt-consistency-rulebook|契約の整合性の確認（Contract-Based Testing）作成ルール]]

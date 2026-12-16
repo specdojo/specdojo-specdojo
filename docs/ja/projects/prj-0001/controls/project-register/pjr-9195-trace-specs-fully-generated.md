@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9195-trace-specs-fully-generated
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-16T14:16:01Z"
   due_on: null
+  completed_at: "2026-12-16T15:53:07Z"
+  conclusion: trace specs の対応表から手で書く章をなくし、全体を自動生成にした
   commit_type: feat
   commit_scope: trace
 ---

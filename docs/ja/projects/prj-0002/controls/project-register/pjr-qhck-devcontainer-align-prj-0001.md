@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-qhck-devcontainer-align-prj-0001
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-15T23:05:45Z"
+  completed_at: "2026-12-16T13:11:59Z"
+  conclusion: prj-0002 の .devcontainer を prj-0001 と同じ内容に直した（packages のマウント 3 つを外し、D2 の拡張を d2lang.d2lang に替えた）
   derived_from:
     - prj-0001:PJR-DAD0
 ---

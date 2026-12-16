@@ -1,0 +1,24 @@
+PJR-GDS0 の実装・テスト・個票の更新を終えました。隣の project のリポジトリにある grade の記録を見つけ、要約を折りたたみで出して指摘の中身も見られます。ただし、サイト全体の組み立てとブラウザーでの表示は、この環境では許可されず確かめていません。
+
+**変更ファイル**
+- `cli:packages/docs-site/.vitepress/grade-records.ts`（新規）：記録の索引、YAML としての読み取り、`document` と `path` の照合、変更の有無の判定、警告
+- `cli:packages/docs-site/.vitepress/theme/grade-summary-view.ts`（新規）：組み立て側と表示側で共有する形と文言
+- `cli:packages/docs-site/.vitepress/theme/GradeSummary.vue`：折りたたみと指摘の一覧
+- `cli:packages/docs-site/.vitepress/config.mts`、`external-links.ts`：上の部品への差し替え
+- `cli:packages/docs-site/README.md`：記録の探し方と警告の説明
+- `cli:tests/packages/docs-site/grade-records.test.ts`（新規、20 件）
+- 個票 PJR-GDS0：対応結果、申し送り、CHANGELOG の文案
+
+**確認したこと**
+- 実際の記録 448 件のうち、文書が残っている 440 件で 434 件が一致しました。読めない記録は 0 件です。
+- 一致した 434 件のうち 242 件は「採点後に変更あり」と表示されます。
+- 一致しない 6 件は、記録のファイル名が旧 ID のままのものです。範囲外のため、直さずに個票へ書きました。
+
+**残っているもの**
+- 確認用のファイルが `tmp/gds0/`（Git の管理外）に残っています。削除が許可されなかったため、worktree と一緒に片付けてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"文書サイトが external_projects の project の grade の記録（リポジトリ名のフォルダーを含む）も読み、要約を折りたたみで表示して指摘の中身を出すようにした。記録は `document` と `path` の両方が一致するものだけを使う。実際の記録 448 件のうち、文書が残る 440 件で 434 件の一致を確かめた。サイト全体の組み立てとブラウザーでの表示は確かめていない。","handoff":["取り込みの前後に cli で `npm run docs:build` を 1 回流し、型の文書のページで、要約の表示、キーボードでの開閉、検索と目次に指摘の文が混ざらないことを確かめる。executor の権限ではサイトの組み立てを起動できなかった。","記録 6 件（`bdd-register-entry`・`ccd-project-planning`・`cdt-register-type`・`ifx-file-agent-evidence`・`ifx-index`・`stsd-deliverable`）は、ファイル名が旧 ID の `prj-0001.<id>.yaml` のままで、CLI の命名の規則でも引けない。docs-site では救わず、記録の改名か再採点を別の項目で扱う。","一致した 434 件のうち 242 件は、採点の後に文書が変わっているため「採点後に変更あり」と表示される。","自分のリポジトリの `results/` の下のリポジトリ名のフォルダーは、完了条件に無いため見ない。project のリポジトリのサイトに `repos` の製品の文書を重ねる構成では、その文書の要約は出ない。要るなら別の項目で扱う。","`.github/workflows/` の変更は不要と判断した。公開の workflow の checkout の配置（隣の specdojo-specdojo と linked worktree）で、記録の `path` が一致する計算になる。","CHANGELOG に書く事項（区分: 不具合修正）: 文書サイトで、製品と project のリポジトリを分けた構成のときに grade の要約が出ない不具合を直しました。`external_projects` に宣言した project の記録も読み、文書の `document` と `path` が一致するものだけを出します。要約は折りたたみになり、開くと指摘の重さ・行・該当箇所・説明を見られます。採点の後に変わった文書には「採点後に変更あり」と示します（PJR-GDS0）。","確認用のファイルが project の worktree の `tmp/gds0/`（Git の管理外）に残る。executor には削除の権限が無かったため、worktree と一緒に片付ける。"],"validations":[{"command":"npm --prefix ../cli exec -- vitest run --root ../cli --config vitest.unit.config.ts tests/packages/docs-site/grade-records.test.ts tests/packages/docs-site/external-links.test.ts","status":"passed","summary":"2 ファイル 38 件が成功（追加した 20 件を含む）"},{"command":"npm --prefix ../cli/packages/docs-site run typecheck","status":"passed","summary":"docs-site の型検査でエラーなし"},{"command":"npx prettier --write <変更した md・ts・mts・vue>","status":"passed","summary":"変更ファイルを整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-gds0-docs-site-grade-summary.md ../cli/packages/docs-site/README.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。未作成の文書の `based_on` の警告だけで、このタスクで変えたファイルへの警告は無い"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project のリポジトリの package.json に validate:history-links の script が無い"},{"command":"npm run docs:build (in cli)","status":"requires_human","summary":"サイト全体を組み立て、grade の要約の表示、キーボードでの開閉、検索と目次に指摘の文が混ざらないことをブラウザーで確かめる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -1,0 +1,61 @@
+確認は終わりました。対象文書の差分、実装、正本との照合が済んだので、結果をまとめます。
+
+## レビュー結果（T-DOC-GRADE-1216-19AW）
+
+**verdict: `incomplete`**。評価結果は最新ですが、完了条件 4 件のうち DC-001・DC-002・DC-004 が grade の判定で未充足です。
+
+### 評価結果の確認
+
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/document-metadata-standard.md` に次を付けて実行しました。
+  - `--changed-only` と `--dependency-changed`: 開始時と判断直前の 2 回とも出力なし
+  - `--incomplete`: 出力なし（評価パイプラインは完了）
+- 対象文書の SHA-256（`a5536bb4…`）は、評価結果の `content_hash` と一致しました。
+- grade は `needs-work`、score は 91（前回 81）です。finding は blocker 0 / major 1 / minor 5 / note 1 です。
+
+### 判断根拠
+
+- **比較した版**: `node_modules/specdojo` の同じ文書を直す前の版として使いました。SHA-256（`1a7583ad…`）は前回の `content_hash` と一致します。
+- **前段 `T-DOC-GRADE-1216-ZQ84` の手直しで、実装・正本と合っていたもの**
+  - 未決事項などの引き継ぎ先を個票にしたこと。`src/register/views.ts` は 4 つの管理ビューを個票から生成しています。
+  - `exec-templates/` で `_FRONTMATTER_` を持たないのは、本書が例外に挙げた断片 3 件だけです。
+  - 評価対象に YAML を含めたこと（`src/shared/document-metadata.ts`）。
+  - 検証コマンドの表にある script は、`cli` の `package.json` にあります。
+  - `pm-plan` の例の `status: draft` と `based_on` の 2 件は、実物のテンプレートにあります。
+  - `kind: control` の説明は、`dct-rulebook`・`stsd-deliverable`・`pjr-rulebook` と矛盾しません。
+- **決まりの意味**: 変わった箇所は、前回の指摘が求めた次のものです。
+  - `supersedes` の使い分けを、変更の量から ID 変更の有無へ改めた。ID・ファイル命名標準の「IDの変更・置換ルール」と合っています。
+  - 引き継ぎ先を個票に改めた。
+  - `kind: control` の説明と `_FRONTMATTER_` の例外を加えた。
+- **削った情報**: 継続品質評価の保存先、再評価、翻訳、level の補正は command-reference にあります。「履歴は job run と evidence、合意形成は review result が担う」という一文は、command-reference の検索では同じ説明が見つかりませんでした。メタ情報を書く判断には要らないため、完了は妨げません。
+- **変更範囲と検査**: 前段の evidence では、変更は対象文書 1 件だけです。適用された検査はすべて成功し、残りは非適用でした。
+
+### 未充足事項・改善指示
+
+| 分類 | 指摘 | 対応 |
+| --- | --- | --- |
+| 直し漏れ | F001（DC-002） | 例の ID を `prj-0001:prj-scope`・`prj-0001:imp-business` にする |
+| 直し漏れ | F003（DC-004） | `metadata_template` と `frontmatter_template` の規則を雛形の各節にまとめ、ほかは参照だけにする |
+| 直し漏れ | F004（DC-001・DC-004） | `id` のパターン、`rulebook` の形式、配列の重複禁止を schema への参照に替える |
+| 直し漏れ | F005 | F001・F003・F004・F006 の対応で解ける見込み |
+| 直し漏れ（別文書） | F002 | command-reference の「現行の評価対象は Markdown」を実装に合わせる。本書の修正は不要 |
+| 判断が要る | F006（DC-002） | Markdown テンプレート自身の `rulebook` を必須とするか、省略可とするかを決める |
+| 誤検出の疑い | F007（major） | 文書は直さず、検査側を見直す |
+
+- **F006 の選択肢**: 成果物スキーマは `rulebook` を必須としますが、`.remarkrc.yaml` の `schemaRules` に `templates/` の対応がなく、検査されません。実物も、持つものと持たないものが混在します。
+  - 案 1（推奨）: 省略可と明記する。`frontmatter_template` 側の `rulebook` で準拠先が分かり、既存テンプレートを直さずに済みます。
+  - 案 2: 必須とし、持たないテンプレートと `schemaRules` を直す。
+- **F007 の理由**: 指摘された行は記法を説明する表です。`src/grade/plan.ts` はインラインコードを除かずに `_TODO_` を照合するため、検査を直すまで再採点でも同じ指摘が出ます。
+- **grade の指摘にない申し送り**: 本書は `_RISK_TITLE_` を「生成処理は置換しない」記入プレースホルダの例にしています。`src/register/core.ts` は `_<TYPE>_TITLE_` の形の名前を組み立てており、`T-DOC-GRADE-1216-7AFF` の review は、個票の作成時に機械置換されると記録しています。`template-authoring-standard` と合わせて例を替えるかの判断が要ります。
+- **前回からの持ち越し**: 継続品質評価の節は、参照中心の今の形で残す案を推奨します。今回の grade では `vp-arc-single-responsibility` が level 4 で、移設を求める指摘は出ていません。
+
+### approach に応じた確認
+
+rulebook・recipe・sample は `_MISSING_` です。前段の result に、`standard-authoring-standard` の章構成を基準にしたという扱いが残っています。
+
+### 確認できなかった範囲
+
+`cli` リポジトリの git 履歴は、コマンドに承認が要るため未確認です。変更範囲は前段の evidence と 2 つの版の差分で確かめており、verdict には影響しません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict は incomplete。評価結果は最新（--changed-only と --dependency-changed は開始時と判断直前の 2 回とも出力なし、--incomplete も出力なし、対象文書の SHA-256 は `content_hash` と一致）。grade は needs-work、score 91（前回 81）、finding は blocker 0 / major 1 / minor 5 / note 1。前段 T-DOC-GRADE-1216-ZQ84 の手直しを、前回の `content_hash` と SHA-256 が一致する直す前の版との差分で確かめ、照合した箇所は実装・正本と合っていた。意味が変わった箇所は前回の指摘が求めたもので、メタ情報を書く判断に要る情報の欠落は見つからなかった。前段の変更は対象文書 1 件だけで、適用された検査はすべて成功している。完了条件は DC-003 だけが充足し、DC-001（F004）、DC-002（F001・F006）、DC-004（F003・F004）が grade の判定で未充足のため完了にできない。分類は、直し漏れが F001・F003・F004・F005 と別文書の F002、判断が要るものが F006、誤検出の疑いが F007。approach の確認: rulebook・recipe・sample は `_MISSING_` で、前段の result に `standard-authoring-standard` の章構成を基準にした扱いが残っている。確認できなかった範囲: cli リポジトリの git 履歴はコマンドに承認が要るため未確認。変更範囲は前段の evidence と 2 つの版の差分で確かめており、verdict には影響しない。","handoff":["直し漏れ（F001、DC-002）: 「共通原則」と「成果物の記述例」の例の ID を `prj-0001:prj-scope`・`prj-0001:imp-business` に直す。","直し漏れ（F003、DC-004）: `metadata_template` と `frontmatter_template` の規則を雛形の各節にまとめ、「テンプレート自身のメタ情報と生成物 Frontmatter の分離」と「独立 YAML データファイルのメタ情報」は参照だけにする。","直し漏れ（F004、DC-001・DC-004）: `id` のパターン、`rulebook` の許容形式、配列の重複禁止を schema への参照に替える。","F005 は DC-001・DC-002・DC-004 の未充足をまとめた指摘で、F001・F003・F004・F006 の対応で解ける見込み。","直し漏れ（別文書、F002）: `cli:docs/ja/specdojo/references/command-reference.md` の「現行の評価対象は Markdown」で YAML をエラーとする記述を、YAML に対応済みの実装（`src/shared/document-metadata.ts`、`src/grade/targets.ts`）に合わせる。対象文書の修正は不要。","判断が要る（F006、DC-002）: Markdown テンプレート自身の `rulebook` を必須とするか省略可とするか。成果物スキーマは必須だが、`.remarkrc.yaml` の `schemaRules` に `templates/` の対応がなく、実物も持つものと持たないものが混在する。案 1（推奨）は省略可と明記する。`frontmatter_template` 側の `rulebook` で準拠先が分かり、既存テンプレートを直さずに済む。案 2 は必須とし、持たないテンプレートと `schemaRules` を直す。","誤検出の疑い（F007、major）: 指摘された行は記法を説明する表で、未解決の記入箇所ではない。`src/grade/plan.ts` の検査がインラインコードを除かずに `_TODO_` と `_ASSUMPTION_` を照合している。文書は直さず、インラインコードとコードブロックを除く対応を別に検討し、その後に再評価する。検査を直すまでは再採点でも同じ指摘が出る。","判断が要る（grade の指摘にない申し送り）: 対象文書は `_RISK_TITLE_` を「生成処理は置換しない」記入プレースホルダの例にしている。`src/register/core.ts` は `_<TYPE>_TITLE_` の形の名前を組み立てており、T-DOC-GRADE-1216-7AFF の review は個票の作成時に機械置換されると記録している。`template-authoring-standard` と合わせて、生成処理が置き換えない名称へ例を替えるかを決める。","判断が要る（前段からの持ち越し、前回の F007）: 「継続品質評価」の節を別文書へ移すか。参照中心の今の形で残す案を推奨する。今回の grade では `vp-arc-single-responsibility` が level 4 で、移設を求める指摘は出ていない。","削った情報の補足: 「履歴は job run と evidence、合意形成は review result が担う」という説明は、command-reference の検索では同じ説明が見つからなかった。メタ情報を書く判断には要らないため完了は妨げない。残す必要があれば command-reference に足す。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/document-metadata-standard.md --changed-only","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/document-metadata-standard.md --dependency-changed","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし。依存先の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/document-metadata-standard.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了"},{"command":"sha256sum ../cli/docs/ja/specdojo/standards/document-metadata-standard.md node_modules/specdojo/docs/ja/specdojo/standards/document-metadata-standard.md","status":"passed","summary":"対象文書は現在の `content_hash`、直す前の版は前回の `content_hash` と一致"},{"command":"diff -U1 node_modules/specdojo/docs/ja/specdojo/standards/document-metadata-standard.md ../cli/docs/ja/specdojo/standards/document-metadata-standard.md","status":"passed","summary":"前段の手直しの差分を確認。意味が変わった箇所は前回の指摘が求めたもの"}]}
+</specdojo_executor_evidence>

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wwvv-attach-watch-blocks-relay
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T11:32:05Z"
   due_on: null
+  completed_at: "2026-12-16T12:38:01Z"
+  conclusion: 監視を別のプロセスで動かし、変わった項目だけを読むように直して、cli の develop へ取り込んだ。0.18.0 より後のリリースで届く
   derived_from:
     - PJR-DAD0
   commit_type: fix

@@ -1,0 +1,356 @@
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:job-definition-standard
+path: ../specdojo-cli/docs/ja/specdojo/standards/job-definition-standard.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 84
+graded_at: "2026-12-16T16:12:10.931Z"
+graded_by: opus-review-executor
+content_hash: 1c0f6ad4d83ccd180a2a43e48908a76c4ab7a9a5db42b9cb2f3133501c8726e1
+source_hashes:
+  catalog-entry: f824ab992170a2748eda62d36e114d1439da5958519086491c23420f6d30dd1d
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:standard-authoring-standard: f790ad7868c02bfcfa7dffc988e0fc57e9763496602ff7ce3690a17d0487da4b
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: c7272d5daa195d5173cd46236e917c051c134f76035ee3802967d6cad049db03
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 75
+  architecture:
+    score: 83
+  usability:
+    score: 69
+  implementation:
+    score: 88
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
+  vp-arc-conciseness:
+    level: 2
+    score: 50
+  vp-arc-single-responsibility:
+    level: 3
+    score: 75
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 3
+    score: 75
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
+    level: 3
+    score: 75
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 13
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 154
+    anchor: "{{specdojo}} grade run --run-id {{job_run_id}} --target kata --changed-only --project {{project_id}}"
+    message: >-
+      記述例の `grade run` に `—in-place` がない。`specdojo:exec-config-guide` は「exec の worktree の中で動く入口は `—in-place`
+      を明示しており」設定に影響されないと書き、実際の `job-grade-kata.yaml` も付けている。この例は `task.review` により exec の worktree
+      で動くため、`run.grade_execution: worktree` の環境では grade がさらに別の worktree を作る。例にも `—in-place` を付ける必要がある。
+    message_ja: >-
+      記述例の `grade run` に `—in-place` がない。`specdojo:exec-config-guide` は「exec の worktree の中で動く入口は `—in-place`
+      を明示しており」設定に影響されないと書き、実際の `job-grade-kata.yaml` も付けている。この例は `task.review` により exec の worktree
+      で動くため、`run.grade_execution: worktree` の環境では grade がさらに別の worktree を作る。例にも `—in-place` を付ける必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 67
+    anchor: >-
+      - runner はコマンド、終了コード、標準出力、標準エラーを bounded・redacted evidence として保存する。stdout / stderr は監査用ログへの参照に加え、analysis reporter
+      が追加のファイル読取なしで判断できるよう evidence 本体にも同じ bounded 内容を含める。
+    message: >-
+      stdout / stderr を「bounded」に保存するとだけ書かれ、上限値も超過時に後ろが切り捨てられることも示されていない。実装の上限は各 64 KiB で、69行目は analysis の根拠を stdout
+      へ出力するよう求めているため、定義者は根拠が欠けるかを判断できない。上限と切り捨ての扱い、または値を示す正本への参照が必要である。
+    message_ja: >-
+      stdout / stderr を「bounded」に保存するとだけ書かれ、上限値も超過時に後ろが切り捨てられることも示されていない。実装の上限は各 64 KiB で、69行目は analysis の根拠を stdout
+      へ出力するよう求めているため、定義者は根拠が欠けるかを判断できない。上限と切り捨ての扱い、または値を示す正本への参照が必要である。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-conciseness
+    line: 174
+    anchor: "- 対象文書の列挙、段の順序制御、1件ごとの CLI 実行を `task.description` へ書かない。自然言語で書かれた script は Job の責務ではない。"
+    message: >-
+      「決定論的手順を `task.description` に書かない」を 16・28・43・127・174
+      行の5か所で言い直している。規範は「判断と手順の切り分け基準」に一本化し、他の章は章タイトルでの参照か、そこにない違反例だけにすれば、判断情報を失わずに削れる。
+    message_ja: >-
+      「決定論的手順を `task.description` に書かない」を 16・28・43・127・174
+      行の5か所で言い直している。規範は「判断と手順の切り分け基準」に一本化し、他の章は章タイトルでの参照か、そこにない違反例だけにすれば、判断情報を失わずに削れる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 134
+    anchor: >-
+      | `task.agent.executor`    | 任意 | `.specdojo/agent-members.yaml` の nickname 書式（`^[a-z0-9][a-z0-9_-]{0,62}$`）      
+      |
+    message: >-
+      nickname の正規表現、終了コードの範囲、`agent` 以外のキーの禁止などは `job.schema.yaml`
+      と同じ制約の再掲で、82・83・66行の本文とも重なる。12行目の「本文では制約を二重定義しない」に反するため、schema で検査できる値は参照に置き換え、表には schema で検査できない判定基準だけを残せる。
+    message_ja: >-
+      nickname の正規表現、終了コードの範囲、`agent` 以外のキーの禁止などは `job.schema.yaml`
+      と同じ制約の再掲で、82・83・66行の本文とも重なる。12行目の「本文では制約を二重定義しない」に反するため、schema で検査できる値は参照に置き換え、表には schema で検査できない判定基準だけを残せる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-single-responsibility
+    line: 117
+    anchor: >-
+      - リポジトリを移した Job は `specdojo job checkpoint seed` で新しい checkpoint を記録してから再開する。移す前の checkpoint から未処理の分を引き継ぐ場合は
+      `--carry-from <旧リポジトリ>` を付ける。新しい側の基点の tree の `task.paths`（`<repo>:` を外した部分）を旧 checkpoint の内容に置き換えた親なしの commit
+      を作り、それを checkpoint の revision にする。次の Run の差分は、旧 checkpoint から移した時点までの変更と、その後の新しい側の変更を合わせたものになる。
+    message: >-
+      `job checkpoint seed —carry-from` が tree を置き換えて親なしの commit を作る内部の仕組みまで説明している。11行目が実行モデル（checkpoint）を
+      `sysd-job-execution`、手順を `command-reference` に委ねており、両文書に同じ説明が既にある。境界候補は「定義者が守る規約」と「seed
+      の動作・手順」で、後者は参照に置き換えられる。カタログへの影響はない。
+    message_ja: >-
+      `job checkpoint seed —carry-from` が tree を置き換えて親なしの commit を作る内部の仕組みまで説明している。11行目が実行モデル（checkpoint）を
+      `sysd-job-execution`、手順を `command-reference` に委ねており、両文書に同じ説明が既にある。境界候補は「定義者が守る規約」と「seed
+      の動作・手順」で、後者は参照に置き換えられる。カタログへの影響はない。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 146
+    anchor: "```yaml"
+    message: >-
+      記述例が `task` と `run` だけの断片で、schema が必須とする `id` と `name` を欠く。断片であることの断りもないため、そのまま写すと `job validate`
+      で失敗する。`id`・`name` を加えるか、抜粋であることを明記する必要がある。
+    message_ja: >-
+      記述例が `task` と `run` だけの断片で、schema が必須とする `id` と `name` を欠く。断片であることの断りもないため、そのまま写すと `job validate`
+      で失敗する。`id`・`name` を加えるか、抜粋であることを明記する必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-dev-testability
+    line: 184
+    anchor: >-
+      - agent の指名を変更した場合は `specdojo exec run --job <job-id> --dry-run` で、解決された nickname とコマンドを確認する。`task.review` を宣言した
+      Job では、同じ dry-run が review executor / reporter の nickname と解決元（`--review-by` /
+      `--reporter-by`・`task.review.agent.*`・`auto`）を表示する。
+    message: >-
+      dry-run で「解決された nickname とコマンドを確認する」とあるが、`task.review` を宣言した Job では `runJobWorktreeMode` が review executor /
+      reporter だけを表示して終わり、`task.agent`・`task.analysis.agent` の nickname も解決済みコマンドも表示・検査しない。記述例の Job
+      もこれに当たるため、確認できる範囲と、残りの確認方法を書く必要がある。
+    message_ja: >-
+      dry-run で「解決された nickname とコマンドを確認する」とあるが、`task.review` を宣言した Job では `runJobWorktreeMode` が review executor /
+      reporter だけを表示して終わり、`task.agent`・`task.analysis.agent` の nickname も解決済みコマンドも表示・検査しない。記述例の Job
+      もこれに当たるため、確認できる範囲と、残りの確認方法を書く必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 129
+    anchor: "| `task.steps`             | 条件 | `command` の順次実行。第3.7節に従う                                                   |"
+    message: >-
+      完了条件4件のうち3件が未充足である。章番号だけの参照（DC-001）、`—executor-by` と dry-run の記述と実装の食い違い（DC-002）、手順と判断の切り分けの5か所での言い直しと schema
+      の再掲（DC-004）を解消する必要がある。
+    message_ja: >-
+      完了条件4件のうち3件が未充足である。章番号だけの参照（DC-001）、`—executor-by` と dry-run の記述と実装の食い違い（DC-002）、手順と判断の切り分けの5か所での言い直しと schema
+      の再掲（DC-004）を解消する必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 129
+    anchor: "| `task.steps`             | 条件 | `command` の順次実行。第3.7節に従う                                                   |"
+    message: 「第3.7節に従う」は章番号だけの参照で、`standard-authoring-standard` の禁止事項に反する。125行目と同じく章タイトル「command Job の順次実行」で参照する必要がある。
+    message_ja: 「第3.7節に従う」は章番号だけの参照で、`standard-authoring-standard` の禁止事項に反する。125行目と同じく章タイトル「command Job の順次実行」で参照する必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 24
+    anchor: >-
+      - 同じ論理実行に対して同じ Run を作れるよう、Job が使う値は `inputs`、`job_id`、`scheduled_at`、前回成功 checkpoint に限定する。Run ID 確定後の task と
+      checkpoint では `job_run_id` も参照できる。
+    message: >-
+      Job が使う値を `inputs`・`job_id`・`scheduled_at`・checkpoint（と `job_run_id`）に限定し、43行目は command の引数を `inputs`
+      から解決するとしているが、63行目は `{{project_id}}`・`{{specdojo}}`、115行目は `{{repo}}`・`{{repo_root}}`
+      の使用を認め、記述例も使っている。参照できる値の一覧を1か所に揃える必要がある。
+    message_ja: >-
+      Job が使う値を `inputs`・`job_id`・`scheduled_at`・checkpoint（と `job_run_id`）に限定し、43行目は command の引数を `inputs`
+      から解決するとしているが、63行目は `{{project_id}}`・`{{specdojo}}`、115行目は `{{repo}}`・`{{repo_root}}`
+      の使用を認め、記述例も使っている。参照できる値の一覧を1か所に揃える必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 53
+    anchor: "- `exec run --by` は単一 agent 実行としての単発の差し替え、`--executor-by` / `--reporter-by` は段ごとの差し替えとして、いずれも Job の指名より優先する。"
+    message: >-
+      `—executor-by` は Job の指名より優先するとあるが、実装では reporter も決まっている場合だけ効く。`task.agent.reporter` も `—reporter-by` もない Job
+      では無視されて Job の executor が動き、`task.review` を宣言した Job では子プロセスへ渡されない。効く条件を書く必要がある。
+    message_ja: >-
+      `—executor-by` は Job の指名より優先するとあるが、実装では reporter も決まっている場合だけ効く。`task.agent.reporter` も `—reporter-by` もない Job
+      では無視されて Job の executor が動き、`task.review` を宣言した Job では子プロセスへ渡されない。効く条件を書く必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 124
+    anchor: "| `id`                     | ○    | `job-<slug>` 形式で、ファイル名の拡張子を除いた部分と一致する                         |"
+    message: >-
+      判定基準の表に必須列があるのに、schema の必須項目 `name` がない。`checkpoint`（`values` / `advance_on`）と `task.lock_wait_seconds`
+      も表になく、`checkpoint` の書き方は本文にもない。
+    message_ja: >-
+      判定基準の表に必須列があるのに、schema の必須項目 `name` がない。`checkpoint`（`values` / `advance_on`）と `task.lock_wait_seconds`
+      も表になく、`checkpoint` の書き方は本文にもない。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
+    rule: vp-ux-readability
+    line: 17
+    anchor: "- `task.command` は materialize 時に入力を展開して Run へ凍結し、runner が agent の sandbox 外で直接実行する。"
+    message: >-
+      「materialize」「Run へ凍結」「checkpoint」「evidence」が定義も参照もなく使われ始め、初見の読者は Job Definition と job run
+      の関係を本文から補えない。初出で1文の説明を添えるか、`sysd-job-execution` の概念モデルへの参照を置く必要がある。
+    message_ja: >-
+      「materialize」「Run へ凍結」「checkpoint」「evidence」が定義も参照もなく使われ始め、初見の読者は Job Definition と job run
+      の関係を本文から補えない。初出で1文の説明を添えるか、`sysd-job-execution` の概念モデルへの参照を置く必要がある。
+    cause:
+      type: document
+  - id: F014
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 11
+    anchor: >-
+      - 位置づけ: 本標準は Job Definition の規範を定める。実行モデル（job run、冪等性、checkpoint）の設計は `sysd-job-execution`、運用手順は
+      `routine-operation-guide` と `command-reference` に委譲する。
+    message: >-
+      実行モデルと運用手順の委譲先 `sysd-job-execution`・`routine-operation-guide`・`command-reference`
+      がインラインコードだけで、リンクになっていない。23・110行では wikilink を使っており、委譲先こそ辿れるよう同じ記法に揃える必要がある。
+    message_ja: >-
+      実行モデルと運用手順の委譲先 `sysd-job-execution`・`routine-operation-guide`・`command-reference`
+      がインラインコードだけで、リンクになっていない。23・110行では wikilink を使っており、委譲先こそ辿れるよう同じ記法に揃える必要がある。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 105
+    anchor: >-
+      - sequence は project 実行 lock を排他的に取得するまで待つ。`task.lock_wait_seconds` は待機上限の秒数（非負整数、既定 3600、0 は即時判定）。この Job の外側の
+      `--if-busy` より定義を優先する。上限超過では precondition・段・analysis を実行せず、全段を延期として記録する。
+    message: >-
+      `task.steps` を使う Job を、章題では「command Job の順次実行」、ここでは断りなく「sequence」と呼び、実行単位も「Run」「job run」「論理
+      Run」が混在する。用語を統一するか、初出で対応を示す必要がある。
+    message_ja: >-
+      `task.steps` を使う Job を、章題では「command Job の順次実行」、ここでは断りなく「sequence」と呼び、実行単位も「Run」「job run」「論理
+      Run」が混在する。用語を統一するか、初出で対応を示す必要がある。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 1
+  total: 4
+  unsatisfied:
+    DC-001:
+      - QE
+    DC-002:
+      - QE
+    DC-004:
+      - ARC
+  detail_ref: specdojo:job-definition-standard-grade-criteria
+size_metrics:
+  characters: 11430
+  operations_characters: 498
+  operations_ratio: 0.04

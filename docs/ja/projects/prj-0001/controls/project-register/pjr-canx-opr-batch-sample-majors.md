@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-canx-opr-batch-sample-majors
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T22:33:11Z"
+  completed_at: "2026-12-16T12:04:29Z"
+  conclusion: opr-batch-sample の major を無くし、転記の照合の担当を DEV に揃えて、cli の develop へ取り込んだ
   derived_from:
     - PJR-4JYK
 ---
@@ -54,7 +56,7 @@ specdojo:
 | --- | ------------------------------------------------------ | ------------------ | ---- | ---------------------------------------------------- |
 | 1   | `opr-batch-sample` の major 5 件を直す                 | DEV                | done | F001・F002・F004・F010・F011 を直した                |
 | 2   | 転記の照合の担当を `DEV` に揃える                      | DEV                | done | `opr-incident-sample` と `opr-index-sample` を直した |
-| 3   | 直した sample の grade を流して major の解消を確かめる | オーケストレーター | open | executor は grade を起動できない                     |
+| 3   | 直した sample の grade を流して major の解消を確かめる | オーケストレーター | done | kata-opr-batch-1216-r2 は pass（94 点）、major 0 件  |
 | 4   | 2 回目の major 3 件を直し、本文の分量を減らす          | DEV                | done | `opr-batch-sample` の F001・F003・F006 を直した      |
 
 ## 5. 対応結果
@@ -80,6 +82,10 @@ specdojo:
 - 直した箇所に関わる minor として、F004（項目名を「連絡先」にする）、F005（アラート対応を template の段階表にする）、F007（実行中の取得が当日の閉店までに終わらなければ見送る）も直した。
 
 残課題は、直した sample の grade の再実行（オーケストレーターが行う）だけである。
+
+2 回目の grade（run `kata-opr-batch-1216-r2`、sol）は pass（94 点）で、major は 0 件、minor は 3 件だった。本文は 6,689 字。オーケストレーターが本文を読み、1 回目の major 5 件の判断が残っていることも確かめ、cli の develop へ取り込んだ（`dd48948`）。
+
+残した minor: 保管期間が未決の間の証跡の扱い（F001）、障害対応の表の列を template に揃える（F002）、手動の取得が閉店まで終わらない場合の扱い（F003）。
 
 ## 6. 関連ドキュメント
 

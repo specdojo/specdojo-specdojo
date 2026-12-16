@@ -1,0 +1,73 @@
+# review 結果: T-DOC-GRADE-1216-77B8
+
+**verdict: `incomplete`**。採点は `pass`(97 点)ですが、完了条件 DC-004 が grade で未充足と判定されています。成果物と result は変更していません。
+
+## 評価結果の確認
+
+- **鮮度は最新です。** `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/reference-authoring-standard.md` に次のオプションを付けて実行しました。
+  - `--changed-only` と `--dependency-changed` は、最初と verdict の直前の 2 回とも出力なしでした。
+  - `--incomplete` は 1 回実行し、出力なしでした。
+- 対象ファイルの SHA-256(`c5a7922b…`)は、評価結果の `content_hash` と一致しました。
+- grade は `verdict` が `pass`、`score` が 97 です。finding は blocker 0、major 0、minor 3、note 0 です。
+- `done_criteria` は 4 件中 3 件が充足で、未充足は DC-004(ARC)です。
+
+## 判断根拠
+
+先行する edit(T-DOC-GRADE-1216-G322)の plan、result、`evidence.json` を読み、直す前の版と比べました。直す前の版には `node_modules/specdojo` にある版を使いました。差分は追加 28 行・削除 16 行で、`evidence.json` の変更量と一致します。
+
+**前回の指摘 F001〜F010 への対応**
+
+| 指摘 | 差分で確かめたこと |
+| --- | --- |
+| F001 | `reference_materials` の項目は削除済み。cli の `docs`・`src`・`tests` と docs-site の設定にも残っていない |
+| F002 | 章名は `Frontmatter 規約` になり、[[specdojo:document-metadata-standard]] の「適用範囲」の参照と一致する。旧章名は残っていない |
+| F003 | 廃止の扱いは「直接削除せず」と正本の章への参照になり、正本の `deprecated` の規定と合う |
+| F004 | 正本・guide への委譲・静的な複製・資料種別の反復は統合済み。導入ブロックの反復は残る(今回の F001・F002) |
+| F005・F008 | 冒頭の順(H1、英語名、概要文、導入ブロック)と記述例、水平線の禁止は `reference-content.schema.yaml` と合う |
+| F006 | DC-001 と DC-002 は grade で充足。DC-004 が残る |
+| F007・F009 | 禁止事項は判定できる書き方になり、全項目に理由が付いた |
+| F010 | サイドバーの「リファレンス」の項目、`specdojo build --only index`、`IDの変更・置換ルール` の章はいずれも実在する |
+
+**決まりの意味と情報の欠落**
+
+- 正本への委譲、値の追加禁止、複製の生成元の明記は、統合後も残っています。
+- guide への委譲は「必要最小限の導線」「長文で重複記述しない」から「書き写さず、リンクだけを置く」に変わりました。前回の F007 が求めた判定できる条件への具体化ですが、短い再掲も違反になる分だけ厳しく読めます。
+- 「guide の導入ブロックと対になる構成」という説明は本文から消えました。同じ説明が `reference-content.schema.yaml` のコメントにあり、判断に要る情報は落ちていません。
+
+**範囲と検証**
+
+- `evidence.json` では、変更は対象の 1 ファイルだけです。`status` は `draft` のままです。
+- 親 runner の検証は、適用されたものがすべて `passed`、残りは `not_applicable` でした。
+
+## 未充足事項・改善指示
+
+未充足事項は DC-004「同じ説明を 2 か所に持たず、正本への参照にしていること」です。
+
+| finding | 分類 | 完了への影響 | 改善指示 |
+| --- | --- | --- | --- |
+| F001・F002(minor、同じ箇所) | 直し漏れ | 妨げる | 省略・改名・入れ替えの禁止と理由を「導入ブロック」の章へ 1 回だけ書き、「禁止事項」の該当項目を削除する |
+| F003(minor) | 判断が要る | 妨げない | 下の選択肢から決める |
+
+- 誤検出に分類した finding はありません。
+- **F003 の選択肢**: 「参照先が多い場合」は直す前からある記述です。基準の数を決めると、見出しを分ける義務の範囲が変わります。
+  - (a) 対象領域が 2 つ以上なら領域ごとに見出しを分ける(grade の提案)。
+  - (b) 別の数を基準にする。
+  - (c) 推奨に改める。
+- **前の段からの申し送り(前回 F007 の一部)**: 番号付き手順を一律に禁止するかは未決です。`command-reference.md` と `specdojo-config-reference.md` に番号付きリストがあることは確かめました。
+  - (a) 今の「guide の内容を書き写さずリンクだけを置く」のままにする。
+  - (b) 一律に禁止し、既存の箇所を guide へ移す。
+
+## approach に応じた確認
+
+- 求められた磨き込みは行われています。残りは上の DC-004 の 1 件です。
+- rulebook・recipe・sample はいずれも `_MISSING_` です。適用しなかったことは、edit の result の「進め方と型の適用」に記録されています。型の整備を求める改善指示はありません。
+
+## 確認できなかった範囲
+
+- cli リポジトリの `git log` と `git status` は、承認が必要なため実行できませんでした。変更範囲は `evidence.json` と、直す前の版との差分で確かめました。
+- [[bps-task-completion]] は、探した `docs/ja/product` がこのリポジトリに無く、読めませんでした。判断手順は plan と共通規約の記載に従いました。
+- `npm run lint:fm` などの親検証は自分では実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict は `incomplete`。評価結果は最新（`--changed-only`・`--dependency-changed` は開始時と verdict 直前の 2 回とも出力なし、`--incomplete` も出力なし、`content_hash` 一致）で、grade は `pass`・97 点・minor 3 件。done_criteria は 4 件中 3 件が充足で、DC-004 が grade で未充足と判定されている。先行 edit（T-DOC-GRADE-1216-G322）の前回指摘 F001〜F010 への対応を、直す前の版との差分（追加 28 行・削除 16 行）、schema、正本と照合し、導入ブロックの規定の重複を除いて解消を確かめた。判断に要る情報の欠落や対象外の変更は見つからなかった。guide への委譲は「リンクだけを置く」になり、短い再掲も違反になる分だけ厳しく読める。残る指摘の分類: F001・F002 は直し漏れ（完了を妨げる）、F003 は判断が要る（完了を妨げない）、誤検出はなし。rulebook・recipe・sample は `_MISSING_` で、適用しなかったことは edit の result に記録済み。確認できなかった範囲: cli リポジトリの `git log`・`git status` は承認が必要なため未実行で、変更範囲は `evidence.json` と差分で確かめた。`bps-task-completion` は探した `docs/ja/product` がこのリポジトリに無く読めなかった。親検証は自分では実行していない。","handoff":["直し漏れ（F001・F002、DC-004 未充足）: 導入ブロックの 3 ブロックの省略・改名・入れ替えの禁止と理由を「導入ブロック」の章へ 1 回だけ書き、「禁止事項」の該当項目を削除してから再採点する。","判断が要る（F003）: 「参照先が多い場合は、対象領域ごとに見出しを分け」の基準。選択肢は (a) 対象領域が 2 つ以上なら領域ごとに見出しを分ける、(b) 別の数を基準にする、(c) 推奨に改める。基準を決めると義務の範囲が変わるため、完了は妨げない指摘として残す。","判断が要る（前の段の申し送り、前回 F007 の一部）: リファレンスで番号付き手順を一律に禁止するか。選択肢は (a) 今の「guide の内容を書き写さずリンクだけを置く」のままにする、(b) 一律に禁止し、`command-reference.md` と `specdojo-config-reference.md` の該当箇所を guide へ移す。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/reference-authoring-standard.md --changed-only","status":"passed","summary":"出力なし（最新）。開始時と verdict 直前の 2 回実行"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/reference-authoring-standard.md --dependency-changed","status":"passed","summary":"出力なし（依存の変化なし）。開始時と verdict 直前の 2 回実行"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/reference-authoring-standard.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了済み）"}]}
+</specdojo_executor_evidence>

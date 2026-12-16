@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-mjbs-ryu-guide-and-approach-reference
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-16T14:16:19Z"
   due_on: null
+  completed_at: "2026-12-16T15:54:08Z"
+  conclusion: 流のガイドを独立した区分に置き、approach の一覧をリファレンスへ分けた
   commit_type: docs
   commit_scope: guides
 ---

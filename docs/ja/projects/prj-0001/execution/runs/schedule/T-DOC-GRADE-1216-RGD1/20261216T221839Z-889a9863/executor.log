@@ -1,0 +1,43 @@
+**verdict は `incomplete` です。** 前の段の直しに、正本や実装との食い違いや、決まりの意味の変更はありません。ただし、最新の採点で完了条件の DC-001 と DC-004 が未充足です。原因は小さな直し漏れ 1 か所で、判断なしで直せます。
+
+## 評価結果の確認
+
+- **鮮度**: 最新です。`npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/philosophy-authoring-standard.md` に `--changed-only` と `--dependency-changed` を付けて、開始時と verdict の直前の 2 回実行し、どちらも出力はありませんでした。`--incomplete` も出力なしです。
+- **ハッシュ**: 対象文書の `sha256sum` は、サイドカーの `content_hash`（`cea69a6d…`）と一致します。
+- **grade**: `verdict` は `needs-work`、`score` は 94 です。finding は blocker 0 / major 1 / minor 3 / note 0 です。
+- **完了条件**: 4 件中 2 件が充足で、未充足は DC-001（QE）と DC-004（ARC）です。
+
+## 判断根拠
+
+先行タスク `T-DOC-GRADE-1216-HEAQ` の result・evidence と、直す前の版との差分を照合しました。
+
+- **指摘の解消**: 当時の F001、F003、F004、F007〜F010 は解消しています。F002 は箇条書きと表の重複が表にまとまりましたが、`type` と `status` の値は表に残りました。このため F005（完了条件の未充足）も残っています。
+- **正本との一致**:
+  - 導入ブロックの書式は Guide 記述標準と合っています。
+  - 水平線の禁止は `philosophy-content.schema.yaml` の `forbid_thematic_break: true` と合っています。
+  - ID の規則は命名標準の `型の文書のlocal-id` と合っています。
+- **決まりの意味**: 変わっていません。一覧表の位置を「早い段階」から「個別の説明より前」としたのは、判定できる形への明確化です。
+- **情報の欠落**: ありません。削られた記述は、`禁止事項`・`構成の原則`・`導入ブロック`・`Frontmatter 規約` のいずれかに残っています。
+- **変更範囲**: evidence では対象文書 1 件だけです。`status` は `draft` のままで、見出しの名前も変わっていません。
+- **検査**: 先行タスクで適用された検査はすべて成功し、残りは理由付きの `not_applicable` です。
+
+## 未充足事項・改善指示
+
+| finding | 分類 | 指示 |
+| --- | --- | --- |
+| F001 / F002 | 直し漏れ（完了を妨げる） | `Frontmatter 規約` の表で、`type` を「文書種別」、`status` を「文書の状態」に改める。値は、直前で参照している schema に任せる。Standard 記述標準の同じ表が手本になる。直した後に再採点し、DC-001 と DC-004 の充足を確かめる |
+| F003 | 判断が要る（この指摘だけなら完了を妨げない） | 原則・概念ごとの必須要素が、`基本方針`・`構成の原則`・`記述ガイド` で食い違う。A は、`個別の説明` を「名称・定義・理由または SpecDojo 上の位置づけ」とし、起きることは `典型的な誤り` で示す案。B は、「名称・短い定義・目的・適用範囲・SpecDojo 上の意味」をすべて必須にし、既存の philosophy も直す案 |
+| F004（major） | 誤検出（本文は直さない） | 該当行は目印の記法の説明で、ドキュメントメタ情報標準の `文脈の目印` に沿っている。`cli:src/grade/plan.ts` の検査がインラインコードを除かずに照合したため検出された。検査の改善は別の作業で検討する |
+
+## approach に応じた確認
+
+fully-guided として確認しました。rulebook・recipe・sample は `_MISSING_` で、その扱いは先行タスクの result に記録されています。求められた磨き込みは、F001 / F002 の直し漏れを除いて対象文書に反映されています。
+
+## 確認できなかった範囲
+
+- `cli` リポジトリの git の履歴と状態は、承認が必要なため見ていません。直す前の版には `node_modules/specdojo` の同じ文書を使いました。差分の規模は evidence の記録（22 行追加、33 行削除）とほぼ同じですが、直前の commit との直接の比較ではありません。
+- 対象外の変更がないことは、`cli` については evidence の記録だけで確かめました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict は incomplete。評価結果は最新（--changed-only / --dependency-changed は開始時と verdict 直前の 2 回とも出力なし、--incomplete も出力なし、sha256 は content_hash と一致）。grade は needs-work / 94、blocker 0・major 1・minor 3・note 0。先行タスク T-DOC-GRADE-1216-HEAQ の直しに、正本・実装との食い違い、決まりの意味の変更、判断に要る情報の欠落は見つからなかった。ただし F001 / F002 により完了条件 DC-001 と DC-004 が未充足で、`Frontmatter 規約` の表に残る `type` と `status` の値の再掲を直す必要がある（直し漏れ）。F003 は判断が要る指摘、F004（major）は記法の説明を拾った誤検出。approach の確認: rulebook・recipe・sample は `_MISSING_` で、その扱いは先行 result に記録済み。確認できなかった範囲: cli リポジトリの git の履歴と状態は承認が必要なため未確認。直す前の版は `node_modules/specdojo` の同じ文書で代用し、差分の規模は evidence の 22 行追加・33 行削除とほぼ同じだった。cli に対象外の変更がないことは evidence の記録だけで確かめた。","handoff":["直し漏れ（F001 / F002、完了を妨げる）: `cli:docs/ja/specdojo/standards/philosophy-authoring-standard.md` の `Frontmatter 規約` の表で、`type` の説明を「文書種別」、`status` の説明を「文書の状態」に改め、値は直前で参照している `philosophy-frontmatter.schema.yaml` に任せる。[[specdojo:standard-authoring-standard|Standard 記述標準]] の同じ表が手本になる。直した後に再採点し、DC-001 と DC-004 の充足を確かめる。","判断が要る（F003、この指摘だけなら完了を妨げない）: 原則・概念ごとの必須要素が、`構成の原則` の表（意味、目的、適用範囲）、`記述ガイド`（名称、短い定義、SpecDojo 上の意味）、`基本方針`（守らなかった場合に起きること）で食い違う。選択肢 A: `個別の説明` を「名称・定義・理由または SpecDojo 上の位置づけ」とし、起きることは `典型的な誤り` で示す。選択肢 B: 「名称・短い定義・目的・適用範囲・SpecDojo 上の意味」をすべて `個別の説明` の必須要素とし、既存の philosophy 文書も直す。","誤検出（F004、major）: 対象文書は直さない。該当行はインラインコードで書いた目印の記法の説明で、[[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] の `文脈の目印` に沿う。`cli:src/grade/plan.ts` の検査がインラインコードを除かずに行単位で照合したことが原因で、検査からインラインコードを除く改善は別の作業で検討する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/philosophy-authoring-standard.md --changed-only","status":"passed","summary":"開始時と verdict の直前の 2 回とも出力なし。評価結果は最新。"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/philosophy-authoring-standard.md --dependency-changed","status":"passed","summary":"開始時と verdict の直前の 2 回とも出力なし。依存の変化による未反映はない。"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/philosophy-authoring-standard.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了している。"},{"command":"sha256sum ../cli/docs/ja/specdojo/standards/philosophy-authoring-standard.md","status":"passed","summary":"サイドカーの content_hash（cea69a6d…）と一致した。"}]}
+</specdojo_executor_evidence>

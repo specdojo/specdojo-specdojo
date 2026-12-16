@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -69,8 +69,34 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- 記録の探索と読み取りを `cli:packages/docs-site/.vitepress/grade-records.ts` に分け、自分のリポジトリの project、`external_projects` の project（その下のリポジトリ名のフォルダーを含む）の順に探すようにした。置き場を調べるのは起動ごとに 1 回で、ページごとには索引を引く。
+- 記録は、`document` と `path` の両方が表示中の文書の元のファイルと一致するものだけを使う。この条件は自分のリポジトリの記録にも当てる。`path` は、記録を持つリポジトリの主の作業ツリーから解決し、サイトを linked worktree で組み立てるときも主の作業ツリーの位置で比べる。公開の workflow の checkout の配置でも一致する計算になるため、`.github/workflows/` の変更は要らない。
+- YAML の表示用ページ（`generated/<name>.md`）は、元の YAML と比べる。
+- 要約は `<details>` にし、指摘を重い順に出す。指摘が 0 件のときは要約だけを出す。採点の後に元のファイルが変わった文書には「採点後に変更あり」（英語のページは `Changed after grading`）と示す。
+- 指摘の文は Vue の補間だけで描く。VitePress は `pageData` をページの `<script>` に埋め込むため、`</script>` を含む指摘で組み立てが壊れないよう、`<` を含まない JSON の文字列にして渡す。
+- YAML は、直接の依存の `vitepress-sidebar` が使う `gray-matter` の読み取りで読む。`package.json` と依存は変えていない。
+- docs-site の README に、記録の探し方・一致の条件・警告を書いた。
+
+### 5.2. 確認結果
+
+- `cli:tests/packages/docs-site/grade-records.test.ts` を足した（20 件、成功）。分かれた構成と 1 つのリポジトリの構成、linked worktree、同じ ID の別の文書の除外、並び順と言語、`gradeContentHash` との一致、読めない記録、警告、`GradeSummary.vue` の描画（文字としての表示、見出しの要素が無いこと）を確かめる。
+- 実際の `results/cli/` の記録 448 件を Vite の設定の読み込みを通して読み、文書が残る 440 件のうち 434 件が一致した。読めない記録は 0 件だった。一致した 434 件のうち 242 件は「採点後に変更あり」になる。残りの 8 件は、文書が今の作業ツリーに無い。
+- サイト全体の組み立てと、ブラウザーでの開閉・検索・目次の表示は、executor の権限では実行できず、確かめていない。
+
+### 5.3. 申し送り
+
+- 取り込みの前後に `npm run docs:build` を 1 回流し、型の文書のページで、要約の表示、キーボードでの開閉、検索と目次に指摘の文が混ざらないことを確かめる。
+- 一致しない 6 件（`bdd-register-entry`・`ccd-project-planning`・`cdt-register-type`・`ifx-file-agent-evidence`・`ifx-index`・`stsd-deliverable`）は、記録のファイル名が旧 ID の `prj-0001.<id>.yaml` のままで、CLI の命名の規則（`<id>.yaml`）でも引けない。docs-site では救わず、記録の改名か再採点を別の項目で扱う。
+- 自分のリポジトリの `results/` の下のリポジトリ名のフォルダーは、完了条件に無いため見ない。project のリポジトリのサイトに `repos` の製品の文書を重ねて出す構成では、その文書の要約は出ない。要るなら別の項目で扱う。
+- 試行のファイルが、この task の worktree の `tmp/gds0/`（Git の管理外）に残る。executor には削除の権限が無かったため、worktree と一緒に片付ける。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 不具合修正
+- 文案: 「文書サイトで、製品と project のリポジトリを分けた構成のときに grade の要約が出ない不具合を直しました。`external_projects` に宣言した project の記録も読み、文書の `document` と `path` が一致するものだけを出します。要約は折りたたみになり、開くと指摘の重さ・行・該当箇所・説明を見られます。採点の後に変わった文書には「採点後に変更あり」と示します（PJR-GDS0）。」
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-xkks-grade-sidecar]]: grade の記録を成果物から切り離し、サイドカーへ移した項目。

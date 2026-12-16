@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3t94-traceability-generated-view-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-16T14:15:44Z"
   due_on: null
+  completed_at: "2026-12-16T15:53:38Z"
+  conclusion: トレーサビリティの対応表が生成するビューであることと、推奨の置き場を文書の間で揃えた
   commit_type: docs
   commit_scope: docs
 ---

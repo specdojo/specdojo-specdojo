@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xj16-test-docs-cbt-stage5-output
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T13:09:09Z"
   due_on: null
+  completed_at: "2026-12-16T21:04:13Z"
+  conclusion: 契約・テスト・結果の対応を cbt-report として書き出す処理を cli の develop に入れた
   derived_from:
     - PJR-6FRM
   depends_on:
@@ -61,7 +63,7 @@ JSON と Markdown のレポートを書き、終了コード・差分の確認�
 | --- | ------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------ |
 | 1   | 完了条件の機能を実装する                          | DEV                | done | `cbt/generate.ts`・`cbt/report.ts`・`cbt/report-markdown.ts`・`cbt-report.schema.yaml`・コマンドリファレンス |
 | 2   | 完了条件のテストを書く                            | DEV                | done | executor は流していない。合否は親の検証で決まる                                                              |
-| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | open | executor の後にオーケストレーターが行う                                                                      |
+| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | done | 確かめて cli の develop へ取り込んだ（`8b8918a`）                                                            |
 
 ## 5. 対応結果
 
@@ -112,6 +114,12 @@ JSON と Markdown のレポートを書き、終了コード・差分の確認�
 - `run-error` は、ファイルが分からなければどの行の `all_passed` も変えない。既定では検査が失敗になる。`--fail-on` で外したときは、診断も読む必要がある。
 - `missing-attempt` は、1 回目に始まらなかったジョブを 2 回目で初めて流したときにも出る。記録だけでは、記録の紛失と見分けられない。
 - 案内の版（0.21.0 以降）は、段 5 を 0.19.0 で出す前提で書いた。出す版が変われば、`command.ts` の案内・コマンドリファレンス・上の文案を直す。
+
+### 5.6. オーケストレーターの確認（2026-12-17）
+
+- executor が流せなかった型検査・eslint・関係するテスト 840 件・通しのテスト 27 件・文書サイトの組み立てが、すべて通った。
+- 小さな見本のリポジトリで、ビルドしたコマンドの `collect`・テストの実行・`stamp`・`generate` を手で流した。2 回目の `--check` は差がなく、終了コード 0 になった。別物のファイルがあるときは終了コード 2 で止まり、上書きしなかった。出力に絶対パスはなかった。
+- 1 回目の run は、流せなかった手動の実行を検証の欄に書いたため止まった。報告を直して再開した。
 
 ## 6. 関連ドキュメント
 

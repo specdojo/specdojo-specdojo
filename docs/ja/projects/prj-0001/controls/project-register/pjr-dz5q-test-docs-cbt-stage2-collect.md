@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dz5q-test-docs-cbt-stage2-collect
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T13:08:13Z"
   due_on: null
+  completed_at: "2026-12-16T14:51:23Z"
+  conclusion: vitest と Playwright のテストの一覧を集める test-docs collect を cli の develop に入れた
   derived_from:
     - PJR-6FRM
   commit_type: feat

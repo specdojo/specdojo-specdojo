@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gds0-docs-site-grade-summary
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-16T14:35:09Z"
   due_on: null
+  completed_at: "2026-12-16T15:56:33Z"
+  conclusion: 別のリポジトリの採点の記録を読んで要約を出し、折りたたみで指摘の中身を見られるようにした
   commit_type: fix
   commit_scope: docs-site
 ---
@@ -96,6 +98,11 @@ specdojo:
 
 - 区分: 不具合修正
 - 文案: 「文書サイトで、製品と project のリポジトリを分けた構成のときに grade の要約が出ない不具合を直しました。`external_projects` に宣言した project の記録も読み、文書の `document` と `path` が一致するものだけを出します。要約は折りたたみになり、開くと指摘の重さ・行・該当箇所・説明を見られます。採点の後に変わった文書には「採点後に変更あり」と示します（PJR-GDS0）。」
+
+### 5.5. オーケストレーターの確認（2026-12-17）
+
+- cli の develop（`0540c94`）に取り込み、開発中の版の設定で文書サイトを組み立てた。330 ページに要約が出た（pass 302・needs-work 27・fail 1）。このうち 207 ページに「採点後に変更あり」が付いた。
+- ブラウザーで `br-rulebook` を開き、キーボードで開閉できること、指摘の重さ・行・該当箇所・説明が出ることを画面で確かめた。指摘の文は、検索の索引と目次に入っていない。
 
 ## 6. 関連ドキュメント
 

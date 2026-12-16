@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: ARC
   registered_at: "2026-12-16T21:33:18Z"
+  completed_at: "2026-12-16T21:33:53Z"
+  conclusion: 省略できるのは任意の章だけとし、記述標準は基本方針の章を不要とする
   derived_from:
     - PJR-VD9B
 ---

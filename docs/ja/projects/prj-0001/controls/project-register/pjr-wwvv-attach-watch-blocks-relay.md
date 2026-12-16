@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -45,16 +45,35 @@ attach が 30 秒ごとの register の確認を中継と同じ流れで行う�
 
 ## 4. 作業内容
 
-| No  | 作業                                                | 担当               | 状態 | メモ |
-| --- | --------------------------------------------------- | ------------------ | ---- | ---- |
-| 1   | 監視を中継と別のスレッドまたは別のプロセスで動かす  | DEV                | open | -    |
-| 2   | 変わった個票と event だけを読む                     | DEV                | open | -    |
-| 3   | prj-0001 の登録簿で中継の遅れと確認の時間を実測する | オーケストレーター | open | -    |
+| No  | 作業                                                | 担当               | 状態 | メモ                                                  |
+| --- | --------------------------------------------------- | ------------------ | ---- | ----------------------------------------------------- |
+| 1   | 監視を中継と別のスレッドまたは別のプロセスで動かす  | DEV                | done | 子プロセスで動かし、`attach` が終わるまで使い回す     |
+| 2   | 変わった個票と event だけを読む                     | DEV                | done | ファイルの object ID を比べて、変わった項目だけを読む |
+| 3   | prj-0001 の登録簿で中継の遅れと確認の時間を実測する | オーケストレーター | open | 完了条件により、run の後にオーケストレーターが行う    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 監視を、`attach` が `fork` で起動する子プロセスへ移した。スレッドではなくプロセスにしたのは、Git を同期で待っている途中でも `SIGKILL` ですぐに終わらせられるため。
+- 前の確認が終わるまで次の確認を始めない。TUI が終わったら子を終わらせ、`attach` が先に落ちたときは IPC の切断で子が自分で終わる。子が起動しない・途中で終わる・確認に失敗するときは、どれも理由を 1 行出して通知だけを止める。
+- 監視が最初の確認で失敗したときに時計が止まらず、間隔ごとに失敗の行を出し続けていた点も、同じ変更で 1 行だけになった。
+- 確認は、カーソルの commit と今の commit の個票・event のファイルを object ID で比べ、どれかの ref で変わった項目だけを読む。変わっていない項目は、カーソルの event の数と受信箱の記録を引き継ぐ。同じ commit を指す ref は 1 度だけ読む。
+- カーソルの commit が無い、または ref が前の commit の子孫でないときは、全部を読む。
+- `coordinator collect` と承認の確認は、今までどおり全部を読む（呼び出しは変えていない）。
+
+### 5.2. 変更したファイル
+
+- `cli:src/orchestrator/attach.ts`、`cli:src/orchestrator/attach-watch.ts`（新規）、`cli:src/orchestrator/attach-watch-process.ts`（新規）
+- `cli:src/register/changes.ts`、`cli:src/register/ref-snapshot.ts`
+- `cli:tests/src/orchestrator/attach.test.ts`、`cli:tests/src/register/changes.test.ts`
+- `cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`、`cli:CHANGELOG.md`
+
+### 5.3. 残ること
+
+- 型検査と単体テストは executor では流していない。親の検証の結果で確かめる。
+- prj-0001 の登録簿での実測（作業 3）は、run の後にオーケストレーターが行う。カーソルの無い初回と、全部を読む場合の時間は短くならない（中継は止まらない）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:coordinator-orchestrator-guide|統括のオーケストレーターの guide]] の「register の変化の通知」

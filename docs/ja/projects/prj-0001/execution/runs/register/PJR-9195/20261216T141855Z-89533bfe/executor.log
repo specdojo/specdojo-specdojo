@@ -1,0 +1,20 @@
+`specdojo trace specs` の対応表から手で書く章をなくし、要求文書・仕様の文書・生成の設定だけから全体を作るようにしました。ただし、この環境では CLI もテストも実行できていません。動きの確認は、親の検証と取り込み前の実物確認に任せます。
+
+- **生成**: 設定に `purpose`・`out_of_scope`・`status` を足しました。「ギャップ」の章には、充足していない要求ごとの状況と理由が出ます。「変更履歴と更新ルール」の章はなくしました。
+- **手書きの章が残る文書**: `--check` の有無によらず、書き込まずに終了コード 2 で止まります。そのとき、章ごとの移す先と流し直す手順を示します。
+- **テスト**: 完了条件が挙げた動きのテストを足しました。コマンドリファレンスの設定の例から生成した結果と、sample が一致するかを確かめるテストもあります。前の版からの引き継ぎを期待していた既存の 1 件は、前の版に影響されないことを確かめるテストに置き換えました。
+- **文書**: rulebook・sample・コマンドリファレンスを新しい形に揃えました。個票には、決めたこと、残課題、CHANGELOG の文案を書きました。
+
+変更したファイル:
+
+- `cli:src/trace/`: `specs-render.ts`・`specs-generate.ts`・`specs-config.ts`・`specs-types.ts`・`specs-handwritten.ts`（新規）・`command.ts`
+- `cli:tests/src/trace/`: `specs-generate.test.ts`・`specs-sample.test.ts`（新規）
+- `cli:vitest.docs.config.ts`
+- `cli:docs/ja/specdojo/`: `rulebooks/trc-requirements-to-specs-rulebook.md`・`samples/trc-requirements-to-specs-sample.md`・`references/command-reference.md`
+- 個票 `pjr-9195-trace-specs-fully-generated.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`specdojo trace specs` の対応表から手で書く章をなくし、要求文書・仕様の文書・生成の設定だけから全体を作るようにした。手書きの章が残る出力先では、`--check` の有無によらず、書き込まずに終了コード 2 で止めて移す先を示す。テスト・rulebook・sample・コマンドリファレンス・個票を更新した。executor の環境では CLI とテストを実行しておらず、動きは親の検証と取り込み前の実物確認で確かめる。","handoff":["executor の環境では CLI とテストの実行に承認が要る、または親の検証に委ねる規約のため、動きを実行で確かめていない。親の検証（unit・docs）の結果と、オーケストレーターの実物確認で確かめる。とくに `tests/src/trace/specs-sample.test.ts` が、コマンドリファレンスの設定の例と sample の一致を確かめる。","決めたこと: 「目的と適用範囲」は前の形と章の名前が同じため、冒頭に必ず置く定型の文で、生成した章と手書きの章を見分ける。`_TODO_` の仮置き・未記入のギャップの表・`なし` だけの章は手書きとみなさず上書きする。","決めたこと: 手書きの章がなく、frontmatter の `status` だけが設定と違う前の版では止めず、設定の値（既定は `draft`）になる。手書きの章で止まるときは、`status` の違いも案内に出す。","決めたこと: どの要求項目にも対応しない仕様は「ギャップ」の章に出さず、「トレースマトリクス」の 2 つ目の表に残した。","範囲の外のため直していない点: prj-0001 のカタログ `dct-test-specs.yaml` の `trc-requirements-to-specs` は `kind: work` のまま。手で書く章がなくなったため、`generated` に改めるかを判断する。","`CHANGELOG.md` は変えず、区分と文案を個票の「CHANGELOG に書く事項」に書いた。型の grade は run の後にオーケストレーターが流す。","作業用の `tmp/docs.py`・`tmp/trial.mjs` は、削除に承認が要り project の worktree に残った。commit の対象外だが、worktree を残す場合は消す。"],"validations":[{"command":"npx prettier --check cli:src/trace/*.ts cli:tests/src/trace/specs-*.ts","status":"passed","summary":"対象の TypeScript はすべて整形済み"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-9195-trace-specs-fully-generated.md","status":"passed","summary":"個票は整形済み。cli の文書 3 件は `prettier --write` で整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"すべての `dct-*.yaml` が OK。文書が見つからない旨の警告だけが出た"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリでは非適用","reason":"個票を変えた project リポジトリの `package.json` に `validate:history-links` の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

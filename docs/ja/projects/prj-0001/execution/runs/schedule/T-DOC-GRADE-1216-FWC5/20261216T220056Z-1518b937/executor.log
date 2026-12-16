@@ -1,0 +1,64 @@
+## review 結果: T-DOC-GRADE-1216-FWC5(verdict 案: `complete-with-findings`)
+
+採点の記録は最新で、直した箇所は実装・正本と合っています。残った指摘 6 件は、いずれも完了を妨げません。成果物と result は変更していません。
+
+### 評価結果の確認
+
+- **鮮度**: `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/guide-authoring-standard.md` を `--changed-only` と `--dependency-changed` で、確認の最初と verdict の直前の 2 回実行しました。どちらも出力はなく、最新です。`--incomplete` は最初に 1 回実行し、出力はありませんでした。
+- **ハッシュ**: 対象文書の sha256 はサイドカーの `content_hash`(`9127c4e5…`)と一致しました。
+- **grade**: `needs-work` / 91 点。finding は blocker 0、major 1、minor 5、note 0 です。
+
+### 判断根拠
+
+前の段は T-DOC-GRADE-1216-PPTA です。cli の変更は対象文書 1 ファイル(33 行追加、45 行削除)だけで、対象外の変更はありません。親 runner の検査に失敗はなく、すべて `passed` か `not_applicable` でした。`status` は `draft` のままで、見出しの名前も変わっていません。
+
+直す前の版(`node_modules/specdojo` の同じ文書)と比べた結果は次のとおりです。
+
+| 変更 | 照合した結果 |
+| --- | --- |
+| ファイル名・ID 規則の参照先を命名標準へ変更 | `型の文書のlocal-id` の章が実在し、authority をファイル名に含めない規則とも一致 |
+| `id` の形式を `<authority>:<local-id>` に変更 | 命名標準の形式・使用文字の規則と一致 |
+| 水平線の禁止を追加 | `guide-content.schema.yaml` の `forbid_thematic_break: true` と一致し、新しい決まりではない |
+| 導入ブロック 3 つの順序・省略禁止を本文へ統合 | 同 schema の `intro_blocks.required` と一致し、禁止の意味も残る |
+| 規範・方針を guide で定義しない規則を `禁止事項` へ集約 | 正本(standard / rulebook、philosophy)の区別が残る |
+| 横断一覧・「詳細ガイド」章の禁止を集約 | [[specdojo:specdojo-overview-guide\|全体概要ガイド]] を唯一の正本とすることと、テーマに閉じた列挙を許すことが残る |
+| 共通ラベルをインラインコードに変更 | [[specdojo:document-metadata-standard\|ドキュメントメタ情報標準]] の `文脈の目印` と一致 |
+| wikilink への変更と記述例の追加 | 参照先の `id` と題名が実在する |
+
+決まりの意味の変更や、判断に要る情報の欠落は見つかりませんでした。
+
+### 完了条件
+
+- **DC-001**: 充足。専用の rulebook はなく、上位の [[specdojo:standard-authoring-standard|Standard 記述標準]] に照らしました。F003 は schema と同じ値の再掲で、値は食い違っていません。
+- **DC-002**: 充足。上の表のとおり、実装・schema・正本と食い違いません。F005 は文書内の範囲の書き方のずれで、`導入ブロック` の章に具体的な置き場所があります。
+- **DC-003**: 充足。`vp-ux-readability` は 100 点です。F002 と F004 は改善の余地として残ります。
+- **DC-004**: 充足(minor あり)。重複は正本と章タイトルの参照へ整理済みです。F001 の 1 文だけが残っています。
+
+### 未充足事項・改善指示
+
+完了を妨げる未充足事項はありません。残った指摘の分類は次のとおりです。
+
+| finding | 分類 | 扱い |
+| --- | --- | --- |
+| F001 minor | 直し漏れ | 具体物を添える規則を `構成の原則` か `記述ガイド` の 1 か所にまとめる |
+| F002 minor | 直し漏れ | `運用ルール` に `npm run lint:fm`・`npm run lint:md` と目視で確かめる範囲を書く |
+| F003 minor | 直し漏れ | `type`・`status` の説明を項目の意味だけにし、値は schema 参照に任せる |
+| F004 minor | 判断が要る | 推奨表を (A) 任意の推奨とする、(B) 条件付きで必須とする、(C) 項目を削除する、から選ぶ |
+| F005 minor | 直し漏れ(一部は判断が要る) | 範囲を「H1・概要・導入ブロック」に改める。前提の置き場所は決めが要る |
+| F006 major | 誤検出 | 該当行は共通ラベルの記法の説明で、未解決事項ではない |
+
+F006 は、`cli:src/grade/plan.ts` の検査がコードスパンを除かずに文字列で判定するために出ます。文書は直さず、検査側の改善を別の作業にするのが適切です。
+
+### approach に応じた確認
+
+- rulebook・recipe・sample は `_MISSING_` で、その扱いは前の段の result に記録されています。
+- 求められた磨き込みは行われています。前の段が誤検出とした理由も、実装を読んで確かめました。
+
+### 確認できなかった範囲
+
+- 前の段の `executor.log` は worktree になく、`result.md`・`evidence.json` と実際の差分で確かめました。
+- 直す前の採点の指摘(F001〜F010)の原文は確かめておらず、前の段の result の記述で把握しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict 案: `complete-with-findings`。評価結果は最新（`--changed-only` と `--dependency-changed` は開始時と verdict 直前の 2 回とも出力なし、`--incomplete` も出力なし、sha256 が `content_hash` と一致）。grade は `needs-work` / 91 点、blocker 0・major 1・minor 5・note 0。先行タスク T-DOC-GRADE-1216-PPTA の差分は対象文書 1 ファイル（33 行追加・45 行削除）のみで、直す前の版と比べ、命名標準・`guide-frontmatter.schema.yaml`・`guide-content.schema.yaml`・ドキュメントメタ情報標準と合い、決まりの意味の変更や判断に要る情報の欠落は見つからなかった。`status` は `draft` のまま、見出しの名前も変更なし。親 runner の検査に失敗なし。DC-001〜DC-004 は充足と判断（F001・F003・F005 は minor で、値や正本との食い違いではない）。残った指摘の分類: 直し漏れ = F001・F002・F003・F005（F005 のうち前提の置き場所は判断が要る）、判断が要る = F004、誤検出 = F006（共通ラベルの記法の説明に `cli:src/grade/plan.ts` の文字列一致の検査が当たったもの）。rulebook・recipe・sample は `_MISSING_` で、扱いは先行 result に記録済み。確認できなかった範囲: 先行タスクの `executor.log` は worktree になく、`result.md`・`evidence.json` と実際の差分で確かめた。直す前の採点の指摘（F001〜F010）の原文は未確認で、先行 result の記述で把握した。","handoff":["判断が要る（F004）: `記述ガイド` の「推奨表のカラム定義を 1 つ以上提示する」は、固定の章構成を持たないという `構成の原則` との関係が定まっていない。選択肢: (A) 比較が要る場合の任意の推奨に改める、(B) 表を必須とする条件と満たすべき内容を明記する、(C) 項目を削除する。","直し漏れと一部判断（F005）: `構成の原則` の「冒頭（H1 と概要）」を「H1・概要・導入ブロック」に改める。前提をどこに書くか（概要か、最初の章か）は決めが要る。","直し漏れ（F001）: 操作に必要な具体物を添える規則が `構成の原則` と `記述ガイド` に重複しているため、スクリーンショットと画面名の例を含めて 1 か所にまとめる。","直し漏れ（F002）: `運用ルール` に、作成・変更後の検証として `npm run lint:fm`（Frontmatter と本文構造）と `npm run lint:md`（Markdown 構文）、および目視で確かめる規則の範囲を追記する。","直し漏れ（F003）: `Frontmatter 規約` の表の `type`・`status` の値の再掲をやめ、項目の意味に留めて値は schema 参照に委ねる。","誤検出（F006）: 共通ラベルの記法の説明であり文書の修正は不要。`cli:src/grade/plan.ts` の `vp-qe-config-validity` の検査がコードスパンを除かず文字列で判定するため、除外する改善を別の作業として検討する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/guide-authoring-standard.md --changed-only","status":"passed","summary":"開始時と verdict 直前の 2 回とも出力なし。評価対象は評価後に変更されていない"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/guide-authoring-standard.md --dependency-changed","status":"passed","summary":"開始時と verdict 直前の 2 回とも出力なし。評価コンテキストの未反映の変化はない"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/guide-authoring-standard.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了している"},{"command":"sha256sum ../cli/docs/ja/specdojo/standards/guide-authoring-standard.md","status":"passed","summary":"サイドカーの `content_hash`（9127c4e5…）と一致"}]}
+</specdojo_executor_evidence>

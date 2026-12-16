@@ -1,0 +1,23 @@
+`grade run --worktree` で、プロダクトリポジトリの文書を採点できるように直しました。追加したテストは一度も流しておらず、型検査・lint と合わせて親の検証待ちです。
+
+**直したこと（`cli:src/grade/`）**
+- 記録に残すパスは、これまでどおり元の作業ツリーから数えます。executor に渡すパスと git に渡すパスは、作業ディレクトリから数えるように分けました。
+- runner の側にも同じ原因の失敗が 3 つあり、合わせて直しました。
+  - 採点後の結果の読み直しが `ENOENT` になる。
+  - 回答の検証で文書のメタ情報を読めず、観点の組が plan とずれる。
+  - `--incomplete` でプロダクトリポジトリの文書を拾えない。
+- `repoRelativePath` を使う箇所はすべて見て、用途ごとの分け方を個票の対応結果に表で残しました。
+
+**変更ファイル**
+- `cli:src/grade/` の `record-root.ts`、`targets.ts`、`plan.ts`、`run.ts`、`apply.ts`、`markdown.ts`、`pipeline-state.ts`、`target-discovery.ts`、`command-plan.ts`、`command-inspect.ts`、`command-apply.ts`
+- `cli:tests/src/grade/record-root.test.ts`（追記）と `cli:tests/src/grade/run-worktree-paths.integration.test.ts`（新設）
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-qqrn-grade-worktree-plan-path.md`（対応結果、CHANGELOG の文案、関連ドキュメント）
+
+**検証**
+- Prettier と `catalog validate` は通りました。`catalog validate` の警告は、このタスクで触っていない文書についてのものです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`grade run --worktree` で、executor と git に渡すパスを作業ディレクトリから、記録に残すパスを元の作業ツリーから数えるように分けた。同じ原因による runner 側の結果の読み直し・回答の検証・`--incomplete` の不具合も直し、単体・統合テストを追加した。追加したテストは executor では流しておらず、親の検証で確かめる。","handoff":["追加・変更したテスト（`cli:tests/src/grade/run-worktree-paths.integration.test.ts`、`cli:tests/src/grade/record-root.test.ts`）と型検査・lint は executor では流していない。親の検証の結果で確かめる。","実際の agent での `grade run --worktree` の確かめは、run の後にオーケストレーターが行う。プロダクトリポジトリの型を 1 件以上含めて採点する。","パスを使う箇所の分け方: 記録・照合・表示は `repoRelativePath`（元の作業ツリーから）、executor plan の文書と git に渡すパスは `workingRelativePath`（作業ディレクトリから）、記録のパスから文書を開くときは `resolveSafeMarkdownPath` か `resolveRecordPath`。reporter plan は文書を開かず、JSON の `path` が記録のパスと照合されるため、記録のパスのままにした。詳細は個票の対応結果の表にある。","CHANGELOG に書く事項（Fixed）: `grade run --worktree` で、プロダクトリポジトリの文書を採点できなくなっていた不具合（0.17.0 から）を直した。grader に渡す文書・rulebook・sample のパスと、採点の後の結果の読み取りが worktree から辿れず、すべて失敗していた。記録に残すパスは変わらない。"],"validations":[{"command":"npx prettier --check ../cli/src/grade ../cli/tests/src/grade/record-root.test.ts ../cli/tests/src/grade/run-worktree-paths.integration.test.ts","status":"passed","summary":"変更した TypeScript はすべて Prettier の書式に合っている"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-qqrn-grade-worktree-plan-path.md","status":"passed","summary":"個票を整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"すべての dct が OK。`based_on` を検証する文書が見つからないという警告は、このタスクで変更していない文書のもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"プロジェクトのリポジトリの `package.json` に `validate:history-links` script がない"},{"command":"specdojo grade run --worktree（実際の agent）","status":"requires_human","summary":"プロダクトリポジトリの文書を実際の agent で採点し、plan の文書を読めて結果が記録されることを、run の後にオーケストレーターが確かめる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

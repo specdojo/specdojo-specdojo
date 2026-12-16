@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fssb-test-docs-cbt-stage4-results
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T13:08:51Z"
   due_on: null
+  completed_at: "2026-12-16T15:54:41Z"
+  conclusion: 実行の記録を作る stamp と、結果を契約・道筋に結ぶ処理を cli の develop に入れた
   derived_from:
     - PJR-6FRM
   depends_on:

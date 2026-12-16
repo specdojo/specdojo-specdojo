@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-canx-opr-batch-sample-majors
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T22:33:11Z"
+  completed_at: "2026-12-16T12:04:29Z"
+  conclusion: opr-batch-sample の major を無くし、転記の照合の担当を DEV に揃えて、cli の develop へ取り込んだ
   derived_from:
     - PJR-4JYK
 ---

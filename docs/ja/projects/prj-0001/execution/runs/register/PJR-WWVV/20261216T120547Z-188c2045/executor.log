@@ -1,0 +1,22 @@
+`attach` の監視の分離と差分だけの読み取りを実装し、テストの追加と guide・`CHANGELOG.md`・個票の更新まで終えました。**型検査と単体テストはまだ一度も流していません。** 親の検証の担当なので、コードの読み直しだけで確かめています。
+
+**実装**
+- **監視の分離**: register の確認を、`attach` が起動する子プロセスで行います。確認に何秒かかっても、入力と画面の中継は止まらない作りです。
+- **重複と終了**: 前の確認が終わるまで次は始めません。TUI が終わると、確認の途中でも子プロセスを終わらせます。
+- **失敗時**: 子プロセスが起動しない・途中で終わる・確認に失敗する場合は、理由を 1 行出して通知だけを止めます。
+- **差分の読み取り**: カーソルの commit から変わった個票と event だけを読み、同じ commit を指す ref は 1 度だけ読みます。commit が無いときや履歴がつながらないときは全部を読みます。
+- **変えていないもの**: `coordinator collect` と承認の確認の読み方は今までどおりです。
+
+**テスト**
+- 4 秒かかる子プロセスを使った中継、途中での終了、失敗の 3 通りを見るテストを足しました。
+- 差分で読んだ結果と全部を読んだ結果が一致することを見るテストも足しました。
+
+**残っていること**
+- prj-0001 の登録簿での実測は、run の後にオーケストレーターが行います。
+- 作業用の `tmp/edit.py` は、削除が許可されず project の worktree に残っています。commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"orchestrator attach の register の確認を子プロセスへ分け、カーソルの commit から変わった個票と event だけを読むようにした。確認の重複の防止、TUI 終了時の即時終了、起動失敗時の通知だけの停止、差分と全読みの一致を見るテストを追加し、guide・CHANGELOG・個票を更新した。変更は cli:src/orchestrator/attach.ts、cli:src/orchestrator/attach-watch.ts（新規）、cli:src/orchestrator/attach-watch-process.ts（新規）、cli:src/register/changes.ts、cli:src/register/ref-snapshot.ts、cli:tests/src/orchestrator/attach.test.ts、cli:tests/src/register/changes.test.ts、cli:docs/ja/specdojo/guides/coordinator-orchestrator-guide.md、cli:CHANGELOG.md と個票。型検査と単体テストは executor では流しておらず、親の検証で確かめる。","handoff":["型検査と単体テスト（追加したテストを含む）は executor では一度も流していない。親の検証の結果で確かめる。","prj-0001 の登録簿での実測（未読の変化がある状態で、文字の中継の遅れが 100 ミリ秒以内、1 回の確認が 3 秒以内）は、run の後にオーケストレーターが行う。個票の作業 3 は open のまま残した。","カーソルの無い初回と、カーソルの commit が無い・履歴がつながらないときは全部を読むため、確認の時間は短くならない。別のプロセスで動くため、中継は止まらない作りにしている。","作業用の tmp/edit.py が project の worktree に残っている。削除のコマンドが許可されなかったため。git の無視の対象で、commit には入らない。"],"validations":[{"command":"npx prettier --check ../cli/src/register/ref-snapshot.ts ../cli/src/register/changes.ts ../cli/tests/src/orchestrator/attach.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-wwvv-attach-watch-blocks-relay.md","status":"passed","summary":"最後に編集したファイルの整形に問題なし。ほかの変更ファイルは、その前に prettier --write で整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-wwvv-attach-watch-blocks-relay.md","status":"passed","summary":"個票に指摘なし"},{"command":"npx specdojo catalog validate","status":"passed","summary":"全ての dct が OK。based_on を検証する文書が見つからない旨の WARN が出るが、カタログは変更していない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json に script が無い","reason":"project の package.json に validate:history-links script が定義されていない（実行すると Missing script になる）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

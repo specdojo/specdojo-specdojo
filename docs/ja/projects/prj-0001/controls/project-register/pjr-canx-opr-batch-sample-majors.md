@@ -54,7 +54,7 @@ specdojo:
 | --- | ------------------------------------------------------ | ------------------ | ---- | ---------------------------------------------------- |
 | 1   | `opr-batch-sample` の major 5 件を直す                 | DEV                | done | F001・F002・F004・F010・F011 を直した                |
 | 2   | 転記の照合の担当を `DEV` に揃える                      | DEV                | done | `opr-incident-sample` と `opr-index-sample` を直した |
-| 3   | 直した sample の grade を流して major の解消を確かめる | オーケストレーター | open | executor は grade を起動できない                     |
+| 3   | 直した sample の grade を流して major の解消を確かめる | オーケストレーター | done | kata-opr-batch-1216-r2 は pass（94 点）、major 0 件  |
 | 4   | 2 回目の major 3 件を直し、本文の分量を減らす          | DEV                | done | `opr-batch-sample` の F001・F003・F006 を直した      |
 
 ## 5. 対応結果

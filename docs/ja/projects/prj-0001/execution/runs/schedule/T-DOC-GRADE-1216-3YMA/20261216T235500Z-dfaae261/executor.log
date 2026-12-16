@@ -1,0 +1,70 @@
+# review の結論: `complete-with-findings`
+
+## 評価結果の確認
+
+- **鮮度**: `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/exec-human-finalize-standard.md` を `--changed-only`・`--dependency-changed` で開始時と判断の直前に 2 回実行し、どちらも出力はなかった。`--incomplete` は開始時に 1 回実行し、出力はなかった。絞り込みなしでは対象のパスが出るため、空の出力は指定の誤りではない。評価結果は最新で、確定している。
+- **grade**: `verdict` は `pass`、`score` は 95、finding は blocker 0 / major 0 / minor 5 / note 0。
+
+## 判断根拠
+
+前段の修正は cli の commit `f417a15` で、変更は対象の 1 ファイルだけだった。直す前の版（`7e14c4e`）との差分を読み、次を確かめた。
+
+**実装・正本との一致**
+
+| 直した記述 | 照合先 | 結果 |
+| --- | --- | --- |
+| `exec complete` と `exec block` は result の `status` を更新しない | `src/exec/core.ts` の `runLockedEventCommand` | 一致。`complete`・`block` はイベントを書くだけで、result に触れるのは claim だけ |
+| claim し直すと同じ result を使い、本文と `targets` は前回のまま残る | `src/exec/results.ts` の `scaffoldResult`・`resetResultForClaim`、[[specdojo:plan-result-lifecycle-guide]] | 一致 |
+| `exec complete` でタスクは完了になり、後続の依存が充足する | `src/exec/events.ts` | 一致。`complete` は `done` になり、依存の判定は `done` を見る |
+| 必須項目と値の制約を schema への参照に置き換え | `exec-result-frontmatter.schema.yaml` | 一致。human は `plan_ref` を持てず、`targets` は必須 |
+| 章名での参照 | [[specdojo:exec-config-guide]]、[[specdojo:document-metadata-standard]]、human bootstrap-finalize の result テンプレート | 参照先の章はすべて実在する |
+
+**決まりの意味と情報**
+
+- 削除・統合された記述は、残った「基本方針」、判定基準の表、schema、または参照先で読み取れる。判断に要る情報の欠落は見つからなかった。
+- `_CONTEXT_:` が残る場合の「承認せず差し戻す」は参照先にあり、理由の記録は「文書状態と記法」に残っている。
+- 「確定対象を task ID や過去の plan から推測しない」の追加は、[[specdojo:exec-human-finalize-recipe]] の「対象と完了条件の特定」と同じ内容で、新しい決まりではない。
+
+**実行記録**
+
+前段（T-DOC-GRADE-1216-YEVY）の `evidence.json` では、適用された検査はすべて `passed` で、残りは `not_applicable` だった。
+
+**完了条件**
+
+| ID | 判断 |
+| --- | --- |
+| DC-001 | 充足。`vp-arc-document-structure` は level 4。`vp-qe-kata-conformance` は grade の判定観点にない。 |
+| DC-002 | 上の照合で、本文に実装・schema との食い違いはなかった。F004 は食い違いではなく、規範が未定という指摘。 |
+| DC-003 | 通常の確定作業は、本文と参照先で終えられる。差し戻したタスクの終え方だけが決まらない（F002、minor）。 |
+| DC-004 | 充足。`vp-arc-conciseness` は level 4。 |
+
+## 未充足事項・改善指示
+
+完了を妨げる未充足事項はない。残る finding は minor だけで、主に新しい決まりを要する。このタスクは直し残しを分類して記録することを求めており、F001・F002・F004 の不足は前段も推測で埋めずに申し送っている。
+
+| finding | 分類 | 改善指示 |
+| --- | --- | --- |
+| F001・F002・F004 | 判断が要る（同じ 1 件の判断） | 差し戻したタスクを `exec block`・`exec complete`・`exec release` のどれで終えるかと、後続を解放してよいかを決める。決まったら本標準に規範を書き、レシピの「全体の実行手順」の手順 8 を承認の場合と差し戻しの場合に分ける。 |
+| F005 | 判断が要る。参照の追加だけは直し漏れ | 対象解決不能などを直した後、result を手で直すか作り直すかを決める。再び claim できる状態へ戻す方法は [[specdojo:exec-operation-guide]] に `exec release`・`exec unblock`・`exec reopen` の説明があり、参照はすぐ足せる。 |
+| F003 | 判断が要る | 直す前からある記述で、前回の 17 件にはなかった新しい指摘。例外を認めないなら「根拠なく」を削り、認めるなら条件と記録先を書く。 |
+
+- 誤検出: なし。
+- F001・F002・F004 の推奨は `exec block` で終える案。未確定の成果物を前提に後続が始まることを防げる。前段の推奨とも同じ。
+
+## approach に応じた確認
+
+- フェーズが求めた磨き込みは対象成果物に行われている。
+- rulebook・recipe・sample は `_MISSING_` で、前段の result に「適用しない」と扱いが記録されている。カタログの `rulebook` は `not-needed` で、型の新規整備は不要。
+
+## 確認できなかった範囲
+
+- 前段が推奨の根拠に挙げた「過去の差し戻し 3 件はどれも `exec block`」は、元の記録を確かめていない。
+- 親 runner が行う検査は、指示に従って実行していない。
+
+## decision
+
+- `verdict`: `complete-with-findings`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: complete-with-findings。評価結果は最新（--changed-only・--dependency-changed は開始時と判断直前の 2 回、--incomplete は開始時の 1 回とも出力なし）。grade は pass / score 95 / blocker 0・major 0・minor 5・note 0。前段の修正（cli の commit f417a15、対象 1 ファイルのみ）を直す前の版 7e14c4e と比べ、`status` を更新しない記述、claim し直しで同じ result を使う記述、`exec complete` で依存が充足する記述が src/exec の core.ts・results.ts・events.ts と合うこと、schema への参照と参照先の章が実在すること、決まりの意味の変化と判断に要る情報の欠落がないことを確かめた。前段の evidence.json は適用された検査がすべて passed。完了条件: DC-001・DC-004 は充足、DC-002 は本文に実装・schema との食い違いなし、DC-003 は通常の確定作業では充足し、差し戻したタスクの終え方だけが未定（F002、minor）。残った finding の分類: F001・F002・F004 は同じ 1 件の判断が要る指摘、F005 は判断が要る（exec-operation-guide への参照の追加だけは直し漏れ）、F003 は判断が要る（直す前からある記述への新しい指摘）、誤検出はなし。いずれも minor で、主に決まりの新設を要し、このタスクは直し残しの分類と記録を求めているため完了を妨げない。approach の確認: rulebook・recipe・sample は `_MISSING_` で、前段の result に適用しない扱いが記録済み。カタログの `rulebook` は not-needed。確認できなかった範囲: 前段が挙げた過去の差し戻し 3 件が exec block だったという元の記録は確かめていない。親 runner の検査は指示に従い実行していない。","handoff":["判断が要る（F001・F002・F004）: 差し戻した human finalize タスクを `exec block`・`exec complete`・`exec release` のどれで終えるかと、後続を解放してよいかを決める。推奨は `exec block`（未確定の成果物を前提に後続が始まらない）。決定後、exec-human-finalize-standard に規範を書き、exec-human-finalize-recipe の「全体の実行手順」の手順 8 を承認の場合と差し戻しの場合に分ける。","判断が要る（F005）: 対象解決不能や完了条件の未展開を直した後、result を手で更新するか作り直すかを決める。直し漏れとして、再び claim できる状態へ戻す方法（`exec release`・`exec unblock`・`exec reopen`）を説明する specdojo:exec-operation-guide への参照は、判断を待たずに追加できる。","判断が要る（F003）: 「禁止事項」の `targets` に含まれない文書を「根拠なく」追加しないという記述について、例外を認めないなら「根拠なく」を削り、認めるなら条件と記録先を書く。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/exec-human-finalize-standard.md --changed-only","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/exec-human-finalize-standard.md --dependency-changed","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし。依存の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/exec-human-finalize-standard.md --incomplete","status":"passed","summary":"開始時の 1 回で出力なし。評価は完了済み"}]}
+</specdojo_executor_evidence>

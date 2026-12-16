@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-d639-attach-idle-agent-label
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-15T23:20:39Z"
+  completed_at: "2026-12-16T12:04:12Z"
+  conclusion: attach が --agent つきの claude の待ち受けを見分け、端末の自動応答を打った文字に数えないように直し、cli の develop へ取り込んだ。0.18.0 より後のリリースで届く
   derived_from:
     - PJR-DAD0
   commit_type: fix

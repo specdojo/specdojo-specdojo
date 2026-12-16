@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../../../../specdojo/schemas/v1/sch-strategy.schema.yaml
+kind: strategy
+id: prj-0001:sch-strategy-doc-grade-1216
+type: project
+status: draft
+title: スケジュール戦略（ガイドと標準の採点の指摘を直す）
+rulebook: specdojo:sch-rulebook
+track: doc-grade-1216
+scope:
+  catalogs:
+    - id: prj-0001:dct-framework-docs
+      path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-framework-docs.yaml
+      local_ids:
+        - document-metadata-standard
+        - exec-human-finalize-standard
+        - git-branching-standard
+        - guide-authoring-standard
+        - id-and-file-naming-standard
+        - job-definition-standard
+        - people-and-organization-definition-standard
+        - philosophy-authoring-standard
+        - recipe-authoring-standard
+        - reference-authoring-standard
+        - rulebook-authoring-standard
+        - sample-authoring-standard
+        - schema-versioning-standard
+        - standard-authoring-standard
+        - template-authoring-standard
+  include_kinds:
+    - work
+approach_rules:
+  - local_ids:
+      - document-metadata-standard
+      - exec-human-finalize-standard
+      - git-branching-standard
+      - guide-authoring-standard
+      - id-and-file-naming-standard
+      - job-definition-standard
+      - people-and-organization-definition-standard
+      - philosophy-authoring-standard
+      - recipe-authoring-standard
+      - reference-authoring-standard
+      - rulebook-authoring-standard
+      - sample-authoring-standard
+      - schema-versioning-standard
+      - standard-authoring-standard
+      - template-authoring-standard
+    intent: author-deliverable
+phase_sets:
+  fix-pass:
+    - id: fix
+      name: 採点の指摘を直す
+      execution: agent
+      mode: edit
+      approach: fully-guided
+      agent_pipeline:
+        stages:
+          - stage_role: executor
+            proficiency: expert
+          - stage_role: reporter
+            proficiency: normal
+      task_suffix: "070"
+      duration_days: 0.25
+      description: >
+        採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。
+        blocker と major はすべて直す。minor は、同じ箇所を直すときや、誤りが明らかなときに直す。
+        指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result に書く。
+        決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、
+        result の申し送りに「判断が要る指摘」として、食い違う 2 つの記述と選択肢を書く。
+        今の実装や正本に合わせて古い記述を直すことは、決まりの変更に当たらない。
+        分量を増やして解かない。同じ判断の言い直しは 1 か所にまとめ、ほかは章タイトルの参照にする。
+        記法の説明としての _TODO_ などの目印は残してよい。
+        ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。見出しの名前を変える必要があれば、参照元を result に書く。
+  review-pass:
+    - id: review
+      name: レビューと採点
+      execution: agent
+      mode: review
+      approach: fully-guided
+      agent_pipeline:
+        stages:
+          - stage_role: executor
+            proficiency: expert
+          - stage_role: reporter
+            proficiency: normal
+      task_suffix: "090"
+      duration_days: 0.25
+      description: >
+        直した文書を変更せず、採点の記録の更新と、対象文書の done_criteria の確かめを行う。
+        前の段の result の申し送りを読み、直した箇所が実装・正本と合うこと、決まりの意味を変えていないこと、
+        判断に要る情報を落としていないことを、直す前の版と比べて確かめる。
+        直し残した指摘は「判断が要る」「誤検出」「直し漏れ」に分けて review result に書く。
+default_phase_sets:
+  - phase_set: fix-pass
+  - phase_set: review-pass
+owner_rules:
+  - local_ids:
+      - document-metadata-standard
+      - exec-human-finalize-standard
+      - git-branching-standard
+      - guide-authoring-standard
+      - id-and-file-naming-standard
+      - job-definition-standard
+      - people-and-organization-definition-standard
+      - philosophy-authoring-standard
+      - recipe-authoring-standard
+      - reference-authoring-standard
+      - rulebook-authoring-standard
+      - sample-authoring-standard
+      - schema-versioning-standard
+      - standard-authoring-standard
+      - template-authoring-standard
+    owner: DEV
+    phase_overrides:
+      - phase: fix
+        agent:
+          executor: carbon-executor
+          reporter: sonnet-reporter
+      - phase: review
+        agent:
+          executor: opus-review-executor
+          reporter: sonnet-reporter

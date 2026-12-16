@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-qqrn-grade-worktree-plan-path
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T07:58:12Z"
+  completed_at: "2026-12-16T14:50:48Z"
+  conclusion: 作業ツリーを分けた採点で、記録のパスと開くパスを分け、プロダクトリポジトリの文書を採点できるようにした
   derived_from:
     - PJR-SNAT
     - PJR-ABY4

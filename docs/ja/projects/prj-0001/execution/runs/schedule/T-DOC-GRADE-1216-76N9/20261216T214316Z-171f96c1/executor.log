@@ -1,0 +1,72 @@
+# Review 結果: T-DOC-GRADE-1216-76N9(`specdojo:recipe-authoring-standard`)
+
+verdict は `incomplete` です。前段 `T-DOC-GRADE-1216-8KAC` の指摘 F001〜F006 は直っており、F007 は誤検出として理由つきで残されています。ただし、最新の評価では DC-001 と DC-004 が未充足です。
+
+## 評価結果の確認
+
+- **鮮度**: `specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/recipe-authoring-standard.md` に `--changed-only` と `--dependency-changed` を付けて、最初と verdict の直前の 2 回実行しました。どれも出力はなく、評価結果は最新です。
+- **評価の完了**: `--incomplete` も出力がなく、評価は完了しています。絞り込みなしでは対象のパスが出るため、指定の誤りで空になったのではありません。
+- **grade**: `needs-work`、score 92、blocker 0 / major 1 / minor 5 / note 0 です。
+- **done_criteria**: 4 件中 2 件が充足です。未充足は DC-001(QE)と DC-004(ARC)です。
+
+## 判断根拠
+
+**前段の指摘への対応**(番号は前段の plan のもの)
+
+| 前段の指摘 | 確かめた事実 |
+| --- | --- |
+| F001 / F004 `rulebook` の `none` | 表に `none` の条件が加わった。schema の `rulebookRef` と合う |
+| F002 / F003 / F004 重複 | `禁止事項` の再掲が消え、各章への参照と固有の 3 項目に絞られた |
+| F005 rulebook との対応付け | 「対象成果物の章ごとに書き方を示す」へ改められた |
+| F006 命名規則の参照先 | ID・ファイル命名標準の `型の文書のlocal-id` へ変わった。章は実在する |
+| F007 目印 | 記法の説明としてインラインコードになった |
+
+**決まりの意味と情報**
+
+- 見出し・番号・参照・責務境界・実装詳細の禁止は、別の章に残っています。`文脈の目印` と `生成物 Frontmatter 雛形` の章、`specdojo:kata-guide` も実在します。
+- 旧版の「`sample`(存在する場合)を記載する」は消え、表の `任意` だけになりました。sample があるときに記載が必要かどうかは読み取れません。
+
+**対象外の変更と検証**
+
+- 前段の evidence では、変更は対象文書 1 件だけです。比較した版との差分に、frontmatter と見出し名の変更はありません。
+- 適用された親 runner の検査(`lint:md:changed`、`lint:fm:changed`、`lint:mermaid`、`lint:d2`、`test:docs`、`validate:schema`)は、すべて成功しています。
+
+## 未充足事項・改善指示
+
+| finding | 分類 | 改善指示 |
+| --- | --- | --- |
+| F001 | 直し漏れ | `type` と `status` の値の再掲をやめ、「文書種別」「文書の状態」に改める。値は schema への参照に任せる |
+| F002 | 直し漏れ | `内容充実化` の「少なくとも 1 つの章(…)」の項目を削除する。前段で書き直した行が重複として残った |
+| F003 | 直し漏れ | F001 と F002 を直し、再評価で DC-001 と DC-004 の充足を確かめる |
+| F004 / F005 | 判断が要る | 下の選択肢から決める |
+| F006 | 誤検出 | 本文は直さない。`cli:src/grade/plan.ts` が、インラインコードの中も含めて `_TODO_` / `_ASSUMPTION_` の文字列を一律に検出している |
+
+F001〜F005 は前段の plan にはなく、今回の評価で新しく出た指摘です。「直し漏れ」は、前段の作業不履行ではなく、判断なしで直せる残りという意味です。
+
+**F004 / F005 の判断**: 「不要な章は省略可」と、7 章を必須(`○`)とする表が食い違っています。省略の範囲は必須か任意かの決まりに当たります。
+
+1. 省略できるのは `任意` の `深掘り手順` だけと明記する。`specdojo:standard-authoring-standard` と同じ形で、finding の提案とも合う。
+2. 必須章も省略できるとし、省略の条件と理由の記載を必須にする。
+
+`specdojo:rulebook-authoring-standard` にも同じ前書きがあるため、合わせて決めるのがよいです。
+
+**追加の確認事項**: `sample` の説明に「存在する場合は記載する」を戻すかどうかを決めてください。
+
+## approach に応じた確認
+
+- フェーズ説明が求めた磨き込みは、対象文書に行われています。
+- rulebook / recipe / sample は `_MISSING_` で、その扱いは前段の result に残っています。型の整備は不要です。
+- `_CONTEXT_:` は記法の説明だけで、未反映の指示はありません。
+
+## 確認できなかった範囲
+
+- cli リポジトリの `git log` は承認が必要で、直す前の commit とは直接比べていません。代わりに `node_modules/specdojo` の版と比べました。追加行は数え方の上で 28 行となり、evidence の 27 行と 1 行違います。この版が直前の版と完全に同じかは未確認です。
+
+## decision
+
+- `verdict`: `incomplete`
+- 理由: 評価結果は最新ですが、DC-001 と DC-004 が未充足で、直せる F001 と F002 が残っています。F006 は誤検出のため、完了を妨げる理由にはしていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review を完了した。verdict は `incomplete`。評価結果は最新（`needs-work`、score 92、major 1 / minor 5）。前段 T-DOC-GRADE-1216-8KAC の F001〜F006 は対象文書で解消し、F007 は誤検出として理由つきで残されていた。対象外の変更はなく、適用された検査は成功していた。ただし最新の評価で DC-001 と DC-004 が未充足。分類は、F001・F002・F003 が直し漏れ（前段の後の評価で新しく出た、判断なしで直せる指摘）、F004・F005 が判断が要る、F006 が誤検出（`cli:src/grade/plan.ts` の文字列検出が記法説明に一致）。確認できなかった範囲: cli リポジトリの git log は承認が必要で、直す前の commit とは直接比べていない。代わりに `node_modules/specdojo` の版と比べた（追加行は 28 行で、evidence の 27 行と 1 行違う）。","handoff":["直し漏れ（F001 / F003）: `Frontmatter 規約` の表で `type` と `status` の値の再掲をやめ、「文書種別」「文書の状態」に改める。値は schema への参照に任せる。","直し漏れ（F002 / F003）: `内容充実化（薄いドキュメント防止）` の「少なくとも 1 つの章（「各章の書き方」など）で、対象成果物の章ごとに書き方を示す」を削除する。直した後に再評価し、DC-001 と DC-004 の充足を確かめる。","判断が要る（F004 / F005）: `標準章構成` の「不要な章は省略可」と、7 章を必須とする表が食い違う。選択肢: (1) 省略できるのは `任意` の `深掘り手順` だけと明記する（`specdojo:standard-authoring-standard` と同じ形） / (2) 必須章も省略できるとし、条件と理由の記載を必須にする。`specdojo:rulebook-authoring-standard` にも同じ前書きがあるため、合わせて決める。","誤検出（F006）: 本文は直さない。`cli:src/grade/plan.ts` の `vp-qe-config-validity` の検査が、インラインコードの中の `_TODO_` / `_ASSUMPTION_` も未解決として検出する。検査からインラインコードを除くかは別の作業で判断する。","確認事項: 旧版の「`sample`（存在する場合）を記載する」が消え、表の `任意` だけになった。sample があるときの記載を必須とする意図なら、`sample` の説明に戻す。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/recipe-authoring-standard.md --changed-only","status":"passed","summary":"最初と verdict の直前の 2 回実行し、どちらも出力なし。評価結果は最新。"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/recipe-authoring-standard.md --dependency-changed","status":"passed","summary":"最初と verdict の直前の 2 回実行し、どちらも出力なし。依存の変化による未反映はない。"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/recipe-authoring-standard.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了している。"}]}
+</specdojo_executor_evidence>

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -50,15 +50,57 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                 | 担当               | 状態 | メモ |
-| --- | ---------------------------------------------------- | ------------------ | ---- | ---- |
-| 1   | 完了条件の内容を直す                                 | DEV                | open | -    |
-| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | -    |
+| No  | 作業                                                 | 担当               | 状態 | メモ                                                          |
+| --- | ---------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------- |
+| 1   | 完了条件の内容を直す                                 | DEV                | done | 対応結果に記載                                                |
+| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | run の後にオーケストレーターが行うため、executor は実行しない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 命名標準と 4 つの rulebook（業務・データ・インターフェース・運用）に、プロジェクト全体と個別の変更要求の 2 つの場面の置き場・ファイル名・文書 ID・追補の形を定めた。プロジェクト全体の追補の `<term>` は `pjr-` で始めない。
+- `based_on` の個票の ID を、topic まで含む正式な ID に改めた。プロジェクト全体の場面で個票がないときは、業務は根拠にしたプロジェクト定義の文書（例: `<project-id>:prj-scope`。カタログの `depends_on` に先に加える）、ほかの 3 種は `<project-id>:imp-business` を書く。
+- `pjr-rulebook` に「変更要求と影響調査」の節を足し、分ける目安、要るものだけを作ること、`derived_from` を持つ todo で作ること、個票からのリンクを定めた。変更要求の雛形には案内のコメントを足した。
+- カタログの雛形に、反復成果物の行 `imp-change-request`（`imp-{area}-pjr-{sequence}`）を足した。今の 4 行と移行計画の雛形は変えていない。
+- 4 つの sample を、変更要求 `PJR-C4A1` の例として新しい ID の書き方にそろえた。
+- ディレクトリの配置の説明、成果物リファレンス、文書サイトのメニューを合わせ、メニューの確かめのテストを足した。
+
+### 5.2. 確かめたこと
+
+一時ディレクトリに project を作り、cli の worktree の実装で確かめた。
+
+| 確かめたこと                                                                    | 結果                                                   |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 雛形から作ったカタログの `catalog validate`                                     | 終了コード 0（未作成の文書の警告だけ）                 |
+| 変更要求ごとの文書 2 件と個票の `index build`                                   | topic まで含む個票の ID と、新しい文書 ID が索引に載る |
+| `based_on` に topic のない短い形を書いたとき                                    | `catalog validate` が「解決できません」で失敗          |
+| `based_on` に `prj-scope` を書き、`imp-business` の `depends_on` に加えないとき | 推移閉包の外としてエラー                               |
+| 同じく `depends_on` に加えたとき                                                | 終了コード 0                                           |
+| 変更要求の雛形からの `register add` と `register build`                         | 終了コード 0                                           |
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: 変更
+- 文案: 影響調査（`imp-business`・`imp-data`・`imp-interface`・`imp-operations`）を、変更要求ごとに作れるようにしました。個別の変更要求の影響調査は `050-impact-analysis/pjr-xxxx-<topic>/` に `imp-business-pjr-xxxx.md` の形で置き、文書 ID は `<project-id>:imp-business-pjr-xxxx` とします。プロジェクト全体の影響調査の置き場と名前は変わりません。`based_on` に書く個票の ID は、topic まで含む形（`<project-id>:pjr-xxxx-<topic>`）に改めました。影響調査を文書に分ける目安は `pjr-rulebook` に足し、成果物カタログの雛形 `dct-impact-analysis-template.yaml` には変更要求ごとの影響調査の行 `imp-change-request` を足しています。既存の project は、必要ならこの行をカタログに写してください（PJR-JHND）。
+
+### 5.4. 判断と申し送り
+
+- _ASSUMPTION_: `imp-change-request` は `kind: control` とした。`work` は固定の `path` が必須でスケジュール展開の対象になり、変更要求から起票した todo で作る決まりと合わないため。
+- カタログの `rulebook` は 1 件しか書けないため、`imp-change-request` では省き、種類ごとの rulebook に従うことを `note` に書いた。`dct-rulebook` では省略は「必要だが未整備」を表すので、複数の rulebook を持つ反復成果物の書き方を決めるかは別に判断する。
+- 範囲外で直していないもの:
+  - `imp-interface-sample` の _ASSUMPTION_ が、非推奨の「影響調査（テスト）」を参照している。
+  - カタログの雛形の `imp-operations` は `imp-business` だけに依存する。プロジェクト全体の場面で `based_on` に `imp-data` を書くと、推移閉包の外としてエラーになる。
+  - 配置リファレンスの「050- 以降の成果物ドメイン」は、060 まで載せている今のツリーと合わない。
+  - 文書サイトのメニューに、`040-current-state` と `060-migration-planning` の表示名がない。
+  - 英語の翻訳（`docs/en/`）は今回の変更に追従していない。
+- 試行に使った `jhnd.py`・`trial.config.ts`・`trial.test.ts` が project の worktree の `tmp/` に残っている。executor には削除が許可されなかった。Git の対象外だが、オーケストレーターが消す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]]
+- [[specdojo:imp-business-rulebook|影響調査（業務）作成ルール]]
+- [[specdojo:imp-data-rulebook|影響調査（データ）作成ルール]]
+- [[specdojo:imp-interface-rulebook|影響調査（I/F）作成ルール]]
+- [[specdojo:imp-operations-rulebook|影響調査（運用）作成ルール]]
+- [[specdojo:pjr-rulebook|プロジェクト登録簿 作成ルール]]

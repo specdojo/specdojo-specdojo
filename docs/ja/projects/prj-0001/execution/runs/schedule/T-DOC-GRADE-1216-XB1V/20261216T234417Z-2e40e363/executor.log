@@ -1,0 +1,67 @@
+レビューの結論は **`incomplete`** です。前段の直しに誤りや意味の変化は見つかりませんでした。ただし、最新の評価結果が完了条件 DC-003 と DC-004 を未充足としており、どちらも今の本文に残っています。
+
+## 評価結果の確認
+
+- **鮮度**: `npx specdojo grade list --target deliverable --path <評価対象>` を実行しました。`--changed-only` と `--dependency-changed` は最初と結論の直前、`--incomplete` は 2 回とも出力がなく、評価結果は最新で確定済みです。
+- **評価**: `needs-work` / 92 点、finding は blocker 0・major 2・minor 5・note 0 です。
+- **完了条件**: 充足は 4 件中 2 件です。
+
+| ID | 評価結果 | 対応する finding |
+| --- | --- | --- |
+| DC-001 | 充足 | なし |
+| DC-002 | 充足 | なし（関連観点の F006 は残る） |
+| DC-003 | 未充足（BA） | F004 |
+| DC-004 | 未充足（ARC） | F003 |
+
+## 判断根拠
+
+前段は `T-DOC-GRADE-1216-AEWR` です。直す前の版は、`node_modules/specdojo` にある同じ文書を使って差分を見ました。前回の指摘の箇所と行の並びが合うため、直前の版に相当すると判断しています。
+
+- **実装・正本との一致**
+  - `exec claim` の例にあるオプションは、`--help` の表示と合います。
+  - 名簿の例のキーと値は、`pm-members.schema.yaml` と `agent-members.schema.yaml` の必須キー・許可値に合います。
+  - nickname の重複検査は名簿の読み込み処理に、`owner` と `pm-roles.yaml` の照合は strategy の生成処理にあります。
+  - 予約 actor の例外と、agent だけが使える `aliases`・`disabled` も、実装と schema に合います。
+  - 参照先の rulebook 6 件の ID は実在します。
+- **決まりの意味**
+  - 規模別の採用区分の値は、旧版の 3 つの表と同じです。
+  - 人間の `roles` を 1 件以上としたのは、`pm-members-rulebook` の既存の決まりに合わせたもので、新しい決まりではありません。
+- **情報の欠落**
+  - 削除されたフィールド表の内容は、schema と `pm-members-rulebook` にあります。
+  - `I` を `owner` にしない決まりは「基本ルール」に、`owner` に個人名などを書かない決まりは「禁止事項」に残っています。
+- **変更範囲と検査**
+  - 前段の記録では、成果物の変更は対象文書 1 件だけです。
+  - 適用された検査はすべて成功で、残りは変更種別による非適用です。
+
+## 未充足事項・改善指示
+
+| finding | 分類 | 内容と改善指示 |
+| --- | --- | --- |
+| F001・F003（major） | 直し漏れ（`DEV` の値だけは判断が要る） | 規模別の採否が「標準ロール」「必須ロールと任意ロール」「規模別の採用パターン」の 3 か所に残る。「規模別の採用パターン」を正本にし、「標準ロール」は責務と兼務先だけ、「必須ロールと任意ロール」は参照にする。 |
+| F002（minor） | 直し漏れ | 「`owner` と `--by` の違い」の表が用語の再掲になっている。管理先を「用語定義」へ移し、この節は原則だけにする。 |
+| F006（minor） | 判断が要る | `DEV` は大規模で「原則独立させる」と「必要時」、小規模で「必要時のみ定義する」と「原則省略」に分かれる。選択肢は (1)「規模別の採用パターン」の値にそろえる、(2)「標準ロール」の値にそろえる。 |
+| F004・F005（minor） | 判断が要る | 「最小運用」「標準運用」「拡張運用」が未定義で、RACI の強さも「検討する」と「使用する」で揃わない。選択肢は (1) 規模に統一し RACI は「検討」、(2) 規模に統一し RACI は「使用する」、(3) 別の軸として定義する。 |
+| F007（minor） | 判断が要る | 「原則不可」の 3 行が、agent に最終承認責任を持たせない禁止事項と食い違う。選択肢は (1)「不可」にして最終判断を対応 Role の人間と明示する、(2) 例外の条件と承認者を書く。 |
+
+「誤検出」に当たる finding はありません。
+
+進める順は、F006・F004/F005・F007 の方針を人が決め、その後に F001/F003・F002 と合わせて直し、再採点する流れです。
+
+対象外の文書にも追従が 2 件要ります。
+
+- `pm-members-rulebook` の「上位の人と組織の定義標準では任意の `roles`」という記述は古くなっています。
+- 運用区分を変える場合は、`pm-raci-rulebook` の「全体方針」も直す必要があります。
+
+## approach に応じた確認
+
+- 求められた磨き込みは行われています。前回の指摘 22 件のうち、未解消として申し送られた F015 と F022 は、今回の F004/F005 と F007 として残っています。
+- rulebook・recipe・sample は `_MISSING_` です。前段の result には、`standard-authoring-standard` と既存の本文を基準にした旨が残っています。
+
+## 確認できなかった範囲
+
+- cli リポジトリの `git log`・`git status` は承認が要るため実行していません。対象外の変更がないことは、前段の evidence の変更一覧だけで確かめました。
+- 完了条件の詳細ファイルは開けていません。充足の判定は評価結果サイドカーの `done_criteria` と finding に基づきます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の verdict は incomplete。評価結果は最新（needs-work / 92、blocker 0・major 2・minor 5・note 0）。done_criteria は 4 件中 2 件充足で、DC-003（BA）と DC-004（ARC）が未充足。前段 T-DOC-GRADE-1216-AEWR の直しは、確かめた範囲で実装・schema・rulebook と合い、決まりの意味の変化や判断に要る情報の欠落は見つからなかった。残った finding の分類: 直し漏れ = F001・F003（規模別の採否が「標準ロール」「必須ロールと任意ロール」「規模別の採用パターン」の 3 か所に重複。`DEV` の値だけは判断が要る）と F002（「`owner` と `--by` の違い」の表の再掲）。判断が要る = F004・F005（運用区分が未定義で RACI の強さが揃わない）、F006（`DEV` の採否の食い違い）、F007（agent 委任の「原則不可」）。誤検出 = なし。直す前の版は `node_modules/specdojo` にある同じ文書を使い、前回の指摘の箇所と行の並びが合うため直前の版に相当すると判断した。approach の確認: 型は `_MISSING_` で、前段の result に `standard-authoring-standard` と既存の本文を基準にした扱いが残っている。確認できなかった範囲: cli リポジトリの git log・git status は承認が要るため未実行で、対象外の変更がないことは前段 evidence の変更一覧だけで確かめた。完了条件の詳細ファイルは開けず、充足の判定はサイドカーの `done_criteria` と finding に基づく。","handoff":["判断が要る指摘 F006: `DEV` の採否が「標準ロール」（大規模は「原則独立させる」、小規模は「必要時のみ定義する」）と「規模別の採用パターン」（大規模は「必要時」、小規模は「原則省略」）で食い違う。選択肢: (1)「規模別の採用パターン」の値にそろえる。(2)「標準ロール」の値にそろえる。","判断が要る指摘 F004・F005: 「最小運用」「標準運用以上」「拡張運用」が未定義で、「中規模以上では RACI の導入を検討する」と「`pm-raci.md` は、標準運用以上で使用する」の強さが揃わない。選択肢: (1) 規模の区分に統一し、RACI は「検討する」にそろえる。(2) 規模の区分に統一し、RACI は「使用する」にそろえる。(3) 運用区分を規模とは別の軸として定義する。決定後は `specdojo:pm-raci-rulebook` の「全体方針」も追従が要る。","判断が要る指摘 F007: 技術方針の最終決定・品質基準の最終決定・リリース可否判断の agent 委任「原則不可」が、「禁止事項」の「agent に最終承認責任を持たせる」の禁止と食い違う。選択肢: (1)「不可」にし、最終判断の列を対応 Role の人間と明示する。(2) 例外の条件と承認者を書く。","直し漏れ F001・F003: 規模別の採否は「規模別の採用パターン」の表を正本にし、「標準ロール」は責務と兼務先だけ、「必須ロールと任意ロール」は参照に置き換える。`DEV` の値は F006 の決定に従う。","直し漏れ F002: 「`owner` と `--by` の違い」の表の管理先を「用語定義」へ移し、この節は `--by` の指定と汎用 agent の扱いの原則だけに絞る。","他文書の追従: `specdojo:pm-members-rulebook` の「上位の人と組織の定義標準では任意の `roles` も、本形式では必須かつ 1 件以上です」は、本標準が人間の `roles` を 1 件以上としたため古い。本タスクの範囲外。","次の進め方: F006・F004/F005・F007 の方針を人が決めた後、直し漏れと合わせて対象文書を直し、再採点する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/people-and-organization-definition-standard.md --changed-only","status":"passed","summary":"最初と verdict の直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/people-and-organization-definition-standard.md --dependency-changed","status":"passed","summary":"最初と verdict の直前の 2 回とも出力なし。評価コンテキストの変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/people-and-organization-definition-standard.md --incomplete","status":"passed","summary":"2 回とも出力なし。評価パイプラインは完了済み"},{"command":"diff node_modules/specdojo/docs/ja/specdojo/standards/people-and-organization-definition-standard.md ../cli/docs/ja/specdojo/standards/people-and-organization-definition-standard.md","status":"passed","summary":"直す前の版と比べ、決まりの意味の変化と判断に要る情報の欠落は見つからなかった"},{"command":"npx specdojo exec claim --help","status":"passed","summary":"本文の `exec claim` の例にある `--project`・`--task`・`--by` が現行の CLI にあることを確認した"}]}
+</specdojo_executor_evidence>

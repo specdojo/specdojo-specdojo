@@ -1,0 +1,73 @@
+## レビュー結果: T-DOC-GRADE-1216-7AFF
+
+**verdict: `incomplete`**。依頼した手直しは行われ、評価結果も最新です。ただし、完了条件 4 件のうち DC-001・DC-002・DC-004 が grade で未充足のため、完了にできません。
+
+### 評価結果の確認
+
+- `grade list` の `--changed-only` と `--dependency-changed` は、最初と判断直前の 2 回とも出力がなく、評価結果は最新です。
+- `--incomplete` も出力がなく、評価は確定しています。対象文書の sha256 は、サイドカーの `content_hash`（`52beab24…`）と一致しました。
+- `verdict` は `needs-work`、`score` は 90（前回 88）です。
+- finding は blocker 0 / major 1 / minor 7 / note 0 です（前回は major 1 / minor 12）。
+
+### 判断根拠
+
+直す前の版は `node_modules/specdojo` 配下の同じ文書で確かめました。sha256 が前回の評価結果の `content_hash`（`1bf3b482…`）と一致します。
+
+前段の edit（T-DOC-GRADE-1216-RARY）の変更は、次のとおり実装・正本と合っています。
+
+| 直した箇所 | 照合した結果 |
+| --- | --- |
+| `_BASED_ON_` の置換元 | `resolveBasedOnIds` と `deliverableDocId` の動作に一致 |
+| `status` の `draft` を新規作成時の値に限定 | 同梱の Markdown template に `ready` と `deprecated` が実在 |
+| `dct-*` の例外 | メタ情報標準と `dct-project-management-template.yaml` に一致 |
+| YAML 先頭の modeline と `validate=false` | 同梱の YAML template すべてにある |
+| 検証コマンド | `cli:package.json` に 3 つとも存在 |
+
+- **決まりの意味:** 表のカラム定義の義務は「Markdown で表を使う場合」に狭まりました。前回の F009 が求めた限定で、理由も記録されています。ほかに、必須・任意や例外の範囲を変えた箇所は見つかりませんでした。
+- **落とした情報:** 章番号の決まりは `構成の原則` に、`{lower_snake}` の禁止は `他のプレースホルダ記法との使い分け` に残っています。`grade apply` の説明はメタ情報標準にあります。判断に要る情報の欠落は見つかりませんでした。
+- **変更範囲:** 前段の evidence の変更ファイルは対象文書 1 件だけです。見出し・ID・`status` は変わっていません。
+- **検証:** 前段の検証に失敗はなく、適用された検査はすべて成功しています。
+
+完了条件の充足は、grade の判定を事実として用いました。
+
+| ID | 充足 | 理由 |
+| --- | --- | --- |
+| DC-001 | 未充足 | 禁止事項の一部に違反例も理由もない（F006） |
+| DC-002 | 未充足 | 命名規則の参照先と `_RISK_TITLE_` の区分が正本・実装と合わない（F001・F002） |
+| DC-003 | 充足 | なし |
+| DC-004 | 未充足 | 同じ説明が 2 か所にある（F003・F004） |
+
+### 未充足事項・改善指示
+
+**直し漏れ**（決まりを変えずに直せるもの）
+
+- F001: ファイル名・ID 規則の参照先を、[[specdojo:id-and-file-naming-standard]] の `型の文書のlocal-id` に改める。
+- F003: 禁止事項の「埋める対象が決まらないプレースホルダを残さない」を削る。`プレースホルダ規約` の言い直しのため。
+- F004: 記法一覧から `frontmatter_template` と `metadata_template` の行を削る。禁止事項の「記法一覧にない独自記法」がこの 2 つを禁止したと読まれないことも確かめる。
+- F006: 禁止事項の各項目に理由か違反例を添える。F003 の項目は、削れば対象から外れる。
+- F007: `_UPPER_SNAKE_` の「成果物には残らない」「残っていれば未記入」から、`_UNDECIDED_` と `_ASSUMPTION_` を除くと明記する。前段でこの 2 つを加えたときに、ほかの記述が追従しなかったもの。
+- F005 は DC-001・DC-002・DC-004 の未充足のまとめなので、上の修正と F002 が済めば解ける見込みです。
+
+**判断が要る**
+
+- F002: 個票を作る処理は `_RISK_TITLE_` を機械的に置き換えるため、grade の指摘は実装と合っています。一方、[[specdojo:document-metadata-standard]] の `生成時プレースホルダと記入プレースホルダ` も、同じ名称を記入プレースホルダの例にしています。対象文書だけを直すと、2 つの標準の例が食い違います。
+  - 案 1（推奨）: 両方の標準の例を、生成処理が置き換えない名称に替える。メタ情報標準の変更は、別の作業として範囲に加える必要がある。
+  - 案 2: 対象文書だけを直し、メタ情報標準は別に起票する。
+  - 対象文書では、記法一覧の例だけでなく `プレースホルダ規約` の「良い例」も同じ名称なので、合わせて見直す。
+
+**誤検出**
+
+- F008（major）: 指摘された行は `_TODO_` などの記法の説明で、未解決の記入箇所ではありません。`src/grade/plan.ts` の検査が、インラインコードを除かずに行を照合するためです。文書は直さず、検査側でインラインコードとコードブロックを除く対応を別に検討してください。検査を直すまで、再採点でも同じ指摘が出ます。
+
+### approach に応じた確認
+
+- 前回の F001〜F012 への手直しは、差分ですべて確かめました。前回の F013 は今回の F008 と同じ誤検出で、直さない理由が前段の result に残っています。
+- rulebook / recipe / sample は `_MISSING_` です。前段の result に、[[specdojo:standard-authoring-standard]] を基準にしたと記録されています。この作業のために型を新しく整える必要はありません。
+
+### 確認できなかった範囲
+
+- cli リポジトリの git 履歴は、コマンドに承認が要るため見ていません。変更範囲は前段の evidence と、直す前の版との差分で確かめました。この範囲は verdict を左右しません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict は `incomplete`。評価結果は最新（`needs-work`、`score` 90、前回 88、blocker 0 / major 1 / minor 7 / note 0）で、`content_hash` は対象文書の sha256 と一致した。前段 T-DOC-GRADE-1216-RARY の手直し（前回の F001〜F012）は、直す前の版（sha256 が前回の `content_hash` と一致）との差分で確認し、実装・正本と合っていた。決まりの意味の変更は、前回の F009 が求めたカラム定義の適用条件の限定だけで、判断に要る情報の欠落は見つからなかった。変更ファイルは対象文書 1 件だけで、前段の検証に失敗はない。完了条件 4 件のうち DC-003 は充足、DC-001（F006）、DC-002（F001・F002）、DC-004（F003・F004）は grade の判定で未充足のため完了にできない。残った指摘の分類: 直し漏れは F001・F003・F004・F006・F007（F005 は DC-001・DC-002・DC-004 の未充足のまとめ）、判断が要るのは F002、誤検出は F008。F008 は記法の説明にある `_TODO_` などを、`src/grade/plan.ts` の検査がインラインコードを除かずに照合したもの。確認できなかった範囲: cli リポジトリの git 履歴はコマンドに承認が要るため未確認。変更範囲は前段の evidence と差分で確かめており、verdict を左右しない。","handoff":["直し漏れ（再計画で直す）: F001 はファイル名・ID 規則の参照先を `specdojo:id-and-file-naming-standard` の「型の文書のlocal-id」に改める。F003 は禁止事項の「埋める対象が決まらないプレースホルダを残さない」を、`プレースホルダ規約` の言い直しのため削る。F004 は記法一覧から `frontmatter_template` と `metadata_template` の行を削り、禁止事項の「記法一覧にない独自記法」がこの 2 つを禁止したと読まれないことも確かめる。F006 は禁止事項の各項目に理由か違反例を添える。F007 は `_UPPER_SNAKE_` の「成果物には残らない」「残っていれば未記入」から `_UNDECIDED_` / `_ASSUMPTION_` を除くと明記する。F005 は DC-001・DC-002・DC-004 の未充足のまとめで、これらと F002 が済めば解ける見込み。","判断が要る: F002。`src/register/core.ts` は個票を作るときに `_RISK_TITLE_` を機械置換するが、`specdojo:document-metadata-standard` の「生成時プレースホルダと記入プレースホルダ」も同じ名称を記入プレースホルダの例にしている。案 1（推奨）は、両方の標準の例を生成処理が置き換えない名称に替える（メタ情報標準の変更を別の作業として範囲に加える）。案 2 は、対象文書だけを直し、メタ情報標準は別に起票する。対象文書では `プレースホルダ規約` の「良い例」も同じ名称なので、合わせて見直す。","誤検出: F008（major / `vp-qe-config-validity`）。指摘された行は記法の説明で、未解決の記入箇所ではない。文書は直さず、`src/grade/plan.ts` の `deterministicResults` でインラインコードとコードブロックを除く対応を別に検討する。検査を直すまで、再採点でも同じ指摘が出る。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/template-authoring-standard.md --changed-only","status":"passed","summary":"最初と判断直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/template-authoring-standard.md --dependency-changed","status":"passed","summary":"最初と判断直前の 2 回とも出力なし。依存の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/template-authoring-standard.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了"},{"command":"sha256sum node_modules/specdojo/docs/ja/specdojo/standards/template-authoring-standard.md ../cli/docs/ja/specdojo/standards/template-authoring-standard.md","status":"passed","summary":"直す前の版は前回の `content_hash`、現在の版は今回の `content_hash` と一致"},{"command":"diff node_modules/specdojo/docs/ja/specdojo/standards/template-authoring-standard.md ../cli/docs/ja/specdojo/standards/template-authoring-standard.md","status":"passed","summary":"直す前の版との差分を確認。見出し・ID・`status` の変更なし、判断に要る情報の欠落は見つからず"}]}
+</specdojo_executor_evidence>

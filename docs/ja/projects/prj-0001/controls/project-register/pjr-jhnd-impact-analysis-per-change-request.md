@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-jhnd-impact-analysis-per-change-request
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-16T14:15:26Z"
   due_on: null
+  completed_at: "2026-12-16T15:52:35Z"
+  conclusion: 影響調査を、プロジェクト全体と変更要求ごとに分けて作れる規則にした
   commit_type: docs
   commit_scope: kata
 ---

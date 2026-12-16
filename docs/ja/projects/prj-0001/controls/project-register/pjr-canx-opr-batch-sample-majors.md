@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -55,6 +55,7 @@ specdojo:
 | 1   | `opr-batch-sample` の major 5 件を直す                 | DEV                | done | F001・F002・F004・F010・F011 を直した                |
 | 2   | 転記の照合の担当を `DEV` に揃える                      | DEV                | done | `opr-incident-sample` と `opr-index-sample` を直した |
 | 3   | 直した sample の grade を流して major の解消を確かめる | オーケストレーター | open | executor は grade を起動できない                     |
+| 4   | 2 回目の major 3 件を直し、本文の分量を減らす          | DEV                | done | `opr-batch-sample` の F001・F003・F006 を直した      |
 
 ## 5. 対応結果
 
@@ -69,6 +70,14 @@ specdojo:
 - `opr-incident-sample.md`: 転記の照合、差の特定、P1 の報告、復元後の転記の照合を `DEV` に揃えた（F012・F013）。紙の販売控えの参照権限に `DEV` を足した。夜間バックアップから P1 へ移る条件は `opr-batch-sample` への参照にした（F015）。
 - `opr-index-sample.md`: P1 の復旧の完了条件に照合の担当 `DEV` を書き、未実行と見送りの扱いを `opr-batch-sample` に合わせた。
 - `opr-backup-restore-sample.md` は、もともと転記の照合が `DEV` で食い違いがないため変えていない。
+
+2 回目（grade の run `kata-opr-batch-1216` の指摘）は、`opr-batch-sample.md` だけを変えた。1 回目の判断は残している。
+
+- F001: P2 の条件と対応は「失敗検知」に 1 回だけ書き、障害対応とアラート対応の章は参照と差分だけにした。失敗・未実行・実行中の見分け方も「失敗検知」へ移した。
+- F003: 再実行の前の確認に、本番の前日の販売件数と日次締め記録の照合を加えた。本番だけが合わない場合も P1 とする条件を、障害対応の章・前提の確認・完了の条件で揃えた。このとき世代の件数が合っていれば、その世代は「復元に使わない」とはしない。
+- F006: 世代に完了した前日の締めの記録と調整後の在庫数があることを、完了の条件に加えた。ない世代（日次締めを翌朝へ持ち越した日など）は「前日の締めまで戻せない」と記録して上限到達として扱い、復元が要るときは `opr-backup-restore-sample` の「前日の締めまで戻せないとき」へ引き継ぐ。
+- F002（分量）: 本文は 7,202 字から 6,689 字になった（grade の指標と同じ数え方で手元で数えた値）。上限回数と世代の上書きは `opr-index-sample` への参照にした。
+- 直した箇所に関わる minor として、F004（項目名を「連絡先」にする）、F005（アラート対応を template の段階表にする）、F007（実行中の取得が当日の閉店までに終わらなければ見送る）も直した。
 
 残課題は、直した sample の grade の再実行（オーケストレーターが行う）だけである。
 

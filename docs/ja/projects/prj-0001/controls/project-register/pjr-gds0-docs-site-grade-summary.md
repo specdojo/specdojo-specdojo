@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gds0-docs-site-grade-summary
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-16T14:35:09Z"
   due_on: null
+  completed_at: "2026-12-16T15:56:33Z"
+  conclusion: 別のリポジトリの採点の記録を読んで要約を出し、折りたたみで指摘の中身を見られるようにした
   commit_type: fix
   commit_scope: docs-site
 ---

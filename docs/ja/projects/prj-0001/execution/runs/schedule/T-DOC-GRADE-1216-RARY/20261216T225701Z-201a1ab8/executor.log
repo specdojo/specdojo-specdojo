@@ -1,0 +1,23 @@
+Template 記述標準への指摘 F001〜F012 を直しました。major の F013 は、機械検査の誤検出と判断して直していません。変更したのは `cli:docs/ja/specdojo/standards/template-authoring-standard.md` だけで、見出し・ID・`status` は変えていません。
+
+| 指摘 | 対応 |
+| --- | --- |
+| F001 | `_BASED_ON_` の説明を「`depends_on` の依存先を文書 ID に解決した配列」に直した（`src/catalog/generate.ts` と `document-target.ts` で確認）。 |
+| F002 / F007 / F010 | テンプレート自身と生成物のメタ情報の書き方を形式別に分けた。`dct-*` は `title` / `rulebook` に生成物側の値を書く例外とし、`status: draft` は新規作成時の初期値と明記した。 |
+| F003 | 骨組みの正本の説明は `適用範囲` に統合し、ほかの 2 か所から削った。 |
+| F004 | 章番号の禁止事項は `構成の原則` に、`{lower_snake}` の禁止は `他のプレースホルダ記法との使い分け` にまとめた。 |
+| F005 | メタ情報標準の再掲だった `grade apply` の説明を削った。 |
+| F006 | YAML テンプレート先頭の modeline と検証除外コメント、作成・変更後に実行する検証コマンドを加えた。 |
+| F008 | 埋める対象が見出し・列名・補足コメントと合わせて一つに決まるかを判定条件にし、良い例と悪い例を添えた。 |
+| F009 | カラム定義の提示を、Markdown テンプレートで表を使う場合に限った。表のない同梱テンプレートが既にある。 |
+| F011 / F012 | `_UNDECIDED_` / `_ASSUMPTION_` の使い分けと意味の参照先を加え、`_TODO_` をインラインコードにした。 |
+
+F013 は、検査（`src/grade/plan.ts`）がインラインコード内の `_TODO_` も未解決とみなすために出ています。対象の文書にあるのは記法の説明だけなので、再採点でも同じ指摘が出る見込みです。
+
+Prettier の整形と markdownlint は通りました。`lint:fm` などの親検証は runner の実行に委ねます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli:docs/ja/specdojo/standards/template-authoring-standard.md を更新し、F001〜F012 を修正した。F013 は記法説明の `_TODO_` に対する機械検査の誤検出と判断し、直していない。見出し・ID・`status` は変更していない。","handoff":["F013（major / vp-qe-config-validity）は未修正。対象文書の `_TODO_` / `_ASSUMPTION_` は記法の説明で、未解決の記入箇所ではない。`src/grade/plan.ts` の `deterministicResults` は本文を行単位で照合し、インラインコードを除外しないため、再採点でも同じ指摘が出る見込み。次のアクション: 検査側でインラインコードとコードブロックを除外するか、誤検出として扱うかを決める。","F009: 「推奨表のカラム定義を 1 つ以上提示する」を、Markdown テンプレートで表を使う場合に限定した。根拠は、表を持たない同梱テンプレート（`pjr-note-template.md`、`dct-index-template.md` など）が既にあり、YAML テンプレートには当てはまらないこと。","統合・削除の記録: 骨組みの正本の説明は `適用範囲` に統合し、`出力フォーマットと命名` と `構成の原則` の重複を削除。YAML のルートキー・必須キー・型の記述は `構成の原則` に統合。章番号の禁止事項は `構成の原則` と、`{lower_snake}` の禁止は `他のプレースホルダ記法との使い分け` と重複するため `禁止事項` から削除。「埋めれば成果物として成立する粒度」は、埋める対象が一つに決まるという名称の判定条件に置き換えた。`grade apply` の説明は `specdojo:document-metadata-standard` の再掲のため削除。","参照した資料: `specdojo:standard-authoring-standard`、`specdojo:document-metadata-standard`、`specdojo:rulebook-authoring-standard`（template に関する行）、`prj-0001:prj-overview`、共通規約 2 件。指摘の照合のため `src/catalog/document-target.ts`、`src/catalog/generate.ts`、`src/grade/plan.ts`、`src/grade/core.ts`、`tests/src/grade/yaml.test.ts`、同梱テンプレートも読み取り専用で確認した。rulebook / recipe / sample は plan で `_MISSING_` のため、記述標準の構成は `specdojo:standard-authoring-standard` を基準にした。"],"validations":[{"command":"npx prettier --write <repo:cli>/docs/ja/specdojo/standards/template-authoring-standard.md","status":"passed","summary":"対象ファイルを整形した"},{"command":"npx markdownlint <repo:cli>/docs/ja/specdojo/standards/template-authoring-standard.md","status":"passed","summary":"整形後の対象ファイルで違反なし"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

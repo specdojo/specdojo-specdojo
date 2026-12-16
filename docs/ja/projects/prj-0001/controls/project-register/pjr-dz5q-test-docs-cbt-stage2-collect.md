@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T13:08:13Z"
   due_on: null
-  block_reason: "parent validation failed: cli:test-unit"
   derived_from:
     - PJR-6FRM
   commit_type: feat
@@ -50,16 +49,51 @@ test-docs collect で、vitest と Playwright のテストの一覧を道具に�
 
 ## 4. 作業内容
 
-| No  | 作業                                              | 担当               | 状態 | メモ |
-| --- | ------------------------------------------------- | ------------------ | ---- | ---- |
-| 1   | 完了条件の機能を実装する                          | DEV                | open | -    |
-| 2   | 完了条件のテストを書く                            | DEV                | open | -    |
-| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | open | -    |
+| No  | 作業                                              | 担当               | 状態 | メモ                                                                   |
+| --- | ------------------------------------------------- | ------------------ | ---- | ---------------------------------------------------------------------- |
+| 1   | 完了条件の機能を実装する                          | DEV                | done | `cbt/collect.ts`・`cbt/collect-vitest.ts`・`cbt/collect-playwright.ts` |
+| 2   | 完了条件のテストを書く                            | DEV                | done | executor は流していない。合否は親の検証で決まる                        |
+| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | open | executor の後にオーケストレーターが行う                                |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+変更はすべて cli にあり、コードは `src/test-docs/`、テストは `tests/src/test-docs/cbt/` に置いた。
+
+- `specdojo test-docs collect` を足した。誤りがあれば終了コード 2 で止まり、一覧を書かない。書く前に、読み手と同じ schema で検査する。
+- 一覧はファイルと project の順に並べ、その中は書いた順を保つ。
+- `reports.ts` は、project ごとの tag と状態を返すようにした。旧形式が使う結果の組み立て方は変えていない。
+- vitest の実物の見本を `tests/fixtures/test-docs-cbt/vitest/` に足した。名前を `*.case.ts` にし、cli 自身のテストには混ぜていない。
+
+### 5.2. 確かめたこと
+
+- 設計の仮定は正しかった。vitest 5.1.2 の Node API の `collect` は、skip と todo も返す。表駆動の各行・tag・`describe` の並び・`retry`・行番号も残る。
+- `.only` の印は、`collect` の結果では `run` に変わって消える。このため `allowOnly` を切り、vitest に誤りとして出させる。`describe.skip` の中の `.only` だけは誤りにならず、印で見分ける。
+- `collect` を手で流し、vitest の見本と cli の全テスト（unit・integration）を集められること、`.only`・読み込みの失敗・設定の `testNamePattern` で止まることを確かめた。
+- Playwright は、実物の出力のうち `list.json` 以外の 6 つが、それぞれの理由で止まることを手で確かめた。`list.json` は記録した場所（`/work/app`）がリポジトリの外のため手では変換できず、成功する側は単体テストと統合テストに入れた。
+
+### 5.3. 設計に足したこと
+
+| 足したこと                                                  | 理由                                                                                   |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `--output`（必須）                                          | 設計に書き出し先の指定がない。標準出力はテストのファイルの出力と混ざりうる             |
+| `--vitest-config`                                           | 段ごとに vitest の設定を分けるリポジトリでは、既定の設定だけでは集められない           |
+| vitest の設定に絞り込みや分割があれば失敗                   | 設定の値を黙って外すと、実際に流すテストと一覧が食い違う                               |
+| Playwright の出力は、引数に `--list` があるものだけを受ける | 設計の「実行レポートを収集一覧の代わりにしない」を守る                                 |
+| Playwright の知らない引数は失敗                             | 絞り込みかどうかを決められない。引数の一覧は Playwright の公式の文書とソースから書いた |
+| 1 件も集まらなければ失敗                                    | 設定の誤りを、空の一覧で見逃さない                                                     |
+
+### 5.4. 残課題と申し送り
+
+- 見分けられない絞り込み: Playwright の設定ファイルに 1 つの正規表現で書いた `grep` は、JSON で既定値と同じ `{}` になる。`grepInvert` と、配列で書いた `grep` は失敗にする。
+- 残らない再実行: Playwright の一覧の JSON は、テストごとの `retries` を持たない。`test.describe.configure` で変えた回数は分からず、project の値を使う。
+- 見分けられない古い出力: `commit` は `collect` を流したときのもので、Playwright の出力を作った commit は分からない。同じ commit で続けて流す必要があり、`--help` に書いた。
+- 未確認: Playwright の `repeatEach` が 2 以上の出力は、実物がなく確かめていない。
+- `dirty` は未追跡のファイルも数える。書き出し先を `.gitignore` に入れていないと、次の収集から真になる。そのときは原因のファイルを警告に出す。
+- 段 5: 上の制約と、vitest がテストのファイル・setup・globalSetup を読み込むことを、コマンドリファレンスに書く。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 設計: [[prj-0001:pjr-6frm-test-docs-cbt-report-design|PJR-6FRM]]
+- 先行（段 1）: [[prj-0001:pjr-m6vj-test-docs-cbt-stage1|PJR-M6VJ]]

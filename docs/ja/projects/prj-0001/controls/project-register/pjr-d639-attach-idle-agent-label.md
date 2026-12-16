@@ -61,6 +61,14 @@ claude を --agent つきで起動すると入力欄の上の罫線に名前が�
 - 申し送り: kitty のキーの報告で届く Ctrl+C（`ESC [ 99;5 u`）・Ctrl+U（`ESC [ 117;5 u`）は、今までと同じく数を 0 に戻さない。報告で送る端末では、下書きを Ctrl+U で消しても次の Enter まで通知が入らない。直すかは実地の確かめの後に決める。
 - 申し送り: 2.1.348 の録りは待ち受けだけで、処理中と承認の確認は 2.1.341 の録りで確かめた型のまま。
 
+オーケストレーターの実地の確かめ（2026-12-16、`feature/attach-idle-agent-label` をビルドした版、使い捨てのリポジトリ、専用の tmux 3.5a、156 桁 48 行、claude 2.1.348 を `--agent specdojo-orchestrator` つきで起動、`--interval 5s --coalesce 10s`）:
+
+- 信頼の確認の画面の間に起票し、30 秒待っても通知は入らなかった。信頼を選んで待ち受けになった後に、1 行の通知が入り、claude が読み取りだけを行った。
+- 入力欄に文字を打ったまま起票し、35 秒待っても入らなかった。Ctrl+U で消した後に入った。
+- cli の develop へ取り込み（`a2c720a`）、型検査と関係するテスト 156 件が通った。
+
+確かめていないこと: codex・opencode と、Mac・Windows の端末（PJR-DAD0 で行う）。kitty のキーの報告を使う端末では、下書きを Ctrl+U・Ctrl+C で消しても次の Enter まで通知が入らない。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:coordinator-orchestrator-guide]]

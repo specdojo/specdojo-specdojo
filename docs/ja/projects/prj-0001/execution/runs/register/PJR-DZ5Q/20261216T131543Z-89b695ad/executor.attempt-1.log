@@ -1,0 +1,27 @@
+`specdojo test-docs collect` を実装しました。vitest と Playwright のテストの一覧を、段 1 の schema に合う 1 つの JSON に書きます。型検査・lint・単体テスト・統合テストは手元では流しておらず、合否は親の検証で決まります。
+
+**手で流して確かめたこと**
+- 設計の仮定は正しく、vitest 5.1.2 の `collect` は skip と todo も返しました。表駆動の各行・tag・`describe` の並び・`retry` も残ります。
+- 足した vitest の見本と、cli の全テスト（unit・integration）を集められました。
+- `.only`・読み込みの失敗・設定の `testNamePattern` では、終了コード 2 で止まります。
+- Playwright の実物の出力は、`list.json` 以外の 6 つが、それぞれの理由で止まりました。
+
+**手で確かめていないこと**
+- `list.json` からの変換が成功する側は、手では流せませんでした。記録した場所がリポジトリの外のためです。単体テストと統合テストには入れてあります。
+
+**設計に足したこと**
+- 引数の `--output`（必須）と `--vitest-config`。
+- vitest の設定に絞り込みや分割があれば失敗にします。
+- Playwright では、`--list` のない出力と、知らない引数のある出力を失敗にします。
+- 1 件も集まらなければ失敗にします。
+
+**変更ファイル**
+- cli の `src/test-docs/`: `command.ts`、`reports.ts`、`cbt/inventory.ts` を変更し、`cbt/` に `collect.ts`・`collected.ts`・`collect-vitest.ts`・`collect-playwright.ts` を追加。
+- cli の `tests/`: `src/test-docs/cbt/` に `collect-playwright.test.ts`・`collect.integration.test.ts`、`fixtures/test-docs-cbt/vitest/` に見本を追加。
+- project: 個票 PJR-DZ5Q の作業内容・対応結果・関連ドキュメントを更新。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli に `specdojo test-docs collect`（vitest・Playwright）を実装し、単体テスト・統合テスト・vitest の見本を足した。vitest 5.1.2 の Node API の `collect` が skip と todo も返すことを実物で確かめた。vitest の見本と cli の全テストの収集、誤りのときの終了コード 2 は手で確かめた。Playwright の `list.json` の変換が成功する側は手では流せず、足したテストを親の検証が流して確かめる。個票の作業内容と対応結果を更新した。","handoff":["設計に足したこと: `--output`（必須）、`--vitest-config`、vitest の設定に絞り込みや分割があれば失敗、Playwright の出力は引数に `--list` があるものだけを受ける、Playwright の知らない引数は失敗、1 件も集まらなければ失敗。理由は個票の対応結果に書いた。","見分けられない絞り込み: Playwright の設定ファイルに 1 つの正規表現で書いた `grep` は、JSON で既定値と同じ `{}` になるため検出できない。`grepInvert` と配列の `grep` は失敗にする。","Playwright の一覧の JSON はテストごとの `retries` を持たないため、`test.describe.configure` で変えた回数は分からず、project の値を使う。","`commit` は `collect` を流したときのもの。Playwright の出力を作った commit は分からないため、同じ commit で続けて流す必要がある（`--help` に書いた）。","Playwright の `repeatEach` が 2 以上の出力は、実物がなく確かめていない。","`dirty` は未追跡のファイルも数える。書き出し先を `.gitignore` に入れていないと、次の収集から真になる（原因のファイルを警告に出す）。","段 5 で、上の制約と、vitest がテストのファイル・setup・globalSetup を読み込むことをコマンドリファレンスに書く。","作業内容の No 3（差分を読み、実物の入力で確かめて develop へ入れる）はオーケストレーターの担当のため `open` のまま残した。Playwright の `list.json` の成功側は executor が手で流せていないため、あわせて確かめる。"],"validations":[{"command":"npm --prefix cli run dev -- test-docs collect --tool vitest --vitest-config tests/fixtures/test-docs-cbt/vitest/vitest.config.ts --output /dev/stdout","status":"passed","summary":"実物の vitest 5.1.2 で 11 件を収集。skip・todo・tag・表駆動の各行・入れ子・`retry`・project・行番号が残った"},{"command":"npm --prefix cli run dev -- test-docs collect --tool vitest --output /dev/stdout","status":"passed","summary":"cli の既定の設定（unit・integration）の全テストを誤りなく収集した"},{"command":"npm --prefix cli run dev -- test-docs collect --tool vitest --vitest-config tests/fixtures/test-docs-cbt/vitest/failing.config.ts --output /dev/stdout","status":"passed","summary":"期待どおり終了コード 2。`.only` の 3 通りと読み込みの失敗を示し、一覧を書かなかった"},{"command":"npm --prefix cli run dev -- test-docs collect --tool vitest --vitest-config tests/fixtures/test-docs-cbt/vitest/narrowed.config.ts --output /dev/stdout","status":"passed","summary":"期待どおり終了コード 2。`testNamePattern` の絞り込みを示した"},{"command":"npm --prefix cli run dev -- test-docs collect --tool playwright --input tests/fixtures/test-docs-cbt/playwright-1.66.0/list-grep.json --output /dev/stdout","status":"passed","summary":"期待どおり終了コード 2。ほかに `list-shard.json`・`list-only-unchecked.json`・`list-only-forbidden.json`・`list-broken.json`・`run.json` も、同じコマンドでそれぞれの理由を示して止まった"},{"command":"npm --prefix cli run check:src-imports","status":"passed","summary":"src の実行時の import はすべて宣言済み"},{"command":"npx prettier --write","status":"passed","summary":"変更した cli の TypeScript と project の個票を整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。警告は、未作成の文書や task worktree の外の文書を指す `based_on` だけで、今回の変更とは関係しない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変えたが、project に検査の script がない","reason":"project リポジトリの package.json に `validate:history-links` script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

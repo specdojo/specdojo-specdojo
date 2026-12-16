@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xj16-test-docs-cbt-stage5-output
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-16T13:09:09Z"
   due_on: null
+  completed_at: "2026-12-16T21:04:13Z"
+  conclusion: 契約・テスト・結果の対応を cbt-report として書き出す処理を cli の develop に入れた
   derived_from:
     - PJR-6FRM
   depends_on:

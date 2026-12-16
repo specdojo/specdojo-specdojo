@@ -1,0 +1,25 @@
+採点の指摘 22 件のうち 20 件を、人と組織の定義標準の本文で解消しました。残る F015 と F022 は、決まりの意味を変えないと解けないため直していません。食い違う記述と選択肢は申し送りに書きました。
+
+**変更ファイル**: `cli:docs/ja/specdojo/standards/people-and-organization-definition-standard.md` だけです。
+
+| 指摘 | 対応 |
+| --- | --- |
+| F001・F018 | 英語名の直下に概要を置き、「目的」に適用対象と対象外を書いた |
+| F002・F013 | 実行例を `specdojo exec claim --project … --task … --by …` に直した |
+| F003・F005 | `pm-members.yaml` のフィールド表は schema と rulebook の再掲なので削り、参照に置き換えた。`roles` は人間 1 件以上、agent は `[]` も可とした |
+| F004・F012 | 「整合性ルール」を表にし、CLI・schema が検査する分と人が照合する分を分けた |
+| F006・F014 | 重複していた規範を 1 か所にまとめ、「禁止事項」を理由付きの表にした。RACI の未定義 Role code は「整合性ルール」、`I` を `owner` にしない決まりは「Schedule への担当展開」に残した |
+| F007・F008 | 概念表を「用語定義」に、規模別の採用区分を 1 つの表に統合した |
+| F009・F010・F016・F020 | 人間と agent が混在した例を削り、「最小構成例」に必須キーを補い、`roles` に統一した |
+| F011・F021 | 見直し対象に `pm-roles.yaml` を加え、nickname の変更への対応を人間と agent で分けた |
+| F017・F019 | 「ファイル別の責務」の冒頭に、`pm-roles.yaml` を含む文書一覧と rulebook・schema へのリンクを置いた |
+
+見出しは 1 つだけ、「Member 側では `role` を使う」を「Member 側では `roles` を使う」に変えました。F020 の解消に必要で、調べた範囲に参照元はありませんでした。
+
+Prettier と markdownlint は通りました。「最小構成例」は schema を読んで必須キーを照合しただけで、schema 検証コマンドにはかけていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"人と組織の定義標準について、grade の指摘 22 件のうち 20 件を解消した（major の F002・F006・F009・F013・F016 はすべて解消）。F015 と F022 は決まりの意味の変更を伴うため、判断が要る指摘として申し送る。変更ファイルは `cli:docs/ja/specdojo/standards/people-and-organization-definition-standard.md` のみ。","handoff":["判断が要る指摘 F015: 「最小運用」「標準運用」「拡張運用」の定義と、小規模・中規模・大規模との対応がない。食い違う記述は、「中規模プロジェクト」の「中規模以上では RACI の導入を検討する」と、「ファイル別の責務」の「`pm-raci.md` は、標準運用以上で使用する」。選択肢: (1) 最小＝小規模、標準＝中規模、拡張＝大規模と読み替えて規模の区分に統一し、RACI は中規模以上で「検討」にそろえる。(2) 同じ対応で、中規模以上では RACI を「使用する」にそろえる。(3) 運用の区分を規模とは別の軸として定義する。どれも RACI の必須性を変えるため本文は変えていない。決めた後は `specdojo:pm-raci-rulebook` の「全体方針」も同じ語を使っているため追従が要る。","判断が要る指摘 F022: 「Agent 委任方針」の表は、技術方針の最終決定・品質基準の最終決定・リリース可否判断を agent 委任「原則不可」とするが、「禁止事項」は agent に最終承認責任を持たせることを例外なく禁じている。選択肢: (1) 3 行を「不可」にし、最終判断の列を対応 Role の人間と明示する。(2) 「原則不可」を残し、例外の条件と承認者を書く。例外の範囲を変えるため本文は変えていない。","見出しの変更: F020 の解消のため、「Member 側では `role` を使う」を「Member 側では `roles` を使う」に変えた。cli の docs と prj-0001 の 020・030 配下を検索し、この見出しを参照する文書は見つからなかった。","他文書の追従候補: `specdojo:pm-members-rulebook` の「本文要件」にある「上位の人と組織の定義標準では任意の `roles` も、本形式では必須かつ 1 件以上です」は、本標準が人間の `roles` を 1 件以上としたため古くなった。本タスクの範囲外のため変更していない。","統合・削除の根拠: 「目的」の概念表は「用語定義」と重複するため代表例の列ごと統合した。規模別の 3 つのロール構成表は「標準ロール」の責務の再掲だったため、採用区分だけの 1 表にした。大規模の併用文書の表は「ファイル別の責務」の冒頭の一覧へ移した。`pm-members.yaml` のフィールド表は `pm-members.schema.yaml` と `specdojo:pm-members-rulebook` の再掲のため削除し、公開文書で `email` を `null` とする推奨だけを残した。","指摘にない確認事項: 「標準ロール」の表は大規模での `DEV` を「原則独立させる」とし、「規模別の採用パターン」は大規模での `DEV` を「必要時」とする（どちらも既存の記述）。採用する場合は独立させるという意味なら両立するが、意図の確認を勧める。","rulebook・recipe・sample は plan で `_MISSING_` のため、章構成は既存の本文と `specdojo:standard-authoring-standard` を基準にした。実装の照合には、finding が挙げる schema・rulebook・command-reference と、CLI の名簿読み込み・strategy 生成のソースを読み取り専用で参照した。","作業用の空ファイル `tmp/edit.py` が project の worktree に残っている。削除コマンドが承認待ちで実行できなかった。`tmp/` 配下のため commit の対象外。"],"validations":[{"command":"npx prettier --write ../cli/docs/ja/specdojo/standards/people-and-organization-definition-standard.md","status":"passed","summary":"対象文書を整形した"},{"command":"npx markdownlint ../cli/docs/ja/specdojo/standards/people-and-organization-definition-standard.md","status":"passed","summary":"違反なし"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

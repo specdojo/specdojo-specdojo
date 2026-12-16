@@ -4,46 +4,41 @@ specdojo:
   type: exec-result
   task_id: PJR-DZ5Q
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-DZ5Q/20261216T131543Z-89b695ad/plan.md
   started_at: "2026-12-16T13:15:52.690Z"
-  completed_at: "2026-12-16T13:36:27.695Z"
+  completed_at: "2026-12-16T13:43:24.820Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:test-unit"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- cli に `specdojo test-docs collect`（vitest および Playwright）の機能を実装しました。
-- vitest のテスト収集において、`skip` や `todo` が含まれることを実物で確認し、設定ファイルによる絞り込みや読み込み失敗時の終了コード 2 も検証済みです。
-- Playwright の `list.json` を用いた変換機能および、特定の条件（`--list` 引数の有無など）によるエラーハンドリングを実装しました。
-- テストの検証用として、vitest の各種ケース（`only`, `skip`, `failing.config.ts` 等）を含むフィクスチャを追加しました。
-- 個票 `pjr-dz5q-test-docs-cbt-stage2-collect.md` の作業内容と対応結果を更新しました。
+- 前回の `cli:test-unit` の失敗 1 件を直した。`tests/src/test-docs/cbt/collect.integration.test.ts` の git の起動に `gitEnvironment()` を渡した。ほかの実装と個票は変えていない。単体テストと統合テストの合否は親の検証で決まる。段 2 の実装全体（`specdojo test-docs collect` の vitest・Playwright、テスト、見本、個票の更新）は前回の実行で済んでいる。
 
 ## 2. 変更ファイル
 
-- `cli:src/test-docs/cbt/inventory.ts`: CBT 用のインベントリ管理ロジックの変更
-- `cli:src/test-docs/command.ts`: `test-docs collect` コマンドの登録および実装の変更
-- `cli:src/test-docs/reports.ts`: レポート生成ロジックの変更
-- `cli:src/test-docs/cbt/collect-playwright.ts`: Playwright のテスト一覧を収集するロジックの実装
-- `cli:src/test-docs/cbt/collect-vitest.ts`: vitest のテスト一覧を収集するロジックの実装
-- `cli:src/test-docs/cbt/collect.ts`: 収集処理のメインエントリポイントの実装
-- `cli:src/test-docs/cbt/collected.ts`: 収集されたテストデータの型定義および構造の実装
-- `cli:tests/fixtures/test-docs-cbt/vitest/cases/broken.case.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/fixtures/test-docs-cbt/vitest/cases/cash-sale.case.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/fixtures/test-docs-cbt/vitest/cases/only-describe.case.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/fixtures/test-docs-cbt/vitest/cases/only-in-skip.case.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/fixtures/test-docs-cbt/vitest/cases/only.case.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/fixtures/test-docs-cbt/vitest/cases/receipt.case.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/fixtures/test-docs-cbt/vitest/failing.config.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/fixtures/test-docs-cbt/vitest/narrowed.config.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/fixtures/test-docs-cbt/vitest/vitest.config.ts`: vitest のテストケース用フィクスチャの追加
-- `cli:tests/src/test-docs/cbt/collect-playwright.test.ts`: Playwright 収集機能のテスト追加
-- `cli:tests/src/test-docs/cbt/collect.integration.test.ts`: 収集機能の統合テストの追加
+- `cli:src/test-docs/cbt/inventory.ts`: 変更
+- `cli:src/test-docs/command.ts`: 変更
+- `cli:src/test-docs/reports.ts`: 変更
+- `cli:src/test-docs/cbt/collect-playwright.ts`: 追加
+- `cli:src/test-docs/cbt/collect-vitest.ts`: 追加
+- `cli:src/test-docs/cbt/collect.ts`: 追加
+- `cli:src/test-docs/cbt/collected.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/cases/broken.case.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/cases/cash-sale.case.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/cases/only-describe.case.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/cases/only-in-skip.case.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/cases/only.case.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/cases/receipt.case.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/failing.config.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/narrowed.config.ts`: 追加
+- `cli:tests/fixtures/test-docs-cbt/vitest/vitest.config.ts`: 追加
+- `cli:tests/src/test-docs/cbt/collect-playwright.test.ts`: 追加
+- `cli:tests/src/test-docs/cbt/collect.integration.test.ts`: 追加
 
 ## 3. 申し送り
 
@@ -59,4 +54,21 @@ specdojo:
 
 ## 4. 進め方
 
-1. 個票 `pjr-dz5q-test-docs-cbt-stage2-collect.md` を読み、`test-docs collect` コマンドの実装および、vitest/Playwright の収集ロジックの構築という目的を把握した。 2. `cli:src/test-docs/` 配下に、vitest 用および Playwright 用の収集ロジックを実装した。 3. 収集の挙動（`skip`/`todo` の扱い、設定による絞り込み、エラー時の終了コード等）を検証するため、`tests/fixtures/test-docs-cbt/vitest/cases/` に各種テストケースを追加した。 4. `npm run test:integration` を用いて、実装した収集機能が期待通りに動作することを確認した。 5. 最後に個票の作業内容と対応結果を更新した。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-DZ5Q` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch             | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------------------ | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-DZ5Q` | `cli`      | `feature/test-docs-cbt-report` | `exec/prj-0001-PJR-DZ5Q` | merged    | not applicable | `9b1cb08a555d1e09729fa83ae91d778b2769c18c` | 2026-12-16T13:51:01.596Z |
+| `prj-0001:PJR-DZ5Q` | `vscode`   | `develop`                      | `exec/prj-0001-PJR-DZ5Q` | unchanged | not applicable | not applicable (no changes)                | 2026-12-16T13:51:01.596Z |
+
+<!-- markdownlint-enable MD013 -->

@@ -1,0 +1,24 @@
+段 3（照合と診断）の実装とテストは書き終えました。テスト・型検査・lint は流しておらず、合否は親の検証で決まります。
+
+始めたとき、worktree にはこの run の前の executor が書いたと見られる実装とテストがありました。それを設計と完了条件に照らして見直し、足りない点を直しています。
+
+**cli の変更**
+- `src/test-docs/cbt/match.ts`（新規）: テストを契約一覧・道筋の表・要求と照合し、診断を返します。引き継いだもので、私が変えたのは整形だけです。
+- `src/test-docs/cbt/match-context.ts`（新規）: 照合に要るファイルと文書の ID を集めます。私が 2 点直しました。
+  - I/F 仕様の多くは YAML ですが、Markdown の ID しか読んでいませんでした。そのため正しい正本が `unknown-source` で失敗していました。
+  - 範囲の広い `test_files` では、`node_modules` のテストまで数えていました。
+- `src/test-docs/cbt/types.ts`: `requirement-unlisted` を足し、診断の行番号を null 可にしました。
+- `src/docs/doc-index.ts`: `extractTopLevelId` を公開しただけで、処理は同じです。
+- `tests/src/test-docs/cbt/match.test.ts`（新規）・`samples.test.ts`: 種別ごとの例と E1〜E6、契約一覧と道筋の sample の全行の照合です。実装の並び順などと合わない期待値を 3 か所直しました。
+
+**project の変更**
+- 個票 PJR-ANCB の作業内容・対応結果・関連ドキュメントを埋めました。作業 3（差分の確認と develop への取り込み）はオーケストレーターの担当なので `open` のままです。
+
+**決めてほしいこと**
+- 正本が未確定で、その文書もまだない契約の行は、設計どおりだと `unknown-source` で失敗します。`cbt-contracts-sample` の「商品マスタの取得の要求・応答」が当たります。未確定の行を除くかを、段 5 の前に決めてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"CBT 向けの派生レポートの段 3（照合と診断）を cli の `src/test-docs/cbt/match.ts` と `match-context.ts` に実装し、種別ごとの例・E1〜E6・sample の全行の照合をテストにした。前の executor が残したと見られる実装とテストを引き継いで見直し、YAML の文書の ID の読み落とし、`node_modules` の混入、テストの期待値 3 か所を直した。テスト・型検査・lint は executor では流しておらず、合否は親の検証で決まる。変更ファイル: cli:src/test-docs/cbt/match.ts、cli:src/test-docs/cbt/match-context.ts、cli:src/test-docs/cbt/types.ts、cli:src/docs/doc-index.ts、cli:tests/src/test-docs/cbt/match.test.ts、cli:tests/src/test-docs/cbt/samples.test.ts、個票 PJR-ANCB。","handoff":["要判断（段 5 の前）: 正本が未確定で、その文書のファイルもない契約の行は、`undecided-source` と `unknown-source` の両方になり、後者で失敗する。設計の表のとおりだが、`cbt-contracts-sample` の「商品マスタの取得の要求・応答」が当たる。未確定の行を `unknown-source` から除くかを決める。","作業 3（差分の確認、実物の入力での確認、develop への取り込み）はオーケストレーターの担当のため `open` のまま残した。","設計に足したこと: 行の状態 `no_suite`、合格に数えるかを示す `counted`、人が行うテストの記録の診断、`internal_tests` の扱い、母集団の表の誤りを検査不能とすること。理由は個票の対応結果の表に書いた。","段 4: `counted` が真でも正本が未確定の行を含む。`all_passed` に数えるかを決める。","段 4: 道筋の行は、頻度のない導通テストの `suites` にだけ結ぶ。道筋の表に頻度の列がないため。","段 5: `matchCbt` と `loadMatchContext` はまだどのコマンドからも呼んでいない。出力を作るときにつなぐ。","段 5: 入れ子の置き場の `ambiguous-contract` では、テストをどちらの行にも結ばない。内側の行にほかのテストがなければ `contract-untested` も出る。","この run では、開始時点の worktree に前の executor の未完了の成果があった。cli 側の git の参照は承認が要り使えなかったため、ファイルの更新日時から判断した。"],"validations":[{"command":"npx prettier --write（cli の変更した TypeScript 6 ファイルと個票）","status":"passed","summary":"変更した全ファイルを整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"末尾の表示は OK。表示した範囲は、cli の未作成の文書についての WARN だけだった"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの package.json に validate:history-links の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

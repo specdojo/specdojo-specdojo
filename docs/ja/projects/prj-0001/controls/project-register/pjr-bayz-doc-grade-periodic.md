@@ -15,6 +15,8 @@ specdojo:
   due_on: null
   derived_from:
     - PJR-C5HG
+  depends_on:
+    - PJR-VD9B
   commit_type: feat
   commit_scope: grade
 ---
@@ -31,6 +33,8 @@ specdojo:
 
 ## 3. 完了条件
 
+- 前提: guide・standard・reference・philosophy は、成果物カタログ（`dct-framework-docs.yaml`）に載せてある（PJR-VD9B）。カタログから選ぶ `--target deliverable` で足りる部分は作らない。
+- `grade list` と `grade run` の `--target deliverable` の自動の選び方が、カタログにある、SpecDojo のメタ情報を持たない文書（例: `typescript.instructions.md`）1 件で全体を止めない。その文書を警告に出して飛ばし、残りを選ぶ。`--path` で明示したときは今のとおり止める。当たる例のテストがある。
 - guide・standard・reference・philosophy のうち、本文が変わったものと記録のないものを、文書を 1 件ずつ書き並べずに選べる。今は `--path` で明示する必要がある。選び方（`grade` の引数か、job の入力か）は executor が決め、理由を対応結果に書く。非推奨の文書は選ばない。
 - 今の `--target kata`・`--target deliverable` の既定の選び方は変えない。
 - `<type>-authoring-standard` の本文が変わったとき、その種類の文書を採点し直す対象として選べる。

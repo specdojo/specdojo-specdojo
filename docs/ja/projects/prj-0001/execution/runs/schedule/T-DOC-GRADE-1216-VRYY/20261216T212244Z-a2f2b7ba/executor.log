@@ -1,0 +1,62 @@
+verdict は **`incomplete`** です。前の段の直しに問題は見つかりませんでした。ただし、grade は 4 件の完了条件のうち DC-001・DC-003・DC-004 を未充足と判定しています。
+
+## 評価結果の確認
+
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/standard-authoring-standard.md` を、次のオプションごとに最初と verdict 確定の直前の 2 回実行しました。
+  - `--changed-only`: 出力なし
+  - `--dependency-changed`: 出力なし
+  - `--incomplete`: 出力なし
+- オプションなしでは対象パスが出力されたので、パス指定の誤りではありません。評価結果は最新で、review 中の変更もありません。
+- grade は `needs-work`、score 88、blocker 0 / major 3 / minor 4 / note 0 です。`done_criteria` は 4 件中 1 件（DC-002）だけ充足です。
+
+## 判断根拠
+
+**直す前の版との比較**
+- 直す前の版には、インストール済みの `node_modules/specdojo` にある同じ文書を使いました。差分は 26 行追加・40 行削除で、前の段 `T-DOC-GRADE-1216-AJJV` の evidence の件数と一致します。
+
+**実装・正本との一致**
+- ファイル名・ID 規則の参照先は、`<subject>-<type-suffix>` を定める [[specdojo:id-and-file-naming-standard]] の `型の文書のlocal-id` に直っています。
+- ID 形式の `<authority>:<subject>-standard` は [[specdojo:document-metadata-standard]] の `共通原則` と合います。
+- `npm run lint:fm` と `npm run lint:md` は `cli` の `package.json` にあります。
+- schema の置き場にある standard 用の schema は `standard-frontmatter.schema.yaml` だけです。「本文構成用の content schema がない」という追記は事実と合います。
+
+**決まりの意味と情報の保持**
+- 削った箇条書き（章番号、章参照、曖昧語、schema の二重定義、推奨表、guide への委譲）は、どれも別の箇所に残っています。
+- 必須・任意の区分と見出しの名前は変わっていません。
+- `_TODO_` などを「単体で書くか、コロンに続けて説明を書く」とした文は新しい説明です。直す前に混在していた 2 つの表記をどちらも認める内容なので、決まりの変更とは見ていません。ただし、参照先の `文脈の目印` がコロンを明記しているのは `_CONTEXT_:` だけです。
+
+**前の段の範囲と検証**
+- 成果物の変更は対象の 1 ファイルだけです。
+- 適用された親の検証はすべて成功しています。
+
+## 未充足事項・改善指示
+
+| 分類 | finding | 内容と次の対応 |
+| --- | --- | --- |
+| 判断が要る | F004、F003 の DC-003 | 省略できるのは任意の章だけか、必須章も条件つきで省略できるかを決める。章の順序・番号・タイトルを固定するかも決める。 |
+| 判断が要る | F005、F003 の DC-001 | 記述標準にも `基本方針` の章を必須とするか、例外とするかを決める。この章を持つのは配下の standard 16 件中 8 件で、本書にはない。 |
+| 判断が要る | F006 | 見出し `適用範囲` を `目的・適用範囲` に変えるかを決める。前の段は見出し名の変更を禁じられていた。`cli:docs/ja` で本書を参照するのは [[specdojo:document-metadata-standard]] だけで、参照先の章は `Frontmatter 規約` なので、変更の影響は小さい。 |
+| 判断が要る | F002 | 確認対象に既存の `*-standard.md` を加え、適合していない文書をいつ直すか（一括か次の改訂時か）を決める。 |
+| 直し漏れ | F001、F003 の DC-004 | `Frontmatter 規約` の表から `type` の固定値と `status` の列挙値を外し、schema への参照に替える。決まりを変えずに直せる。 |
+| 誤検出 | F007 | 該当行はラベル記法の説明で、インラインコードになっている。`cli:src/grade/plan.ts` の検出はインラインコードを除外せず、行ごとに一致を見ている。文書は直さず、検出側の改善を検討する。 |
+
+F004・F005 の選択肢は前の段の申し送りにあり、今の本文とも合っています。
+
+## approach に応じた確認
+
+- 前の段に求めた直しのうち、決まりを変えずに済むものは F001 を除いて行われています。決まりの変更が要るものは、指示どおり直さずに申し送られています。
+- rulebook・recipe・sample は `_MISSING_` で、その扱いは前の段の result に記録があります。カタログ上の指定なので、型の整備は求めません。
+- 前の段の result には、削除・統合した箇所ごとの根拠がありません。今回の比較で情報の欠落は見つからず、完了は妨げません。
+
+## decision
+
+- verdict: `incomplete`
+- 理由: 評価結果は最新ですが、DC-001・DC-003・DC-004 が未充足です。先に F004・F005 の決まりを人が決め、その後の手直しで F001・F002・F006 もまとめて直すのが効率的です。
+
+## 確認できなかった範囲
+
+- `cli` リポジトリの `git log` と `git show` は、承認が要るため実行できませんでした。直す前の版を commit から直接取り出してはおらず、インストール済みの版との差分件数の一致で確かめています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review を完了した。verdict は `incomplete`。評価結果は最新（最初と verdict 確定直前の 2 回、`--changed-only` / `--dependency-changed` / `--incomplete` はいずれも出力なし）。grade は `needs-work`、score 88、blocker 0 / major 3 / minor 4 / note 0、done_criteria は 4 件中 DC-002 のみ充足で、DC-001・DC-003・DC-004 が未充足。直す前の版（インストール済み package の同じ文書。差分は 26 行追加・40 行削除で前の段 `T-DOC-GRADE-1216-AJJV` の evidence と一致）と比べ、直した箇所は実装・正本と合い、決まりの意味の変更と必要な情報の欠落は見つからなかった。成果物の変更は対象の 1 ファイルだけで、前の段で適用された親の検証はすべて成功している。残る指摘の分類は、判断が要る: F002・F004・F005・F006 と F003 の DC-001・DC-003、直し漏れ: F001 と F003 の DC-004、誤検出: F007。approach の確認: 決まりを変えずに済む直しは F001 を除いて行われ、決まりの変更が要るものは申し送られている。rulebook・recipe・sample は `_MISSING_` で、扱いは前の段の result に記録がある。前の段の result に削除・統合した箇所ごとの根拠はないが、今回の比較で欠落は見つからず完了は妨げない。確認できなかった範囲: `cli` リポジトリの git log と git show は承認が要るため実行できず、直す前の版を commit から直接取り出していない。","handoff":["判断が要る指摘（F004、F003 の DC-003）: `標準章構成（*-standard.md）` の「不要な章は省略可」が必須（○）の章にも及ぶかが決まっていない。選択肢: (1) 省略できるのは任意の章だけとする / (2) 必須章も、省略理由を本文に書いた場合に限り省略可とし、理由の記載を必須にする。章の順序・番号・タイトルを固定するかも併せて決める。","判断が要る指摘（F005、F003 の DC-001）: 本書は `基本方針` を必須章とするが、本書自身にこの章も省略理由もない。この章を持つのは standards 配下の 16 件中 8 件である。選択肢: (1) 記述標準（`*-authoring-standard.md`）を例外として明記する / (2) 本書を含む記述標準にも章を追加する / (3) 必須章の条件つき省略を認める場合に限り、省略理由を書く。","判断が要る指摘（F006）: 見出し `適用範囲` を、標準の章名 `目的・適用範囲` に変えるか。前の段は見出し名の変更を禁じられていたため据え置かれた。`cli:docs/ja` で本書を参照する文書は `specdojo:document-metadata-standard` だけで、参照先の章は `Frontmatter 規約` のため、変更の影響は小さい。","判断が要る指摘（F002）: `運用ルール` の確認対象に既存の `*-standard.md` を加え、適合していない既存文書をいつ直すか（一括か次の改訂時か）を決める。","直し漏れ（F001、F003 の DC-004）: `Frontmatter 規約` の表から `type` の固定値と `status` の列挙値を外し、`standard-frontmatter.schema.yaml` への参照に替える。決まりの変更なしに直せる。","誤検出（F007）: 指摘された行はラベル記法の説明で、インラインコードで書かれている。`cli:src/grade/plan.ts` の `vp-qe-config-validity` の検出がインラインコードを除外せず行ごとに一致を見るために起きる。文書は直さず、検出側の改善を別の作業として検討する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/standard-authoring-standard.md --changed-only","status":"passed","summary":"最初と verdict 確定直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/standard-authoring-standard.md --dependency-changed","status":"passed","summary":"最初と verdict 確定直前の 2 回とも出力なし。評価コンテキストの変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/standard-authoring-standard.md --incomplete","status":"passed","summary":"最初と verdict 確定直前の 2 回とも出力なし。評価パイプラインは完了済み"},{"command":"diff node_modules/specdojo/docs/ja/specdojo/standards/standard-authoring-standard.md ../cli/docs/ja/specdojo/standards/standard-authoring-standard.md","status":"passed","summary":"差分は 26 行追加・40 行削除で前の段の evidence と一致。決まりの意味の変更と必要な情報の欠落は見つからなかった"}]}
+</specdojo_executor_evidence>

@@ -37,13 +37,27 @@ test-docs stamp で実行の記録を作り、同じ版・環境の実行結果�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-6FRM の設計の段 4（結果と版）を cli の `src/test-docs/` に実装している: `specdojo test-docs stamp` が、段 1 の実行の記録の schema（`test-run.schema.yaml`）に合う JSON を書く。実行レポート（JUnit XML・Playwright の JSON）を収集一覧と結び、段 3 の照合の結果に、環境・回・分割ごとの結果を足す。
+- 失敗を後の成功で消さない。道具の再実行で通ったものと、同じ commit・環境で前の回に失敗があるものを `flaky`、収集一覧の `retry` が 1 以上で JUnit のものを `retry-unknown` とし、どちらも `passed` に数えない。収集一覧にあって結果のないものは `not_run` とする。対象の環境ですべて `passed` の行だけを `all_passed` とする。
+- 収集一覧とすべての実行の記録の commit が同じで `dirty` が偽のときだけ結ぶ。commit の違い、`--commit` との違い、SHA-256 の違い、設定にある環境の記録の不足、分割の不足、設定にない `suite`・環境、導通テストの `deployed_version` の不足、Playwright の知らない `status`、JUnit の件数の食い違いは、検査不能（終了コード 2）として理由を示し、何も書かない。
+- 段 3 で除いた `duplicate-result`・`uncollected-test` に、当たる例と当たらない例のテストがある。
+- 人が行うテストの記録（設定の `manual_records`）は、記録のファイルの有無だけを示し、合格に数えない（2026-12-16、indie の決定）。記録の中の合否は読まない。
+- Playwright の結果は、integration branch に commit 済みの実物の出力（`tests/fixtures/test-docs-cbt/playwright-1.66.0/run.json`。合格・失敗・skip・fixme・2 回目で通るものを含む）で確かめる。JUnit は、cli の開発用の vitest が出す形で確かめる。
+- 今の `aggregateResults` と `mergeTestRecords` は新しい形で使わず、まとめる前の結果を返す関数を切り出す。旧形式はその上で今の集約を続ける。
+- 設計の受入の例 E5（結果の側）・E7・E8 をテストにしている。
+- 出力のファイル・`--check`・`--fail-on` の引数は段 5 で作る。コマンドリファレンスと `CHANGELOG.md` は変えない。`stamp` の使い方は `--help` に出す。
+- 設計（PJR-6FRM の対応結果）と違う形にする必要が出たら、違いと理由を対応結果に書く。決めていないことが要るなら、推測で決めずに止める。
+- 旧形式（`kind` のない設定）の出力・診断・終了コードは変えない。旧形式の既存のテストが期待値を変えずに通る。
+- 依存と `package.json` は変えない。試行のファイルを作らない。
+- 親の検証は executor の後に runner が流す。executor は流せなくても incomplete にせず、流していないコマンドを検証の欄に書かない。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                              | 担当               | 状態 | メモ |
+| --- | ------------------------------------------------- | ------------------ | ---- | ---- |
+| 1   | 完了条件の機能を実装する                          | DEV                | open | -    |
+| 2   | 完了条件のテストを書く                            | DEV                | open | -    |
+| 3   | 差分を読み、実物の入力で確かめて develop へ入れる | オーケストレーター | open | -    |
 
 ## 5. 対応結果
 

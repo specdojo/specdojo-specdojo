@@ -81,6 +81,10 @@ specdojo:
 
 残課題は、直した sample の grade の再実行（オーケストレーターが行う）だけである。
 
+2 回目の grade（run `kata-opr-batch-1216-r2`、sol）は pass（94 点）で、major は 0 件、minor は 3 件だった。本文は 6,689 字。オーケストレーターが本文を読み、1 回目の major 5 件の判断が残っていることも確かめ、cli の develop へ取り込んだ（`dd48948`）。
+
+残した minor: 保管期間が未決の間の証跡の扱い（F001）、障害対応の表の列を template に揃える（F002）、手動の取得が閉店まで終わらない場合の扱い（F003）。
+
 ## 6. 関連ドキュメント
 
 - 直した文書: [[specdojo:opr-batch-sample|運用手順（バッチ再実行）]]、[[specdojo:opr-incident-sample|運用手順（障害対応）]]、[[specdojo:opr-index-sample|運用手順（全体構成）]]

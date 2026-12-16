@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-jhnd-impact-analysis-per-change-request
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-16T14:15:26Z"
   due_on: null
+  completed_at: "2026-12-16T15:52:35Z"
+  conclusion: 影響調査を、プロジェクト全体と変更要求ごとに分けて作れる規則にした
   commit_type: docs
   commit_scope: kata
 ---
@@ -50,10 +52,10 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                 | 担当               | 状態 | メモ                                                          |
-| --- | ---------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------- |
-| 1   | 完了条件の内容を直す                                 | DEV                | done | 対応結果に記載                                                |
-| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | run の後にオーケストレーターが行うため、executor は実行しない |
+| No  | 作業                                                 | 担当               | 状態 | メモ                                              |
+| --- | ---------------------------------------------------- | ------------------ | ---- | ------------------------------------------------- |
+| 1   | 完了条件の内容を直す                                 | DEV                | done | 対応結果に記載                                    |
+| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | done | 確かめて cli の develop へ取り込んだ（`16f27dd`） |
 
 ## 5. 対応結果
 
@@ -95,6 +97,11 @@ specdojo:
   - 文書サイトのメニューに、`040-current-state` と `060-migration-planning` の表示名がない。
   - 英語の翻訳（`docs/en/`）は今回の変更に追従していない。
 - 試行に使った `jhnd.py`・`trial.config.ts`・`trial.test.ts` が project の worktree の `tmp/` に残っている。executor には削除が許可されなかった。Git の対象外だが、オーケストレーターが消す。
+
+### 5.5. オーケストレーターの確認（2026-12-17）
+
+- 差分を完了条件と 1 つずつ照らした。提案した形の文書が索引に載り、topic のない個票 ID が解決できないことは、起票の前に試して確かめた。
+- 取り込み先のブランチで、文書サイトの組み立てとテスト 735 件が通った。
 
 ## 6. 関連ドキュメント
 

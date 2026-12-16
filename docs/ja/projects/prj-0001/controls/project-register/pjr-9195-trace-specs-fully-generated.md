@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9195-trace-specs-fully-generated
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-16T14:16:01Z"
   due_on: null
+  completed_at: "2026-12-16T15:53:07Z"
+  conclusion: trace specs の対応表から手で書く章をなくし、全体を自動生成にした
   commit_type: feat
   commit_scope: trace
 ---
@@ -50,7 +52,7 @@ specdojo:
 | No  | 作業                                                 | 担当               | 状態 | メモ                                                   |
 | --- | ---------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------ |
 | 1   | 完了条件の内容を直す                                 | DEV                | done | 決めたことは「対応結果」。テストの実行は親の検証が行う |
-| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | open | run の後の作業のため、executor は実行しない            |
+| 2   | 差分を読み、実物で確かめて cli の develop へ取り込む | オーケストレーター | done | 確かめて cli の develop へ取り込んだ（`16f27dd`）      |
 
 ## 5. 対応結果
 
@@ -88,6 +90,11 @@ specdojo:
 - 行の文案: `specdojo trace specs` は、要求から仕様へのトレース（`trc-requirements-to-specs`）の全体を、要求文書・仕様の文書・設定だけから生成します。前の版の章と `status` は引き継ぎません。目的は設定の `purpose`、対象外とその理由は `out_of_scope`、状態は `status`（既定は `draft`）に書きます。「ギャップと対応方針」は、充足していない要求の理由を示す「ギャップ」に変わり、「変更履歴と更新ルール」はなくなりました。出力先に手で書いた章が残っているときは、書き込まずに終了コード 2 で止まり、移す先を示します（PJR-9195）。
 - 区分: Changed
 - 行の文案: `trc-requirements-to-specs` の rulebook と sample を、手で書く章のない形に改めました（PJR-9195）。
+
+### 5.5. オーケストレーターの確認（2026-12-17）
+
+- 小さな例で動かし、前の版の有無で結果が同じになること、手書きの章が残る文書を上書きせず終了コード 2 で止まり、移す先を案内することを確かめた。
+- 取り込み先のブランチで、文書サイトの組み立てとテスト 735 件が通った。
 
 ## 6. 関連ドキュメント
 

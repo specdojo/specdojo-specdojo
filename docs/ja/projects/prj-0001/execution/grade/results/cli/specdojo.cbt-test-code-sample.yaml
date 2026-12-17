@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:cbt-test-code-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-test-code-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-15T15:26:59.680Z"
-graded_by: sol-review-executor
-content_hash: 0cbc12746e895afab891d171e1fd2223751023b1405c885056c5d2981dd07291
+score: 92
+graded_at: "2026-12-17T19:57:58.967Z"
+graded_by: opus-review-executor
+content_hash: d325f78d547e441fb7f3b978b751f245cf9ff09e42f28e7c21a99b7b15c843cc
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   quality:
     score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 4
   note: 0
 findings:
   - id: F001
@@ -112,8 +112,9 @@ findings:
     rule: vp-dev-implementation-readiness
     line: 19
     anchor: >-
-      | 要求の ID の tag                          | 契約一覧「正本」（シナリオの契約の行だけ、要求の項目） | BAC-02 のシナリオのテストに `@req:bac-sample:BAC-02`
-      を付け、ほかの段のテストに付けない |
+      | 要求の ID の tag                          | 契約一覧「正本」（シナリオの契約の行だけ、要求の項目） | BAC-02 のテストに
+      `@req:bac-sample:BAC-02`、認証値の秘匿のテストに `@req:nfr-security-safety-sample:nfr-sec-007` を付け、ほかの段のテストに付けない |
+    quote: BAC-02 のテストに `@req:bac-sample:BAC-02`
     message: >-
       要求IDを「tagとして付ける」とあるが、vitestでの付け先とJUnit
       XMLへの出力方法が定まっていない。テスト名への埋め込み、またはtestcaseのpropertyへの出力など、採用する方法を1例示して要求との対応を実装できるようにする。
@@ -127,6 +128,7 @@ findings:
     anchor: >-
       - レポートは vitest の JUnit XML とし、CI の run ごとに成果物として保存する。本部の応答の確認では、取引 ID（`transaction_id`）と `sale_id` を annotation
       でレポートに残す。
+    quote: レポートは vitest の JUnit XML とし、CI の run ごとに成果物として保存する。
     message: >-
       JUnit
       XMLへannotationを残す方針だけで、要求ID・transaction_id・sale_idの出力を確かめる手順と期待結果がない。代表テストを1件実行し、出力XMLのどの項目に各値が残ることを確認するかを示す。
@@ -135,14 +137,23 @@ findings:
       XMLへannotationを残す方針だけで、要求ID・transaction_id・sale_idの出力を確かめる手順と期待結果がない。代表テストを1件実行し、出力XMLのどの項目に各値が残ることを確認するかを示す。
   - id: F003
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 27
+    anchor: "- 要求の ID は、存在しない文書や項目を指す tag を失敗にする。契約一覧の検査の母集団から外した `@req:sac-sample:SAC-PERF-03` のような tag は、母集団の外の参照として別に示す。"
+    quote: 要求の ID は、存在しない文書や項目を指す tag を失敗にする。
+    message: 要求IDの検査が「存在しない要求を指すtag」と「母集団の外の参照」の2種類だけで、rulebookが定める3つ目の「テストの無い要求」（母集団にあるのにシナリオの契約のテストも人の記録もない要求）の扱いがない。tagの付け忘れを見落とさないよう、この要求を別の件数で示すことと、3種類を出す検査のコマンドを補う。
+    message_ja: 要求IDの検査が「存在しない要求を指すtag」と「母集団の外の参照」の2種類だけで、rulebookが定める3つ目の「テストの無い要求」（母集団にあるのにシナリオの契約のテストも人の記録もない要求）の扱いがない。tagの付け忘れを見落とさないよう、この要求を別の件数で示すことと、3種類を出す検査のコマンドを補う。
+  - id: F004
+    severity: minor
     rule: vp-qe-kata-conformance
-    line: 95
+    line: 98
     anchor: "| 論点                                 | 影響する章           | 決定までの扱い                                                 |"
+    quote: "| 論点                                 | 影響する章"
     message: 「メモ / 将来課題」の表の前に、何の対応を示す表かを説明する文がない。Sample記述標準に合わせ、未決事項・影響する章・決定までの扱いを示す表であることを1文で補う。
     message_ja: 「メモ / 将来課題」の表の前に、何の対応を示す表かを説明する文がない。Sample記述標準に合わせ、未決事項・影響する章・決定までの扱いを示す表であることを1文で補う。
 size_metrics:
-  characters: 4443
-  previous_characters: 4382
-  growth_ratio: 1.01
+  characters: 5097
+  previous_characters: 4443
+  growth_ratio: 1.15
   operations_characters: 0
   operations_ratio: 0

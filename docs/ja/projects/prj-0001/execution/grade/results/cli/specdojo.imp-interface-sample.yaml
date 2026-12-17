@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:imp-interface-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/imp-interface-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-14T15:21:28.242Z"
-graded_by: sol-review-executor
-content_hash: 21ab512b299641cb6519f9f380c2c53d7c8ee44b31228c8403055205af3447e5
+score: 93
+graded_at: "2026-12-17T19:59:25.660Z"
+graded_by: opus-review-executor
+content_hash: be59cf9188a82330da6c69e5e3a195b460419739c9143dea1fa3c1414307f103
 categories:
   purpose:
     score: 100
@@ -25,9 +25,9 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -75,11 +75,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -104,21 +104,53 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-qe-verifiability
+    line: 27
+    anchor: >-
+      | 切替後 1 週間、新しい項目・照会条件に起因する連携の拒否がない | 本部商品照会・売上登録の拒否の記録 | 2026-06-01〜2026-06-07 の拒否のうち、バーコード値または値引き項目を原因とするものが 0
+      件であること |
+    quote: 切替後 1 週間、新しい項目・照会条件に起因する連携の拒否がない
+    message: >-
+      成功条件「連携の拒否がない」の判定で、未登録のバーコード値による照会結果を「拒否」に数えるかが定義されていない。初期に登録するのは上位 30 品目だけで、それ以外の商品の読取では未登録の応答が想定されるため、数え方によって 0
+      件の合否が変わる。未登録の応答を除くか、拒否に数える応答の範囲を判定方法に明記すべきである。
+    message_ja: >-
+      成功条件「連携の拒否がない」の判定で、未登録のバーコード値による照会結果を「拒否」に数えるかが定義されていない。初期に登録するのは上位 30 品目だけで、それ以外の商品の読取では未登録の応答が想定されるため、数え方によって 0
+      件の合否が変わる。未登録の応答を除くか、拒否に数える応答の範囲を判定方法に明記すべきである。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 54
+    anchor: >-
+      | 本部商品マスタの照会   | 要       | 高     | 実施     | バーコード読取で会計するには、本部がバーコード値で商品を返す必要がある。契約互換性:
+      中（商品コードでの照会は残し、照会条件を追加する）。障害波及: 高（照会 API
+      が止まると、一覧の扱いどおり明細を追加できず会計が止まる。バーコード値が未登録・読み取れない場合は商品コードの手入力で会計を続けられる）。連携先調整: 高（本部の照会条件の改修が切替の前提）。 | 上位 30
+      品目のバーコード値の登録は影響調査（データ）の対応に従う。波及先:
+      `ifx-api-kinuya-products`、`ifx-index`                                                       |
+    quote: 上位 30 品目のバーコード値の登録は影響調査（データ）の対応に従う。
+    message: >-
+      第1章は運用への波及の結論を「影響詳細一覧」の備考に示すとしているが、4 行の備考のどこにも運用の結論や `imp-operations-pjr-c4a1` への参照がない。特に照会 API
+      の停止で会計が止まると判定した本行では、停止時の運用を見直すかどうかの結論と参照先を備考に示すべきである。
+    message_ja: >-
+      第1章は運用への波及の結論を「影響詳細一覧」の備考に示すとしているが、4 行の備考のどこにも運用の結論や `imp-operations-pjr-c4a1` への参照がない。特に照会 API
+      の停止で会計が止まると判定した本行では、停止時の運用を見直すかどうかの結論と参照先を備考に示すべきである。
+  - id: F003
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 12
     anchor: "_ASSUMPTION_: 新しい I/F で連携を始める日（切替日）を、影響調査（データ）・影響調査（テスト）と同じリリース予定日 2026-06-01 とする。"
+    quote: 影響調査（データ）・影響調査（テスト）と同じリリース予定日 2026-06-01 とする。
     message: >-
       切替日の整合先に「影響調査（テスト）」が残り、第1章と rulebook がテストへの波及先として示す `cbt-contracts` との対応が不明である。2026-06-01
       の整合を確認する対象を、現在の契約一覧またはリリース予定日の正本への参照に揃えるべきである。
     message_ja: >-
       切替日の整合先に「影響調査（テスト）」が残り、第1章と rulebook がテストへの波及先として示す `cbt-contracts` との対応が不明である。2026-06-01
       の整合を確認する対象を、現在の契約一覧またはリリース予定日の正本への参照に揃えるべきである。
-  - id: F002
+  - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
     line: 53
@@ -128,6 +160,7 @@ findings:
       高（本部の受付の改修が切替の前提）。                                                                                  |
       結果不明時の受付照会は未解決事項 `PJR-I6Q3` で決める。値引き理由の区分は影響調査（データ）の `PJR-D4Q1` に従う。波及先:
       `ifx-api-kinuya-sales`                         |
+    quote: 結果不明時の受付照会は未解決事項 `PJR-I6Q3` で決める。
     message: >-
       第1章はテストへの波及を `cbt-contracts`
       の相手の契約の行の見直しとして扱い、その結論を「影響詳細一覧」の備考に示すとしているが、各行の備考にはテストの見直し要否や反映先が記載されていない。影響する契約の行と見直しの結論、または見直し不要の理由を備考に示すべきである。
@@ -135,6 +168,8 @@ findings:
       第1章はテストへの波及を `cbt-contracts`
       の相手の契約の行の見直しとして扱い、その結論を「影響詳細一覧」の備考に示すとしているが、各行の備考にはテストの見直し要否や反映先が記載されていない。影響する契約の行と見直しの結論、または見直し不要の理由を備考に示すべきである。
 size_metrics:
-  characters: 4782
+  characters: 4949
+  previous_characters: 4782
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

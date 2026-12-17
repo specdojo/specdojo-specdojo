@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:cbt-contracts-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/cbt-contracts-template.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-12-15T15:00:55.259Z"
-graded_by: sol-review-executor
-content_hash: 23551661904d7e42ba974c1aa4a382b1f6e09c1610207c5b7a01229843fa31de
+score: 93
+graded_at: "2026-12-17T20:00:21.211Z"
+graded_by: opus-review-executor
+content_hash: 8d7c582698053ea346536da30c47750b8c1a4209e3de62291c0284cf001d0260
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 83
   consistency:
     score: 100
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -75,17 +75,17 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -104,12 +104,66 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 4
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 19
+    anchor: >-
+      <!-- 相手・接点ごとに節を分ける。1 行に 1 つの契約。節内の行は自分か相手か →
+      階層の順に並べる。具体値・ケースはテストコードに、約束の中身は正本に任せる。人が確かめる契約の「テストの置き場」は、手順と結果を残す記録のファイルにする。接点の節は必要な数だけ複製する。確かめることの候補には、正本に書かれた範囲で、途中の失敗と取り消し、権限の伝播とデータの分離、監査の記録と監視の知らせ、復旧も含める。サービスの品質の節には、性能のほか、セキュリティ・可用性・操作性などの要件も並べる。運用中に測る契約は、正本の判定時期を頻度に書く。合否を決めない測定は行にせず「対象外と担保先」に書く。
+      -->
+    quote: 確かめることの候補には、正本に書かれた範囲で、途中の失敗と取り消し
+    message: >-
+      「確かめることの候補」の列挙は rulebook
+      の「契約一覧」の記述ガイドの一部（取り消し・権限の伝播・監査・復旧など）だけの再掲で、正本の変更に取り残されるうえ、載っていない候補（競合での応え方、冪等など）を見落とさせるため、列挙を削り rulebook
+      の候補を参照する一文に置き換える。
+    message_ja: >-
+      「確かめることの候補」の列挙は rulebook
+      の「契約一覧」の記述ガイドの一部（取り消し・権限の伝播・監査・復旧など）だけの再掲で、正本の変更に取り残されるうえ、載っていない候補（競合での応え方、冪等など）を見落とさせるため、列挙を削り rulebook
+      の候補を参照する一文に置き換える。
+  - id: F002
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 27
+    anchor: >-
+      | _CONTRACT_NAME_ | _TODO_: `自分`／`相手` | _TODO_: `構文`／`振る舞い`／`同期`／`サービスの品質` | _TODO_: 正本の ID と見出し・要件 | _TODO_      
+      | _TODO_: テスト方針の段の名前（サービスの品質は頻度を括弧で添える） | _TODO_         |
+    quote: "_TODO_: 正本の ID と見出し・要件"
+    message: >-
+      「確かめること」の欄が `_TODO_` だけで、rulebook が求める「合否を 1
+      つの命題で決められる形の要約」という条件が案内文にもないため、「正しく動く」のような判定できない記入を招く。欄の目印にこの条件を短く添える。
+    message_ja: >-
+      「確かめること」の欄が `_TODO_` だけで、rulebook が求める「合否を 1
+      つの命題で決められる形の要約」という条件が案内文にもないため、「正しく動く」のような判定できない記入を招く。欄の目印にこの条件を短く添える。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 33
+    anchor: "- _TODO_: _LEVEL_・_OWN_OR_COUNTERPART_（相手）: 理由"
+    quote: "_OWN_OR_COUNTERPART_（相手）: 理由"
+    message: >-
+      「（相手）」が置換対象の目印でなく固定文字のため「相手（相手）」「自分（相手）」のまま残りやすく、相手ごとに事情が違うときだけ相手の名前を括弧で添えるという rulebook
+      の条件も伝わらない。括弧内を相手の名前の目印にし、案内文に添える条件を書く。
+    message_ja: >-
+      「（相手）」が置換対象の目印でなく固定文字のため「相手（相手）」「自分（相手）」のまま残りやすく、相手ごとに事情が違うときだけ相手の名前を括弧で添えるという rulebook
+      の条件も伝わらない。括弧内を相手の名前の目印にし、案内文に添える条件を書く。
+  - id: F004
+    severity: minor
+    rule: vp-ux-readability
+    line: 19
+    anchor: >-
+      <!-- 相手・接点ごとに節を分ける。1 行に 1 つの契約。節内の行は自分か相手か →
+      階層の順に並べる。具体値・ケースはテストコードに、約束の中身は正本に任せる。人が確かめる契約の「テストの置き場」は、手順と結果を残す記録のファイルにする。接点の節は必要な数だけ複製する。確かめることの候補には、正本に書かれた範囲で、途中の失敗と取り消し、権限の伝播とデータの分離、監査の記録と監視の知らせ、復旧も含める。サービスの品質の節には、性能のほか、セキュリティ・可用性・操作性などの要件も並べる。運用中に測る契約は、正本の判定時期を頻度に書く。合否を決めない測定は行にせず「対象外と担保先」に書く。
+      -->
+    quote: 相手・接点ごとに節を分ける。1 行に 1 つの契約。
+    message: 契約一覧の案内が、節の分け方・行の順・正本への委譲・人が確かめる契約・候補・サービスの品質・頻度・対象外への振り分けという異なる論点を約10文の1段落に詰めており、記入時に該当する指示を見落としやすい。「節と行」「列の書き方」「サービスの品質」などの箇条書きに分ける。
+    message_ja: 契約一覧の案内が、節の分け方・行の順・正本への委譲・人が確かめる契約・候補・サービスの品質・頻度・対象外への振り分けという異なる論点を約10文の1段落に詰めており、記入時に該当する指示を見落としやすい。「節と行」「列の書き方」「サービスの品質」などの箇条書きに分ける。
 size_metrics:
-  characters: 1314
-  previous_characters: 759
-  growth_ratio: 1.73
+  characters: 1407
+  previous_characters: 1314
+  growth_ratio: 1.07
   operations_characters: 0
   operations_ratio: 0

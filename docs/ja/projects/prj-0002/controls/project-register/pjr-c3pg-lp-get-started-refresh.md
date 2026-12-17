@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: easy
   owner: DEV
@@ -43,16 +43,32 @@ Node.js の版、Antigravity の起動の script、最初のブランチを直�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                        | 担当                  | 状態 | メモ |
-| --- | ------------------------------------------------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | Node.js の版・Antigravity の script・`git init` のブランチを直し、copilot の行を足す        | DEV                   | open | -    |
-| 2   | 始め方のコマンド・オプション・agent の名前を SpecDojo 0.18.0 と照らし合わせ、食い違いを直す | DEV                   | open | -    |
-| 3   | `CHANGELOG.md` の `## Unreleased` に書く                                                    | DEV                   | open | -    |
-| 4   | 統合の後に完了条件を確かめ、`main` へ反映する範囲を利用者へ示す                             | specdojo-orchestrator | open | -    |
+| No  | 作業                                                                                        | 担当                  | 状態 | メモ                                       |
+| --- | ------------------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------ |
+| 1   | Node.js の版・Antigravity の script・`git init` のブランチを直し、copilot の行を足す        | DEV                   | done | -                                          |
+| 2   | 始め方のコマンド・オプション・agent の名前を SpecDojo 0.18.0 と照らし合わせ、食い違いを直す | DEV                   | done | -                                          |
+| 3   | `CHANGELOG.md` の `## Unreleased` に書く                                                    | DEV                   | done | -                                          |
+| 4   | 統合の後に完了条件を確かめ、`main` へ反映する範囲を利用者へ示す                             | specdojo-orchestrator | open | 統合の後に行うため executor は実行できない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容（`specdojo-lp:src/components/sections/GetStarted.astro`）:
+
+- Node.js の要件を 22.17 以上、リポジトリの作成を `git init -b develop` にした。
+- provider の表の Antigravity を `orch:agy`（`orch:agy-neon`）にし、copilot の行を足した。
+- `specdojo-lp:CHANGELOG.md` の `## Unreleased` に変更を書いた。
+
+SpecDojo 0.18.0（`node_modules/specdojo` の `dist`・`templates`・`docs`）との照合で、ほかに見つけた食い違いと直し方:
+
+- `register build` はヘルプに出ない互換用の入口のため、`build --only register` にした。
+- 実行記録の置き場が `execution/exec/` だったため、`execution/runs/register/` にした。
+
+旧サイト・旧リポジトリへのリンクは、`src/` を検索して残っていないことを確かめた。
+
+申し送り:
+
+- LP の例は、プロダクト側の統合先を `main` としている。Quick Start ガイドの例は `develop` だが、プロジェクトのリポジトリの `git init` とは別の設定のため変えていない。
+- `main` への反映と公開は対象外。作業内容の No 4 は統合の後に orchestrator が行う。
 
 ## 6. 関連ドキュメント
 

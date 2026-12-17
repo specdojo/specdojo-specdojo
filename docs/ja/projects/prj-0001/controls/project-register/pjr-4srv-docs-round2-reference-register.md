@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -47,14 +47,72 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                        | 担当 | 状態 | メモ                                               |
+| --- | ----------------------------------------------------------- | ---- | ---- | -------------------------------------------------- |
+| 1   | 採点の指摘を実装・設定リファレンス・関係するガイドと照らす  | DEV  | done | 誤った指摘 1 件、判断が要る指摘 2 件               |
+| 2   | `command-reference` を直す                                  | DEV  | done | -                                                  |
+| 3   | `command-stability.ts` の実在しない名前を除き、テストを足す | DEV  | done | テストの実行は親の検証で確かめる                   |
+| 4   | `register-operation-guide` を直す                           | DEV  | done | -                                                  |
+| 5   | `exec-operation-guide` の `reopen` の後の run の説明を直す  | DEV  | done | 変更は「完了済みタスクをtodoに戻す」の 1 段落だけ  |
+| 6   | 直した文書を採点し直す                                      | DEV  | open | 採点はオーケストレーターが流すため、ここでは未実施 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+`command-reference`:
+
+- 削除済みの `exec link`・`exec estimate`・`exec note`・`register migrate` の記載を除いた。
+- `commit_type`・`commit_scope` は、プロダクトリポジトリの作業ブランチ名と commit・merge のメッセージに使うと直した。既定対応の再掲は、設定リファレンスの「`repos`のキー」への参照にした。
+- job の章に `--worktree` と `task.review` による隔離実行を書いた。grade の章の評価対象を Markdown と YAML に直し、小見出しを 4 つ足した。
+- `register` の基本のオプション 7 つと、`exec` の `--reset-worktree`・`--all-blocked`・`--take-over` を表に足した。
+- `exec trial`・`exec resume --resume-from executor`・記録の移行の手順の重複を、ガイドへの参照にした。設計の経緯と、開発元の project だけにある routine の説明を除いた。
+- `exec stop` の `grade run` の止まり方、`kata` の旧い置き場の扱い、type ごとの説明の形、例の ID、文体を直した。
+
+`register-operation-guide`:
+
+- 見張りの朝報告は手元だけの報告で、`routine publish` で公開しないと直した。
+- 専用ブランチの一覧に `sync/routine-reports` を足した。`register_sync` から `sync` への移し替えに、保護した `develop` では Pull Request で入れることと、3 本目のブランチの作成を書いた。
+- push し直しの上限（最初の 1 回を含めて最大 3 回）は「同期の失敗から復旧する」だけに書き、`command-reference` はそこを参照する。
+- 見張りと統合テストの routine は配布物に含まれないと断り、定義の要点と参照先を書いた。
+- 「先行項目を設定する」の節を分け、`register update --topic` の説明を「個票の作成」へ移した。診断の記録は状態ごとの表にした。
+- `defer` の完了日時、PR 承認と採番の重複、`build --only register` の表記、本体の登録番号による版の説明、文体を直した。
+
+`src/shared/command-stability.ts` から、コマンドとして存在しない `night-orchestrator` を除いた（実在するのは `orchestrator night`）。表の名前がすべて CLI に実在することを確かめるテストを足した。
+
+### 5.2. 直さなかった指摘
+
+- `command-reference` の F019（未解決の `_TODO_` が残る）: 誤った指摘。該当箇所は、運用メモの雛形で利用者が埋める目印の説明で、インラインコードの中にある。今の `grade` の検査はインラインコードの中の目印を数えない。
+- `command-reference` の F017 のうち `grade` のオプション表: 小見出しだけを足した。表は本文の説明と重なり、分量を増やすため足していない。
+- `command-reference` の F003: 本書の記述は実装と合う。誤りは対象外の `exec-operation-guide` にあるため「対象外で見つけた誤り」に書いた。
+
+### 5.3. 判断が要る指摘
+
+- `register-operation-guide` の F006（major）。「止まった実行を見張る」から「判断が要る止まりの診断案」までの 4 節は、登録簿の使い方の主題から外れる。
+  - 案 A: 「実行の見張りガイド」へ分ける。カタログへの文書の追加と、`command-reference`・`routine-operation-guide`・`exec-config-guide` の参照の更新が要る。
+  - 案 B: 今の置き場を保つ。文書は増えないが、指摘は残る。
+- `command-reference` の F007（minor）。`tools/grade/run-per-document.sh` の節は、公開物の利用者が実行できない道具を扱う。
+  - 案 A: 本体の開発者向けの文書へ分ける。カタログへの文書の追加が要る。
+  - 案 B: 今の置き場を保つ。節の冒頭で開発者向けと断っている。
+
+### 5.4. 対象外で見つけた誤り
+
+この項目では直していない。
+
+- `exec-operation-guide` の「走っている自動実行を区切りで止める」は、`grade run` が評価中の文書を終えてから抜けると書く。実装は評価中の agent を中断する。
+- `plan-result-lifecycle-guide` にも、`reopen` の後に次の `exec plan` が新しい run を作るという記述がある。
+
+### 5.5. CHANGELOG に書く事項
+
+- コマンドリファレンスから削除済みのコマンドの記載を除き、`commit_type`・`commit_scope`、Job の `--worktree`、`grade` が評価する文書の種類の説明を実装に合わせた。
+- 登録簿運用ガイドの、見張りの朝報告の公開、報告の専用ブランチ、`register_sync` から `sync` への移し替え、push し直しの上限の説明を直した。
+- コマンドの安定度の一覧から、存在しない `night-orchestrator` を除いた。コマンドの動作は変わらない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]
+- [[specdojo:exec-operation-guide|exec運用ガイド]]
+- [[specdojo:specdojo-config-reference|設定リファレンス]]
+- [[specdojo:routine-operation-guide|routine運用ガイド]]
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-dape-sysd-agy-launch-description
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T17:10:42Z"
   due_on: null
+  completed_at: "2026-12-17T20:30:26Z"
+  conclusion: 設計書 2 件の agy の起動の説明を実装に合わせ、cli の develop へ取り込んだ（af51363）。
   derived_from:
     - PJR-B99P
 ---

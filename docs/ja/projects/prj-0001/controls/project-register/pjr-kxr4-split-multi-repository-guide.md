@@ -28,7 +28,13 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:docs/ja/specdojo/guides/multi-repository-guide.md`（複数リポジトリの運用ガイド）を新しく作り、`docs-structure-guide` の「別リポジトリ構成」の章のうち「result によるトレーサビリティ」「複数リポジトリの worktree と統合順序」「複数リポジトリの統合の失敗と再開」を移している。「現行実装の境界」と「設定・hook・CI の分担」は、運用の内容なら移し、配置の内容なら残し、分けた理由を対応結果に書く。規則・手順の意味は変えず、抜けがない。
+- `docs-structure-guide` には、採用条件・レイアウト・文書の配置と、新しいガイドへの参照を残す。
+- 移した章を指す参照（`branch-workflow-guide`・`exec-operation-guide`・`exec-worktree-guide`・`specdojo-config-reference`・`command-reference`・標準・設計書・`src` の文言とテスト）を、新しいガイドへ直している。
+- 新しいガイドが `guide-authoring-standard` の構成に沿い、`status` は `draft` とする。文書の一覧（サイトのサイドバーの設定が要る場合はそれも）と、プロジェクトの `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-framework-docs.yaml` に、ほかのガイドと同じ形で載せている。
+- 移すのに要らない書き直しはしない。
+- `CHANGELOG.md`・依存・`package.json`・保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
+- 型検査・テスト・lint は親の検証で確かめる。executor は、流していないコマンドを検証の欄に書かない。採点と実際の実行での確かめはオーケストレーターが行う。
 
 ## 4. 作業内容
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cfnd-sync-auto-intake-all-runs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-17T03:49:02Z"
   due_on: null
+  completed_at: "2026-12-17T16:17:15Z"
+  conclusion: exec の実行の前に、sync ブランチの記帳を自動で取り込むようにした。cli の develop へ取り込み済み（e6bcbd3）。
   derived_from:
     - PJR-2TX0
   commit_type: feat

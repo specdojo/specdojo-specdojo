@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cp3b-grade-finding-location-drift
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-17T10:31:41Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T16:17:31Z"
+  conclusion: 採点の指摘の該当箇所を、今の本文から探し直して章の見出しと行番号で示すようにした。cli の develop へ取り込み済み（d2eb6ab）。
   derived_from:
     - PJR-C5HG
   commit_type: fix

@@ -1,0 +1,511 @@
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:exec-config-guide
+path: ../specdojo-cli/docs/ja/specdojo/guides/exec-config-guide.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 79
+graded_at: "2026-12-17T01:18:34.386Z"
+graded_by: opus-review-executor
+content_hash: 33ab4e7ead9ee819436dc045623bd4aac152e5ecfbda257940cdf287c39541be
+source_hashes:
+  catalog-entry: 0b9a6781019ab2ebdef912c2c5c513a8ab9c2e75aa58c95786a50d3aedd549f8
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:guide-authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 776bd514cbfef55d25be27aef09feb2767820350038762b430e0eda438eeecb4
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 50
+  architecture:
+    score: 92
+  usability:
+    score: 63
+  implementation:
+    score: 88
+  quality:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 3
+    score: 75
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 2
+    score: 50
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 2
+    score: 50
+  vp-ux-user-flow:
+    level: 2
+    score: 50
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 6
+  minor: 14
+  note: 0
+findings:
+  - id: F001
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 960
+    anchor: >-
+      保護対象の候補はパスの固定定義で分類し、実際に block する対象は `agentProtectedConfigPaths()` で確定します。`.specdojo/doc-index.json` は `index
+      build` が再生成し commit しない既知の生成物なので、リポジトリの ignore 規則にも一致する場合だけ除外します。判定には `git check-ignore --no-index` を使い、過去に追跡されていた
+      worktree でも生成物として扱います。任意の ignore 対象を除外すると、agent が `.gitignore` と新規設定を同時に作って回避できるため、除外は既知の生成物の固定リストに限定します。Git
+      による判定が失敗した場合や ignore 規則から外れた場合は除外せず、保護側へ倒します。agent 前後の snapshot と commit 前の再検査はこの判定を共有します。`pm-members.yaml` は
+      schema により人間だけを受け付ける通常成果物なので、この保護対象には含めません。
+    message: >-
+      保護対象から除外する既知の生成物を `.specdojo/doc-index.json` だけとして説明しているが、`src/exec/agent-protected-config.ts` の `GENERATED_PATHS`
+      は、ignore 済みの `.claude/settings.local.json` と `.opencode/` の 4
+      件（`.gitignore`・`package.json`・`package-lock.json`・`bun.lock`）も除外する。`.claude/**`
+      を例外なく保護すると読めるため権限境界を誤認する。除外リストを実装に合わせるか、正本への参照にする必要がある。
+    message_ja: >-
+      保護対象から除外する既知の生成物を `.specdojo/doc-index.json` だけとして説明しているが、`src/exec/agent-protected-config.ts` の `GENERATED_PATHS`
+      は、ignore 済みの `.claude/settings.local.json` と `.opencode/` の 4
+      件（`.gitignore`・`package.json`・`package-lock.json`・`bun.lock`）も除外する。`.claude/**`
+      を例外なく保護すると読めるため権限境界を誤認する。除外リストを実装に合わせるか、正本への参照にする必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 720
+    anchor: >-
+      4 つの provider には、オーケストレーターが場面ごとに読む skill
+      も配ります。`specdojo-exec-in-session`（会話の中で登録簿の項目を実装する）、`specdojo-exec-recover`（止まった run
+      を再開する）、`specdojo-close-check`（close
+      の前に確かめる）、`specdojo-onboarding`（導入直後に設定を整える）、`specdojo-criteria-writing`（完了条件を書く）の 5 つです。正本
+      `templates/agent-skills/<name>/SKILL.md` を `.agents/skills/<name>/SKILL.md` へ置きます。Codex・OpenCode・Copilot は
+      `.agents/skills` を読むため、正本だけを置きます。Claude Code は `.claude/skills` だけを読むため、正本を読ませるラッパー
+      `templates/claude/skills/<name>/SKILL.md` を `.claude/skills/<name>/SKILL.md` へ併せて置きます。どちらも、既にあるファイルは `--force`
+      なしでは上書きしません。
+    message: >-
+      skill を配る provider を「4 つ」とし Codex・OpenCode・Copilot・Claude Code だけを挙げているが、`src/shared/provider-scaffold.ts` の
+      `SKILL_PROVIDERS` は `antigravity` を含む 5 つである。
+    message_ja: >-
+      skill を配る provider を「4 つ」とし Codex・OpenCode・Copilot・Claude Code だけを挙げているが、`src/shared/provider-scaffold.ts` の
+      `SKILL_PROVIDERS` は `antigravity` を含む 5 つである。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 750
+    anchor: >-
+      - コピー完了後、次の 2 点を案内メッセージとして出力します。配置ファイルのコミットが必要であること（worktree 実行の前提）、および `.specdojo/exec-defaults.yaml` の
+      `providers.claude.command_template` に `--settings` の指定が必要であること。
+    message: >-
+      scaffold 完了後の案内を「コミット」と「`providers.claude.command_template` への `—settings` 指定」の 2
+      点としているが、`src/shared/provider-scaffold.ts` は「コミット」「選んだ provider の `command_template`
+      の定義」「`.specdojo/agent-members.yaml` への member の定義」の 3 点を出力する。
+    message_ja: >-
+      scaffold 完了後の案内を「コミット」と「`providers.claude.command_template` への `—settings` 指定」の 2
+      点としているが、`src/shared/provider-scaffold.ts` は「コミット」「選んだ provider の `command_template`
+      の定義」「`.specdojo/agent-members.yaml` への member の定義」の 3 点を出力する。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 711
+    anchor: >-
+      配置規則は provider 名から機械的に決まります（`agents/` 配下 → `.<provider>/agents/`、`rules/` 配下 → `.<provider>/rules/`、`skills/` 配下 →
+      `.<provider>/skills/`、`opencode.json` → リポジトリ直下の `opencode.json`、それ以外のファイル → `.specdojo/<provider>/`、`README.md`
+      はコピーしません）。provider ごとの配布内容は次のとおりです。
+    message: >-
+      配置規則と配布内容の表に、Copilot の `.github/agents/specdojo-orchestrator.md` と Codex の `.specdojo/codex/orchestrator.md`
+      がない。`src/shared/provider-scaffold.ts` と `templates/codex/orchestrator.md` から、どちらも配布されることが分かる。
+    message_ja: >-
+      配置規則と配布内容の表に、Copilot の `.github/agents/specdojo-orchestrator.md` と Codex の `.specdojo/codex/orchestrator.md`
+      がない。`src/shared/provider-scaffold.ts` と `templates/codex/orchestrator.md` から、どちらも配布されることが分かる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 866
+    anchor: >-
+      command_template: 'codex exec --ephemeral --sandbox workspace-write -c approval_policy="never" -c
+      sandbox_workspace_write.network_access=false --model {model} -c model_reasoning_effort="{effort}"'
+    message: >-
+      codex の `command_template` と `command_params` を、「exec-defaults」の provider
+      設定例とほぼ同じ内容で再掲している。権限に関わるフラグの説明だけを残し、設定例は参照にできる。
+    message_ja: >-
+      codex の `command_template` と `command_params` を、「exec-defaults」の provider
+      設定例とほぼ同じ内容で再掲している。権限に関わるフラグの説明だけを残し、設定例は参照にできる。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 859
+    anchor: >-
+      **claude** は `provider 設定の配布と scaffold` のとおり、pipeline のロール別 `--settings` でパス単位に制限します。executor・review
+      executor・reporter は `git push` と全 `gh` を deny します。対話型オーケストレーターの npm script は専用の `settings.orchestrator.json`
+      を読み込み、保護設定を含む編集を妨げず、`git push` と `gh` の書き込みだけを deny して読み取りを allow します。`--permission-mode bypassPermissions`
+      は使わず、`.claude/settings.json` の `disableBypassPermissionsMode: "disable"` で起動自体を拒否します。
+    message: >-
+      `bypassPermissions` を使わず `disableBypassPermissionsMode` で拒否する説明と、`settings.orchestrator.json` の権限の説明が、「provider
+      設定の配布と scaffold」の説明の言い直しになっている。どちらか一方へまとめられる。
+    message_ja: >-
+      `bypassPermissions` を使わず `disableBypassPermissionsMode` で拒否する説明と、`settings.orchestrator.json` の権限の説明が、「provider
+      設定の配布と scaffold」の説明の言い直しになっている。どちらか一方へまとめられる。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 667
+    anchor: >-
+      | ファイル                                                              |
+      内容                                                                                                    |
+    message: >-
+      evidence ファイルの一覧表が、[[specdojo:exec-operation-guide]] の「executor / reporter
+      pipelineの実行と復旧」にある表と大部分で重複している。一方を正本にして参照にできる。
+    message_ja: >-
+      evidence ファイルの一覧表が、[[specdojo:exec-operation-guide]] の「executor / reporter
+      pipelineの実行と復旧」にある表と大部分で重複している。一方を正本にして参照にできる。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-arc-single-responsibility
+    line: 962
+    anchor: >-
+      agentと親検証の子プロセスを起動する際は、`gitEnvironment()`で`GIT_DIR`、`GIT_WORK_TREE`、`GIT_COMMON_DIR`、index・object・replace関連のrepository固有環境変数を除去します。除去対象は`src/shared/git-environment.ts`の`GIT_LOCAL_ENV_VARS`を正本とします。Vitestの全3設定も共通setupを使ってtest
+      module読込前に同じ変数をworkerから除去するため、Git hook経由で`npm test`が起動されても、テストfixtureはcwdの一時repositoryを参照し、linked
+      worktreeのgitdirや共有configを参照しません。
+    message: >-
+      Vitest の共通 setup、AST 検査、テスト fixture の identity など、SpecDojo 本体の開発者向けの規約が運用者向けの設定ガイドに入っている。境界候補は「本体開発者向けの Git
+      環境隔離・テスト規約」で、開発者向け文書へ移して参照にできる。分けた場合は文書一覧への登録が要る。
+    message_ja: >-
+      Vitest の共通 setup、AST 検査、テスト fixture の identity など、SpecDojo 本体の開発者向けの規約が運用者向けの設定ガイドに入っている。境界候補は「本体開発者向けの Git
+      環境隔離・テスト規約」で、開発者向け文書へ移して参照にできる。分けた場合は文書一覧への登録が要る。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-arc-single-responsibility
+    line: 696
+    anchor: >-
+      - result の `changed_files` のパスは evidence の `changes` から、execution の evidence、project register とその派生ビュー、当該 result
+      という runner 管理記録を除いて runner が機械生成します。除外後の変更一覧だけを reporter へ渡し、edit の変更説明は evidence のパスと対にして受け取ります。runner
+      はパスで突き合わせるため、説明の順序は問いません。説明が不足したパスには Git の変更メタデータ（追加・変更・削除・名前の変更、行数）を記録し、変更ファイルが多い場合（50
+      件超）はディレクトリごとに集約して記録します。evidence にないパスの説明は捨てます。`outcome` と `block_reason` は stage の状態・終了コード・保護機構が保存した理由・executor /
+      親 runner の検証から機械生成します。reporter の JSON Schema は文章項目と対応づけ用のパスだけを受け付け、いずれかの検証が failed または `not_run` なら、reporter
+      の文章にかかわらず機械判定は blocked です。ただし、executor が `not_run` または `not_applicable` と記録したコマンドを、親 runner
+      が同じリポジトリで同じコマンドとして実行し成功していれば、親 runner の結果を正として executor の報告を無視します。さらに、`npm run <name>` に対応する script がない、`npx
+      <package>` の package が `dependencies` / `devDependencies` にない、検査の対象となる種類の変更ファイルがない、または SpecDojo
+      サブコマンドの設定上の適用条件を満たさないことを runner が機械的に確定できる場合、その `not_run` は block せず、edit result の申し送りへ「適用外の検証（runner
+      の判定）」として追記します。変更ファイル種別で判定する対応は共通規約の検査表を正本とし、`validate:schema:file` は `*.yaml` / `*.yml`、Prettier は `*.md` / `*.ts`
+      / `*.js` / `*.json` / `*.yaml` / `*.yml`、markdownlint は `*.md`、`validate:history-links`（`specdojo-docs-lint
+      history-links` を含む）は履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した
+      `execution/runs/<origin>/<item>/<run>/` 配下の `plan.md`・`result.md` や旧来の
+      `exec/plans/**/*.md`・`exec/results/**/*.md`）の変更がある場合だけ適用対象とします。変更範囲の判定では、runner が生成・更新する `exec/`
+      配下（`plans/`・`results/`・`evidence/`・`events/`・`.locks/`）を executor の変更ファイルから除外し、rename
+      は変更前後の両方を見て、プロダクトリポジトリのコマンドはそのリポジトリの変更だけで判定します。`typecheck` など、この対応に含まれない検査の判定は変更しません。SpecDojo の起動形は `specdojo
+      <subcommand>`、`npx specdojo <subcommand>`、ソース／配布済み CLI の直接起動を認識し、`catalog validate`（`npm run validate:catalog` および
+      `tools/catalog-validate-if-configured.mjs` を含む）は対象 project の `catalog_path` で判定します。対象 project は、コマンドの `--project
+      <id>`、run の対象 project（runner が execution path に一致する project を設定から特定したもの）、`current_project` の順に決めます。別の project が
+      `catalog_path` を持っていても、run の対象 project に `catalog_path` がなければ適用外です。対象 project に `catalog_path` があっても、executor
+      の変更（runner が書く `exec/` 配下などの runner 管理記録を除き、rename は変更前後の両方を見ます）が `docs/ja/projects/` 配下に及ばない run では、plan
+      の共通規約の検証表と同じく適用外とし、executor の `not_applicable` も受理します。変更が及ぶ run では従来どおり適用対象です。また、`<repo>:<path>`
+      を引数に含むコマンド、`--prefix <repo>` 付きのコマンド、または `$SPECDOJO_REPO_<NAME>` / `${SPECDOJO_REPO_<NAME>}` を含むコマンドは、対象 project が
+      `repos` で宣言したそのプロダクトリポジトリの `package.json` で script と依存を判定します（`--prefix` はリポジトリ名か設定の `path`
+      と一致するものを対象にします）。設定が読めない、対象 project を特定できない、または適用条件を未定義のサブコマンドは機械的な救済をせず、通常の `not_run` として扱います。executor の failed は親
+      runner の成功や適用外判定で打ち消しません。`npm run check` のように npm script を `&&` でつないだだけの合成コマンドを executor が `not_run`
+      とした場合は、対象リポジトリの `package.json` の script を展開し、構成する各コマンドが同じリポジトリの親検証か executor 自身の検証で通っていれば満たされたものとして扱います。`npm test`
+      は、`npm run test:unit` と `npm run test:integration` の両方が通っていれば満たされたものとします。構成するコマンドの script の中身と同じコマンドを executor
+      が直接実行して通した場合も満たします（`tsx` の起動の書き方の違いはそろえて比べます）。任意のシェルを含む script は展開しません。理由付きの `not_applicable` は block
+      の理由にせず、runner が edit result の申し送りへ「適用外の検証: `<コマンド>`（<理由>）」として機械的に追記します。ただし、理由がない場合、変更ファイル種別を含む適用条件を満たした `npm run
+      <name>` の script が存在する場合、または同条件を満たした `npx <package>` の package が `dependencies` / `devDependencies` に存在する場合は誤申告として
+      blocked にします。SpecDojo サブコマンドは package の有無だけでは反証せず、既知の適用条件を設定から判定します。適用条件が未定義なら理由付きの agent の申告に従います。`specdojo index
+      build`（`npx specdojo index build`・`node --import tsx src/specdojo.ts index build` などの起動形を含みます）は runner
+      が担う検証です。出力先の `.specdojo/doc-index.json` は agent が書き込めず、index は worktree の準備と統合の前に runner が再生成するため、executor
+      への指示では実行も記録もしないよう伝えます。executor が `not_run` / `not_applicable` と記録しても block の理由にせず、`not_run` の場合は edit result
+      の申し送りへ「runner が担う検証: `<コマンド>`（<理由>）」として追記します。runner の再生成が失敗した場合は worktree の準備で run が止まるか、runner の検証の失敗として block
+      するため、満たしたものとは扱いません。executor の failed は救済せず、ほかの SpecDojo サブコマンドの `not_run` の扱いも変えません。executor の `requires_human` は
+      block の理由にせず、runner が edit result の申し送りへ「人の確認が必要: `<コマンド>`（<要約>）」として機械的に追記します。項目は review へ進み、人が確認してから close します。
+    message: >-
+      検証結果の機械判定（適用外・充足・申し送り）の仕様は、設定値の選択とは独立して更新・参照される。境界候補は「evidence と検証判定の仕様」で、分ける場合は [[specdojo:exec-operation-guide]]
+      と [[specdojo:plan-result-lifecycle-guide]] からの参照も更新する。
+    message_ja: >-
+      検証結果の機械判定（適用外・充足・申し送り）の仕様は、設定値の選択とは独立して更新・参照される。境界候補は「evidence と検証判定の仕様」で、分ける場合は [[specdojo:exec-operation-guide]]
+      と [[specdojo:plan-result-lifecycle-guide]] からの参照も更新する。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 897
+    anchor: copilot -p "$(cat)" --no-color --no-ask-user
+    message: >-
+      「有効化する際も次の構成を維持します」とする copilot の `command_template` に `—model auto` がない。「agent の名簿の 2 段構成と移行」の表は model の書き場所を
+      `—model auto` とし、`templates/init-exec-defaults.yaml` にも入っているため、例をそのまま写すと model の自動選択の指定が落ちる。
+    message_ja: >-
+      「有効化する際も次の構成を維持します」とする copilot の `command_template` に `—model auto` がない。「agent の名簿の 2 段構成と移行」の表は model の書き場所を
+      `—model auto` とし、`templates/init-exec-defaults.yaml` にも入っているため、例をそのまま写すと model の自動選択の指定が落ちる。
+    cause:
+      type: document
+  - id: F011
+    severity: major
+    rule: vp-dev-testability
+    line: 993
+    anchor: "## 9. 変更手順"
+    message: >-
+      「変更手順」に、phase・`.specdojo/agent-members.yaml`・`.specdojo/exec-defaults.yaml`
+      を変えた後の検証コマンド、期待結果、失敗時の対応が一つもない。確認方法は名簿移行の手順 5 の `—dry-run` だけにあり、通常の設定変更をした読み手は、何を実行して正しさを確かめるかを判断できない。
+    message_ja: >-
+      「変更手順」に、phase・`.specdojo/agent-members.yaml`・`.specdojo/exec-defaults.yaml`
+      を変えた後の検証コマンド、期待結果、失敗時の対応が一つもない。確認方法は名簿移行の手順 5 の `—dry-run` だけにあり、通常の設定変更をした読み手は、何を実行して正しさを確かめるかを判断できない。
+    cause:
+      type: document
+  - id: F012
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 993
+    anchor: "## 9. 変更手順"
+    message: >-
+      完了条件 DC-001〜DC-004 がいずれも未充足である。章番号のない章（DC-001）、保護対象の除外などの実装との食い違い（DC-002）、検証まで終えられない「変更手順」（DC-003）、codex の設定例や
+      evidence 表の重複（DC-004）を直す必要がある。
+    message_ja: >-
+      完了条件 DC-001〜DC-004 がいずれも未充足である。章番号のない章（DC-001）、保護対象の除外などの実装との食い違い（DC-002）、検証まで終えられない「変更手順」（DC-003）、codex の設定例や
+      evidence 表の重複（DC-004）を直す必要がある。
+    cause:
+      type: document
+  - id: F013
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 163
+    anchor: >-
+      自動選択で rate limit を検知したら、まず待機なしで次の優先順 agent に切り替えて再実行します（次候補は別アカウント/プロバイダ想定）。全候補が rate limit の場合のみ
+      `rate_limit_policy.on_critical.retry` の wait+backoff で再パスを行い、`max_attempts` 回（初回パスを 1 回目として数える）まで繰り返します。phase の
+      `agent` で指名した場合は候補がその1件に固定されるため、別 agent へは切り替えません。この再試行は critical / non-critical を問わず全タスクに適用します。
+    message: >-
+      phase の `agent` で指名した場合は「別 agent へは切り替えません」と断定しているが、「エージェントの定義」では、同じ by-name agent の rate limit に `—on-rate-limit
+      fallback` を選ぶと指定した agent へ 1 回切り替わると説明している。指名時の挙動を誤読するため、既定の `stop` の場合に限るなどの条件が必要である。
+    message_ja: >-
+      phase の `agent` で指名した場合は「別 agent へは切り替えません」と断定しているが、「エージェントの定義」では、同じ by-name agent の rate limit に `—on-rate-limit
+      fallback` を選ぶと指定した agent へ 1 回切り替わると説明している。指名時の挙動を誤読するため、既定の `stop` の場合に限るなどの条件が必要である。
+    cause:
+      type: document
+  - id: F014
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 999
+    anchor: "## Antigravity（agy）provider"
+    message: 「Antigravity（agy）provider」の章に番号がなく、連番を必須とする [[specdojo:guide-authoring-standard]] の「見出しレベルと章番号の原則」に反する。
+    message_ja: 「Antigravity（agy）provider」の章に番号がなく、連番を必須とする [[specdojo:guide-authoring-standard]] の「見出しレベルと章番号の原則」に反する。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 861
+    anchor: >-
+      **codex** はパス単位の permission 機構を持たず、sandbox（`read-only` / `workspace-write` / `danger-full-access`）の粒度で制御します。review
+      でも result の記入が必要なため `read-only` にはできず、edit / review とも `workspace-write` を使います。command template には次を明示します。
+    message: >-
+      codex の review は「result の記入が必要なため `read-only` にはできず」とし、copilot でも review agent に result を記入させるとしているが、「evidence
+      とログの引き渡し方針」では result は runner が描画し reporter はファイルを書かない。従来の単一 agent フローに限る話なら、その条件を書く必要がある。
+    message_ja: >-
+      codex の review は「result の記入が必要なため `read-only` にはできず」とし、copilot でも review agent に result を記入させるとしているが、「evidence
+      とログの引き渡し方針」では result は runner が描画し reporter はファイルを書かない。従来の単一 agent フローに限る話なら、その条件を書く必要がある。
+    cause:
+      type: document
+  - id: F016
+    severity: major
+    rule: vp-ux-readability
+    line: 696
+    anchor: >-
+      - result の `changed_files` のパスは evidence の `changes` から、execution の evidence、project register とその派生ビュー、当該 result
+      という runner 管理記録を除いて runner が機械生成します。除外後の変更一覧だけを reporter へ渡し、edit の変更説明は evidence のパスと対にして受け取ります。runner
+      はパスで突き合わせるため、説明の順序は問いません。説明が不足したパスには Git の変更メタデータ（追加・変更・削除・名前の変更、行数）を記録し、変更ファイルが多い場合（50
+      件超）はディレクトリごとに集約して記録します。evidence にないパスの説明は捨てます。`outcome` と `block_reason` は stage の状態・終了コード・保護機構が保存した理由・executor /
+      親 runner の検証から機械生成します。reporter の JSON Schema は文章項目と対応づけ用のパスだけを受け付け、いずれかの検証が failed または `not_run` なら、reporter
+      の文章にかかわらず機械判定は blocked です。ただし、executor が `not_run` または `not_applicable` と記録したコマンドを、親 runner
+      が同じリポジトリで同じコマンドとして実行し成功していれば、親 runner の結果を正として executor の報告を無視します。さらに、`npm run <name>` に対応する script がない、`npx
+      <package>` の package が `dependencies` / `devDependencies` にない、検査の対象となる種類の変更ファイルがない、または SpecDojo
+      サブコマンドの設定上の適用条件を満たさないことを runner が機械的に確定できる場合、その `not_run` は block せず、edit result の申し送りへ「適用外の検証（runner
+      の判定）」として追記します。変更ファイル種別で判定する対応は共通規約の検査表を正本とし、`validate:schema:file` は `*.yaml` / `*.yml`、Prettier は `*.md` / `*.ts`
+      / `*.js` / `*.json` / `*.yaml` / `*.yml`、markdownlint は `*.md`、`validate:history-links`（`specdojo-docs-lint
+      history-links` を含む）は履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した
+      `execution/runs/<origin>/<item>/<run>/` 配下の `plan.md`・`result.md` や旧来の
+      `exec/plans/**/*.md`・`exec/results/**/*.md`）の変更がある場合だけ適用対象とします。変更範囲の判定では、runner が生成・更新する `exec/`
+      配下（`plans/`・`results/`・`evidence/`・`events/`・`.locks/`）を executor の変更ファイルから除外し、rename
+      は変更前後の両方を見て、プロダクトリポジトリのコマンドはそのリポジトリの変更だけで判定します。`typecheck` など、この対応に含まれない検査の判定は変更しません。SpecDojo の起動形は `specdojo
+      <subcommand>`、`npx specdojo <subcommand>`、ソース／配布済み CLI の直接起動を認識し、`catalog validate`（`npm run validate:catalog` および
+      `tools/catalog-validate-if-configured.mjs` を含む）は対象 project の `catalog_path` で判定します。対象 project は、コマンドの `--project
+      <id>`、run の対象 project（runner が execution path に一致する project を設定から特定したもの）、`current_project` の順に決めます。別の project が
+      `catalog_path` を持っていても、run の対象 project に `catalog_path` がなければ適用外です。対象 project に `catalog_path` があっても、executor
+      の変更（runner が書く `exec/` 配下などの runner 管理記録を除き、rename は変更前後の両方を見ます）が `docs/ja/projects/` 配下に及ばない run では、plan
+      の共通規約の検証表と同じく適用外とし、executor の `not_applicable` も受理します。変更が及ぶ run では従来どおり適用対象です。また、`<repo>:<path>`
+      を引数に含むコマンド、`--prefix <repo>` 付きのコマンド、または `$SPECDOJO_REPO_<NAME>` / `${SPECDOJO_REPO_<NAME>}` を含むコマンドは、対象 project が
+      `repos` で宣言したそのプロダクトリポジトリの `package.json` で script と依存を判定します（`--prefix` はリポジトリ名か設定の `path`
+      と一致するものを対象にします）。設定が読めない、対象 project を特定できない、または適用条件を未定義のサブコマンドは機械的な救済をせず、通常の `not_run` として扱います。executor の failed は親
+      runner の成功や適用外判定で打ち消しません。`npm run check` のように npm script を `&&` でつないだだけの合成コマンドを executor が `not_run`
+      とした場合は、対象リポジトリの `package.json` の script を展開し、構成する各コマンドが同じリポジトリの親検証か executor 自身の検証で通っていれば満たされたものとして扱います。`npm test`
+      は、`npm run test:unit` と `npm run test:integration` の両方が通っていれば満たされたものとします。構成するコマンドの script の中身と同じコマンドを executor
+      が直接実行して通した場合も満たします（`tsx` の起動の書き方の違いはそろえて比べます）。任意のシェルを含む script は展開しません。理由付きの `not_applicable` は block
+      の理由にせず、runner が edit result の申し送りへ「適用外の検証: `<コマンド>`（<理由>）」として機械的に追記します。ただし、理由がない場合、変更ファイル種別を含む適用条件を満たした `npm run
+      <name>` の script が存在する場合、または同条件を満たした `npx <package>` の package が `dependencies` / `devDependencies` に存在する場合は誤申告として
+      blocked にします。SpecDojo サブコマンドは package の有無だけでは反証せず、既知の適用条件を設定から判定します。適用条件が未定義なら理由付きの agent の申告に従います。`specdojo index
+      build`（`npx specdojo index build`・`node --import tsx src/specdojo.ts index build` などの起動形を含みます）は runner
+      が担う検証です。出力先の `.specdojo/doc-index.json` は agent が書き込めず、index は worktree の準備と統合の前に runner が再生成するため、executor
+      への指示では実行も記録もしないよう伝えます。executor が `not_run` / `not_applicable` と記録しても block の理由にせず、`not_run` の場合は edit result
+      の申し送りへ「runner が担う検証: `<コマンド>`（<理由>）」として追記します。runner の再生成が失敗した場合は worktree の準備で run が止まるか、runner の検証の失敗として block
+      するため、満たしたものとは扱いません。executor の failed は救済せず、ほかの SpecDojo サブコマンドの `not_run` の扱いも変えません。executor の `requires_human` は
+      block の理由にせず、runner が edit result の申し送りへ「人の確認が必要: `<コマンド>`（<要約>）」として機械的に追記します。項目は review へ進み、人が確認してから close します。
+    message: >-
+      1 つの箇条書きに、変更一覧の生成、機械判定、適用外の条件、対象 project の決定順、合成コマンドの展開、`index build` の例外、`requires_human` の扱いが数千字で続く。どの条件で block
+      になるかという主要な判断点を読み取れないため、状態と条件ごとの表や小見出しに分ける必要がある。
+    message_ja: >-
+      1 つの箇条書きに、変更一覧の生成、機械判定、適用外の条件、対象 project の決定順、合成コマンドの展開、`index build` の例外、`requires_human` の扱いが数千字で続く。どの条件で block
+      になるかという主要な判断点を読み取れないため、状態と条件ごとの表や小見出しに分ける必要がある。
+    cause:
+      type: document
+  - id: F017
+    severity: minor
+    rule: vp-ux-readability
+    line: 333
+    anchor: >-
+      `typecheck`（`npm run typecheck`）は Vitest と異なり型検査を行うため、executor が残した TypeScript の型エラーを検出します。Vitest
+      は型検査を行わないため、`typecheck` を親検証に含めないと型エラーは test-unit を通過して統合時の pre-commit hook で初めて失敗するため、既定では `test-unit`
+      の前に置いて早めに止めます（PJR-W66B）。
+    message: 「Vitest は型検査を行わないため、…初めて失敗するため、既定では」と理由の接続が重なり、因果関係を追いにくい。文を分ける必要がある。
+    message_ja: 「Vitest は型検査を行わないため、…初めて失敗するため、既定では」と理由の接続が重なり、因果関係を追いにくい。文を分ける必要がある。
+    cause:
+      type: document
+  - id: F018
+    severity: major
+    rule: vp-ux-user-flow
+    line: 295
+    anchor: "### 5.1. register の難易度別振り分け"
+    message: >-
+      「register の難易度別振り分け」の節に、`connection_error_detection`、親検証の ID と
+      `paths`、`commit_hook_skips`、`run.*`、`providers.*`、`agent_timeout_seconds`
+      まで入っている。見出しから並列数・時間上限・親検証の説明を見つけられないため、`pipeline`・`run`・`providers` などの単位で小見出しに分ける必要がある。
+    message_ja: >-
+      「register の難易度別振り分け」の節に、`connection_error_detection`、親検証の ID と
+      `paths`、`commit_hook_skips`、`run.*`、`providers.*`、`agent_timeout_seconds`
+      まで入っている。見出しから並列数・時間上限・親検証の説明を見つけられないため、`pipeline`・`run`・`providers` などの単位で小見出しに分ける必要がある。
+    cause:
+      type: document
+  - id: F019
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 23
+    anchor: "| agentを1件動かす                       | `設定ファイルの分担`、`phase の実行要件`、`エージェントの定義`、`provider 設定の配布と scaffold` |"
+    message: 「agentを1件動かす」の行に、起動に必要な `providers.＜provider＞.command_template` を説明する「exec-defaults」の章が含まれていない。
+    message_ja: 「agentを1件動かす」の行に、起動に必要な `providers.＜provider＞.command_template` を説明する「exec-defaults」の章が含まれていない。
+    cause:
+      type: document
+  - id: F020
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 415
+    anchor: >-
+      `pipeline.commit_hook_skips` は、runner の統合の commit で流し直さない Git hook（lefthook のコマンド名）を宣言します。`covered_by` に並べた親の検証がその
+      run ですべて `passed` のときだけ、commit を `LEFTHOOK_EXCLUDE` 付きで実行します。`not_applicable` や失敗した検証は代わりにならないため、その場合は hook
+      を流します。人が手で commit するときの hook は変わりません。
+    message: 同じ対象を「親検証」「親の検証」「親 runner の検証」「runner 検証」と書き分けており、別の検証と読まれ得る。「agent」と「エージェント」も混在しているため、用語をそろえる必要がある。
+    message_ja: 同じ対象を「親検証」「親の検証」「親 runner の検証」「runner 検証」と書き分けており、別の検証と読まれ得る。「agent」と「エージェント」も混在しているため、用語をそろえる必要がある。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 0
+  total: 4
+  unsatisfied:
+    DC-001:
+      - QE
+    DC-002:
+      - QE
+    DC-003:
+      - BA
+    DC-004:
+      - ARC
+  detail_ref: specdojo:exec-config-guide-grade-criteria
+size_metrics:
+  characters: 65016
+  operations_characters: 489
+  operations_ratio: 0.01

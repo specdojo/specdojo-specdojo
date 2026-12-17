@@ -1,0 +1,476 @@
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:routine-operation-guide
+path: ../specdojo-cli/docs/ja/specdojo/guides/routine-operation-guide.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 80
+graded_at: "2026-12-17T01:48:51.274Z"
+graded_by: opus-review-executor
+content_hash: a61082f855f2bafef2d7148a5489744d6eacdc327daddd8c326177599d4d9a91
+source_hashes:
+  catalog-entry: cf5db0580862988872024443675009b2a11479ee1afcce494e074e417635ef21
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:guide-authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 776bd514cbfef55d25be27aef09feb2767820350038762b430e0eda438eeecb4
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 94
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 38
+  architecture:
+    score: 92
+  usability:
+    score: 69
+  implementation:
+    score: 88
+  quality:
+    score: 88
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 1
+    score: 25
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 2
+    score: 50
+  vp-arc-single-responsibility:
+    level: 3
+    score: 75
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 2
+    score: 50
+  vp-ux-user-flow:
+    level: 3
+    score: 75
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 3
+    score: 75
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 7
+  minor: 15
+  note: 0
+findings:
+  - id: F001
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 225
+    anchor: >-
+      routine 自身が Git に残すのは、結果が `failure` かつ関連 job run ID
+      が空の実行だけです。`<execution-path>/routines/failures/<routine-id>/<UTC>-<乱数>.json` に履歴と同じ項目と
+      `run_id`（ファイル名と同じ）を書き、理由を伏せ字処理したうえで、そのファイルだけを commit します。job run
+      があればその記録を診断に使います。成功・skip・無変更の履歴は端末側にだけ保存し、dashboard も同じ状態・履歴を参照します。lock は文書ツリー外にあり、`.gitignore` の追加設定は不要です。
+    message: >-
+      「routine 自身が Git に残すのは…そのファイルだけを commit します」とありますが、`specdojo:command-reference` の `routine`
+      は失敗記録を「手元の診断として保存し、commit しません」とし、`src/routine/failure.ts` も commit しません。Git に残ると誤解されるため、手元だけに残ると改める必要があります。
+    message_ja: >-
+      「routine 自身が Git に残すのは…そのファイルだけを commit します」とありますが、`specdojo:command-reference` の `routine`
+      は失敗記録を「手元の診断として保存し、commit しません」とし、`src/routine/failure.ts` も commit しません。Git に残ると誤解されるため、手元だけに残ると改める必要があります。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 189
+    anchor: >-
+      `rtn-grade-deliverable-recheck` は毎日1時、`rtn-grade-recheck` は毎日5時に実行し、いずれも `missed_run: skip` とします。ただし prj-0001
+      では、これらを含む routine 定義をすべて `enabled: false` にしています（2026-11-28 に agent
+      の利用上限が近いため一時的に止めた旨が定義に残っています）。以下の時刻は有効にしたときの発火時刻です。`rtn-dashboard-refresh` は `action.kind: specdojo` で毎時 `build
+      --only dashboard` を直接起動します（exec の実行ロックを取らないため、grade や register の実行中でも並行して動きます）。`rtn-exec-watch-scan` も同じ形で 30 分ごとに
+      `orchestrator watch-scan` を起動し、止まったものを見張りの記録と朝報告に残し、exec-defaults の `watch.remedies`
+      で選んだ手当てだけを打ちます（[[specdojo:register-operation-guide|登録簿運用ガイド]] の「止まった実行を見張る」「止まった実行に手当てを打つ」）。`watch.diagnosis.by`
+      を設定した場合は、判断が要る止まりの診断案も朝報告へ載せます（[[specdojo:exec-config-guide|exec設定ガイド]] の「判断が要る止まりの診断」）。診断の失敗・時間切れ・回数上限でも routine
+      は成功として終え、次の見張りへ進みます。見張りを `orchestrator watch-pause` で止めている間は、記録も手当てもせず skip として記録します。devcontainer の cron は毎時
+      `routine run --due` を呼びますが、各 routine の発火時刻は routine 側の cron で決まります。コンテナ停止中の実行枠を日中へ持ち越さず、対話的な register 実行との競合を避けます。
+    message: >-
+      「routine 定義をすべて `enabled: false` にしています」とありますが、`docs/ja/projects/prj-0001/routines/` の
+      `rtn-dashboard-refresh`・`rtn-exec-watch-scan`・`rtn-nightly-integration-tests`・`rtn-trace-stale-report` は `enabled:
+      true` です。grade の 2 routine の停止理由も、定義では「評価者を決めるまで止める（2026-11-21）」で、本文の理由と違います。
+    message_ja: >-
+      「routine 定義をすべて `enabled: false` にしています」とありますが、`docs/ja/projects/prj-0001/routines/` の
+      `rtn-dashboard-refresh`・`rtn-exec-watch-scan`・`rtn-nightly-integration-tests`・`rtn-trace-stale-report` は `enabled:
+      true` です。grade の 2 routine の停止理由も、定義では「評価者を決めるまで止める（2026-11-21）」で、本文の理由と違います。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 287
+    anchor: >-
+      0 * * * * node cd __WORKSPACE_DIR__ && /usr/local/bin/node dist/specdojo.js routine run --project prj-0001 --due
+      >> logs/routine-exec-cycle.log 2>&1
+    message: >-
+      「現在のテンプレート」の cron 行は `/usr/local/bin/node dist/specdojo.js routine run —project prj-0001 —due` ですが、実際の
+      `.devcontainer/specdojo-routine.cron` は `node_modules/.bin/specdojo routine run —due` です。実行ファイルと `—project`
+      の有無が食い違い、project ID の変更手順の説明も実態と合いません。
+    message_ja: >-
+      「現在のテンプレート」の cron 行は `/usr/local/bin/node dist/specdojo.js routine run —project prj-0001 —due` ですが、実際の
+      `.devcontainer/specdojo-routine.cron` は `node_modules/.bin/specdojo routine run —due` です。実行ファイルと `—project`
+      の有無が食い違い、project ID の変更手順の説明も実態と合いません。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 179
+    anchor: >-
+      `rtn-trace-stale-report` は同じ形で毎朝 6 時に `trace stale --report` を起動し、根拠（`evidence_refs`）が変わった文書の一覧を
+      `<execution_path>/reports/trace-stale/` の朝報告に書きます。5 時の `rtn-grade-recheck` の後に置き、夜の grade の `pass`
+      で更新した記録を反映します。定義は `enabled: false` で置いてあり、有効にするかは人が決めます。
+    message: >-
+      `rtn-trace-stale-report` を「`enabled: false` で置いてあり」としていますが、prj-0001 の `rtn-trace-stale-report.yaml` は 2026-12-05
+      に有効化され、`enabled: true` です。
+    message_ja: >-
+      `rtn-trace-stale-report` を「`enabled: false` で置いてあり」としていますが、prj-0001 の `rtn-trace-stale-report.yaml` は 2026-12-05
+      に有効化され、`enabled: true` です。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 185
+    anchor: >-
+      Kata と成果物の定期評価は、SpecDojo 本体リポジトリ内で executor の単段により実行します。GradeSubmission は LLM の reporter を通さず、`grade apply` が
+      executor の marker から機械的に生成します。executor は判定根拠と finding を日本語で書き、その文が正本になります。正本の grade result
+      を保存した後、旧結果から再掲された英語の正本など英語 finding が1件以上ある場合だけ `gemma26-translator` が日本語へ翻訳し、表示用の `message_ja`
+      を更新します。0件なら翻訳の段を流しません。モデルには英語文だけの配列を渡し、件数、各訳文の仮名、元の文と訳文のインラインコードの多重集合の一致をコードで検証します。元にないインラインコードが増えた項目も不合格とし、不合格項目だけを1件ずつ1回再翻訳します。それでも不合格なら正本の英語を表示に使います。翻訳は判定値を変えません。`job-grade-kata`
+      と `job-grade-deliverable` は `grade run` を起動し、条件付きの後続段は持ちません。`job-grade-kata` は `--reference-per-kind` で各文書を同じ種別の
+      `prj-overview` 文書と比較します。`grade run` は翻訳の段を持たないため、上記の英語 finding の翻訳は定期 Job では流れません。変更済み・未評価・段未完了・旧 rubric
+      を横断的に再評価する `rtn-grade-recheck` は `kind: all`、`changed_only: true`、`ungraded: true`、`incomplete:
+      true`、`rubric_outdated: true`、`limit: 15` を入力します。
+    message: >-
+      `rtn-grade-recheck` の入力として挙げた項目に、実際の定義にある `dependency_changed`・`rulebook_changed`・`unreviewed`
+      がありません。直後の成果物側の選択条件の説明も同じ 3 条件が抜けています。
+    message_ja: >-
+      `rtn-grade-recheck` の入力として挙げた項目に、実際の定義にある `dependency_changed`・`rulebook_changed`・`unreviewed`
+      がありません。直後の成果物側の選択条件の説明も同じ 3 条件が抜けています。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-arc-conciseness
+    line: 185
+    anchor: >-
+      Kata と成果物の定期評価は、SpecDojo 本体リポジトリ内で executor の単段により実行します。GradeSubmission は LLM の reporter を通さず、`grade apply` が
+      executor の marker から機械的に生成します。executor は判定根拠と finding を日本語で書き、その文が正本になります。正本の grade result
+      を保存した後、旧結果から再掲された英語の正本など英語 finding が1件以上ある場合だけ `gemma26-translator` が日本語へ翻訳し、表示用の `message_ja`
+      を更新します。0件なら翻訳の段を流しません。モデルには英語文だけの配列を渡し、件数、各訳文の仮名、元の文と訳文のインラインコードの多重集合の一致をコードで検証します。元にないインラインコードが増えた項目も不合格とし、不合格項目だけを1件ずつ1回再翻訳します。それでも不合格なら正本の英語を表示に使います。翻訳は判定値を変えません。`job-grade-kata`
+      と `job-grade-deliverable` は `grade run` を起動し、条件付きの後続段は持ちません。`job-grade-kata` は `--reference-per-kind` で各文書を同じ種別の
+      `prj-overview` 文書と比較します。`grade run` は翻訳の段を持たないため、上記の英語 finding の翻訳は定期 Job では流れません。変更済み・未評価・段未完了・旧 rubric
+      を横断的に再評価する `rtn-grade-recheck` は `kind: all`、`changed_only: true`、`ungraded: true`、`incomplete:
+      true`、`rubric_outdated: true`、`limit: 15` を入力します。
+    message: >-
+      「grade の単段評価」の章は、翻訳の検証手順、`source_hashes`、`rubric_outdated`、終了コード、再試行上限など `specdojo:command-reference` の `grade`
+      にある説明を大量に再掲しています。定期実行に固有の時刻・入力・件数上限だけを残し、ほかは参照に置き換えられます。
+    message_ja: >-
+      「grade の単段評価」の章は、翻訳の検証手順、`source_hashes`、`rubric_outdated`、終了コード、再試行上限など `specdojo:command-reference` の `grade`
+      にある説明を大量に再掲しています。定期実行に固有の時刻・入力・件数上限だけを残し、ほかは参照に置き換えられます。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 32
+    anchor: >-
+      `routine` は `rtn-*.yaml` の定義に基づき、Schedule の依存グラフとは独立にタスクを定期実行します。CLI は常駐しません。外部スケジューラ（cron / CI の scheduled
+      workflow）から `routine run --due` を冪等に呼び出す前提です。
+    message: 「`rtn-*.yaml` の定義に基づき、Schedule の依存グラフとは独立に定期実行」は冒頭の段落の言い直しで、「実行経路への委譲」の章の冒頭もトリガー層の説明を繰り返しています。冒頭の 1 か所にまとめられます。
+    message_ja: 「`rtn-*.yaml` の定義に基づき、Schedule の依存グラフとは独立に定期実行」は冒頭の段落の言い直しで、「実行経路への委譲」の章の冒頭もトリガー層の説明を繰り返しています。冒頭の 1 か所にまとめられます。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 11
+    anchor: >-
+      `grade run` は選んだ文書を単段の pipeline で通しで評価し、定期実行は `job-grade-kata` / `job-grade-deliverable` を routine
+      から起動して行います。`grade list` / `plan` / `apply` / `validate` / `result` などの部品も個別に使えます。成果物の grade には project の
+      `catalog_path` が必要です。1 文書の最小手順は [CLI
+      コマンドリファレンス](../references/command-reference.md#81-npm-package-で-1-文書を評価する)を参照してください。
+    message: 導入部の `grade run` と `job-grade-*` の説明は、直前の段落と「grade の単段評価」の章の内容と重なります。導入からは章への参照だけにできます。
+    message_ja: 導入部の `grade run` と `job-grade-*` の説明は、直前の段落と「grade の単段評価」の章の内容と重なります。導入からは章への参照だけにできます。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-arc-single-responsibility
+    line: 183
+    anchor: "### 1.4. grade の単段評価"
+    message: >-
+      grade の定期評価（評価条件、翻訳、旧 rubric の解消、pipeline state）は routine 一般の使い方と独立に参照・更新でき、読者も SpecDojo 本体の保守者に偏ります。境界候補は「grade
+      定期評価の運用」の別 guide への切り出しで、その場合は本書と `command-reference` の関連ガイドからの参照追加が必要です。
+    message_ja: >-
+      grade の定期評価（評価条件、翻訳、旧 rubric の解消、pipeline state）は routine 一般の使い方と独立に参照・更新でき、読者も SpecDojo 本体の保守者に偏ります。境界候補は「grade
+      定期評価の運用」の別 guide への切り出しで、その場合は本書と `command-reference` の関連ガイドからの参照追加が必要です。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 34
+    anchor: 定義は `.specdojo/specdojo.config.json` の `routines_path` 配下に `rtn-<slug>.yaml` として置き、`id` はファイル名と一致させます。
+    message: >-
+      `interval` と `trigger` はどちらか一方だけを指定すること、`policy.missed_run` の省略時は `latest` 相当であること、`inputs`
+      の値は文字列に限ることが定義の章にまとまっていません。実装では、両方の指定や文字列以外の入力は検証エラーになります。必須・任意・既定値の表が必要です。
+    message_ja: >-
+      `interval` と `trigger` はどちらか一方だけを指定すること、`policy.missed_run` の省略時は `latest` 相当であること、`inputs`
+      の値は文字列に限ることが定義の章にまとまっていません。実装では、両方の指定や文字列以外の入力は検証エラーになります。必須・任意・既定値の表が必要です。
+    cause:
+      type: document
+  - id: F011
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 225
+    anchor: >-
+      routine 自身が Git に残すのは、結果が `failure` かつ関連 job run ID
+      が空の実行だけです。`<execution-path>/routines/failures/<routine-id>/<UTC>-<乱数>.json` に履歴と同じ項目と
+      `run_id`（ファイル名と同じ）を書き、理由を伏せ字処理したうえで、そのファイルだけを commit します。job run
+      があればその記録を診断に使います。成功・skip・無変更の履歴は端末側にだけ保存し、dashboard も同じ状態・履歴を参照します。lock は文書ツリー外にあり、`.gitignore` の追加設定は不要です。
+    message: 完了条件 DC-002（今の実装・ほかの正本と食い違わないこと）を満たしていません。失敗記録の commit、routine の有効状態、cron の起動コマンドが現行の実装・設定と相反しています。
+    message_ja: 完了条件 DC-002（今の実装・ほかの正本と食い違わないこと）を満たしていません。失敗記録の commit、routine の有効状態、cron の起動コマンドが現行の実装・設定と相反しています。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 157
+    anchor: "### 1.3. exec を経由しない specdojo action"
+    message: 完了条件 DC-001（記述標準に沿うこと）を満たしていません。`guide-authoring-standard` は章番号を連番と定めていますが、1.3. が 2 つあります。
+    message_ja: 完了条件 DC-001（記述標準に沿うこと）を満たしていません。`guide-authoring-standard` は章番号を連番と定めていますが、1.3. が 2 つあります。
+    cause:
+      type: document
+  - id: F013
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 159
+    anchor: >-
+      agent を呼ばず、読み取りと派生生成だけを行うコマンド（`build --only dashboard` など）。`dashboard build` は互換の入口として残っていますが、新しい routine には
+      `build --only dashboard` を使います。は、`action.kind: specdojo` で specdojo のサブコマンドを直接起動できます。`exec run`
+      を経由しないため実行ロックを取らず、grade や register の実行中でも skip されません。`args` には `exec` と `--project` を含められず、`--project` は routine
+      が付与します。
+    message: >-
+      冒頭の文が「…など）。`dashboard build` は互換の入口として…使います。は、`action.kind: specdojo` で」と途中に別の文が挟まって壊れており、`kind: specdojo`
+      を使える条件を示す主文が成立していません。互換の補足を主文の後へ移す必要があります。
+    message_ja: >-
+      冒頭の文が「…など）。`dashboard build` は互換の入口として…使います。は、`action.kind: specdojo` で」と途中に別の文が挟まって壊れており、`kind: specdojo`
+      を使える条件を示す主文が成立していません。互換の補足を主文の後へ移す必要があります。
+    cause:
+      type: document
+  - id: F014
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 157
+    anchor: "### 1.3. exec を経由しない specdojo action"
+    message: 「複数 action の順次実行」と「exec を経由しない specdojo action」がどちらも 1.3. で、章番号が重複しています。後者を 1.4.、grade の章を 1.5. に振り直す必要があります。
+    message_ja: 「複数 action の順次実行」と「exec を経由しない specdojo action」がどちらも 1.3. で、章番号が重複しています。後者を 1.4.、grade の章を 1.5. に振り直す必要があります。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 274
+    anchor: >-
+      `routine-state.json` の `last_result` は、実行開始時に `running` が記録され、実行完了時に `success`、`partial`、`failure`、`skipped`
+      のいずれかへ更新されます。実行中は前回の結果や理由を残さず、`routine list` の最終実行の欄には `(running)` と表示されます（例: `2026-10-15T21:00:03Z
+      (running)`）。実行プロセスの異常終了などにより `running` の表示が残った場合でも、次回の due 判定は `last_run` の時刻（cron の場合は
+      `last_scheduled_for`）に基づいて判定されるため、次回の実行機会には影響しません。`partial` は完了分の統合と失敗分の再試行待ちが混在する状態であり、`routine list` では
+      `(partial)` と表示されます。`skipped` は project busy または Job precondition の skip を表し、failure 件数や終了コードへ加算されません。内訳は
+      `routine-state.json` の `last_skip_reason` に残ります。`routine list` では最終実行時刻の後ろに `(skipped)` と表示されます。
+    message: >-
+      `skipped` を「project busy または Job precondition の skip」に限っていますが、実装の `last_skip_reason` には `lease` もあり、直前の段落の
+      `skip_reason`（`busy` / `precondition` / `lease`）とも合いません。
+    message_ja: >-
+      `skipped` を「project busy または Job precondition の skip」に限っていますが、実装の `last_skip_reason` には `lease` もあり、直前の段落の
+      `skip_reason`（`busy` / `precondition` / `lease`）とも合いません。
+    cause:
+      type: document
+  - id: F016
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 321
+    anchor: 次の2種類を区別します。
+    message: 「次の2種類を区別します」と書いていますが、直後の表には 4 種類が並んでいます。
+    message_ja: 「次の2種類を区別します」と書いていますが、直後の表には 4 種類が並んでいます。
+    cause:
+      type: document
+  - id: F017
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 265
+    anchor: >-
+      各 action は委譲先へ `--if-busy skip` を渡します。同じ project の `exec run` または `exec resume` が動作中なら待機せず、次のように記録して終了します。単一の
+      routine 実行内では再試行せず、次の `routine run --due` に委ねます。
+    message: >-
+      「各 action は委譲先へ `—if-busy skip` を渡します」とありますが、実装が渡すのは `kind: job` だけで、`kind: specdojo` には渡しません。対象を job action
+      に限る必要があります。
+    message_ja: >-
+      「各 action は委譲先へ `—if-busy skip` を渡します」とありますが、実装が渡すのは `kind: job` だけで、`kind: specdojo` には渡しません。対象を job action
+      に限る必要があります。
+    cause:
+      type: document
+  - id: F018
+    severity: major
+    rule: vp-ux-readability
+    line: 159
+    anchor: >-
+      agent を呼ばず、読み取りと派生生成だけを行うコマンド（`build --only dashboard` など）。`dashboard build` は互換の入口として残っていますが、新しい routine には
+      `build --only dashboard` を使います。は、`action.kind: specdojo` で specdojo のサブコマンドを直接起動できます。`exec run`
+      を経由しないため実行ロックを取らず、grade や register の実行中でも skip されません。`args` には `exec` と `--project` を含められず、`--project` は routine
+      が付与します。
+    message: "`kind: specdojo` をどのコマンドに使えるかという主要な判断点の文が途中で分断され、初見の読者が主語と述語の対応を読み取れません。"
+    message_ja: "`kind: specdojo` をどのコマンドに使えるかという主要な判断点の文が途中で分断され、初見の読者が主語と述語の対応を読み取れません。"
+    cause:
+      type: document
+  - id: F019
+    severity: minor
+    rule: vp-ux-readability
+    line: 189
+    anchor: >-
+      `rtn-grade-deliverable-recheck` は毎日1時、`rtn-grade-recheck` は毎日5時に実行し、いずれも `missed_run: skip` とします。ただし prj-0001
+      では、これらを含む routine 定義をすべて `enabled: false` にしています（2026-11-28 に agent
+      の利用上限が近いため一時的に止めた旨が定義に残っています）。以下の時刻は有効にしたときの発火時刻です。`rtn-dashboard-refresh` は `action.kind: specdojo` で毎時 `build
+      --only dashboard` を直接起動します（exec の実行ロックを取らないため、grade や register の実行中でも並行して動きます）。`rtn-exec-watch-scan` も同じ形で 30 分ごとに
+      `orchestrator watch-scan` を起動し、止まったものを見張りの記録と朝報告に残し、exec-defaults の `watch.remedies`
+      で選んだ手当てだけを打ちます（[[specdojo:register-operation-guide|登録簿運用ガイド]] の「止まった実行を見張る」「止まった実行に手当てを打つ」）。`watch.diagnosis.by`
+      を設定した場合は、判断が要る止まりの診断案も朝報告へ載せます（[[specdojo:exec-config-guide|exec設定ガイド]] の「判断が要る止まりの診断」）。診断の失敗・時間切れ・回数上限でも routine
+      は成功として終え、次の見張りへ進みます。見張りを `orchestrator watch-pause` で止めている間は、記録も手当てもせず skip として記録します。devcontainer の cron は毎時
+      `routine run --due` を呼びますが、各 routine の発火時刻は routine 側の cron で決まります。コンテナ停止中の実行枠を日中へ持ち越さず、対話的な register 実行との競合を避けます。
+    message: >-
+      grade の発火時刻、prj-0001 の停止状況、dashboard 更新、見張り、診断、見張りの停止、cron の仕組みを 1 段落に詰めており、必要な情報を拾えません。routine
+      ごとの表か箇条書きに分ける必要があります。
+    message_ja: >-
+      grade の発火時刻、prj-0001 の停止状況、dashboard 更新、見張り、診断、見張りの停止、cron の仕組みを 1 段落に詰めており、必要な情報を拾えません。routine
+      ごとの表か箇条書きに分ける必要があります。
+    cause:
+      type: document
+  - id: F020
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 175
+    anchor: >-
+      Job Definition を持たないため、job run と evidence は作られません。成功時の実行履歴は端末側の `routine-runs.jsonl`
+      にだけ残ります。失敗時の保存先は次節の規則に従います。agent を呼ぶ処理や成果物を変更する処理には使わず、`kind: job` を使います。
+    message: 「失敗時の保存先は次節の規則に従います」とありますが、次節は「根拠が変わった文書の朝報告」で、規則は「due判定と実行」の章にあります。章タイトルで参照する必要があります。
+    message_ja: 「失敗時の保存先は次節の規則に従います」とありますが、次節は「根拠が変わった文書の朝報告」で、規則は「due判定と実行」の章にあります。章タイトルで参照する必要があります。
+    cause:
+      type: document
+  - id: F021
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 181
+    anchor: >-
+      朝報告の「根拠が変わった文書」に出た文書は、変わった根拠と commit を見て、直すなら edit と grade で、直さなくてよいなら `trace confirm <path> --reason <text> --by
+      <name>` で記録を更新します。手順の詳細は [[specdojo:command-reference|コマンドリファレンス]] の「trace touched」を参照します。
+    message: >-
+      `trace confirm` の手順の参照先を「trace touched」としていますが、`trace confirm` のオプションと baseline の説明は `command-reference` の「trace
+      stale / trace confirm」にあります。
+    message_ja: >-
+      `trace confirm` の手順の参照先を「trace touched」としていますが、`trace confirm` のオプションと baseline の説明は `command-reference` の「trace
+      stale / trace confirm」にあります。
+    cause:
+      type: document
+  - id: F022
+    severity: minor
+    rule: vp-ops-operability
+    line: 278
+    anchor: >-
+      このリポジトリのdevcontainerでは、`.devcontainer/specdojo-routine.cron`をcron設定のテンプレートとして管理します。コンテナ起動時に`.devcontainer/post-start.sh`がワークスペースの絶対パスを埋め込み、`/etc/cron.d/specdojo-routine`へ登録してcronを起動します。これはユーザーcrontabではないため、`crontab
+      -l`には表示されません。
+    message: >-
+      「このリポジトリのdevcontainer」の `specdojo-routine.cron` と `post-start.sh` は、本書を置く specdojo-cli にはなく、プロジェクトリポジトリ側の
+      `.devcontainer/` にあります。どのリポジトリの設定かを明記しないと、読者が対象ファイルを見つけられません。
+    message_ja: >-
+      「このリポジトリのdevcontainer」の `specdojo-routine.cron` と `post-start.sh` は、本書を置く specdojo-cli にはなく、プロジェクトリポジトリ側の
+      `.devcontainer/` にあります。どのリポジトリの設定かを明記しないと、読者が対象ファイルを見つけられません。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 0
+  total: 4
+  unsatisfied:
+    DC-001:
+      - QE
+    DC-002:
+      - QE
+    DC-003:
+      - BA
+    DC-004:
+      - ARC
+  detail_ref: specdojo:routine-operation-guide-grade-criteria
+size_metrics:
+  characters: 21068
+  operations_characters: 1016
+  operations_ratio: 0.05

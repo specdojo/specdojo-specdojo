@@ -1,0 +1,70 @@
+# Review: T-DOC-GRADE-1216-2A8P
+
+**verdict は `incomplete`** です。前段が扱った指摘13件の修正は、正本・実装と合っていました。ただし、最新の評価結果で DC-002 と DC-004 が未充足のため、完了とは判断できません。
+
+## 評価結果の確認
+
+- **鮮度:** 最新です。最初と verdict の直前の2回、次の2つを実行し、どちらも出力はありませんでした。
+  - `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/deliverables-reference.md --changed-only`
+  - 同 `--dependency-changed`
+- **ハッシュ:** 対象文書の sha256 は、サイドカーの `content_hash`（`c5a825b2…`）と一致しました。
+- **評価の完了:** `--incomplete` の出力はなく、評価は終わっています。
+- **grade:** `needs-work`、score 88（前回は 82）。blocker 0、major 2、minor 6、note 0です。
+- **done_criteria:** 4件中2件が充足で、DC-002（QE）と DC-004（ARC）が未充足です。
+
+## 判断根拠
+
+前段は `T-DOC-GRADE-1216-1ZKG` です。旧 F010 だけを申し送り、残り13件を直していました。旧指摘の番号と照合結果は次のとおりです。
+
+| 前段の修正 | 照合結果 |
+| --- | --- |
+| 実行記録の置き場（旧 F001） | `docs-structure-guide`・`directory-layout-reference` の `execution/runs/`、`execution/exec/` と一致 |
+| `型` 列の更新と検査への導線（旧 F003・F014） | `command-reference` に `build --only index` と `index kata-column --check` の説明がある |
+| システム設計の型と参照先の節名（旧 F002・F004〜F006・F011） | 参照する節は `sysd-index-rulebook` と `sysd-rulebook` に実在する |
+| `opd-index` の参照先と分冊の行（旧 F007） | `opd-rulebook` の「対象は `opd-<term>` だけ」と一致 |
+| 欠けていた3種の行（旧 F008） | `cdfd-overview`・`sysd-<term>`・`pm-orchestrator-playbook` の行がある |
+| 登録簿の生成ビューと非推奨の注記（旧 F009） | rulebook 3件は `deprecated`。決定ログを含む4件の出力は `src/register/views.ts` にある |
+| 用語・名称の表記（旧 F012・F013） | 直っている |
+
+- **決まりの意味:** 変わった箇所は見つかりませんでした。
+- **落ちた情報:**
+  - システム設計の箇条書きは、章の表と参照先の rulebook で補えます。
+  - 運用の行から消えた `otp-index`・`cop-index`・`mip-index` への導線は、`opd-index-rulebook` と `opr-index-rulebook` の本文要件にありません。正本に合わせた変更と判断しました。
+- **前段の検証:** 実行された検査は `evidence.json` ですべて `passed` です。cli 側の変更は対象文書の1件だけと記録されています。
+
+## 未充足事項・改善指示
+
+残った指摘を3つに分けました。「直し漏れ」の5件は、どれも前段の plan になく、今回の採点で新しく出たものです。前段の作業漏れではありません。
+
+| 分類 | 指摘 | 内容と改善指示 |
+| --- | --- | --- |
+| 判断が要る | F004、F003 の DC-002 部分（major） | 文書だけでは直せない。`src/docs/deliverables-reference-kata.ts` の `declared()` は文字列しか受け付けず、配列の `sample` を未整備（`—`）と出す。配列で宣言しているのは `opr-rulebook`（7件）と `opd-rulebook`（3件）だけで、sample はすべて実在する。配列をどう表示するかを決め、CLI とテストを直して列を再生成する |
+| 判断が要る | F006（minor） | 旧 F010 と同じ。未整備の記号に種類を添えるかは生成仕様の判断になる。上の CLI 修正と同時に決める |
+| 直し漏れ | F002、F003 の DC-004 部分 | 完了を妨げる。テストの導入文が `cbt-policy-rulebook` の `全体方針` とほぼ同文なので、順序と正本の定義を参照に置き換える。5種類の型で扱うことと、旧13種類が非推奨であることは残す |
+| 直し漏れ | F001 | `pm-review-viewpoints.yaml` の行を加えるか、対象外と示す |
+| 直し漏れ | F005 | `bdd-<term>`・`gl-<domain>`・`dct-index` に `.yaml` を付ける |
+| 直し漏れ | F007 | トレーサビリティの説明へ、「業務受入条件」「テスト」の節から参照を置く |
+| 直し漏れ | F008 | `pjr-<NNNN>-<term>` を `pjr-xxxx-<topic>` に直す。`pjr-rulebook` の命名規則とも合う |
+| 誤検出 | なし | — |
+
+F001・F005・F007・F008 は minor で、単独では完了を妨げません。`型` 列を手で直すと、`kata-column --check` が求める生成結果と食い違います。
+
+## approach に応じた確認
+
+- `fully-guided` の磨き込みが行われたことは、直す前の版との差分で確認しました。
+- rulebook・recipe・sample は `_MISSING_` です。カタログは `rulebook: not-needed` と宣言し、前段の result にも扱いが記録されています。型の新設は不要です。
+
+## 確認できなかった範囲
+
+- **直す前の版:** cli リポジトリの git 履歴は、承認が必要で読めませんでした。代わりに `node_modules/specdojo`（0.18.0）の同じ文書と比べました。この差分には影響調査や移行計画など前段の指摘にない変更も含まれ、どの commit の変更かは切り分けていません。
+- **cli 側の作業ツリー:** 同じ理由で `git status` を確認していません。
+- **`型` 列の鮮度:** cli での `npm run check:kata-column` は承認が必要で実行できませんでした。project 側での実行は、対象文書がないためスキップされました。前段の executor は通過と報告しています。
+- **登録簿:** CLI 修正の項目が起票済みかどうかは、宣言外の文書なので調べていません。
+
+## decision
+
+`verdict: incomplete`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review は完了。verdict は incomplete。評価結果は最新（needs-work / score 88 / blocker 0・major 2・minor 6・note 0、done_criteria は 4 件中 2 件充足）で、DC-002 と DC-004 が未充足。前段 T-DOC-GRADE-1216-1ZKG が直した 13 件（旧 F001〜F009、F011〜F014）は正本・実装と合い、決まりの意味の変更や判断に要る情報の欠落は見つからなかった。残った指摘の分類: 【判断が要る】F004 と F003 の DC-002 部分（`src/docs/deliverables-reference-kata.ts` の `declared()` が文字列しか受け付けず、配列の `sample` を宣言する `opr-rulebook` 7 件・`opd-rulebook` 3 件が未整備と表示される。文書だけでは直せない）、F006（旧 F010 と同じ。生成仕様の判断）。【直し漏れ】F002 と F003 の DC-004 部分（テストの導入文が `cbt-policy-rulebook` の再掲。完了を妨げる）、F001・F005・F007・F008（minor。単独では完了を妨げない）。直し漏れの 5 件は前段の plan になく、今回の採点で新しく出た指摘で、前段の作業漏れではない。【誤検出】なし。approach の確認: fully-guided の磨き込みは差分で確認した。型は `_MISSING_` だがカタログの宣言は `rulebook: not-needed` で、型の新設は不要。確認できなかった範囲: cli リポジトリの git 履歴と git status は承認が必要で読めず、直す前の版は `node_modules/specdojo` 0.18.0 の同じ文書で代用した（前段の指摘にない変更も差分に含まれ、commit ごとの切り分けは未確認）。cli での `npm run check:kata-column` は承認が必要で実行できず、project 側の実行は対象文書がなくスキップされた。CLI 修正の項目が登録簿に起票済みかは調べていない。","handoff":["判断が要る指摘（F004 と F003 の DC-002 部分 / major）: `opr-rulebook`（7 件）と `opd-rulebook`（3 件）は `sample` を配列で宣言し、sample はすべて実在するが、`cli:src/docs/deliverables-reference-kata.ts` の `declared()` が文字列しか受け付けないため、`型` 列が未整備（`—`）になる。手で列を直すと `kata-column --check` が求める生成結果と食い違う。選択肢: (1) 配列の全件をリンクで並べる、(2) 代表の 1 件だけをリンクにし、残りは rulebook に委ねる。どちらも CLI とテストを直し、`specdojo build --only index` で列を再生成する。","判断が要る指摘（F006 / minor。旧 F010 と同じ）: 未整備の記号に種類（sa / te / re）を添えるかは生成仕様の変更に当たる。上の CLI 修正と同時に決める。","直し漏れ（F002 と F003 の DC-004 部分。完了を妨げる。今回の採点で新しく出た指摘）: テストの導入文にある確かめる順序と正本の定義を `cbt-policy-rulebook` の `全体方針` への参照に置き換える。5 種類の型で扱うことと、旧 13 種類が非推奨であることは残す。","直し漏れ（minor。今回の採点で新しく出た指摘）: F001 `pm-review-viewpoints.yaml` の行を加えるか対象外と示す。F005 `bdd-<term>`・`gl-<domain>`・`dct-index` に `.yaml` を付ける。F007 トレーサビリティの説明へ「業務受入条件」「テスト」の節から参照を置く。F008 `pjr-<NNNN>-<term>` を `pjr-xxxx-<topic>` に直す。","再計画では、CLI の生成処理の修正と文書の修正を分けて扱い、両方が終わってから再採点する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/deliverables-reference.md --changed-only","status":"passed","summary":"出力なし。最初と verdict の直前の 2 回とも最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/deliverables-reference.md --dependency-changed","status":"passed","summary":"出力なし。最初と verdict の直前の 2 回とも最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/deliverables-reference.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了している"},{"command":"sha256sum ../cli/docs/ja/specdojo/references/deliverables-reference.md","status":"passed","summary":"サイドカーの `content_hash` と一致"}]}
+</specdojo_executor_evidence>

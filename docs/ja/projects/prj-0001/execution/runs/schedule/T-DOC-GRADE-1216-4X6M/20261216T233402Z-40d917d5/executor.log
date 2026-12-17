@@ -1,0 +1,21 @@
+Job 定義標準の採点の指摘 15 件（major 2、minor 13）をすべて直しました。実装・schema に照らして、誤りとして退けた指摘はありません。`status`・ID・見出しの名前は変えていません。整形と markdownlint は通っています。
+
+- **F003**: 手順と判断の切り分けは「判断と手順の切り分け基準」だけに残し、ほかの章は章タイトルの参照にしました。
+- **F004・F009・F012**:
+  - 判定基準の表から schema の再掲と必須列を外し、schema で検査できない基準だけを残しました。`name` など必須項目は schema の参照で示します。
+  - `checkpoint` の書き方と、`advance_on` を省略したときの動きを本文に加えました。
+  - 章番号だけの参照は章タイトルに直しました。
+- **F008**: F003・F004・F007・F009・F011 の修正で解消しました。
+- **F010**: template で参照できる値と参照できる場所を、「基本方針」の 1 つの表にまとめました。
+- **F011・F007**: `--executor-by` が効く条件と、`task.review` を宣言した Job の dry-run で確認できる範囲を実装に合わせました。
+- **F002**: 出力の上限（各 64 KiB、先頭側を残して切り捨て）を明記しました。
+- **F001・F006**: 記述例に `--in-place`・`id`・`name` を加えました。
+- **F005・F013〜F015**: `seed` の内部動作は参照に置き換え、用語の説明と wikilink を加え、Run の呼び方をそろえました。
+
+作業用の `tmp/edit-job-std.mjs` は、`rm` が許可されず残っています。commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Job 定義標準の採点の指摘 F001〜F015 をすべて直した。切り分け基準と template 値の一覧を 1 か所にまとめ、schema の再掲を外し、`--executor-by`・dry-run・出力の上限を実装に合わせた。`status`・ID・見出しの名前は変えていない。","handoff":["参照元の更新候補: `command-reference` の `job` の節と `sysd-job-execution` の「定義形式」は、`--executor-by` / `--reporter-by` が常に Job の指名より優先すると書いている。実装（`src/exec/run/job.ts`）では、executor と reporter の両方が決まる場合だけ効き、`task.review` を宣言した Job では `--executor-by` が子プロセスへ渡らない。標準は現在の動作に合わせた。","実装の確認候補: `task.review` を宣言した Job で `--executor-by` が警告なく無視される動作が、意図したものかを確認する。意図しないなら `jobChildArgs` で渡すか、エラーにする。","参照元の更新候補: `docs-structure-guide` は checkpoint の移行の「手順と値の規則」を Job 定義標準に委ねているが、`seed` の引数と動作の説明は `command-reference` の `job` への参照に置き換えた。参照先の追加を検討する。","標準への追記候補: `task.steps` の Job では、analysis に渡る stdout は各段の状態の JSON だけで、各段の出力は含まれない（`src/exec/run/job-sequence.ts`）。指摘の範囲外のため本文には書いていない。","削除・統合の根拠: 切り分けの言い直し（F003）、`job_run_id` を冪等キーで使えない旨の箇条書き（「基本方針」の表へ統合、F010）、nickname 書式・終了コードの範囲・未知キーの扱いなど schema の再掲（F004）、`seed --carry-from` の内部動作（`command-reference` に同じ説明あり、F005）を外した。","作業用の `tmp/edit-job-std.mjs` は、sandbox で削除が許可されず残っている。commit の対象外で、成果物への影響はない。"],"validations":[{"command":"npx prettier --write ../cli/docs/ja/specdojo/standards/job-definition-standard.md","status":"passed","summary":"対象文書を整形した"},{"command":"npx markdownlint ../cli/docs/ja/specdojo/standards/job-definition-standard.md","status":"passed","summary":"指摘なし"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/standards/job-definition-standard.md","status":"changed","path":"cli:docs/ja/specdojo/standards/job-definition-standard.md"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

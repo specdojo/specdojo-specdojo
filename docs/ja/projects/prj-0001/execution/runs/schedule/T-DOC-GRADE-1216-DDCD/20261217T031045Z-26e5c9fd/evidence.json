@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "task_id": "T-DOC-GRADE-1216-DDCD",
+  "run_id": "T-DOC-GRADE-1216-DDCD-20261217T031045Z-26e5c9fd",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-17T03:12:06.298Z",
+    "completed_at": "2026-12-17T03:16:17.721Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/specdojo/guides/remote-host-development-guide.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "[cli]\n.../guides/remote-host-development-guide.md        | 183 +++++++++++++++------\n 1 file changed, 129 insertions(+), 54 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write ../cli/docs/ja/specdojo/guides/remote-host-development-guide.md",
+      "status": "passed",
+      "summary": "対象ファイルを整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint ../cli/docs/ja/specdojo/guides/remote-host-development-guide.md",
+      "status": "passed",
+      "summary": "指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "connect to a generated Dev Container via the host script and register the crontab on a real host",
+      "status": "requires_human",
+      "summary": "Docker を使えるホストで、`ssh <host>-tmux` による接続、crontab の登録、`docker start` 後の cron の復旧を確かめる"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: specdojo:remote-host-development-guide\n  type: guide\n  status: draft\n---\n\n# 常時稼働ホスト運用ガイド\n\nRemote Host Development Guide\n\nagent の実行を止めずに開発を続けるため、常時稼働するホストへリモート接続して作業する構成例を示します。この文書は特定の製品構成を推奨するものではなく、**構成例**です。\n\n**対象読者**\n\n- `routine` の定期実行や長時間の `exec run` を、作業端末の状態に依存せず継続したい開発者\n- SpecDojo 本体の開発者（「生成した Dev Container をホストで実地確認する」だけ）\n\n**この文書で分かること**\n\n- なぜ常時稼働ホストが要るか、どの部分がどの機能に対応するか、コンテナへの接続、切断と再\n… output omitted …\n効にする。\n- API key、SSH 秘密鍵、tailnet 名などをターミナルの scrollback やコマンド履歴へ残さない。\n- agent の認証状態は秘密情報として扱う。リポジトリや設定ファイルへ書かない。\n- agent の権限を広げる指定（全ツール許可、権限確認の省略、完全アクセス）は通常運用で使わない。境界は worktree、保護設定、commit 許可リストで作る。詳細は \\[\\[specdojo:exec-config-guide|exec設定ガイド]] を参照してください。\n\n常時稼働させる以上、ホスト自体の更新と監視は利用者の責任範囲です。\n\n## 8. この構成を採らない選択\n\n常時稼働ホストは必須ではありません。次の場合は不要です。\n\n- `routine` を使わず、`exec run` を都度実行する\n- 実行のたびに完了まで端末を開いたままにできる\n- `register` だけを使い、agent 実行を行わない\n\n`register` の起票・状態遷移・生成物の再構築はいずれも短時間で完了するため、この構成を前提としません。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 633 file(s), 137 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 111 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 633 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 11ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\",\"duration_ms\":11}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tes\n… output omitted …\n.87s (transform 57%, tests 28%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.18.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.18.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "cli:docs/ja/specdojo/guides/remote-host-development-guide.md を修正した。major（F005・F008・F010・F011・F017）はすべて対応し、minor と note も F007 を除いて対応した。tmux の位置は配布スクリプトの実装（コンテナ内の tmux）に合わせて、構成図・コマンド・前提確認をそろえた。初回接続は番号付き手順にし、cron は登録・確認・再起動と再作成後の復旧を追加した。preset 表や親名の制約などの再掲は command-reference への参照へ置き換えた。変更はこの 1 ファイルだけで、既存の見出し名・ID・status は変えていない（2.1 の下に H4、5 章の下に H3 を追加）。cron の手順は実コンテナでは未実行。",
+  "completion_status": "complete",
+  "handoff": [
+    "判断が要る指摘（F007。F001 も関連）: 「生成した Dev Container をホストで実地確認する」は SpecDojo 本体の開発者だけの検証手順で、常時稼働ホストの運用とは読者も利用時点も異なる。選択肢は (a) 本体の開発者向け文書へ移して案内だけを残す、(b) 本書に残す。文書の分割は本タスクの範囲外のため (b) のままとし、F001 には対象読者への追記で対応した。",
+    "F005 の指摘のうち、VS Code 拡張と整形設定、Emacs 設定の配置、本体スクリプトの対応 OS・ラッパー・`SPECDOJO_NODE_BIN` は残した。command-reference の `devcontainer` の章が、これらの参照先を本書の「Dev Container を生成する（任意）」としており、参照に置き換えると情報が失われるため。参照元が壊れないよう、すべて同じ節の中に置いた。",
+    "根拠の範囲: plan の `evidence_refs` は空だが、フェーズ指示の「実装・schema・ほかの正本に照らしてから直す」に従い、cli の `src/devcontainer/scaffold.ts`・`src/devcontainer/host-script.ts`・`src/doctor/doctor.ts`・`templates/devcontainer/`、command-reference、routine運用ガイド、exec運用ガイド、exec設定ガイド、登録簿運用ガイド、project の `.devcontainer/` を読み取り専用で参照した。",
+    "cron の例の環境変数（`PATH`・`GIT_CONFIG_GLOBAL`・`CLAUDE_CONFIG_DIR`）は、scaffold の `containerEnv` と、このリポジトリの `.devcontainer/specdojo-routine.cron` を根拠にした。`.devcontainer/specdojo-routine.crontab` と `logs/specdojo-routine.log` は、利用者が手で作るファイルの例として新しく決めた名前である。",
+    "実装の改善候補: scaffold の cron は `postAttachCommand` だけで起動するため、`docker start` で起こしたコンテナでは止まったままになる。本書には手で起動する手順を書いた。自動で起動させるかは別の項目で判断が要る。",
+    "ほかの文書の不一致（未変更）: quick-start-guide は本書を「常時稼働ホストでの開発ガイド」と表示しており、H1 の「常時稼働ホスト運用ガイド」と合わない。routine運用ガイドの「devcontainerでのcron設定」の cron の例は `dist/specdojo.js` を起動するが、実際の `.devcontainer/specdojo-routine.cron` は `node_modules/.bin/specdojo` を起動し、環境変数も設定している。quick-start-guide はホストの tmux も使う場合に `doctor --devcontainer --tmux` を案内している。本書はコンテナ内の tmux だけを使う前提のため `doctor --devcontainer` とした。",
+    "未使用の作業用ファイル `tmp/edit-guide.py` が project の worktree に残っている。削除コマンドが承認待ちになり消せなかった。`tmp/` 配下のため commit の対象外。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-DOC-GRADE-1216-DDCD/20261217T031045Z-26e5c9fd/executor.log",
+      "bytes": 6333,
+      "truncated": false
+    }
+  ]
+}

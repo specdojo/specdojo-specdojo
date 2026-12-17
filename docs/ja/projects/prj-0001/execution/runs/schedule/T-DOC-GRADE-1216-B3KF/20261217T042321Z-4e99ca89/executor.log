@@ -1,0 +1,63 @@
+# レビュー結果: T-DOC-GRADE-1216-B3KF
+
+**verdict は `incomplete` です。** 評価結果は最新で、前段の修正は正本・実装と合い、決まりの意味も変えていません。ただし、grade は完了条件を 2/4 と判定しています（DC-003・DC-004 が未充足）。判断手順ではこの判定を事実として使うため、`complete-with-findings` の条件（完了条件を満たしている）に当たりません。
+
+## 評価結果の確認
+
+- サイドカーは `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.practice-system-composition-guide.yaml` です。
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/practice-system-composition-guide.md` に、次のオプションを付けて確かめました。
+  - `--changed-only` と `--dependency-changed` は、最初と verdict を決める直前に実行し、いずれも出力なしでした。
+  - `--incomplete` も出力なしでした。
+  - 絞り込みなしでは対象のパスが出るため、出力なしは対象の解決失敗ではありません。
+- `verdict` は `needs-work`、`score` は 92（前回 83）です。finding は blocker 0 / major 1 / minor 7 / note 0 です。
+
+## 判断根拠
+
+先行する edit は T-DOC-GRADE-1216-K14M です。変更は対象文書の 1 ファイルだけで、適用された検証はすべて成功しています。直す前の版には、`node_modules/specdojo` に同梱された版を使って差分を取りました。
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| ID の解決順（3 段） | `src/docs/doc-index.ts` の優先順、および `specdojo:` 以外の authority を package 側から除く処理と一致 |
+| 重複 ID のエラー | 同じ範囲の中だけエラーになり、言語別の文書は許容する実装と一致 |
+| 新旧配置の重複 | `src/kata/authoring.ts` は新配置を使って警告する。索引の作成は重複エラーになる。本文の書き分けと一致 |
+| `specdojo kata eject --id` | ヘルプで実在を確認。コピーされる範囲の説明も参照先の章にある |
+| authority・配置の規則 | [[specdojo:id-and-file-naming-standard]] の `型の文書のID` に同じ規則がある |
+| `kata_locale` の解決順 | [[specdojo:specdojo-config-reference]] に説明がある |
+| 決まりの意味 | 変更なし。実装に合わせて古い説明を直した範囲 |
+| 落ちた情報 | 旧配置の移動案内は、書かれた参照先に説明がない（F006）。「独自文書には別 ID を付ける」という明文は消えたが、利用者の authority を使う規則が [[specdojo:kata-guide]] にある |
+
+## 残った指摘の分類
+
+| 分類 | finding | 内容 |
+| --- | --- | --- |
+| 直し漏れ（DC-003） | F003 の一部・F006 | 旧配置の参照先に説明がない。K14M の後に T-DOC-GRADE-1216-R4PR が、[[specdojo:kata-guide]] の説明を [[specdojo:command-reference]] への参照に置き換えたために生じた |
+| 直し漏れ（DC-004） | F003 の一部・F001・F002 | `deliverable scaffold` の雛形の解決と、`undecided` などの値の意味を再掲している。どちらも正本に同じ説明があることを確認した |
+| 直し漏れ（軽微） | F004・F005・F007 | 「上記の `docs/ja/specdojo/`」の指す先がない。導入に eject と優先順の記載がない。「型」と「kata」の対応を示していない |
+| 誤検出 | F008（major） | 指された `_TODO_` はインラインコードの中の記法の説明で、未解決の目印ではない |
+| 判断が要る | なし | K14M が申し送った eject の章の移設は、今回 `vp-arc-single-responsibility` が 100 点で、指摘は出ていない |
+
+F008 について、worktree の `src/grade/plan.ts` は検査の前にコードの中の目印を除くため、この実装なら指摘は出ないはずです。今回の採点で指摘が残った理由は特定できていません。
+
+## 改善指示
+
+いずれも対象文書の中だけで直せます。
+
+1. 旧配置の参照先を [[specdojo:command-reference]] の `kata` にする（F006）。
+2. `deliverable scaffold` の段落を、template は rulebook 経由で解決するという 1 文とコマンドリファレンスへの参照に縮める（F001）。
+3. 紐付け表の recipe / sample / template の行を「rulebook frontmatter で宣言する」に絞り、値の意味は [[specdojo:rulebook-authoring-standard]] への参照にする（F002）。
+4. 同じ修正のときに F004・F005・F007 も直す。
+5. 修正後に、コードの中の目印を除く実装を含む CLI で採点し直す（F008）。
+
+## approach に応じた確認
+
+- fully-guided が求める磨き込みは行われています。前回の 15 件のうち、解決順、authority の制約、eject のコマンドと影響、章の順序などは解消しています。
+- rulebook / recipe / sample は `_MISSING_` です。K14M の result には、代わりに何を根拠にしたかが記録されています。
+
+## 確認できなかった範囲
+
+- `git -C ../cli` の履歴と差分は、承認が要るため実行できませんでした。同梱版が編集直前の版と完全に同じかは確かめていません。
+- `specdojo kata eject`・`kata status`・`build --only index` は、ヘルプやリファレンスとの照合だけで、実際には動かしていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"レビューを完了した。verdict は incomplete。評価結果は最新（needs-work、score 92、blocker 0 / major 1 / minor 7 / note 0）。前段 T-DOC-GRADE-1216-K14M の修正は、直す前の同梱版・正本・実装（`src/docs/doc-index.ts`、`src/kata/authoring.ts`）と照合して食い違いがなく、決まりの意味も変わっていない。変更は対象文書 1 ファイルだけで、適用された検証は成功している。ただし grade の `done_criteria` は 2/4 で、DC-003（旧配置の参照先に説明がない）と DC-004（scaffold の解決規則と要否の宣言値の再掲）が未充足のため、complete-with-findings の条件を満たさない。指摘の分類: 直し漏れは F001〜F007、誤検出は F008（インラインコードの中の `_TODO_` は記法の説明）、判断が要るものはなし。approach の確認: fully-guided の磨き込みは行われ、型は `_MISSING_` で代わりの根拠が K14M の result に記録されている。確認できなかった範囲: cli リポジトリの git 履歴と差分は承認が要るため未実行で、同梱版が編集直前の版と完全に同じかは未確認。`kata eject`・`kata status`・`build --only index` の実動作も未確認。","handoff":["verdict: incomplete。grade の `done_criteria` が 2/4（DC-003・DC-004 が未充足）で、完了条件を満たしていない。","直し漏れ（F006・F003、DC-003）: 旧配置 `docs/ja/kata/` の参照先を [[specdojo:kata-guide]] の「型を作る・直す条件」から [[specdojo:command-reference]] の `kata` に変える。前段の K14M の後に T-DOC-GRADE-1216-R4PR が [[specdojo:kata-guide]] の説明を参照に置き換えたため、2 回たどる形になった。","直し漏れ（F001・F003、DC-004）: `deliverable scaffold` の段落を、template は rulebook 経由で解決するという 1 文と [[specdojo:command-reference]] への参照に縮める。参照先に同じ説明があることは確認済み。","直し漏れ（F002・F003、DC-004）: 紐付け表の recipe / sample / template の行を「rulebook frontmatter で宣言する」に絞り、`undecided`・`not-needed`・項目省略の意味は [[specdojo:rulebook-authoring-standard]] への参照にする。参照先に定義があることは確認済み。","直し漏れ（軽微、F004・F005・F007）: 「上記の `docs/ja/specdojo/`」の主語を明示する。「この文書で分かること」に同梱の型の既定参照・eject・ID の優先順を足す。型を kata とも呼ぶことを初出で示す。","誤検出（F008、major）: 指された `_TODO_` はインラインコードの中の記法の説明で、未解決の目印ではない。worktree の `cli:src/grade/plan.ts` は検査の前にコードの中の目印を除くため、この実装なら指摘は出ないはず。今回の採点で残った理由は特定できていない。この実装を含む CLI で採点し直す。","判断が要る指摘: なし。K14M が申し送った eject の章の移設は、今回の採点で `vp-arc-single-responsibility` が 100 点で指摘が出ていないため、完了を妨げる事項として扱わない。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/practice-system-composition-guide.md --changed-only","status":"passed","summary":"最初と verdict を決める直前に実行し、いずれも出力なし（評価結果は最新）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/practice-system-composition-guide.md --dependency-changed","status":"passed","summary":"最初と verdict を決める直前に実行し、いずれも出力なし（依存先の変化なし）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/practice-system-composition-guide.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了済み）"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/practice-system-composition-guide.md","status":"unchanged","reason":"review タスクのため成果物を変更していない。評価結果・前段の実行記録・正本・実装と照合し、直し漏れは handoff に改善指示として残した"}]}
+</specdojo_executor_evidence>

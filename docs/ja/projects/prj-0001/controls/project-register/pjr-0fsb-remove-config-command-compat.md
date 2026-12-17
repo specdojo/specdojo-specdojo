@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   owner: DEV
   registered_at: "2026-12-17T21:25:27Z"
   due_on: "2026-12-24"
+  block_reason: "executor reported incomplete: Removed register_sync, the legacy agent-settings locations, and exec scaffold in 0.19.0; each now stops with an error that says what to do instead. Kept the compat that r…"
   derived_from:
     - PJR-XFVY
 ---

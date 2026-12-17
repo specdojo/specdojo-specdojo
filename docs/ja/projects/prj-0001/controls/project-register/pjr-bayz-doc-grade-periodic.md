@@ -31,6 +31,8 @@ specdojo:
 
 - 2026-12-16、indie が、epic を起票して grade から手直しまでを一気に進めること、Claude だけでなく agy も使うことを依頼した。push とリリースは含まない
 
+- 版の計画（indie、2026-12-17）: 0.19.0 に含める
+
 ## 3. 完了条件
 
 - 前提: guide・standard・reference・philosophy は、成果物カタログ（`dct-framework-docs.yaml`）に載せてある（PJR-VD9B）。カタログから選ぶ `--target deliverable` で足りる部分は作らない。

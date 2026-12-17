@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: DEV
   registered_at: "2026-12-16T15:58:49Z"
@@ -60,8 +60,29 @@ grade run の評価者に agy を指定し、隣の製品のリポジトリの�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+`grade run` が `gradeAgentReadRoots` の範囲を agy にも読み取り専用で渡すようにした。
+
+- `cli:src/commands/agent.ts`・`cli:src/agent/agent.ts`: `agent launch` に `--reference-dir <path>`（繰り返し可）と、照合先を決める `--project <project-id>` を足した。対象 project の `gradeAgentReadRoots` に無い場所があれば、agy を起動せず終了コード 1 で止まる。許した場所は既存の `referenceRoots` へ渡すため、書き込みと秘密のファイルの禁止は対話用の起動と同じになる。
+- `cli:src/exec/agent-read-roots.ts`・`cli:src/exec/agent-plan.ts`: agy の起動コマンドの `agent launch` の直後に上の引数を入れる。ほかの provider の引数は変えていない。
+- テスト: 読み取りの許可・書き込みの禁止・秘密のファイルの禁止と、宣言していない場所（別 project のリポジトリ、宣言したリポジトリの下位・親、無い場所）の拒否を足した。
+- 文書: コマンドリファレンス、exec設定ガイド、Antigravity CLI エージェント設定の説明を合わせた。
+
+### 5.1. 制約
+
+- `agy` を直接呼ぶ独自の起動コマンドには渡さない。引数を受け取る入口が無いためで、動作は今までと同じである。
+- 評価者に `mode: edit` の member を指定した場合、`write_file` は拒むが、edit の役割が許す `command(*)` 経由の書き込みは止めきれない。評価には `mode: review` の member を使う。
+
+### 5.2. 確認結果
+
+- 型検査・lint・単体テスト・統合テストは親の検証で行う。
+- 実際の agy での採点は、オーケストレーターが統合の後に 1 文書で確かめる。`specdojo` は PATH から起動されるため、この変更を含む版で行う。
+
+### 5.3. CHANGELOG に書く事項
+
+- 修正: `grade run` の評価者に Antigravity（`agy`）を指定したとき、`repos` で宣言したリポジトリの文書を読めずに評価が止まる問題を直した。宣言したリポジトリだけを読み取り専用で渡す。
+- 追加: `agent launch` に `--reference-dir <path>` と `--project <project-id>` を追加した。宣言していない場所を渡すと、起動せずエラーで止まる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]]
+- [[specdojo:exec-config-guide|exec設定ガイド]]

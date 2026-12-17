@@ -1,0 +1,61 @@
+照合を終え、判定をまとめているところです。結果は次のとおりです。
+
+# レビュー結果: T-DOC-GRADE-1216-STPY
+
+**verdict は `incomplete`** です。前の段の磨き込みは行われていますが、grade が完了条件 4 件のうち DC-002・DC-003・DC-004 を未充足と判定しています。
+
+## 評価結果の確認
+
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/use-case-guide.md` に `--changed-only`、`--dependency-changed`、`--incomplete` を付けて、開始時と判断直前の 2 回ずつ実行し、すべて出力はありませんでした。評価結果は最新で、評価パイプラインも完了しています。
+- 対象文書の sha256 は `909bc9ea…` で、サイドカーの `content_hash` と一致します。
+- grade は `needs-work`、`score` 89 です(前回は 85)。finding は blocker 0、major 1、minor 10、note 0 です。
+
+## 判断根拠
+
+- **比較した版**: 直す前の版には `node_modules/specdojo` の同じ文書を使いました。sha256 `b4da6fb5…` は前回の採点の `content_hash` と一致します。差分は 49 行追加・50 行削除で、前の段 T-DOC-GRADE-1216-G5YG の evidence とも一致します。
+- **旧指摘の反映**: 旧 F001〜F014 と F016 は、指摘された箇所に対応する変更があります。旧 F015 は Unity の一覧の項目 2〜5 が残っています。
+- **正本との照合**: 次の変更は正本と合っています。
+  - ワイヤーフレーム、`ccd` / `cdsd`、`ifx-api`、`sysd-index` の説明(成果物リファレンス)
+  - `change-request` と `todo` の使い分け(登録簿運用ガイド)
+  - epic を起点とする流れ(Quick Start ガイド)
+  - `branch-only` と `exec queue` の参照先
+  - `register close` のオプション(CLI のヘルプ)
+- **意味と情報の維持**: 差分を読んだ範囲で、決まりの意味の変更や、判断に要る情報の欠落は見つかりませんでした。
+- **変更範囲と検証**: 前の段の変更は対象文書 1 件だけで、適用された検証はすべて成功しています。
+
+## 未充足事項・改善指示
+
+**直し漏れ(完了を妨げる)**
+
+- F001・F004(DC-002): LP の CVR の定義を `prj-scope` / `prj-charter` から外し、`prj-overview` と `prj-success-criteria-and-acceptance-criteria` に割り当てる。
+- F002・F004(DC-002): Unity の「テスト仕様書」を、テスト方針(`cbt-policy`)・契約一覧(`cbt-contracts`)と、Unity Test Framework のテストコードに分ける。
+- F005・F008(DC-003): Unity の一覧の項目 2〜5 に対応する型を添えるか、型がないことと作り方を書く。状態遷移は `stsd` が候補だが、業務上のエンティティ向けの型なので、適用できるかを確かめる。
+- F003・F006・F007(DC-004): register の種別の表を削り、登録簿運用ガイドの「type の選び方」への参照に替える。`change-request` の欠落も同時に解ける。
+
+**直し漏れ(単独では完了を妨げないが、同じ回で直す)**
+
+- F009: decision を `register close --status decided` で完了する説明を、共通の「文書の計画とプロダクトの実装をつなぐ」へ移す。
+- F010: Unity の「ゲームシステム設計書」と一覧の 2 件の、名称と件数をそろえる。
+
+**判断が要る(単独では完了を妨げない)**
+
+- F011(major): 旧 F012 に従って `_TODO_` を付けた結果、機械検査に当たりました。
+  - Guide 記述標準は未確定事項に目印を求めます。一方、grade は `_TODO_` を major とし、ドキュメントメタ情報標準は改訂で生じた未決事項を登録簿へ起票するよう求めます。
+  - 選択肢は、(a) ひな型の予定を登録簿へ移し、本文は「提供していない」という事実だけにする、(b) 目印を残して major を受け入れる、の 2 つです。(a) を勧めます。
+
+**誤検出**: なし。
+
+## approach に応じた確認
+
+fully-guided の磨き込みは行われています。rulebook・recipe・sample は `_MISSING_` で、適用しなかったことは前の段の result に記録があります。
+
+## 確認できなかった範囲
+
+- `cli` リポジトリの Git 履歴と作業ツリーの状態は、`git -C` に承認が必要で確認できませんでした。変更範囲は、版の比較と前の段の evidence で確かめました。
+- ガイドに載っているコマンド例は、実際には流していません。
+
+どちらも verdict には影響しません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: incomplete。評価結果は最新（`content_hash` 909bc9ea… が一致、`--changed-only`・`--dependency-changed`・`--incomplete` は開始時と判断直前の 2 回とも出力なし）。grade は `needs-work`、`score` 89（前回 85）、finding は blocker 0 / major 1 / minor 10 / note 0。`done_criteria` は 4 件中 1 件だけ充足で、DC-002・DC-003・DC-004 が未充足のため完了にできない。直す前の版（`node_modules/specdojo` の同じ文書、sha256 b4da6fb5… は前回の採点の `content_hash` と一致）と比べ、差分は 49 行追加・50 行削除で前の段 T-DOC-GRADE-1216-G5YG の evidence と一致した。旧 F001〜F014 と F016 は対応する変更があり、旧 F015 は Unity の一覧の項目 2〜5 が残る。照合した変更は成果物リファレンス、登録簿運用ガイド、Quick Start ガイド、設定リファレンス、CLI コマンドリファレンス、`register close` のヘルプと合い、読んだ範囲で決まりの意味の変更と情報の欠落は見つからなかった。前の段の変更は対象文書 1 件だけで、適用された検証はすべて成功している。分類: 直し漏れで完了を妨げるものは F001・F002・F003・F004・F005・F006・F007・F008、直し漏れで単独では妨げないものは F009・F010、判断が要るものは F011、誤検出はなし。fully-guided の確認: 磨き込みは行われ、rulebook・recipe・sample が `_MISSING_` で適用しなかったことは前の段の result に記録がある。確認できなかった範囲: `cli` リポジトリの Git 履歴と作業ツリーの状態（`git -C` に承認が必要。版の比較と前の段の evidence で代えた）、ガイドのコマンド例の実行。どちらも verdict に影響しない。","handoff":["F001・F004（DC-002、直し漏れ、完了を妨げる）: LP の CVR の定義を `prj-scope` / `prj-charter` から外し、`prj-overview` と `prj-success-criteria-and-acceptance-criteria` に割り当てる。","F002・F004（DC-002、直し漏れ、完了を妨げる）: Unity の「テスト仕様書」を、テスト方針（`cbt-policy`）・契約一覧（`cbt-contracts`）と Unity Test Framework のテストコードに分けた記述へ改める。","F005・F008（DC-003、直し漏れ、完了を妨げる）: Unity の成果物一覧の項目 2〜5 に対応する型を添えるか、型がないことと作り方を書く。状態遷移は `stsd` が候補だが、業務上のエンティティ向けの型なので適用できるかを確かめる。","F003・F006・F007（DC-004、直し漏れ、完了を妨げる）: register の種別の表を削り、登録簿運用ガイドの「type の選び方」への参照に替える。`change-request` の欠落も同時に解ける。","F009（直し漏れ、単独では完了を妨げない）: decision を `register close --status decided` で完了する説明を、共通の「文書の計画とプロダクトの実装をつなぐ」へ移す。","F010（直し漏れ、単独では完了を妨げない）: Unity の対話・起票コマンドの「ゲームシステム設計書」と、成果物一覧の 2 件の名称と件数をそろえる。","F011（判断が要る、単独では完了を妨げない）: 旧 F012 に従って付けた `_TODO_` が grade の機械検査で major になった。Guide 記述標準は未確定事項に目印を求め、ドキュメントメタ情報標準は改訂で生じた未決事項を登録簿へ起票するよう求める。選択肢は (a) ひな型の予定を登録簿へ移し、本文は提供していない事実だけにする、(b) 目印を残して major を受け入れる。(a) を勧める。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/use-case-guide.md --changed-only","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし（評価結果は最新）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/use-case-guide.md --dependency-changed","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/use-case-guide.md --incomplete","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし（評価パイプラインは完了）"},{"command":"sha256sum ../cli/docs/ja/specdojo/guides/use-case-guide.md","status":"passed","summary":"909bc9ea… でサイドカーの content_hash と一致"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/use-case-guide.md","status":"unchanged","reason":"review タスクのため対象文書は変更しない。評価結果・直す前の版・正本との照合だけを行い、未充足事項は handoff に記録した。"}]}
+</specdojo_executor_evidence>

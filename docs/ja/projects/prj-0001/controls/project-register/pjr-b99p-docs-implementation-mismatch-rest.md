@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-b99p-docs-implementation-mismatch-rest
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T16:16:22Z"
   due_on: null
+  completed_at: "2026-12-17T17:09:02Z"
+  conclusion: 2 か所の説明を実装に合わせ、cli の develop へ取り込んだ（63bde6b）。
   derived_from:
     - PJR-VD9B
 ---

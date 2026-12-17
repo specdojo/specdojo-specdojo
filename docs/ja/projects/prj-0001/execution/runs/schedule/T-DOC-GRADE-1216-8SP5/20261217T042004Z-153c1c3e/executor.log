@@ -1,0 +1,53 @@
+## 結論
+
+verdict の提案は `incomplete` です。評価結果は最新ですが、完了条件 4 件のうち DC-001・DC-002・DC-004 の 3 件が未充足です。DC-002 を妨げる食い違いは、実装でも確かめました。
+
+## 評価結果の確認
+
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/command-reference.md` に、`--changed-only`・`--dependency-changed`・`--incomplete` をそれぞれ付けて実行しました。最初と verdict の直前の 2 回とも出力は空で、評価結果は最新です。
+- 対象文書の sha256 は、サイドカーの `content_hash`（`c9d594c8…`）と一致します。
+- サイドカーは `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.command-reference.yaml` です。`verdict` は `needs-work`、`score` は 82、finding は blocker 0 / major 4 / minor 15 / note 0 です。`done_criteria` は 4 件中 1 件だけが充足です。
+
+## 判断根拠
+
+- **前の段（T-DOC-GRADE-1216-72HN）の修正は行われていました。** 指摘 21 件のうち 20 件を直し、F009（文書の分割）を申し送っています。runner の検査で適用されたものは、すべて passed です。
+- **直した箇所の抜き取り確認で、実装と合っていました。** 確かめたのは次の項目です。
+  - `doctor` の `agy`
+  - devcontainer の `antigravity`
+  - `orch:agy`・`orch:copilot`
+  - `--sync routine`
+  - `difficulty` の `routing` による補完
+- **決まりの意味を変えた箇所は、読んだ差分の範囲では見当たりません。** register の再開、Dev Container、Slidev、親検証の ID は、参照先のガイドに同じ情報があります。
+- **落ちた情報が 1 点あります。** 通常の `--commit` の同期が拒まれたときに再 push する上限（最大 3 回）です。参照先の `register-operation-guide` の「専用ブランチへの同期」にも、この回数の記述がありません。`branch-push` の復旧の表には残っています。
+
+## 直し残した指摘の分類
+
+| 分類 | 指摘 |
+| --- | --- |
+| 直し漏れ（major） | F002、F010、F009（F002 と F010 を直せば解ける） |
+| 直し漏れ（minor） | F001、F004、F005、F006、F008、F011〜F018 |
+| 判断が要る | F007（文書の分割・移設）、F003（別文書 `exec-operation-guide` の修正が要る） |
+| 誤検出 | F019 |
+
+- **F002**: `src/exec/product-branches.ts` と `src/exec/register-product-message.ts` は、`commit_type`・`commit_scope` をブランチ名と commit に使っています。「反映しません」は誤りです。
+- **F010**: `src/exec/commands.ts` のイベントのコマンドに `note`・`link`・`estimate` はありません。CHANGELOG にも、`register migrate` を含めて削除と書かれています。
+- **F019**: 本文の目印はすべてインラインコードの中です。`cli` の `src/grade/plan.ts` はコードを除いて数えますが、project に入っている 0.18.0 の `dist` にはその処理がありません。旧い CLI で採点したための誤検出とみられます。
+
+## 評価結果への疑義
+
+文書の `content_hash` は 1 回目と 2 回目の採点で同じです。それなのに、1 回目にあった次の指摘が 2 回目では消えています。どの記述も本文に残り、実装と食い違うため、DC-002 の修正対象に含める必要があります。
+
+- **Job と `--worktree` の併用は未対応（1 回目の F002、major）**: `register-command.ts` は `--job` との併用を受け付け、`src/job/definition.ts` も `--worktree` を扱います。
+- **grade の評価対象は Markdown だけ（1 回目の F009、major）**: `src/grade/targets.ts` は「Markdown and YAML documents」を受け付けます。
+- **安定度の表の `night-orchestrator`（1 回目の F010、minor）**: 実際の入口は `orchestrator night` です。
+
+完了条件の詳細（`command-reference-9f7234ff11-done-criteria.yaml`）は 1 回目の `graded_at` のままで、DC-002 の理由が最新の F009 とそろっていません。
+
+## 確認できなかった範囲
+
+- `cli` リポジトリの git 履歴は、承認が必要で読めませんでした。直す前の版の代わりに、`node_modules/specdojo`（0.18.0）に入っている版と比べました。この差分には、`test-docs`・`trace specs`・`grade run --parallel` など、前の段の報告にない変更も混じっています。このため、前の段だけの差分を厳密には切り分けられていません。
+- 差分の全項目を実装と照合したわけではなく、抜き取りです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review を完了した。verdict の提案は `incomplete`。評価結果は最新（`--changed-only`・`--dependency-changed`・`--incomplete` の出力は最初と verdict の直前の 2 回とも空、対象文書の sha256 は `content_hash` と一致）で、`needs-work`・82 点・blocker 0 / major 4 / minor 15 / note 0。完了条件は 4 件中 DC-003 だけが充足で、DC-001・DC-002・DC-004 が未充足。前の段 T-DOC-GRADE-1216-72HN は指摘 21 件中 20 件を直し、runner の検査で適用されたものはすべて passed。直した箇所の抜き取り（doctor の agy、devcontainer の antigravity、orch:agy・orch:copilot、`--sync routine`、difficulty の routing）は実装と一致し、決まりの意味の変更は読んだ差分の範囲で見当たらない。落ちた情報は、通常の `--commit` の同期の再 push の上限（最大 3 回）の 1 点で、参照先の register-operation-guide にも回数の記述がない。直し残しの分類: 直し漏れ = F001・F002・F004・F005・F006・F008〜F018、判断が要る = F007（文書の分割・移設）・F003（exec-operation-guide の修正）、誤検出 = F019（目印はすべてインラインコードの中。project に入っている 0.18.0 の dist にコードを除く処理がなく、旧い CLI で採点したためとみられる）。評価結果への疑義: 同じ `content_hash` の 1 回目の採点にあった指摘のうち、Job と `--worktree` の併用は未対応、grade の評価対象は Markdown だけ、安定度の表の night-orchestrator の 3 点が 2 回目で消えたが、本文に残り実装と食い違う。確認できなかった範囲: cli リポジトリの git 履歴は承認が必要で読めず、node_modules の 0.18.0 の版を直す前の版の代わりに比べた。この差分には前の段の報告にない変更も混じるため、前の段だけの差分は厳密に切り分けられていない。実装との照合は抜き取り。","handoff":["verdict の提案: `incomplete`。完了条件 DC-001・DC-002・DC-004 が未充足。再計画では `cli:docs/ja/specdojo/references/command-reference.md` の修正の段をもう一度置き、その後に再評価する。","直し漏れ（major）F002: `commit_type`・`commit_scope` を「この段階では exec の commit メッセージやブランチ名には反映しません」とする文を削り、`branch_template`・`commit_subject_template` の `{type}`・`{scope}` で使われることを書く。`src/exec/product-branches.ts` と `src/exec/register-product-message.ts` で反映を確認済み。","直し漏れ（major）F010・F009: 状態イベントの `--msg` の表から `link`・`estimate`・`note` を、`register` の `--dry-run` の対象から `migrate` を外す。`src/exec/commands.ts` と CHANGELOG の 0.10.0 の削除の記述で確認済み。","疑義（1 回目の採点にあり 2 回目で消えたが、本文に残り実装と食い違う）: (1) job の章の「`--worktree` との併用は未対応です」。`src/exec/run/register-command.ts` と `src/job/definition.ts` は併用を扱う。(2) grade の章の「現行の評価対象は Markdown です」と YAML をエラーにする記述。`src/grade/targets.ts` は Markdown と YAML を受け付ける。(3) 安定度の表の `night-orchestrator`。実際の入口は `orchestrator night` で、正本の `src/shared/command-stability.ts` とあわせた見直しが要る。3 点とも DC-002 の修正対象に含め、再評価で確かめる。","直し漏れ（minor）: F001（JSEY の名と実在の PJR-ID の例）、F004・F005・F006（重複と設計の経緯）、F008（本体だけの routine の説明）、F011（`exec stop` の表の `grade run` の止め方）、F012・F013（オプションの表の不足）、F014（0.4.4 の期限の記述）、F015・F016・F017（段落・表・小見出し）、F018（文体の混在）。DC-001 には F005 と F018、DC-004 には F004 と F005 が関わる。","判断が要る F007: `tools/grade/run-per-document.sh` の節の扱い。選択肢は、(1) 本体開発者向けの文書を新設してカタログに加え、ここはリンクだけにする、(2) 既存の本体開発者向け文書へ移す、(3) 本体開発者向けと明記して残す。","判断が要る F003: `exec stop --grade` は実装（`src/grade/interruption.ts`）では評価中の agent を中断するが、`exec-operation-guide` の「走っている自動実行を区切りで止める」は評価中の文書を終えてから抜けると書いている。ガイド側の修正を別タスクで行うか、次の修正の段の対象に加える。","誤検出 F019: 本文の目印はすべてインラインコードの中にある。`cli` の `src/grade/plan.ts` はコードを除いて数えるが、project の `node_modules/specdojo`（0.18.0）の dist にはその処理がない。成果物は直さず、現在の CLI で再評価する。","情報の欠け: 通常の `--commit` の同期が拒まれたときの再 push の上限（最大 3 回）が本書から外れ、参照先の `register-operation-guide` の「専用ブランチへの同期」にも回数の記述がない。どちらかに 1 か所だけ戻す。","完了条件の詳細 `command-reference-9f7234ff11-done-criteria.yaml` は `graded_at` が 1 回目の採点（2026-12-17T04:20:02.251Z）のままで、DC-002 の理由が最新の finding とそろっていない。再評価の後に更新されるかを確かめる。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/command-reference.md --changed-only","status":"passed","summary":"出力は空。最初と verdict の直前の 2 回実行し、どちらも評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/command-reference.md --dependency-changed","status":"passed","summary":"出力は空。最初と verdict の直前の 2 回実行し、依存の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/command-reference.md --incomplete","status":"passed","summary":"出力は空。最初と verdict の直前の 2 回実行し、評価パイプラインの未完了なし"},{"command":"sha256sum ../cli/docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"`c9d594c891863f342232b20508596411077b4aa94e4627b541f634989440c894`。サイドカーの `content_hash` と一致し、review 中の変更なし"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/references/command-reference.md","status":"unchanged","reason":"review タスクのため成果物を変更しない。評価結果・前の段の実行記録・実装との照合だけを行い、対象文書の sha256 が review の前後で同じことを確かめた"}]}
+</specdojo_executor_evidence>

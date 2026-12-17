@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-fz2b-nfr-samples-conciseness
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T20:52:56Z"
   due_on: null
+  completed_at: "2026-12-17T21:10:33Z"
+  conclusion: 手本 2 件の運用・検証の章を減らし、cli の develop へ取り込んだ（e8ad19d）。
 ---
 
 # PJR-FZ2B 非機能の手本 2 件の、運用と検証の章を減らす

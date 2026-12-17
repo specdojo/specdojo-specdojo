@@ -1,0 +1,72 @@
+## レビュー結果: `incomplete`
+
+評価結果は最新です。磨き込みは求めどおりに行われていますが、grade の `done_criteria` は 4 件中 0 件しか満たされていません。このため完了とはしません。
+
+### 1. 評価結果の確認
+
+- `grade list` を `--changed-only`、`--dependency-changed`、`--incomplete` で実行し、どれも出力はありませんでした。前の 2 つは判断の直前にも再実行し、同じ結果でした。
+- 対象文書の sha256 は、サイドカーの `content_hash`（`cbf6c762…`）と一致します。
+- `verdict` は `needs-work`、`score` は 88（前回 75）です。finding は blocker 0 件、major 2 件、minor 10 件、note 0 件です（`graded_at`: 2026-12-17T00:17:56.707Z）。
+
+### 2. 判断根拠
+
+**比較した版**: 直す前の版には `node_modules/specdojo` の同名ファイルを使いました。その sha256 は前回の採点の `content_hash`（`9a3ffea0…`）と一致します。
+
+**実装・正本と合っていた箇所**
+
+| 直した箇所 | 照合先 |
+| --- | --- |
+| sync ブランチ 4 本の構成と範囲、lease を統合しないこと | `src/shared/register-branch.ts`、設定リファレンス |
+| `main` への push を拒む検査の入口と引数、終了コード 1 | `templates/lefthook/tools/specdojo-pre-push.mjs`（コードの読み取りのみ） |
+| `Refs: <project-id>:<item-id>` の形 | `docs-structure-guide` |
+| 配布の workflow が `branch-check`・`branch-guard` を含まないこと | `templates` と `.github` の検索 |
+| プロダクト側の `feature/<topic>` を送れること | `src/git/guarded-push.ts` |
+| bypass を置かず exec の成果も Pull Request で統合すること | [[prj-0001:pjr-2tx0-register-branch-remote-ssot]] の決定 |
+
+**決まりの意味と情報の欠落**
+
+- 決まりの意味を変えた箇所は、下の F011 のほかに見つかりませんでした。
+- 削った CLI の挙動（`pull --rebase`、ロック、個票の転送、取り込み）は、[[specdojo:register-operation-guide]] にあります。判断に要る情報の欠落も見つかりませんでした。
+- 改名した見出しの旧名を参照する箇所は、`cli` の docs・src・tests にありませんでした。
+
+**変更範囲と検証**: 前段の evidence では、変更は対象文書 1 件だけで、読んだ範囲の適用された検査は成功しています。
+
+**完了を妨げる理由**: grade は DC-001〜DC-004 をすべて `unsatisfied` と判定しています。ガイド側だけの問題ではなく、F010・F011・F005・F006・F007 など対象文書の中で直せるものが残っています。
+
+### 3. 未充足事項・改善指示
+
+**直し漏れ（対象文書で直せる）**
+
+- **F011（DC-002）**: 形の検査は登録簿のブランチだけが対象です。`push-check.ts` の `shapeViolations` は、exec-events と routine では何も調べません。「範囲の外のファイルは全 sync ブランチ、形の違反は登録簿のブランチ」と書き分けてください。
+- **F004**: `sync` の手順の参照先に、[[specdojo:command-reference]] の `routine` を加えてください。登録簿運用ガイドは専用ブランチを 2 本としか説明していません。
+- **F005・F006（DC-004）**: 「昇格方式の適用開始」の言い直しをまとめてください。`preview_branch` の説明は、表の 1 項目と参照にしてください。
+- **F008**: 複数人運用の層3に、取り込みの merge の commit は通常の Pull Request で `develop` へ入ることを足してください。
+- **F010（DC-001）**: 「長期間保持しません」を、判定できる契機に変えてください。
+- **F012**: 統合ブランチを直接送れる範囲を、複数人運用の保護条件と両立するように書いてください。単独運用に限る旨の明記が案です。
+
+**ほかの文書の直し漏れ（`branch-workflow-guide`）**
+
+- **F001・F009（major）**: 統合専用の GitHub App または service account を bypass actor にする記述は、PJR-2TX0 で置き換えられた古い方式です。対象文書が正しいため、ガイドを直してください。
+- **F003**: 複数人運用でローカルの `develop` を `git push` する手順を、リモートを取り込んで一致を確かめる手順に直してください。
+
+**判断が要る**
+
+- **F002**: 別リポジトリ構成のプロダクト側で、`develop` 1 本を (a) 必須とするか、(b) 推奨とし例外を書くか。
+- **F007（DC-003）**: 複数人運用の exec の成果を Pull Request にする経路。案は、merge せずに残した exec ブランチを push して作る手順です。対象文書とガイドのどちらに書くかも決めます。
+- **F007 の関連**: その Pull Request の merge 条件を (a) 必須 CI だけにするか、(b) 承認 1 件以上も求めるか。
+
+**誤検出**: ありません。F001・F009 は指摘自体は正しく、直す先がガイド側です。
+
+### 4. approach に応じた確認
+
+- `rulebook`・`recipe`・`sample` は `_MISSING_` です。前段の result に、`standard-authoring-standard` と既存の章構成に従ったことが記録されています。型の整備は不要と見ます。
+- 前段は、宣言された範囲の外の文書や実装も読み取り専用で参照し、その旨を記録しています。この review も、フェーズ説明が求める実装・正本との照合のため、同様に参照しました。
+
+### 5. 確認できなかった範囲
+
+- `cli` リポジトリの Git 履歴と作業ツリーの状態は、承認が必要なため見ていません。差分は配布物との比較で、変更範囲は前段の evidence で確かめました。
+- `main` への push を拒む確認例は実行していません。人による 1 回の確認が残っています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の verdict は incomplete。評価結果は最新（--changed-only・--dependency-changed・--incomplete はすべて出力なし、前の 2 つは判断直前にも再確認、対象文書の sha256 は content_hash cbf6c762… と一致）。grade は needs-work、score 88（前回 75）、blocker 0 / major 2 / minor 10 / note 0、`done_criteria` は 4 件中 0 件充足。判断根拠: 直す前の版（node_modules/specdojo の配布物、sha256 が前回の採点の content_hash 9a3ffea0… と一致）と比べ、sync ブランチ 4 本の構成、main への push を拒む入口、Refs の修飾形、配布の workflow の範囲、guarded-push の範囲、PJR-2TX0 の決定と合うことを確かめた。F011 のほかに決まりの意味の変更は見つからず、削った CLI の挙動は登録簿運用ガイドにあり、判断に要る情報の欠落も見つからなかった。前段の evidence では変更は対象文書 1 件だけ。完了を妨げる理由: grade が DC-001〜DC-004 をすべて unsatisfied と判定し、F005・F006・F007・F010・F011 など対象文書の中で直せるものが残る。分類: 直し漏れは対象文書側が F004・F005・F006・F008・F010・F011・F012、branch-workflow-guide 側が F001・F009・F003。判断が要るものは F002・F007。誤検出はなし。approach の確認: rulebook・recipe・sample は `_MISSING_` で、standard-authoring-standard と既存の章構成に従ったことが前段の result に記録されている。型の整備は不要と見る。確認できなかった範囲: cli リポジトリの Git 履歴と作業ツリーの状態（承認が必要なため。差分は配布物との比較、変更範囲は前段の evidence で確認）、main への push を拒む確認例の実行（コードの読み取りのみ）。completion_status の complete は review 作業の完了を示し、タスクの verdict は incomplete。","handoff":["verdict: incomplete。grade の `done_criteria` は DC-001〜DC-004 がすべて unsatisfied（4 件中 0 件充足）。","直し漏れ F011（DC-002）: sync ブランチの形の検査は登録簿のブランチだけが対象（cli:src/register/push-check.ts の shapeViolations）。「範囲の外のファイルは全 sync ブランチ、形の違反は登録簿のブランチ」と書き分ける。","直し漏れ F004: sync の手順の参照先に specdojo:command-reference の `routine` を加える。登録簿運用ガイドの「専用ブランチへの同期（v0.10.0）」は 2 本の説明のまま。","直し漏れ F005・F006（DC-004）: 「昇格方式の適用開始」の言い直しをまとめ、`preview_branch` の説明は送れる範囲の表の 1 項目と設定リファレンス・コマンドリファレンスへの参照にする。","直し漏れ F008: 複数人運用の層3の統合方法に、取り込みの merge の commit は通常の Pull Request で develop へ入ることを足す。","直し漏れ F010（DC-001）: 「独立に長期間保持しません」を判定できる契機に変える。例: ほかの project が同じ共通ファイルの変更を始める前に main を経由して同期する。","直し漏れ F012: 対話型オーケストレーターが統合ブランチを直接送れる範囲を、複数人運用の保護条件と両立するように書く。案は単独運用に限る旨の明記。","ほかの文書の直し漏れ F001・F009（major）: cli:docs/ja/specdojo/guides/branch-workflow-guide.md の「CODEOWNERS と branch protection を設定する」にある、統合専用の GitHub App または service account を bypass actor にする記述は、PJR-2TX0 の決定で置き換えられた古い方式。標準が正しいためガイドを直す。","ほかの文書の直し漏れ F003: 同ガイドの「通常の作業ツリーで開始する」は、複数人運用でローカルの develop を git push する手順のまま。リモートを取り込み、未 push の commit がないことを確かめる手順へ直す。","判断が要る F002: 標準は別リポジトリ構成のどちらのリポジトリも統合ブランチを develop 1 本とし、branch-workflow-guide の「プロダクトリポジトリの統合先を指定する」はブランチ戦略を求めない。選択肢: (a) develop 1 本を必須とし、ガイドを改める。(b) プロダクト側は推奨とし、標準に例外を書く。","判断が要る F007（DC-003）: 複数人運用の exec の成果を Pull Request にする経路が本文にも参照先にもない。案は、merge せずに残した exec ブランチを push して Pull Request を作る手順。標準とガイドのどちらに書くかも決める。","判断が要る（F007 の関連、前段からの継続）: 複数人運用の exec の Pull Request の merge 条件。選択肢: (a) 必須 CI だけ。(b) 承認 1 件以上も求める。","前段からの継続: 標準に載せた main への push を拒む確認例（node tools/specdojo-pre-push.mjs --protect-main）は未実行。人が 1 回実行して確認する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/git-branching-standard.md --changed-only","status":"passed","summary":"出力なし。判断直前の再実行も出力なし（評価結果は最新）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/git-branching-standard.md --dependency-changed","status":"passed","summary":"出力なし。判断直前の再実行も出力なし（評価コンテキストの変化なし）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/git-branching-standard.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了）"},{"command":"sha256sum node_modules/specdojo/docs/ja/specdojo/standards/git-branching-standard.md ../cli/docs/ja/specdojo/standards/git-branching-standard.md","status":"passed","summary":"直す前の版は前回の採点の content_hash、現在の版は今回の content_hash と一致"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,26 @@
+対象の 3 文書、安定度の表のコード、個票を直しました。採点のやり直しと親の検証は、まだ結果が出ていません。
+
+**変更ファイル**
+- `cli:docs/ja/specdojo/references/command-reference.md`
+- `cli:docs/ja/specdojo/guides/register-operation-guide.md`
+- `cli:docs/ja/specdojo/guides/exec-operation-guide.md`（`reopen` の後の run を説明する 1 段落だけ）
+- `cli:src/shared/command-stability.ts`（実在しない `night-orchestrator` を削除）
+- `cli:tests/src/shared/command-stability.test.ts`（表のコマンドが CLI に実在することを確かめるテストを追加。executor では未実行）
+- 個票 `pjr-4srv-docs-round2-reference-register.md`（作業内容・対応結果・関連ドキュメント）
+
+**指摘の扱い**
+- 直さなかったのは次のとおりです。理由や選択肢は個票の対応結果に書きました。
+  - 判断が要る指摘が 2 件（監視 4 節の分割、`run-per-document.sh` の節の置き場）
+  - 誤った指摘が 1 件（`command-reference` の F019）
+  - 対象外の文書に原因がある指摘が 1 件（同 F003）
+  - `grade` のオプション表の追加（同 F017 の一部。小見出しは追加）
+- 上記以外の指摘は直しました。
+
+**後始末**
+- `tmp/cmdref.py` が空のまま残っています。置き換え用に作りましたが、`python3` の実行も `rm` も承認が要るため、使わずに中身だけ空にしました。git の管理外なので commit には入りません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"command-reference と register-operation-guide の採点の指摘を実装と正本に照らして直し、exec-operation-guide の reopen の後の run の説明を 1 段落直した。command-stability.ts から実在しない night-orchestrator を除き、表の名前が CLI に実在することを確かめるテストを足した（executor では未実行）。個票の作業内容・対応結果・関連ドキュメントを埋めた。採点のやり直しはオーケストレーターが流すため open のまま残した。","handoff":["判断が要る指摘: register-operation-guide の F006（major）。「止まった実行を見張る」から「判断が要る止まりの診断案」までの 4 節を「実行の見張りガイド」へ分けるか、今の置き場を保つか。分ける場合はカタログへの文書の追加と、`command-reference`・`routine-operation-guide`・`exec-config-guide` の参照の更新が要る。","判断が要る指摘: command-reference の F007（minor）。`tools/grade/run-per-document.sh` の節を本体の開発者向けの文書へ分けるか、今の置き場を保つか。分ける場合はカタログへの文書の追加が要る。","対象外で見つけた誤り（未修正）: `exec-operation-guide` の「走っている自動実行を区切りで止める」は `grade run` が評価中の文書を終えてから抜けると書くが、実装は評価中の agent を中断する。","対象外で見つけた誤り（未修正）: `plan-result-lifecycle-guide` に、`reopen` の後に次の `exec plan` が新しい run を作るという記述が残る。","command-reference の F019（未解決の目印）は誤った指摘。該当箇所はインラインコードの中の記法の説明で、今の grade の検査は数えない。","採点のやり直しはオーケストレーターが流す。CHANGELOG の文案は個票の「CHANGELOG に書く事項」にある。","後始末: project の worktree の `tmp/cmdref.py` が空のまま残っている。`rm` に承認が要り、executor では消せなかった。git の管理外で commit には入らない。"],"validations":[{"command":"npx prettier --write（変更した cli の 5 ファイルと個票）","status":"passed","summary":"変更した 6 ファイルを整形した"},{"command":"npx markdownlint（変更した Markdown 4 ファイル）","status":"passed","summary":"整形の後に実行し、指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"カタログはすべて OK。`based_on` を検証する文書が見つからない WARN が多数出たが、今回の変更はカタログにも `based_on` にも触れていない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票は wikilink とパス表記だけで書いた","reason":"project の package.json にこの script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -1,10 +1,10 @@
-# yaml-language-server: $schema=../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-done-criteria.schema.yaml
+# yaml-language-server: $schema=../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-done-criteria.schema.yaml
 id: specdojo:job-definition-standard-grade-criteria
 document: specdojo:job-definition-standard
 path: ../specdojo-cli/docs/ja/specdojo/standards/job-definition-standard.md
-graded_at: "2026-12-16T16:12:10.931Z"
+graded_at: "2026-12-17T00:28:33.848Z"
 graded_by: opus-review-executor
-content_hash: 1c0f6ad4d83ccd180a2a43e48908a76c4ab7a9a5db42b9cb2f3133501c8726e1
+content_hash: 71ec7dd3c644b7a681e720fea08bac929a8c792e68eb2eaa20956853f3dfceb8
 summary:
   satisfied: 1
   unsatisfied: 3
@@ -15,25 +15,27 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-kata-conformance
-    status: unsatisfied
-    reason: 129行目の「第3.7節に従う」が、記述標準の禁止する章番号だけの参照である。schema で検証できる制約の再掲も記述標準に反する。
+    status: satisfied
   - id: DC-002
     text: 記述が今の実装・schema・ほかの正本と食い違わないこと
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
     status: unsatisfied
-    reason: "`--executor-by` が常に Job の指名より優先するという記述と、review 宣言つき Job の dry-run で nickname とコマンドを確認できるという記述が、現在の実装と食い違う。"
+    reason: >-
+      template 値の参照先を `task` 全体とする記述が実装の展開範囲より広く、`--reporter-by` が `task.analysis` のない command Job で失敗する条件も書かれていない。記述例には
+      `routine-operation-guide` が grade Job の前提とする `partial_exit_code: 2` がない。
   - id: DC-003
     text: 読み手が、目的の作業や判断を本文と参照先だけで終えられること
     roles:
       - BA
     viewpoint: vp-ux-readability
-    status: satisfied
+    status: unsatisfied
+    reason: "`task.steps` の Job では段の出力が analysis reporter へ渡らないことが本文にも参照先にもなく、記述例のままでは一部の文書が失敗したときに analysis が動かない。"
   - id: DC-004
     text: 同じ説明を 2 か所に持たず、正本への参照にしていること
     roles:
       - ARC
     viewpoint: vp-arc-conciseness
     status: unsatisfied
-    reason: 決定論的手順を `task.description` に書かないという判断を5か所で言い直し、nickname 書式や値の範囲を schema への参照にせず再掲している。
+    reason: 手順を `task.description` へ書かないこと、reporter なしの指名の禁止、Job の分割で順序を表さないことを、規範本体・判定基準の表・禁止事項で言い直している。

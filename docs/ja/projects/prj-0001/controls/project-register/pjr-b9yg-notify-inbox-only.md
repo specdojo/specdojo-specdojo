@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T21:33:01Z"
@@ -48,14 +48,64 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                       | 担当               | 状態 | メモ                                                                                                 |
+| --- | ------------------------------------------------------------------------------------------ | ------------------ | ---- | ---------------------------------------------------------------------------------------------------- |
+| 1   | 依頼の判定（受信箱とほかの人の起票）と `register changes --only requests` を足す           | DEV（executor）    | done | `cli:src/register/requests.ts`・`changes-command.ts`・`changes.ts`                                   |
+| 2   | `orchestrator attach` に `--notify <requests\|all>`・`--fetch-interval` と通知の文面を足す | DEV（executor）    | done | `cli:src/orchestrator/attach.ts`・`attach-notify.ts`・`attach-watch*.ts`・`commands/orchestrator.ts` |
+| 3   | 専用ブランチの取り込み（リモート追跡の ref だけを、記帳と同じロックの中で進める）          | DEV（executor）    | done | `cli:src/orchestrator/attach-fetch.ts`・`shared/register-branch.ts`                                  |
+| 4   | テストを足す                                                                               | DEV（executor）    | done | 結合テスト 2 本と `attach.test.ts`。型検査・テスト・lint は親の検証で確かめる                        |
+| 5   | 文書（`command-reference`・2 つのガイド）を合わせる                                        | DEV（executor）    | done | 指示の本文は変えず、文案を対応結果に書いた                                                           |
+| 6   | 実際の TUI での確かめ                                                                      | オーケストレーター | open | executor は TUI と実のリモートを動かせないため。対応結果の「残る確かめ」を参照                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+完了条件の「依頼」を、受信箱に新しく載った項目と、同じ project へほかの人が新しく起票した項目として実装した。
+
+- `register changes --only requests`: 依頼だけを一覧にし、`source` の列で受信箱（`inbox from <起票元>`）とほかの人の起票（`other author`）を分ける。ほかの変化は `Other changes not listed: N (new …, transition …)` の 1 行で示し、JSON は `only`・`counts`（`total`・`inbox`・`other_author`）・`other_changes`・`projects[].author_check`・`requests` を持つ。両方に当てはまる項目は 1 件で、`inbox` に数える。`--only` を省いたときの出力と終了コードは変えていない。カーソルは今と同じく読んだ位置まで進み、`--no-ack` では進まない。ほかの値は終了コード 1。
+- ほかの人の起票: 個票か event のファイルを最初に足した commit の作成者のメール（`git log --diff-filter=A`、前に読んだ commit から後に絞り、無ければ全履歴）を、手元の `user.email` と比べる（大文字と小文字は区別しない）。題を変えて個票の名前が変わっても、最初に足した人を見る。`user.email` が無いときは stderr に 1 行案内し、受信箱だけを数える。メールと名前は比べるためだけにメモリに持ち、結果・一覧・JSON・カーソル・案内のどれにも出さない。監視のプロセスは、同じ項目の作成者を 2 回読まない。
+- `orchestrator attach --notify <requests|all>`: 省いたときは、`coordinator.manages` を持つ統括が `all`、ほかは `requests`。`requests` では依頼ではない変化だけのときは何も入れず、`--coalesce` も依頼を見つけてから数える。文面は `[specdojo] register に依頼 N 件（受信箱 a・ほかの人の起票 b、<ラベル> N）。読み取りだけ: specdojo register changes --project <id> --only requests` の 1 行で、題・本文・主体を入れない。`all` の文面は変えていない。
+- `--no-notify` と `--notify <値>` の両方を渡したときは、順序によらず、TUI を起動する前に終了コード 1 で止まる（どちらを優先するか分からない指定を黙って受け入れないため）。`--notify` のほかの値と、`--fetch-interval` の誤りも同じ。`--no-notify` では取り込みもしない。`--no-notify` と再開の合図の今の動きは変えていない。
+- 取り込み: `sync`（`register_sync` を含む）の専用ブランチだけを、起動のときと `--fetch-interval`（既定 `5m`、`0` で取らない）ごとに取る。統括では管理する各 project の専用ブランチを取る。`ls-remote` で先端を見て、進んでいるときだけ `fetch --refmap= --no-write-fetch-head --no-tags --no-prune` でオブジェクトだけを取り、`refs/remotes/<remote>/<branch>` は記帳と同じロック（ブランチのロックとリポジトリのロック）の中で `update-ref` の比較つきで進める。待つ間に記帳が先へ進めていれば戻さない。ロックを持ったまま別のロックを待たず、記帳を待たせない。
+- 取り込みの子プロセスは別のセッション（POSIX ではプロセスグループ）で動かし、`GIT_TERMINAL_PROMPT=0`・`GCM_INTERACTIVE=never`・`SSH_ASKPASS_REQUIRE=never` を渡し、SSH のコマンドが `ssh` のときは `-oBatchMode=yes` を足す。1 回の上限は 60 秒で、時間切れと TUI の終わりでグループごと止める。失敗の案内は、新しく失敗し始めた project があるときだけ 1 行出し、Git の出力（URL を含みうる）は入れない。
+- カーソルが無い初回に、すでにリモートにあった項目を新しい変化と数えないよう、最初の確認は最初の取り込みの後に行う。
+
+### 5.2. 成果物
+
+- `cli:src/register/requests.ts`（新規）: 依頼の判定・表の形・`user.email` の案内。
+- `cli:src/orchestrator/attach-fetch.ts`（新規）: 専用ブランチの取り込み。
+- `cli:src/register/changes-command.ts`・`cli:src/register/changes.ts`: `--only requests`、表の描画の共通化。
+- `cli:src/orchestrator/attach.ts`・`attach-notify.ts`・`attach-watch.ts`・`attach-watch-process.ts`・`cli:src/commands/orchestrator.ts`: `--notify`・`--fetch-interval`・文面・既定の解決。
+- `cli:src/shared/register-branch.ts`: `tryInRegisterBranchLocks` と、別のリポジトリの専用ブランチを解決する引数。
+- テスト: `cli:tests/src/register/requests.integration.test.ts`（同じ Git の中のほかの project からの起票、自分の起票、自分の agent の遷移、ほかの人の遷移、題の変更、merge で届いた起票、`user.email` が無い）、`cli:tests/src/orchestrator/attach-fetch.integration.test.ts`（リモートから取り込んで届いたほかの人の起票、ref だけが変わること、`register_sync`、`sync` が無効、取り込みの失敗、時間切れ、記帳との同時の取り込み、端末に認証を求めない環境）、`cli:tests/src/orchestrator/attach.test.ts`（文面、まとめの時間、既定、取り込みの間隔と失敗、`--no-notify` と `--fetch-interval 0`、引数の誤り）、`cli:tests/helpers/register-requests-fixture.ts`。
+- 文書: [[specdojo:command-reference|コマンドリファレンス]] の `register changes`・`orchestrator attach`、[[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]] の「register の変化の通知」、[[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] の `attach` の説明。
+
+### 5.3. 検証
+
+- 型検査・テスト・lint は親の検証で確かめる。executor は Prettier の整形だけを流した。
+- 1 回目の親の検証で、`cli:src/orchestrator/attach-fetch.ts` の git の起動が `gitEnvironment()` から環境を作っておらず、`tests/src/shared/git-environment-isolation.test.ts` が失敗した。起動の環境を `gitEnvironment()` から作り、その上に認証の入力を止める設定を重ねるように直した。同じログでほかの失敗は無かった（1 failed / 6378 passed）。
+
+### 5.4. CHANGELOG に書く事項
+
+```text
+### Changed
+- orchestrator attach: 通知の既定を、通常の project では「依頼」（受信箱に新しく載ったほかの project からの起票と、同じ project へほかの人が起票した項目）だけにしました。統括の project（coordinator.manages を持つ）は今までどおりすべての変化を通知します。今までの通知に戻すには --notify all を付けます。ほかの人の起票は、個票を足した commit の作成者のメールと手元の Git の user.email を比べて見分けます。
+- orchestrator attach: 登録簿の専用ブランチ（sync・register_sync）を、起動のときと --fetch-interval（既定 5m、0 で取らない）ごとにリモートから取ります。更新するのはリモート追跡の ref だけで、認証の入力を端末に求めません。--no-notify では取りません。
+
+### Added
+- register changes --only requests: 依頼だけを一覧にし、ほかの変化は件数だけを示します。
+```
+
+### 5.5. 残る確かめと申し送り
+
+- 実際の TUI での確かめ（オーケストレーター）: `npm run orch:opus:attach` で起動し、自分の記帳では通知が入らないこと、ほかの project からの起票と、別の人（別のメール）が専用ブランチへ push した起票で `register に依頼` の 1 行が入ることを確かめる。
+- オーケストレーターの指示の本文の文案（本文は変えていない）: 「セッションの途中（登録簿の通知）」の行の「`npx specdojo register changes --project <project-id>` で中身を読み」を、「通知の 1 行が示すコマンド（`--only requests` が付くことがある）で中身を読み」に直す。`[specdojo]` で始まる 1 行は「register の変化か依頼の件数を伝える」とする。
+- _ASSUMPTION_: 自分の手元の agent・オーケストレーターの commit は、手元の `user.email` で作られることを前提にしている。exec の agent が別の作成者で commit する設定では、その起票をほかの人の起票と数える。
+- `requests` で通知が入らない間はカーソルが進まないため、監視が読み比べる範囲が少しずつ広がる。作成者は監視のプロセスの中で覚えて 2 回は読まないが、長いセッションで重くなるようなら、依頼ではない変化だけのときにカーソルを進める案を別に検討する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]]: `register changes`・`orchestrator attach` の仕様。
+- [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]]: 「register の変化の通知」の設計。
+- [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]: `attach` の使い方。

@@ -1,0 +1,15 @@
+`cli:docs/ja/specdojo/rulebooks/imp-interface-rulebook.md` の「影響分析サマリ」で、契約互換性・障害波及・連携先調整の 3 観点それぞれに、高・中・低の条件を表で定めました。
+
+- **判定の決め方:** 観点ごとに高・中・低の順に見て、最初に当てはまったものを判定とします。3 観点の最大値を影響度とする規則は変えていません。
+- **既存の互換性を保つが連携先の改修が要る場合:** 連携先調整は、切替日までに改修が要るなら高、後に回せるなら中です。契約互換性は、契約が変わるなら中、変わらないなら低です。
+- **連携は続くが誤った値が波及する場合:** 障害波及は、誤った値のまま対象業務が続くなら高、代替手順により正しい値で続けられるなら中です。
+- **minor の修正:** F003・F004(良い例)と F007(禁止事項の理由)を直しました。F001・F005・F006・F008 は別の箇所で、明らかな誤りでもないため残しています。
+- **sample との照合:** 4 I/F とも、観点別の判定と影響度が sample と一致しました。sample は変えていません。
+
+個票には、作業内容、対応結果、sample の文言を直す案、CHANGELOG の文案を書きました。変更した 2 ファイルの Prettier と markdownlint、および `catalog validate` は通っています。`catalog validate` の警告は、すべて文書が見つからないという内容で、今回の変更によるものではありません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cli:docs/ja/specdojo/rulebooks/imp-interface-rulebook.md` の「影響分析サマリ」で、契約互換性・障害波及・連携先調整の 3 観点ごとに高・中・低の条件を表で定め、判定の順序と、判定が分かれやすい 2 つの場合の当てはめを示した。minor の F003・F004・F007 も修正した。sample の 4 I/F の判定と一致することを確かめ、個票の作業内容・対応結果・関連ドキュメントを更新した。","handoff":["型の grade は executor では起動できないため、run の後にオーケストレーターが行う(個票の作業内容 No 4 は open のまま)。","sample との食い違い: 4 I/F の判定はすべて一致するが、`imp-interface-sample` の尺度の表の文言に差が 3 点ある。sample の側を rulebook に合わせて直す案とする。(1) 契約互換性の低を「契約が変わらない(渡すデータの値や行数だけが変わる場合を含む)」に直す。(2) 障害波及の中に、値に欠落・誤りがあっても代替手順により正しい値で続けられる場合を足す。(3) 連携先調整の中に、改修を切替日の後に回せる場合を足す。直すかどうかはオーケストレーターが決める。","CHANGELOG に書く事項(「変更」): 影響調査(I/F)の rulebook(`imp-interface-rulebook`)で、契約互換性・障害波及・連携先調整の 3 観点それぞれに、高・中・低の条件を定めました。既存の互換性を保つが連携先の改修が要る場合と、連携は続くが誤った値が波及する場合の判定も示しています。3 観点の最大値を影響度とする規則は変わりません(PJR-B8JN)。","minor の F001・F005・F006・F008 は、判定の条件と別の箇所で、明らかな誤りでもないため直していない。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-b8jn-imp-interface-impact-levels.md <repo:cli>/docs/ja/specdojo/rulebooks/imp-interface-rulebook.md","status":"passed","summary":"変更した 2 ファイルを整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-b8jn-imp-interface-impact-levels.md <repo:cli>/docs/ja/specdojo/rulebooks/imp-interface-rulebook.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全カタログが OK。文書が見つからない旨の WARN は今回の変更と無関係"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変更したが、対象リポジトリに script がない","reason":"project リポジトリの `package.json` に `validate:history-links` script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

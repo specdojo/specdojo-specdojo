@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-B8JN",
+  "run_id": "PJR-B8JN-20261217T203114Z-c01fc8fd",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-17T20:32:50.614Z",
+    "completed_at": "2026-12-17T20:35:03.501Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-b8jn-imp-interface-impact-levels.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/specdojo/rulebooks/imp-interface-rulebook.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-b8jn-imp-interface-impact-levels.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/specdojo/rulebooks/imp-interface-rulebook.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": ".../pjr-b8jn-imp-interface-impact-levels.md        | 51 +++++++++++++++++++---\n .../20261217T203114Z-c01fc8fd/pipeline-state.json  | 10 ++---\n 2 files changed, 51 insertions(+), 10 deletions(-)\n[cli]\n.../specdojo/rulebooks/imp-interface-rulebook.md   | 48 ++++++++++++++--------\n 1 file changed, 32 insertions(+), 16 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-b8jn-imp-interface-impact-levels.md <repo:cli>/docs/ja/specdojo/rulebooks/imp-interface-rulebook.md",
+      "status": "passed",
+      "summary": "変更した 2 ファイルを整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-b8jn-imp-interface-impact-levels.md <repo:cli>/docs/ja/specdojo/rulebooks/imp-interface-rulebook.md",
+      "status": "passed",
+      "summary": "指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "全カタログが OK。文書が見つからない旨の WARN は今回の変更と無関係"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "個票を変更したが、対象リポジトリに script がない",
+      "reason": "project リポジトリの `package.json` に `validate:history-links` script がない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-b8jn-imp-interface-impact-levels\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  owner: DEV\n  registered_at: \"2026-12-17T20:25:58Z\"\n  due_on: null\n---\n\n# PJR-B8JN 影響調査（I/F）の型で、観点ごとの影響度の条件を決める\n\n## 1. 概要\n\n採点で needs-work になった、3 観点の高・中・低の条件の混在を直す\n\n## 2. 入力\n\n- 2026-12-18 の採点（kata-regrade-1\n… output omitted …\n合を足す。\n- 連携先調整の中: sample には、改修を切替日の後に回せる場合がない。この場合を足す。\n\n### 5.3. CHANGELOG に書く事項\n\n「変更」に次の文案を足す。\n\n> 影響調査（I/F）の rulebook（`imp-interface-rulebook`）で、契約互換性・障害波及・連携先調整の 3 観点それぞれに、高・中・低の条件を定めました。既存の互換性を保つが連携先の改修が要る場合と、連携は続くが誤った値が波及する場合の判定も示しています。3 観点の最大値を影響度とする規則は変わりません（PJR-B8JN）。\n\n### 5.4. 残課題\n\n- 型の grade は、オーケストレーターが run の後に行う。\n- sample の尺度の表の文言を上の案で直すかは、オーケストレーターが決める。\n\n## 6. 関連ドキュメント\n\n- \\[\\[specdojo:imp-interface-rulebook|影響調査（I/F）作成ルール]]\n- \\[\\[specdojo:imp-interface-sample|影響調査（I/F）サンプル]]"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: specdojo:imp-interface-rulebook\n  type: rulebook\n  deliverable_type: project\n  status: draft\n  recipe: undecided\n  sample: specdojo:imp-interface-sample\n  template: undecided\n---\n\n# 影響調査（I/F）作成ルール\n\nImpact Analysis (Interface) Rulebook\n\n変更要求による I/F への影響を整理し、変更要否・影響度・対応方針・未解決事項を判断する記述基準を定めます。この判断を省くと、連携先の受入れ漏れによる連携停止や、切替直前の互換対応の追加による納期遅延を招くため、着手前に影響範囲と対応の合意を残します。\n\n## 1. 全体方針\n\n- 本書は、変更の着手前に、どの \n… output omitted …\nや調査が必要な事項 | `question` |\n| 対応が遅れると連携先の受入れや納期に影響するおそれがある | `risk` |\n| すでに計画や連携先との調整に支障が出ている | `issue` |\n| 見送り・代替を決めた | `decision` |\n\n## 7. 禁止事項\n\n| 禁止事項 | 理由 |\n| - | - |\n| 実装詳細（SQL 全文、クラス名、API リクエスト構造）を書く | 実装設計の詳細化は扱わないため |\n| 「影響あり」「要対応」だけで判定を済ませる | 影響度を決めた事実と条件を後から確かめられないため |\n| 「影響分析サマリ」の尺度・観点と異なる判定を混在させる | 影響度の比較と件数の集計が成り立たなくなるため |\n| 本文要件と異なる列名で同じ項目を書く（例: 「影響度」の代わりに「優先度」） | 同じ項目を文書の間で照合できなくなるため |\n| 担当・調整先に個人名や連絡先を書く（担当は Role code、調整先は連携先の組織名・システム名で記載する） | 個人情報を残さず、担当者の交代後も読めるようにするため |"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 633 file(s), 137 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 111 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 633 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 9ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schem\n… output omitted …\n.49s (transform 50%, tests 34%, import 14%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.18.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.18.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "`cli:docs/ja/specdojo/rulebooks/imp-interface-rulebook.md` の「影響分析サマリ」で、契約互換性・障害波及・連携先調整の 3 観点ごとに高・中・低の条件を表で定め、判定の順序と、判定が分かれやすい 2 つの場合の当てはめを示した。minor の F003・F004・F007 も修正した。sample の 4 I/F の判定と一致することを確かめ、個票の作業内容・対応結果・関連ドキュメントを更新した。",
+  "completion_status": "complete",
+  "handoff": [
+    "型の grade は executor では起動できないため、run の後にオーケストレーターが行う(個票の作業内容 No 4 は open のまま)。",
+    "sample との食い違い: 4 I/F の判定はすべて一致するが、`imp-interface-sample` の尺度の表の文言に差が 3 点ある。sample の側を rulebook に合わせて直す案とする。(1) 契約互換性の低を「契約が変わらない(渡すデータの値や行数だけが変わる場合を含む)」に直す。(2) 障害波及の中に、値に欠落・誤りがあっても代替手順により正しい値で続けられる場合を足す。(3) 連携先調整の中に、改修を切替日の後に回せる場合を足す。直すかどうかはオーケストレーターが決める。",
+    "CHANGELOG に書く事項(「変更」): 影響調査(I/F)の rulebook(`imp-interface-rulebook`)で、契約互換性・障害波及・連携先調整の 3 観点それぞれに、高・中・低の条件を定めました。既存の互換性を保つが連携先の改修が要る場合と、連携は続くが誤った値が波及する場合の判定も示しています。3 観点の最大値を影響度とする規則は変わりません(PJR-B8JN)。",
+    "minor の F001・F005・F006・F008 は、判定の条件と別の箇所で、明らかな誤りでもないため直していない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-B8JN/20261217T203114Z-c01fc8fd/executor.log",
+      "bytes": 4863,
+      "truncated": false
+    }
+  ]
+}

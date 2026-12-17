@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-w2f6-lp-get-started-refresh
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: rejected
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-17T11:20:34Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T11:26:30Z"
+  conclusion: prj-0002 の PJR-C3PG で扱う
   commit_type: fix
   commit_scope: lp
 ---

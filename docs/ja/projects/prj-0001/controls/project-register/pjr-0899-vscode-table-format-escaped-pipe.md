@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -48,8 +48,22 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- `vscode:src/markdown-table.ts`: 直前に `\` がない `|` だけを列の区切りとした。セルの分割、行の末尾の `|` の除去、表の行の判定（区切りの数え方）に同じ規則を使う。区切りの行は、`\` を含む行をもともと対象外にしており、セルの分割も新しい規則に従う。
+- `vscode:test/markdown-table.test.ts`: wikilink の表示名、1 つのセルの複数の `\|`（見出しと本文）、末尾のセルの `\|`、表の行と区切りの行の見分けのテストを追加した。整形できる例は、2 回整形しても結果が変わらないことも確かめる。今のテストの期待値は変えていない。
+- 依存・`package.json`・保護された設定は変えていない。型検査・テスト・lint は親の検証で確かめる。
+
+_ASSUMPTION_: `\\|`（`\` が 2 つ続く場合）の `|` も、直前が `\` なのでセルの中身として扱う。`\` の数の偶奇は見ない。完了条件に定めがないため、完了条件の `\|` の扱いをそのまま当てはめた。
+
+拡張の `CHANGELOG.md` の `Unreleased` に書く文案（`CHANGELOG.md` は変えていない）は次のとおり。
+
+```markdown
+### 1.3. Fixed
+
+- Markdown 表の整形が、セルの中のエスケープした `\|`（wikilink の表示名の区切りなど）を列の区切りとして扱い、表を壊す問題を直した。
+```
+
+拡張のリリースの時期は、利用者に確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-0144-fmt-md-table-vs-code|PJR-0144 fmt-md-table を VS Code 拡張へ統合]]: 表の整形を拡張に入れた項目。

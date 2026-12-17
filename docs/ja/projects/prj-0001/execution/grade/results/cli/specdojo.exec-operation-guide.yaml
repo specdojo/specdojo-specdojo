@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/exec-operation-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-17T12:34:07.130Z"
+score: 94
+graded_at: "2026-12-17T20:03:38.070Z"
 graded_by: opus-review-executor
-content_hash: ed03a9bc4c8c8f4db719d4d5d73ca94e472567b1d02f73f06dbb7fdcc9871528
+content_hash: 8a2a35a7b07559d678eda702ca027e7d28bd7bb3c7039cea20aa0800f1949d42
 source_hashes:
   catalog-entry: 83ed3f4e3e90859ade8940854f1ebc4948bf7a9c61a044fff5e53ed8569d1552
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -27,7 +27,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 75
+    score: 88
   architecture:
     score: 92
   usability:
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -121,29 +121,10 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 10
+  minor: 8
   note: 1
 findings:
   - id: F001
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 737
-    anchor: >-
-      単独で流している `grade run` は、project 全体の指示では止まりません。`exec stop --grade <run-id>` で止めます（予約の列の段なら `--queue`
-      で止まります）。評価中の文書を終えてから、済んだ文書の分を取り込んで終了コード 76 で抜け、同じ `--run-id` の再実行で残りから続きます。待てないときは Ctrl-C（SIGINT）か SIGTERM
-      で、評価中の文書を捨てて同じく取り込んでから止められます。2 回目の合図は取り込みを待たずに抜けますが（取り込みの途中を除く）、その場合も同じ `--run-id` の再実行で取り込みと再開ができます。詳細は
-      [[specdojo:command-reference|コマンドリファレンス]] の「grade」を参照してください。
-    message: >-
-      本書は `exec stop —grade ＜run-id＞` を「評価中の文書を終えてから」抜けるとし、待てないときだけ Ctrl-C で評価中の文書を捨てるとするが、specdojo:command-reference
-      の「grade」の表は同じ指示を「評価中の agent と空き枠待ちを中断し、完了した結果を取り込む」とし、`src/grade/interruption.ts` も停止の指示で実行中の agent
-      を中断する。評価中の文書は破棄され再実行で評価し直されると直し、Ctrl-C との使い分けの説明を改める。
-    message_ja: >-
-      本書は `exec stop —grade ＜run-id＞` を「評価中の文書を終えてから」抜けるとし、待てないときだけ Ctrl-C で評価中の文書を捨てるとするが、specdojo:command-reference
-      の「grade」の表は同じ指示を「評価中の agent と空き枠待ちを中断し、完了した結果を取り込む」とし、`src/grade/interruption.ts` も停止の指示で実行中の agent
-      を中断する。評価中の文書は破棄され再実行で評価し直されると直し、Ctrl-C との使い分けの説明を改める。
-    cause:
-      type: document
-  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 349
@@ -151,6 +132,7 @@ findings:
       オーケストレーターが行う `release` などは `--by specdojo-orchestrator` で記帳できます。`exec` の `--by` は、名簿の人・agent と、`register` と同じ予約
       actor（`SpecDojo`・`specdojo-orchestrator`・`night-orchestrator`）を受け付けます。`coordinator-orchestrator` は `register`
       専用で、`exec` の `--by` では拒否します。
+    quote: オーケストレーターが行う `release` などは `--by specdojo-orchestrator` で記帳できます。
     message: >-
       `—by` が受け付ける予約 actor と `coordinator-orchestrator` の拒否は、specdojo:command-reference
       の「exec」の記帳コマンドの説明と同じ内容である。`specdojo-orchestrator` で記帳できることだけを残し、受け付ける名前の一覧は参照に置き換えられる。
@@ -159,7 +141,7 @@ findings:
       の「exec」の記帳コマンドの説明と同じ内容である。`specdojo-orchestrator` で記帳できることだけを残し、受け付ける名前の一覧は参照に置き換えられる。
     cause:
       type: document
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 508
@@ -169,6 +151,7 @@ findings:
       で実行します。片方だけ指定した場合、もう一方は `stage_role` による自動選択で決まります。reporter が scaffold 済みの result を記入するため、`--plan` では frontmatter
       に `task_id` を持つ plan が必要です。`--by` に `stage_role` を持つ pipeline 用 agent を指定すると、result 未記入の blocked
       にはせず、`--executor-by` / `--reporter-by` を使うよう案内するエラーで実行前に拒否します。
+    quote: schedule に `agent_pipeline` を持たない plan
     message: >-
       `exec run —plan` / `—deliverable` の2段階実行の条件、`task_id` の要件、`—by` に pipeline 用 agent
       を渡したときの拒否は、specdojo:command-reference の「exec」の説明とほぼ同文である。trial の `—base`
@@ -179,32 +162,12 @@ findings:
       の解決と互換性確認の段落も「agent比較trial」と重なる。使う場面と例だけを残し、オプションの仕様は参照に置き換えられる。
     cause:
       type: document
-  - id: F004
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 365
-    anchor: >-
-      成果物の不足を executor に直させる場合は `--resume-from executor` を付けます。対象は executor が `succeeded` で、reporter
-      が未完了または統合段（commit・検査・merge）で止まった pipeline と、approach の必須項目（`condense_records` など）を欠いた報告として runner が executor
-      の段で止めた pipeline に限ります。既存 run の executor 試行回数を増やし、`blocked` からの再開は `unblock` イベントを記録します。統合段から戻す場合は、executor
-      を起動する前に統合先（project は root の現在ブランチ）を exec branch と worktree へ取り込むため、統合先で直した不具合を worktree で `git merge` せずに受け取れます。未
-      commit の変更と run の記録は取り込みの前に控えて戻し、戻せない場合は取り込み前へ戻して停止します。統合段の block 理由と result には、失敗した操作のメッセージと、この再開と統合だけの再試行（`exec
-      resume --task <id>`）の 2 つの次の操作を記録します。統合が成功済みの run、一部のリポジトリを統合済みの run、exec branch が merge 済みの run、worktree が merge
-      の途中の run（中止すると stage 済みの変更を失うため）、executor 未成功、pipeline 以外、`executor` 以外の値は理由を表示して停止します。この指定には `--task`
-      が必要で、`--due` とは併用できません。
-    message: >-
-      schedule の `—resume-from executor` の対象状態、試行回数と `unblock` イベントの記録、統合先の取り込み、拒否する run の一覧は、specdojo:command-reference
-      の「exec」の `exec resume —task` の説明とほぼ同じである。どちらか一方を正本にし、もう一方は使う場面と参照だけにまとめられる。
-    message_ja: >-
-      schedule の `—resume-from executor` の対象状態、試行回数と `unblock` イベントの記録、統合先の取り込み、拒否する run の一覧は、specdojo:command-reference
-      の「exec」の `exec resume —task` の説明とほぼ同じである。どちらか一方を正本にし、もう一方は使う場面と参照だけにまとめられる。
-    cause:
-      type: document
-  - id: F005
+  - id: F003
     severity: minor
     rule: vp-arc-single-responsibility
     line: 777
     anchor: "## 4. register の todo から approach で成果物・kata を作る・直す手順"
+    quote: register の todo から approach で成果物・kata を作る・直す手順
     message: >-
       「register の todo から approach で成果物・kata を作る・直す手順」は、起票、approach
       の選択、文脈の記入から確定までを扱う成果物作成者向けの手順で、実行の監視・復旧という本書の中心と独立して参照・更新できる。この章全体を境界候補として独立した guide
@@ -215,32 +178,32 @@ findings:
       へ分け、本書には経路選択からの参照だけを残すことを検討する。分割時は本書の「この文書で分かること」と、この章を参照するガイドの更新が要る。
     cause:
       type: document
-  - id: F006
+  - id: F004
     severity: minor
     rule: vp-qe-done-criteria
-    line: 737
+    line: 524
     anchor: >-
-      単独で流している `grade run` は、project 全体の指示では止まりません。`exec stop --grade <run-id>` で止めます（予約の列の段なら `--queue`
-      で止まります）。評価中の文書を終えてから、済んだ文書の分を取り込んで終了コード 76 で抜け、同じ `--run-id` の再実行で残りから続きます。待てないときは Ctrl-C（SIGINT）か SIGTERM
-      で、評価中の文書を捨てて同じく取り込んでから止められます。2 回目の合図は取り込みを待たずに抜けますが（取り込みの途中を除く）、その場合も同じ `--run-id` の再実行で取り込みと再開ができます。詳細は
-      [[specdojo:command-reference|コマンドリファレンス]] の「grade」を参照してください。
+      | `reporter-attempt-<n>.stdout.log` / `reporter-attempt-<n>.stderr.log` | 失敗した reporter の形式試行別の生出力（秘匿値は伏せ字化、各ストリーム
+      64KiB で切り詰め）      |
+    quote: 失敗した reporter の形式試行別の生出力
     message: >-
-      完了条件 DC-002（実装・ほかの正本と食い違わないこと）は `exec stop —grade`
-      の停止動作の記述が、DC-004（同じ説明を2か所に持たないこと）はコマンドリファレンスと重なるオプション仕様が満たしていない。前回の major の理由だった kata
-      の新規作成手順の欠落（DC-003）は解消し、残りは局所の修正で済むため severity を下げる。
+      完了条件 DC-002（実装・ほかの正本と食い違わないこと）は、reporter の stderr ログを失敗時だけとするファイル表の記述が、成功時の空でない stderr も保存する実装と
+      specdojo:exec-config-guide に合わず、満たしていない。DC-004（同じ説明を2か所に持たないこと）も、予約 actor の一覧と `exec run —plan` / `—deliverable`
+      の仕様がコマンドリファレンスと重なり、満たしていない。前者は表の修正、後者は参照への置き換えで満たせる。
     message_ja: >-
-      完了条件 DC-002（実装・ほかの正本と食い違わないこと）は `exec stop —grade`
-      の停止動作の記述が、DC-004（同じ説明を2か所に持たないこと）はコマンドリファレンスと重なるオプション仕様が満たしていない。前回の major の理由だった kata
-      の新規作成手順の欠落（DC-003）は解消し、残りは局所の修正で済むため severity を下げる。
+      完了条件 DC-002（実装・ほかの正本と食い違わないこと）は、reporter の stderr ログを失敗時だけとするファイル表の記述が、成功時の空でない stderr も保存する実装と
+      specdojo:exec-config-guide に合わず、満たしていない。DC-004（同じ説明を2か所に持たないこと）も、予約 actor の一覧と `exec run —plan` / `—deliverable`
+      の仕様がコマンドリファレンスと重なり、満たしていない。前者は表の修正、後者は参照への置き換えで満たせる。
     cause:
       type: document
-  - id: F007
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 524
     anchor: >-
       | `reporter-attempt-<n>.stdout.log` / `reporter-attempt-<n>.stderr.log` | 失敗した reporter の形式試行別の生出力（秘匿値は伏せ字化、各ストリーム
       64KiB で切り詰め）      |
+    quote: 失敗した reporter の形式試行別の生出力
     message: >-
       run ディレクトリのファイルの表に、失敗した親検証の出力 `parent-validation-attempt-＜n＞-＜id＞.log` がない。reporter
       のログも失敗時だけとしているが、`src/exec/evidence.ts` は成功した reporter の空でない stderr も保存する。specdojo:exec-config-guide の「evidence
@@ -251,7 +214,7 @@ findings:
       とログの引き渡し方針」はファイルごとの内容の正本を本書としているため、表に加える。
     cause:
       type: document
-  - id: F008
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 667
@@ -262,6 +225,7 @@ findings:
       agent の変更が同じなら、同期によって agent 側の差分は解消され、その変更を理由に再び block されません。両者が異なり同じ箇所で競合する場合は、同期を巻き戻して register
       の状態を変えずに再開を拒否し、統合先には人が適用した内容、worktree には agent の提案内容をそれぞれ保持します。申し送りを適用せず保護対象差分を残したまま再開した場合、executor
       が完了しても統合前の保護検査で再び block し、worktree を保持します。
+    quote: 申し送りの設定変更を人または orchestrator が統合先へ適用し
     message: >-
       `agent-config-write` で止まった場合に申し送りの設定変更を統合先へ適用するとだけあり、そのための `specdojo exec handoff apply —project ＜project-id＞
       —register ＜PJR-ID＞` が本書のどこにもない。specdojo:command-reference と specdojo:exec-config-guide が案内する標準の手段なので、コマンドか参照を加える。
@@ -270,7 +234,7 @@ findings:
       —register ＜PJR-ID＞` が本書のどこにもない。specdojo:command-reference と specdojo:exec-config-guide が案内する標準の手段なので、コマンドか参照を加える。
     cause:
       type: document
-  - id: F009
+  - id: F007
     severity: minor
     rule: vp-ux-readability
     line: 365
@@ -283,6 +247,7 @@ findings:
       resume --task <id>`）の 2 つの次の操作を記録します。統合が成功済みの run、一部のリポジトリを統合済みの run、exec branch が merge 済みの run、worktree が merge
       の途中の run（中止すると stage 済みの変更を失うため）、executor 未成功、pipeline 以外、`executor` 以外の値は理由を表示して停止します。この指定には `--task`
       が必要で、`--due` とは併用できません。
+    quote: 成果物の不足を executor に直させる場合は `--resume-from executor` を付けます。
     message: >-
       `—resume-from executor` の段落が、対象となる状態、記録するイベント、統合先の取り込み、block 理由の記録、拒否する条件を1段落で述べており、自分の run
       が対象かを判断しにくい。使える条件と拒否される条件を箇条書きか表に分ける。
@@ -291,7 +256,7 @@ findings:
       が対象かを判断しにくい。使える条件と拒否される条件を箇条書きか表に分ける。
     cause:
       type: document
-  - id: F010
+  - id: F008
     severity: minor
     rule: vp-ux-readability
     line: 661
@@ -302,6 +267,7 @@ findings:
       executor の報告を未完了（`completion_status: incomplete`）として executor 段を `blocked` にし、reporter と統合へ進みません。register 項目は
       `waiting` に戻り、足りない対象と再開コマンドが `block_reason` に残ります。worktree と未コミット成果は保持されるため、`--force-restart` で破棄せず、`--resume
       --resume-from executor` で executor を再開できます。この検査は rate limit、crash、手動停止のいずれから executor 段を再開した場合も同じです。
+    quote: 中断した executor を再実行するとき、runner は再開前から worktree に存在する変更パスを prompt へ添え
     message: >-
       中断した executor の再開時の target の検査について、この段落と次の段落が、申告の要件、未完了時の遷移、`targets`
       がない場合の下限、下限から外す条件、記録がない場合の扱いを続けて述べており、利用者が取る対応を拾いにくい。検査の条件と、止まったときの対応を分けて示す。
@@ -310,7 +276,7 @@ findings:
       がない場合の下限、下限から外す条件、記録がない場合の扱いを続けて述べており、利用者が取る対応を拾いにくい。検査の条件と、止まったときの対応を分けて示す。
     cause:
       type: document
-  - id: F011
+  - id: F009
     severity: note
     rule: vp-ux-readability
     line: 166
@@ -318,6 +284,7 @@ findings:
       親検証の標準出力と標準エラーは pipe ではなく一時ファイルへ書かせ、終了後に読みます。`--parallel` の runner は他のタスクの準備・統合（`npm ci`・`specdojo build` など）の間
       event loop が止まり、pipe では出力の多い検証が書き込みで止まるためです（PJR-6690）。時間切れの block 理由は `validate-schema (timed out after 649s
       (stage: validate:schema:glossary))` のように経過時間と段を含み、失敗ログにも `elapsed`・`stage` を残します。
+    quote: pipe では出力の多い検証が書き込みで止まるためです（PJR-6690）
     message: "`PJR-6690` のような登録簿の ID が説明なしで本文に出ており、公開文書の初見の読者は参照先をたどれない。理由は本文に書かれているので、ID は省ける。"
     message_ja: "`PJR-6690` のような登録簿の ID が説明なしで本文に出ており、公開文書の初見の読者は参照先をたどれない。理由は本文に書かれているので、ID は省ける。"
     cause:
@@ -332,7 +299,7 @@ done_criteria:
       - ARC
   detail_ref: specdojo:exec-operation-guide-grade-criteria
 size_metrics:
-  characters: 56759
+  characters: 56838
   previous_characters: 56759
   growth_ratio: 1
   operations_characters: 1530

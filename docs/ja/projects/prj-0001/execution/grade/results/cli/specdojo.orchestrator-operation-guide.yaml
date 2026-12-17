@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:orchestrator-operation-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/orchestrator-operation-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-12-17T03:54:59.409Z"
+score: 92
+graded_at: "2026-12-17T20:06:12.337Z"
 graded_by: opus-review-executor
-content_hash: 77129c333f8195254b8288c4d9d9604ef166617cb55a2019c514aa468cd09216
+content_hash: bad92202121cc9cd76afe12ca7de34fc371f341fc9d01b505412019e1e9a95c1
 source_hashes:
   catalog-entry: 4bf254a832f6bc2490ba4b60487bca7c61a98ca632e9aac27e388f1312e974dd
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -33,7 +33,7 @@ categories:
   usability:
     score: 88
   implementation:
-    score: 88
+    score: 100
   quality:
     score: 94
 viewpoints:
@@ -77,8 +77,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -121,181 +121,142 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 187
+    line: 217
     anchor: >-
-      現在の指示本文と、Claude Code・Codex・OpenCode・Antigravity
-      の配布設定は、この入口に対応済みです。対応前の設定を使い続けている既存リポジトリに限り、利用者の承認のもと指示本文と権限設定を更新するまで、push を利用者へ引き渡してください。
+      指示本文（システムプロンプト）の正本を1ファイルに集約し、各 agent CLI
+      の設定はその本文を埋め込む薄いラッパーとしています。環境ごとの設定形式は非互換のため、単一のネイティブ設定ファイルを共有することはできません。リポジトリ内で使うラッパーと `config scaffold` の provider
+      テンプレートに加え、利用者が agy を直接起動するための配布本文も同じ正本から生成します。正本と各ラッパーのパスは [[sysd-orchestrator-agent-settings|SpecDojo
+      オーケストレーターエージェント設定]] の `設定ファイル構成` を参照してください。
+    quote: 利用者が agy を直接起動するための配布本文も同じ正本から生成します
     message: >-
-      「現在の指示本文は、この入口に対応済み」とし、183 行目で `—repo ＜name＞` を含む push の入口を案内するが、正本 `.agents/specdojo-orchestrator.agent.md` の
-      `基本方針` は送れる範囲を `project/＜project-id＞/develop` と `feature/＜project-id＞/*` に限り、プロダクトリポジトリは「そのリポジトリへの push
-      は行わず、利用者へ引き渡す」としている。利用者が `—repo` の push を頼んでも断られうるため、指示本文を直すか、`—repo` は指示本文が未対応と書き分ける必要がある。
+      agy の配布本文を「利用者が agy を直接起動するため」のものと説明するが、`src/shared/provider-scaffold.ts` の `orch:agy`・`orch:agy-neon` は `specdojo
+      orchestrator launch` 経由で `.specdojo/antigravity/orchestrator.md` を渡しており、本ガイドの Antigravity
+      の手順も同じである。`templates/antigravity/README.md` は、直接 `agy` を起動すると権限生成が適用されないと注意している。「`orch:agy`
+      などが起動時に渡す配布本文」へ直す必要がある。
     message_ja: >-
-      「現在の指示本文は、この入口に対応済み」とし、183 行目で `—repo ＜name＞` を含む push の入口を案内するが、正本 `.agents/specdojo-orchestrator.agent.md` の
-      `基本方針` は送れる範囲を `project/＜project-id＞/develop` と `feature/＜project-id＞/*` に限り、プロダクトリポジトリは「そのリポジトリへの push
-      は行わず、利用者へ引き渡す」としている。利用者が `—repo` の push を頼んでも断られうるため、指示本文を直すか、`—repo` は指示本文が未対応と書き分ける必要がある。
+      agy の配布本文を「利用者が agy を直接起動するため」のものと説明するが、`src/shared/provider-scaffold.ts` の `orch:agy`・`orch:agy-neon` は `specdojo
+      orchestrator launch` 経由で `.specdojo/antigravity/orchestrator.md` を渡しており、本ガイドの Antigravity
+      の手順も同じである。`templates/antigravity/README.md` は、直接 `agy` を起動すると権限生成が適用されないと注意している。「`orch:agy`
+      などが起動時に渡す配布本文」へ直す必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 65
+    rule: vp-arc-conciseness
+    line: 217
     anchor: >-
-      固定名の worktree を作って起動する `tools/worktree/open-agent-worktree.sh` は SpecDojo 本体（specdojo-cli）のリポジトリにだけあり、npm package
-      には含まれません。このスクリプトで起動した場合も、project 設定と `repos[].path` は主 worktree を基準に解決します。仕組みは
-      [[sysd-orchestrator-agent-settings|SpecDojo オーケストレーターエージェント設定]] の `npm スクリプト` を参照してください。
+      指示本文（システムプロンプト）の正本を1ファイルに集約し、各 agent CLI
+      の設定はその本文を埋め込む薄いラッパーとしています。環境ごとの設定形式は非互換のため、単一のネイティブ設定ファイルを共有することはできません。リポジトリ内で使うラッパーと `config scaffold` の provider
+      テンプレートに加え、利用者が agy を直接起動するための配布本文も同じ正本から生成します。正本と各ラッパーのパスは [[sysd-orchestrator-agent-settings|SpecDojo
+      オーケストレーターエージェント設定]] の `設定ファイル構成` を参照してください。
+    quote: 環境ごとの設定形式は非互換のため、単一のネイティブ設定ファイルを共有することはできません
     message: >-
-      仕組みの参照先 `sysd-orchestrator-agent-settings` の `npm スクリプト` は「`package.json` に `orch:` 接頭辞で用意する」として `:work` 付きを含む 14
-      件を挙げるが、specdojo-cli の `package.json` に `orch:*` はなく、本ガイドの表とも一致しない。同じ sysd は scaffold に agy の選択肢を復元しないとも書き、本ガイドの
-      Antigravity の手順と相反するため、sysd を現状へ直すか、参照する範囲を主 worktree の解決の説明だけに限る必要がある。
+      パス表は参照に置き換わったが、正本を 1 ファイルに集約し薄いラッパーとする理由と、続く本文の同期手順は、`sysd-orchestrator-agent-settings` の `設定ファイル構成` と `保守`
+      にほぼ同じ説明がある。集約の理由は削り、同期手順はどちらか一方を正本にして他方を参照にまとめられる。
     message_ja: >-
-      仕組みの参照先 `sysd-orchestrator-agent-settings` の `npm スクリプト` は「`package.json` に `orch:` 接頭辞で用意する」として `:work` 付きを含む 14
-      件を挙げるが、specdojo-cli の `package.json` に `orch:*` はなく、本ガイドの表とも一致しない。同じ sysd は scaffold に agy の選択肢を復元しないとも書き、本ガイドの
-      Antigravity の手順と相反するため、sysd を現状へ直すか、参照する範囲を主 worktree の解決の説明だけに限る必要がある。
+      パス表は参照に置き換わったが、正本を 1 ファイルに集約し薄いラッパーとする理由と、続く本文の同期手順は、`sysd-orchestrator-agent-settings` の `設定ファイル構成` と `保守`
+      にほぼ同じ説明がある。集約の理由は削り、同期手順はどちらか一方を正本にして他方を参照にまとめられる。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 81
+    line: 136
     anchor: >-
-      OpenCode は起動引数に追加ルートの指定を持たないため、選択した orchestrator agent の `permission.external_directory` を実行時の inline config
-      で上書きします。全外部ディレクトリを拒否してから宣言済みルートだけを許可し、同じルートの `permission.edit` も許可します。`edit`
-      は起動場所からの相対パスで照合されるため、相対パスのパターンで渡します。設定ファイル自体は変更しません。
+      非対話の executor / reporter は `specdojo agent launch --provider antigravity --role <edit|review|report> -- <agy 引数>`
+      を使います。`init --provider antigravity --exec` は対応する member と command template も作ります。`devcontainer scaffold --provider
+      antigravity` は公式 CLI の導入と設定の永続化を用意します。モデルは利用者自身の `agy models` で確認してください。
+    quote: 非対話の executor / reporter は `specdojo agent launch
     message: >-
-      OpenCode の `permission.external_directory` を inline config で上書きし、`permission.edit` を相対パスで許可する説明は、コマンドリファレンスの
-      `orchestrator` の章の再掲である。「宣言済みルートだけを許可し、設定ファイルは変更しない」だけを残し、仕組みは参照に置き換えられる。
+      非対話の executor / reporter の `agent launch`、`init —exec` が作る member と command template の説明は、exec設定ガイドの
+      `Antigravity（agy）provider` の再掲であり、対話の起動手順にも要らない。exec設定ガイドへの参照 1 文に置き換え、`agy models` での確認だけを残せる。
     message_ja: >-
-      OpenCode の `permission.external_directory` を inline config で上書きし、`permission.edit` を相対パスで許可する説明は、コマンドリファレンスの
-      `orchestrator` の章の再掲である。「宣言済みルートだけを許可し、設定ファイルは変更しない」だけを残し、仕組みは参照に置き換えられる。
+      非対話の executor / reporter の `agent launch`、`init —exec` が作る member と command template の説明は、exec設定ガイドの
+      `Antigravity（agy）provider` の再掲であり、対話の起動手順にも要らない。exec設定ガイドへの参照 1 文に置き換え、`agy models` での確認だけを残せる。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 105
+    line: 67
     anchor: >-
-      [Antigravity の FAQ](https://antigravity.google/docs/faq)（2026-12-04 確認）は、利用者自身のログインで改変していない公式 CLI の `agy -p`
-      を使い、別の harness から tool・subagent として呼ぶことを認めています。資格情報・利用権の第三者ソフト内での直接利用、runtime の改変・迂回、外部 agent loop 向けの生のモデル proxy
-      化、利用権の共有・プール・転売は禁止されています。
+      `claude` を `attach` で起動すると、利用上限のリセットの後も止まったままのときに、再開の合図が 1 行入ります。Claude Code
+      の標準の自動継続が先に働けば、合図は入りません。合図は承認ではなく、オーケストレーターが続けてよいのは承認済みの作業だけです。push・リリースなどは、今までどおり利用者の承認を待ちます。席を外している間に利用枠を使わせたくないときは
+      `--no-resume-after-limit` を付けます。標準の自動継続は別の設定のため、Claude Code の側で止めてください。
+    quote: 利用上限のリセットの後も止まったままのときに、再開の合図が 1 行入ります
     message: >-
-      Antigravity の FAQ の要約（認められる使い方と禁止事項の列挙）は、`templates/antigravity/README.md` と `sysd-antigravity-agent-settings`
-      の冒頭にほぼ同文がある。確認日の更新が 3 か所に要るため、正本を一つに決め、ここでは「改変していない公式 CLI を自分のログインで使う」の一文と参照にまとめられる。
+      `attach` の再開の合図について、入る条件、標準の自動継続の優先、`—no-resume-after-limit` を説明しているが、直前の段落で参照したコマンドリファレンスの `orchestrator`
+      に同じ説明がある。合図は承認ではないことと止め方だけを残し、条件の説明は参照に任せられる。
     message_ja: >-
-      Antigravity の FAQ の要約（認められる使い方と禁止事項の列挙）は、`templates/antigravity/README.md` と `sysd-antigravity-agent-settings`
-      の冒頭にほぼ同文がある。確認日の更新が 3 か所に要るため、正本を一つに決め、ここでは「改変していない公式 CLI を自分のログインで使う」の一文と参照にまとめられる。
+      `attach` の再開の合図について、入る条件、標準の自動継続の優先、`—no-resume-after-limit` を説明しているが、直前の段落で参照したコマンドリファレンスの `orchestrator`
+      に同じ説明がある。合図は承認ではないことと止め方だけを残し、条件の説明は参照に任せられる。
     cause:
       type: document
   - id: F005
     severity: minor
-    rule: vp-arc-conciseness
-    line: 195
-    anchor: >-
-      指示本文（システムプロンプト）の正本を1ファイルに集約し、各 agent CLI
-      の設定はその本文を埋め込む薄いラッパーとしています。環境ごとの設定形式は非互換のため、単一のネイティブ設定ファイルを共有することはできません。リポジトリ内で使うラッパーと `config scaffold` の provider
-      テンプレートに加え、利用者が agy を直接起動するための配布本文も同じ正本から生成します。
+    rule: vp-arc-single-responsibility
+    line: 219
+    anchor: 本文を変更する場合は、次の手順で全環境を同期します。
+    quote: 本文を変更する場合は、次の手順で全環境を同期します
     message: >-
-      本文の正本を 1 ファイルに集約する理由と、正本・環境別ラッパーの 7 行のパス表は、`sysd-orchestrator-agent-settings` の `設定ファイル構成` の再掲である。保守者向けの情報なので、表は
-      sysd への参照に置き換えられる。
+      本文の同期手順と skill の配布原本の検査は、SpecDojo 本体の開発時にだけ使う保守の主題で、対話の利用とは読者も更新時点も異なる。境界候補は `設定ファイルの構成`
+      の同期手順以降で、`sysd-orchestrator-agent-settings` の `保守` へ移し、この guide からは参照にとどめる分割を検討する。
     message_ja: >-
-      本文の正本を 1 ファイルに集約する理由と、正本・環境別ラッパーの 7 行のパス表は、`sysd-orchestrator-agent-settings` の `設定ファイル構成` の再掲である。保守者向けの情報なので、表は
-      sysd への参照に置き換えられる。
+      本文の同期手順と skill の配布原本の検査は、SpecDojo 本体の開発時にだけ使う保守の主題で、対話の利用とは読者も更新時点も異なる。境界候補は `設定ファイルの構成`
+      の同期手順以降で、`sysd-orchestrator-agent-settings` の `保守` へ移し、この guide からは参照にとどめる分割を検討する。
     cause:
       type: document
   - id: F006
     severity: minor
-    rule: vp-arc-single-responsibility
-    line: 207
-    anchor: 本文を変更する場合は、次の手順で全環境を同期します。
+    rule: vp-qe-done-criteria
+    line: 142
+    anchor: 1. `config scaffold --provider antigravity` を再実行し、`orch:agy`・`orch:agy-neon` を追加します。
+    quote: "`orch:agy`・`orch:agy-neon` を追加します"
     message: >-
-      本文の同期手順と skill の配布原本の検査は、SpecDojo 本体の開発時にだけ使う保守の主題で、対話の利用とは読者も更新時点も異なる。境界候補は `設定ファイルの構成`
-      の同期手順以降で、`sysd-orchestrator-agent-settings` の `保守` へ移し、この guide からは参照にとどめる分割を検討する。
+      実装・正本と食い違わないこと（DC-002）は、旧 `orch:agy` があると scaffold が同名を飛ばすのに追加されると書く点と、agy の配布本文を直接起動用と説明する点で満たしていない。同じ説明を 2
+      か所に持たないこと（DC-004）も、同期手順・非対話の agy の起動・`attach` の合図の再掲が残るため満たしていない。前回より対象は減り、いずれも局所的な修正で済む。
     message_ja: >-
-      本文の同期手順と skill の配布原本の検査は、SpecDojo 本体の開発時にだけ使う保守の主題で、対話の利用とは読者も更新時点も異なる。境界候補は `設定ファイルの構成`
-      の同期手順以降で、`sysd-orchestrator-agent-settings` の `保守` へ移し、この guide からは参照にとどめる分割を検討する。
+      実装・正本と食い違わないこと（DC-002）は、旧 `orch:agy` があると scaffold が同名を飛ばすのに追加されると書く点と、agy の配布本文を直接起動用と説明する点で満たしていない。同じ説明を 2
+      か所に持たないこと（DC-004）も、同期手順・非対話の agy の起動・`attach` の合図の再掲が残るため満たしていない。前回より対象は減り、いずれも局所的な修正で済む。
     cause:
       type: document
   - id: F007
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 122
-    anchor: >-
-      `--global` は復元しません。user-level 設定が必要な場合は `templates/antigravity/README.md` の手動手順に従います。旧
-      `--dangerously-skip-permissions` と直接起動の script、および旧名の `orch:flash`・`orch:argon` は上記へ移行します。scaffold は既存 npm script
-      を上書き・削除しないため、再実行で追加された `orch:agy`・`orch:agy-neon` の起動を確認してから旧 script を手動削除してください。
+    rule: vp-qe-omissions-consistency
+    line: 142
+    anchor: 1. `config scaffold --provider antigravity` を再実行し、`orch:agy`・`orch:agy-neon` を追加します。
+    quote: "`orch:agy`・`orch:agy-neon` を追加します"
     message: >-
-      user-level 設定の手順として `templates/antigravity/README.md` を指すが、scaffold は README をコピーしないため、利用リポジトリにこのパスはない。npm package
-      内の `node_modules/specdojo/templates/antigravity/README.md` と書く必要がある。
+      旧版が作った `orch:agy`（0.4.0 以前）を持つ利用者では、`provider-scaffold.ts` が同名の script を `—force` の有無によらず飛ばすため、再実行しても新しい
+      `orch:agy` は追加されず、`agy` を直接起動する旧 script が残る。先に旧 `orch:agy` を改名または削除してから再実行する手順を加える必要がある。
     message_ja: >-
-      user-level 設定の手順として `templates/antigravity/README.md` を指すが、scaffold は README をコピーしないため、利用リポジトリにこのパスはない。npm package
-      内の `node_modules/specdojo/templates/antigravity/README.md` と書く必要がある。
+      旧版が作った `orch:agy`（0.4.0 以前）を持つ利用者では、`provider-scaffold.ts` が同名の script を `—force` の有無によらず飛ばすため、再実行しても新しい
+      `orch:agy` は追加されず、`agy` を直接起動する旧 script が残る。先に旧 `orch:agy` を改名または削除してから再実行する手順を加える必要がある。
     cause:
       type: document
   - id: F008
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 187
-    anchor: >-
-      現在の指示本文と、Claude Code・Codex・OpenCode・Antigravity
-      の配布設定は、この入口に対応済みです。対応前の設定を使い続けている既存リポジトリに限り、利用者の承認のもと指示本文と権限設定を更新するまで、push を利用者へ引き渡してください。
-    message: >-
-      正本と食い違わないこと（DC-002）は、指示本文がプロダクトリポジトリへの push を利用者へ引き渡すとしているのに「対応済み」と書く点で満たしていない。同じ説明を 2 か所に持たないこと（DC-004）も、OpenCode
-      の権限注入・Antigravity の FAQ・設定ファイルの表の再掲が残るため満たしていない。
-    message_ja: >-
-      正本と食い違わないこと（DC-002）は、指示本文がプロダクトリポジトリへの push を利用者へ引き渡すとしているのに「対応済み」と書く点で満たしていない。同じ説明を 2 か所に持たないこと（DC-004）も、OpenCode
-      の権限注入・Antigravity の FAQ・設定ファイルの表の再掲が残るため満たしていない。
-    cause:
-      type: document
-  - id: F009
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 51
-    anchor: >-
-      0.4.0 以前に作った `orch:codex` は自動では削除・上書きされません。`config scaffold --provider codex`
-      を再実行して新しいスクリプトを追加し、新しい名前で起動できることを確認してから、旧スクリプトを `package.json` から削除してください。
-    message: >-
-      旧スクリプトの移行は `orch:codex` だけを挙げるが、0.4.1 の scaffold は `orch:terra` も追加しており、`templates/codex/README.md` も既存の
-      `orch:terra` は書き換えないとしている。現在の表にない `orch:terra` を持つ利用者が移行先を判断できないため、`orch:luna` への切り替えを加える必要がある。
-    message_ja: >-
-      旧スクリプトの移行は `orch:codex` だけを挙げるが、0.4.1 の scaffold は `orch:terra` も追加しており、`templates/codex/README.md` も既存の
-      `orch:terra` は書き換えないとしている。現在の表にない `orch:terra` を持つ利用者が移行先を判断できないため、`orch:luna` への切り替えを加える必要がある。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 79
-    anchor: >-
-      scaffold が追加する `orch:*` は `specdojo orchestrator launch` を経由します。起動時に対象 project の `repos` を解決し、宣言済みのプロダクトリポジトリ本体だけを
-      provider の追加ルートとして許可します。`repos` が無い場合の provider コマンドは従来どおりです。npm script に追加引数を渡す場合は `npm run orch:<name> -- <引数>`
-      とし、その引数は provider CLI へそのまま渡されます。
-    message: >-
-      起動の入口として `orchestrator launch` だけを説明し、登録簿の変化を対話中に通知する `orchestrator attach` に触れていない。コマンドリファレンスの `orchestrator`
-      の章にある対話用の起動方法なので、用途の一文と参照を加える必要がある。
-    message_ja: >-
-      起動の入口として `orchestrator launch` だけを説明し、登録簿の変化を対話中に通知する `orchestrator attach` に触れていない。コマンドリファレンスの `orchestrator`
-      の章にある対話用の起動方法なので、用途の一文と参照を加える必要がある。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
     rule: vp-ux-readability
-    line: 122
+    line: 134
     anchor: >-
-      `--global` は復元しません。user-level 設定が必要な場合は `templates/antigravity/README.md` の手動手順に従います。旧
-      `--dangerously-skip-permissions` と直接起動の script、および旧名の `orch:flash`・`orch:argon` は上記へ移行します。scaffold は既存 npm script
-      を上書き・削除しないため、再実行で追加された `orch:agy`・`orch:agy-neon` の起動を確認してから旧 script を手動削除してください。
+      `-i` は初期指示を渡して対話を続ける引数です。起動処理は orchestrator プロファイルと宣言済み repository を一つの `--settings` JSON へまとめ、cwd とともに
+      `--add-dir` へ渡します。`references` は読み取りだけを許可します。`agentMode: ""`・`toolPermission: "request-review"`
+      と編集の確認制を維持し、秘密情報・Git metadata・直接の push を拒否します。
+    quote: '`agentMode: ""`・`toolPermission: "request-review"` と編集の確認制を維持し'
     message: >-
-      「`—global` は復元しません」は、以前の版に何があり、なぜ外れたかを知らない読者には意味が取れない。さらに同じ段落に、user-level
-      設定・旧引数・旧スクリプト名の移行が詰め込まれている。「`—global`（user-level 設定の生成）には対応していません」と書き、旧版からの移行は箇条書きに分ける必要がある。
+      `agentMode: ""`・`toolPermission: "request-review"`
+      を、値の意味を示さずに挙げており、初見の利用者には何が許され、どこで確認を求められるのかが読み取りにくい。`—settings`・`—add-dir`
+      の組み立ても同じ段落に詰め込まれている。「編集は毎回確認を求め、秘密情報・Git metadata・直接の push は拒否する」と結果を先に書き、設定値は sysd への参照に移す必要がある。
     message_ja: >-
-      「`—global` は復元しません」は、以前の版に何があり、なぜ外れたかを知らない読者には意味が取れない。さらに同じ段落に、user-level
-      設定・旧引数・旧スクリプト名の移行が詰め込まれている。「`—global`（user-level 設定の生成）には対応していません」と書き、旧版からの移行は箇条書きに分ける必要がある。
+      `agentMode: ""`・`toolPermission: "request-review"`
+      を、値の意味を示さずに挙げており、初見の利用者には何が許され、どこで確認を求められるのかが読み取りにくい。`—settings`・`—add-dir`
+      の組み立ても同じ段落に詰め込まれている。「編集は毎回確認を求め、秘密情報・Git metadata・直接の push は拒否する」と結果を先に書き、設定値は sysd への参照に移す必要がある。
     cause:
       type: document
 done_criteria:
@@ -308,8 +269,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:orchestrator-operation-guide-grade-criteria
 size_metrics:
-  characters: 11554
-  previous_characters: 12517
-  growth_ratio: 0.92
+  characters: 12743
+  previous_characters: 11554
+  growth_ratio: 1.1
   operations_characters: 0
   operations_ratio: 0

@@ -1,0 +1,37 @@
+**verdict: `incomplete`** です。評価結果は最新で、前の段の手直しも反映されていました。ただし、grade が DC-002 と DC-004 を未充足と判定しており、どちらも直し漏れです。
+
+**評価結果の確認**
+- `grade list` の `--changed-only`、`--dependency-changed`、`--incomplete` を、開始時と判断直前の 2 回実行し、すべて出力なしでした。
+- 対象文書の sha256（dd4898d1…）は、サイドカーの `content_hash` と一致します。
+- grade は `needs-work`、93 点です（前回は 87 点）。finding は major 1、minor 4、note 1 です。
+- `done_criteria` は 4 件中 2 件が充足です。
+
+**直す前の版との比較**
+- `node_modules/specdojo` にある版の sha256（a9c10361…）が旧採点の `content_hash` と一致したため、これを直す前の版としました。
+- 旧指摘 F001〜F014 はすべて該当箇所に反映されています。ただし旧 F001・F008 は一部不足で、例外に `grade` と `trace` が漏れています。旧 F010 は本文だけが直り、見出しは残っています。
+- 次の記述は、実装または正本と一致しました。
+  - project 解決順序の例外に挙げたコマンド
+  - scaffold の対象（`kind: work`）
+  - schedule が一括 `build` に入らないこと
+  - register と schedule の親子関係
+- 参照に置き換えた `where` と `project_context` の説明は、参照先にあります。決まりの意味の変化や、判断に要る情報の欠落は見つかりませんでした。
+- 前の段の変更は対象文書 1 ファイルだけで、適用された親の検査はすべて passed です。
+
+**残った指摘の分類**
+
+| 指摘 | 分類 | 内容 |
+| --- | --- | --- |
+| F001・F003（DC-002） | 直し漏れ・完了を妨げる | `grade` と `trace` は `SPECDOJO_PROJECT` を参照しない。実装で確認した |
+| F002・F004（DC-004） | 直し漏れ・完了を妨げる | 同名 template を使わない規則が、表と段落で重複している |
+| F005 | 判断が要る | 見出し「生成系動詞の標準」を改名するか |
+| F006（major） | 誤検出 | `_TODO_` は 2 か所ともインラインコードの中の説明で、未解決の箇所ではない |
+
+F006 は、導入済みの specdojo がコードを除かずに検査するために出ます。`cli` の今のソースにはコードを除く処理があります。
+
+**確認できなかった範囲**
+- `cli` リポジトリの Git 履歴と作業ツリーの状態は、`git -C` に承認が必要で見ていません。変更範囲は前の段の evidence と版の比較で確かめました。
+- ガイドのコマンドは実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict は incomplete。評価結果は最新（鮮度確認 3 種を開始時と判断直前の 2 回実行し、すべて出力なし。対象文書の sha256 dd4898d1… はサイドカーの `content_hash` と一致）。grade は needs-work、93 点（前回 87 点）、blocker 0 / major 1 / minor 4 / note 1。`done_criteria` は 4 件中 2 件が充足し、DC-002（F001・F003）と DC-004（F002・F004）が未充足のため、完了を妨げる。直す前の版（`node_modules/specdojo` の同じ文書。sha256 a9c10361… は旧採点の `content_hash` と一致）と比べ、旧指摘 F001〜F014 の反映を確認した。ただし旧 F001・F008 は例外に `grade` と `trace` が漏れ、旧 F010 は本文だけが直り見出しが残る。決まりの意味の変化や、判断に要る情報の欠落は見つからなかった。project 解決順序の例外に挙げたコマンド、`deliverable scaffold` の対象（`kind: work`）、schedule が一括 `build` に入らないこと、register と schedule の親子関係は、実装または正本と一致した。残った指摘の分類: 直し漏れは F001・F003 と F002・F004、判断が要るのは F005、誤検出は F006。F006 の `_TODO_` は 2 か所ともインラインコードの中の説明で、未解決の箇所ではない。導入済みの specdojo の検査がコードを除かないために出ており、cli の今のソースにはコードを除く処理がある。approach の確認: rulebook / recipe / sample は `_MISSING_` で、前の段の result に guide 記述標準と既存の章構成を基準にしたと記録がある。前の段の変更は対象文書 1 ファイルだけで、適用された親の検査はすべて passed。確認できなかった範囲: cli リポジトリの Git 履歴と作業ツリーの状態（`git -C` に承認が必要。変更範囲は前の段の evidence と版の比較で確認）、ガイドのコマンドの実行。","handoff":["review の verdict は incomplete とする。DC-002 と DC-004 が未充足で、対象文書の再修正と再採点が要る。","直し漏れ（F001・F003、DC-002。完了を妨げる）: 「プロジェクト解決順序」の例外に、`grade` と `trace` は `SPECDOJO_PROJECT` を参照せず、`--project`、`current_project`、`projects` の先頭の順で解決することを加える。cli:src/grade/targets.ts の `resolveProject` と cli:src/trace/stale.ts の `selectProjectId` で確認した。","直し漏れ（F002・F004、DC-004。完了を妨げる）: 「deliverable scaffold の生成方針」の表の後の段落から、「`local_id` と同名の template が存在しても、rulebook が文書 ID を宣言していなければ使用しません」を削る。同じ規則は表にあるため、正本の所在とプレースホルダの一覧だけを残す。","判断が要る（F005。完了を妨げない）: 見出し「生成系動詞の標準」を「生成系動詞の使い分け」などへ改名するか決める。改名する場合は、章名で参照している cli:docs/ja/specdojo/references/command-reference.md もあわせて直す。","誤検出（F006。文書は直さない）: `_TODO_` は表の 2 か所ともインラインコードの中の説明で、未解決の箇所ではない。導入済みの specdojo の `dist/grade/plan.js` はコードを除かずに検査するため major になる。cli の今のソース（src/grade/plan.ts の `stripMarkdownCode`）にはコードを除く処理がある。この処理を含む版で再採点し、消えるか確かめる。","前の段からの申し送り（対象外の文書。この review では未確認）: cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md が project の解決順序を例外なしで再掲しているとされる。waza-guide の例外と合わせるか確認する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/waza-guide.md --changed-only","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/waza-guide.md --dependency-changed","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし。評価コンテキストの変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/waza-guide.md --incomplete","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし。評価パイプラインは完了"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/waza-guide.md","status":"unchanged","reason":"review タスクのため対象文書を変更していない。評価結果、直す前の版、実装と照合し、未充足の DC-002・DC-004 を改善指示に残した"}]}
+</specdojo_executor_evidence>

@@ -38,14 +38,38 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                      | 担当 | 状態 | メモ                                                 |
+| --- | --------------------------------------------------------- | ---- | ---- | ---------------------------------------------------- |
+| 1   | 正本の分野の章に日本語名と初出の書き方を定める            | DEV  | done | `specdojo-philosophy`                                |
+| 2   | 他の日本語の文書の初出と、見出しの参照をそろえる          | DEV  | done | 要求から実装までの考え方・全体概要ガイド・普及の計画 |
+| 3   | `README.ja.md` と <https://specdojo.org> の書き方と照らす | DEV  | done | 食い違いなし。どちらも変更していない                 |
+| 4   | `CHANGELOG.md` に書く事項の文案を作る                     | DEV  | done | 対応結果に記載                                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:docs/ja/specdojo/philosophy/specdojo-philosophy.md`: 分野の章の見出しを `分野: 継続的仕様工学` に変え、正式名称（英語）・日本語名・愛称の関係を書いた。日本語の定義の文は主語だけを新しい形にし、英語の定義の文は変えていない。`略称の扱い` の節は `名前と略称の書き方` に改め、日本語の文書の初出と 2 回目以降の書き方を定めた。近い概念との比べ方は、表の列名を `CSpE との関係` にしただけで、中身は変えていない。
+- `cli:docs/ja/specdojo/philosophy/needs-to-implementation-philosophy.md`、`cli:docs/ja/specdojo/guides/specdojo-overview-guide.md`: 初出を新しい形にし、正本の見出しへの参照を直した。
+- `docs/ja/projects/prj-0001/030-project-management/pm-oss-outreach-plan.md`: 初出を新しい形にした。
+- 登録簿の過去の個票とイベントは、当時の記録のため変えていない。
+
+### 5.2. CHANGELOG に書く事項
+
+`CHANGELOG.md` の `Unreleased` の「変更」に加える文案:
+
+```markdown
+- 「SpecDojo の考え方」で、SpecDojo が実践する分野 Continuous Specification Engineering（CSpE）の日本語名を「継続的仕様工学」と定めました。日本語の文書の初出は「継続的仕様工学（Continuous Specification Engineering; CSpE）」と書き、2 回目以降は CSpE と書きます。正式名称（英語）・略称・愛称の Spec道と、分野の定義の意味は変わりません（PJR-RZ44）。
+```
+
+### 5.3. 残課題
+
+- 文書の検査は、親の検証とオーケストレーターで確かめる。
+- `CHANGELOG.md` への転記は、オーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-philosophy|SpecDojo の考え方]]
+- [[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]]
+- [[specdojo:specdojo-overview-guide|全体概要ガイド]]
+- [[prj-0001:pm-oss-outreach-plan|v0.20.0 公開に向けた普及の計画]]

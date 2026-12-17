@@ -1,0 +1,14 @@
+指摘 6 件（F001〜F006）はすべて、`cli:docs/ja/specdojo/guides/job-sequence-guide.md` を直して対応しました。指摘の内容は CLI の実装とサンプルに照らして確かめています。
+
+- **F001（Windows）:** サンプルの `resume` 段と `auto-track` 段は `|` の 2 行なので、Windows では `&&` でつないだ 1 行に直すと明記しました。`cmd.exe` の挙動は、この Linux 環境では実機確認していません。
+- **F002・F004（入力と手順）:** 手動実行を番号付きの手順にし、各入力の意味と使う段を表にまとめました。
+- **F003・F005（再試行）:** `resume` 段が成功した後は、同じ入力で再実行しても先頭で止まります。その場合は、未成功の段を Run JSON の解決済みコマンドで個別に実行する手順を書きました。
+- **F006（routine）:** 例の入力が固定値であることと、実行のたびに更新が必要なことを書きました。対象を固定しない `--due` を使う形も示しています。
+
+整形には `prettier` をかけました。lint などの検査は親 runner が実行します。result は作成・更新していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli:docs/ja/specdojo/guides/job-sequence-guide.md を修正し、F001〜F006 に対応した。手動実行を番号付き手順と入力の表にし、resume 段成功後の復旧手順、routine の固定入力の制約、Windows でのサンプル 2 段の直し方を追記した。指摘は cli/src の exec resume（再開できない状態の --task は終了コード 1）と job-sequence（段の完了判定）に照らして確認した。見出し名と他の文書は変えていない。rulebook / recipe / sample は _MISSING_ のため、guide-authoring-standard と既存の記述を基準にした。","handoff":["判断が要る指摘ではないが次の対応候補: cli:docs/ja/specdojo/samples/job-sequence.yaml の resume 段と auto-track 段は | の 2 行で、Windows の cmd.exe では 2 行目の exec refresh が動かない。サンプル自体を && の 1 行へ直すかを別タスクで検討する（今回はガイドへの明記にとどめた）。","cmd.exe が | ブロックの最初の行しか実行しないという記述は既存本文の前提に従っており、Windows 実機では未確認。"],"validations":[{"command":"npx prettier --write ../cli/docs/ja/specdojo/guides/job-sequence-guide.md","status":"passed","summary":"対象ガイドを整形した"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"対象外","reason":"履歴蓄積ファイルを変更していない"},{"command":"npm run validate:catalog","status":"not_applicable","summary":"対象外","reason":"成果物の変更は cli リポジトリのガイドだけで、docs/ja/projects/ に及ばない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

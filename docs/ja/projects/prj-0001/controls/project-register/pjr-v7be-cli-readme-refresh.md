@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v7be-cli-readme-refresh
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-17T11:19:56Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T12:11:54Z"
+  conclusion: README の日英を各 98 行に書き直し、cli の develop へ取り込んだ
   commit_type: docs
   commit_scope: readme
 ---

@@ -1,0 +1,23 @@
+grade の目印の検査が、インラインコードとコードブロックの中の `_TODO_`・`_ASSUMPTION_` を数えないように直しました。足したテストと型検査はこちらでは実行しておらず、結果は親の検証で確かめてください。
+
+**変更したファイル**
+- `cli:src/shared/markdown-code.ts`（新規）: コードを除く共通の処理です。PJR-GQFX の直しをここへ移しました。行番号は元の本文と一致します。
+- `cli:src/grade/plan.ts`: 目印の検査で共通の処理を使います。kata と成果物の目印の違いは変えていません。
+- `cli:src/register/update.ts`、`cli:src/register/work-table.ts`: 同じ処理を 2 つ持たないよう、共通の処理に置き換えました。
+- `cli:tests/src/shared/markdown-code.test.ts`（新規）、`cli:tests/src/grade/yaml.test.ts`、`cli:tests/src/grade/repo-results.test.ts`: テストを足しました。
+- `cli:docs/ja/specdojo/references/command-reference.md`: 検査の仕様を書き足しました。
+- 個票 `pjr-dxpv-grade-marker-in-inline-code.md`: 対応結果と CHANGELOG の文案を書きました。
+
+**完了条件のほかに変えた挙動**
+- **過去の指摘:** 過去の採点に残るこの検査の指摘は、次の grade plan に前回の指摘として渡しません。渡すと、採点の agent が誤検出を再掲するおそれがあるためです。
+- **`register close` の判定:** 閉じていないバッククォートの後ろにある目印を、見落とさないようになりました。
+
+**残っていること**
+- `sample-authoring-standard` の 78 行目は、目印をコードで囲まずに書いています。成果物としての採点では今後も major になるため、標準の側の直しが必要です。
+- 作業用の `tmp/edit.mjs` は、削除が承認待ちになり残っています。commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"grade の `vp-qe-config-validity` の検査が、インラインコードとフェンスコードの中の `_TODO_`・`_ASSUMPTION_` を数えないように直した。コードを除く処理は `cli:src/shared/markdown-code.ts` に共通化し、`cli:src/grade/plan.ts`・`cli:src/register/update.ts`・`cli:src/register/work-table.ts` で使う。過去の採点に残るこの検査の指摘は、次の grade plan に渡さない。テスト（`cli:tests/src/shared/markdown-code.test.ts`・`cli:tests/src/grade/yaml.test.ts`・`cli:tests/src/grade/repo-results.test.ts`）と `cli:docs/ja/specdojo/references/command-reference.md`、個票の対応結果を更新した。テストと型検査は executor では実行しておらず、親の検証に委ねる。","handoff":["CHANGELOG の「不具合修正」の文案: `specdojo grade` の機械的な検査（`vp-qe-config-validity`）が、インラインコードとコードブロックの中の `_TODO_`・`_ASSUMPTION_` まで未解決の目印と数え、記法を説明する文書に major を付ける不具合を直しました。過去の採点に残るこの検査の指摘は、再評価の plan に前回の指摘として示しません。`register close` の `_TODO_` の判定も同じ処理にそろえ、閉じていないバッククォートの後ろに残る目印を見落とさないようにしました（PJR-DXPV）。","`sample-authoring-standard` の「未確定の事項は、対象成果物で…明示する」の行（78 行目）は、`_ASSUMPTION_` をコードで囲まずに書いている。成果物としての採点では今後も major になるため、標準の側でインラインコードにする必要がある。この項目では変えていない。","4 文字以上の字下げだけで書いたコードブロックは除かない。リストの続きの行と区別できず、本文の目印を見落とすおそれがあるため。","オーケストレーターが、差分と標準の文書での検査の結果を確かめてから cli の develop へ取り込む。","作業用の `tmp/edit.mjs` は、削除が承認待ちになり project の worktree に残っている。commit の対象外。"],"validations":[{"command":"npx prettier --write (変更した cli の TypeScript・Markdown と個票)","status":"passed","summary":"対象はすべて整形済みで、書き換えは無かった。"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-dxpv-grade-marker-in-inline-code.md","status":"passed","summary":"指摘なし。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"カタログはすべて OK。未作成の文書などの WARN は出るが、エラーは無い。"},{"command":"npm --prefix <repo:cli> run check:src-imports","status":"passed","summary":"src の実行時の import は、すべて依存に宣言されている。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変更したが、project のリポジトリに script が無い。","reason":"project の `package.json` に `validate:history-links` script が無い。個票の参照は wikilink だけで書いた。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

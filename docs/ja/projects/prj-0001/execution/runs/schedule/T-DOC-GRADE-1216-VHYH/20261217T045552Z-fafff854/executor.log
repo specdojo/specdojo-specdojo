@@ -1,0 +1,53 @@
+## review の結論: `incomplete`
+
+前段の磨き込みは行われており、確かめた範囲では、決まりの意味の変更や判断に要る情報の欠落はありませんでした。ただし、最新の評価結果で完了条件 DC-002 と DC-004 が未充足です。未充足の事実は評価結果から取り、review では評価し直していません。
+
+### 評価結果の確認
+- **サイドカー**: `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.exec-operation-guide.yaml`
+- **鮮度**: 最新です。`npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/exec-operation-guide.md` に `--changed-only`、`--dependency-changed`、`--incomplete` を付けて、最初と終了直前の 2 回ずつ実行しました。いずれも出力はありませんでした。
+- **grade**: `needs-work`、89 点（前回 84 点）。blocker 0、major 1、minor 9、note 0 です。
+- **done_criteria**: 4 件中 2 件が充足、DC-002（QE）と DC-004（ARC）が未充足です。
+
+### 判断根拠
+先行 edit は `T-DOC-GRADE-1216-6ANK` です。その result と evidence、直す前の版に当たる `node_modules/specdojo` の同文書との差分を照合しました。
+
+- **変更範囲**: 変更は対象文書 1 件だけで、先行 edit の親検証に failed はありません。
+- **実装との一致**:
+  - post-review の「作業内容」の表の条件は `register-post-review.ts` と `work-table.ts` に合っています。
+  - executor が `failed` のときの再開条件は `register-resume.ts` に合っています。
+  - カタログなしの対象の解決は `deliverable-target.ts` に合っています。
+  - 再開前の取り込みの順序と巻き戻しは `repo-integration-sync.ts` に合っています。
+- **情報の保持**: 並列実行の指定は移動、比較記録と取り込みの説明は分割です。統合段の再開、`reopen`、起票例の重複は参照にまとめられ、参照先に内容が残っています。
+- **前回の major**: kata の新規作成手順の欠落（旧 F008・F009）は解消しています。
+
+### 残った指摘の分類
+
+| 分類 | finding | 内容 |
+| --- | --- | --- |
+| 直し漏れ（完了を妨げる） | F001・F005 | `exec stop --grade` は「評価中の文書を終えてから」抜けると書いているが、`src/grade/interruption.ts` と [[specdojo:command-reference]] では評価中の agent を中断する。この記述は直す前の版にもあり、前回の指摘には含まれていなかった |
+| 直し漏れ（完了を妨げる） | F002・F003 | [[specdojo:command-reference]] との重複（DC-004） |
+| 直し漏れ（minor） | F006 | 表に親検証の失敗ログがない。成功した reporter の stderr も保存されることは `src/exec/evidence.ts` で確認した |
+| 直し漏れ（minor） | F007 | `exec handoff apply` の案内がない |
+| 直し漏れ（minor） | F008・F009 | 段落が長く、条件と対応を拾いにくい |
+| 判断が要る | F004 | 「register の todo から approach で成果物・kata を作る・直す手順」の章を別の guide に分けるか、現状のままにするか |
+| 誤検出 | F010（唯一の major） | 該当箇所はインラインコード内の `_TODO_` で、記法の説明である。インストール済みの版の検査はコードを除かずに照合するが、`cli` の `src/grade/plan.ts` は除くよう直っている |
+
+### 改善指示
+1. F001: `exec stop --grade` も評価中の文書を破棄し、同じ `--run-id` の再実行で評価し直すと書く。Ctrl-C との使い分けの説明も改める。
+2. F002・F003: 使う場面と例だけを残し、オプションの仕様は [[specdojo:command-reference]] への参照にする。
+3. F006〜F009: 同じ箇所を直すときに合わせて直す。
+4. F010: 文書は直さない。検査の修正を含む版で再評価する。
+5. F004: 分割するかどうかを人が決める。
+
+先行 edit の申し送りのうち、[[specdojo:schedule-operation-guide]] の stage 済み変更の記述は修正済みです。[[specdojo:command-reference]] の「カタログなしで使える成果物の approach」に `draft` がない件は残っています。
+
+### approach に応じた確認
+fully-guided が求めた磨き込みは行われています。rulebook、recipe、sample は `_MISSING_` ですが、[[specdojo:guide-authoring-standard]] を基準にしたことが先行 edit の result に記録されています。
+
+### 確認できなかった範囲
+- `cli` リポジトリの git 履歴と状態は、コマンドに承認が要るため確認していません。比較に使った旧版が edit 直前の commit と同一かは未確認です。
+- trial の記録の移行など、意味を変えずに移動・分割した記述は、実装との照合をしていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の verdict は incomplete。評価結果は最新（needs-work / 89 点、blocker 0・major 1・minor 9）で、最初と終了直前の鮮度確認はどちらも出力なし。先行 edit（T-DOC-GRADE-1216-6ANK）の差分を旧版・実装と照合し、確かめた範囲では決まりの意味の変更や情報の欠落はなかった。前回の major だった kata 新規作成手順の欠落は解消した。一方、最新の grade で完了条件 DC-002 と DC-004 が未充足である。直し漏れ: F001・F005（`exec stop --grade` の停止動作が `src/grade/interruption.ts` と specdojo:command-reference に食い違う）、F002・F003（specdojo:command-reference との重複）、F006〜F009（minor）。判断が要る: F004（章の分割）。誤検出: F010（インラインコード内の `_TODO_`。インストール済みの版の検査がコードを除かないため）。確認できなかった範囲: cli リポジトリの git 履歴と状態（承認が要るため未実行。旧版は node_modules/specdojo の同文書で代替し、edit 直前の commit と同一かは未確認）、移動・分割だけの記述の実装照合。","handoff":["verdict: incomplete。未充足は DC-002（F001・F005）と DC-004（F002・F003）。","直し漏れ F001: 対象文書の「走っている自動実行を区切りで止める」で、`exec stop --grade` も評価中の agent を中断し、評価中の文書は同じ `--run-id` の再実行で評価し直すと直す。Ctrl-C との使い分けの説明も改める。この記述は直す前の版にもあり、前回の指摘には含まれていなかった。","直し漏れ F002・F003: 使う場面と例だけを残し、予約 actor の一覧、`exec run --plan` / `--deliverable` の 2 段階実行の条件、trial の `--base` の仕様は specdojo:command-reference への参照に置き換える。","直し漏れ F006〜F009（minor）: 親検証の失敗ログと成功した reporter の stderr を表に加える、`exec handoff apply` を案内する、`--resume-from executor` と target の検査の段落を条件と対応に分ける。","判断が要る F004: 「register の todo から approach で成果物・kata を作る・直す手順」の章を独立した guide に分けるか、現状のまま本書に置くか。分ける場合は参照元のガイドの更新も要る。","誤検出 F010: 該当箇所はインラインコード内の `_TODO_` で、記法の説明である。cli の `src/grade/plan.ts` は `stripMarkdownCode` でコードを除くが、インストール済みの specdojo は除いていない。文書は直さず、修正を含む版で再評価する。","別タスクの候補: specdojo:command-reference の「カタログなしで使える成果物の approach」の列挙に `draft` がない（実装の `CATALOG_LESS_APPROACHES` は受け付ける）。先行 edit の申し送りにあった specdojo:schedule-operation-guide の stage 済み変更の記述は修正済み。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/exec-operation-guide.md --changed-only","status":"passed","summary":"最初と終了直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/exec-operation-guide.md --dependency-changed","status":"passed","summary":"最初と終了直前の 2 回とも出力なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/exec-operation-guide.md --incomplete","status":"passed","summary":"最初と終了直前の 2 回とも出力なし。評価パイプラインは完了済み"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/exec-operation-guide.md","status":"unchanged","reason":"review タスクのため成果物は変更しない。評価結果・先行 edit の差分・実装との照合だけを行った"}]}
+</specdojo_executor_evidence>

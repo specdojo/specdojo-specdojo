@@ -1,0 +1,54 @@
+`cli:docs/ja/specdojo/guides/kata-guide.md` のレビューを終えました。推奨する verdict は `incomplete` です。評価結果は最新で `pass` ですが、grade が完了条件 DC-002 と DC-004 を未充足と判定しています。どちらも小さな文言の直しで解消できます。対象文書と result は変更していません。
+
+## 評価結果の確認
+
+- `specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/kata-guide.md` に `--changed-only`、`--dependency-changed`、`--incomplete` を付け、最初と判定直前の 2 回実行しました。どちらも出力は空で、評価結果は最新かつ確定済みです。
+- サイドカー `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.kata-guide.yaml` は `pass`、score 95、minor 4 件、blocker と major は 0 件です。直す前は `needs-work`、score 87、major 2 件、minor 13 件でした。
+- 完了条件の充足は 4 件中 2 件です。
+
+## 判断根拠
+
+前の段（T-DOC-GRADE-1216-R4PR）の result と、直した commit `46073f9` の差分を読み、直す前の版と比べました。
+
+- **変更範囲:** この commit の変更は対象の 1 ファイルだけです。前の段の検証記録は、適用されたものがすべて成功しています。
+- **実装との一致:** 次の 4 点は実装・正本と合っています。
+  - `findings` を出せるのは edit の出力だけです（`reporter-output.ts`）。
+  - R4 の項目は、No と段の両方が指摘と一致したときだけ申し送りから除かれます（`result-reporter-body.ts`）。
+  - phase の例は、Schedule 設計ガイドの `executor / reporter pipeline` と同じ形です。
+  - `sample-maintenance` は approach リファレンスにあります。
+- **情報の欠落:** 削った説明のうち、次の内容はコマンドリファレンスに残っています。
+  - 手本の解決順、100 件の上限とその理由
+  - 旧入力が非推奨であること
+  - `kata_locale` の解決順
+  - Slidev の依存と外す規則、旧設定からの移行
+- **決まりの意味:** R4 の確かめを実施内容の表から申し送りの項目へ移しました。runner が自由な表を描けないことに合わせた変更で、確かめる欄は残っています。ほかに意味の変わった決まりは見つかりませんでした。
+
+## 未充足事項・改善指示
+
+| 指摘 | 分類 | 内容と直し方 |
+| --- | --- | --- |
+| F004（F003 の DC-002 分） | 直し漏れ | 関連ドキュメントの `specdojo:prj-overview-recipe` の説明「役割分担の記述例」に当たる記述は、同レシピを検索しても見つかりませんでした。この参照を外します。 |
+| F001（F003 の DC-004 分） | 直し漏れ | kata の配置規則と `customer:payment-rulebook` の例は、[[specdojo:id-and-file-naming-standard]] の `型の文書のID` と重複しています。参照に置き換え、`kata_authority` を使うことと衝突を避ける理由だけを残します。 |
+| F002 | 判断が要る | Slidev の検証章を独立した guide に分けるかどうかです。前の段が申し送り済みで、完了は妨げません。 |
+
+F001 と F004 は今回の採点で初めて出た指摘で、該当する文は直す前からありました。今回の 4 件に誤検出はありません。前回の F010 は誤検出です。`vp-ux-user-flow` の `grade_targets` は `deliverable` だけで、kata は対象外です。
+
+対象文書の外に、次の課題が残っています。
+
+- `sch-strategy-kata-review-all.yaml` と `sch-strategy-kata-review-calibration.yaml` の R4 の `description` が、「確かめの表を result の実施内容に書き」のままです。直した guide と食い違います。
+- `handoff` は 100 件を超えた分が警告なしで切り捨てられます（`evidence.ts`）。R4 の主張と指摘の合計が 100 件を超えると記録が失われますが、guide に扱いの定めがありません。
+- `exec-operation-guide.md` は `--source` に書ける形の参照先を kata-guide としています。説明はコマンドリファレンスへ移ったため、参照先を直す必要があります。
+
+## approach に応じた確認
+
+- 前の段が求められた磨き込みは行われています。
+- rulebook・recipe・sample は `_MISSING_` です。[[specdojo:guide-authoring-standard]] と実装を基準にしたことが、前の段の result に残っています。
+
+## 確認できなかった範囲
+
+- phase の例を使った `schedule build` と、R1〜R5 の実行は試していません。
+- Slidev のビルド手順と外部 URL は確かめていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"レビュー完了。推奨 verdict は `incomplete`。評価結果は最新（`--changed-only`・`--dependency-changed`・`--incomplete` を最初と判定直前の 2 回実行し、いずれも出力は空）で、verdict は `pass`、score 95、blocker 0 / major 0 / minor 4 / note 0。直す前は `needs-work`、score 87、major 2 / minor 13。ただし grade の `done_criteria` は 4 件中 2 件の充足で、DC-002 と DC-004 が未充足のため完了としない。前の段 T-DOC-GRADE-1216-R4PR の result と commit 46073f9 の差分を直す前の版と比べた。変更は対象の 1 ファイルだけで、適用された検証はすべて成功していた。`findings` を出せるのは edit だけであること、R4 の項目が No と段の両方の一致でだけ申し送りから除かれること、phase の例の形、`sample-maintenance` の存在は実装・正本と合う。削った説明（手本の解決順と 100 件の上限、旧入力の非推奨、`kata_locale` の解決順、Slidev の依存・規則・移行）はコマンドリファレンスに残る。R4 の確かめは表から申し送りの項目へ移ったが、runner の実装に合わせた変更で確かめる欄は残る。ほかに意味の変わった決まりは見つからなかった。残る指摘の分類: F004（F003 の DC-002 分）と F001（F003 の DC-004 分）は直し漏れ（今回の採点で初めて出た指摘で、該当の文は直す前からあった）、F002 は判断が要る（完了は妨げない）、今回の 4 件に誤検出はない。前回の F010 は `vp-ux-user-flow` の `grade_targets` が `deliverable` だけのため誤検出。approach の確認: 求められた磨き込みは行われ、型が `_MISSING_` であることの扱いも前の段の result に残っている。確認できなかった範囲: phase の例を使った `schedule build` と R1〜R5 の実行、Slidev のビルド手順、外部 URL。","handoff":["直し漏れ（F004、F003 の DC-002 分）: kata-guide の `関連ドキュメント` にある `specdojo:prj-overview-recipe` の説明「rulebook / recipe / sample の役割分担の記述例」に当たる記述は、同レシピを検索しても見つからなかった。この参照を外す。","直し漏れ（F001、F003 の DC-004 分）: kata-guide の `型を作る・直す条件` にある配置規則と `customer:payment-rulebook` の例は、`specdojo:id-and-file-naming-standard` の `型の文書のID` と重複する。参照に置き換え、`kata_authority` を使うことと、複数 project で共有でき同梱 kata と衝突しないという理由だけを残す。直した後に再採点する。","判断が要る（F002）: `Slidev の kata を検証する` 章を (a) 本ガイドに残すか、(b) 独立した guide へ分けるか。分ける場合は command-reference の参照 2 か所と `cli:src/shared/slidev-scaffold.ts` の案内文も更新する。このタスクの完了は妨げない。","prj-0001 の `sch-strategy-kata-review-all.yaml` と `sch-strategy-kata-review-calibration.yaml` の R4 の `description` が「主張ごとの確かめの表を result の実施内容に書き」のままで、直した kata-guide（`handoff` に 1 主張 1 項目、申し送りに掲載）と食い違う。strategy 側の更新が必要。","判断が要る: executor の `handoff` は `cli:src/exec/evidence.ts` で先頭 100 件だけを残し、超過分は警告なしで切り捨てられる。R4 の主張と指摘の合計が 100 件を超えると記録が失われるが、kata-guide に扱いの定めがない。まとめ方を guide に書くか、超過を検出する実装にするかを決める。","`cli:docs/ja/specdojo/guides/exec-operation-guide.md` は `--source` に書ける形の参照先を kata-guide としているが、説明は command-reference の `register` へ移った。参照先を command-reference に直す。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/kata-guide.md --changed-only","status":"passed","summary":"最初と判定直前の 2 回とも出力は空。評価結果は現在の内容と一致する"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/kata-guide.md --dependency-changed","status":"passed","summary":"最初と判定直前の 2 回とも出力は空。評価コンテキストの変化はない"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/kata-guide.md --incomplete","status":"passed","summary":"最初と判定直前の 2 回とも出力は空。評価パイプラインは完了している"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/kata-guide.md","status":"unchanged","reason":"review タスクのため対象文書を変更していない。直し漏れ 2 点と判断が要る 1 点を改善指示として残した"}]}
+</specdojo_executor_evidence>

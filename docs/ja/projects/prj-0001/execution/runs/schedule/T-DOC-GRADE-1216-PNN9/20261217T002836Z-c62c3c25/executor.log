@@ -1,0 +1,68 @@
+レビューの結論は verdict `incomplete` です。評価結果は最新で grade は `pass` ですが、完了条件 4 件のうち DC-002・DC-003・DC-004 が未充足です。成果物と result は変更していません。
+
+## 評価結果の確認
+
+- `specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/job-definition-standard.md` を `--changed-only`、`--dependency-changed`、`--incomplete` で実行し、どれも出力はありませんでした。
+- 終了の直前にも `--changed-only` と `--dependency-changed` を再実行し、出力はありませんでした。対象文書の sha256 はサイドカーの `content_hash`（`71ec7dd3…`）と一致します。
+- grade は `pass`、90 点です。finding は blocker 0、major 0、minor 9 で、直す前は `needs-work`、84 点、major 2、minor 13 でした。
+- `done_criteria` は 1/4 の充足で、満たしているのは DC-001 だけです。
+
+## 直す前の版との比較
+
+直す前の版には `node_modules/specdojo` の同じ文書を使いました。sha256（`1c0f6ad4…`）は、直す前の採点記録の `content_hash` と一致します。
+
+- **旧指摘への対応**: 旧 F001〜F015 に当たる変更は、すべて差分にあります。旧 F003 の言い直しは一部が残り、今回の F003 になりました。
+- **実装・schema と合う箇所**:
+  - `--executor-by` は executor と reporter の両方が決まるときだけ効きます。`task.review` の Job では子プロセスへ渡りません（`job.ts`）。
+  - `task.review` を宣言した Job の dry-run が表示する agent は、review の 2 つだけです。
+  - 出力の上限は 64 KiB で、先頭側を残して切り捨てます（`evidence.ts`）。
+  - `checkpoint.advance_on` の既定は `succeeded` と `noop` です（`src/job/job.ts`）。
+- **意味の変更**: 必須か任意か、例外の範囲を変えた箇所は見つかりませんでした。変更は実装に合わせた修正です。
+- **落とした情報**: 判断に要る情報の欠落は見つかりませんでした。
+  - 外した終了コードの範囲、nickname の書式、併用の禁止は `job.schema.yaml` にあります。
+  - 外した `--carry-from` の動作は `command-reference` にあります。
+- **変更範囲と検証**: 前段の evidence では、変更は対象文書 1 件だけです。適用された検査はすべて `passed` でした。
+
+## 残った指摘の分類
+
+| 分類 | 指摘 |
+| --- | --- |
+| 判断が要る | なし |
+| 誤検出 | なし |
+| 直し漏れ | F001〜F009 |
+
+9 件とも、決まりの意味を変えずに文書側だけで直せます。
+
+- **今回の修正で加わった記述**: F007（template 値の表）と F009（`noop` の説明なしの使用）です。
+- **前の言い直しの残り**: F003 です。
+- **前からの記述に今回初めて付いた指摘**: F001、F002、F004、F005、F008 です。
+- **まとめの指摘**: F006 は、ほかの指摘を直せば解消します。
+
+F001、F002、F004、F007、F008 は、実装または実際の Job 定義でも事実を確かめました。
+
+## 改善指示
+
+1. F001・F004: 記述例に `partial_exit_code: 2` を加える。
+2. F007: template 値の表の「`task`」を、実際に展開される項目の列挙に直す。
+3. F008: `--reporter-by` は `task.analysis` のない command Job では使えないことと、その場合は `task.review.agent.reporter` で指名することを書く。
+4. F002: `task.steps` の Job では、各段の出力が analysis reporter に渡らないことを書く。
+5. F009: `noop` の初出に 1 文の説明を添える。
+6. F005: `job validate` が検出しない範囲か、schema での検証方法を書く。
+7. F003: 3 組の言い直しを規範本体の 1 か所にまとめる。
+
+## approach に応じた確認
+
+- rulebook、recipe、sample はどれも `_MISSING_` です。前段の result に、型を基準にせず指摘に沿って磨き込んだという扱いが記録されています。
+- 前段の申し送りのうち、次の 2 点は事実でした。
+  - `command-reference` は、`--executor-by` / `--reporter-by` がいつも指名より優先すると書いており、標準と食い違います。
+  - `task.review` の Job では、`--executor-by` が警告なく無視されます。
+
+## 確認できなかった範囲
+
+- cli リポジトリの Git 履歴と作業ツリーの状態は、`git -C` に承認が要るため見ていません。変更範囲は前段の evidence で確かめました。
+- `sysd-job-execution` の「定義形式」の記述は、本文を読んでいません。
+- 親 runner が行う検査は実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: incomplete。評価結果は最新（`--changed-only`・`--dependency-changed`・`--incomplete` は出力なし、終了直前の `--changed-only`・`--dependency-changed` の再確認も出力なし、sha256 は `content_hash` と一致）。grade は pass、90 点、blocker 0 / major 0 / minor 9。`done_criteria` は DC-001 だけ充足し、DC-002（F001・F007・F008）、DC-003（F002・F004）、DC-004（F003）が未充足のため完了条件を満たさない。直す前の版は `node_modules/specdojo` の同じ文書で、sha256 が旧採点の `content_hash` と一致する。旧 F001〜F015 に当たる変更はすべて差分にあり、`--executor-by` の条件、dry-run の表示範囲、64 KiB の上限、`checkpoint.advance_on` の既定は実装・schema と合う。決まりの意味の変更と、判断に要る情報の欠落は見つからなかった。外した制約は `job.schema.yaml`、`--carry-from` の動作は `command-reference` にある。残った指摘の分類: 判断が要る 0 件、誤検出 0 件、直し漏れ 9 件（F001〜F009）。F007・F009 は今回の修正で加わった記述、F003 は前の言い直しの残り、F001・F002・F004・F005・F008 は前からの記述に今回初めて付いた指摘、F006 はほかの指摘を直せば解消するまとめの指摘。前段の evidence では変更は対象文書 1 件だけで、適用された検査はすべて passed。型（rulebook / recipe / sample）は `_MISSING_` で、その扱いは前段の result に記録がある。確認できなかった範囲: cli リポジトリの Git 履歴と作業ツリーの状態（`git -C` に承認が必要。変更範囲は前段の evidence で確認）、`sysd-job-execution` の「定義形式」の記述（本文は未読）、親 runner が行う検査。","handoff":["改善指示（F001・F004）: 記述例の grade Job に `partial_exit_code: 2` を加える。`grade run` は完了と失敗の混在で 2 を返すため、今の例では Run が `failed` になり analysis が動かない。実際の `job-grade-kata.yaml` は宣言済み。","改善指示（F007）: template 値の表の「`task`」を、展開される項目（`task.description`、`task.command`、`task.precondition.command`、`task.steps[]` の `command` と `completion.path` / `completion.field`、`task.analysis.description`）の列挙に直す。今回の修正で加わった記述である。","改善指示（F008）: `--reporter-by` は `task.analysis` のない command Job では使えず、`task.review` を宣言した Job でも子の実行で失敗することを書く。その場合は `task.review.agent.reporter` で指名する。","改善指示（F002）: `task.steps` の Job では、analysis reporter に渡る stdout は各段の状態などの JSON だけで、段のコマンドの出力は渡らないことを書く。","改善指示（F009・F005）: `noop` の初出に 1 文の説明を添える。`job validate` が検出しない範囲（未知のキーなど）か、`job.schema.yaml` での検証方法を書く。","改善指示（F003）: 「手順を `task.description` へ書かない」「result を書かない agent を reporter なしで指名しない」「順序を Job の分割で表さない」を規範本体の 1 か所にまとめ、判定基準の表と禁止事項は参照、違反時の結果、例だけにする。F006 はほかの指摘を直せば解消する。","参照元の更新候補: `command-reference` の `job` の節は、`--executor-by` / `--reporter-by` がいつも Job の指名より優先すると書いており、実装と標準の条件と食い違う。前段は `sysd-job-execution` の「定義形式」も同じと申し送っているが、今回は本文を確かめていない。","実装の判断候補: `task.review` を宣言した Job では `jobChildArgs` が `--executor-by` を子プロセスへ渡さず、警告もなく無視される。意図した動作かを決め、意図しないなら渡すかエラーにする。"],"validations":[{"command":"specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/job-definition-standard.md --changed-only","status":"passed","summary":"最初と終了直前の 2 回とも出力なし（評価結果は最新）"},{"command":"specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/job-definition-standard.md --dependency-changed","status":"passed","summary":"最初と終了直前の 2 回とも出力なし"},{"command":"specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/job-definition-standard.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了済み）"},{"command":"sha256sum node_modules/specdojo/docs/ja/specdojo/standards/job-definition-standard.md ../cli/docs/ja/specdojo/standards/job-definition-standard.md","status":"passed","summary":"直す前の版は旧採点の `content_hash`、今の版は今回の `content_hash` と一致"}]}
+</specdojo_executor_evidence>

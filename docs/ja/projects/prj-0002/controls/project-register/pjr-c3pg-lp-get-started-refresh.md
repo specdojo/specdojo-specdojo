@@ -10,6 +10,7 @@ specdojo:
   item_status: open
   priority: high
   difficulty: easy
+  owner: DEV
   registered_at: "2026-12-17T11:26:13Z"
   due_on: "2026-12-24"
   derived_from:
@@ -31,13 +32,23 @@ Node.js の版、Antigravity の起動の script、最初のブランチを直�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-lp の `src/components/sections/GetStarted.astro` で、Node.js の要件が 22.17 以上、Antigravity の起動が `npm run orch:agy`、プロジェクトのリポジトリの作成が `git init -b develop` になっている。
+- provider の表の script の名前が、SpecDojo 0.18.0 の `init` が作る名前（`orch:opus`・`orch:sonnet`・`orch:opencode`・`orch:sol`・`orch:luna`・`orch:agy`・`orch:agy-neon`・`orch:copilot`）と合い、copilot の行がある。
+- 始め方に載せたコマンド・オプション・agent の名前（`claude-executor`・`claude-reporter` など）が、SpecDojo 0.18.0 にある。確かめる先は、導入済みの `node_modules/specdojo` の `dist`・`templates`・`docs` とする。ほかに食い違いがあれば直し、見つけたものと直し方を対応結果に書く。無ければ「なし」と書く。
+- specdojo-lp の `src/` に、旧サイト（`specdojo.github.io/specdojo`）と旧リポジトリ（`github.com/specdojo/specdojo`。`specdojo-cli` などの名前が続くものは除く）へのリンクが残っていない。
+- specdojo-lp の `CHANGELOG.md` の `## Unreleased` に、この変更を書いている。公開済みの版の節は変えない。
+- 変えるのは、specdojo-lp の `src/components/sections/GetStarted.astro` と `CHANGELOG.md`、個票の対応結果だけとする。デザイン、文章の主旨、始め方のほかの節、LP 自身の開発に要る Node.js の版（`README.md`・`package.json`）は変えない。
+- specdojo-lp の format-check・lint-md・lint-ts・typecheck・build が、親の検証として通る。
+- `main` への反映と公開は対象外とする。統合の後に orchestrator が変更の範囲を示し、利用者へ引き渡す。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                        | 担当                  | 状態 | メモ |
+| --- | ------------------------------------------------------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | Node.js の版・Antigravity の script・`git init` のブランチを直し、copilot の行を足す        | DEV                   | open | -    |
+| 2   | 始め方のコマンド・オプション・agent の名前を SpecDojo 0.18.0 と照らし合わせ、食い違いを直す | DEV                   | open | -    |
+| 3   | `CHANGELOG.md` の `## Unreleased` に書く                                                    | DEV                   | open | -    |
+| 4   | 統合の後に完了条件を確かめ、`main` へ反映する範囲を利用者へ示す                             | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 
@@ -45,4 +56,5 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-w2f6-lp-get-started-refresh|PJR-W2F6]]（起票の元）
+- [[prj-0002:pjr-qn3p-lp-links-after-repo-split]]: 旧サイトと旧リポジトリへのリンクの直し。`main` へは未反映

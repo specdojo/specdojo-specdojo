@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-b8jn-imp-interface-impact-levels
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T20:25:58Z"
   due_on: null
+  completed_at: "2026-12-17T20:54:30Z"
+  conclusion: 3 観点それぞれの高・中・低の条件を表で定め、cli の develop へ取り込んだ（5c1b72f）。
 ---
 
 # PJR-B8JN 影響調査（I/F）の型で、観点ごとの影響度の条件を決める

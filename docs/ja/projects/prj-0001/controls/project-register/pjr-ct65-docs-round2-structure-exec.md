@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ct65-docs-round2-structure-exec
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-17T14:53:59Z"
+  completed_at: "2026-12-17T16:17:45Z"
+  conclusion: 6 文書の 2 回目の手直しを cli の develop へ取り込んだ（1530afc）。分割など判断が要る指摘は対応結果に残した。
   derived_from:
     - PJR-C5HG
   commit_type: docs

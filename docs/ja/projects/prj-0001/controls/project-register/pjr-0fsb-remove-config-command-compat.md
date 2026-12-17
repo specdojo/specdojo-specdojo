@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-0fsb-remove-config-command-compat
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-17T21:25:27Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T23:39:19Z"
+  conclusion: register_sync・旧設定の置き場・exec scaffold を外して案内付きのエラーにし、移行のお知らせ 2 件を足して cli の develop へ取り込んだ（87917a4）。指示の本文からも外した（3c8544b）。
   derived_from:
     - PJR-XFVY
 ---

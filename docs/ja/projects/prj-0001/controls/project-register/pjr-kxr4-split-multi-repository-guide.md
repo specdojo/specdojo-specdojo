@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-kxr4-split-multi-repository-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-17T21:24:52Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T23:38:35Z"
+  conclusion: 複数リポジトリの運用ガイドを分け、cli の develop へ取り込んだ（30357a7）。
   derived_from:
     - PJR-VD9B
 ---

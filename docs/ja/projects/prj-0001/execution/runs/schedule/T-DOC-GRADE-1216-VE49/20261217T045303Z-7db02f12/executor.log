@@ -1,0 +1,55 @@
+review を完了しました。verdict は **`incomplete`** です。成果物と result は変更していません。
+
+### 1. 評価結果の確認
+
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/exec-config-guide.md` を `--changed-only`・`--dependency-changed`・`--incomplete` で実行し、どれも出力はありませんでした。対象を認識できることは、オプションなしの実行で対象パスが出ることで確かめました。
+- verdict の直前に `--changed-only` と `--dependency-changed` を再実行し、同じく出力なしでした。評価結果は最新で、review 中の変更もありません。
+- サイドカー `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.exec-config-guide.yaml` の値は、`needs-work`、score 83、blocker 0 / major 3 / minor 12 です。
+- done_criteria は 4 件中 1 件だけ充足です。未充足は DC-002・DC-003・DC-004 です。
+
+### 2. 判断根拠
+
+- **前の段:** `T-DOC-GRADE-1216-7ZWJ`（commit `5600d41`）です。変更は対象文書 1 ファイルだけで、対象外の変更はありません。
+- **前回の指摘:** 旧 F001〜F004（保護対象の除外、skill を配る provider、scaffold の案内と配布物）は、除外一覧と案内が実装と合っています。
+- **直す前の版との比較:** 差分を読んだ範囲では、決まりの意味の変更や、判断に要る情報の欠落は見つかりませんでした。
+  - evidence のファイル一覧は [[specdojo:exec-operation-guide]] の表への参照になりました。その表にない `parent-validation-attempt-<n>-<id>.log` は、ガイドに 1 文で残っています。
+  - `pipeline.post_integration` と reporter の再開の説明は、別の節へ移っただけです。
+- **残る食い違い（実装で確認）:**
+  - F001・F009: `resolveCommitScope` は `origin: register` の edit で許可リストを使いません。[[specdojo:exec-worktree-guide]] も同じ説明です。
+  - F002: `templates/init-agent-members.yaml` に antigravity の実体と別名がありますが、ガイドの表にはありません。
+  - F003: `CHANGE_SCOPED_VALIDATIONS` は `npm run lint:md` も `*.md` の変更の有無で判定します。
+  - F007: schedule の `--dry-run` は actor・Command・CWD・Plan を出力し、reporter を表示しません。前の段で足した手順の誤りです。
+- **verdict の理由:** 権限境界を誤認させる F001（DC-002）と、書かれた合格条件を確かめられない F007（DC-003）が完了条件に直結します。`max_concurrency` の説明の繰り返し F004（DC-004）も残っています。
+
+### 3. 未充足事項・改善指示
+
+| 分類 | 指摘 | 改善指示 |
+| --- | --- | --- |
+| 直し漏れ | F001・F009 | 「commit 対象の許可リスト」の表と箇条書きに、agent の edit の許可リストは schedule 由来に限ると書く。register は除外リスト方式で、保護設定のガードが別に効くことも書く |
+| 直し漏れ | F002 | 名簿の表と 2 段構成の段落に antigravity を足す |
+| 直し漏れ | F003 | 適用外の表の markdownlint の行に `npm run lint:md` を足す |
+| 直し漏れ | F007 | 合格条件を schedule と register で分け、schedule の reporter を確かめる方法を書く |
+| 直し漏れ | F004 | 「provider ごとの設定」を正本にし、ほかは参照にする |
+| 直し漏れ | F010・F011・F013・F014 | 長い項目の分割、登録簿 ID の削除、antigravity の権限への案内、用語の統一を行う |
+| 直し漏れ | F008 | 上の DC-002〜DC-004 の修正で解消する |
+| 判断が要る | F005 | 本体開発者向けのテスト規約を別文書へ移すか残すかを決める |
+| 判断が要る | F006 | 検証判定の仕様を別文書へ分けるか残すかを決める |
+| 判断が要る | F012 | `run.*` の 2 節を移すか決める。前の段は、ほかの文書からの参照を理由に残している |
+| 誤検出 | F015 | 該当の `_TODO_` はプレースホルダの残り方を説明するインラインコードで、未解決の目印ではない。本文は直さず、grade の検査でインラインコードを除くか、許容の扱いを決めて再評価する |
+
+### 4. approach に応じた確認
+
+- fully-guided の磨き込みは行われています。rulebook・recipe・sample は `_MISSING_` で、既存の文書と実装を基準に直したことが前の段の result に残っています。
+
+### 5. decision
+
+- verdict: `incomplete`
+
+### 確認できなかった範囲
+
+- 「変更手順」のコマンドは実行していません。`--dry-run` の出力は `src/exec/run/schedule-prepare.ts` を読んで確かめました。
+- 前の段の親検証は result の記載を読んだだけで、ログとは照合していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review verdict: incomplete。評価結果は最新（開始時と verdict 直前の `--changed-only` / `--dependency-changed`、および `--incomplete` は出力なし）。grade は needs-work、score 83、blocker 0 / major 3 / minor 12、done_criteria は 4 件中 1 件充足で DC-002・DC-003・DC-004 が未充足。\n\n判断根拠: 前の段は T-DOC-GRADE-1216-7ZWJ（cli の commit 5600d41）で、変更は対象文書 1 ファイルだけ。直す前の版との差分を読んだ範囲で、決まりの意味の変更や判断に要る情報の欠落は見つからなかった。旧 F001〜F004 の保護対象の除外一覧と scaffold 後の案内は実装と合う。一方、F001・F009（`resolveCommitScope` は `origin: register` の edit で許可リストを使わない）、F002（antigravity の実体と別名が名簿の表にない）、F003（`npm run lint:md` も `*.md` の変更の有無で判定する）、F007（schedule の `--dry-run` は reporter を表示しない。前の段で足した手順の誤り）を実装で確認した。権限境界を誤認させる F001 が DC-002、確かめられない合格条件の F007 が DC-003、`max_concurrency` の説明の繰り返し F004 が DC-004 に直結するため完了にできない。\n\n残る指摘の分類: 直し漏れ = F001・F002・F003・F004・F007・F008・F009・F010・F011・F013・F014。判断が要る = F005・F006・F012。誤検出 = F015（該当の `_TODO_` はプレースホルダの残り方を説明するインラインコードで、未解決の目印ではない）。\n\napproach の確認: fully-guided の磨き込みは行われた。rulebook・recipe・sample は `_MISSING_` で、既存の文書と実装を基準に直したことが前の段の result に残っている。\n\n確認できなかった範囲: 「変更手順」のコマンドは実行せず、`--dry-run` の出力は src/exec/run/schedule-prepare.ts を読んで確かめた。前の段の親検証は result の記載を読んだだけで、ログとは照合していない。","handoff":["直し漏れ F001・F009（DC-002）: 「commit 対象の許可リスト」の表と箇条書きに、agent の edit の許可リストは schedule 由来に限ること、`origin: register` は除外リスト方式で commit し、保護設定のガードが別に効くことを書く。根拠は src/exec/worktree-ops-commit.ts の `resolveCommitScope` と [[specdojo:exec-worktree-guide]]。","直し漏れ F002（DC-002）: 名簿の表と 2 段構成の段落に antigravity（`neon-*`・`hydrogen-reporter`・`carbon-*`（expert）、別名 `agy-*`）を足す。根拠は templates/init-agent-members.yaml。","直し漏れ F003（DC-002）: 適用外と確定する条件の表の markdownlint の行に `npm run lint:md` を足す。根拠は src/exec/reporter-validation-applicability.ts の `CHANGE_SCOPED_VALIDATIONS`。","直し漏れ F007（DC-003）: 「変更手順」の合格条件を schedule と register で分ける。schedule の `--dry-run` は reporter を表示しないため、reporter の設定を確かめる方法を別に書く。","直し漏れ F004（DC-004）: `max_concurrency` の説明は「provider ごとの設定」を正本にし、「エージェントの定義」「実行フロー」「ローカルLLM構成」は参照にする。","直し漏れ F010・F011・F013・F014: `completion_status` の項目の分割、登録簿 ID の削除または説明、権限の節から antigravity の章への案内、「オーケストレーター」と「orchestrator」・「agent」と「エージェント」の統一を行う。F008 は DC-002〜DC-004 の修正で解消する。","判断が要る F005: 本体開発者向けの Git 環境隔離・テスト規約を開発者向け文書へ移すか、ガイドに残すかを決める。","判断が要る F006: 検証結果の判定の仕様を別文書へ分けるか、ガイドに残すかを決める。分ける場合は [[specdojo:exec-operation-guide]] と [[specdojo:plan-result-lifecycle-guide]] の参照も直す。","判断が要る F012: `run.register_execution` と `run.register_post_review` の節を「run 全体の設定」へ移すかを決める。前の段は、ほかの文書が「register の難易度別振り分け」を参照していることを理由に残した。","誤検出 F015: 本文の `_TODO_` はプレースホルダの残り方を説明するインラインコードであり、本文は直さない。grade の `vp-qe-config-validity` の検査でインラインコードを除くか、許容の扱いを決めて再評価する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/exec-config-guide.md --changed-only","status":"passed","summary":"開始時と verdict 直前の 2 回とも出力なし。content_hash は一致し、評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/exec-config-guide.md --dependency-changed","status":"passed","summary":"開始時と verdict 直前の 2 回とも出力なし。依存の変化もない"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/exec-config-guide.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了している"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/exec-config-guide.md","status":"unchanged","reason":"review タスクのため成果物は変更しない。評価結果・直す前の版との差分・実装と照合し、verdict を incomplete とした"}]}
+</specdojo_executor_evidence>

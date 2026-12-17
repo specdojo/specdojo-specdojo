@@ -1,0 +1,65 @@
+レビューガイドの review の verdict は `incomplete` です。評価結果は最新で grade も `pass` ですが、完了条件 4 件のうち DC-002 と DC-004 が未充足です。
+
+## 評価結果の確認
+
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/review-guide.md` を 3 通りで実行し、いずれも出力はありませんでした。
+  - `--changed-only` と `--dependency-changed` は、判断の直前にも再実行して出力なしです。
+  - `--incomplete` は 1 回実行しました。
+- 対象文書の sha256（`8040119d…`）は、サイドカーの `content_hash` と一致しました。
+- grade は `verdict` が `pass`、`score` が 91 です。finding は blocker 0 / major 0 / minor 8 / note 0 です。
+- `done_criteria` は 4 件中 2 件の充足です。DC-001 と DC-003 が充足、DC-002 と DC-004 が未充足です。
+
+## 判断根拠
+
+- **求めた修正**: 前段 T-DOC-GRADE-1216-CC55 の plan にある F003〜F015 と差分を照合しました。F007（文書の分割）以外は、対応する変更が入っています。major だった F003（言い直しの集約）と F009（文体と概要）も反映済みです。
+- **変更範囲**: 前段の evidence では、変更は `review-guide.md` の 1 ファイルだけで、対象外の変更はありません。適用された親の検証はすべて `passed` です。
+- **実装・正本との照合**: 次の点は一致しました。
+  - `superseded` は result の schema の enum にあります。
+  - `on_critical_path` は、該当するときだけ `true` を出力する実装です。
+  - 置き換えた例の `vp-ba-requirements-completeness` は `coverage_types` を持ち、元の例は持ちません。
+- **削った説明の移し先**: 鮮度判定・trace・大きさの指標はコマンドリファレンスに、`document_kinds` の検証は Rulebook 記述標準に記載があります。差分を読んだ範囲では、決まりの意味の変更は見つかりませんでした。
+- **DC-002 の未充足（F001）**: パスの run ID の説明に `fixed` の例外がありません。plan/resultライフサイクルガイドの「run ID」は、固定名の run のディレクトリ名を `fixed` と定めています。
+- **DC-004 の未充足（F002・F003）**: scaffold の時点と result の置き場の説明が複数箇所にあります。自動 grade のオプションの説明も、コマンドリファレンスと重複しています。
+
+## 未充足事項・改善指示
+
+**直し漏れ（完了を妨げる）**
+
+- F001: 固定名の run は `fixed` になることを加えます。`exec run --plan` には、`exec plan` が表示したパスを渡すと書きます。
+- F002: scaffold の説明と置き場を、それぞれ 1 か所にまとめます。
+- F003: オプションの説明を、コマンドリファレンスへの参照に替えます。
+- F006 は DC-002 と DC-004 のまとめなので、上の 3 件で解ける見込みです。
+
+**直し漏れ（完了は妨げないが、同じ回で直すのがよい）**
+
+- F005: `--plan` の手順に claim・complete がありません。Schedule実行運用ガイドの「planを確認してから実行する」へリンクします。
+- F007: 突き合わせ先だけが変わったときは、先に `grade run` が要ることを書きます。
+- F008: 旧語彙の移行先を表にし、論点の多い段落を箇条書きに分けます。
+
+**判断が要る**
+
+- F004（前段の F007 と同じ）: 観点定義の章を独立したガイドへ分けるか、本書に残すかを決めます。分割の採否は人が判断するもので、この回の完了は妨げません。
+- 前段からの申し送り: 本書は `review-pass` の gate を「人の合意形成・最終承認のゲート」とします。一方、Schedule設計ガイドの表では `review-pass` の実行者は `agent`、`finalize-pass` は `human` です。両文書の記述に食い違いがあることは確認しました。どちらを正とするかは人の判断が要ります。
+
+**誤検出**: なし。
+
+## approach に応じた確認
+
+- 対象は guide で、rulebook・recipe・sample はいずれも `_MISSING_` です。基準は Guide 記述標準で、DC-001 は grade が充足と判定しています。型の新たな整備は不要です。
+- 前段の result には、型がない前提での進め方と、F007 を見送った理由が残っています。
+
+## 確認できなかった範囲
+
+- cli リポジトリの Git 履歴と作業ツリーの状態は、`git -C` に承認が要るため未確認です。
+- 直す前の版には、`node_modules/specdojo` にある導入済みの版を使いました。edit の直前の版と同一かは確かめていません。
+- 参照先への移し替えは該当箇所の検索で確かめたもので、全文の突き合わせはしていません。
+
+いずれも `incomplete` の判断には影響しません。
+
+## decision
+
+- verdict: `incomplete`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の verdict は `incomplete`。評価結果は最新（`--changed-only`・`--dependency-changed` は判断直前の再実行も出力なし、`--incomplete` も出力なし、sha256 は `content_hash` と一致）。grade は `pass`、score 91、finding は blocker 0 / major 0 / minor 8 / note 0。`done_criteria` は 4 件中 2 件の充足で、DC-001 と DC-003 が充足、DC-002（F001: 固定名の run の `fixed` の例外がない）と DC-004（F002・F003: scaffold と置き場の説明の重複、自動 grade のオプションの再掲）が未充足のため完了にできない。前段 T-DOC-GRADE-1216-CC55 の F003〜F015 は、F007（文書の分割）を除き対応する変更が差分にある。前段の evidence では変更は対象の 1 ファイルだけで、適用された親の検証はすべて passed。`superseded`、`on_critical_path`、`coverage_types` の例は schema・実装・観点定義と一致し、差分を読んだ範囲で決まりの意味の変更は見つからなかった。分類: 直し漏れ（完了を妨げる）は F001・F002・F003 と、そのまとめの F006。直し漏れ（完了は妨げない）は F005・F007・F008。判断が要るのは F004 と、`review-pass` の gate の位置づけの食い違い。誤検出はなし。approach の確認: rulebook・recipe・sample は `_MISSING_` で、基準は Guide 記述標準。前段の result に進め方と F007 を見送った理由が残っている。確認できなかった範囲: cli リポジトリの Git 履歴と作業ツリーの状態（`git -C` に承認が必要）。直す前の版には `node_modules/specdojo` の導入済みの版を使い、edit の直前の版と同一かは未確認。参照先への移し替えは該当箇所の検索で確かめ、全文の突き合わせはしていない。いずれも verdict に影響しない。","handoff":["直し漏れ（DC-002、完了を妨げる）F001: パスの run ID の説明に、固定名の run はディレクトリ名が `fixed` になる例外を加え、`exec run --plan` には `exec plan` が表示したパスを渡すと書く。","直し漏れ（DC-004、完了を妨げる）F002・F003: review result の scaffold の説明と置き場をそれぞれ 1 か所にまとめ、`--if-busy wait` と `--isolate-pipeline-state` の説明はコマンドリファレンスの「grade」への参照に替える。F006 はこれらと F001 のまとめで、3 件の対応で解ける見込み。","直し漏れ（完了は妨げないが同じ回で直すのがよい）: F005 は `--plan` の手順に claim・complete を加えるか、Schedule実行運用ガイドの「planを確認してから実行する」へリンクする。F007 は突き合わせ先だけが変わったときに先に `grade run` が要ることを書く。F008 は旧語彙の移行先を表に、論点の多い段落を箇条書きに分ける。","判断が要る F004: 「grade が評価する観点」の章と「共通観点とプロジェクト差分」を独立したガイドへ分けるか、本書に残すか。分ける場合は `dct-framework-docs` への登録と参照元のリンクの見直しが要る。この回の完了は妨げない。","判断が要る食い違い（前段からの申し送り、記述の食い違いを確認済み）: 本書は `review-pass` のタスクと gate を人の合意形成・最終承認のゲートとするが、Schedule設計ガイドの表では `review-pass` の実行者は `agent`、`finalize-pass` は `human`。どちらの文書を正として直すかを人が決める。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/review-guide.md --changed-only","status":"passed","summary":"出力なし。判断直前の再実行も出力なしで、評価結果は最新。"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/review-guide.md --dependency-changed","status":"passed","summary":"出力なし。判断直前の再実行も出力なし。"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/review-guide.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了している。"},{"command":"sha256sum ../cli/docs/ja/specdojo/guides/review-guide.md","status":"passed","summary":"8040119dd003634c34d36c5f9cc81cdd996672fb41cadbd0e71e81c45e3cf73e で、サイドカーの `content_hash` と一致。"}]}
+</specdojo_executor_evidence>

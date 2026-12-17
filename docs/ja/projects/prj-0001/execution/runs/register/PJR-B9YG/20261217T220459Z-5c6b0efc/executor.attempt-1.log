@@ -1,0 +1,28 @@
+PJR-B9YG の実装・テスト・文書・個票の更新を終えました。型検査・テスト・lint は親の検証に任せているため、まだ一度も流していません。この作業でまだ動かしていないのはこの 3 つです。
+
+**何が変わったか**
+- **通知の既定**: `orchestrator attach --notify <requests|all>` を足しました。省いたときは、通常の project が `requests`、統括の project（`coordinator.manages` を持つ）が `all` です。
+- **`requests` の中身**: 受信箱に新しく載った項目と、同じ project へほかの人が起票した項目だけを知らせます。両方に当てはまる項目は 1 件と数えます。それ以外の変化だけのときは何も入れず、`--coalesce` も依頼を見つけてから数えます。
+- **ほかの人の見分け方**: 個票を足した commit の作成者のメールを、手元の Git の `user.email` と比べます。`user.email` が無いときは案内を 1 行出して、受信箱だけを数えます。メールと名前は、通知・一覧・JSON・カーソル・ログのどれにも出しません。
+- **`register changes --only requests`**: 依頼だけを一覧にし、ほかの変化は件数を 1 行で示します。省いたときの出力と終了コードは変えていません。
+- **リモートからの取り込み**: `attach` が登録簿の専用ブランチだけを、起動時と `--fetch-interval`（既定 `5m`、`0` で取らない）ごとに取ります。
+  - 変えるのはリモート追跡の ref だけで、作業ツリー・手元のブランチ・`FETCH_HEAD` は変えません。
+  - ref は記帳と同じロックの中で進めるので、記帳と重なってもどちらも失敗しません。
+  - 端末で認証を求めず、1 回の上限は 60 秒です。失敗しても通知は止めず、続けて失敗する間は案内を 1 回だけ出します。
+- **`--no-notify` と `--notify` の両方を渡したとき**: 順序によらず、TUI を起動する前に終了コード 1 で止まるようにしました。どちらを優先するか分からない指定を黙って受け入れないためです。文書とテストにも書いてあります。
+
+**テスト**: 結合テストを 2 本（`requests.integration.test.ts`、`attach-fetch.integration.test.ts`）新しく作り、`attach.test.ts` にケースを足しました。完了条件に挙がった場合はすべて入れています。
+
+**文書**: `command-reference`、`coordinator-orchestrator-guide`、`orchestrator-operation-guide` を合わせました。`CHANGELOG.md`・`package.json`・依存・オーケストレーターの指示の本文は変えていません。CHANGELOG の文案（既定が変わることを含む）と、指示の本文の直しの文案は個票の対応結果に書きました。
+
+**このあと確かめること・知っておくこと**
+- 実際の TUI での確かめはまだです。個票の作業内容の 6 行目を `open` のまま残しています。
+- 自分の手元の agent の commit も `user.email` で作られる前提です。別の作成者で commit する設定だと、その起票はほかの人の起票と数えます。
+- `requests` で通知が入らない間はカーソルが進まないため、長いセッションでは監視が読み比べる範囲が少しずつ広がります。
+- 作業用のファイル `tmp/edit1.py` と `tmp/t.mjs` は、削除の許可が無かったので残っています。`tmp/` は commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-B9YG を実装した。orchestrator attach に `--notify <requests|all>`（既定は通常の project が requests、統括が all）と `--fetch-interval`（既定 5m、0 で取らない）を足した。register changes に `--only requests` を足した。依頼の判定（受信箱と、作成者のメールと `user.email` の比較）と、専用ブランチの取り込み（リモート追跡の ref だけを記帳と同じロックの中で進める）を実装し、テスト・文書・個票の対応結果を更新した。CHANGELOG・package.json・依存・指示の本文は変えていない。型検査・テスト・lint は親の検証に任せている。","handoff":["実際の TUI での確かめはオーケストレーターが行う（個票の作業内容の 6 行目は open のまま）。`npm run orch:opus:attach` で起動し、自分の記帳では通知が入らないこと、ほかの project からの起票と、別のメールの人が専用ブランチへ push した起票で『register に依頼』の 1 行が入ることを確かめる。","オーケストレーターの指示の本文の文案（本文は変えていない）: 『セッションの途中（登録簿の通知）』の行の『`npx specdojo register changes --project <project-id>` で中身を読み』を『通知の 1 行が示すコマンド（`--only requests` が付くことがある）で中身を読み』に、『register の変化の件数を伝える 1 行』を『register の変化か依頼の件数を伝える 1 行』に直す。対象は templates の各 provider と .claude/.codex/.agents の写し。","CHANGELOG の文案は個票の『CHANGELOG に書く事項』にある（通常の project の通知の既定が requests に変わり、`--notify all` で今までの通知に戻せることを含む）。","_ASSUMPTION_: 手元の agent・オーケストレーターの commit は、手元の `user.email` で作られる前提。exec の agent が別の作成者で commit する設定では、その起票をほかの人の起票と数える。","requests では通知が入らない間カーソルが進まないため、監視が読み比べる範囲が広がる。作成者は監視のプロセスの中で覚えて 2 回は読まない。重くなるようなら、依頼ではない変化だけのときにカーソルを進める案を別に検討する。","作業用のファイル tmp/edit1.py と tmp/t.mjs は、削除の許可が無かったので残っている（tmp/ は commit の対象外）。"],"validations":[{"command":"npx prettier --write (changed cli src/tests/docs and the ticket)","status":"passed","summary":"Formatted the changed TypeScript and Markdown files"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-b9yg-notify-inbox-only.md","status":"passed","summary":"No markdownlint errors in the ticket"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"OK: dct-index.yaml (existing based_on warnings only)"},{"command":"npm run validate:history-links","status":"not_applicable","reason":"The project package.json has no validate:history-links script"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

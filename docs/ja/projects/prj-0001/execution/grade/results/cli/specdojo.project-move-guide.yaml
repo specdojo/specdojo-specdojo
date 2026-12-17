@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:project-move-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/project-move-guide.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 84
-graded_at: "2026-12-17T01:35:35.123Z"
+verdict: pass
+score: 93
+graded_at: "2026-12-17T04:13:53.112Z"
 graded_by: opus-review-executor
-content_hash: 88dae10393e850337dd528d3f8cda91083c1d4378fa44404541c051c1c88f2d1
+content_hash: a7846c6435cd8b96e4bacdab10c444f6c7bdc650c69f181b99ee5775a5cc0f00
 source_hashes:
   catalog-entry: 48086c9b6bc553db7334c481e0e42c457c67c254ccf8478a20491b5807722686
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -16,26 +16,26 @@ source_hashes:
   dependency:guide-authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 776bd514cbfef55d25be27aef09feb2767820350038762b430e0eda438eeecb4
+  schedule: b20a05ed21ca4d8e0b0ca1be25c344a8cffe95277f71893afd7abf5a59a37471
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 75
+    score: 88
   architecture:
-    score: 92
+    score: 100
   usability:
-    score: 81
+    score: 88
   implementation:
-    score: 63
-  quality:
     score: 75
+  quality:
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -68,8 +68,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-technical-constraints:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -77,29 +77,29 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 3
     score: 75
   vp-dev-testability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-user-flow:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -120,217 +120,143 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 11
+  major: 0
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 67
+    line: 64
     anchor: >-
-      - 対象 project で `sync.enabled`（または
-      `register_sync.enabled`）が有効な場合、専用ブランチ（`project/prj-0002/sync/register`・`project/prj-0002/sync/exec-events`、`register_sync`
-      では `project/prj-0002/register`）が取り込み済みであること。`--check` はこのブランチを点検しないため、手で行います。詳細は「2.1.1. 専用ブランチの取り込み」を参照してください。
+      - 対象 project の実行中・waiting の登録項目、doing の schedule タスク、exec の worktree・ブランチを確認し、実行や定期起動を止め、未統合の変更を取り込んでいること。`git
+      worktree list` と `git branch --list 'exec/prj-0002-*'` で残存を確認します。
     message: >-
-      取り込む専用ブランチを register と exec-events の 2 本としているが、specdojo:command-reference の routine の節は「`register branch-merge`
-      は報告ブランチを取り込みます」とし、実装（src/shared/register-branch.ts）も `project/＜project-id＞/sync/routine-reports` を 3
-      本目の対象にしている。日次報告のブランチを列挙と確認対象に加える必要がある。
+      片付ける対象を「doing の schedule タスク」としているが、specdojo:command-reference の `project move` の表は `schedule-tasks` を「状態が `doing`
+      または `blocked` の schedule タスク」とし、実装（src/project/move-check.ts）も `blocked` を `needs-cleanup` にする。このとおりに片付けても次の
+      `—check` が終了コード 1 になり得るため、`blocked` を加える必要がある。
     message_ja: >-
-      取り込む専用ブランチを register と exec-events の 2 本としているが、specdojo:command-reference の routine の節は「`register branch-merge`
-      は報告ブランチを取り込みます」とし、実装（src/shared/register-branch.ts）も `project/＜project-id＞/sync/routine-reports` を 3
-      本目の対象にしている。日次報告のブランチを列挙と確認対象に加える必要がある。
+      片付ける対象を「doing の schedule タスク」としているが、specdojo:command-reference の `project move` の表は `schedule-tasks` を「状態が `doing`
+      または `blocked` の schedule タスク」とし、実装（src/project/move-check.ts）も `blocked` を `needs-cleanup` にする。このとおりに片付けても次の
+      `—check` が終了コード 1 になり得るため、`blocked` を加える必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-technical-constraints
-    line: 361
-    anchor: "- 元リポジトリから `docs/ja/projects/prj-0002` の削除が完了していること。"
-    message: >-
-      手順5は `packages/docs-site`・`sidebar-config.ts`・`npm run docs:build`・`npm run docs:dev` を元リポジトリが持つ前提だが、これらは SpecDojo
-      本体に固有の構成で、前提に書かれていない。文書サイトを持たないリポジトリや構成が違うリポジトリでは実行できないため、適用条件と、該当しない場合に読み飛ばせることを前提に示す必要がある。
-    message_ja: >-
-      手順5は `packages/docs-site`・`sidebar-config.ts`・`npm run docs:build`・`npm run docs:dev` を元リポジトリが持つ前提だが、これらは SpecDojo
-      本体に固有の構成で、前提に書かれていない。文書サイトを持たないリポジトリや構成が違うリポジトリでは実行できないため、適用条件と、該当しない場合に読み飛ばせることを前提に示す必要がある。
+    rule: vp-arc-conciseness
+    line: 196
+    anchor: 元リポジトリから `docs/ja/projects/prj-0002` や設定を削除する前に、必ず新リポジトリ側で設定の認識と登録簿の読み込みができることを点検します。
+    message: 「元から削除する前に新リポジトリで動作を確認する」という判断を、安全原則の「削除前の確実な点検」、この段落、「点検後に元から外す」の冒頭で言い直している。実行の関門である「点検後に元から外す」を残し、この段落は直後の再確認の指示とまとめて縮められる。
+    message_ja: 「元から削除する前に新リポジトリで動作を確認する」という判断を、安全原則の「削除前の確実な点検」、この段落、「点検後に元から外す」の冒頭で言い直している。実行の関門である「点検後に元から外す」を残し、この段落は直後の再確認の指示とまとめて縮められる。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 203
+    line: 64
     anchor: >-
-      > 削除の前に、元リポジトリで `npx specdojo project move prj-0002 --check` を再実行し、`needs-cleanup` が無いことを確認します。この点検はファイル・Git の
-      refs・登録簿を書き換えません。移すこと自体は自動化されていないため、移す操作は本ガイドの手順で行います。専用ブランチは点検の対象外なので、手順 1 の「専用ブランチの取り込み」を終えていることを別に確認します。
+      - 対象 project の実行中・waiting の登録項目、doing の schedule タスク、exec の worktree・ブランチを確認し、実行や定期起動を止め、未統合の変更を取り込んでいること。`git
+      worktree list` と `git branch --list 'exec/prj-0002-*'` で残存を確認します。
     message: >-
-      `project move —check` の再実行の注記が、書き換えをしないこと・移行が自動化されていないこと（command-reference
-      に記載済み）と、専用ブランチが点検の対象外であること（手順1の前提に記載済み）を言い直している。再実行の指示と参照だけに縮められる。
+      実行中・waiting の項目、doing のタスク、exec ブランチの確認は、2 項目下で実行する `project move —check`
+      の点検（`register-items`・`schedule-tasks`・`exec-worktrees`）と重なる。点検に含まれない「定期起動を止める」「未統合の変更を取り込む」だけを残し、確認は `—check`
+      に任せられる。
     message_ja: >-
-      `project move —check` の再実行の注記が、書き換えをしないこと・移行が自動化されていないこと（command-reference
-      に記載済み）と、専用ブランチが点検の対象外であること（手順1の前提に記載済み）を言い直している。再実行の指示と参照だけに縮められる。
+      実行中・waiting の項目、doing のタスク、exec ブランチの確認は、2 項目下で実行する `project move —check`
+      の点検（`register-items`・`schedule-tasks`・`exec-worktrees`）と重なる。点検に含まれない「定期起動を止める」「未統合の変更を取り込む」だけを残し、確認は `—check`
+      に任せられる。
     cause:
       type: document
   - id: F004
     severity: minor
-    rule: vp-arc-conciseness
-    line: 391
-    anchor: "- `npm run docs:build` がエラー終了せず正常に完了することを確認します。"
-    message: "`npm run docs:build` の成功確認が「文書サイトを検証する」と「確かめ方」の 2 か所にあり、同じ確認の繰り返しになっている。片方にまとめられる。"
-    message_ja: "`npm run docs:build` の成功確認が「文書サイトを検証する」と「確かめ方」の 2 か所にあり、同じ確認の繰り返しになっている。片方にまとめられる。"
+    rule: vp-dev-implementation-readiness
+    line: 253
+    anchor: git add .specdojo package.json package-lock.json .gitignore
+    message: >-
+      `npx specdojo config init` は `.gitignore` のほかに `.gitattributes` と、markdownlint の設定がなければ `.markdownlint.yaml`
+      も書く（src/shared/specdojo-config-commands.ts）が、`git add` の対象にも後続の個別追加の一覧にも `.gitattributes`
+      が無い。未追跡のまま残り、手順4の「作業ツリーがクリーン」の確認で止まるため、追加対象に加える必要がある。
+    message_ja: >-
+      `npx specdojo config init` は `.gitignore` のほかに `.gitattributes` と、markdownlint の設定がなければ `.markdownlint.yaml`
+      も書く（src/shared/specdojo-config-commands.ts）が、`git add` の対象にも後続の個別追加の一覧にも `.gitattributes`
+      が無い。未追跡のまま残り、手順4の「作業ツリーがクリーン」の確認で止まるため、追加対象に加える必要がある。
     cause:
       type: document
   - id: F005
-    severity: major
+    severity: minor
     rule: vp-dev-implementation-readiness
-    line: 243
+    line: 211
     anchor: >-
-      元リポジトリから、`agent_members_path`（既定 `.specdojo/agent-members.yaml`）、`run.exec_defaults` のファイル、Markdown
-      の検査設定を写します。project 配下の人間の名簿は手順 1 に含まれます。agent の別名と owner の解決を確認し、`repos[].path`・`run.*`
-      のリポジトリルート基準のパス、統合先ブランチ、provider のコマンド、親検証の npm scripts を新しい配置へ合わせます。元の設定をそのまま使って存在しない検査やパスを指さないようにしてください。
+      元リポジトリの `.specdojo/specdojo.config.json` の `projects.prj-0002` を、新しい `.specdojo/specdojo.config.json`
+      に写し、`current_project` を `prj-0002` にします。以下は構成例です。実際には元リポジトリの任意キーを含めて保持してください。
     message: >-
-      写すファイルの一覧が agent の名簿・exec-defaults・Markdown の検査設定だけで、provider
-      の設定（`.claude/agents/`、`.specdojo/claude/settings.*.json` など）が無い。配布される exec-defaults の claude の `command_template`
-      は `—agent {agent}` と `—settings .specdojo/claude/settings.{mode}.json` でこれらを参照するため、記載どおりに移すと新リポジトリで agent
-      を実行できない。provider の設定を写すか、`specdojo config scaffold —provider` で作る手順を加える必要がある。
+      写す設定が `projects.prj-0002` と `current_project` だけで、トップレベルの `kata_authority`・`kata_locale` に触れていない。`kata_authority`
+      は省略時にリポジトリのディレクトリ名から決まるため、省略していた project では新リポジトリで authority が変わり、「既存の authority と ID
+      を維持します」を満たせない。元の値を明記して写す指示が必要である。
     message_ja: >-
-      写すファイルの一覧が agent の名簿・exec-defaults・Markdown の検査設定だけで、provider
-      の設定（`.claude/agents/`、`.specdojo/claude/settings.*.json` など）が無い。配布される exec-defaults の claude の `command_template`
-      は `—agent {agent}` と `—settings .specdojo/claude/settings.{mode}.json` でこれらを参照するため、記載どおりに移すと新リポジトリで agent
-      を実行できない。provider の設定を写すか、`specdojo config scaffold —provider` で作る手順を加える必要がある。
+      写す設定が `projects.prj-0002` と `current_project` だけで、トップレベルの `kata_authority`・`kata_locale` に触れていない。`kata_authority`
+      は省略時にリポジトリのディレクトリ名から決まるため、省略していた project では新リポジトリで authority が変わり、「既存の authority と ID
+      を維持します」を満たせない。元の値を明記して写す指示が必要である。
     cause:
       type: document
   - id: F006
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 257
+    rule: vp-dev-change-impact
+    line: 283
     anchor: >-
-      `sync.enabled`（または `register_sync.enabled`）を写した project では、新リポジトリのリモートには専用ブランチがまだありません。設定を含む commit
-      を新リポジトリの統合先ブランチごとリモートへ入れたあと、次を実行します。
+      - `.specdojo/specdojo.config.json` の `projects` から `prj-0002` の定義を削除します（もし `current_project` が `prj-0002`
+      を指していれば残る project ID へ変更します）。
     message: >-
-      「統合先ブランチごとリモートへ入れたあと」とあるが、新リポジトリには `main` しか作っておらず、リモートの登録と統合先ブランチ（省略時は `project/prj-0002/develop`）の作成・push
-      の手順が無い。`register branch-push` と外部起票の前提になるため、コマンドか specdojo:branch-workflow-guide の「project
-      developを準備する」への参照を加える必要がある。
+      `coordinator.manages` と `coordinated_by` への影響に触れていない。specdojo:specdojo-config-reference は、`projects` の ID でも
+      `external_projects` の別名でもない値を設定の読み込みエラーにするとしている。統括を使う構成では、`coordinated_by` を写した新リポジトリの手順3の点検と、`prj-0002`
+      を外した直後の元リポジトリの CLI が、手順4の宣言前に失敗する。該当する場合は別名を先に宣言することと、specdojo:coordinator-orchestrator-guide
+      の「新しいリポジトリへ移す」への参照を加える必要がある。
     message_ja: >-
-      「統合先ブランチごとリモートへ入れたあと」とあるが、新リポジトリには `main` しか作っておらず、リモートの登録と統合先ブランチ（省略時は `project/prj-0002/develop`）の作成・push
-      の手順が無い。`register branch-push` と外部起票の前提になるため、コマンドか specdojo:branch-workflow-guide の「project
-      developを準備する」への参照を加える必要がある。
+      `coordinator.manages` と `coordinated_by` への影響に触れていない。specdojo:specdojo-config-reference は、`projects` の ID でも
+      `external_projects` の別名でもない値を設定の読み込みエラーにするとしている。統括を使う構成では、`coordinated_by` を写した新リポジトリの手順3の点検と、`prj-0002`
+      を外した直後の元リポジトリの CLI が、手順4の宣言前に失敗する。該当する場合は別名を先に宣言することと、specdojo:coordinator-orchestrator-guide
+      の「新しいリポジトリへ移す」への参照を加える必要がある。
     cause:
       type: document
   - id: F007
     severity: minor
-    rule: vp-dev-change-impact
-    line: 298
-    anchor: リポジトリを分離した後も、元リポジトリから新リポジトリへ、また新リポジトリから元リポジトリへ相互に起票できるよう、双方の `specdojo.config.json` に `external_projects` を宣言します。
-    message: >-
-      宣言を変える対象が元と新の 2 リポジトリだけで、移した project を `external_projects` で既に参照している第三のリポジトリの `path`・`source_url`
-      の更新に触れていない。specdojo:coordinator-orchestrator-guide の「新しいリポジトリへ移す」では、別リポジトリ側の別名の `path` を書き換えるとしている。更新しないと、起票と
-      wikilink が旧リポジトリを指したままになる。
-    message_ja: >-
-      宣言を変える対象が元と新の 2 リポジトリだけで、移した project を `external_projects` で既に参照している第三のリポジトリの `path`・`source_url`
-      の更新に触れていない。specdojo:coordinator-orchestrator-guide の「新しいリポジトリへ移す」では、別リポジトリ側の別名の `path` を書き換えるとしている。更新しないと、起票と
-      wikilink が旧リポジトリを指したままになる。
+    rule: vp-qe-done-criteria
+    line: 196
+    anchor: 元リポジトリから `docs/ja/projects/prj-0002` や設定を削除する前に、必ず新リポジトリ側で設定の認識と登録簿の読み込みができることを点検します。
+    message: 完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。削除前の点検の説明が複数の章にあり、移行前の片付けの確認も `project move —check` の点検内容と重なっている。
+    message_ja: 完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。削除前の点検の説明が複数の章にあり、移行前の片付けの確認も `project move —check` の点検内容と重なっている。
     cause:
       type: document
   - id: F008
     severity: minor
-    rule: vp-dev-testability
-    line: 288
-    anchor: >-
-      - `npx specdojo register history --project prj-0002 --limit 10` で既存 event を読めることを確認します。登録簿の個票・event の件数と
-      ID、実行記録を元のコピーと照合します。
-    message: >-
-      元を削除する前の点検が、project の認識・登録簿・ダッシュボードだけで、写した exec-defaults・名簿・provider の設定で agent を起動できるかを確かめるコマンドが無い。`doctor` は
-      agent の CLI の有無しか見ないため、設定の写し漏れを残したまま元を削除してしまう。
-    message_ja: >-
-      元を削除する前の点検が、project の認識・登録簿・ダッシュボードだけで、写した exec-defaults・名簿・provider の設定で agent を起動できるかを確かめるコマンドが無い。`doctor` は
-      agent の CLI の有無しか見ないため、設定の写し漏れを残したまま元を削除してしまう。
+    rule: vp-ux-language-consistency
+    line: 319
+    anchor: "#### 5.2.1. 元から新しい管理先を宣言する"
+    message: 見出し「元から新しい管理先を宣言する」「新しい管理先から元を宣言する」だけが「新しい管理先」「元」と呼び、本文の「新リポジトリ」「元リポジトリ」とそろっていない。宣言を書く側と指す側を取り違えやすいため、見出しも本文の呼称に統一する必要がある。
+    message_ja: 見出し「元から新しい管理先を宣言する」「新しい管理先から元を宣言する」だけが「新しい管理先」「元」と呼び、本文の「新リポジトリ」「元リポジトリ」とそろっていない。宣言を書く側と指す側を取り違えやすいため、見出しも本文の呼称に統一する必要がある。
     cause:
       type: document
   - id: F009
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 243
-    anchor: >-
-      元リポジトリから、`agent_members_path`（既定 `.specdojo/agent-members.yaml`）、`run.exec_defaults` のファイル、Markdown
-      の検査設定を写します。project 配下の人間の名簿は手順 1 に含まれます。agent の別名と owner の解決を確認し、`repos[].path`・`run.*`
-      のリポジトリルート基準のパス、統合先ブランチ、provider のコマンド、親検証の npm scripts を新しい配置へ合わせます。元の設定をそのまま使って存在しない検査やパスを指さないようにしてください。
-    message: >-
-      完了条件「読み手が、目的の作業や判断を本文と参照先だけで終えられること」を満たしていない。provider の設定を写す手順と、新リポジトリの統合先ブランチを用意する手順が本文にも参照先の案内にも無く、記載どおりに進めても
-      agent の実行と同期を再開できない。
-    message_ja: >-
-      完了条件「読み手が、目的の作業や判断を本文と参照先だけで終えられること」を満たしていない。provider の設定を写す手順と、新リポジトリの統合先ブランチを用意する手順が本文にも参照先の案内にも無く、記載どおりに進めても
-      agent の実行と同期を再開できない。
-    cause:
-      type: document
-  - id: F010
     severity: minor
-    rule: vp-qe-verifiability
-    line: 71
-    anchor: git tag backup-prj-0002-before-move
-    message: >-
-      バックアップタグを作るコマンドが「専用ブランチの取り込み」より前にあり、書かれた順に実行すると、取り込みの merge を含まない時点にタグが付く。`sync` が有効な project では、後の「タグのツリーの SHA
-      と新リポジトリのツリーの SHA が一致する」という確認が、正しく移行しても不一致になる。取り込みの後、切り出しの直前にタグを作る順にする必要がある。
-    message_ja: >-
-      バックアップタグを作るコマンドが「専用ブランチの取り込み」より前にあり、書かれた順に実行すると、取り込みの merge を含まない時点にタグが付く。`sync` が有効な project では、後の「タグのツリーの SHA
-      と新リポジトリのツリーの SHA が一致する」という確認が、正しく移行しても不一致になる。取り込みの後、切り出しの直前にタグを作る順にする必要がある。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 67
+    rule: vp-ops-operability
+    line: 275
     anchor: >-
-      - 対象 project で `sync.enabled`（または
-      `register_sync.enabled`）が有効な場合、専用ブランチ（`project/prj-0002/sync/register`・`project/prj-0002/sync/exec-events`、`register_sync`
-      では `project/prj-0002/register`）が取り込み済みであること。`--check` はこのブランチを点検しないため、手で行います。詳細は「2.1.1. 専用ブランチの取り込み」を参照してください。
-    message: >-
-      「2.1.1. 専用ブランチの取り込み」と「4.4. 確かめ方」（本文 268
-      行）を章番号付きで参照しており、記述標準の「章への参照は章番号ではなく章タイトルで記載する」に反する。章番号が変わると参照が古くなるため、タイトルだけの参照に改める必要がある。
-    message_ja: >-
-      「2.1.1. 専用ブランチの取り込み」と「4.4. 確かめ方」（本文 268
-      行）を章番号付きで参照しており、記述標準の「章への参照は章番号ではなく章タイトルで記載する」に反する。章番号が変わると参照が古くなるため、タイトルだけの参照に改める必要がある。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 327
-    anchor: >-
-      `source_url` は、相手の文書への wikilink を文書サイトで相手のリポジトリの URL へ置き換えるための基点です。相手の既定のブランチのファイル表示の URL
-      を書きます（[[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]] の「リポジトリをまたぐ wikilink」）。
-    message: "`source_url` の意味と書き方の説明が「新しい管理先から元を宣言する」にあるが、読み手は先に「元から新しい管理先を宣言する」の設定例で `source_url` を書く。説明を最初の設定例の前へ移す必要がある。"
-    message_ja: "`source_url` の意味と書き方の説明が「新しい管理先から元を宣言する」にあるが、読み手は先に「元から新しい管理先を宣言する」の設定例で `source_url` を書く。説明を最初の設定例の前へ移す必要がある。"
-    cause:
-      type: document
-  - id: F013
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 367
-    anchor: >-
-      このリポジトリの文書サイトは `docs/ja/projects/` 配下からサイドバーを生成するため、ディレクトリ削除で表示対象から外れます。固定メニュー（`sidebar-config.ts` や
-      `config.mts`）、トップページ、生成済みページにも参照があれば取り除きます。
-    message: >-
-      「このリポジトリの文書サイト」が元リポジトリ・新リポジトリ・SpecDojo
-      本体のどれを指すか分からない。ほかの箇所でも、元を「元リポジトリ」「旧リポジトリ」「移行元」、新を「新リポジトリ」「新しい管理先」と呼び分けているため、呼称をそれぞれ一つにそろえる必要がある。
-    message_ja: >-
-      「このリポジトリの文書サイト」が元リポジトリ・新リポジトリ・SpecDojo
-      本体のどれを指すか分からない。ほかの箇所でも、元を「元リポジトリ」「旧リポジトリ」「移行元」、新を「新リポジトリ」「新しい管理先」と呼び分けているため、呼称をそれぞれ一つにそろえる必要がある。
+      `--dry-run` で作るブランチと push する commit の範囲を確認してから実行します。ブランチは統合先ブランチのリモートの先端から作られるため、手順 1
+      で取り込んだ記帳が載ります。元リポジトリのリモートに残った旧い専用ブランチは、新旧の二重運用を避けるため、点検が終わるまで書き込まないでください。
+    message: 元リポジトリのリモートに残る専用ブランチを「点検が終わるまで書き込まないでください」とするだけで、点検後の扱いが無い。点検後は書き込んでよいとも読め、記帳が新旧に分かれるおそれがある。移行後も書き込まないことと、削除するか参照用に残すかの判断を示す必要がある。
+    message_ja: 元リポジトリのリモートに残る専用ブランチを「点検が終わるまで書き込まないでください」とするだけで、点検後の扱いが無い。点検後は書き込んでよいとも読め、記帳が新旧に分かれるおそれがある。移行後も書き込まないことと、削除するか参照用に残すかの判断を示す必要がある。
     cause:
       type: document
 done_criteria:
-  satisfied: 0
+  satisfied: 3
   total: 4
   unsatisfied:
-    DC-001:
-      - QE
-    DC-002:
-      - QE
-    DC-003:
-      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:project-move-guide-grade-criteria
 size_metrics:
-  characters: 12045
+  characters: 13372
+  previous_characters: 12045
+  growth_ratio: 1.11
   operations_characters: 80
   operations_ratio: 0.01

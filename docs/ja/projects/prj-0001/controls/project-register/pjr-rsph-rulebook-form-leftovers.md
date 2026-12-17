@@ -47,16 +47,45 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当         | 状態 | メモ |
-| --- | ----------------------------------------------------- | ------------ | ---- | ---- |
-| 1   | 4 件の章から規則と例を移す                            | DEV          | open | -    |
-| 2   | 記法の型の文をそろえ、章がない rulebook に章を足す    | DEV          | open | -    |
-| 3   | 差分を読み、型を grade して cli の develop へ取り込む | orchestrator | open | -    |
+| No  | 作業                                                  | 担当         | 状態 | メモ                                                            |
+| --- | ----------------------------------------------------- | ------------ | ---- | --------------------------------------------------------------- |
+| 1   | 4 件の章から規則と例を移す                            | DEV          | done | 3 件の規則を移し、1 件の例を外した                              |
+| 2   | 記法の型の文をそろえ、章がない rulebook に章を足す    | DEV          | done | 文を 3 件でそろえ、章を 7 件に足した                            |
+| 3   | 差分を読み、型を grade して cli の develop へ取り込む | orchestrator | open | run の後にオーケストレーターが行うため、executor では実行しない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+変更したのは `cli:docs/ja/specdojo/rulebooks/` の 14 件で、文書 ID・`status`・既存の章の名前は変えていない。
+
+### 5.1. 章から移した規則と例
+
+- `pjr`: 項目の意味と関係、日時と日付の使い分け、Register event と責務境界を「本文要件」の 3 つの節へ移した。`difficulty` の省略時の扱いは表の説明の列へまとめた。章の冒頭にあった `id` の形式は「ID規約」に同じ規則があるため 1 つにまとめ、`status` の値は「構造化フィールドの意味と関係」の規則にまとめた。
+- `pm-plan`: `based_on` とカタログの依存関係の規則を「本文要件」へ移した。
+- `prj-overview`: 検査・改訂・追従の 4 つの規則と、項目を `specdojo:` 配下に置く規則を「記述ガイド」の「メタ情報の確認と改訂の追従」へ移した。
+- `prj-issues-and-approach`: 記述例の YAML は移さずに外した。sample の Frontmatter に同じ項目と同じ 3 件の `based_on` の例があり、完成例の正本は sample と標準が定めているため。ID の例は「ファイル命名・ID規則」に残る。
+
+### 5.2. 記法の型の文と、足した章
+
+- `cdfd-mermaid`・`cdfd-mermaid-sequence`・`cdfd-d2-sequence` の文を「記法の型のため表を置きません。」で始めた。
+- `mm`・`pr`・`sch`・`dct-index` は「ファイル命名・ID規則」の次に章を足した。項目は schema と sample にあるものだけとした。
+- `mm`・`pr` の「全体方針」にあった `type` の値は、足した表へまとめた。`sch` の `rulebook` の宣言と、`dct-index` の「ルート項目」のうち `type`・`rulebook`・`title`・`project_id`・`size` も、足した表へ移した。
+- `cnd-mermaid`・`cpd-mermaid`・`cxd-mermaid` は省略の理由を書かず、1 文の章を足した。`includes` から適用するほかの記法の型（`cdfd-d2`・`stsd-mermaid` など）が 1 文の章を持つため。この 3 件には「ファイル命名・ID規則」の章がないので、「全体方針」の次に置いた。
+
+### 5.3. 参照の確認
+
+- 番号が変わった章と動かした節を番号で指す参照は、cli の `docs`・`src`・`tests` を検索して見つからなかった。「生成一覧と派生ビュー」など章タイトルの参照は、タイトルを変えていないため直していない。
+
+### 5.4. CHANGELOG に書く事項
+
+`[Unreleased]` の「変更」に書く文案:
+
+> rulebook の「推奨 Frontmatter 項目」の章の形を、rulebook 記述標準にそろえました。`pjr`・`pm-plan`・`prj-overview` の表以外の規則を本文要件・記述ガイドへ移し、`mm`・`pr`・`sch`・`dct-index` と C4 の Mermaid 記法の型 3 件に章を足しています。規則の内容は変えていません（PJR-RSPH）。
+
+### 5.5. 残課題
+
+- 型の grade と cli の develop への取り込みは、オーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]]
+- 影響先: [[specdojo:pjr-rulebook|プロジェクト登録簿 作成ルール]]、[[specdojo:pm-plan-rulebook|プロジェクト管理計画 作成ルール]]、[[specdojo:prj-overview-rulebook|プロジェクト概要 作成ルール]]、[[specdojo:prj-issues-and-approach-rulebook|プロジェクト課題と解決アプローチ 作成ルール]]、[[specdojo:mm-rulebook|議事録 作成ルール]]、[[specdojo:pr-rulebook|進捗報告 作成ルール]]、[[specdojo:sch-rulebook|スケジュール作成ルール]]、[[specdojo:dct-index-rulebook|成果物カタログ（インデックス）作成ルール]]

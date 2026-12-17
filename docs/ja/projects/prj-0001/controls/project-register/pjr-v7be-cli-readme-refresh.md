@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -46,14 +46,49 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                 | 担当               | 状態 | メモ                                                                           |
+| --- | -------------------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------ |
+| 1   | specdojo.org・Quick Start・今の CLI の `--help` と README を見比べる | executor           | done | 題材と順番、`engines`、npm script の名前、オプションを確かめた                 |
+| 2   | `README.md` と `README.ja.md` を同じ章の構成で書き直す               | executor           | done | 各 98 行                                                                       |
+| 3   | README から外した説明が正本の文書にあるかを確かめる                  | executor           | done | 無いものは対応結果の一覧に書いた                                               |
+| 4   | 文書の検査とテストを流す                                             | 親の検証           | open | executor の後に親の runner が流すため                                          |
+| 5   | リンク先が開けることと、始め方の手順が通ることを確かめる             | オーケストレーター | open | 完了条件で担当が決まっている。手順の通しの試しは executor の権限で流せなかった |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`cli:README.md` と `cli:README.ja.md` を、概要・できること・使い始める・詳しい文書・ライセンスとフィードバックの同じ構成で書き直した。どちらも 98 行で、目安の 100 行に収まる。
+
+### 5.1. 判断したこと
+
+- 始め方の順番は、完了条件と specdojo.org の順（起票してから `repos` をつなぐ）にした。Quick Start は `repos` をつないでから起票する。題材（`landing-page` に FAQ を加える）と todo の題名・`topic` は Quick Start に合わせた。
+- `integration_branch` の例は specdojo.org と同じ `main` にし、Git flow なら `develop` と添えた。Quick Start の例は `develop` である。
+- `exec run` は Quick Start と同じく agent を指定しない形にした。`init` で exec を有効にすると振り分けが作られるため、`--executor-by`・`--reporter-by` は要らない。
+
+### 5.2. README から外し、正本の文書に見当たらない説明
+
+| 外した説明                                                                                                                       | 近い記述がある文書                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 型も npm package から参照するため、`package-lock.json` で SpecDojo と同じ版に固定される                                          | 同梱の型を参照することは [[specdojo:practice-system-composition-guide\|型の構成ガイド]] にある。版の固定の説明は無い |
+| 利用リポジトリでのオーケストレーターの設定の配置先（`.claude/agents/`・`.opencode/agents/` の `specdojo-orchestrator.md`）の一覧 | codex と antigravity の配置先は [[specdojo:orchestrator-operation-guide\|オーケストレーター運用ガイド]] にある       |
+| `@specdojo/docs-lint` は必須ではないという明記                                                                                   | 導入の手順は [[specdojo:docs-editing-guide\|ドキュメント編集ガイド]] にある                                          |
+
+テンプレートリポジトリの章、v0.3.0 移行ガイドの案内、`grade` を package に含まないとした説明は、今と合わないため外した。
+
+### 5.3. CHANGELOG に書く事項
+
+`[Unreleased]` の「変更」に入れる文案:
+
+> - `README.md` と `README.ja.md` を、概要・始め方・詳しい文書への入口に絞って書き直しました。始め方を specdojo.org と Quick Start ガイドの題材（`landing-page` に FAQ を加える）にそろえ、初期設定の commit の手順を足しました。テンプレートリポジトリとしての導入と v0.3.0 移行ガイドの案内は外しました（PJR-V7BE）。
+
+### 5.4. 残課題
+
+- specdojo.org の表示が今の CLI と食い違う。確認した時点（2026-12-17）で、Node.js の要件が 22.13 以上、antigravity の起動が `orch:flash`、`git init` に `-b develop` が無い。この項目の対象外のため直していない。次のアクション: オーケストレーターが別の項目で扱うかを決める。
+- 分野の日本語名が [[specdojo:specdojo-philosophy|SpecDojo の考え方]] の決まり（初出は「Continuous Specification Engineering（CSpE）」）と違う。README は完了条件に従い「継続的仕様工学（Continuous Specification Engineering; CSpE）」とした。次のアクション: オーケストレーターが、正本の文書を新しい名前に合わせるかを利用者に確かめる。
+- 上の一覧の説明を正本の文書に足すかは未決である。次のアクション: オーケストレーターが要否を決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:quick-start-guide|Quick Start ガイド]]
+- [[specdojo:specdojo-philosophy|SpecDojo の考え方]]
+- [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]
+- [[specdojo:command-reference|CLI コマンドリファレンス]]

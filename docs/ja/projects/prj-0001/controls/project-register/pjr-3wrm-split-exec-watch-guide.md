@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   owner: DEV
   registered_at: "2026-12-17T21:24:17Z"
@@ -38,14 +38,39 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                               | 担当 | 状態 | メモ                                                        |
+| --- | -------------------------------------------------- | ---- | ---- | ----------------------------------------------------------- |
+| 1   | 実行の見張りガイドを作り、4 つの章を移す           | DEV  | done | 移した本文・表の行が元の行と一致することを照合した          |
+| 2   | 登録簿運用ガイドを 1 段落と参照にする              | DEV  | done | 受信箱の節は残し、番号を詰めた                              |
+| 3   | 移した章を指す参照を直す                           | DEV  | done | ガイド・リファレンスのほか、product の 4 文書も直した       |
+| 4   | サイドバー・全体概要ガイドの一覧・カタログに載せる | DEV  | done | -                                                           |
+| 5   | 新しいガイドの採点と、サイトでの表示の確かめ       | ARC  | open | executor は採点を起動できないため、オーケストレーターが行う |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:docs/ja/specdojo/guides/exec-watch-guide.md`（`status: draft`）を作り、4 つの章を本文・表を変えずに移した。変えたのは見出しの番号と階層だけである。
+- 登録簿運用ガイドには「止まった実行の見張り」の 1 段落と参照だけを残し、「この文書で分かること」から見張りを外した。
+- 参照を直した文書は次のとおり。
+  - 型の文書: `command-reference`・`routine-operation-guide`・`exec-config-guide`・`orchestrator-operation-guide`・`remote-host-development-guide`
+  - product の文書: `sysd-job-execution`・`bps-reporting-monitoring-detection`・`bps-reporting-conditional`・`bps-routine-register-schedule-cycle`
+- 文書の一覧として、サイドバーの設定（`cli:packages/docs-site/.vitepress/sidebar-config.ts`）、全体概要ガイドの「プロジェクトを実行・管理する」、`dct-framework-docs.yaml` に載せた。
+- `plan-result-lifecycle-guide`・rulebook などの型・`src`・テストには、移した章を登録簿運用ガイドとして指す箇所がなく、変えていない。
+
+### 5.2. CHANGELOG に書く事項
+
+- 区分: 変更
+- 文案: 止まった実行の見張り・手当て・診断案の説明を、登録簿運用ガイドから新しい「実行の見張りガイド」（`exec-watch-guide`）へ分けました。動作は変わりません。
+
+### 5.3. 残課題
+
+- 新しいガイドと、参照を直した文書の採点はオーケストレーターが行う。
+- 新しいガイドの `ready` への昇格は人が決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 新しいガイド: `cli:docs/ja/specdojo/guides/exec-watch-guide.md`
+- 分けた元: [[specdojo:register-operation-guide|登録簿運用ガイド]]
+- 構成の基準: [[specdojo:guide-authoring-standard|Guide 記述標準]]
+- カタログ: [[prj-0001:dct-framework-docs]]

@@ -1,0 +1,25 @@
+`cli:docs/ja/specdojo/guides/exec-config-guide.md` を直しました。採点の指摘 20 件のうち、major 7 件を含む 19 件は本文に反映しました。F008 は文書を分けるかの判断が要るので、直さず申し送りにしています。F009 も節の分割までで、別文書にするかは申し送りました。
+
+**実装に合わせた修正**
+- F001: 保護対象から除外する生成物を実装の一覧に合わせました。Git の判定に失敗したときに除外するのは `.specdojo/doc-index.json` だけ、という点も直しています。
+- F002〜F004: skill を配る provider、scaffold 後の案内 3 点、Copilot・Codex・Antigravity の配布物を直しました。
+- F010・F013・F015: copilot の例に `--model auto` を足しました。指名した agent の rate limit の扱いと、review で書き込みを許す理由も直しました。
+
+**読みやすさと構成**
+- F016・F009: 数千字の箇条書きを「検証結果の判定」の節に分け、判定と適用外の条件を 2 つの表にしました。
+- F018・F014: 「exec-defaults」の章を設定の単位で小見出しに分け、Antigravity の章に番号を付けました。既存の見出しの名前は変えていません。
+- F011: 「変更手順」に検証コマンド、合格の条件、失敗したときに直すところを足しました。
+- F005〜F007・F017・F019・F020: 重複は参照に置き換え、文のつながり、読む章の案内、用語をそろえました。
+- F012: 上の修正でまとめて解消しました。
+
+**検証**
+- Prettier は通りました。markdownlint などの lint は親 runner の検証に任せています。
+- 「変更手順」に載せた `exec run --dry-run` は、この環境で動くことを確かめました。schema の検査は、同じ検査を cli の npm script から流して 2 ファイルとも `valid` でした。`npx specdojo-docs-lint` の形と `build --only schedule --force` は実行していません。
+
+作業用の `project/tmp/rewrite.py` は、削除が承認制のため残っています（commit の対象外です）。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli:docs/ja/specdojo/guides/exec-config-guide.md を修正した。採点の指摘 20 件のうち 19 件（major 7 件を含む）を本文に反映し、F008 は文書の分割の判断が要るため申し送りにした。\nF001: 保護対象から除外する既知の生成物を src/exec/agent-protected-config.ts の一覧に合わせ、Git の判定に失敗したときは .specdojo/doc-index.json だけを除外すると直した。\nF002・F003・F004: skill を配る 5 provider、scaffold 後の案内 3 点、Copilot・Codex・Antigravity の配布物を src/shared/provider-scaffold.ts に合わせた。\nF005・F006・F007: codex の設定例、claude の権限の言い直し、evidence のファイル一覧表を削り、参照に置き換えた。\nF009・F016: 検証結果の判定を独立した節にし、executor の記録ごとの判定と適用外の条件を 2 つの表にした。\nF010・F013・F015: copilot の例に model の自動選択を足し、指名した agent の rate limit の扱いと、review で書き込みを許す理由の条件を直した。\nF011: 変更手順に検証コマンド、合格の条件、失敗時に直すところを足した。\nF014・F018: Antigravity の章に番号を付け、exec-defaults の章を設定の単位で小見出しに分けた。既存の見出しの名前は変えていない。\nF012・F017・F019・F020: 理由の接続を分け、読む章の案内に exec-defaults を足し、親検証と agent の用語をそろえた。F012 は上の修正をまとめて解消とした。","handoff":["判断が要る指摘 F008: 「親 runner が実行する設定と Git 状態の変更ガード」に、SpecDojo 本体の開発者向けのテスト規約（Vitest の共通 setup、`SPECDOJO_PROJECT` の除去、Git 起動の AST 検査、fixture の identity）が残っている。prj-0001 の plan は文書の分割と新しい文書の追加を認めておらず、参照先の候補 `sysd-cross-cutting-policy` の scp-GIT-004 には `SPECDOJO_PROJECT` の除去と AST 検査の判定の詳細がないため、参照への置き換えもしなかった。選択肢: (1) scp-GIT-004 へ不足分を足してからガイドを参照にする、(2) 開発者向けの文書を新しく作って移す、(3) 今のまま残す。","判断が要る指摘 F009: 検証結果の機械判定の仕様は、節を分けて表にしたが、ガイドの中に残した。別文書にする場合は、`specdojo:exec-operation-guide` と `specdojo:plan-result-lifecycle-guide` の参照も変える必要がある。選択肢: (1) 「evidence とログの引き渡し方針」の下に置き続ける、(2) 「evidence と検証判定の仕様」の文書へ分ける。","F007 の正本は `specdojo:exec-operation-guide` の「executor / reporter pipelineの実行と復旧」の表とした。この表には `parent-validation-attempt-<n>-<id>.log` の行がないため、ガイド側に 1 文で残した。運用ガイドの表へ行を足せば、その 1 文も参照にできる。","章の組み替え: `run.register_execution` と `run.register_post_review` は、ほかの文書が「register の難易度別振り分け」を参照しているため同じ節の中に残した。`pipeline.post_integration` の説明は「evidence とログの引き渡し方針」から、新しい小見出し「統合と result の作成の設定」へ移した。既存の見出しの名前は変えていないが、章番号は変わった。","`sysd-github-copilot-agent-settings` には、review agent が result を更新するという記述が残っている。単一 agent フローに限るかの確認が要る。対象外の文書なので変えていない。","検証表の根拠は src/exec/reporter.ts と src/exec/reporter-validation-applicability.ts である。元の本文になかった点として、review では `not_run` と `not_applicable` を block の理由にしないこと、仮の `test` script と schema 検査を飛ばす印のある YAML の扱いを足した。","「変更手順」に載せたコマンドのうち `npx specdojo-docs-lint yaml-schema` の形と `specdojo build --only schedule --force` は実行していない。前者は sandbox で承認が要り、同じ検査を cli の npm script で流して確かめた。後者は track を書き換えるため流さず、`--dry-run` だけを流した。","作業用の tmp/rewrite.py（project の worktree）は、削除のコマンドに承認が要るため残っている。commit の対象外であり、不要なので消してよい。"],"validations":[{"command":"npx prettier --write ../cli/docs/ja/specdojo/guides/exec-config-guide.md","status":"passed","summary":"対象の 1 ファイルを整形した"},{"command":"npx prettier --check ../cli/docs/ja/specdojo/guides/exec-config-guide.md","status":"passed","summary":"Prettier の書式に一致した"},{"command":"npx specdojo exec run --project prj-0001 --task T-DOC-GRADE-1216-7ZWJ --dry-run","status":"passed","summary":"変更手順に載せた確認のコマンドが、実体名と起動コマンドを表示することを確かめた"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/exec-defaults.schema.yaml --data ../project/.specdojo/exec-defaults.yaml","status":"passed","summary":"valid と表示された。変更手順に載せた検査の動作の確認"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/agent-members.schema.yaml --data ../project/.specdojo/agent-members.yaml","status":"passed","summary":"valid と表示された。変更手順に載せた検査の動作の確認"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"実行していない","reason":"変更が docs/ja/projects/ 配下に及ばない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"履歴蓄積ファイルを変更していない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

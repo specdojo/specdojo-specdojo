@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "task_id": "T-DOC-GRADE-1216-7ZWJ",
+  "run_id": "T-DOC-GRADE-1216-7ZWJ-20261217T025951Z-e6aa34ec",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-17T03:01:27.835Z",
+    "completed_at": "2026-12-17T03:09:16.397Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/specdojo/guides/exec-config-guide.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "[cli]\ndocs/ja/specdojo/guides/exec-config-guide.md | 278 +++++++++++++++++++--------\n 1 file changed, 195 insertions(+), 83 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write ../cli/docs/ja/specdojo/guides/exec-config-guide.md",
+      "status": "passed",
+      "summary": "対象の 1 ファイルを整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check ../cli/docs/ja/specdojo/guides/exec-config-guide.md",
+      "status": "passed",
+      "summary": "Prettier の書式に一致した"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo exec run --project prj-0001 --task T-DOC-GRADE-1216-7ZWJ --dry-run",
+      "status": "passed",
+      "summary": "変更手順に載せた確認のコマンドが、実体名と起動コマンドを表示することを確かめた"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/exec-defaults.schema.yaml --data ../project/.specdojo/exec-defaults.yaml",
+      "status": "passed",
+      "summary": "valid と表示された。変更手順に載せた検査の動作の確認"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/agent-members.schema.yaml --data ../project/.specdojo/agent-members.yaml",
+      "status": "passed",
+      "summary": "valid と表示された。変更手順に載せた検査の動作の確認"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "実行していない",
+      "reason": "変更が docs/ja/projects/ 配下に及ばない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "実行していない",
+      "reason": "履歴蓄積ファイルを変更していない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: specdojo:exec-config-guide\n  type: guide\n  status: ready\n---\n\n# exec設定ガイド\n\nExec Configuration Guide\n\nSpecDojo の agent 実行は、`sch-strategy-<track>.yaml` の phase に作業要件を定義し、`.specdojo/agent-members.yaml` の agent 定義から実行者を選択します。人間の名簿は project ごとの `pm-members.yaml`、レートリミットなどの共通実行ポリシーは `exec-defaults.yaml` に分離します。\n\n**対象読者**\n\n- agent の選択、provider、権限、リトライなどの exec 設定を設計・変更する運用者\n\n**この文書で分かること**\n\n- Schedu\n… output omitted …\nMCP と書き込みを拒否するため、検証は親 runner に委ねます。`rate limit` の相対 reset 時刻も共通の limit 処理で再開時刻へ変換します。\n\nDev Container などで agy の `--sandbox` が動かない環境（`/proc` の下が覆われている、user namespace が使えない）では、`agent launch` が起動の前にそれを判定し、`--sandbox` を外して起動します。外したことと理由は標準エラーに出て、executor のログに残ります。許可ルールはそのまま効きます。外さずに止めたい場合は、環境変数 `SPECDOJO_AGY_SANDBOX_FALLBACK=fail` を設定します。\n\n利用条件と移行は \\[\\[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]、権限の制約と実機確認は \\[\\[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] を参照してください。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 633 file(s), 138 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 112 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 633 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 9ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schem\n… output omitted …\n.90s (transform 57%, tests 27%, import 12%, setup 3%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.18.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.18.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "cli:docs/ja/specdojo/guides/exec-config-guide.md を修正した。採点の指摘 20 件のうち 19 件（major 7 件を含む）を本文に反映し、F008 は文書の分割の判断が要るため申し送りにした。\nF001: 保護対象から除外する既知の生成物を src/exec/agent-protected-config.ts の一覧に合わせ、Git の判定に失敗したときは .specdojo/doc-index.json だけを除外すると直した。\nF002・F003・F004: skill を配る 5 provider、scaffold 後の案内 3 点、Copilot・Codex・Antigravity の配布物を src/shared/provider-scaffold.ts に合わせた。\nF005・F006・F007: codex の設定例、claude の権限の言い直し、evidence のファイル一覧表を削り、参照に置き換えた。\nF009・F016: 検証結果の判定を独立した節にし、executor の記録ごとの判定と適用外の条件を 2 つの表にした。\nF010・F013・F015: copilot の例に model の自動選択を足し、指名した agent の rate limit の扱いと、review で書き込みを許す理由の条件を直した。\nF011: 変更手順に検証コマンド、合格の条件、失敗時に直すところを足した。\nF014・F018: Antigravity の章に番号を付け、exec-defaults の章を設定の単位で小見出しに分けた。既存の見出しの名前は変えていない。\nF012・F017・F019・F020: 理由の接続を分け、読む章の案内に exec-defaults を足し、親検証と agent の用語をそろえた。F012 は上の修正をまとめて解消とした。",
+  "completion_status": "complete",
+  "handoff": [
+    "判断が要る指摘 F008: 「親 runner が実行する設定と Git 状態の変更ガード」に、SpecDojo 本体の開発者向けのテスト規約（Vitest の共通 setup、`SPECDOJO_PROJECT` の除去、Git 起動の AST 検査、fixture の identity）が残っている。prj-0001 の plan は文書の分割と新しい文書の追加を認めておらず、参照先の候補 `sysd-cross-cutting-policy` の scp-GIT-004 には `SPECDOJO_PROJECT` の除去と AST 検査の判定の詳細がないため、参照への置き換えもしなかった。選択肢: (1) scp-GIT-004 へ不足分を足してからガイドを参照にする、(2) 開発者向けの文書を新しく作って移す、(3) 今のまま残す。",
+    "判断が要る指摘 F009: 検証結果の機械判定の仕様は、節を分けて表にしたが、ガイドの中に残した。別文書にする場合は、`specdojo:exec-operation-guide` と `specdojo:plan-result-lifecycle-guide` の参照も変える必要がある。選択肢: (1) 「evidence とログの引き渡し方針」の下に置き続ける、(2) 「evidence と検証判定の仕様」の文書へ分ける。",
+    "F007 の正本は `specdojo:exec-operation-guide` の「executor / reporter pipelineの実行と復旧」の表とした。この表には `parent-validation-attempt-<n>-<id>.log` の行がないため、ガイド側に 1 文で残した。運用ガイドの表へ行を足せば、その 1 文も参照にできる。",
+    "章の組み替え: `run.register_execution` と `run.register_post_review` は、ほかの文書が「register の難易度別振り分け」を参照しているため同じ節の中に残した。`pipeline.post_integration` の説明は「evidence とログの引き渡し方針」から、新しい小見出し「統合と result の作成の設定」へ移した。既存の見出しの名前は変えていないが、章番号は変わった。",
+    "`sysd-github-copilot-agent-settings` には、review agent が result を更新するという記述が残っている。単一 agent フローに限るかの確認が要る。対象外の文書なので変えていない。",
+    "検証表の根拠は src/exec/reporter.ts と src/exec/reporter-validation-applicability.ts である。元の本文になかった点として、review では `not_run` と `not_applicable` を block の理由にしないこと、仮の `test` script と schema 検査を飛ばす印のある YAML の扱いを足した。",
+    "「変更手順」に載せたコマンドのうち `npx specdojo-docs-lint yaml-schema` の形と `specdojo build --only schedule --force` は実行していない。前者は sandbox で承認が要り、同じ検査を cli の npm script で流して確かめた。後者は track を書き換えるため流さず、`--dry-run` だけを流した。",
+    "作業用の tmp/rewrite.py（project の worktree）は、削除のコマンドに承認が要るため残っている。commit の対象外であり、不要なので消してよい。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-DOC-GRADE-1216-7ZWJ/20261217T025951Z-e6aa34ec/executor.log",
+      "bytes": 8674,
+      "truncated": false
+    }
+  ]
+}

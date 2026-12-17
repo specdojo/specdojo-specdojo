@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:cbt-test-code-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/cbt-test-code-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-15T12:49:21.621Z"
-graded_by: sol-review-executor
-content_hash: 006c168692e21a35253263d1e3cf177d81daa1941648839f7526ca122a03059f
+score: 95
+graded_at: "2026-12-17T17:12:31.244Z"
+graded_by: opus-review-executor
+content_hash: 2123d39a6227fabe118b5faf36cc6b8e0743abf1981ca102157127c391d3633b
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -104,16 +104,31 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 3
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 137
+    anchor: '- **良い例**: `stubPrinter(validate("receipt-print.schema.json", { exit: 0 }))`'
+    quote: '`stubPrinter(validate("receipt-print.schema.json", { exit: 0 }))`'
+    message: >-
+      記述ガイド「相手の契約の記録」の判断基準は、記録・代役・実物の検証をどの順で直すかが分かるかを問うが、良い例は代役の応答を schema
+      で検証するコード1行だけで、直す順番を示していない。この例では基準を満たす書き方を判断できないため、「schema
+      を先に直し、同じ変更で代役の応答と利用者のテストを直す。相手の版が変わったら実物の検証を流し直す」のような順序の例を加えるか、判断基準に「代役の応答を記録で確かめているか」を加えて例と対応させる。
+    message_ja: >-
+      記述ガイド「相手の契約の記録」の判断基準は、記録・代役・実物の検証をどの順で直すかが分かるかを問うが、良い例は代役の応答を schema
+      で検証するコード1行だけで、直す順番を示していない。この例では基準を満たす書き方を判断できないため、「schema
+      を先に直し、同じ変更で代役の応答と利用者のテストを直す。相手の版が変わったら実物の検証を流し直す」のような順序の例を加えるか、判断基準に「代役の応答を記録で確かめているか」を加えて例と対応させる。
+  - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
     line: 59
     anchor: >-
       - 書式: `@req:<要求文書ID>:<項目ID>`（例: `@req:bac-checkout:BAC-01`）。`@req:` を省いた形と空白区切りは `specdojo test-docs generate`
       が読めない。
+    quote: "書式: `@req:<要求文書ID>:<項目ID>`"
     message: >-
       tag の ＜要求文書ID＞ が test-docs generate の requirements[].id（省略時は Frontmatter の id から名前空間を除いた値）であることを明記する。例示の
       bac-checkout では動くが、要求文書の完全 ID を使って @req:prj-0001:bac-checkout:BAC-01 と書くと、現在の解析処理は文書を prj-0001、項目を bac-checkout
@@ -122,11 +137,12 @@ findings:
       tag の ＜要求文書ID＞ が test-docs generate の requirements[].id（省略時は Frontmatter の id から名前空間を除いた値）であることを明記する。例示の
       bac-checkout では動くが、要求文書の完全 ID を使って @req:prj-0001:bac-checkout:BAC-01 と書くと、現在の解析処理は文書を prj-0001、項目を bac-checkout
       と解釈して参照を解決できない。コマンドリファレンスにある ID の定義へ参照を加え、規範の要求文書IDと生成設定の対応を明確にする。
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
     line: 37
     anchor: 本文は次の見出しをこの順で置く。
+    quote: 本文は次の見出しをこの順で置く。
     message: >-
       Frontmatter で template を宣言しているが、本文要件の冒頭が見出し順を本書で規定している。rulebook-authoring-standard の「標準章構成」は見出し順と骨組みを template
       の正本としているため、冒頭を宣言済み template に従う記述へ変更し、表には各章の目的・必須区分・受入条件を残す。現在の順序は template と一致しているが、順序変更時の更新先が二重になることを防ぐ必要がある。
@@ -134,8 +150,8 @@ findings:
       Frontmatter で template を宣言しているが、本文要件の冒頭が見出し順を本書で規定している。rulebook-authoring-standard の「標準章構成」は見出し順と骨組みを template
       の正本としているため、冒頭を宣言済み template に従う記述へ変更し、表には各章の目的・必須区分・受入条件を残す。現在の順序は template と一致しているが、順序変更時の更新先が二重になることを防ぐ必要がある。
 size_metrics:
-  characters: 5091
-  previous_characters: 5102
-  growth_ratio: 1
+  characters: 5428
+  previous_characters: 5091
+  growth_ratio: 1.07
   operations_characters: 0
   operations_ratio: 0

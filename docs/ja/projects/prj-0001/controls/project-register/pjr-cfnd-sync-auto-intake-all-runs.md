@@ -45,15 +45,56 @@ schedule の実行・in-place の実行・exec plan などでも、始める前�
 
 ## 4. 作業内容
 
-| No  | 作業                                                | 担当         | 状態 | メモ                    |
-| --- | --------------------------------------------------- | ------------ | ---- | ----------------------- |
-| 1   | 対象の実行に取り込みを足し、テストを書く            | DEV          | open | PJR-EK56 の取り込みの後 |
-| 2   | コマンドの一覧とガイドの説明を合わせる              | DEV          | open | -                       |
-| 3   | 差分を読み、実際の実行で確かめて develop へ取り込む | orchestrator | open | -                       |
+| No  | 作業                                                | 担当         | 状態 | メモ                                                                       |
+| --- | --------------------------------------------------- | ------------ | ---- | -------------------------------------------------------------------------- |
+| 1   | 対象の実行に取り込みを足し、テストを書く            | DEV          | done | `cli:src/exec/run/sync-intake.ts` を足し、各経路から呼んだ。テストは 42 件 |
+| 2   | コマンドの一覧とガイドの説明を合わせる              | DEV          | done | 完了条件に挙げた 3 文書を直した                                            |
+| 3   | 差分を読み、実際の実行で確かめて develop へ取り込む | orchestrator | open | 実際の実行と取り込みは executor が行えないため残す                         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実装
+
+- `cli:src/exec/run/sync-intake.ts` を足した。lifecycle のロックの中で既存の `mergeRegisterBranch` を呼ぶ。worktree 実行（`register-worktree.ts`・`register-resume.ts`）も同じ表示の関数を使うように寄せ、動きと表示は変えていない。
+- `exec run` の `--task`・`--auto`・in-place の `--register`、`exec resume`、`exec cycle`、`exec plan` は、タスクや個票を読む前に取り込む。`--loop` は 2 回目以降も、回の始まりごとに取り込む。
+- 失敗したら、agent の起動も claim もせずに終了コード 1 で止まる。原因、`register branch-merge` での確かめ方、同じコマンドの再実行を表示する。リモートに届かないときも、worktree 実行と同じく止まる。
+- `--loop` の 2 回目以降で失敗したときは、新しいタスクを始めず、実行中のタスクの終了を待って終了コード 1 で止まる。
+- `--dry-run` は予定のブランチだけを表示する。sync が無効な project では何もしない。
+- 取り込みと関係しない未 commit の変更は残す。
+
+### 5.2. 取り込みを飛ばす場合
+
+- `exec plan` は、同じ作業ツリーで別の実行（`exec run --register --worktree` を除く）が動いている間は取り込まず、その旨を表示して今のファイルを読む。`HEAD` が動くと、in-place の agent を runner が Git の状態の変更として止めるため。
+- agent が呼び出した exec のコマンド（`SPECDOJO_AGENT_ROLE` がある場合）も、同じ理由で取り込まない。
+
+### 5.3. 足さなかったコマンドの候補
+
+| 候補                                                             | 足さなかった理由                                                        |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `exec run --deliverable`・`--plan`                               | 対象を引数で直接受け取り、個票やタスクの状態から選ばない                |
+| `exec run --job`                                                 | 対象に挙がっていない。記帳を読む job では価値があるため、候補として残す |
+| `exec scheduler`・`exec refresh`・`exec status`・`exec validate` | 参照や再計算のたびに `HEAD` が動き、リモートに届かないと見られなくなる  |
+| `register list` などの参照                                       | 同上。最新が要るときは `register branch-merge` を先に流せる             |
+
+完了条件に挙がった経路で、自動にすべきでないと判断したものはない。
+
+### 5.4. 文書
+
+- `command-reference.md` の「register branch-merge」に、自動で取り込む範囲・時点・失敗・飛ばす場合を足した。
+- `register-operation-guide.md` の「日々の取り込みと更新」とロックの表、`branch-workflow-guide.md` の取り込みの表を実装に合わせた。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: 変更
+- 文案: sync（互換の `register_sync`）が有効な project で、`exec run` の `--task`・`--auto`・in-place の `--register`、`exec resume`、`exec cycle`、`exec plan` が、始める前に sync ブランチを現在のブランチへ自動で取り込みます。`--loop` は回ごとに取り込みます。staged の変更・衝突・detached HEAD・オフラインなどで取り込めないときは、何も始めずに終了コード 1 で止まります。`--dry-run` は予定だけを表示します。
+
+### 5.6. 検証と残課題
+
+- executor は、足した結合テスト（`sync-intake.integration.test.ts`）を流し、42 件が通った。型検査・lint・ほかのテストは親の検証に任せる。
+- 親の検証で、`pipeline-e2e.integration.test.ts` の `exec resume --task` のテストが 1 件落ちた。再開の始めの取り込みで、中断前の `claim` と `block` がリポジトリ側に入るためで、実装は正しい。このテストの期待を、リポジトリ側のイベントが sync ブランチの取り込みの commit だけから入り、exec ブランチの commit の変更には含まれないことの確認に直した。実装とほかのテストの期待は変えていない。
+- 同じ describe では `SPECDOJO_AGENT_ROLE` を外し、agent の中から流しても親の検証と同じ結果になるようにした。直した後、このファイルの 12 件が通った。
+- 実際の agent とリモートを使った確認は、作業内容の 3 で行う。
+- sync が有効な project では、staged の変更やオフラインのときに `exec plan` も止まるようになる。0.19.0 の案内で触れる必要がある。
 
 ## 6. 関連ドキュメント
 

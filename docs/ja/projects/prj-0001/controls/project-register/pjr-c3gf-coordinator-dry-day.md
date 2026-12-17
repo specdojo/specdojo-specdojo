@@ -30,6 +30,8 @@ specdojo:
 
 - 設計の正本: cli の feature/coordinator の specdojo:coordinator-orchestrator-guide（PJR-PFC7）の「子の todo の分け方の案」の 9 番。cli の変更は --integration-branch cli=feature/coordinator で統合する
 
+- 版の計画（indie、2026-12-17）: 0.19.0 に含める
+
 ## 3. 完了条件
 
 - _TODO_: 完了と判断できる具体的な条件を記載する。

@@ -30,6 +30,8 @@ specdojo:
 - 利用者の承認（indie、2026-12-17）: 3 点を補う。0.19.0 には含めない。PJR-ZQB8 はこの項目が終わってから close する
 - 今の sample の「サービスの品質」の行は、会計確定の応答時間（SAC-PERF-01）と取りこぼし（SAC-PERF-02）の 2 件だけ
 
+- 版の計画の変更（indie、2026-12-17）: 0.19.0 に含める。「0.19.0 には含めない」とした先の承認を置き換える
+
 ## 3. 完了条件
 
 - 対象は cli の `docs/ja/specdojo/` の `cbt-policy`・`cbt-contracts`・`cbt-test-code` の rulebook・recipe・sample・template のうち、次を満たすのに要るものだけとする。型の種類は増やさない。

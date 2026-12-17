@@ -1,0 +1,63 @@
+# レビュー結果: T-DOC-GRADE-1216-M0AT
+
+**verdict は `incomplete`** です。前の段の修正は実装・正本と合っていました。ただし、grade が完了条件 DC-002 と DC-004 を未充足と判定しています。
+
+## 評価結果の確認
+
+- **鮮度**: 最新です。`specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/ryu-guide.md` に `--changed-only` と `--dependency-changed` を付けて、最初と verdict 直前の2回実行し、どちらも出力なしでした。
+- **評価の確定**: `--incomplete` も出力なしでした。絞り込みなしでは対象のパスが出るため、対象の指定は効いています。
+- **ハッシュ**: 対象文書の sha256 はサイドカーの `content_hash`（`42e83cb8…`）と一致します。
+- **grade**: `needs-work` / 90 点、blocker 0・major 1・minor 6・note 0 です。直す前は 82 点、major 5・minor 7 でした。
+- **`done_criteria`**: 4 件中 2 件が充足です（直す前は 1 件）。DC-003 は解消し、DC-002 と DC-004 が残っています。
+
+## 判断根拠
+
+先行する edit は T-DOC-GRADE-1216-2PPZ です。直した箇所を次のとおり照合しました。
+
+| 直した箇所（旧 finding） | 照合した結果 |
+| --- | --- |
+| `brief` の展開先（F001） | `_DELIVERABLE_BRIEF_` を持つテンプレートは draft の edit と fully-guided の edit / review の3つだけで、本文と一致 |
+| `recipe-guided` の既存記述の扱い（F002、F010） | `xep-recipe-guided-template.md` の「既存記述の扱い」と一致。統合・削除の対象外にしたのは正本に合わせた修正で、決まりの変更ではない |
+| `cause` とカタログなしの説明（F003、F005） | 削った内容は `command-reference` の `grade` と `register` にある |
+| `brief` の言い直し（F004） | 展開先と YAML アンカーの説明は「文脈の置き場所の使い分け」の表に残っている |
+| カタログの記述例（F006〜F008） | `dct.schema.yaml` の必須キーと構造に目視で一致 |
+| `_CONTEXT_:` の扱い（F009） | ドキュメントメタ情報標準の `文脈の目印` と一致 |
+| 表記と目印（F011、F012） | `_TODO_` などはインラインコードになっている |
+
+- **情報の欠落**: 旧版と比べた範囲では、判断に要る情報の欠落は `freeform` の `入力`（F001）だけです。旧版は `freeform` を参照範囲の原則の対象外としていました。表にしたことで、`入力` がないことが明示された形です。
+- **変更範囲**: edit の evidence では、cli の変更は対象文書1件だけです。
+- **検証**: 適用された検証はすべて成功しています。
+
+## 未充足事項・改善指示
+
+**直し漏れ（6件）**
+
+- **F001・F005（DC-002）**: 参照範囲の表の `freeform` 行に、register 経由で指定があるときの個票の `入力` を加えます。実装は `approach` を問わず「個票の入力（前提）」を plan に差し込みます。同じ理由で、`入力` のない「未指定」行も合わせて確かめてください。
+- **F002（DC-004）**: TSD の具体例の末尾は、`fully-guided` へ渡すことだけを残します。目印の扱いは `文脈の目印` への参照にします。
+- **F003（DC-004）**: 図の後の段落は、`bootstrap` を選ぶ条件と `freeform` との境目に絞ります。`not-needed` の宣言と `draft` を自動選択しないことは、ほかに残るか確かめてから削ります。
+- **F004**: F001・F002・F003・F005 を直せば解消する見込みです。
+- **F006**: 「実装の根拠」と「未作成の依存」を別の項目に分けます。旧版では別項目で、前の段の統合で生じた指摘です。
+
+**誤検出（1件）**
+
+- **F007（major）**: 指摘箇所は `_CONTEXT_:` の扱いを説明する表で、`_TODO_` はインラインコードの記法説明です。未解決の論点ではありません。edit plan も記法の説明は残すと定めているため、文書は直さず、検査側でインラインコードを除外するかを検討してください。完了を妨げる理由には数えていません。
+
+**判断が要る指摘**: ありません。
+
+**対象外文書への申し送り**
+
+- `command-reference` の `register` 章にある、カタログなしで使える `approach` の列挙に `draft` がありません。実装の `CATALOG_LESS_APPROACHES` には含まれており、前の段の申し送りは事実どおりです。別タスクで直す必要があります。
+
+## approach に応じた確認
+
+- fully-guided の磨き込みは、旧 finding 12件の箇所に行われていました。
+- 型は rulebook・recipe・sample とも `_MISSING_` です。前の段の result に、`guide-authoring-standard` と `prj-overview` を基準にしたことが残っています。この文書のために型を整備する必要は見当たりません。
+
+## 確認できなかった範囲
+
+- **直前の版との全文差分**: cli リポジトリの `git log` が承認待ちで実行できませんでした。代わりに、旧 grade の引用と、`node_modules/specdojo` にある旧版を使いました。この旧版は直前の版とハッシュが異なります。
+- **カタログ記述例の schema 検証**: 目視だけで、検証コマンドは実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の verdict は `incomplete`。評価結果は最新で（`--changed-only` と `--dependency-changed` を最初と verdict 直前の2回実行し出力なし、`--incomplete` も出力なし、`content_hash` 一致）、grade は `needs-work` / 90 点、blocker 0・major 1・minor 6・note 0（直す前は 82 点、major 5・minor 7）。前の段 T-DOC-GRADE-1216-2PPZ が直した旧 F001〜F012 の箇所は、実装・テンプレート・`dct.schema.yaml`・`command-reference`・ドキュメントメタ情報標準と合っており、決まりの意味の変更は見つからなかった。`recipe-guided` を統合・削除の対象外にしたのはテンプレートに合わせた修正である。edit の evidence では cli の変更は対象文書1件だけで、適用された検証はすべて成功している。ただし grade が完了条件 DC-002 と DC-004 を未充足と判定しているため `incomplete` とした（`done_criteria` は4件中2件充足、DC-003 は解消）。finding の仕分け: 直し漏れは F001・F002・F003・F004・F005・F006。誤検出は F007（major。`_TODO_` はインラインコードの記法説明で、未解決の論点ではない。完了を妨げる理由には数えない）。判断が要る指摘はなし。approach の確認: fully-guided の磨き込みは旧 finding の箇所に行われた。型は rulebook・recipe・sample とも `_MISSING_` で、`guide-authoring-standard` と `prj-overview` を基準にしたことが前の段の result に残っている。確認できなかった範囲: 直前の版との全文差分（cli リポジトリの git log が承認待ちで実行できず、旧 grade の引用と、直前の版とハッシュが異なる `node_modules/specdojo` の旧版で代替した）と、カタログ記述例の schema 検証（目視のみ）。","handoff":["直し漏れ F001・F005（DC-002）: 参照範囲の表の `freeform` 行に、register 経由で指定があるときの個票の `入力` を加える。`src/exec/plans-generation.ts` は `approach` を問わず「個票の入力（前提）」を plan に差し込み、`command-reference` の `register` 章も同じ説明をしている。同じ理由で、`入力` のない「未指定」行も合わせて確かめる。","直し漏れ F002（DC-004）: TSD の具体例の末尾は、続けて `fully-guided` へ渡すことだけを残し、`_CONTEXT_:` の扱いはドキュメントメタ情報標準の `文脈の目印` への参照にまとめる。","直し漏れ F003（DC-004）: approach の選び方の図の後の段落を、`bootstrap` を選ぶ条件と `freeform` との境目に絞る。`not-needed` の宣言と `draft` を自動選択しないことは、ほかに残るか確かめてから削る。","直し漏れ F004: DC-002 と DC-004 の未充足をまとめた指摘で、F001・F002・F003・F005 を直せば解消する見込み。","直し漏れ F006: 「edit の実装の根拠と未作成の依存」を、実装の根拠と未作成の依存の2項目に分ける。旧版では別項目で、前の段の統合で生じた指摘である。","誤検出 F007（major）: 指摘箇所は `_CONTEXT_:` の扱いを説明する表で、`_TODO_` はインラインコードの記法説明である。文書は直さず、`vp-qe-config-validity` の検査でインラインコードを除外するかを別に検討する。","対象外文書: `command-reference` の `register` 章にある、カタログなしで使える `approach` の列挙に `draft` がない。実装 `src/register/deliverable-target.ts` の `CATALOG_LESS_APPROACHES` には含まれるため、別タスクで列挙を実装に合わせる。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/ryu-guide.md --changed-only","status":"passed","summary":"最初と verdict 直前の2回実行し、いずれも出力なし（評価結果は最新）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/ryu-guide.md --dependency-changed","status":"passed","summary":"最初と verdict 直前の2回実行し、いずれも出力なし（依存の変化なし）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/ryu-guide.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了済み）"},{"command":"sha256sum ../cli/docs/ja/specdojo/guides/ryu-guide.md","status":"passed","summary":"サイドカーの content_hash（42e83cb8…）と一致"}]}
+</specdojo_executor_evidence>

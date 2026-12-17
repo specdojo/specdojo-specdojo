@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: PM
   registered_at: "2026-12-16T14:53:53Z"
   due_on: null
+  completed_at: "2026-12-17T23:39:50Z"
+  conclusion: ガイドと標準 49 件を採点・手直しし、判断が要る指摘を利用者に示した。分割の 2 件は PJR-3WRM・PJR-KXR4 で実施した。
   derived_from:
     - PJR-C5HG
   commit_type: docs

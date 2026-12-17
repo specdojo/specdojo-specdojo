@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-3wrm-split-exec-watch-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-17T21:24:17Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T23:38:50Z"
+  conclusion: 実行の見張りガイドを分け、cli の develop へ取り込んだ（1015232）。見張りの routine の設定例の誤りも直した（f665d6f）。
   derived_from:
     - PJR-VD9B
 ---

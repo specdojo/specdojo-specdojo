@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-16T21:26:27Z"
+  completed_at: "2026-12-17T01:04:01Z"
+  conclusion: 採点の機械的な検査が、インラインコードとコードブロックの中の目印を数えないように直した。個票の close の検査も同じ処理を使う。
   derived_from:
     - PJR-C5HG
 ---

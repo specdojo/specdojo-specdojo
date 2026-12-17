@@ -1,0 +1,68 @@
+レビューの判断は `complete-with-findings` です。採点は最新で、`done_criteria` は 4 件とも充足と判定されています。残る major 1 件は、古い版の機械検査による誤検出です。
+
+## 評価結果の確認
+
+- **サイドカー**: `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.civic-tech-starter-guide.yaml`
+- **鮮度**: `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/civic-tech-starter-guide.md` に次の指定を付けて確かめ、最新と判断しました。
+  - `--changed-only` と `--dependency-changed` は、最初と判断の直前の 2 回とも出力なし（終了コード 0）でした。
+  - `--incomplete` も出力なしでした。
+  - 対象文書の sha256 は、サイドカーの `content_hash`（`4c759730…2322f0`）と一致しました。
+- **grade**: `needs-work`、95 点（前回は 90 点）。blocker 0、major 1、minor 3、note 0。`done_criteria` は 4/4。
+
+## 判断根拠
+
+**前の段の申し送り**: T-DOC-GRADE-1216-1K5V の result には、適用外の検証 3 件だけが書かれています。判断が要る指摘の申し送りはありません。runner の検査は、適用されたものがすべて成功しています。
+
+**直す前の版との比較**: cli の git 履歴は権限の都合で読めませんでした。代わりに、`node_modules/specdojo`（0.18.0）に入っている同じ文書と比べました。差分は 45 行追加・41 行削除で、edit の記録と一致します。ただし、この版の sha256 は前回の採点の `content_hash` と一致しないため、直す前の版と完全に同じとは言えません。
+
+前回の指摘 11 件は、すべて本文に直しがあります。
+
+| 前回の指摘 | 確かめたこと |
+| --- | --- |
+| F005・F006（major） | 個人名を「運営担当」に変え、目印の表にも「個人名は書かない」と書いている。`prj-overview-rulebook` の `禁止事項` と合う |
+| F001 | 材料を渡す前に個人情報を除く注意がある |
+| F002 | 再掲の段落を `理解の負債とは` への参照に置き換えた。削った内容は参照先にある |
+| F003・F004 | 例の番号の断りと epic の説明は用語表に、型を足す判断は `後で足す型の目安` にまとまり、情報は残っている |
+| F007 | 困りごととの対応を完了条件に足し、未作成の業務プロセス仕様との対応は未決事項に残す。`sf-index-rulebook` と合う |
+| F008・F009 | 次に読む文書は 3 件。前提として示した Quick Start ガイドの章は実在する |
+| F010・F011 | 型の順番が表と手順でそろい、close は利用者の確認と指示の後になった |
+
+- **決まりの意味**: 「確かめた人」を「確かめた役割」に変えた箇所は、正本の個人名の禁止に合わせたものです。close と確定を人が指示する決まりは変わっていません。
+- **変更の範囲**: 変更ファイルは対象文書 1 件だけです。`status` は `draft` のままです。
+
+## 未充足事項・改善指示
+
+完了を妨げる未充足事項はありません。残る指摘の分類は次のとおりです。
+
+**誤検出**
+
+- **F004（major）**: 本文の `_ASSUMPTION_` は、すべてインラインコードかコードブロックの中にある記法の説明です。未解決の箇所ではありません。
+  - 原因は検査の版の違いです。`node_modules/specdojo/dist/grade/plan.js` はコードを除かずに目印を探します。cli の今のソース `src/grade/plan.ts` は、コードを除いてから探します。
+  - 文書は直さず、今のソースをビルドした CLI で採点し直してください。
+
+**直し漏れ**（3 件とも今回の採点で新しく付いた minor で、どれも決まりを変えずに直せます）
+
+- **F002**: 前回の F007 の直しが `新しく作る場合` だけに入り、`既存のシステムから始める場合（復元）` に及んでいません。復元でも、聞き取りで得た業務の範囲を材料に加え、同じ完了条件を足してください。3 件の中で最も優先します。
+- **F001**: 目印の表に `_TODO_` がありません。表に足し、`全部の型を求めない` の「分からない章」の扱いもそろえてください。
+- **F003**: `基本の流れ` に文書の確定の段がありません。close と `ready` は別であることと、目印が解けた後に確定を頼む段を足してください。
+
+**判断が要る**: なし。
+
+3 件の minor が完了を妨げないのは、最新の採点が DC-001〜DC-004 を充足としているためです。edit の段で直すよう求められた前回の指摘も、すべて直っています。
+
+## approach に応じた確認
+
+`fully-guided` が求めた既存文書の磨き込みは行われています。rulebook・recipe・sample は `_MISSING_` ですが、カタログの `rulebook` は `not-needed` なので、型の整備は要りません。
+
+## 確認できなかった範囲
+
+- cli リポジトリの git 差分と、直す前の版そのものとの一致。
+- 今のソースの検査で F004 が消えることの実行確認。実行が許可されなかったため、ソースと本文を読んで判断しました。
+
+## decision
+
+- verdict: complete-with-findings
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: complete-with-findings。評価結果は最新（`--changed-only`・`--dependency-changed` は最初と判断直前の2回とも出力なし、`--incomplete` も出力なし、`content_hash` 一致）。grade は needs-work・95点、blocker 0 / major 1 / minor 3 / note 0、`done_criteria` 4/4。前回の指摘11件（major 2・minor 9）は、すべて本文に直しがあることを正本と照合して確認した。決まりの意味の変更や、判断に要る情報の欠落は見つからなかった。残る指摘の分類: 誤検出は F004（major。`_ASSUMPTION_` はすべてインラインコードかコードブロック内の記法の説明。`node_modules/specdojo/dist/grade/plan.js` はコードを除かずに目印を探すが、cli の今のソース `src/grade/plan.ts` は除いてから探す）。直し漏れは F001・F002・F003（minor。今回の採点で新しく付いた指摘。F002 は前回の F007 の直しが復元の節に及んでいない）。判断が要る指摘はなし。完了を妨げない理由は、最新の grade が DC-001〜DC-004 を充足とし、edit の段で求められた指摘がすべて直っているため。approach の確認: fully-guided の磨き込みは行われており、カタログの `rulebook` は not-needed のため型の整備は不要。確認できなかった範囲: cli リポジトリの git 差分は権限の都合で読めず、`node_modules/specdojo` 0.18.0 の同じ文書と比べた（45行追加・41行削除は edit の記録と一致するが、sha256 は前回の採点の `content_hash` と一致しない）。今のソースの検査で F004 が消えることは実行できず、ソースと本文を読んで判断した。","handoff":["誤検出 F004（major）: 文書は直さない。コード内の目印を除いて検査する今の cli ソースをビルドした CLI で、対象文書を採点し直す。","直し漏れ F002（minor・優先）: `既存のシステムから始める場合（復元）` の機能一覧にも、聞き取りで得た業務の範囲を材料に加えることと、困りごととの対応・業務プロセス仕様との対応の扱い（`新しく作る場合` の手順3と同じ完了条件）を示す。根拠は sf-index-rulebook の `禁止事項`。","直し漏れ F001（minor）: `確認状態の目印を使う` の表に `_TODO_` を足し、`全部の型を求めない` の「分からない章」の扱いもそろえる。","直し漏れ F003（minor）: `基本の流れ` に、close と文書の確定（`ready`）が別であることと、目印が解けた後に確定を頼む段を足す。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/civic-tech-starter-guide.md --changed-only","status":"passed","summary":"最初と判断直前の2回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/civic-tech-starter-guide.md --dependency-changed","status":"passed","summary":"最初と判断直前の2回とも出力なし。依存の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/civic-tech-starter-guide.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了済み"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/civic-tech-starter-guide.md","status":"unchanged","reason":"review タスクのため対象文書を変更せず、評価結果・実行記録・直す前の内容との照合だけを行った"}]}
+</specdojo_executor_evidence>

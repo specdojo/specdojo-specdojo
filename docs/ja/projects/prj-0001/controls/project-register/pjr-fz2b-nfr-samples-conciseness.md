@@ -26,7 +26,11 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:docs/ja/specdojo/samples/nfr-availability-sample.md` と `nfr-security-safety-sample.md` の、文書の運用・検証の章の割合が採点の上限（30%）を下回っている。共通の正本にある説明の再掲と、同じ情報の繰り返しを参照に置き換えて減らす。20% 以下にできない場合は理由を対応結果に書く。
+- 要件ごとの測定方法・判定時期・記録先と、`cbt-contracts-sample` に行がある要件・ない要件の区別（PJR-1WZS）は残っている。
+- 指摘の正本は `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.<文書名>.yaml` とし、major を直す。minor は同じ箇所か明らかな誤りだけを直す。誤った指摘は直さず理由を書く。
+- 分量を増やして解かない。外した説明は、参照先に同じ情報があることを確かめる。規則・要件・基準の意味、文書 ID・`status`、ほかの文書は変えない。決まりを変えないと解けない指摘は直さず、対応結果に選択肢を書く。
+- `CHANGELOG.md`・依存・`package.json`・保護された設定は変えず、対応結果の「CHANGELOG に書く事項」に文案を書く。文書の検査は親の検証で、型の grade は run の後にオーケストレーターが確かめる。
 
 ## 4. 作業内容
 

@@ -1,0 +1,74 @@
+対象文書の採点は最新で、完了条件も満たしています。残る指摘は軽微な4件で、review の verdict は `complete-with-findings` です。成果物と result は変更していません。
+
+## 評価結果の確認
+
+- **鮮度**: `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/schema-versioning-standard.md` を `--changed-only`、`--dependency-changed`、`--incomplete` で実行し、いずれも出力はなかった。判断の直前に前の2つを再実行しても同じだった。
+- **ハッシュ**: 対象文書の sha256 は `7a166b4e…aaaf90` で、サイドカーの `content_hash` と一致した。
+- **採点**: `pass`、97点。blocker 0 / major 0 / minor 4 / note 0。`done_criteria` は 4/4 を満たす。直す前は `needs-work`、78点、major 4 / minor 12、1/4 だった。
+
+## 判断根拠
+
+直す前の版には、配布物 `node_modules/specdojo/docs/ja/specdojo/standards/schema-versioning-standard.md` を使いました。前回の採点記録の `content_hash`（`c5161779…`）と一致するため、採点時の版と同じものです。
+
+**実装・正本との一致**
+
+| 直した箇所 | 照合先と結果 |
+| --- | --- |
+| `applies_when` はファイルの中身を判定できない | `notice.schema.yaml` の条件はパス・glob・設定キーだけで、一致する |
+| `update` と `doctor` はお知らせを示すだけ | `src/update/run.ts` の `writeNotices` と `src/doctor/doctor.ts` は表示だけで、一致する |
+| modeline も検査を省く宣言もない YAML はエラー | `validate-yaml-schema.ts` がエラーにしており、一致する |
+| Markdown は glob で schema を選び、`schemaRules` は先勝ち | `.remarkrc.yaml` と `remark-frontmatter-ajv2020.cjs` の `selectRule` に一致する |
+| イベントの `type`・`action` の追加は版を上げない | [[specdojo:record-event-versioning-guide]] の「版を上げる変更と上げない変更」に一致する |
+| `v1` を削除する版も CHANGELOG の「移行の注意」に載せる | [[specdojo:docs-structure-guide]] の定めに一致する |
+
+**決まりの意味**
+
+- 版を上げる条件、`v1` を残す期間（2つ後の minor まで、should）、お知らせの必須（must）は変わっていない。
+- 凍結の対象を「`v2` を出した後の `v1`」と明示したのは、互換の変更を `v1` のまま行う決まりとの食い違いを解く補足である。
+- `enum` の例外は、既存のガイドの決まりを書き写したものである。
+
+**情報の欠落**
+
+- 見つからなかった。削除した章「値制約・判定基準」の4項目は、適用範囲・基本方針・規範本体に残っている。
+- 削除した禁止事項も、規範本体の決まりで読み取れる。
+- `notice apply` の説明は、[[specdojo:command-reference]] への参照に置き換わっている。
+
+**変更範囲と検査**
+
+- 前段 T-DOC-GRADE-1216-BAV2 の evidence では、変更は対象文書1件だけである。
+- 適用された検査はすべて `passed` で、ほかは変更の種類による非適用だった。
+
+## 未充足事項・改善指示
+
+完了を妨げる未充足事項はありません。残る4件は完了条件の判定を崩さない minor です。前回の major（F002・F003・F005・F011）は直っています。
+
+| 分類 | 指摘 | 改善指示 |
+| --- | --- | --- |
+| 直し漏れ | F001 | `remark-md-content.ts` は一致した glob の schema をすべて適用する。本文構成の側では `v1` と `v2` の glob を重ねない、と足す |
+| 直し漏れ | F002 | SpecDojo 本体の書き替え対象に、`schemas/v1` を参照する Markdown（`docs/ja`・`docs/en`・`.github/instructions/`）と `tests/` を足す。該当ファイルがあることは検索で確かめた |
+| 直し漏れ | F003 | 確かめるリポジトリを明記し、記録を持つリポジトリでの `specdojo exec validate --records-only` を足す。project 側の `package.json` には `validate:schema` がないため、そこで使うコマンドも決めて書く |
+| 判断が要る | F004 | 移行が不要な project の扱いを決める（下記） |
+| 判断が要る | 前回の F004・F012 の残り | `enum` の「読み手」に古い CLI を含めるかを決める（下記） |
+| 誤検出 | なし | - |
+
+- **F004 の選択肢**: 対象0件を確かめて閉じる手順を `steps` に書くか、移行後の project には当てはまらない条件を作れるようにするか。ガイドは「移し終えた project には当てはまらない形にします」と定めるが、今の条件ではファイルの中の版を判定できない。
+- **「読み手」の選択肢**: 古い CLI を含めてイベント以外の `enum` の追加を `v2` に上げるか、同梱の検査・生成だけを読み手として CHANGELOG で知らせるか。
+
+## approach に応じた確認
+
+- 磨き込みは、前回の指摘16件に対応する差分として行われている。
+- rulebook・recipe・sample は `_MISSING_` で、カタログの `rulebook` は `not-needed` である。この扱いは前段の result に記録されており、型の整備は要らない。
+- `v2` を出すまでに決める3項目は、本文に `_UNDECIDED_` として残っている。
+
+## 確認できなかった範囲
+
+- cli リポジトリの Git 履歴は、`git -C` に承認が要るため見ていない。差分は配布物との比較で、変更範囲は前段の evidence で確かめた。
+- 検査の再実行はしていない。
+
+## decision
+
+- `verdict`: `complete-with-findings`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: complete-with-findings。評価結果は最新（content_hash 一致、`--changed-only`・`--dependency-changed`・`--incomplete` はいずれも出力なし。前の2つは判断の直前にも再実行して同じ）で、pass / 97点 / blocker 0・major 0・minor 4・note 0、`done_criteria` 4/4。直す前の版（配布物。前回の採点の content_hash と一致）と比べ、直した箇所は notice schema・update・doctor・YAML と frontmatter の検査の実装、record-event-versioning-guide、docs-structure-guide と合い、決まりの意味の変更と情報の欠落は見つからなかった。前段の evidence では変更は対象文書1件だけで、適用された検査はすべて passed。残る指摘の分類: 直し漏れ F001・F002・F003、判断が要る F004 と前回の F004・F012 の残り（`enum` の「読み手」に古い CLI を含めるか）、誤検出なし。いずれも minor で、`done_criteria` の判定は満たされており完了を妨げない。型は `_MISSING_`（カタログの `rulebook` は not-needed）で、扱いは前段の result に記録済み。確認できなかった範囲: cli リポジトリの Git 履歴（`git -C` に承認が要るため。差分は配布物との比較で、変更範囲は前段の evidence で確かめた）。検査の再実行はしていない。","handoff":["直し漏れ（F001, minor）: `remark-md-content` の `schemas` は一致した glob の schema をすべて適用する（`remark-md-content.ts` で確認）。併存期間は、本文構成の側で `v1` と `v2` の glob を重ねないことを「`$schema` の参照の書き替え」に足す。","直し漏れ（F002, minor）: SpecDojo 本体の書き替え対象に、`schemas/v1` を参照する Markdown（`docs/ja/specdojo/`・`docs/en/`・`.github/instructions/`）と `tests/` を足す。","直し漏れ（F003, minor）: 互換の確かめ方に、確かめるリポジトリの明記と、記録を持つリポジトリでの `specdojo exec validate --records-only` を足す。project 側の `package.json` には `validate:schema` がないため、そこで使うコマンドも決めて書く。","判断が要る（F004, minor）: 移行が不要な project にもお知らせが当てはまり続ける。`specdojo:record-event-versioning-guide` は「移し終えた project には当てはまらない形にします」と定めるが、今の条件ではファイルの中の版を判定できない。選択肢: (1) 対象 0 件を確かめて閉じる手順を `steps` に書く。(2) 移行後の project には当てはまらない条件を作れるようにする。","判断が要る（前回の F004・F012 の残り）: `enum` への値の追加で、「読み手」に古い版の CLI を含めるかが未決。選択肢: (1) 含めて、イベント以外の `enum` の追加は `v2` に上げる。(2) 同じ版に同梱した検査・生成だけを読み手とし、古い CLI への影響は CHANGELOG の「移行の注意」で知らせる。","`v2` を出すまでに決める3項目（Markdown の文書ごとの版の宣言と schema の選択、CLI が直書きのパスで読む schema の読み分け、`doctor` による `v1` の参照の検出）は、本文の「運用・見直しルール」に `_UNDECIDED_` として残っている。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/schema-versioning-standard.md --changed-only","status":"passed","summary":"出力なし（評価結果は最新）。判断の直前の再実行でも同じ"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/schema-versioning-standard.md --dependency-changed","status":"passed","summary":"出力なし（評価コンテキストの変化なし）。判断の直前の再実行でも同じ"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/standards/schema-versioning-standard.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了済み）"}]}
+</specdojo_executor_evidence>

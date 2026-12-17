@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1a84-sch-rulebook-conciseness
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T20:53:28Z"
   due_on: null
+  completed_at: "2026-12-17T21:10:48Z"
+  conclusion: 生成の仕組みの再掲を外し、設計ガイドへの参照に置き換えて cli の develop へ取り込んだ（769e097）。
 ---
 
 # PJR-1A84 Schedule の rulebook から、生成の仕組みの再掲を外す

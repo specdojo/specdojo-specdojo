@@ -1,0 +1,78 @@
+レビューの結論は `verdict: incomplete` です。評価結果は最新ですが、DC-002 と DC-004 が未充足で、直す前からの実装との食い違いが 1 件残っています。成果物と result は変更していません。
+
+## 評価結果の確認
+
+- **鮮度:** 最新です。`npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md` を `--changed-only`、`--dependency-changed`、`--incomplete` のそれぞれで実行し、どれも出力は空でした。判定の直前にも `--changed-only` と `--dependency-changed` を再実行し、同じ結果でした。
+- **ハッシュ:** サイドカーの `content_hash`（`c604a60d…`）は、対象ファイルの sha256 と一致します。
+- **grade:** `needs-work`、score は 87（前回 82）です。finding は blocker 0、major 3、minor 8、note 0 です。
+- **`done_criteria`:** 4 件中 2 件が充足です。未充足は DC-002（QE）と DC-004（ARC）です。
+- **完了条件の詳細ファイル:** `grade/criteria/` の `plan-result-lifecycle-guide-4a389dd8bb-done-criteria.yaml` は、前回の採点（01:31、`content_hash` は `f69baf6b…`）のままです。判定にはサイドカーの集計を使いました。
+
+## 判断根拠
+
+前の段の `T-DOC-GRADE-1216-VKNB`（edit、complete）の result と evidence を読みました。直す前の版は `node_modules/specdojo` にある同じ文書で、sha256 が前回の `content_hash` と一致します。これと今の版の差分を全文確かめました。
+
+**実装・正本と一致した修正**
+
+- 文書 ID の接頭辞（`xep`・`xer`・`xrp`・`xrr`）は、`src/exec/results.ts`、`src/shared/plan-templates.ts` と合います。
+- `mode` 別の approach テンプレートとフォールバックは、`src/shared/plan-templates.ts` と合います。
+- `exec shorten-run-dirs --dry-run` の出力例は、`formatRunDirectoryShortening` の出力の形と合います。
+
+**参照に置き換えた説明**
+
+- `catalog rewrite-repo-paths` の条件、`path` の形、対象外は、CLIコマンドリファレンスに残っています。
+- `reopen` の扱いは exec運用ガイドに残っています。
+- worktree が無いときに作るコマンドは、[[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]] に残っています。
+- 差分の範囲では、決まりの意味の変化や、判断に要る情報の欠落は見つかりませんでした。
+
+**実行記録の検証**
+
+- VKNB の検証は、適用されたものがすべて `passed` で、ほかは変更種別による `not_applicable` でした。
+- VKNB の evidence に記録された成果物の変更は、対象の 1 ファイルだけです。
+
+**完了を妨げる食い違い（F006・F007、関連する F008）**
+
+実装で裏付けました。`src/exec/commands.ts` の `exec plan --task` は、タスク ID をそのまま stem に使います。`runDirectoryName` がこれを `fixed` にし、`writeTaskPlan` は既存の有無を確かめずに `plan.md` を書きます。
+
+一方、本文の「再実行」は `exec plan` も新しい run を作ると書き、「run ID」は `fixed` を `exec claim` の result だけの置き場としています。どちらの記述も直す前の版にあり、前回の finding には挙がっていませんでした。
+
+## 未充足事項・改善指示
+
+**直し漏れ**
+
+- F006・F007・F008（DC-002）:
+  - 「再実行」で、`exec run --task` は新しい run を作り、`exec plan --task` は `runs/schedule/<タスク ID>/fixed/plan.md` を上書きして result を作らない、と分けて書きます。
+  - 「run ID」の `fixed` を作る操作に `exec plan --task` を加えます。
+- F002・F003（DC-004）: `item-named-runs` 段の理由と、human タスクが plan を持たない説明を、それぞれ 1 か所にまとめます。
+- F001: 生成ルールの表に `--deliverable`・`--auto`・`--worktree` の行を足すか、exec運用ガイドの「ユースケース別の選び方」への参照を置きます。
+- F009・F010: 配置の検査とパス長の例外の段落を箇条書きに分けます。
+
+**判断が要る**
+
+- F004・F005: 「既存記録の移行」の分割と、npm tarball からの導入確認の移設です。VKNB が F006・F007 として申し送った件と同じで、ほかの文書の編集が要ります。このタスクの完了は妨げません。
+
+**誤検出**
+
+- F011（major）: 対象の行の `_TODO_` / `_ASSUMPTION_` はインラインコードで、記法の説明です。cli の `src/grade/plan.ts` はコード内の目印を除きますが、`node_modules/specdojo/dist/grade/plan.js` にはその処理がありません。修正の入った CLI で再評価が要ります。完了は妨げません。
+
+**対象外の文書**
+
+- exec運用ガイドの「完了済みタスクをtodoに戻す」にも、次の `exec plan` / `exec run` で新しい run を生成するという同じ食い違いがあります。本書が正本として参照しているため、合わせて直す必要があります。
+
+## approach に応じた確認
+
+- fully-guided の磨き込みは VKNB で行われています。前回の major のうち実装との食い違い（F009・F010）は解消し、F020 はインラインコード化で対処済みです。
+- rulebook・recipe・sample が `_MISSING_` であることの扱いは、VKNB の result に記録されています。
+
+## 確認できなかった範囲
+
+- cli リポジトリの `git status` と `git log` は承認が必要で、実行できませんでした。cli 側の対象外の変更の有無は、VKNB の evidence の変更一覧と対象文書の差分だけで確かめています。
+- `exec plan --task` の上書きは、実行せずコードを読んで確かめました。
+
+## decision
+
+- verdict: `incomplete`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の verdict は incomplete。評価結果は最新（content_hash 一致、--changed-only・--dependency-changed・--incomplete とも出力なし、判定直前の鮮度の再確認も同じ）で、grade は needs-work・score 87・blocker 0 / major 3 / minor 8 / note 0、done_criteria は 2/4 充足（DC-002・DC-004 が未充足）。前段 T-DOC-GRADE-1216-VKNB の修正を、直す前の版（sha256 が前回の content_hash と一致）との差分で確かめた。文書 ID の接頭辞、mode 別テンプレート、shorten-run-dirs の出力例は実装と合い、参照に置き換えた説明は参照先に残っていて、意味の変化や情報の欠落は見つからなかった。完了を妨げるのは F006・F007（関連 F008）で、`exec plan --task` は `fixed/plan.md` を上書きする実装なのに、本文は新しい run を作ると書き、`fixed` を `exec claim` の result だけの置き場としている。DC-004 は F002・F003 の重複が残る。F011 は誤検出（インラインコード内の目印。cli の `src/grade/plan.ts` は除外するが、node_modules の dist にはその処理がない）。F004・F005 は判断が要る指摘で完了を妨げない。確認できなかった範囲: cli リポジトリの git status・git log は承認が必要で実行できず、対象外の変更の有無は VKNB の evidence の変更一覧と対象文書の差分だけで確かめた。`exec plan --task` の上書きは実行せずコードを読んで確かめた。","handoff":["直し漏れ（DC-002、F006・F007・F008）: 「再実行」で、`exec run --task` は新しい run を作り、`exec plan --task` は `runs/schedule/<タスク ID>/fixed/plan.md` を上書きして result を作らないことを分けて書く。「run ID」の `fixed` を作る操作に `exec plan --task` を加える。根拠は cli の `src/exec/commands.ts`（stem にタスク ID を使う）、`src/shared/run-records.ts` の `runDirectoryName`、`src/exec/plans-generation.ts` の `writeTaskPlan`。","直し漏れ（DC-004、F002・F003）: `item-named-runs` 段に移すものが残らない理由と、`execution: human` のタスクが plan を持たない説明を、それぞれ 1 か所にまとめる。","直し漏れ（minor、F001・F009・F010）: 生成ルールの表に `exec run` の `--deliverable`・`--auto`・`--worktree` の行を足すか、exec運用ガイドの「ユースケース別の選び方」への参照を置く。配置の検査とパス長の例外の段落を箇条書きに分ける。","判断が要る（F004・F005）: 「既存記録の移行」の独立したガイドへの分割と、npm tarball からの導入確認の開発者向け文書への移設。ほかの文書の編集を伴う。VKNB が F006・F007 として申し送った件と同じ。","誤検出（F011）: `_TODO_` / `_ASSUMPTION_` はインラインコードの記法の説明。cli の `src/grade/plan.ts` はコード内の目印を除くが、`node_modules/specdojo/dist/grade/plan.js` にはその処理がない。修正の入った CLI で再評価する。","対象外の文書の食い違い: exec運用ガイドの「完了済みタスクをtodoに戻す」も、次の `exec plan` / `exec run` で新しい run を生成すると書いており、`exec plan --task` の実装と食い違う。本書の修正と合わせて直す。","`grade/criteria/` の `plan-result-lifecycle-guide-4a389dd8bb-done-criteria.yaml` は前回の採点の内容のままで、最新のサイドカーの `done_criteria`（2/4 充足）と一致しない。この worktree への取り込み漏れかどうかを確かめる。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md --changed-only","status":"passed","summary":"出力なし（最新）。判定の直前の再実行も出力なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md --dependency-changed","status":"passed","summary":"出力なし（評価コンテキストの変化なし）。判定の直前の再実行も出力なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了済み）"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md","status":"unchanged","reason":"review タスクのため成果物は変更しない。評価結果、実装、参照先、直す前の版との差分を照合し、verdict を incomplete とした"}]}
+</specdojo_executor_evidence>

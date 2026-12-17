@@ -1,0 +1,19 @@
+採点の側とサイトの側の両方を直し、テストを足しました。ただし、足したテストはまだ流していません。結果は親の検証で確かめてください。
+
+**変更ファイル（cli）**
+- `src/shared/finding-location.ts` と `packages/docs-site/.vitepress/finding-location.ts`（新規）：今の本文から場所を探す処理です。サイトは CLI のコードを import できないため同じ中身を置き、一致をテストで確かめます。
+- `src/grade/plan.ts`：対象そのものの行と短い引用（`QUOTE`）を求めます。前回の指摘は、今の本文での位置で示します。
+- `src/grade/apply.ts`・`core.ts`・`run.ts`：引用で行を直し、空行・罫線・コードの囲みは内容のある行へ移します。本文にない引用は警告を出します。
+- `src/shared/grade-result.ts`・`docs/specdojo/schemas/v1/grade-result.schema.yaml`：任意の項目 `quote` を足しました。以前の記録はそのまま読めます。
+- `packages/docs-site/.vitepress/grade-records.ts`・`theme/grade-summary-view.ts`・`theme/GradeSummary.vue`・`README.md`：章の見出しとファイルの行番号を出します。見つからない指摘は行番号を出さず、「採点の後に変わった箇所」と示します。
+- `docs/ja/specdojo/references/command-reference.md`：grade の説明を合わせました。
+- テスト：`finding-location.test.ts` を 2 件新設し、`grade-records.test.ts` を更新しました。
+
+**変更ファイル（project）**
+- 個票の対応結果を記入し、CHANGELOG の文案を書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"採点の側は、指摘の対象そのものの行と任意の引用（`QUOTE`）を記録し、`grade apply` が引用を本文と照合して行を直すようにした。空行・表の罫線・コードの囲みは記録しない。サイトの側は、記録した文を今の本文から探し直し、章の見出しと Frontmatter を含む行番号で示す。見つからない指摘は行番号を出さず、採点の後に変わった箇所と明示する。再評価の plan、schema、コマンドリファレンス、個票も合わせた。足したテストは executor では流しておらず、親の検証で確かめる。","handoff":["足したテスト（`cli:tests/src/shared/finding-location.test.ts`、`cli:tests/src/grade/finding-location.test.ts`、`cli:tests/packages/docs-site/grade-records.test.ts` の追加分）は executor では流していない。親の検証の `npm run test:unit` の結果で確かめる。","オーケストレーターは、サイトを組み立てて実際の記録での表示を確かめる。`opd-incident-management-sample` は、行 39 の罫線が「2.2. 停止・切替の判断」（ファイルの 44 行目）、行 21 の表の見出しが「2.1. 優先度の判定」とその行（ファイルの 31 行目）になる想定。","以前の記録が対象の 1 行手前を指していることは機械では直せない。その文が今の本文に残っていれば手前の行をそのまま示し、再評価で置き換わる。","成果物を直す exec plan に渡す指摘（`cli:src/exec/plans-grade-findings.ts`）は、今も採点時の `line` を示す。完了条件の範囲外のため変えていない。直すかどうかは別の項目で判断する。","一時ファイル `tmp/edit.py`（project）と `tmp/smoke.ts`（cli）は、削除コマンドが許可されず残っている。どちらも実行しておらず、`/tmp/` は git の対象外。worktree の片付けで消す。","CHANGELOG の文案は個票の「CHANGELOG に書く事項」にある。`CHANGELOG.md`・依存・`package.json`・保護された設定は変えていない。"],"validations":[{"command":"npx prettier --write <変更した *.ts・*.vue・*.md・*.yaml>","status":"passed","summary":"変更したファイルを整形した。個票と `plan.ts` は最後の編集の後にも実行し、差分なし"},{"command":"npm --prefix ../cli/packages/docs-site run typecheck","status":"passed","summary":"docs-site の型検査がエラーなしで終了"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/grade-result.schema.yaml --data ../project/docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.opd-incident-management-sample.yaml","status":"passed","summary":"`quote` のない以前の記録が、更新した schema でも valid"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全カタログ OK。WARN は、本タスクで触れていない文書が見つからないことによるもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票に Markdown リンクは書いていない","reason":"project リポジトリの package.json に validate:history-links script がない"},{"command":"文書サイトを組み立て、opd-incident-management-sample の採点の表示を目視する","status":"requires_human","summary":"個票の完了条件により、オーケストレーターが実際の表示を確かめる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

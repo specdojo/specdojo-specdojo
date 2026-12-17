@@ -1,12 +1,12 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:exec-config-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/exec-config-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 83
-graded_at: "2026-12-17T10:56:18.208Z"
+score: 85
+graded_at: "2026-12-17T12:30:45.879Z"
 graded_by: opus-review-executor
 content_hash: c6aec167781041c20df5eb9c1fe1369db5586a2b59f8cfd363437da05192095a
 source_hashes:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 69
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -116,12 +116,12 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 12
+  major: 2
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -272,6 +272,23 @@ findings:
       type: document
   - id: F010
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 479
+    anchor: >-
+      provider ごとに挙動が異なる設定は `providers.<provider>` に置きます。各キーは対応するグローバル値を完全に置き換え、未指定のキーはグローバル値にフォールバックします。`<provider>` は
+      `.specdojo/agent-members.yaml` の member の `provider` に対応します。指定できるキーは次のとおりです。
+    message: >-
+      「指定できるキーは次のとおりです」とする `providers.＜provider＞` のキー一覧に `allow_commands` がない。`exec-defaults.schema.yaml` の
+      `ProviderOverride` はこのキーを定義し、本文も「claude の edit executor に許すコマンド」と「opencode の edit executor
+      に許すコマンド」で使っているため、一覧に加えて該当の節を参照させる必要がある。
+    message_ja: >-
+      「指定できるキーは次のとおりです」とする `providers.＜provider＞` のキー一覧に `allow_commands` がない。`exec-defaults.schema.yaml` の
+      `ProviderOverride` はこのキーを定義し、本文も「claude の edit executor に許すコマンド」と「opencode の edit executor
+      に許すコマンド」で使っているため、一覧に加えて該当の節を参照させる必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
     rule: vp-ux-readability
     line: 770
     anchor: >-
@@ -289,7 +306,7 @@ findings:
       の記録、再開の手順が続き、次の「変更なし」の検査の項目も同様に長い。判定の主旨は小見出しと項目の冒頭から読み取れるため前回の major より軽いが、止まる条件・記録・再開を表や小項目に分けると確認しやすい。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-ux-readability
     line: 369
@@ -305,7 +322,7 @@ findings:
       を説明なしに添えているが、利用リポジトリの読み手は参照先を開けず、何を示す記号かも分からない。理由は本文に書かれているため、ID を外すか意味を示す必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-ux-user-flow
     line: 334
@@ -320,7 +337,7 @@ findings:
       `run` の節へ移すか、難易度と独立した見出しにする必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-ux-user-flow
     line: 27
@@ -335,7 +352,7 @@ findings:
       `—sandbox` が外れる条件は末尾の「Antigravity（agy）provider」にしかない。案内の行か権限の節から参照する必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-ux-language-consistency
     line: 1073
@@ -350,15 +367,6 @@ findings:
       orchestrator」と「対話型オーケストレーター」）、見出し「エージェントの定義」と本文の「agent」も混在している。用語をどちらかにそろえる必要がある。
     cause:
       type: document
-  - id: F015
-    severity: major
-    rule: vp-qe-config-validity
-    line: 1052
-    anchor: >-
-      ただし block は agent の記入を待たずに成立するため、記入を agent の遵守だけに委ねると申し送りが `_TODO_` のまま残ります。そのため `src/exec/protection-handoff.ts`
-      が、block した時点で機構側から result の申し送り節へ次を自動記録します（`agent-config-write` / `agent-git-state-write` の双方が対象です）。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
   satisfied: 1
   total: 4
@@ -372,7 +380,7 @@ done_criteria:
   detail_ref: specdojo:exec-config-guide-grade-criteria
 size_metrics:
   characters: 65533
-  previous_characters: 65016
-  growth_ratio: 1.01
+  previous_characters: 65533
+  growth_ratio: 1
   operations_characters: 9673
   operations_ratio: 0.15

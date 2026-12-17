@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:docs-structure-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/docs-structure-guide.md
@@ -6,7 +6,7 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 90
-graded_at: "2026-12-17T10:44:24.088Z"
+graded_at: "2026-12-17T12:30:02.525Z"
 graded_by: opus-review-executor
 content_hash: fbf5a89931adf05e82428b76d9e3376739d0912c9dbd1322fe5a0cd0af7ed5fa
 source_hashes:
@@ -121,8 +121,8 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 10
-  note: 0
+  minor: 12
+  note: 1
 findings:
   - id: F001
     severity: minor
@@ -162,6 +162,22 @@ findings:
     cause:
       type: document
   - id: F003
+    severity: note
+    rule: vp-arc-cross-document-consistency
+    line: 653
+    anchor: >-
+      - npm で配る package には、CLI の実装（`dist`）・型（`docs/<locale>/specdojo/`）・schema（`docs/specdojo/`）・`templates/`
+      を入れ、project とプロダクトの文書と設定（`docs/ja/projects/`・`docs/ja/product/`・`.specdojo/`）を入れません。利用者は配布物の型だけで
+      `init`・登録簿の記帳・型の参照を行えます。
+    message: >-
+      npm で配る package の中身を dist・型・schema・templates/ と列挙しているが、specdojo-cli の package.json の files には lib と
+      .github/agents/specdojo-orchestrator.md も含まれる。列挙に加えるか、package.json の files を正本として参照する。
+    message_ja: >-
+      npm で配る package の中身を dist・型・schema・templates/ と列挙しているが、specdojo-cli の package.json の files には lib と
+      .github/agents/specdojo-orchestrator.md も含まれる。列挙に加えるか、package.json の files を正本として参照する。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 472
@@ -181,7 +197,7 @@ findings:
       を記録してから再開する」という注意だけを残し、仕組みは参照に置き換える。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 322
@@ -198,7 +214,23 @@ findings:
       の扱いは過去の構成の経緯であり、新しく配置を設計する読者の判断に要らない。前者は削り、後者は specdojo:timeline-design-guide への参照にする。
     cause:
       type: document
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 602
+    anchor: >-
+      2. 宣言順にプロダクトを処理します。`repos[].integration_strategy` が `merge`（既定）の場合は exec branch を統合先ブランチへ merge commit で、`ff`
+      の場合は早送りだけで統合し、`branch-only` の場合は merge せず exec branch を保持します。プロダクト側の commit と merge commit には `Refs:
+      <project-id>:<item-id>` を付けます（register 項目の場合）。
+    message: >-
+      プロダクト側の commit と merge commit に Refs: を付けることと、result へ統合先の snapshot を記録することは、「result によるトレーサビリティ」の 492〜494
+      行で説明済みであり、602・603 行で言い直している。統合順序の手順では順序だけを示し、内容は同章への参照にする。
+    message_ja: >-
+      プロダクト側の commit と merge commit に Refs: を付けることと、result へ統合先の snapshot を記録することは、「result によるトレーサビリティ」の 492〜494
+      行で説明済みであり、602・603 行で言い直している。統合順序の手順では順序だけを示し、内容は同章への参照にする。
+    cause:
+      type: document
+  - id: F007
     severity: major
     rule: vp-arc-single-responsibility
     line: 474
@@ -213,7 +245,7 @@ findings:
       branch-workflow-guide、exec-worktree-guide、exec-operation-guide、specdojo-config-reference の章参照と、カタログの更新が要る。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-arc-single-responsibility
     line: 425
@@ -226,7 +258,7 @@ findings:
       または拡張側の文書へ移し、参照だけを残す。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-arc-single-responsibility
     line: 655
@@ -239,7 +271,7 @@ findings:
       行の「版ごとの移行ガイドは作りません」も本体の文書運用の方針である。どちらも、自分のプロダクトの文書配置を設計する対象読者には当てはまらないため、本体の開発者向け文書へ移す。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-qe-done-criteria
     line: 353
@@ -258,7 +290,7 @@ findings:
       内での規範の定義で未充足のため、各箇所を正本への参照に直す。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 509
@@ -273,7 +305,20 @@ findings:
       の「commit メッセージ規約」には Refs: の基本形しかない。規範を standard へ移し、本書には手順と参照を残す。
     cause:
       type: document
-  - id: F010
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 520
+    anchor: "- 記録と確認はプロダクト側の統合成功後、プロジェクト側の result と成果物を統合する前に行います。プロダクト側への"
+    message: >-
+      記録と確認を「プロダクト側の統合成功後、プロジェクト側を統合する前」に行うとし、542 行でも commit が表示されなければプロジェクト側を統合しないとしている。しかし 603〜604 行の branch-only
+      では、プロダクトが未統合のままプロジェクト側を統合するため、PR を squash merge する運用ではこの順序を守れない。branch-only の場合の確認と result への追記の時点を、例外として書き分ける。
+    message_ja: >-
+      記録と確認を「プロダクト側の統合成功後、プロジェクト側を統合する前」に行うとし、542 行でも commit が表示されなければプロジェクト側を統合しないとしている。しかし 603〜604 行の branch-only
+      では、プロダクトが未統合のままプロジェクト側を統合するため、PR を squash merge する運用ではこの順序を守れない。branch-only の場合の確認と result への追記の時点を、例外として書き分ける。
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-ux-user-flow
     line: 472
@@ -291,7 +336,7 @@ findings:
       Job を扱う文書へ移して参照する。
     cause:
       type: document
-  - id: F011
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
     line: 607
@@ -319,7 +364,7 @@ done_criteria:
   detail_ref: specdojo:docs-structure-guide-grade-criteria
 size_metrics:
   characters: 26032
-  previous_characters: 26774
-  growth_ratio: 0.97
+  previous_characters: 26032
+  growth_ratio: 1
   operations_characters: 517
   operations_ratio: 0.02

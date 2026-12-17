@@ -1,12 +1,12 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:plan-result-lifecycle-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/plan-result-lifecycle-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 87
-graded_at: "2026-12-17T10:17:48.555Z"
+score: 90
+graded_at: "2026-12-17T12:34:12.474Z"
 graded_by: opus-review-executor
 content_hash: c604a60d01cf245f52fc6b417da83b3f1c7a49bc8ba85b233328307dfc4c3ac8
 source_hashes:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -116,13 +116,13 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 8
-  note: 0
+  major: 2
+  minor: 9
+  note: 1
 findings:
   - id: F001
     severity: minor
@@ -210,6 +210,15 @@ findings:
     cause:
       type: document
   - id: F007
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 252
+    anchor: 入口から流すと、先の `run-dirs` 段がこのディレクトリを `fixed` へ移すため、この段に移すものは残りません（PJR-XSZY）。この段がすでに `<UTC>-<識別子>` へ移した run はそのまま読めます。
+    message: 完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。`item-named-runs` 段に移すものが残らない理由が段の表とこの段落の両方にあるため、段の表だけに残す必要がある。
+    message_ja: 完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。`item-named-runs` 段に移すものが残らない理由が段の表とこの段落の両方にあるため、段の表だけに残す必要がある。
+    cause:
+      type: document
+  - id: F008
     severity: major
     rule: vp-qe-omissions-consistency
     line: 510
@@ -227,7 +236,7 @@ findings:
       を失うおそれがあるため、`exec run` と `exec plan —task` の挙動を分けて書く必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 174
@@ -245,7 +254,25 @@ findings:
       も `fixed` に置かれ、その後の `exec claim` の result も同じ run に入る。`fixed` を作る操作に `exec plan —task` を加える必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
+    severity: note
+    rule: vp-qe-omissions-consistency
+    line: 78
+    anchor: >-
+      run の外の
+      plan・result・evidence・checkpoint・ログ、不正な出どころや深さは、上の例外を除き両モードでエラーにします。`exec/events/`・`exec/trials/`、規約の版、`grade/results/`・`grade/generated/`、昔の置き場の
+      job の状態（`jobs/runs/`）、生成物、routine の失敗記録、止めた記録は独立した形式として検査から除きます。run のディレクトリの `job-run.json` は run
+      の中の通常のファイルとして扱います。runtime lock は `git check-ignore` で確認し、追跡済みや無視されていない lock、Git で確認できない場合は両モードで終了コード 1 を返します。旧
+      `routines/.locks/` も設定された routine のディレクトリで検査しますが、ファイルのない lock のディレクトリは対象外です。
+    message: >-
+      検査から除く記録の列挙に `jobs/seeds/` がない。`src/exec/validate-records.ts` は `jobs/runs` と並べて `jobs/seeds`
+      も検査から除いているため、列挙に加えると実装とそろう。
+    message_ja: >-
+      検査から除く記録の列挙に `jobs/seeds/` がない。`src/exec/validate-records.ts` は `jobs/runs` と並べて `jobs/seeds`
+      も検査から除いているため、列挙に加えると実装とそろう。
+    cause:
+      type: document
+  - id: F011
     severity: minor
     rule: vp-ux-readability
     line: 78
@@ -263,7 +290,7 @@ findings:
       の扱いが続けて書かれている。検査に落ちた読者が該当する条件を探しにくいため、「エラーにするもの」「除くもの」「lock」の箇条書きに分ける必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-ux-readability
     line: 182
@@ -280,17 +307,6 @@ findings:
       とイベントの判定方法を箇条書きに分ける必要がある。
     cause:
       type: document
-  - id: F011
-    severity: major
-    rule: vp-qe-config-validity
-    line: 440
-    anchor: >-
-      `draft`・`fully-guided`・`recipe-guided` の edit plan にも `evidence_refs`
-      を読み取り専用で展開します。未指定・カタログなしでは「なし」と示し、生成を拒否しません。これらの plan の `depends_on` は、既存文書を
-      wikilink、未作成文書をインラインコードと「未作成」で表示します。未作成の依存の内容は推測せず `_TODO_` / `_ASSUMPTION_`
-      として残し、存在しないことだけを理由に実行を止めません。`condense` など他 approach と review の plan は従来のままです。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
   satisfied: 2
   total: 4
@@ -302,7 +318,7 @@ done_criteria:
   detail_ref: specdojo:plan-result-lifecycle-guide-grade-criteria
 size_metrics:
   characters: 31483
-  previous_characters: 31529
+  previous_characters: 31483
   growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

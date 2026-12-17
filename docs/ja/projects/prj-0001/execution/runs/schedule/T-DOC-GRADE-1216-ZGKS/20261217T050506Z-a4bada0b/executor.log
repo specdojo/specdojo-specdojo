@@ -1,0 +1,53 @@
+レビューは終わりました。verdict は `incomplete` です。評価結果は最新ですが、完了条件の DC-002 と DC-003 が未充足です。原因は「停止後の再開手順」の誤り 1 か所です。
+
+## 評価結果の確認
+
+- **鮮度**: 最新です。project 側で `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/schedule-operation-guide.md` に次の指定を付け、最初と判定の直前の 2 回実行しました。
+  - `--changed-only`、`--dependency-changed`、`--incomplete` のどれも出力はありません。
+  - 絞り込みなしでは対象のパスが出るため、対象は解決できています。
+  - 対象ファイルの sha256 は、サイドカーの `content_hash`（`1c3d57ae…`）と一致します。
+- **grade**: `needs-work`、score 93 です。finding は blocker 0、major 3、minor 1、note 2 です。
+- **完了条件**: 4 件中 2 件が充足で、DC-002 と DC-003 が未充足です。
+
+## 判断根拠
+
+- **求められた修正**: 前の段は `T-DOC-GRADE-1216-QSY2`、cli の commit は `f3c96f2` です。差分を直す前の版と比べ、旧指摘 F001〜F015 の各箇所に修正が入っていることを確かめました。この commit で、対象文書に絞った差分を見ています。
+- **意味と情報の保持**:
+  - 選択戦略の説明は「選択戦略」の小見出しへ移っただけで、本文は残っています。
+  - 削られた `--track` の併用条件は、参照先の exec運用ガイドにあります。
+  - 重ならない stage 済み変更を保持する記述も、同ガイドと一致します。
+- **修正で入った誤り**:
+  - 直す前の版は、merge 前に stage 済み変更で止まった場合だけ `exec resume` を案内していました。修正で、その案内が checkpoint 前の停止にも広がりました。
+  - 実装の `schedule-prepare.ts` は、checkpoint に失敗すると新しい claim を release し、task を `todo` に戻します。
+  - `lifecycle-commands.ts` の `exec resume --task` は、再開できる段で止まった `blocked` を除き、`doing` でない task を「not resumable」で終了します。
+  - このため、本文の手順では復旧できません。
+- **前の段の検証記録**: QSY2 の result では、`prettier`、`markdownlint`、runner の検査が passed です。`prettier --check` は今回も成功しました。
+
+## 未充足事項・改善指示
+
+| 分類 | finding | 内容と改善指示 |
+| --- | --- | --- |
+| 直し漏れ（完了を妨げる） | F002・F003・F006（major、同じ原因） | 「auto実行中の注意点」の再開手順を停止した段ごとに分ける。checkpoint 前は、解消後に `exec run` をやり直す。`exec resume` は、merge 前の停止と、再開中で `doing` のまま残った task に限る |
+| 直し漏れ（同じ回で直す） | F004（minor） | 「選択戦略」に `exec scheduler` の既定の優先順を加える。順は `--strategy`、`--by` のメンバー定義の `scheduler_strategy`、`critical-first`。実装の `resolveSchedulerStrategy` もこの順 |
+| 直し漏れ（任意） | F001・F005（note） | `reopen` の時刻の重複をまとめ、「task」と「タスク」の表記をそろえる |
+| 判断が要る | なし | |
+| 誤検出 | なし | |
+
+完了条件の詳細ファイル `schedule-operation-guide-5ec99c068e-done-criteria.yaml` は、直す前の採点（充足 0、未充足 4）のままです。今回の判定には、最新のサイドカーを使いました。詳細ファイルが更新されなかった理由は確かめていないため、次の採点のときに確認してください。
+
+## approach に応じた確認
+
+rulebook、recipe、sample は `_MISSING_` です。QSY2 の result には、代わりに `guide-authoring-standard` を基準にした記録があります。型の整備を求める事項はありません。
+
+## 確認できなかった範囲
+
+- `exec run` と `exec resume` は動かしておらず、停止と再開の動作はコードを読んで確かめました。
+- 旧指摘 15 件のすべてを実装と照合したわけではありません。実装の該当箇所まで読んだのは、stage 済み変更の重複、critical の失敗、checkpoint 失敗時の release、戦略の既定です。
+
+## decision
+
+- verdict: `incomplete`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"レビューは完了し、verdict は `incomplete`。評価結果は最新（`needs-work`、score 93、blocker 0 / major 3 / minor 1 / note 2）。完了条件は 4 件中 2 件が充足で、DC-002 と DC-003 が未充足。前の段 T-DOC-GRADE-1216-QSY2（cli の commit f3c96f2）の差分で旧指摘 F001〜F015 の各箇所に修正が入ったことを確かめた。ただしこの修正で、merge 前の停止だけに案内していた `exec resume` が checkpoint 前の停止にも広がった。実装は checkpoint 失敗時に新しい claim を release して `todo` に戻すため、本文の手順では再開できない。残る finding の分類: 直し漏れは F002・F003・F006（major、同じ原因、完了を妨げる）、F004（minor、同じ回で直す）、F001・F005（note、任意）。判断が要るものと誤検出はなし。rulebook / recipe / sample は `_MISSING_` で、前の段の result に `guide-authoring-standard` を基準にした記録がある。確認できなかった範囲: `exec run` と `exec resume` は動かさずコードの読み取りで確認した。旧指摘 15 件のすべてを実装と照合してはいない。完了条件の詳細ファイルが更新されていない理由は未確認。","handoff":["F002・F003・F006（直し漏れ、完了を妨げる）: Schedule実行運用ガイドの「auto実行中の注意点」の再開手順を停止した段ごとに分ける。checkpoint 前の停止は解消後に `exec run` をやり直す。`exec resume` は merge 前の停止と、再開中で `doing` のまま残った task に限る。直した後に再評価する。","F004（直し漏れ、同じ回で直す）: 「選択戦略」に `exec scheduler` の既定の優先順（`--strategy`、`--by` のメンバー定義の `scheduler_strategy`、`critical-first`）を加える。","F001・F005（note、任意）: `reopen` の時刻の重複をまとめ、「task」と「タスク」の表記をそろえる。","完了条件の詳細ファイル `schedule-operation-guide-5ec99c068e-done-criteria.yaml` は直す前の採点（充足 0、未充足 4）のままで、最新のサイドカー（充足 2、未充足 2）と一致しない。次の採点のときに更新されるかを確認する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/schedule-operation-guide.md --changed-only","status":"passed","summary":"最初と判定の直前の 2 回実行し、どちらも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/schedule-operation-guide.md --dependency-changed","status":"passed","summary":"最初と判定の直前の 2 回実行し、どちらも出力なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/schedule-operation-guide.md --incomplete","status":"passed","summary":"最初と判定の直前の 2 回実行し、どちらも出力なし。評価は完了済み"},{"command":"npx prettier --check docs/ja/specdojo/guides/schedule-operation-guide.md","status":"passed","summary":"cli の worktree で実行し、整形の違反なし"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/schedule-operation-guide.md","status":"unchanged","reason":"review タスクのため成果物は変更していない。前の段の差分、最新の評価結果、完了条件、関係する実装と照合し、verdict を `incomplete` とした"}]}
+</specdojo_executor_evidence>

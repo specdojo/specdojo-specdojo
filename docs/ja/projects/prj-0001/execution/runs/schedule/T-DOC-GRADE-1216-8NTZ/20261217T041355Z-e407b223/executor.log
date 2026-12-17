@@ -1,0 +1,54 @@
+## レビュー結果
+
+判定は `incomplete` です。採点は `pass`（93点）で最新ですが、完了条件 DC-004（同じ説明を 2 か所に持たない）が未充足です。
+
+### 評価結果の確認
+- **鮮度**: `--changed-only` と `--dependency-changed` は、開始時と判断直前の 2 回とも出力がありませんでした。`--incomplete` も出力なしです。
+- **ハッシュ**: 対象文書の sha256（`a7846c64…`）は、サイドカーの `content_hash` と一致しました。
+- **採点**: 前回の `needs-work`・84 点から、`pass`・93 点に上がりました。finding は blocker 0、major 0、minor 9、note 0 です。
+- **完了条件**: 4 件中 3 件が充足し、未充足は DC-004 だけです（前回は 0 件充足）。
+
+### 判断根拠
+- **比較の元**: 直す前の版には `node_modules/specdojo` の同じ文書を使いました。sha256（`88dae103…`）が旧採点の `content_hash` と一致するので、旧採点の対象と同じ版です。
+- **旧指摘 13 件**: F001〜F012 は差分で反映を確かめました。F013（呼称の統一）は本文だけが直り、見出しが残っています。
+- **正本との照合**: 次の追記は、実装または正本の記述と合っていました。
+  - 報告ブランチの取り込み順と `deferred` の扱い
+  - `config scaffold --provider` と、参照先の章名
+  - 統合先ブランチの作成手順
+  - ほかのリポジトリの `external_projects` の更新
+  - 文書サイトのコマンド
+- **意味の変更と情報の欠落**: どちらも見つかりませんでした。削った説明は、コマンドリファレンスの `project move`、または本文の別の箇所に残っています。
+- **変更範囲と検証**: 前段の evidence では、変更は対象文書 1 件だけです。適用された検証はすべて成功しています。
+
+### 残る指摘の分類
+
+| 分類 | finding | 完了への影響 | 改善指示 |
+| --- | --- | --- | --- |
+| 直し漏れ | F002・F007 | 妨げる（DC-004） | 削除前の点検の説明は「点検後に元から外す」に残す。「取り返しのつかない操作の前の確認」の段落は、直後の再確認の指示とまとめて縮める |
+| 直し漏れ | F003・F007 | 妨げる（DC-004） | 手順1の前提は「定期起動を止める」「未統合の変更を取り込む」だけを残し、残存の確認は `project move --check` に任せる |
+| 直し漏れ | F001 | 単独では妨げない | F003 と同じ行なので一緒に直す。状態の列挙を残すなら `blocked` を加える |
+| 直し漏れ | F004 | 妨げない | `git add` の対象に `.gitattributes` を加え、`.markdownlint.yaml` が作られた場合も追加すると書く |
+| 直し漏れ | F005 | 妨げない | `kata_authority`（省略時は元のディレクトリ名から決まる値）と `kata_locale` を明記して写す指示を加える |
+| 直し漏れ | F006 | 妨げない | 統括を使う構成では別名を先に宣言することと、[[specdojo:coordinator-orchestrator-guide]] の「新しいリポジトリへ移す」への参照を加える |
+| 判断が要る | F008 | 妨げない | 前段の plan が見出しの変更を禁じていたため残った。改名してよいかを決める |
+| 判断が要る | F009 | 妨げない | 旧い専用ブランチを、移行後に削除するか参照用に残すかを決める。移行後も書き込まないことは先に明記できる |
+
+- **誤検出**: ありません。
+- **F008 の影響範囲**: `cli` の `docs`・`src`・`packages` の Markdown と TypeScript を検索し、ほかの文書からの参照はありませんでした。「手順5: 元のリポジトリの文書サイトから外す」も同じ扱いです。
+- **F001 と DC-002**: F001 は正本との食い違いの指摘ですが、grade は DC-002 を充足と判定しています。判定は変えず、F001 を直した後の再採点で確かめてください。
+
+### approach に応じた確認
+- rulebook・recipe・sample は `_MISSING_` です。前段の result に、guide 記述標準と既存の章構成を基準にしたことが残っています。
+- 前段が宣言外の資料を読み取り専用で確認したことも、申し送りに記録されています。
+
+### 確認できなかった範囲
+- `cli` リポジトリの Git 履歴と作業ツリーの状態は、`git -C` に承認が必要で確認していません。変更範囲は前段の evidence と版の比較で確かめました。
+- ガイドの移行手順は実行していません。
+- どちらも、DC-004 が未充足という判定には影響しません。
+
+### decision
+- verdict: `incomplete`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の verdict は `incomplete`。評価結果は最新（`--changed-only` と `--dependency-changed` は開始時と判断直前の 2 回とも出力なし、`--incomplete` も出力なし、対象文書の sha256 は `content_hash` a7846c64… と一致）。grade は `pass`・93 点（前回は `needs-work`・84 点）、finding は blocker 0・major 0・minor 9・note 0。`done_criteria` は 4 件中 3 件が充足し、DC-004（同じ説明を 2 か所に持たない）だけが未充足で、タスクの完了を妨げる（F002・F003・F007）。直す前の版（`node_modules/specdojo` の同じ文書、sha256 88dae103… は旧採点の `content_hash` と一致）と比べ、旧指摘 F001〜F012 の反映を確認した。旧 F013 は本文だけが直り、見出しが残る。照合した追記は実装・正本と合い、決まりの意味の変更と判断に要る情報の欠落は見つからなかった。前段の evidence では変更は対象文書 1 件だけで、適用された検証はすべて成功している。残る指摘の分類: 直し漏れは F001・F002・F003・F004・F005・F006・F007、判断が要るものは F008・F009、誤検出はなし。approach の確認: rulebook・recipe・sample は `_MISSING_` で、guide 記述標準と既存の章構成を基準にしたことが前段の result に残っている。確認できなかった範囲: `cli` リポジトリの Git 履歴と作業ツリーの状態（`git -C` に承認が必要。変更範囲は前段の evidence と版の比較で確認）、ガイドの移行手順の実行。どちらも verdict に影響しない。","handoff":["直し漏れ（F002・F007、DC-004、完了を妨げる）: 削除前の点検の説明は「点検後に元から外す」に残し、「取り返しのつかない操作の前の確認」の段落は直後の再確認の指示とまとめて縮める。","直し漏れ（F003・F007、DC-004、完了を妨げる）: 手順1の前提は「定期起動を止める」「未統合の変更を取り込む」だけを残し、登録項目・schedule タスク・exec ブランチの残存の確認は `project move --check` に任せる。","直し漏れ（F001、単独では完了を妨げない）: F003 と同じ行なので一緒に直す。状態の列挙を残すなら schedule タスクの `blocked` を加える。grade は DC-002 を充足と判定しているため、直した後の再採点で確かめる。","直し漏れ（F004）: `git add` の対象に `.gitattributes` を加え、`config init` が `.markdownlint.yaml` を作った場合も追加すると書く。","直し漏れ（F005）: トップレベルの `kata_authority`（省略時は元リポジトリのディレクトリ名から決まる値）と `kata_locale` を明記して写す指示を加える。","直し漏れ（F006）: `coordinator.manages` と `coordinated_by` を使う構成では `external_projects` の別名を先に宣言することと、[[specdojo:coordinator-orchestrator-guide]] の「新しいリポジトリへ移す」への参照を加える。","判断が要る（F008）: 見出し「元から新しい管理先を宣言する」「新しい管理先から元を宣言する」「手順5: 元のリポジトリの文書サイトから外す」を本文の呼称にそろえて改名するか。前段の plan が見出しの変更を禁じていたため残った。`cli` の `docs`・`src`・`packages` の Markdown と TypeScript に、ほかの文書からの参照はない。","判断が要る（F009）: 元リポジトリのリモートに残る旧い専用ブランチを、移行後に削除するか参照用に残すか。移行後も書き込まないことは、この判断を待たずに明記できる。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/project-move-guide.md --changed-only","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし（評価結果は最新）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/project-move-guide.md --dependency-changed","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/project-move-guide.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了）"},{"command":"sha256sum ../cli/docs/ja/specdojo/guides/project-move-guide.md node_modules/specdojo/docs/ja/specdojo/guides/project-move-guide.md","status":"passed","summary":"今の版は今回の `content_hash`、直す前の版は旧採点の `content_hash` と一致"}]}
+</specdojo_executor_evidence>

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-0899-vscode-table-format-escaped-pipe
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-17T10:44:47Z"
+  completed_at: "2026-12-17T16:42:53Z"
+  conclusion: 表の整形で、セルの中の \| を列の区切りとして扱わないようにした。拡張の develop へ取り込み済み（e003e99）。リリースの時期は利用者が決める。
   commit_type: fix
   commit_scope: vscode
 ---

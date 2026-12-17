@@ -31,7 +31,10 @@ PJR-B8JN と PJR-1WZS の後に残った、手本 2 件の記述の差をそろ�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:docs/ja/specdojo/samples/imp-interface-sample.md` の尺度の表が、`imp-interface-rulebook` の 3 観点の条件と食い違わない（契約互換性の低に値や行数だけが変わる場合、障害波及の中に正しい値で続けられる場合、連携先調整の中に改修を切替日の後に回せる場合を含む）。案件の業務名は残し、4 件の I/F の判定と件数は変えない。
+- `cli:docs/ja/specdojo/samples/nfr-index-sample.md` の「関連ドキュメント導線」が、契約一覧の手本（`cbt-contracts-sample`）に行がある要件（性能の 2 件に加え、`nfr-sec-007`・`nfr-avl-004`・`nfr-usb-001`・`nfr-usb-004`）と、まだ行がない要件を区別している。
+- 上の 2 文書のほかは変えない。文書 ID・`status`・見出しの名前・`CHANGELOG.md`・依存・`package.json` は変えず、対応結果の「CHANGELOG に書く事項」に文案を書く。
+- 文書の検査とテストは親の検証で確かめる。型の grade は、run の後にオーケストレーターが行う。
 
 ## 4. 作業内容
 

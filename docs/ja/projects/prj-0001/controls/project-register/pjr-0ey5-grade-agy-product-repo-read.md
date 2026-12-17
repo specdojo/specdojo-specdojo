@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-0ey5-grade-agy-product-repo-read
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-16T15:58:49Z"
+  completed_at: "2026-12-17T22:04:56Z"
+  conclusion: 宣言したリポジトリを agy に読み取り専用で渡し、cli の develop へ取り込んだ（229b5ad）。
   derived_from:
     - PJR-C5HG
 ---

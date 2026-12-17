@@ -70,4 +70,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 前回の作業は worktree に残っている。やり直さず、差分を完了条件と照らして足りない所だけを直す。型検査・テストを流せないことは未完了の理由にしない（親の検証が確かめる）。照らして足りていれば completed で報告する。
 
+## 再開の指示（2026-12-17T22:58:07.184Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の失敗は 2 つだけ。(1) `cli:src/shared/specdojo-config.ts` 906・909 行の `project.register_sync` が TS2339。`isRecord(project)` で絞った後も型が `SpecDojoProjectConfig` のままのため、`(project as Record<string, unknown>).register_sync` のように unknown の記録として読む。(2) `cli:tests/src/shared/github-actions-scaffold.test.ts` の「skips sync branch pushes ...」が、除外のブランチ一覧に `!project/*/register` を期待している。互換を外したので、期待を今の出力に合わせる。ほかは変えない。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

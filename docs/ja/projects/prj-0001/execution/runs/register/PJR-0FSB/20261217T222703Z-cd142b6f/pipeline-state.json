@@ -2,23 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-0FSB",
   "run_id": "PJR-0FSB-20261217T222703Z-cd142b6f",
-  "updated_at": "2026-12-17T22:56:32.670Z",
+  "updated_at": "2026-12-17T23:10:00.847Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-17T22:51:42.721Z",
-      "completed_at": "2026-12-17T22:52:43.455Z",
+      "started_at": "2026-12-17T22:58:07.206Z",
+      "completed_at": "2026-12-17T22:58:55.241Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0FSB/20261217T222703Z-cd142b6f/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-17T22:56:03.979Z",
-      "completed_at": "2026-12-17T22:56:32.670Z",
+      "attempts": 0,
+      "started_at": "2026-12-17T23:01:56.523Z",
+      "completed_at": "2026-12-17T23:01:56.523Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0FSB/20261217T222703Z-cd142b6f/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-17T23:01:59.763Z",
+      "completed_at": "2026-12-17T23:10:00.847Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "1276c9c4a600939297967a667eb58e35585cdfbc",
+          "merged_at": "2026-12-17T23:09:44.312Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-17T23:09:44.313Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -33,6 +58,12 @@
       "at": "2026-12-17T22:51:42.698Z",
       "notes": [
         "前回の作業は worktree に残っている。やり直さず、差分を完了条件と照らして足りない所だけを直す。型検査・テストを流せないことは未完了の理由にしない（親の検証が確かめる）。照らして足りていれば completed で報告する。"
+      ]
+    },
+    {
+      "at": "2026-12-17T22:58:07.184Z",
+      "notes": [
+        "親の検証の失敗は 2 つだけ。(1) `cli:src/shared/specdojo-config.ts` 906・909 行の `project.register_sync` が TS2339。`isRecord(project)` で絞った後も型が `SpecDojoProjectConfig` のままのため、`(project as Record<string, unknown>).register_sync` のように unknown の記録として読む。(2) `cli:tests/src/shared/github-actions-scaffold.test.ts` の「skips sync branch pushes ...」が、除外のブランチ一覧に `!project/*/register` を期待している。互換を外したので、期待を今の出力に合わせる。ほかは変えない。"
       ]
     }
   ]

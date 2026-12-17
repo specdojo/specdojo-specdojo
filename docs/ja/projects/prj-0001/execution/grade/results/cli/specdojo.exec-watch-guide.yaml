@@ -1,0 +1,487 @@
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:exec-watch-guide
+path: ../specdojo-cli/docs/ja/specdojo/guides/exec-watch-guide.md
+target: kata
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 78
+graded_at: "2026-12-17T22:03:31.261Z"
+graded_by: carbon-review-executor
+content_hash: 8ac99319bbeeb3b152579881d6106b1867c51c416f95b569e27031473fa30270
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 94
+  planning:
+    score: 92
+  business:
+    score: 92
+  architecture:
+    score: 92
+  usability:
+    score: 83
+  implementation:
+    score: 75
+  quality:
+    score: 67
+  consistency:
+    score: 50
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 3
+    score: 75
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 3
+    score: 75
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-qe-kata-conformance:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 3
+    score: 75
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 3
+  minor: 23
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 24
+    anchor: >-
+      routine から `specdojo orchestrator watch-scan` を定期に起動し、止まったものを見つけて理由の種類に分けます。routine
+      の定義は配布物に含まれないため、`rtn-exec-watch-scan` などの ID で `routines_path` の配下へ作ります。`action` は `kind: specdojo`・`args:
+      [orchestrator, watch-scan]`、`trigger` は `interval: 30m`、`policy` は `lease: false` にします。書式は
+      [[specdojo:routine-operation-guide|routine運用ガイド]] の「exec を経由しない specdojo action」を参照してください。
+    quote: "`trigger` は `interval: 30m`、`policy` は `lease: false` にします。"
+    message: >-
+      配布物に含まれない routine を用意して見張りを稼働させる作業を、定義ファイルの作成・routine validate による検証・watch-scan —dry-run
+      による確認の順で番号付き手順として示し、導入完了を確認できる粒度にしてください。
+    message_ja: >-
+      配布物に含まれない routine を用意して見張りを稼働させる作業を、定義ファイルの作成・routine validate による検証・watch-scan —dry-run
+      による確認の順で番号付き手順として示し、導入完了を確認できる粒度にしてください。
+  - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 78
+    anchor: >-
+      どのコマンドにも `--project` と `--if-busy skip` を付けます。解除の時刻は、schedule のタスクは block の meta の `limit_resume_at`、register
+      項目は理由の `resume_at=` を使い、読めなければ止まった時刻から `unknown_resume_wait` 後とします。`wait` で解除の時刻が `switch_after` より先にあり、代わりの agent
+      を書いていれば、待たずに代わりの agent で流し直します。agent を替えられるのは、止まった pipeline の段を持つ schedule のタスクと register
+      項目だけです。統合先とぶつかった場合は再開のコマンドが止めて block または `waiting` に戻し、次の見張りが判断が要るもの（`merge_conflict`）として報告します。
+    quote: agent を替えられるのは、止まった pipeline の段を持つ schedule のタスクと
+    message: >-
+      schedule のタスクで保存された pipeline の段（pipeline_stage と pipeline_state_ref）が要るのは agent を替える場合だけでなく、load_timeout の
+      rerun・needs_target_sync の sync・自動再開の印（limit_auto_resume）がない usage_limit の再開でも同じであり、該当しないタスクは手当ての対象外になることを明記してください。
+    message_ja: >-
+      schedule のタスクで保存された pipeline の段（pipeline_stage と pipeline_state_ref）が要るのは agent を替える場合だけでなく、load_timeout の
+      rerun・needs_target_sync の sync・自動再開の印（limit_auto_resume）がない usage_limit の再開でも同じであり、該当しないタスクは手当ての対象外になることを明記してください。
+  - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 116
+    anchor: >-
+      - 前で流して待つ: 区切りまで待つときは `exec watch --target <ID> --event stalled,cleared --state waiting,done --timeout 2h`
+      を前で流し、終わったら出力に従って次の手を決めます。
+    quote: "- 前で流して待つ: 区切りまで待つときは `exec watch --target <ID>"
+    message: >-
+      exec watch は既定で待ち始めた後に足されたイベントだけを拾う（前のイベントも拾うには —since が必要）こと、および cleared は見張りが先に stalled
+      を記録していた対象が解けた回にだけ出て反映間隔も見張りの周期に依存することを明記してください。
+    message_ja: >-
+      exec watch は既定で待ち始めた後に足されたイベントだけを拾う（前のイベントも拾うには —since が必要）こと、および cleared は見張りが先に stalled
+      を記録していた対象が解けた回にだけ出て反映間隔も見張りの周期に依存することを明記してください。
+  - id: F004
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 47
+    anchor: >-
+      見つけたことは `execution/watch/events/<UTC>-<乱数>[-<連番>].json` に 1 件 1 ファイルの JSON で足していきます（旧形式の
+      `execution/watch/watch-events.jsonl` の行も、その前の記録として読みます）。同じ止まりは、対象の種類・ID・状態・状態に入った時刻を合わせた `key`
+      で見分け、開いている間は足し直しません。止まりが見えなくなった回に `cleared` の行を 1 行足します。新しい event で同じ対象がまた止まれば、別の `key` として足します。
+    quote: 見つけたことは `execution/watch/events/<UTC>-<乱数>[-<連番>].json` に
+    message: >-
+      execution/watch/... や execution/reports/... の保存先がリポジトリルート固定ではなく、project の execution_path（base_path 配下の既定
+      execution、specdojo where exec で確認可能）を基準とするパスであることを初出箇所で明示してください。
+    message_ja: >-
+      execution/watch/... や execution/reports/... の保存先がリポジトリルート固定ではなく、project の execution_path（base_path 配下の既定
+      execution、specdojo where exec で確認可能）を基準とするパスであることを初出箇所で明示してください。
+  - id: F005
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 104
+    anchor: >-
+      | 動いているプロセス             | 引数で対象の ID を名指しするプロセス（`exec resume --register <ID>` など）と、対象の
+      worktree（`<project>-<ID>`）の中で動いているプロセス  |
+    quote: 引数で対象の ID を名指しするプロセス（`exec resume --register <ID>` など）
+    message: >-
+      動いているプロセスの自動検出は Linux の /proc から引数と cwd を読む仕組みであり、/proc を読めない環境や他ユーザーのプロセスでは検出されないため手動作業時は orchestrator
+      watch-pause —id の印を併用する制約を明記してください。
+    message_ja: >-
+      動いているプロセスの自動検出は Linux の /proc から引数と cwd を読む仕組みであり、/proc を読めない環境や他ユーザーのプロセスでは検出されないため手動作業時は orchestrator
+      watch-pause —id の印を併用する制約を明記してください。
+  - id: F006
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 24
+    anchor: >-
+      routine から `specdojo orchestrator watch-scan` を定期に起動し、止まったものを見つけて理由の種類に分けます。routine
+      の定義は配布物に含まれないため、`rtn-exec-watch-scan` などの ID で `routines_path` の配下へ作ります。`action` は `kind: specdojo`・`args:
+      [orchestrator, watch-scan]`、`trigger` は `interval: 30m`、`policy` は `lease: false` にします。書式は
+      [[specdojo:routine-operation-guide|routine運用ガイド]] の「exec を経由しない specdojo action」を参照してください。
+    quote: "`trigger` は `interval: 30m`、`policy` は `lease: false` にします。"
+    message: >-
+      routine.schema.yaml では interval と trigger は排他的なトップレベル項目であり trigger に interval: 30m は書けないため、トップレベルの interval:
+      30m（および policy の lease: false 等）として正しく記述し、再現可能な YAML 設定例を添えてください。
+    message_ja: >-
+      routine.schema.yaml では interval と trigger は排他的なトップレベル項目であり trigger に interval: 30m は書けないため、トップレベルの interval:
+      30m（および policy の lease: false 等）として正しく記述し、再現可能な YAML 設定例を添えてください。
+  - id: F007
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 55
+    anchor: >-
+      | `target`      | 対象の種類（`schedule-task`・`register-item`・`queue`）と
+      ID                                                                                                                                                                 
+      |
+    quote: 対象の種類（`schedule-task`・`register-item`・`queue`）と ID
+    message: >-
+      paused・resumed イベントでは target.kind が watch-control（全体停止時は id が *、対象別は対象 ID）になるため、target の説明に watch-control
+      を含めてください。
+    message_ja: >-
+      paused・resumed イベントでは target.kind が watch-control（全体停止時は id が *、対象別は対象 ID）になるため、target の説明に watch-control
+      を含めてください。
+  - id: F008
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 58
+    anchor: >-
+      | `category`    | 理由の種類（`stalled`
+      のみ）                                                                                                                                                                                                 
+      |
+    quote: "| `category`    | 理由の種類（`stalled` のみ）"
+    message: >-
+      category は stalled だけでなく remedy・remedy_stopped イベントにも記録される（第2章の記述および exec watch —category の対象とも一致する）ため、「stalled
+      のみ」という限定を修正してください。
+    message_ja: >-
+      category は stalled だけでなく remedy・remedy_stopped イベントにも記録される（第2章の記述および exec watch —category の対象とも一致する）ため、「stalled
+      のみ」という限定を修正してください。
+  - id: F009
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 89
+    anchor: "| `attempt`  | この対象に `attempt_window` の間に打った何回目か。`max_attempts` と並べる（`remedy` のみ） |"
+    quote: この対象に `attempt_window` の間に打った何回目か。`max_attempts` と並べる
+    message: >-
+      remedy イベントの JSON には attempt と別に max_attempts フィールドが記録されるため、attempt
+      の説明文への埋め込みではなく独立した項目行（または項目列への併記）として定義を明示してください。
+    message_ja: >-
+      remedy イベントの JSON には attempt と別に max_attempts フィールドが記録されるため、attempt
+      の説明文への埋め込みではなく独立した項目行（または項目列への併記）として定義を明示してください。
+  - id: F010
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 104
+    anchor: >-
+      | 動いているプロセス             | 引数で対象の ID を名指しするプロセス（`exec resume --register <ID>` など）と、対象の
+      worktree（`<project>-<ID>`）の中で動いているプロセス  |
+    quote: 引数で対象の ID を名指しするプロセス（`exec resume --register <ID>` など）
+    message: >-
+      exec resume に —register オプションは存在しない（register 項目の再開は exec run —register ＜ID＞ —worktree —resume、exec resume は —task
+      ＜ID＞）ため、実在するコマンド引数の例に修正してください。
+    message_ja: >-
+      exec resume に —register オプションは存在しない（register 項目の再開は exec run —register ＜ID＞ —worktree —resume、exec resume は —task
+      ＜ID＞）ため、実在するコマンド引数の例に修正してください。
+  - id: F011
+    severity: minor
+    rule: vp-dev-testability
+    line: 24
+    anchor: >-
+      routine から `specdojo orchestrator watch-scan` を定期に起動し、止まったものを見つけて理由の種類に分けます。routine
+      の定義は配布物に含まれないため、`rtn-exec-watch-scan` などの ID で `routines_path` の配下へ作ります。`action` は `kind: specdojo`・`args:
+      [orchestrator, watch-scan]`、`trigger` は `interval: 30m`、`policy` は `lease: false` にします。書式は
+      [[specdojo:routine-operation-guide|routine運用ガイド]] の「exec を経由しない specdojo action」を参照してください。
+    quote: "`trigger` は `interval: 30m`、`policy` は `lease: false` にします。"
+    message: >-
+      routine 定義を作成した後に specdojo routine validate —project ＜project-id＞ および specdojo orchestrator watch-scan —project
+      ＜project-id＞ —dry-run で定義と検出対象を確認する手順と期待結果を追記してください。
+    message_ja: >-
+      routine 定義を作成した後に specdojo routine validate —project ＜project-id＞ および specdojo orchestrator watch-scan —project
+      ＜project-id＞ —dry-run で定義と検出対象を確認する手順と期待結果を追記してください。
+  - id: F012
+    severity: minor
+    rule: vp-dev-testability
+    line: 109
+    anchor: >-
+      見張りは `orchestrator watch-pause` でいつでも止め、`orchestrator watch-resume` で再開できます。`--id`
+      を付けなければ全体、付ければ対象ごとです。全体を止めている間、見張りは記録も朝報告も手当ても行わずに終わります。止めた・再開したことは見張りの記録へ `paused`・`resumed`
+      の行で残すため、記録を読めば誰がいつ止めたかが分かります。
+    quote: 止めた・再開したことは見張りの記録へ `paused`・`resumed` の行で残すため
+    message: >-
+      停止・対象外の状態確認としてイベント記録ファイルを読む方法だけでなく、specdojo orchestrator watch-status —project ＜project-id＞
+      で全体の停止状態と除外中の対象一覧を確認できることを追記してください。
+    message_ja: >-
+      停止・対象外の状態確認としてイベント記録ファイルを読む方法だけでなく、specdojo orchestrator watch-status —project ＜project-id＞
+      で全体の停止状態と除外中の対象一覧を確認できることを追記してください。
+  - id: F013
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 78
+    anchor: >-
+      どのコマンドにも `--project` と `--if-busy skip` を付けます。解除の時刻は、schedule のタスクは block の meta の `limit_resume_at`、register
+      項目は理由の `resume_at=` を使い、読めなければ止まった時刻から `unknown_resume_wait` 後とします。`wait` で解除の時刻が `switch_after` より先にあり、代わりの agent
+      を書いていれば、待たずに代わりの agent で流し直します。agent を替えられるのは、止まった pipeline の段を持つ schedule のタスクと register
+      項目だけです。統合先とぶつかった場合は再開のコマンドが止めて block または `waiting` に戻し、次の見張りが判断が要るもの（`merge_conflict`）として報告します。
+    quote: "`wait` で解除の時刻が `switch_after` より先にあり、代わりの agent を"
+    message: >-
+      switch_after は期間（既定 12h）であり「解除の時刻が switch_after より先にあり」は時刻の前後と紛らわしいため、「現在から解除の時刻までの残り時間が switch_after
+      を超えており」のように一意に判定できる条件表現へ修正してください。
+    message_ja: >-
+      switch_after は期間（既定 12h）であり「解除の時刻が switch_after より先にあり」は時刻の前後と紛らわしいため、「現在から解除の時刻までの残り時間が switch_after
+      を超えており」のように一意に判定できる条件表現へ修正してください。
+  - id: F014
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 24
+    anchor: >-
+      routine から `specdojo orchestrator watch-scan` を定期に起動し、止まったものを見つけて理由の種類に分けます。routine
+      の定義は配布物に含まれないため、`rtn-exec-watch-scan` などの ID で `routines_path` の配下へ作ります。`action` は `kind: specdojo`・`args:
+      [orchestrator, watch-scan]`、`trigger` は `interval: 30m`、`policy` は `lease: false` にします。書式は
+      [[specdojo:routine-operation-guide|routine運用ガイド]] の「exec を経由しない specdojo action」を参照してください。
+    quote: "`trigger` は `interval: 30m`、`policy` は `lease: false` にします。"
+    message: >-
+      routine.schema.yaml および routine運用ガイドでは interval と trigger は同時指定できないトップレベル項目であり trigger の配下に interval
+      は置けないため、スキーマと整合するトップレベル interval: 30m の指定に修正してください。
+    message_ja: >-
+      routine.schema.yaml および routine運用ガイドでは interval と trigger は同時指定できないトップレベル項目であり trigger の配下に interval
+      は置けないため、スキーマと整合するトップレベル interval: 30m の指定に修正してください。
+  - id: F015
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 55
+    anchor: >-
+      | `target`      | 対象の種類（`schedule-task`・`register-item`・`queue`）と
+      ID                                                                                                                                                                 
+      |
+    quote: 対象の種類（`schedule-task`・`register-item`・`queue`）と ID
+    message: "paused・resumed イベントの target には kind: watch-control（全体は id: *）が入るため、target 欄の種別一覧に watch-control の扱いを補ってください。"
+    message_ja: "paused・resumed イベントの target には kind: watch-control（全体は id: *）が入るため、target 欄の種別一覧に watch-control の扱いを補ってください。"
+  - id: F016
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 58
+    anchor: >-
+      | `category`    | 理由の種類（`stalled`
+      のみ）                                                                                                                                                                                                 
+      |
+    quote: "| `category`    | 理由の種類（`stalled` のみ）"
+    message: >-
+      第1章の表で category を「stalled のみ」としているが、第2章（line=94）では remedy・remedy_stopped にも同じ category
+      が入ると述べており内部矛盾しているため、stalled・remedy・remedy_stopped が対象である旨に統一してください。
+    message_ja: >-
+      第1章の表で category を「stalled のみ」としているが、第2章（line=94）では remedy・remedy_stopped にも同じ category
+      が入ると述べており内部矛盾しているため、stalled・remedy・remedy_stopped が対象である旨に統一してください。
+  - id: F017
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 65
+    anchor: >-
+      朝報告は、夜間実行の朝報告と同じ `execution/reports/` の下の `watch-scan/watch-scan-<その日の始まりの UTC>.md`（例: 時間帯が `Asia/Tokyo` の
+      2026-12-06 は `watch-scan-20261205T150000Z.md`）に、登録簿の日付と同じ時間帯の 1 日 1 文書として毎回書き直します。「1. 集計」に種類ごとの件数、「2.
+      止まっているもの」に種類ごとの対象・状態・理由・根拠・次にすべきこと・最初に見つけた時刻、「3. 見張りの対象外」に触らなかった対象と理由、「4. 手当て」にこの日に打った手当て・止めた手当て・上限の解除を待っているもの、「5.
+      この日に解けたもの」、「6. 読めなかった記録」を載せます。朝は判断が要るものと手当てを止めたものから読み、次にすべきことに従って再開・手直しの起票・close を決めます。見張りの記録と朝報告は clone
+      ごとの手元の状態なので、Git に入れず、`routine publish` でも公開しません（[[specdojo:routine-operation-guide|routine運用ガイド]] の「lease
+      と記録の公開」）。
+    quote: 「5. この日に解けたもの」、「6. 読めなかった記録」を載せます。
+    message: 朝報告の章構成として「1. 集計」〜「6. 読めなかった記録」だけを列挙しているが、実際の出力と第4章（line=123）には「7. agent の診断案」も含まれるため、第1章の章構成の説明と第4章の記述を整合させてください。
+    message_ja: 朝報告の章構成として「1. 集計」〜「6. 読めなかった記録」だけを列挙しているが、実際の出力と第4章（line=123）には「7. agent の診断案」も含まれるため、第1章の章構成の説明と第4章の記述を整合させてください。
+  - id: F018
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 104
+    anchor: >-
+      | 動いているプロセス             | 引数で対象の ID を名指しするプロセス（`exec resume --register <ID>` など）と、対象の
+      worktree（`<project>-<ID>`）の中で動いているプロセス  |
+    quote: 引数で対象の ID を名指しするプロセス（`exec resume --register <ID>` など）
+    message: >-
+      exec resume コマンドは —task と —due のみを受け付け —register オプションを持たないため、第2章および CLIコマンドリファレンスと整合する exec run —register ＜ID＞
+      —worktree —resume（または exec resume —task ＜ID＞）へ修正してください。
+    message_ja: >-
+      exec resume コマンドは —task と —due のみを受け付け —register オプションを持たないため、第2章および CLIコマンドリファレンスと整合する exec run —register ＜ID＞
+      —worktree —resume（または exec resume —task ＜ID＞）へ修正してください。
+  - id: F019
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 24
+    anchor: >-
+      routine から `specdojo orchestrator watch-scan` を定期に起動し、止まったものを見つけて理由の種類に分けます。routine
+      の定義は配布物に含まれないため、`rtn-exec-watch-scan` などの ID で `routines_path` の配下へ作ります。`action` は `kind: specdojo`・`args:
+      [orchestrator, watch-scan]`、`trigger` は `interval: 30m`、`policy` は `lease: false` にします。書式は
+      [[specdojo:routine-operation-guide|routine運用ガイド]] の「exec を経由しない specdojo action」を参照してください。
+    quote: "`trigger` は `interval: 30m`、`policy` は `lease: false` にします。"
+    message: >-
+      隣接 Kata の routine運用ガイドが定める routine 定義規約（interval と trigger は排他）と矛盾しており、かつ guide-authoring-standard
+      が求める設定例の具体物（YAML コードブロック）が配布物外の必須定義であるにもかかわらず添えられていないため、規約に整合する YAML 例を提示してください。
+    message_ja: >-
+      隣接 Kata の routine運用ガイドが定める routine 定義規約（interval と trigger は排他）と矛盾しており、かつ guide-authoring-standard
+      が求める設定例の具体物（YAML コードブロック）が配布物外の必須定義であるにもかかわらず添えられていないため、規約に整合する YAML 例を提示してください。
+  - id: F020
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 22
+    anchor: "## 1. 止まった実行を見張る"
+    quote: "## 1. 止まった実行を見張る"
+    message: >-
+      第1章は起動設定・監視対象の状態・理由の分類・イベント JSON 記録・朝報告の5つの主題が小見出しなしで連続しているため、guide-authoring-standard
+      の「章が長くなる場合は、テーマ単位の小見出し（###）で分割する」に従って分割してください。
+    message_ja: >-
+      第1章は起動設定・監視対象の状態・理由の分類・イベント JSON 記録・朝報告の5つの主題が小見出しなしで連続しているため、guide-authoring-standard
+      の「章が長くなる場合は、テーマ単位の小見出し（###）で分割する」に従って分割してください。
+  - id: F021
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 104
+    anchor: >-
+      | 動いているプロセス             | 引数で対象の ID を名指しするプロセス（`exec resume --register <ID>` など）と、対象の
+      worktree（`<project>-<ID>`）の中で動いているプロセス  |
+    quote: 引数で対象の ID を名指しするプロセス（`exec resume --register <ID>` など）
+    message: 例示されている exec resume —register ＜ID＞ は exec運用ガイドおよび CLIコマンドリファレンスのコマンド体系と不整合なため、正しい再開コマンド表記へ揃えてください。
+    message_ja: 例示されている exec resume —register ＜ID＞ は exec運用ガイドおよび CLIコマンドリファレンスのコマンド体系と不整合なため、正しい再開コマンド表記へ揃えてください。
+  - id: F022
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 117
+    anchor: "- 手で直すときは、先に `orchestrator watch-pause --id <ID>` で印を付け、直し終えたら `orchestrator watch-resume --id <ID>` で外します。"
+    quote: 手で直すときは、先に `orchestrator watch-pause --id <ID>` で印を付け
+    message: >-
+      手動修復時の見張り一時停止から再開までの操作手順が箇条書きの1文にとどまっているため、guide-authoring-standard
+      の「手順は番号付きリストで示し、操作・設定はコマンドや設定例などの具体物を添える」に沿って番号付き手順とコマンド例で記述してください。
+    message_ja: >-
+      手動修復時の見張り一時停止から再開までの操作手順が箇条書きの1文にとどまっているため、guide-authoring-standard
+      の「手順は番号付きリストで示し、操作・設定はコマンドや設定例などの具体物を添える」に沿って番号付き手順とコマンド例で記述してください。
+  - id: F023
+    severity: minor
+    rule: vp-ux-readability
+    line: 5
+    anchor: 止まった実行を定期に見つけ、理由を分けて記録・報告する見張り（`orchestrator watch-scan`）の使い方を説明します。決まった手当ての自動化、手で進めている作業との共存、判断が要る止まりの診断案も扱います。
+    quote: 理由を分けて記録・報告する見張り（`orchestrator watch-scan`）の使い方を説明します。
+    message: >-
+      本書で扱う orchestrator watch-scan / watch-pause / watch-resume / watch-status や exec watch
+      の全オプション・終了コードを引けるよう、exec運用ガイドと同様に冒頭の概要（または関連箇所）から [[specdojo:command-reference|CLIコマンドリファレンス]] への参照を添えてください。
+    message_ja: >-
+      本書で扱う orchestrator watch-scan / watch-pause / watch-resume / watch-status や exec watch
+      の全オプション・終了コードを引けるよう、exec運用ガイドと同様に冒頭の概要（または関連箇所）から [[specdojo:command-reference|CLIコマンドリファレンス]] への参照を添えてください。
+  - id: F024
+    severity: minor
+    rule: vp-ux-readability
+    line: 65
+    anchor: >-
+      朝報告は、夜間実行の朝報告と同じ `execution/reports/` の下の `watch-scan/watch-scan-<その日の始まりの UTC>.md`（例: 時間帯が `Asia/Tokyo` の
+      2026-12-06 は `watch-scan-20261205T150000Z.md`）に、登録簿の日付と同じ時間帯の 1 日 1 文書として毎回書き直します。「1. 集計」に種類ごとの件数、「2.
+      止まっているもの」に種類ごとの対象・状態・理由・根拠・次にすべきこと・最初に見つけた時刻、「3. 見張りの対象外」に触らなかった対象と理由、「4. 手当て」にこの日に打った手当て・止めた手当て・上限の解除を待っているもの、「5.
+      この日に解けたもの」、「6. 読めなかった記録」を載せます。朝は判断が要るものと手当てを止めたものから読み、次にすべきことに従って再開・手直しの起票・close を決めます。見張りの記録と朝報告は clone
+      ごとの手元の状態なので、Git に入れず、`routine publish` でも公開しません（[[specdojo:routine-operation-guide|routine運用ガイド]] の「lease
+      と記録の公開」）。
+    quote: 「5. この日に解けたもの」、「6. 読めなかった記録」を載せます。
+    message: >-
+      1つの段落に朝報告のファイル名規則・6章分の内容列挙・朝の確認順序・Git と routine publish
+      での非公開方針の4論点が詰め込まれているため、小見出しや箇条書き・段落分けで論点ごとに読み分けられる形に整理してください。
+    message_ja: >-
+      1つの段落に朝報告のファイル名規則・6章分の内容列挙・朝の確認順序・Git と routine publish
+      での非公開方針の4論点が詰め込まれているため、小見出しや箇条書き・段落分けで論点ごとに読み分けられる形に整理してください。
+  - id: F025
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 47
+    anchor: >-
+      見つけたことは `execution/watch/events/<UTC>-<乱数>[-<連番>].json` に 1 件 1 ファイルの JSON で足していきます（旧形式の
+      `execution/watch/watch-events.jsonl` の行も、その前の記録として読みます）。同じ止まりは、対象の種類・ID・状態・状態に入った時刻を合わせた `key`
+      で見分け、開いている間は足し直しません。止まりが見えなくなった回に `cleared` の行を 1 行足します。新しい event で同じ対象がまた止まれば、別の `key` として足します。
+    quote: 止まりが見えなくなった回に `cleared` の行を 1 行足します。
+    message: >-
+      新形式を「1 件 1 ファイルの JSON」と定義しつつ同じ段落と後続の表・章で「cleared の行を 1 行足します」「行を足した時刻」と旧 JSONL
+      由来の「行」を混用しているため、「記録（またはイベント・ファイル）」へ表現を統一してください。
+    message_ja: >-
+      新形式を「1 件 1 ファイルの JSON」と定義しつつ同じ段落と後続の表・章で「cleared の行を 1 行足します」「行を足した時刻」と旧 JSONL
+      由来の「行」を混用しているため、「記録（またはイベント・ファイル）」へ表現を統一してください。
+  - id: F026
+    severity: minor
+    rule: vp-ops-operability
+    line: 109
+    anchor: >-
+      見張りは `orchestrator watch-pause` でいつでも止め、`orchestrator watch-resume` で再開できます。`--id`
+      を付けなければ全体、付ければ対象ごとです。全体を止めている間、見張りは記録も朝報告も手当ても行わずに終わります。止めた・再開したことは見張りの記録へ `paused`・`resumed`
+      の行で残すため、記録を読めば誰がいつ止めたかが分かります。
+    quote: 止めた・再開したことは見張りの記録へ `paused`・`resumed` の行で残すため
+    message: >-
+      見張り全体の停止や対象外の印の現在状態を確認する specdojo orchestrator watch-status（および停止時に理由と主体を残す —reason・—by
+      オプション）を記載し、解除漏れや停止状態を即座に点検できるようにしてください。
+    message_ja: >-
+      見張り全体の停止や対象外の印の現在状態を確認する specdojo orchestrator watch-status（および停止時に理由と主体を残す —reason・—by
+      オプション）を記載し、解除漏れや停止状態を即座に点検できるようにしてください。
+size_metrics:
+  characters: 8686
+  operations_characters: 0
+  operations_ratio: 0

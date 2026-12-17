@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-17T15:12:10.144Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の結合テストは 582 件中 1 件だけ落ちた。`tests/src/exec/pipeline-e2e.integration.test.ts` の「resumes a blocked task with exec resume --task and completes it」である。`exec resume` が始めに sync ブランチを取り込むため、中断前の `claim` と `block` のイベントがリポジトリ側に入るのは、この項目の正しい動きである。期待を新しい動きに直す。確かめる意図（exec ブランチの統合がイベントを持ち込まないこと）は保ち、リポジトリ側のイベントが sync ブランチの取り込みの commit だけから入り、exec ブランチの commit の変更に含まれないことを確かめる。実装と、ほかのテストの期待は変えない。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

@@ -1,0 +1,31 @@
+PJR-8A9P の作業は終わりました。stable と experimental の一覧は、既存の `cli:docs/ja/specdojo/references/command-reference.md` の「安定度の区分」の節に入れました。新しい文書は作っていません。型検査・テスト・lint はまだ流しておらず、親の検証で確かめます。私が流したのは prettier の整形と `--check` だけで、通りました。
+
+**置き場の理由:** この節には、stable と experimental の意味と `--help` の印の説明がすでにあります。コマンドの区分の表も、テストがこの節を読んで正本と同じか確かめています。別のリファレンスに置くと、意味の説明が 2 か所に分かれるため、ここにしました。
+
+**書いた内容:**
+- 節の冒頭に stable と experimental の意味を書きました。stable は「互換を壊す変更に必ず移行の道を付ける」で、形を確かめる手段と移行の道が今の実装に両方あるものだけを入れます。
+- 「約束ごとの一覧」の表で、約束ごとごとに区分・形を確かめる手段・移行の道・正本の場所を示しました。
+- 既存のコマンドの表は「コマンドの区分」に移しました。行の形はテストが読める形のままです。
+
+**PJR-9KF7 の案から区分を変えたもの:**
+- **exec のイベントと登録簿の event:** experimental から stable にしました。形の検査（schema と `exec validate --records-only`）と移行の道（記録のイベントの版のガイドの規則、`migrate-records.js` の `events` 段、移行のお知らせ）を実物で確かめました。
+- **`.specdojo/doc-index.json`:** experimental から stable にしました。今は schema があり、`build --only index` が書く前に検査します。互換を壊す変更では `version` を上げ、作り直して移行します。
+- **設定の `coordinator`・`coordinated_by`・`references`・`agent_members_path`:** 9KF7 の案では基本キーとして stable の側に入る扱いでしたが、experimental と明記しました。使うコマンドが experimental だからです。
+
+**コマンドの区分:** 正本 `src/shared/command-stability.ts` は変えていません。次の 2 つを stable にする案と理由を個票に書きました。
+- `notice`: stable の約束ごとの移行の道がこのコマンドに頼っているため。
+- `exec validate`: stable にした記録の形を確かめる手段であるため。
+
+正本の「確定は PJR-XFVY で行う」というコメントは古くなっています。この案を決めるときに書き直す必要があります。
+
+個票には、作業内容の表、対応結果（置き場の理由、区分を変えたもの、コマンドの案、CHANGELOG に書く事項の区分「追加」と文案）、関連ドキュメントを書きました。採点と実際の実行での確かめは、作業内容の表の No 5 に `open` のまま残しています。
+
+変更したファイル:
+- `cli:docs/ja/specdojo/references/command-reference.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-8a9p-contract-stability-table.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"既存の cli:docs/ja/specdojo/references/command-reference.md の「安定度の区分」に、約束ごとの一覧（区分・形を確かめる手段・移行の道・正本）と stable / experimental の意味を書いた。新しい文書は作っていない。PJR-9KF7 の案から、event と doc-index.json を stable にし、設定の coordinator 系のキーなどを experimental と明記した。理由は個票に書いた。コマンドの区分の正本は変えず、notice と exec validate を stable にする案と理由、CHANGELOG の区分と文案を個票の対応結果に書いた。型検査・テスト・lint は親の検証で確かめる。","handoff":["コマンドの区分の案（正本は変えていない）: `notice` と `exec validate` を stable にする。理由は、stable の約束ごとの移行の道と形を確かめる手段がこれらのコマンドに頼っているため。cli:src/shared/command-stability.ts のコメント「確定は PJR-XFVY で行う」は古くなっているので、この案を決めるときに書き直す。","CHANGELOG に書く事項（区分は「追加」）: CLI コマンドリファレンスの「安定度の区分」に、利用者のリポジトリが頼る約束ごとの一覧を加えた。exec のイベント・登録簿の event と `.specdojo/doc-index.json` を stable とした。文案は個票の対応結果「CHANGELOG に書く事項」にある。","Schema 版管理標準の `_UNDECIDED_` の 3 件（文書ごとの版の宣言、CLI が直書きで読む schema の読み分け、doctor による v1 の参照の検出）は今の実装に無い。frontmatter と schema の置き場の stable は、v2 の規則とお知らせを移行の道としている。","採点と実際の実行での確かめはオーケストレーターが行う（個票の作業内容の No 5 は open のまま）。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-8a9p-contract-stability-table.md <repo:cli>/docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"All matched files use Prettier code style（--write で整形した後に確認）"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"プロジェクトリポジトリの package.json にこのスクリプトが無い","reason":"project repository package.json does not define validate:history-links"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

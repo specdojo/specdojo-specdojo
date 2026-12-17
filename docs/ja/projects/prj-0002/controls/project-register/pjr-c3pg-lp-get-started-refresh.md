@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-c3pg-lp-get-started-refresh
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-17T11:26:13Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T11:56:38Z"
+  conclusion: LP の始め方を SpecDojo 0.18.0 に合わせ、specdojo-lp の develop へ統合した。main への反映は利用者へ引き渡した
   derived_from:
     - prj-0001:PJR-W2F6
 ---

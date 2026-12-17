@@ -1,0 +1,67 @@
+照合が終わったので、レビュー結果をまとめます。
+
+## 評価結果の確認
+
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/directory-layout-reference.md` に `--changed-only`、`--dependency-changed`、`--incomplete` をそれぞれ付けて実行しました。いずれも出力はなく、評価結果は最新で確定済みです。
+- `--changed-only` と `--dependency-changed` は判定の直前にも再実行し、出力はありませんでした。条件なしでは対象のパスが出るので、パス指定は有効です。
+- grade は `pass`、95 点です。finding は blocker 0、major 0、minor 4、note 0 です。
+- `done_criteria` は 4 件中 3 件が充足で、**DC-002 が `unsatisfied`** です。
+
+## 判断根拠
+
+**前の段の修正**
+
+F001〜F011 の修正は、すべて現在の本文にあります。直す前の版には、導入済みパッケージ `node_modules/specdojo` の同じ文書を使いました。
+
+| 前回の finding | 確認した内容 |
+| --- | --- |
+| F001・F006 | `jobs/runs/` がなくなり、`job-run.json` と `jobs/seeds/` がある。ライフサイクルガイドの「記録の置き場と名前の一覧」と合う |
+| F002 | 「070- 以降」になり、ドキュメント構成ガイドと合う |
+| F003・F007 | 構成の説明が参照に置き換わっている。参照先の「構成の選び方」「別リポジトリ構成」に、既定・選択条件・プロジェクトリポジトリの定義がある |
+| F004 | 章名の案内が「詳細の参照先」にまとまっている |
+| F005 | `defaults/` があり、実ディレクトリもある |
+| F006・F008・F009 | `bdd` と `gl` の拡張子が `.yaml` になっている |
+| F010 | 3 つのツリーに `trash/` があり、ガイドの置き場所と合う |
+| F011 | 2.1〜2.6 に分割され、H2 の見出し名は変わっていない |
+
+- **決まりの意味と情報**: 意味の変更や、判断に要る情報の欠落は見つかりませんでした。
+- **変更の範囲**: edit の `evidence.json` では、変更は対象文書 1 件だけです。適用された検査はすべて `passed` でした。
+
+**残った finding の分類**
+
+| finding | 分類 | 根拠 |
+| --- | --- | --- |
+| F001 | 直し漏れ | `src/exec/evidence.ts` とガイドの名前は `reporter-attempt-<n>.stdout.log` と `.stderr.log`。`reporter.log` は直す前の版からある |
+| F002 | 直し漏れ | `docs/en/specdojo` は実在し、`package.json` の配布対象でもある。「将来」は直す前の版からある |
+| F003 | 直し漏れ | F001 と F002 を完了条件の側から指摘したもの |
+| F004 | 直し漏れ（任意の改善） | ガイドの一覧にある置き場が載っていない。DC-002 の未充足理由には含まれない |
+
+「判断が要る」「誤検出」に当たるものはありません。F001〜F003 は前回の finding にはなく、今回の採点で新たに挙がったものです。
+
+## 未充足事項・改善指示
+
+DC-002「記述が今の実装・schema・ほかの正本と食い違わないこと」が未充足です。どちらも正本に合わせるだけで直せます。
+
+1. 「実行管理」の `executor.log` の注記にある `reporter.log` を、`reporter-attempt-<n>.stderr.log` などの実在する名前に直す。
+2. 「型（Kata）」と「プロダクトドキュメントの構成」の `en/` と `ja/` の注記から「将来」を外し、同じ ID を持つ翻訳の置き場という説明にする。プロダクト側は `docs/en/product/` が既にあるとは読めない書き方にする。
+3. 任意: 「実行管理」に `reports/`、`routines/failures/`、`watch/`、`queues/`、`exec/stops/` を足す。または、省略していることとライフサイクルガイドの一覧への参照を書く。
+
+修正後に再採点し、DC-002 の充足を確かめてください。
+
+## approach に応じた確認
+
+- フェーズ説明が求めた磨き込みは行われています。
+- rulebook はカタログで `not-needed` と宣言されています。型が `_MISSING_` であることの扱いは edit result に記録があり、型の整備は不要です。
+
+## 確認できなかった範囲
+
+- cli リポジトリの `git log` は承認が必要で実行できず、edit 直前の commit との厳密な差分は見ていません。
+- 比較に使った導入済みパッケージの版には、`050-impact-analysis/` の個別影響調査の行がありません。この行は edit result に記載がなく、どの変更で入ったかは特定できていません。
+
+## decision
+
+`verdict`: **`incomplete`**。前の段の修正は妥当ですが、最新の評価結果で DC-002 が未充足のためです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"レビューを完了した。verdict は `incomplete`。評価結果は最新（pass、95 点、minor 4 件）だが、`done_criteria` の DC-002 が `unsatisfied` である。前の段の F001〜F011 の修正はすべて本文にあり、決まりの意味の変更や必要な情報の欠落は見つからなかった。今回の F001〜F003 は直し漏れ（実在しない `reporter.log` の例示と、配布中の `docs/en/specdojo` を「将来」とする説明）、F004 は直し漏れのうち任意の改善で、DC-002 の未充足理由には含まれない。「判断が要る」「誤検出」はない。確認できなかった範囲: cli リポジトリの git log は承認が必要で実行できず、直す前の版は導入済みパッケージの同じ文書で代用した。`050-impact-analysis/` の個別影響調査の行は edit result に記載がなく、どの変更で入ったかを特定できていない。","handoff":["review の verdict は `incomplete`。DC-002「記述が今の実装・schema・ほかの正本と食い違わないこと」が未充足。","改善指示 1（F001・F003、直し漏れ）: `cli:docs/ja/specdojo/references/directory-layout-reference.md` の「実行管理」にある `executor.log` の注記の `reporter.log` を、`reporter-attempt-<n>.stderr.log` などの実在する名前に直す。","改善指示 2（F002・F003、直し漏れ）: 「型（Kata）」と「プロダクトドキュメントの構成」の `en/` と `ja/` の注記から「将来」を外し、同じ ID を持つ翻訳の置き場という説明に直す。プロダクト側は `docs/en/product/` が既にあるとは読めない書き方にする。","改善指示 3（F004、任意）: 「実行管理」に `reports/`、`routines/failures/`、`watch/`、`queues/`、`exec/stops/` を足すか、省略していることと `specdojo:plan-result-lifecycle-guide` の「記録の置き場と名前の一覧」への参照を書く。","修正後に対象文書を再採点し、DC-002 の充足を確認する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/directory-layout-reference.md --changed-only","status":"passed","summary":"最初と判定直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/directory-layout-reference.md --dependency-changed","status":"passed","summary":"最初と判定直前の 2 回とも出力なし。依存の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/references/directory-layout-reference.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了済み"}]}
+</specdojo_executor_evidence>

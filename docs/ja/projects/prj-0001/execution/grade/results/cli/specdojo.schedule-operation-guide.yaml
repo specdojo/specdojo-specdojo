@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:schedule-operation-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/schedule-operation-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 82
-graded_at: "2026-12-17T01:55:07.597Z"
+score: 93
+graded_at: "2026-12-17T11:10:51.085Z"
 graded_by: opus-review-executor
-content_hash: 06b94a828a5a3bdd9008c76a2d1f4057d396a833d5f91b8c95e970356a4c41c0
+content_hash: 1c3d57ae54ebba0f3ca52e068f944059c5a1081b605ff429f381a36f84d486a2
 source_hashes:
   catalog-entry: c1bb36ef11b5590f00c82aee9f37e994b67282e9bb68c70d76664a9ad13919a7
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -16,26 +16,26 @@ source_hashes:
   dependency:guide-authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 776bd514cbfef55d25be27aef09feb2767820350038762b430e0eda438eeecb4
+  schedule: b20a05ed21ca4d8e0b0ca1be25c344a8cffe95277f71893afd7abf5a59a37471
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 88
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 50
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 75
+    score: 100
   implementation:
-    score: 88
+    score: 100
   quality:
-    score: 75
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,26 +65,26 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-done-criteria:
     level: 2
     score: 50
@@ -95,20 +95,20 @@ viewpoints:
     level: 2
     score: 50
   vp-ux-readability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-user-flow:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -120,214 +120,90 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 4
-  minor: 11
-  note: 0
+  major: 3
+  minor: 1
+  note: 2
 findings:
   - id: F001
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 79
-    anchor: "| root index に stage 済み変更がある                                          | merge 前に対象パスと解除手順を示して停止する      |"
-    message: >-
-      「root index に stage 済み変更がある」と merge 前に停止するという記述が、specdojo:exec-operation-guide の「merge 対象と重ならない root の変更を commit
-      に含めず、stage 済み・未 stage の内容を保持します」と相反する。実装も重なるパスだけで停止し、重ならない stage 済み変更は退避して復元するため、停止条件を merge 対象との重複に限り、88
-      行の復旧手順も合わせて直す。
-    message_ja: >-
-      「root index に stage 済み変更がある」と merge 前に停止するという記述が、specdojo:exec-operation-guide の「merge 対象と重ならない root の変更を commit
-      に含めず、stage 済み・未 stage の内容を保持します」と相反する。実装も重なるパスだけで停止し、重ならない stage 済み変更は退避して復元するため、停止条件を merge 対象との重複に限り、88
-      行の復旧手順も合わせて直す。
+    severity: note
+    rule: vp-arc-conciseness
+    line: 129
+    anchor: >-
+      先行がないタスクは最初から Ready とみなし、先行の完了を待って Ready になったタスクより先に、計画の順で並べます。`reopen` で戻った場合はその時刻を使います。track
+      に入った時刻の記録は不要で、`schedule build` と `exec refresh` は実行イベントを追加しません。`ready.json` の `fifo_rank` はこの順位の 1 始まりの番号で、未順位付けでは
+      0 です。
+    message: 「`reopen` で戻った場合はその時刻を使います」は 127 行の「完了から戻ったタスクは `reopen` の実行イベントを使います」と重なるため、次に直すときにまとめられる。
+    message_ja: 「`reopen` で戻った場合はその時刻を使います」は 127 行の「完了から戻ったタスクは `reopen` の実行イベントを使います」と重なるため、次に直すときにまとめられる。
     cause:
       type: document
   - id: F002
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 26
-    anchor: "`exec run --auto` は Ready タスクを選び、worktree 隔離と状態追跡を伴って実行します。"
-    message: 「Ready タスクを選び、worktree 隔離と状態追跡を伴って実行します」が直前の 22 行とほぼ同文なので、どちらかを削る。
-    message_ja: 「Ready タスクを選び、worktree 隔離と状態追跡を伴って実行します」が直前の 22 行とほぼ同文なので、どちらかを削る。
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 92
+    anchor: checkpoint 前または merge 前に停止した場合は、表示されたパスを次のように解消してから `exec resume` します。runner は別タスクや手作業の変更を自動で commit しません。
+    message: 完了条件 DC-002 と DC-003 に対し、checkpoint 前に停止した後も `exec resume` するという手順が実装では成立しないため、停止した段ごとの再開方法に直す。
+    message_ja: 完了条件 DC-002 と DC-003 に対し、checkpoint 前に停止した後も `exec resume` するという手順が実装では成立しないため、停止した段ごとの再開方法に直す。
     cause:
       type: document
   - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 68
-    anchor: >-
-      `--track <track>` は自動選択を 1 つの track に限定します。`sch-track-<track>.yaml`（または `.yml`）の track
-      名を大文字・小文字を区別して指定します。戦略による順序は維持され、準備や実行に失敗した後、`--loop` で枠を補充するときも、ほかの track は選びません。対象 track に Ready
-      がなければ正常終了し、存在しない track は claim 前にエラーになります。`--track` は単一指定で `--auto` が必須です。省略時は従来どおり全 track から選びます。依存関係や Ready
-      の計算は引き続きプロジェクト全体で行います。
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 92
+    anchor: checkpoint 前または merge 前に停止した場合は、表示されたパスを次のように解消してから `exec resume` します。runner は別タスクや手作業の変更を自動で commit しません。
     message: >-
-      `—track` の単一指定、`—auto` 必須、存在しない track のエラー、省略時は全 track という説明が specdojo:exec-operation-guide
-      の「ユースケース別の選び方」にもあるため、正本を一方に決めて他方は参照に置き換える。
+      checkpoint 前の停止では runner が新しい claim を release して `todo` に戻すため `exec resume` は「not resumable」で失敗する。checkpoint
+      前は解消後に `exec run` をやり直し、`exec resume` は merge 前の停止と、再開中で `doing` のまま残った task に限ると書き分ける。
     message_ja: >-
-      `—track` の単一指定、`—auto` 必須、存在しない track のエラー、省略時は全 track という説明が specdojo:exec-operation-guide
-      の「ユースケース別の選び方」にもあるため、正本を一方に決めて他方は参照に置き換える。
+      checkpoint 前の停止では runner が新しい claim を release して `todo` に戻すため `exec resume` は「not resumable」で失敗する。checkpoint
+      前は解消後に `exec run` をやり直し、`exec resume` は merge 前の停止と、再開中で `doing` のまま残った task に限ると書き分ける。
     cause:
       type: document
   - id: F004
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 175
-    anchor: specdojo exec run --project <project-id> --plan <execution-path>/runs/schedule/<task-id>/<run-id>/plan.md
+    rule: vp-qe-omissions-consistency
+    line: 125
+    anchor: "`exec scheduler` と `exec run --auto` は、選択戦略を `--strategy` で切り替えます（`critical-first` 既定 / `fifo`）。"
     message: >-
-      `exec run —plan` は claim・complete のイベントを記録しないが、その説明がない。この手順だけでは Schedule のタスクが完了にならず後続も Ready にならないため、前後の
-      claim・complete と refresh を手順に加える。
+      `exec scheduler` は `—strategy` を省くと `—by` のメンバー定義の `scheduler_strategy` を先に使い、それもない場合に `critical-first` になる。既定を一律に
+      `critical-first` とせず、この優先順を加える。
     message_ja: >-
-      `exec run —plan` は claim・complete のイベントを記録しないが、その説明がない。この手順だけでは Schedule のタスクが完了にならず後続も Ready にならないため、前後の
-      claim・complete と refresh を手順に加える。
+      `exec scheduler` は `—strategy` を省くと `—by` のメンバー定義の `scheduler_strategy` を先に使い、それもない場合に `critical-first` になる。既定を一律に
+      `critical-first` とせず、この優先順を加える。
     cause:
       type: document
   - id: F005
-    severity: major
-    rule: vp-dev-testability
-    line: 182
-    anchor: >-
-      同じ検査は `exec run --auto` の plan 生成でも働き、`exec run --auto --dry-run` でも claim・checkpoint commit・agent 起動より前に Markdown
-      の違反を検出できます。`exec run --task <task-id> --dry-run` のように plan を生成しない経路では検査しないため、事前確認には `exec plan --task <task-id>`
-      を使ってください。
-    message: >-
-      `exec run —auto —dry-run` で Markdown 違反を検出できるとあるが、実装は dry-run で plan を生成せず markdownlint
-      も呼ばないため、違反があっても検査済みと誤認する。事前検査の手段は `exec plan —task ＜task-id＞` だけだと直す。
-    message_ja: >-
-      `exec run —auto —dry-run` で Markdown 違反を検出できるとあるが、実装は dry-run で plan を生成せず markdownlint
-      も呼ばないため、違反があっても検査済みと誤認する。事前検査の手段は `exec plan —task ＜task-id＞` だけだと直す。
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 182
-    anchor: >-
-      同じ検査は `exec run --auto` の plan 生成でも働き、`exec run --auto --dry-run` でも claim・checkpoint commit・agent 起動より前に Markdown
-      の違反を検出できます。`exec run --task <task-id> --dry-run` のように plan を生成しない経路では検査しないため、事前確認には `exec plan --task <task-id>`
-      を使ってください。
-    message: 完了条件 DC-002 に対し、`—auto —dry-run` の Markdown 検査（182 行）と stage 済み変更による停止（79 行）の 2 か所が現在の実装と食い違うため、実装に合わせて直す。
-    message_ja: 完了条件 DC-002 に対し、`—auto —dry-run` の Markdown 検査（182 行）と stage 済み変更による停止（79 行）の 2 か所が現在の実装と食い違うため、実装に合わせて直す。
-    cause:
-      type: document
-  - id: F007
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 182
-    anchor: >-
-      同じ検査は `exec run --auto` の plan 生成でも働き、`exec run --auto --dry-run` でも claim・checkpoint commit・agent 起動より前に Markdown
-      の違反を検出できます。`exec run --task <task-id> --dry-run` のように plan を生成しない経路では検査しないため、事前確認には `exec plan --task <task-id>`
-      を使ってください。
-    message: "`exec run —auto —dry-run` でも claim より前に Markdown 違反を検出できるという記述が、dry-run では plan を生成しない実装と矛盾するため、検査しない経路として書き直す。"
-    message_ja: "`exec run —auto —dry-run` でも claim より前に Markdown 違反を検出できるという記述が、dry-run では plan を生成しない実装と矛盾するため、検査しない経路として書き直す。"
-    cause:
-      type: document
-  - id: F008
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 102
-    anchor: >-
-      | 記帳の commit に入るもの        |
-      条件                                                                                      |
-    message: 記帳の commit に入るものの表に、`exec stop` の停止記録 `exec/stops/**/*.json` がない。実装は記帳の対象に含めるため、行を追加する。
-    message_ja: 記帳の commit に入るものの表に、`exec stop` の停止記録 `exec/stops/**/*.json` がない。実装は記帳の対象に含めるため、行を追加する。
-    cause:
-      type: document
-  - id: F009
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 47
+    severity: note
+    rule: vp-ux-language-consistency
+    line: 46
     anchor: >-
       `--loop --parallel <n>` では、最初に最大 `n` 件を起動した後、1件の agent が終了するたびに root 側の統合処理を終えて `exec refresh` を実行し、空いた枠へ次の Ready
       タスクを投入します。他の実行中 task の完了を待たないため、長時間 task と短時間 task が混在しても短時間 task の枠を継続利用できます。`--loop` を指定しない場合は、開始時に選択した最大 `n`
       件だけを実行して終了します。
-    message: "`—loop` の説明に、critical（slack 0）のタスクが失敗すると新しいタスクの投入を止める動作がない。Ready が残ったまま終了する理由が分からないため、停止条件として加える。"
-    message_ja: "`—loop` の説明に、critical（slack 0）のタスクが失敗すると新しいタスクの投入を止める動作がない。Ready が残ったまま終了する理由が分からないため、停止条件として加える。"
+    message: 同じ段落で「Ready タスク」と「実行中 task」「長時間 task」が混在するため、次に直すときに「タスク」へそろえられる。
+    message_ja: 同じ段落で「Ready タスク」と「実行中 task」「長時間 task」が混在するため、次に直すときに「タスク」へそろえられる。
     cause:
       type: document
-  - id: F010
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 17
-    anchor: >-
-      - 実行経路の選び方は [[specdojo:exec-operation-guide|exec運用ガイド]]、register 実行は
-      [[specdojo:register-operation-guide|登録簿運用ガイド]]、時刻条件による起動は [[specdojo:routine-operation-guide|routine運用ガイド]]
-      を参照してください。
-    message: 「次に読む文書」に 5 文書を並べており、specdojo:guide-authoring-standard の「直接の後続文書（2〜3件）」を超えるため、直接の後続に絞る。
-    message_ja: 「次に読む文書」に 5 文書を並べており、specdojo:guide-authoring-standard の「直接の後続文書（2〜3件）」を超えるため、直接の後続に絞る。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
-    rule: vp-ux-readability
-    line: 180
-    anchor: >-
-      検査には利用リポジトリの markdownlint を優先し、見つからなければ SpecDojo 側のインストールを使います。どちらにもない場合は生成を停止するため、利用リポジトリで `npm install
-      --save-dev markdownlint-cli` を実行してください。規則はリポジトリ直下の `.markdownlint.jsonc` / `.markdownlint.json` /
-      `.markdownlint.yaml` / `.markdownlint.yml`（この順で最初にあるもの）と、上位ディレクトリを含む `.markdownlintrc` を読み、`extends`
-      も解決します。設定がない場合は SpecDojo の標準規則を使います。CLI2 固有の設定や hook の独自ルールはこの検査の対象外です。生成履歴が `.markdownlintignore`
-      に含まれていても、生成時の検査は行います。
-    message: 1 段落に、markdownlint の解決順、未導入時の対処、設定ファイルの優先順、既定規則、対象外の設定、ignore の扱いが続き、必要な対処を見つけにくい。箇条書きか表に分ける。
-    message_ja: 1 段落に、markdownlint の解決順、未導入時の対処、設定ファイルの優先順、既定規則、対象外の設定、ignore の扱いが続き、必要な対処を見つけにくい。箇条書きか表に分ける。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 129
-    anchor: 選択戦略は `--strategy` で切り替えます（`critical-first` 既定 / `fifo`）。選択結果の確認だけを行う場合は `--dry-run` を付けます。
-    message: >-
-      `—strategy` と `fifo` の順位、`exec run —auto` の戦略の検証（135
-      行）が手動実行フローの中にあり、自動実行の読者が見つけにくい。手動の手順も説明の後ろに離れるため、選択戦略を独立した小見出しにし、自動実行側からも案内する。
-    message_ja: >-
-      `—strategy` と `fifo` の順位、`exec run —auto` の戦略の検証（135
-      行）が手動実行フローの中にあり、自動実行の読者が見つけにくい。手動の手順も説明の後ろに離れるため、選択戦略を独立した小見出しにし、自動実行側からも案内する。
-    cause:
-      type: document
-  - id: F013
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 175
-    anchor: specdojo exec run --project <project-id> --plan <execution-path>/runs/schedule/<task-id>/<run-id>/plan.md
-    message: 同じ実行パスを 86 行では `＜execution_path＞`、ここでは `＜execution-path＞` と書いており、別の値に見えるため表記を統一する。
-    message_ja: 同じ実行パスを 86 行では `＜execution_path＞`、ここでは `＜execution-path＞` と書いており、別の値に見えるため表記を統一する。
-    cause:
-      type: document
-  - id: F014
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 111
-    anchor: >-
-      - commit は統合と同じ scheduler lock で直列化し、index.lock の競合は解放を待って再試行します（待ち時間は [[specdojo:exec-config-guide|exec 設定ガイド]] の
-      `run.git_index_lock_wait_seconds`）。pre-commit hook（整形・markdownlint・実行記録の認証情報検査）は通常どおり実行し、result.md の記法違反で拒否された場合は
-      result.md を外して再試行します。
-    message: 文書名が「exec 設定ガイド」となっており、18 行の「exec設定ガイド」と異なるため統一する。
-    message_ja: 文書名が「exec 設定ガイド」となっており、18 行の「exec設定ガイド」と異なるため統一する。
-    cause:
-      type: document
-  - id: F015
-    severity: minor
+  - id: F006
+    severity: major
     rule: vp-ops-operability
-    line: 154
-    anchor: specdojo exec run --project <project-id> --task <task-id>
-    message: >-
-      手動実行の手順 5 が失敗した場合の次の操作がなく、成功時の `complete` だけが続く。`exec block` または `exec release`
-      を使う場面を示し、specdojo:exec-operation-guide の「blockedタスクの復帰」へ案内する。
-    message_ja: >-
-      手動実行の手順 5 が失敗した場合の次の操作がなく、成功時の `complete` だけが続く。`exec block` または `exec release`
-      を使う場面を示し、specdojo:exec-operation-guide の「blockedタスクの復帰」へ案内する。
+    line: 92
+    anchor: checkpoint 前または merge 前に停止した場合は、表示されたパスを次のように解消してから `exec resume` します。runner は別タスクや手作業の変更を自動で commit しません。
+    message: checkpoint 前の停止を解消した後の `exec resume` は、task が `todo` に戻っているため再開できない。運用者が復旧できるよう、`exec run` をやり直す手順に直す。
+    message_ja: checkpoint 前の停止を解消した後の `exec resume` は、task が `todo` に戻っているため再開できない。運用者が復旧できるよう、`exec run` をやり直す手順に直す。
     cause:
       type: document
 done_criteria:
-  satisfied: 0
+  satisfied: 2
   total: 4
   unsatisfied:
-    DC-001:
-      - QE
     DC-002:
       - QE
     DC-003:
       - BA
-    DC-004:
-      - ARC
   detail_ref: specdojo:schedule-operation-guide-grade-criteria
 size_metrics:
-  characters: 8484
+  characters: 9402
+  previous_characters: 8484
+  growth_ratio: 1.11
   operations_characters: 0
   operations_ratio: 0

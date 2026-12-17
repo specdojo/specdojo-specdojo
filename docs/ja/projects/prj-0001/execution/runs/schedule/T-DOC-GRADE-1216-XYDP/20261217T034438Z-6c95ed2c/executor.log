@@ -1,0 +1,18 @@
+オーケストレーター運用ガイドに対する指摘 17 件のうち、16 件を直しました。F008 は文書の分割が要るため判断待ちで、今回は保守者向けの注記だけを入れています。
+
+- **変更ファイル**: `cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md` だけです。
+- **検証**: 整形（prettier）と markdownlint は通りました。ほかの検査は親 runner に委ねます。
+- **見出し**: 名前は変えず、番号のなかった 2 つに `3.1.1.` と `3.1.2.` を付けました。
+- **残ったファイル**: `project` 側に、使わなかった編集スクリプト `tmp/edit_guide.py` が残っています。削除に承認が要るため消せませんでした。`git status` には出ません。
+
+主な直しは次のとおりです。
+
+- **起動スクリプト（F010・F011・F012）**: 表を `config scaffold` が実際に追加する 8 件に差し替え、Copilot を加えました。追加されない `:work` 付き・`orch:qwen`・`orch:gemma` は外しました。
+- **commit の方針と承認の聞き方（F002・F003）**: 正本である指示本文に合わせました。
+- **重複（F005・F006・F007・F014）**: ほかの文書と重なる説明は参照に置き換え、plan モードの比較は表へまとめました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md` の指摘 17 件のうち 16 件（major 3 件は F002・F010・F011）を直した。F008 は文書の分割が要るため申し送りとし、章の冒頭に保守者向けの注記だけを加えた。根拠は `cli:src/shared/provider-scaffold.ts` の `ORCHESTRATOR_NPM_SCRIPTS`、`cli:src/orchestrator/launch.ts`、`cli:package.json`、`cli:.agents/specdojo-orchestrator.agent.md`、`cli:templates/antigravity/README.md`、git-branching-standard、command-reference、waza-guide、sysd-orchestrator-agent-settings。F001: 対象読者に本体の保守者を追加。F002: commit の方針を指示本文に合わせた。F003: 承認は日本語で内容と影響を示す形に直し、任された範囲の扱いを追加。F004: agy 1.4.12 以上と同じ版の specdojo が PATH に必要という前提を追加。F005・F006: push の範囲と project の解決順序の再掲を削り、正本への参照にした（参照先に同じ情報があることを確認済み）。F007: plan モードの段落から、名前・自動削除の説明を削って表に一本化。F009: Codex 拡張で渡す本文を `.specdojo/codex/orchestrator.md` に変更。F010・F011・F012: 起動スクリプトの表を scaffold が追加する 8 件に差し替え、`:work` 付き・`orch:qwen`・`orch:gemma` を削除し Copilot を追加。worktree 用スクリプトは本体のリポジトリにだけあると明記。F013: 番号のない見出し 2 件に 3.1.1. と 3.1.2. を付けた（名前は不変）。F014: 内部用の環境変数の説明を削り設計書への参照にした。F015: 章の冒頭で設定の配置を先に案内。F016: 表示名を参照先の H1 と同じ「CLIコマンドリファレンス」に統一。F017: push の引き渡しは対応前の設定を使う既存リポジトリに限ると明記。あわせて、安全と権限の章にあった `exec run` の承認の段落は、対話の進め方の手順 4 に統合して削除した。","handoff":["判断が要る指摘（F008）: guide の `設定ファイルの構成` にある同期手順と skill の配布原本の検査は本体の保守者だけの主題で、`sysd-orchestrator-agent-settings` の `保守` にも本文の同期手順がある。選択肢: (1) 同期手順以降を sysd の `保守` へ移し、guide は参照だけにする。(2) 今回の注記（保守者向けの章）のまま guide に残す。移すには別文書の編集が要るため、今回は行っていない。","判断が要る食い違い: プロダクトリポジトリへの push。`.agents/specdojo-orchestrator.agent.md` の `基本方針` は「そのリポジトリへの push は行わず、利用者へ引き渡す」とし、送れる範囲も `project/<project-id>/develop` と `feature/<project-id>/*` だけとする。一方 git-branching-standard の `対話型オーケストレーターの push の範囲` は `guarded-push --repo <name>` での送信と、統合ブランチ `develop` を認める。選択肢: (1) 指示本文を標準に合わせて `--repo` と `develop` を加える。(2) 標準の側を狭める。guide は標準への参照にとどめた。","ほかの文書の古い記述: `cli:docs/ja/product/040-system-design/sysd-orchestrator-agent-settings.md` の `npm スクリプト` の表は、`package.json` にも scaffold にもない `:work` 付き・`orch:qwen`・`orch:gemma` を載せている。`起動方法` の「SpecDojo から agy を起動する経路と scaffold の選択肢は復元せず」も、現在の実装と、同じ文書の `保守` の記述と食い違う。`実行フロー` の「実行予定コマンドを提示」も現在の承認の聞き方と異なる。guide から参照しているため、別タスクで直す必要がある。","project の worktree に、使わなかった編集スクリプト `tmp/edit_guide.py` が残っている。削除に承認が要るため消せなかった。git status には出ず、commit の対象外。不要なので削除してよい。"],"validations":[{"command":"npx prettier --write ../cli/docs/ja/specdojo/guides/orchestrator-operation-guide.md","status":"passed","summary":"対象ファイルを整形した"},{"command":"npx markdownlint --config ../cli/.markdownlint.yaml ../cli/docs/ja/specdojo/guides/orchestrator-operation-guide.md","status":"passed","summary":"指摘なし"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

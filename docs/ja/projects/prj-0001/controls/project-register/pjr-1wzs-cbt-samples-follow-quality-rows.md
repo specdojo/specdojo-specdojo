@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1wzs-cbt-samples-follow-quality-rows
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T17:10:06Z"
   due_on: null
+  completed_at: "2026-12-17T20:54:16Z"
+  conclusion: 整合性と非機能の手本を契約一覧の行に合わせ、cli の develop へ取り込んだ（fbc666d）。
   derived_from:
     - PJR-7SKF
 ---

@@ -49,15 +49,81 @@ git-branching-standard をサービス名に依存しない決まりに直し、
 
 ## 4. 作業内容
 
-| No  | 作業                                                                  | 担当         | 状態 | メモ |
-| --- | --------------------------------------------------------------------- | ------------ | ---- | ---- |
-| 1   | 標準の統合・保護・sync・別リポジトリ構成の決まりを直す                | DEV          | open | -    |
-| 2   | ガイドの保護・exec の統合・sync の手順と、採点の重い指摘を直す        | DEV          | open | -    |
-| 3   | 差分を読み、手順を実装と照らし、両方を採点し直して develop へ取り込む | orchestrator | open | -    |
+| No  | 作業                                                                  | 担当         | 状態 | メモ                                                                                                |
+| --- | --------------------------------------------------------------------- | ------------ | ---- | --------------------------------------------------------------------------------------------------- |
+| 1   | 標準の統合・保護・sync・別リポジトリ構成の決まりを直す                | DEV          | done | `cli:docs/ja/specdojo/standards/git-branching-standard.md` を直した                                 |
+| 2   | ガイドの保護・exec の統合・sync の手順と、採点の重い指摘を直す        | DEV          | done | `cli:docs/ja/specdojo/guides/branch-workflow-guide.md` を直した。major 5 件と minor 15 件に対応した |
+| 3   | 差分を読み、手順を実装と照らし、両方を採点し直して develop へ取り込む | orchestrator | open | 採点の起動と取り込みは executor が実行できないため残す                                              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 標準の変更
+
+- 「レビュー単位」（作成者以外がレビューし、検査の合格を確かめてから merge する変更のまとまり）を定義し、統合・保護・sync の決まりをこの言葉で書いた。GitHub の機能名は「GitHub では」の例示だけに残し、設定の手順はガイドを参照する。
+- 複数人・複数 actor 運用の統合ブランチと `main` で、直接の push・force-push・削除の禁止、作成者以外の承認、検査の合格、例外なしをサーバー側で強制することを必須条件にした。hook と CLI の検査は代わりにならないことも書いた。
+- sync の自動の取り込み、リモートへは次のレビュー単位と一緒に入ること、CI が処理の前に `specdojo register branch-merge` を流すことを足した。形の検査の対象は、実装どおり `sync/register` に限って書いた。
+- 複数人運用の exec は、`develop` から切った feature を分岐元・統合先とする形にした。runner が現在のブランチへ統合する実装に合わせるためで、ブランチの表、変更経路、3 層の表、削除の条件もそろえた。
+- プロダクトリポジトリの `develop` 1 本を推奨にし、プロダクト側の決まりがあればそれに従って `repos[].integration_branch` で宣言する形にした。
+- feature を切る前の条件を、「未 push の commit がない」から「手元だけにある commit が sync とリモートの取り込みの merge だけ」に変えた。前の条件は、sync の取り込みを次の統合まで手元に置く決定と両立しないため。
+
+### 5.2. ガイドの変更
+
+- 保護の設定を GitHub の設定名の表に直し、bypass actor の記述を説明・表・確認項目から外した。`develop` にも必須の検査を足した。sync ブランチを巻き込まない対象の指定と、merge commit だけを許可する設定も書いた。
+- 節「複数人の運用で exec の成果を Pull Request で統合する」と「専用ブランチの記帳を取り込む」を足した。既存の見出しの名前と文書 ID は変えていない。
+- 「独立した承認者がいない期間を扱う」の、緊急時に管理者の bypass で merge する手順を外し、承認を待つ形にした。例外を置かない決定と両立しないため。
+
+採点の指摘への対応は次のとおり。誤りと判断した指摘はない。
+
+| 指摘             | 対応                                                                                                      |
+| ---------------- | --------------------------------------------------------------------------------------------------------- |
+| F001・F014       | bypass actor の記述を外した。F014 が挙げた push の欠落と重複も、F011・F007・F008 の対応で直した           |
+| F002             | `develop` 1 本を推奨、プロダクト側の決まりを優先、と標準とそろえた                                        |
+| F007             | `develop` を明示した取り込みを「feature用worktreeを作る」の 1 か所にまとめ、ほかは参照にした              |
+| F011             | リモートの `develop` を昇格の対象とし、未 push の commit と `main` の取り込みを確かめる手順にした         |
+| F003・F018       | オーケストレーターの送り先を箇条書きにし、`repos[].preview_branch` を足した                               |
+| F004・F019       | sync の説明を独立した節にし、適用範囲と `sync/routine-reports` を書いた                                   |
+| F005・F009・F017 | 増える commit を場合ごとの表にし、畳み方と subject は参照にした。昇格で除外しない理由も経路によらず書いた |
+| F006             | `guarded-push` を使えない `repos[].integration_branch` の値と、人が `git push` で送ることを書いた         |
+| F008・F010       | 設定と過去の昇格区間の説明を参照に置き換えた                                                              |
+| F012・F015・F016 | リモートの `develop` の取り込み、`main` を取り込む時点、`origin/main` を基準にした比較に直した            |
+| F013・F020       | 検査のコマンドを示し、「本体の作業ツリー」に用語をそろえた                                                |
+
+### 5.3. 実装と照らした結果
+
+`src/exec/run/`・`src/exec/repo-integration.ts`・`src/shared/register-merge.ts`・`src/git/guarded-push.ts` を読んで確かめた。実際のリモートと agent を使った通しの実行はしていない。
+
+- runner は現在のブランチの先端から exec ブランチを作り、同じ現在のブランチへ `--no-ff` で統合する。`develop` かどうかは検査しないため、feature の上でも動く。
+- `register branch-merge` も現在のブランチへ取り込む。detached HEAD では止まる。自動で呼ぶのは、個票の実行では `exec run --register --worktree`（再開を含む）だけである。
+- `guarded-push` は `feature/<project-id>/<topic>` を送れる。exec ブランチは送れないため、exec ブランチから直接 Pull Request を作る手順は書いていない。
+
+手順に書かなかった、または注意として書いた動作は次のとおり。
+
+- `--post-review`（`run.register_post_review`）は、Pull Request の統合より前に項目を `done` にし得る。設定で有効にすると、実行ごとに無効にするオプションはない。
+- Schedule のタスクの `complete` は feature への統合の直後に共有される。ほかの利用者の手元では、成果が `develop` に入る前に後続のタスクが実行できる状態になり得る。
+- `--integration-branch` は register の worktree 実行だけで使える。Schedule のタスクではプロダクトの統合先を実行ごとに変えられない。
+
+### 5.4. ほかの文書の食い違い
+
+直していない。
+
+- `cli:docs/ja/specdojo/guides/exec-worktree-guide.md` の「標準手順」は、統合先を対象 project の `develop` とだけ書いている。複数人運用では feature になる。
+- `cli:docs/ja/specdojo/guides/register-operation-guide.md` の「専用ブランチへの同期（v0.10.0）」は、記帳の専用ブランチを 2 本とし、`sync/routine-reports` を挙げていない。
+- `cli:docs/ja/specdojo/guides/register-operation-guide.md` の「専用ブランチを `register_sync` から `sync` へ移し替える」は、取り込みの commit をリモートの `develop` へ入れると書くが、保護した `develop` では Pull Request が要ることに触れていない。
+- オーケストレーターの本文（`cli:templates/` の claude・codex・antigravity・opencode と、`.agents/specdojo-orchestrator.agent.md` および各環境の写し）は、登録簿の記帳を `develop` へ直接 commit してよい、`exec run` の前に `develop` にいることを確認する、`todo` を `develop` へ入れておく、と書いている。単独運用の決まりで、複数人運用の条件がない。
+- `cli:templates/agent-skills/specdojo-exec-in-session/SKILL.md` は、統合ブランチを出したまま runner の統合と記帳に使うと書いている。これも単独運用の決まりである。
+- `docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md` の `handoff` の起票と close は、`develop` へ直接 commit してよいと書いている。sync を有効にした今の設定では専用ブランチに入る。
+
+### 5.5. CHANGELOG に書く事項
+
+区分は「変更」。文案は次のとおり。
+
+- Git ブランチ運用標準とブランチワークフローガイドを、保護の例外を置かない方式にそろえました。複数人で運用する統合ブランチと `main` は、直接の push の禁止・作成者以外の承認・検査の合格をサーバー側で強制します。`exec` の成果は `develop` から切った feature の上で実行し、Pull Request で統合します。専用の GitHub App や service account を bypass actor にする手順は廃止しました。設定済みの場合は bypass の登録を外してください。プロダクトリポジトリの `develop` 1 本は推奨とし、プロダクト側の決まりがあればそれに従います（PJR-EK56）。
+
+### 5.6. 残課題
+
+- 標準とガイドの採点のやり直しと `develop` への取り込み（作業 3）。
+- `--post-review` の close と Schedule の `complete` が Pull Request の統合より先に共有される動作を、今のまま注意で扱うか、実装で変えるかの判断。
+- `sync` の自動の取り込みを `exec run --register --worktree` 以外へ広げる作業。文書もその項目で直す。
 
 ## 6. 関連ドキュメント
 

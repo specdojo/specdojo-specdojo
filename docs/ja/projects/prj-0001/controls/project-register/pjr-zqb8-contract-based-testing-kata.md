@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-contract-testing
-  item_status: open
+  item_status: done
   priority: high
   owner: BA
   registered_at: "2026-12-13T10:26:58Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T20:31:47Z"
+  conclusion: CBT の 5 種類の型（rulebook・recipe・sample・template）がそろい、工程別の 13 種類を非推奨にした。非推奨の型の削除はしていない。
   derived_from:
     - PJR-878A
 ---

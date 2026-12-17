@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-rz44-cspe-japanese-name
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-17T12:12:12Z"
+  completed_at: "2026-12-17T17:09:17Z"
+  conclusion: 「継続的仕様工学（Continuous Specification Engineering; CSpE）」を分野の正本に定め、関係する 3 文書をそろえて cli の develop へ取り込んだ（db134dd）。
   commit_type: docs
   commit_scope: philosophy
 ---

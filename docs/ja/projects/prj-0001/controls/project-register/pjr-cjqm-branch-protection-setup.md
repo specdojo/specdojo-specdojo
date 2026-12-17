@@ -14,30 +14,33 @@ specdojo:
   due_on: "2026-12-31"
 ---
 
-# PJR-CJQM 統合専用 actor を用意し main と develop に branch protection を設定する
+# PJR-CJQM main と develop に、PR と承認を必須とする保護を設定する
 
 ## 1. 概要
 
-[[prj-0001:pjr-ewwx-feature-branch-policy]] の決定を運用へ反映する。[[specdojo:git-branching-standard]] は `main` と `project/<project-id>/develop` に branch protection を求めているが、現在は未設定である。標準は「統合専用 actor を分離できない間は develop の保護を有効化しない」として猶予を認めており、本項目はその猶予を終わらせるための作業を扱う。
+[[specdojo:git-branching-standard]] は、複数人・複数 actor の運用で `main` と `project/<project-id>/develop` の保護を求めている。今は削除と force-push の禁止だけを設定しており（2026-12-09）、Pull Request と承認の必須は未設定である。本項目は、複数人の開発が具体化した時点で残りの保護を設定する作業を扱う。
 
-リポジトリ管理権限が必要なため担当は OPS（人）とし、複数人開発が具体化する時点で実施する。
+当初は統合専用の actor を bypass に指定する方式（PJR-11EX）を前提にしていたが、PJR-2TX0（2026-11-21）がそれを置き換えた。2026-12-17 に indie が、保護の例外を置かず、exec の成果も Pull Request で統合する方式を改めて確かめたため、完了条件を直した。
+
+リポジトリの管理権限が要るため、担当は OPS（人）とする。
 
 ## 2. 完了条件
 
-- 統合専用の GitHub App または service account が作成され、`project/prj-0001/develop` の bypass actor に指定されている。人の管理者や承認者へ広い bypass を付与していない。
-- `main` に branch protection が設定されている（PR 経由、承認 1 件以上、Code Owners レビュー、新規 commit 時の古い承認の無効化、未解決 conversation の解消、管理者を含む bypass・force-push・削除の禁止）。
-- `project/prj-0001/develop` に branch protection が設定され、統合専用 actor 以外の直接 push が禁止されている。
-- `git-branching-standard` の `CODEOWNERS と branch protection を設定する` にある確認 4 項目を実施し、結果を本個票へ記録している。
-- 通常の `exec → develop` 統合が設定後も止まらないことを、実際の exec 実行で確認している。
+PJR-2TX0（保護の例外を置かず、sync ブランチだけを直接 push で共有する方式）に従う。統合専用の GitHub App・service account は使わない。
+
+- `main` に、サーバー側の保護が設定されている（Pull Request 経由、承認 1 件以上、Code Owners のレビュー、新規 commit 時の古い承認の無効化、未解決 conversation の解消、必須 CI、管理者を含む bypass・force-push・削除の禁止）。
+- `project/prj-0001/develop` に同じ考え方の保護が設定され、直接の push が誰からも禁止されている。bypass actor を置いていない。
+- 保護の対象に `project/prj-0001/sync/*` が含まれず、記帳の push が設定後も通ることを確かめている。
+- `branch-workflow-guide` の `CODEOWNERS と branch protection を設定する` にある確認項目を実施し、結果を本個票へ記録している。
+- exec の成果を、ガイドの手順どおり Pull Request で統合できることを、実際の exec の実行で確かめている。
 
 ## 3. 作業内容
 
-| No  | 作業                                                             | 担当 | 状態 | メモ                              |
-| --- | ---------------------------------------------------------------- | ---- | ---- | --------------------------------- |
-| 1   | 統合専用 actor を作成し、リポジトリへ write 権限を付与する       | OPS  | open | リポジトリ管理者権限が必要        |
-| 2   | exec の統合が統合専用 actor として行われるよう認証情報を設定する | OPS  | open | devcontainer の認証設定に影響する |
-| 3   | `main` と develop に branch protection を設定する                | OPS  | open | 標準の表に従う                    |
-| 4   | 確認 4 項目を実施し、exec 実行で統合が止まらないことを確認する   | OPS  | open | 結果を対応結果へ記録する          |
+| No  | 作業                                                                          | 担当 | 状態 | メモ                         |
+| --- | ----------------------------------------------------------------------------- | ---- | ---- | ---------------------------- |
+| 1   | `main` と `project/prj-0001/develop` の保護に、PR・承認・必須 CI の規則を足す | OPS  | open | リポジトリ管理者の権限が要る |
+| 2   | sync ブランチへの記帳の push が通ることを確かめる                             | OPS  | open | 保護の対象に sync を含めない |
+| 3   | ガイドの確認項目を実施し、exec の成果を PR で統合できることを確かめる         | OPS  | open | 結果を対応結果へ記録する     |
 
 ## 4. 対応結果
 

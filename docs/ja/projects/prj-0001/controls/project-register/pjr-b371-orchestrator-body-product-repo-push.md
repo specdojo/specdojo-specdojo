@@ -24,6 +24,8 @@ specdojo:
 - guarded-push --project prj-0001 --repo coderdojo-lessons --branch develop --dry-run は 0.17.1 で通った。止めているのは CLI ではなく指示の文である
 - 起票元の直し方の案: 指示の「自分の push」の項に --repo で送れるブランチを足し、repos の項を「dry-run で範囲を示し、送信ごとに承認を得て guarded-push --repo で送る」に改める
 
+- 版の計画（indie、2026-12-17）: 0.19.0 に含める
+
 ## 3. 影響範囲
 
 | 観点         | 影響   |

@@ -27,6 +27,8 @@ specdojo:
 - PJR-H9JD は 0.17.0 に含める（indie の判断、2026-12-13）。H9JD の close の時点では実際の agent を起こしての確かめをしていない（名簿の agent が未定のため）
 - H9JD の残課題: 英語の文書（pjr-rulebook・pjr-index-template・登録簿運用ガイド・コマンドリファレンス）は未翻訳。古い CLI は event の action triage と `origin_project` を読めないため、全台の版をそろえてから使う
 
+- 版の計画（indie、2026-12-17）: 0.19.0 に含める
+
 ## 3. 完了条件
 
 - _TODO_: 完了と判断できる具体的な条件を記載する。

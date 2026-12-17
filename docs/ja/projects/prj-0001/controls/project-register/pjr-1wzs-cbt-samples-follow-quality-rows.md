@@ -28,7 +28,10 @@ PJR-7SKF で契約一覧の手本に 4 つの要件を足したため、参照�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:docs/ja/specdojo/samples/cbt-consistency-sample.md` の詳細化の行と結果が、`cbt-contracts-sample` の「検査の母集団」に足した `nfr-sec-007`・`nfr-avl-004`・`nfr-usb-001`・`nfr-usb-004` を含み、件数と結果の記述が食い違わない。
+- `nfr-security-safety-sample`・`nfr-availability-sample`・`nfr-usability-sample` の、`cbt-contracts` を未作成の例とする記述が、`cbt-contracts-sample`（販売管理 CLI の契約一覧）に行がある要件と、まだ行がない要件を区別している。要件・基準・測定方法・ID は変えない。
+- 参照する ID は、どちらの文書にも実在する。rulebook・recipe・template・ほかの sample は変えない。`CHANGELOG.md`・依存・`package.json` は変えず、対応結果の「CHANGELOG に書く事項」に文案を書く。
+- 文書の検査とテストは親の検証で確かめる。型の grade は、run の後にオーケストレーターが行う。
 
 ## 4. 作業内容
 

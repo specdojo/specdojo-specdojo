@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T21:33:01Z"
   due_on: "2026-12-24"
+  block_reason: "parent validation failed: cli:test-unit"
 ---
 
 # PJR-B9YG 登録簿の変化の通知を、既定ではほかの project とほかの人からの起票だけにする

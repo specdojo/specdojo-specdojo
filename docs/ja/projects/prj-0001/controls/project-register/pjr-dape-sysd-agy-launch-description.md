@@ -35,14 +35,23 @@ agy を起動する経路はないという説明と、渡す本文の場所の�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                        | 担当 | 状態 | メモ                                       |
+| --- | ------------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------ |
+| 1   | `sysd-orchestrator-agent-settings` の「起動方法」の agy の段落を、実装と「保守」に合わせる  | DEV  | done | 起動・scaffold・権限の生成を実装で確かめた |
+| 2   | `sysd-antigravity-agent-settings` の `orch:agy`・`orch:agy-neon` が渡す指示本文の場所を直す | DEV  | done | 両方のスクリプトの実物と照らした           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:docs/ja/product/040-system-design/sysd-orchestrator-agent-settings.md`: 「起動方法」の agy の段落を直した。入口は `orchestrator launch --provider antigravity`、設定の配置は `config scaffold --provider antigravity` とし、追加ルートの権限を起動時に生成することは「保守」を参照する形にした。`.agents/rules/` の文は変えていない。根拠は `cli:src/orchestrator/launch.ts`・`cli:src/exec/antigravity-session.ts`・`cli:src/shared/provider-scaffold.ts`。
+- `cli:docs/ja/product/040-system-design/sysd-antigravity-agent-settings.md`: 「指示と設定ファイル」の対話型オーケストレーターの段落を直した。`config scaffold` のスクリプトは `.specdojo/antigravity/orchestrator.md` を、本体のプロジェクトリポジトリの `orch:agy` は `.agents/specdojo-orchestrator.agent.md` を渡すと書き分けた。本体に `orch:agy-neon` がないことも書いた。根拠は `cli:src/shared/provider-scaffold.ts` と、プロジェクトリポジトリの `package.json`。
+
+### 5.2. 残課題
+
+なし。文書の検査は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-b99p-docs-implementation-mismatch-rest]]: 誤りを見つけた項目
+- [[sysd-orchestrator-agent-settings]]・[[sysd-antigravity-agent-settings]]: 直した文書

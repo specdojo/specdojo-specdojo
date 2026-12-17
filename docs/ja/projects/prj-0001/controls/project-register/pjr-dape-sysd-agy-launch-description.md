@@ -28,7 +28,10 @@ agy を起動する経路はないという説明と、渡す本文の場所の�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:docs/ja/product/040-system-design/sysd-orchestrator-agent-settings.md` の「起動方法」の agy の段落が、今の実装（`orchestrator launch --provider antigravity`・`config scaffold --provider antigravity` がある）と、同じ文書の「保守」と合っている。
+- `cli:docs/ja/product/040-system-design/sysd-antigravity-agent-settings.md` の `orch:agy`・`orch:agy-neon` が渡す指示本文の場所の説明が、`config scaffold` のスクリプト（`.specdojo/antigravity/orchestrator.md`）と、本体のプロジェクトリポジトリの `orch:agy`（`.agents/` の正本）を区別している。
+- 食い違いの正は実装とする。上の 2 か所のほか、見出しの名前・文書 ID・`status`・実装・保護された設定・`CHANGELOG.md` は変えない。
+- 文書の検査は親の検証で確かめる。
 
 ## 4. 作業内容
 

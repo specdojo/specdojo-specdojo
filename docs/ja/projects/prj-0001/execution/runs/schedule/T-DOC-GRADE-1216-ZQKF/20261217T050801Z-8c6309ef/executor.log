@@ -1,0 +1,63 @@
+**verdict は `incomplete` です。** 評価結果は最新で grade も `pass` ですが、完了条件の DC-002・DC-003・DC-004 が未充足です。
+
+## 評価結果の確認
+
+- **鮮度**: `grade list` の `--changed-only` と `--dependency-changed` は、開始時と判定直前の 2 回とも出力がありませんでした。`--incomplete` も出力なしです。
+- **ハッシュ**: 対象文書の sha256 は `1a70dea8…` で、サイドカーの `content_hash` と一致しました。
+- **grade**: `verdict` は `pass`、`score` は 92、finding は blocker 0 / major 0 / minor 10 / note 1 です。
+- **完了条件**: 4 件中 1 件が充足(DC-001)で、残り 3 件は未充足です。
+
+## 判断根拠
+
+前段の edit は T-DOC-GRADE-1216-RD7W です。直す前の版には `node_modules/specdojo` の導入済みの版を使い、今の版と比べました。
+
+- **直しの実施**: 前回の指摘 22 件のうち、F009 を除く 21 件に当たる変更が本文にあります。前回の major 7 件のうち、失敗記録を commit しないこと、有効・停止の状態、cron の起動行、壊れていた文は直っています。F006(再掲)は「grade の単段評価」で参照に置き換えられました。
+- **正本との一致**: 次の記述が実物と合っています。
+  - cron の抜粋は `.devcontainer/specdojo-routine.cron` と一致します。
+  - grade の 3 routine の時刻・件数上限・`missed_run` と、2 つの recheck の選択条件 7 つは、routine 定義と一致します。
+  - 定義の項目表の必須・排他・`lease_ttl` は、`routine.schema.yaml` と一致します。
+  - `--if-busy skip` を job action だけに渡すことと、busy skip の上限 24 回は、`src/routine/routine.ts` と一致します。
+- **決まりの意味**: 差分の範囲では、意味を変えた箇所は見つかりませんでした。
+- **落とした情報**: `source_hashes`、`stage_total`、終了コード、翻訳の検証は `command-reference` に、`partial_exit_code` は `job-definition-standard` に残っています。
+- **前段の検証**: RD7W の evidence では、適用された検査はすべて `passed` です。
+
+## 未充足事項・改善指示
+
+**直し漏れ(完了を妨げる)**
+
+いずれも今回の採点で出た指摘で、RD7W の plan にあった指示の落としではありません。
+
+- **F001・F006(DC-002)**: `rtn-dashboard-refresh` の設定例の `policy` に `lease: false` を加えます。実際の定義は `lease: false` です。
+- **F009・F006(DC-002)**: 「複数 action の順次実行」の要素の説明を、`job` と `specdojo` の両方に合わせます。schema は配列でも両方を受け付けます。
+- **F005・F007(DC-003)**: 例と表の Job は利用者が `jobs_path` に定義する必要があることと、作り方の参照先を書きます。`job-register-sweep` など 4 つの Job 名は、`cli:templates/` にありませんでした。
+- **F003・F008(DC-004)**: 「lease と記録の公開」は、lease を `false` にする判断と 1 日 1 回の呼び出しだけを残し、ほかは `command-reference` の `routine` への参照にします。
+- **F004・F008(DC-004)**: 実行履歴の項目、保存先、失敗記録の説明は、片方を正本にします。`command-reference` の `routine` への参照にまとめる案を勧めます。
+
+**直し漏れ(単独では完了を妨げない)**
+
+- **F010**: busy skip の段落を、設定ごとの表か箇条書きに分けます。
+- **F011**: waiting Run を手動で統合する手順に、worktree の撤去前に `runs/job/` の記録を写す手順か、失われる記録とその影響を書きます。自動統合は `src/exec/run/job.ts` で撤去前に写しています。記録を失う手順なので、次の直しに含めることを勧めます。
+
+**判断が要る**
+
+- **F002**: 直す先は本書ではなく `command-reference` の `job` です。「`--worktree` との併用は未対応」という記述が実装と食い違っています。別タスクで直すかを決めてください。
+- **前回の F009**: grade の定期評価を別のガイドに分けるか、本書に残すかが未決です。今回の採点では `vp-arc-single-responsibility` が満点で、この指摘は再掲されていないため、残す案を勧めます。
+
+**誤検出**: ありません。
+
+## approach に応じた確認
+
+- `fully-guided` の磨き込みは行われています。
+- rulebook・recipe・sample は `_MISSING_` で、その扱いは RD7W の result に記録されています。
+
+## 確認できなかった範囲
+
+- cli リポジトリの Git 履歴と作業ツリーの状態は、`git -C` に承認が必要なため見ていません。対象外の変更が混ざっていないかは、cli 側では未確認です。
+- 比べた導入済みの版が、RD7W の直前の版と同一かは未確認です。
+- 参照先に情報が残っているかは、該当語の検索で確かめました。全文の突き合わせはしていません。
+
+いずれも、完了条件 3 件が未充足という判断には影響しません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: incomplete。評価結果は最新（content_hash 1a70dea8… が一致、`--changed-only`・`--dependency-changed` は開始時と判定直前の 2 回とも出力なし、`--incomplete` も出力なし）で、grade は pass / 92 / blocker 0・major 0・minor 10・note 1。完了条件は DC-001 のみ充足で、DC-002・DC-003・DC-004 が未充足。前段の edit は T-DOC-GRADE-1216-RD7W で、前回の指摘 22 件のうち F009 を除く 21 件に当たる変更を、導入済みの旧版との差分で確認した。cron の抜粋、grade の 3 routine の設定、定義の項目表、busy skip の扱いは実物と一致し、差分の範囲で決まりの意味の変更は見つからなかった。削った説明の主なものは `command-reference` と `job-definition-standard` に残っている。直し漏れで完了を妨げるもの: F001・F006・F009（DC-002）、F005・F007（DC-003）、F003・F004・F008（DC-004）。直し漏れで単独では完了を妨げないもの: F010・F011。判断が要るもの: F002（直す先は `command-reference` の `job`）と、前回の F009（grade の定期評価の分割）。誤検出なし。直し漏れはいずれも今回の採点で出た指摘で、前段の plan にあった指示の落としではない。approach の確認: fully-guided の磨き込みは行われ、rulebook・recipe・sample の `_MISSING_` の扱いは RD7W の result に記録されている。確認できなかった範囲: cli リポジトリの Git 履歴と作業ツリーの状態（`git -C` に承認が必要。cli 側の対象外の変更の混入は未確認）、比べた `node_modules/specdojo` の版が edit の直前の版と同一か、参照先の全文の突き合わせ（該当語の検索のみ）。いずれも verdict に影響しない。","handoff":["直し漏れ（F001・F006、DC-002）: `rtn-dashboard-refresh` の設定例の `policy` に `lease: false` を加える。実際の routine 定義は `lease: false` である。","直し漏れ（F009・F006、DC-002）: 「複数 action の順次実行」の「各要素は `kind: job` と参照する Job、入力を持ちます」を、`job` と `specdojo` の両方を受け付ける説明に直す。`routine.schema.yaml` は配列でも両方を受け付ける。","直し漏れ（F005・F007、DC-003）: 例と表にある Job は配布物に含まれず、利用者が `jobs_path` に定義する必要があることと、作り方の参照先を書く。","直し漏れ（F003・F008、DC-004）: 「lease と記録の公開」は、lease を `false` にする判断と 1 日 1 回の呼び出しだけを残し、ほかは `specdojo:command-reference` の `routine` への参照にする。","直し漏れ（F004・F008、DC-004）: 実行履歴の項目、保存先の規則、旧 `generated/` からのコピー、失敗記録の説明は片方を正本にする。`specdojo:command-reference` の `routine` への参照にまとめる案を勧める。","直し漏れ（F010、単独では完了を妨げない）: busy skip の段落を、設定ごとの扱いの表か箇条書きに分ける。","直し漏れ（F011、単独では完了を妨げない）: waiting Run を手動で統合する手順に、worktree の撤去前に `runs/job/` の記録を写す手順か、失われる記録と重複実行防止・checkpoint への影響を書く。記録を失う手順のため、次の直しに含めることを勧める。","判断が要る（F002）: `specdojo:command-reference` の `job` にある「`--worktree` との併用は未対応」が実装（`src/exec/run/job.ts`）と食い違う。本書の側は直さない。`command-reference` を別タスクで直すかを決める。","判断が要る（前回の F009）: grade の定期評価を (A) 別のガイドへ分けるか、(B) 本書に残すか。今回の採点では `vp-arc-single-responsibility` が満点で、この指摘は再掲されていないため (B) を勧める。","修正後に対象文書を再採点し、DC-002・DC-003・DC-004 の充足を確認する。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/routine-operation-guide.md --changed-only","status":"passed","summary":"開始時と判定直前の 2 回とも出力なし（評価結果は最新）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/routine-operation-guide.md --dependency-changed","status":"passed","summary":"開始時と判定直前の 2 回とも出力なし（依存先の変更なし）"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/routine-operation-guide.md --incomplete","status":"passed","summary":"出力なし（評価パイプラインは完了）"},{"command":"sha256sum ../cli/docs/ja/specdojo/guides/routine-operation-guide.md","status":"passed","summary":"1a70dea8603aaae450926fe66157e2abf5ee853f5d34272522f5bdc0b795b0f5 で、サイドカーの content_hash と一致"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/routine-operation-guide.md","status":"unchanged","reason":"review タスクのため成果物は変更しない。評価結果・直す前の版との差分・実装と照合し、verdict を incomplete と判断した。"}]}
+</specdojo_executor_evidence>

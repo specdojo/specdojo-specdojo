@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7skf-cbt-quality-of-service-examples
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-17T10:22:20Z"
   due_on: null
+  completed_at: "2026-12-17T20:30:11Z"
+  conclusion: CBT の 3 つの型に、性能以外の品質の例・運用中に測る契約の分け方・性能のテストの手順を足し、cli の develop へ取り込んだ（529ac02）。
   derived_from:
     - PJR-ZQB8
   commit_type: docs

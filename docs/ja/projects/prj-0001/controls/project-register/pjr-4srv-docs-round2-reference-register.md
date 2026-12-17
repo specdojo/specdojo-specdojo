@@ -43,6 +43,8 @@ specdojo:
 - `register-operation-guide`: 専用ブランチの一覧に `sync/routine-reports` がある。`register_sync` から `sync` への移し替えの手順が、保護した `develop` では Pull Request で入れることに触れている。見張りの朝報告の公開の説明が、`routine-operation-guide` と `command-reference`、実装に合う。
 - 「止まった実行を見張る」などの実行監視の節の分割と、`tools/grade/run-per-document.sh` の節の置き場は変えない。判断が要る指摘として残す。
 
+- `cli:docs/ja/specdojo/guides/exec-operation-guide.md` の「完了済みタスクをtodoに戻す」の、次の `exec plan` で新しい run を作るという説明を、実装に合わせて直している（`exec plan --task` は `fixed` の plan を上書きし、新しい run は `exec run` が作る）。この文書のほかの箇所は変えない。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

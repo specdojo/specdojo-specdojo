@@ -1,0 +1,50 @@
+## レビュー結果: `incomplete`
+
+磨き込みは行われ、grade も `pass` です。ただし完了条件の DC-002 と DC-004 が未充足のため、このタスクは完了にできません。
+
+### 評価結果の確認
+- `--changed-only` と `--dependency-changed` は、開始時と判断直前の2回とも出力がありませんでした。`--incomplete` も出力なしです。
+- 対象文書の sha256（`77129c33…`）は、サイドカーの `content_hash` と一致しました。
+- grade は `pass`、91点です（前回は `needs-work`、82点）。finding は minor 11件だけで、blocker と major はありません。
+- 完了条件は4件中2件が充足です。
+
+### 照合した内容
+- **直す前の版との比較**: `node_modules/specdojo` にある同じ文書の sha256 が旧採点の `content_hash` と一致したので、これと差分を取りました。旧指摘17件のうち、F008（文書の分割）を除く16件に当たる変更があります。
+- **実装・正本との一致**:
+  - 起動スクリプトの表8件は、`cli:src/shared/provider-scaffold.ts` の `ORCHESTRATOR_NPM_SCRIPTS` と一致します。
+  - commit の方針、承認の聞き方、任された範囲の扱いは、指示本文と一致します。
+  - agy の前提条件は、`cli:templates/antigravity/README.md` と一致します。
+- **情報の欠落**: push の範囲、force やタグの拒否、fetch、排他、環境変数の説明は、[[specdojo:git-branching-standard]] と [[specdojo:command-reference]] にあります。project の解決順序は [[specdojo:waza-guide]] に、内部用の環境変数は [[sysd-orchestrator-agent-settings]] に残っています。判断に要る情報の欠落は見つかりませんでした。
+- **直しで生じた食い違い（F001）**: 今回の直しで「現在の指示本文は、この入口に対応済み」と書きました。しかし指示本文は、プロダクトリポジトリへの push を「行わず、利用者へ引き渡す」としています。
+- **変更範囲と検証**: 前段 T-DOC-GRADE-1216-XYDP の evidence では、変更は対象文書1件だけです。適用された検査はすべて成功しています。
+
+### 残った指摘の分類
+**直し漏れ（対象文書の中で直せる）**
+- F001（DC-002）: 「対応済み」を、プロジェクトリポジトリへの push に限った書き方にする。`--repo` の push は、指示本文では利用者へ引き渡すと書き分ける。
+- F003（DC-004）: OpenCode の権限注入は「宣言済みルートだけを許可し、設定ファイルは変更しない」だけを残し、仕組みはコマンドリファレンスへの参照にする。
+- F005（DC-004）: 本文の正本とラッパーのパス表を、sysd の `設定ファイル構成` への参照にする。
+- F007: README のパスを `node_modules/specdojo/templates/antigravity/README.md` にする。
+- F009: `orch:terra` から `orch:luna` への切り替えを加える。
+- F010: `orchestrator attach` の用途の一文と参照を加える。
+- F011: 「`--global` には対応していません」と書き、旧版からの移行は箇条書きに分ける。
+- F008 は、F001・F003・F004・F005 を直せば解消します。
+
+**判断が要る**
+- F001 の根本: 指示本文は、標準と CLI が認める `--repo` と `develop` の push を認めていません。指示本文を標準に合わせるか、標準を狭めるかを決める必要があります。
+- F002: sysd の `npm スクリプト` の表と、agy の scaffold を「復元せず」とする記述が、実装と食い違います。sysd を別タスクで直す案を勧めます。先に guide だけを直すなら、参照する範囲を主 worktree の解決の説明に限ります。
+- F004（DC-004）: FAQ の要約の正本を、README と `sysd-antigravity-agent-settings` のどちらに置くかを決める。決まれば、guide は一文と参照に縮められます。
+- F006: 保守の手順を sysd の `保守` へ移すか、guide に残すか。
+
+**誤検出**: なし。
+
+### approach に応じた確認
+fully-guided として確認しました。rulebook・recipe・sample は `_MISSING_` で、その扱いは前段の result に記録があります。DC-002 と DC-004 に直結する指摘が残るため、完了を妨げると判断しました。
+
+### 確認できなかった範囲
+- cli リポジトリの Git 履歴と作業ツリーの状態は、`git -C` に承認が必要なため見ていません。差分は配布物との比較で、変更範囲は前段の evidence で確かめました。
+- 0.4.1 の scaffold が `orch:terra` を追加していたことは、当時の版では確かめていません。`cli:templates/codex/README.md` に既存の `orch:terra` への言及があることだけを確認しました。
+- F004 の再掲は README 側だけを確認し、`sysd-antigravity-agent-settings` の本文は読んでいません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"review の verdict は `incomplete`。評価結果は最新（`--changed-only`・`--dependency-changed` は開始時と判断直前の 2 回とも出力なし、`--incomplete` も出力なし、sha256 は `content_hash` と一致）。grade は `pass`・91 点（前回 `needs-work`・82 点）、finding は blocker 0 / major 0 / minor 11 / note 0。`done_criteria` は 4 件中 2 件の充足で、DC-002 と DC-004 が未充足のため完了を妨げる。照合: 直す前の版（`node_modules/specdojo` の同じ文書、sha256 は旧採点の `content_hash` と一致）との差分で、旧指摘 17 件のうち F008（文書の分割）を除く 16 件に当たる変更を確認した。起動スクリプトの表 8 件は `ORCHESTRATOR_NPM_SCRIPTS` と、commit の方針・承認の聞き方は指示本文と、agy の前提は `cli:templates/antigravity/README.md` と一致する。削った push の範囲・project の解決順序・内部用の環境変数の説明は参照先に残っており、判断に要る情報の欠落は見つからなかった。ただし今回の直しで加えた「現在の指示本文は、この入口に対応済み」は、プロダクトリポジトリへの push を利用者へ引き渡すとする指示本文と食い違う（F001）。前段 T-DOC-GRADE-1216-XYDP の evidence では変更は対象文書 1 件だけで、適用された検査はすべて成功している。分類: 直し漏れは F001（guide の書き分け）・F003・F005・F007・F009・F010・F011、判断が要るのは F001 の根本・F002・F004・F006、誤検出はなし。F008 は F001・F003・F004・F005 を直せば解消する。approach の確認: fully-guided。rulebook・recipe・sample は `_MISSING_` で、扱いは前段の result に記録がある。確認できなかった範囲: cli リポジトリの Git 履歴と作業ツリーの状態（`git -C` に承認が必要なため。差分は配布物との比較、変更範囲は前段の evidence で確認）、0.4.1 の scaffold が `orch:terra` を追加していた事実（README の言及だけを確認）、`sysd-antigravity-agent-settings` の本文（F004 の再掲は README 側だけを確認）。","handoff":["直し漏れ（F001、DC-002）: guide の `安全と権限` の「現在の指示本文は、この入口に対応済み」を、プロジェクトリポジトリへの push に限った書き方にする。`--repo` を使うプロダクトリポジトリへの push は、指示本文では利用者へ引き渡すと書き分ける。","直し漏れ（F003、DC-004）: OpenCode の権限注入の説明は「宣言済みルートだけを許可し、設定ファイルは変更しない」だけを残し、仕組みは [[specdojo:command-reference]] の `orchestrator` への参照にする。","直し漏れ（F005、DC-004）: 本文の正本を集約する理由と環境別ラッパーのパス表を、[[sysd-orchestrator-agent-settings]] の `設定ファイル構成` への参照に置き換える。","直し漏れ（F007・F011）: README のパスを `node_modules/specdojo/templates/antigravity/README.md` にする。「`--global` は復元しません」を「`--global`（user-level 設定の生成）には対応していません」に直し、旧版からの移行は箇条書きに分ける。","直し漏れ（F009・F010）: 旧スクリプトの移行に `orch:terra` から `orch:luna` への切り替えを加える。`orchestrator attach` の用途の一文と [[specdojo:command-reference]] への参照を加える。","判断が要る（F001 の根本）: `cli:.agents/specdojo-orchestrator.agent.md` は送れる範囲を `project/<project-id>/develop` と `feature/<project-id>/*` に限り、プロダクトリポジトリへの push を利用者へ引き渡すとする。[[specdojo:git-branching-standard]] と `guarded-push` の実装の説明は `--repo` と統合ブランチ `develop` も認める。選択肢: (1) 指示本文を標準に合わせる。(2) 標準を狭める。","判断が要る（F002）: [[sysd-orchestrator-agent-settings]] の `npm スクリプト` の表（`:work` 付き・`orch:qwen`・`orch:gemma`）と、agy の scaffold の選択肢を「復元せず」とする記述が実装と食い違う。選択肢: (1) sysd を別タスクで現状へ直す（推奨）。(2) guide の参照を、主 worktree の解決の説明だけに限る。","判断が要る（F004、DC-004）: Antigravity の FAQ の要約の正本を、`cli:templates/antigravity/README.md` と [[sysd-antigravity-agent-settings]] のどちらに置くかを決める。決めた後、guide は「改変していない公式 CLI を自分のログインで使う」の一文と参照に縮める。","判断が要る（F006）: guide の `設定ファイルの構成` にある同期手順と skill の配布原本の検査を、[[sysd-orchestrator-agent-settings]] の `保守` へ移すか、保守者向けの注記を付けたまま guide に残すかを決める。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md --changed-only","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md --dependency-changed","status":"passed","summary":"開始時と判断直前の 2 回とも出力なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了"},{"command":"sha256sum ../cli/docs/ja/specdojo/guides/orchestrator-operation-guide.md","status":"passed","summary":"前後 2 回とも評価結果の content_hash（77129c33…）と一致"},{"command":"sha256sum node_modules/specdojo/docs/ja/specdojo/guides/orchestrator-operation-guide.md","status":"passed","summary":"旧採点の content_hash（1209a58d…）と一致。直す前の版として差分の比較に使用"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,99 @@
+# レビュー結果: T-DOC-GRADE-1216-H94S
+
+**verdict: `incomplete`**
+
+前の段の修正は実装・正本と合っており、評価結果も最新です。ただし、完了条件 4 件のうち DC-001・DC-002・DC-004 の 3 件が、最新の grade で未充足です。
+
+## 1. 評価結果の確認
+
+- **サイドカー**: `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.docs-structure-guide.yaml`
+- **鮮度**: `specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/docs-structure-guide.md` を、次の指定で実行しました。
+  - `--changed-only` と `--dependency-changed` は、開始時・判定直前とも出力なしでした。
+  - `--incomplete` は開始時に出力なしでした。
+  - 絞り込みなしでは対象のパスが出るため、パスの指定違いによる空振りではありません。
+- **`content_hash`**: 実ファイルの SHA-256 と一致しました（`fbf5a899…ed5fa`）。
+- **grade**: `needs-work`、score 90、blocker 0 / major 1 / minor 10 / note 0 です。plan に載っている前回の評価は score 80、major 5 / minor 14 でした。
+- **`done_criteria`**: 4 件中 1 件を充足しています（DC-003）。
+
+## 2. 判断根拠
+
+**先行タスクの特定**
+
+- 先行する edit タスクは `T-DOC-GRADE-1216-KKE1` です。
+- その commit（cli の `e4a0339`）が変えたのは対象文書 1 ファイルだけで、対象外の変更はありません。
+- 実行記録は先頭部分を確認しました。読んだ範囲の検証は `passed` か `not_applicable` でした。
+
+**直した箇所と実装・正本の照合**（番号は前回の finding）
+
+| 前回の finding | 確認した事実 |
+| --- | --- |
+| F001 | 本文の「200 文字」は消え、参照だけになった。参照先のガイドと `RUN_RECORD_PATH_BUDGET` はどちらも 160 |
+| F002・F003 | doc id で参照できるという記述は、設定リファレンスの「`repos`のキー」と合う。`resolveDocIdAcrossRepos` も実在する |
+| F004・F005 | 参照先に `branch-only` の push・PR・片付け・停止条件と、wikilink・入口の解決規則がある |
+| F010 | trace 表の 8 列は、`src/exec/repo-trace.ts` の見出しと順序まで一致する |
+| F009・F012 | 存在しない `packages/vscode-specdojo` の案内は消えた。拡張が読むキーと対応する CLI の版は、vscode の README にある |
+| F013・F019 | `ff` を取り込まずに飛ばすことは `src/exec/repo-integration-sync.ts` と、復旧方法は設定リファレンスと合う |
+| 追加の修正（手順 1・5 の `ff`） | `src/exec/repo-integration.ts` の事前検査と、`src/exec/task-repos.ts` の branch 削除に合う |
+
+**直す前の版との比較**
+
+- npm 同梱の 0.18.0 版との差分を全文読みました。この差分には、KKE1 より前の別項目の変更も含まれます。
+- 必須・任意・例外の範囲が変わった箇所は見つかりませんでした。
+- 削られた prj-0001 固有の経緯は、配置の判断に影響しません。
+- 明示の記述が 1 つ消えています。「統合先への merge 可否や統合先 checkout の未 commit 変更は、`branch-only` の事前検査を妨げない」という文です。参照先にも同じ明文はありません。統合順序の手順 1 が方式ごとの検査内容を書き分けているため内容は読み取れ、完了は妨げないと判断しました。
+
+**verdict の理由**
+
+- 共通規約は、完了条件の充足に grade の判定がある場合、それを事実として使うと定めています。
+- DC-002 の未充足は、既定の別リポジトリ構成で使えない `deliverable trash` を案内していることによります。`src/deliverable/trash.ts` と命名標準でも、`<repo>:` 付きの文書はエラーになると確かめました。
+- フェーズ説明は残った指摘を分類して残すことを認めていますが、完了条件の未充足を免除してはいません。
+
+## 3. 未充足事項・改善指示
+
+残った finding 11 件（番号は最新の評価）を分類しました。
+
+**直し漏れ（決まりを変えずに直せるもの）**
+
+前回の評価で挙がっていたのは、F011 の `app change` の用語（前回 F018）だけです。ほかは今回新しく挙がった指摘です。
+
+| finding | 直し方 |
+| --- | --- |
+| F001（DC-002） | 別リポジトリのプロダクト文書は対象リポジトリで `git mv` し、カタログの `path` を更新するという例外を加える。または、移し方を命名標準への参照だけにする |
+| F002 | `specdojo index build` を `specdojo build --only index` に直す |
+| F003（DC-004） | checkpoint は「記録してから再開する」という注意だけを残し、仕組みはコマンドリファレンスの `job checkpoint seed` への参照にする |
+| F010 | F003 と同じ箇所なので、あわせて移行用の小見出しを設ける |
+| F004 | `sch-assessment` の経緯を削り、`tml-index.yaml` の扱いを `specdojo:timeline-design-guide` への参照にする |
+| F011 | 「ソースを先に」を「プロダクトを先に」に直す。`app change: not applicable` の文言は、cli の `src`・`tests`・`docs/ja` では本書にしか現れない |
+
+**判断が要る**
+
+| finding | 判断すること |
+| --- | --- |
+| F005（major） | 統合・再開・`Refs:` の 3 章を新しいガイドへ分けるか、本書に残して冒頭の扱う範囲に明記するか。分ける場合は、参照元の章名とカタログの更新が要る |
+| F009（DC-001） | `Refs:` の値の形、project ID の付け方、40 文字の hash、記録の時点などの規範を `specdojo:git-branching-standard` などへ移すか。`branch-workflow-guide` が本書の章を正本としているため、あわせて変更が要る |
+| F006 | `doc-index.json` の節を schema・拡張側へ移すか。schema の `$comment` が本書を更新先としているため、あわせて変更が要る |
+| F007 | `lib/` の置き場と移行ガイドを作らない方針を、本体の開発者向け文書のどこへ移すか |
+
+F008 は DC-001・DC-002・DC-004 の未充足をまとめた指摘です。F001・F003・F009 を直した後に再評価します。
+
+**誤検出**: なし。
+
+**対象外の文書で直すとよい箇所**
+
+- `cli:docs/specdojo/schemas/v1/doc-index.schema.yaml` の `$comment` が、存在しない `packages/vscode-specdojo` を拡張の置き場としています。
+- `cli:docs/ja/specdojo/guides/exec-operation-guide.md` の統合状態の一覧に `branch-only` がありません。
+
+## 4. approach に応じた確認（fully-guided）
+
+- 求められた磨き込みは行われています。前回の finding 19 件のうち、文書の分割が必要な F008 だけが理由付きで申し送られています。
+- rulebook・recipe・sample は `_MISSING_` です。既存の成果物を基準に磨き込んだことが、KKE1 の result に残っています。
+- 型の整備を新たに求める事項はありません。
+
+## 5. 確認できなかった範囲
+
+- KKE1 だけの差分は、`git show` の本文表示が許可されず見ていません。上記の npm 同梱版との比較で代えました。
+- KKE1 の実行記録のうち、`validate:schema` より後の検証結果は読んでいません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"レビューを完了した。verdict は incomplete。評価結果は最新（開始時と判定直前の --changed-only / --dependency-changed は出力なし、--incomplete は開始時に出力なし、content_hash は実ファイルの SHA-256 fbf5a899…ed5fa と一致）。grade は needs-work、score 90、blocker 0 / major 1 / minor 10 / note 0、done_criteria は 4 件中 1 件充足（DC-003）で、DC-001・DC-002・DC-004 が未充足。先行タスク T-DOC-GRADE-1216-KKE1 の commit（cli e4a0339）は対象文書 1 ファイルだけの変更で、パス長、doc id 参照、trace 表の 8 列、`ff` の扱い、拡張の置き場、`branch-only` と wikilink の参照化が、実装・正本と合うことを確かめた。npm 同梱 0.18.0 版との差分で、決まりの意味の変更は見つからなかった。`branch-only` の事前検査が統合先の状態に妨げられないという明文は消え、参照先にも同じ明文はないが、統合順序の手順 1 から読み取れるため完了は妨げない。incomplete の理由は、完了条件 3 件が grade の判定で未充足であり、特に DC-002 は別リポジトリ構成のプロダクト文書で使えない `deliverable trash` を案内していること（`src/deliverable/trash.ts` と命名標準で確認）。残った finding の分類: 直し漏れ（決まりを変えずに直せるもの）は F001・F002・F003・F004・F010・F011。このうち前回の評価で挙がっていたのは F011 の `app change` の用語だけで、ほかは今回新しく挙がった指摘。判断が要るものは F005・F006・F007・F009。F008 は DC の未充足をまとめた指摘で、F001・F003・F009 の修正後に再評価する。誤検出はなし。approach の確認: 前回の 19 件のうち F008 以外の磨き込みが行われ、F008 は文書の分割が必要なため理由付きで申し送られている。rulebook・recipe・sample は `_MISSING_` で、既存成果物を基準にしたことが KKE1 の result に残っている。確認できなかった範囲: KKE1 だけの差分本文は git show の表示が許可されず、npm 同梱 0.18.0 版との差分（KKE1 より前の別項目の変更を含む）で代えた。KKE1 の実行記録のうち validate:schema より後の検証結果は読んでいない。","handoff":["直し漏れ F001（DC-002）: 「公開しない旧文書の保管」に、別リポジトリのプロダクト文書は対象リポジトリで `git mv` し、カタログの `path` を更新するという例外を加える。または、移し方を `specdojo:id-and-file-naming-standard` の「`trash` ディレクトリへの移動」への参照だけにする。","直し漏れ F002: 「文書サイトと配布物の分担」の `specdojo index build` を `specdojo build --only index` に直す。","直し漏れ F003（DC-004）・F010: 「現行実装の境界」の末尾にある checkpoint の引き継ぎは、記録してから再開するという注意だけを残し、仕組みは `specdojo:command-reference` の `job checkpoint seed` への参照にする。あわせて移行用の小見出しを設ける。","直し漏れ F004: 廃止済みの sch-assessment の記述を削り、`tml-index.yaml` の扱いを `specdojo:timeline-design-guide` への参照にする。","直し漏れ F011: 「ソースを先に処理することで」の「ソース」を「プロダクト」に直す。記録文言 `app change: not applicable` も定義済みの用語に揃える。この文言は cli の src・tests・docs/ja では本書にしか現れない。","判断が要る F005（major）: 「result によるトレーサビリティ」「複数リポジトリの worktree と統合順序」「複数リポジトリの統合の失敗と再開」を、(A) 複数リポジトリ運用の新しいガイドへ分けるか、(B) 本書に残して冒頭の扱う範囲に明記するか。A では `branch-workflow-guide`・`exec-worktree-guide`・`exec-operation-guide`・`specdojo-config-reference`・`release-v0-3-0-migration-guide` の章参照とカタログの更新が要る。","判断が要る F009（DC-001）: `Refs:` の値の形、project ID の付け方、40 文字の hash、記録の時点などの規範を `specdojo:git-branching-standard` などの standard へ移すか。`branch-workflow-guide` が本書の「result によるトレーサビリティ」を正本としているため、正本の指定もあわせて変える必要がある。F005 と一緒に決めるとよい。","判断が要る F006: `doc-index.json` の節を schema または拡張側の文書へ移すか。`doc-index.schema.yaml` の `$comment` が本書を更新先としているため、あわせて変える必要がある。","判断が要る F007: `lib/` の置き場と、版ごとの移行ガイドを作らない方針を、SpecDojo 本体の開発者向け文書のどこへ移すか。","F008 は DC-001・DC-002・DC-004 の未充足をまとめた指摘のため、F001・F003・F009 を直した後に再評価する。","対象外の文書の古い記述: `cli:docs/specdojo/schemas/v1/doc-index.schema.yaml` の `$comment` が、存在しない `packages/vscode-specdojo` を拡張の置き場としている。`specdojo/specdojo-vscode` に直すとよい。","対象外の文書の不足: `cli:docs/ja/specdojo/guides/exec-operation-guide.md` の統合状態の一覧に、実装が記録する `branch-only` がない。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/docs-structure-guide.md --changed-only","status":"passed","summary":"開始時と判定直前の 2 回とも出力なし。評価結果は現在の本文に対して最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/docs-structure-guide.md --dependency-changed","status":"passed","summary":"開始時と判定直前の 2 回とも出力なし。依存の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/docs-structure-guide.md --incomplete","status":"passed","summary":"開始時に実行し出力なし。評価パイプラインは完了済み"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/docs-structure-guide.md","status":"unchanged","reason":"review タスクのため成果物は変更しない。評価結果の鮮度、実装・正本との一致、npm 同梱 0.18.0 版との差分を確認し、verdict を incomplete とした"}]}
+</specdojo_executor_evidence>

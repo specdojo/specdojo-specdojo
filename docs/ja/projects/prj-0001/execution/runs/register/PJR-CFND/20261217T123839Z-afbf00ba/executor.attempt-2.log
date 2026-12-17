@@ -1,0 +1,22 @@
+sync の自動の取り込みを、完了条件に挙がったすべての経路に足し、テスト・文書・個票の更新まで終えました。足した結合テストは 42 件すべて通りましたが、型検査・lint・既存のテストは流しておらず、親の検証待ちです。
+
+**実装（cli）**
+- `exec run` の `--task`・`--auto`・in-place の `--register`、`exec resume`、`exec cycle`、`exec plan` は、タスクや個票を読む前に sync ブランチを取り込みます。`--loop` は回の始まりごとに取り込みます。
+- 処理は新しい `src/exec/run/sync-intake.ts` にまとめ、lifecycle のロックの中で既存の `mergeRegisterBranch` を呼びます。
+- 変更したのは、`src/exec/run/` の `register-worktree.ts`・`register-resume.ts`・`register-command.ts`・`lifecycle-commands.ts`・`schedule-mode.ts` と、`src/exec/commands.ts` です。テストは `tests/src/exec/run/sync-intake.integration.test.ts` に足しました。
+
+**取り込みを飛ばす場合**
+- `exec plan` は、同じ作業ツリーで別の実行（`exec run --register --worktree` を除く）が動いている間は取り込みません。
+- agent が呼び出した exec のコマンドも取り込みません。どちらも、`HEAD` が動くと runner が agent を止めるためです。
+
+**文書と個票**
+- 完了条件に挙がった 3 文書の、自動で取り込む範囲の説明を実装に合わせました。
+- 個票には、作業内容の 1 と 2、対応結果、CHANGELOG の文案、足さなかったコマンドの候補と理由を書きました。
+
+**確認してほしい点**
+- sync が有効な project では、staged の変更があるときやオフラインのときに `exec plan` も止まるようになります。
+- 実際の agent とリモートを使った確認はしていません。個票の作業内容 3（orchestrator）に残しています。
+
+<specdojo_executor_evidence>{"completion_status":"complete","final_message":"PJR-CFND の実装・テスト・文書・個票の更新を終えた。exec run の --task・--auto・in-place の --register、exec resume、exec cycle、exec plan が、読み取りの前に lifecycle のロックの中で sync ブランチを取り込み、--loop は回ごとに取り込む。確かめたもの: cli:src/exec/run/sync-intake.ts と各経路からの呼び出し（追加した結合テスト 42 件が合格）、変更ファイルの整形。未確認のもの: 型検査、eslint、markdownlint、frontmatter の lint、既存のテスト（親の検証に任せる）、history-links、実際の agent とリモートを使った実行。変更ファイル: cli の src/exec/run/{sync-intake,register-worktree,register-resume,register-command,lifecycle-commands,schedule-mode}.ts、src/exec/commands.ts、tests/src/exec/run/sync-intake.integration.test.ts、docs/ja/specdojo/references/command-reference.md、docs/ja/specdojo/guides/register-operation-guide.md、docs/ja/specdojo/guides/branch-workflow-guide.md、project の個票 pjr-cfnd-sync-auto-intake-all-runs.md。","handoff":["個票の作業内容 3（差分の確認、実際の実行での確認、develop への取り込み）は orchestrator が行う。","sync が有効な project では、staged の変更・detached HEAD・オフラインのときに exec plan を含む対象のコマンドが終了コード 1 で止まるようになる。0.19.0 の案内で触れる必要がある。","exec plan は同じ作業ツリーで別の実行（exec run --register --worktree を除く）が動いている間、agent が呼び出した exec のコマンドは常に、取り込みを飛ばす。","CHANGELOG の区分と文案、足さなかったコマンドの候補と理由は、個票の対応結果に書いた。"],"validations":[{"command":"npm --prefix <cli worktree> exec -- vitest run --root <cli worktree> --config vitest.integration.config.ts tests/src/exec/run/sync-intake.integration.test.ts","status":"passed","summary":"42 件すべて合格。経路ごとの取り込み・無効時・失敗時、dry-run、offline、衝突、ロック、--loop を含む。","reason":"最後の実行の後に変えたのは Markdown の文言だけ。"},{"command":"npx prettier --write <変更した cli の 11 ファイル>","status":"passed","summary":"変更した TypeScript と Markdown を整形した。","reason":""},{"command":"npx prettier --check <command-reference.md> <個票>","status":"passed","summary":"最後の文言の修正の後も整形済み。個票は先に prettier --write で整形した。","reason":""},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"すべての dct が OK。based_on の文書が見つからない旨の WARN が多数出たが、カタログは変更していない。","reason":""},{"command":"npx specdojo-docs-lint history-links","status":"not_run","summary":"個票の履歴リンクの検査は実行できなかった。","reason":"実行に承認が必要で拒否された。project の package.json にも validate:history-links のスクリプトがない。"}]}</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

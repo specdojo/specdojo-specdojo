@@ -28,7 +28,13 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:docs/ja/specdojo/guides/exec-watch-guide.md`（実行の見張りガイド）を新しく作り、`register-operation-guide` の「止まった実行を見張る」「止まった実行に手当てを打つ」「立ち上げたままのオーケストレーターと共存する」「判断が要る止まりの診断案」を移している。規則・手順・既定値の意味は変えず、抜けがない。
+- `register-operation-guide` には、見張りが何をするかの短い 1 段落と新しいガイドへの参照だけを残す。「よその project から来た項目を仕分ける（受信箱）」は登録簿のガイドに残す。
+- 移した章を見出しの名前や文書で指す参照（`command-reference`・`routine-operation-guide`・`exec-config-guide`・`orchestrator-operation-guide`・`plan-result-lifecycle-guide`・型・`src` の文言とテスト）を、新しいガイドへ直している。
+- 新しいガイドが `guide-authoring-standard` の構成に沿い、`status` は `draft` とする。文書の一覧（サイトのサイドバーの設定が要る場合はそれも）と、プロジェクトの `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-framework-docs.yaml` に、ほかのガイドと同じ形で載せている。
+- 移すのに要らない書き直しはしない。
+- `CHANGELOG.md`・依存・`package.json`・保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
+- 型検査・テスト・lint は親の検証で確かめる。executor は、流していないコマンドを検証の欄に書かない。採点と実際の実行での確かめはオーケストレーターが行う。
 
 ## 4. 作業内容
 

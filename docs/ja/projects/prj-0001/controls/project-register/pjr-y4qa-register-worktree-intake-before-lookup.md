@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-y4qa-register-worktree-intake-before-lookup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T20:32:03Z"
   due_on: null
+  completed_at: "2026-12-17T23:38:20Z"
+  conclusion: worktree の実行で、項目を探す前に sync ブランチを取り込むようにし、cli の develop へ取り込んだ（a4675b0）。
   derived_from:
     - PJR-CFND
 ---

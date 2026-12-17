@@ -43,12 +43,12 @@ Node.js の版、Antigravity の起動の script、最初のブランチを直�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                        | 担当                  | 状態 | メモ                                       |
-| --- | ------------------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------ |
-| 1   | Node.js の版・Antigravity の script・`git init` のブランチを直し、copilot の行を足す        | DEV                   | done | -                                          |
-| 2   | 始め方のコマンド・オプション・agent の名前を SpecDojo 0.18.0 と照らし合わせ、食い違いを直す | DEV                   | done | -                                          |
-| 3   | `CHANGELOG.md` の `## Unreleased` に書く                                                    | DEV                   | done | -                                          |
-| 4   | 統合の後に完了条件を確かめ、`main` へ反映する範囲を利用者へ示す                             | specdojo-orchestrator | open | 統合の後に行うため executor は実行できない |
+| No  | 作業                                                                                        | 担当                  | 状態 | メモ           |
+| --- | ------------------------------------------------------------------------------------------- | --------------------- | ---- | -------------- |
+| 1   | Node.js の版・Antigravity の script・`git init` のブランチを直し、copilot の行を足す        | DEV                   | done | -              |
+| 2   | 始め方のコマンド・オプション・agent の名前を SpecDojo 0.18.0 と照らし合わせ、食い違いを直す | DEV                   | done | -              |
+| 3   | `CHANGELOG.md` の `## Unreleased` に書く                                                    | DEV                   | done | -              |
+| 4   | 統合の後に完了条件を確かめ、`main` へ反映する範囲を利用者へ示す                             | specdojo-orchestrator | done | 対応結果に記載 |
 
 ## 5. 対応結果
 
@@ -69,6 +69,13 @@ SpecDojo 0.18.0（`node_modules/specdojo` の `dist`・`templates`・`docs`）�
 
 - LP の例は、プロダクト側の統合先を `main` としている。Quick Start ガイドの例は `develop` だが、プロジェクトのリポジトリの `git init` とは別の設定のため変えていない。
 - `main` への反映と公開は対象外。作業内容の No 4 は統合の後に orchestrator が行う。
+
+確かめ（specdojo-orchestrator、2026-12-17、specdojo-lp の `develop` の f37c789）:
+
+- 762a01d からの差分は `src/components/sections/GetStarted.astro` と `CHANGELOG.md` の `## Unreleased` の 1 行だけである。`src/` に旧サイトと旧リポジトリへのリンクは無い。
+- 統合の後に format-check・lint-md・lint-ts・typecheck・build を流し、すべて通った。
+- 使い捨ての場所に SpecDojo 0.18.0 を入れ、始め方のコマンドを試した。導入・`init`（オプション指定）・`register add`・`build --only register` は動いた。`init` が作る script は provider の表と合い、`claude-executor`・`claude-reporter` も名簿にある。`exec run` は dry-run だけで確かめた。`register close` は、未実行の項目の作業内容に `_TODO_` が残るため止まった。実際の流れでは executor が埋めるため、手順の誤りではない。
+- `main` への反映: `develop` は `main` より 12 件先行し、試しのマージで衝突は無かった。表示に効くのは PJR-C3PG・PJR-QN3P・PJR-RF1S の変更である。PR の作成・マージと公開は利用者へ引き渡した。公開の後に `CHANGELOG.md` の `## Unreleased` を公開日の節へ移す。
 
 ## 6. 関連ドキュメント
 

@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-16T15:12:54Z"
+  completed_at: "2026-12-17T22:04:20Z"
+  conclusion: 指示の本文に、承認つきで guarded-push --repo を使えることと、複数人の運用の条件を入れ、cli の develop へ取り込んだ（d9bfe0d）。
 ---
 
 # PJR-B371 配布するオーケストレーターの指示が、guarded-push --repo でのプロダクトリポジトリへの push を認めていない

@@ -1,0 +1,53 @@
+## レビュー結果: T-DOC-GRADE-1216-QWTD
+
+verdict は `complete-with-findings` です。評価結果は最新で、完了条件 4 件はすべて満たされています。残った finding 2 件は、どちらも完了を妨げません。
+
+### 評価結果の確認
+
+- **鮮度**: `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/track-design-guide.md` に次の指定を付けて実行しました。
+  - `--changed-only`、`--dependency-changed`、`--incomplete` はすべて出力なしでした。
+  - 判断の直前に `--changed-only` と `--dependency-changed` を再実行し、こちらも出力なしでした。
+  - 対象の sha256 `fb7ba1fd…` は、評価結果の `content_hash` と一致します。
+- **grade**: `needs-work`、score 97（直す前は 88）。finding は blocker 0 / major 1 / minor 1 / note 0 です。
+- **`done_criteria`**: 4 / 4 充足（直す前は 0 / 4）。
+
+### 判断根拠
+
+直す前の版には、`node_modules/specdojo` に入っている同じ文書を使いました。sha256 `c4bc3acd…` が前回採点の `content_hash` と一致するため、採点時の版そのものです。この版との全差分を、前回の F001〜F013 と照合しました。
+
+| 前回の指摘 | 確かめたこと |
+| --- | --- |
+| F001・F004・F007 | 21 文字以内の制約と参照が入った。4 つの長い `track` id は `external-interfaces`、`business-acceptance`、`non-functional`、`system-acceptance` になった。上限は `cli:src/shared/schedule-task-id.ts` とSchedule設計ガイドの `タスクID` に合う |
+| F002 | トラック間の順序と期間は `epic`、タスク単位は `sch-track-<track>.yaml` と書き分けた。登録簿運用ガイドの epic の節と合う |
+| F003・F013 | 成果物カテゴリの表記が成果物リファレンスの章タイトルと合う。コーディング規約も同書の `実装` の章にある |
+| F005 | 分割の理由は、同じ文書の `業務仕様・品質仕様のドメイン別トラック` に残っている |
+| F006 | 削った `local_ids` 省略時の扱い、task ID ごとの状態管理、`catalog_status: primary`、定義責任の説明は、Schedule設計ガイドの `Scheduleファイル` にすべてある |
+| F008〜F012 | `current-state` の除外、`impact-analysis` の時期、文体、実在する章への参照、epic 起票への案内が直っている |
+
+- **決まりの意味**: `track` id をドメイン名と一致させる決まりに、21 文字を超える場合の例外が加わりました。これは今の実装の制限に合わせたもので、決まりの変更には当たりません。想定ドメイン名、トラックの責務、情報の流れは変わっていません。
+- **変えてはいけない箇所**: ID、`status`（`ready`）、見出し名に変更はありません。
+- **先行タスク**: `T-DOC-GRADE-1216-0JXM` の `evidence.json` では、適用された検査はすべて `passed`、ほかは理由つきの `not_applicable` です。「判断が要る指摘」の申し送りはありません。
+
+### 未充足事項・改善指示
+
+未充足事項はありません。残った finding の分類は次のとおりです。
+
+- **判断が要る**: なし。
+- **誤検出（F002、major）**: 指摘された行の `_TODO_` と `_UNDECIDED_` は、記法を説明するインラインコードです。この行は直す前から変わっていません。
+  - 原因は、導入済みの `node_modules/specdojo/dist/grade/plan.js` がコードを除かずに目印を探すことです。
+  - `cli:src/grade/plan.ts` は `stripMarkdownCode` でコードを除いてから探すため、この修正を含む版では出ない見込みです。
+  - 文書は直さず、修正を含む版の `specdojo` に更新してから再採点してください。
+- **直し漏れ（F001、minor）**: `トラックとドメイン・成果物カテゴリの関係` の導入にある、成果物リファレンスへの案内が「次に読む文書」と重複しています。前回の指摘にはなく、今回新しく出たものです。DC-004 は充足と判定されているため、完了は妨げません。次にこの文書を直すときに 1 文を削ってください。
+
+### approach に応じた確認
+
+fully-guided が求めた磨き込みは行われています。rulebook、recipe、sample は `_MISSING_` ですが、カタログで rulebook は `not-needed` です。先行タスクの result には、Guide 記述標準とプロジェクト概要を基準にしたことが記録されています。型の整備は要りません。
+
+### 確認できなかった範囲
+
+- `cli` リポジトリの git 履歴と作業ツリーの状態は、`git -C ../cli` が承認待ちになり確認していません。対象文書の差分はハッシュの一致で代わりに確かめました。`cli` のほかのファイルに変更が混ざっていないことは、直接は確かめていません。
+- F002 が修正を含む版で消えることは、コードを読んで判断したもので、再採点はしていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"verdict: `complete-with-findings`。評価結果は最新（`--changed-only`・`--dependency-changed`・`--incomplete` はすべて出力なし、判断直前の `--changed-only`・`--dependency-changed` の再実行も出力なし、`content_hash` は `fb7ba1fd…` で一致）。grade は `needs-work`、score 97（直す前は 88）、blocker 0 / major 1 / minor 1 / note 0、`done_criteria` は 4/4 充足（直す前は 0/4）。直す前の版（`node_modules/specdojo` の同文書。sha256 `c4bc3acd…` が前回採点の `content_hash` と一致）との全差分を前回の F001〜F013 と照合し、すべて直っていること、21 文字の上限が `cli:src/shared/schedule-task-id.ts` と Schedule設計ガイドの `タスクID` に合うこと、削った説明が Schedule設計ガイドの `Scheduleファイル` などの参照先に残っていること、ID・`status`・見出し名が変わっていないことを確かめた。`track` id の短縮の例外は今の実装の制限に合わせたもので、決まりの変更には当たらない。先行 `T-DOC-GRADE-1216-0JXM` の `evidence.json` では、適用された検査はすべて `passed` で、判断が要る指摘の申し送りはない。残った指摘の分類: 判断が要る = なし。誤検出 = F002（major。記法を説明するインラインコードの `_TODO_` を、導入済みの `node_modules/specdojo/dist/grade/plan.js` がコードを除かずに拾った。`cli:src/grade/plan.ts` は `stripMarkdownCode` で除くため、修正を含む版では出ない見込み）。直し漏れ = F001（minor。前回の指摘にはなく今回新しく出たもので、章の導入にある成果物リファレンスへの案内が `次に読む文書` と重複する。DC-004 は充足判定のため完了を妨げない）。approach の確認: fully-guided が求めた磨き込みは行われており、rulebook はカタログで `not-needed`、基準にした文書は先行タスクの result に記録されている。確認できなかった範囲: `cli` リポジトリの git 履歴と作業ツリーの状態は `git -C ../cli` が承認待ちになり未確認で、対象文書の差分はハッシュの一致で代わりに確かめたが、`cli` のほかのファイルに変更が混ざっていないことは直接確かめていない。F002 が修正を含む版で消えることはコードを読んだ判断で、再採点はしていない。","handoff":["誤検出（F002、major）: 対象文書は直さない。導入済みの `specdojo` の採点が、インラインコード内の `_TODO_` を未解決の目印として拾っている。`stripMarkdownCode` による修正（`cli:src/grade/plan.ts`）を含む版に更新してから再採点する。","直し漏れ（F001、minor）: `トラックとドメイン・成果物カテゴリの関係` の導入にある、成果物リファレンスへの案内の 1 文が `次に読む文書` と重複する。次にこの文書を直すときに削る。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/track-design-guide.md --changed-only","status":"passed","summary":"最初と判断直前の 2 回とも出力なし。評価結果は最新"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/track-design-guide.md --dependency-changed","status":"passed","summary":"最初と判断直前の 2 回とも出力なし。依存の変化もない"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/track-design-guide.md --incomplete","status":"passed","summary":"出力なし。評価パイプラインは完了している"}]}
+</specdojo_executor_evidence>

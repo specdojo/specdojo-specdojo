@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-contract-testing
-  item_status: open
+  item_status: done
   priority: high
   owner: BA
   registered_at: "2026-12-13T10:26:58Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-17T20:31:47Z"
+  conclusion: CBT の 5 種類の型（rulebook・recipe・sample・template）がそろい、工程別の 13 種類を非推奨にした。非推奨の型の削除はしていない。
   derived_from:
     - PJR-878A
 ---
@@ -29,7 +31,8 @@ PJR-878A の決定に沿って、工程別の 13 種類の試験の型を、テ�
 
 ## 3. 範囲（track と domain）
 
-_TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の境界を記載する。
+- 対象: track `kata-contract-testing` で作る CBT の型 5 種類（テスト方針・契約一覧・契約の整合性の確認・smoke・テストの実装）と、参照元の切り替え、工程別の試験の型の非推奨化。
+- 対象外: nfr・opr の型の見直し、英語の翻訳、工程別の試験の型の削除。
 
 ## 4. 完了の判断の基準
 

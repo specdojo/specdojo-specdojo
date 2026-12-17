@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ek56-branch-protection-no-bypass-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-17T03:48:45Z"
   due_on: null
+  completed_at: "2026-12-17T14:52:18Z"
+  conclusion: 標準とガイドを、保護の例外を置かない方式にそろえ、cli の develop へ取り込んだ
   derived_from:
     - PJR-VD9B
     - PJR-2TX0

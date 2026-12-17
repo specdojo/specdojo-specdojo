@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-b4en-samples-follow-changed-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T20:36:29Z"
   due_on: null
+  completed_at: "2026-12-17T20:54:45Z"
+  conclusion: 手本 2 件を変えた型に合わせ、cli の develop へ取り込んだ（a73979d）。
   derived_from:
     - PJR-B8JN
     - PJR-1WZS

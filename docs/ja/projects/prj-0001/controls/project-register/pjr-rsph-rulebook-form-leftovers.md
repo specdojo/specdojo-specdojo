@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-rsph-rulebook-form-leftovers
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-12T17:58:56Z"
+  completed_at: "2026-12-17T20:54:01Z"
+  conclusion: rulebook の章の形の残りを標準にそろえ、cli の develop へ取り込んだ（a75feba）。
   derived_from:
     - PJR-5W18
   commit_type: docs

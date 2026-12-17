@@ -4,11 +4,11 @@ document: specdojo:plan-result-lifecycle-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/plan-result-lifecycle-guide.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 90
-graded_at: "2026-12-17T12:34:12.474Z"
+verdict: pass
+score: 94
+graded_at: "2026-12-17T16:13:12.659Z"
 graded_by: opus-review-executor
-content_hash: c604a60d01cf245f52fc6b417da83b3f1c7a49bc8ba85b233328307dfc4c3ac8
+content_hash: 776373025fe062125318e1d3b1cc9ae69c13b654f9f4e8dd88021288f9fa3f4d
 source_hashes:
   catalog-entry: 5cae56630139986648288cf55ccfb80d806379caa2202971eee41faf441b1226
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -25,9 +25,9 @@ categories:
   planning:
     score: 100
   business:
-    score: 92
+    score: 100
   consistency:
-    score: 75
+    score: 88
   architecture:
     score: 92
   usability:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,8 +59,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -86,14 +86,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
@@ -120,191 +120,193 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 9
-  note: 1
+  major: 0
+  minor: 12
+  note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 372
+    rule: vp-arc-conciseness
+    line: 520
     anchor: >-
-      | `exec run --task`               | 新しい run に生成する   | scaffold 生成し、終了コードで status
-      更新                                   | 変更しない                                   |
+      完了済み task をやり直すと、`exec run` は新しい run の plan / result を作ります。`exec plan --task` は新しい run を作らず、`fixed` の `plan.md`
+      を上書きします。指示を書き足した plan を残す場合は、流し直す前に commit してください。
+    quote: "`exec plan --task` は新しい run を作らず、`fixed` の `plan.md` を上書きします。"
     message: >-
-      生成ルールの表に `exec run —deliverable`・`exec run —auto`・`exec run —task —worktree` の行がない。`—auto` と `—worktree` は状態 event
-      を記録するが、表の `exec run —task` は「変更しない」だけなので、schedule の自動実行や隔離実行も event
-      を残さないと読める。行を足すか、exec運用ガイドの「ユースケース別の選び方」への参照を表の直後に置く必要がある。
+      `exec plan —task` が新しい run を作らず `fixed` の `plan.md` を上書きすることを、「run ID」の箇条書き、生成ルールの表、この段落の3か所で説明している。ここは commit
+      してから流し直す注意だけを残し、挙動は「生成ルール」への参照にできる。
     message_ja: >-
-      生成ルールの表に `exec run —deliverable`・`exec run —auto`・`exec run —task —worktree` の行がない。`—auto` と `—worktree` は状態 event
-      を記録するが、表の `exec run —task` は「変更しない」だけなので、schedule の自動実行や隔離実行も event
-      を残さないと読める。行を足すか、exec運用ガイドの「ユースケース別の選び方」への参照を表の直後に置く必要がある。
+      `exec plan —task` が新しい run を作らず `fixed` の `plan.md` を上書きすることを、「run ID」の箇条書き、生成ルールの表、この段落の3か所で説明している。ここは commit
+      してから流し直す注意だけを残し、挙動は「生成ルール」への参照にできる。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 252
-    anchor: 入口から流すと、先の `run-dirs` 段がこのディレクトリを `fixed` へ移すため、この段に移すものは残りません（PJR-XSZY）。この段がすでに `<UTC>-<識別子>` へ移した run はそのまま読めます。
+    line: 268
+    anchor: >-
+      - 参照の書き換え・stage・飛ばす run（作業中の exec worktree、移す先が既にある run）と専用ブランチの範囲の扱いは `run-dirs` 段と同じです。`result.md`
+      が無い、または時刻が読めない run は `skipped` に理由を出して残します。
+    quote: 参照の書き換え・stage・飛ばす run（作業中の exec worktree
     message: >-
-      `item-named-runs` 段に移すものが残らないことを、段の表の `run-dirs` と `item-named-runs` の行、「run のディレクトリ名と Job の
-      run」の冒頭、この段落で繰り返している。理由は段の表に一度だけ書き、この節は時刻と識別子の決め方と昔の名前の読み替えだけに絞れる。
+      段の表で移すものがないとした `item-named-runs` 段について、参照の書き換え・stage・飛ばす run の扱いまで説明している。読者に要るのは移し済みの run
+      の名前の決まり方と読み替えなので、この項目と対象の出どころの項目は削れる。
     message_ja: >-
-      `item-named-runs` 段に移すものが残らないことを、段の表の `run-dirs` と `item-named-runs` の行、「run のディレクトリ名と Job の
-      run」の冒頭、この段落で繰り返している。理由は段の表に一度だけ書き、この節は時刻と識別子の決め方と昔の名前の読み替えだけに絞れる。
+      段の表で移すものがないとした `item-named-runs` 段について、参照の書き換え・stage・飛ばす run の扱いまで説明している。読者に要るのは移し済みの run
+      の名前の決まり方と読み替えなので、この項目と対象の出どころの項目は削れる。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-arc-conciseness
-    line: 434
-    anchor: >-
-      `execution: human` のタスクに `exec plan` を実行するとエラーになります。human の確定手順は [[specdojo:exec-human-finalize-recipe|Human
-      Finalize 実行レシピ]]、共通規約は [[specdojo:exec-human-finalize-standard|Human Finalize 実行標準]]を正本とし、human result から参照します。
+    rule: vp-arc-single-responsibility
+    line: 210
+    anchor: "### 2.4. 既存記録の移行"
+    quote: "### 2.4. 既存記録の移行"
     message: >-
-      `execution: human` のタスクが plan を持たず result を使うことを、「生成ルール」の表の後の段落、この段落、「resultテンプレート」で言い直している。生成ルール側に `exec plan`
-      がエラーになることをまとめ、ここは Human Finalize の正本への参照だけにできる。
+      「既存記録の移行」は、版を上げる時だけ使う運用者向けの手順で、Job の状態・朝報告・見張りの event・trial まで対象にしている。日常の plan と result
+      の生成・命名とは読者も利用時点も異なるため、独立した移行ガイドへの分割を検討する必要がある。
     message_ja: >-
-      `execution: human` のタスクが plan を持たず result を使うことを、「生成ルール」の表の後の段落、この段落、「resultテンプレート」で言い直している。生成ルール側に `exec plan`
-      がエラーになることをまとめ、ここは Human Finalize の正本への参照だけにできる。
+      「既存記録の移行」は、版を上げる時だけ使う運用者向けの手順で、Job の状態・朝報告・見張りの event・trial まで対象にしている。日常の plan と result
+      の生成・命名とは読者も利用時点も異なるため、独立した移行ガイドへの分割を検討する必要がある。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 196
-    anchor: "### 2.4. 既存記録の移行"
-    message: >-
-      「既存記録の移行」は、版を上げる時だけ使う運用者向けの手順で、Job の状態・朝報告・見張りの event・trial まで対象にしている。日常の plan と result
-      の生成・命名とは読者も利用時点も異なるため、独立した移行ガイドへの分割を検討する必要がある。
-    message_ja: >-
-      「既存記録の移行」は、版を上げる時だけ使う運用者向けの手順で、Job の状態・朝報告・見張りの event・trial まで対象にしている。日常の plan と result
-      の生成・命名とは読者も利用時点も異なるため、独立した移行ガイドへの分割を検討する必要がある。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
-    rule: vp-arc-single-responsibility
-    line: 304
+    line: 316
     anchor: "#### 2.4.5. npm tarball からの導入確認（オーケストレーター）"
+    quote: "#### 2.4.5. npm tarball からの導入確認（オーケストレーター）"
     message: npm tarball からの導入確認は、移行の道具を変えた SpecDojo 開発者だけが行う配布物の検証で、plan と result を運用する読者の作業ではない。開発者向けの文書へ移すのが望ましい。
     message_ja: npm tarball からの導入確認は、移行の道具を変えた SpecDojo 開発者だけが行う配布物の検証で、plan と result を運用する読者の作業ではない。開発者向けの文書へ移すのが望ましい。
     cause:
       type: document
-  - id: F006
-    severity: major
+  - id: F005
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 174
-    anchor: >-
-      run ID が項目 ID と同じ固定の名前の run（`exec claim` が `execution: human` のタスクや plan のないタスクに作る result）は、ディレクトリ名を `fixed`
-      にします（例: `runs/schedule/<タスク ID>/fixed/result.md`。PJR-XSZY）。タスク ID を繰り返さないため、長いタスク ID でも置き場の長さの目安に収まります。同じタスクを
-      claim し直すと同じ result を使い直し、文書 ID の `<run ID を小文字にしたもの>` の部分はタスク ID を小文字にしたものです。昔の `<項目 ID>/<項目 ID>/` の run
-      は、`fixed` がなければそのまま使い、`exec shorten-run-dirs` で `fixed` へ移せます。claim は作る result のパスが目安を超えるとき、イベントも記録も書かずに終了コード 1
-      で止まります。
+    line: 502
+    anchor: 既に result が存在する場合は上書きせず、既存ファイルを使います。エージェントや人は result に実行内容、検証結果、残課題を記録します。
+    quote: 既に result が存在する場合は上書きせず、既存ファイルを使います。
     message: >-
-      完了条件「記述が今の実装・schema・ほかの正本と食い違わないこと」を満たしていない。`exec plan —task` は `fixed` の run に plan を書くが、本書は `fixed` を `exec
-      claim` の result だけの置き場とし、再実行では `exec plan` が新しい run を作ると説明しているため、修正が必要である。
+      完了条件「記述が今の実装・schema・ほかの正本と食い違わないこと」を満たしていない。既存の result は上書きしないと説明するが、`exec claim` は既存の result の
+      `status`・`started_at`・`agent` を書き換え、`completed_at` も消すため、本文だけを残すと直す必要がある。
     message_ja: >-
-      完了条件「記述が今の実装・schema・ほかの正本と食い違わないこと」を満たしていない。`exec plan —task` は `fixed` の run に plan を書くが、本書は `fixed` を `exec
-      claim` の result だけの置き場とし、再実行では `exec plan` が新しい run を作ると説明しているため、修正が必要である。
+      完了条件「記述が今の実装・schema・ほかの正本と食い違わないこと」を満たしていない。既存の result は上書きしないと説明するが、`exec claim` は既存の result の
+      `status`・`started_at`・`agent` を書き換え、`completed_at` も消すため、本文だけを残すと直す必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 520
+    anchor: >-
+      完了済み task をやり直すと、`exec run` は新しい run の plan / result を作ります。`exec plan --task` は新しい run を作らず、`fixed` の `plan.md`
+      を上書きします。指示を書き足した plan を残す場合は、流し直す前に commit してください。
+    quote: "`exec plan --task` は新しい run を作らず、`fixed` の `plan.md` を上書きします。"
+    message: >-
+      完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。`exec plan —task` が `fixed` の plan を上書きする説明が「run
+      ID」「生成ルール」「再実行」にあるため、1か所へまとめる必要がある。
+    message_ja: >-
+      完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。`exec plan —task` が `fixed` の plan を上書きする説明が「run
+      ID」「生成ルール」「再実行」にあるため、1か所へまとめる必要がある。
     cause:
       type: document
   - id: F007
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 252
-    anchor: 入口から流すと、先の `run-dirs` 段がこのディレクトリを `fixed` へ移すため、この段に移すものは残りません（PJR-XSZY）。この段がすでに `<UTC>-<識別子>` へ移した run はそのまま読めます。
-    message: 完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。`item-named-runs` 段に移すものが残らない理由が段の表とこの段落の両方にあるため、段の表だけに残す必要がある。
-    message_ja: 完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。`item-named-runs` 段に移すものが残らない理由が段の表とこの段落の両方にあるため、段の表だけに残す必要がある。
+    rule: vp-qe-omissions-consistency
+    line: 502
+    anchor: 既に result が存在する場合は上書きせず、既存ファイルを使います。エージェントや人は result に実行内容、検証結果、残課題を記録します。
+    quote: 既に result が存在する場合は上書きせず、既存ファイルを使います。
+    message: >-
+      agent タスクを `reopen` して `exec claim` すると、最新の plan がある過去の run の result が使われ、`status` が `in_progress` に戻って
+      `completed_at` が消える。続く `exec run` でその result は `superseded` になる。完了記録は変更されないと読めるため、claim し直しの影響を書く必要がある。
+    message_ja: >-
+      agent タスクを `reopen` して `exec claim` すると、最新の plan がある過去の run の result が使われ、`status` が `in_progress` に戻って
+      `completed_at` が消える。続く `exec run` でその result は `superseded` になる。完了記録は変更されないと読めるため、claim し直しの影響を書く必要がある。
     cause:
       type: document
   - id: F008
-    severity: major
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 510
-    anchor: >-
-      完了済み task をやり直すと、次の `exec plan` / `exec run` は新しい run の plan / result を作ります。軽量の再実行と、`reopen` で完了判定を取り消してから
-      `claim`・`run`・`complete` をやり直す手順、`reopen` の条件は [[specdojo:exec-operation-guide|exec運用ガイド]]
-      の「完了済みタスクをtodoに戻す」「完了済みタスクの再実行」を正本とします。
+    line: 491
+    anchor: "| `in_progress` | scaffold が作成され、実行中の試行                     | 実行終了を待つ                           |"
+    quote: scaffold が作成され、実行中の試行
     message: >-
-      「次の `exec plan` / `exec run` は新しい run の plan / result を作ります」とあるが、実装の `exec plan —task` はタスク ID を run ID
-      とし、`runs/schedule/＜タスク ID＞/fixed/plan.md` へ毎回上書きする。result も作らない。前の plan が別の run に残ると誤解して、指示を足した plan
-      を失うおそれがあるため、`exec run` と `exec plan —task` の挙動を分けて書く必要がある。
+      human の result では、`exec complete` と `exec block` がイベントだけを記録し、result の `status` を `in_progress`
+      のまま更新しない（exec-human-finalize-standard の定め）。この表は「実行中の試行」「実行終了を待つ」とだけ書くため、完了済みの human タスクを実行中と誤読する。human
+      の例外を足す必要がある。
     message_ja: >-
-      「次の `exec plan` / `exec run` は新しい run の plan / result を作ります」とあるが、実装の `exec plan —task` はタスク ID を run ID
-      とし、`runs/schedule/＜タスク ID＞/fixed/plan.md` へ毎回上書きする。result も作らない。前の plan が別の run に残ると誤解して、指示を足した plan
-      を失うおそれがあるため、`exec run` と `exec plan —task` の挙動を分けて書く必要がある。
+      human の result では、`exec complete` と `exec block` がイベントだけを記録し、result の `status` を `in_progress`
+      のまま更新しない（exec-human-finalize-standard の定め）。この表は「実行中の試行」「実行終了を待つ」とだけ書くため、完了済みの human タスクを実行中と誤読する。human
+      の例外を足す必要がある。
     cause:
       type: document
   - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 174
-    anchor: >-
-      run ID が項目 ID と同じ固定の名前の run（`exec claim` が `execution: human` のタスクや plan のないタスクに作る result）は、ディレクトリ名を `fixed`
-      にします（例: `runs/schedule/<タスク ID>/fixed/result.md`。PJR-XSZY）。タスク ID を繰り返さないため、長いタスク ID でも置き場の長さの目安に収まります。同じタスクを
-      claim し直すと同じ result を使い直し、文書 ID の `<run ID を小文字にしたもの>` の部分はタスク ID を小文字にしたものです。昔の `<項目 ID>/<項目 ID>/` の run
-      は、`fixed` がなければそのまま使い、`exec shorten-run-dirs` で `fixed` へ移せます。claim は作る result のパスが目安を超えるとき、イベントも記録も書かずに終了コード 1
-      で止まります。
+    line: 152
+    anchor: "| `schedule` | タスク ID（`T-...`）         |"
+    quote: "| `schedule` | タスク ID（`T-...`）"
     message: >-
-      `fixed` の run を「`exec claim` が `execution: human` のタスクや plan のないタスクに作る result」だけと説明しているが、`exec plan —task` の plan
-      も `fixed` に置かれ、その後の `exec claim` の result も同じ run に入る。`fixed` を作る操作に `exec plan —task` を加える必要がある。
+      `schedule` の項目 ID をタスク ID だけとしているが、`exec plan —deliverable` と `exec run —deliverable` の run は成果物の `local_id` を項目
+      ID とし、`runs/schedule/` の下の `local_id` のディレクトリに置かれる。記録を探せるよう、この場合を表に足す必要がある。
     message_ja: >-
-      `fixed` の run を「`exec claim` が `execution: human` のタスクや plan のないタスクに作る result」だけと説明しているが、`exec plan —task` の plan
-      も `fixed` に置かれ、その後の `exec claim` の result も同じ run に入る。`fixed` を作る操作に `exec plan —task` を加える必要がある。
+      `schedule` の項目 ID をタスク ID だけとしているが、`exec plan —deliverable` と `exec run —deliverable` の run は成果物の `local_id` を項目
+      ID とし、`runs/schedule/` の下の `local_id` のディレクトリに置かれる。記録を探せるよう、この場合を表に足す必要がある。
     cause:
       type: document
   - id: F010
-    severity: note
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 78
+    line: 225
     anchor: >-
-      run の外の
-      plan・result・evidence・checkpoint・ログ、不正な出どころや深さは、上の例外を除き両モードでエラーにします。`exec/events/`・`exec/trials/`、規約の版、`grade/results/`・`grade/generated/`、昔の置き場の
-      job の状態（`jobs/runs/`）、生成物、routine の失敗記録、止めた記録は独立した形式として検査から除きます。run のディレクトリの `job-run.json` は run
-      の中の通常のファイルとして扱います。runtime lock は `git check-ignore` で確認し、追跡済みや無視されていない lock、Git で確認できない場合は両モードで終了コード 1 を返します。旧
-      `routines/.locks/` も設定された routine のディレクトリで検査しますが、ファイルのない lock のディレクトリは対象外です。
+      | `item-named-runs` | なし（項目 ID をそのまま名前にした run は、先の `run-dirs` 段が `fixed` へ移すため）                        | 「項目 ID
+      をそのまま名前にした run」                                            |
+    quote: なし（項目 ID をそのまま名前にした run は、先の `run-dirs` 段が `fixed` へ移すため）
     message: >-
-      検査から除く記録の列挙に `jobs/seeds/` がない。`src/exec/validate-records.ts` は `jobs/runs` と並べて `jobs/seeds`
-      も検査から除いているため、列挙に加えると実装とそろう。
+      `item-named-runs` 段に移すものは「なし」とするが、`—dry-run` は各段を今の作業ツリーで見積もるため、項目 ID を名前にした run が残っていれば、この段の `moves` にも `fixed`
+      と異なる移し先が出る。本番では `run-dirs` 段が先に移すため実際には使われない見積もりだと、この行に書く必要がある。
     message_ja: >-
-      検査から除く記録の列挙に `jobs/seeds/` がない。`src/exec/validate-records.ts` は `jobs/runs` と並べて `jobs/seeds`
-      も検査から除いているため、列挙に加えると実装とそろう。
+      `item-named-runs` 段に移すものは「なし」とするが、`—dry-run` は各段を今の作業ツリーで見積もるため、項目 ID を名前にした run が残っていれば、この段の `moves` にも `fixed`
+      と異なる移し先が出る。本番では `run-dirs` 段が先に移すため実際には使われない見積もりだと、この行に書く必要がある。
     cause:
       type: document
   - id: F011
     severity: minor
     rule: vp-ux-readability
-    line: 78
+    line: 33
     anchor: >-
-      run の外の
-      plan・result・evidence・checkpoint・ログ、不正な出どころや深さは、上の例外を除き両モードでエラーにします。`exec/events/`・`exec/trials/`、規約の版、`grade/results/`・`grade/generated/`、昔の置き場の
-      job の状態（`jobs/runs/`）、生成物、routine の失敗記録、止めた記録は独立した形式として検査から除きます。run のディレクトリの `job-run.json` は run
-      の中の通常のファイルとして扱います。runtime lock は `git check-ignore` で確認し、追跡済みや無視されていない lock、Git で確認できない場合は両モードで終了コード 1 を返します。旧
-      `routines/.locks/` も設定された routine のディレクトリで検査しますが、ファイルのない lock のディレクトリは対象外です。
+      plan / result の frontmatter には `targets`（対象文書の doc id リスト）を必須項目として焼き込みます。通常タスクの先頭は対象成果物の配置に対応する doc id（プロダクト文書は
+      `<local-id>`、プロジェクト文書は `<project-id>:<local-id>`）、以降は `approach` に応じて変更・確定の対象になる型の doc id です。既存の成果物は frontmatter の
+      `specdojo.id` を正本とし、未作成の成果物はカタログで解決した配置から ID 形式を決めます。`bootstrap` / `bootstrap-finalize` は rulebook / recipe /
+      sample / template、`<kind>-maintenance` は対象の 1 種を含め、解決できない型は含めません。`cross-deliverable-dedup` では schedule の
+      `target_local_ids` に対応する複数成果物だけを列挙し、型は変更対象に含めません。いずれも doc-index（`index lookup`）でパスへ解決できます。agent は plan、human は
+      result を正本にするため、schedule やファイル名の命名規約に依存せず対象文書を機械的に取得できます。
+    quote: plan / result の frontmatter には `targets`（対象文書の doc id リスト）を必須項目として焼き込みます。
     message: >-
-      配置の検査の段落に、エラーにする配置、検査から除く記録、`job-run.json` の扱い、runtime lock の確認方法、旧 `routines/.locks/`
-      の扱いが続けて書かれている。検査に落ちた読者が該当する条件を探しにくいため、「エラーにするもの」「除くもの」「lock」の箇条書きに分ける必要がある。
+      役割の節の1段落に、`targets` の必須化、doc id の形式、`approach` ごとに含める型、`cross-deliverable-dedup` の例外、パスの解決方法が続いている。初見の読者が
+      `approach` ごとの対象を見分けにくいため、規則を箇条書きか表に分ける必要がある。
     message_ja: >-
-      配置の検査の段落に、エラーにする配置、検査から除く記録、`job-run.json` の扱い、runtime lock の確認方法、旧 `routines/.locks/`
-      の扱いが続けて書かれている。検査に落ちた読者が該当する条件を探しにくいため、「エラーにするもの」「除くもの」「lock」の箇条書きに分ける必要がある。
+      役割の節の1段落に、`targets` の必須化、doc id の形式、`approach` ごとに含める型、`cross-deliverable-dedup` の例外、パスの解決方法が続いている。初見の読者が
+      `approach` ごとの対象を見分けにくいため、規則を箇条書きか表に分ける必要がある。
     cause:
       type: document
   - id: F012
     severity: minor
     rule: vp-ux-readability
-    line: 182
+    line: 469
     anchor: >-
-      2026-12-01 00:00:00 UTC より前の記録は、ID と参照を保つためパス長の検査から除きます。run はディレクトリ名の日付（旧ミリ秒形式を含む）、イベントはファイル名の先頭の日付で判定します。日付のない
-      human／job などの run は `result.md` の `started_at` を使います。日時が不明なら除外しません。この例外はパス長だけに適用し、配置や欠落の検査は続けます。`exec
-      shorten-run-dirs --dry-run` は実行記録とイベントの合計、超過エラー数、除外した過去の超過件数も表示します。過去の長いパスは残るため、Windows で扱う際は
-      [[specdojo:quick-start-guide|Quick Start ガイド]] の長いパスの設定も確認してください。
+      Kata が原因とするのは、宣言された Kata の箇所を示せる場合だけです。schema は `condense-records.schema.yaml` から共通の `finding-cause.schema.yaml`
+      を参照します。pipeline executor は最終 evidence に `condense_records` を出し、runner が検証済みの同じリストを frontmatter と表へ転記します。reporter
+      の要約によって省略・変更しません。executor が `condense_records` を出さない、または形式が正しくない場合は、reporter を起動せず executor
+      の段の失敗として止めます（[[specdojo:exec-config-guide]] の executor の報告の説明を参照）。通常の識別項目は scaffold と照合し、`condense_records`
+      は記録用の可変項目として検証します。完了・block などの状態更新後も記録を保持します。
+    quote: Kata が原因とするのは、宣言された Kata の箇所を示せる場合だけです。
     message: >-
-      パス長の検査の例外の段落に、除外の基準日、日付の判定方法、例外の範囲、`—dry-run` の表示、Windows の設定が1段落で並んでいる。自分の記録が除外されるかを判断しにくいため、run
-      とイベントの判定方法を箇条書きに分ける必要がある。
+      `condense` の記録の段落に、Kata を原因とする条件、schema の参照関係、executor・runner・reporter
+      の受け渡し、形式不正時の停止、状態更新後の保持が並んでいる。失敗時の扱いを探しにくいため、条件・受け渡し・失敗時に分ける必要がある。
     message_ja: >-
-      パス長の検査の例外の段落に、除外の基準日、日付の判定方法、例外の範囲、`—dry-run` の表示、Windows の設定が1段落で並んでいる。自分の記録が除外されるかを判断しにくいため、run
-      とイベントの判定方法を箇条書きに分ける必要がある。
+      `condense` の記録の段落に、Kata を原因とする条件、schema の参照関係、executor・runner・reporter
+      の受け渡し、形式不正時の停止、状態更新後の保持が並んでいる。失敗時の扱いを探しにくいため、条件・受け渡し・失敗時に分ける必要がある。
     cause:
       type: document
 done_criteria:
@@ -317,7 +319,7 @@ done_criteria:
       - ARC
   detail_ref: specdojo:plan-result-lifecycle-guide-grade-criteria
 size_metrics:
-  characters: 31483
+  characters: 31630
   previous_characters: 31483
   growth_ratio: 1
   operations_characters: 0

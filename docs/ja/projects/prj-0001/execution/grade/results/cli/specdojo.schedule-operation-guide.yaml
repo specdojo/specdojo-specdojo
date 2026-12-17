@@ -4,11 +4,11 @@ document: specdojo:schedule-operation-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/schedule-operation-guide.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 93
-graded_at: "2026-12-17T12:35:38.634Z"
+verdict: pass
+score: 97
+graded_at: "2026-12-17T16:13:23.796Z"
 graded_by: opus-review-executor
-content_hash: 1c3d57ae54ebba0f3ca52e068f944059c5a1081b605ff429f381a36f84d486a2
+content_hash: d21333b4ade3b864de483c92db3e6ca4503d0191be1e0227d362dfcf6ad570e0
 source_hashes:
   catalog-entry: c1bb36ef11b5590f00c82aee9f37e994b67282e9bb68c70d76664a9ad13919a7
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -21,13 +21,13 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 75
+    score: 88
   architecture:
     score: 100
   usability:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -86,14 +86,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -120,90 +120,50 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 1
-  note: 2
+  major: 0
+  minor: 2
+  note: 0
 findings:
   - id: F001
-    severity: note
-    rule: vp-arc-conciseness
-    line: 129
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 97
     anchor: >-
-      先行がないタスクは最初から Ready とみなし、先行の完了を待って Ready になったタスクより先に、計画の順で並べます。`reopen` で戻った場合はその時刻を使います。track
-      に入った時刻の記録は不要で、`schedule build` と `exec refresh` は実行イベントを追加しません。`ready.json` の `fifo_rank` はこの順位の 1 始まりの番号で、未順位付けでは
-      0 です。
-    message: 「`reopen` で戻った場合はその時刻を使います」は 127 行の「完了から戻ったタスクは `reopen` の実行イベントを使います」と重なるため、次に直すときにまとめられる。
-    message_ja: 「`reopen` で戻った場合はその時刻を使います」は 127 行の「完了から戻ったタスクは `reopen` の実行イベントを使います」と重なるため、次に直すときにまとめられる。
+      agent が成功した後、runner は commit / merge / worktree 削除へ進む前に、最新の event log から task state を再構築し、`exec complete`
+      と同じ完了可否を検証します。task が `doing` でない場合や、実行 actor が claim actor と一致しない場合は統合を中止し、成果物を未統合のまま worktree に保持します。これにより、`exec
+      resume --by` などで別 actor を指定しても、Schedule が `doing` のまま成果物だけが統合される状態を防ぎます。
+    quote: 実行 actor が claim actor と一致しない場合は統合を中止し
+    message: 完了条件 DC-002 に対し、実行 actor と claim actor の不一致で統合を中止するという説明が今の実装と食い違うため、claim の移動と維持の挙動に合わせて直す。
+    message_ja: 完了条件 DC-002 に対し、実行 actor と claim actor の不一致で統合を中止するという説明が今の実装と食い違うため、claim の移動と維持の挙動に合わせて直す。
     cause:
       type: document
   - id: F002
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 92
-    anchor: checkpoint 前または merge 前に停止した場合は、表示されたパスを次のように解消してから `exec resume` します。runner は別タスクや手作業の変更を自動で commit しません。
-    message: 完了条件 DC-002 と DC-003 に対し、checkpoint 前に停止した後も `exec resume` するという手順が実装では成立しないため、停止した段ごとの再開方法に直す。
-    message_ja: 完了条件 DC-002 と DC-003 に対し、checkpoint 前に停止した後も `exec resume` するという手順が実装では成立しないため、停止した段ごとの再開方法に直す。
-    cause:
-      type: document
-  - id: F003
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 92
-    anchor: checkpoint 前または merge 前に停止した場合は、表示されたパスを次のように解消してから `exec resume` します。runner は別タスクや手作業の変更を自動で commit しません。
-    message: >-
-      checkpoint 前の停止では runner が新しい claim を release して `todo` に戻すため `exec resume` は「not resumable」で失敗する。checkpoint
-      前は解消後に `exec run` をやり直し、`exec resume` は merge 前の停止と、再開中で `doing` のまま残った task に限ると書き分ける。
-    message_ja: >-
-      checkpoint 前の停止では runner が新しい claim を release して `todo` に戻すため `exec resume` は「not resumable」で失敗する。checkpoint
-      前は解消後に `exec run` をやり直し、`exec resume` は merge 前の停止と、再開中で `doing` のまま残った task に限ると書き分ける。
-    cause:
-      type: document
-  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 125
-    anchor: "`exec scheduler` と `exec run --auto` は、選択戦略を `--strategy` で切り替えます（`critical-first` 既定 / `fifo`）。"
-    message: >-
-      `exec scheduler` は `—strategy` を省くと `—by` のメンバー定義の `scheduler_strategy` を先に使い、それもない場合に `critical-first` になる。既定を一律に
-      `critical-first` とせず、この優先順を加える。
-    message_ja: >-
-      `exec scheduler` は `—strategy` を省くと `—by` のメンバー定義の `scheduler_strategy` を先に使い、それもない場合に `critical-first` になる。既定を一律に
-      `critical-first` とせず、この優先順を加える。
-    cause:
-      type: document
-  - id: F005
-    severity: note
-    rule: vp-ux-language-consistency
-    line: 46
+    line: 97
     anchor: >-
-      `--loop --parallel <n>` では、最初に最大 `n` 件を起動した後、1件の agent が終了するたびに root 側の統合処理を終えて `exec refresh` を実行し、空いた枠へ次の Ready
-      タスクを投入します。他の実行中 task の完了を待たないため、長時間 task と短時間 task が混在しても短時間 task の枠を継続利用できます。`--loop` を指定しない場合は、開始時に選択した最大 `n`
-      件だけを実行して終了します。
-    message: 同じ段落で「Ready タスク」と「実行中 task」「長時間 task」が混在するため、次に直すときに「タスク」へそろえられる。
-    message_ja: 同じ段落で「Ready タスク」と「実行中 task」「長時間 task」が混在するため、次に直すときに「タスク」へそろえられる。
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-ops-operability
-    line: 92
-    anchor: checkpoint 前または merge 前に停止した場合は、表示されたパスを次のように解消してから `exec resume` します。runner は別タスクや手作業の変更を自動で commit しません。
-    message: checkpoint 前の停止を解消した後の `exec resume` は、task が `todo` に戻っているため再開できない。運用者が復旧できるよう、`exec run` をやり直す手順に直す。
-    message_ja: checkpoint 前の停止を解消した後の `exec resume` は、task が `todo` に戻っているため再開できない。運用者が復旧できるよう、`exec run` をやり直す手順に直す。
+      agent が成功した後、runner は commit / merge / worktree 削除へ進む前に、最新の event log から task state を再構築し、`exec complete`
+      と同じ完了可否を検証します。task が `doing` でない場合や、実行 actor が claim actor と一致しない場合は統合を中止し、成果物を未統合のまま worktree に保持します。これにより、`exec
+      resume --by` などで別 actor を指定しても、Schedule が `doing` のまま成果物だけが統合される状態を防ぎます。
+    quote: 実行 actor が claim actor と一致しない場合は統合を中止し
+    message: >-
+      `exec resume —by` で別 actor を指定しても統合は中止されない。executor の段の再開では claim が新しい actor
+      へ移り、reporter・統合の段の再開では元の持ち主に残り、統合前の検証は実行 actor ではなく claim の持ち主で行う。中止するのは実行中に task の状態や claim の持ち主が変わった場合だと書き直す。
+    message_ja: >-
+      `exec resume —by` で別 actor を指定しても統合は中止されない。executor の段の再開では claim が新しい actor
+      へ移り、reporter・統合の段の再開では元の持ち主に残り、統合前の検証は実行 actor ではなく claim の持ち主で行う。中止するのは実行中に task の状態や claim の持ち主が変わった場合だと書き直す。
     cause:
       type: document
 done_criteria:
-  satisfied: 2
+  satisfied: 3
   total: 4
   unsatisfied:
     DC-002:
       - QE
-    DC-003:
-      - BA
   detail_ref: specdojo:schedule-operation-guide-grade-criteria
 size_metrics:
-  characters: 9402
+  characters: 9771
   previous_characters: 9402
-  growth_ratio: 1
+  growth_ratio: 1.04
   operations_characters: 0
   operations_ratio: 0

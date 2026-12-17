@@ -4,11 +4,11 @@ document: specdojo:exec-config-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/exec-config-guide.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-17T12:30:45.879Z"
+verdict: pass
+score: 90
+graded_at: "2026-12-17T16:11:30.949Z"
 graded_by: opus-review-executor
-content_hash: c6aec167781041c20df5eb9c1fe1369db5586a2b59f8cfd363437da05192095a
+content_hash: 995c26f7f856c04d7e43cc0ec98653a41c87dece80c798e123cf8bfabc8e44bf
 source_hashes:
   catalog-entry: 0b9a6781019ab2ebdef912c2c5c513a8ab9c2e75aa58c95786a50d3aedd549f8
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -27,7 +27,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 92
   usability:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -83,11 +83,11 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
     level: 3
     score: 75
-  vp-qe-done-criteria:
-    level: 2
-    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -120,267 +120,233 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
+  major: 0
   minor: 13
   note: 0
 findings:
   - id: F001
-    severity: major
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 1013
-    anchor: >-
-      - agent で HEAD に plan が無い場合、または human で HEAD に result が無い場合など、frontmatter から task
-      識別を復元できない場合のみ従来の除外リスト方式へフォールバックします。CLI 経由では正本となる plan / result を checkpoint するため、agent 側からこの分岐を誘発することはできません。
+    line: 469
+    anchor: "#### 5.5.1. register の実行場所"
+    quote: 5.5.1. register の実行場所
     message: >-
-      agent の edit の commit を `targets` の許可リストで制限し、除外リスト方式へ戻るのは「task
-      識別を復元できない場合のみ」としているが、`src/exec/worktree-ops-commit.ts` の `resolveCommitScope` は `origin: register` の edit
-      で常に許可リストを使わず、[[specdojo:exec-worktree-guide]] の「commit」も「登録簿由来のタスクは許可リストを使わず」と述べている。register の実行でも `targets`
-      外の変更が止まると読めて権限境界を誤認するため、表と箇条書きに schedule 由来に限る条件と register の扱いを書く必要がある。
+      `run.register_execution` と `run.register_post_review` の説明を「run 全体の設定」の下へ移したが、正本として参照する側の
+      [[specdojo:exec-operation-guide]](「実行場所と対象 track の選び方」「register統合後のreviewと自動close」)と
+      [[specdojo:register-operation-guide]](「通常の agent 実行」)は、今も「register
+      の難易度別振り分け」にある説明を正本と案内している。案内先の節に説明がないため、参照元を新しい見出しへ直す必要がある。
     message_ja: >-
-      agent の edit の commit を `targets` の許可リストで制限し、除外リスト方式へ戻るのは「task
-      識別を復元できない場合のみ」としているが、`src/exec/worktree-ops-commit.ts` の `resolveCommitScope` は `origin: register` の edit
-      で常に許可リストを使わず、[[specdojo:exec-worktree-guide]] の「commit」も「登録簿由来のタスクは許可リストを使わず」と述べている。register の実行でも `targets`
-      外の変更が止まると読めて権限境界を誤認するため、表と箇条書きに schedule 由来に限る条件と register の扱いを書く必要がある。
+      `run.register_execution` と `run.register_post_review` の説明を「run 全体の設定」の下へ移したが、正本として参照する側の
+      [[specdojo:exec-operation-guide]](「実行場所と対象 track の選び方」「register統合後のreviewと自動close」)と
+      [[specdojo:register-operation-guide]](「通常の agent 実行」)は、今も「register
+      の難易度別振り分け」にある説明を正本と案内している。案内先の節に説明がないため、参照元を新しい見出しへ直す必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 840
-    anchor: >-
-      | provider | init
-      が生成する実体                                                                                                   |
-      別名（従来の名前）                                                   | model
-      の書き場所                                                            |
+    line: 777
+    anchor: runner は、終了コード 0 や親検証の成功にかかわらず、次のどれかに当たる run を未完了として止めます。
+    quote: 次のどれかに当たる run を未完了として止めます
     message: >-
-      init が生成する実体の表に antigravity がなく、直後の段落も normal と expert の 2 段を claude と codex
-      だけとしているが、`templates/init-agent-members.yaml` は antigravity の `neon-*`・`hydrogen-reporter`・`carbon-*`(expert)と別名
-      `agy-*` を定義している。
+      未完了として止める条件を「次のどれか」と列挙しているが、再開した executor の `target_coverage` の不足がない。[[specdojo:exec-operation-guide]]
+      の「register実行の再開」は、target の欠落や理由のない未変更申告があれば `completion_status: incomplete` として executor 段を `blocked`
+      にすると述べ、`src/exec/run/agent.ts` の `resumedTargetCoverageFailure` も同じ動作である。条件を 1 項目加え、詳細は運用ガイドへの参照にする必要がある。
     message_ja: >-
-      init が生成する実体の表に antigravity がなく、直後の段落も normal と expert の 2 段を claude と codex
-      だけとしているが、`templates/init-agent-members.yaml` は antigravity の `neon-*`・`hydrogen-reporter`・`carbon-*`(expert)と別名
-      `agy-*` を定義している。
+      未完了として止める条件を「次のどれか」と列挙しているが、再開した executor の `target_coverage` の不足がない。[[specdojo:exec-operation-guide]]
+      の「register実行の再開」は、target の欠落や理由のない未変更申告があれば `completion_status: incomplete` として executor 段を `blocked`
+      にすると述べ、`src/exec/run/agent.ts` の `resumedTargetCoverageFailure` も同じ動作である。条件を 1 項目加え、詳細は運用ガイドへの参照にする必要がある。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 754
+    line: 987
     anchor: >-
-      | markdownlint                                                                                                 |
-      `*.md`
-      の変更がない                                                                                                                                                           
-      |
+      **copilot**（GitHub Copilot CLI）は command のフラグで権限を制御します。deny は allow より常に優先され、`--allow-all-tools`
+      すら上書きできます。`.specdojo/agent-members.yaml` には copilot member を `disabled: true` で定義し、起動コマンドは
+      `providers.copilot.command_template` に定義します。有効化する際も次の構成を維持します。
+    quote: "copilot member を `disabled: true` で定義し"
     message: >-
-      変更の種類で適用外とする検査の行が「markdownlint」だけだが、`src/exec/reporter-validation-applicability.ts` の `CHANGE_SCOPED_VALIDATIONS`
-      は `npm run lint:md` も `*.md` の変更の有無で判定する。表のとおりに読むと、`npm run lint:md` は script の有無だけで判定されると誤解する。
+      copilot member を `disabled: true` で定義するとしているが、`templates/init-agent-members.yaml` の
+      `copilot-executor`・`copilot-review-executor`・`copilot-reporter` に `disabled` はなく、`init` が作る名簿では最初から有効である。無効なのは
+      `templates/copilot/agent-members-snippet.yaml` の member だけなので、`init` とスニペットの違いを書き分ける必要がある。
     message_ja: >-
-      変更の種類で適用外とする検査の行が「markdownlint」だけだが、`src/exec/reporter-validation-applicability.ts` の `CHANGE_SCOPED_VALIDATIONS`
-      は `npm run lint:md` も `*.md` の変更の有無で判定する。表のとおりに読むと、`npm run lint:md` は script の有無だけで判定されると誤解する。
+      copilot member を `disabled: true` で定義するとしているが、`templates/init-agent-members.yaml` の
+      `copilot-executor`・`copilot-review-executor`・`copilot-reporter` に `disabled` はなく、`init` が作る名簿では最初から有効である。無効なのは
+      `templates/copilot/agent-members-snippet.yaml` の member だけなので、`init` とスニペットの違いを書き分ける必要がある。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 522
+    line: 985
     anchor: >-
-      `max_concurrency` は、同一ホストの単一モデルを共有する provider（例: ローカル Ollama の
-      `opencode`）が複数同時起動でメモリ競合・モデルロード待ちにより不安定になるのを防ぐために使います。グローバルな `--parallel` を下げずに、その provider だけを直列化できます。register
-      の並列 pipeline では executor と reporter の各 stage が個別に枠を取得するため、別 provider の executor を並列化しつつ、同一 provider の reporter
-      だけを直列化できます。
+      Codex の project-local rule は役割共通であり、同じリポジトリのオーケストレーターだけを例外にできません。Codex は全 agent の `gh` 全面拒否を維持します。Claude と
+      OpenCode はオーケストレーター専用設定を持てるため読み取りだけを許可し、pipeline executor・reporter は全 `gh` を拒否します。
+    quote: Codex の project-local rule は役割共通であり
     message: >-
-      `max_concurrency` がグローバルな `—parallel` を下げずに provider だけを直列化するという説明を、「エージェントの定義」「provider
-      ごとの設定」「ローカルLLM構成」で繰り返し、合流した run を跨ぐ数え方も「実行フロー」とキー一覧で重ねている。「provider ごとの設定」を正本にして、ほかは参照にできる。
+      オーケストレーターだけに `gh` の読み取りを許し、executor・reporter では全 `gh` を拒否するという説明が、「provider 設定の配布と scaffold」の
+      `settings.orchestrator.json` の段落、claude の段落、opencode の段落、この段落で重なっている。この段落は Codex だけ例外にできない理由に絞り、Claude と OpenCode
+      の再説明を削れる。
     message_ja: >-
-      `max_concurrency` がグローバルな `—parallel` を下げずに provider だけを直列化するという説明を、「エージェントの定義」「provider
-      ごとの設定」「ローカルLLM構成」で繰り返し、合流した run を跨ぐ数え方も「実行フロー」とキー一覧で重ねている。「provider ごとの設定」を正本にして、ほかは参照にできる。
+      オーケストレーターだけに `gh` の読み取りを許し、executor・reporter では全 `gh` を拒否するという説明が、「provider 設定の配布と scaffold」の
+      `settings.orchestrator.json` の段落、claude の段落、opencode の段落、この段落で重なっている。この段落は Codex だけ例外にできない理由に絞り、Claude と OpenCode
+      の再説明を削れる。
     cause:
       type: document
   - id: F005
     severity: minor
-    rule: vp-arc-single-responsibility
-    line: 1040
+    rule: vp-arc-conciseness
+    line: 909
     anchor: >-
-      agentと親検証の子プロセスを起動する際は、`gitEnvironment()`で`GIT_DIR`、`GIT_WORK_TREE`、`GIT_COMMON_DIR`、index・object・replace関連のrepository固有環境変数を除去します。除去対象は`src/shared/git-environment.ts`の`GIT_LOCAL_ENV_VARS`を正本とします。Vitestの全3設定も共通setupを使ってtest
-      module読込前に同じ変数をworkerから除去するため、Git hook経由で`npm test`が起動されても、テストfixtureはcwdの一時repositoryを参照し、linked
-      worktreeのgitdirや共有configを参照しません。
+      1. member ごとに、使っている model の系統と役割から実体の名前を決め（`claude-expert-executor` が opus なら `opus-executor`）、`nickname`
+      を実体の名前へ変え、`model`（版を含む ID）を加えます。同じ系統を既定でない provider から使う場合は `copilot-opus-executor` のように provider 名を前に付けます。
+    quote: 同じ系統を既定でない provider から使う場合は `copilot-opus-executor` のように
     message: >-
-      Vitest の共通 setup、AST 検査、テスト fixture の identity など、SpecDojo 本体の開発者向けの規約が運用者向けの設定ガイドに入っている。境界候補は「本体開発者向けの Git
-      環境隔離・テスト規約」で、開発者向け文書へ移して参照にできる。分けた場合は文書一覧への登録が要る。
+      実体の命名規則(モデルの系統と役割で付ける、既定でない provider では provider 名を前に付ける、版は `model` に書く)を、「エージェントの定義」と同じ `copilot-opus-executor`
+      の例まで使って移行手順で言い直している。移行手順では「エージェントの定義」への参照に置き換えられる。
     message_ja: >-
-      Vitest の共通 setup、AST 検査、テスト fixture の identity など、SpecDojo 本体の開発者向けの規約が運用者向けの設定ガイドに入っている。境界候補は「本体開発者向けの Git
-      環境隔離・テスト規約」で、開発者向け文書へ移して参照にできる。分けた場合は文書一覧への登録が要る。
+      実体の命名規則(モデルの系統と役割で付ける、既定でない provider では provider 名を前に付ける、版は `model` に書く)を、「エージェントの定義」と同じ `copilot-opus-executor`
+      の例まで使って移行手順で言い直している。移行手順では「エージェントの定義」への参照に置き換えられる。
     cause:
       type: document
   - id: F006
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 726
-    anchor: "#### 6.3.4. 検証結果の判定"
+    line: 1065
+    anchor: >-
+      agentと親検証の子プロセスを起動する際は、`gitEnvironment()`で`GIT_DIR`、`GIT_WORK_TREE`、`GIT_COMMON_DIR`、index・object・replace関連のrepository固有環境変数を除去します。除去対象は`src/shared/git-environment.ts`の`GIT_LOCAL_ENV_VARS`を正本とします。Vitestの全3設定も共通setupを使ってtest
+      module読込前に同じ変数をworkerから除去するため、Git hook経由で`npm test`が起動されても、テストfixtureはcwdの一時repositoryを参照し、linked
+      worktreeのgitdirや共有configを参照しません。
+    quote: agentと親検証の子プロセスを起動する際は、
     message: >-
-      検証結果の機械判定（適用外・充足・申し送り）の仕様は、設定値の選択とは独立して更新・参照される。境界候補は「evidence と検証判定の仕様」で、分ける場合は [[specdojo:exec-operation-guide]]
-      と [[specdojo:plan-result-lifecycle-guide]] からの参照も更新する。
+      Vitest の共通 setup、AST 検査、テスト fixture の identity など、SpecDojo 本体の開発者向けの規約が運用者向けの設定ガイドに入っている。境界候補は「本体開発者向けの Git
+      環境隔離・テスト規約」で、開発者向け文書へ移して参照にできる。分けた場合は文書一覧への登録が要る。
     message_ja: >-
-      検証結果の機械判定（適用外・充足・申し送り）の仕様は、設定値の選択とは独立して更新・参照される。境界候補は「evidence と検証判定の仕様」で、分ける場合は [[specdojo:exec-operation-guide]]
-      と [[specdojo:plan-result-lifecycle-guide]] からの参照も更新する。
+      Vitest の共通 setup、AST 検査、テスト fixture の identity など、SpecDojo 本体の開発者向けの規約が運用者向けの設定ガイドに入っている。境界候補は「本体開発者向けの Git
+      環境隔離・テスト規約」で、開発者向け文書へ移して参照にできる。分けた場合は文書一覧への登録が要る。
     cause:
       type: document
   - id: F007
     severity: minor
-    rule: vp-dev-testability
-    line: 1095
-    anchor: >-
-      3. どの変更でも、影響するタスクを `--dry-run` で解決します。登録簿の項目は、`--task` の代わりに `--register <PJR-ID>` を指定します。agent は起動しません。表示された
-      executor・reporter が意図した実体で、起動コマンドの model・effort・権限の指定が意図どおりなら合格です。
+    rule: vp-arc-single-responsibility
+    line: 731
+    anchor: "#### 6.3.4. 検証結果の判定"
+    quote: 6.3.4. 検証結果の判定
     message: >-
-      `—task` の `—dry-run` で「表示された executor・reporter」を合格条件にしているが、`src/exec/run/schedule-prepare.ts` の dry-run は claim する
-      actor と executor の `Command` だけを出力し、解決した reporter とその起動コマンドを表示しない。schedule の pipeline で reporter
-      の設定を確かめる方法を示すか、合格条件を分ける必要がある。
+      検証結果の機械判定（適用外・充足・申し送り）の仕様は、設定値の選択とは独立して更新・参照される。境界候補は「evidence と検証判定の仕様」で、分ける場合は [[specdojo:exec-operation-guide]]
+      と [[specdojo:plan-result-lifecycle-guide]] からの参照も更新する。
     message_ja: >-
-      `—task` の `—dry-run` で「表示された executor・reporter」を合格条件にしているが、`src/exec/run/schedule-prepare.ts` の dry-run は claim する
-      actor と executor の `Command` だけを出力し、解決した reporter とその起動コマンドを表示しない。schedule の pipeline で reporter
-      の設定を確かめる方法を示すか、合格条件を分ける必要がある。
+      検証結果の機械判定（適用外・充足・申し送り）の仕様は、設定値の選択とは独立して更新・参照される。境界候補は「evidence と検証判定の仕様」で、分ける場合は [[specdojo:exec-operation-guide]]
+      と [[specdojo:plan-result-lifecycle-guide]] からの参照も更新する。
     cause:
       type: document
   - id: F008
-    severity: major
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 1071
-    anchor: "## 9. 変更手順"
+    line: 378
+    anchor: "- 同じ `id` と `repo` の組の重複、`id`・`repo` 以外のキー、`repo` の無いオブジェクトは、agent 起動前の設定エラーになります。"
+    quote: "`id`・`repo` 以外のキー、`repo` の無いオブジェクトは"
     message: >-
-      完了条件 DC-002〜DC-004 が未充足である。register 由来の commit 範囲や antigravity の実体一覧の実装との食い違い（DC-002）、schedule の `—dry-run` では
-      reporter を確かめられない変更手順（DC-003）、`max_concurrency` の説明の繰り返し（DC-004）を直す必要がある。
+      完了条件 DC-002 と DC-004 が未充足である。親検証の要素のキーの記述、未完了条件の列挙、copilot の既定状態が実装・ほかの正本と食い違い(DC-002)、`gh`
+      の権限と実体の命名規則の説明が複数の箇所に残る(DC-004)。前回の major の原因は解消し、残りは局所的なため minor とする。
     message_ja: >-
-      完了条件 DC-002〜DC-004 が未充足である。register 由来の commit 範囲や antigravity の実体一覧の実装との食い違い（DC-002）、schedule の `—dry-run` では
-      reporter を確かめられない変更手順（DC-003）、`max_concurrency` の説明の繰り返し（DC-004）を直す必要がある。
+      完了条件 DC-002 と DC-004 が未充足である。親検証の要素のキーの記述、未完了条件の列挙、copilot の既定状態が実装・ほかの正本と食い違い(DC-002)、`gh`
+      の権限と実体の命名規則の説明が複数の箇所に残る(DC-004)。前回の major の原因は解消し、残りは局所的なため minor とする。
     cause:
       type: document
   - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 1013
-    anchor: >-
-      - agent で HEAD に plan が無い場合、または human で HEAD に result が無い場合など、frontmatter から task
-      識別を復元できない場合のみ従来の除外リスト方式へフォールバックします。CLI 経由では正本となる plan / result を checkpoint するため、agent 側からこの分岐を誘発することはできません。
+    line: 378
+    anchor: "- 同じ `id` と `repo` の組の重複、`id`・`repo` 以外のキー、`repo` の無いオブジェクトは、agent 起動前の設定エラーになります。"
+    quote: "`id`・`repo` 以外のキー、`repo` の無いオブジェクトは、agent 起動前の設定エラーになります"
     message: >-
-      「commit 対象の許可リスト」は除外リスト方式へ戻る場合を task 識別の復元失敗に限るが、次の「親 runner が実行する設定と Git 状態の変更ガード」は「register
-      由来の除外リスト方式」を通常の経路として扱っており、文書内で方式の適用条件が食い違う。
+      親検証の要素について「`id`・`repo` 以外のキー」と「`repo` の無いオブジェクト」を設定エラーとしているが、直後の「変更に応じた検証の選び方」は `repo` なしで
+      `paths`・`parallel`・`related` を書く例を示している。`src/exec/parent-validation.ts` の `parseEntry` も 5
+      つのキーを受け付け、エラーにするのはこれ以外のキーと `id` だけのオブジェクトである。受け付けるキーと、`repo` を省くと `project` になることを書く必要がある。
     message_ja: >-
-      「commit 対象の許可リスト」は除外リスト方式へ戻る場合を task 識別の復元失敗に限るが、次の「親 runner が実行する設定と Git 状態の変更ガード」は「register
-      由来の除外リスト方式」を通常の経路として扱っており、文書内で方式の適用条件が食い違う。
+      親検証の要素について「`id`・`repo` 以外のキー」と「`repo` の無いオブジェクト」を設定エラーとしているが、直後の「変更に応じた検証の選び方」は `repo` なしで
+      `paths`・`parallel`・`related` を書く例を示している。`src/exec/parent-validation.ts` の `parseEntry` も 5
+      つのキーを受け付け、エラーにするのはこれ以外のキーと `id` だけのオブジェクトである。受け付けるキーと、`repo` を省くと `project` になることを書く必要がある。
     cause:
       type: document
   - id: F010
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 479
+    rule: vp-ux-readability
+    line: 808
     anchor: >-
-      provider ごとに挙動が異なる設定は `providers.<provider>` に置きます。各キーは対応するグローバル値を完全に置き換え、未指定のキーはグローバル値にフォールバックします。`<provider>` は
-      `.specdojo/agent-members.yaml` の member の `provider` に対応します。指定できるキーは次のとおりです。
+      - reporter stage の再開では、現在の設定 ID と一致する親検証が保存済み evidence にそろっている場合だけ executor evidence を再利用します。`{ id, repo }`
+      を使う場合は、ID とリポジトリの組が一致することを求めます。再実行時も同じ割り当てで、各リポジトリの worktree を `cwd` にします。保存済みの親検証がすべて成功していれば再実行しません。`failed` /
+      `not_run` があれば、親 runner が現在の worktree で固定許可リストの親検証を再実行し、同じ ID の結果を evidence 上で置換してから reporter
+      へ渡します。過去の親検証ログは置換せず、新しい失敗ログだけを追加します。executor 由来の検証は再実行・置換しません。設定 ID が変わった、または結果が欠けている場合、Schedule 実行は新しい executor
+      run としてやり直し、register 実行は明示的な再実行を促して再開を拒否します。
+    quote: reporter stage の再開では、現在の設定 ID と一致する親検証が
     message: >-
-      「指定できるキーは次のとおりです」とする `providers.＜provider＞` のキー一覧に `allow_commands` がない。`exec-defaults.schema.yaml` の
-      `ProviderOverride` はこのキーを定義し、本文も「claude の edit executor に許すコマンド」と「opencode の edit executor
-      に許すコマンド」で使っているため、一覧に加えて該当の節を参照させる必要がある。
+      1 つの箇条書きに、evidence を再利用する条件、`{ id, repo }` の一致、失敗時の再実行と結果の置換、ログの扱い、設定 ID が変わったときの schedule と register
+      の違いが続き、再開時に何が起きるかを拾いにくい。「そろって成功」「失敗・未実行がある」「ID が変わった・欠けている」の場合ごとの表か項目に分ける必要がある。
     message_ja: >-
-      「指定できるキーは次のとおりです」とする `providers.＜provider＞` のキー一覧に `allow_commands` がない。`exec-defaults.schema.yaml` の
-      `ProviderOverride` はこのキーを定義し、本文も「claude の edit executor に許すコマンド」と「opencode の edit executor
-      に許すコマンド」で使っているため、一覧に加えて該当の節を参照させる必要がある。
+      1 つの箇条書きに、evidence を再利用する条件、`{ id, repo }` の一致、失敗時の再実行と結果の置換、ログの扱い、設定 ID が変わったときの schedule と register
+      の違いが続き、再開時に何が起きるかを拾いにくい。「そろって成功」「失敗・未実行がある」「ID が変わった・欠けている」の場合ごとの表か項目に分ける必要がある。
     cause:
       type: document
   - id: F011
     severity: minor
-    rule: vp-ux-readability
-    line: 770
+    rule: vp-ux-user-flow
+    line: 23
     anchor: >-
-      - `completion_status` は作業の完了状態を示す省略可能な欄で、値は `complete` / `incomplete` です。欄のない既存の報告は `complete` として扱います。値が指定されていてこの
-      2 値に合わない場合は、安全側に倒して `incomplete` として保存します。executor は計画の作業を終えられなかった場合、`incomplete` とし、理由を `final_message`、残作業を
-      `handoff` に書きます。終了コード 0 や親検証の成功では未完了の申告を上書きしません。`exec run --register` は親検証・reporter を起動する前に停止し、項目を `waiting`
-      にして、秘匿処理・文字数制限を適用した `final_message` の要旨を `block_reason` に記録します。worktree 実行では変更と evidence を残し、統合しません。pipeline の
-      executor は `blocked`、evidence の `stage.status` と `exit_code` は実際のプロセス結果のままとします。`--resume --resume-from
-      executor`（または `--resume`）で再開でき、前回の理由と `handoff`、途中の変更を executor に引き継ぎます。完了を申告し直し、必要な検証を通過してから review・統合へ進みます。
+      | agentを1件動かす                         | `設定ファイルの分担`、`phase の実行要件`、`エージェントの定義`、`exec-defaults`、`provider 設定の配布と
+      scaffold` |
+    quote: agentを1件動かす
     message: >-
-      `completion_status` の 1 項目に、値の扱い、executor の書き方、run の停止、worktree の保持、state
-      の記録、再開の手順が続き、次の「変更なし」の検査の項目も同様に長い。判定の主旨は小見出しと項目の冒頭から読み取れるため前回の major より軽いが、止まる条件・記録・再開を表や小項目に分けると確認しやすい。
+      「すべての章を読む必要はありません」としながら、最小構成の「agentを1件動かす」が、見張りの手当て・診断・親検証の絞り込みまで含む `exec-defaults` の章全体を案内している。最初に要る「provider
+      ごとの設定」に絞り、難易度別の振り分け、統合と result の作成、見張りの手当てと診断には目的別の行を足す必要がある。
     message_ja: >-
-      `completion_status` の 1 項目に、値の扱い、executor の書き方、run の停止、worktree の保持、state
-      の記録、再開の手順が続き、次の「変更なし」の検査の項目も同様に長い。判定の主旨は小見出しと項目の冒頭から読み取れるため前回の major より軽いが、止まる条件・記録・再開を表や小項目に分けると確認しやすい。
+      「すべての章を読む必要はありません」としながら、最小構成の「agentを1件動かす」が、見張りの手当て・診断・親検証の絞り込みまで含む `exec-defaults` の章全体を案内している。最初に要る「provider
+      ごとの設定」に絞り、難易度別の振り分け、統合と result の作成、見張りの手当てと診断には目的別の行を足す必要がある。
     cause:
       type: document
   - id: F012
     severity: minor
-    rule: vp-ux-readability
-    line: 369
-    anchor: >-
-      `specdojo.config.json` の project に `repos` を宣言した別リポジトリ構成では、`pipeline.parent_validations` の要素に `{ id, repo }`
-      を書き、検証を実行するリポジトリを割り当てられます（PJR-V96B）。ID だけの要素はプロジェクトリポジトリで実行します。`repo` には、プロジェクトリポジトリを表す `project` か、`repos`
-      で宣言したプロダクトリポジトリの名前を書きます。
+    rule: vp-ux-language-consistency
+    line: 90
+    anchor: "## 3. エージェントの定義"
+    quote: 3. エージェントの定義
     message: >-
-      `PJR-V96B` をはじめ `PJR-T01P`・`PJR-50RQ`・`PJR-3HHW` などの登録簿 ID
-      を説明なしに添えているが、利用リポジトリの読み手は参照先を開けず、何を示す記号かも分からない。理由は本文に書かれているため、ID を外すか意味を示す必要がある。
+      見出し「エージェントの定義」に対し、ほかの見出しと本文は「agent の名簿」「agent
+      権限」「member」を使い、同じ対象の呼び名がそろっていない。前回の指摘のうちオーケストレーターの表記ゆれは解消し、この見出しの用語だけが残る。「agent の定義」にそろえ、参照している箇所も合わせる必要がある。
     message_ja: >-
-      `PJR-V96B` をはじめ `PJR-T01P`・`PJR-50RQ`・`PJR-3HHW` などの登録簿 ID
-      を説明なしに添えているが、利用リポジトリの読み手は参照先を開けず、何を示す記号かも分からない。理由は本文に書かれているため、ID を外すか意味を示す必要がある。
+      見出し「エージェントの定義」に対し、ほかの見出しと本文は「agent の名簿」「agent
+      権限」「member」を使い、同じ対象の呼び名がそろっていない。前回の指摘のうちオーケストレーターの表記ゆれは解消し、この見出しの用語だけが残る。「agent の定義」にそろえ、参照している箇所も合わせる必要がある。
     cause:
       type: document
   - id: F013
     severity: minor
-    rule: vp-ux-user-flow
-    line: 334
-    anchor: "#### 5.2.1. register の実行場所"
-    message: >-
-      「register の実行場所」と「統合後の review と自動 close」が「register の難易度別振り分け」の下位に置かれ、`run.*` の設定なのに「run
-      全体の設定」から見つけられない。並列数・時間上限・親検証は独立した節に分かれたため前回の major より軽いが、`run.register_execution` と `run.register_post_review` も
-      `run` の節へ移すか、難易度と独立した見出しにする必要がある。
-    message_ja: >-
-      「register の実行場所」と「統合後の review と自動 close」が「register の難易度別振り分け」の下位に置かれ、`run.*` の設定なのに「run
-      全体の設定」から見つけられない。並列数・時間上限・親検証は独立した節に分かれたため前回の major より軽いが、`run.register_execution` と `run.register_post_review` も
-      `run` の節へ移すか、難易度と独立した見出しにする必要がある。
-    cause:
-      type: document
-  - id: F014
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 27
-    anchor: >-
-      | 無人実行の権限境界を確認する             | `agent
-      権限とプロンプトインジェクション対策`                                                                      |
-    message: >-
-      「無人実行の権限境界を確認する」の行が「agent 権限とプロンプトインジェクション対策」だけを案内しているが、その「provider 別の権限設定」に antigravity の説明はなく、権限プロファイルと
-      `—sandbox` が外れる条件は末尾の「Antigravity（agy）provider」にしかない。案内の行か権限の節から参照する必要がある。
-    message_ja: >-
-      「無人実行の権限境界を確認する」の行が「agent 権限とプロンプトインジェクション対策」だけを案内しているが、その「provider 別の権限設定」に antigravity の説明はなく、権限プロファイルと
-      `—sandbox` が外れる条件は末尾の「Antigravity（agy）provider」にしかない。案内の行か権限の節から参照する必要がある。
-    cause:
-      type: document
-  - id: F015
-    severity: minor
     rule: vp-ux-language-consistency
-    line: 1073
-    anchor: >-
-      新しい作業要件を追加する場合は、まず `sch-strategy-<track>.yaml` の phase に `capabilities` / `proficiency` を追加します。必要な能力を持つ agent が
-      `.specdojo/agent-members.yaml` に存在しない場合だけ、保護設定を変更できる人間または orchestrator が追加します。
+    line: 779
+    anchor: "- 未完了の申告: `completion_status` が `incomplete` である。`block_reason` には、秘匿処理・文字数制限を適用した `final_message` の要旨を記録します。"
+    quote: "`completion_status` が `incomplete` である。"
     message: >-
-      同じ役割を「オーケストレーター」と「orchestrator」で書き分け（「人間または orchestrator」「対話型
-      orchestrator」と「対話型オーケストレーター」）、見出し「エージェントの定義」と本文の「agent」も混在している。用語をどちらかにそろえる必要がある。
+      「`completion_status` が `incomplete` である。」のように、同じ項目の中で常体の条件文と「記録します」などの敬体が混ざっている。guide
+      記述標準の「です・ますとであるを混在させない」に合わせ、条件を名詞句にするか敬体にそろえる必要がある。
     message_ja: >-
-      同じ役割を「オーケストレーター」と「orchestrator」で書き分け（「人間または orchestrator」「対話型
-      orchestrator」と「対話型オーケストレーター」）、見出し「エージェントの定義」と本文の「agent」も混在している。用語をどちらかにそろえる必要がある。
+      「`completion_status` が `incomplete` である。」のように、同じ項目の中で常体の条件文と「記録します」などの敬体が混ざっている。guide
+      記述標準の「です・ますとであるを混在させない」に合わせ、条件を名詞句にするか敬体にそろえる必要がある。
     cause:
       type: document
 done_criteria:
-  satisfied: 1
+  satisfied: 2
   total: 4
   unsatisfied:
     DC-002:
       - QE
-    DC-003:
-      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:exec-config-guide-grade-criteria
 size_metrics:
-  characters: 65533
+  characters: 65785
   previous_characters: 65533
   growth_ratio: 1
-  operations_characters: 9673
+  operations_characters: 9654
   operations_ratio: 0.15

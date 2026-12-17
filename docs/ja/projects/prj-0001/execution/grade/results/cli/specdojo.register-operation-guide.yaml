@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/register-operation-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 84
-graded_at: "2026-12-17T12:33:37.824Z"
+score: 90
+graded_at: "2026-12-17T16:13:41.266Z"
 graded_by: opus-review-executor
-content_hash: 1845c61fc8186cef03afa6ba1c10d2b5ef26a6e11ef371084b95b876d6c747b3
+content_hash: 4c2974a043a442f771a6a1910ed6b08e399c3bab766424961e4c3f70b15bbd41
 source_hashes:
   catalog-entry: 9cabdf83075811dfe3bde1fde2824453ac7a9d6e8e0ef8bdb43cfcff20008ac3
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -21,21 +21,21 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 83
   usability:
-    score: 75
+    score: 81
   implementation:
-    score: 88
+    score: 100
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -77,8 +77,8 @@ viewpoints:
     level: 2
     score: 50
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -86,8 +86,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -101,14 +101,14 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -120,110 +120,93 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 12
-  note: 1
+  major: 1
+  minor: 10
+  note: 0
 findings:
   - id: F001
-    severity: major
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 618
+    line: 489
     anchor: >-
-      朝報告は、夜間実行の朝報告と同じ `execution/reports/` の下の `watch-scan/watch-scan-<その日の始まりの UTC>.md`（例: 時間帯が `Asia/Tokyo` の
-      2026-12-06 は `watch-scan-20261205T150000Z.md`）に、登録簿の日付と同じ時間帯の 1 日 1 文書として毎回書き直します。「1. 集計」に種類ごとの件数、「2.
-      止まっているもの」に種類ごとの対象・状態・理由・根拠・次にすべきこと・最初に見つけた時刻、「3. 見張りの対象外」に触らなかった対象と理由、「4. 手当て」にこの日に打った手当て・止めた手当て・上限の解除を待っているもの、「5.
-      この日に解けたもの」、「6. 読めなかった記録」を載せます。朝は判断が要るものと手当てを止めたものから読み、次にすべきことに従って再開・手直しの起票・close を決めます。見張りの記録は手元に保存して Git
-      に入れません。報告は `routine publish` で 1 日 1 回まとめて公開し、`register branch-merge`
-      で取り込みます（[[specdojo:command-reference|コマンドリファレンス]] の `routine`）。
+      - 成功時: 統合ブランチへ merge back します。`start → review`、plan、result、成果物は `exec(register <PJR-ID>): <title>` の merge commit
+      に同梱され、統合ブランチの first-parent には 1 項目 1 commit だけが増えます。
+    quote: 統合ブランチの first-parent には 1 項目 1 commit だけが増えます
     message: >-
-      見張りの朝報告を「`routine publish` で 1 日 1 回まとめて公開し、`register branch-merge`
-      で取り込みます」と説明しているが、`specdojo:routine-operation-guide` の「lease と記録の公開」と `specdojo:command-reference` の `routine`
-      は、`watch-scan` の報告を手元の状態の報告とし、`.gitignore` で外して `routine publish` で公開しないと定めている。実装の既定の除外にも `reports/watch-scan/`
-      が入っている。読者がほかの clone へ報告が共有されると誤解するため、手元だけに残る報告だと書き直す。
+      worktree 実行の成功時に `start → review` の遷移が merge commit に同梱され、統合ブランチには「1 項目 1 commit だけ」が増えると無条件に書いている。一方
+      `specdojo:command-reference` の「exec」は、`sync.enabled: true` では遷移を register のブランチへ commit し、exec の commit
+      に個票・イベントを含めず、統合先の commit は成功した 1 回の実行で 3
+      件になると定める。同じガイドの「操作ごとの記帳先とロック」とも合わない。この箇条書きは同期が無効な場合の動作だと断り、有効な場合は「操作ごとの記帳先とロック」を参照させる。
     message_ja: >-
-      見張りの朝報告を「`routine publish` で 1 日 1 回まとめて公開し、`register branch-merge`
-      で取り込みます」と説明しているが、`specdojo:routine-operation-guide` の「lease と記録の公開」と `specdojo:command-reference` の `routine`
-      は、`watch-scan` の報告を手元の状態の報告とし、`.gitignore` で外して `routine publish` で公開しないと定めている。実装の既定の除外にも `reports/watch-scan/`
-      が入っている。読者がほかの clone へ報告が共有されると誤解するため、手元だけに残る報告だと書き直す。
+      worktree 実行の成功時に `start → review` の遷移が merge commit に同梱され、統合ブランチには「1 項目 1 commit だけ」が増えると無条件に書いている。一方
+      `specdojo:command-reference` の「exec」は、`sync.enabled: true` では遷移を register のブランチへ commit し、exec の commit
+      に個票・イベントを含めず、統合先の commit は成功した 1 回の実行で 3
+      件になると定める。同じガイドの「操作ごとの記帳先とロック」とも合わない。この箇条書きは同期が無効な場合の動作だと断り、有効な場合は「操作ごとの記帳先とロック」を参照させる。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 864
+    rule: vp-arc-conciseness
+    line: 757
     anchor: >-
-      6. 古いブランチ `project/<project-id>/register` は、ほかの利用者が新しい設定に揃うまで残します。揃ったら手元とリモートから消します。CI の push
-      の検査は、新旧のブランチ名の両方を対象にしておきます。
+      - 相互リンク: 個票の承認章に PR URL と merge SHA を本文テキストで記録し、PR 説明には対象 decision 個票の `id` を記載します。PR URL と merge SHA
+      を本文へ転記することで、platform に依存せずリポジトリ内だけで承認事実を追跡できます。
+    quote: PR URL と merge SHA を本文へ転記することで
     message: >-
-      古いブランチの専用 worktree の場所を Git 共通ディレクトリの `specdojo/register/＜識別子＞/worktree`
-      だけで示しているが、`specdojo:specdojo-config-reference` の「同期ブランチの専用 worktree の置き場」では、`register_sync` の現在の既定は
-      `＜worktree_base＞/.sync/＜リポジトリの識別子＞/register/＜識別子＞/worktree` で、Git 共通ディレクトリの下は以前の既定である。`git worktree list`
-      で場所を確かめる手順にするか、両方の置き場を示す。
+      PR URL と merge SHA を個票へ記録すること、PR 説明に個票の `id` を書くことが、この「相互リンク」の項目と、直後の承認フローの手順 2・4
+      の両方に書かれている。この項目は転記する理由だけを残し、記録する内容は手順にまとめる。
     message_ja: >-
-      古いブランチの専用 worktree の場所を Git 共通ディレクトリの `specdojo/register/＜識別子＞/worktree`
-      だけで示しているが、`specdojo:specdojo-config-reference` の「同期ブランチの専用 worktree の置き場」では、`register_sync` の現在の既定は
-      `＜worktree_base＞/.sync/＜リポジトリの識別子＞/register/＜識別子＞/worktree` で、Git 共通ディレクトリの下は以前の既定である。`git worktree list`
-      で場所を確かめる手順にするか、両方の置き場を示す。
+      PR URL と merge SHA を個票へ記録すること、PR 説明に個票の `id` を書くことが、この「相互リンク」の項目と、直後の承認フローの手順 2・4
+      の両方に書かれている。この項目は転記する理由だけを残し、記録する内容は手順にまとめる。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 772
+    rule: vp-arc-conciseness
+    line: 667
     anchor: >-
-      `register branch-push`・`branch-refresh`・`branch-merge`・`branch-guard`・`branch-check` の引数、検査の内容、`--dry-run` の出力は
-      [[specdojo:command-reference|CLIコマンドリファレンス]] の「register」を正本とします。
-    message: >-
-      記帳の専用ブランチを「種類ごとに 2 本」とし、移し替えの手順でも「2 本とも already on」を確認するとしているが、`specdojo:specdojo-config-reference` の「`sync` のキー」と
-      `specdojo:command-reference` の「register branch-push」は、`routine`
-      の報告ブランチ（`project/＜project-id＞/sync/routine-reports`）も扱うと定め、`—sync` を省くと 3 本を順に処理する。同期を有効にした利用者が 3 本目の作成と push
-      を想定できないため、報告ブランチの存在と、移し替え時の dry-run に 3 本目が出ることを書き足す。
-    message_ja: >-
-      記帳の専用ブランチを「種類ごとに 2 本」とし、移し替えの手順でも「2 本とも already on」を確認するとしているが、`specdojo:specdojo-config-reference` の「`sync` のキー」と
-      `specdojo:command-reference` の「register branch-push」は、`routine`
-      の報告ブランチ（`project/＜project-id＞/sync/routine-reports`）も扱うと定め、`—sync` を省くと 3 本を順に処理する。同期を有効にした利用者が 3 本目の作成と push
-      を想定できないため、報告ブランチの存在と、移し替え時の dry-run に 3 本目が出ることを書き足す。
+      別の run が実行ロックを持っている間、手当ては何もせず次の回に回します。見張り自身は読み取りと記録だけのため、既定（`--if-busy scan`）ではロックがあっても見ます。ロックの間は見張りも止めたい場合は
+      `--if-busy skip` を付けます。routine からの起動では busy の回を routine
+      が次の回に流し直します（[[specdojo:routine-operation-guide|routine運用ガイド]]）。
+    quote: 別の run が実行ロックを持っている間、手当ては何もせず次の回に回します。
+    message: 別の run が実行ロックを持つ間は手当てを次の回に回すという説明が、「止まった実行に手当てを打つ」と、この段落の両方にある。ここでは見張り自身の動き（`—if-busy` の `scan` と `skip`）だけを残す。
+    message_ja: 別の run が実行ロックを持つ間は手当てを次の回に回すという説明が、「止まった実行に手当てを打つ」と、この段落の両方にある。ここでは見張り自身の動き（`—if-busy` の `scan` と `skip`）だけを残す。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 457
-    anchor: >-
-      - PR 強制ケースの承認者強制は `main` / `develop` の branch protection と `CODEOWNERS` で担保します（設定は
-      [[specdojo:branch-workflow-guide|ブランチワークフローガイド]] の「CODEOWNERS と branch protection を設定する」）。作成者自身の approve
-      は承認に数えず、merge 後に承認者・承認日・承認対象・証跡（PR URL・merge SHA）を個票の承認節へ書き戻します。commit ベースの承認は `decision` / `question`
-      個票の承認節（決定者・決定日 / 回答者・回答日）で承認者と承認日を残します。
-    message: >-
-      前回の major だったコマンド仕様の再掲は参照への置き換えで減り、残る重複は局所的なため minor とする。作成者自身の approve を数えないこと、承認者・PR URL・merge SHA
-      を個票へ書き戻すこと、`CODEOWNERS` の設定先への参照が、この箇条書きと「PO 留保事項の PR 承認運用」の両方に書かれている。この箇条書きは同節への参照だけにする。
-    message_ja: >-
-      前回の major だったコマンド仕様の再掲は参照への置き換えで減り、残る重複は局所的なため minor とする。作成者自身の approve を数えないこと、承認者・PR URL・merge SHA
-      を個票へ書き戻すこと、`CODEOWNERS` の設定先への参照が、この箇条書きと「PO 留保事項の PR 承認運用」の両方に書かれている。この箇条書きは同節への参照だけにする。
+    line: 377
+    anchor: "- `generated/` 配下は追跡対象外の生成物です。生成ファイルを手編集しても次回の `build --only register` で失われるため、内容を直したい場合は個票を修正して再生成します。"
+    quote: 生成ファイルを手編集しても次回の
+    message: 生成物を直接編集せず個票を直して再生成するという説明が、「登録簿の位置づけ」「個票の作成」と、この節の 2 か所の計 4 か所にある。この節の 1 項目にまとめ、ほかは省く。
+    message_ja: 生成物を直接編集せず個票を直して再生成するという説明が、「登録簿の位置づけ」「個票の作成」と、この節の 2 か所の計 4 か所にある。この節の 1 項目にまとめ、ほかは省く。
     cause:
       type: document
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 739
-    anchor: "- 付け替え後は派生ビューも再生成されます。移動先 ID は任意の未使用 ID を選べます。自動採番は既存 ID を避けて再抽選するため、以後の採番と衝突する心配はありません。"
+    line: 881
+    anchor: >-
+      移し替えの後に、古い設定のままの利用者が古いブランチへ記帳した場合は、その commit を範囲ごとに新しいブランチへ移します。個票・イベントの commit は `sync/register` の専用 worktree
+      で、exec のイベントの commit は `sync/exec-events` の専用 worktree で `git cherry-pick` し、`specdojo register branch-push
+      --project <project-id> --sync <種類>` で公開します。両方の範囲を含む commit は範囲ごとに分けてから移します。新しいブランチへ develop を手で merge
+      しないでください。develop の取り込みは `register branch-refresh` で行います。
+    quote: 新しいブランチへ develop を手で merge しないでください
     message: >-
-      自動採番が既存 ID を避けて再抽選するという説明が、「PJR-ID 重複の検知と復旧」の冒頭と末尾、「PJR-ID の採番」の計 3 か所にあり、派生ビューの再生成も同じ箇条書きの中で 2
-      回述べている。採番の説明は「PJR-ID の採番」に、再生成の説明は 1 項目にまとめる。
+      専用ブランチへ develop を手で merge せず `register branch-refresh`
+      を使うという指示が、「日々の取り込みと更新」と、この移し替えの段落の両方にある。ここでは「日々の取り込みと更新」への参照にする。
     message_ja: >-
-      自動採番が既存 ID を避けて再抽選するという説明が、「PJR-ID 重複の検知と復旧」の冒頭と末尾、「PJR-ID の採番」の計 3 か所にあり、派生ビューの再生成も同じ箇条書きの中で 2
-      回述べている。採番の説明は「PJR-ID の採番」に、再生成の説明は 1 項目にまとめる。
+      専用ブランチへ develop を手で merge せず `register branch-refresh`
+      を使うという指示が、「日々の取り込みと更新」と、この移し替えの段落の両方にある。ここでは「日々の取り込みと更新」への参照にする。
     cause:
       type: document
   - id: F006
     severity: major
     rule: vp-arc-single-responsibility
-    line: 579
-    anchor: >-
-      routine `rtn-exec-watch-scan` が 30 分ごとに `specdojo orchestrator watch-scan`
-      を起動し、止まったものを見つけて理由の種類に分けます。見張りは記録と報告を書き、exec-defaults の `watch` で選んだ種類にだけ手当てを打ちます（「止まった実行に手当てを打つ」）。選ばなければ
-      claim・再開・release はせず、どの場合も commit はしません。cron と routine だけで動き、オーケストレーターの agent の種類に頼りません。exec の実行ロックを取らない
-      `action.kind: specdojo` のため、夜間の run の間も止まらずに見ます。見る間隔は routine の `interval` で変えます。
+    line: 578
+    anchor: "### 3.3. 止まった実行を見張る"
+    quote: "### 3.3. 止まった実行を見張る"
     message: >-
       「止まった実行を見張る」から「判断が要る止まりの診断案」までの4節は、schedule のタスク・queue・register
       項目を横断する実行監視を扱い、登録簿の使い方という主題から外れている。境界候補は「実行の見張りガイド」への分割で、`command-reference`・`routine-operation-guide`・`exec-config-guide`
@@ -236,171 +219,96 @@ findings:
       type: document
   - id: F007
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 579
-    anchor: >-
-      routine `rtn-exec-watch-scan` が 30 分ごとに `specdojo orchestrator watch-scan`
-      を起動し、止まったものを見つけて理由の種類に分けます。見張りは記録と報告を書き、exec-defaults の `watch` で選んだ種類にだけ手当てを打ちます（「止まった実行に手当てを打つ」）。選ばなければ
-      claim・再開・release はせず、どの場合も commit はしません。cron と routine だけで動き、オーケストレーターの agent の種類に頼りません。exec の実行ロックを取らない
-      `action.kind: specdojo` のため、夜間の run の間も止まらずに見ます。見る間隔は routine の `interval` で変えます。
+    rule: vp-qe-done-criteria
+    line: 242
+    anchor: "| `register close`  | `draft` → `ready`    | 必須節に `_TODO_` が残っていないこと（残る場合は昇格せず警告して据え置く） |"
+    quote: 必須節に `_TODO_` が残っていないこと
     message: >-
-      `rtn-exec-watch-scan` が 30 分ごとに起動すると既存のもののように書いているが、配布物の `templates/routines/` にあるのは
-      `rtn-orchestrator-inbox-triage.yaml` だけで、利用者の project にこの routine は無い。夜間実行の節と同じように、配布物に含まれないことと、`action.kind:
-      specdojo`・`interval: 30m` の定義例または `specdojo:routine-operation-guide` の「exec を経由しない specdojo action」への参照を示す。
+      前回の major が挙げた食い違いと重複は解消したため minor とする。完了条件のうち「今の実装・ほかの正本と食い違わない」は、close の条件と同期時の commit の説明が満たさない。「同じ説明を 2
+      か所に持たない」は、PR の証跡・実行ロック・生成物の編集・develop の merge の重複が満たさない。各観点の指摘を直してから再判定する。
     message_ja: >-
-      `rtn-exec-watch-scan` が 30 分ごとに起動すると既存のもののように書いているが、配布物の `templates/routines/` にあるのは
-      `rtn-orchestrator-inbox-triage.yaml` だけで、利用者の project にこの routine は無い。夜間実行の節と同じように、配布物に含まれないことと、`action.kind:
-      specdojo`・`interval: 30m` の定義例または `specdojo:routine-operation-guide` の「exec を経由しない specdojo action」への参照を示す。
+      前回の major が挙げた食い違いと重複は解消したため minor とする。完了条件のうち「今の実装・ほかの正本と食い違わない」は、close の条件と同期時の commit の説明が満たさない。「同じ説明を 2
+      か所に持たない」は、PR の証跡・実行ロック・生成物の編集・develop の merge の重複が満たさない。各観点の指摘を直してから再判定する。
     cause:
       type: document
   - id: F008
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 530
-    anchor: >-
-      親の検証は変えたファイルに関係する統合テストだけを流すため、毎晩 4 時の routine `rtn-nightly-integration-tests` が統合テストの全件を流し、結果を
-      `execution/reports/nightly-integration-tests/` の朝報告へ残します。失敗した朝は、報告の失敗テストの表から登録簿へ項目を起票して直します。
+    rule: vp-qe-omissions-consistency
+    line: 242
+    anchor: "| `register close`  | `draft` → `ready`    | 必須節に `_TODO_` が残っていないこと（残る場合は昇格せず警告して据え置く） |"
+    quote: 残る場合は昇格せず警告して据え置く
     message: >-
-      「毎晩 4 時の routine `rtn-nightly-integration-tests` が統合テストの全件を流し」と一般の動作として書いているが、この定義は配布物に無く、prj-0001
-      に置かれたものである。親の検証が関係するテストだけを流すのも `related: true` を設定した場合に限る。設定した場合の例だと断り、`orchestrator integration-tests` への参照を添える。
+      `register close` は `_TODO_`
+      が残っていても警告だけで完了できるように読めるが、実装（`src/register/transition-commands.ts`・`work-table.ts`）は、「作業内容」の表に `_TODO_` が残る行、または状態が
+      `done` でなく「メモ」に理由のない行があると、エラーで止めて close しない。この条件と、`register update —work-row` で行を直してから close する手順を書き足す。
     message_ja: >-
-      「毎晩 4 時の routine `rtn-nightly-integration-tests` が統合テストの全件を流し」と一般の動作として書いているが、この定義は配布物に無く、prj-0001
-      に置かれたものである。親の検証が関係するテストだけを流すのも `related: true` を設定した場合に限る。設定した場合の例だと断り、`orchestrator integration-tests` への参照を添える。
+      `register close` は `_TODO_`
+      が残っていても警告だけで完了できるように読めるが、実装（`src/register/transition-commands.ts`・`work-table.ts`）は、「作業内容」の表に `_TODO_` が残る行、または状態が
+      `done` でなく「メモ」に理由のない行があると、エラーで止めて close しない。この条件と、`register update —work-row` で行を直してから close する手順を書き足す。
     cause:
       type: document
   - id: F009
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 618
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 753
     anchor: >-
-      朝報告は、夜間実行の朝報告と同じ `execution/reports/` の下の `watch-scan/watch-scan-<その日の始まりの UTC>.md`（例: 時間帯が `Asia/Tokyo` の
-      2026-12-06 は `watch-scan-20261205T150000Z.md`）に、登録簿の日付と同じ時間帯の 1 日 1 文書として毎回書き直します。「1. 集計」に種類ごとの件数、「2.
-      止まっているもの」に種類ごとの対象・状態・理由・根拠・次にすべきこと・最初に見つけた時刻、「3. 見張りの対象外」に触らなかった対象と理由、「4. 手当て」にこの日に打った手当て・止めた手当て・上限の解除を待っているもの、「5.
-      この日に解けたもの」、「6. 読めなかった記録」を載せます。朝は判断が要るものと手当てを止めたものから読み、次にすべきことに従って再開・手直しの起票・close を決めます。見張りの記録は手元に保存して Git
-      に入れません。報告は `routine publish` で 1 日 1 回まとめて公開し、`register branch-merge`
-      で取り込みます（[[specdojo:command-reference|コマンドリファレンス]] の `routine`）。
+      プロジェクト憲章の権限委譲章で PO の承認を要する事項（PO 留保事項）は、decision 個票の起票だけでなく pull request
+      のレビュー承認を併用します。個票のセル文字列だけでは作成者と承認者が分離されず自己承認になりうるため、承認者・承認日時・承認対象差分を platform 側で担保します。
+    quote: decision 個票の起票だけでなく pull request のレビュー承認を併用します
     message: >-
-      完了条件のうち「今の実装・ほかの正本と食い違わない」を、見張りの朝報告の公開の説明と `defer` の完了日時の説明が満たさない。見張りの routine の用意の仕方が無いこと、PR
-      承認と採番の説明が複数の節にあることにより、「本文と参照先だけで終えられる」と「同じ説明を 2 か所に持たない」も満たさない。各観点の指摘を直してから再判定する。
+      PO 留保事項の decision は PR の承認を併用すると定めているが、「承認フローと承認者」は `decision` を commit ベースとし、PR の強制を 3 ケースに限っている。PO 留保事項が 3
+      ケースのどれに当たるのか、または別に加わる条件なのかが書かれておらず、どちらの方式で承認するか迷う。両者の関係を 1 文で示す。
     message_ja: >-
-      完了条件のうち「今の実装・ほかの正本と食い違わない」を、見張りの朝報告の公開の説明と `defer` の完了日時の説明が満たさない。見張りの routine の用意の仕方が無いこと、PR
-      承認と採番の説明が複数の節にあることにより、「本文と参照先だけで終えられる」と「同じ説明を 2 か所に持たない」も満たさない。各観点の指摘を直してから再判定する。
+      PO 留保事項の decision は PR の承認を併用すると定めているが、「承認フローと承認者」は `decision` を commit ベースとし、PR の強制を 3 ケースに限っている。PO 留保事項が 3
+      ケースのどれに当たるのか、または別に加わる条件なのかが書かれておらず、どちらの方式で承認するか迷う。両者の関係を 1 文で示す。
     cause:
       type: document
   - id: F010
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 294
-    anchor: "`close` / `reject` / `defer` するときは、完了日時と結論を残します。結論は「何をどう判断したか」が 1 文で分かる形にします。"
+    rule: vp-ux-readability
+    line: 621
+    anchor: >-
+      朝報告は、夜間実行の朝報告と同じ `execution/reports/` の下の `watch-scan/watch-scan-<その日の始まりの UTC>.md`（例: 時間帯が `Asia/Tokyo` の
+      2026-12-06 は `watch-scan-20261205T150000Z.md`）に、登録簿の日付と同じ時間帯の 1 日 1 文書として毎回書き直します。「1. 集計」に種類ごとの件数、「2.
+      止まっているもの」に種類ごとの対象・状態・理由・根拠・次にすべきこと・最初に見つけた時刻、「3. 見張りの対象外」に触らなかった対象と理由、「4. 手当て」にこの日に打った手当て・止めた手当て・上限の解除を待っているもの、「5.
+      この日に解けたもの」、「6. 読めなかった記録」を載せます。朝は判断が要るものと手当てを止めたものから読み、次にすべきことに従って再開・手直しの起票・close を決めます。見張りの記録と朝報告は clone
+      ごとの手元の状態なので、Git に入れず、`routine publish` でも公開しません（[[specdojo:routine-operation-guide|routine運用ガイド]] の「lease
+      と記録の公開」）。
+    quote: 朝は判断が要るものと手当てを止めたものから読み
     message: >-
-      「`close` / `reject` / `defer` するときは、完了日時と結論を残します」としているが、`specdojo:pjr-rulebook` の「日時と日付の使い分け」は `deferred` が
-      `completed_at` を持たないと定め、実装の `register defer` も完了日時を記録せず `—completed` を持たない。同じガイドの「状態遷移とコマンド」も自動記入を `close` /
-      `reject` に限っている。`defer` は結論だけを残すと書き分ける。
+      1 つの段落に、朝報告の保存先と命名、6 つの章の内容、朝の読み方、Git
+      に入れない扱いが続いており、利用者が毎朝行う「どこから読み、何を決めるか」が埋もれている。章の内容は箇条書きか表に分け、朝の読み方を独立した段落にして先に置く。
     message_ja: >-
-      「`close` / `reject` / `defer` するときは、完了日時と結論を残します」としているが、`specdojo:pjr-rulebook` の「日時と日付の使い分け」は `deferred` が
-      `completed_at` を持たないと定め、実装の `register defer` も完了日時を記録せず `—completed` を持たない。同じガイドの「状態遷移とコマンド」も自動記入を `close` /
-      `reject` に限っている。`defer` は結論だけを残すと書き分ける。
+      1 つの段落に、朝報告の保存先と命名、6 つの章の内容、朝の読み方、Git
+      に入れない扱いが続いており、利用者が毎朝行う「どこから読み、何を決めるか」が埋もれている。章の内容は箇条書きか表に分け、朝の読み方を独立した段落にして先に置く。
     cause:
       type: document
   - id: F011
     severity: minor
-    rule: vp-ux-readability
-    line: 678
-    anchor: >-
-      起動前に `execution/watch/diagnoses/<止まりの鍵の SHA-256>.json`
-      を排他的に作り、鍵・対象・晩の日付・担当・起動時刻・状態・案を記録します。診断用の別ロックで同時起動を防ぎ、ロックを取れない回は待たずに保存済みの記録を報告します。ロックの心拍が 30
-      秒途絶えると次の見張りが取得し直せます。取得後に残っている `running` は、前の持ち主の診断が終了または中断した記録として `interrupted` へ変えます。PID
-      の再利用に影響されず、所有者の情報が無い既存の記録も扱えます。
-    message: >-
-      診断の記録の段落に、記録ファイルの作成、記録項目、診断用ロック、心拍の期限、`interrupted` への変更、PID
-      の再利用が連続して書かれ、次の段落の再診断の条件と合わせて、利用者が人の対応を要する場面を見つけにくい。状態ごとに「次に起きること」と「人がすること」を並べた表へ分け、ロックの内部の仕組みは削る。
-    message_ja: >-
-      診断の記録の段落に、記録ファイルの作成、記録項目、診断用ロック、心拍の期限、`interrupted` への変更、PID
-      の再利用が連続して書かれ、次の段落の再診断の条件と合わせて、利用者が人の対応を要する場面を見つけにくい。状態ごとに「次に起きること」と「人がすること」を並べた表へ分け、ロックの内部の仕組みは削る。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
     rule: vp-ux-user-flow
-    line: 354
-    anchor: 起票の由来は `derived_from`、実行前に完了しているべき先行項目は `depends_on` に記録します。由来だけでは実行順序を制限しません。
+    line: 80
+    anchor: 別の project の作業ツリーから起票する場合は、対象 project と `--commit` を明示します。
+    quote: 別の project の作業ツリーから起票する場合は
     message: >-
-      「派生ビューの扱い」の前半が、`depends_on`
-      の設定方法と、先行項目が終わるまで後続を実行しない規則の説明になっている。先行項目を設定したい利用者が目次から見つけられないため、「先行項目を設定する」のような独立した節へ分ける。
+      別の project・別リポジトリへの起票、`—batch` でのまとめた記帳、`—input` での前提の記録が、「登録の判断基準」の節の中にある。起票の手順を探す利用者が目次から見つけられないため、「別の project
+      へ起票する」「まとめて起票・更新する」のような節へ分ける。`specdojo-config-reference` からの見出し参照も合わせて直す。
     message_ja: >-
-      「派生ビューの扱い」の前半が、`depends_on`
-      の設定方法と、先行項目が終わるまで後続を実行しない規則の説明になっている。先行項目を設定したい利用者が目次から見つけられないため、「先行項目を設定する」のような独立した節へ分ける。
-    cause:
-      type: document
-  - id: F013
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 330
-    anchor: >-
-      項目の主題が変わり、個票名の topic が実態と合わなくなった場合も、個票を直接移動せず `register update --topic` を使います。まず dry-run で、個票の移動先と旧文書 ID
-      を参照している更新対象を確認します。
-    message: 主題が変わったときの `register update —topic` による個票名の変更が「完了時の記録」の中にあり、完了と関係しないため目次から見つけにくい。「個票の作成」の節へ移す。
-    message_ja: 主題が変わったときの `register update —topic` による個票名の変更が「完了時の記録」の中にあり、完了と関係しないため目次から見つけにくい。「個票の作成」の節へ移す。
-    cause:
-      type: document
-  - id: F014
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 691
-    anchor: "specdojo register build                                          # generated/pjr-inbox.md を作る"
-    message: >-
-      派生ビューの生成を、ほかの節は `build —only register` と書いているのに、この例だけ `specdojo register build`
-      を使っている。`specdojo:command-reference` は後者を内部用の入口とし、利用者には `build —only ＜区分＞` を案内しているため、表記をそろえる。
-    message_ja: >-
-      派生ビューの生成を、ほかの節は `build —only register` と書いているのに、この例だけ `specdojo register build`
-      を使っている。`specdojo:command-reference` は後者を内部用の入口とし、利用者には `build —only ＜区分＞` を案内しているため、表記をそろえる。
-    cause:
-      type: document
-  - id: F015
-    severity: note
-    rule: vp-ux-language-consistency
-    line: 509
-    anchor: >-
-      | routine              | いつ実行するかを定め、定期起動時に Job
-      を呼ぶ。                                                                            |
-    message: >-
-      夜間実行の層の表だけ「Job を呼ぶ。」「朝報告を書く。」と常体の文で書かれ、本文の「です・ます」体と混在している。`specdojo:guide-authoring-standard`
-      の「記述ガイド」に合わせて文体をそろえる。
-    message_ja: >-
-      夜間実行の層の表だけ「Job を呼ぶ。」「朝報告を書く。」と常体の文で書かれ、本文の「です・ます」体と混在している。`specdojo:guide-authoring-standard`
-      の「記述ガイド」に合わせて文体をそろえる。
-    cause:
-      type: document
-  - id: F016
-    severity: minor
-    rule: vp-ops-operability
-    line: 600
-    anchor: >-
-      見つけたことは `execution/watch/events/<UTC>-<乱数>[-<連番>].json` に 1 件 1 ファイルの JSON で足していきます（PJR-NKM7 より前の
-      `execution/watch/watch-events.jsonl` の行も、その前の記録として読みます）。同じ止まりは、対象の種類・ID・状態・状態に入った時刻を合わせた `key`
-      で見分け、開いている間は足し直しません。止まりが見えなくなった回に `cleared` の行を 1 行足します。新しい event で同じ対象がまた止まれば、別の `key` として足します。
-    message: >-
-      見張りの記録の形が変わった時点を「PJR-NKM7 より前」と本体の登録番号で示しているが、配布先の利用者はこの項目を読めず、自分の版がどちらに当たるか判断できない。対応する SpecDojo の版に置き換えるか、旧形式の
-      `watch-events.jsonl` も読むことだけを書く。
-    message_ja: >-
-      見張りの記録の形が変わった時点を「PJR-NKM7 より前」と本体の登録番号で示しているが、配布先の利用者はこの項目を読めず、自分の版がどちらに当たるか判断できない。対応する SpecDojo の版に置き換えるか、旧形式の
-      `watch-events.jsonl` も読むことだけを書く。
+      別の project・別リポジトリへの起票、`—batch` でのまとめた記帳、`—input` での前提の記録が、「登録の判断基準」の節の中にある。起票の手順を探す利用者が目次から見つけられないため、「別の project
+      へ起票する」「まとめて起票・更新する」のような節へ分ける。`specdojo-config-reference` からの見出し参照も合わせて直す。
     cause:
       type: document
 done_criteria:
-  satisfied: 1
+  satisfied: 2
   total: 4
   unsatisfied:
     DC-002:
       - QE
-    DC-003:
-      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:register-operation-guide-grade-criteria
 size_metrics:
-  characters: 45812
+  characters: 46692
   previous_characters: 45812
-  growth_ratio: 1
-  operations_characters: 5262
+  growth_ratio: 1.02
+  operations_characters: 5189
   operations_ratio: 0.11

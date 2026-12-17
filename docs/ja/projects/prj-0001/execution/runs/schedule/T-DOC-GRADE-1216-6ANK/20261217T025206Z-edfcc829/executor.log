@@ -1,0 +1,21 @@
+対象文書 `cli:docs/ja/specdojo/guides/exec-operation-guide.md` で、採点の指摘 17 件のうち 15 件を直しました。F002 と F006 は直さず、申し送りにしています。prettier と markdownlint は通っています。`lint:md` や schema などの親検証は、この後の親 runner の担当です。
+
+| 指摘 | 対応 |
+| --- | --- |
+| F008・F009（major） | kata の表に `*-authoring` の列を足し、`--source` の説明と起票例も加えました。未作成の ID を受け付ける条件も書きました |
+| F017（major） | 記法の説明としての目印を、インラインコードで囲みました |
+| F001・F007・F010 | 対象の解決条件、executor が `failed` のときの再開条件、「作業内容」の表による `waiting` を、実装に合わせました |
+| F003・F004・F005 | 統合段の再開、`reopen`、起票例の説明をそれぞれ 1 か所にまとめ、ほかは参照にしました |
+| F011・F012 | 見出しに番号を付け、「次に読む文書」を 3 件に絞りました。重複する経路別の案内は概要から削りました |
+| F013・F014 | 長い段落を、番号付きリスト・箇条書き・表・小見出しに分けました |
+| F015・F016 | 作業ツリーの扱いを小見出しに分け、項目別の executor 指定をロックと並列の節へ移しました |
+| F002 | 直していません。本書の記述は実装どおりで、古いのは Schedule実行運用ガイド側です |
+| F006 | 直していません。文書の分割になるため、判断が要る指摘としました |
+
+作業用の `tmp/edit.py` は、削除に承認が必要だったため worktree に残っています。`tmp/` は commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cli:docs/ja/specdojo/guides/exec-operation-guide.md` で採点の指摘 17 件のうち 15 件（major の F008・F009・F017 を含む）を、実装と正本に照らして修正した。F002 は本書が実装どおりのため本書では直さず、F006 は文書の分割に当たるため申し送りとした。","handoff":["F002（本書では修正なし）: 本書の「merge 対象と重ならない root の stage 済み変更は保持して続行する」は実装どおり。`src/exec/worktree-ops-merge.ts` と `src/exec/repo-integration.ts` が `suspendStagedChanges` で退避して戻す。`specdojo:schedule-operation-guide` の「auto実行中の注意点」の表の行「root index に stage 済み変更がある」（merge 前に停止）と、後続の「stage 済み変更による停止では」の段落が古い可能性が高い。ほかの文書の本文は変えない決まりのため、同ガイドの修正を別タスクで行う。","判断が要る指摘 F006: 「register の todo から approach で成果物・kata を作る・直す手順」の章を独立した guide に分けるか。食い違う記述は、本書の「この文書で分かること」がこの章を範囲に含めることと、実行の監視・復旧を中心とする単一責務の観点。選択肢は (1) 新しい guide へ分割し、本書には経路選択からの参照だけを残す、(2) 現状のまま本書に置く。分割する場合は、章名を参照している `specdojo:register-operation-guide`（2 か所）と、register での進め方の参照先を本書とする `specdojo:approach-reference` の更新が要る。","`specdojo:command-reference` の「カタログなしで使える成果物の approach」の列挙に `draft` がない。実装（`src/register/deliverable-target.ts` の `CATALOG_LESS_APPROACHES`）は `draft` も受け付ける。別タスクで追記する候補。","進め方と型の適用: rulebook / recipe / sample は `_MISSING_`（guide のため not-needed）。構成と書き方は `specdojo:guide-authoring-standard` を基準にした。指摘の確認のため、plan の「実装・schema・ほかの正本に照らしてから直す」に従い、`src/register/approach.ts`、`src/register/deliverable-target.ts`、`src/register/work-table.ts`、`src/kata/authoring.ts`、`src/exec/register-resume.ts`、`src/exec/run/register-post-review.ts`、`src/exec/repo-integration-sync.ts` などの実装と、`specdojo:command-reference`・`specdojo:kata-guide`・`specdojo:approach-reference`・`specdojo:schedule-operation-guide` を読み取り専用で参照した。","統合・削除の記録: 統合段の再開の動作は「executor / reporter pipelineの実行と復旧」を正本とし、「blockedタスクの復帰」の表と「register実行の再開」の表・本文は参照または要約にした（F003）。「完了済みタスクの再実行」の `reopen` の説明は「完了済みタスクをtodoに戻す」への参照にした（F004）。「実行手順の流れ」の起票コマンドは「個票の起票と approach・target の指定」への参照にした（F005）。概要にあった経路別ガイドの案内は「次に読む文書」と重複するため削った。「次に読む文書」から外した exec設定・plan/result ライフサイクル・exec worktree の各ガイドへのリンクは本文に残っている（F012）。","見出し: 既存の見出しの名前は変えていない。「反復可能なJob」に番号 1.2.1. を付け、小見出し 1.3.1.・1.3.2.・1.4.3.・1.6.1.・1.6.2.・1.6.3. を追加した。ほかの見出しの番号は変わらない。","作業用の `tmp/edit.py`（project 側 worktree、未使用のスクリプト）は削除コマンドに承認が必要で残っている。`tmp/` は commit の対象外で、worktree の撤去とともに消える。"],"validations":[{"command":"npx prettier --write ../cli/docs/ja/specdojo/guides/exec-operation-guide.md","status":"passed","summary":"対象文書を整形した"},{"command":"npx markdownlint ../cli/docs/ja/specdojo/guides/exec-operation-guide.md","status":"passed","summary":"違反なし"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

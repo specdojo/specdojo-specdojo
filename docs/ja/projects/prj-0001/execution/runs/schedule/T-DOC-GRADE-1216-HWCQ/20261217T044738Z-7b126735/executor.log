@@ -1,0 +1,50 @@
+鮮度の再確認まで済んだので、レビュー結果をまとめます。
+
+## 評価結果の確認
+
+- `npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/job-sequence-guide.md` に `--changed-only`、`--dependency-changed`、`--incomplete` を付けて、最初と判定の直前の 2 回実行しました。いずれも出力なしです。オプションなしでは対象が表示されるので、対象の解決もできています。評価結果は最新です。
+- grade は `verdict: pass`、`score: 97`、blocker 0 / major 0 / minor 5 / note 0 です。
+- `done_criteria` は 4 件中 3 件が充足し、DC-004 が未充足です。
+
+## 判断根拠
+
+- **前の段の指摘**: 前の段（T-DOC-GRADE-1216-4ZV1）が受けた F001〜F006 に当たる変更は、すべて本文にあります。
+- **直す前の版との比較**: `node_modules/specdojo` にある直す前の記述の版と差分を取りました。決まりの意味の変更や、判断に要る情報の欠落は見つかりませんでした。`job_run_id` による grade の再開の説明は、復旧手順へ移っています。
+- **実装・正本との照合**:
+  - `exec resume --task` は、再開できない状態の task に終了コード 1 を返します。
+  - `--due` は、対象がなければエラーにせず終了します。
+  - 再試行で全段を先頭から実行する点は、Job 定義標準と一致します。
+  - サンプルの `resume` 段と `auto-track` 段は、本文のとおり `|` の 2 行です。
+- **verdict の理由**: grade が DC-004 を未充足と確定しているため、`pass` でも完了にはできません。
+
+## 未充足事項・改善指示
+
+| 指摘 | 分類 | 改善指示 |
+| --- | --- | --- |
+| F001・F003 | 直し漏れ（DC-004 に直結） | 段の判定条件を入力の表にまとめ、直後の段落は grade の扱いと `on_failure: continue` だけにする。lock 待機と timeout の一般的な動作は、Job 定義標準の「command Job の順次実行」への参照に替える |
+| F002 | 直し漏れ | F001 の重複を削って分量を減らす |
+| F004 | 直し漏れ | 結果確認の節の最初に、Run JSON の場所か探し方を示す |
+| F005 | 直し漏れ | `--due` に替える場合も `register_item` と `register_ticket` の更新が要ること、または `register` 段を外すことを書く |
+
+- 「誤検出」に当たる指摘はありません。
+- 「判断が要る」ものは、前の段の申し送り 1 件です。サンプルの 2 段を `&&` の 1 行へ直すかどうかで、今回の完了は妨げません。
+
+## approach に応じた確認
+
+- 求められた磨き込みは行われています。
+- rulebook / recipe / sample が `_MISSING_` であることの扱いは、前の段の result に記録があります。
+- 前の段の evidence では、適用された検証はすべて `passed` です。
+
+## 確認できなかった範囲
+
+- cli リポジトリの `git status` と `git log` は承認が必要で、実行できませんでした。対象外の変更の混入は、Git の履歴では確かめていません。
+- `cmd.exe` が最初の行しか実行しないことは、Windows 実機で確かめていません。
+- F005 の `closed` の項目での `exec run --register` の動作は、実装で確かめていません。grade の指摘を事実として扱いました。
+
+## decision
+
+- verdict: `incomplete`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"レビューは完了。verdict は incomplete。評価結果は最新（`--changed-only` / `--dependency-changed` / `--incomplete` を最初と判定直前の2回実行し、いずれも出力なし）。grade は pass、score 97、blocker 0 / major 0 / minor 5 / note 0、`done_criteria` は4件中3件充足で DC-004 が未充足。前の段 T-DOC-GRADE-1216-4ZV1 が受けた F001〜F006 に当たる変更はすべて本文にあり、`node_modules/specdojo` にある直す前の記述の版との差分で、決まりの意味の変更や必要な情報の欠落は見つからなかった。`exec resume` の終了コード、`--due` の動作、再試行が先頭から始まる点、サンプルの2段の書き方は実装・Job 定義標準・サンプルと一致した。完了を妨げるのは DC-004（F001・F003）: 段の判定条件が入力の表と直後の段落に重複し、lock 待機と timeout の説明が Job 定義標準と重複する。残る指摘の分類: F001〜F005 はすべて直し漏れ、誤検出はなし、判断が要るものは前の段の申し送り1件（サンプルの2段を1行へ直すか）で完了は妨げない。approach の確認: 求められた磨き込みは行われ、型が `_MISSING_` であることの扱いは前の段の result に記録があり、前の段の evidence で適用された検証はすべて passed。確認できなかった範囲: cli リポジトリの git status / git log は承認が必要で実行できず、対象外の変更の混入は Git の履歴で確かめていない。`cmd.exe` の動作は Windows 実機で未確認。F005 の closed の項目での `exec run --register` の動作は実装で確かめておらず、grade の指摘を事実として扱った。","handoff":["直し漏れ（DC-004、F001・F003）: `cli:docs/ja/specdojo/guides/job-sequence-guide.md` の段の判定条件を入力の表にまとめ、直後の段落は grade の扱いと `on_failure: continue` だけにする。lock 待機と timeout の一般的な動作は Job 定義標準の「command Job の順次実行」への参照に替える。","直し漏れ（F002）: F001 の重複を削って分量を減らす。","直し漏れ（F004）: 「結果と再試行」の最初に Run JSON の場所、または `specdojo where job` と `specdojo job list` による探し方を示す。","直し漏れ（F005）: `resume` 段を `--due` に替える場合も `register_item` と `register_ticket` の更新が要ること、または `register` 段を外すか別の Job に分けることを書く。closed の項目での `exec run --register` の動作は、直すときに実装で確かめる。","判断が要る（完了は妨げない）: `cli:docs/ja/specdojo/samples/job-sequence.yaml` の `resume` 段と `auto-track` 段を `&&` の1行へ直すか、ガイドへの明記のままとするか。"],"validations":[{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/job-sequence-guide.md --changed-only","status":"passed","summary":"最初と判定直前の2回とも出力なし。`content_hash` の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/job-sequence-guide.md --dependency-changed","status":"passed","summary":"最初と判定直前の2回とも出力なし。依存の変化なし"},{"command":"npx specdojo grade list --target deliverable --path cli:docs/ja/specdojo/guides/job-sequence-guide.md --incomplete","status":"passed","summary":"最初と判定直前の2回とも出力なし。評価パイプラインは完了済み"}],"target_coverage":[{"target":"cli:docs/ja/specdojo/guides/job-sequence-guide.md","status":"unchanged","reason":"review タスクのため成果物は変更しない。最新の評価結果、直す前の記述の版との差分、実装・正本との照合だけを行った"}]}
+</specdojo_executor_evidence>

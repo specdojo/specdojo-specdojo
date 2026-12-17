@@ -1,0 +1,25 @@
+`exec run --register <id> --worktree` は、項目を探す前に sync ブランチを取り込むようになりました。起票した直後の項目も、先に `register branch-merge` を流さずに実行できます。足した結合テストのファイルは 66 件すべて通りました。型検査・lint・ほかのテストは親の検証に任せています。
+
+**実行時の動き**
+- 取り込みには PJR-CFND の処理をそのまま使い、新しい取り込みの処理は足していません。項目ごとの取り込みも残しています。
+- 取り込みに失敗すると、何も始めずに終了コード 1 で止まり、直し方を示します。
+- 手元に項目があるときも始めに取り込みます。依存や担当の振り分けも、最新の個票で決まります。
+
+**`--dry-run` の動き**
+- 専用ブランチにだけある項目は「取り込めば見つかる」と示し、終了コード 0 で終わります。
+- このとき fetch はしますが、`HEAD` と作業ツリーは変えません。in-place の実行でも同じです。
+- `--register-filter` と組み合わせた場合は手元の個票だけから選ぶため、専用ブランチにだけある項目は出ません。
+
+**変更したファイル**
+- 実装: `cli:src/exec/run/register-command.ts`、`register-mode.ts`、`sync-intake.ts`（同じディレクトリ）、`cli:src/shared/register-merge.ts`
+- テスト: `cli:tests/src/exec/run/sync-intake.integration.test.ts`
+- 文書: `command-reference.md`、`register-operation-guide.md`、`branch-workflow-guide.md`。最後の 1 つは完了条件にありませんが、同じ説明があったため合わせました。
+- 個票: 影響範囲、対応結果（CHANGELOG の文案を含む）、関連ドキュメント
+
+作業用の `tmp/apply.py` は、削除の操作が許可されず worktree に残っています。commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`exec run --register --worktree` が、項目を探す前に PJR-CFND の取り込み処理で sync ブランチを取り込むようにした。`--dry-run` は取り込まず、専用ブランチにだけある項目を、取り込めば見つかるものとして示す。結合テスト・文書・個票の対応結果も合わせた。","handoff":["CHANGELOG に書く事項（区分: 修正）: sync（互換の `register_sync`）が有効な project で、起票した直後の項目を `exec run --register <id> --worktree` で実行すると `Register item not found` で止まる問題を直しました。項目を探す前に sync ブランチを取り込みます。取り込めないときは、何も始めずに終了コード 1 で止まります。`--dry-run` は取り込まず、専用ブランチにだけある項目を、取り込めば見つかるものとして示します。","採点と、実際の agent とリモートを使った実行での確かめは、オーケストレーターが行う。","`--register-filter` と `--dry-run` の組み合わせは手元の個票だけから選ぶため、専用ブランチにだけある項目は一覧に出ない。","作業用の `tmp/apply.py` は、削除の操作が許可されず worktree に残った。`tmp/` 配下のため commit の対象外で、worktree の撤去で消える。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/run/sync-intake.integration.test.ts","status":"passed","summary":"cli で、足した結合テストを含むファイルの 66 件が通った。項目ごとの agent の実行は代役に置き換えている。"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-y4qa-register-worktree-intake-before-lookup.md","status":"passed","summary":"個票を整形し、最後の編集の後に `--check` でも問題がないことを確かめた。変更した cli のソース・テスト・文書も同じコマンドで整形した。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"すべての dct が OK。警告は `based_on` を検証する文書が見つからないというもので、今回の変更とは関係しない。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない。","reason":"プロジェクトリポジトリの package.json に `validate:history-links` script がない。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

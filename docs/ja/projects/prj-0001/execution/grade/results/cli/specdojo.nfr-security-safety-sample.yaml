@@ -1,33 +1,33 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-security-safety-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-security-safety-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 93
-graded_at: "2026-12-15T15:41:43.591Z"
-graded_by: sol-review-executor
-content_hash: e4183434a6fc4d50750bf6d9b9cb6abb0b06021ca6e42f73c8e9ef86f0ca54a0
+verdict: needs-work
+score: 86
+graded_at: "2026-12-17T20:51:38.674Z"
+graded_by: opus-review-executor
+content_hash: 2bedfee64820a8988522bca00e53fb29bafbb0adf4e4a2940ef05e87d1c88103
 categories:
   purpose:
     score: 88
   operations:
     score: 88
   planning:
-    score: 92
+    score: 83
   business:
     score: 92
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 88
   quality:
     score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -42,8 +42,8 @@ viewpoints:
     level: 3
     score: 75
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -103,9 +103,9 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 13
-  note: 1
+  major: 1
+  minor: 17
+  note: 0
 findings:
   - id: F001
     severity: minor
@@ -114,6 +114,7 @@ findings:
     anchor: >-
       | `nfr-sec-012` | 本番のホスティング環境と利用ライブラリの、CVSS（共通脆弱性評価システム）7.0 以上の脆弱性を期限内に修正する | 公表から修正までの日数                       |
       _UNDECIDED_: ○○ 日以内 | 情報保護。決まるまでは月次点検で件数と経過日数を記録するだけとし、達成・未達を判定しない                 |
+    quote: 決まるまでは月次点検で件数と経過日数を記録するだけとし
     message: "`nfr-sec-012` の基準が `_UNDECIDED_: ○○ 日以内` のままで、決定者と決定期限が書かれていない。確定の担当（Role code）と判断時期を備考に追記すること。"
     message_ja: "`nfr-sec-012` の基準が `_UNDECIDED_: ○○ 日以内` のままで、決定者と決定期限が書かれていない。確定の担当（Role code）と判断時期を備考に追記すること。"
   - id: F002
@@ -123,75 +124,84 @@ findings:
     anchor: >-
       | `nfr-sec-012` | 本番のホスティング環境と利用ライブラリの、CVSS（共通脆弱性評価システム）7.0 以上の脆弱性を期限内に修正する | 公表から修正までの日数                       |
       _UNDECIDED_: ○○ 日以内 | 情報保護。決まるまでは月次点検で件数と経過日数を記録するだけとし、達成・未達を判定しない                 |
+    quote: "_UNDECIDED_: ○○ 日以内"
     message: 脆弱性修正期限の確定が後続の実装・検証の前提になるが、その決定作業の担当と完了時期がない。判断を担当する Role code と、いつまでに基準を確定するかを示すこと。
     message_ja: 脆弱性修正期限の確定が後続の実装・検証の前提になるが、その決定作業の担当と完了時期がない。判断を担当する Role code と、いつまでに基準を確定するかを示すこと。
   - id: F003
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 38
+    anchor: >-
+      | `nfr-sec-005` | タブレットの紛失、またはパスワードの漏えいの疑いに気付いたとき、該当するアカウントを停止する               | 気付いてから停止までの時間                   |
+      15 分以内              | 認可。営業時間外に気付いた場合も同じ基準とする                                                           |
+    quote: 営業時間外に気付いた場合も同じ基準とする
+    message: >-
+      `nfr-sec-005` は営業時間外も含め 15 分以内の停止を求めるが、運用方針では `OPS` に 15 分以内に連絡がつかないときの停止方法が `_UNDECIDED_` で、暫定の扱いでは 15
+      分を超え得る。この未決事項への依存と、超えた場合の判定の扱いを備考に示すこと。
+    message_ja: >-
+      `nfr-sec-005` は営業時間外も含め 15 分以内の停止を求めるが、運用方針では `OPS` に 15 分以内に連絡がつかないときの停止方法が `_UNDECIDED_` で、暫定の扱いでは 15
+      分を超え得る。この未決事項への依存と、超えた場合の判定の扱いを備考に示すこと。
+  - id: F004
     severity: minor
     rule: vp-ba-requirements-completeness
     line: 45
     anchor: >-
       | `nfr-sec-012` | 本番のホスティング環境と利用ライブラリの、CVSS（共通脆弱性評価システム）7.0 以上の脆弱性を期限内に修正する | 公表から修正までの日数                       |
       _UNDECIDED_: ○○ 日以内 | 情報保護。決まるまでは月次点検で件数と経過日数を記録するだけとし、達成・未達を判定しない                 |
+    quote: CVSS（共通脆弱性評価システム）7.0 以上の脆弱性を期限内に修正する
     message: "`nfr-sec-012` は修正までの日数を要求しているが、許容日数が未確定のため利用者が要求充足を確認できない。確定した期限を基準欄へ反映し、暫定の記録のみの扱いを終了すること。"
     message_ja: "`nfr-sec-012` は修正までの日数を要求しているが、許容日数が未確定のため利用者が要求充足を確認できない。確定した期限を基準欄へ反映し、暫定の記録のみの扱いを終了すること。"
-  - id: F004
-    severity: note
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 85
+    anchor: >-
+      `nfr-sec-007` の行は [[specdojo:cbt-contracts-sample|販売管理 CLI 契約一覧]] にある。ほかの要件はまだ行がなく、検証先の `cbt-contracts`
+      は未作成の契約一覧の例である。検証導線は [[specdojo:nfr-index-rulebook|NFR 共通の検証導線]]、テスト名・結果の記録は
+      [[specdojo:cbt-test-code-rulebook|テストの実装の決まり 作成ルール]] に従う。
+    quote: ほかの要件はまだ行がなく、検証先の `cbt-contracts` は未作成の契約一覧の例である
+    message: >-
+      「`nfr-sec-007` の行は契約一覧にあり、ほかの要件の検証先 `cbt-contracts` は未作成」という説明が、直後の導線表の「契約とテスト」2 行と重複している。冒頭の 2
+      文を削り、表にない検証導線とテスト名・結果の記録の規則への参照だけを残すこと。
+    message_ja: >-
+      「`nfr-sec-007` の行は契約一覧にあり、ほかの要件の検証先 `cbt-contracts` は未作成」という説明が、直後の導線表の「契約とテスト」2 行と重複している。冒頭の 2
+      文を削り、表にない検証導線とテスト名・結果の記録の規則への参照だけを残すこと。
+  - id: F006
+    severity: major
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理システム 機密性・安全性要件"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 34%（1,778 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 33%（1,802 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 34%（1,778 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 33%（1,802 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F005
+  - id: F007
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 45
     anchor: >-
       | `nfr-sec-012` | 本番のホスティング環境と利用ライブラリの、CVSS（共通脆弱性評価システム）7.0 以上の脆弱性を期限内に修正する | 公表から修正までの日数                       |
       _UNDECIDED_: ○○ 日以内 | 情報保護。決まるまでは月次点検で件数と経過日数を記録するだけとし、達成・未達を判定しない                 |
+    quote: 公表から修正までの日数
     message: "`nfr-sec-012` の許容日数が未確定で、修正期限の算出や期限超過の判定に使う値を決められない。実装・設定の完了条件として使えるよう、期限値を確定して反映すること。"
     message_ja: "`nfr-sec-012` の許容日数が未確定で、修正期限の算出や期限超過の判定に使う値を決められない。実装・設定の完了条件として使えるよう、期限値を確定して反映すること。"
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 61
     anchor: >-
       | `nfr-sec-011` |
       緊急権限の付与と戻しの時刻を、監査ログで比べる                                                                                                                                                
-      | 緊急権限の使用ごと           | `cbt-contracts` の 本書 / `nfr-sec-011` の行に対応する権限変更記録                              |
+      | 緊急権限の使用ごと           | `cbt-contracts` の 本書 / `nfr-sec-011` の行に対応する権限変更記録                                    |
+    quote: 緊急権限の付与と戻しの時刻を、監査ログで比べる
     message: >-
       `nfr-sec-011`
       は付与から24時間と復旧確認時点の早い方での失効を要求するが、測定方法は付与と戻しの時刻の比較だけである。復旧確認時刻の証跡と照合し、24時間以内でも復旧確認後に権限が残っていた場合を検出できるようにすること。
     message_ja: >-
       `nfr-sec-011`
       は付与から24時間と復旧確認時点の早い方での失効を要求するが、測定方法は付与と戻しの時刻の比較だけである。復旧確認時刻の証跡と照合し、24時間以内でも復旧確認後に権限が残っていた場合を検出できるようにすること。
-  - id: F007
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 60
-    anchor: >-
-      | `nfr-sec-010` |
-      最も古い監査ログの日付を確かめ、管理・運用のアカウントで削除を試して拒否されることを確かめる                                                                                                  
-      | 受入前、月次点検             | `cbt-contracts` の 本書 / `nfr-sec-010` の行の検証結果、`sac-store-sales`、棚卸し記録           |
-    message: >-
-      `nfr-sec-010`
-      はどの主体からも監査ログを削除できないことを要求するが、削除試験は管理・運用のアカウントに限られている。主体表にある店番・保守・本部連携も削除拒否の確認に含め、緊急権限を持つ保守についても削除できないことを確認すること。
-    message_ja: >-
-      `nfr-sec-010`
-      はどの主体からも監査ログを削除できないことを要求するが、削除試験は管理・運用のアカウントに限られている。主体表にある店番・保守・本部連携も削除拒否の確認に含め、緊急権限を持つ保守についても削除できないことを確認すること。
-  - id: F008
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 51
-    anchor: >-
-      | `nfr-sec-001` |
-      ログインせずに記録の画面を開く操作を試す。運用後は、監査ログでアカウントのない操作の件数を数える                                                                                              
-      | 受入前、月次点検             | `cbt-contracts` の 本書 / `nfr-sec-001` の行の検証結果、`sac-store-sales`、棚卸し記録           |
-    message: "`nfr-sec-001` の測定方法には、共有アカウントが存在しないことを確認する手段がない。アカウント一覧と利用者への割当記録を照合し、共有アカウントが作られていないことも判定できるようにすること。"
-    message_ja: "`nfr-sec-001` の測定方法には、共有アカウントが存在しないことを確認する手段がない。アカウント一覧と利用者への割当記録を照合し、共有アカウントが作られていないことも判定できるようにすること。"
   - id: F009
     severity: minor
     rule: vp-qe-verifiability
@@ -199,34 +209,77 @@ findings:
     anchor: >-
       | `nfr-sec-010` |
       最も古い監査ログの日付を確かめ、管理・運用のアカウントで削除を試して拒否されることを確かめる                                                                                                  
-      | 受入前、月次点検             | `cbt-contracts` の 本書 / `nfr-sec-010` の行の検証結果、`sac-store-sales`、棚卸し記録           |
+      | 受入前、月次点検             | `cbt-contracts` の 本書 / `nfr-sec-010` の行の検証結果、`sac-store-sales`、棚卸し記録                 |
+    quote: 管理・運用のアカウントで削除を試して拒否されることを確かめる
+    message: >-
+      `nfr-sec-010`
+      はどの主体からも監査ログを削除できないことを要求するが、削除試験は管理・運用のアカウントに限られている。主体表にある店番・保守・本部連携も削除拒否の確認に含め、緊急権限を持つ保守についても削除できないことを確認すること。
+    message_ja: >-
+      `nfr-sec-010`
+      はどの主体からも監査ログを削除できないことを要求するが、削除試験は管理・運用のアカウントに限られている。主体表にある店番・保守・本部連携も削除拒否の確認に含め、緊急権限を持つ保守についても削除できないことを確認すること。
+  - id: F010
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 51
+    anchor: >-
+      | `nfr-sec-001` |
+      ログインせずに記録の画面を開く操作を試す。運用後は、監査ログでアカウントのない操作の件数を数える                                                                                              
+      | 受入前、月次点検             | `cbt-contracts` の 本書 / `nfr-sec-001` の行の検証結果、`sac-store-sales`、棚卸し記録                 |
+    quote: ログインせずに記録の画面を開く操作を試す
+    message: "`nfr-sec-001` の測定方法には、共有アカウントが存在しないことを確認する手段がない。アカウント一覧と利用者への割当記録を照合し、共有アカウントが作られていないことも判定できるようにすること。"
+    message_ja: "`nfr-sec-001` の測定方法には、共有アカウントが存在しないことを確認する手段がない。アカウント一覧と利用者への割当記録を照合し、共有アカウントが作られていないことも判定できるようにすること。"
+  - id: F011
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 60
+    anchor: >-
+      | `nfr-sec-010` |
+      最も古い監査ログの日付を確かめ、管理・運用のアカウントで削除を試して拒否されることを確かめる                                                                                                  
+      | 受入前、月次点検             | `cbt-contracts` の 本書 / `nfr-sec-010` の行の検証結果、`sac-store-sales`、棚卸し記録                 |
+    quote: 最も古い監査ログの日付を確かめ
     message: 最も古い監査ログの日付だけでは、途中のログが1年未満で消失していても保管要件を満たしたと誤判定し得る。受入前は保持期間の設定を確認し、運用後は保存対象のログが保持期間中に欠落していないことを確認する方法を加えること。
     message_ja: 最も古い監査ログの日付だけでは、途中のログが1年未満で消失していても保管要件を満たしたと誤判定し得る。受入前は保持期間の設定を確認し、運用後は保存対象のログが保持期間中に欠落していないことを確認する方法を加えること。
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-verifiability
     line: 45
     anchor: >-
       | `nfr-sec-012` | 本番のホスティング環境と利用ライブラリの、CVSS（共通脆弱性評価システム）7.0 以上の脆弱性を期限内に修正する | 公表から修正までの日数                       |
       _UNDECIDED_: ○○ 日以内 | 情報保護。決まるまでは月次点検で件数と経過日数を記録するだけとし、達成・未達を判定しない                 |
+    quote: 達成・未達を判定しない
     message: >-
       `nfr-sec-012` は許容日数が未確定で、測定した公表日と修正日から pass / fail
       を判定できない。期限値の確定と検証への反映を完了条件とし、それまでは未判定として扱うことを本文75行の共通判定規則にも対応付けること。
     message_ja: >-
       `nfr-sec-012` は許容日数が未確定で、測定した公表日と修正日から pass / fail
       を判定できない。期限値の確定と検証への反映を完了条件とし、それまでは未判定として扱うことを本文75行の共通判定規則にも対応付けること。
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-qe-verifiability
     line: 52
     anchor: >-
       | `nfr-sec-002` | 会計の途中で 10
       分操作せずに置き、ログアウトしたことと記録が残っていないことを確かめる                                                                                                        
-      | 受入前                       | `cbt-contracts` の 本書 / `nfr-sec-002` の行の検証結果、`sac-store-sales`                      
-      |
+      | 受入前                       | `cbt-contracts` の 本書 / `nfr-sec-002`
+      の行の検証結果、`sac-store-sales`                             |
+    quote: 会計の途中で 10 分操作せずに置き
     message: "`nfr-sec-002` の測定方法は10分でのログアウトだけを確認し、第5章で認める20分の例外期間を扱っていない。例外中は20分の上限と代替統制、例外終了時は10分への復帰を確認する判定時期と記録先を示すこと。"
     message_ja: "`nfr-sec-002` の測定方法は10分でのログアウトだけを確認し、第5章で認める20分の例外期間を扱っていない。例外中は20分の上限と代替統制、例外終了時は10分への復帰を確認する判定時期と記録先を示すこと。"
-  - id: F012
+  - id: F014
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 21
+    anchor: >-
+      | 管理（店主代表）                 | 店番の操作、価格・商品マスタの変更、つけ残高の訂正       |
+      監査ログの削除                                                         |
+    quote: 店番の操作、価格・商品マスタの変更、つけ残高の訂正
+    message: >-
+      運用手順では管理・保守の区分もアカウントを操作できないが、主体の表の「許可しない操作」には管理・保守ともアカウント管理がない。`nfr-sec-003`
+      の母数はこの列だけなので、管理や保守によるアカウント操作が成功しても検出されない。管理と保守の行にアカウントの作成・停止・区分の変更を加えること。
+    message_ja: >-
+      運用手順では管理・保守の区分もアカウントを操作できないが、主体の表の「許可しない操作」には管理・保守ともアカウント管理がない。`nfr-sec-003`
+      の母数はこの列だけなので、管理や保守によるアカウント操作が成功しても検出されない。管理と保守の行にアカウントの作成・停止・区分の変更を加えること。
+  - id: F015
     severity: minor
     rule: vp-qe-kata-conformance
     line: 44
@@ -234,33 +287,52 @@ findings:
       | `nfr-sec-011` | 緊急権限は、付与から 24 時間が過ぎた時点と復旧を確かめた時点の早い方で失効する                             |
       失効の期限を過ぎて残った緊急権限の件数       | 0 件                   |
       認可。延長は「運用方針・設計（権限・アカウント）」の緊急権限の定めに従う                                 |
+    quote: 延長は「運用方針・設計（権限・アカウント）」の緊急権限の定めに従う
     message: >-
       `nfr-sec-011`
       の備考は運用方針の延長例外を参照しており、参照先ではPO承認による24時間の延長を認めているが、第5章にはこの例外がない。rulebookの例外集約要件に従い、対象要件・理由・代替統制・期限・承認者を第5章へ集約すること。
     message_ja: >-
       `nfr-sec-011`
       の備考は運用方針の延長例外を参照しており、参照先ではPO承認による24時間の延長を認めているが、第5章にはこの例外がない。rulebookの例外集約要件に従い、対象要件・理由・代替統制・期限・承認者を第5章へ集約すること。
-  - id: F013
+  - id: F016
     severity: minor
     rule: vp-ops-release-readiness
     line: 45
     anchor: >-
       | `nfr-sec-012` | 本番のホスティング環境と利用ライブラリの、CVSS（共通脆弱性評価システム）7.0 以上の脆弱性を期限内に修正する | 公表から修正までの日数                       |
       _UNDECIDED_: ○○ 日以内 | 情報保護。決まるまでは月次点検で件数と経過日数を記録するだけとし、達成・未達を判定しない                 |
+    quote: 情報保護。決まるまでは月次点検で
     message: ready 化前に解消すべき未決（`nfr-sec-012` の `○○` 日数）の解消条件が書かれていない。暫定運用を終える条件を明記すること。
     message_ja: ready 化前に解消すべき未決（`nfr-sec-012` の `○○` 日数）の解消条件が書かれていない。暫定運用を終える条件を明記すること。
-  - id: F014
+  - id: F017
+    severity: minor
+    rule: vp-ops-operability
+    line: 98
+    anchor: >-
+      | 運用手順         | （なし）                                                                       | `nfr-sec-012`
+      の点検の手順。未決の間は月次点検の記録に残す                                                                                                                     
+      |
+    quote: "`nfr-sec-012` の点検の手順。未決の間は月次点検の記録に残す"
+    message: "`nfr-sec-012` は脆弱性の点検記録を残すだけの暫定運用で、発見後の修正・期限超過時対応を扱う運用文書への導線がない。対応する運用方針・手順の配置予定と、整備までの課題の引継ぎ先を示すこと。"
+    message_ja: "`nfr-sec-012` は脆弱性の点検記録を残すだけの暫定運用で、発見後の修正・期限超過時対応を扱う運用文書への導線がない。対応する運用方針・手順の配置予定と、整備までの課題の引継ぎ先を示すこと。"
+  - id: F018
     severity: minor
     rule: vp-ops-operability
     line: 97
     anchor: >-
-      | 運用手順         | （なし）                                                                       | `nfr-sec-012`
-      の点検の手順。未決の間は月次点検の記録に残す                                              |
-    message: "`nfr-sec-012` は脆弱性の点検記録を残すだけの暫定運用で、発見後の修正・期限超過時対応を扱う運用文書への導線がない。対応する運用方針・手順の配置予定と、整備までの課題の引継ぎ先を示すこと。"
-    message_ja: "`nfr-sec-012` は脆弱性の点検記録を残すだけの暫定運用で、発見後の修正・期限超過時対応を扱う運用文書への導線がない。対応する運用方針・手順の配置予定と、整備までの課題の引継ぎ先を示すこと。"
+      | 運用手順         | [[specdojo:opr-access-control-sample\|運用手順（権限・アカウント）]]           |
+      `nfr-sec-001`・`nfr-sec-004`・`nfr-sec-005`・`nfr-sec-009`〜`nfr-sec-011`
+      の点検と記録の手順                                                                                    |
+    quote: "`nfr-sec-009`〜`nfr-sec-011` の点検と記録の手順"
+    message: >-
+      `nfr-sec-001`・`nfr-sec-009`・`nfr-sec-010`
+      の点検の手順が運用手順（権限・アカウント）にあるとしているが、参照先の月次点検にはアカウントのない操作の計数、照合元との突き合わせ、最古ログの確認と削除試験がない。参照先へ手順を加えるか、未整備の要件として導線を分けて示すこと。
+    message_ja: >-
+      `nfr-sec-001`・`nfr-sec-009`・`nfr-sec-010`
+      の点検の手順が運用手順（権限・アカウント）にあるとしているが、参照先の月次点検にはアカウントのない操作の計数、照合元との突き合わせ、最古ログの確認と削除試験がない。参照先へ手順を加えるか、未整備の要件として導線を分けて示すこと。
 size_metrics:
-  characters: 5306
-  previous_characters: 5309
-  growth_ratio: 1
-  operations_characters: 1778
-  operations_ratio: 0.34
+  characters: 5542
+  previous_characters: 5306
+  growth_ratio: 1.04
+  operations_characters: 1802
+  operations_ratio: 0.33

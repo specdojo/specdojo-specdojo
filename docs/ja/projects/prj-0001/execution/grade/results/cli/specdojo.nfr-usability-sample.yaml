@@ -1,23 +1,23 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-usability-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-usability-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-12-15T10:14:32.901Z"
-graded_by: sol-review-executor
-content_hash: 559647fa391fa4791b596bb37107907de1718afe4fb4b15cb14f19e54875cfd8
+score: 91
+graded_at: "2026-12-17T20:52:22.025Z"
+graded_by: opus-review-executor
+content_hash: d218e46159e81ec2e71581b7327d4232cb55814de8b9fd580a07d844277ab44e
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
-    score: 94
+    score: 100
   planning:
     score: 92
   business:
-    score: 100
+    score: 92
   architecture:
     score: 100
   usability:
@@ -25,13 +25,13 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 83
+    score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -51,8 +51,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -78,11 +78,11 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -104,46 +104,94 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 10
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-po-purpose-alignment
+    line: 39
+    anchor: >-
+      | `nfr-usb-001` | 新任利用者が説明なしで現金会計を終えられる                 | タスク完了率（介助なしで会計確定まで終えた被験者数 ÷
+      被験者数）                           | 80% 以上  | 新任利用者。3
+      品目の明細登録から預かり金入力・会計確定まで                                                       |
+    quote: 新任利用者が説明なしで現金会計を終えられる
+    message: >-
+      上位の `prj-overview-sample` は操作説明なしの必須タスク完了率を店主代表・家族利用者代表とも 100% としているのに対し、`nfr-usb-001` は 80% 以上で pass となる。属性の合う 5
+      名で測る要件と代表者の試行との違いなど、80% とした根拠と上位目標との関係を示す。
+    message_ja: >-
+      上位の `prj-overview-sample` は操作説明なしの必須タスク完了率を店主代表・家族利用者代表とも 100% としているのに対し、`nfr-usb-001` は 80% 以上で pass となる。属性の合う 5
+      名で測る要件と代表者の試行との違いなど、80% とした根拠と上位目標との関係を示す。
+  - id: F002
+    severity: minor
     rule: vp-pm-control-reporting
     line: 29
     anchor: "- _ASSUMPTION_: 画面は 10 インチ前後のタブレットを横向きで使い、ブラウザで表示する。端末の機種は決まっておらず、変わった場合は「操作性要件一覧」の完了時間を測り直す。"
+    quote: 画面は 10 インチ前後のタブレットを横向きで使い
     message: 端末機種の未決定と42行の熟練利用者の90秒という仮定について、確定・検証を追跡する担当 Role code と PJR 登録候補または参照先レコードを示し、測定結果とは別に未決事項として引き継げるようにする。
     message_ja: 端末機種の未決定と42行の熟練利用者の90秒という仮定について、確定・検証を追跡する担当 Role code と PJR 登録候補または参照先レコードを示し、測定結果とは別に未決事項として引き継げるようにする。
-  - id: F002
+  - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 40
+    anchor: >-
+      | `nfr-usb-002` | 会計の誤操作を少なく抑える                                 | 誤操作率（確定後に取消理由「誤登録」で取り消した会計数 ÷
+      確定した全会計数）               | 2% 以下   |
+      新任利用者・熟練利用者の両方。営業日の会計すべて                                                                 |
+    quote: 会計の誤操作を少なく抑える
+    message: >-
+      概要で「会計やつけの誤登録」を防ぐとし、つけの記録も対象業務に含めているが、`nfr-usb-002`
+      の誤操作率は会計だけを数えており、つけの誤登録を測る要件がない。つけの記録の誤操作率を要件として足すか、本書で測らない理由と担保先を示す。
+    message_ja: >-
+      概要で「会計やつけの誤登録」を防ぐとし、つけの記録も対象業務に含めているが、`nfr-usb-002`
+      の誤操作率は会計だけを数えており、つけの誤登録を測る要件がない。つけの記録の誤操作率を要件として足すか、本書で測らない理由と担保先を示す。
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 61
     anchor: 判定者は、測定値が基準を満たせば pass、満たさなければ fail とする。fail の要件は、該当画面を直したあと同じ条件で測り直す。
+    quote: 判定者は、測定値が基準を満たせば pass
     message: 前半の「測定値が基準を満たせば pass、満たさなければ fail」は35行の合否判定の説明と重複するため、判定の説明を一方へまとめ、後半の fail 後の修正・再測定条件は残す。
     message_ja: 前半の「測定値が基準を満たせば pass、満たさなければ fail」は35行の合否判定の説明と重複するため、判定の説明を一方へまとめ、後半の fail 後の修正・再測定条件は残す。
-  - id: F003
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 65
+    anchor: >-
+      `nfr-usb-001`・`nfr-usb-004` の行は [[specdojo:cbt-contracts-sample|販売管理 CLI 契約一覧]] にあり、同じ 3 品目の会計を CLI
+      の操作で測る。ほかの要件はまだ行がなく、検証先の `cbt-contracts` は未作成の契約一覧の例である。各行の正本は本書と要件 ID とする。行の識別は [[specdojo:nfr-index-rulebook|NFR
+      共通の検証導線]]、テスト名・結果と人が行うテストの記録は [[specdojo:cbt-test-code-rulebook|テストの実装の決まり 作成ルール]] に従う。
+    quote: ほかの要件はまだ行がなく、検証先の
+    message: >-
+      契約一覧に `nfr-usb-001`・`nfr-usb-004` の行があり、ほかの要件は未作成の `cbt-contracts` を検証先とする説明が、71・72行の表と重複している。行の有無と検証先は表に任せ、段落には
+      CLI の操作で測ること、正本の所在、記録の決まりへの参照だけを残す。
+    message_ja: >-
+      契約一覧に `nfr-usb-001`・`nfr-usb-004` の行があり、ほかの要件は未作成の `cbt-contracts` を検証先とする説明が、71・72行の表と重複している。行の有無と検証先は表に任せ、段落には
+      CLI の操作で測ること、正本の所在、記録の決まりへの参照だけを残す。
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理システム 操作性要件"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 23%（813 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 21%（813 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 23%（813 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 21%（813 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F004
+  - id: F007
     severity: minor
     rule: vp-dev-change-impact
-    line: 79
+    line: 80
     anchor: 基準値を変えたときは、表の受入条件・契約とテスト・テスト方針を見直す。画面の操作やエラー表示を変えたときは、`nfr-usb-005`・`nfr-usb-006` を測り直す。
+    quote: 画面の操作やエラー表示を変えたときは
     message: >-
       画面の操作変更時に測り直す要件が `nfr-usb-005`・`nfr-usb-006` だけになっているため、会計手順や検索導線の変更で影響を受ける
       `nfr-usb-001`・`nfr-usb-003`・`nfr-usb-004` なども再測定対象として判断する条件を示す。
     message_ja: >-
       画面の操作変更時に測り直す要件が `nfr-usb-005`・`nfr-usb-006` だけになっているため、会計手順や検索導線の変更で影響を受ける
       `nfr-usb-001`・`nfr-usb-003`・`nfr-usb-004` なども再測定対象として判断する条件を示す。
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 56
@@ -151,42 +199,37 @@ findings:
       | `nfr-usb-003` | ユーザビリティテスト。被験者 5 名が登録済みのつけ客 3
       名の残高を確かめ、画面録画から開始と表示の時刻を読む                                                                                                                                         
       | リリース前の受入試験                     | BA・QE |
+    quote: 被験者 5 名が登録済みのつけ客 3 名の残高を確かめ
     message: "`nfr-usb-003` は新任利用者と熟練利用者の双方を対象としているが、被験者5名の属性別人数が未指定のため、両属性を含む構成を明記して測定条件を揃える。"
     message_ja: "`nfr-usb-003` は新任利用者と熟練利用者の双方を対象としているが、被験者5名の属性別人数が未指定のため、両属性を含む構成を明記して測定条件を揃える。"
-  - id: F006
+  - id: F009
     severity: minor
     rule: vp-qe-verifiability
     line: 42
     anchor: >-
       | `nfr-usb-004` | 新任利用者が短い習熟で会計の時間を熟練利用者に近づけられる | 習熟時間（初回の操作から、3 品目の会計を 90 秒以内で 3 回続けて終えるまでの累積操作時間） | 30 分以内 |
       新任利用者。90 秒は熟練利用者の同じ会計の所要時間の目安とする（_ASSUMPTION_）                                    |
+    quote: 新任利用者が短い習熟で会計の時間を熟練利用者に近づけられる
     message: "`nfr-usb-004` の30分以内という基準について、57行の新任利用者3名全員が満たす必要があるのか、平均などの集約値で判定するのか不明なため、被験者間の合否のまとめ方を明記する。"
     message_ja: "`nfr-usb-004` の30分以内という基準について、57行の新任利用者3名全員が満たす必要があるのか、平均などの集約値で判定するのか不明なため、被験者間の合否のまとめ方を明記する。"
-  - id: F007
+  - id: F010
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 75
+    rule: vp-qe-omissions-consistency
+    line: 65
     anchor: >-
-      | テスト方針     | [[specdojo:cbt-policy-sample\|テスト方針]]         | `nfr-usb-005`・`nfr-usb-006`
-      のレビューを「人が確かめるもの」に置く会計の経路（確定前の取消を含む）                                                         |
+      `nfr-usb-001`・`nfr-usb-004` の行は [[specdojo:cbt-contracts-sample|販売管理 CLI 契約一覧]] にあり、同じ 3 品目の会計を CLI
+      の操作で測る。ほかの要件はまだ行がなく、検証先の `cbt-contracts` は未作成の契約一覧の例である。各行の正本は本書と要件 ID とする。行の識別は [[specdojo:nfr-index-rulebook|NFR
+      共通の検証導線]]、テスト名・結果と人が行うテストの記録は [[specdojo:cbt-test-code-rulebook|テストの実装の決まり 作成ルール]] に従う。
+    quote: 同じ 3 品目の会計を CLI の操作で測る
     message: >-
-      参照先の `specdojo:cbt-policy-sample` は販売管理CLIのテスト方針で、「人が確かめるもの」に `nfr-usb-005`・`nfr-usb-006`
-      やGUIの確認操作レビューを定義していないため、対応する方針への参照に直すか、本システム用の方針は未作成であると明示する。
+      本書の対象は販売登録画面だが、`nfr-usb-001`・`nfr-usb-004` の検証先は CLI の操作で測る契約の行だけで、72行の未作成の `cbt-contracts` にもこの2件がない。CLI
+      の合格を画面の合格と読まれないよう、画面で測る行も未作成の契約一覧に置く予定として示すか、CLI の測定で代えられる理由を書く。
     message_ja: >-
-      参照先の `specdojo:cbt-policy-sample` は販売管理CLIのテスト方針で、「人が確かめるもの」に `nfr-usb-005`・`nfr-usb-006`
-      やGUIの確認操作レビューを定義していないため、対応する方針への参照に直すか、本システム用の方針は未作成であると明示する。
-  - id: F008
-    severity: minor
-    rule: vp-ops-operability
-    line: 71
-    anchor: >-
-      | 契約とテスト   | `cbt-contracts`（未作成）                          | 「サービスの品質」の `nfr-usb-001`〜`nfr-usb-006`
-      の各行。自動化する検証の置き場の例は `tests/quality/usability/`、人による確認は「測定・検証方法」の記録先 |
-    message: 人による確認の記録先として「測定・検証方法」を案内しているが、第4章には録画・集計結果・レビュー結果・合否の保存先がないため、これらを要件IDと対応づけて保存する記録先を明示する。未作成なら仮置きであることを示す。
-    message_ja: 人による確認の記録先として「測定・検証方法」を案内しているが、第4章には録画・集計結果・レビュー結果・合否の保存先がないため、これらを要件IDと対応づけて保存する記録先を明示する。未作成なら仮置きであることを示す。
+      本書の対象は販売登録画面だが、`nfr-usb-001`・`nfr-usb-004` の検証先は CLI の操作で測る契約の行だけで、72行の未作成の `cbt-contracts` にもこの2件がない。CLI
+      の合格を画面の合格と読まれないよう、画面で測る行も未作成の契約一覧に置く予定として示すか、CLI の測定で代えられる理由を書く。
 size_metrics:
-  characters: 3521
-  previous_characters: 3428
-  growth_ratio: 1.03
+  characters: 3894
+  previous_characters: 3521
+  growth_ratio: 1.11
   operations_characters: 813
-  operations_ratio: 0.23
+  operations_ratio: 0.21

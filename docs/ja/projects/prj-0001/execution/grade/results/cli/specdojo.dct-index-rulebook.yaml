@@ -1,17 +1,17 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:dct-index-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/dct-index-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 99
-graded_at: "2026-11-15T02:31:48.262Z"
-graded_by: sol-review-executor
-content_hash: 00ccb121a024d498b997f672e123ec588737a2b13eb087e76a256a6432135407
+score: 93
+graded_at: "2026-12-17T20:46:42.059Z"
+graded_by: opus-review-executor
+content_hash: 315c9142b67d216ff6dff48fd43445603c38d7287aca012578b0eb59e9d2b6b0
 categories:
   purpose:
-    score: 88
+    score: 100
   operations:
     score: 100
   planning:
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 83
   consistency:
     score: 100
 viewpoints:
@@ -33,8 +33,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -57,8 +57,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -75,11 +75,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -98,19 +98,72 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-po-decision-readiness
-    line: 76
-    anchor: 対象プロジェクトと予定する成果物セットを確認してからメタ情報を記入する。`size` を変える場合は scaffold の対象範囲を見直す判断として扱い、変更理由を実行記録へ残す。
+    rule: vp-arc-conciseness
+    line: 47
+    anchor: "| `id`     | ○    | 対象プロジェクトを識別し、他プロジェクトの索引との取り違えを防ぐ |"
+    quote: "| `id`     | ○    | 対象プロジェクトを識別し、"
     message: >-
-      Explain how to compare the deliverable sets selected by small, medium, and large, or reference the catalog
-      templates and their min_size rules; the current guidance asks readers to confirm the intended set without
-      identifying where its contents are defined.
+      `id` の説明が「推奨 Frontmatter 項目」の `project_id` の説明と同文で、`id` 固有の情報がない。重複文を削り、値の形
+      `＜project-id＞:dct-index`(「ファイル命名・ID規則」を参照)だけを示す。
     message_ja: >-
-      Explain how to compare the deliverable sets selected by small, medium, and large, or reference the catalog
-      templates and their min_size rules; the current guidance asks readers to confirm the intended set without
-      identifying where its contents are defined.
+      `id` の説明が「推奨 Frontmatter 項目」の `project_id` の説明と同文で、`id` 固有の情報がない。重複文を削り、値の形
+      `＜project-id＞:dct-index`(「ファイル命名・ID規則」を参照)だけを示す。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 124
+    anchor: "| 実在しないドメインを宣言する                         | 生成リンクの参照先を作れないため                   |"
+    quote: 実在しないドメインを宣言する
+    message: >-
+      宣言ドメインと実在ドメインを一致させる判断が、「全体方針」、「ドメイン項目」の `domain`
+      の行、禁止事項の2行(実在しない宣言・宣言の省略)で繰り返されている。禁止事項の2行を「宣言と実在のドメイン集合を食い違わせる」の1行へまとめ、理由を併記すれば判断情報は失われない。
+    message_ja: >-
+      宣言ドメインと実在ドメインを一致させる判断が、「全体方針」、「ドメイン項目」の `domain`
+      の行、禁止事項の2行(実在しない宣言・宣言の省略)で繰り返されている。禁止事項の2行を「宣言と実在のドメイン集合を食い違わせる」の1行へまとめ、理由を併記すれば判断情報は失われない。
+  - id: F003
+    severity: minor
+    rule: vp-dev-testability
+    line: 108
+    anchor: "- ドメインの追加・削除・改名時は、索引とドメイン正本を同じ変更で整合させ、schema 検証・`catalog validate`・`catalog build` 後の「生成ビューの確認要件」で確かめる。"
+    quote: schema 検証・`catalog validate`・`catalog build` 後の
+    message: >-
+      確認手順の `catalog build` は CLI のヘルプに出ない内部入口で、参照先のコマンドリファレンス「catalog / deliverable」の表には `build —only catalog`
+      だけが載り、利用者にはこちらを使うと定めている。読み手が構文を引けないため、`build —only catalog` に直す(「全体方針」の `catalog build` も同様)。
+    message_ja: >-
+      確認手順の `catalog build` は CLI のヘルプに出ない内部入口で、参照先のコマンドリファレンス「catalog / deliverable」の表には `build —only catalog`
+      だけが載り、利用者にはこちらを使うと定めている。読み手が構文を引けないため、`build —only catalog` に直す(「全体方針」の `catalog build` も同様)。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 84
+    anchor: >-
+      - 分類の正本は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]
+      の文書構成図とする。ルートグループはプロジェクト成果物とプロダクト成果物のような文書分類、サブグループは構成図が示す論理的なまとまり（要件〜設計、品質保証、運用など）に対応させる。
+    quote: 分類の正本は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] の文書構成図とする
+    message: >-
+      分類の正本を構成ガイドの「文書構成図」に限っているが、図には sample が宣言する `current-state`・`glossary` や、template のある `impact-analysis`
+      に当たる枠がなく、図だけでは所属を決められない。構成ガイドの「ドキュメントの分類」とディレクトリ構成も根拠に含めるか、図に枠がないドメインの決め方を足す。
+    message_ja: >-
+      分類の正本を構成ガイドの「文書構成図」に限っているが、図には sample が宣言する `current-state`・`glossary` や、template のある `impact-analysis`
+      に当たる枠がなく、図だけでは所属を決められない。構成ガイドの「ドキュメントの分類」とディレクトリ構成も根拠に含めるか、図に枠がないドメインの決め方を足す。
+  - id: F005
+    severity: minor
+    rule: vp-ux-readability
+    line: 11
+    anchor: "- 各ドメインの成果物定義は `dct-<domain>.yaml` に置き、索引には表示名・概要・順序・グループだけを置く。"
+    quote: 各ドメインの成果物定義は `dct-<domain>.yaml` に置き
+    message: >-
+      各ドメインの成果物定義は `dct-＜domain＞.yaml` に置くと書くだけで、その書き方を定める `specdojo:dct-rulebook`
+      への参照が本文のどこにもない。索引とドメイン正本を同時に直す読者が次に読む文書へ進めるよう、この行に wikilink を足す。
+    message_ja: >-
+      各ドメインの成果物定義は `dct-＜domain＞.yaml` に置くと書くだけで、その書き方を定める `specdojo:dct-rulebook`
+      への参照が本文のどこにもない。索引とドメイン正本を同時に直す読者が次に読む文書へ進めるよう、この行に wikilink を足す。
+size_metrics:
+  characters: 4125
+  operations_characters: 0
+  operations_ratio: 0

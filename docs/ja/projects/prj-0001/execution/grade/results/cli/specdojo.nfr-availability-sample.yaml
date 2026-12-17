@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:nfr-availability-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-availability-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 100
-graded_at: "2026-12-15T16:17:13.821Z"
-graded_by: sol-review-executor
-content_hash: 2788d26f9cc0882712abe2eb5a6e08a162db7a1882bdff5eb359fb3087a3f1d6
+verdict: needs-work
+score: 88
+graded_at: "2026-12-17T20:51:08.649Z"
+graded_by: opus-review-executor
+content_hash: 4e49d237d6b0877732e1c855d47e1244415ba27881a840a63db607eb90d07f7c
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 75
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -72,20 +72,20 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 4
     score: 100
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -103,24 +103,106 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 0
-  note: 1
+  major: 1
+  minor: 6
+  note: 0
 findings:
   - id: F001
-    severity: note
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 51
+    anchor: >-
+      | `nfr-avl-003` |
+      起点は復元に使ったバックアップの取得完了時刻（バックアップの実行ログ）、終点は障害が起きた時刻（障害記録）とし、その差を測る。暫定の判定は、復元した最新の日次締めの記録の対象日が前日（休業日の翌日は直前の営業日）以降で、締めが完了しており、締めまでの販売件数・つけ残高の合計・商品ごとの在庫数が照合先と一致すれば合格とする。最新の販売の時刻は判定に使わない。照合先は、販売件数・つけ残高は本番の復元では日次締めの記録の値、演習では本番のデータ、在庫数はどちらも日次締めの記録に残る、在庫の調整を終えた後の商品ごとの在庫数とする（_ASSUMPTION_:
+      調整後の在庫数は日次締めの記録に残り、バックアップは調整を終えた後に取る）（[[specdojo:opr-backup-restore-sample\|バックアップ確認・リストア]]
+      の復元と演習の判定基準と同じ）。演習では障害が起きないため、差は測らず暫定の判定だけを行う | 演習ごと・障害ごと | 受入前の復元試験、運用後は月次点検         |
+    quote: 照合先は、販売件数・つけ残高は本番の復元では日次締めの記録の値
+    message: >-
+      `nfr-avl-003`
+      の照合先の細目（本番と演習の別、在庫の調整後の値、バックアップの取得順）は、運用手順「バックアップ確認・リストア」の復元の手順と演習の判定基準の再掲である。本書には起点・終点と暫定の合格条件だけを残し、照合先の細目は参照に置き換える。
+    message_ja: >-
+      `nfr-avl-003`
+      の照合先の細目（本番と演習の別、在庫の調整後の値、バックアップの取得順）は、運用手順「バックアップ確認・リストア」の復元の手順と演習の判定基準の再掲である。本書には起点・終点と暫定の合格条件だけを残し、照合先の細目は参照に置き換える。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 30
+    anchor: ホスティング環境と店舗の回線が稼働率の基準と整合するかは、「未決事項」に置く。
+    quote: ホスティング環境と店舗の回線が稼働率の基準と整合するかは
+    message: 直前の表の「ホスティング環境の停止」の行が SLA を「未決事項」へ送っており、未決事項の章にも SLA と稼働率の整合の扱いがある。この一文は同じ案内の繰り返しなので、表の行にまとめて削る。
+    message_ja: 直前の表の「ホスティング環境の停止」の行が SLA を「未決事項」へ送っており、未決事項の章にも SLA と稼働率の整合の扱いがある。この一文は同じ案内の繰り返しなので、表の行にまとめて削る。
+  - id: F003
+    severity: major
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理システム 可用性要件"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 37%（1,705 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 35%（1,705 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 37%（1,705 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 35%（1,705 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F004
+    severity: minor
+    rule: vp-dev-testability
+    line: 63
+    anchor: >-
+      | 契約とテスト   | `cbt-contracts`（未作成）                                                      | 「サービスの品質」の
+      `nfr-avl-001`〜`nfr-avl-003` の各行（`nfr-avl-001` は基準が決まってから足す）。自動化する検証の置き場の例は
+      `tests/quality/availability/`、人による確認は「測定・検証方法」の記録先 |
+    quote: 人による確認は「測定・検証方法」の記録先
+    message: >-
+      人による確認の置き場を「測定・検証方法」の記録先としているが、その表で結果の記録先が分かるのは障害記録だけである。`nfr-avl-002` の復旧試験と `nfr-avl-003`
+      の復元試験・月次演習の結果をどこに残すかが読めないため、記録先（復元演習の記録など）を測定方法の表に足すか、ここに直接書く。
+    message_ja: >-
+      人による確認の置き場を「測定・検証方法」の記録先としているが、その表で結果の記録先が分かるのは障害記録だけである。`nfr-avl-002` の復旧試験と `nfr-avl-003`
+      の復元試験・月次演習の結果をどこに残すかが読めないため、記録先（復元演習の記録など）を測定方法の表に足すか、ここに直接書く。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 49
+    anchor: >-
+      | `nfr-avl-001` | 稼働率 =（対象時間 − 停止時間）÷
+      対象時間。対象時間は「適用範囲・除外条件」の対象時間帯の合計とする。停止時間は、監視が無応答だった時間と、記録できなかったとして店番担当が障害記録に残した時間を合わせ、重なりは 1
+      回と数える                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+      | 暦月               | 月次の運用レビュー                         |
+    quote: 記録できなかったとして店番担当が障害記録に残した時間
+    message: 停止時間を「記録できなかった」時間とするだけで、販売・在庫・つけの一部だけが記録できない場合や、概要で対象業務とした在庫確認・残高確認だけができない場合に停止と数えるかが決まっていない。集計者によって稼働率が変わるため、どの機能が使えないときを停止とするかを明記する。
+    message_ja: 停止時間を「記録できなかった」時間とするだけで、販売・在庫・つけの一部だけが記録できない場合や、概要で対象業務とした在庫確認・残高確認だけができない場合に停止と数えるかが決まっていない。集計者によって稼働率が変わるため、どの機能が使えないときを停止とするかを明記する。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 52
+    anchor: >-
+      | `nfr-avl-004` | 復旧後、気付いた直後からの紙の控えの全件について、通し番号とシステムに登録された記録を一対一に突き合わせ、未転記と重複が 0
+      件で、件数・金額も一致することを判定とする                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+      | 停止ごと           | 復旧後の最初の日次締め                     |
+    quote: 復旧後、気付いた直後からの紙の控えの全件について
+    message: >-
+      `nfr-avl-004` の判定時期は実際の停止の後だけで、受入前の確認がない。関連ドキュメント導線では `sac-availability` が `nfr-avl-004` の合否も判定するとしており、関連するテストの
+      sample はリリース前を手順の模擬の記録で見るとしている。受入前は切替・転記・照合の模擬で確かめることを判定時期に足す。
+    message_ja: >-
+      `nfr-avl-004` の判定時期は実際の停止の後だけで、受入前の確認がない。関連ドキュメント導線では `sac-availability` が `nfr-avl-004` の合否も判定するとしており、関連するテストの
+      sample はリリース前を手順の模擬の記録で見るとしている。受入前は切替・転記・照合の模擬で確かめることを判定時期に足す。
+  - id: F007
+    severity: minor
+    rule: vp-ux-readability
+    line: 51
+    anchor: >-
+      | `nfr-avl-003` |
+      起点は復元に使ったバックアップの取得完了時刻（バックアップの実行ログ）、終点は障害が起きた時刻（障害記録）とし、その差を測る。暫定の判定は、復元した最新の日次締めの記録の対象日が前日（休業日の翌日は直前の営業日）以降で、締めが完了しており、締めまでの販売件数・つけ残高の合計・商品ごとの在庫数が照合先と一致すれば合格とする。最新の販売の時刻は判定に使わない。照合先は、販売件数・つけ残高は本番の復元では日次締めの記録の値、演習では本番のデータ、在庫数はどちらも日次締めの記録に残る、在庫の調整を終えた後の商品ごとの在庫数とする（_ASSUMPTION_:
+      調整後の在庫数は日次締めの記録に残り、バックアップは調整を終えた後に取る）（[[specdojo:opr-backup-restore-sample\|バックアップ確認・リストア]]
+      の復元と演習の判定基準と同じ）。演習では障害が起きないため、差は測らず暫定の判定だけを行う | 演習ごと・障害ごと | 受入前の復元試験、運用後は月次点検         |
+    quote: 起点は復元に使ったバックアップの取得完了時刻
+    message: >-
+      `nfr-avl-003` の 1
+      つのセルに、起点・終点、暫定の合格条件、照合先の場合分け、仮説、演習時の例外が続けて書かれ、括弧も重なっている。初見の読者は合格条件を拾いにくいため、合格条件を表の外の箇条書きに分け、セルには測り方の要点だけを残す。
+    message_ja: >-
+      `nfr-avl-003` の 1
+      つのセルに、起点・終点、暫定の合格条件、照合先の場合分け、仮説、演習時の例外が続けて書かれ、括弧も重なっている。初見の読者は合格条件を拾いにくいため、合格条件を表の外の箇条書きに分け、セルには測り方の要点だけを残す。
 size_metrics:
-  characters: 4622
-  previous_characters: 4552
-  growth_ratio: 1.02
+  characters: 4812
+  previous_characters: 4622
+  growth_ratio: 1.04
   operations_characters: 1705
-  operations_ratio: 0.37
+  operations_ratio: 0.35

@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T20:32:03Z"
   due_on: null
-  block_reason: "parent validation failed: cli:typecheck"
   derived_from:
     - PJR-CFND
 ---

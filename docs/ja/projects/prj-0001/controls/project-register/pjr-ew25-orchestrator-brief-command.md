@@ -44,6 +44,11 @@ specdojo:
 - `--format json` の形をコマンドリファレンスに書き、スキーマ（`docs/specdojo/schemas/v1/` に置く）で検査するテストを足す。段階 0〜3 と各注意の単体テスト、空のリポジトリから段階 0→1→2→3 へ進める結合テストを足す。
 - `CHANGELOG.md` は変えず、対応結果の「CHANGELOG に書く事項」に文案を書く。保護された設定は変えない。型検査・テスト・lint は親の検証で通す。
 
+- 2 回目の実行（2026-12-19、オーケストレーターの確かめで見つけた点）:
+  - `config set-user --nickname` は、人の名簿（`members_path`）の nickname・alias だけを受け付ける。agent の名簿（`agent-members.yaml`）の nickname は誤りにする。誤りの文に名簿の全員を並べず、人の nickname だけを示す。`brief` の nickname の確かめも同じにする。
+  - `review` の注意に添えるコマンドを、`review` の項目を読めるものにする（例: `npx specdojo register list --project <id> --status review`。今あるコマンドで足りなければ一覧のファイル `generated/pjr-index.md` を示す）。`register build` は勧めない。
+  - 上の 2 点の単体テストを足す。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                                  | 担当 | 状態 | メモ                                                                                |

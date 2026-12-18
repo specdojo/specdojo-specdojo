@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-18T23:18:08Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T23:18:46Z"
+  conclusion: issue だけを受け、PR は今は受けない。README・CONTRIBUTING・PR テンプレートに書き、GitHub で PR を collaborator に限る。
 ---
 
 # PJR-CTQ6 外からの貢献は issue だけを受け、Pull Request は今は受けない

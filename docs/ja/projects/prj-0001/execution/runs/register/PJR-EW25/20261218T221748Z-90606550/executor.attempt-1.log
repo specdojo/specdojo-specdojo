@@ -1,0 +1,49 @@
+`specdojo orchestrator brief` とニックネームを書く `config set-user` を cli に足しました。ただし、親の検証として行う型検査・テスト全体・lint はまだ流れていないため、完了の判定はその結果次第です。作業内容の表の 7 行目は理由を書いて `open` のまま残しています。
+
+**`orchestrator brief` の動き（PJR-EVNR の 1-A・2-A・4-A どおり）**
+- **段階:** 0 未設定 → 1 統合ブランチが無い → 2 登録簿が空 → 3 運用中、の順に判定し、最初に当たるものを返します。
+- **注意:** 段階とは別に、開いている handoff・受信箱・お知らせ・古い配布の写しなど 10 種類を決まった順で並べ、それぞれに勧めるコマンドを 1 つ付けます。
+- **次の一手:** 段階 0〜2 ではその段階を進める一手、段階 3 では注意の先頭を返します。注意が無ければ `register changes` を勧めます。
+- **読むだけ:** ファイル・ブランチ・`register changes` のカーソルは変えません。設定が読めないとき（`register_sync` が残るなど）も止まらず、段階 0 と設定の誤りの注意を返して終了コード 0 で終わります。
+- **出力:** `--format json` の形はスキーマ `docs/specdojo/schemas/v1/orchestrator-brief.schema.yaml` に置きました。
+
+**ニックネーム**
+- 手元の設定に `user.nickname` を足しました。名簿の人・agent の nickname か別名でなければ設定の誤りになり、`sync_worktree_root` と同じく作業用 worktree 自身の設定ファイルには書けません。
+- 書くコマンドの名前は `config set-user --nickname <name>` に決めました。名簿は共有の設定から検査せずに読むので、誤った名前が残っていても書き直せます。
+
+**確かめたこと（いずれも通過）**
+- 新しい単体テスト（`brief` 23 件、ニックネーム 9 件）。
+- 空のリポジトリから段階 0→1→2→3 へ進める結合テスト 3 件。各段で作業ツリー・ブランチ・カーソルが変わらないことも確かめています。
+- 既存の `tests/src/shared`・`tests/src/doctor`・`tests/src/orchestrator` の単体テスト 896 件。
+- eslint・prettier・markdownlint。eslint の警告 1 件（`applyLocalConfigs` が長すぎる）は前からあるものです。
+
+**判断して決めたこと**（個票に _ASSUMPTION_ として記録済み）
+- `project_register_path` が無いときや登録簿のディレクトリが無いときも段階 2 とし、次の一手を `register scaffold` にしました。
+- agent の実行の設定が無いかどうかは、`run.exec_defaults`（既定 `.specdojo/exec-defaults.yaml`）と `agent_members_path` のファイルの有無で見ます。
+- ニックネームが無いという注意を設定の誤りの次に置き、段階 3 ではまず誰が使っているかを聞く一手になるようにしました。
+
+`CHANGELOG.md` は変えておらず、文案は個票の「CHANGELOG に書く事項」に書きました。
+
+**変更したファイル**
+- cli:
+  - `src/orchestrator/brief.ts`（新規）
+  - `src/commands/orchestrator-brief.ts`（新規）
+  - `src/commands/orchestrator.ts`
+  - `src/shared/local-config.ts`
+  - `src/shared/local-user-config.ts`（新規）
+  - `src/shared/specdojo-config.ts`
+  - `src/shared/specdojo-config-commands.ts`
+  - `docs/specdojo/schemas/v1/orchestrator-brief.schema.yaml`（新規）
+  - `docs/ja/specdojo/references/command-reference.md`
+  - `docs/ja/specdojo/references/specdojo-config-reference.md`
+  - `tests/src/orchestrator/brief.test.ts`（新規）
+  - `tests/src/orchestrator/brief.integration.test.ts`（新規）
+  - `tests/src/shared/local-user-config.test.ts`（新規）
+- project:
+  - `docs/ja/projects/prj-0001/controls/project-register/pjr-ew25-orchestrator-brief-command.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added `specdojo orchestrator brief [--project <id>] [--format text|json]` to cli. It returns stages 0-3, cautions with one recommended command each, and one next step; it only reads and returns stage 0 with a config-error caution when the config cannot be loaded. Also added the local-only key `user.nickname`, checked against the member rosters, and the command `config set-user --nickname <name>`, plus the JSON schema, unit and integration tests, and the command and config references. CHANGELOG wording is in the ticket. Type checks, the full test suites and lint are left to the parent validations.","handoff":["Decided the command that writes the nickname: `specdojo config set-user --nickname <name>` (with `--dry-run`). It writes `user.nickname` into the main working tree's `.specdojo/specdojo.local.config.json` and keeps the file's other keys.","_ASSUMPTION_: stage 2 also applies when `project_register_path` is unset or the register directory is missing; its next step is `register scaffold`. `missing-exec-settings` checks whether `run.exec_defaults` (default `.specdojo/exec-defaults.yaml`) and `agent_members_path` (default `.specdojo/agent-members.yaml`) exist. `missing-nickname` comes right after `config-error` in the caution order.","Write the CHANGELOG entries from the wording in the ticket's 「CHANGELOG に書く事項」 section (two Added entries). `CHANGELOG.md` is unchanged.","Work-table row 7 (type checks, full test suites, lint) stays `open` until the parent validations pass.","`project/docs/.../execution/runs/register/PJR-EW25/.../pipeline-state.json` was changed by the runner, not by the executor."],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/orchestrator/brief.test.ts","status":"passed","summary":"23 tests passed (stages 0-3, every caution kind, next-step choice, schema validation, text format)"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/shared/local-user-config.test.ts","status":"passed","summary":"9 tests passed (user.nickname validation and config set-user)"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/orchestrator/brief.integration.test.ts","status":"passed","summary":"3 tests passed (empty repository advancing through stages 0 to 3, remote-tracking branch, unloadable config); the working tree, refs and register changes cursor stay unchanged"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/shared tests/src/doctor tests/src/orchestrator","status":"passed","summary":"51 files, 896 tests passed (regression check of the related areas)"},{"command":"npx eslint (changed cli src and test files)","status":"passed","summary":"0 errors; one existing max-lines warning on applyLocalConfigs"},{"command":"npx prettier --write / --check (changed cli files and project ticket)","status":"passed","summary":"Formatted"},{"command":"npx markdownlint-cli2 (cli command-reference.md, specdojo-config-reference.md, project ticket)","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","reason":"The project repository's package.json has no validate:history-links script (npm reports Missing script)"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

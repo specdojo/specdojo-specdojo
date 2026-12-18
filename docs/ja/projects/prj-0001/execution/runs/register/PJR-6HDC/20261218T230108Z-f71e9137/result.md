@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-6HDC
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-6HDC/20261218T230108Z-f71e9137/plan.md
   started_at: "2026-12-18T23:01:24.283Z"
-  completed_at: "2026-12-18T23:22:45.081Z"
+  completed_at: "2026-12-18T23:47:33.029Z"
   agent: opus-executor
-  block_reason: "integrate failed: cli: cli: commit failed: test: FAIL  /unit/ tests/src/shared/git-environment-isolation.test.ts > git 起動の環境隔離 > TypeScript から git を起動する箇所はすべて gitEnvironment() を使う; tests/fixtures/d.ya…"
 ---
 
 # Edit Result
@@ -49,3 +48,20 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-6HDC` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch                     | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | -------------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-6HDC` | `cli`      | `feature/prj-0001/runner-empty-commit` | `exec/prj-0001-PJR-6HDC` | merged    | not applicable | `bef5fde7f132a0ee52ef4ef6ef8b1639731d039b` | 2026-12-18T23:56:27.878Z |
+| `prj-0001:PJR-6HDC` | `vscode`   | `develop`                              | `exec/prj-0001-PJR-6HDC` | unchanged | not applicable | not applicable (no changes)                | 2026-12-18T23:56:27.878Z |
+
+<!-- markdownlint-enable MD013 -->

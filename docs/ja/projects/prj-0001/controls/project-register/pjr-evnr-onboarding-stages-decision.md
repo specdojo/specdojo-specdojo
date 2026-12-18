@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-18T12:59:24Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T22:13:47Z"
+  conclusion: 段階 4 つ（未設定・ブランチ無し・登録簿が空・運用中）と注意、orchestrator brief、init は provider とニックネームの 2 問、初めて来た人は起動時に聞いて手元の設定に覚える（1-A・2-A・3-A・4-A）
   derived_from:
     - PJR-5XXE
 ---

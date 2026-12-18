@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-yzev-distributed-files-drift
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-18T13:31:46Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T14:39:22Z"
+  conclusion: specdojo update は、上げる先の版の before_update のお知らせを入れる前に評価し、当てはまれば手順と戻し方を示して止まる（register-sync-removal-0-19 に付けた）。init・config scaffold・update は配った写しを .specdojo/distributed-files.json に記録し、update と doctor が同じ版でも手を加えた写しを見分ける。更新の後に Next steps を示す。0.18.0 の update では防げないため、リリースノートで先に npx specdojo@0.19.0 update を流すよう書く。
 ---
 
 # PJR-YZEV specdojo update を見直す（入れる前の移行の確かめ、配った写しの記録、更新の後の案内）

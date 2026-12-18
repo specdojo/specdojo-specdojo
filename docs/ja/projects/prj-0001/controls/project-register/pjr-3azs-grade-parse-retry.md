@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3azs-grade-parse-retry
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T13:32:03Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T14:11:29Z"
+  conclusion: grade run は、agent の出力が読み取れない（解析の誤りで issue の path が $analysis そのもの）ときだけ、その文書を 1 回やり直す。観点の誤り・agent の失敗・rate limit はやり直さない。やり直しは state の retries と executor-output.attempt-N.txt に残る。
 ---
 
 # PJR-3AZS 採点の agent の出力が読み取れなかったとき、その文書だけを自動でやり直す

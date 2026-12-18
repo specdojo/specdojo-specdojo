@@ -77,6 +77,8 @@ exec-recover・criteria-writing・close-check の雛形に、古いテストで�
 
 オーケストレーターの確かめ（2026-12-18 夜）: run は success だったが、cli の feature/prj-0001/skills-lessons-0-19 の 2 つの commit（80a9c00・08c9fba）は中身が空だった。cli では配布の skill の正本が `.agents/skills`（保護された設定）で、`templates/agent-skills` はその写しを pre-commit の `orchestrator-sync`（`npm run orchestrator:sync`）が作り直す。executor が写しだけを直したため、commit の時に写しが正本の内容へ戻った。直しは cli の `.agents/skills` の正本に当てる必要があり、保護された設定のため、オーケストレーターが feature ブランチで案を作り、indie の承認のあとに取り込む。prj-0001-release（specdojo-specdojo の .agents/skills）も同じく indie の承認のあとに反映する。
 
+オーケストレーターの対応（2026-12-18 夜）: 完了条件の直しのうち 3 つの skill（exec-recover に 2 行、criteria-writing に 3 点、close-check に 2 点）を、cli の正本 `.agents/skills` に当てた（cli の feature/prj-0001/skills-lessons-source、a5d12fa と写しの fe841a9）。正本と `templates/agent-skills` はバイト一致。`templates/claude/skills` は本文を持たない入口のため変わらない。`specdojo-onboarding` には `register_sync` が無く、変えない。正本は保護された設定のため、cli develop への取り込みは indie の承認を待つ。`prj-0001-release`（specdojo-specdojo）の 2 点も承認のあとに反映する。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-index|プロジェクト登録簿]]

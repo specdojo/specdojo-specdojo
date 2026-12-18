@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-18T12:48:06.117Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `cli:test-docs` で、`tests/src/exec/run-records.test.ts` の「keeps the full docs-structure-guide layout tree aligned with the path module」が落ちた。ドキュメント構成ガイドの実行管理の章を外したため、実行記録の配置の木がこのガイドに無くなった。これは完了条件どおりの変更なので、ガイドに木を戻さず、テストの `it.each` の対象から `docs-structure-guide` を外し、`plan-result-lifecycle-guide` だけを確かめる形にする。`plan-result-lifecycle-guide` に同じ木と出どころ（`register`・`schedule`・`job`）の説明があることを確かめる。直した理由を個票の対応結果に書く。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-18T22:58:16Z"
   due_on: "2026-12-24"
+  block_reason: "integrate failed: cli: cli: commit failed: test: FAIL  /unit/ tests/src/shared/git-environment-isolation.test.ts > git 起動の環境隔離 > TypeScript から git を起動する箇所はすべて gitEnvironment() を使う; tests/fixtures/d.ya…"
   derived_from:
     - PJR-E360
 ---

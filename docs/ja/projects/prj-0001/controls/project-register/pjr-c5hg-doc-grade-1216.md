@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: doc-grade-1216
-  item_status: open
+  item_status: done
   priority: high
   owner: BA
   registered_at: "2026-12-16T14:42:34Z"
   due_on: null
+  completed_at: "2026-12-18T11:14:14Z"
+  conclusion: guide・standard・reference・philosophy の 50 件がすべて pass になり、手直しと採点し直しの仕組みが cli develop に入った
   commit_type: docs
   commit_scope: guides
 ---

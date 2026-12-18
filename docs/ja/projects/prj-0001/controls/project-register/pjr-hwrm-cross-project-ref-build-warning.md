@@ -39,7 +39,7 @@ register build が derived_from・depends_on の他の project の項目を、�
 
 | No  | 作業                                                            | 担当                  | 状態 | メモ                                                                                                                                                     |
 | --- | --------------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 別の project の項目を同期ブランチも含めて探す                   | executor              | done | `derived_from` は `configuredItemIds`、`depends_on` は `registerRefsItemsLoader` で `existingRegisterRefs` の和を読む                                    |
+| 1   | 別の project の項目を同期ブランチも含めて探す                   | executor              | done | -                                                                                                                                                        |
 | 2   | 一覧の作成で、別の project の項目が見つからないときは警告にする | executor              | done | `validateDerivedFromDocs`・`validateRegisterDependencyDocs` で `WARN:` を出して続ける。add / update は拒否のまま。設定に無い project は build でもエラー |
 | 3   | 単体テスト・リファレンス・ガイド・CHANGELOG を更新する          | executor              | done | テストの実行は親の検証で行う                                                                                                                             |
 | 4   | cli develop へ取り込み、文書サイトのビルドが通ることを確かめる  | specdojo-orchestrator | open | executor の範囲外。取り込みと workflow の再実行はオーケストレーターが行う                                                                                |

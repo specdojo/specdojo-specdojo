@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: specdojo-orchestrator
   registered_at: "2026-12-13T00:16:32Z"
+  completed_at: "2026-12-18T22:15:55Z"
+  conclusion: inbox-triage は agent で 1 件の仕分けが許された記録だけで終わることを確かめた。prj-0001 では使わず、オーケストレーターがセッションの始めと作業の区切りに仕分ける（常時起動の運用）。
   derived_from:
     - PJR-H9JD
 ---

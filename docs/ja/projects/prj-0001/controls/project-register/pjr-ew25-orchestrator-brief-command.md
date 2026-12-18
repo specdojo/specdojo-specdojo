@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ew25-orchestrator-brief-command
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-18T12:59:53Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T23:32:04Z"
+  conclusion: specdojo orchestrator brief（段階 0〜3・注意・次の一手、--format json）と、手元の設定の user.nickname・config set-user を足した。
   derived_from:
     - PJR-5XXE
   depends_on:

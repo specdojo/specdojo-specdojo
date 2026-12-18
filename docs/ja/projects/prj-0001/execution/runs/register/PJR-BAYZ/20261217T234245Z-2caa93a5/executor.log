@@ -1,0 +1,36 @@
+`grade` で、guide・standard・reference・philosophy を文書を並べずに種類でまとめて選べるようにしました（cli）。grade の単体テストは全件通りましたが、プロジェクトの実物のカタログで CLI を流す確認はまだです。この sandbox では実行に承認が要ったためです。
+
+**変えたこと**
+- **メタ情報のない文書で止まらない:** `--target deliverable` でカタログから自動で選ぶとき、`specdojo:` のメタ情報を持たない文書（`typescript.instructions.md` など）は `grade: skipped <path>: ...` と警告して飛ばし、残りを選びます。`--path` で明示したときは今までどおりエラーで止まります。`--target kata` の選び方は変えていません。
+- **`--doc-type <type>`（新しい引数）:** `specdojo.type` が一致する文書だけに絞り、非推奨の文書は選びません。`--doc-type guide,standard,reference,philosophy --changed-only` で、本文が変わったものと記録のないものを選べます。
+  - job の入力でなく `grade` の引数にしたのは、選び方の決まりを CLI の 1 か所に置き、手動の実行・job・routine で同じ結果にするためです。この理由は個票にも書きました。
+- **`--standard-changed`（新しい引数）:** `<type>-authoring-standard.md` が採点の後に変わった文書を選びます。
+  - 判定は日時でなく中身の hash で、`grade apply` が採点結果の記録（`source_hashes`）に `authoring-standard` として標準の hash を残します。
+  - 今ある採点結果にはこの記録がないため、初回は対象の種類の採点済みの文書がすべて選ばれます。
+- **1 回の上限:** 今の `grade run --limit` で足りるため、引数は足していません。
+- **再開:** `grade run` は、新しい 2 つの引数を指定したときだけ再開の照合に含めます。この版より前に始めた run も、同じ `--run-id` で再開できます。
+- **ドキュメント:** コマンドリファレンスの `grade` の節を実装に揃え、「guide などは `--path` が要る」という古い記述を直しました。
+
+**個票に書いたこと**
+- 作業内容の表は、1 行目を `done` にしました。2 行目（オーケストレーターの確認と取り込み）は理由を添えて `open` のままです。
+- 定期の採点の定義案も書きました。`job-grade-deliverable` に入力 `doc_types`・`standard_changed` を足し、新しい routine `rtn-grade-framework-docs` は `enabled: false`、評価者は未定のままです。job と routine のファイルは変えていません。
+- CHANGELOG に書く事項（Added 2 件・Fixed 1 件）も書きました。`CHANGELOG.md` と `package.json` は変えていません。
+
+**確認したこと**
+- `npx vitest run tests/src/grade/triggers.test.ts`: 27 件すべて通過（足したテスト 7 件を含む）。
+- `npx vitest run tests/src/grade`: 23 ファイル・316 件すべて通過。
+- 変えたファイルに `npx prettier --write` をかけ、個票は markdownlint で 0 件でした。
+- `npm run validate:history-links`: プロジェクトの `package.json` にこの script がないため対象外です。
+
+**オーケストレーターに残すこと**
+1. 実物のカタログで次の 2 つを流して確かめる。
+   - `grade list --target deliverable --project prj-0001 --doc-type guide,standard,reference,philosophy --changed-only`
+   - `grade list --target deliverable --project prj-0001 --standard-changed`
+2. 差分を読んで cli の develop へ取り込む。
+3. 定期の採点の定義案を入れるか、時刻・評価者・上限をどうするかは利用者が決める。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli の grade に --doc-type と --standard-changed を足し、カタログからの自動の選び方（deliverable）で SpecDojo のメタ情報を持たない文書を警告して飛ばすようにした。--path で明示した文書は今のとおり止まり、kata の既定の選び方は変えていない。grade apply は guide などで source_hashes に authoring-standard を記録する。単体テストとコマンドリファレンスの grade の節を更新し、個票に実施内容・定期の採点の定義案・CHANGELOG に書く事項を書いた。実物のカタログでの確認は未実施（sandbox で CLI の実行に承認が要った）。","handoff":["オーケストレーター: 実物のカタログで `grade list --target deliverable --project prj-0001 --doc-type guide,standard,reference,philosophy --changed-only` と `grade list --target deliverable --project prj-0001 --standard-changed` を流して確かめる。executor の sandbox では tsx での CLI の実行に承認が要り、流していない。今ある採点結果には `authoring-standard` の記録がないため、初回の `--standard-changed` は対象の種類の採点済みの文書をすべて選ぶ。","オーケストレーター: 差分を読み、cli の develop へ取り込む（個票の作業内容 No 2、状態 open）。","利用者の判断: 個票の「定期の採点に入れる定義の案」（`job-grade-deliverable` に入力 `doc_types`・`standard_changed` を足し、routine `rtn-grade-framework-docs` を `enabled: false` で足す案）を入れるかと、時刻・評価者・1 回の上限を決める。job と routine のファイルは変えていない。","CHANGELOG に書く事項（Added 2 件・Fixed 1 件）は、個票の「CHANGELOG に書く事項」に区分と行の文案を書いた。CHANGELOG.md は変えていない。"],"validations":[{"command":"npx vitest run tests/src/grade/triggers.test.ts","status":"passed","summary":"27 件すべて通過（足したテスト 7 件を含む）"},{"command":"npx vitest run tests/src/grade","status":"passed","summary":"23 ファイル・316 件すべて通過"},{"command":"npx prettier --write (changed cli files and ticket)","status":"passed","summary":"整形を当てた（targets.ts・target-discovery.ts・triggers.test.ts・個票を整形）"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-bayz-doc-grade-periodic.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script がない","reason":"プロジェクトの package.json に validate:history-links の script がない"},{"command":"specdojo grade list --target deliverable --project prj-0001 --doc-type guide,standard,reference,philosophy --changed-only","status":"requires_human","summary":"実物のカタログで、選ばれる文書とメタ情報のない文書を飛ばす警告をオーケストレーターが確かめる（sandbox では CLI の実行に承認が要った）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

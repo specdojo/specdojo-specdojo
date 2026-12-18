@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: specdojo-orchestrator
   registered_at: "2026-12-13T00:16:32Z"
+  completed_at: "2026-12-18T22:15:55Z"
+  conclusion: inbox-triage は agent で 1 件の仕分けが許された記録だけで終わることを確かめた。prj-0001 では使わず、オーケストレーターがセッションの始めと作業の区切りに仕分ける（常時起動の運用）。
   derived_from:
     - PJR-H9JD
 ---
@@ -40,9 +42,9 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                 | 担当 | 状態 | メモ                                               |
+| --- | ---------------------------------------------------- | ---- | ---- | -------------------------------------------------- |
+| 1   | inbox-triage を実際の agent で確かめ、使い方を決める | DEV  | done | 確かめは 2026-12-18、決定は 2026-12-19（対応結果） |
 
 ## 5. 対応結果
 
@@ -57,6 +59,8 @@ specdojo:
 - 質問の扱い: PJR-9BPA は indie の決定（担当 DEV・期限 12/24）で decided。PJR-EXZS は indie の判断待ち。優先度の案（medium）は採らず、high のままにした（リリースの前提の確認のため）。
 
 残り: prj-0001 で受信箱の仕分けを使うか（使う場合はいつ流すか）を indie が決める。
+
+indie の決定（2026-12-19）: prj-0001 では、受信箱の仕分けはセッションの始めと作業の区切りにオーケストレーターが行う（本文の「始めるとき（受信箱）」の手順）。`orchestrator inbox-triage` の agent は routine として流さない。オーケストレーターは prj-0001・prj-0002 とも常時起動して運用する。数日起こさない運用になったら改めて決める。
 
 ## 6. 関連ドキュメント
 

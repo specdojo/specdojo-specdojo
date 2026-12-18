@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   owner: DEV
   registered_at: "2026-12-18T11:26:38Z"
-  block_reason: "parent validation failed: cli:test-unit"
 ---
 
 # PJR-HWRM 登録簿の一覧の作成が、他の project の項目が見つからないだけで止まらないようにする

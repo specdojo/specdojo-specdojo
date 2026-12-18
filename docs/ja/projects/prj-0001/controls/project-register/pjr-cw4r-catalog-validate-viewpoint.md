@@ -26,13 +26,23 @@ catalog validate が done_criteria の viewpoint を検査せず、型だけの�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `specdojo catalog validate` が、`dct-*.yaml` の各成果物の `done_criteria[].viewpoint` を、その project の観点定義（`viewpoints_path`、未設定なら共通の観点定義。継承を解決した結果）と突き合わせる。
+- 観点定義に存在しない `viewpoint` はエラーにし、ファイル・`local_id`・観点 ID を表示する。
+- `grade_targets` が `deliverable` を含まない観点（例: `vp-qe-kata-conformance` のように `grade_targets: [kata]` の観点）はエラーにし、成果物の採点で使えないことを表示する。`grade_targets` を省いた観点は通す。
+- 観点定義が見つからない project（`viewpoints_path` を指定しているがファイルが無い場合）では、観点の検査を飛ばして警告を 1 件出す。既存の検査は変えない。
+- 単体テストを足す: 存在しない観点でエラー、型だけの観点でエラー、成果物に使える観点と `grade_targets` を省いた観点で通る、観点定義が無いときは警告。
+- このリポジトリ（specdojo-specdojo）の prj-0001 と、テスト用の雛形のカタログで `catalog validate` が通る（親の検証で確かめる）。
+- `docs/ja/specdojo/references/command-reference.md` の `catalog validate` の説明に、観点の検査を書き足す。CHANGELOG の Unreleased に 1 行足す。
+- typecheck・単体テスト・lint は親の検証で通す。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                         | 担当                  | 状態 | メモ |
+| --- | ------------------------------------------------------------ | --------------------- | ---- | ---- |
+| 1   | `validateDctDoc` に観点の存在と `grade_targets` の検査を足す | executor              | open | -    |
+| 2   | 単体テストを足す                                             | executor              | open | -    |
+| 3   | コマンドリファレンスと CHANGELOG を更新する                  | executor              | open | -    |
+| 4   | cli develop へ取り込み、ガイドなど50件を採点し直す           | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 

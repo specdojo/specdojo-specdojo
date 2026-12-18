@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-aqje-civic-guide-glossary
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-28T07:16:10Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-18T12:21:30Z"
+  conclusion: 入門ガイドに用語の表を置き、todo を先にする流れ・理解の負債の定義・型と型に沿って作る文書の書き分けを直した（cli develop 9b18a5c、採点 pass 96）
   derived_from:
     - PJR-BXYM
 ---

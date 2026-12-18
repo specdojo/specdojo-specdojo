@@ -49,6 +49,8 @@ specdojo-specdojo に統括の project prj-0000 を置き、epic・sch-milestone
 
 _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
+indie の決定（2026-12-19）: prj-0000 の文書は専用のブランチ `project/prj-0000/develop` に置く（案 B）。後で別のリポジトリへ分けるとき、履歴が初めから分かれているため。設定（`.specdojo/specdojo.config.json`）は常に prj-0001 の develop で変え、prj-0000 の develop へはそこから取り込むだけにする（向きを一方にして食い違いを防ぐ）。設定の差分は indie が承認し、オーケストレーターが feature/prj-0001/coordinator-config（74551509c）に作った。prj-0000 には `integration_branch: project/prj-0000/develop` を明記した。その作業ツリーで `coordinator collect --project prj-0000` が prj-0001 の 45 件と prj-0002 の 1 件を読めた。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

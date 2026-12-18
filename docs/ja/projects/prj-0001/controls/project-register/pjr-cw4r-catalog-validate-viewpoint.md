@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-cw4r-catalog-validate-viewpoint
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-18T03:18:28Z"
+  completed_at: "2026-12-18T04:19:27Z"
+  conclusion: catalog validate が完了条件の観点を検査するようにし、cli develop へ取り込んだ（bc1c664）
 ---
 
 # PJR-CW4R カタログ検査で、成果物の採点で使えない観点を止める

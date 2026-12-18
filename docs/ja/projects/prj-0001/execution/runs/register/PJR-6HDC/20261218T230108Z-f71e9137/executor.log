@@ -1,0 +1,38 @@
+ticket の完了条件の作業は終わりました。lefthook.yml の変更と実際の run での確認の 2 つは、オーケストレーターに残しています。ただし、テストは一度も自分で実行できていません。sandbox が `vitest`・`tsc`・git の挙動確認スクリプトの実行を許可しなかったためで、型検査・テスト・lint は親の検証で初めて流れます。
+
+**run を止める処理（cli）**
+- 統合の commit の前の HEAD を控えておき、hook の後の amend まで終えた HEAD と比べます。commit-targets のうち差分に入らなかったファイルがあれば、run を success にせず `waiting` で止めます。プロダクトリポジトリの commit とプロジェクトの commit の両方に入れました（`worktree-ops-commit.ts`・`repo-integration.ts`）。
+- `block_reason` と `integrate.log` には、入らなかったファイルの全パスを書きます。commit が空のときはその旨を、あわせて commit の hook が戻した見込みであることも書きます。
+- `block_reason` は既定で 200 文字に切られ、ファイル名が消えます。register の run では 4000 文字まで残すようにしました（`register-finalize.ts`）。schedule 側の経路ではこの長さを調べていません。
+- commit-targets が空の run は、今までどおり success です。
+
+**生成した写しの stage**
+- `tools/generate-orchestrator-wrappers.mjs` に `--stage` を足し、作り直した写しを `git add` するようにしました。lefthook の `stage_fixed` は stage 済みのファイルしか足し直さないため、glob を広げても写しは commit に入りません。
+- `lefthook.yml` は保護された設定なので変えていません。`orchestrator-sync` の `run` を `npm run orchestrator:sync -- --stage` にする案を、ticket の対応結果と `handoff` に書きました。
+
+**executor への知らせ方**
+- run の前の検査ではなく、plan の注意にしました。どのファイルが生成された写しかは、リポジトリごとの hook の作りで決まり、一般の検査では見分けられないためです。
+- edit の共通規約（`xep-common-conventions-template.md`）に「写しは直さず正本を直す」を 1 行足しました。見落としたときは、今回の検出が統合で止めます。
+- 運用ガイドに、止まる条件と再開の仕方を書きました。
+
+**テスト**
+- `commit-targets-missing.test.ts` を新しく足しました。写しを作り直す pre-commit hook を置いた一時リポジトリで、次の 4 つを確かめます。
+  - 変更が全部消えて commit が空になるとき
+  - 一部のファイルだけ入らないとき
+  - 全部入るとき
+  - 変更が無いのが正しいとき
+- `validate-orchestrator-sync.test.ts` に、`--stage` の有無と `git add` の失敗のテストを足しました。
+- 空の commit のテストは、「hook が変更を全部戻しても git は空の commit を作る」という前提で書いています。この前提は PJR-FDW3 で実際に空の commit ができたことと、git の処理順の読みに基づくもので、実行しては確かめていません。git が commit を拒む場合は、別のエラーで止まってテストが落ちます。
+
+**注意が要る点**
+- 止まったとき、exec ブランチには変更の欠けた commit が残ります。統合段だけを再開すると、その commit がそのまま統合されます。`--resume-note` で正本の直しを指示して executor から再開するか、`--force-restart` で始め直してください。
+- `lefthook.yml` は `parallel: true` なので、反映すると他の `stage_fixed` と同時に `git add` が走り、`index.lock` で失敗することがありえます。
+- 確認用に作った `tmp/pjr-6hdc-hook-check.sh` は、削除の許可が出ず残っています（`tmp/` は commit に入りません）。
+
+ticket の作業内容・対応結果・CHANGELOG の文案・関連ドキュメントは更新済みです。登録簿の状態と result は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Integration commits now stop as waiting when commit-target files are missing from the commit (including an empty commit), with every missing path in block_reason; runs whose commit-targets are empty still succeed. Added --stage to the orchestrator-sync generator, a plan note about generated copies, and docs and tests. No tests were run in the sandbox (vitest, tsc and the git check script were denied); parent validations are the first real run. The lefthook.yml change and the real exec run check are left to the orchestrator.","handoff":["Protected-config proposal (cli lefthook.yml, needs indie approval; orchestrator applies): change pre-commit `orchestrator-sync` run to `npm run orchestrator:sync -- --stage` (keep glob and `stage_fixed: true`). After applying, edit only the canonical .agents/skills file, commit, and confirm the regenerated templates/agent-skills copy lands in the same commit.","Risk after applying the lefthook change: pre-commit runs with `parallel: true`, so the generator's `git add` may race the format/markdown `stage_fixed` adds on index.lock. Watch the first commits after the change.","Unverified premise: the empty-commit unit tests assume git still creates an empty commit when a pre-commit hook reverts every pathspec change. This rests on the PJR-FDW3 empty commits (cli 80a9c00/08c9fba) and a reading of git's prepare_to_commit order. It was not executed in the sandbox. If git refuses the commit instead, those tests fail with a commit-failed error.","Orchestrator check: after integration, run one real `specdojo exec run --register` with product changes and confirm it still reaches review (no false CommitTargetsMissingError). The stop side is covered by the new unit tests, which run in the parent validation.","Recovery note: when this check stops a run, the exec branch keeps the commit that lacks the change. An integration-only resume would merge it, because the worktree no longer differs. Resume from the executor with `--resume-note` telling it to fix the canonical source, or use `--force-restart`.","The schedule-path integration error (RepoIntegrationError wrap in schedule-integrate.ts) was not changed. Its block reason length limit was not checked.","Decision recorded: executor notification uses a plan note (edit common conventions essentials) rather than a pre-run check, because generated copies depend on each repository's hooks and cannot be identified by a general pre-run rule.","CHANGELOG draft is in the ticket's response section (5.3). CHANGELOG.md was not modified.","Scratch file tmp/pjr-6hdc-hook-check.sh remains in the project worktree (deletion needed approval). It is under tmp/ and excluded from commits."],"validations":[{"command":"npx prettier --check (changed cli files: src/exec/worktree-ops-commit.ts, src/exec/repo-integration.ts, src/exec/worktree-ops.ts, src/exec/run/register-finalize.ts, tools/generate-orchestrator-wrappers.mjs, tests/src/exec/commit-targets-missing.test.ts, tests/tools/validate-orchestrator-sync.test.ts, docs md files)","status":"passed","summary":"Only the new test file needed formatting; after prettier --write all checked files are formatted"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-6hdc-runner-commit-missing-files.md","status":"passed","summary":"Ticket formatted (table aligned)"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-6hdc-runner-commit-missing-files.md","status":"passed","summary":"No markdownlint errors in the ticket"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script absent in project package.json","reason":"The project repository package.json has no validate:history-links script (npm reports Missing script)"},{"command":"specdojo exec run --register (real run after integration)","status":"requires_human","summary":"Orchestrator runs one real register run after integration to confirm a run with real changes still reaches review","reason":"Launches a real agent run and integration from the host; not possible from the executor sandbox"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-18T23:00:08Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T23:00:56Z"
+  conclusion: "案 A: @specdojo/update を別のパッケージとして 0.19.0 で出し、specdojo update は道具を呼ぶだけにする。移行はお知らせのデータとして書き、古い設定を読む段は古い版で流す。"
 ---
 
 # PJR-14Z3 更新の道具を別のパッケージ（@specdojo/update）にする

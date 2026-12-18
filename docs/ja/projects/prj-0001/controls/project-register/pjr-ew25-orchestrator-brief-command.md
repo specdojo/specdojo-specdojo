@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -60,6 +60,8 @@ specdojo:
 | 5   | 単体テスト（段階・注意・スキーマ・`user.nickname`）と結合テスト（段階 0→1→2→3）を足す | DEV  | done | 対象を絞った vitest で通過を確認                                                    |
 | 6   | コマンドリファレンスと設定リファレンスを更新する                                      | DEV  | done | `brief` の節と JSON の形、`config set-user`、「許可するキー」の行                   |
 | 7   | 型検査・テスト全体・lint を通す                                                       | DEV  | open | 完了条件どおり親の検証で通す（executor は実行しない）                               |
+| 8   | `user.nickname` の検証と `brief` の確認を人の名簿（`members_path`）だけに絞る         | DEV  | done | `cli:src/shared/local-config.ts`、`cli:src/orchestrator/brief.ts`、リファレンス更新 |
+| 9   | `brief` の `review` 注意を `generated/pjr-index.md` に改め、単体テストを足す          | DEV  | done | `cli:src/orchestrator/brief.ts`、`brief.test.ts`、`local-user-config.test.ts`       |
 
 ## 5. 対応結果
 
@@ -68,8 +70,12 @@ PJR-EVNR の決定（1-A・2-A・4-A）に従い、cli に `specdojo orchestrato
 - 段階は `0 unconfigured`・`1 no-branch`・`2 empty-register`・`3 operating` を上から判定する。設定が読めないとき（`register_sync` が残るなど）は止まらず、段階 0 と `config-error` の注意を返し、終了コードは 0。
 - 注意は `config-error`・`missing-nickname`・`open-handoff`・`inbox`・`notice`・`review`・`waiting`・`distributed-files`・`missing-repo`・`missing-exec-settings` の順に並べ、各注意に勧めるコマンドを 1 つ付ける。次の一手は、段階 0〜2 では段階を進める一手、段階 3 では注意の先頭（注意が無ければ `register changes`）。
 - 配った写しは `doctor` と同じ `distributedFilesStatus`、受信箱は `collectRegisterInboxEntries`、お知らせは `evaluateRepositoryNoticesWithConfig` で判定する。`brief` は読むだけで、結合テストで作業ツリー・ref・`register changes` のカーソルが変わらないことを各段で確かめる。
-- 手元の設定にローカルだけのキー `user.nickname` を足した。名簿（人と agent）の nickname・別名でなければ設定の検証の誤りにし、`sync_worktree_root` と同じく linked worktree 自身のファイルでは受け付けない。`config show` は `local-user: nickname = <nickname>` を出す。
+- 手元の設定にローカルだけのキー `user.nickname` を足した。人の名簿（`members_path`）の nickname・別名でなければ設定の検証の誤りにし（agent の名簿の nickname・別名は受け付けず、誤りの文にも人の nickname だけを示す）、`sync_worktree_root` と同じく linked worktree 自身のファイルでは受け付けない。`config show` は `local-user: nickname = <nickname>` を出す。
 - 値を書くコマンドの名前は `config set-user --nickname <name>`（`--dry-run` あり）に決めた。`config` の下に置き、手元の設定の値であることが名前で分かるようにした。名簿は検査せずに読んだ共有の設定から引き、誤った名前が残っていても書き換えられるようにした。
+- 2 回目の実行（2026-12-19）:
+  - `rosterNicknames`・`unknownUserNicknameMessage`（`cli:src/shared/local-config.ts`）を人の名簿（`members_path`）の `type: "human"` と人へ解決する別名だけに絞り、`agent-members.yaml` の nickname・別名を誤りにして、誤りの文に人の nickname だけを示すようにした。`collectBriefFacts`（`cli:src/orchestrator/brief.ts`）でも同じ判定を行い、agent の nickname が書かれていれば `config-error` と `missing-nickname` を返す。
+  - `review` の注意の `command` を、`register build` から一覧ファイル `<project_register_path>/generated/pjr-index.md`（未解決時は `generated/pjr-index.md`）へ改めた（`register list` は未実装のため一覧ファイルを示す）。
+  - 上の 2 点の単体テストを `cli:tests/src/shared/local-user-config.test.ts` と `cli:tests/src/orchestrator/brief.test.ts` に足し、コマンドリファレンスと設定リファレンスを更新した。
 - 再開時: 親の検証で `tests/repo/cli-verb-taxonomy.test.ts` が `config` のサブコマンドの並びに `set-user` が無いため落ちた。[[specdojo:waza-guide|技の全体ガイド]] の「生成系動詞の標準」は生成・実行の動詞（`scaffold`・`build`・`refresh`・`run`）だけを定め、値を書く `set-user` はその対象外で、`move-events`・`rewrite-repo-paths` と同じ「動詞-対象」の形のため名前は変えない。テストの期待を `init`・`show`・`set-user`・`scaffold` にした。分類の文書にサブコマンドの一覧は無く、コマンドリファレンスの `config` の表には既に載せている。
 - 判断した点（_ASSUMPTION_）:
   - 段階 2 は、`project_register_path` が無い・登録簿のディレクトリが無いときも当て、次の一手を `register scaffold` にした。
@@ -81,7 +87,7 @@ PJR-EVNR の決定（1-A・2-A・4-A）に従い、cli に `specdojo orchestrato
 - 区分: 追加
 - 文案: `specdojo orchestrator brief`（experimental）を足しました。設定・統合ブランチ・登録簿・handoff・受信箱・移行のお知らせ・配った写し・手元の設定を読み、プロジェクトの段階（未設定・統合ブランチが無い・登録簿が空・運用中）と注意、勧める次の一手を返します。`--format json` の形は `docs/specdojo/schemas/v1/orchestrator-brief.schema.yaml` です。読むだけで、ファイル・ブランチ・`register changes` のカーソルを変えず、設定が読めないときも段階 0 と誤りの注意を返します（PJR-EW25）。
 - 区分: 追加
-- 文案: ローカル設定 `.specdojo/specdojo.local.config.json` に、このチェックアウトを使う人のニックネーム `user.nickname` を足しました。名簿の人・agent の nickname か別名でなければエラーにします。`specdojo config set-user --nickname <name>` で書けます（PJR-EW25）。
+- 文案: ローカル設定 `.specdojo/specdojo.local.config.json` に、このチェックアウトを使う人のニックネーム `user.nickname` を足しました。人の名簿（`members_path`）の nickname か別名でなければエラーにします。`specdojo config set-user --nickname <name>` で書けます（PJR-EW25）。
 
 ## 6. 関連ドキュメント
 

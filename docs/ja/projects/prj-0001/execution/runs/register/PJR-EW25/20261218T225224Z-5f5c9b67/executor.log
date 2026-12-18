@@ -1,0 +1,20 @@
+PJR-EW25（2 回目の実行）の指摘事項を修正しました。
+
+### 実施内容
+
+1. **人の名簿（`members_path`）限定への絞り込み**
+   - [local-config.ts](file:/<repo:cli>/src/shared/local-config.ts) の `rosterNicknames` を `type === "human"` のメンバーと人へ解決する別名だけに絞り、`agent-members.yaml` の nickname・別名を除外しました。
+   - `unknownUserNicknameMessage` の誤り文言を人の名簿（`members_path`）のみを示す表現に改め、候補にも人の nickname だけを表示するようにしました。
+   - [specdojo-config.ts](file:/<repo:cli>/src/shared/specdojo-config.ts) と [specdojo-config-commands.ts](file:/<repo:cli>/src/shared/specdojo-config-commands.ts) のコメント・オプション説明も合わせて更新しました。
+   - [brief.ts](file:/<repo:cli>/src/orchestrator/brief.ts) の `collectBriefFacts` でも `configRosterNicknames`（人の名簿のみ）で `user.nickname` を確認し、agent の nickname などが書かれている場合は `config-error` と `missing-nickname` を返すようにしました。
+2. **`review` 注意の案内変更**
+   - [brief.ts](file:/<repo:cli>/src/orchestrator/brief.ts) で `review` 注意の `command` を `register build` から一覧ファイル `<project_register_path>/generated/pjr-index.md`（未解決時は `generated/pjr-index.md`）に変更しました。
+3. **単体テスト・リファレンス・個票の更新**
+   - [local-user-config.test.ts](file:/<repo:cli>/tests/src/shared/local-user-config.test.ts) と [brief.test.ts](file:/<repo:cli>/tests/src/orchestrator/brief.test.ts) に、agent の nickname・別名を拒否して人の nickname だけを誤り文に出す検証、`brief` の nickname 確認、`review` 注意が `generated/pjr-index.md` を指す検証の単体テストを追加しました。
+   - [command-reference.md](file:/<repo:cli>/docs/ja/specdojo/references/command-reference.md)、[specdojo-config-reference.md](file:/<repo:cli>/docs/ja/specdojo/references/specdojo-config-reference.md)、[pjr-ew25-orchestrator-brief-command.md](file:/<worktree>/docs/ja/projects/prj-0001/controls/project-register/pjr-ew25-orchestrator-brief-command.md) を更新しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Restricted user.nickname validation and orchestrator brief nickname checks to the human roster (members_path), updated the review caution to point to generated/pjr-index.md instead of register build, and added unit tests and reference updates.","handoff":[],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-ew25-orchestrator-brief-command.md","status":"passed","summary":"Formatted project ticket"},{"command":"npx prettier --write src/shared/local-config.ts src/shared/specdojo-config.ts src/shared/specdojo-config-commands.ts src/orchestrator/brief.ts tests/src/shared/local-user-config.test.ts tests/src/orchestrator/brief.test.ts docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/references/specdojo-config-reference.md (in cli)","status":"passed","summary":"Formatted modified TypeScript and Markdown files in cli"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"Catalog validation passed (OK: dct-index.yaml)"},{"command":"npm run check:src-imports (in cli)","status":"passed","summary":"All src runtime imports are declared in dependencies or peerDependencies"}]}
+</specdojo_executor_evidence>
+
+specdojo agent launch: dropped --sandbox because the agy terminal sandbox is unusable: /proc has overmounted paths (/proc/bus, /proc/fs, /proc/interrupts, ...), so the sandbox cannot mount proc. Session permission rules still apply.

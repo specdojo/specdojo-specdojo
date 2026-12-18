@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-r6xc-overview-guide-refresh-against-philosophy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   registered_at: "2026-11-28T23:22:58Z"
+  completed_at: "2026-12-18T13:14:18Z"
+  conclusion: 全体概要ガイドを今の仕組みに合わせ、SpecDojo Unit をなくしてプロジェクトリポジトリの表現にし、構成ガイドの図と章を直した（cli develop 4165f50）
   derived_from:
     - PJR-6V26
 ---

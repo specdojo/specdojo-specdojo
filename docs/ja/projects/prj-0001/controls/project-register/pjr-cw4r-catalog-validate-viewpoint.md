@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-cw4r-catalog-validate-viewpoint
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-18T03:18:28Z"
+  completed_at: "2026-12-18T04:19:27Z"
+  conclusion: catalog validate が完了条件の観点を検査するようにし、cli develop へ取り込んだ（bc1c664）
 ---
 
 # PJR-CW4R カタログ検査で、成果物の採点で使えない観点を止める
@@ -37,30 +39,20 @@ catalog validate が done_criteria の viewpoint を検査せず、型だけの�
 
 ## 4. 作業内容
 
-| No  | 作業                                                         | 担当                  | 状態 | メモ                                                                                                       |
-| --- | ------------------------------------------------------------ | --------------------- | ---- | ---------------------------------------------------------------------------------------------------------- |
-| 1   | `validateDctDoc` に観点の存在と `grade_targets` の検査を足す | executor              | done | `cli:src/catalog/viewpoints-check.ts` を新設し、`validateDctDoc` の第 6 引数と `catalog validate` から呼ぶ |
-| 2   | 単体テストを足す                                             | executor              | done | `cli:tests/src/catalog/viewpoints-check.test.ts` と雛形のカタログの検査（下記の申し送りを参照）            |
-| 3   | コマンドリファレンスと CHANGELOG を更新する                  | executor              | done | `catalog / deliverable` の章と CHANGELOG の Unreleased（変更）に 1 行                                      |
-| 4   | cli develop へ取り込み、ガイドなど50件を採点し直す           | specdojo-orchestrator | open | executor の担当外。統合と grade の起動は orchestrator が行う                                               |
+| No  | 作業                                                         | 担当                  | 状態 | メモ                                               |
+| --- | ------------------------------------------------------------ | --------------------- | ---- | -------------------------------------------------- |
+| 1   | `validateDctDoc` に観点の存在と `grade_targets` の検査を足す | executor              | done | -                                                  |
+| 2   | 単体テストを足す                                             | executor              | done | -                                                  |
+| 3   | コマンドリファレンスと CHANGELOG を更新する                  | executor              | done | -                                                  |
+| 4   | cli develop へ取り込み、ガイドなど50件を採点し直す           | specdojo-orchestrator | done | 取り込みは bc1c664。採点し直しは PJR-C5HG で続ける |
 
 ## 5. 対応結果
 
-- 実施内容:
-  - `catalog validate` は、`done_criteria[].viewpoint` を project の観点定義と突き合わせる。観点定義は `viewpoints_path` の継承を解決した結果で、未設定なら共通の観点定義を使う。観点定義に無い観点は、ファイル・`local_id`・観点 ID を付けてエラーにする。成果物として採点する項目で、`grade_targets` が `deliverable` を含まない観点も、成果物の採点で使えない旨を表示してエラーにする。`grade_targets` を省いた観点は通す。
-  - `viewpoints_path` を指定していてファイルが無い project では、観点の検査を飛ばし、警告を 1 件出す。観点定義を渡さない呼び出し（`plan-generate` など）は、これまでどおり観点を検査しない。
-  - `viewpoint` が空の項目は検査しない。空の項目は雛形・テストの組み立てで使われているため。
-- _ASSUMPTION_: `grade_targets` の検査は「成果物として採点する項目」に限った。型の置き場（`docs/ja/specdojo/` の `rulebooks`・`recipes`・`samples`・`templates`、`<repo>:` 修飾を含む）と `trash` の項目は、観点の存在だけを確かめる。
-  - 根拠: grade は型の置き場の文書を target `kata` で採点し、そのときは `done_criteria` を読まない（`grade run`・`grade apply` は target が `deliverable` のときだけ読む）。`trash` は採点の対象から外れる。実際に prj-0001 の [[prj-0001:dct-kata]] の sample は target `kata` で採点されており、`vp-qe-kata-conformance` を正しく使っている。
-  - 完了条件どおりにすべての項目で `deliverable` を必須にすると、[[prj-0001:dct-kata]] で約 40 件のエラーになり、完了条件の「prj-0001 で `catalog validate` が通る」と両立しない。
-  - 次のアクション: この扱いでよいかを確認する。sample などを target `deliverable` でも採点する運用にするなら、型の置き場の項目にも `deliverable` を求める検査へ変える。
-- 確認:
-  - 一時的なテストで、prj-0001 の観点定義（28 件）とカタログに新しい検査をかけた。観点のエラーは 0 件だった。
-  - 共通の観点定義と雛形のカタログ（`cli:docs/ja/specdojo/templates/dct-*-template.yaml`）でも、観点のエラーは 0 件だった。
-  - `tests/src/catalog/` の単体テストは 300 件すべて通った。`catalog validate` の実際の実行と typecheck・lint は親の検証で確かめる。
-- 申し送り:
-  - 雛形のカタログの回帰テストは `cli:tests/src/catalog/zz-cw4r-scratch.test.ts` に置いた。agent の権限ではファイルを消せず名前も変えられなかったため、統合の前に `template-catalog-viewpoints.test.ts` などへ名前を変えるとよい。
-  - 0.19.0 では、仮定の扱いの確認と作業内容の 4 行目（統合と採点し直し）が残る。
+- `catalog validate` が `done_criteria[].viewpoint` を project の観点定義（継承を解決した結果）と突き合わせ、観点定義に無い観点と、`grade_targets` が `deliverable` を含まない観点をエラーにする。型の置き場と `trash` の項目は存在だけを確かめる。`viewpoints_path` のファイルが無いときは警告を 1 件出して飛ばす。
+- 実装は executor（`ad3dec2`・`e413a99`）。オーケストレーターが、対象 project の解決に `current_project` を足し、仮の名前の雛形カタログの検査を `template-catalog-viewpoints.test.ts` に改めた（`8c94e2b`）。
+- cli develop へ `bc1c664` で取り込んだ。merge の hook で typecheck と単体テスト（488 files passed）が通り、dist を作り直した。
+- 確かめたこと: prj-0001 の `catalog validate` でエラー 0 件（警告は以前からの based_on のもの）。prj-0002 は `catalog_path` が未設定で、修正の前後で同じ結果。単体テストは、存在しない観点・型だけの観点・通る観点・観点定義が無い場合を含む。コマンドリファレンスと CHANGELOG の Unreleased に追記済み。
+- 残り: ガイドなど50件の採点し直しは PJR-C5HG の下で続ける。
 
 ## 6. 関連ドキュメント
 

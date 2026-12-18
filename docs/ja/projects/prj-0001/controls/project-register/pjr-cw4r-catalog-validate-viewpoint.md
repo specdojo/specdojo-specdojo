@@ -37,12 +37,12 @@ catalog validate が done_criteria の viewpoint を検査せず、型だけの�
 
 ## 4. 作業内容
 
-| No  | 作業                                                         | 担当                  | 状態 | メモ                                                                                            |
-| --- | ------------------------------------------------------------ | --------------------- | ---- | ----------------------------------------------------------------------------------------------- |
-| 1   | `validateDctDoc` に観点の存在と `grade_targets` の検査を足す | executor              | done | -                                                                                               |
-| 2   | 単体テストを足す                                             | executor              | done | `cli:tests/src/catalog/viewpoints-check.test.ts` と雛形のカタログの検査（下記の申し送りを参照） |
-| 3   | コマンドリファレンスと CHANGELOG を更新する                  | executor              | done | `catalog / deliverable` の章と CHANGELOG の Unreleased（変更）に 1 行                           |
-| 4   | cli develop へ取り込み、ガイドなど50件を採点し直す           | specdojo-orchestrator | open | executor の担当外。統合と grade の起動は orchestrator が行う                                    |
+| No  | 作業                                                         | 担当                  | 状態 | メモ                                                                  |
+| --- | ------------------------------------------------------------ | --------------------- | ---- | --------------------------------------------------------------------- |
+| 1   | `validateDctDoc` に観点の存在と `grade_targets` の検査を足す | executor              | done | -                                                                     |
+| 2   | 単体テストを足す                                             | executor              | done | -                                                                     |
+| 3   | コマンドリファレンスと CHANGELOG を更新する                  | executor              | done | `catalog / deliverable` の章と CHANGELOG の Unreleased（変更）に 1 行 |
+| 4   | cli develop へ取り込み、ガイドなど50件を採点し直す           | specdojo-orchestrator | open | executor の担当外。統合と grade の起動は orchestrator が行う          |
 
 ## 5. 対応結果
 

@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   registered_at: "2026-12-18T13:29:35Z"
+  completed_at: "2026-12-18T22:18:05Z"
+  conclusion: "二段で確かめる: リリース前は site/next の同じページ、公開後は docs.specdojo.org の 200（リリースの手順の公開後の確かめ）"
   derived_from:
     - PJR-1Y83
 ---

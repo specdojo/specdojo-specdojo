@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bayz-doc-grade-periodic
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-16T14:44:38Z"
   due_on: null
+  completed_at: "2026-12-18T00:02:14Z"
+  conclusion: grade に --doc-type と --standard-changed を足し、メタ情報のない文書を飛ばすようにして cli の develop へ取り込んだ（6f945a5）。
   derived_from:
     - PJR-C5HG
   depends_on:

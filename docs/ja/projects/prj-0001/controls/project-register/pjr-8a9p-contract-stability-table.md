@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-8a9p-contract-stability-table
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-17T21:26:02Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T00:01:59Z"
+  conclusion: コマンドリファレンスの安定度の区分に、約束ごとの一覧（区分・確かめる手段・移行の道・正本）を足し、cli の develop へ取り込んだ（f8c7800）。
   derived_from:
     - PJR-XFVY
 ---

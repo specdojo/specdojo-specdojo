@@ -9,7 +9,9 @@ specdojo:
   item_type: todo
   item_status: open
   priority: high
+  owner: DEV
   registered_at: "2026-12-18T13:24:23Z"
+  due_on: "2026-12-24"
   derived_from:
     - prj-0002:PJR-C3PG
 ---

@@ -1,15 +1,16 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:project-move-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/project-move-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-12-17T04:13:53.112Z"
+score: 91
+graded_at: "2026-12-18T00:54:50.193Z"
 graded_by: opus-review-executor
-content_hash: a7846c6435cd8b96e4bacdab10c444f6c7bdc650c69f181b99ee5775a5cc0f00
+content_hash: f32e4894d3f6ec9d9638b6b8eaba7050ed883def67777b829e6bc31cc5666345
 source_hashes:
+  authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   catalog-entry: 48086c9b6bc553db7334c481e0e42c457c67c254ccf8478a20491b5807722686
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
@@ -27,7 +28,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -92,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -131,6 +132,7 @@ findings:
     anchor: >-
       - 対象 project の実行中・waiting の登録項目、doing の schedule タスク、exec の worktree・ブランチを確認し、実行や定期起動を止め、未統合の変更を取り込んでいること。`git
       worktree list` と `git branch --list 'exec/prj-0002-*'` で残存を確認します。
+    quote: doing の schedule タスク、exec の worktree・ブランチを確認し
     message: >-
       片付ける対象を「doing の schedule タスク」としているが、specdojo:command-reference の `project move` の表は `schedule-tasks` を「状態が `doing`
       または `blocked` の schedule タスク」とし、実装（src/project/move-check.ts）も `blocked` を `needs-cleanup` にする。このとおりに片付けても次の
@@ -146,6 +148,7 @@ findings:
     rule: vp-arc-conciseness
     line: 196
     anchor: 元リポジトリから `docs/ja/projects/prj-0002` や設定を削除する前に、必ず新リポジトリ側で設定の認識と登録簿の読み込みができることを点検します。
+    quote: 元リポジトリから `docs/ja/projects/prj-0002` や設定を削除する前に
     message: 「元から削除する前に新リポジトリで動作を確認する」という判断を、安全原則の「削除前の確実な点検」、この段落、「点検後に元から外す」の冒頭で言い直している。実行の関門である「点検後に元から外す」を残し、この段落は直後の再確認の指示とまとめて縮められる。
     message_ja: 「元から削除する前に新リポジトリで動作を確認する」という判断を、安全原則の「削除前の確実な点検」、この段落、「点検後に元から外す」の冒頭で言い直している。実行の関門である「点検後に元から外す」を残し、この段落は直後の再確認の指示とまとめて縮められる。
     cause:
@@ -157,6 +160,7 @@ findings:
     anchor: >-
       - 対象 project の実行中・waiting の登録項目、doing の schedule タスク、exec の worktree・ブランチを確認し、実行や定期起動を止め、未統合の変更を取り込んでいること。`git
       worktree list` と `git branch --list 'exec/prj-0002-*'` で残存を確認します。
+    quote: 対象 project の実行中・waiting の登録項目
     message: >-
       実行中・waiting の項目、doing のタスク、exec ブランチの確認は、2 項目下で実行する `project move —check`
       の点検（`register-items`・`schedule-tasks`・`exec-worktrees`）と重なる。点検に含まれない「定期起動を止める」「未統合の変更を取り込む」だけを残し、確認は `—check`
@@ -172,6 +176,7 @@ findings:
     rule: vp-dev-implementation-readiness
     line: 253
     anchor: git add .specdojo package.json package-lock.json .gitignore
+    quote: git add .specdojo package.json package-lock.json .gitignore
     message: >-
       `npx specdojo config init` は `.gitignore` のほかに `.gitattributes` と、markdownlint の設定がなければ `.markdownlint.yaml`
       も書く（src/shared/specdojo-config-commands.ts）が、`git add` の対象にも後続の個別追加の一覧にも `.gitattributes`
@@ -189,6 +194,7 @@ findings:
     anchor: >-
       元リポジトリの `.specdojo/specdojo.config.json` の `projects.prj-0002` を、新しい `.specdojo/specdojo.config.json`
       に写し、`current_project` を `prj-0002` にします。以下は構成例です。実際には元リポジトリの任意キーを含めて保持してください。
+    quote: 元リポジトリの `.specdojo/specdojo.config.json` の `projects.prj-0002` を
     message: >-
       写す設定が `projects.prj-0002` と `current_project` だけで、トップレベルの `kata_authority`・`kata_locale` に触れていない。`kata_authority`
       は省略時にリポジトリのディレクトリ名から決まるため、省略していた project では新リポジトリで authority が変わり、「既存の authority と ID
@@ -206,6 +212,7 @@ findings:
     anchor: >-
       - `.specdojo/specdojo.config.json` の `projects` から `prj-0002` の定義を削除します（もし `current_project` が `prj-0002`
       を指していれば残る project ID へ変更します）。
+    quote: "`.specdojo/specdojo.config.json` の `projects` から `prj-0002` の定義を削除します"
     message: >-
       `coordinator.manages` と `coordinated_by` への影響に触れていない。specdojo:specdojo-config-reference は、`projects` の ID でも
       `external_projects` の別名でもない値を設定の読み込みエラーにするとしている。統括を使う構成では、`coordinated_by` を写した新リポジトリの手順3の点検と、`prj-0002`
@@ -223,40 +230,61 @@ findings:
     rule: vp-qe-done-criteria
     line: 196
     anchor: 元リポジトリから `docs/ja/projects/prj-0002` や設定を削除する前に、必ず新リポジトリ側で設定の認識と登録簿の読み込みができることを点検します。
+    quote: 必ず新リポジトリ側で設定の認識と登録簿の読み込みができることを点検します
     message: 完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。削除前の点検の説明が複数の章にあり、移行前の片付けの確認も `project move —check` の点検内容と重なっている。
     message_ja: 完了条件「同じ説明を 2 か所に持たず、正本への参照にしていること」を満たしていない。削除前の点検の説明が複数の章にあり、移行前の片付けの確認も `project move —check` の点検内容と重なっている。
     cause:
       type: document
   - id: F008
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 1
+    anchor: "# プロジェクト移行ガイド"
+    quote: "# プロジェクト移行ガイド"
+    message: >-
+      specdojo:guide-authoring-standard の「記述ガイド」は「推奨表のカラム定義（例: 操作、目的、手順、注意点）を 1 つ以上提示する」としているが、本文に表が 1 つも無い。5
+      つの手順の操作・確認・戻し方などを一覧にする表を設けて標準に合わせる必要がある。
+    message_ja: >-
+      specdojo:guide-authoring-standard の「記述ガイド」は「推奨表のカラム定義（例: 操作、目的、手順、注意点）を 1 つ以上提示する」としているが、本文に表が 1 つも無い。5
+      つの手順の操作・確認・戻し方などを一覧にする表を設けて標準に合わせる必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
     rule: vp-ux-language-consistency
     line: 319
     anchor: "#### 5.2.1. 元から新しい管理先を宣言する"
+    quote: "#### 5.2.1. 元から新しい管理先を宣言する"
     message: 見出し「元から新しい管理先を宣言する」「新しい管理先から元を宣言する」だけが「新しい管理先」「元」と呼び、本文の「新リポジトリ」「元リポジトリ」とそろっていない。宣言を書く側と指す側を取り違えやすいため、見出しも本文の呼称に統一する必要がある。
     message_ja: 見出し「元から新しい管理先を宣言する」「新しい管理先から元を宣言する」だけが「新しい管理先」「元」と呼び、本文の「新リポジトリ」「元リポジトリ」とそろっていない。宣言を書く側と指す側を取り違えやすいため、見出しも本文の呼称に統一する必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-ops-operability
     line: 275
     anchor: >-
       `--dry-run` で作るブランチと push する commit の範囲を確認してから実行します。ブランチは統合先ブランチのリモートの先端から作られるため、手順 1
       で取り込んだ記帳が載ります。元リポジトリのリモートに残った旧い専用ブランチは、新旧の二重運用を避けるため、点検が終わるまで書き込まないでください。
+    quote: 点検が終わるまで書き込まないでください
     message: 元リポジトリのリモートに残る専用ブランチを「点検が終わるまで書き込まないでください」とするだけで、点検後の扱いが無い。点検後は書き込んでよいとも読め、記帳が新旧に分かれるおそれがある。移行後も書き込まないことと、削除するか参照用に残すかの判断を示す必要がある。
     message_ja: 元リポジトリのリモートに残る専用ブランチを「点検が終わるまで書き込まないでください」とするだけで、点検後の扱いが無い。点検後は書き込んでよいとも読め、記帳が新旧に分かれるおそれがある。移行後も書き込まないことと、削除するか参照用に残すかの判断を示す必要がある。
     cause:
       type: document
 done_criteria:
-  satisfied: 3
+  satisfied: 1
   total: 4
   unsatisfied:
+    DC-001:
+      - QE
+    DC-002:
+      - QE
     DC-004:
       - ARC
   detail_ref: specdojo:project-move-guide-grade-criteria
 size_metrics:
-  characters: 13372
-  previous_characters: 12045
-  growth_ratio: 1.11
+  characters: 13271
+  previous_characters: 13372
+  growth_ratio: 0.99
   operations_characters: 80
   operations_ratio: 0.01

@@ -6,17 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-17T02:14:12.400Z"
+graded_at: "2026-12-18T00:59:44.186Z"
 graded_by: opus-review-executor
-content_hash: 94e71aa0fc2b4d48aa160a1fd4cd511734e993c77ae57c657f7a1f68bad622cd
+content_hash: 0d0094e77f5979f01ec2f1e8556e9f96641e747bca325852f7cb3b6112792848
 source_hashes:
+  authoring-standard: c5a7922b471cc0ddbb4ccddcaba3a3e57e89d54dcbfe591104e843eb6cc27c4f
   catalog-entry: 3fef95460d501ae59cc14ae39c8da40e35f16238c706fe66c59268642a225dad
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:reference-authoring-standard: c5a7922b471cc0ddbb4ccddcaba3a3e57e89d54dcbfe591104e843eb6cc27c4f
   members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 776bd514cbfef55d25be27aef09feb2767820350038762b430e0eda438eeecb4
+  schedule: b20a05ed21ca4d8e0b0ca1be25c344a8cffe95277f71893afd7abf5a59a37471
 categories:
   purpose:
     score: 100
@@ -121,29 +122,10 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 14
+  minor: 12
   note: 0
 findings:
   - id: F001
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 463
-    anchor: >-
-      - プロダクトリポジトリの文書の doc id は `.specdojo/doc-index.json` に入りません。`index lookup` と exec の doc id の `targets`
-      は、プロジェクトの索引に無い id を宣言したリポジトリの `docs/` から探し、`<repo>:<path>` に解決します。`<repo>:<id>` はそのリポジトリだけを探します。プロジェクトの索引にある id
-      はプロジェクト側を優先します。修飾しない id が 2 つ以上のリポジトリにある場合は曖昧としてエラーにし（exec では変更範囲を不明として扱います）、`<repo>:<id>` で書くよう求めます。文書サイトの
-      wikilink も同じ規則です（「文書サイトへの取り込み」を参照）。
-    message: >-
-      本文はプロダクトリポジトリの doc id を `index lookup` と exec の `targets` が `＜repo＞:＜path＞`
-      に解決すると書く。`specdojo:docs-structure-guide` の「現行実装の境界」は「プロダクト文書の doc id による参照」を扱わない範囲とし、プロダクト側の `targets`
-      はパスで指定すると書いており相反する。実装（`src/docs/repo-doc-ids.ts`）は本文側なので、ガイド側を直して揃える必要がある。
-    message_ja: >-
-      本文はプロダクトリポジトリの doc id を `index lookup` と exec の `targets` が `＜repo＞:＜path＞`
-      に解決すると書く。`specdojo:docs-structure-guide` の「現行実装の境界」は「プロダクト文書の doc id による参照」を扱わない範囲とし、プロダクト側の `targets`
-      はパスで指定すると書いており相反する。実装（`src/docs/repo-doc-ids.ts`）は本文側なので、ガイド側を直して揃える必要がある。
-    cause:
-      type: document
-  - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 219
@@ -153,6 +135,7 @@ findings:
       branch-merge`・`branch-push|branch-refresh --sync routine` と guard は報告ブランチを扱います。`branches.routine.branch` 自体は lease
       の取得・完了の印（`execution_path/routines/leases/`）だけを新たに送る置き場で、統合ブランチへ取り込みません。既存の routine ブランチを lease
       の置き場として継続し、報告ブランチは統合ブランチから別に作るため、未統合の旧 lease commit も統合履歴に入りません。
+    quote: "`branches.routine.branch` 自体は lease の取得・完了の印"
     message: >-
       本文は routine の報告ブランチの範囲を `execution_path/reports/` だけ、`branches.routine.branch` 自体は lease
       専用とする。`docs/specdojo/schemas/v1/specdojo-config.schema.yaml` の `sync` の説明は routine ブランチが
@@ -163,111 +146,98 @@ findings:
       専用とする。`docs/specdojo/schemas/v1/specdojo-config.schema.yaml` の `sync` の説明は routine ブランチが
       `execution/reports/`・`execution/watch/`・`execution/routines/`
       を運ぶとしており相反する。実装（`src/shared/register-branch.ts`）は本文側なので、schema の説明を更新して揃える必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 315
+    anchor: >-
+      除外の ID だけの指定は `{ "id": "<id>", "repo": "project" }` と同じで、同じ ID の別リポジトリ向け検証には一致しません。未知の ID、不正な要素、共有一覧に存在しない ID
+      と実行先の組の除外、除外一覧内または最終一覧内の組の重複は agent 起動前に設定エラーになります。除外前の共有一覧自体も検証します。除外は project の追加分には適用せず、除外した組を
+      `parent_validations` で末尾に戻すことはできます。共有 defaults に新しく追加された検証は、除外に指定しない限り継承します。
+    quote: 除外前の共有一覧自体も検証します。除外は project の追加分には適用せず
+    message: >-
+      共有一覧から除外し project 分を追記する順序を、`run` の表の `parent_validations`・`parent_validations_exclude` の行、299 行、301 行、319
+      行で繰り返している。有効な一覧の決まり方を 1 か所にまとめれば、判断情報を失わず削れる。
+    message_ja: >-
+      共有一覧から除外し project 分を追記する順序を、`run` の表の `parent_validations`・`parent_validations_exclude` の行、299 行、301 行、319
+      行で繰り返している。有効な一覧の決まり方を 1 か所にまとめれば、判断情報を失わず削れる。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 438
+    line: 223
     anchor: >-
-      成功後は全 worktree を撤去し、`branch-only` の exec branch だけを残します。利用者はその branch を必要な承認のもと push し、プロダクト側の手順で PR を作成します。squash
-      merge でも追跡できるよう、commit メッセージの `Refs: <project-id>:<item-id>` を保持してください。失敗時は worktree と branch を残して `--resume`
-      で再開し、`branch-only` の worktree へ統合先を自動で取り込みません。同じ項目を新規実行する際に保持済み branch があると停止するため、既存 run を再開するか、プロダクト側の作業を終えて
-      branch を退避・削除してから実行します。`exec worktree prune` は未統合の branch を削除しません。
+      専用 worktree は既存のものを再利用し、無ければ `<worktree_base>/.sync/` の下（ローカル設定の `sync_worktree_root`
+      があればその下）へ作成します。ロックはブランチごとに持ち、元の worktree の fetch とブランチ・worktree
+      の作成だけを共通ロックで直列にします。設定とパスは専用ブランチ上でも解決できる状態にしてください。schedule のイベント読み取りは exec-events
+      のブランチを更新するため通信が必要です。登録簿とイベントの初期作成・復旧は [[specdojo:register-operation-guide|登録簿運用ガイド]] に従います。
+    quote: 専用 worktree は既存のものを再利用し、無ければ
     message: >-
-      `branch-only` の push・PR 作成、squash merge での `Refs:` 保持、保持済み branch があるときの停止と対処、`exec worktree prune`
-      の扱いは、`specdojo:docs-structure-guide` の「複数リポジトリの worktree と統合順序」とほぼ同じ説明である。キーの値と効果だけを残し、運用はガイドへの参照に置き換えられる。
+      同期ブランチの専用 worktree の既定の置き場、既存 worktree の再利用、ロックの扱いを、223 行（「`sync` のキー」）と「同期ブランチの専用 worktree の置き場」の節の両方で説明している。223
+      行は節への参照に短縮できる。
     message_ja: >-
-      `branch-only` の push・PR 作成、squash merge での `Refs:` 保持、保持済み branch があるときの停止と対処、`exec worktree prune`
-      の扱いは、`specdojo:docs-structure-guide` の「複数リポジトリの worktree と統合順序」とほぼ同じ説明である。キーの値と効果だけを残し、運用はガイドへの参照に置き換えられる。
+      同期ブランチの専用 worktree の既定の置き場、既存 worktree の再利用、ロックの扱いを、223 行（「`sync` のキー」）と「同期ブランチの専用 worktree の置き場」の節の両方で説明している。223
+      行は節への参照に短縮できる。
     cause:
       type: document
   - id: F004
     severity: minor
-    rule: vp-arc-conciseness
-    line: 319
+    rule: vp-dev-implementation-readiness
+    line: 338
     anchor: >-
-      除外の ID だけの指定は `{ "id": "<id>", "repo": "project" }` と同じで、同じ ID の別リポジトリ向け検証には一致しません。未知の ID、不正な要素、共有一覧に存在しない ID
-      と実行先の組の除外、除外一覧内または最終一覧内の組の重複は agent 起動前に設定エラーになります。除外前の共有一覧自体も検証します。除外は project の追加分には適用せず、除外した組を
-      `parent_validations` で末尾に戻すことはできます。共有 defaults に新しく追加された検証は、除外に指定しない限り継承します。
+      | `commit_body_instructions` | 任意 | なし                           | 本文の言語や書き方の決まりです。executor
+      への指示に足します。`commit_body` が `true` のときだけ指定できます。                        |
+    quote: 本文の言語や書き方の決まりです。executor への指示に足します。
     message: >-
-      共有一覧から除外し project 分を追記する順序を、`run` の表の `parent_validations`・`parent_validations_exclude` の行、299 行、301 行、319
-      行で繰り返している。有効な一覧の決まり方を 1 か所にまとめれば、判断情報を失わず削れる。
+      `commit_body_instructions` は 4,000 文字を超えると設定の読み込みエラーになる（`COMMIT_BODY_INSTRUCTIONS_MAX_LENGTH` と schema の
+      `maxLength: 4000`）が、表にも本文にも上限の記載がない。長い規則を書く利用者が事前に分かるよう上限を書く必要がある。
     message_ja: >-
-      共有一覧から除外し project 分を追記する順序を、`run` の表の `parent_validations`・`parent_validations_exclude` の行、299 行、301 行、319
-      行で繰り返している。有効な一覧の決まり方を 1 か所にまとめれば、判断情報を失わず削れる。
+      `commit_body_instructions` は 4,000 文字を超えると設定の読み込みエラーになる（`COMMIT_BODY_INSTRUCTIONS_MAX_LENGTH` と schema の
+      `maxLength: 4000`）が、表にも本文にも上限の記載がない。長い規則を書く利用者が事前に分かるよう上限を書く必要がある。
     cause:
       type: document
   - id: F005
     severity: minor
-    rule: vp-arc-conciseness
-    line: 586
+    rule: vp-qe-done-criteria
+    line: 319
     anchor: >-
-      `sync`・`register_sync` の専用 worktree は、既定では project の `run.worktree_base` の下の
-      `<worktree_base>/.sync/<リポジトリの識別子>/sync/<種類>/<識別子>/worktree`（`register_sync` では
-      `<worktree_base>/.sync/<リポジトリの識別子>/register/<識別子>/worktree`）に作ります。ローカル設定の `sync_worktree_root`
-      を設定すると、`<worktree_base>/.sync` の代わりに `<sync_worktree_root>` の下に作ります。リポジトリの識別子は Git
-      共通ディレクトリのパスから作るので、同じディレクトリを複数のリポジトリで共有できます。
+      `config init` は、設定した配置から生成物を除外する `.gitignore` の行も導きます。既定の行は
+      `node_modules/`、`.specdojo/doc-index.json`、`docs/**/generated/*`、`!docs/**/generated/.gitkeep`、`docs/**/execution/exec/.locks/`
+      です。`base_path` が `docs/` の外にある場合は `<base_path>/**/generated/*` などを追加し、`base_path`
+      が無い場合は各パス設定から導いた行を追加します。リポジトリ外を指すパスは対象にしません。配置を変えた後は `config init` を再実行すると、足りない行だけが追記されます。
+    quote: 既定の行は `node_modules/`、`.specdojo/doc-index.json`
     message: >-
-      同期ブランチの専用 worktree の既定の置き場、既存 worktree の再利用、ロックの扱いを、223 行（「`sync` のキー」）と「同期ブランチの専用 worktree の置き場」の節の両方で説明している。223
-      行は節への参照に短縮できる。
+      完了条件のうち、実装と食い違わないこと（`.gitignore` の既定行、旧 kata 配置の対応版）、記述標準に沿うこと（ガイドの手順の再掲）、説明を 2 か所に持たないこと（`branch-only`
+      の運用など）が未充足である。該当箇所を直す必要がある。
     message_ja: >-
-      同期ブランチの専用 worktree の既定の置き場、既存 worktree の再利用、ロックの扱いを、223 行（「`sync` のキー」）と「同期ブランチの専用 worktree の置き場」の節の両方で説明している。223
-      行は節への参照に短縮できる。
+      完了条件のうち、実装と食い違わないこと（`.gitignore` の既定行、旧 kata 配置の対応版）、記述標準に沿うこと（ガイドの手順の再掲）、説明を 2 か所に持たないこと（`branch-only`
+      の運用など）が未充足である。該当箇所を直す必要がある。
     cause:
       type: document
   - id: F006
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 342
+    rule: vp-qe-omissions-consistency
+    line: 319
     anchor: >-
-      | `commit_body_instructions` | 任意 | なし                           | 本文の言語や書き方の決まりです。executor
-      への指示に足します。`commit_body` が `true` のときだけ指定できます。                        |
+      `config init` は、設定した配置から生成物を除外する `.gitignore` の行も導きます。既定の行は
+      `node_modules/`、`.specdojo/doc-index.json`、`docs/**/generated/*`、`!docs/**/generated/.gitkeep`、`docs/**/execution/exec/.locks/`
+      です。`base_path` が `docs/` の外にある場合は `<base_path>/**/generated/*` などを追加し、`base_path`
+      が無い場合は各パス設定から導いた行を追加します。リポジトリ外を指すパスは対象にしません。配置を変えた後は `config init` を再実行すると、足りない行だけが追記されます。
+    quote: 既定の行は `node_modules/`、`.specdojo/doc-index.json`
     message: >-
-      `commit_body_instructions` は 4,000 文字を超えると設定の読み込みエラーになる（`COMMIT_BODY_INSTRUCTIONS_MAX_LENGTH` と schema の
-      `maxLength: 4000`）が、表にも本文にも上限の記載がない。長い規則を書く利用者が事前に分かるよう上限を書く必要がある。
+      `config init` が書く `.gitignore` の既定行を 5 行としているが、実装の `DEFAULT_GITIGNORE_PATTERNS` は 18
+      行で、`.specdojo/specdojo.local.config.json`、`docs/**/execution/watch/`、`docs/**/execution/runs/job/`、手元の報告、`/.vitepress/`
+      配下などが抜けている。540 行の「`config init` は `.gitignore` にこのファイルを足します」とも食い違うため、一覧を更新するか代表例だと明記する必要がある。
     message_ja: >-
-      `commit_body_instructions` は 4,000 文字を超えると設定の読み込みエラーになる（`COMMIT_BODY_INSTRUCTIONS_MAX_LENGTH` と schema の
-      `maxLength: 4000`）が、表にも本文にも上限の記載がない。長い規則を書く利用者が事前に分かるよう上限を書く必要がある。
+      `config init` が書く `.gitignore` の既定行を 5 行としているが、実装の `DEFAULT_GITIGNORE_PATTERNS` は 18
+      行で、`.specdojo/specdojo.local.config.json`、`docs/**/execution/watch/`、`docs/**/execution/runs/job/`、手元の報告、`/.vitepress/`
+      配下などが抜けている。540 行の「`config init` は `.gitignore` にこのファイルを足します」とも食い違うため、一覧を更新するか代表例だと明記する必要がある。
     cause:
       type: document
   - id: F007
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 323
-    anchor: >-
-      `config init` は、設定した配置から生成物を除外する `.gitignore` の行も導きます。既定の行は
-      `node_modules/`、`.specdojo/doc-index.json`、`docs/**/generated/*`、`!docs/**/generated/.gitkeep`、`docs/**/execution/exec/.locks/`
-      です。`base_path` が `docs/` の外にある場合は `<base_path>/**/generated/*` などを追加し、`base_path`
-      が無い場合は各パス設定から導いた行を追加します。リポジトリ外を指すパスは対象にしません。配置を変えた後は `config init` を再実行すると、足りない行だけが追記されます。
-    message: >-
-      完了条件のうち、実装と食い違わないこと（`.gitignore` の既定行、旧 kata 配置の対応版）、記述標準に沿うこと（ガイドの手順の再掲）、説明を 2 か所に持たないこと（`branch-only`
-      の運用など）が未充足である。該当箇所を直す必要がある。
-    message_ja: >-
-      完了条件のうち、実装と食い違わないこと（`.gitignore` の既定行、旧 kata 配置の対応版）、記述標準に沿うこと（ガイドの手順の再掲）、説明を 2 か所に持たないこと（`branch-only`
-      の運用など）が未充足である。該当箇所を直す必要がある。
-    cause:
-      type: document
-  - id: F008
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 323
-    anchor: >-
-      `config init` は、設定した配置から生成物を除外する `.gitignore` の行も導きます。既定の行は
-      `node_modules/`、`.specdojo/doc-index.json`、`docs/**/generated/*`、`!docs/**/generated/.gitkeep`、`docs/**/execution/exec/.locks/`
-      です。`base_path` が `docs/` の外にある場合は `<base_path>/**/generated/*` などを追加し、`base_path`
-      が無い場合は各パス設定から導いた行を追加します。リポジトリ外を指すパスは対象にしません。配置を変えた後は `config init` を再実行すると、足りない行だけが追記されます。
-    message: >-
-      `config init` が書く `.gitignore` の既定行を 5 行としているが、実装の `DEFAULT_GITIGNORE_PATTERNS` は 18
-      行で、`.specdojo/specdojo.local.config.json`、`docs/**/execution/watch/`、`docs/**/execution/runs/job/`、手元の報告、`/.vitepress/`
-      配下などが抜けている。540 行の「`config init` は `.gitignore` にこのファイルを足します」とも食い違うため、一覧を更新するか代表例だと明記する必要がある。
-    message_ja: >-
-      `config init` が書く `.gitignore` の既定行を 5 行としているが、実装の `DEFAULT_GITIGNORE_PATTERNS` は 18
-      行で、`.specdojo/specdojo.local.config.json`、`docs/**/execution/watch/`、`docs/**/execution/runs/job/`、手元の報告、`/.vitepress/`
-      配下などが抜けている。540 行の「`config init` は `.gitignore` にこのファイルを足します」とも食い違うため、一覧を更新するか代表例だと明記する必要がある。
-    cause:
-      type: document
-  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 68
@@ -276,6 +246,7 @@ findings:
       でも元リポジトリの名前を使います。利用者の kata は `docs/ja/specdojo/<種類>s/<kata_authority>/` 配下に置かれ、この authority の ID
       だけを利用者リポジトリから解決します。値は英小文字から始め、英小文字・数字・ハイフンだけを使います。project ID と区別するため `prj-` で始めず、SpecDojo 本体専用の `specdojo`
       も使いません。0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます。
+    quote: 0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます
     message: >-
       「0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます」とあるが、現行の package は 0.18.0
       で、実装は今も旧配置を読み移動を案内する。現行版では読まれないと誤読されるため、版の限定を外すか実際の終了条件に直す必要がある。
@@ -284,14 +255,15 @@ findings:
       で、実装は今も旧配置を読み移動を案内する。現行版では読まれないと誤読されるため、版の限定を外すか実際の終了条件に直す必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 467
+    line: 463
     anchor: >-
       解決は、リポジトリの識別（プロジェクトリポジトリ・`repos`・`external_projects`）、参照する版（実行中の exec の task worktree
       か、統合先の本体の作業ツリーか）、読み書きの権限（読むだけか、exec が変えてよいか）を返します。カタログ・wikilink・`evidence_refs` の参照は読むだけで、別の checkout を変えません。exec
       が変えてよいのは、プロジェクトリポジトリと、実行中のタスクの worktree に含まれる宣言済みリポジトリ（worktree を使わない実行では本体）だけです。`external_projects` は常に読むだけです。
+    quote: "`external_projects` は常に読むだけです。"
     message: >-
       「`external_projects` は常に読むだけです」と言い切る一方、103 行は `orchestrator launch`
       が各外部リポジトリへ編集許可を付けると書き、実装も書き込み可能なルートとして渡す。読むだけなのは exec の参照解決に限ると明記しないと、オーケストレーターの書き込み範囲を誤解する。
@@ -300,13 +272,14 @@ findings:
       が各外部リポジトリへ編集許可を付けると書き、実装も書き込み可能なルートとして渡す。読むだけなのは exec の参照解決に限ると明記しないと、オーケストレーターの書き込み範囲を誤解する。
     cause:
       type: document
-  - id: F011
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 490
+    line: 486
     anchor: >-
       | `claude`      | `--add-dir <path>...` と `--allowedTools 'Edit(//<path>/**)'...` | mode 別 settings の `Edit`
       許可は作業ディレクトリ相対のため、絶対パスの許可を別に渡す                          |
+    quote: mode 別 settings の `Edit` 許可は作業ディレクトリ相対のため
     message: >-
       provider 別の表は claude に常に `Edit` の許可を付けるように読めるが、実装は review の段では `—add-dir` だけを渡し `Edit` の許可を付けない。表か直前の文に mode
       による違いを書く必要がある。
@@ -315,10 +288,10 @@ findings:
       による違いを書く必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F010
     severity: minor
     rule: vp-ux-readability
-    line: 368
+    line: 364
     anchor: >-
       commit／merge の scope が空のときは、テンプレートに書いた `({scope})` を括弧ごと取り除きます。たとえば `{type}({scope}): {title}` は `feat: 機能追加`
       になります。commit のテンプレートは空白と改行を 1 つの空白にまとめて 1 行にします。merge のテンプレートは本文の改行を保ちます。どちらも 1 行目は従来どおり最大 100 文字（超過時は末尾を `…`
@@ -326,6 +299,7 @@ findings:
       がすでにあれば、commit の 1 行目の末尾に空白と `(run N)`（N は 2 回目以降の通番）を付けます。テンプレートの有無にかかわらず付き、1 行目が 100 文字を超える場合は title
       側を切り詰めて番号を残します。1 回目の commit と merge メッセージには付きません（`rerun_commit` が `fixup` のときの形は後述）。本文の末尾には設定にかかわらず `Refs:
       <project-id>:<ID>` を付けます。テンプレート自身に同じ `Refs:` 行があっても、末尾に 1 回だけ置きます。
+    quote: commit／merge の scope が空のときは、テンプレートに書いた
     message: >-
       1 段落に、空の scope の除去、空白と改行の整形、100 文字の上限、再実行時の `(run N)`、`Refs:` の付与の 5 論点が続き、特定の規則を拾いにくい。箇条書きか、commit と merge
       を比べる表に分ける必要がある。
@@ -334,11 +308,12 @@ findings:
       を比べる表に分ける必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F011
     severity: minor
     rule: vp-ux-user-flow
-    line: 325
+    line: 321
     anchor: "## 6. `repos`のキー"
+    quote: "## 6. `repos`のキー"
     message: >-
       「`repos`のキー」の章は約 200 行あるが、小見出しは末尾の「文書サイトへの取り込み」だけである。commit メッセージ、ブランチ名、統合方式、`＜repo＞:＜path＞` の解決、worktree と
       provider の権限、読み込み時の検証を目次から探せないため、話題ごとに小見出しを置く必要がある。
@@ -347,14 +322,15 @@ findings:
       provider の権限、読み込み時の検証を目次から探せないため、話題ごとに小見出しを置く必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
-    line: 345
+    line: 341
     anchor: >-
       register の worktree 実行では、`exec run --integration-branch <repo>=<branch>` により `integration_branch` を run
       ごとに上書きできます。統合先の優先順位は「run の指定 → `repos[].integration_branch` → そのリポジトリの現在のブランチ」です。指定方法、ローカルブランチの検査、並列実行と再開時の扱いは
       [[specdojo:command-reference]] を参照してください。
+    quote: 指定方法、ローカルブランチの検査、並列実行と再開時の扱いは
     message: >-
       同じ文書への参照が、「CLIコマンドリファレンス」（20 行・30 行）、「コマンドリファレンス」（221 行）、表示名なしの `[[specdojo:command-reference]]`（345 行・347 行）の 3
       通りになっている。文書名の「CLIコマンドリファレンス」に揃える必要がある。
@@ -364,17 +340,17 @@ findings:
     cause:
       type: document
 done_criteria:
-  satisfied: 1
+  satisfied: 2
   total: 4
   unsatisfied:
-    DC-001:
-      - QE
     DC-002:
       - QE
     DC-004:
       - ARC
   detail_ref: specdojo:specdojo-config-reference-grade-criteria
 size_metrics:
-  characters: 39100
-  operations_characters: 0
-  operations_ratio: 0
+  characters: 38916
+  previous_characters: 39100
+  growth_ratio: 1
+  operations_characters: 479
+  operations_ratio: 0.01

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:schema-versioning-standard
 path: ../specdojo-cli/docs/ja/specdojo/standards/schema-versioning-standard.md
@@ -6,17 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 97
-graded_at: "2026-12-17T00:05:05.781Z"
+graded_at: "2026-12-18T01:05:08.246Z"
 graded_by: opus-review-executor
 content_hash: 7a166b4e6c0ed9a258c6257b41e3030af7d1c9266a9d948e604b3b5226aaaf90
 source_hashes:
+  authoring-standard: e89abedab1de29d76bb4e8ee864d01c7281e84adc63f065e82bb03711a58aaf2
   catalog-entry: 1f418fffe4359d870dbe7d307e78dc809e8563253fdaea1b9f4f982d636a11e9
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:standard-authoring-standard: e89abedab1de29d76bb4e8ee864d01c7281e84adc63f065e82bb03711a58aaf2
   members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 776bd514cbfef55d25be27aef09feb2767820350038762b430e0eda438eeecb4
+  schedule: b20a05ed21ca4d8e0b0ca1be25c344a8cffe95277f71893afd7abf5a59a37471
 categories:
   purpose:
     score: 100
@@ -131,6 +132,7 @@ findings:
     anchor: >-
       - Markdown は、`.remarkrc.yaml` の `schemaRules`（frontmatter）と `remark-md-content` の `schemas`（本文構成）で、移行する文書の glob を
       `v2` の schema へ付け替える。`schemaRules` は最初に一致した規則だけを使うため、旧文書が残る間は、限定的な `v2` の glob を先に置く。
+    quote: "`schemaRules` は最初に一致した規則だけを使うため"
     message: >-
       併存期間の対処を `schemaRules` の先勝ち（限定的な `v2` の glob を先に置く）だけで説明しているが、`remark-md-content` の `schemas` は一致した glob の schema
       をすべて適用するため、`v1` の広い glob を残して `v2` の glob を足すと、同じ文書が両方の版で検査される。本文構成の側では、`v1` と `v2` の glob が重ならないように分けることを書く必要がある。
@@ -146,6 +148,7 @@ findings:
     anchor: >-
       - SpecDojo 本体では、`src/`・`packages/docs-lint/src/`・`templates/` にある schema のパスの直書き（読み込む schema と、生成する YAML の
       modeline）と、`package.json` の `validate:schema:*` も対象にする。`"schemas", "v1"` のようにパスを分けて組み立てる箇所も探す。
+    quote: "`package.json` の `validate:schema:*` も対象にする"
     message: >-
       SpecDojo 本体の書き替え対象に、`schemas/v1/` のパスを本文で参照する Markdown（`docs/ja/specdojo/rulebooks/` の多数の
       rulebook、`standards/`・`guides/`・`references/`、`docs/en/`、`.github/instructions/`）と、同じパスを持つ `tests/`
@@ -159,10 +162,11 @@ findings:
   - id: F003
     severity: minor
     rule: vp-dev-testability
-    line: 28
+    line: 35
     anchor: >-
-      | 任意キーの追加                                         | 互換。`required` に入れなければ `v1`
-      のまま。                                                              |
+      - 条件の確かめ方: SpecDojo のリポジトリで、既存の文書・YAML を変えずに、schema の変更前と変更後のそれぞれで `npm run validate:schema`（YAML・JSON データ）と `npm
+      run lint:fm`（Markdown の frontmatter と本文構成）を全件で流し、どちらも通ることを確かめる。
+    quote: SpecDojo のリポジトリで、既存の文書・YAML を変えずに
     message: >-
       互換の確かめ方が「SpecDojo のリポジトリで全件」とだけ書き、どのリポジトリかを示していない。`validate:schema` がある specdojo-cli には `docs/ja/projects/`
       がなく、実行記録の検査は `—allow-empty` で 0 件でも通るため、plan・result・個票・登録簿の event などの schema
@@ -180,6 +184,7 @@ findings:
     anchor: >-
       - `applies_when` には、`v1` を参照しうるファイルがあることを、置き場や名前の条件（`dir_has_files`・`files_match` など）で書く。条件はファイルの中身を判定できないため、`v1`
       の参照が実際に残っているかは `steps` で確かめさせる。
+    quote: "`v1` を参照しうるファイルがあることを、置き場や名前の条件"
     message: >-
       `applies_when` を「`v1` を参照しうるファイルがある」という置き場や名前の条件で書くと、`v2` へ移し終えた project や初めから `v2` で作った project
       にも当てはまり続け、起票済みの印が付くまで `doctor` と `update` がお知らせを出し続ける。移行が不要な project の扱い（起票して対象 0 件を確かめて閉じるなど）を書く必要がある。
@@ -194,7 +199,7 @@ done_criteria:
   detail_ref: specdojo:schema-versioning-standard-grade-criteria
 size_metrics:
   characters: 3752
-  previous_characters: 2768
-  growth_ratio: 1.36
+  previous_characters: 3752
+  growth_ratio: 1
   operations_characters: 283
   operations_ratio: 0.08

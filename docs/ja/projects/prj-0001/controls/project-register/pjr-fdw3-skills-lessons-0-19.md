@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -41,14 +41,41 @@ exec-recover・criteria-writing・close-check の雛形に、古いテストで�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                    | 担当               | 状態 | メモ                                                                                                               |
+| --- | ------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------------ |
+| 1   | `specdojo-exec-recover` の表に 2 行を足す               | DEV                | done | `cli:templates/agent-skills/specdojo-exec-recover/SKILL.md`                                                        |
+| 2   | `specdojo-criteria-writing` の「書くこと」に 3 点を足す | DEV                | done | `cli:templates/agent-skills/specdojo-criteria-writing/SKILL.md`                                                    |
+| 3   | `specdojo-close-check` の「確かめること」に 2 点を足す  | DEV                | done | `cli:templates/agent-skills/specdojo-close-check/SKILL.md`                                                         |
+| 4   | `specdojo-onboarding` から `register_sync` を外す       | DEV                | done | 雛形に `register_sync` は既に無く（並びは `sync`）、変更不要                                                       |
+| 5   | `prj-0001-release` に 2 点を足す                        | オーケストレーター | open | `.agents/skills/` は executor の権限で編集を拒まれた。対応結果の案を承認のもとで当てる                             |
+| 6   | 雛形の 2 つの写しの一致を確かめる                       | DEV                | done | `templates/claude/skills/` は本文を持たない入口で、本文は `templates/agent-skills/` だけにある。入口は変えていない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- cli の `templates/agent-skills/` の 3 つの skill に、完了条件どおりの行・点を足した。
+  - `specdojo-exec-recover`: 「親の検証で古いテストが落ちた」（`--resume-note` でテストの直しを指示し executor から再開）と「`grade run` で agent の出力の形が崩れた」（その文書だけを単独で採点し直す。in-place では `--isolate-pipeline-state`）の 2 行。
+  - `specdojo-criteria-writing`: 例外も書く・参照するテストとリンクの直しも書く・図は描いて確かめると書く、の 3 点。
+  - `specdojo-close-check`: 図は描いて確かめてから close する・採点のある project では採点し直してから close する、の 2 点。
+- `specdojo-onboarding` の「状況を読む」の並びは既に `sync` で、`register_sync` は雛形のどこにも無かった（`templates/notices/` の移行のお知らせを除く）。変更していない。
+- 写しの一致について: `templates/claude/skills/<name>/SKILL.md` は「`.agents/skills/<name>/SKILL.md` を読んで従う」だけの Claude Code 用の入口で、本文の写しではない。このため 2 つはバイト一致する作りではなく、本文の変更は `templates/agent-skills/` だけで足りる。入口は変えていない。
+- 英語版の雛形は無かった。`CHANGELOG.md` は変えていない。
+
+### 5.2. 残課題（保護された設定の変更案）
+
+`.agents/skills/prj-0001-release/SKILL.md` は executor の権限で編集を拒まれたため変えていない。オーケストレーターが利用者の承認のもとで次の 2 点を当てる。再開の指示（2026-12-18）により、この案を残したことでこの完了条件は満たしたものとして扱う。
+
+- 「手順」の手順 3 の末尾に足す: 「移行が要る版では、リリースノートと CHANGELOG の版の節の冒頭に、「前の版のうちに移行を済ませてから上げる」という上げ方を書く。」
+- 「手順」の手順 10 の末尾に足す: 「あわせて、`specdojo-specdojo` の依存（`devDependencies` の `specdojo`）を新しい版に上げる todo を `register add` で起票する。」
+
+### 5.3. CHANGELOG に書く事項
+
+- 変更: 配布の skill `specdojo-exec-recover` に、古いテストで親の検証が落ちたときと `grade run` の出力が崩れたときの再開の仕方を足した。
+- 変更: 配布の skill `specdojo-criteria-writing` に、例外・参照の直し・図の確かめ方を完了条件に書くことを足した。
+- 変更: 配布の skill `specdojo-close-check` に、図を描いて確かめることと、採点のある project では採点し直してから close することを足した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-index|プロジェクト登録簿]]
+- 配った写し（`.agents/skills`・`.claude/skills`）の更新は PJR-YZEV の後にオーケストレーターが行う。onboarding の作り直しは PJR-2QDY。

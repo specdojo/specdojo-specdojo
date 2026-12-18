@@ -31,7 +31,12 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 仕分けの agent は、名簿の読み取り専用（`mode: review`）の `sonnet-review-executor` とする。別の agent にした場合は、その理由を対応結果に書く。
+- 受信箱に別の project から届いた open の項目が 1 件以上ある状態で、`orchestrator inbox-triage --project prj-0001 --dry-run` が、その項目を仕分けの対象として示す。材料には、attach の通知の確認（PJR-B9YG・PJR-DAD0）で prj-0002 から起票する項目を使ってよい。
+- `--max-items 1` で 1 件を実行し、書かれたのが許された記録（question・handoff の起票、優先度の提案、仕分けの記録）だけで、登録簿以外のファイルが変わっていないこと、仕分けた項目が `generated/pjr-inbox.md` から外れることを確かめる。
+- 確かめたことを、agent・CLI の版・かかった時間とともに個票の対応結果に書く。
+- 相手側の prj-0002 の CLI が仕分けの記録（triage の event と `origin_project`）を読めるかを確かめる。読めない版なら、版をそろえる必要があることを書く。
+- prj-0001 で受信箱の仕分けを使うか（使う場合はいつ流すか: セッションの始め、または routine）を indie が決め、決定を対応結果に書く。
 
 ## 4. 作業内容
 

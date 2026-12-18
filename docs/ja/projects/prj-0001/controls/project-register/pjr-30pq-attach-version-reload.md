@@ -57,6 +57,8 @@ specdojo:
 - 2 回目の検証: 対象ファイルの Prettier・Markdown lint は通過。`npx specdojo catalog validate --project prj-0001` は終了コード 0。設定上の製品リポジトリ参照先が task worktree に存在しないため、製品文書の `based_on` を検証できない警告が出た。設定は変更せず、製品側を含む型検査・テスト・lint は親 runner の結果で確認する。
 - CHANGELOG に書く事項: `orchestrator attach` が起動元の specdojo パッケージの版更新・同じ版番号でのビルド更新を監視の間隔で検出し、既読カーソルと会話を保って監視を新しい版で再起動する。待ち受けに更新前後の版と指示本文の更新条件を 1 回通知する。Claude・OpenCode では `--restart-on-update` により待ち受け時だけ agent を `--continue` で再起動できる。
 
+オーケストレーターの確かめ（2026-12-19）: 1 回目は比べる相手を node_modules・PATH から探しており、開発版で起動した attach が作業ツリーの古い specdojo を見て起動の直後に版の変化と判定する不具合があった（完了条件の書き方による）。2 回目で attach 自身のパッケージだけを比べる形に直した。cli develop へ取り込み（7068054）、build の後の dist を写した置き場で createAttachVersionProbe を流し、起動の直後は変化なし、dist の作り直しで変化あり（0.18.0 → 0.18.0）、package.json の版の変更で変化あり（0.18.0 → 9.9.9）を確かめた。動いている attach の中で監視が起動し直ることは、indie が新しい版で attach を起動し直した後に確かめる。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference|コマンドリファレンス]] の `orchestrator attach`。

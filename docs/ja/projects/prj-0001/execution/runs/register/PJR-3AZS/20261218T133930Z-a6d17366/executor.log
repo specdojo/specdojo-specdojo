@@ -1,0 +1,24 @@
+PJR-3AZS は完了です。`grade run` で agent の出力が読み取れなかったときは、その文書だけを同じ評価者で 1 回やり直すようにしました。変更した 2 つのテストファイルは単独で実行して 48 件すべて通りました。型検査・全体のテスト・lint は親の runner が実行し、それを正とします。実際の agent でやり直しが起きることはまだ確かめておらず、人の確認が要ります。
+
+- **やり直す失敗の見分け方**: 出力の解析そのものが失敗したとき（`unexpected END VIEWPOINT marker` など）は、誤りの path がちょうど `$analysis` になります。やり直すのはこの場合だけで、新しく足した `gradeAnalysisParseFailure` で判定します。
+- **やり直さない失敗**: 読み取れた出力の中の観点の誤り（`unknown or non-applicable viewpoint` など）は path が `$analysis.<path>` になるので対象外です。agent の失敗・時間切れ・rate limit・中断は出力を解析する前に従来どおり処理されるので、やり直しには入りません。
+- **回数**: 上限は 1 回に固定し、設定項目は設けないことにしました（定数 `GRADE_PARSE_RETRY_LIMIT`）。12/18 の崩れは単独でやり直せばどれも通っており、繰り返す崩れは `--max-stage-failures` と同じ `--run-id` での再実行で扱えるためです。
+- **記録**: ログに `grade run: retry <path> (1/1) after unreadable output from <actor>: <最初の崩れの 1 行>` を出し、`run.json` の文書ごとの `retries` に残します。最初の出力は `executor-output.attempt-1.txt` として残します。2 回とも崩れたら、理由の先頭に `unreadable output after 1 retry:` を付けて 1 回の失敗として数えます。
+- **実行場所と並列**: やり直しは文書ごとの worker の中で行うので、`--worktree` と `--in-place` の両方で同じように動きます。`--parallel` でもほかの文書の採点は止まりません。
+- **テスト**: 完了条件の 3 件に加え、観点の誤りをやり直さないことと、`--parallel` で他の文書が止まらないことのテストを足しました。既存の 2 つのテストは、1 回目の崩れでは失敗しなくなったので、2 回とも崩れる形に直しました。
+- **ドキュメント**: `command-reference.md` の `grade run` の説明に、やり直しの条件・回数・記録を追記しました。
+- **個票**: 作業内容の表と対応結果を埋め、CHANGELOG の文案も対応結果に書きました。`CHANGELOG.md` は変えていません。
+
+変更したファイル:
+- `cli:src/grade/apply.ts`
+- `cli:src/grade/run.ts`
+- `cli:tests/src/grade/run.test.ts`
+- `cli:tests/src/grade/run-parallel.test.ts`
+- `cli:docs/ja/specdojo/references/command-reference.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-3azs-grade-parse-retry.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"grade run now reruns a document once when the agent output cannot be parsed (bare `$analysis` issue). Rubric mistakes, agent failures, time-outs, rate limits and aborts are not rerun. Each retry and the first line of the first parse error go to the log, to `retries` in `run.json` and to `executor-output.attempt-1.txt`. If the rerun is unreadable too, it counts as one failure. Works with --worktree, --in-place and --parallel. Added tests, updated the command reference and filled in the ticket.","handoff":["Retry limit is fixed at 1 and is not configurable (constant `GRADE_PARSE_RETRY_LIMIT` in cli:src/grade/run.ts); rationale recorded in the ticket.","CHANGELOG draft (CHANGELOG.md not edited): `grade run` で agent の出力が読み取れなかった（`$analysis` の marker の誤りなど）とき、その文書だけを 1 回やり直すようにした。やり直したことと最初の崩れの 1 行はログと `run.json` の `retries` に残る。観点の誤りや agent の失敗・rate limit はやり直さない。","Human check left open in the ticket work table (row 5): confirm with a real agent that an unreadable output triggers one rerun; this needs a real agent CLI and usage quota."],"validations":[{"command":"npx vitest run tests/src/grade/run.test.ts tests/src/grade/run-parallel.test.ts (in cli)","status":"passed","summary":"2 files, 48 tests passed"},{"command":"npx prettier --check src/grade/run.ts src/grade/apply.ts tests/src/grade/run.test.ts tests/src/grade/run-parallel.test.ts docs/ja/specdojo/references/command-reference.md (in cli)","status":"passed","summary":"All files formatted after prettier --write on run.test.ts"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-3azs-grade-parse-retry.md","status":"passed","summary":"Ticket table formatted"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-3azs-grade-parse-retry.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script not defined","reason":"The project repository package.json has no validate:history-links script"},{"command":"real agent grade run with an unreadable first output","status":"requires_human","summary":"Run grade run with a real agent and confirm the retry log line and `retries` in run.json; needs an agent CLI and usage quota"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

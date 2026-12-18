@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-18T04:28:42.160Z"
+graded_at: "2026-12-18T14:41:54.541Z"
 graded_by: opus-review-executor
-content_hash: 1b5aa2e3e2e63a89acaf93a79789f0640b5e99c7a625c3324fe33dede590fe9b
+content_hash: ab826d98e5501d4324434c947aa1e944128e6501c0030e38e3fcc7df3d5809f8
 source_hashes:
   authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   catalog-entry: 09f3424fc51e01f6fe9a171de3b059d7ec403cfd365e2d1acf8174dbb836667b
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 18
+  minor: 19
   note: 0
 findings:
   - id: F001
@@ -130,7 +130,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 466
     anchor: ・再現条件のメモを個票の「問題」セクションに記載します
-    quote: ・再現条件のメモを個票の「問題」セクションに記載します
+    quote: 再現条件のメモを個票の「問題」セクションに記載します
     message: >-
       issue の対話は個票の「問題」「原因」「影響」に記録すると案内するが、`register add —type issue —dry-run`
       の出力（specdojo:pjr-issue-template）の章は「課題内容」「入力」「影響範囲」「対応方針」「対応結果」で、「問題」の章は無く、原因は「対応方針」の表の行である。`—input`
@@ -187,6 +187,22 @@ findings:
       type: document
   - id: F005
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 664
+    anchor: >-
+      - 成功時は設定された統合先に変更が統合されます。コミット件名の scope は未指定なら空です。`feat(add-faq-section): ...` を使う場合は登録時に `--commit-scope
+      add-faq-section` を指定します。
+    quote: コミット件名の scope は未指定なら空です
+    message: >-
+      4 章の結果は「scope は未指定なら空、使う場合は登録時に `—commit-scope add-faq-section` を指定」と述べるが、3.1 の起票コマンドは既に `—commit-scope
+      add-faq-section` を渡しており、この例で件名の scope が空になるのか付くのかが読み取れないため、3.1 の指定を前提に記述をそろえる必要がある。
+    message_ja: >-
+      4 章の結果は「scope は未指定なら空、使う場合は登録時に `—commit-scope add-faq-section` を指定」と述べるが、3.1 の起票コマンドは既に `—commit-scope
+      add-faq-section` を渡しており、この例で件名の scope が空になるのか付くのかが読み取れないため、3.1 の指定を前提に記述をそろえる必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
     rule: vp-arc-conciseness
     line: 228
     anchor: "git config --global core.longpaths true   # clone の前に 1 回だけ"
@@ -199,7 +215,7 @@ findings:
       固有の説明を後者へまとめ、前者は参照だけにできる。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 742
@@ -213,7 +229,7 @@ findings:
       の設定例が、管理対象リポジトリの章の設定差分（295 行付近）と同じ値で再掲されている。どちらか一方に置き、他方は参照にできる。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-arc-single-responsibility
     line: 163
@@ -224,7 +240,10 @@ findings:
       を持たない版（0.9.2 まで）では `npx specdojo update` が `unknown command 'update'` で止まるため、そこから上げる最初の 1 回は `npx specdojo@latest
       update`（版を指定する場合は `npx specdojo@<版> update`）で呼びます。詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] の `update`
       を参照してください。版を上げた後は、`update` の終わりと `npx specdojo doctor` に、その project に当てはまる移行のお知らせが出ます。出たら `npx specdojo notice
-      apply --project <project-id> --dry-run` で起票の中身を確かめ、`--dry-run` を外して自分の登録簿へ todo として起票します（同じお知らせは 2 回は起票しません）。
+      apply --project <project-id> --dry-run` で起票の中身を確かめ、`--dry-run` を外して自分の登録簿へ todo として起票します（同じお知らせは 2
+      回は起票しません）。古い版のうちに済ませる移行が当てはまるときは、`update` は新しい版を入れる前に止まって手順を示します。`update` の終わりの `Next steps:`
+      に、再起動などの更新の後にすべきことがまとめて出ます。版を上げずに配ったファイルだけを確かめるときは `npx specdojo update --files-only` を使い、配ったまま手を加えていない写しは
+      `--apply-unmodified` で聞かずに更新できます。
     quote: SpecDojo の版を上げるときは、`npm install` ではなく `npx specdojo update` を使います。
     message: >-
       初回導入の「得られる結果と確認先」に、版を上げる手順、0.9.2 以前からの更新、移行のお知らせの起票が長い段落で入っている。導入後の保守時に読む主題なので、specdojo:command-reference の
@@ -234,7 +253,7 @@ findings:
       `update` への参照に縮めるか、更新用の文書へ移すとよい。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 293
@@ -248,7 +267,7 @@ findings:
       `run`（`exec_defaults`・`worktree_base`）が無く、追加分との区別もない。このまま置き換えると既存の設定を失うため、追加するキーだけを示すか、既存のキーを残すよう明記する必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 768
@@ -264,7 +283,7 @@ findings:
       の状態は入らないため、`—commit` を付けるか、実行前の commit を指示する必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-dev-testability
     line: 333
@@ -278,7 +297,7 @@ findings:
       つのパスだけである。注記を直し、repos が正しく認識されたことを確かめる方法を示す必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-done-criteria
     line: 36
@@ -292,7 +311,7 @@ findings:
       設定の重複を直す必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 36
@@ -306,17 +325,17 @@ findings:
       の「見出しレベルと章番号の原則」は番号なし見出しを認めていないため、連番を付ける必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 622
     anchor: "- 3.1 で起票した FAQ 追加の todo（`PJR-FA01`）の個票に完了条件が書かれていること。"
-    quote: 3.1 で起票した FAQ 追加の todo（`PJR-FA01`）
+    quote: 3.1 で起票した FAQ 追加の todo（`PJR-FA01`）の個票に完了条件が書かれていること。
     message: 「3.1 で起票した」や、epic の章の「5.1 で」から「5.5 で」までのように、章を番号だけで参照している。記述標準は章タイトルでの参照を求めているため、章タイトルに直す必要がある。
     message_ja: 「3.1 で起票した」や、epic の章の「5.1 で」から「5.5 で」までのように、章を番号だけで参照している。記述標準は章タイトルでの参照を求めているため、章タイトルに直す必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 1004
@@ -330,7 +349,7 @@ findings:
       になっており、土日は実行されない。毎日の式にするか、平日に限ることを利用者に確認する対話を加える必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F016
     severity: minor
     rule: vp-ux-readability
     line: 87
@@ -338,7 +357,7 @@ findings:
       Git for Windows の長いパスの扱いは、利用者の権限で `git config --global core.longpaths true` を設定できます（[Git for Windows
       FAQ](https://github.com/git-for-windows/git-for-windows.github.io/blob/main/content/faq.md)）。既存リポジトリを clone
       する前に設定してください。古い実行記録の名前は変更しないため、それらを含む prj-0001 の exec worktree を Windows で作る場合にも、この設定が必要です。
-    quote: それらを含む prj-0001 の exec worktree を Windows で作る場合にも、この設定が必要です。
+    quote: それらを含む prj-0001 の exec worktree を Windows で作る場合にも
     message: >-
       「古い実行記録を含む prj-0001 の exec worktree」は SpecDojo 自身の開発 project を指すと読めるが、本書では読者が作る project も `prj-0001`
       である。新規導入の読者が自分に関係する条件と誤読するため、対象のリポジトリを明記するか削除する必要がある。
@@ -347,7 +366,7 @@ findings:
       である。新規導入の読者が自分に関係する条件と誤読するため、対象のリポジトリを明記するか削除する必要がある。
     cause:
       type: document
-  - id: F016
+  - id: F017
     severity: minor
     rule: vp-ux-user-flow
     line: 200
@@ -361,7 +380,7 @@ findings:
       を終えるため、選び方を `init` の前に置くか、前の節から案内する必要がある。
     cause:
       type: document
-  - id: F017
+  - id: F018
     severity: minor
     rule: vp-ux-user-flow
     line: 976
@@ -375,7 +394,7 @@ findings:
       を持たない新規の読者は登録を終えられないため、作成手順への参照か最小の Job の例が必要である。
     cause:
       type: document
-  - id: F018
+  - id: F019
     severity: minor
     rule: vp-ux-language-consistency
     line: 160
@@ -403,8 +422,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:quick-start-guide-grade-criteria
 size_metrics:
-  characters: 31949
+  characters: 32161
   previous_characters: 31949
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

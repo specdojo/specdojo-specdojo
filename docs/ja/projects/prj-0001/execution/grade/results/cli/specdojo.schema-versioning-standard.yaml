@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/standards/schema-versioning-standard.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-18T04:40:55.443Z"
+score: 95
+graded_at: "2026-12-18T14:41:43.907Z"
 graded_by: opus-review-executor
-content_hash: 7a166b4e6c0ed9a258c6257b41e3030af7d1c9266a9d948e604b3b5226aaaf90
+content_hash: 574161485db2fe60925fed2059317d40831ab73967261ebcc699b46ccc7ea240
 source_hashes:
   authoring-standard: e89abedab1de29d76bb4e8ee864d01c7281e84adc63f065e82bb03711a58aaf2
   catalog-entry: 34a000c20e352facd8a2d2999eb0327d563dec84fb18f2b56381657782671c1c
@@ -36,7 +36,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -87,8 +87,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -179,12 +179,28 @@ findings:
       type: document
   - id: F004
     severity: minor
+    rule: vp-qe-done-criteria
+    line: 56
+    anchor: >-
+      - Markdown は、`.remarkrc.yaml` の `schemaRules`（frontmatter）と `remark-md-content` の `schemas`（本文構成）で、移行する文書の glob を
+      `v2` の schema へ付け替える。`schemaRules` は最初に一致した規則だけを使うため、旧文書が残る間は、限定的な `v2` の glob を先に置く。
+    quote: 限定的な `v2` の glob を先に置く
+    message: >-
+      完了条件 DC-002 が未充足である。`remark-md-content` の `schemas` は一致した glob をすべて適用する実装（`remark-md-content.ts` 452〜453
+      行目）なのに、本文は先勝ちの `schemaRules` の対処だけを書いており、併存期間の記述が実装と食い違う。
+    message_ja: >-
+      完了条件 DC-002 が未充足である。`remark-md-content` の `schemas` は一致した glob をすべて適用する実装（`remark-md-content.ts` 452〜453
+      行目）なのに、本文は先勝ちの `schemaRules` の対処だけを書いており、併存期間の記述が実装と食い違う。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-ops-operability
     line: 66
     anchor: >-
       - `applies_when` には、`v1` を参照しうるファイルがあることを、置き場や名前の条件（`dir_has_files`・`files_match` など）で書く。条件はファイルの中身を判定できないため、`v1`
       の参照が実際に残っているかは `steps` で確かめさせる。
-    quote: "`applies_when` には、`v1` を参照しうるファイルがあることを"
+    quote: 置き場や名前の条件（`dir_has_files`・`files_match` など）で書く
     message: >-
       `applies_when` を「`v1` を参照しうるファイルがある」という置き場や名前の条件で書くと、`v2` へ移し終えた project や初めから `v2` で作った project
       にも当てはまり続け、起票済みの印が付くまで `doctor` と `update` がお知らせを出し続ける。移行が不要な project の扱い（起票して対象 0 件を確かめて閉じるなど）を書く必要がある。
@@ -194,12 +210,15 @@ findings:
     cause:
       type: document
 done_criteria:
-  satisfied: 4
+  satisfied: 3
   total: 4
+  unsatisfied:
+    DC-002:
+      - QE
   detail_ref: specdojo:schema-versioning-standard-grade-criteria
 size_metrics:
-  characters: 3752
+  characters: 3881
   previous_characters: 3752
-  growth_ratio: 1
+  growth_ratio: 1.03
   operations_characters: 283
-  operations_ratio: 0.08
+  operations_ratio: 0.07

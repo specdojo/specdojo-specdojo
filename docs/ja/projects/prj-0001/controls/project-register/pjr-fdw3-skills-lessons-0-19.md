@@ -28,7 +28,16 @@ exec-recover・criteria-writing・close-check の雛形に、古いテストで�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 配布の雛形（cli の `templates/agent-skills/` と `templates/claude/skills/` の同じ名前の skill。両方の写しをそろえる）を、次のとおり直す。
+  - `specdojo-exec-recover` の「原因ごとの再開の仕方」の表に 2 行を足す。1 つは、親の検証で落ちたのが、完了条件どおりに外した章などを見ている古いテストだったとき（テストの直しを `--resume-note` で指示して executor から再開する）。もう 1 つは、`grade run` で agent の出力の形が崩れて読み取れなかったとき（その文書だけを単独で採点し直す。in-place で流す場合は `--isolate-pipeline-state` を付ける）。
+  - `specdojo-criteria-writing` の「書くこと」に 3 点を足す。動きを変える条件では、変えない場合（例外）も書く。章を外す・移す条件では、それを参照するテスト・リンクの直しも書く。図を変える条件では、描いて確かめることを書く。
+  - `specdojo-close-check` の「確かめること」に 2 点を足す。図（mermaid など）を変えた項目は、描いて（mmdc や文書サイトで）確かめてから close する。採点のある project では、文書を変えた項目は採点し直してから close する。
+  - `specdojo-onboarding` の「状況を読む」の設定の並びから `register_sync` を外す（0.19.0 で外したため）。ほかの章は変えない（PJR-2QDY で作り直す）。
+- このリポジトリの skill `prj-0001-release`（specdojo-specdojo の `.agents/skills/prj-0001-release/SKILL.md`）に 2 点を足す。移行が要る版では、リリースノートと CHANGELOG の冒頭に「前の版のうちに移行を済ませてから上げる」と上げ方を書く。公開の後、specdojo-specdojo の依存（devDependencies の specdojo）を新しい版に上げる todo を起票する。
+- 雛形の 2 つの写しがバイト一致していることを確かめる（既存のテストや検査があれば通す）。
+- 英語版の雛形（あれば）は変えない。`CHANGELOG.md` は変えず、対応結果の「CHANGELOG に書く事項」に文案を書く。
+- specdojo-specdojo の `.agents/skills`・`.claude/skills` の配った写しは、保護された設定のため変えない。オーケストレーターが、PJR-YZEV の後に `update` などで更新する。
+- `npm run -s lint:md` を通し、親の検証を通す。
 
 ## 4. 作業内容
 

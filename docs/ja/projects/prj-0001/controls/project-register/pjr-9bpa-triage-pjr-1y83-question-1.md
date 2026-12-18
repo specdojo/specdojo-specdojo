@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   registered_at: "2026-12-18T13:29:16Z"
+  completed_at: "2026-12-18T13:31:04Z"
+  conclusion: 担当は DEV、期限は 2026-12-24。0.19.0 のリリースの作業の一部として、公開の直前に照合する
   derived_from:
     - PJR-1Y83
 ---

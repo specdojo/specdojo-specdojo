@@ -5,13 +5,13 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/multi-repository-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-18T00:08:45.646Z"
+score: 97
+graded_at: "2026-12-18T04:26:35.734Z"
 graded_by: opus-review-executor
 content_hash: 9b798f4b845c74dc9597813fbe101975e5eb6b69afd917b325b5b25665966b58
 source_hashes:
   authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
-  catalog-entry: db76f255e9c6ce8070551736f5cdc7590eeac9bcf09a912be359294e32f06703
+  catalog-entry: f2e34188091bbcbbb12aa1ed66da40ce5e22737bcf71e77d124d210ff6b1128b
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:guide-authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
@@ -36,7 +36,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -130,7 +130,7 @@ findings:
     rule: vp-arc-conciseness
     line: 103
     anchor: "- `Refs:` の値は `<project-id>:<item-id>` とし、item ID は登録簿の ID と完全一致させます。表示名や一時的な branch 名をトレースキーに"
-    quote: "`Refs:` の値は `<project-id>:<item-id>` とし"
+    quote: "`Refs:` の値は `<project-id>:<item-id>` とし、item ID は登録簿の ID と完全一致させます。"
     message: >-
       `Refs:` の値の形式と body 末尾への記載は git-branching-standard（commit メッセージの規約）が正本のため、規則の再掲を参照へ置き換え、このガイドは複数リポジトリ固有の運用（trace
       表・squash 時の確認）だけを書く。
@@ -144,17 +144,39 @@ findings:
     rule: vp-arc-conciseness
     line: 114
     anchor: "- `integration_strategy: branch-only` のプロダクトは例外で、未統合と記録したままプロジェクト側を先に統合します。"
-    quote: "`integration_strategy: branch-only` のプロダクトは例外で"
+    quote: "`integration_strategy: branch-only` のプロダクトは例外で、未統合と記録したままプロジェクト側を先に統合します。"
     message: "`branch-only` の例外（未統合と記録し、PR の統合後に最終 hash と PR を追記する）が規則の箇条・確認手順4・統合の順序3に分かれて書かれているため、1か所にまとめてほかは参照にする。"
     message_ja: "`branch-only` の例外（未統合と記録し、PR の統合後に最終 hash と PR を追記する）が規則の箇条・確認手順4・統合の順序3に分かれて書かれているため、1か所にまとめてほかは参照にする。"
     cause:
       type: document
   - id: F003
     severity: minor
+    rule: vp-arc-conciseness
+    line: 192
+    anchor: >-
+      各 exec branch は、プロジェクト側が現在の統合先から、プロダクト側が `integration_branch`（省略時はそのリポジトリの現在のブランチ）の先端から作ります。agent はプロジェクト worktree
+      を作業ディレクトリとし、プロダクト worktree の絶対パスを環境変数 `SPECDOJO_REPO_<NAME>` で受け取ります。provider ごとの書き込み許可は runner が起動引数へ付け足します。
+    quote: provider ごとの書き込み許可は runner が起動引数へ付け足します。
+    message: provider ごとの書き込み許可を runner が付け足す説明は「現行実装の境界」の agent の書き込みと重複するため、どちらか一方を参照にする。
+    message_ja: provider ごとの書き込み許可を runner が付け足す説明は「現行実装の境界」の agent の書き込みと重複するため、どちらか一方を参照にする。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 103
+    anchor: "- `Refs:` の値は `<project-id>:<item-id>` とし、item ID は登録簿の ID と完全一致させます。表示名や一時的な branch 名をトレースキーに"
+    quote: 表示名や一時的な branch 名をトレースキーに
+    message: 完了条件 DC-004 に対し、`Refs:` の規則が git-branching-standard の再掲になっており正本参照に置き換えられていないため、参照へ置き換える。
+    message_ja: 完了条件 DC-004 に対し、`Refs:` の規則が git-branching-standard の再掲になっており正本参照に置き換えられていないため、参照へ置き換える。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-ux-language-consistency
     line: 105
     anchor: "- プロダクトリポジトリから参照される project ID は、別々のプロジェクトリポジトリの間で重ならないよう、意味のある名前（例: `app1`）にします。"
-    quote: "意味のある名前（例: `app1`）にします"
+    quote: "意味のある名前（例: `app1`）にします。"
     message: >-
       project ID の例に、本文ではプロダクトリポジトリ名として使っている `app1` を挙げており、リポジトリ名と project ID を混同させるため、project ID らしい例に改めるか、`app1`
       を含む別名を示す。
@@ -172,5 +194,7 @@ done_criteria:
   detail_ref: specdojo:multi-repository-guide-grade-criteria
 size_metrics:
   characters: 9796
+  previous_characters: 9796
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

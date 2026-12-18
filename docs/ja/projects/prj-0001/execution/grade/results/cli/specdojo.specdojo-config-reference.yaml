@@ -6,12 +6,12 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-18T00:59:44.186Z"
+graded_at: "2026-12-18T04:36:38.328Z"
 graded_by: opus-review-executor
 content_hash: 0d0094e77f5979f01ec2f1e8556e9f96641e747bca325852f7cb3b6112792848
 source_hashes:
   authoring-standard: c5a7922b471cc0ddbb4ccddcaba3a3e57e89d54dcbfe591104e843eb6cc27c4f
-  catalog-entry: 3fef95460d501ae59cc14ae39c8da40e35f16238c706fe66c59268642a225dad
+  catalog-entry: 4339432b8c04651d08a0b46fc5ffed65bce0a16c5217b3a9bf31df43ae13008b
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:reference-authoring-standard: c5a7922b471cc0ddbb4ccddcaba3a3e57e89d54dcbfe591104e843eb6cc27c4f
@@ -156,7 +156,7 @@ findings:
       除外の ID だけの指定は `{ "id": "<id>", "repo": "project" }` と同じで、同じ ID の別リポジトリ向け検証には一致しません。未知の ID、不正な要素、共有一覧に存在しない ID
       と実行先の組の除外、除外一覧内または最終一覧内の組の重複は agent 起動前に設定エラーになります。除外前の共有一覧自体も検証します。除外は project の追加分には適用せず、除外した組を
       `parent_validations` で末尾に戻すことはできます。共有 defaults に新しく追加された検証は、除外に指定しない限り継承します。
-    quote: 除外前の共有一覧自体も検証します。除外は project の追加分には適用せず
+    quote: '除外の ID だけの指定は `{ "id": "<id>", "repo": "project" }` と同じ'
     message: >-
       共有一覧から除外し project 分を追記する順序を、`run` の表の `parent_validations`・`parent_validations_exclude` の行、299 行、301 行、319
       行で繰り返している。有効な一覧の決まり方を 1 か所にまとめれば、判断情報を失わず削れる。
@@ -174,7 +174,7 @@ findings:
       があればその下）へ作成します。ロックはブランチごとに持ち、元の worktree の fetch とブランチ・worktree
       の作成だけを共通ロックで直列にします。設定とパスは専用ブランチ上でも解決できる状態にしてください。schedule のイベント読み取りは exec-events
       のブランチを更新するため通信が必要です。登録簿とイベントの初期作成・復旧は [[specdojo:register-operation-guide|登録簿運用ガイド]] に従います。
-    quote: 専用 worktree は既存のものを再利用し、無ければ
+    quote: 専用 worktree は既存のものを再利用し、無ければ `<worktree_base>/.sync/` の下
     message: >-
       同期ブランチの専用 worktree の既定の置き場、既存 worktree の再利用、ロックの扱いを、223 行（「`sync` のキー」）と「同期ブランチの専用 worktree の置き場」の節の両方で説明している。223
       行は節への参照に短縮できる。
@@ -226,7 +226,7 @@ findings:
       `node_modules/`、`.specdojo/doc-index.json`、`docs/**/generated/*`、`!docs/**/generated/.gitkeep`、`docs/**/execution/exec/.locks/`
       です。`base_path` が `docs/` の外にある場合は `<base_path>/**/generated/*` などを追加し、`base_path`
       が無い場合は各パス設定から導いた行を追加します。リポジトリ外を指すパスは対象にしません。配置を変えた後は `config init` を再実行すると、足りない行だけが追記されます。
-    quote: 既定の行は `node_modules/`、`.specdojo/doc-index.json`
+    quote: "`config init` は、設定した配置から生成物を除外する `.gitignore` の行も導きます。"
     message: >-
       `config init` が書く `.gitignore` の既定行を 5 行としているが、実装の `DEFAULT_GITIGNORE_PATTERNS` は 18
       行で、`.specdojo/specdojo.local.config.json`、`docs/**/execution/watch/`、`docs/**/execution/runs/job/`、手元の報告、`/.vitepress/`
@@ -246,7 +246,7 @@ findings:
       でも元リポジトリの名前を使います。利用者の kata は `docs/ja/specdojo/<種類>s/<kata_authority>/` 配下に置かれ、この authority の ID
       だけを利用者リポジトリから解決します。値は英小文字から始め、英小文字・数字・ハイフンだけを使います。project ID と区別するため `prj-` で始めず、SpecDojo 本体専用の `specdojo`
       も使いません。0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます。
-    quote: 0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます
+    quote: 0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます。
     message: >-
       「0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます」とあるが、現行の package は 0.18.0
       で、実装は今も旧配置を読み移動を案内する。現行版では読まれないと誤読されるため、版の限定を外すか実際の終了条件に直す必要がある。
@@ -299,7 +299,7 @@ findings:
       がすでにあれば、commit の 1 行目の末尾に空白と `(run N)`（N は 2 回目以降の通番）を付けます。テンプレートの有無にかかわらず付き、1 行目が 100 文字を超える場合は title
       側を切り詰めて番号を残します。1 回目の commit と merge メッセージには付きません（`rerun_commit` が `fixup` のときの形は後述）。本文の末尾には設定にかかわらず `Refs:
       <project-id>:<ID>` を付けます。テンプレート自身に同じ `Refs:` 行があっても、末尾に 1 回だけ置きます。
-    quote: commit／merge の scope が空のときは、テンプレートに書いた
+    quote: commit／merge の scope が空のときは、テンプレートに書いた `({scope})` を括弧ごと取り除きます。
     message: >-
       1 段落に、空の scope の除去、空白と改行の整形、100 文字の上限、再実行時の `(run N)`、`Refs:` の付与の 5 論点が続き、特定の規則を拾いにくい。箇条書きか、commit と merge
       を比べる表に分ける必要がある。
@@ -330,7 +330,7 @@ findings:
       register の worktree 実行では、`exec run --integration-branch <repo>=<branch>` により `integration_branch` を run
       ごとに上書きできます。統合先の優先順位は「run の指定 → `repos[].integration_branch` → そのリポジトリの現在のブランチ」です。指定方法、ローカルブランチの検査、並列実行と再開時の扱いは
       [[specdojo:command-reference]] を参照してください。
-    quote: 指定方法、ローカルブランチの検査、並列実行と再開時の扱いは
+    quote: 指定方法、ローカルブランチの検査、並列実行と再開時の扱いは [[specdojo:command-reference]] を参照してください。
     message: >-
       同じ文書への参照が、「CLIコマンドリファレンス」（20 行・30 行）、「コマンドリファレンス」（221 行）、表示名なしの `[[specdojo:command-reference]]`（345 行・347 行）の 3
       通りになっている。文書名の「CLIコマンドリファレンス」に揃える必要がある。
@@ -340,17 +340,19 @@ findings:
     cause:
       type: document
 done_criteria:
-  satisfied: 2
+  satisfied: 1
   total: 4
   unsatisfied:
     DC-002:
       - QE
+    DC-003:
+      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:specdojo-config-reference-grade-criteria
 size_metrics:
   characters: 38916
-  previous_characters: 39100
+  previous_characters: 38916
   growth_ratio: 1
   operations_characters: 479
   operations_ratio: 0.01

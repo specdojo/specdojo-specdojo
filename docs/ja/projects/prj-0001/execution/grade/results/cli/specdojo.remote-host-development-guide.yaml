@@ -6,12 +6,12 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 89
-graded_at: "2026-12-18T00:57:58.132Z"
+graded_at: "2026-12-18T04:30:01.053Z"
 graded_by: opus-review-executor
 content_hash: d36b2d46159c27aa60a898d54e740e1d1dc9a99df66a01259141d94e23a43a69
 source_hashes:
   authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
-  catalog-entry: 84be29af7091df6e1eb9768c628489157a40ed37d60c6ab60137ada7e1da6011
+  catalog-entry: 79e6d28fbaaf3c4f021944cf4a6066a84cb04a1df4d9762f08739d178d826589
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:guide-authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
@@ -133,7 +133,7 @@ findings:
       `exec run --worktree` は worktree を保持するため、中断しても再開できます（コマンドは「切断された実行の扱い」を参照）。既定では再開の操作を人が行うため、夜間の `routine`
       では翌朝まで止まります。exec-defaults の `watch.remedies` で選んだ種類だけは、見張り（routine `rtn-exec-watch-scan`）が再開を自動で打ちます。詳しくは
       [[specdojo:exec-watch-guide|実行の見張りガイド]] の「止まった実行に手当てを打つ」を参照してください。
-    quote: で選んだ種類だけは、見張り（routine
+    quote: "`watch.remedies` で選んだ種類だけは、見張り"
     message: >-
       端末の切断などで中断した `exec run —worktree` の説明に続けて「`watch.remedies`
       で選んだ種類だけは、見張りが再開を自動で打ちます」とあり、設定すれば中断も自動で再開すると読める。specdojo:register-operation-guide の「止まった実行に手当てを打つ」と
@@ -155,7 +155,7 @@ findings:
       `app1-workspace/app1-specdojo` の作業ディレクトリは `/workspaces/app1-workspace/app1-specdojo` です。別リポジトリ構成では `repos` の参照先（例:
       `../app1`）と `worktree_base`（例: `../app1-specdojo-worktrees`）が利用リポジトリの外にあるためです。これらの Git リポジトリと worktree は
       `safe.directory` の対象になります。一方、同じ親ディレクトリに置いたその他のファイルもコンテナから見えるため、秘密情報などコンテナへ公開しないファイルは別の場所へ置いてください。
-    quote: 一方、同じ親ディレクトリに置いたその他のファイルもコンテナから見えるため
+    quote: 同じ親ディレクトリに置いたその他のファイルもコンテナから見える
     message: >-
       前回の major の主因だった仕様の再掲は参照化されて解消したため minor とする。親ディレクトリ内のほかのファイルがコンテナから見えるという注意（71行）と、`worktree_base` が親の外を指す場合に警告して
       volume に置かない説明（73行）は、command-reference の devcontainer 章にも同じ説明がある。片方を参照にしても判断情報は失われない。
@@ -199,7 +199,7 @@ findings:
     rule: vp-arc-single-responsibility
     line: 84
     anchor: "`recommended` / `full` は、次の VS Code 拡張と設定を追加します。既存の設定は上書きしません。"
-    quote: 次の VS Code 拡張と設定を追加します。既存の設定は上書きしません。
+    quote: 既存の設定は上書きしません。
     message: >-
       VS Code 拡張の一覧・保存時の整形（84〜87行）と Emacs の初期設定の配置（89行）は `devcontainer scaffold`
       の一般仕様で、常時稼働ホストの接続・維持・定期実行に関わらない。境界候補はこの範囲で、command-reference の devcontainer
@@ -234,7 +234,7 @@ findings:
     rule: vp-dev-change-impact
     line: 84
     anchor: "`recommended` / `full` は、次の VS Code 拡張と設定を追加します。既存の設定は上書きしません。"
-    quote: 次の VS Code 拡張と設定を追加します。既存の設定は上書きしません。
+    quote: 既存の設定は上書きしません。
     message: >-
       「既存の設定は上書きしません」とあるが、保持されるのは `.vscode/extensions.json` の既存の recommendation である。78行で勧める `devcontainer scaffold
       —force` は配布テンプレートから `devcontainer.json` と `post-create.sh` を書き直すため、手で足した
@@ -250,7 +250,7 @@ findings:
     rule: vp-dev-testability
     line: 308
     anchor: コンテナ未作成時の Dev Container CLI の探索は、接続元から次を実行して確認します。
-    quote: コンテナ未作成時の Dev Container CLI の探索は、接続元から次を実行して確認します。
+    quote: Dev Container CLI の探索は、接続元から次を実行して確認します
     message: >-
       CLI の探索の確認に `ssh ＜host＞ 'command -v devcontainer'` を示すが、これは非対話シェルの `PATH` だけを見る。本体スクリプトは `\"$SHELL\" -lic`
       経由で探す（120行、templates/devcontainer/remote-host/devcontainer-tmux.sh）。`~/.zshrc` などで `PATH`
@@ -331,7 +331,7 @@ done_criteria:
   total: 4
   unsatisfied:
     DC-001:
-      - QE
+      - ARC
     DC-002:
       - QE
     DC-003:
@@ -341,7 +341,7 @@ done_criteria:
   detail_ref: specdojo:remote-host-development-guide-grade-criteria
 size_metrics:
   characters: 14141
-  previous_characters: 14148
+  previous_characters: 14141
   growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

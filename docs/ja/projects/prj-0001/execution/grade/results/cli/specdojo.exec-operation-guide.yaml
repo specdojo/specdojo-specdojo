@@ -6,12 +6,12 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 93
-graded_at: "2026-12-18T00:06:52.314Z"
+graded_at: "2026-12-18T04:25:34.985Z"
 graded_by: opus-review-executor
 content_hash: 5779c16ecca508102f4965c0c14afbe0669f72d12f1bf1c784216311d334571a
 source_hashes:
   authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
-  catalog-entry: 83ed3f4e3e90859ade8940854f1ebc4948bf7a9c61a044fff5e53ed8569d1552
+  catalog-entry: 4445ec8a6defcd0baa6242e5539c9e92c3706203d3b0ca4d4e585e0e96404f95
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:guide-authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 10
   note: 2
 findings:
   - id: F001
@@ -133,7 +133,7 @@ findings:
       オーケストレーターが行う `release` などは `--by specdojo-orchestrator` で記帳できます。`exec` の `--by` は、名簿の人・agent と、`register` と同じ予約
       actor（`SpecDojo`・`specdojo-orchestrator`・`night-orchestrator`）を受け付けます。`coordinator-orchestrator` は `register`
       専用で、`exec` の `--by` では拒否します。
-    quote: "`exec` の `--by` は、名簿の人・agent と、`register` と同じ予約 actor"
+    quote: "`coordinator-orchestrator` は `register` 専用で"
     message: >-
       `—by` が受け付ける予約 actor と `coordinator-orchestrator` の拒否は、specdojo:command-reference
       の「exec」の記帳コマンドの説明と同じ内容である。`specdojo-orchestrator` で記帳できることだけを残し、受け付ける名前の一覧は参照に置き換えられる。
@@ -152,7 +152,7 @@ findings:
       で実行します。片方だけ指定した場合、もう一方は `stage_role` による自動選択で決まります。reporter が scaffold 済みの result を記入するため、`--plan` では frontmatter
       に `task_id` を持つ plan が必要です。`--by` に `stage_role` を持つ pipeline 用 agent を指定すると、result 未記入の blocked
       にはせず、`--executor-by` / `--reporter-by` を使うよう案内するエラーで実行前に拒否します。
-    quote: 片方だけ指定した場合、もう一方は `stage_role` による自動選択で決まります。
+    quote: 片方だけ指定した場合、もう一方は `stage_role` による自動選択で決まります
     message: >-
       `exec run —plan` / `—deliverable` の2段階実行の条件、`task_id` の要件、`—by` に pipeline 用 agent
       を渡したときの拒否は、specdojo:command-reference の「exec」の説明とほぼ同文である。trial の `—base`
@@ -248,7 +248,7 @@ findings:
       resume --task <id>`）の 2 つの次の操作を記録します。統合が成功済みの run、一部のリポジトリを統合済みの run、exec branch が merge 済みの run、worktree が merge
       の途中の run（中止すると stage 済みの変更を失うため）、executor 未成功、pipeline 以外、`executor` 以外の値は理由を表示して停止します。この指定には `--task`
       が必要で、`--due` とは併用できません。
-    quote: 成果物の不足を executor に直させる場合は `--resume-from executor` を付けます。
+    quote: 成果物の不足を executor に直させる場合は `--resume-from executor` を付けます
     message: >-
       `—resume-from executor` の段落が、対象となる状態、記録するイベント、統合先の取り込み、block 理由の記録、拒否する条件を1段落で述べており、自分の run
       が対象かを判断しにくい。使える条件と拒否される条件を箇条書きか表に分ける。
@@ -268,7 +268,7 @@ findings:
       executor の報告を未完了（`completion_status: incomplete`）として executor 段を `blocked` にし、reporter と統合へ進みません。register 項目は
       `waiting` に戻り、足りない対象と再開コマンドが `block_reason` に残ります。worktree と未コミット成果は保持されるため、`--force-restart` で破棄せず、`--resume
       --resume-from executor` で executor を再開できます。この検査は rate limit、crash、手動停止のいずれから executor 段を再開した場合も同じです。
-    quote: 中断した executor を再実行するとき、runner は再開前から worktree に存在する変更パスを prompt へ添え
+    quote: 中断した executor を再実行するとき、runner は再開前から
     message: >-
       中断した executor の再開時の target の検査について、この段落と次の段落が、申告の要件、未完了時の遷移、`targets`
       がない場合の下限、下限から外す条件、記録がない場合の扱いを続けて述べており、利用者が取る対応を拾いにくい。検査の条件と、止まったときの対応を分けて示す。
@@ -327,20 +327,34 @@ findings:
       イベント」の表記と揃っていない。用語と空白の付け方をほかの節に合わせる。
     cause:
       type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 67
+    anchor: >-
+      週報作成や更新文書の翻訳は、完了済みの同一Schedule
+      taskを再実行するのではなく、期間やrevision範囲ごとに新しい実行単位を生成する必要があります。また、定常作業の実行履歴をregisterへ起票し続けると、課題・判断の台帳という責務が曖昧になります。
+    quote: 完了済みの同一Schedule taskを再実行するのではなく
+    message: >-
+      「反復可能なJob」も「Schedule task」「Schedule/Register」「agent実行」を空白なしの英語交じりで書き、直前の「実行経路の使い分け」の「schedule
+      のタスク」「register」の表記と揃っていない。ほかの節に合わせて用語と空白を統一する。
+    message_ja: >-
+      「反復可能なJob」も「Schedule task」「Schedule/Register」「agent実行」を空白なしの英語交じりで書き、直前の「実行経路の使い分け」の「schedule
+      のタスク」「register」の表記と揃っていない。ほかの節に合わせて用語と空白を統一する。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 1
+  satisfied: 2
   total: 4
   unsatisfied:
     DC-002:
       - QE
-    DC-003:
-      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:exec-operation-guide-grade-criteria
 size_metrics:
   characters: 56800
-  previous_characters: 56838
+  previous_characters: 56800
   growth_ratio: 1
   operations_characters: 1530
   operations_ratio: 0.03

@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-18T13:06:29.064Z"
+graded_at: "2026-12-18T14:11:07.530Z"
 graded_by: opus-review-executor
-content_hash: 6338db51854a0e46a4bacce8a857d9379445f3aefaef76712182228fadab88f1
+content_hash: e2836938aed2439abfd37913d0a9a63dda88b4a7ee363b823be6c610d1ce3b6c
 source_hashes:
   authoring-standard: c5a7922b471cc0ddbb4ccddcaba3a3e57e89d54dcbfe591104e843eb6cc27c4f
   catalog-entry: c35a16aebb9fa94b5d41462a0896fda524f34b4c1f1e11091f133cd9faf2f903
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 18
+  minor: 20
   note: 0
 findings:
   - id: F001
@@ -169,7 +169,7 @@ findings:
       に進め方と対象を書きます。成果物を作成・修正する進め方は成果物カタログにある文書を、`rulebook-maintenance` などの保守の進め方は名前に対応する kata 種別を対象にし、対象は 1
       件だけです。`rulebook-authoring` / `recipe-authoring` / `sample-authoring` / `template-authoring` は `--target` に新しい kata
       ID、繰り返し可能な `--source` に手本を指定し、個票 Frontmatter の `sources` へ保存します。
-    quote: "`rulebook-authoring` / `recipe-authoring` / `sample-authoring` / `template-authoring` は `--target` に新しい kata ID"
+    quote: "`rulebook-authoring` / `recipe-authoring`"
     message: >-
       kata authoring の `—target`（新しい kata ID）と `—source`（手本）の役割、2 個目以降の `—target` を手本とする旧入力の非推奨と警告が、同じ「register」の章の
       `—approach` の段落でも説明されており、章の中で二重になっている。解釈順と上限 100 件を説明する後ろの段落へまとめ、前の段落は参照だけにできる。
@@ -186,7 +186,7 @@ findings:
       `connection_error_detection` に一致する接続不能は `--on-rate-limit` の値とは独立して扱い、対応する fallback flag または設定上の fallback agent
       があれば1回だけ切り替えます。fallback 未指定時は通常の失敗として停止し、同じ agent の再開待ちは行いません。切替元・切替先・時刻・原因は rate limit の切替と同じ pipeline
       state、evidence、result の経路へ記録します。
-    quote: "`connection_error_detection` に一致する接続不能は `--on-rate-limit` の値とは独立して扱い"
+    quote: "`connection_error_detection` に一致する接続不能"
     message: >-
       接続不能時に `—on-rate-limit` とは独立して fallback へ 1 回だけ切り替え、未指定なら通常の失敗で止まるという説明が、`specdojo:exec-operation-guide`
       の「レートリミット対応」の末尾の段落とほぼ同じである。どちらかを正本に決め、もう一方は参照に置き換えられる。
@@ -204,7 +204,7 @@ findings:
       を指定できます。`orchestrator launch --provider antigravity` と、非対話用の `agent launch --provider antigravity --role
       <edit|review|report>` がセッション別の権限を生成します。利用条件と移行手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]
       を参照してください。user-level 設定生成（`--global`）は引き続き非対応です。
-    quote: Antigravity（`agy`）provider を復元しました。
+    quote: Antigravity（`agy`）provider を復元しました
     message: >-
       「Antigravity（`agy`）provider を復元しました」は過去の版の変更の知らせで、`CHANGELOG.md` に属する。指定できる provider
       は同じ章のほかの段落にもあるため、この文を削り、起動方法の違いと参照だけを残せる。
@@ -218,7 +218,7 @@ findings:
     rule: vp-arc-single-responsibility
     line: 1585
     anchor: "### 8.6. SpecDojo 本体リポジトリの文書単位 grade pipeline"
-    quote: "### 8.6. SpecDojo 本体リポジトリの文書単位 grade pipeline"
+    quote: 8.6. SpecDojo 本体リポジトリの文書単位 grade pipeline
     message: >-
       `tools/grade/run-per-document.sh` の節は、npm package に含まれず公開物の利用者が実行できない開発用スクリプトの運用を扱い、`specdojo` CLI
       の対象範囲から外れている。本体開発者向けの文書へ分け、ここにはリンクだけを置く境界が適切である。カタログには移す先の文書の追加が要る。
@@ -229,10 +229,29 @@ findings:
       type: document
   - id: F007
     severity: minor
+    rule: vp-arc-single-responsibility
+    line: 1013
+    anchor: >-
+      `config scaffold --viewpoints --project <project-id>` は、対象 project の `viewpoints_path` へ `extends:
+      specdojo:pm-review-viewpoints` を持つ空の差分ファイルを生成します。共通正本は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] であり、scaffold
+      時点の全量コピーは作りません。そのため、共通側の更新は次回の review plan 生成時に継承 project へ反映されます。既存ファイルは既定で保持し、`--force`
+      の指定時だけ差分雛形で置き換えます。`--dry-run` は書き込まず、予定のパスだけを表示します。`--project` を省いた場合は `SPECDOJO_PROJECT`、`current_project`、先頭の
+      project の順に選びます。`viewpoints_path` のない project では何も生成せず、同梱の共通観点を使う旨を表示します。
+    quote: "`config scaffold --viewpoints --project <project-id>` は"
+    message: >-
+      `config scaffold —viewpoints` の説明と `exec scaffold` の互換入口の段落が「exec」の章に置かれており、`config scaffold` の他のオプションを説明する「init /
+      config / project」の章から引けない。config の章へ移し、exec の章には互換入口の一文と参照だけを残す必要がある。
+    message_ja: >-
+      `config scaffold —viewpoints` の説明と `exec scaffold` の互換入口の段落が「exec」の章に置かれており、`config scaffold` の他のオプションを説明する「init /
+      config / project」の章から引けない。config の章へ移し、exec の章には互換入口の一文と参照だけを残す必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
     rule: vp-dev-testability
     line: 530
     anchor: npm run validate:schema:file -- \
-    quote: npm run validate:schema:file -- \
+    quote: npm run validate:schema:file --
     message: >-
       判定計画の schema 単体の検証に `npm run validate:schema:file` を示しているが、この npm script は SpecDojo 本体の `package.json`
       にだけあり、`init` や `config scaffold` は利用リポジトリへ足さない。利用者が実行すると script 不在で失敗するため、`specdojo catalog plan validate`
@@ -243,14 +262,14 @@ findings:
       を案内するか、本体リポジトリ用と明記する必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-done-criteria
     line: 906
     anchor: >-
       - `exec run` の `--deliverable`・`--plan`・`--job` と、`exec status` や `register list`
       などの参照のコマンドは取り込みません。最新の記帳が要るときは、先に `register branch-merge` を実行してください。
-    quote: "`exec status` や `register list` などの参照のコマンドは取り込みません"
+    quote: "`exec status` や `register list` などの参照のコマンド"
     message: >-
       完了条件 DC-002 と DC-004 は、まだ満たしきれていない。前回の major の原因（削除済みコマンドの掲載と `commit_type` の逆の記述）は解消したため minor とするが、存在しない
       `register list` への言及、`doctor` の検査の抜け、配布物と違う hook の名前、kata authoring の説明の重複を直す必要がある。
@@ -259,14 +278,14 @@ findings:
       `register list` への言及、`doctor` の検査の抜け、配布物と違う hook の名前、kata authoring の説明の重複を直す必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 906
     anchor: >-
       - `exec run` の `--deliverable`・`--plan`・`--job` と、`exec status` や `register list`
       などの参照のコマンドは取り込みません。最新の記帳が要るときは、先に `register branch-merge` を実行してください。
-    quote: "`exec status` や `register list` などの参照のコマンドは取り込みません"
+    quote: "`exec status` や `register list` などの参照のコマンド"
     message: >-
       取り込みをしない参照のコマンドの例に `register list` を挙げているが、`src/register/` の `register` のサブコマンドに `list` の登録はなく、本書の `register`
       の表にもない。`register history` など、実在する参照のコマンドに替える必要がある。
@@ -275,7 +294,7 @@ findings:
       の表にもない。`register history` など、実在する参照のコマンドに替える必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 174
@@ -286,7 +305,7 @@ findings:
       に当てはまる移行のお知らせ（本書の「移行のお知らせ（notice）」）を `[!!] notice <project-id>` の警告として示します。お知らせは終了コードを変えません。各 project
       の受信箱（`generated/pjr-inbox.md` と同じ判定）に未仕分けの項目があるときは、`[!!] inbox <project-id>` の 1 行で件数と読み方を示します。0 件の project
       は出さず、終了コードも変えません。
-    quote: "`doctor` は、Node.js（`engines` の版）、Git とその `user.name`・`user.email`"
+    quote: "`doctor` は、Node.js（`engines` の版）"
     message: >-
       `doctor` が確かめる項目に `node-pty` がない。`src/doctor/doctor.ts` は毎回 `node-pty` を読めるかを確かめ、読めなければ `[!!]`
       の警告と直し方を出す（終了コードは変えない）。0.18.0 の変更履歴と統括オーケストレーター設計ガイドにもあるため、ここへ加える必要がある。
@@ -295,7 +314,7 @@ findings:
       の警告と直し方を出す（終了コードは変えない）。0.18.0 の変更履歴と統括オーケストレーター設計ガイドにもあるため、ここへ加える必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 1028
@@ -303,7 +322,7 @@ findings:
       | `--task <task-id>`                      |
       対象タスクを指定する                                                                                     | 状態遷移系 / `run` /
       `plan`                                                                         |
-    quote: "| `--task <task-id>`                      | 対象タスクを指定する"
+    quote: 対象タスクを指定する
     message: >-
       `exec` の主要オプションの表に、`run` の `—if-busy ＜skip|wait|fail＞`（既定 `fail`）と、`—loop` の上限を決める `—max-rounds` がない。「job」の章は
       `exec run —job` の外側の `—if-busy` に触れているのに、値と既定をどこからも引けないため、表に加える必要がある。
@@ -312,14 +331,14 @@ findings:
       `exec run —job` の外側の `—if-busy` に触れているのに、値と既定をどこからも引けないため、表に加える必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 1879
     anchor: >-
       ほかの人の起票に気づけるよう、起動のときと `--fetch-interval`（既定 `5m`、`0` で取らない）ごとに、登録簿を載せる専用ブランチ（`sync`、互換の
       `register_sync`）をリモートから取ります。統括の project では、管理する各 project の専用ブランチを取ります。`sync` が無効な project では取りません。
-    quote: （`sync`、互換の `register_sync`）
+    quote: 互換の `register_sync`
     message: >-
       `orchestrator attach` は登録簿の専用ブランチを「`sync`、互換の `register_sync`」から取ると書いているが、本書の「専用ブランチの操作」と notice の表では
       `register_sync` は 0.19.0 で廃止され、残っていると設定の読み込みがエラーで止まる。互換の取得元として挙げると廃止と矛盾するため、`register_sync` の言及を削る必要がある。
@@ -328,7 +347,21 @@ findings:
       `register_sync` は 0.19.0 で廃止され、残っていると設定の読み込みがエラーで止まる。互換の取得元として挙げると廃止と矛盾するため、`register_sync` の言及を削る必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 950
+    anchor: "## 7. exec"
+    quote: 7. exec
+    message: >-
+      `src/exec/smoke.ts` が hidden にせず登録する公開コマンド `exec smoke` が、「exec」の章のコマンド表にも内部用コマンドの表にも載っておらず、節「統合後の runner
+      動作確認」を読まないと存在に気づけない。コマンド表に `exec smoke` の行と節への参照を加える必要がある。
+    message_ja: >-
+      `src/exec/smoke.ts` が hidden にせず登録する公開コマンド `exec smoke` が、「exec」の章のコマンド表にも内部用コマンドの表にも載っておらず、節「統合後の runner
+      動作確認」を読まないと存在に気づけない。コマンド表に `exec smoke` の行と節への参照を加える必要がある。
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-ux-readability
     line: 1157
@@ -352,7 +385,7 @@ findings:
       段落に詰めている。選択の条件、実行場所、統合と後処理に分け、箇条書きにする必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-ux-readability
     line: 1516
@@ -377,12 +410,12 @@ findings:
       の機械的な検査の除外を続けて述べている。前回の指摘が今回の判定へどう影響するかを探しにくいため、項目ごとの箇条書きに分ける必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F017
     severity: minor
     rule: vp-ux-user-flow
     line: 1349
     anchor: "## 8. grade"
-    quote: "## 8. grade"
+    quote: 8. grade
     message: >-
       `grade`
       の章は、前回なかった小見出しが加わって目的の節へは着けるが、ほかの章にある主要オプションの表がない。`—if-busy`・`—fallback-by`・`—isolate-pipeline-state`・`—max-stage-failures`・`—rulebook-changed`
@@ -393,7 +426,7 @@ findings:
       などの意味と既定値を長い段落から探すことになるため、`grade run` と対象選択のオプション表を置く必要がある。
     cause:
       type: document
-  - id: F016
+  - id: F018
     severity: minor
     rule: vp-ux-user-flow
     line: 1736
@@ -412,7 +445,7 @@ findings:
       で行うこと）が次の段落に回っている。初見の読者が前提を知らないまま細部を読むことになるため、導入の段落とコマンド表を先に置き、順次実行の段落はその後へ移す必要がある。
     cause:
       type: document
-  - id: F017
+  - id: F019
     severity: minor
     rule: vp-ux-language-consistency
     line: 1257
@@ -430,7 +463,7 @@ findings:
       の説明では「利用制限延期」と揺れている。同じ事象かどうかを読み手が判断しにくく検索でも漏れるため、1 つの語にそろえる必要がある。
     cause:
       type: document
-  - id: F018
+  - id: F020
     severity: minor
     rule: vp-ux-language-consistency
     line: 594
@@ -451,19 +484,17 @@ findings:
     cause:
       type: document
 done_criteria:
-  satisfied: 1
+  satisfied: 2
   total: 4
   unsatisfied:
     DC-002:
       - QE
-    DC-003:
-      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:command-reference-grade-criteria
 size_metrics:
-  characters: 192478
-  previous_characters: 192078
+  characters: 192935
+  previous_characters: 192478
   growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

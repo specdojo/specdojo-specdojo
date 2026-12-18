@@ -33,7 +33,11 @@ specdojo-specdojo に統括の project prj-0000 を置き、epic・sch-milestone
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- prj-0000 の文書を置くブランチを決めて記録する（`project/prj-0000/develop` を作るかどうか）。オンボーディングの decision（PJR-EVNR）の「ブランチが無い段階」の考え方とそろえる。
+- `.specdojo/specdojo.config.json` に、`coordinator-orchestrator-guide` の「specdojo-specdojo の中に置く」の形で `prj-0000`（`coordinator.manages` に prj-0001・prj-0002、`limits.daily_autopilot`）を足し、prj-0001 に `coordinated_by` を足す。設定は保護された設定のため、オーケストレーターが差分を用意し、indie が反映する。
+- prj-0002 側の設定（統括を指す `external_projects` の別名と `coordinated_by`）は、prj-0002 のオーケストレーターへ外部起票で依頼する。prj-0001 のオーケストレーターは代わりに変えない。
+- prj-0000 に、登録簿・統括の epic・`sch-milestones.yaml`・計画の案の routine（毎朝）・付与の routine（毎時）を置く。routine は `enabled: false` で置き、有効にするかは PJR-C3GF で決める。
+- `coordinator collect` が prj-0001 と prj-0002 の open な項目を読めること、`config show` と `exec validate` が通ることを確かめ、結果を対応結果に書く。
 
 ## 4. 作業内容
 

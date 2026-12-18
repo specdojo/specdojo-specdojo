@@ -51,7 +51,11 @@ specdojo:
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+- 2026-12-18 時点の状態（判断は indie が行う）。
+- 採点: カタログの観点を成果物用に直し（`a1969a56d`）、PJR-CW4R で `catalog validate` が同じ誤りを止めるようにしたあと、guide・standard・reference・philosophy の 50 件を採点し直した（run `docs-regrade-1218g` で 48 件、`docs-regrade-1218h` で 2 件）。50 件すべて `pass`（88〜97 点）。`--changed-only` で採点し直しの残りは 0 件。
+- 手直し: 子項目（PJR-4SRV・PJR-6A5C・PJR-CT65・PJR-VD9B ほか）の手直しは cli の develop に入っている。まとまりごとの子項目（PJR-30TK・PJR-8D8B・PJR-9Y15・PJR-G6FS・PJR-NR9K）は、カタログと schedule で 1 件ずつ進める形に替えたため rejected。
+- 決まりの変更が要る指摘: PJR-XFVY で indie が決定済み（2026-12-18）。
+- 定期の採点し直し: PJR-BAYZ で `grade run --doc-type ... --changed-only` と `--standard-changed` を入れ、cli develop に取り込んだ。routine に載せて有効にするか（時刻・採点の agent・1 回の上限）は indie の判断待ち。
 
 ## 7. 関連ドキュメント
 

@@ -5,11 +5,12 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/exec-operation-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-17T20:03:38.070Z"
+score: 93
+graded_at: "2026-12-18T00:06:52.314Z"
 graded_by: opus-review-executor
-content_hash: 8a2a35a7b07559d678eda702ca027e7d28bd7bb3c7039cea20aa0800f1949d42
+content_hash: 5779c16ecca508102f4965c0c14afbe0669f72d12f1bf1c784216311d334571a
 source_hashes:
+  authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   catalog-entry: 83ed3f4e3e90859ade8940854f1ebc4948bf7a9c61a044fff5e53ed8569d1552
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
@@ -31,7 +32,7 @@ categories:
   architecture:
     score: 92
   usability:
-    score: 88
+    score: 81
   implementation:
     score: 100
   quality:
@@ -101,8 +102,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -121,8 +122,8 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
-  note: 1
+  minor: 9
+  note: 2
 findings:
   - id: F001
     severity: minor
@@ -132,7 +133,7 @@ findings:
       オーケストレーターが行う `release` などは `--by specdojo-orchestrator` で記帳できます。`exec` の `--by` は、名簿の人・agent と、`register` と同じ予約
       actor（`SpecDojo`・`specdojo-orchestrator`・`night-orchestrator`）を受け付けます。`coordinator-orchestrator` は `register`
       専用で、`exec` の `--by` では拒否します。
-    quote: オーケストレーターが行う `release` などは `--by specdojo-orchestrator` で記帳できます。
+    quote: "`exec` の `--by` は、名簿の人・agent と、`register` と同じ予約 actor"
     message: >-
       `—by` が受け付ける予約 actor と `coordinator-orchestrator` の拒否は、specdojo:command-reference
       の「exec」の記帳コマンドの説明と同じ内容である。`specdojo-orchestrator` で記帳できることだけを残し、受け付ける名前の一覧は参照に置き換えられる。
@@ -151,7 +152,7 @@ findings:
       で実行します。片方だけ指定した場合、もう一方は `stage_role` による自動選択で決まります。reporter が scaffold 済みの result を記入するため、`--plan` では frontmatter
       に `task_id` を持つ plan が必要です。`--by` に `stage_role` を持つ pipeline 用 agent を指定すると、result 未記入の blocked
       にはせず、`--executor-by` / `--reporter-by` を使うよう案内するエラーで実行前に拒否します。
-    quote: schedule に `agent_pipeline` を持たない plan
+    quote: 片方だけ指定した場合、もう一方は `stage_role` による自動選択で決まります。
     message: >-
       `exec run —plan` / `—deliverable` の2段階実行の条件、`task_id` の要件、`—by` に pipeline 用 agent
       を渡したときの拒否は、specdojo:command-reference の「exec」の説明とほぼ同文である。trial の `—base`
@@ -289,18 +290,57 @@ findings:
     message_ja: "`PJR-6690` のような登録簿の ID が説明なしで本文に出ており、公開文書の初見の読者は参照先をたどれない。理由は本文に書かれているので、ID は省ける。"
     cause:
       type: document
+  - id: F010
+    severity: note
+    rule: vp-ux-readability
+    line: 966
+    anchor: >-
+      `deliverable scaffold` は `--target <doc-id>` で成果物を 1 つだけ指定して雛形を作成できます。カタログにない成果物は、`--target-path` と
+      `--target-rulebook` を添えて作成します（PJR-S23T）。また、`specdojo:tsd-rulebook` のように template を持たない（`template: not-needed`
+      と宣言された）rulebook であっても、最小構成の雛形（frontmatter、見出し、本文の `_TODO_`）が生成されます。その際、雛形 frontmatter の `type` は rulebook の
+      `deliverable_type`（TSD の場合は `architecture`）が自動設定されるため（未宣言なら `project`）、`docs-lint` の
+      `frontmatter-deliverable-type` 検証をそのまま通過できます（PJR-YKYK）。
+    quote: "`--target-path` と `--target-rulebook` を添えて作成します（PJR-S23T）"
+    message: >-
+      `deliverable scaffold` の説明に `PJR-S23T`・`PJR-YKYK` という登録簿の ID が説明なしで残っており、公開文書の読者は参照先をたどれない。機能の説明は本文で足りているため、ID
+      は省ける（`PJR-4N8Z` の「より前の」記録の表記も、版か日付に置き換えると読み手に伝わる）。
+    message_ja: >-
+      `deliverable scaffold` の説明に `PJR-S23T`・`PJR-YKYK` という登録簿の ID が説明なしで残っており、公開文書の読者は参照先をたどれない。機能の説明は本文で足りているため、ID
+      は省ける（`PJR-4N8Z` の「より前の」記録の表記も、版か日付に置き換えると読み手に伝わる）。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 246
+    anchor: >-
+      Schedule taskの状態eventは、`execution_path/exec/events/<task ID>/`へ1 event 1
+      JSONファイルで保存されます。ファイル名はUTC時刻と衝突回避用の乱数で、actorとevent種別はファイルの中身だけに持ちます。`exec
+      refresh`などの読取処理は全eventを時系列に並べ、foldして現在状態を再構成します。この保存規範の正本は[[sysd-cross-cutting-policy|SpecDojo
+      システム設計横断ルール]]の`scp-STA-001`です。イベントの形（`docs/specdojo/schemas/v1/exec-event.schema.yaml`）、ファイル名の規則、昔の形の読み替え、版を上げるときの移行は[[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]]を参照してください。
+    quote: Schedule taskの状態eventは
+    message: >-
+      1.5・1.6 は「Schedule task」「event」「plan」を空白なしの英語交じりで書き、ほかの節の「schedule タスク」「`exec`
+      イベント」の表記と揃っていない。用語と空白の付け方をほかの節に合わせる。
+    message_ja: >-
+      1.5・1.6 は「Schedule task」「event」「plan」を空白なしの英語交じりで書き、ほかの節の「schedule タスク」「`exec`
+      イベント」の表記と揃っていない。用語と空白の付け方をほかの節に合わせる。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 2
+  satisfied: 1
   total: 4
   unsatisfied:
     DC-002:
       - QE
+    DC-003:
+      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:exec-operation-guide-grade-criteria
 size_metrics:
-  characters: 56838
-  previous_characters: 56759
+  characters: 56800
+  previous_characters: 56838
   growth_ratio: 1
   operations_characters: 1530
   operations_ratio: 0.03

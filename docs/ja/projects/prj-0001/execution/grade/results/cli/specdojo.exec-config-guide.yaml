@@ -6,10 +6,11 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-17T16:11:30.949Z"
+graded_at: "2026-12-18T00:06:58.734Z"
 graded_by: opus-review-executor
-content_hash: 995c26f7f856c04d7e43cc0ec98653a41c87dece80c798e123cf8bfabc8e44bf
+content_hash: e5b030896989930fa5f876dcc19ca76997e432e7a0df1d061ca1785b4de2daa9
 source_hashes:
+  authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   catalog-entry: 0b9a6781019ab2ebdef912c2c5c513a8ab9c2e75aa58c95786a50d3aedd549f8
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
@@ -127,9 +128,9 @@ findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 469
+    line: 471
     anchor: "#### 5.5.1. register の実行場所"
-    quote: 5.5.1. register の実行場所
+    quote: "#### 5.5.1. register の実行場所"
     message: >-
       `run.register_execution` と `run.register_post_review` の説明を「run 全体の設定」の下へ移したが、正本として参照する側の
       [[specdojo:exec-operation-guide]](「実行場所と対象 track の選び方」「register統合後のreviewと自動close」)と
@@ -145,9 +146,9 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 777
+    line: 779
     anchor: runner は、終了コード 0 や親検証の成功にかかわらず、次のどれかに当たる run を未完了として止めます。
-    quote: 次のどれかに当たる run を未完了として止めます
+    quote: runner は、終了コード 0 や親検証の成功にかかわらず、次のどれかに当たる run を未完了として止めます。
     message: >-
       未完了として止める条件を「次のどれか」と列挙しているが、再開した executor の `target_coverage` の不足がない。[[specdojo:exec-operation-guide]]
       の「register実行の再開」は、target の欠落や理由のない未変更申告があれば `completion_status: incomplete` として executor 段を `blocked`
@@ -161,7 +162,7 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 987
+    line: 988
     anchor: >-
       **copilot**（GitHub Copilot CLI）は command のフラグで権限を制御します。deny は allow より常に優先され、`--allow-all-tools`
       すら上書きできます。`.specdojo/agent-members.yaml` には copilot member を `disabled: true` で定義し、起動コマンドは
@@ -180,11 +181,11 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 985
+    line: 986
     anchor: >-
       Codex の project-local rule は役割共通であり、同じリポジトリのオーケストレーターだけを例外にできません。Codex は全 agent の `gh` 全面拒否を維持します。Claude と
       OpenCode はオーケストレーター専用設定を持てるため読み取りだけを許可し、pipeline executor・reporter は全 `gh` を拒否します。
-    quote: Codex の project-local rule は役割共通であり
+    quote: Claude と OpenCode はオーケストレーター専用設定を持てるため読み取りだけを許可し
     message: >-
       オーケストレーターだけに `gh` の読み取りを許し、executor・reporter では全 `gh` を拒否するという説明が、「provider 設定の配布と scaffold」の
       `settings.orchestrator.json` の段落、claude の段落、opencode の段落、この段落で重なっている。この段落は Codex だけ例外にできない理由に絞り、Claude と OpenCode
@@ -198,11 +199,11 @@ findings:
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 909
+    line: 910
     anchor: >-
       1. member ごとに、使っている model の系統と役割から実体の名前を決め（`claude-expert-executor` が opus なら `opus-executor`）、`nickname`
       を実体の名前へ変え、`model`（版を含む ID）を加えます。同じ系統を既定でない provider から使う場合は `copilot-opus-executor` のように provider 名を前に付けます。
-    quote: 同じ系統を既定でない provider から使う場合は `copilot-opus-executor` のように
+    quote: 同じ系統を既定でない provider から使う場合は `copilot-opus-executor` のように provider 名を前に付けます。
     message: >-
       実体の命名規則(モデルの系統と役割で付ける、既定でない provider では provider 名を前に付ける、版は `model` に書く)を、「エージェントの定義」と同じ `copilot-opus-executor`
       の例まで使って移行手順で言い直している。移行手順では「エージェントの定義」への参照に置き換えられる。
@@ -214,12 +215,12 @@ findings:
   - id: F006
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 1065
+    line: 1066
     anchor: >-
       agentと親検証の子プロセスを起動する際は、`gitEnvironment()`で`GIT_DIR`、`GIT_WORK_TREE`、`GIT_COMMON_DIR`、index・object・replace関連のrepository固有環境変数を除去します。除去対象は`src/shared/git-environment.ts`の`GIT_LOCAL_ENV_VARS`を正本とします。Vitestの全3設定も共通setupを使ってtest
       module読込前に同じ変数をworkerから除去するため、Git hook経由で`npm test`が起動されても、テストfixtureはcwdの一時repositoryを参照し、linked
       worktreeのgitdirや共有configを参照しません。
-    quote: agentと親検証の子プロセスを起動する際は、
+    quote: Vitestの全3設定も共通setupを使ってtest module読込前に同じ変数をworkerから除去する
     message: >-
       Vitest の共通 setup、AST 検査、テスト fixture の identity など、SpecDojo 本体の開発者向けの規約が運用者向けの設定ガイドに入っている。境界候補は「本体開発者向けの Git
       環境隔離・テスト規約」で、開発者向け文書へ移して参照にできる。分けた場合は文書一覧への登録が要る。
@@ -231,9 +232,9 @@ findings:
   - id: F007
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 731
+    line: 733
     anchor: "#### 6.3.4. 検証結果の判定"
-    quote: 6.3.4. 検証結果の判定
+    quote: "#### 6.3.4. 検証結果の判定"
     message: >-
       検証結果の機械判定（適用外・充足・申し送り）の仕様は、設定値の選択とは独立して更新・参照される。境界候補は「evidence と検証判定の仕様」で、分ける場合は [[specdojo:exec-operation-guide]]
       と [[specdojo:plan-result-lifecycle-guide]] からの参照も更新する。
@@ -245,9 +246,9 @@ findings:
   - id: F008
     severity: minor
     rule: vp-qe-done-criteria
-    line: 378
+    line: 380
     anchor: "- 同じ `id` と `repo` の組の重複、`id`・`repo` 以外のキー、`repo` の無いオブジェクトは、agent 起動前の設定エラーになります。"
-    quote: "`id`・`repo` 以外のキー、`repo` の無いオブジェクトは"
+    quote: "`id`・`repo` 以外のキー、`repo` の無いオブジェクトは、agent 起動前の設定エラーになります。"
     message: >-
       完了条件 DC-002 と DC-004 が未充足である。親検証の要素のキーの記述、未完了条件の列挙、copilot の既定状態が実装・ほかの正本と食い違い(DC-002)、`gh`
       の権限と実体の命名規則の説明が複数の箇所に残る(DC-004)。前回の major の原因は解消し、残りは局所的なため minor とする。
@@ -259,9 +260,9 @@ findings:
   - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 378
+    line: 380
     anchor: "- 同じ `id` と `repo` の組の重複、`id`・`repo` 以外のキー、`repo` の無いオブジェクトは、agent 起動前の設定エラーになります。"
-    quote: "`id`・`repo` 以外のキー、`repo` の無いオブジェクトは、agent 起動前の設定エラーになります"
+    quote: "`id`・`repo` 以外のキー、`repo` の無いオブジェクトは、agent 起動前の設定エラーになります。"
     message: >-
       親検証の要素について「`id`・`repo` 以外のキー」と「`repo` の無いオブジェクト」を設定エラーとしているが、直後の「変更に応じた検証の選び方」は `repo` なしで
       `paths`・`parallel`・`related` を書く例を示している。`src/exec/parent-validation.ts` の `parseEntry` も 5
@@ -275,14 +276,14 @@ findings:
   - id: F010
     severity: minor
     rule: vp-ux-readability
-    line: 808
+    line: 810
     anchor: >-
       - reporter stage の再開では、現在の設定 ID と一致する親検証が保存済み evidence にそろっている場合だけ executor evidence を再利用します。`{ id, repo }`
       を使う場合は、ID とリポジトリの組が一致することを求めます。再実行時も同じ割り当てで、各リポジトリの worktree を `cwd` にします。保存済みの親検証がすべて成功していれば再実行しません。`failed` /
       `not_run` があれば、親 runner が現在の worktree で固定許可リストの親検証を再実行し、同じ ID の結果を evidence 上で置換してから reporter
       へ渡します。過去の親検証ログは置換せず、新しい失敗ログだけを追加します。executor 由来の検証は再実行・置換しません。設定 ID が変わった、または結果が欠けている場合、Schedule 実行は新しい executor
       run としてやり直し、register 実行は明示的な再実行を促して再開を拒否します。
-    quote: reporter stage の再開では、現在の設定 ID と一致する親検証が
+    quote: reporter stage の再開では、現在の設定 ID と一致する親検証が保存済み evidence にそろっている場合だけ
     message: >-
       1 つの箇条書きに、evidence を再利用する条件、`{ id, repo }` の一致、失敗時の再実行と結果の置換、ログの扱い、設定 ID が変わったときの schedule と register
       の違いが続き、再開時に何が起きるかを拾いにくい。「そろって成功」「失敗・未実行がある」「ID が変わった・欠けている」の場合ごとの表か項目に分ける必要がある。
@@ -298,7 +299,7 @@ findings:
     anchor: >-
       | agentを1件動かす                         | `設定ファイルの分担`、`phase の実行要件`、`エージェントの定義`、`exec-defaults`、`provider 設定の配布と
       scaffold` |
-    quote: agentを1件動かす
+    quote: "`設定ファイルの分担`、`phase の実行要件`、`エージェントの定義`、`exec-defaults`"
     message: >-
       「すべての章を読む必要はありません」としながら、最小構成の「agentを1件動かす」が、見張りの手当て・診断・親検証の絞り込みまで含む `exec-defaults` の章全体を案内している。最初に要る「provider
       ごとの設定」に絞り、難易度別の振り分け、統合と result の作成、見張りの手当てと診断には目的別の行を足す必要がある。
@@ -312,7 +313,7 @@ findings:
     rule: vp-ux-language-consistency
     line: 90
     anchor: "## 3. エージェントの定義"
-    quote: 3. エージェントの定義
+    quote: "## 3. エージェントの定義"
     message: >-
       見出し「エージェントの定義」に対し、ほかの見出しと本文は「agent の名簿」「agent
       権限」「member」を使い、同じ対象の呼び名がそろっていない。前回の指摘のうちオーケストレーターの表記ゆれは解消し、この見出しの用語だけが残る。「agent の定義」にそろえ、参照している箇所も合わせる必要がある。
@@ -324,9 +325,9 @@ findings:
   - id: F013
     severity: minor
     rule: vp-ux-language-consistency
-    line: 779
+    line: 781
     anchor: "- 未完了の申告: `completion_status` が `incomplete` である。`block_reason` には、秘匿処理・文字数制限を適用した `final_message` の要旨を記録します。"
-    quote: "`completion_status` が `incomplete` である。"
+    quote: "未完了の申告: `completion_status` が `incomplete` である。"
     message: >-
       「`completion_status` が `incomplete` である。」のように、同じ項目の中で常体の条件文と「記録します」などの敬体が混ざっている。guide
       記述標準の「です・ますとであるを混在させない」に合わせ、条件を名詞句にするか敬体にそろえる必要がある。
@@ -345,8 +346,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:exec-config-guide-grade-criteria
 size_metrics:
-  characters: 65785
-  previous_characters: 65533
+  characters: 65937
+  previous_characters: 65785
   growth_ratio: 1
   operations_characters: 9654
   operations_ratio: 0.15

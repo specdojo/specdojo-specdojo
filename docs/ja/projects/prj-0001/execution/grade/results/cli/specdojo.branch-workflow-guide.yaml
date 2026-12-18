@@ -6,10 +6,11 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-17T12:29:31.808Z"
+graded_at: "2026-12-18T00:05:25.384Z"
 graded_by: opus-review-executor
-content_hash: 3cb053bbe615b4c58acacf277d1a51021570021b767fbd17523ab188f77358cb
+content_hash: 3883f1fd566b9b8c9980666d9a2346e411a8483bc319249f3f7df3653c358e91
 source_hashes:
+  authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   catalog-entry: cd976e58a5d5243d9650425b103424228a15f17db234616dc398486defba05f3
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
@@ -121,16 +122,17 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 15
+  minor: 14
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 388
+    line: 389
     anchor: >-
       この承認方式は register 項目の正式な承認証跡を選ぶものです。feature や exec の成果を Pull Request で統合する経路とは別に判定します。PR 強制3ケース以外では、Pull Request
       でレビューした変更でも、register 項目の正式承認は commit とチケット個票へ残します。
+    quote: この承認方式は register 項目の正式な承認証跡を選ぶものです。
     message: >-
       承認方式と統合経路は別だという段落は、specdojo:git-branching-standard の「承認ゲートと PR 強制条件」にある説明とほぼ同じである。直前の段落ですでに同じ節を参照しているため、統合の Pull
       Request は承認証跡にならないという 1 文に縮められる。
@@ -142,11 +144,12 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 439
+    line: 440
     anchor: >-
       同じリポジトリで複数の project の run を並べて実行するときは、その端末で主に扱う project を本体の作業ツリーに置き、ほかを `../<repo>-<project-id>` の worktree に置いて
       `project/<project-id>/develop` を checkout します（規範は [[specdojo:git-branching-standard|Git ブランチ運用標準]] の「project
       ごとの常設の作業ツリー」を参照）。
+    quote: その端末で主に扱う project を本体の作業ツリーに置き
     message: >-
       常設の作業ツリーの置き場と、445行目の `external_projects` の差し替えの説明は、specdojo:git-branching-standard の「project ごとの常設の作業ツリー」と
       specdojo:specdojo-config-reference の「ローカル設定」の再掲である。作成コマンドと設定例を残し、規則の説明は参照に置き換えられる。
@@ -158,11 +161,12 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 364
+    line: 365
     anchor: >-
       一時ブランチで commit を並べ替えたり、squash や rebase で履歴を作り直したりしません。実行の記帳は、exec の commit、run ごとの記帳の commit、sync
       ブランチの取り込みのどれで入った場合も `develop` の履歴の一部であり、昇格時に除外する commit はありません。統合後は `main` を取得し、昇格した `develop`
       の先端が祖先になったことと、first-parent 上で昇格が1件の merge commit として見えることを確認します。
+    quote: 一時ブランチで commit を並べ替えたり、squash や rebase で履歴を作り直したりしません。
     message: >-
       昇格で squash や rebase を使わないという同じ判断を、338行目の手順、この段落、372行目で言い直している。禁止は 338行目に 1 回だけ書き、ここは記帳の commit
       を除外しないことと統合後の確認だけにできる。
@@ -178,6 +182,7 @@ findings:
     anchor: >-
       リモートを使わない環境では、`origin/project/prj-0001/develop` をローカルの `project/prj-0001/develop` に読み替えます。SpecDojo 本体のリポジトリには同期用の
       `npm run worktree:sync -- --base <branch>`（環境変数 `SPECDOJO_WORKTREE_BASE_BRANCH` でも指定可）がありますが、配布物には含まれません。
+    quote: SpecDojo 本体のリポジトリには同期用の
     message: >-
       配布物に含まれない `npm run worktree:sync` の説明は、specdojo:exec-worktree-guide の「ベースブランチの取り込み」と同じ内容である。この guide
       の利用者は使えないため、削るか参照に置き換えられる。
@@ -193,6 +198,7 @@ findings:
     anchor: >-
       - project のブランチ: `specdojo guarded-push --project <project-id>`。送れるのは project の統合ブランチと `feature/<project-id>/*`
       だけです。
+    quote: 送れるのは project の統合ブランチと `feature/<project-id>/*` だけです。
     message: >-
       `guarded-push` で送れるブランチの列挙は、specdojo:git-branching-standard の「対話型オーケストレーターの push
       の範囲」の再掲である。コマンドの使い分けだけを残し、範囲は標準への参照に置き換えられる。
@@ -203,106 +209,102 @@ findings:
       type: document
   - id: F006
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# ブランチワークフローガイド"
-    message: >-
-      大きさの指標: 本文が前回の grade の時点（15,007 字）から 1.3 倍（19,461 字）に増え、上限（minor 1.3 倍・major 1.8
-      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が前回の grade の時点（15,007 字）から 1.3 倍（19,461 字）に増え、上限（minor 1.3 倍・major 1.8
-      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
-  - id: F007
-    severity: minor
     rule: vp-dev-implementation-readiness
     line: 139
     anchor: 本体の作業ツリーを project `develop` に置いたまま並行作業する場合は、feature 専用 worktree を作成できます。
+    quote: feature 専用 worktree を作成できます。
     message: >-
       feature 用 worktree の作成手順は、手元の `project/prj-0001/develop` からそのまま分岐する。複数人・複数 actor 運用で必須の、リモートの `develop` と sync
       ブランチの取り込み、手元だけの commit の確認に触れていない。「通常の作業ツリーで開始する」の同期を先に行うことを書く必要がある。
     message_ja: >-
       feature 用 worktree の作成手順は、手元の `project/prj-0001/develop` からそのまま分岐する。複数人・複数 actor 運用で必須の、リモートの `develop` と sync
       ブランチの取り込み、手元だけの commit の確認に触れていない。「通常の作業ツリーで開始する」の同期を先に行うことを書く必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 391
+    anchor: >-
+      PR 強制ケースの差分は、`project/<project-id>/develop` から切った feature ブランチで作り、develop を base にした Pull Request にします。承認者の強制は、次の
+      `CODEOWNERS` と branch protection で行います。
+    quote: PR 強制ケースの差分は、`project/<project-id>/develop` から切った feature ブランチで作り
+    message: >-
+      PR 強制ケースの手順も、`git switch` の直後に feature を切っており、`develop` の同期と確認を省いている。この経路は Pull Request が前提なので古い `develop`
+      から分岐すると無関係な差分が混ざる。コマンドを再掲せず「通常の作業ツリーで開始する」の複数人の手順を参照する形にする必要がある。
+    message_ja: >-
+      PR 強制ケースの手順も、`git switch` の直後に feature を切っており、`develop` の同期と確認を省いている。この経路は Pull Request が前提なので古い `develop`
+      から分岐すると無関係な差分が混ざる。コマンドを再掲せず「通常の作業ツリーで開始する」の複数人の手順を参照する形にする必要がある。
     cause:
       type: document
   - id: F008
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 390
-    anchor: >-
-      PR 強制ケースの差分は、`project/<project-id>/develop` から切った feature ブランチで作り、develop を base にした Pull Request にします。承認者の強制は、次の
-      `CODEOWNERS` と branch protection で行います。
+    rule: vp-qe-done-criteria
+    line: 107
+    anchor: 単独運用では `register branch-merge` と `git log` の確認を省けます。リモートを使わない場合は fetch と merge も省けます。
+    quote: 単独運用では `register branch-merge` と `git log` の確認を省けます。
     message: >-
-      PR 強制ケースの手順も、`git switch` の直後に feature を切っており、`develop` の同期と確認を省いている。この経路は Pull Request が前提なので古い `develop`
-      から分岐すると無関係な差分が混ざる。コマンドを再掲せず「通常の作業ツリーで開始する」の複数人の手順を参照する形にする必要がある。
+      DC-002 は、`sync` を使う単独運用でも取り込みを省けるとする記述（107行目）と、昇格後の出力の説明（376行目）が正本や Git の動作と合わないため満たさない。DC-004
+      は、承認方式（388行目）と作業ツリーの置き場（439行目）などの正本の再掲が残るため満たさない。
     message_ja: >-
-      PR 強制ケースの手順も、`git switch` の直後に feature を切っており、`develop` の同期と確認を省いている。この経路は Pull Request が前提なので古い `develop`
-      から分岐すると無関係な差分が混ざる。コマンドを再掲せず「通常の作業ツリーで開始する」の複数人の手順を参照する形にする必要がある。
+      DC-002 は、`sync` を使う単独運用でも取り込みを省けるとする記述（107行目）と、昇格後の出力の説明（376行目）が正本や Git の動作と合わないため満たさない。DC-004
+      は、承認方式（388行目）と作業ツリーの置き場（439行目）などの正本の再掲が残るため満たさない。
     cause:
       type: document
   - id: F009
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 107
-    anchor: 単独運用では `register branch-merge` と `git log` の確認を省けます。リモートを使わない場合は fetch と merge も省けます。
+    rule: vp-qe-verifiability
+    line: 377
+    anchor: >-
+      project `develop` を引き続き使う場合は、「mainの更新を取り込む」に従って昇格後の `main` を取り込みます。複数人・複数 actor 運用でもここは Pull Request
+      で入れます。取り込みの直後は、次のコマンドの出力が取り込みの merge commit だけになり、過去の昇格済み commit は再表示されません。
+    quote: 次のコマンドの出力が取り込みの merge commit だけになり
     message: >-
-      DC-002 は、`sync` を使う単独運用でも取り込みを省けるとする記述（107行目）と、昇格後の出力の説明（376行目）が正本や Git の動作と合わないため満たさない。DC-004
-      は、承認方式（388行目）と作業ツリーの置き場（439行目）などの正本の再掲が残るため満たさない。
+      昇格後の取り込み直後は出力が「取り込みの merge commit だけになり」とあるが、`develop` の先端は昇格の merge commit の親なので、単独運用の `git merge origin/main`
+      は通常 fast-forward になり、出力は空になる。`sync` を有効にした project では、取り込んだ記帳の commit も出る。正しく終えた人が失敗と誤認しないよう、運用ごとの期待結果に直す必要がある。
     message_ja: >-
-      DC-002 は、`sync` を使う単独運用でも取り込みを省けるとする記述（107行目）と、昇格後の出力の説明（376行目）が正本や Git の動作と合わないため満たさない。DC-004
-      は、承認方式（388行目）と作業ツリーの置き場（439行目）などの正本の再掲が残るため満たさない。
+      昇格後の取り込み直後は出力が「取り込みの merge commit だけになり」とあるが、`develop` の先端は昇格の merge commit の親なので、単独運用の `git merge origin/main`
+      は通常 fast-forward になり、出力は空になる。`sync` を有効にした project では、取り込んだ記帳の commit も出る。正しく終えた人が失敗と誤認しないよう、運用ごとの期待結果に直す必要がある。
     cause:
       type: document
   - id: F010
     severity: minor
-    rule: vp-qe-verifiability
-    line: 376
-    anchor: >-
-      project `develop` を引き続き使う場合は、「mainの更新を取り込む」に従って昇格後の `main` を取り込みます。複数人・複数 actor 運用でもここは Pull Request
-      で入れます。取り込みの直後は、次のコマンドの出力が取り込みの merge commit だけになり、過去の昇格済み commit は再表示されません。
+    rule: vp-qe-omissions-consistency
+    line: 107
+    anchor: 単独運用では `register branch-merge` と `git log` の確認を省けます。リモートを使わない場合は fetch と merge も省けます。
+    quote: 単独運用では `register branch-merge` と `git log` の確認を省けます。
     message: >-
-      昇格後の取り込み直後は出力が「取り込みの merge commit だけになり」とあるが、`develop` の先端は昇格の merge commit の親なので、単独運用の `git merge origin/main`
-      は通常 fast-forward になり、出力は空になる。`sync` を有効にした project では、取り込んだ記帳の commit も出る。正しく終えた人が失敗と誤認しないよう、運用ごとの期待結果に直す必要がある。
+      「単独運用では `register branch-merge` と `git log` の確認を省けます」と無条件に書くが、284行目は `sync` を有効にした project では `develop` や feature
+      の作業の前に `register branch-merge` を実行するとし、specdojo:register-operation-guide の「日々の取り込みと更新」も同じである。単独運用でも `sync`
+      は有効にできるため、省けるのは `sync` を使わない場合に限ると書く必要がある。
     message_ja: >-
-      昇格後の取り込み直後は出力が「取り込みの merge commit だけになり」とあるが、`develop` の先端は昇格の merge commit の親なので、単独運用の `git merge origin/main`
-      は通常 fast-forward になり、出力は空になる。`sync` を有効にした project では、取り込んだ記帳の commit も出る。正しく終えた人が失敗と誤認しないよう、運用ごとの期待結果に直す必要がある。
+      「単独運用では `register branch-merge` と `git log` の確認を省けます」と無条件に書くが、284行目は `sync` を有効にした project では `develop` や feature
+      の作業の前に `register branch-merge` を実行するとし、specdojo:register-operation-guide の「日々の取り込みと更新」も同じである。単独運用でも `sync`
+      は有効にできるため、省けるのは `sync` を使わない場合に限ると書く必要がある。
     cause:
       type: document
   - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 107
-    anchor: 単独運用では `register branch-merge` と `git log` の確認を省けます。リモートを使わない場合は fetch と merge も省けます。
+    line: 355
+    anchor: "- 最後の一覧に `sync/register`・`sync/exec-events` が出る場合は、昇格に含めたい記帳が残っていないか確認します。`sync/routine` は統合しないブランチのため、残っていて構いません。"
+    quote: "`sync/routine` は統合しないブランチのため、残っていて構いません。"
     message: >-
-      「単独運用では `register branch-merge` と `git log` の確認を省けます」と無条件に書くが、284行目は `sync` を有効にした project では `develop` や feature
-      の作業の前に `register branch-merge` を実行するとし、specdojo:register-operation-guide の「日々の取り込みと更新」も同じである。単独運用でも `sync`
-      は有効にできるため、省けるのは `sync` を使わない場合に限ると書く必要がある。
+      昇格前の未統合ブランチの一覧について、確認対象を `sync/register` と `sync/exec-events` だけとし、残ってよいものを `sync/routine` としている。277行目の表で
+      `develop` へ取り込むとした `sync/routine-reports` の扱いがないため、確認対象に加える必要がある。
     message_ja: >-
-      「単独運用では `register branch-merge` と `git log` の確認を省けます」と無条件に書くが、284行目は `sync` を有効にした project では `develop` や feature
-      の作業の前に `register branch-merge` を実行するとし、specdojo:register-operation-guide の「日々の取り込みと更新」も同じである。単独運用でも `sync`
-      は有効にできるため、省けるのは `sync` を使わない場合に限ると書く必要がある。
+      昇格前の未統合ブランチの一覧について、確認対象を `sync/register` と `sync/exec-events` だけとし、残ってよいものを `sync/routine` としている。277行目の表で
+      `develop` へ取り込むとした `sync/routine-reports` の扱いがないため、確認対象に加える必要がある。
     cause:
       type: document
   - id: F012
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 354
-    anchor: "- 最後の一覧に `sync/register`・`sync/exec-events` が出る場合は、昇格に含めたい記帳が残っていないか確認します。`sync/routine` は統合しないブランチのため、残っていて構いません。"
-    message: >-
-      昇格前の未統合ブランチの一覧について、確認対象を `sync/register` と `sync/exec-events` だけとし、残ってよいものを `sync/routine` としている。277行目の表で
-      `develop` へ取り込むとした `sync/routine-reports` の扱いがないため、確認対象に加える必要がある。
-    message_ja: >-
-      昇格前の未統合ブランチの一覧について、確認対象を `sync/register` と `sync/exec-events` だけとし、残ってよいものを `sync/routine` としている。277行目の表で
-      `develop` へ取り込むとした `sync/routine-reports` の扱いがないため、確認対象に加える必要がある。
-    cause:
-      type: document
-  - id: F013
     severity: minor
     rule: vp-ux-readability
     line: 257
     anchor: >-
       プロダクトリポジトリも変える register 項目では、プロダクト側にも feature を作り、その run の統合先に指定します。指定しないと、runner は `repos[].integration_branch`
       の手元のブランチへ統合します。
+    quote: プロダクトリポジトリも変える register 項目では、プロダクト側にも feature を作り
     message: >-
       プロダクトリポジトリの例は `../app1` と `—integration-branch core=...` を使うが、`core` が `repos[].name` で、その `path` が `../app1`
       であることは 520行目の設定例まで分からない。初見の読者が自分の値に置き換えられるよう、例の前に対応を 1 文で示す必要がある。
@@ -311,13 +313,14 @@ findings:
       であることは 520行目の設定例まで分からない。初見の読者が自分の値に置き換えられるよう、例の前に対応を 1 文で示す必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F013
     severity: minor
     rule: vp-ux-user-flow
     line: 93
     anchor: >-
       複数人・複数 actor 運用では、リモートの `develop` と sync ブランチを取り込み、手元だけにある commit を確かめてから feature を切ります。無関係な commit が Pull Request
       の差分へ混入することを防ぐためです。
+    quote: リモートの `develop` と sync ブランチを取り込み
     message: >-
       最初の feature 手順で「sync ブランチを取り込み」とし `register branch-merge` を実行させるが、sync
       ブランチが何かも、説明のある「専用ブランチの記帳を取り込む」への参照もない。前から読む読者は意味を知らずに実行することになるため、ここに節名での参照が必要である。
@@ -326,11 +329,12 @@ findings:
       ブランチが何かも、説明のある「専用ブランチの記帳を取り込む」への参照もない。前から読む読者は意味を知らずに実行することになるため、ここに節名での参照が必要である。
     cause:
       type: document
-  - id: F015
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
     line: 269
     anchor: "### 4.2. 専用ブランチの記帳を取り込む"
+    quote: "### 4.2. 専用ブランチの記帳を取り込む"
     message: >-
       同じ記帳用のブランチを、61行目では「同期専用ブランチ」、93・105行目では「sync ブランチ」、この見出しと271行目では「専用ブランチ」と呼んでいる。目次から sync
       ブランチの説明を探せないため、標準の用語である「sync ブランチ」に統一する必要がある。
@@ -349,8 +353,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:branch-workflow-guide-grade-criteria
 size_metrics:
-  characters: 19461
-  previous_characters: 15007
-  growth_ratio: 1.3
+  characters: 19637
+  previous_characters: 19461
+  growth_ratio: 1.01
   operations_characters: 1010
   operations_ratio: 0.05

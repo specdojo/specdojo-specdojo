@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   registered_at: "2026-11-28T23:22:58Z"
-  block_reason: "parent validation failed: cli:test-docs"
   derived_from:
     - PJR-6V26
 ---

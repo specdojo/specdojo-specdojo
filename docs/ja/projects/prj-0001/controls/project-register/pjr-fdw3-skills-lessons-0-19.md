@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T13:31:28Z"
   due_on: "2026-12-24"
-  block_reason: "executor reported incomplete: `specdojo-exec-recover`・`specdojo-criteria-writing`・`specdojo-close-check` は完了条件どおりに直した。`specdojo-onboarding` に `register_sync` はなく、変更不要だった。`templates/claude/skills` は本文を…"
 ---
 
 # PJR-FDW3 配布の skill に、今日の作業で分かった確かめ方と再開の仕方を足す

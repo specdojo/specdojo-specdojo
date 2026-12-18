@@ -89,6 +89,8 @@ PJR-EVNR の決定（1-A・2-A・4-A）に従い、cli に `specdojo orchestrato
 - 区分: 追加
 - 文案: ローカル設定 `.specdojo/specdojo.local.config.json` に、このチェックアウトを使う人のニックネーム `user.nickname` を足しました。人の名簿（`members_path`）の nickname か別名でなければエラーにします。`specdojo config set-user --nickname <name>` で書けます（PJR-EW25）。
 
+オーケストレーターの確かめ（2026-12-19）: 1 回目の版を作業ツリーで build し、specdojo-specdojo で `orchestrator brief --project prj-0001`（段階 3・注意 3 件・次の一手）、空のディレクトリで段階 0、`--format json`（version・project・stage・cautions・next）、`config set-user --dry-run` を流した。直す点 2 つ（agent の nickname を受け付ける、review の注意が register build を勧める）を 2 回目で直し、差分で確かめた（人の名簿だけを照らす、一覧ファイルを示す）。cli develop へ取り込んだ（fc1c6fa）。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-evnr-onboarding-stages-decision|PJR-EVNR オンボーディングの段階・状態判別のコマンドの名前・init を絞る範囲を決める]]（根拠の決定）

@@ -28,13 +28,21 @@ register build が derived_from・depends_on の他の project の項目を、�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 同じリポジトリの別の project の項目を探すとき（`derived_from` と `depends_on`）、`external_projects` と同じく `existingRegisterRefs` の候補（統合ブランチと、`sync` を有効にした project の登録簿の同期ブランチ。ローカルと remote-tracking）の和を読む。
+- `register build`（一覧の作成。`validateDerivedFromDocs` と depends_on の同等の検査）では、他の project の項目が見つからない・読めないときに、エラーにせず `WARN:` を 1 件ずつ出して一覧の作成を続ける。同じ project の中の項目が見つからないときは、これまでどおりエラーにする。
+- `register add` / `register update` の `--from` と `--depends-on` は、これまでどおり、見つからない項目をエラーにする（起票の時点で打ち間違いを止める）。
+- 単体テストを足す: 別の project の項目が同期ブランチにだけある場合に通る、どこにも無い場合に一覧の作成は警告で続く、同じ場合に `register add --from` はエラー、同じ project の中の項目が無い場合はエラーのまま。
+- `docs/ja/specdojo/references/command-reference.md` と登録簿運用ガイドの該当の説明を直し、CHANGELOG の Unreleased に 1 行足す。
+- typecheck・単体テスト・結合テスト・lint は親の検証で通す。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                            | 担当                  | 状態 | メモ |
+| --- | --------------------------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | 別の project の項目を同期ブランチも含めて探す                   | executor              | open | -    |
+| 2   | 一覧の作成で、別の project の項目が見つからないときは警告にする | executor              | open | -    |
+| 3   | 単体テスト・リファレンス・ガイド・CHANGELOG を更新する          | executor              | open | -    |
+| 4   | cli develop へ取り込み、文書サイトのビルドが通ることを確かめる  | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 

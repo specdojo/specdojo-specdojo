@@ -1,0 +1,33 @@
+I added the viewpoint check to `catalog validate`. Tests for the new code pass, prj-0001's catalog and the template catalogs produce no viewpoint errors, and the docs are updated. One rule is narrower than the ticket asks, and it needs your decision. A test file also needs renaming before merge. Typecheck, lint and the full test suites run in the parent checks after I exit.
+
+**The decision:** the ticket asks for an error on every catalog item whose viewpoint's `grade_targets` lacks `deliverable`. Doing that as written makes prj-0001's `dct-kata.yaml` fail with about 40 errors, so it could not meet the condition that prj-0001 passes. The cause is that grade scores documents under `docs/ja/specdojo/{rulebooks,recipes,samples,templates}/` as kata and does not read their `done_criteria` then. The prj-0001 samples are graded that way, and correctly use `vp-qe-kata-conformance`. Documents moved to `trash` are not graded at all. So I applied the `grade_targets` check only to items graded as deliverables. Kata-folder and `trash` items are checked only for the viewpoint existing. I marked this as an assumption in the ticket. If you want samples to be gradable as deliverables too, the check should require `deliverable` for them as well.
+
+**What it does now:**
+- A viewpoint that isn't defined is an error showing the file, `local_id` and viewpoint ID. The definitions come from the project's `viewpoints_path`, or the common definitions when that's unset.
+- On a deliverable item, a viewpoint without `deliverable` in its `grade_targets` (e.g. `vp-qe-kata-conformance`) is an error saying it can't grade deliverables. A viewpoint with no `grade_targets` passes.
+- If `viewpoints_path` is set but the file is missing, the viewpoint check is skipped with one warning. Other callers (such as plan generation) still don't check viewpoints. Empty viewpoints are skipped, because existing test fixtures use them.
+
+**Checks I ran:**
+- All 300 tests in `tests/src/catalog/` pass.
+- Prettier and markdownlint pass on the changed docs and the ticket.
+- I couldn't run the source CLI's `catalog validate` here. Instead, a temporary test ran the new check on prj-0001's catalog, using its 28 viewpoint definitions, and on the template catalogs. Neither had viewpoint errors.
+
+**The file to rename:** the template-catalog test is at `cli:tests/src/catalog/zz-cw4r-scratch.test.ts`. I wasn't permitted to delete or move files, so I turned my scratch file into a real test (template catalogs must pass the check). Please rename it, e.g. to `template-catalog-viewpoints.test.ts`, before merging.
+
+Still open: row 4 (merge into cli develop and re-grade the ~50 guides) is left for the orchestrator.
+
+Changed files:
+- `cli:src/catalog/viewpoints-check.ts` (new)
+- `cli:src/catalog/build.ts`
+- `cli:src/catalog/catalog.ts`
+- `cli:tests/src/catalog/viewpoints-check.test.ts` (new)
+- `cli:tests/src/catalog/zz-cw4r-scratch.test.ts` (new)
+- `cli:docs/ja/specdojo/references/command-reference.md`
+- `cli:CHANGELOG.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-cw4r-catalog-validate-viewpoint.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"catalog validate now checks done_criteria[].viewpoint against the project's viewpoint definitions: an undefined viewpoint is an error, and on items graded as deliverables a viewpoint whose grade_targets lacks deliverable is an error. A missing viewpoints_path file skips the check with one warning. Unit tests, command-reference and CHANGELOG added; ticket rows 1-3 done, row 4 (merge and re-grade) left open for the orchestrator.","handoff":["_ASSUMPTION_: the grade_targets check applies only to items graded as deliverables. Kata-folder items (`docs/ja/specdojo/{rulebooks,recipes,samples,templates}/`, including `<repo>:`-qualified) and trash items are checked only for the viewpoint existing. Reason: grade scores kata-folder documents with target kata, which does not read `done_criteria`, and trashed documents are not graded. prj-0001 dct-kata.yaml samples are graded as kata and correctly use `vp-qe-kata-conformance`. Requiring deliverable for every item would give about 40 errors in prj-0001 dct-kata.yaml and break the condition that prj-0001 catalog validate passes. Next action: confirm this scope; if samples should also be gradable as deliverables, extend the check to kata-folder items.","The template-catalog test was saved as `cli:tests/src/catalog/zz-cw4r-scratch.test.ts` because the executor was not permitted to delete or rename files. Rename it before merging (for example to `template-catalog-viewpoints.test.ts`).","Ticket work row 4 (merge into cli develop and re-grade about 50 guides) is out of executor scope and left open for specdojo-orchestrator.","The executor could not run catalog validate from the source CLI here. A temporary vitest check showed 0 viewpoint errors for prj-0001 (28 viewpoints) and for the template catalogs. The parent runner's checks confirm the real command."],"validations":[{"command":"npx vitest run tests/src/catalog/ (in cli)","status":"passed","summary":"14 files, 300 tests passed, including the new viewpoints-check.test.ts and the template-catalog check"},{"command":"npx prettier --check docs/ja/specdojo/references/command-reference.md CHANGELOG.md (in cli)","status":"passed","summary":"All matched files use Prettier code style; changed TS files were formatted with prettier --write"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/references/command-reference.md CHANGELOG.md (in cli)","status":"passed","summary":"0 issues"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-cw4r-catalog-validate-viewpoint.md","status":"passed","summary":"0 issues (after prettier --write)"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script not defined","reason":"The project repository's package.json has no validate:history-links script"},{"command":"npm run validate:catalog","status":"not_applicable","summary":"No catalog changes","reason":"No deliverable catalog under docs/ja/projects/ was changed (only the register ticket); the cli-side catalog validate change is covered by parent unit and integration tests"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

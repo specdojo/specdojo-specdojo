@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-18T04:29:12.127Z"
+graded_at: "2026-12-18T13:04:30.631Z"
 graded_by: opus-review-executor
-content_hash: 9f1c4727bb4340424c2521ff34023e18e2c4930d84bb68d3773bc4de200ff030
+content_hash: 208411b5356349fbfdd2e1930329d3aae05589716aaba74282d7380cd4f78332
 source_hashes:
   authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   catalog-entry: e305714363d4f5f07dd540a10d05925e2b0b22d2e0f1102b12b25338b997ded6
@@ -122,13 +122,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 12
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 489
+    line: 491
     anchor: >-
       - 成功時: 統合ブランチへ merge back します。`start → review`、plan、result、成果物は `exec(register <PJR-ID>): <title>` の merge commit
       に同梱され、統合ブランチの first-parent には 1 項目 1 commit だけが増えます。
@@ -148,7 +148,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 645
+    line: 647
     anchor: >-
       - 相互リンク: 個票の承認章に PR URL と merge SHA を本文テキストで記録し、PR 説明には対象 decision 個票の `id` を記載します。PR URL と merge SHA
       を本文へ転記することで、platform に依存せずリポジトリ内だけで承認事実を追跡できます。
@@ -164,9 +164,9 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 377
+    line: 379
     anchor: "- `generated/` 配下は追跡対象外の生成物です。生成ファイルを手編集しても次回の `build --only register` で失われるため、内容を直したい場合は個票を修正して再生成します。"
-    quote: 生成ファイルを手編集しても次回の `build --only register` で失われるため
+    quote: "`generated/` 配下は追跡対象外の生成物です。"
     message: 生成物を直接編集せず個票を直して再生成するという説明が、「登録簿の位置づけ」「個票の作成」と、この節の 2 か所の計 4 か所にある。この節の 1 項目にまとめ、ほかは省く。
     message_ja: 生成物を直接編集せず個票を直して再生成するという説明が、「登録簿の位置づけ」「個票の作成」と、この節の 2 か所の計 4 か所にある。この節の 1 項目にまとめ、ほかは省く。
     cause:
@@ -174,7 +174,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 772
+    line: 774
     anchor: >-
       移し替えの後に、古い設定のままの利用者が古いブランチへ記帳した場合は、その commit を範囲ごとに新しいブランチへ移します。個票・イベントの commit は `sync/register` の専用 worktree
       で、exec のイベントの commit は `sync/exec-events` の専用 worktree で `git cherry-pick` し、`specdojo register branch-push
@@ -196,7 +196,7 @@ findings:
     anchor: >-
       - 文書 ID `<project-id>:pjr-index` の解決先は `project-register/generated/pjr-index.md` です。`controls/**/generated/`
       はdoc-indexの限定的な走査対象であり、一覧自身を `[[id]]` で参照できます。
-    quote: "`controls/**/generated/` はdoc-indexの限定的な走査対象であり"
+    quote: はdoc-indexの限定的な走査対象であり、一覧自身を `[[id]]` で参照できます。
     message: >-
       文書 ID `＜project-id＞:pjr-index` の解決先と `controls/**/generated/` が doc-index の走査対象であることを、「登録簿の位置づけ」と「派生ビューの扱い」の 2
       か所で説明している。生成と解決を扱う「派生ビューの扱い」の 1 か所にまとめ、「登録簿の位置づけ」からは外す。
@@ -207,8 +207,24 @@ findings:
       type: document
   - id: F006
     severity: minor
+    rule: vp-arc-conciseness
+    line: 432
+    anchor: >-
+      - exec event と共通化するのは UTC 秒精度、version、actor、reason、追記・検証の原則です。exec は task state の SSOT で 1 event 1 JSON、Register
+      は現在値を個票に維持し項目別 YAML 配列を監査履歴とするため、保存形式と fold 処理は共通化しません。
+    quote: exec event と共通化するのは UTC 秒精度、version、actor、reason、追記・検証の原則です。
+    message: >-
+      exec event と register event の保存形式・fold
+      処理を共通化しない理由は実装の設計判断であり、台帳の変更を追う利用者の作業には使わない。一時ファイルでの置き換えなど同じ箇条書き群の内部実装の説明とあわせて削るか、設計文書への参照にする。
+    message_ja: >-
+      exec event と register event の保存形式・fold
+      処理を共通化しない理由は実装の設計判断であり、台帳の変更を追う利用者の作業には使わない。一時ファイルでの置き換えなど同じ箇条書き群の内部実装の説明とあわせて削るか、設計文書への参照にする。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-arc-single-responsibility
-    line: 535
+    line: 537
     anchor: >-
       merge に commit-msg hook を使うリポジトリでは、Git が hook に渡すメッセージファイルを検査してください。Lefthook の設定例は `run: npx commitlint --edit
       "{1}"` です。`$1` は Lefthook の引数置換ではないため、ファイル名が渡らず `COMMIT_EDITMSG` を検査する場合があります。merge で渡される `MERGE_MSG` と異なり、linked
@@ -224,7 +240,7 @@ findings:
       の hook の節へ移し、ここからは参照だけにする。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-done-criteria
     line: 242
@@ -238,7 +254,7 @@ findings:
       か所に持たない」は、PR の証跡・実行ロック・生成物の編集・develop の merge の重複が満たさない。各観点の指摘を直してから再判定する。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 242
@@ -254,10 +270,10 @@ findings:
       `done` でなく「メモ」に理由のない行があると、エラーで止めて close しない。この条件と、`register update —work-row` で行を直してから close する手順を書き足す。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 641
+    line: 643
     anchor: >-
       プロジェクト憲章の権限委譲章で PO の承認を要する事項（PO 留保事項）は、decision 個票の起票だけでなく pull request
       のレビュー承認を併用します。個票のセル文字列だけでは作成者と承認者が分離されず自己承認になりうるため、承認者・承認日時・承認対象差分を platform 側で担保します。
@@ -270,7 +286,7 @@ findings:
       ケースのどれに当たるのか、または別に加わる条件なのかが書かれておらず、どちらの方式で承認するか迷う。両者の関係を 1 文で示す。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-ux-user-flow
     line: 80
@@ -284,7 +300,7 @@ findings:
       へ起票する」「まとめて起票・更新する」のような節へ分ける。`specdojo-config-reference` からの見出し参照も合わせて直す。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
     line: 109
@@ -311,8 +327,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:register-operation-guide-grade-criteria
 size_metrics:
-  characters: 39676
+  characters: 39996
   previous_characters: 39676
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 5189
   operations_ratio: 0.13

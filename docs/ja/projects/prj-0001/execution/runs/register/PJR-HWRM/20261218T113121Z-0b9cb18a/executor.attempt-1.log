@@ -1,0 +1,30 @@
+`register build` が、別の project の項目が見つからないだけで止まらないように直しました。ただし、sandbox ではテストを起動できなかったため、変更したテストはまだ一度も実行していません。typecheck・単体テスト・結合テスト・lint は親の検証で通る前提です。
+
+**直した内容**
+- **別の project の探し方**: `derived_from` と `depends_on` の両方で、別の project の項目を統合ブランチだけでなく、同期ブランチ（ローカルと remote-tracking）からも探すようにしました。`external_projects` と同じ `existingRegisterRefs` の候補を読んでいます。`depends_on` では、同じ項目は統合ブランチのものを優先し、同期ブランチにだけある項目を足します。
+- **一覧の作成（`register build`）**: 別の project の項目が見つからない・読めないときは、`WARN:` を 1 件ずつ出して作成を続けます。同じ project の項目が無いとき、`depends_on` の循環、ID の書式違反は、これまでどおりエラーです。
+- **起票と更新（`register add` / `register update` の `--from`・`--depends-on`）**: 見つからない項目はこれまでどおり拒否します。同じリポジトリの project で読めるブランチが 1 つも無いときも拒否します。
+- **名前の変更**: `integrationBranchItemsLoader` を `registerRefsItemsLoader` に改め、`cli:src/coordinator/collect.ts` の呼び出しも合わせました。
+
+**変更したファイル**
+- 実装: `cli:src/register/derivation.ts`、`cli:src/register/dependency.ts`、`cli:src/coordinator/collect.ts`、`cli:src/register/ref-snapshot.ts`（コメントのみ）
+- テスト:
+  - `cli:tests/src/register/derivation.test.ts` を新設しました。同期ブランチにだけある項目が通ること、どこにも無いと一覧の作成は警告で続き `--from` の検査はエラーになること、ブランチが 1 つも無い場合も同じ扱いになること、同じ project の項目が無ければエラーのままであることを確かめます。
+  - `cli:tests/src/register/dependency.test.ts` には、`depends_on` で同じ場合を確かめるテストを足しました。
+  - 結合テスト `cli:tests/src/register/derivation-external.integration.test.ts` は、一覧の作成がエラーではなく警告で続く、という期待に改めました。
+- 文書: `cli:docs/ja/specdojo/references/command-reference.md`、`cli:docs/ja/specdojo/guides/register-operation-guide.md`、`cli:CHANGELOG.md`（Unreleased の不具合修正に 1 行）
+- 個票: `docs/ja/projects/prj-0001/controls/project-register/pjr-hwrm-cross-project-ref-build-warning.md`（作業内容 1〜3 を `done`、対応結果、関連ドキュメント）
+
+**sandbox で行った確認**
+- prettier の確認は、変更した cli のファイルと個票で通りました。個票は prettier で整形し直しています。cli 側は sandbox で整形できなかったため、手で直しました。
+- 個票の markdownlint は 0 件でした。
+- `npm run validate:history-links` は、プロジェクトのリポジトリにそのスクリプトが無く実行できませんでした。
+
+**残っている作業**
+- 作業内容 4（cli の develop へ取り込み、文書サイトのビルドが通ることを確かめる）は、オーケストレーターの担当として `open` のまま残しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"register build は、derived_from・depends_on の別の project の項目を統合ブランチと同期ブランチ（ローカルと remote-tracking）から探し、見つからない・読めないときは WARN を出して一覧の作成を続ける。register add / update の --from・--depends-on と、同じ project の項目の欠落は引き続きエラー。単体テストと結合テストを足し・改め、リファレンス・ガイド・CHANGELOG・個票を更新した。変更したテストは sandbox では起動できず、まだ実行していない。","handoff":["個票の作業内容 4（cli の develop へ取り込み、文書サイトの workflow（Publish project documents site）が register build --project prj-0002 を通ることを確かめる）は specdojo-orchestrator の担当として open のまま残っている。","文書サイトの workflow で同期ブランチの項目（例: prj-0001:PJR-W2F6）を見つけるには、refs/remotes/origin/project/prj-0001/sync/register が fetch されている必要がある。fetch していなくても、一覧の作成は WARN で続くため止まらない。","dependency.ts の公開関数 integrationBranchItemsLoader を registerRefsItemsLoader に改名した（呼び出し元の cli:src/coordinator/collect.ts は更新済み）。","変更したテスト（cli:tests/src/register/derivation.test.ts、dependency.test.ts、derivation-external.integration.test.ts）は sandbox では起動できず、まだ実行していない。親の検証（test:unit・test:integration）の結果で確かめる必要がある。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-hwrm-cross-project-ref-build-warning.md","status":"passed","summary":"prettier --write で整形した後の check が通った"},{"command":"npx prettier --check (cli の変更した .ts / .md 10 ファイル)","status":"passed","summary":"collect.ts の改行を手で直した後、すべて通った"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-hwrm-cross-project-ref-build-warning.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"プロジェクトのリポジトリの package.json にスクリプトが無い","reason":"Missing script: validate:history-links（プロジェクトのリポジトリの package.json に定義が無い）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

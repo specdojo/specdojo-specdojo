@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-18T11:42:29.395Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で `tests/src/register/dependency.test.ts` の「rejects invalid dependencies: unknown project unknown」が落ちた。設定に無い project ID（`external_projects` にも無い）は打ち間違いか設定の誤りなので、`register build` でもこれまでどおりエラーにする。警告に下げるのは、設定にある別の project の項目が見つからない・読めない場合だけ。`derived_from` も同じ扱いにし、この区別の単体テストを足す。既存のテストの期待は変えない。
+
 `共通規約 sha256:a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6` `docs/ja/projects/prj-0001/execution/conventions/a7b288b5a75f2bb8702f8246b5cd313922da027e8bcfa58046ff5a2881543fa6.txt`

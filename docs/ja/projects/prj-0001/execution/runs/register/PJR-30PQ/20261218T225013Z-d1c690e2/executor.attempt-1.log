@@ -1,0 +1,748 @@
+**未完了です。** 監視プロセスと PTY の待ち受け処理を確認し、[個票](<worktree>/docs/ja/projects/prj-0001/controls/project-register/pjr-30pq-attach-version-reload.md)に調査結果と残作業を記録しました。版の検出・再起動の実装、テスト、コマンド文書の更新は未着手です。
+
+個票の整形と Markdown 検査は成功しました。カタログ検証も終了コード 0 でしたが、参照文書が見つからない警告が出ています。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"監視とPTY処理を調査し個票を更新したが、要求機能の実装とテストは未着手。","handoff":["版の検出、カーソルを維持した監視の再起動、待ち受け時の通知、オプションによるagent再起動を実装し、単体テストとコマンド文書を更新する。","実装後に個票へCHANGELOG文案を記載する。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-30pq-attach-version-reload.md","status":"passed","summary":"個票を整形した。"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-30pq-attach-version-reload.md","status":"passed","summary":"個票の検査に成功した。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード0。参照文書が見つからない警告あり。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴リンク検査のスクリプトはない。","reason":"projectのpackage.jsonに該当スクリプトがない。"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.178.0
+--------
+workdir: <worktree>
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, <repo:cli>, <repo:vscode>]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a28b5a-f0da-7b91-babc-6d29748a21b0
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-30pq-20261218t225013z-d1c690e2
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-30PQ
+  name: "orchestrator attach が、specdojo の版の変化を見つけて監視を起動し直し、オーケストレーターに知らせる"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-30PQ orchestrator attach が、specdojo の版の変化を見つけて監視を起動し直し、オーケストレーターに知らせる
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-30PQ「orchestrator attach が、specdojo の版の変化を見つけて監視を起動し直し、オーケストレーターに知らせる」に対応する。
+
+常時起動の attach が、specdojo の更新や開発版の作り直しの後も古い版の監視のまま動き続けないよう、版の変化を見つけて監視の子プロセスを新しい版で起動し直し、待ち受けのときに 1 行で知らせる。agent の起動し直しはオプションのときだけ。
+
+## 2. 対象項目
+
+- `id`: PJR-30PQ
+- `type`: todo
+- `priority`: high
+- `owner`: DEV
+- `due`: 2026-12-24
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-30pq-attach-version-reload.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-30PQ/20261218T225013Z-d1c690e2/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- 2026-12-19 indie: オーケストレーターは prj-0001・prj-0002 とも常時起動で運用する。常時起動のままでも specdojo を最新化したい。
+- 版の計画（indie、2026-12-19）: 0.19.0 に含める。期限は 12/24。
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: cli:lint-ts, lint-md-changed, cli:lint-md-changed, lint-fm-changed, cli:lint-fm-changed, lint-md, lint-fm, lint-mermaid, cli:lint-mermaid, lint-d2, cli:lint-d2, cli:test-docs, cli:test-integration, cli:validate-schema, cli:typecheck, cli:test-unit, vscode:typecheck, vscode:lint-ts, vscode:test-unit (npm run lint:ts (in cli), npm run lint:md:changed, npm run lint:md:changed (in cli), npm run lint:fm:changed, npm run lint:fm:changed (in cli), npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:mermaid (in cli), npm run lint:d2, npm run lint:d2 (in cli), npm run test:docs (in cli), npm run test:integration (in cli), npm run validate:schema (in cli), npm run typecheck (in cli), npm run test:unit (in cli), npm run typecheck (in vscode), npm run lint:ts (in vscode), npm run test:unit (in vscode)). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}]}
+</specdojo_executor_evidence>
+
+# Task repositories
+
+This task spans several repositories. The working directory is the project repository worktree. The product repositories are checked out as separate worktrees of the same task:
+
+- `cli`: <repo:cli> (environment variable `SPECDOJO_REPO_CLI`)
+- `vscode`: <repo:vscode> (environment variable `SPECDOJO_REPO_VSCODE`)
+
+Edit product files under those absolute paths (or via the environment variables); paths relative to the working directory refer to the project repository only. When reporting a product file (for example in target_coverage), write it as `<repo>:<path>` relative to that repository root, e.g. `cli:src/index.ts`. Do not commit or change Git configuration in any repository.
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票と共通規約、関連する設計・実装を確認し、変更と必要な検証を進めます。
+exec
+/bin/bash -lc 'cat node_modules/specdojo/docs/ja/specdojo/exec-templates/{xp-common-conventions-template,xep-common-conventions-template}.md docs/ja/projects/prj-0001/controls/project-register/pjr-30pq-attach-version-reload.md' in <worktree>
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+---
+specdojo:
+  id: prj-0001:pjr-30pq-attach-version-reload
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: high
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-18T22:48:49Z"
+  due_on: "2026-12-24"
+---
+
+# PJR-30PQ orchestrator attach が、specdojo の版の変化を見つけて監視を起動し直し、オーケストレーターに知らせる
+
+## 1. 概要
+
+常時起動の attach が、specdojo の更新や開発版の作り直しの後も古い版の監視のまま動き続けないよう、版の変化を見つけて監視の子プロセスを新しい版で起動し直し、待ち受けのときに 1 行で知らせる。agent の起動し直しはオプションのときだけ。
+
+## 2. 入力
+
+- 2026-12-19 indie: オーケストレーターは prj-0001・prj-0002 とも常時起動で運用する。常時起動のままでも specdojo を最新化したい。
+- 版の計画（indie、2026-12-19）: 0.19.0 に含める。期限は 12/24。
+
+## 3. 完了条件
+
+- `orchestrator attach` が、動いている間に specdojo の版が変わったこと（attach が起動した時と、いま `specdojo` として解決されるパッケージの `package.json` の版、または開発版の `dist` の作り直し）を見つける。確かめは監視の間隔に合わせ、重い処理を中継のプロセスで行わない。
+- 版の変化を見つけたら、通知の監視の子プロセスを止めて新しい版で起動し直す。中継と会話は止めない。カーソル（`register changes` の読んだ位置）を失わない。
+- 版の変化を、待ち受けのときに 1 行の通知（`[specdojo]` で始まる、今の通知と同じ形）でオーケストレーターに知らせる。文面には前と後の版と、本文（agent の指示）は会話を始め直すまで古いままであることを含める。同じ変化を何度も知らせない。
+- オプション（例: `--restart-on-update`。名前は決めて記録する）を付けたときだけ、待ち受けの間に agent を `--continue` 付きで起動し直す。既定では起動し直さない。作業の途中（待ち受けでないとき）には起動し直さない。
+- 単体テストを足す（版の変化の検出、監視の起動し直しでカーソルが残ること、通知が 1 回だけのこと、オプションの有無）。`orchestrator attach` のコマンドリファレンスと coordinator-orchestrator-guide の通知の章を直す。
+- `CHANGELOG.md` は変えず、対応結果の「CHANGELOG に書く事項」に文案を書く。保護された設定は変えない。型検査・テスト・lint は親の検証で通す。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+
+exec
+/bin/bash -lc "rg -n 'orchestrator attach|restart-on-update' \""'$SPECDOJO_REPO_CLI/src" "$SPECDOJO_REPO_CLI/tests" "$SPECDOJO_REPO_CLI/docs" -g '"'"'!*.json'"' | head -80" in <worktree>
+ succeeded in 0ms:
+<repo:cli>/src/register/changes.ts:5:// `register changes` と `orchestrator attach` の監視が同じ部品を使う。設計は
+<repo:cli>/src/register/changes.ts:389:/** 監視の部品の入口。`register changes` と `orchestrator attach` が使う。書き込みはしない。 */
+<repo:cli>/docs/ja/product/040-system-design/sysd-orchestrator-agent-settings.md:111:| `orch:opus:attach` | Claude Code / `opus`（`orchestrator attach`） | なし                     | あり                         |
+<repo:cli>/docs/ja/product/040-system-design/sysd-orchestrator-agent-settings.md:124:- `orch:opus:attach` だけは `specdojo orchestrator attach` を、ほかは `specdojo orchestrator launch` を入口とする。
+<repo:cli>/tests/fixtures/orchestrator-attach/claude-2.1.348/README.txt:1:orchestrator attach の claude の画面の録り（2.1.348、--agent つき）
+<repo:cli>/tests/fixtures/orchestrator-attach/opencode-1.19.6/README.txt:1:orchestrator attach の opencode の画面の録り（opencode 1.19.6）
+<repo:cli>/src/register/requests.ts:5:// `register changes --only requests` と `orchestrator attach --notify requests` が使う。
+<repo:cli>/tests/fixtures/orchestrator-attach/codex-0.177.4/README.txt:1:orchestrator attach の codex の画面の録り（codex-cli 0.177.4）
+<repo:cli>/tests/fixtures/orchestrator-attach/claude-2.1.341/README.txt:1:orchestrator attach の claude の画面の録り（2.1.341）
+<repo:cli>/tests/fixtures/orchestrator-attach/claude-2.1.341/README.txt:3:`orchestrator attach` の待ち受けの見分け（`src/orchestrator/attach-idle.ts`）を確かめるため、Claude Code 2.1.341 を `node-pty`（120 桁・40 行、`TERM=xterm-256color`）で起動し、出力をそのまま録ったもの（PJR-481X の 2 回目、2026-12-15、オーケストレーターが録った）。
+<repo:cli>/src/doctor/doctor.ts:364: * `orchestrator attach` の通知に要る `node-pty` を読めるか確かめる（PJR-V01A）。
+<repo:cli>/src/doctor/doctor.ts:377:      detail: "cannot be loaded; orchestrator attach will not notify register changes",
+<repo:cli>/src/orchestrator/attach-fetch.ts:1:// `orchestrator attach` が、ほかの人の起票に気づくために register の専用ブランチ（`sync`）を
+<repo:cli>/src/orchestrator/attach-fetch.ts:181:        "specdojo orchestrator attach: fetch",
+<repo:cli>/src/orchestrator/attach-limit.ts:1:// `orchestrator attach` の、利用上限のリセットの後の再開の合図（PJR-265F）。画面に出た上限の表示から
+<repo:cli>/src/orchestrator/attach-watch.ts:1:// `orchestrator attach` の監視を動かす子プロセスの、親の側（PJR-WWVV）。register の確認は同期の処理で、
+<repo:cli>/src/orchestrator/attach-watch-process.ts:1:// `orchestrator attach` の監視の子プロセス（PJR-WWVV）。`attach-watch.ts` が `fork` で起動し、知らせを
+<repo:cli>/src/orchestrator/attach.ts:1:// `specdojo orchestrator attach`（PJR-481X）。`orchestrator launch` と同じ組み立てで TUI を起動し、起動
+<repo:cli>/src/orchestrator/attach.ts:48:const LABEL = "[orchestrator attach]";
+<repo:cli>/src/orchestrator/attach.ts:534:/** `specdojo orchestrator attach` の本体。TUI を起動する前の誤り（設定・引数）は 1。 */
+<repo:cli>/src/orchestrator/attach-idle.ts:1:// `orchestrator attach` の待ち受けの見分け（PJR-481X）。注入は「入力中でない」「出力が静か」「画面が
+<repo:cli>/src/orchestrator/attach-notify.ts:1:// `orchestrator attach` の通知のまとめと文面（PJR-481X）。監視の部品（`register/changes.ts`）の結果から、
+<repo:cli>/src/shared/command-stability.ts:40:  "orchestrator attach": "experimental",
+<repo:cli>/tests/src/orchestrator/attach-fetch.integration.test.ts:38:describe("orchestrator attach register fetch (PJR-B9YG)", () => {
+<repo:cli>/tests/src/orchestrator/attach.test.ts:914:      ["[orchestrator attach] user.email is not set\n"],
+<repo:cli>/tests/src/orchestrator/attach.test.ts:943:    expect(run.stderr.write.mock.calls).toEqual([["[orchestrator attach] could not fetch\n"]]);
+<repo:cli>/docs/ja/specdojo/references/command-reference.md:116:| `orchestrator attach` | experimental |
+<repo:cli>/docs/ja/specdojo/references/command-reference.md:1872:`orchestrator attach` は、`orchestrator launch` と同じ組み立て（対象 project の解決・宣言したリポジトリの許可・`--` の後の引数）で provider CLI を起動し、起動だけを PTY（`node-pty`）へ替えます。`--interval`（既定 `30s`）ごとに `register changes` と同じ部品で register の変化を数え、`--coalesce`（既定 `60s`）のあいだの変化を 1 回にまとめて、TUI が待ち受けのときだけ `[specdojo]` で始まる決まった 1 行を注入します。文面は件数・ラベル・確かめるコマンドだけで、項目の題・本文・主体は入れません。カーソルは進めず、進めるのは通知を受けて読む `register changes` です。`--no-notify` を付けると、通知も後に述べる再開の合図も入れず、リモートからも取らずに、PTY で包むだけにします。
+<repo:cli>/docs/ja/specdojo/references/command-reference.md:1875:specdojo orchestrator attach --provider claude --project prj-0001 -- \
+<repo:cli>/docs/ja/specdojo/guides/coordinator-orchestrator-guide.md:35:この guide は設計の理由と運用の流れを扱い、コマンドと設定の仕様は上の 2 つのリファレンスを正とします。この guide に挙げる `coordinator` の各コマンド、`register changes`、`orchestrator attach` は実装済みです。残っているのは次の 3 つです。
+<repo:cli>/docs/ja/specdojo/guides/coordinator-orchestrator-guide.md:296:  Q --> P["伝え方<br/>orchestrator attach の PTY"]
+<repo:cli>/docs/ja/specdojo/guides/coordinator-orchestrator-guide.md:305:| 伝え方   | `orchestrator attach` の PTY のラッパー                  | 待ち受けを見分け、決まった文面を 1 回注入する                                | ここに集める |
+<repo:cli>/docs/ja/specdojo/guides/coordinator-orchestrator-guide.md:312:オプションと終了コードは [[specdojo:command-reference|コマンドリファレンス]] の「orchestrator」の `orchestrator attach` と「register」の `register changes` を参照してください。コマンドの分け方は次のとおりです。
+<repo:cli>/docs/ja/specdojo/guides/coordinator-orchestrator-guide.md:315:- `orchestrator attach` は、TUI の起動の組み立て（`buildOrchestratorLaunch`）を `orchestrator launch` と共通にし、起動だけを PTY へ替えます。`launch` は、ラッパーを使わない起動の入口として残します。
+<repo:cli>/docs/ja/specdojo/guides/coordinator-orchestrator-guide.md:371:`node-pty` はネイティブのモジュールのため `package.json` の `optionalDependencies` に置き、入らない環境でも `specdojo` のインストールと他のコマンドを壊さないようにしています。シグナルと終了コードの扱い、`orchestrator launch` と同じ起動へ切り替える条件は、[[specdojo:command-reference|コマンドリファレンス]] の `orchestrator attach` の説明を参照してください。
+<repo:cli>/docs/ja/specdojo/guides/coordinator-orchestrator-guide.md:390:監視の部品と `register changes`（PJR-R9MT）、`orchestrator attach` の claude（PJR-481X）、codex・opencode の見分け（PJR-JXH1）は実装済みです。残る作業は次の 1 つです。
+<repo:cli>/docs/ja/specdojo/guides/coordinator-orchestrator-guide.md:398:合図の文面・入れない条件・オプションは [[specdojo:command-reference|コマンドリファレンス]] の `orchestrator attach` の説明を参照してください。実装は `src/orchestrator/attach-limit.ts` です。設計で決めたことは次のとおりです。
+<repo:cli>/docs/ja/specdojo/guides/orchestrator-operation-guide.md:72:登録簿の変化を対話中に知らせてほしい場合は、`specdojo orchestrator launch` の代わりに `specdojo orchestrator attach`（experimental）で起動します。通常の project では、ほかの project とほかの人からの起票だけを知らせます。自分の記帳や、ほかの人の着手・完了も知らせてほしいときは `--notify all` を付けます。ほかの人の起票は、手元の Git の `user.email` と commit の作成者のメールを比べて見分けるため、`user.email` を設定しておいてください。登録簿の `sync` が有効なら、専用ブランチを 5 分ごとにリモートから取ります。引数と通知の内容は [[specdojo:command-reference|CLIコマンドリファレンス]] の `orchestrator` を参照してください。
+
+exec
+/bin/bash -lc 'cat "$SPECDOJO_REPO_CLI/src/orchestrator/attach-watch.ts" "$SPECDOJO_REPO_CLI/src/orchestrator/attach-watch-process.ts"' in <worktree>
+ succeeded in 0ms:
+// `orchestrator attach` の監視を動かす子プロセスの、親の側（PJR-WWVV）。register の確認は同期の処理で、
+// 登録簿が大きいと数十秒かかることがあるため、文字と画面の中継と同じプロセスでは行わない。子プロセスは
+// 最初の確認で起動し、`attach` が終わるまで使い回す。子の側は `attach-watch-process.ts`。
+import { fork, type ChildProcess } from "node:child_process";
+import { extname } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { RegisterChangesResult } from "../register/changes.js";
+import type { RegisterRequestsResult } from "../register/requests.js";
+
+/** 1 回の確認の結果。`--notify requests` では依頼だけ、`all` ではすべての変化。 */
+export type AttachWatchResult = RegisterChangesResult | RegisterRequestsResult;
+
+/** 子プロセスが 1 回の確認ごとに返すもの。 */
+export type WatchReply = { result: AttachWatchResult } | { error: string };
+
+export interface WatchProcess {
+  /** 1 回確認する。前の確認が終わる前に呼ばない。起動できない・途中で終わったときは reject する。 */
+  check(): Promise<AttachWatchResult>;
+  /** 確認の途中でもすぐに子プロセスを終わらせる。途中の確認は決着しないまま捨てる。 */
+  close(): void;
+}
+
+/** ビルドした `.js` と、`tsx` で動かす `.ts` のどちらでも、自分と同じ拡張子の子を起動する。 */
+function watchProcessPath(): string {
+  const extension = extname(fileURLToPath(import.meta.url));
+  return fileURLToPath(new URL(`./attach-watch-process${extension}`, import.meta.url));
+}
+
+export function createWatchProcess(options: {
+  args: string[];
+  /** 子のファイルと Node.js の引数。テストで差し替える。 */
+  modulePath?: string;
+  execArgv?: string[];
+}): WatchProcess {
+  let child: ChildProcess | undefined;
+  let closed = false;
+  let pending:
+    { resolve: (result: AttachWatchResult) => void; reject: (error: Error) => void } | undefined;
+
+  const fail = (message: string): void => {
+    pending?.reject(new Error(message));
+    pending = undefined;
+  };
+  const start = (): ChildProcess => {
+    // TUI の画面を崩さないよう、子の標準出力と標準エラー出力は捨てる。誤りは IPC で受け取る。
+    const started = fork(options.modulePath ?? watchProcessPath(), options.args, {
+      ...(options.execArgv ? { execArgv: options.execArgv } : {}),
+      stdio: ["ignore", "ignore", "ignore", "ipc"],
+    });
+    started.on("message", (message) => {
+      const reply = message as WatchReply;
+      if ("error" in reply) {
+        fail(reply.error);
+        return;
+      }
+      pending?.resolve(reply.result);
+      pending = undefined;
+    });
+    started.on("error", (error) => fail(`could not run the watch process: ${error.message}`));
+    started.on("exit", (code, signal) =>
+      fail(`the watch process exited (${signal ?? `code ${code}`})`),
+    );
+    return started;
+  };
+
+  return {
+    check: () =>
+      new Promise((resolve, reject) => {
+        if (closed) {
+          reject(new Error("the watch process is closed"));
+          return;
+        }
+        pending = { resolve, reject };
+        child ??= start();
+        child.send("check", (error) => {
+          if (error) fail(`could not reach the watch process: ${error.message}`);
+        });
+      }),
+    close: () => {
+      closed = true;
+      pending = undefined;
+      if (!child) return;
+      // 子は同期の処理の途中ではシグナルのハンドラーを動かせないため、SIGKILL で終わらせる。
+      child.kill("SIGKILL");
+      if (child.connected) child.disconnect();
+      child.unref();
+    },
+  };
+}
+// `orchestrator attach` の監視の子プロセス（PJR-WWVV）。`attach-watch.ts` が `fork` で起動し、知らせを
+// 受けるたびに register を 1 回確認して結果を返す。引数は、通知する範囲（`requests`・`all`）と project。
+import { createRegisterChangesMonitor, parseNotifyMode, type AttachMonitor } from "./attach.js";
+import type { WatchReply } from "./attach-watch.js";
+
+let monitor: AttachMonitor | undefined;
+
+async function check(): Promise<WatchReply> {
+  try {
+    monitor ??= createRegisterChangesMonitor(
+      process.argv[3],
+      parseNotifyMode(process.argv[2] ?? ""),
+    );
+    return { result: await monitor.check() };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+// 端末からのシグナルで監視だけが止まらないようにする。終わりは親が決める。
+for (const signal of ["SIGINT", "SIGQUIT"] as const) process.on(signal, () => undefined);
+// 親が先に終わったら残らない。
+process.on("disconnect", () => process.exit());
+process.on("message", () => {
+  void check().then((reply) => process.send?.(reply, undefined, undefined, () => undefined));
+});
+
+exec
+/bin/bash -lc "rg -n 'watch|idle|restart|continue|interval' \""'$SPECDOJO_REPO_CLI/src/orchestrator/attach.ts"' in <worktree>
+ succeeded in 0ms:
+3:// （`attach-watch.ts`）で動かして register の変化を数え、待ち受けのときだけ決まった 1 行の通知を
+28:  idleScreenPattern,
+30:} from "./attach-idle.js";
+38:import { createWatchProcess, type AttachWatchResult } from "./attach-watch.js";
+137:  intervalMs: number;
+149:  idleTimings?: IdleTimings;
+204:  const pattern = idleScreenPattern(options.provider);
+216:        `${LABEL} register watch is disabled: ${errorMessage(error)}; notifications stopped\n`,
+227:          "notices continue with what is already fetched\n",
+246:          options.idleTimings ?? DEFAULT_IDLE_TIMINGS,
+319:    const watch = async (): Promise<void> => {
+334:          `${LABEL} register watch failed: ${errorMessage(error)}; notifications stopped\n`,
+353:      void watch();
+354:      timers.push(setInterval(() => void watch(), options.intervalMs));
+371:      if (!detector.check(now()).idle) {
+445:  const watch = createWatchProcess({ args: [notifyMode, projectId], execArgv });
+449:    check: () => watch.check(),
+450:    close: () => watch.close(),
+514:/** `--fetch-interval` の値をミリ秒にする。`0` は取らないことを表す。 */
+517:  return parseAttachDuration("--fetch-interval", value);
+523:  interval: string;
+550:      intervalMs: parseAttachDuration("--interval", opts.interval),
+
+exec
+/bin/bash -lc "sed -n '120,410p' \""'$SPECDOJO_REPO_CLI/src/orchestrator/attach.ts"' in <worktree>
+ succeeded in 0ms:
+
+/** 監視の部品の呼び出し口。`check` は書き込みをしない（カーソルの無い初回の位置だけを覚える）。 */
+export interface AttachMonitor {
+  cursorPath?: string;
+  /** TUI を起動する前に 1 回だけ出す案内の 1 行。 */
+  startupNotice?: string;
+  check(): AttachWatchResult | Promise<AttachWatchResult>;
+  /** 確認の途中でもすぐに片付ける。TUI が終わったときと、通知を止めたときに呼ぶ。 */
+  close?(): void;
+}
+
+export type AttachOptions = {
+  provider: OrchestratorProvider;
+  /** false なら、通知も再開の合図も注入しない。 */
+  notify: boolean;
+  /** 利用上限のリセットの後の再開の合図。省略した値は既定値。 */
+  limitResume?: Partial<LimitResumeOptions>;
+  intervalMs: number;
+  coalesceMs: number;
+  /** 監視を作る。投げたら通知だけを止める。 */
+  createMonitor?: () => AttachMonitor;
+  /** リモートから取る間隔（ミリ秒）。0 か省略なら取らない。 */
+  fetchIntervalMs?: number;
+  /** register の専用ブランチを取る部品を作る。取るものが無ければ undefined を返す。 */
+  createFetcher?: () => AttachFetcher | undefined;
+  loadPty?: () => Promise<AttachPtySpawn>;
+  terminal?: AttachTerminal;
+  signalProcess?: AttachSignalProcess;
+  spawnProcess?: typeof spawn;
+  idleTimings?: IdleTimings;
+  /** 待ち受けを確かめる間隔（ミリ秒）。 */
+  pollMs?: number;
+  /** 文面を貼ってから Enter を送るまでの間（ミリ秒）。 */
+  enterDelayMs?: number;
+  now?: () => number;
+};
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function stringEnv(env: NodeJS.ProcessEnv): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const [key, value] of Object.entries(env)) if (value !== undefined) result[key] = value;
+  return result;
+}
+
+const FORWARDED_SIGNALS = ["SIGTERM", "SIGHUP"] as const;
+
+/**
+ * TUI を PTY で包んで起動し、終了コードを返す。シグナルで終わったら `128 + シグナル番号`。
+ * `node-pty` が読めないときと、標準入出力が端末でないときは `launch` と同じ起動に切り替える。
+ */
+export async function runOrchestratorAttach(
+  launch: OrchestratorLaunch,
+  options: AttachOptions,
+): Promise<number> {
+  const terminal: AttachTerminal = options.terminal ?? {
+    stdin: process.stdin,
+    stdout: process.stdout,
+    stderr: process.stderr,
+  };
+  const signalProcess = options.signalProcess ?? process;
+  const fallback = async (reason: string, hint?: string): Promise<number> => {
+    terminal.stderr.write(`${LABEL} ${reason}; launching without notifications\n`);
+    if (hint) terminal.stderr.write(`${LABEL} -> ${hint}\n`);
+    return await runOrchestratorLaunch(launch, options.spawnProcess ?? spawn, signalProcess);
+  };
+
+  if (!terminal.stdin.isTTY || !terminal.stdout.isTTY) {
+    return await fallback("stdin or stdout is not a terminal");
+  }
+  let ptySpawn: AttachPtySpawn;
+  try {
+    ptySpawn = await (options.loadPty ?? loadNodePty)();
+  } catch (error) {
+    // 読み込みの誤りは require の積み上げを含むため、1 行目だけを示す。
+    return await fallback(
+      `node-pty is not available (${errorMessage(error).split(/\r?\n/u)[0]}), so register changes will not be notified`,
+      NODE_PTY_FIX_HINT,
+    );
+  }
+
+  const now = options.now ?? Date.now;
+  const pattern = idleScreenPattern(options.provider);
+  let monitor: AttachMonitor | undefined;
+  if (options.notify && !pattern) {
+    terminal.stderr.write(
+      `${LABEL} notifications are not supported for provider ${options.provider}; register changes will not be injected\n`,
+    );
+  } else if (options.notify && options.createMonitor) {
+    try {
+      monitor = options.createMonitor();
+      if (monitor.startupNotice) terminal.stderr.write(`${LABEL} ${monitor.startupNotice}\n`);
+    } catch (error) {
+      terminal.stderr.write(
+        `${LABEL} register watch is disabled: ${errorMessage(error)}; notifications stopped\n`,
+      );
+    }
+  }
+  let fetcher: AttachFetcher | undefined;
+  if (monitor && options.fetchIntervalMs && options.createFetcher) {
+    try {
+      fetcher = options.createFetcher();
+    } catch (error) {
+      terminal.stderr.write(
+        `${LABEL} could not prepare the register fetch: ${errorMessage(error)}; ` +
+          "notices continue with what is already fetched\n",
+      );
+    }
+  }
+  const env = { ...launch.env };
+  if (monitor?.cursorPath) env[REGISTER_CHANGES_CURSOR_ENV] = monitor.cursorPath;
+
+  const pty = ptySpawn(launch.command, launch.args, {
+    name: env.TERM?.trim() || "xterm-256color",
+    cols: terminal.stdout.columns || 80,
+    rows: terminal.stdout.rows || 24,
+    cwd: launch.cwd,
+    env: stringEnv(env),
+  });
+
+  return await new Promise<number>((resolveExit) => {
+    const detector = pattern
+      ? new IdleDetector(
+          pattern,
+          options.idleTimings ?? DEFAULT_IDLE_TIMINGS,
+          terminal.stdout.rows || 24,
+        )
+      : undefined;
+    const scheduler = new NoticeScheduler(options.coalesceMs);
+    const timers: Array<ReturnType<typeof setInterval>> = [];
+    const signalHandlers: Array<[NodeJS.Signals, () => void]> = [];
+    let exited = false;
+    let confirmedOnce = false;
+
+    const stopTimers = (): void => {
+      for (const timer of timers.splice(0)) clearInterval(timer);
+    };
+
+    const onInput = (data: string | Buffer): void => {
+      const text = typeof data === "string" ? data : data.toString("utf8");
+      detector?.inputData(text, now());
+      pty.write(text);
+    };
+
+    pty.onData((data) => {
+      detector?.output(data, now());
+      terminal.stdout.write(data);
+    });
+
+    const addSignalHandler = (signal: NodeJS.Signals, handler: () => void): void => {
+      signalHandlers.push([signal, handler]);
+      signalProcess.on(signal, handler);
+    };
+    addSignalHandler("SIGINT", () => undefined);
+    addSignalHandler("SIGQUIT", () => undefined);
+    for (const signal of FORWARDED_SIGNALS) addSignalHandler(signal, () => pty.kill(signal));
+    // 同じ変更で `SIGWINCH` と `resize` の両方が来ても、同じ大きさへの更新は冪等。
+    let appliedSize = `${terminal.stdout.columns || 80}x${terminal.stdout.rows || 24}`;
+    const applyResize = (): void => {
+      const columns = terminal.stdout.columns || 80;
+      const rows = terminal.stdout.rows || 24;
+      const size = `${columns}x${rows}`;
+      if (size === appliedSize) return;
+      appliedSize = size;
+      pty.resize(columns, rows);
+      detector?.resize(rows);
+    };
+    addSignalHandler("SIGWINCH", applyResize);
+    terminal.stdout.on?.("resize", applyResize);
+
+    terminal.stdin.setEncoding?.("utf8");
+    terminal.stdin.setRawMode?.(true);
+    terminal.stdin.on("data", onInput);
+    terminal.stdin.resume();
+
+    pty.onExit(({ exitCode, signal }) => {
+      if (exited) return;
+      exited = true;
+      stopTimers();
+      fetcher?.close();
+      monitor?.close?.();
+      for (const [name, handler] of signalHandlers) signalProcess.off(name, handler);
+      terminal.stdout.off?.("resize", applyResize);
+      terminal.stdin.off("data", onInput);
+      terminal.stdin.setRawMode?.(false);
+      terminal.stdin.pause();
+      resolveExit(signal ? 128 + signal : exitCode);
+    });
+
+    if (!options.notify || !detector) return;
+    const limitReader = LIMIT_SCREEN_READERS[options.provider];
+    const limits = limitReader
+      ? new LimitResumer(limitReader, { ...DEFAULT_LIMIT_RESUME, ...options.limitResume })
+      : undefined;
+    if (!monitor && !limits) return;
+    let activeMonitor = monitor;
+    let checking = false;
+    const watch = async (): Promise<void> => {
+      if (!activeMonitor) return;
+      // 前の確認が終わるまで、次の確認を始めない。
+      if (checking) return;
+      checking = true;
+      try {
+        const result = await activeMonitor.check();
+        if (!exited) scheduler.observe(result, now());
+      } catch (error) {
+        if (exited) return;
+        // 通知と取り込みだけを止める。再開の合図は register を読まないため続ける。
+        fetcher?.close();
+        activeMonitor.close?.();
+        activeMonitor = undefined;
+        terminal.stderr.write(
+          `${LABEL} register watch failed: ${errorMessage(error)}; notifications stopped\n`,
+        );
+      } finally {
+        checking = false;
+      }
+    };
+    let fetching = false;
+    const fetchRemote = async (): Promise<void> => {
+      if (!fetcher || !activeMonitor || fetching || exited) return;
+      fetching = true;
+      try {
+        const notice = await fetcher.fetch();
+        if (notice && !exited) terminal.stderr.write(`${LABEL} ${notice}\n`);
+      } finally {
+        fetching = false;
+      }
+    };
+    const startWatch = (): void => {
+      if (exited) return;
+      void watch();
+      timers.push(setInterval(() => void watch(), options.intervalMs));
+    };
+    const nextInjection = (): { text: string; resume: boolean } | undefined => {
+      const resume = limits?.due(now());
+      if (resume) return { tex

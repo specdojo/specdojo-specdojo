@@ -46,7 +46,17 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+2026-12-18 の確かめ（オーケストレーターが実施）:
+
+- 材料: prj-0002 のセッションで indie が起票した PJR-1Y83（0.19.0 のリリース前の LP の照合の依頼）。attach の通知（「依頼 1 件（受信箱 1）」）で届いた。
+- 仕分けの agent: `sonnet-review-executor`（名簿の `mode: review`）。CLI は開発版（cli の develop、0.19.0 の前）。
+- `register branch-merge` の前は、受信箱が develop の作業ツリーに無く、`--dry-run` は 0 件を示した。同期の専用ブランチを develop へ取り込んだ後は、`--dry-run` が PJR-1Y83（prj-0002）を 1 件示した。受信箱は統合ブランチの作業ツリーから読むため、仕分けの前に `branch-merge` が要る。
+- `--max-items 1` の実行は 68 秒で終わった。結果: 優先度の案 medium（今は high）、question を 2 件起票（PJR-9BPA: 照合の担当と期限、PJR-EXZS: リンク確認の時期）、PJR-1Y83 の入力に仕分けの記録を 1 行足した。
+- 変わったファイルは、登録簿の個票 3 件とイベント 3 件と生成物だけだった。登録簿の外のファイルは変わっていない。PJR-1Y83 は `generated/pjr-inbox.md` から外れた。
+- 相手側の prj-0002 は npm の 0.18.0 を使い、仕分けの記録（triage の event・`origin_project`）を読むコードを持つ（0.17.0 で入った）。版をそろえる必要はない。
+- 質問の扱い: PJR-9BPA は indie の決定（担当 DEV・期限 12/24）で decided。PJR-EXZS は indie の判断待ち。優先度の案（medium）は採らず、high のままにした（リリースの前提の確認のため）。
+
+残り: prj-0001 で受信箱の仕分けを使うか（使う場合はいつ流すか）を indie が決める。
 
 ## 6. 関連ドキュメント
 

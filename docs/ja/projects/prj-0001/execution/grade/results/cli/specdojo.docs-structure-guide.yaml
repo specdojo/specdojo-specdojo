@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/docs-structure-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-18T04:24:11.347Z"
+score: 92
+graded_at: "2026-12-18T13:08:48.396Z"
 graded_by: opus-review-executor
-content_hash: 37a0377799ee1b5f0fdfacba40897e1357ab9fe634689c31b9b8d61c267a5e30
+content_hash: b4aaa4e22c4ef715e6ae5b0ca0217e2f3760acabd5a130ad2eb6b6d4a5f74b42
 source_hashes:
   authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
   catalog-entry: faa1af5b22a70c366ac175dee0c75dd4183230b98e404465a4701a557a7356f8
@@ -28,11 +28,11 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 92
   usability:
-    score: 94
+    score: 88
   implementation:
     score: 100
   quality:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -102,8 +102,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -122,13 +122,33 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 282
+    anchor: >-
+      非推奨にした旧文書は、文書ツリーの中の `trash/` に保管します。置き場所は
+      `docs/ja/product/trash/`（プロダクト文書）、`docs/ja/projects/<project-id>/trash/`（プロジェクト文書）、`docs/ja/specdojo/trash/`（型の文書）です。プロジェクト文書と、同じリポジトリにあるプロダクト文書は
+      `specdojo deliverable trash` で移します。別リポジトリ構成のプロダクト文書（カタログの `path` が `<repo>:` で始まるもの）はこのコマンドで移せないため、手で移します。どちらの手順も
+      [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]] の「`trash` ディレクトリへの移動」を参照してください。
+    quote: "`docs/ja/specdojo/trash/`（型の文書）です"
+    message: >-
+      本書は trash の置き場に型の文書の docs/ja/specdojo/trash/ を加えているが、specdojo:id-and-file-naming-standard の「`trash`
+      ディレクトリへの移動」の置き場は docs/ja/product/trash/ と docs/ja/projects/＜project-id＞/trash/
+      の2か所だけで、双方が食い違っている。標準へ置き場を足すか、本書の記述を標準に合わせる。
+    message_ja: >-
+      本書は trash の置き場に型の文書の docs/ja/specdojo/trash/ を加えているが、specdojo:id-and-file-naming-standard の「`trash`
+      ディレクトリへの移動」の置き場は docs/ja/product/trash/ と docs/ja/projects/＜project-id＞/trash/
+      の2か所だけで、双方が食い違っている。標準へ置き場を足すか、本書の記述を標準に合わせる。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
     rule: vp-arc-conciseness
-    line: 455
+    line: 383
     anchor: >-
       - CI でサイトを組み立てる前に、相手のリポジトリを `path` の位置に checkout し、相手で `specdojo build --only index` を流します。checkout
       していない場合、ビルドは止まらず、相手の project ごとの警告（`[external-links] skip external project ...`・`[project-nav] skip external
@@ -142,38 +162,38 @@ findings:
       wikilink」の再掲である。本書には、CI で相手を checkout して index を作る手順と、警告を確かめることだけを残し、挙動は同章への参照に置き換える。
     cause:
       type: document
-  - id: F002
-    severity: minor
-    rule: vp-arc-single-responsibility
-    line: 428
-    anchor: "#### 10.3.1. doc-index.json の約束ごと"
-    quote: "#### 10.3.1. doc-index.json の約束ごと"
-    message: >-
-      doc-index.json の schema の契約と VS Code 拡張の版管理の約束は、CLI・拡張の開発者向けの主題であり、文書の配置を設計する読者の責務に寄与しない。schema
-      または拡張側の文書へ移し、参照だけを残す。
-    message_ja: >-
-      doc-index.json の schema の契約と VS Code 拡張の版管理の約束は、CLI・拡張の開発者向けの主題であり、文書の配置を設計する読者の責務に寄与しない。schema
-      または拡張側の文書へ移し、参照だけを残す。
-    cause:
-      type: document
   - id: F003
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 459
-    anchor: "- コードは文書のツリーに置きません。CLI と `@specdojo/docs-lint` が共有するコードは、リポジトリ直下の `lib/` に置きます。"
-    quote: CLI と `@specdojo/docs-lint` が共有するコードは
+    line: 356
+    anchor: "#### 9.3.1. doc-index.json の約束ごと"
+    quote: "#### 9.3.1. doc-index.json の約束ごと"
     message: >-
-      CLI と @specdojo/docs-lint の共有コードを lib/ に置くという記述は SpecDojo 本体の開発者向けの約束で、287
-      行の「版ごとの移行ガイドは作りません」も本体の文書運用の方針である。どちらも、自分のプロダクトの文書配置を設計する対象読者には当てはまらないため、本体の開発者向け文書へ移す。
+      doc-index.json の schema の契約と VS Code 拡張の版管理の約束は、CLI・拡張の開発者向けの主題であり、文書の配置を設計する読者の責務に寄与しない。schema
+      または拡張側の文書へ移し、参照だけを残す。
     message_ja: >-
-      CLI と @specdojo/docs-lint の共有コードを lib/ に置くという記述は SpecDojo 本体の開発者向けの約束で、287
-      行の「版ごとの移行ガイドは作りません」も本体の文書運用の方針である。どちらも、自分のプロダクトの文書配置を設計する対象読者には当てはまらないため、本体の開発者向け文書へ移す。
+      doc-index.json の schema の契約と VS Code 拡張の版管理の約束は、CLI・拡張の開発者向けの主題であり、文書の配置を設計する読者の責務に寄与しない。schema
+      または拡張側の文書へ移し、参照だけを残す。
     cause:
       type: document
   - id: F004
     severity: minor
+    rule: vp-arc-single-responsibility
+    line: 387
+    anchor: "- コードは文書のツリーに置きません。CLI と `@specdojo/docs-lint` が共有するコードは、リポジトリ直下の `lib/` に置きます。"
+    quote: リポジトリ直下の `lib/` に置きます
+    message: >-
+      CLI と @specdojo/docs-lint の共有コードを lib/ に置くという記述は SpecDojo 本体の開発者向けの約束で、287
+      行の「版ごとの移行ガイドは作りません」も本体の文書運用の方針である。どちらも、自分のプロダクトの文書配置を設計する対象読者には当てはまらないため、本体の開発者向け文書へ移す。
+    message_ja: >-
+      CLI と @specdojo/docs-lint の共有コードを lib/ に置くという記述は SpecDojo 本体の開発者向けの約束で、287
+      行の「版ごとの移行ガイドは作りません」も本体の文書運用の方針である。どちらも、自分のプロダクトの文書配置を設計する対象読者には当てはまらないため、本体の開発者向け文書へ移す。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 288
+    line: 216
     anchor: 版ごとの移行ガイドは作りません。各版の移行の注意は `CHANGELOG.md` の「移行の注意」に書きます（[[specdojo:release-v0-3-0-migration-guide]] は非推奨）。
     quote: 版ごとの移行ガイドは作りません。
     message: >-
@@ -186,14 +206,14 @@ findings:
       は、文書サイトの警告の挙動を設定リファレンスから再掲している点で未充足である。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 325
+    line: 253
     anchor: >-
       再利用可能なJob Definitionは`jobs/`へ置きます。各回のjob
       runの置き場は[[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]の「記録の置き場と名前の一覧」、Jobの処理は[[sysd-job-execution|Job実行設計]]を参照してください。
-    quote: Jobの処理は[[sysd-job-execution|Job実行設計]]を参照
+    quote: "[[sysd-job-execution|Job実行設計]]"
     message: >-
       Job の処理の参照先 sysd-job-execution は SpecDojo 本体の docs/ja/product/ にある文書で、npm
       の配布物に含まれない（本書の「文書サイトと配布物の分担」もプロダクト文書を入れないとしている）。対象読者である導入先の利用者の手元では引けないため、配布される specdojo:job-definition-standard
@@ -204,16 +224,16 @@ findings:
       などへの参照に替える。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 354
+    line: 282
     anchor: >-
       非推奨にした旧文書は、文書ツリーの中の `trash/` に保管します。置き場所は
       `docs/ja/product/trash/`（プロダクト文書）、`docs/ja/projects/<project-id>/trash/`（プロジェクト文書）、`docs/ja/specdojo/trash/`（型の文書）です。プロジェクト文書と、同じリポジトリにあるプロダクト文書は
       `specdojo deliverable trash` で移します。別リポジトリ構成のプロダクト文書（カタログの `path` が `<repo>:` で始まるもの）はこのコマンドで移せないため、手で移します。どちらの手順も
       [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]] の「`trash` ディレクトリへの移動」を参照してください。
-    quote: "`docs/ja/specdojo/trash/`（型の文書）です。"
+    quote: 非推奨にした旧文書は、文書ツリーの中の `trash/` に保管します。
     message: >-
       trash の置き場に docs/ja/specdojo/trash/（型の文書）を加えているが、正本の specdojo:id-and-file-naming-standard の「`trash`
       ディレクトリへの移動」は、docs/ja/product/trash/ と docs/ja/projects/＜project-id＞/trash/ の2か所に限っている。guide
@@ -222,6 +242,20 @@ findings:
       trash の置き場に docs/ja/specdojo/trash/（型の文書）を加えているが、正本の specdojo:id-and-file-naming-standard の「`trash`
       ディレクトリへの移動」は、docs/ja/product/trash/ と docs/ja/projects/＜project-id＞/trash/ の2か所に限っている。guide
       で置き場を新しく定めず、型の文書の置き場は標準へ足してから参照する。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 15
+    anchor: "- 成果物と型（Kata、philosophy / standard / rulebook / recipe / sample / template）の関係"
+    quote: 型（Kata、philosophy / standard / rulebook / recipe / sample / template）の関係
+    message: >-
+      「この文書で分かること」で型を philosophy / standard / rulebook / recipe / sample / template の6種類としているが、「成果物と型の関係」と正本の
+      practice-system-composition-guide は guide / reference も型の種類に含めている。読み手が型の範囲を取り違えないよう、列挙を揃える。
+    message_ja: >-
+      「この文書で分かること」で型を philosophy / standard / rulebook / recipe / sample / template の6種類としているが、「成果物と型の関係」と正本の
+      practice-system-composition-guide は guide / reference も型の種類に含めている。読み手が型の範囲を取り違えないよう、列挙を揃える。
     cause:
       type: document
 done_criteria:
@@ -236,8 +270,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:docs-structure-guide-grade-criteria
 size_metrics:
-  characters: 17112
+  characters: 15104
   previous_characters: 17112
-  growth_ratio: 1
+  growth_ratio: 0.88
   operations_characters: 599
   operations_ratio: 0.04

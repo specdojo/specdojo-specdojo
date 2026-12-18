@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ew25-orchestrator-brief-command
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-18T12:59:53Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T23:32:04Z"
+  conclusion: specdojo orchestrator brief（段階 0〜3・注意・次の一手、--format json）と、手元の設定の user.nickname・config set-user を足した。
   derived_from:
     - PJR-5XXE
   depends_on:
@@ -88,6 +90,8 @@ PJR-EVNR の決定（1-A・2-A・4-A）に従い、cli に `specdojo orchestrato
 - 文案: `specdojo orchestrator brief`（experimental）を足しました。設定・統合ブランチ・登録簿・handoff・受信箱・移行のお知らせ・配った写し・手元の設定を読み、プロジェクトの段階（未設定・統合ブランチが無い・登録簿が空・運用中）と注意、勧める次の一手を返します。`--format json` の形は `docs/specdojo/schemas/v1/orchestrator-brief.schema.yaml` です。読むだけで、ファイル・ブランチ・`register changes` のカーソルを変えず、設定が読めないときも段階 0 と誤りの注意を返します（PJR-EW25）。
 - 区分: 追加
 - 文案: ローカル設定 `.specdojo/specdojo.local.config.json` に、このチェックアウトを使う人のニックネーム `user.nickname` を足しました。人の名簿（`members_path`）の nickname か別名でなければエラーにします。`specdojo config set-user --nickname <name>` で書けます（PJR-EW25）。
+
+オーケストレーターの確かめ（2026-12-19）: 1 回目の版を作業ツリーで build し、specdojo-specdojo で `orchestrator brief --project prj-0001`（段階 3・注意 3 件・次の一手）、空のディレクトリで段階 0、`--format json`（version・project・stage・cautions・next）、`config set-user --dry-run` を流した。直す点 2 つ（agent の nickname を受け付ける、review の注意が register build を勧める）を 2 回目で直し、差分で確かめた（人の名簿だけを照らす、一覧ファイルを示す）。cli develop へ取り込んだ（fc1c6fa）。
 
 ## 6. 関連ドキュメント
 

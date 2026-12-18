@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-hwrm-cross-project-ref-build-warning
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-18T11:26:38Z"
+  completed_at: "2026-12-18T11:57:57Z"
+  conclusion: 他の project の項目は同期ブランチも探し、一覧の作成では見つからなくても警告で続けるようにして cli develop へ取り込んだ（c547aa4）
 ---
 
 # PJR-HWRM 登録簿の一覧の作成が、他の project の項目が見つからないだけで止まらないようにする

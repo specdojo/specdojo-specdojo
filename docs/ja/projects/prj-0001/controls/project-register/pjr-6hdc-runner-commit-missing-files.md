@@ -29,7 +29,12 @@ PJR-E360 の直し。統合の commit に executor の変更が入らなかっ�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `exec run` の統合で、commit-targets に挙げた（executor が変えた）ファイルのうち、統合した commit に入らなかったものがあれば、run を success にせず `waiting` で止め、`block_reason` に入らなかったファイルと、commit の hook が戻した見込みであることを書く。
+- 変更が全部消えて commit が空になったときも同じく止める。commit-targets が空で、変更が無いことが正しい run（調べるだけの run など）は今までどおり success にする。
+- cli の pre-commit の `orchestrator-sync` が作り直した写し（`templates/agent-skills/**` など）も commit に入るようにする（`stage_fixed` が写しを足さない件）。直し方（hook の glob や、生成した写しを `git add` する処理）は決めて記録する。lefthook.yml は保護された設定のため、案を個票の対応結果と報告の `handoff` に書き、反映はオーケストレーターが indie の承認のもとで行う。
+- 正本が保護された設定で、写しだけを executor が直した場合（PJR-FDW3 の形）は、写しの変更が正本から作り直されて消えることを、run の前の検査か plan の注意で executor に知らせる。どちらにするかは決めて記録する。
+- 単体テストを足す（commit に入らなかったファイルがあるとき・空の commit のとき・変更が無いのが正しいとき）。runner の動きを変えるため、統合の後に実際の `exec run --register` を 1 回流して確かめる（オーケストレーターが行う）。
+- `CHANGELOG.md` は変えず、対応結果の「CHANGELOG に書く事項」に文案を書く。型検査・テスト・lint は親の検証で通す。
 
 ## 4. 作業内容
 

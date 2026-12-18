@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T22:48:49Z"
   due_on: "2026-12-24"
-  block_reason: "executor reported incomplete: 監視とPTY処理を調査し個票を更新したが、要求機能の実装とテストは未着手。"
 ---
 
 # PJR-30PQ orchestrator attach が、specdojo の版の変化を見つけて監視を起動し直し、オーケストレーターに知らせる

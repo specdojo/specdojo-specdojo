@@ -38,17 +38,17 @@ update が、移行のお知らせを入れる前に評価して止める、配�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                                             | 担当   | 状態 | メモ                                                                                                                                          |
-| --- | ---------------------------------------------------------------------------------------------------------------- | ------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 印・記録・オプションの名前と書式を決める                                                                         | DEV    | done | 対応結果の「決めたこと」                                                                                                                      |
-| 2   | `update` が入れる前に `before_update` のお知らせを評価して止める。2 つのお知らせに付けるかを決める               | DEV    | done | `register-sync-removal-0-19` だけに付けた                                                                                                     |
-| 3   | `config scaffold`・`init`・`devcontainer scaffold`・`update` が配った写しを記録し、`update`・`doctor` が見分ける | DEV    | done | `.specdojo/distributed-files.json`                                                                                                            |
-| 4   | `update --files-only`・`--apply-unmodified` と、更新の後の `Next steps:`                                         | DEV    | done | -                                                                                                                                             |
-| 5   | 単体テスト・結合テストを足す                                                                                     | DEV    | done | 関係する unit・integration をサンドボックスの中で流して通った                                                                                 |
-| 6   | `command-reference`・クイックスタート・スキーマ版管理標準を直す                                                  | DEV    | done | `CHANGELOG.md` は変えていない                                                                                                                 |
-| 7   | 0.18.0 の `update`（`--dry-run` を含む）を `register_sync` が残る試しのリポジトリで実際に確かめる                | DEV    | open | executor のサンドボックスでは `tsc`・`npm`・`cp` の実行が承認待ちで止まり、流せなかった。手順と、コードを読んで出した見込みを対応結果に書いた |
-| 8   | リリースノートと `CHANGELOG.md` の冒頭に置く文案を作る                                                           | DEV    | done | No.7 の結果で見直す                                                                                                                           |
-| 9   | 型検査・テスト・lint                                                                                             | runner | open | 親の検証で流す。executor は重ねて流さない                                                                                                     |
+| No  | 作業                                                                                                             | 担当   | 状態 | メモ                                                           |
+| --- | ---------------------------------------------------------------------------------------------------------------- | ------ | ---- | -------------------------------------------------------------- |
+| 1   | 印・記録・オプションの名前と書式を決める                                                                         | DEV    | done | 対応結果の「決めたこと」                                       |
+| 2   | `update` が入れる前に `before_update` のお知らせを評価して止める。2 つのお知らせに付けるかを決める               | DEV    | done | `register-sync-removal-0-19` だけに付けた                      |
+| 3   | `config scaffold`・`init`・`devcontainer scaffold`・`update` が配った写しを記録し、`update`・`doctor` が見分ける | DEV    | done | `.specdojo/distributed-files.json`                             |
+| 4   | `update --files-only`・`--apply-unmodified` と、更新の後の `Next steps:`                                         | DEV    | done | -                                                              |
+| 5   | 単体テスト・結合テストを足す                                                                                     | DEV    | done | 関係する unit・integration をサンドボックスの中で流して通った  |
+| 6   | `command-reference`・クイックスタート・スキーマ版管理標準を直す                                                  | DEV    | done | `CHANGELOG.md` は変えていない                                  |
+| 7   | 0.18.0 の `update`（`--dry-run` を含む）を `register_sync` が残る試しのリポジトリで実際に確かめる                | DEV    | done | オーケストレーターが試しのリポジトリで流した（対応結果に記録） |
+| 8   | リリースノートと `CHANGELOG.md` の冒頭に置く文案を作る                                                           | DEV    | done | No.7 の結果で見直す                                            |
+| 9   | 型検査・テスト・lint                                                                                             | runner | open | 親の検証で流す。executor は重ねて流さない                      |
 
 ## 5. 対応結果
 
@@ -123,6 +123,18 @@ _ASSUMPTION_: 次は、このリポジトリの `node_modules/specdojo`（公開
 
 - No.7 の実際の確かめと、その結果での 5.3・5.4 の見直し。
 - `init` の対話で配る `.markdownlintignore` などの markdownlint の設定と、`.vscode/extensions.json` は記録しない（`update` も比べていない）。
+
+オーケストレーターが流した確かめ（2026-12-18 夜、`tmp/orchestrator/yzev-trial/trial.sh`）:
+
+- 0.19.0 の候補: cli の feature/prj-0001/update-review を取り出し、版を 0.19.0 にした写しで `npm pack` した tarball。
+- 試しのリポジトリ: `specdojo@0.18.0` を入れ、project に `"register_sync": { "enabled": true }` を書き、`config scaffold --provider claude` の後に skill を 1 つ手で直した。
+- 0.18.0 の `update --to <tarball> --dry-run`: 終了コード 0。移行のお知らせ `register-sync-removal-0-19` が当てはまると示すが、入れることを止めない。
+- 0.18.0 の `update --to <tarball> --no-interactive`: 0.19.0 が入り、終了コード 0。その後の `config show` と `doctor` は、`register_sync` が外されたという設定の誤りで止まる（`doctor` はお知らせを `[!!] notice` で示す）。予測どおり、0.18.0 の `update` では防げない。
+- 0.18.0 に戻し、0.19.0 の `update --dry-run`（`npx --package <tarball>`）: 入れる前に「0.18.0 のうちに済ませる移行」として手順 7 つと確かめ方を示し、「Stopped before installing 0.19.0」と戻し方（`npm install --save-dev specdojo@^0.18.0`）を出して終了コード 1。`--no-interactive` でも同じく止まり、0.18.0 のまま。
+- 設定の `register_sync` を `sync` に書き換えた後の 0.19.0 の `update`: 入れて終了コード 0。`.specdojo/distributed-files.json` を作り、最後に `Next steps:`（オーケストレーターなどの再起動、配った写し 3 件の内訳）を示した。
+- `doctor`: `[!!] distributed files` の 1 行で、写しの内訳（配ったままの 2・手で直した 0・由来の分からない 1）と、`update --files-only --apply-unmodified` を示した。記録した写しを同じ版のまま手で直すと、`doctor` は「edited locally」に数え、`update --files-only` も「edited locally」と示した。
+- 限り: 記録を始める前（0.18.0 のうち）に手で直した写しは、`update` の表示では前の版の原本と比べて「edited locally」だが、`doctor` は記録が無いため「of unknown origin」と示す。記録は 0.19.0 から始まるため、次の版からはそろう。
+- 安全な上げ方の文案（5.4）は、この結果と合う。0.18.x の `npx specdojo update` を使わず、先に `npx specdojo@0.19.0 update --dry-run` を流す、と書いたままでよい。
 
 ## 6. 関連ドキュメント
 

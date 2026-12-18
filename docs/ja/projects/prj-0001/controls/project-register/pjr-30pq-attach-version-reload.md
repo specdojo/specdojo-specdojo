@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-30pq-attach-version-reload
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T22:48:49Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-18T23:58:56Z"
+  conclusion: attach は自身のパッケージの版と dist の作り直しを見つけ、監視の子を新しい版で起動し直し、待ち受けで 1 回だけ知らせる。--restart-on-update のときだけ agent を --continue で起動し直す。
 ---
 
 # PJR-30PQ orchestrator attach が、specdojo の版の変化を見つけて監視を起動し直し、オーケストレーターに知らせる

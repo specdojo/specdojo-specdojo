@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0000:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: PM
   registered_at: "2026-12-19T01:11:40Z"
   due_on: "2026-12-24"
+  block_reason: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
   derived_from:
     - prj-0001:PJR-T9N4
 ---

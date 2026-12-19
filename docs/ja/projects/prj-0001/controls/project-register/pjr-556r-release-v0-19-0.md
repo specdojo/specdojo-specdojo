@@ -28,6 +28,8 @@ specdojo:
 
 公開の順番（PJR-PWQJ、2026-12-19）: 0.19.0 の specdojo update は npx @specdojo/update@latest を呼ぶ。specdojo 0.19.0 を公開する前に @specdojo/update 0.1.0 を npm に公開する（cli のタグ update-v0.1.0 で publish-update.yml が流れる）。npm の組織 specdojo への公開の権限と provenance の設定を確かめる。
 
+LP（PJR-1Y83、2026-12-19）: 食い違いは prj-0002 の PJR-KF5F で直して公開する。リリースの CHANGELOG をまとめた後、0.19.0 の節が LP の記述（init の 2 問、Quick Start の紹介など）と食い違わないことを確かめ、公開後に LP の文書リンク 6 件が ja/ で 200 を返すことを確かめる（PJR-EXZS の決定）。
+
 ## 3. 完了条件
 
 - _TODO_: 完了と判断できる具体的な条件を記載する。

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6hdc-runner-commit-missing-files
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-18T22:58:16Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T01:03:56Z"
+  conclusion: 統合の commit に commit-targets が入らなかったとき（空の commit を含む）は success にせず waiting で止め、入らなかったファイルを block_reason に書く。生成のスクリプトに --stage を足し、plan の共通規約に写しではなく正本を直すことを足した。lefthook.yml の反映は indie の承認待ち（対応結果 5.2）。
   derived_from:
     - PJR-E360
 ---

@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: review
   priority: high
   difficulty: medium
   registered_at: "2026-12-19T14:38:38Z"
-  block_reason: "parent validation failed: cli:typecheck"
   derived_from:
     - prj-0002:PJR-KF5F
   commit_type: fix
@@ -57,8 +56,11 @@ specdojo-prj-0002（specdojo-specdojo の worktree）で register changes・doct
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 解決内容: cli の `src/shared/local-config.ts` で、linked worktree が主の作業ツリーから引き継いだ手元設定の層に `inherited: true` を付け（`readLocalConfigs`）、`applyLocalConfigs` は引き継いだ層で共有設定に無い project をエラーにせず読み飛ばす。主の作業ツリー自身・worktree 内・`SPECDOJO_LOCAL_CONFIG` の手元設定は従来どおりエラー。
+- 追加したもの: `tests/src/shared/local-config.test.ts` に 3 件（linked worktree で読み飛ばす、主の作業ツリーで誤り、worktree 内の手元設定で誤り）。`docs/ja/specdojo/references/specdojo-config-reference.md` に引き継いだ手元設定の扱いを追記。
+- 確認結果: 対象のテストファイル 31 件が通る。型検査・lint・全体テストは親の検証で通す。specdojo-specdojo で lp の `repos` を戻した手元設定のまま specdojo-prj-0002 の `register changes`・`doctor` が止まらないことの確認は、統合後にオーケストレーターが行う。
+- CHANGELOG に書く事項（不具合修正）: linked worktree が主の作業ツリーから引き継いだ手元設定に、その worktree の共有設定が宣言していない project があると設定の読み込みが止まる問題を修正した。該当 project の分だけを読み飛ばす。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-config-reference]]

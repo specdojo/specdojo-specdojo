@@ -29,7 +29,12 @@ prj-0001 の PJR-T9N4 の残り。prj-0000 に統括の epic、マイルスト�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- coordinator-orchestrator-guide（cli の `docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`）の「統括の働きとコマンド」と「実行のされ方と各 project の設定」に従い、prj-0000（このブランチ `project/prj-0000/develop`）に次を置く。
+  - 統括の epic を 1 件（`register add --type epic`）。題は「prj-0001 と prj-0002 の作業を、マイルストンに沿って計画して付与する」の趣旨。track は `coordination` とする。
+  - `schedule/sch-milestones.yaml`。今決まっているマイルストンは「SpecDojo 0.19.0 のリリース（期限 2026-12-24、prj-0001）」の 1 つだけ。決まっていないもの（0.20.0 の期限など）は書かない、または `_UNDECIDED_` とする。スキーマ（cli の `docs/specdojo/schemas/v1/` にあれば）に合わせる。
+  - 計画の案の routine（毎朝 7 時、統括の agent を非対話で起こし `coordinator collect` → `coordinator plan draft` まで）と、付与の routine（毎時、`decided` で期限内の計画に `coordinator grant`）を `routines/` に置く。どちらも `enabled: false` とする（有効にするかは PJR-C3GF で決める）。書き方は prj-0001 の `routines/` の既存の routine とガイドの routine の運用ガイドに合わせる。
+- `npx specdojo exec validate --project prj-0000`（routine と schedule の検査を含む）と `coordinator collect --project prj-0000` が通ることを確かめ、結果を対応結果に書く。
+- prj-0001・prj-0002 の文書と設定は変えない。`.specdojo/` 配下の設定は変えない。
 
 ## 4. 作業内容
 

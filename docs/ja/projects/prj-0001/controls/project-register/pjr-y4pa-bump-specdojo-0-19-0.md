@@ -37,13 +37,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                           | 担当                  | 状態 | メモ |
-| --- | ---------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | `@specdojo/update` で 0.19.0 に上げる          | specdojo-orchestrator | open | -    |
-| 2   | 配った写しを確かめる                           | specdojo-orchestrator | open | -    |
-| 3   | prj-0000 の仮の `.gitkeep` を外して build する | specdojo-orchestrator | open | -    |
-| 4   | doctor・pre-commit・docs:build を確かめる      | specdojo-orchestrator | open | -    |
-| 5   | develop へ取り込む                             | indie                 | open | -    |
+| No  | 作業                                           | 担当                  | 状態 | メモ                                                    |
+| --- | ---------------------------------------------- | --------------------- | ---- | ------------------------------------------------------- |
+| 1   | `@specdojo/update` で 0.19.0 に上げる          | specdojo-orchestrator | done | feature の 0e6073c4e。specdojo 0.19.0・docs-site 0.12.0 |
+| 2   | 配った写しを確かめる                           | specdojo-orchestrator | open | -                                                       |
+| 3   | prj-0000 の仮の `.gitkeep` を外して build する | specdojo-orchestrator | open | -                                                       |
+| 4   | doctor・pre-commit・docs:build を確かめる      | specdojo-orchestrator | open | -                                                       |
+| 5   | develop へ取り込む                             | indie                 | open | -                                                       |
 
 ## 5. 対応結果
 

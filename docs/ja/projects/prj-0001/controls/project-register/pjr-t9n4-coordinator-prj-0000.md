@@ -51,6 +51,8 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 indie の決定（2026-12-19）: prj-0000 の文書は専用のブランチ `project/prj-0000/develop` に置く（案 B）。後で別のリポジトリへ分けるとき、履歴が初めから分かれているため。設定（`.specdojo/specdojo.config.json`）は常に prj-0001 の develop で変え、prj-0000 の develop へはそこから取り込むだけにする（向きを一方にして食い違いを防ぐ）。設定の差分は indie が承認し、オーケストレーターが feature/prj-0001/coordinator-config（74551509c）に作った。prj-0000 には `integration_branch: project/prj-0000/develop` を明記した。その作業ツリーで `coordinator collect --project prj-0000` が prj-0001 の 45 件と prj-0002 の 1 件を読めた。
 
+オーケストレーターの対応（2026-12-19）: 承認済みの設定（feature/prj-0001/coordinator-config）を project/prj-0001/develop へ取り込み（12ebf90c9）、そこから project/prj-0000/develop を作った（ローカルだけ。push は indie の承認のあと）。`config show --project prj-0000` が通った。残り: prj-0000 の登録簿・統括の epic・`sch-milestones.yaml`・routine（`enabled: false`）を project/prj-0000/develop に置くこと、prj-0002 側の設定（PJR-RVZQ）、`exec validate` の確かめ。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

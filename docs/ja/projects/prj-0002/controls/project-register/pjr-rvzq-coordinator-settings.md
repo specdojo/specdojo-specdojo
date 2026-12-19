@@ -41,11 +41,14 @@ prj-0001 側で統括の project prj-0000（specdojo-specdojo の中、ブラン
 | --- | -------------------------------------------------------- | --------------------- | ---- | --------- |
 | 1   | 設定に統括を指す別名と coordinated_by を足す             | specdojo-orchestrator | done | 3c1a0223f |
 | 2   | doctor・exec validate・register build で読めるか確かめる | specdojo-orchestrator | done | -         |
-| 3   | feature ブランチから develop へ取り込む                  | specdojo-orchestrator | open | -         |
+| 3   | feature ブランチから develop へ取り込む                  | specdojo-orchestrator | done | 337a5dd15 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: `.specdojo/specdojo.config.json` に `external_projects.coordinator`（`../specdojo-specdojo`・`prj-0000`）と `projects.prj-0002.coordinated_by`（`coordinator`）だけを足した（3c1a0223f）。0.19.0 への更新（752c8e050）と同じ `feature/prj-0002/specdojo-0-19-0` で行い、develop へ `--no-ff` で取り込んだ（337a5dd15）。
+- 確かめたこと（0.19.0）: `git diff` で足したのは 2 か所だけ。`doctor` に設定の誤りは無い。`exec validate --project prj-0002 --records-only` と `build --only register --project prj-0002` が通った。
+- 統括の側: specdojo-specdojo（`project/prj-0001/develop`）で `coordinator collect --project prj-0000` を読むだけで流し、prj-0002 の open の 3 件（FSMC・KF5F・RVZQ）が並ぶことを確かめた。
+- 残り: prj-0002 の作業ツリーでは、specdojo-specdojo の手元設定の `projects.prj-0001` で設定の読み込みが止まるため、`SPECDOJO_LOCAL_CONFIG=none` を付けて動かした（prj-0001:PJR-01H2 で起票済み）。push は別に承認を得る。
 
 ## 6. 関連ドキュメント
 

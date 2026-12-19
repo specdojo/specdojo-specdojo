@@ -35,13 +35,24 @@ prj-0001 の PJR-1Y83 の照合で見つけた 4 点（GetStarted の init の�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 対象は specdojo-lp の `src/components/sections/` の `GetStarted.astro`・`NextSteps.astro`・`RegisterTypes.astro`・`Roadmap.astro`・`ToolFit.astro`・`Hero.astro` と `CHANGELOG.md` に限る。`src/lib/links.ts` のリンク先は変えない。
+- A（GetStarted）: 会話で進める手順では、対話式の `npx specdojo init` が provider とニックネームの 2 問だけを聞き、起動後の会話で `config init --project prj-0001 --name "LP サイト改善プロジェクト"` により project・登録簿・人の名簿を作る、と説明している。exec・Dev Container・Git hook の質問の説明は消え、必要になったときに足す（`config scaffold` など）案内になっている。コマンドだけで進める手順の初期設定は `npx specdojo init --yes --project prj-0001 --name "LP サイト改善プロジェクト" --provider claude --exec` で、起票と `exec run` より前に project と agent の実行設定ができる順になっている。コマンドと選択肢は 0.19.0 の `npx specdojo init --help`・`config init --help` と Quick Start ガイドに合っている。
+- B（NextSteps）: Quick Start ガイドの紹介が「最初の todo を起票し、agent に 1 件流す」内容になり、question → decision → 仕様書 → change-request を 10 分で体験する、という説明が残っていない。
+- C（RegisterTypes）: note の説明が「open のまま追記でき、使い終わったら結論を書いて閉じられる」趣旨になり、「終わらせず」などの断定が残っていない。
+- D（Roadmap・ToolFit）: 型（kata）の参照・作成、grade による評定、`approach` による実行は今使えると書き、これから整えるもの（型の拡充など）と分けている。すべての型が揃ったとは書いていない。Roadmap の「準備中」の表示と ToolFit の「準備中」の行が、この区別に合わせて直っている。
+- Hero: 会話・コマンドの手順の数が変わった場合、Hero のボタンの「n つの手順」が GetStarted の手順の数と一致している。
+- `CHANGELOG.md` の `## Unreleased` に、0.19.0 に合わせた変更を 1 行以上書いている。
+- 親の検証（specdojo-lp の format-check・lint-md・lint-ts・typecheck・build）が通る。
+- 本文の各変更の根拠（0.19.0 の公開文書の章、または CLI の `--help`）を result に箇所ごとに書いている。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                  | 担当                  | 状態 | メモ |
+| --- | ----------------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | A〜D と Hero を 0.19.0 に合わせて直す                 | DEV                   | open | -    |
+| 2   | 実物と公開文書で確かめ、LP の develop へ取り込む      | specdojo-orchestrator | open | -    |
+| 3   | LP の develop を push し、main への PR を利用者へ渡す | specdojo-orchestrator | open | -    |
+| 4   | 公開後の specdojo.org で内容とリンクを確かめる        | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 
@@ -49,4 +60,8 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 依頼元: prj-0001:PJR-1Y83
+- 前回の照合: prj-0002:PJR-C3PG
+- [[specdojo:quick-start-guide|Quick Startガイド]]
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]
+- [[specdojo:kata-guide|型の活用ガイド]]

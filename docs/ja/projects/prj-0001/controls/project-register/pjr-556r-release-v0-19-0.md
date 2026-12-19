@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-18T22:34:12Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T14:11:01Z"
+  conclusion: specdojo 0.19.0・@specdojo/docs-site 0.12.0・@specdojo/update 0.1.0 を 2026-12-19 に公開し、公開後の導入を確かめた。WSL の確かめは省き、@specdojo/update 0.1.0 は provenance なし
 ---
 
 # PJR-556R 0.19.0 をリリースする

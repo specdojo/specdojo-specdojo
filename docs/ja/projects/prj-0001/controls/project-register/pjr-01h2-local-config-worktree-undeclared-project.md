@@ -9,9 +9,12 @@ specdojo:
   item_type: issue
   item_status: open
   priority: high
+  difficulty: medium
   registered_at: "2026-12-19T14:38:38Z"
   derived_from:
     - prj-0002:PJR-KF5F
+  commit_type: fix
+  commit_scope: config
 ---
 
 # PJR-01H2 worktree の project で、元のチェックアウトの手元設定が宣言していない project を持つと設定の読み込みが止まる
@@ -41,12 +44,15 @@ specdojo-prj-0002（specdojo-specdojo の worktree）で register changes・doct
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+原因は `src/shared/local-config.ts` の検査が、linked worktree が元のチェックアウトから引き継いだ手元設定（`source: "main"`）も、その worktree の共有設定に無い project を `project is not declared` の誤りにすること。直し方は (a)（indie、2026-12-19）。次を完了条件とする。
+
+- linked worktree で元のチェックアウトから引き継いだ手元設定に、その worktree の共有設定に無い project があるときは、誤りにせずその project の分だけを読み飛ばしている。共有設定にある project は今までどおり検査する。
+- 元のチェックアウト自身で読む手元設定、worktree の中に置いた手元設定、`SPECDOJO_LOCAL_CONFIG` で渡した手元設定は、今までどおり宣言の無い project を誤りにする。
+- 単体テストを足している: 共有設定に prj-X が無い linked worktree と prj-X を持つ元の手元設定の組で読み込みが通り prj-X が使われない、同じ手元設定を元のチェックアウトで読むと誤りになる、worktree の中の手元設定に宣言の無い project があると誤りになる。型検査・テスト・lint は親の検証で通す。
+- `docs/ja/specdojo/references/specdojo-config-reference.md` の手元設定の説明に、引き継いだ手元設定の扱いを書いている。
+- specdojo-specdojo で lp の `repos` を戻した手元設定のまま、specdojo-prj-0002 の `register changes` と `doctor` が止まらないことを確かめている（担い手はオーケストレーター、統合の後）。
+- `CHANGELOG.md`・依存・`package.json`・保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に「不具合修正」の文案を書く。
+- 直すのは `src/shared/local-config.ts`（と、読み飛ばしを伝えるために要る呼び出し側）・そのテスト・上の文書だけとする。ほかを直す必要が出たら、対応結果に書いて止める。
 
 ## 5. 対応結果
 

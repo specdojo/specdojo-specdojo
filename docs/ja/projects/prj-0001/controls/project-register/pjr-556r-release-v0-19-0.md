@@ -48,7 +48,13 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 途中の記録（2026-12-19、specdojo-orchestrator）
+
+- CHANGELOG の照合: 0.18.0 の公開（PJR-B4BP の close、2026-12-15T14:08:44Z）の後に close された項目は 84 件。62 件を 0.19.0 の節へ入れた（個票の「CHANGELOG に書く事項」53 件、旧方の `[Unreleased]` の 5 件、文案の無かった PJR-B371 と型の手直し 4 件をまとめた 1 行はオーケストレーターが書いた）。入れないものは 22 件（handoff 3・question 4・decision 5・epic 3、AQJE は「なし」、0899 は VS Code 拡張、DAPE は設計書、VD9B は project 側の採点、A5AP は試し、1Y83 は LP の照合、DAD0 は DKMN へ統合）。`[Unreleased]` は空にした。
+- 版: cli の `feature/prj-0001/release-v0.19.0`（`695a6bb`）で specdojo を 0.19.0、`@specdojo/docs-site` を 0.12.0 に上げた（indie の承認）。docs-lint は変更が無く据え置き。日付は公開の日に直す。
+- 検査: `npm ci`（本体と packages 3 つ）、`npm run check:release`（静的 10 件・テスト 7510 件が通過、5 件 skip）、`npm audit --omit=dev --audit-level=high`（0 件）、`npm run docs:build` が成功した。
+- 空のリポジトリでの確かめ（`npm pack` の tarball）: `init --yes --provider claude --no-tmux` が本文と skill 6 件（`specdojo-joining` を含む）と `.specdojo/distributed-files.json` を配った。`orchestrator brief` は段階 1 と注意を返した。`init --exec`・`register add` の後、`exec run --register --worktree`（claude-executor・claude-reporter）が success で `review` へ遷移し、`hello.md` が commit された。`update --files-only --dry-run` は写しが 0.19.0 と一致と示した。`update --dry-run` は `@specdojo/update` が未公開のため 404 となり、手で流すコマンドを示した（公開後に確かめ直す）。
+- 残り: WSL の導入確認（indie）、`@specdojo/update` 0.1.0 の公開（indie）、日付の確定、develop への取り込みと push、公開と公開後の確かめ。
 
 ## 6. 関連ドキュメント
 

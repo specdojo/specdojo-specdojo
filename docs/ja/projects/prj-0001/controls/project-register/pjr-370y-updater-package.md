@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-18T23:29:19Z"
   due_on: "2026-12-24"
+  block_reason: "integrate failed: cli: cli: commit failed: markdown: packages/update/README.md 43ms (unchanged); tests/fixtures/d.yaml; Test Files  495 passed / 1 skipped (496); Tests  7442 passed / 5 skipped (7447);…"
   derived_from:
     - PJR-14Z3
 ---

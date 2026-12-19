@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PO
   registered_at: "2026-12-14T17:15:21Z"
+  completed_at: "2026-12-19T12:31:09Z"
+  conclusion: claude での確かめは済み。codex・opencode・tmux・node-pty なしの残りは PJR-DKMN にまとめ、リリースの後に行う
   derived_from:
     - PJR-S7N9
   depends_on:
@@ -41,9 +43,9 @@ attach で起動したオーケストレーターに、別の端末の起票・�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                        | 担当                  | 状態 | メモ                                                                |
+| --- | --------------------------- | --------------------- | ---- | ------------------------------------------------------------------- |
+| 1   | attach の通知の実地の確かめ | specdojo-orchestrator | done | claude 2.1.341 は対応結果のとおり確かめた。残りは PJR-DKMN へ移した |
 
 ## 5. 対応結果
 

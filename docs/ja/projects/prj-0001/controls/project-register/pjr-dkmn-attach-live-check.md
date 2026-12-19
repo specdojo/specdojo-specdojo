@@ -35,6 +35,8 @@ PJR-B9YG の通知と PJR-265F の再開の合図を実際の端末で確かめ�
 - PJR-265F の対応結果の「オーケストレーターの本文に足す文案」を、上の確かめの結果に合わせて見直し、indie の承認を得て cli の feature ブランチで本文の正本へ入れる（保護された設定）。`orchestrator:sync` と同期の検査、関係するテストを通す。
 - 見つかった直しは、attach が experimental のため 0.19.x のパッチリリースで出す（indie の判断、2026-12-19）。
 
+- PJR-DAD0 から移した残り（claude 2.1.341 での確かめは PJR-DAD0 の対応結果に済み）: codex・opencode で attach を起動し、PJR-JXH1 の `_ASSUMPTION_`（codex・opencode の承認の確認の型、opencode の応答後の画面と重ね表示）を実機で確かめ、違えば型を直す todo を起票する。tmux の中での起動と、`node-pty` が無いときの `launch` への切り替えも確かめ、プロバイダーと版ごとに対応結果へ書く。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

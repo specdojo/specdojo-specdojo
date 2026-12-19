@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3288-contribution-policy-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-18T23:19:01Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T01:03:22Z"
+  conclusion: cli の README（日英）・CONTRIBUTING・PR テンプレートに、Issue だけを受け Pull Request は今は受けない方針と理由を書いた。
   derived_from:
     - PJR-CTQ6
 ---

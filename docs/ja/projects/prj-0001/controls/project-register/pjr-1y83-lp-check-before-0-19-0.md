@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: high
   owner: DEV
   registered_at: "2026-12-18T13:24:23Z"
   due_on: "2026-12-24"
+  block_reason: "executor reported incomplete: LP 全11ファイルとリンク定義を照合し、5ファイルに必要な修正文案を個票へ記録した。LP は変更していない。prj-0002 への起票と公開リンク確認が未完了。"
   derived_from:
     - prj-0002:PJR-C3PG
 ---

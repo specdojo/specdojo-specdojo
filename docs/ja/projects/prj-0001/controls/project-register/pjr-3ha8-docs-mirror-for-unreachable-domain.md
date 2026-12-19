@@ -11,7 +11,7 @@ specdojo:
   priority: medium
   owner: BA
   registered_at: "2026-12-09T13:10:59Z"
-  due_on: "2026-12-24"
+  due_on: null
   derived_from:
     - PJR-S3PZ
 ---
@@ -31,6 +31,8 @@ docs.specdojo.org に届かない人がいるため、同じ文書を github.io 
 - 旧サイトの扱い: 旧リポジトリの Pages を止め、組織の Pages の 404 で /specdojo/ で始まるパスを外したパスへ移すと、古いリンクも github.io のまま開ける。旧サイトの転送のページだけを置く案の下書きは specdojo-specdojo の tmp/orchestrator/old-site-redirect/（git 管理外）にある
 - 決めること: 案 1 と案 2、検索エンジンに docs.specdojo.org を正（canonical）と示すか、開発中の版（/next/）も出すか。オーケストレーターの推奨は canonical を付ける
 - この項目の方針が決まるまで、旧リポジトリ specdojo/specdojo の archive（PJR-S3PZ の作業 11）は保留する。旧サイトは分割の前（16629f3c48）の文書を出し続ける
+
+版の計画（indie、2026-12-19）: 0.19.0 には含めず 0.20.0 に回す。0.20.0 の期限が決まったら期限を入れる。
 
 ## 3. 完了条件
 

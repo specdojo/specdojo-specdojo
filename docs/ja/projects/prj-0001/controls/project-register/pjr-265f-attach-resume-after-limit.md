@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-265f-attach-resume-after-limit
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-17T14:51:58Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T04:36:09Z"
+  conclusion: orchestrator attach が利用上限の表示からリセットの時刻を読み、自動継続が働かず止まったままのときだけ再開の合図を 1 行入れる実装と単体テストを確かめた。実機の確かめと本文の文案の反映は PJR-DKMN に移した。
   commit_type: feat
   commit_scope: orchestrator
 ---

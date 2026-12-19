@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-b9yg-notify-inbox-only
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-17T21:33:01Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T04:36:25Z"
+  conclusion: 登録簿の変化の通知に、ほかの project とほかの人からの起票だけを知らせる選択を足し、通常の project の既定にした実装と単体テストを確かめた。実際の TUI での確かめは PJR-DKMN に移した。
 ---
 
 # PJR-B9YG 登録簿の変化の通知を、既定ではほかの project とほかの人からの起票だけにする

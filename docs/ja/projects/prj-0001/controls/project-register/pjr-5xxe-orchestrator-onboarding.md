@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: orchestrator-onboarding
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-18T12:58:56Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T04:27:46Z"
+  conclusion: init はオーケストレーターの設定だけを聞き、起動したオーケストレーターが brief で段階を判別して次の一手を勧める形になった。子 5 件（EVNR・MENW・EW25・847G・2QDY）はすべて済み。
 ---
 
 # PJR-5XXE オーケストレーター起動時のオンボーディングを改善する

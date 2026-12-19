@@ -56,6 +56,8 @@ specdojo:
 - 空のリポジトリでの確かめ（`npm pack` の tarball）: `init --yes --provider claude --no-tmux` が本文と skill 6 件（`specdojo-joining` を含む）と `.specdojo/distributed-files.json` を配った。`orchestrator brief` は段階 1 と注意を返した。`init --exec`・`register add` の後、`exec run --register --worktree`（claude-executor・claude-reporter）が success で `review` へ遷移し、`hello.md` が commit された。`update --files-only --dry-run` は写しが 0.19.0 と一致と示した。`update --dry-run` は `@specdojo/update` が未公開のため 404 となり、手で流すコマンドを示した（公開後に確かめ直す）。
 - 残り: WSL の導入確認（indie）、`@specdojo/update` 0.1.0 の公開（indie）、日付の確定、develop への取り込みと push、公開と公開後の確かめ。
 
+- WSL の導入確認は、indie の判断（2026-12-19）で 0.19.0 では省く。cli の develop へ取り込んだ（`1690802`）。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

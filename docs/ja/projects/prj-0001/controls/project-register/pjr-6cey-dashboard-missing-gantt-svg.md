@@ -74,6 +74,8 @@ specdojo:
 
 - 出力の図を、入力が無いとき書かれないものに文書から参照させない。図は外し、表だけにした。
 
+オーケストレーターの確かめ（2026-12-20）: cli の feature/prj-0001/dashboard-remove-gantt（3b2a180）を別の worktree で build し、specdojo-specdojo（specdojo 0.19.0・docs-site 0.12.0）で引数なしの build を流した。わざと置いた prj-0000 の古い dashboard-timeline-gantt.svg が消え、prj-0000 の dashboard.md に全体計画ガントチャートの節が無く、specdojo-docs-site build . が最後まで通った。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

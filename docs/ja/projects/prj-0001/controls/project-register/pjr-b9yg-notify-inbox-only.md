@@ -50,14 +50,14 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                       | 担当               | 状態 | メモ                                                                                                 |
-| --- | ------------------------------------------------------------------------------------------ | ------------------ | ---- | ---------------------------------------------------------------------------------------------------- |
-| 1   | 依頼の判定（受信箱とほかの人の起票）と `register changes --only requests` を足す           | DEV（executor）    | done | `cli:src/register/requests.ts`・`changes-command.ts`・`changes.ts`                                   |
-| 2   | `orchestrator attach` に `--notify <requests\|all>`・`--fetch-interval` と通知の文面を足す | DEV（executor）    | done | `cli:src/orchestrator/attach.ts`・`attach-notify.ts`・`attach-watch*.ts`・`commands/orchestrator.ts` |
-| 3   | 専用ブランチの取り込み（リモート追跡の ref だけを、記帳と同じロックの中で進める）          | DEV（executor）    | done | `cli:src/orchestrator/attach-fetch.ts`・`shared/register-branch.ts`                                  |
-| 4   | テストを足す                                                                               | DEV（executor）    | done | 結合テスト 2 本と `attach.test.ts`。型検査・テスト・lint は親の検証で確かめる                        |
-| 5   | 文書（`command-reference`・2 つのガイド）を合わせる                                        | DEV（executor）    | done | 指示の本文は変えず、文案を対応結果に書いた                                                           |
-| 6   | 実際の TUI での確かめ                                                                      | オーケストレーター | open | executor は TUI と実のリモートを動かせないため。対応結果の「残る確かめ」を参照                       |
+| No  | 作業                                                                                       | 担当               | 状態 | メモ                                                                                                            |
+| --- | ------------------------------------------------------------------------------------------ | ------------------ | ---- | --------------------------------------------------------------------------------------------------------------- |
+| 1   | 依頼の判定（受信箱とほかの人の起票）と `register changes --only requests` を足す           | DEV（executor）    | done | `cli:src/register/requests.ts`・`changes-command.ts`・`changes.ts`                                              |
+| 2   | `orchestrator attach` に `--notify <requests\|all>`・`--fetch-interval` と通知の文面を足す | DEV（executor）    | done | `cli:src/orchestrator/attach.ts`・`attach-notify.ts`・`attach-watch*.ts`・`commands/orchestrator.ts`            |
+| 3   | 専用ブランチの取り込み（リモート追跡の ref だけを、記帳と同じロックの中で進める）          | DEV（executor）    | done | `cli:src/orchestrator/attach-fetch.ts`・`shared/register-branch.ts`                                             |
+| 4   | テストを足す                                                                               | DEV（executor）    | done | 結合テスト 2 本と `attach.test.ts`。型検査・テスト・lint は親の検証で確かめる                                   |
+| 5   | 文書（`command-reference`・2 つのガイド）を合わせる                                        | DEV（executor）    | done | 指示の本文は変えず、文案を対応結果に書いた                                                                      |
+| 6   | 実際の TUI での確かめ                                                                      | オーケストレーター | done | 実際の TUI での確かめは PJR-DKMN に移した（attach が experimental のため 0.19.0 の後。indie の判断 2026-12-19） |
 
 ## 5. 対応結果
 

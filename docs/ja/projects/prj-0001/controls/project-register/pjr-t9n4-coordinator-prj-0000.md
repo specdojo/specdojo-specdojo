@@ -12,7 +12,7 @@ specdojo:
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-13T12:05:37Z"
-  due_on: "2026-12-24"
+  due_on: null
   derived_from:
     - PJR-FRTY
   depends_on:
@@ -30,6 +30,8 @@ specdojo-specdojo に統括の project prj-0000 を置き、epic・sch-milestone
 - 設計の正本: cli の feature/coordinator の specdojo:coordinator-orchestrator-guide（PJR-PFC7）の「子の todo の分け方の案」の 7 番。cli の変更は --integration-branch cli=feature/coordinator で統合する
 
 - 版の計画（indie、2026-12-17）: 0.19.0 に含める
+
+- 版の計画の見直し（indie、2026-12-19）: 統括のコマンドは experimental として 0.19.0 に入る。この項目の確かめは 0.19.0 のリリースの後に行い、リリースを止めない。期限は外す。
 
 ## 3. 完了条件
 

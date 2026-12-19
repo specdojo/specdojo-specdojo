@@ -12,7 +12,7 @@ specdojo:
   priority: high
   owner: BA
   registered_at: "2026-12-13T11:41:48Z"
-  due_on: "2026-12-24"
+  due_on: null
   derived_from:
     - PJR-M9H2
 ---
@@ -27,6 +27,8 @@ PJR-M9H2 の決定に沿って、利用者の代わりに各 project の登録�
 
 - PJR-M9H2 の決定（2026-12-13、indie 承認）: ① 計画の一括承認。許す操作は読む・計画の案・承認された項目への autopilot（承認の記録への参照が必須）・起票・催促。close・reject・defer・承認の無い autopilot・成果物と src の変更・push・リリースは許さない。上限は 1 日 10 件・project ごとに同時 2 件。予約名 coordinator-orchestrator。置き場は specdojo-specdojo の prj-0000 で、新しいリポジトリへ移せる設計
 - 進め方（2026-12-13、indie）: cli は feature/kata と同じく長く使うブランチ feature/coordinator（作業ツリー worktrees/cli-feature-coordinator）で進め、子の run は --integration-branch cli=feature/coordinator で統合する。区切りで develop へ取り込む
+
+- 版の計画の見直し（indie、2026-12-19）: 統括のコマンドは experimental として 0.19.0 に入る。この項目の確かめは 0.19.0 のリリースの後に行い、リリースを止めない。期限は外す。
 
 ## 3. 範囲（track と domain）
 

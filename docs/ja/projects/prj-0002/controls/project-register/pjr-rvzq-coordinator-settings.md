@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-rvzq-coordinator-settings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: specdojo-orchestrator
   registered_at: "2026-12-18T22:26:55Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T14:43:31Z"
+  conclusion: prj-0002 の設定に統括 prj-0000 を指す別名 coordinator と coordinated_by を足し、0.19.0 で読めること、統括の collect から prj-0002 が見えることを確かめた
   derived_from:
     - prj-0001:PJR-T9N4
 ---

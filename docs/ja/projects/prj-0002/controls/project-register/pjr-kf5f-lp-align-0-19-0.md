@@ -52,7 +52,7 @@ prj-0001 の PJR-1Y83 の照合で見つけた 4 点（GetStarted の init の�
 | No  | 作業                                                  | 担当                  | 状態 | メモ                                               |
 | --- | ----------------------------------------------------- | --------------------- | ---- | -------------------------------------------------- |
 | 1   | A〜D と Hero を 0.19.0 に合わせて直す                 | DEV                   | done | Hero は手順数が変わらず変更なし                    |
-| 2   | 実物と公開文書で確かめ、LP の develop へ取り込む      | specdojo-orchestrator | open | executor の担当外のため open のまま                |
+| 2   | 実物と公開文書で確かめ、LP の develop へ取り込む      | specdojo-orchestrator | done | LP develop 5f6d684                                 |
 | 3   | LP の develop を push し、main への PR を利用者へ渡す | specdojo-orchestrator | open | executor は push しないため open のまま            |
 | 4   | 公開後の specdojo.org で内容とリンクを確かめる        | specdojo-orchestrator | open | 公開後の確認で executor の担当外のため open のまま |
 

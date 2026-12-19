@@ -45,6 +45,8 @@ prj-0001 の PJR-1Y83 の照合で見つけた 4 点（GetStarted の init の�
 - 親の検証（specdojo-lp の format-check・lint-md・lint-ts・typecheck・build）が通る。
 - 本文の各変更の根拠（0.19.0 の公開文書の章、または CLI の `--help`）を result に箇所ごとに書いている。
 
+- （2 回目）会話の手順で、Do（AI に実行させる）より前に、オーケストレーターが AI の実行設定を足す場面がある。中身は `npx specdojo init --exec --provider claude --project prj-0001` で agent の名簿（`.specdojo/agent-members.yaml`）と `.specdojo/exec-defaults.yaml` を足し、既にある project と登録簿は残すこと。0.19.0 では、対話式 init と `config init` の後に名簿が無く、`--executor-by claude-executor` が「agent nickname not found」で止まることを orchestrator が使い捨てのリポジトリで確かめた。`config scaffold` には `--exec` が無いので使わない。場面は既存の会話（LP のリポジトリをつなぐ、または Do）に足すか、承認の聞き方（何をするか・中身・影響）にそろえた発言で書く。手順の数を変えた場合は Hero と GetStarted の「n つの手順」をそろえる。
+
 ## 4. 作業内容
 
 | No  | 作業                                                  | 担当                  | 状態 | メモ                                               |

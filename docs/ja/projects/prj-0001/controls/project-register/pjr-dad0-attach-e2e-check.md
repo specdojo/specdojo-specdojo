@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PO
   registered_at: "2026-12-14T17:15:21Z"
+  completed_at: "2026-12-19T12:31:09Z"
+  conclusion: claude での確かめは済み。codex・opencode・tmux・node-pty なしの残りは PJR-DKMN にまとめ、リリースの後に行う
   derived_from:
     - PJR-S7N9
   depends_on:

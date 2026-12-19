@@ -29,7 +29,10 @@ prj-0000 の文書は専用のブランチにあり、prj-0001 の develop の�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `--project` を付けない `specdojo build`（全 project を作る。作業ツリーの準備でも使う）で、今の作業ツリーに登録簿のフォルダ（`project_register_path`）が無い project は、失敗にせず、その project の register の段を飛ばしたことを 1 行で示して続ける。schedule・exec・dashboard など他の段も、その project の文書が無いことで止まらないことを確かめる（今は警告だけで続くものはそのまま）。
+- `--project <id>` を付けたときは今までどおり、フォルダが無ければ `register scaffold` を案内して終了コード 1 で止まる。
+- 背景: 統括の project prj-0000 は専用の統合ブランチ（`project/prj-0000/develop`）に文書を置くため、prj-0001 の develop の上には prj-0000 の登録簿が無い。prj-0001 の develop に空のフォルダを一時しのぎで置いた（PJR-T9N4）。この直しの後に外すかは対応結果に書く（外すのはオーケストレーターが行う）。
+- 単体テスト（全体の build で無い project を飛ばすこと、`--project` では止まること）を足す。コマンドリファレンスの `build` の章に、無い project を飛ばすことを書く。`CHANGELOG.md` は変えず、対応結果の「CHANGELOG に書く事項」に文案を書く。型検査・テスト・lint は親の検証で通す。
 
 ## 4. 作業内容
 

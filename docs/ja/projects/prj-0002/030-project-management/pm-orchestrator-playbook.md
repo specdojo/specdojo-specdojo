@@ -123,5 +123,5 @@ prj-0002 の統合ブランチは、specdojo-specdojo の `project/prj-0002/deve
 - `exec run --register` は specdojo-lp の変更を、specdojo-lp の `develop` へ統合する。
 - GitHub の ruleset `block-deletion-and-force-push` は `project/prj-*/develop` に効き、`project/prj-0002/develop` の削除と force push を止める。
 - prj-0002 の project の文書は、specdojo-specdojo から公開する projects.specdojo.org で読む（<https://projects.specdojo.org/ja/projects/prj-0002/>、prj-0001:PJR-56GF）。docs.specdojo.org には載らない（2026-12-11、prj-0001:PJR-2TQS）。
-- specdojo-lp の製品の文書（`docs/ja/product/`）は、docs.specdojo.org の「プロダクト: lp」の区画に載る。specdojo-cli の `deploy.yml` が specdojo-lp の既定のブランチから取り込む（prj-0001:PJR-2TQS・PJR-MJMJ）。2026-12-11 時点では `/next/` だけに載り、stable には cli の次のリリースで出る。
+- specdojo-lp の製品の文書（`docs/ja/product/`）は、docs.specdojo.org の「プロダクト: lp」の区画に載る。specdojo-cli の `deploy.yml` が specdojo-lp の既定のブランチから取り込む（prj-0001:PJR-2TQS・PJR-MJMJ）。0.19.0（2026-12-19）から stable（<https://docs.specdojo.org/ja/product/specdojo-lp/>）にも載る（200 を確かめた）。
 - prj-0002 では登録簿の同期（`sync`）を使わない（indie の判断、2026-12-09）。旧リポジトリの手元にだけある `feature/prj-0002/register-sync`（dd126f1c33）は作り直さない。prj-0001 と同じ develop にいたころに互いへ安全に起票するためのもので、今は統合ブランチが分かれ、prj-0001 の側の同期と `external_projects` で起票できるためである。

@@ -1,0 +1,23 @@
+手元設定の読み込みが止まる問題を直しました。linked worktree が主の作業ツリーから引き継いだ手元設定に、その worktree の共有設定が宣言していない project があっても、設定の読み込みは止まらなくなりました。該当 project の分だけを読み飛ばします。
+
+確認できたのは `tests/src/shared/local-config.test.ts` の 31 件が通ったことまでです。型検査・lint・全体テストは親の検証に任せました。
+
+specdojo-specdojo で lp の `repos` を戻した手元設定のまま、specdojo-prj-0002 の `register changes` と `doctor` が止まらないかは、統合後にオーケストレーターが確かめる必要があります。
+
+**変更内容**
+- `cli:src/shared/local-config.ts`:
+  - `readLocalConfigs` が、linked worktree で主の作業ツリーから引き継いだ層に `inherited: true` を付けます。
+  - `applyLocalConfigs` は、`inherited` の層に限り共有設定に無い project を誤りにせず読み飛ばします。
+  - 主の作業ツリー自身で読む手元設定、worktree 内の手元設定、`SPECDOJO_LOCAL_CONFIG` で渡した手元設定は、これまでどおり誤りにします。
+- `cli:tests/src/shared/local-config.test.ts`: 3 件を追加しました。
+  - linked worktree では読み込みが通り、宣言の無い project は使われない。
+  - 同じ手元設定を主の作業ツリーで読むと誤りになる。
+  - worktree 内の手元設定に宣言の無い project があると誤りになる。
+- `cli:docs/ja/specdojo/references/specdojo-config-reference.md`: 引き継いだ手元設定の扱いを追記しました。
+- 個票 `pjr-01h2-local-config-worktree-undeclared-project.md`: 5 章に対応結果と「CHANGELOG に書く事項」の文案を書き、6 章に関連文書を入れました。この個票には作業内容の表がありません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"引き継いだ手元設定で、共有設定に無い project を誤りにせず読み飛ばすよう修正した。単体テストとリファレンス文書を更新し、個票の対応結果を記入した。","handoff":["統合後、オーケストレーターが specdojo-specdojo で lp の repos を戻した手元設定のまま specdojo-prj-0002 の register changes と doctor が止まらないことを確認する。","CHANGELOG に書く事項（不具合修正）: linked worktree が主の作業ツリーから引き継いだ手元設定に、その worktree の共有設定が宣言していない project があると設定の読み込みが止まる問題を修正した。該当 project の分だけを読み飛ばす。CHANGELOG.md 自体は変更していない。"],"validations":[{"command":"npx vitest run -c vitest.unit.config.ts tests/src/shared/local-config.test.ts (in cli)","status":"passed","summary":"1 ファイル 31 件が通った"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

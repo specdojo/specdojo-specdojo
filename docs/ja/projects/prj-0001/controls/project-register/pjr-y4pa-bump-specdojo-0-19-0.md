@@ -13,6 +13,8 @@ specdojo:
   registered_at: "2026-12-19T14:11:31Z"
   derived_from:
     - PJR-556R
+  depends_on:
+    - PJR-6CEY
 ---
 
 # PJR-Y4PA specdojo-specdojo の依存を 0.19.0 に上げ、prj-0000 の仮の .gitkeep を外す

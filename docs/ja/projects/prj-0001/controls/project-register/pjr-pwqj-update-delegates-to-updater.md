@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pwqj-update-delegates-to-updater
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-19T00:54:45Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T02:49:44Z"
+  conclusion: 本体の specdojo update は --files-only を除いて npx --yes @specdojo/update@latest に引数を渡すだけにし、取れないときは手で流すコマンドを示して止まる。文書とお知らせの段の表示を道具を使う形に直した。
   derived_from:
     - PJR-14Z3
   depends_on:

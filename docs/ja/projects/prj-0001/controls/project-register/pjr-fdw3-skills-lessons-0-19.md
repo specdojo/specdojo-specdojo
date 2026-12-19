@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fdw3-skills-lessons-0-19
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T13:31:28Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T02:50:35Z"
+  conclusion: 配布の skill 3 つ（exec-recover・criteria-writing・close-check）に 0.19.0 の作業で得た教訓を足し、prj-0001-release に移行の版の上げ方と依存の更新の起票を足した。
 ---
 
 # PJR-FDW3 配布の skill に、今日の作業で分かった確かめ方と再開の仕方を足す
@@ -41,14 +43,14 @@ exec-recover・criteria-writing・close-check の雛形に、古いテストで�
 
 ## 4. 作業内容
 
-| No  | 作業                                                    | 担当               | 状態 | メモ                                                                                                               |
-| --- | ------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------------ |
-| 1   | `specdojo-exec-recover` の表に 2 行を足す               | DEV                | done | `cli:templates/agent-skills/specdojo-exec-recover/SKILL.md`                                                        |
-| 2   | `specdojo-criteria-writing` の「書くこと」に 3 点を足す | DEV                | done | `cli:templates/agent-skills/specdojo-criteria-writing/SKILL.md`                                                    |
-| 3   | `specdojo-close-check` の「確かめること」に 2 点を足す  | DEV                | done | `cli:templates/agent-skills/specdojo-close-check/SKILL.md`                                                         |
-| 4   | `specdojo-onboarding` から `register_sync` を外す       | DEV                | done | 雛形に `register_sync` は既に無く（並びは `sync`）、変更不要                                                       |
-| 5   | `prj-0001-release` に 2 点を足す                        | オーケストレーター | open | `.agents/skills/` は executor の権限で編集を拒まれた。対応結果の案を承認のもとで当てる                             |
-| 6   | 雛形の 2 つの写しの一致を確かめる                       | DEV                | done | `templates/claude/skills/` は本文を持たない入口で、本文は `templates/agent-skills/` だけにある。入口は変えていない |
+| No  | 作業                                                    | 担当               | 状態 | メモ                                                                                                                                  |
+| --- | ------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `specdojo-exec-recover` の表に 2 行を足す               | DEV                | done | `cli:templates/agent-skills/specdojo-exec-recover/SKILL.md`                                                                           |
+| 2   | `specdojo-criteria-writing` の「書くこと」に 3 点を足す | DEV                | done | `cli:templates/agent-skills/specdojo-criteria-writing/SKILL.md`                                                                       |
+| 3   | `specdojo-close-check` の「確かめること」に 2 点を足す  | DEV                | done | `cli:templates/agent-skills/specdojo-close-check/SKILL.md`                                                                            |
+| 4   | `specdojo-onboarding` から `register_sync` を外す       | DEV                | done | 雛形に `register_sync` は既に無く（並びは `sync`）、変更不要                                                                          |
+| 5   | `prj-0001-release` に 2 点を足す                        | オーケストレーター | done | indie の承認（2026-12-19）で手順 3・10 に当て、develop へ取り込み（a577bce53）。手順 3 の上げ方は npx @specdojo/update を流す形にした |
+| 6   | 雛形の 2 つの写しの一致を確かめる                       | DEV                | done | `templates/claude/skills/` は本文を持たない入口で、本文は `templates/agent-skills/` だけにある。入口は変えていない                    |
 
 ## 5. 対応結果
 

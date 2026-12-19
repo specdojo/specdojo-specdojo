@@ -27,6 +27,7 @@ specdojo-prj-0002（specdojo-specdojo の worktree）で register changes・doct
 - 原因の見立て: dist/shared/local-config.js の resolveLocalConfigFiles は、linked worktree で `SPECDOJO_LOCAL_CONFIG` が無いと元のチェックアウトの手元設定を必ず読み、その projects をこの worktree の共有設定と照らして拒む。0.19.0 の同じ関数も同じ（worktree 自身の手元設定は上に重ねるだけ）。
 - 回避: `SPECDOJO_LOCAL_CONFIG=none` を付けると読める（prj-0002 は手元設定を使わないため影響なし）。prj-0002 のオーケストレーターは直るまでこれで動かす。
 - 直し方の候補（prj-0001 で決める）: (a) 元のチェックアウトから引き継いだ手元設定では、この worktree の共有設定に無い project を誤りにせず読み飛ばす、(b) 別の project の統合ブランチを持つ worktree では元の手元設定を読まない、(c) 手元設定の側で回避する。担当と期限は prj-0001 の側で決める。
+- 仕分け（2026-12-19、specdojo-orchestrator）: 優先度の案は high（今は high）。理由: 受け付ける（indie、2026-12-19）。直し方は (a) 引き継いだ手元設定で、この worktree の共有設定に無い project を誤りにせず読み飛ばす、を 0.19.1 で出す。当座は specdojo-specdojo の手元設定から lp の repos を外し、prj-0002 は環境変数なしで読めることを確かめた。
 
 ## 3. 影響範囲
 

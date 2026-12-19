@@ -26,6 +26,7 @@ prj-0001 側で統括の project prj-0000（specdojo-specdojo の中、ブラン
 
 - coordinator-orchestrator-guide の「specdojo-specdojo の中に置く」の設定例: `external_projects` に "coordinator": { "path": "../specdojo-specdojo", `"project_id":` "prj-0000" }、projects.prj-0002 に `"coordinated_by":` { "project": "coordinator" } を足す。設定は保護された設定のため、prj-0002 の利用者の承認のもとで反映する。
 - 版の計画（indie、2026-12-17）: 0.19.0 に含める（PJR-T9N4 の一部）。
+- 仕分け（2026-12-19、specdojo-orchestrator）: 理由: 着手する。0.19.0 の更新と同じ feature ブランチで設定を足す（indie の承認、2026-12-19）
 
 ## 3. 完了条件
 

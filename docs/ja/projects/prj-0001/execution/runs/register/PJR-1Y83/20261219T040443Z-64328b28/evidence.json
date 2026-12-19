@@ -4,10 +4,10 @@
   "run_id": "PJR-1Y83-20261219T040443Z-64328b28",
   "stage": {
     "role": "executor",
-    "actor": "sol-executor",
+    "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-19T04:06:06.417Z",
-    "completed_at": "2026-12-19T04:10:11.223Z",
+    "started_at": "2026-12-19T04:13:40.438Z",
+    "completed_at": "2026-12-19T04:14:11.205Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -25,32 +25,193 @@
   ],
   "diff_summary": {
     "files_changed": 1,
-    "summary": ".../pjr-1y83-lp-check-before-0-19-0.md             | 81 ++++++++++++++++++++--\n .../20261219T040443Z-64328b28/pipeline-state.json  | 10 +--\n 2 files changed, 81 insertions(+), 10 deletions(-)"
+    "summary": ".../pjr-1y83-lp-check-before-0-19-0.md             | 82 ++++++++++++++++++++--\n .../20261219T040443Z-64328b28/pipeline-state.json  | 34 ++++-----\n .../PJR-1Y83/20261219T040443Z-64328b28/plan.md     |  6 ++\n 3 files changed, 99 insertions(+), 23 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx --no-install prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-1y83-lp-check-before-0-19-0.md",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-1y83-lp-check-before-0-19-0.md",
       "status": "passed",
-      "summary": "個票の整形完了。"
+      "summary": "個票を整形した"
     },
     {
       "source": "executor",
-      "command": "npx --no-install markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-1y83-lp-check-before-0-19-0.md",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-1y83-lp-check-before-0-19-0.md",
       "status": "passed",
-      "summary": "違反なし。"
+      "summary": "エラーなし"
     },
     {
       "source": "executor",
-      "command": "npx --no-install specdojo catalog validate --project prj-0001",
-      "status": "passed",
-      "summary": "終了コード0。既存のプロダクト文書参照先が設定上のパスに存在しない旨の警告あり。"
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "親 runner が実行する検査のため、executor は実行しない。"
     },
     {
-      "source": "executor",
-      "command": "git diff --check",
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
       "status": "passed",
-      "summary": "空白・差分形式の問題なし。"
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:md:changed\n> node tools/lint-changed.mjs md\n\nlint:md:changed: no changed files"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\nlint:fm:changed: no changed files"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.18.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.18.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.18.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
   "local_config_overrides": [
@@ -61,20 +222,28 @@
       "path": "../specdojo-lp"
     }
   ],
-  "final_message": "LP 全11ファイルとリンク定義を照合し、5ファイルに必要な修正文案を個票へ記録した。LP は変更していない。prj-0002 への起票と公開リンク確認が未完了。",
-  "completion_status": "incomplete",
-  "handoff": [
-    "個票の5.3にまとめた内容で prj-0002 へ todo を1件起票し、実際のIDを追記する。外部 project への register add は --commit 必須として終了コード1になった。executor は commit 禁止のため再実行していない。",
-    "個票の5.4に列挙した公開 /next/ の文書6件を接続可能な環境で確認する。develop とローカル origin/site/next に原本は存在するが、Webアクセスエラー・DNS解決失敗により公開ページは未確認。公開後の通常URLの200確認はリリース手順へ引き継ぐ。",
-    "照合基準は CLI develop 0bb472281939843ac403b1a7431ae1b32b12dd69。最終リリース候補の差分とCHANGELOGを再照合する。対応結果・節別判定・未完了理由は個票に記録済み。"
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-1y83-lp-check-before-0-19-0.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-1y83-lp-check-before-0-19-0.md",
+      "reason": ""
+    }
   ],
-  "block_reason": "executor reported incomplete: LP 全11ファイルとリンク定義を照合し、5ファイルに必要な修正文案を個票へ記録した。LP は変更していない。prj-0002 への起票と公開リンク確認が未完了。",
+  "final_message": "個票の 5.2・5.3・5.4・作業内容の表を、オーケストレーターが済ませた事実に合わせて書き直した。事実は、prj-0002 への PJR-KF5F の起票と、公開前の `/next/ja/` の下の 6 件が HTTP 200 を返したことの 2 点。`block_reason` も削除した。LP と prj-0002 の文書は変えていない。Prettier と markdownlint はどちらもエラーなしで終わった。",
+  "completion_status": "complete",
+  "handoff": [
+    "prj-0002 への起票は PJR-KF5F（`--from prj-0001:PJR-1Y83`）として済み。入力 A〜D と完了条件案は個票の 5.3 に記録した。",
+    "公開前の `https://docs.specdojo.org/next/ja/` の下で 6 件とも HTTP 200 を返したことを、オーケストレーターが curl で確かめた（2026-12-19）。この確認は私の環境では再実行していない。",
+    "公開後の `ja/` での 200 確認は PJR-EXZS の決定どおり、リリース手順の公開後の確かめで行う。",
+    "リリース候補が照合の基準 commit（`cli:develop` の `0bb4722`）から変わる場合は、差分と最終 CHANGELOG を再照合する。"
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1Y83/20261219T040443Z-64328b28/executor.log",
-      "bytes": 65536,
-      "truncated": true
+      "bytes": 2258,
+      "truncated": false
     }
   ]
 }

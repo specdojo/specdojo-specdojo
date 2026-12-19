@@ -2,31 +2,39 @@
   "schema_version": 1,
   "task_id": "PJR-PWQJ",
   "run_id": "PJR-PWQJ-20261219T014028Z-6df31932",
-  "updated_at": "2026-12-19T01:50:34.609Z",
+  "updated_at": "2026-12-19T02:22:55.754Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-19T01:43:01.052Z",
-      "completed_at": "2026-12-19T01:48:31.789Z",
+      "started_at": "2026-12-19T02:01:38.010Z",
+      "completed_at": "2026-12-19T02:04:07.715Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-PWQJ/20261219T014028Z-6df31932/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "luna-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-19T01:50:22.704Z",
-      "completed_at": "2026-12-19T01:50:34.609Z",
+      "attempts": 0,
+      "started_at": "2026-12-19T02:06:04.269Z",
+      "completed_at": "2026-12-19T02:06:04.269Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-PWQJ/20261219T014028Z-6df31932/result.md"
     },
-    "prepare": {
-      "status": "succeeded",
+    "integrate": {
+      "status": "failed",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-19T01:42:15.239Z",
-      "completed_at": "2026-12-19T01:43:01.044Z",
-      "artifact_ref": null
+      "started_at": "2026-12-19T02:15:21.715Z",
+      "completed_at": "2026-12-19T02:22:55.754Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "cli: commit failed: test: FAIL  |unit| tests/src/shared/provider-scaffold.test.ts > buildProviderScaffoldPlan > maps OpenCode agents to .opencode/agents and opencode.json to repository root; FAIL  |unit| tests/src/share … t.ts > buildProviderScaffoldPlan skill distribution > places the skill files that copilot reads; Test Files  1 failed | 502 passed | 1 skipped (504); Tests  5 failed | 7498 passed | 5 skipped (7508)"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +43,13 @@
   },
   "integration_branches": {
     "cli": "feature/prj-0001/update-delegates"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-19T02:01:37.984Z",
+      "notes": [
+        "親の検証で 2 つ落ちた。(1) `cli:typecheck`: `src/update/command.ts` の 15・19・24 行で `{ command: string; args: string[] }` を `InstallCommand` に渡しており、`command` が `PackageManager` 型に合わない。(2) `src/update/run.ts` の 190 行の `askChoice` が定義されていない（`--files-only` の対話の確認で使う関数を消したか、名前を変えた）。`cli:test-unit` も同じ `askChoice is not defined` で落ちる。本体に残す処理と外す処理の境目を見直し、型検査と関係するテストが通るように直す。"
+      ]
+    }
+  ]
 }

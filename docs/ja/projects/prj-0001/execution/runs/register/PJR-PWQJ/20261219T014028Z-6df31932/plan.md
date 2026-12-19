@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-19T02:01:37.984Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で 2 つ落ちた。(1) `cli:typecheck`: `src/update/command.ts` の 15・19・24 行で `{ command: string; args: string[] }` を `InstallCommand` に渡しており、`command` が `PackageManager` 型に合わない。(2) `src/update/run.ts` の 190 行の `askChoice` が定義されていない（`--files-only` の対話の確認で使う関数を消したか、名前を変えた）。`cli:test-unit` も同じ `askChoice is not defined` で落ちる。本体に残す処理と外す処理の境目を見直し、型検査と関係するテストが通るように直す。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

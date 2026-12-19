@@ -9,38 +9,40 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-PWQJ/20261219T014028Z-6df31932/plan.md
   started_at: "2026-12-19T01:41:50.331Z"
-  completed_at: "2026-12-19T01:50:34.613Z"
+  completed_at: "2026-12-19T02:15:21.705Z"
   agent: sol-executor
-  block_reason: "parent validation failed: cli:typecheck, cli:test-unit"
+  block_reason: "integrate failed: cli: cli: commit failed: test: FAIL  /unit/ tests/src/shared/provider-scaffold.test.ts > buildProviderScaffoldPlan > maps OpenCode agents to .opencode/agents and opencode.json to rep…"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 更新処理を `@specdojo/update` に委譲し、配布ファイルの確認を本体に残す変更を実施しました。親 runner の型検査と単体テストは失敗しており、詳細は検証結果として保持されます。
+- npx 委譲に使う型を修正し、--files-only の askChoice を復元しました。対話の回帰テストと個票の対応結果を更新しました。整形・Markdown・差分検査は通過。型検査とテストの再実行は親 runner が担当します。
 
 ## 2. 変更ファイル
 
-- `cli:docs/ja/specdojo/guides/quick-start-guide.md`: 更新方法を `@specdojo/update` を使う手順に変更しました。
-- `cli:docs/ja/specdojo/references/command-reference.md`: コマンドリファレンスの更新処理の説明を、更新道具への委譲に合わせました。
-- `cli:docs/ja/specdojo/standards/schema-versioning-standard.md`: Schema 版管理標準の更新手順を `@specdojo/update` を使う形に変更しました。
-- `cli:src/commands/update.ts`: `specdojo update` のコマンド処理を更新道具へつなぐよう変更しました。
-- `cli:src/update/command.ts`: 更新道具の起動に関するコマンド処理を追加・変更しました。
-- `cli:src/update/run.ts`: 更新の実行処理を更新道具への委譲に合わせて変更しました。
-- `cli:src/update/system.ts`: 更新処理のシステム依存部分を変更しました。
-- `cli:tests/src/notice/notice.test.ts`: お知らせ表示に関するテストを変更しました。
-- `cli:tests/src/update/run.test.ts`: 更新実行処理のテストを変更しました。
-- `cli:tests/src/update/command.test.ts`: 更新コマンド処理のテストを追加しました。
+- `cli:docs/ja/specdojo/guides/quick-start-guide.md`: 変更
+- `cli:docs/ja/specdojo/references/command-reference.md`: 変更
+- `cli:docs/ja/specdojo/standards/schema-versioning-standard.md`: 変更
+- `cli:src/commands/update.ts`: 変更
+- `cli:src/update/command.ts`: 変更
+- `cli:src/update/package-manager.ts`: 変更
+- `cli:src/update/run.ts`: 変更
+- `cli:src/update/system.ts`: 変更
+- `cli:tests/src/notice/notice.test.ts`: 変更
+- `cli:tests/src/update/run.test.ts`: 変更
+- `cli:tests/src/update/command.test.ts`: 追加
 
 ## 3. 申し送り
 
-- 型検査・単体テスト・統合テストなど指定済みの検証は親 runner が実行する。result は編集していない。
-- 責務の境界: 版取得・CHANGELOG 表示・導入前の移行判定・導入は更新の道具が担当。本体は配布物の比較・対話・適用・記録とお知らせの表示を担当する。
-- リリースノートと CHANGELOG の冒頭に「0.18.x から上げるときは `npx @specdojo/update` を流してください。」を掲載する。詳細な文案は個票の「CHANGELOG に書く事項」に記載済み。
-- カタログ検証は終了コード 0。設定先で参照文書が見つからない警告があり、統合先での確認を引き継ぐ。
-- 適用外の検証: `npm run validate:history-links`（project の package.json に該当 script がない。）
+- 責務の境界: 通常の update は npx --yes @specdojo/update@latest へ引数を渡す。本体には --files-only の比較・対話・適用・記録と移行のお知らせの表示を残す。導入専用の InstallCommand と PackageManager の制約は維持し、コマンド実行・表示の引数型だけを一般化した。
+- 親 runner で cli:typecheck と cli:test-unit を再検証する。askChoice を復元し、既定での省略、無効な入力の再質問、残りすべて適用と記録の回帰テストを追加した。
+- CHANGELOG は未編集。0.19.0 のリリースノートと CHANGELOG 冒頭に掲載する文案: 「0.18.x から上げるときは npx @specdojo/update を流してください。先に npx @specdojo/update --dry-run で計画を確かめられます。古い版の specdojo update は道具を呼ばないため、古い設定を読む移行を済ませてから新しい版を入れるには、この呼び方が必要です。0.19.0 以降は npx specdojo update で同じ道具を呼べます。」
+- カタログ検査は終了コード 0。設定上の cli 参照先で文書が見つからず、`based_on` を確認できない警告が出た。リポジトリ設定は変更していない。
+- 適用外の検証: `npm run validate:schema:file`（executor の成果物に変更した .yaml・.yml ファイルがない。）
+- 適用外の検証: `npm run validate:history-links`（個票を変更した project の package.json に validate:history-links script がない。）
 
 ## 4. 進め方
 
-実装と関連文書を更新し、整形、文書 lint、カタログ検証を実施しました。型検査と関連単体テストは親 runner で失敗しました。個票の更新、検証結果、カタログ警告に関する executor の申し送りは runner が別途保持します。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。

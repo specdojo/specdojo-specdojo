@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-19T01:10:43.871Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の単体テストで `tests/src/orchestrator/brief.test.ts` の「keeps the saved nickname before a human roster exists」の `no-members-path` と `missing-file` の 2 件が、単独で流しても時間切れ（5 秒）で落ちる。負荷ではなく、この 2 つの場合に `collectBriefFacts` が待ち続けている（git の呼び出し、ネットワーク、存在しないファイルの待ちなど）。原因を特定して直し、テストが時間内に通るようにする。テストの時間切れの値を延ばして隠さない。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

@@ -61,6 +61,8 @@ specdojo-prj-0002（specdojo-specdojo の worktree）で register changes・doct
 - 確認結果: 対象のテストファイル 31 件が通る。型検査・lint・全体テストは親の検証で通す。specdojo-specdojo で lp の `repos` を戻した手元設定のまま specdojo-prj-0002 の `register changes`・`doctor` が止まらないことの確認は、統合後にオーケストレーターが行う。
 - CHANGELOG に書く事項（不具合修正）: linked worktree が主の作業ツリーから引き継いだ手元設定に、その worktree の共有設定が宣言していない project があると設定の読み込みが止まる問題を修正した。該当 project の分だけを読み飛ばす。
 
+オーケストレーターの確かめ（2026-12-20）: cli の feature/prj-0001/local-config-inherited-projects（6efda0e）を別の worktree で build し、specdojo-specdojo の手元設定に lp の repos（projects.prj-0001）を戻したまま specdojo-prj-0002 で流した。develop の版は projects.prj-0001 が宣言されていないとして止まり、直した版は register changes --project prj-0002 と doctor が止まらなかった。元のチェックアウトでも直した版で設定が読めた。確かめの後、手元設定は version だけに戻した。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:specdojo-config-reference]]

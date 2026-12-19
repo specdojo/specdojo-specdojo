@@ -49,26 +49,23 @@ prj-0001 の PJR-1Y83 の照合で見つけた 4 点（GetStarted の init の�
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当                  | 状態 | メモ                                               |
-| --- | ----------------------------------------------------- | --------------------- | ---- | -------------------------------------------------- |
-| 1   | A〜D と Hero を 0.19.0 に合わせて直す                 | DEV                   | done | Hero は手順数が変わらず変更なし                    |
-| 2   | 実物と公開文書で確かめ、LP の develop へ取り込む      | specdojo-orchestrator | done | LP develop 5f6d684                                 |
-| 3   | LP の develop を push し、main への PR を利用者へ渡す | specdojo-orchestrator | done | push 済み、PR #7 を利用者が merge                  |
-| 4   | 公開後の specdojo.org で内容とリンクを確かめる        | specdojo-orchestrator | open | 公開後の確認で executor の担当外のため open のまま |
+| No  | 作業                                                  | 担当                  | 状態 | メモ                              |
+| --- | ----------------------------------------------------- | --------------------- | ---- | --------------------------------- |
+| 1   | A〜D と Hero を 0.19.0 に合わせて直す                 | DEV                   | done | Hero は手順数が変わらず変更なし   |
+| 2   | 実物と公開文書で確かめ、LP の develop へ取り込む      | specdojo-orchestrator | done | LP develop 5f6d684                |
+| 3   | LP の develop を push し、main への PR を利用者へ渡す | specdojo-orchestrator | done | push 済み、PR #7 を利用者が merge |
+| 4   | 公開後の specdojo.org で内容とリンクを確かめる        | specdojo-orchestrator | done | 2026-12-20 に確認                 |
 
 ## 5. 対応結果
 
-作業 1 を実施した。変更は `specdojo-lp` のみ。手順数（5 と 4）は変わらず、Hero は変更不要。
-
-- `GetStarted.astro`: 会話の手順は対話式 `init`（provider とニックネームの 2 問）と、起動後の会話の `config init --project prj-0001 --name "LP サイト改善プロジェクト"` に変更した。exec・Dev Container・Git hook の質問の説明は外し、必要時に足す案内にした。コマンドの手順は `init --yes --project prj-0001 --name ... --provider claude --exec` にし、起票と `exec run` の前に設定が作られる順にした。根拠: Quick Start ガイド 1.1 と個票の入力 A。
-- `NextSteps.astro`: Quick Start の紹介を「todo を 1 件起票し、agent に 1 件流す」に変更した。根拠: Quick Start ガイド 1.2。
-- `RegisterTypes.astro`: note を「open のまま追記でき、結論を書いて閉じられ、開き直せる」に変更した。根拠: 登録簿運用ガイド 2.1。
-- `Roadmap.astro`・`ToolFit.astro`: 「準備中」を、kata の参照・作成、grade、`approach` による実行は提供済み、型の拡充はこれから、に分けた。根拠: 全体概要ガイド 1.5、型の活用ガイド。
-- `CHANGELOG.md` の `## Unreleased` に 3 行を追加した。
-
-2 回目: `GetStarted.astro` の会話の手順（Do の前）に、承認の聞き方（中身・影響・よろしいですか）で `npx specdojo init --exec --provider claude --project prj-0001` により agent の名簿と `.specdojo/exec-defaults.yaml` を足す場面を加えた。`config scaffold` は使っていない。手順数は変わらず Hero と一致。`CHANGELOG.md` に 1 行追加した。根拠: 個票の完了条件（2 回目）。
-
-残課題: `init --help`・`config init --help` との照合は未実施（executor の環境から 0.19.0 を実行していない）。作業 2〜4 は orchestrator が行う。
+- 実施内容: sonnet-executor が A〜D を直した（1 回目）。親の検証の format-check で Roadmap.astro の書式だけが落ち、orchestrator が prettier で整えて `--resume` した。close 前の確かめで、会話の手順に AI の実行設定を足す場面が無いと分かり、完了条件を足して 2 回目を流した（Do の初めに `init --exec --provider claude --project prj-0001` のやり取りを追加）。LP の develop は 5f6d684、main への PR #7 は利用者が merge した（67e6c12）。
+- 確かめたこと（0.19.0）:
+  - LP の format-check・lint-md・lint-ts・typecheck・build がすべて通った。
+  - 使い捨てのリポジトリで、コマンドだけの手順（`init --yes --project prj-0001 --name … --provider claude --exec` → `register add` → `build --only register` → `exec run --dry-run`）が動いた。`claude-executor` は `sonnet-executor` の別名として解決した。
+  - 会話の手順を、端末を模して確かめた。対話式 `init` は provider とニックネームの 2 問で、`projects` は空、ニックネームは手元設定に入る。`config init --project prj-0001 --name …` で名簿と登録簿ができる。その直後は `--executor-by claude-executor` が名簿に無く止まり、`init --exec --provider claude --project prj-0001` を足すと登録簿を残したまま実行できる。
+  - 手順の数（5 つと 4 つ）が Hero と GetStarted で揃っている。
+  - 公開後の specdojo.org（2026-12-20）で、A〜D と実行設定の場面の文が表示され、docs.specdojo.org/ja/ への 7 つのリンクがすべて 200 を返した。
+- 残り: なし。prj-0002 の作業ツリーでは手元設定の読み込みが止まる問題（prj-0001:PJR-01H2）を避けるため、`SPECDOJO_LOCAL_CONFIG=none` を付けて動かした。
 
 ## 6. 関連ドキュメント
 

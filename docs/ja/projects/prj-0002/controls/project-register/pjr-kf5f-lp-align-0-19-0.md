@@ -66,6 +66,8 @@ prj-0001 の PJR-1Y83 の照合で見つけた 4 点（GetStarted の init の�
 - `Roadmap.astro`・`ToolFit.astro`: 「準備中」を、kata の参照・作成、grade、`approach` による実行は提供済み、型の拡充はこれから、に分けた。根拠: 全体概要ガイド 1.5、型の活用ガイド。
 - `CHANGELOG.md` の `## Unreleased` に 3 行を追加した。
 
+2 回目: `GetStarted.astro` の会話の手順（Do の前）に、承認の聞き方（中身・影響・よろしいですか）で `npx specdojo init --exec --provider claude --project prj-0001` により agent の名簿と `.specdojo/exec-defaults.yaml` を足す場面を加えた。`config scaffold` は使っていない。手順数は変わらず Hero と一致。`CHANGELOG.md` に 1 行追加した。根拠: 個票の完了条件（2 回目）。
+
 残課題: `init --help`・`config init --help` との照合は未実施（executor の環境から 0.19.0 を実行していない）。作業 2〜4 は orchestrator が行う。
 
 ## 6. 関連ドキュメント

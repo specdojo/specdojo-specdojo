@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-kf5f-lp-align-0-19-0
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-19T04:12:21Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T15:07:23Z"
+  conclusion: "specdojo.org の始め方と機能の案内を 0.19.0 に合わせて公開した（PR #7）。両方の手順を 0.19.0 で流し、公開後の表示とリンクを確かめた"
   derived_from:
     - prj-0001:PJR-1Y83
 ---

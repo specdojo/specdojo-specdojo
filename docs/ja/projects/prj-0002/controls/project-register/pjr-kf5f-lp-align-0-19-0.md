@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: high
   owner: DEV
   registered_at: "2026-12-19T04:12:21Z"
   due_on: "2026-12-24"
+  block_reason: "parent validation failed: specdojo-lp:format-check"
   derived_from:
     - prj-0001:PJR-1Y83
 ---

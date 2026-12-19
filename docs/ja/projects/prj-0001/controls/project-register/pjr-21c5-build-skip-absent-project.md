@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-21c5-build-skip-absent-project
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-19T01:38:51Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T02:49:28Z"
+  conclusion: --project なしの build は、作業ツリーに登録簿のフォルダが無い project の register の段を 1 行示して飛ばす。--project 付きは今までどおり止まる。
   derived_from:
     - PJR-T9N4
 ---

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1y83-lp-check-before-0-19-0
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-18T13:24:23Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T04:15:31Z"
+  conclusion: LP の 11 節と links.ts を 0.19.0 向けの cli develop（0bb4722）に照らし、5 ファイル 4 点の食い違いを見つけて prj-0002 に PJR-KF5F として起票した。register_sync の削除と通知の既定は LP に影響しない。
   derived_from:
     - prj-0002:PJR-C3PG
 ---

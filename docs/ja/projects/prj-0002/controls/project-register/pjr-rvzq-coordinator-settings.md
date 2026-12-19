@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  owner: specdojo-orchestrator
   registered_at: "2026-12-18T22:26:55Z"
   due_on: "2026-12-24"
   derived_from:
@@ -28,13 +29,18 @@ prj-0001 側で統括の project prj-0000（specdojo-specdojo の中、ブラン
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- prj-0002 の `.specdojo/specdojo.config.json` に、`external_projects.coordinator` = `{ "path": "../specdojo-specdojo", "project_id": "prj-0000" }` と `projects.prj-0002.coordinated_by` = `{ "project": "coordinator" }` の 2 か所だけが足され、ほかのキーは変わっていない（`git diff` で確かめる）。
+- 0.19.0 で `npx specdojo doctor` と `npx specdojo exec validate --project prj-0002 --records-only` が設定の誤りなく通り、`npx specdojo build --only register --project prj-0002` が通る。
+- 変更は `feature/prj-0002/specdojo-0-19-0` で commit し、prj-0002 の develop へ `--no-ff` で取り込まれている。
+- 統括の側から prj-0002 を読めるか（`coordinator collect --project prj-0000`）は prj-0001 の側の確認とし、確かめた範囲を対応結果に書く。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                     | 担当                  | 状態 | メモ |
+| --- | -------------------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | 設定に統括を指す別名と coordinated_by を足す             | specdojo-orchestrator | open | -    |
+| 2   | doctor・exec validate・register build で読めるか確かめる | specdojo-orchestrator | open | -    |
+| 3   | feature ブランチから develop へ取り込む                  | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 
@@ -42,4 +48,5 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:coordinator-orchestrator-guide|統括オーケストレーターの設計]]（「specdojo-specdojo の中に置く」）
+- 依頼元: prj-0001:PJR-T9N4

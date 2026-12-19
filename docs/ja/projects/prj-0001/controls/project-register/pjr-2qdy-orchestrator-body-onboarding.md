@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2qdy-orchestrator-body-onboarding
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T13:01:01Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T03:04:32Z"
+  conclusion: オーケストレーターの本文を、起動したら orchestrator brief を読み、段階 0〜2 は specdojo-onboarding、段階 3 は注意を順に扱う形にした。区切りでも brief で受信箱を見る 1 行を残した。onboarding の skill を段階ごとの手順に作り直した。
   derived_from:
     - PJR-5XXE
   depends_on:

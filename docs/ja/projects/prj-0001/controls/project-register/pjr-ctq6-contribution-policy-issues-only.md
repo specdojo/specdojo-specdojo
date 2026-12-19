@@ -59,11 +59,11 @@ SpecDojo が配るものは agent への指示（本文・skill・hook・権限�
 
 ## 7. 影響範囲とフォローアップ
 
-| 項目       | 内容   |
-| ---------- | ------ |
-| 影響範囲   | _TODO_ |
-| 必要な対応 | _TODO_ |
-| 追跡先     | _TODO_ |
+| 項目       | 内容                                                                                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 影響範囲   | 公開リポジトリ 5 つ（specdojo-cli・specdojo-vscode・specdojo-specdojo・specdojo-lp・specdojo）。非公開の specdojo-starters-specdojo・specdojo-assets は外から PR を開けないため対象外 |
+| 必要な対応 | 2026-12-19 に indie が 5 つのリポジトリで PR を collaborator に限った。API の `pull_request_creation_policy` が 5 つとも `collaborators_only`、issue は有効のままであることを確かめた |
+| 追跡先     | -                                                                                                                                                                                     |
 
 ## 8. 関連ドキュメント
 

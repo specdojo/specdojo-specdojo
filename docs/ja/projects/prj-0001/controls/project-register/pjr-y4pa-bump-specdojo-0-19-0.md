@@ -13,6 +13,8 @@ specdojo:
   registered_at: "2026-12-19T14:11:31Z"
   derived_from:
     - PJR-556R
+  depends_on:
+    - PJR-6CEY
 ---
 
 # PJR-Y4PA specdojo-specdojo の依存を 0.19.0 に上げ、prj-0000 の仮の .gitkeep を外す
@@ -42,8 +44,8 @@ specdojo:
 | 1   | `@specdojo/update` で 0.19.0 に上げる          | specdojo-orchestrator | done | feature の 0e6073c4e。specdojo 0.19.0・docs-site 0.12.0                                                               |
 | 2   | 配った写しを確かめる                           | specdojo-orchestrator | done | 768972a31 で古いだけの写し 16 件を 0.19.0 にそろえた。手を加えた settings・opencode・copilot の雛形など 10 件は残した |
 | 3   | prj-0000 の仮の `.gitkeep` を外して build する | specdojo-orchestrator | done | 0e6073c4e で外し、引数なしの build が prj-0000 を飛ばして通った                                                       |
-| 4   | doctor・pre-commit・docs:build を確かめる      | specdojo-orchestrator | open | -                                                                                                                     |
-| 5   | develop へ取り込む                             | indie                 | open | -                                                                                                                     |
+| 4   | doctor・pre-commit・docs:build を確かめる      | specdojo-orchestrator | open | doctor は配った写しの 1 件だけ。pre-commit は通過。文書サイトのビルドは PJR-6CEY で止まるため、直した後に確かめる     |
+| 5   | develop へ取り込む                             | indie                 | done | indie の承認で 105603698 に取り込んだ                                                                                 |
 
 ## 5. 対応結果
 

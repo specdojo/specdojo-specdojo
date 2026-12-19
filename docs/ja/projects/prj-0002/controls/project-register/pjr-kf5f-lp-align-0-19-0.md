@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: high
   owner: DEV
   registered_at: "2026-12-19T04:12:21Z"
   due_on: "2026-12-24"
-  block_reason: "parent validation failed: specdojo-lp:format-check"
   derived_from:
     - prj-0001:PJR-1Y83
 ---
@@ -48,16 +47,24 @@ prj-0001 の PJR-1Y83 の照合で見つけた 4 点（GetStarted の init の�
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当                  | 状態 | メモ |
-| --- | ----------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | A〜D と Hero を 0.19.0 に合わせて直す                 | DEV                   | open | -    |
-| 2   | 実物と公開文書で確かめ、LP の develop へ取り込む      | specdojo-orchestrator | open | -    |
-| 3   | LP の develop を push し、main への PR を利用者へ渡す | specdojo-orchestrator | open | -    |
-| 4   | 公開後の specdojo.org で内容とリンクを確かめる        | specdojo-orchestrator | open | -    |
+| No  | 作業                                                  | 担当                  | 状態 | メモ                                               |
+| --- | ----------------------------------------------------- | --------------------- | ---- | -------------------------------------------------- |
+| 1   | A〜D と Hero を 0.19.0 に合わせて直す                 | DEV                   | done | Hero は手順数が変わらず変更なし                    |
+| 2   | 実物と公開文書で確かめ、LP の develop へ取り込む      | specdojo-orchestrator | open | executor の担当外のため open のまま                |
+| 3   | LP の develop を push し、main への PR を利用者へ渡す | specdojo-orchestrator | open | executor は push しないため open のまま            |
+| 4   | 公開後の specdojo.org で内容とリンクを確かめる        | specdojo-orchestrator | open | 公開後の確認で executor の担当外のため open のまま |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+作業 1 を実施した。変更は `specdojo-lp` のみ。手順数（5 と 4）は変わらず、Hero は変更不要。
+
+- `GetStarted.astro`: 会話の手順は対話式 `init`（provider とニックネームの 2 問）と、起動後の会話の `config init --project prj-0001 --name "LP サイト改善プロジェクト"` に変更した。exec・Dev Container・Git hook の質問の説明は外し、必要時に足す案内にした。コマンドの手順は `init --yes --project prj-0001 --name ... --provider claude --exec` にし、起票と `exec run` の前に設定が作られる順にした。根拠: Quick Start ガイド 1.1 と個票の入力 A。
+- `NextSteps.astro`: Quick Start の紹介を「todo を 1 件起票し、agent に 1 件流す」に変更した。根拠: Quick Start ガイド 1.2。
+- `RegisterTypes.astro`: note を「open のまま追記でき、結論を書いて閉じられ、開き直せる」に変更した。根拠: 登録簿運用ガイド 2.1。
+- `Roadmap.astro`・`ToolFit.astro`: 「準備中」を、kata の参照・作成、grade、`approach` による実行は提供済み、型の拡充はこれから、に分けた。根拠: 全体概要ガイド 1.5、型の活用ガイド。
+- `CHANGELOG.md` の `## Unreleased` に 3 行を追加した。
+
+残課題: `init --help`・`config init --help` との照合は未実施（executor の環境から 0.19.0 を実行していない）。作業 2〜4 は orchestrator が行う。
 
 ## 6. 関連ドキュメント
 

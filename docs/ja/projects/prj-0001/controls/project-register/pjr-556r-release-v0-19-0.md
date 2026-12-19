@@ -26,6 +26,8 @@ specdojo:
 - PJR-YZEV の確かめ（2026-12-18）: 0.18.0 の update では `register_sync` が残っても止まらずに 0.19.0 が入るため、リリースノートと CHANGELOG の冒頭で、先に npx specdojo@0.19.0 update --dry-run を流すよう書く（文案は PJR-YZEV の対応結果）。
 - LP の照合（PJR-1Y83）は、最終の文書を site/next に push した後、リリースの前に行う。公開後に docs.specdojo.org の 200 を確かめる（PJR-EXZS の決定）。
 
+公開の順番（PJR-PWQJ、2026-12-19）: 0.19.0 の specdojo update は npx @specdojo/update@latest を呼ぶ。specdojo 0.19.0 を公開する前に @specdojo/update 0.1.0 を npm に公開する（cli のタグ update-v0.1.0 で publish-update.yml が流れる）。npm の組織 specdojo への公開の権限と provenance の設定を確かめる。
+
 ## 3. 完了条件
 
 - _TODO_: 完了と判断できる具体的な条件を記載する。

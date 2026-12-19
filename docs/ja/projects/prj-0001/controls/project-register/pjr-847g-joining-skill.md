@@ -45,13 +45,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                 | 担当         | 状態 | メモ                                                                                                                                           |
-| --- | ------------------------------------------------------------------------------------ | ------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | skill `specdojo-joining` の正本と Claude Code の入口の全文案を書く                   | DEV          | done | 対応結果の「skill の正本の案」「Claude Code の入口の案」に記載                                                                                 |
-| 2   | オーケストレーターの本文へ足す呼び出し 1 行の案を書く                                | DEV          | done | 対応結果の「オーケストレーターの本文への追加案」に記載（本文の変更は PJR-2QDY で行う）                                                         |
-| 3   | 空のリポジトリに `init` と試しの登録簿を置き、名簿に無いニックネームで流れを検証する | DEV          | done | 一時リポジトリ（`prj-0100`・`kai`）で概要・読む文書・候補・名簿登録から着手までを実演し対応結果に記録                                          |
-| 4   | 保護された設定へ案を反映し、`orchestrator:sync`・同期検査・`lint:md` を通す          | orchestrator | open | `cli` の `.agents/skills/` と `.claude/skills/` は保護された設定のため executor は変更できない。indie の承認のもとオーケストレーターが反映する |
-| 5   | CHANGELOG に書く事項の文案を書く                                                     | DEV          | done | 対応結果の「CHANGELOG に書く事項」に記載                                                                                                       |
+| No  | 作業                                                                                 | 担当         | 状態 | メモ                                                                                                  |
+| --- | ------------------------------------------------------------------------------------ | ------------ | ---- | ----------------------------------------------------------------------------------------------------- |
+| 1   | skill `specdojo-joining` の正本と Claude Code の入口の全文案を書く                   | DEV          | done | 対応結果の「skill の正本の案」「Claude Code の入口の案」に記載                                        |
+| 2   | オーケストレーターの本文へ足す呼び出し 1 行の案を書く                                | DEV          | done | 対応結果の「オーケストレーターの本文への追加案」に記載（本文の変更は PJR-2QDY で行う）                |
+| 3   | 空のリポジトリに `init` と試しの登録簿を置き、名簿に無いニックネームで流れを検証する | DEV          | done | 一時リポジトリ（`prj-0100`・`kai`）で概要・読む文書・候補・名簿登録から着手までを実演し対応結果に記録 |
+| 4   | 保護された設定へ案を反映し、`orchestrator:sync`・同期検査・`lint:md` を通す          | orchestrator | open | feature/prj-0001/joining-skill-source に用意。develop への取り込みは indie の承認待ち                 |
+| 5   | CHANGELOG に書く事項の文案を書く                                                     | DEV          | done | 対応結果の「CHANGELOG に書く事項」に記載                                                              |
 
 ## 5. 対応結果
 
@@ -212,6 +212,8 @@ indie の承認のもと、オーケストレーターが `cli` の feature ブ�
 
 - 区分: 追加
 - 文案: すでに運用中のプロジェクト（`orchestrator brief` が段階 3）に後から参加した人を案内する配布の skill `specdojo-joining` を足しました。設定の `project_context`・開いている `epic`・最近 2 週間の `decision` による概要、目的別の読む文書（最大 3 件）、Contribute の候補（担当未定の `easy`・`medium` の `todo`、未決の `question`、`review` 待ちから最大 5 件）、`pm-members.yaml`（`email: null`）と手元の設定の `user.nickname`（`config set-user`）への登録から最初の 1 件の着手までを案内します。`init` と `config scaffold --provider <name>` で `.agents/skills/`（Claude Code には `.claude/skills/` の入口も）へ配られます（PJR-847G）。
+
+オーケストレーターの対応（2026-12-19）: 5.1 の正本の案と 5.2 の入口の案を、cli の feature/prj-0001/joining-skill-source に置いた（.agents/skills・.claude/skills と写しの templates、4 ファイル）。orchestrator:sync で写しを作り、validate-orchestrator-sync（22 targets OK）と markdownlint を通した。正本は保護された設定のため、cli develop への取り込みは indie の承認を待つ。本文への 1 行（5.3）は PJR-2QDY で入れる。
 
 ## 6. 関連ドキュメント
 

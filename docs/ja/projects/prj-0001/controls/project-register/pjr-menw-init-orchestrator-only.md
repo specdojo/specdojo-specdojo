@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T13:00:37Z"
   due_on: "2026-12-24"
+  block_reason: "agent exited with non-zero code: parent validation failed: cli:test-unit"
   derived_from:
     - PJR-5XXE
   depends_on:

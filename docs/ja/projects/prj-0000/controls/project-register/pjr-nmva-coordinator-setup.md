@@ -13,7 +13,7 @@ specdojo:
   owner: PM
   registered_at: "2026-12-19T01:11:40Z"
   due_on: "2026-12-24"
-  block_reason: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
+  block_reason: "parent validation failed: cli:lint-md-changed, cli:lint-fm-changed, cli:validate-schema"
   derived_from:
     - prj-0001:PJR-T9N4
 ---

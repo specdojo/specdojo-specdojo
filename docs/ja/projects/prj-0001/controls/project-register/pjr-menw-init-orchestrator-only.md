@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-menw-init-orchestrator-only
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T13:00:37Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T01:25:53Z"
+  conclusion: 対話の init は、オーケストレーターの provider とニックネームの 2 問だけを聞き、project を作らない。ニックネームは手元の設定に保存し、名簿がまだ無い間は名簿と照らさない。最初の project を作るときに、そのニックネームで名簿の最初の人を登録する。
   derived_from:
     - PJR-5XXE
   depends_on:

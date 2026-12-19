@@ -42,14 +42,42 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                               | 担当   | 状態 | メモ                                                                                          |
+| --- | -------------------------------------------------- | ------ | ---- | --------------------------------------------------------------------------------------------- |
+| 1   | 対話の init を provider・ニックネームの 2 問に絞る | DEV    | done | project を作らず、共有設定と手元のニックネーム、provider の本文・skill を配置                 |
+| 2   | 段階 0 から project を作る入口を整える             | DEV    | done | `config init --project <id> --name <name>` と、保存済みニックネームによる人の名簿・登録簿作成 |
+| 3   | 単体テスト・空ディレクトリの結合テストを追加する   | DEV    | done | 2 問と再入力、対話・`--yes`・`--project`、段階 0→1、dry-run を収録                            |
+| 4   | ガイド・リファレンス・関連仕様を更新する           | DEV    | done | 起動後に設定する流れと一括設定の使い方を記載                                                  |
+| 5   | 型検査・テスト・lint を通す                        | runner | open | 親の検証に指定済み。executor での重複実行は禁止されているため runner が実行                   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+PJR-EVNR の決定（3-A）に従い、対話の `init` を provider と人のニックネームの 2 問に変更した。project は作らず、共有設定の `projects` は空にする。ニックネームは手元の `user.nickname` に保存し、この初期保存時だけ名簿との照合を省く。最後に provider の起動コマンドと、`orchestrator brief` の段階 0 から設定を進めることを案内する。
+
+既存の `config init` は既存設定に project を足せず、人の名簿も作らないため、`config init --project <id> --name <name> [--nickname <nickname>]` を追加した。project が未設定の共有設定だけを対象とし、省略時は手元の `user.nickname` で人の名簿・登録簿を作る。project 作成後は人の名簿との照合を行う。`brief` の段階 0 の次の一手もこの入口へ更新した。
+
+`--yes`・`--project` の一括設定は既存の生成経路を維持した。旧対話の細部のテストは明示的な project を使う収集テストとして維持し、新しい 2 問の単体テストと空のディレクトリからの結合テストを追加した。既存の一括設定の回帰テストを含め、実行は親 runner に委ねる。
+
+変更先は `cli:src/commands/init.ts`、`cli:src/commands/config.ts`、`cli:src/commands/cli-program.ts`、`cli:src/init/init.ts`、`cli:src/shared/local-user-config.ts`、`cli:src/shared/specdojo-config.ts`、`cli:src/shared/specdojo-config-commands.ts`、`cli:src/orchestrator/brief.ts`、`cli:tests/src/init/init.test.ts`、`cli:tests/src/init/init-onboarding.integration.test.ts`、`cli:tests/src/orchestrator/brief.test.ts`、および以下の関連仕様・ガイド。保護された設定と `CHANGELOG.md`、result、登録簿の状態は変更していない。
+
+整形・変更した Markdown の検査・差分の空白検査を通過。`npx specdojo catalog validate --project prj-0001` も終了コード 0。カタログ検証には設定上の cli の参照先に文書が見つからない警告があり、親 runner の環境で再確認する。型検査・単体テスト・結合テスト・文書テストなどの親検証は runner が実行する。
+
+### 再開時の修正
+
+- `src/shared/specdojo-config-commands.ts` から `init` の import を除き、`src/commands/config.ts` で project 初期化の関数を接続した。CLI の入口もこのコマンド層を使う。共有層から機能への依存と、共有設定から `init`・登録簿へ戻る循環依存を解消した。
+- 新規結合テストの登録簿の期待先を、既存の生成先 `controls/project-register/generated/pjr-index.md` に修正した。`--yes`・`--project` の生成処理は維持し、2 問の対話で project・登録簿・名簿を作らないケースと分けて検証する。
+- `tests/src/register/dependency.test.ts` の失敗ログは、mock した Git の ref 判定が使われず、参照不可の WARN になっていた。上記の循環依存を除去し、WARN の文面・依存関係の判定・設定の読み方は変更していない。単体テストの合否は親 runner が再確認する。
+- 親検証に指定された lint・型検査・単体／結合テストは executor で重複実行せず、runner に委ねる。作業表 No. 5 はそのため `open` のままとする。
+
+### CHANGELOG に書く事項
+
+- 対話の `specdojo init` をオーケストレーターの provider とニックネームの 2 問に簡略化。project は起動後の会話で設定する。`config init --project <id> --name <name>` で保存済みのニックネームから最初の project・人の名簿・登録簿を作成できる。既存のオプションによる一括設定は維持。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-evnr-onboarding-stages-decision|オンボーディングの決定]]
+- [[prj-0001:pjr-ew25-orchestrator-brief-command|段階の判別と手元のニックネーム]]
+- [[bps-init-required|初期セットアップ・必須プロセス]]
+- [[specdojo:quick-start-guide|Quick Start ガイド]]
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
+- [[specdojo:specdojo-config-reference|SpecDojo 設定リファレンス]]

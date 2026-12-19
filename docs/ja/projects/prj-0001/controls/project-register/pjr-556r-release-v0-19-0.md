@@ -64,6 +64,10 @@ specdojo:
 
 - WSL の導入確認は、indie の判断（2026-12-19）で 0.19.0 では省く。cli の develop へ取り込んだ（`1690802`）。
 
+- 公開（2026-12-19）: 公開のスクリプトが PR #6 を作って main へ merge し（`145eb0c`）、タグ `v0.19.0`・`docs-site-v0.12.0` を付けた。PR の CI では Onboarding の windows-git-bash が attach のテストの片付け（`EBUSY`）で一度失敗し、job のやり直しで通った。CodeQL は止めない検査で、新しい警告 2 件（#20・#21）は後続の todo に回した。
+- `@specdojo/update` 0.1.0: タグ `update-v0.1.0` の workflow は、npm にまだ無いパッケージに Trusted Publishing を設定できないため E401 で失敗した。indie が手元から 2FA で 0.1.0 を公開し（shasum `9335826972e9e0494330b0bf6f567baea0d3002b` は CI と一致）、`npm trust github` で次の版からの stage 公開を設定した。0.1.0 は provenance なし。失敗した stage の記録 `0.0.0-stage`（stub）が npm に残る。specdojo 0.19.0 の stage の承認より先に公開した。
+- 公開後の確かめ: npm の `latest` は specdojo 0.19.0・`@specdojo/docs-site` 0.12.0（どちらも provenance あり）・`@specdojo/update` 0.1.0。GitHub Pages の deploy（`v0.19.0`）と main の ci・CodeQL が成功し、docs.specdojo.org のトップと `ja/` が 200 を返した。npm から入れた 0.19.0 の空のリポジトリで `init --yes --provider claude --no-tmux` が通り、`doctor` に警告が無く、`update --dry-run` が `@specdojo/update` を呼んで「すでに 0.19.0」と示した。0.18.0 と `register_sync` の残る試しのリポジトリで、公開した `@specdojo/update` の `--dry-run` が 8 段の計画を示した。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

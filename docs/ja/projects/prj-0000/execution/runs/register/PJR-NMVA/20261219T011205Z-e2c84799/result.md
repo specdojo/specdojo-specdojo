@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-NMVA
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0000
   origin: register
   plan_ref: runs/register/PJR-NMVA/20261219T011205Z-e2c84799/plan.md
   started_at: "2026-12-19T01:12:05.853Z"
-  completed_at: "2026-12-19T01:16:41.480Z"
+  completed_at: "2026-12-19T01:29:46.098Z"
   agent: neon-executor
-  block_reason: "parent validation failed: cli:lint-md-changed, cli:lint-fm-changed, cli:validate-schema"
 ---
 
 # Edit Result

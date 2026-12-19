@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/job.schema.yaml
+id: job-coordinator-grant
+name: 統括の autopilot の付与
+description: 承認済み（decided）で期限内の今日の実行計画に、coordinator grant を実行する。agent は起こさない。
+task:
+  mode: command
+  owner: PM
+  partial_exit_code: 2
+  command: |
+    today=$(TZ=Asia/Tokyo date +%F)
+    plan=""
+    for f in docs/ja/projects/{{project_id}}/controls/project-register/pjr-*.md; do
+      [ -f "$f" ] || continue
+      if grep -q '^  item_type: decision$' "$f" && grep -q '^  item_status: decided$' "$f" && grep -q "^# PJR-[A-Z0-9]* ${today} の実行計画" "$f"; then
+        plan=$(sed -n 's/^# \(PJR-[A-Z0-9]*\) .*/\1/p' "$f" | head -n 1)
+        break
+      fi
+    done
+    if [ -z "$plan" ]; then
+      echo "no decided plan for ${today}; nothing to grant"
+      exit 0
+    fi
+    {{specdojo}} coordinator grant --project "{{project_id}}" --plan "$plan"
+run:
+  idempotency_key: "{{job_id}}:{{scheduled_at}}"

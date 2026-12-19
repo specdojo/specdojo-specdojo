@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-18T13:59:07Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T01:30:38Z"
+  conclusion: executor が直した写しを pre-commit の生成が正本へ戻して commit が空になった件は、PJR-6HDC で空の commit を success にせず止める検出と、生成の --stage、plan の規約（正本を直す）を足して直した。hook は indie の承認で --stage を使う形にした。
   derived_from:
     - PJR-FDW3
 ---

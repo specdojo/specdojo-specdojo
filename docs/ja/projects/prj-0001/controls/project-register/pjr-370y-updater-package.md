@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-370y-updater-package
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-18T23:29:19Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T01:30:05Z"
+  conclusion: cli の packages/update に更新の道具 @specdojo/update（specdojo-update）を作った。上げる先の版のお知らせから計画を作り、dry-run・yes・manual での停止・done・失敗時の戻し方の表示を持つ。
   derived_from:
     - PJR-14Z3
 ---

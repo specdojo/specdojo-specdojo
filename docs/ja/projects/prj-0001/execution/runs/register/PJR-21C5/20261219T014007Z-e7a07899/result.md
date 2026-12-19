@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-21C5
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-21C5/20261219T014007Z-e7a07899/plan.md
   started_at: "2026-12-19T01:40:22.439Z"
-  completed_at: "2026-12-19T01:52:21.846Z"
+  completed_at: "2026-12-19T02:28:39.389Z"
   agent: sol-executor
-  block_reason: "integrate failed: cli: cli: commit failed: test: FAIL  /unit/ tests/src/shared/provider-scaffold.test.ts > buildProviderScaffoldPlan > maps OpenCode agents to .opencode/agents and opencode.json to rep…"
 ---
 
 # Edit Result
@@ -38,3 +37,20 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-21C5` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch                           | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | -------------------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-21C5` | `cli`      | `feature/prj-0001/build-skip-absent-project` | `exec/prj-0001-PJR-21C5` | merged    | not applicable | `e33cb3e1a8fe283ca5758699e029e2f3887ba7e7` | 2026-12-19T02:37:37.363Z |
+| `prj-0001:PJR-21C5` | `vscode`   | `develop`                                    | `exec/prj-0001-PJR-21C5` | unchanged | not applicable | not applicable (no changes)                | 2026-12-19T02:37:37.363Z |
+
+<!-- markdownlint-enable MD013 -->

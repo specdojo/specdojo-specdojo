@@ -2,31 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-MENW",
   "run_id": "PJR-MENW-20261218T235841Z-f8240f50",
-  "updated_at": "2026-12-19T00:11:32.087Z",
+  "updated_at": "2026-12-19T00:42:23.927Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-19T00:00:37.699Z",
-      "completed_at": "2026-12-19T00:07:50.290Z",
+      "started_at": "2026-12-19T00:26:15.965Z",
+      "completed_at": "2026-12-19T00:29:22.929Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-MENW/20261218T235841Z-f8240f50/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "luna-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-19T00:11:15.275Z",
-      "completed_at": "2026-12-19T00:11:32.087Z",
+      "attempts": 0,
+      "started_at": "2026-12-19T00:33:05.273Z",
+      "completed_at": "2026-12-19T00:33:05.273Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-MENW/20261218T235841Z-f8240f50/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-18T23:59:31.642Z",
-      "completed_at": "2026-12-19T00:00:37.688Z",
-      "artifact_ref": null
+      "started_at": "2026-12-19T00:33:22.081Z",
+      "completed_at": "2026-12-19T00:42:23.927Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "dfe8c08cc7ce07134e68484881f5e666b48fbe6d",
+          "merged_at": "2026-12-19T00:42:08.264Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-19T00:42:08.265Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +52,13 @@
   },
   "integration_branches": {
     "cli": "feature/prj-0001/init-two-questions"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-19T00:26:15.933Z",
+      "notes": [
+        "親の検証で 3 つ落ちた。(1) `cli:lint-ts` の error 1 件: `src/shared` 配下から別の機能（`src/` の別のディレクトリ）を読み込んでいる（no-restricted-imports）。読み込む側を `src/shared` の外へ移すか、要る部品を `src/shared` に置く形に直す。(2) `cli:test-integration` の init の結合テストが、対話の init の後に `controls/project-register/pjr-index.md` があることを確かめて落ちた。完了条件どおり、`--project` か `--yes` を付けたときは今までどおり作り、対話（2 問）のときだけ作らない。既存のテストが `--project`/`--yes` を使っているなら生成物を変えない形に直し、対話の場合のテストは新しく分ける。(3) `cli:test-unit` の `tests/src/register/dependency.test.ts` の 255 行目（WARN の文面）が落ちた。この変更で文面や設定の読み方が変わったなら元に戻し、変える必要があるなら理由を対応結果に書く。3 つとも親の検証で通る形で終える。"
+      ]
+    }
+  ]
 }

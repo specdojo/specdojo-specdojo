@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-19T00:26:15.933Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で 3 つ落ちた。(1) `cli:lint-ts` の error 1 件: `src/shared` 配下から別の機能（`src/` の別のディレクトリ）を読み込んでいる（no-restricted-imports）。読み込む側を `src/shared` の外へ移すか、要る部品を `src/shared` に置く形に直す。(2) `cli:test-integration` の init の結合テストが、対話の init の後に `controls/project-register/pjr-index.md` があることを確かめて落ちた。完了条件どおり、`--project` か `--yes` を付けたときは今までどおり作り、対話（2 問）のときだけ作らない。既存のテストが `--project`/`--yes` を使っているなら生成物を変えない形に直し、対話の場合のテストは新しく分ける。(3) `cli:test-unit` の `tests/src/register/dependency.test.ts` の 255 行目（WARN の文面）が落ちた。この変更で文面や設定の読み方が変わったなら元に戻し、変える必要があるなら理由を対応結果に書く。3 つとも親の検証で通る形で終える。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0000:pjr-nmva-coordinator-setup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0000:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: PM
   registered_at: "2026-12-19T01:11:40Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T01:35:19Z"
+  conclusion: "統括の epic PJR-BTAM（track coordination）、sch-milestones（0.19.0 のリリース 2026-12-24 だけ）、計画の案（毎朝 7 時）と付与（毎時）の routine と job を enabled: false で置いた。"
   derived_from:
     - prj-0001:PJR-T9N4
 ---

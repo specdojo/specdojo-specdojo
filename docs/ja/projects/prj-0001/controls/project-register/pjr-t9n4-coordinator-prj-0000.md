@@ -53,6 +53,8 @@ indie の決定（2026-12-19）: prj-0000 の文書は専用のブランチ `pro
 
 オーケストレーターの対応（2026-12-19）: 承認済みの設定（feature/prj-0001/coordinator-config）を project/prj-0001/develop へ取り込み（12ebf90c9）、そこから project/prj-0000/develop を作った（ローカルだけ。push は indie の承認のあと）。`config show --project prj-0000` が通った。残り: prj-0000 の登録簿・統括の epic・`sch-milestones.yaml`・routine（`enabled: false`）を project/prj-0000/develop に置くこと、prj-0002 側の設定（PJR-RVZQ）、`exec validate` の確かめ。
 
+2026-12-19: prj-0000 の残りの置きもの（epic・sch-milestones・routine）を prj-0000 の todo PJR-NMVA として project/prj-0000/develop で流した。agy は prj-0000 の作業ツリーで read_file の許可が無く何もせずに終わり、sonnet で再開した。executor は終えたが、親の検証の `cli:lint-md-changed`・`cli:lint-fm-changed`・`cli:validate-schema` が「repository cli has no worktree for this task」で流れず waiting になった。prj-0000 の設定に `repos` が無いため。直すには prj-0000 に cli を `repos` として足すか、`exec-defaults.yaml` の親の検証の割り当てを project ごとに変える必要があり、どちらも保護された設定のため indie の判断を待つ。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

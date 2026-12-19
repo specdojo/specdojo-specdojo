@@ -9,30 +9,32 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-21C5/20261219T014007Z-e7a07899/plan.md
   started_at: "2026-12-19T01:40:22.439Z"
-  completed_at: "2026-12-19T01:47:10.792Z"
+  completed_at: "2026-12-19T01:52:21.846Z"
   agent: sol-executor
-  block_reason: "parent validation failed: cli:lint-ts"
+  block_reason: "integrate failed: cli: cli: commit failed: test: FAIL  /unit/ tests/src/shared/provider-scaffold.test.ts > buildProviderScaffoldPlan > maps OpenCode agents to .opencode/agents and opencode.json to rep…"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 全体の `specdojo build` で、作業ツリーに登録簿フォルダがない project を理由付きで省略する処理を追加しました。明示的に `--project` を指定した場合の停止動作は維持しています。
-- runner の `lint-ts` は失敗し、`tests/src/commands/build.test.ts` に `import()` 型注釈に関する2件のエラーが報告されました。型検査、単体テスト、統合テスト、変更 Markdown の lint、スキーマ検証は runner の結果で成功しています。
+- 型注釈 2 箇所を先頭の `import type` に修正し、個票へ対応を記録しました。整形・差分検査・カタログ検査は成功。lint・型検査・テストは親 runner が再検証します。
 
 ## 2. 変更ファイル
 
-- `cli:docs/ja/specdojo/references/command-reference.md`: コマンドリファレンスの build 説明を更新しました。
-- `cli:src/build/build.ts`: 全体 build で登録簿フォルダがない project を省略する処理を追加しました。
-- `cli:tests/src/build/build.integration.test.ts`: build の統合テストを更新しました。
-- `cli:tests/src/commands/build.test.ts`: build コマンドの単体テストを更新しました。
+- `cli:docs/ja/specdojo/references/command-reference.md`: 変更
+- `cli:src/build/build.ts`: 変更
+- `cli:tests/src/build/build.integration.test.ts`: 変更
+- `cli:tests/src/commands/build.test.ts`: 変更
 
 ## 3. 申し送り
 
-- 修正反映後、PJR-T9N4 で置いた prj-0000 の空フォルダの撤去を推奨します。撤去はオーケストレーターが行ってください。個票の対応結果にも記載済みです。
-- 0.19.0 の CHANGELOG 文案は個票の「CHANGELOG に書く事項」に記載しました。全体 build で登録簿フォルダがない project を理由付きで省略し、明示指定時は従来どおり scaffold を案内して停止する修正です。
+- PJR-T9N4 の prj-0000 空フォルダは修正反映後に撤去を推奨する。撤去はオーケストレーターが行う。
+- 0.19.0 向け CHANGELOG 文案は個票の「CHANGELOG に書く事項」に記載済み。
+- カタログ検査は終了コード 0。設定上の製品リポジトリ参照先で文書が見つからない旨の警告あり。
+- 適用外の検証: `npm run validate:history-links`（個票を変更した project リポジトリには当該 script がない。cli では履歴蓄積ファイルを変更していない。）
+- 適用外の検証: `npm run validate:schema:file`（executor による YAML ファイルの変更がない。）
 
 ## 4. 進め方
 
-実装・文書・テストの変更を行い、executor が実行した整形と文書検査、および runner の検証結果を報告に反映しました。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。

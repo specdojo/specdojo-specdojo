@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: in-progress
   priority: high
   difficulty: easy
   registered_at: "2026-12-19T14:33:30Z"

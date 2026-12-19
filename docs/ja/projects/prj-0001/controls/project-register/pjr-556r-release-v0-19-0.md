@@ -42,9 +42,15 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                    | 担当                  | 状態 | メモ                                                        |
+| --- | --------------------------------------- | --------------------- | ---- | ----------------------------------------------------------- |
+| 1   | CHANGELOG の事項を集めて照合する        | specdojo-orchestrator | done | 84 件中 62 件を入れた                                       |
+| 2   | 版を上げ、検査を流す                    | specdojo-orchestrator | done | `695a6bb`・`fcae0bc`。check:release・audit・docs:build 成功 |
+| 3   | tarball を空のリポジトリで確かめる      | specdojo-orchestrator | done | WSL は indie の判断で省いた                                 |
+| 4   | develop への取り込みと push             | specdojo-orchestrator | done | `1b8c55b` を承認のもとで push                               |
+| 5   | `@specdojo/update` 0.1.0 を先に公開する | indie                 | done | 初回は手で公開し、Trusted Publishing を設定した             |
+| 6   | `publish.mjs` を流し、stage を承認する  | indie                 | done | PR #6、タグ `v0.19.0`・`docs-site-v0.12.0`                  |
+| 7   | 公開後の確かめと後続の起票              | specdojo-orchestrator | done | npm から入れた 0.19.0 で init と update --dry-run が通った  |
 
 ## 5. 対応結果
 

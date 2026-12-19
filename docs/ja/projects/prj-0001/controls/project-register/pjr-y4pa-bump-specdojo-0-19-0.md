@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: high
+  owner: specdojo-orchestrator
   registered_at: "2026-12-19T14:11:31Z"
   derived_from:
     - PJR-556R
@@ -27,13 +28,22 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `feature/prj-0001/bump-specdojo-0-19-0` で `npx @specdojo/update` を流し、`package.json` が `specdojo@^0.19.0`・`@specdojo/docs-site@^0.12.0` に、`package-lock.json` が更新され、入っている specdojo が 0.19.0 である。
+- `npx specdojo update --files-only` の結果を個票に書いている。配ったまま手を加えていない写しは更新し、手を加えた写し（オーケストレーターの本文・skill など）は上書きせず差分の要点を書き、取り込むかを indie が決める。`.specdojo/distributed-files.json` を commit している。
+- prj-0000 の仮の `docs/ja/projects/prj-0000/controls/project-register/.gitkeep` を外しても、引数なしの `npx specdojo build` が通り、prj-0000 は理由を示して飛ばされる。
+- `npx specdojo doctor` に新しい `[!!]` が無く、pre-commit の検査と `npm run docs:build` が通る。
+- indie の承認のあとで develop へ `--no-ff` で取り込んでいる。push は範囲を示して別に承認を得る。
+- 担い手: `package.json`・lockfile・配った写しは保護された設定のため、executor の run に渡さず specdojo-orchestrator が feature ブランチで行う。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                           | 担当                  | 状態 | メモ |
+| --- | ---------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | `@specdojo/update` で 0.19.0 に上げる          | specdojo-orchestrator | open | -    |
+| 2   | 配った写しを確かめる                           | specdojo-orchestrator | open | -    |
+| 3   | prj-0000 の仮の `.gitkeep` を外して build する | specdojo-orchestrator | open | -    |
+| 4   | doctor・pre-commit・docs:build を確かめる      | specdojo-orchestrator | open | -    |
+| 5   | develop へ取り込む                             | indie                 | open | -    |
 
 ## 5. 対応結果
 

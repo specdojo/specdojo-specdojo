@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0000:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: high
   difficulty: medium
   owner: PM
   registered_at: "2026-12-19T01:11:40Z"
   due_on: "2026-12-24"
-  block_reason: "parent validation failed: cli:lint-md-changed, cli:lint-fm-changed, cli:validate-schema"
   derived_from:
     - prj-0001:PJR-T9N4
 ---
@@ -39,14 +38,21 @@ prj-0001 の PJR-T9N4 の残り。prj-0000 に統括の epic、マイルスト�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                | 担当 | 状態 | メモ                                       |
+| --- | --------------------------------------------------- | ---- | ---- | ------------------------------------------ |
+| 1   | 統括の epic を起票する                              | PM   | done | PJR-BTAM（track は `coordination`）        |
+| 2   | `schedule/sch-milestones.yaml` を置く               | PM   | done | 0.19.0 のリリース（2026-12-24）の 1 件のみ |
+| 3   | 計画の案・付与の job と routine を置く              | PM   | done | `enabled: false` の 2 routine と 2 job     |
+| 4   | `exec validate` と `coordinator collect` を確かめる | PM   | done | どちらも通った                             |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 統括の epic PJR-BTAM を起票した。
+- `schedule/sch-milestones.yaml` に `M-COORD-release-0-19-0`（期限 2026-12-24、prj-0001）だけを置いた。0.20.0 以降の期限は書いていない。
+- `routines/rtn-coordinator-plan-draft.yaml`（毎朝 7 時）と `routines/rtn-coordinator-grant.yaml`（毎時）を `enabled: false` で置き、`jobs/job-coordinator-plan-draft.yaml`・`jobs/job-coordinator-grant.yaml` を添えた。
+- `specdojo exec validate --project prj-0000` は passed、`specdojo coordinator collect --project prj-0000` は prj-0001・prj-0002 の項目を読めた。
+- 残課題: 有効にするかは PJR-C3GF。計画の案の job は `sonnet-executor` の edit 型で、統括専用の agent は未定義。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0000:pjr-btam-prj-0001-prj-0002]]

@@ -1,0 +1,16 @@
+統括の epic、マイルストン、計画の案と付与の routine を prj-0000 に置きました。ただし、計画の案の job は agent を起こす実機の確認をしていません。
+
+- **epic:** PJR-BTAM を `register add --type epic` で起票しました。track は `coordination` です。
+- **マイルストン:** `docs/ja/projects/prj-0000/schedule/sch-milestones.yaml` に 0.19.0 のリリース（期限 2026-12-24、prj-0001）の 1 件だけを置きました。0.20.0 の期限は書いていません。
+- **routine:** `routines/` に `rtn-coordinator-plan-draft.yaml`（毎朝 7 時）と `rtn-coordinator-grant.yaml`（毎時）を、どちらも `enabled: false` で置きました。
+- **job:** routine が指す `jobs/job-coordinator-plan-draft.yaml` と `jobs/job-coordinator-grant.yaml` も置きました。plan にない追加で、job が無いと routine が動かないためです。
+- **検証:** `specdojo exec validate --project prj-0000` は passed、`specdojo coordinator collect --project prj-0000` は prj-0001・prj-0002 の項目を読めました。
+- **個票:** 個票 `pjr-nmva-coordinator-setup.md` の作業内容と対応結果を埋め、epic の個票の `_TODO_` も埋めました。
+
+prj-0001・prj-0002 の文書と `.specdojo/` の設定は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"統括の epic（PJR-BTAM）、sch-milestones、計画の案と付与の routine（enabled: false）と各 job を prj-0000 に置き、検証が通った。","handoff":["計画の案の job（`job-coordinator-plan-draft`）は統括専用の agent が未定義のため、`sonnet-executor` の edit 型で書いた。専用の agent を定義するかは判断が要る。edit 型で agent が起票までする動きは実機で確認していない。","付与の job（`job-coordinator-grant`）は、今日（Asia/Tokyo）の日付の decided な計画を `controls/project-register/pjr-*.md` から探して `coordinator grant --plan` に渡す。grant は Git の refs から計画を読むため、計画の commit が必要。","routine の有効化は PJR-C3GF で決める。0.20.0 以降のマイルストンの期限は `_UNDECIDED_` のまま。"],"validations":[{"command":"specdojo exec validate --project prj-0000","status":"passed","summary":"validation passed"},{"command":"specdojo coordinator collect --project prj-0000","status":"passed","summary":"prj-0001・prj-0002 の項目を読めた"},{"command":"npx prettier --write 変更した md と sch-milestones.yaml","status":"passed","summary":"整形済み"},{"command":"npm run validate:schema:file","status":"not_applicable","reason":"project リポジトリの package.json に validate:schema:file script があることを確認していない。schema 検査は親の cli:validate-schema に任せる。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

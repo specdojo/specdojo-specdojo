@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/job.schema.yaml
+id: job-coordinator-plan-draft
+name: 統括の実行計画の案
+description: 管理する project の open な項目を読み、その日の実行計画の案を decision として起票する。承認と付与はしない。
+task:
+  mode: edit
+  owner: PM
+  agent:
+    executor: sonnet-executor
+  description: |
+    統括として次の順に実行する。承認（`coordinator plan approve`）と付与（`coordinator grant`）、close・reject・defer は行わない。
+    1. `specdojo coordinator collect --project {{project_id}} --format json` で管理する project の open な項目を読む。
+    2. 期限・優先度・依存・epic の `due_on`・`schedule/sch-milestones.yaml` から項目を選び、`plan draft` の `--input` の YAML を `tmp/` に書く。
+    3. `specdojo coordinator plan draft --project {{project_id}} --date <今日の日付 YYYY-MM-DD（Asia/Tokyo）> --input <YAML> --commit` で計画の案を起票する。
+    同じ日付の計画がすでにある場合や、選べる項目が無い場合は何も起票せずに終える。
+  paths:
+    - docs/ja/projects/prj-0000/controls/project-register
+run:
+  idempotency_key: "{{job_id}}:{{scheduled_at}}"

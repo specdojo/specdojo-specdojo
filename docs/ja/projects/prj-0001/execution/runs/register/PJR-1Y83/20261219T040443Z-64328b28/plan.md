@@ -70,4 +70,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-19T04:13:40.419Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 残りの 2 つはオーケストレーターが済ませた。(1) 5.3 の todo は prj-0002 に PJR-KF5F として起票した（`--from prj-0001:PJR-1Y83`、入力 A〜D と完了条件案を入力に記録）。(2) 5.4 の 6 件の文書は、公開前の `https://docs.specdojo.org/next/ja/` の下で 6 件とも HTTP 200 を返すことを curl で確かめた（2026-12-19）。個票の 5.3 と 5.4 をこの事実に合わせて書き直し（起票は未完了・接続不能の記述を直す）、作業内容の表を済みにして、完了として報告する。LP と prj-0002 の文書は変えない。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

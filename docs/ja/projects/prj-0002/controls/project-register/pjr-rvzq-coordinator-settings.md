@@ -37,11 +37,11 @@ prj-0001 側で統括の project prj-0000（specdojo-specdojo の中、ブラン
 
 ## 4. 作業内容
 
-| No  | 作業                                                     | 担当                  | 状態 | メモ |
-| --- | -------------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 設定に統括を指す別名と coordinated_by を足す             | specdojo-orchestrator | open | -    |
-| 2   | doctor・exec validate・register build で読めるか確かめる | specdojo-orchestrator | open | -    |
-| 3   | feature ブランチから develop へ取り込む                  | specdojo-orchestrator | open | -    |
+| No  | 作業                                                     | 担当                  | 状態 | メモ      |
+| --- | -------------------------------------------------------- | --------------------- | ---- | --------- |
+| 1   | 設定に統括を指す別名と coordinated_by を足す             | specdojo-orchestrator | done | 3c1a0223f |
+| 2   | doctor・exec validate・register build で読めるか確かめる | specdojo-orchestrator | done | -         |
+| 3   | feature ブランチから develop へ取り込む                  | specdojo-orchestrator | open | -         |
 
 ## 5. 対応結果
 

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-847g-joining-skill
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-18T14:04:03Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T01:30:22Z"
+  conclusion: 配布の skill specdojo-joining を作り、後から参加した人に概要・読む文書・Contribute の候補・最初の一歩を示す流れを書いた。本文から呼ぶ 1 行は PJR-2QDY で足す。
   derived_from:
     - PJR-5XXE
   depends_on:

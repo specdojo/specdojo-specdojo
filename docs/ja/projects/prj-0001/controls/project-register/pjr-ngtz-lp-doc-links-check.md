@@ -22,7 +22,7 @@ prj-0002 の PJR-KF5F で LP の直しを公開した後に、specdojo.org の�
 
 ## 2. 入力
 
-- PJR-EXZS の決定: 公開後に docs.specdojo.org の 200 を確かめる。PJR-1Y83 の照合で、リンク 6 件は https を除く next/ja/ の形で 200 を確かめ済み。
+- PJR-EXZS の決定: 公開後に docs.specdojo.org の 200 を確かめる。PJR-1Y83 の照合（2026-12-19）で、リンク 6 件は開発中の版の next/ja/ の形で 200 を返すことを確かめ済み。
 - LP の直しはリリースの後に行う（indie、2026-12-19）。
 
 ## 3. 完了条件

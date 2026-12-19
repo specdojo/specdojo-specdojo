@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-19T00:54:45Z"
   due_on: "2026-12-24"
-  block_reason: "parent validation failed: cli:typecheck, cli:test-unit"
+  block_reason: "integrate failed: cli: cli: commit failed: test: FAIL  /unit/ tests/src/shared/provider-scaffold.test.ts > buildProviderScaffoldPlan > maps OpenCode agents to .opencode/agents and opencode.json to rep…"
   derived_from:
     - PJR-14Z3
   depends_on:

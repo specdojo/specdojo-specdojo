@@ -54,7 +54,25 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- `cli:src/dashboard/dashboard.ts`: 全体の集計の「全体計画ガントチャート」の節と画像の行、`dashboard-timeline-gantt.svg` を書く処理、`dashboardOutputFiles` の該当の 1 件を外した。前の版が作った図は、ダッシュボードを作るときに `rmSync` で消す。
+- `cli:src/dashboard/dashboard-timeline.ts`: 図のためだけの `buildTimelineGanttSvg`・`computeTimelineTrackSchedules` と補助関数を外した。`TimelineTrackSchedule` 型（epic の予定が使う）と `resolveDashboardCalendar` は残した。`dashboard.ts` の再 export も合わせた。
+- テスト: `cli:tests/src/dashboard/dashboard.test.ts`（図の関数のテストを削除、出力の一覧は 3 件で図を含まない）、`cli:tests/src/dashboard/epic-plan.test.ts`（図の期待を削除、epic の予定の期待は維持）、`cli:tests/src/register/track-domains.test.ts`（画像の行が無い、図が書かれない、残っていれば消える、epic の表は今までどおり）。
+- `cli:docs/ja/specdojo/references/command-reference.md`: `build --only dashboard` ほかのガントチャートの記述を外した。
+
+### 5.2. 確認結果
+
+- `npx tsc --noEmit` は通った。テスト・lint は親の検証で通す。
+- 直した版の `specdojo build` の後に `specdojo-docs-site build .` が通る確認は、オーケストレーターが統合の後に行う。
+
+### 5.3. CHANGELOG に書く事項
+
+- 変更: ダッシュボードの全体計画ガントチャートを外した。epic の期間は epic の表、track ごとの予定は schedule のガントで見る。`dashboard` は experimental。
+
+### 5.4. 再発防止策
+
+- 出力の図を、入力が無いとき書かれないものに文書から参照させない。図は外し、表だけにした。
 
 ## 6. 関連ドキュメント
 

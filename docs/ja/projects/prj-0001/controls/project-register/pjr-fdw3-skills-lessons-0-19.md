@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fdw3-skills-lessons-0-19
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-18T13:31:28Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-19T02:50:35Z"
+  conclusion: 配布の skill 3 つ（exec-recover・criteria-writing・close-check）に 0.19.0 の作業で得た教訓を足し、prj-0001-release に移行の版の上げ方と依存の更新の起票を足した。
 ---
 
 # PJR-FDW3 配布の skill に、今日の作業で分かった確かめ方と再開の仕方を足す

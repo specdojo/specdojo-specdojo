@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-370Y/20261218T233423Z-cd3b863b/plan.md
   started_at: "2026-12-18T23:34:33.811Z"
-  completed_at: "2026-12-19T00:07:39.025Z"
+  completed_at: "2026-12-19T00:30:18.896Z"
   agent: opus-executor
-  block_reason: "integrate failed: cli: cli: commit failed: markdown: packages/update/README.md 43ms (unchanged); tests/fixtures/d.yaml; Test Files  495 passed / 1 skipped (496); Tests  7442 passed / 5 skipped (7447);…"
+  block_reason: "parent validation failed: cli:test-docs"
 ---
 
 # Edit Result

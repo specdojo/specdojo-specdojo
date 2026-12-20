@@ -40,14 +40,59 @@ PJR-AW56 の sample・recipe の組。pm-risk-register・pm-communication-plan �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                 | 担当 | 状態 | メモ                                                |
+| --- | -------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------- |
+| 1   | 最新の grade の指摘を読み、直す範囲を決める                          | BA   | done | 範囲外の指摘は無し                                  |
+| 2   | sample 2 件と recipe 1 件を手直しする                                | BA   | done | 3 件とも直した                                      |
+| 3   | 修正の前後のバイト数を測り、上限内であることを確かめる               | BA   | done | 全件が上限内                                        |
+| 4   | `npm run check:kata-column` を通す                                   | BA   | done | 通った                                              |
+| 5   | `lint:md`・`lint:fm`・`validate:schema` を通す                       | BA   | open | 親 runner の検証で確かめる（executor では流さない） |
+| 6   | 修正後に 3 件を grade し直し、verdict が `pass` になることを確かめる | BA   | open | grade はオーケストレーターが統合の後に流す          |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+対象は specdojo-cli の `docs/ja/specdojo/` の 3 件。
+
+| 文書                           | 直した指摘                   | 内容                                                                                                                                     |
+| ------------------------------ | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `pm-risk-register-sample`      | F001・F002・F004             | RK-001 の完了条件の `_UNDECIDED_` を具体値（20 件、30 秒）に確定した                                                                     |
+| `pm-risk-register-sample`      | F003                         | RK-004 の対応方針を「低減（課題へ移管）」とし、完了条件の移管と合わせた                                                                  |
+| `pm-communication-plan-sample` | F001・F002                   | 対面結果の転記の重複文を削除。「見直し条件と未決事項」の表と未決事項の文を短くした                                                       |
+| `exec-human-finalize-recipe`   | F001〜F005・F008・F009・F010 | 手順 8 を承認（`exec complete` と `exec refresh`）、手順 9 を差し戻し（`exec block`、再 claim）に分け、「build」を `exec refresh` に統一 |
+| `exec-human-finalize-recipe`   | F006・F007                   | 各確認の進め方に問いを置き、レビュー観点を表にした                                                                                       |
+
+### 5.2. 大きさ（`wc -c`、バイト）
+
+| 文書                           | 修正前 | 修正後 | 上限  | 判定 |
+| ------------------------------ | ------ | ------ | ----- | ---- |
+| `pm-risk-register-sample`      | 11837  | 11796  | 13020 | OK   |
+| `pm-communication-plan-sample` | 13171  | 12768  | 14488 | OK   |
+| `exec-human-finalize-recipe`   | 7003   | 7617   | 7703  | OK   |
+
+### 5.3. 範囲外の指摘
+
+- なし。
+- `pm-communication-plan-sample` の F002 は運用・検証の章の割合（32%）の指摘で、章の短縮で対応した。割合が基準（30%）を下回るかは grade で確かめる。
+- `pm-risk-register-sample` は非推奨（`deprecated`）のため、直しは指摘の範囲に限った。
+
+### 5.4. 食い違いの確認
+
+- `exec-human-finalize-standard` は「差し戻しでも `exec complete` するとタスクは完了になる」と定めている。recipe は標準に合わせ、後続を止めるときだけ `exec block` を使う手順にした。標準側の差し戻しの扱いの見直しは別項目の判断に任せる。
+- rulebook の組（PJR-D1AV）の食い違いのうち、この組の sample・recipe に当たるものはなかった。
+
+### 5.5. 静的検査と grade
+
+- `npm run check:kata-column`: 通った。
+- `lint:md`・`lint:fm`・`validate:schema` は親 runner が流す。
+- grade の再実行は統合の後にオーケストレーターが流す。結果は後で追記する。
+
+### 5.6. CHANGELOG に書く事項
+
+- 区分: Changed（文書）
+- 文案: リスク登録簿・コミュニケーション計画の sample と human finalize の recipe を、grade の指摘に合わせて直した（承認と差し戻しの手順の分離など）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:pjr-rulebook]]

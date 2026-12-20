@@ -54,6 +54,8 @@ commander の木からコマンドごとのオプションと位置引数を一�
 
 - なし（テストだけの変更で、利用者に影響が無い）。
 
+オーケストレーターの確かめ（2026-12-20）: cli の feature/prj-0001/cli-option-snapshot-test を develop に取り込み（95bb163）、develop で command-shape.test.ts の 6 件が通った。テストは stable のコマンドの削除・改名・引数の変更（必須の追加を含む）で落ち、-u でも書き換えない。足すのと experimental の変更はスナップショットの作り直しで通る。更新の手順と落ちたときの対処はテストのファイルの冒頭に書いてある。親の検証（typecheck・lint:ts・単体・統合）も通っている。申し送り: オプションを足す項目はスナップショットの更新が要る。並べて流す項目どうしで command-shape.snapshot.json が衝突しうる。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference|コマンドリファレンス]]: 安定度の区分とコマンドの区分の表（影響先）。

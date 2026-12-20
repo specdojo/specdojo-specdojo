@@ -101,6 +101,8 @@ PJR-AW56 の sample・recipe の組。pm-risk-register・pm-communication-plan �
 - 区分: Changed（文書）
 - 文案: リスク登録簿・コミュニケーション計画の sample と human finalize の recipe を、grade の指摘に合わせて直した（承認と差し戻しの手順の分離など）。
 
+オーケストレーターの確かめ（2026-12-20）: 2 回の直しを develop に取り込み、grade し直した。exec-human-finalize-recipe（100）・pm-risk-register-sample（99）・pm-communication-plan-sample（93）が pass。dct-sample.yaml などの cli の型から pjr-by-status は無くなった（prj-0001 の成果物カタログに残る分は別の todo で扱う）。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:pjr-rulebook]]

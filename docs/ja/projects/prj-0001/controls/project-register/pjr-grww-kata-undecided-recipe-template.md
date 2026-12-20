@@ -35,6 +35,8 @@ recipe または template を undecided のままにしている rulebook 34 件
 - 検査: specdojo-cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema:rulebook-enums`、`npm run check:kata-column` を通す。
 - CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く（影響が無ければ『なし』）。
 
+- 承認（indie、2026-12-20）: 対応結果の案の表のとおり反映する。両方 not-needed の 26 件、既存参照へ直す 3 件（cnd-mermaid・cpd-mermaid・cxd-mermaid）、pm-orchestrator-playbook の recipe を not-needed、sysd の sample を not-needed。作る候補の dmd・sac・mtp の 3 件は、オーケストレーターが別の todo として起票するので、この項目では欄を変えない（undecided のまま）。tsd-index・tsd の揃え方は PJR-97PP に移したので、この項目では扱わない。
+
 ## 4. 作業内容
 
 | No  | 作業                                         | 担当 | 状態 | メモ                                                    |

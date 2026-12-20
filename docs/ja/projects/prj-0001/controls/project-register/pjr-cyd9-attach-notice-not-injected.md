@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cyd9-attach-notice-not-injected
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T00:03:43Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T07:07:47Z"
+  conclusion: attach の診断の状態のファイルを足し、prj-0002 から prj-0001 への起票で通知が入ることを実際に確かめた。元の件の原因は未特定で、再発時は状態のファイルで切り分ける。
 ---
 
 # PJR-CYD9 orchestrator attach が受信箱の項目（PJR-DYYZ）を検知しても通知を入れなかった

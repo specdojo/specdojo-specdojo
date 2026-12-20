@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -51,8 +51,18 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- `cli:templates/devcontainer/kill-stale-vscode.sh` の既定の停止対象を、旧 server と既知の拡張ホスト・file watcher に限定した。ptyHost 自身とその子孫、拡張ディレクトリから起動した CLI とその子孫、不明なプロセスは保護対象として表示する。ptyHost の停止によるターミナルへの間接的な影響も避けるため、ホスト自身も残す。
+- 明示指定の `--include-terminals` で従来の子孫を含めた停止を可能にした。`--dry-run` との併用、`--list`、最新 server・接続中ツリーの保護、接続状態を調べられない場合の見送りを維持した。
+- `scaffold.ts` は正本テンプレートをそのまま配布し、自動実行は引数なしのため変更不要。全 preset の配布内容一致と、自動実行に `--include-terminals` が混入しない検査を既存の統合テストへ追加した。
+- Linux 向け統合テストに、実 server・拡張ホスト・ptyHost・シェル・長時間 sleep・拡張 CLI を模したプロセスツリーを追加した。実シグナルによる既定の保護と明示指定時の停止、最新 server の保持、接続中・接続確認不能時の見送りを検証する。対象 PID は fixture のみに限定し、経過時間・socket 状態・孤児 CLI の PPID 1 はアダプターで再現する。Linux 以外はスキップする。
+- Bash 構文検査・ShellCheck、変更 Markdown の整形・markdownlint、カタログ検証を実施し、いずれも成功した。カタログ検証には対象外の製品文書の参照先未検出・sample 未宣言の警告が残る。単体・統合テスト、型・共通 lint は指定された親 runner の検証に委ねる。
+
+### CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: devcontainer 接続時の旧 VS Code Server 整理で、ターミナルや拡張 CLI の実行を既定で停止対象から除外。ターミナルを含む停止は手動の `--include-terminals` 指定時だけにし、保護対象を一覧表示する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]
+- [[specdojo:remote-host-development-guide|リモートホスト開発ガイド]]

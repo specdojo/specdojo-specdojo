@@ -36,6 +36,8 @@ specdojo:
 - 文書サイトのメニューの「技で回す」の「オーケストレーター」の群に載せ、技の全体ガイドとオーケストレーター運用ガイドから参照する。
 - 確かめは `npm run lint:md` とリンクの検査。`docs:build` は親の検証で通す。`.agents/skills`・`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
+- `docs:build` は親の runner が統合の前に流す。executor は流さなくてよく、流せないことを理由に incomplete にしない。`npm run lint:md` が通れば completed で終え、`docs:build` は親の検証に任せると申し送りに書く。
+
 ## 4. 作業内容
 
 | No  | 作業                                                           | 担当 | 状態 | メモ |

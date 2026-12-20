@@ -81,6 +81,8 @@ Prettier と変更文書の markdownlint、カタログ検証は成功した。�
 
 統合後、prj-0001 の共有 settings・agent・未追加ファイルについて対象パスと件数を実物で照合し、indie の承認のもとで新しい対話の `k` と理由を記録して doctor を確認する。実装段階では利用リポジトリの判断記録を変更していない。
 
+オーケストレーターの確かめと反映（2026-12-20）: cli の develop に取り込み、ブランチで typecheck と足したテスト 23 件が通った。indie の判断で、prj-0001 は配った写しをできるだけ原本にそろえ、理由のある差だけを残すことにした。9 件（claude の review・report・orchestrator の設定、copilot の snippet 2 つ、opencode の agent 3 つ、checks の workflow）を原本にそろえ（feature/prj-0001/align-distributed-files）、settings.edit の npm --prefix の許可と opencode.json のローカル LLM の設定の 2 件を、indie が update --files-only の k で残すと記録した（理由の欄は k と入力されたため、オーケストレーターが reason の文字列だけを直した。feature/prj-0001/retain-distributed-files）。doctor と update --files-only の一覧から 2 件が消えた（残る 1 件は cli の develop で直した onboarding の skill で、次の版の update で入る）。気づいた点: 記録した理由を後から直すコマンドが無い。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-setup|導入と設定]] の「配った写しの記録」

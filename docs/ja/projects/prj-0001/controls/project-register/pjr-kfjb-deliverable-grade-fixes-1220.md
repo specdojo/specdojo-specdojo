@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-kfjb-deliverable-grade-fixes-1220
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-19T23:30:13Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T01:36:30Z"
+  conclusion: needs-work の成果物 6 件を手直しし、5 件が grade で pass になった。tsd-docs-site-hosting の F007 は未決事項の表で応えたものとして例外扱いにした（indie の承認）。
 ---
 
 # PJR-KFJB 12/20 夜の grade で needs-work の成果物を手直しする
@@ -104,6 +106,8 @@ specdojo:
 
 - `sch-track-launch.yaml` は戦略より古い。`specdojo schedule build --track launch --force` で作り直す（track は直接編集しない）。
 - grade の再実行、`npm run validate:schema:yaml`、`npm run lint:fm` は親の検証とオーケストレーターが行う。
+
+オーケストレーターの確かめ（2026-12-20）: 2 回の直しを cli の develop に取り込み、grade し直した。ifx-index（94）・ifx-cmd-github-cli（98）・stsd-deliverable（97）・sch-strategy-launch（97）・pm-members（97、オーケストレーターが feature/prj-0001/pm-members-rules で反映し develop に取り込み済み）が pass。tsd-docs-site-hosting は needs-work 89 のまま。残る major の F007（ライセンス・版の方針、CI/CD・テスト環境の参照、ライブラリ選定の参照）は、本文の「10. 未決事項」の表に担当と次の作業つきで明示済みで、採点し直し 2 回とも同じ文面で返ったため採点の読み落としと判断した。例外として、F007 は未決事項の表で応えたものとし、pass を待たずに close する（indie の承認、2026-12-20）。sch-strategy-launch の変更で launch の track のタスク 183 件の担当・依存が変わらないことを確かめた。
 
 ## 6. 関連ドキュメント
 

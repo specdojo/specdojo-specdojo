@@ -88,6 +88,8 @@ Warning: ready rulebook specdojo:tsd-rulebook references sample specdojo:tsd-sam
 - 該当の 4 組の型を `ready` にするかは、型の grade と人の承認で決める（本件の範囲外）。
 - 失敗への切り替えは、上の案で別の項目として扱う。
 
+オーケストレーターの確かめ（2026-12-20）: ブランチで typecheck が通り、足したテスト 5 件が通った。`specdojo index kata-column --check`（`npm run check:kata-column`）で、ready の rulebook が draft の型を引く組の警告が 5 件（ifx-file・pm-members・tsd-index の sample、tsd の recipe・sample）出て、終了コードは 0 だった（失敗にしない）。cli の develop へ --no-ff で取り込んだ。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-deliverables|CLIコマンドリファレンス（成果物と計画）]]

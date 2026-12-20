@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-jf1h-command-reference-headings-grade
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:49:12Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T03:09:15Z"
+  conclusion: grade の章にサブコマンドごとの見出しを立てた（見出し 8 → 13）。
   derived_from:
     - PJR-GQHB
   depends_on:

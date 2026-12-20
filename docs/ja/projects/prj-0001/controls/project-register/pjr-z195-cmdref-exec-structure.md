@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:15:17Z"
   due_on: "2026-12-26"
-  block_reason: "executor reported incomplete: 対象文書と完了条件を確認したが、章構成の変更と検証は未実施。"
   derived_from:
     - PJR-GQHB
 ---

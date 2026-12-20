@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   registered_at: "2026-12-19T14:33:30Z"
+  completed_at: "2026-12-20T07:56:57Z"
+  conclusion: ダッシュボードから全体計画ガントチャートを外し、古い svg が消えて文書サイトのビルドが通ることを確かめた。0.19.1 に含める。
   derived_from:
     - PJR-Y4PA
   commit_type: refactor

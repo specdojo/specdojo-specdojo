@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   registered_at: "2026-12-19T14:38:38Z"
+  completed_at: "2026-12-20T07:58:01Z"
+  conclusion: worktree が引き継いだ手元設定の宣言の無い project を読み飛ばすようにし、prj-0002 の register changes と doctor が止まらないことを確かめた。0.19.1 に含める。
   derived_from:
     - prj-0002:PJR-KF5F
   commit_type: fix

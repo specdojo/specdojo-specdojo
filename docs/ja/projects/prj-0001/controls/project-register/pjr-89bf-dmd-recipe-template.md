@@ -9,7 +9,9 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  owner: BA
   registered_at: "2026-12-20T01:17:03Z"
+  due_on: "2026-12-24"
   derived_from:
     - PJR-GRWW
 ---

@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0002:pjr-wjaa-register-sync-adoption
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: low
   registered_at: "2026-12-20T07:01:44Z"
+  completed_at: "2026-12-20T07:06:45Z"
+  conclusion: "A: prj-0002 の登録簿で同期を有効にする。準備は prj-0002 の todo で進める"
   derived_from:
     - prj-0001:PJR-CYD9
 ---

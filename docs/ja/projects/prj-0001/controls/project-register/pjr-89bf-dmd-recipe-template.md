@@ -29,7 +29,12 @@ dmd-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-cli に `dmd-recipe`（`docs/ja/specdojo/recipes/`）と `dmd-template`（`docs/ja/specdojo/templates/`）を作る。dmd-rulebook の規則と章構成に沿い、rulebook の規則を recipe で再定義しない。書き方は recipe・template の記述標準と、ready の似た型の recipe・template に合わせる。
+- status は draft とする。
+- dmd-rulebook の recipe・template の欄を、作った型の id（`specdojo:dmd-recipe`・`specdojo:dmd-template`）に直す。dmd の sample があれば、template の章構成と食い違わないかを確かめ、食い違いは直さずに対応結果に書く。
+- 大きさ: 作った 2 件の `wc -c` を対応結果に書く。似た型の recipe・template の大きさを目安にし、大きく超えるときは理由を書く。
+- 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run check:kata-column` を通す。統合の後にオーケストレーターが 2 件を grade し、結果を対応結果に書く。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
 ## 4. 作業内容
 

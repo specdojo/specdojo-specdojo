@@ -29,7 +29,11 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-cli の文書サイト（`packages/docs-site`）で、型のページ（rulebook・recipe・sample・template）と標準・ガイドのページに、frontmatter の `specdojo.status`（ready・draft・deprecated）を、本文の冒頭の近くに表示する。
+- ready・draft・deprecated の意味（どこまで頼ってよいか）を 1 か所の文書に短く書き、表示からそこへ辿れるようにする。意味の文は既存の文書（ドキュメントメタ情報標準など）の定義に合わせ、新しい定義を作らない。どこに書いたかを対応結果に書く。
+- status の無いページでは何も表示しない。
+- 検査: cli で `npm run typecheck`、`npm run lint:ts` を通し、`npm run docs:build` は親の検証とオーケストレーターの確かめで通す。表示を確かめるテストが足せるなら足す。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
 ## 4. 作業内容
 

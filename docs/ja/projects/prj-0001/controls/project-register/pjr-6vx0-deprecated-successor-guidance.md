@@ -29,7 +29,11 @@ deprecated の rulebook 21 件のうち、pm-change-request-log と pm-risk-regi
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-cli の deprecated の rulebook のうち、pm-change-request-log-rulebook と pm-risk-register-rulebook に、代わりに何を使うか（後継）の案内を足す。書き方は、案内のある deprecated の rulebook（たとえば atc-index-rulebook）に合わせる。
+- 後継は今の運用の事実から確かめる（登録簿の type の `change-request`・`risk` と、その個票・一覧の作り方）。確かめた根拠の文書を対応結果に書く。確かめられなければ `_UNDECIDED_` で残し、理由を書く。
+- 対応する sample・template・recipe が deprecated で案内が無ければ、同じ案内を短く足す。足した文書の一覧を対応結果に書く。
+- 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run check:kata-column` を通す。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
 ## 4. 作業内容
 

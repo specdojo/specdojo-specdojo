@@ -30,7 +30,12 @@ ready の rulebook のうち 4 件が draft の型を引いている（ifx-file 
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 対象: ready の rulebook が引く draft の型 5 件（ifx-file-sample、pm-members-sample、tsd-recipe、tsd-sample、tsd-index-sample）。
+- 各型の最新の grade（無ければオーケストレーターが流した結果）の指摘のうち major と明らかな誤りを直す。minor は言い換え・統合を優先する。範囲外の指摘は直さずに指摘 ID と理由を個票の対応結果に記録する。
+- 大きさ: 文書ごとに `wc -c` を修正の前後で測り、上限は修正前の 110% とする。
+- status を ready に上げるのは indie が行う。この項目では status を変えず、上げられる状態か（grade の verdict）を対応結果に一覧で書く。
+- 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run check:kata-column` を通す。統合の後にオーケストレーターが grade し直し、結果を対応結果に書く。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
 ## 4. 作業内容
 

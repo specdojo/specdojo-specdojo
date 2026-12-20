@@ -29,7 +29,12 @@ rulebook の recipe・sample・template の欄が指す型の status を照ら�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- rulebook の recipe・sample・template の欄が指す型の status を照らし、ready の rulebook が ready でない型を引く組を知らせる検査を、specdojo-cli に足す。既存の `check:kata-column`（`tools/` 配下）に足すか別の検査にするかを決め、理由を個票の対応結果に書く。
+- 知らせ方は、今の該当の組（ifx-file・pm-members・tsd・tsd-index）があっても CI と lefthook が止まらないよう、警告とする（失敗にしない）。失敗に切り替える条件の案を対応結果に書く。
+- deprecated の rulebook と、欄が `not-needed`・`undecided` のものは対象外とする。
+- 検査を足したことと出力の例を、検査の説明のある文書に短く書く。どこに書いたかを対応結果に書く。
+- 足した検査のテストを書き、cli で `npm run typecheck`、`npm run lint:ts` と足したテストを通す。`npm test` は親の検証で通す。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
 ## 4. 作業内容
 

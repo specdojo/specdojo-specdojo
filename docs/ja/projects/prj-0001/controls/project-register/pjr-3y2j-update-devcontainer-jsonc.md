@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-12-20T07:10:09Z"
@@ -49,7 +49,11 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+CLI の devcontainer 設定の推定を `jsonc-parser` に変更し、コメントと末尾カンマを許可した。不正な JSONC は位置とテンプレートとの手動比較方法を通知する。比較処理と `update --files-only --dry-run` の経路に、JSONC の比較と不正入力の通知文を確認するテストを追加した。テスト・型検査・lint は親 runner が実行する。直接依存の追加は承認済みで、オーケストレーターが別ブランチで `package.json` と lockfile を更新する。統合後の prj-0001 での dry-run 確認もオーケストレーターが行う。
+
+### CHANGELOG に書く事項
+
+- Fixed: `update --files-only` でコメントや末尾カンマを含む devcontainer.json を比較できるようにする。
 
 ## 6. 関連ドキュメント
 

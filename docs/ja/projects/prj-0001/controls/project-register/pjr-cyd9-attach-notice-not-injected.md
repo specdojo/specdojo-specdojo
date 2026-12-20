@@ -106,6 +106,8 @@ cli の `src/orchestrator/` の attach（`attach.ts`・`attach-idle.ts`・`attac
 
 attach の再起動での確かめ（2026-12-20 15:41 起動、indie）: ターミナルに [orchestrator attach] の行は出なかった。この行は失敗・警告（見張りの停止、fetch の準備の失敗、user の email が無いときの案内など）のときだけ出るため、出ないのは正常。画面の下に shift+tab to cycle が出ており、待っている画面の判定の目印は合っている。状態のファイル（.git/specdojo/orchestrator-attach/prj-0001.json）は watch.state が running で約 30 秒ごとに更新され、error は null、last_injected_at は null（受信箱が空のため）。残る確かめは、受信箱に項目が届いたときに通知が入るか（次の prj-0002 からの起票で確かめる）。
 
+prj-0002 の attach での確かめ（2026-12-20）: prj-0001 から prj-0002 へ todo（PJR-MCWT）を 15:54:27 に起票したところ、prj-0002 の attach の状態のファイル（.git/specdojo/orchestrator-attach/prj-0002.json）の last_injected_at が 15:55:59（約 1 分半後）になり、watch.state は running、error は null だった。同じ仕組みで、よそからの受信箱の項目の通知が入ることを確かめた。prj-0001 の attach での確かめは、次に prj-0002 から prj-0001 へ起票があったときに行う。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]]: 「注入を待つ理由の記録」を足した。

@@ -1,0 +1,36 @@
+原因はまだ特定できていません。個票の方針どおり注入の判定には手を入れず、次に通知が届かなかったときに理由を読めるようにする変更を足しました。attach のテスト（`tests/src/orchestrator/attach.test.ts`）は 93 件すべて通っています。
+
+**調べた結果**（cli の attach 関連の 8 ファイルを読み、個票の事実と照らしました。sandbox の制限で、動いているプロセスの様子（`ps`）と cli の Git 履歴は見られませんでした）
+
+- **検知と監視の失敗**: 止まっていないと見られます。監視が失敗すると親は子を止めますが、子は同じ PID のまま生きています。
+- **候補 3（PJR-30PQ より前のコード）**: 子の PID が変わらないことは、30PQ より前のコードか、起動後に dist を作り直していないかで説明できます。ただし注入を決める処理は 30PQ の前後で同じなので、通知が入らない原因にはなりません。
+- **候補 1（2.1.349 の画面が型に合わない）**: 同じ claude 2.1.349 のプロセスに 12/19 14:40 の通知が届いているため、版の違いだけでは説明しにくいです。
+- **残る候補（いずれも推測）**:
+  - 画面の模型の食い違い: 模型は、画面の下端でカーソル移動を止めず、スクロール領域や行の挿入・削除も扱いません。一度ずれると、古い処理中の行などが残って待ち受けと見なせない状態が続き得ます。
+  - 入力の追跡: Esc などで下書きを消すと、打った文字の数が残ったままになり得ます。
+  - 利用上限の読み取り: リセット時刻が読めないと、通知を止めたままになり得ます。
+
+**足したもの**
+
+- 注入を待っている間、監視の状態と待つ理由を `$(git rev-parse --git-common-dir)/specdojo/orchestrator-attach/<project-id>.json` に書きます。理由は入力中・書きかけ・出力中・処理中・承認の確認・見分けられない画面・利用上限のどれかです。
+  - 書き直すのは確認の終わり、理由が変わったとき、注入したとき、それと 30 秒ごとです。attach が終わるとファイルを消します。
+  - 画面による理由のときだけ、見分けに使った画面の末尾を残します。入力中は下書きが映るので残しません。
+  - 書けなくても注入は止めず、端末に 1 回だけ案内を出します。
+  - 端末に定期的に出す案は、TUI の画面を崩し、オーケストレーターからも見えないので選びませんでした。
+- 文書は、コマンドリファレンスの `orchestrator attach` にファイルの場所と項目・理由の表を、設計ガイドに小節「注入を待つ理由の記録」を足しました。
+- 個票の影響範囲・対応結果・関連ドキュメントを埋め、CHANGELOG に書く行の文案も対応結果に入れました（CHANGELOG 自体は変えていません）。
+- 変えたファイル:
+  - cli: `src/orchestrator/attach-status.ts`（新規）、`src/orchestrator/attach.ts`、`tests/src/orchestrator/attach.test.ts`、`docs/ja/specdojo/references/command-reference.md`、`docs/ja/specdojo/guides/coordinator-orchestrator-guide.md`
+  - project: 個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-cyd9-attach-notice-not-injected.md`
+
+**お願いしたいこと**
+
+1. 今の attach を起動し直す前に、端末に `[orchestrator attach]` で始まる行が出ていないか、待ち受けの最下行に `shift+tab to cycle` があるかを見てください。起動し直すと、今の状態は失われます。
+2. この変更を含むビルドで起動し直し、次に届かなかったら上のファイルの `waiting.reason` と `waiting.screen` を読んでください。読み方は個票の対応結果に書きました。
+3. claude 2.1.349 以降の画面の録りは、私は claude を起動できないため、オーケストレーターか indie が取って `tests/fixtures/orchestrator-attach/` に置いてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-CYD9: 原因は特定できず、注入の判定は変えていない。cli の attach に、監視の状態と注入を待つ理由（画面による理由では画面の末尾も）を Git の共通ディレクトリの `specdojo/orchestrator-attach/<project-id>.json` に書く記録（`src/orchestrator/attach-status.ts`）を足し、テスト・コマンドリファレンス・設計ガイド・個票の対応結果を更新した。attach のテスト 93 件が通った。","handoff":["原因は未特定（対応方針に従い判定は直していない）。残る候補（推測）: (a) `ScreenTail` の画面の模型の食い違い（画面の下端でカーソル移動を止めない、スクロール領域・行の挿入と削除・ECH を扱わない。代替画面で変わったセルだけを描き直すため、一度ずれると直らない）、(b) 入力の追跡が Esc などによる下書きの消去を追えず `input-pending` が続く、(c) 利用上限の読み取りで通知を止めたままになる。調べた内容は個票の対応結果「調べた内容」の表にある。","indie への依頼: 今動いている attach を起動し直す前に、端末に `[orchestrator attach]` で始まる行（`register watch failed` など）が出ていないか、待ち受けの最下行に `shift+tab to cycle` があるかを確かめる。その後、この変更を含むビルドで attach を起動し直す。","次に通知が届かないときは `$(git rev-parse --git-common-dir)/specdojo/orchestrator-attach/prj-0001.json` の `waiting.reason` と `waiting.screen` を読み、理由ごとに次の手を決める（unknown で画面が実際と違う→模型の食い違い・`@xterm/headless` の追加を利用者に諮るか模型を直す todo を起票、unknown で同じ→型を直す、input-pending→入力の追跡を直す、limit→上限の読み取りを確かめる）。","claude 2.1.349 以降の待ち受け・処理中・確認の画面の `node-pty` の録りは、executor が claude を起動できないため、オーケストレーターか indie が取って cli の `tests/fixtures/orchestrator-attach/` に置く。","CHANGELOG に書く事項（区分: 追加）: `orchestrator attach` が、監視の状態と、通知を注入できずに待っている理由（入力中・処理中・承認の確認・待ち受けと見分けられない画面・利用上限）を、Git の共通ディレクトリの `specdojo/orchestrator-attach/<project-id>.json` に書くようにしました。通知が届かないときは、端末を見ずにこのファイルで理由を確かめられます。待ち受けと見分けられないときは、見分けに使った画面の末尾も残します。attach が終わるとファイルを消します（PJR-CYD9）。","別の項目にする案: `doctor` などの区切りの確認で状態のファイルを読み、長く待っている注入（`waiting.since` が古い）や止まった監視（`watch.state` が stopped、`updated_at` が古い）を知らせる。"],"validations":[{"command":"npx vitest run tests/src/orchestrator/attach.test.ts (in cli)","status":"passed","summary":"93 tests passed (status file tests added)"},{"command":"npx prettier --check src/orchestrator/attach-status.ts src/orchestrator/attach.ts tests/src/orchestrator/attach.test.ts docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/coordinator-orchestrator-guide.md (in cli)","status":"passed","summary":"formatted with prettier --write; clean afterwards"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-cyd9-attach-notice-not-injected.md","status":"passed","summary":"ticket formatted"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script not defined","reason":"project の package.json に validate:history-links のスクリプトが無い"},{"command":"claude 2.1.349 の画面の node-pty の録り","status":"requires_human","summary":"実機の claude を起動して待ち受け・処理中・確認の画面を録る必要がある（オーケストレーターか indie）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

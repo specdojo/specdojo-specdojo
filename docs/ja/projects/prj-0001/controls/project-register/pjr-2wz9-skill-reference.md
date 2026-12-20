@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-20T12:15:38Z"
   due_on: "2026-12-26"
-  block_reason: "executor reported incomplete: リファレンスと導線を追加。docs:build の親検証が未確認。"
+  block_reason: "parent validation failed: cli:lint-fm-changed"
 ---
 
 # PJR-2WZ9 オーケストレーターの skill のリファレンスを作る

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T02:28:46Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T06:05:41Z"
+  conclusion: 段階 0 の返しを、初めての利用者に ID の形・お勧め・名前の付け方・変えられるかを伝える形に直した（ガイドと skill）。
 ---
 
 # PJR-13WN onboarding の段階 0 の返しを、初めての利用者に分かる言い方にする

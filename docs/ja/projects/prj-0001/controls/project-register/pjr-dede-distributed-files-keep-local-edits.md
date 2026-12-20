@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-dede-distributed-files-keep-local-edits
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T07:05:45Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T07:45:49Z"
+  conclusion: 残すと決めた配布ファイルの手直しを理由付きで記録し、doctor と update が数えないようにした。prj-0001 は 9 件を原本にそろえ、2 件を記録した。
   derived_from:
     - prj-0002:PJR-MCWT
 ---

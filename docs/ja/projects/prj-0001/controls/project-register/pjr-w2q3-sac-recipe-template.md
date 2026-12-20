@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-w2q3-sac-recipe-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:18Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T06:12:24Z"
+  conclusion: sac の recipe と template を draft で作り、grade で pass。
   derived_from:
     - PJR-GRWW
 ---

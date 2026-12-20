@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -43,14 +43,24 @@ prj-0001 の devcontainer で重ねてきた起動・接続の工夫のうち、
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 雛形・scaffold・テスト・文書に取り込む | DEV  | open | -    |
+| No  | 作業                                   | 担当 | 状態 | メモ                                                                                                              |
+| --- | -------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------- |
+| 1   | 雛形・scaffold・テスト・文書に取り込む | DEV  | done | 起動時の設定 volume 準備、接続時の cron・VS Code Server 整理、5173 公開とホスト接続を反映。生成シェルの検査済み。 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli:templates/devcontainer/` に `prepare-agent-dirs.sh`・`post-start.sh`・`ensure-cron.sh`・`kill-stale-vscode.sh` を追加。作成時と起動時の共通準備、Git include の重複防止、接続時の cron の稼働確認を実装した。準備対象の一覧は選択された設定 volume から生成する。
+- `cli:src/devcontainer/scaffold.ts` と `cli:src/update/generated-drift.ts` に生成・配布記録・更新比較を反映。全構成で文書用 5173 とホスト gateway を設定し、Codex の seccomp 設定も維持した。cron 用のスクリプトだけ cron を含む構成に限定した。
+- VS Code Server は最新の版と接続中のツリーを残す。同じユーザーの旧版・孤児プロセスを対象とし、TCP・Unix socket の接続状態を調べられない場合は停止を見送る。旧版は起動後 300 秒以上のものを対象とする。`--list` と `--dry-run` を備える。
+- `cli:tests/src/devcontainer/` と `cli:tests/src/update/` に生成設定・追加ファイル・配布記録・更新比較・停止候補の回帰テストを追加・更新。コマンドリファレンスと常時稼働ホスト運用ガイドも更新した。
+- 45 構成（3 preset × provider なし／4 provider × editor なし／Vim／Emacs）を生成し、全生成シェルの `bash -n`・shellcheck、5173 と SSH 設定、ホスト gateway、Codex の seccomp を検査した。隔離した模擬環境で接続中の旧版の保護・停止候補の一覧と、準備の再実行・Git include の重複防止・権限を確認した。全体の型検査とテストは親 runner が実施する。
+- 残課題はない。登録簿の状態、result、保護された設定、`CHANGELOG.md`・`package.json`、参照元 `.devcontainer/` は変更していない。
+
+### CHANGELOG に書く事項
+
+- 区分: Changed（0.19.1）。文案: `devcontainer scaffold` の雛形に、起動ごとの Git・agent 設定 volume の準備、接続ごとの cron 稼働確認と古い VS Code Server の整理、文書サイト用 5173 の公開、ホスト gateway の設定を追加。追加スクリプトも `update --files-only` の比較対象にした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]
+- [[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]]

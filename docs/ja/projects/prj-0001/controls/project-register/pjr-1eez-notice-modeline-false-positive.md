@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1eez-notice-modeline-false-positive
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T08:36:11Z"
+  completed_at: "2026-12-20T09:06:01Z"
+  conclusion: お知らせの条件に files_contain を足し、modeline の移行のお知らせを相対の modeline があるときだけ出すようにした。0.19.1 に含め、@specdojo/update 0.1.1 も出す。
   derived_from:
     - PJR-2SHA
 ---
@@ -55,6 +57,8 @@ init しただけで modeline がすでに URL のリポジトリにも yaml-mod
 実動確認では `init --yes --provider claude` の URL modeline を確認し、相対 modeline を追加する前はお知らせが表示されず、追加後は brief・doctor のチェック・notice list と updater の判定で対象になることを確認した。秘密パスと symlink の除外も確認した。`packages/update/package.json` の版、`CHANGELOG.md`、登録簿の状態、result は変更していない。
 
 CHANGELOG に書く事項: 相対 modeline が残る場合に限り移行のお知らせを表示する。
+
+オーケストレーターの確かめ（2026-12-20）: cli の develop に --no-ff で取り込み、別の worktree で build した版で、0.19.1 の tarball で init しただけの空のリポジトリでは notice list が「No migration notices apply.」、相対の modeline が残る specdojo-specdojo では yaml-modeline-schema-url-0-19 が applies と出ることを確かめた。@specdojo/update も同じ条件を読めるようにしたため、0.19.1 より先に @specdojo/update 0.1.1 を公開する（PJR-ANGJ）。
 
 ## 6. 関連ドキュメント
 

@@ -52,7 +52,7 @@ specdojo:
 | 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | done | check:release（テスト 7565 件）・audit 0 件・docs:build（schemas/v1 に 52 件） |
 | 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | done | 2 回目の tarball で init・exec run（codex）・devcontainer・update まで         |
 | 5   | WSL の導入確認                                                      | indie                 | open | -                                                                              |
-| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | open | -                                                                              |
+| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | done | cli の develop を push（1b8c55b..93e8f9c、126 commits、indie の承認）          |
 | 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | open | -                                                                              |
 | 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | open | -                                                                              |
 

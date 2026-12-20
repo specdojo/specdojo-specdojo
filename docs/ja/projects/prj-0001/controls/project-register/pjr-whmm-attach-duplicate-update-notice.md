@@ -29,13 +29,8 @@ dist の作り直しの後、見張りが起動し直すまでの確認ごとに
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+- 利用者: dist や版を更新した後、オーケストレーターの会話に同じ通知が何度も入り、作業の妨げになる。
+- 直す範囲: `src/orchestrator/attach.ts`・`attach-watch.ts`・`attach-watch-process.ts`・`attach-version.ts` とそのテスト。
 
 ## 4. 対応方針
 

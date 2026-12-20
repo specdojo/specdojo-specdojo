@@ -66,6 +66,8 @@ specdojo:
 - 区分: Added
 - 文案: 文書サイトの型（rulebook・recipe・sample・template）と標準・ガイドのページの冒頭に、文書の status（ready・draft・deprecated）と、その意味の説明（ドキュメントメタ情報標準の「status の意味」）へのリンクを表示するようにした。
 
+オーケストレーターの確かめ（2026-12-20）: ブランチで文書サイトのビルドが成功した（dead link 0 件）。生成した HTML で、rulebook（ifx-file: ready、pm-change-request-log: deprecated）・sample（pm-risk-register: deprecated、YAML の ifx-file-sample の表示のページ: draft）・template と recipe（dmd: draft）・ガイド（kata-guide: ready）に状態の表示があり、ドキュメントメタ情報標準へのリンクが付くこと、status の無いトップページには何も出ないことを確かめた。cli の develop へ --no-ff で取り込んだ。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]: status の意味の正本（「status の意味」の節）。

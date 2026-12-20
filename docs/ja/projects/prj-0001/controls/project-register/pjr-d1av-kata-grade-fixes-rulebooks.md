@@ -36,6 +36,8 @@ PJR-AW56 の rulebook の組。utc・tml・cstd・bdd・dct・trc-requirements-t
 - 修正後に対象を grade し直し、verdict が `pass` になることを確かめる。grade はオーケストレーターが統合の後に流し、結果を対応結果に書く。
 - CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
+- 2 回目（2026-12-20 の grade し直しの結果）: 8 件のうち 6 件が pass。tsp-index-rulebook（96 点）の F001（major）は、責務の境界を「テストドキュメントスコープ定義標準」に従うと宣言しながら、ケースの正本を本文はテストコード、参照先は対象別カタログとしていて食い違う。ケースを変えるときに編集する正本がどちらかを、参照の適用範囲と優先関係として明示して解く。deprecated の rulebook なので直しは最小にする。dct-rulebook の F003・F004 は template 側の食い違いのため、template の組（PJR-VJ1Z）で直し、この項目では触らない。この項目の close は、dct-rulebook を除く 7 件の pass で判断する。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                 | 担当 | 状態 | メモ                                                |

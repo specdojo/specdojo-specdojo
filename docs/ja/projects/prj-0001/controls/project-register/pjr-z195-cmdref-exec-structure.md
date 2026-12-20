@@ -31,7 +31,12 @@ command-reference-exec の章立てを、目的ごとの ## とサブコマン�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 対象は cli の `docs/ja/specdojo/references/command-reference-exec.md` だけとする。ほかの群のファイルは、この項目で決めた形を見てから別の項目で直す。
+- `##` を目的で分ける。例: 「実行する」（`exec plan`・`exec run`・`exec queue`・`job`・`routine`・`agent`）、「止める・見張る・再開する」（`exec stop`・`exec watch`・`exec resume`・`exec release`・`exec handoff`）、「確かめる」（`exec validate`・`exec trial`・`exec smoke`）、「記録と作業場所の保守」（`exec worktree`・`exec archive`・`exec shorten-run-dirs`・`exec move-events`）、「非推奨・内部」（`exec scaffold` など）。分け方は中身に合わせて決めてよいが、よく使うものを前に、保守・内部・非推奨を後ろに置く。
+- 各サブコマンドの `###` の中を、同じ `####` の並びにそろえる。並びは「何をするか」「書式と主なオプション」「例」「詳しい動き」「終了コードと安定度」とし、当てはまらない小見出しは省いてよい。最初の段落を読めば、何をするコマンドかが分かるようにする。`exec run` のように場合分けが多いものは、「詳しい動き」の中を段落や表で分ける。
+- 説明の文と例は変えずに移す。足すのは、`####` の見出しと、「何をするか」の 1〜2 文と、「書式」の行（`--help` の Usage と同じ）だけとする。移す前と後で、本文の行が欠けていないことを確かめる（見出しの行を除いた比べ方でよい）。
+- 入口（`command-reference.md`）の「コマンドの一覧」と、ほかの文書からこのファイルの章への参照（章のタイトルで書いたもの・アンカー）を、変えた見出しに合わせて付け替える。
+- 確かめは `npm run lint:md` と、文書のリンクの検査（`npm run docs:build` は親の検証で通す）。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
 ## 4. 作業内容
 

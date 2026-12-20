@@ -9,7 +9,9 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  owner: PM
   registered_at: "2026-12-20T07:10:28Z"
+  due_on: "2026-12-24"
   derived_from:
     - prj-0002:PJR-KF5F
 ---

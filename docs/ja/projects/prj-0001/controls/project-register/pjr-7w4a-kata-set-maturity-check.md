@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-7w4a-kata-set-maturity-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-12-20T01:14:28Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T04:58:12Z"
+  conclusion: check:kata-column に、ready の rulebook が ready でない型を引く組の警告を足した（失敗にしない）。
   derived_from:
     - PJR-MDBW
 ---

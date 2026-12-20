@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:57:11Z"
   due_on: "2026-12-26"
+  block_reason: "executor reported incomplete: README の日英版と個票を更新したが、必須の通し確認とカタログ検証の終了確認が未完了。"
 ---
 
 # PJR-WQPF README の始め方が今の init と版の上げ方に合っていない

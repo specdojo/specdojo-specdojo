@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ygb8-command-reference-headings-register
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:48:17Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T03:08:33Z"
+  conclusion: register の章にサブコマンドごとの見出しを立て、説明を見出しの下にまとめた（見出し 8 → 17）。
   derived_from:
     - PJR-GQHB
   depends_on:

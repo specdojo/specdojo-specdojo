@@ -40,12 +40,38 @@ sac-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 
 | No  | 作業   | 担当   | 状態 | メモ |
 | --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| 1   | `sac-recipe`・`sac-template` を作る | BA | done | bac の recipe・template を目安に作成 |
+| 2   | sac-rulebook の recipe・template の欄と本文の「template 未整備」の記述を直す | BA | done | 欄を `specdojo:sac-recipe`・`specdojo:sac-template` に変更 |
+| 3   | 検査（lint:md・lint:fm・validate:schema・check:kata-column）と 2 件の grade | BA | open | executor はコマンド実行が承認待ちで止まり実行できなかった。検査は親の検証、grade はオーケストレーターが行う |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:docs/ja/specdojo/recipes/sac-recipe.md` と `cli:docs/ja/specdojo/templates/sac-template.md` を `draft` で作成した。章構成は sac-rulebook の本文要件に合わせ、規則は再定義していない。
+- sac-rulebook の `recipe`・`template` を作った型の id に直し、本文の「template 未整備のため」を削った。
+- sac-sample との照合: sample は概要に対応表、メモに「論点・影響する受入条件・当面の扱い」の表を持つ。template はこの形に合わせたため、食い違いはない。
+
+### 5.2. 大きさ
+
+| ファイル | `wc -c` | 目安（bac） |
+| -------- | ------- | ----------- |
+| `sac-recipe.md` | 6381 | `bac-recipe.md` 6228 |
+| `sac-template.md` | 2053 | `bac-template.md` 2185 |
+
+### 5.3. 残課題
+
+- 検査（`npm run lint:md`・`lint:fm`・`validate:schema`・`check:kata-column`）と prettier の整形は executor から実行できなかった。表の列幅は手で揃えたため、親の検証で崩れがあれば整形で直す。
+- 統合の後にオーケストレーターが 2 件を grade し、結果をここへ書く。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Added
+- 文案: システム受入条件仕様（SAC）の recipe と template を追加した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:sac-rulebook]]
+- [[specdojo:sac-recipe]]
+- [[specdojo:sac-template]]
+- [[specdojo:sac-sample]]

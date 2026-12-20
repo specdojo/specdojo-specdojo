@@ -40,12 +40,42 @@ mtp-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 
 | No  | 作業   | 担当   | 状態 | メモ |
 | --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| 1   | mtp-rulebook・sample・似た型の recipe/template を確認する | BA | done | pm-communication-plan の recipe・template を書き方の手本にした |
+| 2   | `mtp-recipe`・`mtp-template` を draft で作る | BA | done | cli の `docs/ja/specdojo/recipes/`・`templates/` |
+| 3   | mtp-rulebook の recipe・template の欄を直す | BA | done | `specdojo:mtp-recipe`・`specdojo:mtp-template` |
+| 4   | 検査を実行する | BA | done | `lint:md`・`lint:fm`・`validate:schema` とビルド済み CLI による同等の index 検査は通過。`check:kata-column` は親に委ねる |
+| 5   | 統合後に 2 件を grade する | オーケストレーター | open | executor は grade を起動できない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- cli に `specdojo:mtp-recipe`（status draft）と `specdojo:mtp-template`（status draft）を作った。rulebook の 9 章の順序に沿い、規則は再定義せず参照した。
+- mtp-rulebook の `recipe`・`template` を作った型の id に直した。
+- mtp-sample の章（1 概要（index）〜 9 関連ドキュメント）は template の章構成と食い違わない。
+
+### 5.2. 大きさ
+
+- `mtp-recipe.md`: 5002 バイト（似た型の `pm-communication-plan-recipe.md` は 5173 バイト）。
+- `mtp-template.md`: 2034 バイト（`pm-communication-plan-template.md` は 1765 バイト）。章が 9 つあり、表が 4 つあるため、目安をやや超える。
+
+### 5.3. 検査
+
+- `npm run lint:md`・`npm run lint:fm`・`npm run validate:schema`: 通過。
+- `node dist/specdojo.js build --only index` で `deliverables-reference.md` を再生成し、`node dist/specdojo.js index kata-column --check` は通過した。`npm run check:kata-column` は sandbox の IPC 制限で起動できず、親の検証に委ねる。
+
+### 5.4. 残課題
+
+- 統合後の grade（2 件）はオーケストレーターが行い、結果をここに書く。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Added
+- 文案: 移行テスト計画（mtp）の recipe と template を追加した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:mtp-rulebook]]
+- [[specdojo:mtp-recipe]]
+- [[specdojo:mtp-template]]
+- [[specdojo:mtp-sample]]

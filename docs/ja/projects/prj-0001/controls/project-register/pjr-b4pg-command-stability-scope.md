@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-b4pg-command-stability-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:52:39Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T05:40:46Z"
+  conclusion: stable の約束の範囲を書き、PJR-7FPT の決定どおり config・exec status/validate/plan・where・doctor を stable に上げた。
   derived_from:
     - PJR-YD67
   depends_on:

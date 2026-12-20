@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:03Z"
@@ -38,14 +38,28 @@ dmd-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                          | 担当 | 状態 | メモ                                                               |
+| --- | ------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------ |
+| 1   | `dmd-recipe` を作る（cli の `docs/ja/specdojo/recipes/`）     | BA   | done | draft                                                              |
+| 2   | `dmd-template` を作る（cli の `docs/ja/specdojo/templates/`） | BA   | done | draft                                                              |
+| 3   | dmd-rulebook の recipe・template の欄を直す                   | BA   | done | `specdojo:dmd-recipe`・`specdojo:dmd-template`                     |
+| 4   | 検査（lint:md・lint:fm・validate:schema・check:kata-column）  | BA   | done | 通過。check:kata-column は参照表の dmd の行を直して通した          |
+| 5   | 統合後の 2 件の grade                                         | BA   | open | executor は grade を起動できない。統合後にオーケストレーターが行う |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 作成: cli の `docs/ja/specdojo/recipes/dmd-recipe.md` と `docs/ja/specdojo/templates/dmd-template.md`（いずれも draft）。rulebook の `recipe`・`template` の欄を `specdojo:dmd-recipe`・`specdojo:dmd-template` に直した。参照表 `deliverables-reference.md` の dmd の行に te・re を足した（`check:kata-column` の stale 解消）。
+- 大きさ（`wc -c`）: recipe 約 12000 バイト、template 約 3900 バイト。似た型の cpd は recipe 8754・template 6440。recipe が大きいのは、rulebook の章が 10 あり、各章に問いとコツを置いたため。template は表と記入欄だけで小さい。
+- sample との整合: `dmd-sample` の章構成（10 章の見出し・表の列）は template と食い違わない。見出しの `（_TERM_）` は sample の `（credit-data）` に対応する。
+- 検査: lint:md・lint:fm・validate:schema は通過。check:kata-column は上の直しで通過。
+- grade: 統合後にオーケストレーターが 2 件を実施する（結果は未記入）。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Added
+- 文案: データ移行設計（対象別）の recipe と template（`dmd-recipe`・`dmd-template`）を追加した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:dmd-rulebook|データ移行設計 作成ルール]]
+- [[specdojo:dmd-sample|データ移行設計 sample]]

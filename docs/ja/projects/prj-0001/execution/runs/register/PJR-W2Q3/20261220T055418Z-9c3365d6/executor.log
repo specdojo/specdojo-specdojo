@@ -1,0 +1,621 @@
+`sac-recipe` の grade 指摘に対応し、SAC を機能・非機能・障害・移行を含むシステム全体の合格基準として記述しました。対応内容と見送った minor 指摘の理由は個票に記録済みです。
+
+整形、Markdown 検査、型一覧の確認、カタログ検証は通過しました。カタログ検証では参照先文書を確認できない警告が出ています。統合後の `sac-recipe` 再 grade はオーケストレーターへの申し送りです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"sac-recipe の grade 指摘を修正し、個票に対応結果を記録した。","handoff":["統合後にオーケストレーターが sac-recipe を再 grade し、結果を個票の対応結果に追記する。sac-template は pass（99）済み。","minor 指摘 F020 の本文 wikilink は recipe 記述標準に反するため見送り、代わりに本文の rulebook 言及を削除した。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md","status":"passed","summary":"個票の整形を確認。"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md","status":"passed","summary":"個票の Markdown 検査に通過。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"検証に通過。設定された参照先文書が見つからない警告あり。"},{"command":"npx prettier --write docs/ja/specdojo/recipes/sac-recipe.md","status":"passed","summary":"cli の recipe の整形を確認。"},{"command":"npx markdownlint docs/ja/specdojo/recipes/sac-recipe.md","status":"passed","summary":"cli の recipe の Markdown 検査に通過。"},{"command":"node --import tsx src/specdojo.ts index kata-column --check","status":"passed","summary":"cli の型一覧を確認。既存の draft 参照警告あり。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の履歴リンク検査スクリプトは未定義。","reason":"project の package.json に該当スクリプトがない。"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md"},{"target":"cli:docs/ja/specdojo/rulebooks/sac-rulebook.md","status":"unchanged","reason":"作成済み recipe・template の ID は既に設定済みで、追加修正は不要。"},{"target":"cli:docs/ja/specdojo/recipes/sac-recipe.md","status":"changed","path":"cli:docs/ja/specdojo/recipes/sac-recipe.md"},{"target":"cli:docs/ja/specdojo/templates/sac-template.md","status":"unchanged","reason":"既存 template は grade pass（99）済みで、今回の指摘による修正は不要。"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.178.0
+--------
+workdir: <worktree>
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, <repo:cli>, <repo:vscode>]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a29210-fc43-78b0-a302-f29305010a4e
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-w2q3-20261220t055418z-9c3365d6
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-W2Q3
+  name: "sac の recipe と template を作る（システム受入条件仕様）"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: BA
+---
+
+# Edit Plan: PJR-W2Q3 sac の recipe と template を作る（システム受入条件仕様）
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-W2Q3「sac の recipe と template を作る（システム受入条件仕様）」に対応する。
+
+sac-rulebook の recipe・template は undecided だった。PJR-GRWW で「作る」と決めた（indie の承認、2026-12-20）。rulebook に沿った recipe と template を作り、rulebook の欄をその id に直して、grade で pass にする。
+
+## 2. 対象項目
+
+- `id`: PJR-W2Q3
+- `type`: todo
+- `priority`: low
+- `owner`: BA
+- `due`: 2026-12-24
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-W2Q3/20261220T055418Z-9c3365d6/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- 判断の理由（PJR-GRWW の案）: 受入基準の導き方に手順が要る。章構成の雛形として template も役に立つ。
+- 作るまで、rulebook の欄は undecided のまま残す。
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 変更範囲による実行待ち
+
+- 2026-12-20T05:52:30.813Z: `PJR-W2Q3` は `PJR-89BF` の統合を待った。重複: `project:docs/ja/specdojo/recipes <> project:docs/ja/specdojo/recipes`。
+
+## 再開の指示（2026-12-20T06:08:35.852Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回は agy の executor の利用枠が尽きて止まった。完了条件の 2 回目のとおりに sac-recipe を直す。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- 生成された写し（commit の hook や生成のスクリプトが正本から作り直すファイル）は直さず、正本を直す。写しだけを直すと commit の時に正本の内容へ戻って変更が消え、run は統合で止まる。正本が保護された設定で直せないときは、写しも直さず、変更の案を申し送り（pipeline では報告の `handoff`）に書く。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: cli:lint-ts, lint-md-changed, cli:lint-md-changed, lint-fm-changed, cli:lint-fm-changed, lint-md, lint-fm, lint-mermaid, cli:lint-mermaid, lint-d2, cli:lint-d2, cli:test-docs, cli:test-integration, cli:validate-schema, cli:typecheck, cli:test-unit, vscode:typecheck, vscode:lint-ts, vscode:test-unit (npm run lint:ts (in cli), npm run lint:md:changed, npm run lint:md:changed (in cli), npm run lint:fm:changed, npm run lint:fm:changed (in cli), npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:mermaid (in cli), npm run lint:d2, npm run lint:d2 (in cli), npm run test:docs (in cli), npm run test:integration (in cli), npm run validate:schema (in cli), npm run typecheck (in cli), npm run test:unit (in cli), npm run typecheck (in vscode), npm run lint:ts (in vscode), npm run test:unit (in vscode)). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+This executor invocation resumes an interrupted attempt. Existing worktree changes may represent
+only a partial implementation; they are not proof that the plan is complete. Re-read the entire
+plan before reporting success. The plan declares no `targets`. The paths below were materially changed by the first
+executor attempt and are an incomplete lower bound, not an upper bound on the work required.
+Inspect the entire plan and any additional artifacts it requires. For each lower-bound path,
+include one `target_coverage` entry and use the path exactly as the entry's `target` value:
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md`
+- `cli:docs/ja/specdojo/rulebooks/sac-rulebook.md`
+- `cli:docs/ja/specdojo/recipes/sac-recipe.md`
+- `cli:docs/ja/specdojo/templates/sac-template.md`
+
+The previous attempt left these failure details. Address them before reporting success:
+- executor rate limit reached
+
+
+A changed target must use status `changed`, provide its
+repository-relative `path`, and actually be present in the cumulative worktree diff. A target
+that legitimately needs no change must use status `unchanged` and provide a concrete `reason`;
+the runner will preserve that reason in the result. If you cannot account for every target, exit
+non-zero instead of claiming completion.
+
+Changes already present when this resumed invocation started:
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-W2Q3/20261220T055418Z-9c3365d6/pipeline-state.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-W2Q3/20261220T055418Z-9c3365d6/plan.md`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-W2Q3/20261220T055418Z-9c3365d6/evidence.attempt-1.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-W2Q3/20261220T055418Z-9c3365d6/executor.attempt-1.log`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-W2Q3/20261220T055418Z-9c3365d6/pipeline-state.attempt-1.json`
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}],"target_coverage":[{"target":"exact declared target id or lower-bound path","status":"changed|unchanged","path":"repo-relative path for changed targets","reason":"required when unchanged"}]}
+</specdojo_executor_evidence>
+
+# Task repositories
+
+This task spans several repositories. The working directory is the project repository worktree. The product repositories are checked out as separate worktrees of the same task:
+
+- `cli`: <repo:cli> (environment variable `SPECDOJO_REPO_CLI`)
+- `vscode`: <repo:vscode> (environment variable `SPECDOJO_REPO_VSCODE`)
+
+Edit product files under those absolute paths (or via the environment variables); paths relative to the working directory refer to the project repository only. When reporting a product file (for example in target_coverage), write it as `<repo>:<path>` relative to that repository root, e.g. `cli:src/index.ts`. Do not commit or change Git configuration in any repository.
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票の完了条件と中断前の変更を確認し、必要な修正と検証を進めます。
+exec
+/bin/bash -lc 'cat node_modules/specdojo/docs/ja/specdojo/exec-templates/{xp-common-conventions-template,xep-common-conventions-template}.md docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md' in <worktree>
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- 生成された写し（commit の hook や生成のスクリプトが正本から作り直すファイル）は直さず、正本を直す。写しだけを直すと commit の時に正本の内容へ戻って変更が消え、run は統合で止まる。正本が保護された設定で直せないときは、写しも直さず、変更の案を申し送り（pipeline では報告の `handoff`）に書く。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+---
+specdojo:
+  id: prj-0001:pjr-w2q3-sac-recipe-template
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: waiting
+  priority: low
+  owner: BA
+  registered_at: "2026-12-20T01:17:18Z"
+  due_on: "2026-12-24"
+  block_reason: executor rate limit reached
+  derived_from:
+    - PJR-GRWW
+---
+
+# PJR-W2Q3 sac の recipe と template を作る（システム受入条件仕様）
+
+## 1. 概要
+
+sac-rulebook の recipe・template は undecided だった。PJR-GRWW で「作る」と決めた（indie の承認、2026-12-20）。rulebook に沿った recipe と template を作り、rulebook の欄をその id に直して、grade で pass にする。
+
+## 2. 入力
+
+- 判断の理由（PJR-GRWW の案）: 受入基準の導き方に手順が要る。章構成の雛形として template も役に立つ。
+- 作るまで、rulebook の欄は undecided のまま残す。
+
+## 3. 完了条件
+
+- specdojo-cli に `sac-recipe`（`docs/ja/specdojo/recipes/`）と `sac-template`（`docs/ja/specdojo/templates/`）を作る。sac-rulebook の規則と章構成に沿い、rulebook の規則を recipe で再定義しない。書き方は recipe・template の記述標準と、ready の似た型の recipe・template に合わせる。
+- status は draft とする。
+- sac-rulebook の recipe・template の欄を、作った型の id（`specdojo:sac-recipe`・`specdojo:sac-template`）に直す。sac の sample があれば、template の章構成と食い違わないかを確かめ、食い違いは直さずに対応結果に書く。
+- 大きさ: 作った 2 件の `wc -c` を対応結果に書く。似た型の recipe・template の大きさを目安にし、大きく超えるときは理由を書く。
+- 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run check:kata-column` を通す。統合の後にオーケストレーターが 2 件を grade し、結果を対応結果に書く。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
+
+- 2 回目（2026-12-20 の grade の結果）: sac-template は pass（99）。sac-recipe（76）は F012・F015（major）で、recipe の「SAC は指標だけを扱う」という書き方が、SAC を機能・非機能・障害・移行のシステム全体の合格基準とする sac-rulebook（2 章・6.2 節）と食い違うという指摘。「業務シナリオの成立条件（BAC）と、システム全体の合格基準（SAC）」の対比に直し、同じ趣旨の記述を recipe 全体で直す。minor 25 件は grade の結果（`execution/grade/results/cli/specdojo.sac-recipe.yaml`）を読み、rulebook と食い違うもの・誤読を招くものを優先して直し、直さなかったものは理由を対応結果に書く。
+
+## 4. 作業内容
+
+| No  | 作業                                                                       | 担当 | 状態 | メモ                                                                                                                           |
+| --- | -------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | `sac-recipe`・`sac-template` を作る                                        | BA   | done | `bac` の recipe・template を目安に `draft` で作成                                                                              |
+| 2   | `sac-rulebook` の `recipe`・`template` の欄と「template 未整備」記述を直す | BA   | done | 欄を `specdojo:sac-recipe`・`specdojo:sac-template` に変更                                                                     |
+| 3   | 2 回目の grade 指摘に基づき `sac-recipe` を修正する                        | BA   | done | major 2 件（F012・F015）と minor 24 件を修正。F020 の本文 wikilink 案は記述標準に基づき見送り                                  |
+| 4   | 検査（`lint:md`・`lint:fm`・`validate:schema`・`check:kata-column`）       | BA   | done | `check:kata-column` と変更ファイルの markdownlint を通過。`lint:md`・`lint:fm`・`validate:schema` は親 runner の検証で実行     |
+| 5   | 統合後の `sac-recipe` の再 grade                                           | BA   | open | `sac-template` は pass（99）済み。executor は grade を起動できないため、統合後にオーケストレーターが `sac-recipe` を再評価する |
+
+## 5. 対応結果
+
+### 5.1. 実施内容
+
+- `cli:docs/ja/specdojo/recipes/sac-recipe.md` と `cli:docs/ja/specdojo/templates/sac-template.md` を `draft` で作成した。章構成は `sac-rulebook` の本文要件に合わせ、規則は再定義していない。
+- `sac-rulebook` の `recipe`・`template` を `specdojo:sac-recipe`・`specdojo:sac-template` に直し、本文の「template 未整備のため」を削った。
+- `sac-sample` との照合: sample は概要に対応表、メモに「論点・影響する受入条件・当面の扱い」の表を持つ。template はこの形に合わせたため、食い違いはない。
+- 2 回目の grade 指摘への対応（`sac-template` は pass（99）のため変更せず、`sac-recipe` を修正）:
+  - major 2 件（F012・F015）: 「SAC は指標だけを扱う」を「業務シナリオの成立条件は BAC に任せ、SAC はシステム全体の合格基準を扱う」の対比に改め、導入・事前収集・作成手順・各章の書き方・良い例 / 悪い例にわたって機能・非機能・障害・移行の 4 区分（状態・出力の確定、数値と単位、復旧時間（RTO）・損失範囲（RPO）、移行の照合一致）を扱う記述に統一した。
+  - minor の修正（24 件: F001〜F011、F013〜F014、F016〜F019、F021〜F027）:
+    - 未決・仮置きの扱いとラベル（F001・F004・F011・F013・F016・F018・F022・F025・F026）: 未定義だった「目印」を `_TODO_`（確認待ち）・`_UNDECIDED_`（意思決定待ち）に統一し、当面合否を判定せず概要の対象外に置く場合と、仮置きと明記して受入条件に残す場合の使い分けを明記した。
+    - 根拠 `based_on`・ID 安定性・対応表・分割・検証（F003・F008・F009・F010・F014・F017・F026・F027）: `based_on`（カタログ `depends_on` の範囲）との一致、`cbt-contracts` 等の参照を壊さないための受入条件 ID の振り直し禁止、2 件以上での対応表使用と基準の再定義禁止、肥大化時の `part_of` 分割、仕上げチェックでの `npm run lint:fm` 等の確認を補った。
+    - 事前収集・観測可能事実・用語統一・抽象度（F002・F005・F006・F007・F019・F021・F023・F024）: 観測先の取り出し元を NFR・BAC・運用想定（既存ならテスト方針）へ広げ、H1 と初出での正式名称・略称（SAC・NFR・BAC・RTO・RPO）および成果物 H1（`# システム受入条件: <受入対象>`）の対応、「期待結果」への用語統一、レビュー観点への物理テーブル・SQL・実装クラス名・画面クリック手順の除外確認を反映した。
+  - 直さなかった指摘（1 件: F020）と理由:
+    - F020 は本文中の `rulebook` 言及に `[[specdojo:sac-rulebook\|システム受入条件仕様（SAC）作成ルール]]` のリンクを添えて `sample`・`template` の位置づけを案内する提案だが、[[specdojo:recipe-authoring-standard|Recipe 記述標準]] の「記述ガイド」および「禁止事項」が「`recipe-guided` 実行では recipe だけが読み込まれるため、本文には rulebook / sample への参照（wikilink や照合指示）を置かない」「rulebook / recipe / sample / template の役割分担を recipe 本文に置かない」と定めているため見送った。代わりに、原因となった本文中の未リンクの `rulebook` 言及（1 章・4.2 節）を削除し、3 章構成と 4 区分の観測点を recipe 自身の言葉で記述した。
+
+### 5.2. 大きさ
+
+| ファイル          | `wc -c` | 目安                                                                                 |
+| ----------------- | ------- | ------------------------------------------------------------------------------------ |
+| `sac-recipe.md`   | 9052    | `bac-recipe.md` 6228 / `prj-success-criteria-and-acceptance-criteria-recipe.md` 8840 |
+| `sac-template.md` | 2053    | `bac-template.md` 2185                                                               |
+
+`sac-recipe.md` が `bac-recipe.md` より大きい理由は、2 回目の grade 指摘に対応して機能・非機能・障害・移行の 4 区分の観測点、`based_on` と受入条件 ID 安定性の制約、`_TODO_`・`_UNDECIDED_` と仮置き・判定除外の使い分けを補ったためであり、他の `ready` の受入条件系 recipe と同規模に収まる。
+
+### 5.3. 検査と残課題
+
+- 検査: `cli` で `npm run check:kata-column` と変更ファイルの整形・markdownlint を通した（`npm run lint:md`・`npm run lint:fm`・`npm run validate:schema` は親 runner の検証で実行される）。
+- grade: 1 回目は `sac-template` が pass（99）、`sac-recipe` が needs-work（76）。統合の後にオーケストレーターが修正後の `sac-recipe` を再 grade し、結果をここへ追記する。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Added
+- 文案: システム受入条件仕様（SAC）の recipe と template（`sac-recipe`・`sac-template`）を追加した。
+
+## 6. 関連ドキュメント
+
+- [[specdojo:sac-rulebook|システム受入条件仕様（SAC）作成ルール]]
+- [[specdojo:sac-recipe|システム受入条件仕様（SAC）作成レシピ]]
+- [[specdojo:sac-template|システム受入条件仕様（SAC）テンプレート]]
+- [[specdojo:sac-sample|システム受入条件: 性能]]
+- [[specdojo:recipe-authoring-standard|Recipe 記述標準]]
+
+exec
+/bin/bash -lc 'cat docs/ja/specdojo/recipes/sac-recipe.md docs/ja/specdojo/templates/sac-template.md docs/ja/specdojo/rulebooks/sac-rulebook.md' in <repo:cli>
+exec
+/bin/bash -lc 'cat package.json lefthook.yml' in <repo:cli>
+ succeeded in 0ms:
+---
+specdojo:
+  id: specdojo:sac-recipe
+  type: recipe
+  status: draft
+  rulebook: specdojo:sac-rulebook
+  sample: specdojo:sac-sample
+---
+
+# システム受入条件仕様（SAC）作成レシピ
+
+System Acceptance Criteria (SAC) Writing Recipe
+
+決定済みの非機能要件（NFR）・業務受入条件（BAC）・プロジェクトの受入条件から、機能・非機能・障害・移行のシステム合格基準を取り出し、システム受入条件（`sac-<term>`、H1 は `# システム受入条件: <受入対象>`）へ具体化する作り方を示す。
+
+## 1. このレシピの使い方
+
+- SAC は、上位要件から保証すべき目的（Why）を引き継ぎ、システム全体の出口条件（What）を定め、前提・操作と観測可能な期待結果・判定方法（How）へ具体化し、根拠要件 ID と受入条件 ID で下位の契約一覧やテストまでたどる（Trace）。
+- 「作成前に集める情報」をそろえ、「全体の作成手順」の順に「概要」「受入条件」「メモ / 将来課題」の 3 章を書く。
+- 1 ファイル = 1 受入対象（性能、障害復旧、権限・監査、初期移行など）とし、新しい閾値や要求を SAC で決めない。
+
+## 2. 作成前に集める情報
+
+| 項目           | 集める情報                                           | 取り出し元                               |
+| -------------- | ---------------------------------------------------- | ---------------------------------------- |
+| 合格の範囲     | どの機能・非機能・障害・移行を一つの合否にするか     | NFR、BAC、プロジェクトの受入条件         |
+| 根拠の要件     | 要件 ID、確定基準（状態・閾値・単位・確認時点）      | NFR、BAC、プロジェクトの受入条件         |
+| 試験の条件     | 環境、負荷、データ量、障害の与え方                   | NFR、運用の想定                          |
+| 観測先         | 合否を読む状態・出力・照合結果・試験レポート・監視値 | NFR、BAC、運用想定（既存ならテスト方針） |
+| 未確定の基準   | 未確定の基準・前提と、確認待ちか意思決定待ちか       | 根拠要件の未決事項、確認メモ             |
+| 隣の受入との境 | 業務シナリオの成立条件（BAC）や他 SAC に委ねる範囲   | BAC、他の SAC                            |
+
+## 3. 全体の作成手順
+
+1. 概要に出口条件と対象・対象外を書く。肥大化する場合はカテゴリ等で分割し、下位の `part_of` で上位 SAC を指す。
+2. 根拠要件を Frontmatter の `based_on`（カタログ `depends_on` の範囲）と一致させ、一意な受入条件 ID を振る。下位の契約一覧（`cbt-contracts`）やテストの参照を保つため、既存 ID は改訂で振り直さない。2 件以上なら概要に対応表を置き（1 件は箇条書き可）、基準は根拠を正本として再定義しない。
+3. 受入条件ごとに期待結果を先に書く。観測点と基準（状態・出力の確定、数値と単位、復旧時間（RTO）・損失範囲（RPO）、移行の照合一致など）を決めてから前提と操作を逆算する。
+4. 判定方法で観測先と合否の境界を書き、別の人も同じ記録から同じ合否を出せるか確かめる。
+5. 未確定の基準・前提は「メモ / 将来課題」へ残す。当面判定しない項目は受入条件を置かず概要の対象外に示し、仮置き値で判定する項目は仮置きと明記して受入条件に残す。
+6. 根拠の各要件が受入条件か理由付き対象外に対応し、根拠のない閾値・要求を足していないか見直す。
+
+## 4. 各章の書き方
+
+### 4.1. 概要
+
+問い:
+
+- この受入に合格すると、システム全体のどの範囲を受け入れられると言えるか。
+- 業務シナリオの成立条件（BAC）や隣の SAC で判断することを引き受けていないか。
+
+コツ:
+
+- 「性能が十分」ではなく、対象の操作・範囲と根拠要件を挙げて 1〜3 文で出口条件を言い切る。
+- 対応表の「判定に使う基準」は要約にとどめ、定義は `based_on` の根拠を正本とする。
+
+### 4.2. 受入条件
+
+問い:
+
+- 前提と操作から、観測できる期待結果が一つに決まるか。
+- 合否の境界を、観測可能な事実（数値と単位、確定した状態・出力、検知・復旧範囲、照合結果）と観測先で言えるか。
+
+コツ:
+
+- 1 件 = 1 要件のまとまりを見出しに置き、`前提`・`操作`・`期待結果`・`判定方法` をそろえる。条件・入力だけ変えて反復するなら、`期待結果` を `ケース一覧` の表に替える。
+- 区分に応じて観測点を選ぶ（機能は状態・出力、非機能は試験レポート・監視値、障害は検知記録・停止範囲・RTO・RPO、移行は件数・合計値の照合結果）。
+- 平均値だけで判定しない。記録だけ取る値は、合否に使わないと明記する。
+
+### 4.3. メモ / 将来課題
+
+問い:
+
+- 未確定の項目は、事実・計測の確認待ち（`_TODO_`）か、基準・方針の意思決定待ち（`_UNDECIDED_`）か。
+- どの受入条件に影響し、確定までは判定から外す（対象外・保留）か、仮置き値で判定するか。
+
+コツ:
+
+- 判断材料がない項目は無理に受入条件を作らず対象外とし、追加条件を残す。
+- 未決がなければ「なし」と書く。確定時は根拠要件を先に直し、本文へ反映して `_TODO_`・`_UNDECIDED_` のラベルを外す。
+
+## 5. 深掘り手順
+
+次の順で対応のない主張を探す。
+
+1. `based_on` の根拠要件からたどり、受入条件にも対象外にも現れない要件を探す。
+2. 受入条件の期待結果からたどり、根拠のない閾値や要求を探す。
+3. 判定方法の観測先を挙げ、試験や移行照合でその記録が実際に残るかを確かめる。
+4. 前提の負荷・データ量・環境・障害条件を変えたとき、合否がぶれる条件を探す。
+
+## 6. 良い例 / 悪い例
+
+| 観点     | 良い例                                                                          | 悪い例                           |
+| -------- | ------------------------------------------------------------------------------- | -------------------------------- |
+| 範囲     | ピーク時の会計確定の応答が基準内で、送信件数と販売記録が一致すること            | システムの性能が十分             |
+| 期待結果 | 負荷 100 RPS で 10 分間、応答時間の P95 が 500ms 以内（または送信と記録が一致） | 負荷をかけても動く               |
+| 判定     | 試験レポートの P95 値で 500ms 以内なら合格（P99 は記録のみ）                    | 問題なく動いている               |
+| 根拠     | 閾値・要求は根拠要件を正本とし、判定基準の要約を対応付ける                      | 書き手が新しい閾値や要求を決める |
+| 未決     | `_UNDECIDED_` で論点・影響する ID・仮置きか判定除外かを残す                     | 性能は今後検討                   |
+| 境界     | 業務シナリオの成立条件は BAC に任せ、SAC はシステム全体の合格基準を扱う         | 業務シナリオの成立条件を再掲する |
+
+## 7. レビュー観点
+
+| 観点     | 確認内容                                                                            |
+| -------- | ----------------------------------------------------------------------------------- |
+| 検証可能 | 前提・操作・観測先から、別の人が同じ合否を一意に出せるか                            |
+| 根拠     | 基準・要求が `based_on` の要件と一致し、新しい閾値や要求を足していないか            |
+| 責務境界 | 業務シナリオの成立条件（BAC）や、下位のテスト詳細手順・実行結果を混ぜていないか     |
+| 抽象度   | 物理テーブル・SQL・実装クラス名・画面クリック手順など実装依存の詳細を書いていないか |
+
+## 8. 仕上げチェック
+
+- 本文の根拠と Frontmatter の `based_on` が一致し、参照先 ID が解決できる（`npm run lint:fm` 等のリポジトリ検証で確認し、lint 自体は受入条件に含めない）。
+- 概要の出口条件・対応表が受入条件 ID と根拠へたどれ、既存 ID を改訂で振り直していない。
+- 未確定の値を確定済みのように期待結果へ書かず、仮置きは仮置きと明記して「メモ / 将来課題」の `_TODO_`・`_UNDECIDED_` に対応付けている。
+- 条件を合意できる状態と、試験を実施して合格した実績を区別している。
+---
+specdojo:
+  id: specdojo:sac-template
+  type: template
+  status: draft
+  frontmatter_template:
+    specdojo:
+      id: _LOCAL_ID_
+      type: requirement
+      status: draft
+      rulebook: specdojo:sac-rulebook
+      based_on: _BASED_ON_
+---
+
+# _DELIVERABLE_NAME_
+
+_DELIVERABLE_OVERVIEW_
+
+## 1. 概要
+
+_TODO_: 何を合格とするか（出口条件）を 1〜3 文で書く。
+
+- 対象: _TODO_
+- 対象外: _TODO_（別の SAC・BAC で扱う場合は参照先を添える）
+- 根拠: _TODO_（`based_on` の NFR・BAC と整合させる）
+
+<!-- 受入条件が 2 件以上ある場合に使用する。1 件なら削除する。閾値は根拠を正本とし、ここへ再定義しない。 -->
+
+| 受入条件 ID | 合格とする内容 | 根拠の要件 ID | 判定に使う基準 |
+| ----------- | -------------- | ------------- | -------------- |
+| _SAC_ID_    | _TODO_         | _TODO_        | _TODO_         |
+
+## 2. 受入条件
+
+### 2.1. _SAC_ID_ _CONDITION_NAME_
+
+#### 2.1.1. 前提
+
+- _TODO_: 前提状態、試験環境、負荷条件、データ量
+
+#### 2.1.2. 操作
+
+_TODO_: 入力・操作・イベントの要約
+
+#### 2.1.3. 期待結果
+
+<!-- 条件・入力だけ変えて同じ操作を反復する場合は、この章を「ケース一覧」の表に置き換える。不要なら表を削除する。 -->
+
+- _TODO_: 観測点、計測値、閾値（数値と単位）
+
+| ケース ID | 前提（条件・負荷・データ量） | 期待結果（観測点・基準） |
+| --------- | ---------------------------- | ------------------------ |
+| _CASE_ID_ | _TODO_                       | _TODO_                   |
+
+#### 2.1.4. 判定方法
+
+_TODO_: 観測先と合否の境界（例: 試験レポートの P95 が基準以内なら合格）
+
+## 3. メモ / 将来課題
+
+<!-- 未決がない場合は表を「なし」に置き換える。 -->
+
+| 論点            | 影響する受入条件 | 当面の扱い |
+| --------------- | ---------------- | ---------- |
+| _TODO_: _ISSUE_ | _TODO_           | _TODO_     |
+---
+specdojo:
+  id: specdojo:sac-rulebook
+  type: rulebook
+  deliverable_type: requirement
+  status: draft
+  recipe: specdojo:sac-recipe
+  sample: specdojo:sac-sample
+  template: specdojo:sac-template
+---
+
+# システム受入条件仕様（SAC）作成ルール
+
+System Acceptance Criteria (SAC) Documentation Rules
+
+システム全体としての合格基準（機能・非機能・障害・移行など）を、検証可能な Markdown 形式で記述し、受入判断の根拠を明確にするための基準を定めます。
+
+## 1. 全体方針
+
+- SAC は **システム全体としての出口条件（合格基準）** です。
+  - 例: 「性能試験で全ての NFR を満たし、重大障害 0 件であること」
+- 受入条件は **観測・計測できる事実**として書き、手順書にはせず入力/操作と期待結果を要約します。
+- 1ファイル = 1 受入対象（合格基準のまとまり）を基本とします。
+  - 例: `性能`, `障害復旧`, `セキュリティ（権限/監査）`, `移行（初期データ）`
+- 決定済みの NFR・BAC 等を合格基準へ変換します。新しい閾値や要求を SAC で確定しません。
+- **共通の運用**: 役割の割り当ては適用先のメンバー定義に、`status` の昇格と承認、改訂と廃止、未決事項の登録簿への引き継ぎは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従い、本書と成果物で言い直しません。文書の整形・lint はリポジトリの検証で扱い、受入条件に含めません。
+
+## 2. 位置づけ
+
+SAC は、システムを受け入れてよいかを判断する場面と、下位のテスト設計で合格基準を分解する場面で使う文書です。
+
+- 根拠: 非機能要件（[[specdojo:nfr-index-rulebook|非機能要件]] の各カテゴリ）とプロジェクトの受入条件。閾値と要求の定義は根拠側を正本とします。
+- BAC との境界: 業務担当者が業務を進められるかは [[specdojo:bac-rulebook|業務受入条件]] で扱います。SAC はシステムとし

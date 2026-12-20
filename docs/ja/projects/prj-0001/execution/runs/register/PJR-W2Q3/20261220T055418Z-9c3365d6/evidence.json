@@ -4,11 +4,11 @@
   "run_id": "PJR-W2Q3-20261220T055418Z-9c3365d6",
   "stage": {
     "role": "executor",
-    "actor": "carbon-executor",
-    "status": "rate_limited",
-    "started_at": "2026-12-20T05:55:30.678Z",
-    "completed_at": "2026-12-20T06:06:55.402Z",
-    "exit_code": 3,
+    "actor": "terra-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-20T06:08:35.879Z",
+    "completed_at": "2026-12-20T06:09:23.052Z",
+    "exit_code": 0,
     "attempts": 1
   },
   "changes": [
@@ -21,29 +21,255 @@
       "status": "M"
     }
   ],
-  "attempt_changes": [
-    {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md",
-      "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/specdojo/recipes/sac-recipe.md",
-      "status": "M"
-    }
-  ],
+  "attempt_changes": [],
   "diff_summary": {
     "files_changed": 2,
-    "summary": ".../pjr-w2q3-sac-recipe-template.md                | 53 ++++++++++++++--------\n .../20261220T055418Z-9c3365d6/pipeline-state.json  | 10 ++--\n 2 files changed, 38 insertions(+), 25 deletions(-)\n[cli]\ndocs/ja/specdojo/recipes/sac-recipe.md | 107 +++++++++++++++++----------------\n 1 file changed, 55 insertions(+), 52 deletions(-)"
+    "summary": ".../pjr-w2q3-sac-recipe-template.md                | 53 ++++++++++++++--------\n .../20261220T055418Z-9c3365d6/pipeline-state.json  | 32 ++++++-------\n .../PJR-W2Q3/20261220T055418Z-9c3365d6/plan.md     |  6 +++\n 3 files changed, 55 insertions(+), 36 deletions(-)\n[cli]\ndocs/ja/specdojo/recipes/sac-recipe.md | 107 +++++++++++++++++----------------\n 1 file changed, 55 insertions(+), 52 deletions(-)"
   },
-  "validations": [],
-  "final_message": "",
-  "block_reason": "executor rate limit reached",
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md",
+      "status": "passed",
+      "summary": "個票の整形を確認。"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md",
+      "status": "passed",
+      "summary": "個票の Markdown 検査に通過。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "検証に通過。設定された参照先文書が見つからない警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/specdojo/recipes/sac-recipe.md",
+      "status": "passed",
+      "summary": "cli の recipe の整形を確認。"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/specdojo/recipes/sac-recipe.md",
+      "status": "passed",
+      "summary": "cli の recipe の Markdown 検査に通過。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts index kata-column --check",
+      "status": "passed",
+      "summary": "cli の型一覧を確認。既存の draft 参照警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "project の履歴リンク検査スクリプトは未定義。",
+      "reason": "project の package.json に該当スクリプトがない。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: specdojo:sac-recipe\n  type: recipe\n  status: draft\n  rulebook: specdojo:sac-rulebook\n  sample: specdojo:sac-sample\n---\n\n# システム受入条件仕様（SAC）作成レシピ\n\nSystem Acceptance Criteria (SAC) Writing Recipe\n\n決定済みの非機能要件（NFR）・業務受入条件（BAC）・プロジェクトの受入条件から、機能・非機能・障害・移行のシステム合格基準を取り出し、システム受入条件（`sac-<term>`、H1 は `# システム受入条件: <受入対象>`）へ具体化する作り方を示す。\n\n## 1. このレシピの使い方\n\n- SAC は、上位要件から保証すべき目的（Why）を引き継ぎ、システム全体の出口条件（What）を定め\n… output omitted …\n|\n| 検証可能 | 前提・操作・観測先から、別の人が同じ合否を一意に出せるか |\n| 根拠 | 基準・要求が `based_on` の要件と一致し、新しい閾値や要求を足していないか |\n| 責務境界 | 業務シナリオの成立条件（BAC）や、下位のテスト詳細手順・実行結果を混ぜていないか |\n| 抽象度 | 物理テーブル・SQL・実装クラス名・画面クリック手順など実装依存の詳細を書いていないか |\n\n## 8. 仕上げチェック\n\n- 本文の根拠と Frontmatter の `based_on` が一致し、参照先 ID が解決できる（`npm run lint:fm` 等のリポジトリ検証で確認し、lint 自体は受入条件に含めない）。\n- 概要の出口条件・対応表が受入条件 ID と根拠へたどれ、既存 ID を改訂で振り直していない。\n- 未確定の値を確定済みのように期待結果へ書かず、仮置きは仮置きと明記して「メモ / 将来課題」の `_TODO_`・`_UNDECIDED_` に対応付けている。\n- 条件を合意できる状態と、試験を実施して合格した実績を区別している。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 647 file(s), 136 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 110 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 647 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 8ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schem\n… output omitted …\n.70s (transform 53%, tests 31%, import 14%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.19.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.19.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-w2q3-sac-recipe-template.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/specdojo/rulebooks/sac-rulebook.md",
+      "status": "unchanged",
+      "reason": "作成済み recipe・template の ID は既に設定済みで、追加修正は不要。"
+    },
+    {
+      "target": "cli:docs/ja/specdojo/recipes/sac-recipe.md",
+      "status": "changed",
+      "path": "cli:docs/ja/specdojo/recipes/sac-recipe.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/specdojo/templates/sac-template.md",
+      "status": "unchanged",
+      "reason": "既存 template は grade pass（99）済みで、今回の指摘による修正は不要。"
+    }
+  ],
+  "final_message": "sac-recipe の grade 指摘を修正し、個票に対応結果を記録した。",
+  "completion_status": "complete",
+  "handoff": [
+    "統合後にオーケストレーターが sac-recipe を再 grade し、結果を個票の対応結果に追記する。sac-template は pass（99）済み。",
+    "minor 指摘 F020 の本文 wikilink は recipe 記述標準に反するため見送り、代わりに本文の rulebook 言及を削除した。"
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W2Q3/20261220T055418Z-9c3365d6/executor.log",
-      "bytes": 644,
-      "truncated": false
+      "bytes": 65536,
+      "truncated": true
     }
   ]
 }

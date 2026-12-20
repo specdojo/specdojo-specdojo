@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-20T14:50:21.755Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- README の手順の通しの確かめ（一時的な作業場所での `init` から `exec plan` まで）は、取り込みの後にオーケストレーターが行う。executor は行わなくてよく、行えないことを理由に incomplete にしない。`catalog validate` は完了条件に無いので不要。README の直しを見直し、cli で `npm run lint:md` が通れば completed で終え、通しの確かめはオーケストレーターに任せると申し送りに書く。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

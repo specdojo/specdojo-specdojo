@@ -71,4 +71,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 72 件の不適合は既存データではなく schema の遅れが原因と分かった。個票の対応方針の「2 回目」のとおり、`dct.schema.yaml` の `base_path` が `<repo>:<path>` を許すようにし、`grade-result.schema.yaml` の `source_hashes` が `authoring-standard` を許すようにする。CLI が書くキーと schema が一致することをテストで確かめ、写しの全件 schema 検査を不適合 0 件にして complete で終える。データの YAML は直さない。
 
+## 再開の指示（2026-12-20T08:12:33.674Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で落ちたのは `tests/src/grade/grade.test.ts` の「writes one overwritten detail file per deliverable next to the grade」の 1 件だけ（unit・docs とも、ほかは通っている）。このテストは cli のリポジトリの中（`logs/grade-apply-criteria-test/`）に書くため、`schemaModelineRef` は方針どおり相対パス（`../../../docs/specdojo/schemas/v1/grade-done-criteria.schema.yaml`）を返す。実装ではなくテストの期待を直す。cli の中では相対、schema の無い利用者のリポジトリでは URL になることを、それぞれ確かめる形にする。直したら関係するテストを流して complete で終える。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-19T23:29:55Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T05:49:32Z"
+  conclusion: 型の手直しを 3 つの組に分けて行い、子がすべて done になった。
 ---
 
 # PJR-AW56 grade で fail・needs-work の型を手直しする

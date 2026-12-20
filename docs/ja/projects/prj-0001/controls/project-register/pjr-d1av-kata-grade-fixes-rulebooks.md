@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-d1av-kata-grade-fixes-rulebooks
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-20T00:43:24Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T01:34:02Z"
+  conclusion: rulebook 8 件を手直しし、dct を除く 7 件が grade で pass になった。dct の残りは template の組（PJR-VJ1Z）で直す。
   derived_from:
     - PJR-AW56
 ---

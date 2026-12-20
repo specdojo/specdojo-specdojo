@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-12-20T07:10:09Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T08:11:15Z"
+  conclusion: update --files-only がコメント付きの devcontainer.json を JSONC として読んで比べるようにした。0.19.1 に含める。
   derived_from:
     - prj-0002:PJR-MCWT
 ---
@@ -54,6 +56,8 @@ CLI の devcontainer 設定の推定を `jsonc-parser` に変更し、コメン�
 ### CHANGELOG に書く事項
 
 - Fixed: `update --files-only` でコメントや末尾カンマを含む devcontainer.json を比較できるようにする。
+
+オーケストレーターの確かめ（2026-12-20）: jsonc-parser を cli の直接の依存に足し（indie の承認、feature/prj-0001/add-jsonc-parser）、この項目の直しを cli の develop に --no-ff で取り込んで dist を作り直した。prj-0001 で update --files-only --dry-run を流すと、コメント付きの .devcontainer/devcontainer.json が not compared に出ず、原本との比較の一覧に出るようになった（同時に post-create.sh も比べられるようになり、どちらも原本と違うと出た。prj-0001 の devcontainer を原本にそろえるか残すかは別に扱う）。親の検証（typecheck・unit）は 3 回目で通った。
 
 ## 6. 関連ドキュメント
 

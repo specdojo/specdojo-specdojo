@@ -9,6 +9,7 @@ specdojo:
   item_type: issue
   item_status: open
   priority: low
+  difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:03:36Z"
   derived_from:
@@ -27,22 +28,26 @@ migrate-schema-modelines.js は node_modules・.git などを除いて木全体�
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                              |
+| ------------ | ----------------------------------------------------------------- |
+| スコープ     | cli の migrations/migrate-schema-modelines.ts の対象の選び方      |
+| スケジュール | 12/26 まで                                                        |
+| コスト       | 小                                                                |
+| 品質         | 版を上げるときに git 管理外の写し（trial・fixture）を書き換えない |
+| 関係者       | @specdojo/update で版を上げる利用者                               |
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                       |
+| -------- | ---------------------------------------------------------------------------------------------------------- |
+| 原因     | 移行のコマンドが node_modules・.git などを除いて木全体を歩き、git の管理下かどうかを見ていない             |
+| 対応策   | git のリポジトリでは `git ls-files` で管理下のファイルだけを対象にする。git でない場所では今の歩き方を保つ |
+| 依存事項 | なし                                                                                                       |
+| 完了条件 | 下の箇条書きのとおり                                                                                       |
+
+- cli の `migrations/migrate-schema-modelines.ts` が、git のリポジトリの中では管理下（`git ls-files` で出る、追跡中の）YAML だけを書き換える。`.gitignore` に入ったフォルダ（`tmp/` など）と未追跡のファイルは書き換えない。git でない場所（`--root` が git の外）では今の動きを保つ。
+- 単体テストを足す: git のリポジトリを作り、追跡中の YAML・`.gitignore` の下の YAML・未追跡の YAML を置き、追跡中だけが書き換わることと、`--dry-run` の件数が追跡中だけであることを確かめる。
+- 確かめは親の検証（lint・typecheck・単体テスト）で通す。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
 ## 5. 対応結果
 

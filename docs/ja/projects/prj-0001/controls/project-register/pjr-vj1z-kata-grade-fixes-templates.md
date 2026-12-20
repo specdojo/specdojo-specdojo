@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-vj1z-kata-grade-fixes-templates
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-20T00:43:56Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T05:48:00Z"
+  conclusion: template の組を手直しし、生成一覧の名前を pjr-views-by-* にそろえた。grade で pass。
   derived_from:
     - PJR-AW56
   depends_on:

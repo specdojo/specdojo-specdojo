@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cyd9-attach-notice-not-injected
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T00:03:43Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T07:07:47Z"
+  conclusion: attach の診断の状態のファイルを足し、prj-0002 から prj-0001 への起票で通知が入ることを実際に確かめた。元の件の原因は未特定で、再発時は状態のファイルで切り分ける。
 ---
 
 # PJR-CYD9 orchestrator attach が受信箱の項目（PJR-DYYZ）を検知しても通知を入れなかった
@@ -111,6 +113,8 @@ prj-0002 の attach での確かめ（2026-12-20）: prj-0001 から prj-0002 �
 indie が prj-0002 の画面に [specdojo] の通知の 1 行が出たことを確かめた（2026-12-20）。
 
 close の判断（2026-12-20、indie）: prj-0002 は登録簿の同期を使わず、通知の道（専用ブランチをリモートから取り込んで気づく）が prj-0001 と違うため、prj-0002 での確かめでは close しない。次に prj-0002 から prj-0001 へ起票があったとき、prj-0001 の状態のファイルの last_injected_at と画面の通知を確かめて close する。prj-0002 の同期を使うかは prj-0002 の question で問うた。
+
+prj-0001 の attach での確かめ（2026-12-20）: prj-0002 が prj-0001 へ issue PJR-DEDE を 16:05:45 に起票し（専用ブランチ経由）、prj-0001 の attach が 16:07:03（約 1 分 20 秒後）にこのセッションへ『[specdojo] register に依頼 1 件（受信箱 1…）』の通知を入れた。状態のファイルの last_injected_at も 16:07:03。元の件（PJR-DYYZ の通知が来なかった）と同じ、専用ブランチをリモートから取り込んで気づく道で通知が入ることを確かめた。元の件の原因は特定できなかったが、診断の状態のファイルを足したので、再発すれば状態のファイル（watch.state・error・waiting）で切り分けられる。
 
 ## 6. 関連ドキュメント
 

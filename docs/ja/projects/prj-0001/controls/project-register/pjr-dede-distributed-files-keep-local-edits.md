@@ -9,7 +9,9 @@ specdojo:
   item_type: issue
   item_status: open
   priority: medium
+  owner: DEV
   registered_at: "2026-12-20T07:05:45Z"
+  due_on: "2026-12-24"
   derived_from:
     - prj-0002:PJR-MCWT
 ---
@@ -26,6 +28,7 @@ update --files-only・doctor は、利用者が理由をもって残した手直
 - 困ること: 意図して残したものと本当に古くなった写しが同じ表示に混ざり、次の版で原本が変わっても気づきにくい。prj-0001 でも同じ表示になるはず（共有の手直しは同じ）。
 - 望む形の例（prj-0001 で決める）: (a) update --files-only で写しごとに『手元の版を残す』を選ぶと distributed-files.json にその時の手元の hash と版を記録し、以後は原本か手元の版が変わったときだけ知らせる、(b) 『足さない』と決めた新しいファイルも記録して not in this repository を出さない。
 - 担当と期限は prj-0001 の側で決める。
+- 仕分け（2026-12-20、specdojo-orchestrator）: 優先度の案は medium（今は medium）。理由: prj-0002 からの issue。prj-0001 の doctor でも同じ表示（9 files differ、うち 8 は出どころ不明）が出ている。受け付けて着手する。担当 DEV・期限 2026-12-24（indie）。
 
 ## 3. 影響範囲
 

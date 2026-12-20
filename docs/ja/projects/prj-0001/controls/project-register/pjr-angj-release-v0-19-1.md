@@ -50,6 +50,7 @@ specdojo:
 | 1   | 範囲の項目を close する（6CEY・01H2・3Y2J・2SHA ほか）              | specdojo-orchestrator | doing | 6CEY・01H2 は close 済み |
 | 2   | CHANGELOG の 0.19.1 の節を集めて書き、件数を照合する                | specdojo-orchestrator | open  | -                        |
 | 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | open  | -                        |
+| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | open  | -                        |
 
 ## 5. 対応結果
 

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: PM
   registered_at: "2026-12-19T23:30:13Z"
@@ -39,14 +39,60 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                              | 担当 | 状態 | メモ                                                                      |
+| --- | --------------------------------- | ---- | ---- | ------------------------------------------------------------------------- |
+| 1   | cli の product 文書 4 件の手直し  | PM   | done | major と明らかな誤りを直した                                              |
+| 2   | sch-strategy-launch.yaml の手直し | PM   | done | scope 外の `sch-*` を除いた                                               |
+| 3   | pm-members の直す案の作成         | PM   | done | 保護のため直さず案を記録                                                  |
+| 4   | 静的検査（親の runner が実行）    | PM   | open | `npm run lint:md` などは親の検証で実行するため、executor では流していない |
+| 5   | 5 件の grade し直し               | PM   | open | grade はオーケストレーターが統合の後に流す                                |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- tsd-docs-site-hosting: F018（major）採用設定の表に「理由・制約」を足し、「対象・用途」を rulebook に合わせて「適用範囲」にした。F002・F003・F005・F006・F022 は章「未決事項」（事項・影響・担当・次の作業）にまとめた。F016（major）は選定の理由と可用性が未決である点を足した。F021 は用語を DNS・配信に統一した。F012 は図をなぞる段落を縮めた。F013 は `docs.specdojo.org` の確認を足した。F017・F020 も直した。
+- ifx-index: F005・F013（major）は末尾のコメントを、連携ごとの確認者と合意対象（Role code）に置き換えた。F008・F014・F003・F004・F016 は同じ場所で統合した。F012 は成果物の差分と実行記録の一致を合否の基準にした。
+- ifx-cmd-github-cli: F002・F005（major）は、未決事項の解消の作業単位・担当 Role code・判断者を足し、`timeout_seconds` と `max_parallel` が未決の理由と決める時点を書いた。F008 は PATH-07 の重複を縮め、F015 は `_UNDECIDED_` に統一した。
+- stsd-deliverable: F003（major）の `_TODO_` を `_UNDECIDED_` にした（実装の確認が未了で、事実を確かめられないため）。
+- sch-strategy-launch: F002・F007（major）と F001・F003・F005・F006 は、scope 外の `sch-*`（`sch-milestones`・`sch-track-launch`・`sch-strategy-launch`・`sch-defaults`）を `owner_rules` と `initial_state` から除いた。F008 は ARC の項目を 1 つにまとめた。F004 は設計方針のコメントを phase の `description` へ寄せた。文字列の値（`task_suffix` など）は書き換えていない。`npx specdojo exec validate --project prj-0001` は通った（警告のみ）。
+
+### 5.2. 大きさ（`wc -c`）
+
+| 文書                  | 修正前 | 修正後 | 上限（110%） |
+| --------------------- | ------ | ------ | ------------ |
+| tsd-docs-site-hosting | 20536  | 22573  | 22589        |
+| ifx-index             | 5831   | 6005   | 6414         |
+| ifx-cmd-github-cli    | 8555   | 9129   | 9410         |
+| stsd-deliverable      | 9126   | 9151   | 10038        |
+| sch-strategy-launch   | 17315  | 15767  | 19046        |
+
+### 5.3. 直さなかった指摘
+
+- tsd-docs-site-hosting の F001・F004・F007・F008・F009・F011・F014・F015・F019・F023: minor。事実が確かめられず（可用性の目標値、Role code の割り当て、監視と連絡の導線）、大きさの上限にも収まらないため。
+- ifx-index の F006（`based_on` が空）・F007・F009・F010・F015: minor。上位文書の特定と実装範囲の決定が要るため。
+- ifx-cmd-github-cli の F003・F004・F006・F007・F009〜F014・F016・F017: minor。値の決定と公式表との照合が要るため。
+- stsd-deliverable の F001・F002: minor。依存先の整理が要るため。
+- sch-strategy-launch の F009: `ready` は維持した（是正済みのため）。
+- pm-members（85 点・指摘 8）: 保護された設定のため直していない。
+
+### 5.4. pm-members の直す案（保護のため未反映）
+
+- 指摘は 2026-12-20 の grade 結果 `prj-0001.pm-members.yaml` を正とする。反映は利用者の承認のもとで行う。案は、major と明らかな誤りを直し、minor は言い換え・統合を優先する。具体の差分は、承認を得た後に保護の設定を外して作る。
+
+### 5.5. CHANGELOG に書く事項
+
+なし（文書の手直しで、製品の挙動に影響しない）。
+
+### 5.6. 申し送り
+
+- `sch-track-launch.yaml` は戦略より古い。`specdojo schedule build --track launch --force` で作り直す（track は直接編集しない）。
+- grade の再実行、`npm run validate:schema:yaml`、`npm run lint:fm` は親の検証とオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[tsd-docs-site-hosting]]
+- [[ifx-index]]
+- [[ifx-cmd-github-cli]]
+- [[stsd-deliverable]]
+- [[prj-0001:sch-strategy-launch]]

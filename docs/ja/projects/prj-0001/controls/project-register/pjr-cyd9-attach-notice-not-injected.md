@@ -108,6 +108,8 @@ attach の再起動での確かめ（2026-12-20 15:41 起動、indie）: ター�
 
 prj-0002 の attach での確かめ（2026-12-20）: prj-0001 から prj-0002 へ todo（PJR-MCWT）を 15:54:27 に起票したところ、prj-0002 の attach の状態のファイル（.git/specdojo/orchestrator-attach/prj-0002.json）の last_injected_at が 15:55:59（約 1 分半後）になり、watch.state は running、error は null だった。同じ仕組みで、よそからの受信箱の項目の通知が入ることを確かめた。prj-0001 の attach での確かめは、次に prj-0002 から prj-0001 へ起票があったときに行う。
 
+indie が prj-0002 の画面に [specdojo] の通知の 1 行が出たことを確かめた（2026-12-20）。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]]: 「注入を待つ理由の記録」を足した。

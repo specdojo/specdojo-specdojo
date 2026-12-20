@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-20T07:31:23Z"
   due_on: "2026-12-24"
-  block_reason: "parent validation failed: cli:test-docs, cli:test-unit"
 ---
 
 # PJR-2SHA 利用者のリポジトリで YAML の modeline が schema を辿れない

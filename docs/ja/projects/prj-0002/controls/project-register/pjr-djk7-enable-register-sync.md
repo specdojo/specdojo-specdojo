@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0002:pjr-djk7-enable-register-sync
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: specdojo-orchestrator
   registered_at: "2026-12-20T07:07:06Z"
+  completed_at: "2026-12-20T07:14:30Z"
+  conclusion: prj-0002 の登録簿の同期を有効にし、専用ブランチ 3 本を作り、記帳と develop への取り込みが専用ブランチ経由になることを確かめた
   derived_from:
     - PJR-WJAA
 ---

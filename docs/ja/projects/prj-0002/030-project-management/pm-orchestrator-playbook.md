@@ -119,9 +119,12 @@ prj-0002 の統合ブランチは、specdojo-specdojo の `project/prj-0002/deve
 | specdojo-lp       | `develop`                  | `feature/<topic>`                                                      |
 | specdojo-assets   | `develop`                  | `feature/<topic>`（specdojo-assets の project ができるまでは扱わない） |
 
-- 進め方は git flow とする（indie の判断、2026-12-09）。登録簿の記帳は `project/prj-0002/develop` へ直接 commit する。自分で書く変更は上の表のブランチを切って commit し、確かめてから統合ブランチへ `--no-ff` で取り込む。
+- 進め方は git flow とする（indie の判断、2026-12-09）。登録簿の記帳は `register ... --commit` で専用ブランチへ送り、develop へは `register branch-merge` で取り込む（下の同期の項）。自分で書く変更は上の表のブランチを切って commit し、確かめてから統合ブランチへ `--no-ff` で取り込む。
 - `exec run --register` は specdojo-lp の変更を、specdojo-lp の `develop` へ統合する。
 - GitHub の ruleset `block-deletion-and-force-push` は `project/prj-*/develop` に効き、`project/prj-0002/develop` の削除と force push を止める。
 - prj-0002 の project の文書は、specdojo-specdojo から公開する projects.specdojo.org で読む（<https://projects.specdojo.org/ja/projects/prj-0002/>、prj-0001:PJR-56GF）。docs.specdojo.org には載らない（2026-12-11、prj-0001:PJR-2TQS）。
 - specdojo-lp の製品の文書（`docs/ja/product/`）は、docs.specdojo.org の「プロダクト: lp」の区画に載る。specdojo-cli の `deploy.yml` が specdojo-lp の既定のブランチから取り込む（prj-0001:PJR-2TQS・PJR-MJMJ）。0.19.0（2026-12-19）から stable（<https://docs.specdojo.org/ja/product/specdojo-lp/>）にも載る（200 を確かめた）。
-- prj-0002 では登録簿の同期（`sync`）を使わない（indie の判断、2026-12-09）。旧リポジトリの手元にだけある `feature/prj-0002/register-sync`（dd126f1c33）は作り直さない。prj-0001 と同じ develop にいたころに互いへ安全に起票するためのもので、今は統合ブランチが分かれ、prj-0001 の側の同期と `external_projects` で起票できるためである。
+- prj-0002 は 2026-12-20 から登録簿の同期（`sync`）を使う（PJR-WJAA で indie が決定、準備は PJR-DJK7）。2026-12-09 の「使わない」という判断を改めた。理由は、同期が無いとほかの project からの起票が prj-0002 の作業ツリーの今のブランチへ直接 commit され、作業中の feature ブランチや run の統合とぶつかるおそれがあるため。
+  - 記帳（`register ... --commit` と run の記帳）は `project/prj-0002/sync/register` へ commit され、specdojo が承認なしに origin へ push する。schedule の実行イベントは `sync/exec-events`、routine の報告は `sync/routine-reports` に載る。
+  - develop で個票・イベントを直接変えない（pre-commit の `register-branch-guard` が止める）。develop の作業の前と、develop を push する前に `npx specdojo register branch-merge --project prj-0002` で取り込む。exec run は自分で取り込む。
+  - develop で設定・workflow・hook を変えて push した後は、`npx specdojo register branch-refresh --project prj-0002 --dry-run` で確かめてから流し、専用ブランチへ届ける。専用ブランチへ develop を手で merge しない。

@@ -1,0 +1,20 @@
+PJR-7W4A の作業は終わりました。前回 rate limit で止まった時点で、実装・テスト・文書・個票はすでに揃っていました。今回は中身を読み直し、足したテストを流して確かめました。
+
+- **置き場所**: 新しい検査は作らず、既存の `check:kata-column`（実体は `specdojo index kata-column --check`）に足しました。判定の本体は `cli:src/docs/kata-maturity.ts` に分けてあります。`npm run check` に既に入っているので、script や CI の段を増やさずに済みます。
+- **判定**: `status: ready` の rulebook の `recipe`・`sample`・`template` が `ready` でない型を指していたら、組ごとに 1 行の警告を標準エラーへ出します。`deprecated` などの `ready` でない rulebook と、`not-needed`・`undecided` の欄は対象外です。
+- **警告にした理由**: 今 4 組（ifx-file・pm-members・tsd・tsd-index）が該当し、失敗にすると `npm run check` が止まるためです。終了コードは変えません。
+- **失敗に切り替える条件の案**: 該当が 0 件になったら終了コード 1 にします（`--strict` を足す形でもよい）。先に切り替えるなら、残る組を許可リストに載せて新しい組だけを失敗にします。どちらも個票に書きました。
+- **文書**: `cli:docs/ja/specdojo/references/command-reference-deliverables.md` の `index` の表と `build --only index` の節に、検査の説明と出力例を足しました。
+- **CHANGELOG**: 変えていません。個票に区分（Added）と行の文案を書きました。
+
+**検証**
+- 足したテスト（`npx vitest run tests/src/docs/kata-maturity.test.ts`）は 5 件とも通りました。
+- `npm run typecheck`・`npm run lint:ts`・`npm test` は親の検証で流れるので、ここでは流していません。
+- 実際の出力の 5 行（tsd は recipe と sample の 2 件）は前回の試行の記録で、今回は流し直していません。`index kata-column --check` の起動に承認が要ったためです。
+- `npm run validate:history-links` はこのリポジトリに script が無いため、対象外としました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"ready の rulebook が ready でない型を引く組を警告する検査を check:kata-column（index kata-column）に足した。実装・テスト・文書・個票の対応結果は揃っていることを確かめ、足したテスト 5 件が通った。","handoff":["置き場所の決定: 既存の `check:kata-column`（`specdojo index kata-column --check`、`cli:src/docs/index-command.ts`）に足し、判定は `cli:src/docs/kata-maturity.ts` に分けた。理由は個票の対応結果に記載。","警告にした理由と失敗への切り替え案: 今 4 組（ifx-file・pm-members・tsd・tsd-index）が該当するため警告にした（終了コードは変えない）。該当が 0 件になった時点で終了コード 1 にする（`--strict` を足す形も可）。先に切り替えるなら残る組を許可リストに載せる。","文書の場所: `cli:docs/ja/specdojo/references/command-reference-deliverables.md` の `index` の表と `build --only index` の節。","CHANGELOG に書く事項: 区分 Added。文案「`specdojo index kata-column` が、ready の rulebook の recipe・sample・template が ready でない型を指す組を標準エラーへ警告するようになりました（終了コードは変わりません）。」","実際の出力の 5 行（tsd は recipe と sample の 2 件）は前回の試行の記録で、今回は流し直していない（コマンドの起動に承認が要った）。","該当 4 組の型を ready にするかは、型の grade と人の承認で決める（本件の範囲外）。"],"validations":[{"command":"npx vitest run tests/src/docs/kata-maturity.test.ts","status":"passed","summary":"cli で足したテスト 5 件が通過"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json に script が無い","reason":"project リポジトリの package.json に validate:history-links の script が存在しない（Missing script）"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-7w4a-kata-set-maturity-check.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-7w4a-kata-set-maturity-check.md"},{"target":"cli:docs/ja/specdojo/references/command-reference-deliverables.md","status":"changed","path":"cli:docs/ja/specdojo/references/command-reference-deliverables.md"},{"target":"cli:src/docs/index-command.ts","status":"changed","path":"cli:src/docs/index-command.ts"},{"target":"cli:src/docs/kata-maturity.ts","status":"changed","path":"cli:src/docs/kata-maturity.ts"},{"target":"cli:tests/src/docs/kata-maturity.test.ts","status":"changed","path":"cli:tests/src/docs/kata-maturity.test.ts"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

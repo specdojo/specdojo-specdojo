@@ -1,0 +1,32 @@
+cli の rulebook 8 件のうち 7 件を直しました。`dct-rulebook` は範囲内の指摘が無く、変更していません。grade のやり直しは、オーケストレーターが統合の後に流します。
+
+実際に流した検査は、`npx prettier --write` と `npm run check:kata-column` です。`check:kata-column` は通りました。`lint:md`・`lint:fm`・`validate:schema` は流していません。親 runner の検証に任せています。
+
+**直した内容**
+- **`utc-rulebook`:** `未実行` の判定範囲を明記しました。レポートに出ないテストは、テストランナーの列挙数と照合して見つけます。実行結果のサマリは 3 列を定義しました。
+- **`tml-rulebook`:** `notes` と `planned_start_date` の用途を追記しました。複数ドメインの `catalog_status` は、最も進んでいない状態を採用します。重複した `track` を禁止事項に加えました。
+- **`cstd-rulebook`:** 移行後の旧 CSTD は削除すること、カタログを再生成して `cstd-` の参照が残らないことの確認を追記しました。
+- **`bdd-rulebook`:** 技術的属性の禁止が「含める」と逆に読めていたのを「含めない」に直しました。見出しの「推奨」を削り、`type` の重複説明も 1 か所にまとめました。
+- **`trc-requirements-to-tests-rulebook`:** 「段の割り当てのない要求」の扱いを、充足状況の判定の章に集約しました。
+- **`tsp-index-rulebook`:** ケースの正本はテストコードで、本書が優先すると明記しました。テストレベル名の統一規則は本文要件へ移しました。表記は「登録簿」と「pass / fail」に統一し、良い例を sample の仮置き基準に合わせ、再生成のコマンドを追記しました。
+- **`sf-index-rulebook`:** 全体方針と重複する禁止事項 2 行を削除しました。
+
+**大きさ:** 8 件とも `wc -c` で上限（修正前の 110%、`cstd` だけ 130%）以内です。`utc-rulebook` は 14226 バイトで、上限 14279 に近いです。
+
+**直さなかった指摘**（個票の 5.3 に指摘 ID・観点・理由を記録）
+- **`dct-rulebook`:**
+  - F003・F004（major）は、template 側の食い違いです。
+  - F001（`vp-arc-single-responsibility`）は、判定計画の規則を別 rulebook に分ける大きな再編です。
+- **`utc-rulebook`:**
+  - `recipe` と `template` の要否判断は、template の組で行います。
+  - `part_of` を再出力しない生成処理 `render.ts` の課題は、別項目で扱います。
+  - 対象外・除外理由の記載先は、`utc-index-rulebook` との整合の判断が要るため、別項目で扱います。
+  - sample 側の「生成のコマンドは未実装」は、sample・recipe の組で直します。
+
+**個票:** `pjr-d1av-kata-grade-fixes-rulebooks.md` の作業内容と対応結果を更新しました。作業 5（lint 系）と 6（grade）は `open` のまま、理由をメモに書いています。CHANGELOG に書く事項の文案も入れました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"rulebook 8 件のうち 7 件を手直しした。dct は範囲内の指摘がなく変更なし。8 件とも修正後の大きさは上限内。個票の対応結果を更新した。grade の再実行は統合後にオーケストレーターが行う。","handoff":["grade のやり直しは統合の後にオーケストレーターが流し、結果を個票の対応結果へ追記する（verdict が pass になることの確認が未了）。","dct-rulebook の F003・F004（major）は dct-project-management-template 側の sch-milestones・sch-track-launch の depends_on と done_criteria の食い違い。template の組で直す。","utc-rulebook の part_of は src/test-docs/render.ts が再出力しない実装側の課題。utc-sample の「生成のコマンドは未実装」は sample・recipe の組で直す。","成果物カタログの生成ページ templates/generated/ にある cstd-_TERM_ の掲載は cli のリポジトリに実体がなく確認できなかった。カタログの再生成で除く。"],"validations":[{"command":"npm run check:kata-column","status":"passed","summary":"Up to date"},{"command":"npx prettier --write docs/ja/specdojo/rulebooks/*-rulebook.md（変更した 7 件）","status":"passed","summary":"整形済み"},{"command":"npm run validate:schema:yaml","status":"not_applicable","reason":"YAML の template は変更していない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-b4pg-command-stability-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:52:39Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T05:40:46Z"
+  conclusion: stable の約束の範囲を書き、PJR-7FPT の決定どおり config・exec status/validate/plan・where・doctor を stable に上げた。
   derived_from:
     - PJR-YD67
   depends_on:
@@ -63,6 +65,8 @@ specdojo:
 
 - 区分: Changed
 - 文案: `config`（`init`・`show`・`set-user`・`scaffold`）、`exec status`・`exec validate`・`exec plan`、`where`、`doctor` を stable に変更。stable のコマンドの保証範囲を経路・オプション・位置引数・終了コードと明記し、人向けの表示と `--json` 出力は experimental、ファイル出力は各形式の区分に従うことを明確にした。
+
+オーケストレーターの確かめ（2026-12-20）: 2 回目で古い区分を保つ処理は外れた。スナップショットの差分は、上げた 10 の経路（config とその 4 サブコマンド、exec status・validate・plan、where、doctor）の stability の行と、config の項目の整形だけだった。cli の develop に --no-ff で取り込み、develop で command-shape・command-stability のテスト 13 件が通り、--help の印（例: exec status に [stable]）が表と一致した。コマンドリファレンスに約束の範囲（経路・オプション・位置引数・終了コード。表示の文面・並びと --json は約束しない）が書かれた。
 
 ## 6. 関連ドキュメント
 

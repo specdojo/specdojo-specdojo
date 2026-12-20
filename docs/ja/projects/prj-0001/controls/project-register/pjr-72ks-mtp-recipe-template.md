@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-72ks-mtp-recipe-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:34Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T05:48:22Z"
+  conclusion: mtp の recipe と template を draft で作り、rulebook の欄を直した。grade で pass。
   derived_from:
     - PJR-GRWW
 ---
@@ -72,6 +74,8 @@ mtp-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 
 - 区分: Added
 - 文案: 移行テスト計画（mtp）の recipe と template を追加した。
+
+オーケストレーターの確かめ（2026-12-20）: cli の develop に取り込み（生成物 deliverables-reference.md の衝突は作り直して解いた）、grade で mtp-recipe（95）・mtp-template（97）がどちらも pass。check:kata-column は Up to date。
 
 ## 6. 関連ドキュメント
 

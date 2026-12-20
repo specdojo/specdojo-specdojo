@@ -56,6 +56,8 @@ init しただけで modeline がすでに URL のリポジトリにも yaml-mod
 
 CHANGELOG に書く事項: 相対 modeline が残る場合に限り移行のお知らせを表示する。
 
+オーケストレーターの確かめ（2026-12-20）: cli の develop に --no-ff で取り込み、別の worktree で build した版で、0.19.1 の tarball で init しただけの空のリポジトリでは notice list が「No migration notices apply.」、相対の modeline が残る specdojo-specdojo では yaml-modeline-schema-url-0-19 が applies と出ることを確かめた。@specdojo/update も同じ条件を読めるようにしたため、0.19.1 より先に @specdojo/update 0.1.1 を公開する（PJR-ANGJ）。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]

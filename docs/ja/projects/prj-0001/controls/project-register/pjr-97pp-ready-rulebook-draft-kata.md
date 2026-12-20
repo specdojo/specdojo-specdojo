@@ -95,6 +95,8 @@ ifx-file-sample の grade は古い。統合後の grade し直しで最新に�
 
 なし。サンプルの表記修正のみで、利用者への影響は無い。
 
+オーケストレーターの確かめ（2026-12-20）: 直しを cli の develop に取り込み、grade し直した。ifx-file-sample（92）・pm-members-sample（100）が pass。tsd-recipe（99）・tsd-sample（98）・tsd-index-sample（100）は 12/20 の grade で pass のまま。5 件とも ready に上げられる状態で、上げるのは indie が行う。PJR-7W4A の check:kata-column の警告で、この 5 件が ready の rulebook から draft として引かれていることが出ている。
+
 ## 6. 関連ドキュメント
 
 - `specdojo:pm-members-sample`

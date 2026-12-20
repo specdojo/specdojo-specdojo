@@ -41,12 +41,11 @@ specdojo:
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+- 原因: 配った写しの確かめ（`src/update/generated-drift.ts` の devcontainer の推定）が、既存の `.devcontainer/devcontainer.json` を `JSON.parse` で読むため、コメントや末尾のカンマを含む（JSONC の）ファイルを読めず、比べずに飛ばしている。
+- 対応策: devcontainer.json を JSONC として読む。cli ですでに使っている `jsonc-parser`（`src/exec/plan-markdownlint.ts` で使用）を使い、コメントと末尾のカンマを許す。依存を足す必要があれば、`package.json` は保護された設定のため、足す案を対応結果に書いて止める。
+- 読めないとき（JSONC としても壊れているとき）は、今までどおり比べずに飛ばし、知らせの文に、読めなかった位置と、手で確かめる方法（原本のパスと比べ方）を具体的に示す。
+- 完了条件: コメント付き・末尾のカンマ付きの devcontainer.json で `update --files-only --dry-run` が比べられ、「not compared」に出ないことを単体テストで確かめる。壊れたファイルの知らせの文もテストで確かめる。cli で `npm run typecheck`、`npm run lint:ts` と足したテストを通し、`npm test` は親の検証で通す。統合の後に、オーケストレーターが prj-0001 で `update --files-only --dry-run` を流し、devcontainer.json が比べられることを確かめる。
+- CHANGELOG は変えない。対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く。
 
 ## 5. 対応結果
 

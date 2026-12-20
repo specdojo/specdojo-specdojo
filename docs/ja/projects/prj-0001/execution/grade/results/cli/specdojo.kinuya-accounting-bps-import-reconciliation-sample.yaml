@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://docs.specdojo.org/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:kinuya-accounting-bps-import-reconciliation-sample
+path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-bps-import-reconciliation-sample.md
+target: kata
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 86
+graded_at: "2026-12-20T22:49:38.093Z"
+graded_by: luna-review-executor
+content_hash: 0638abd3b80b6c70181792facab2aa13df1b7fea849e91015c3097581a4638e7
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 81
+  planning:
+    score: 100
+  business:
+    score: 100
+  architecture:
+    score: 92
+  usability:
+    score: 100
+  implementation:
+    score: 88
+  quality:
+    score: 83
+  consistency:
+    score: 50
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 2
+    score: 50
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-qe-kata-conformance:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 2
+    score: 50
+  vp-ops-operability:
+    level: 3
+    score: 75
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 3
+  minor: 3
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 38
+    anchor: >-
+      | `S-01`      | `P-02-01`     | 店主 | 月次の仕訳ファイル                         |
+      クラウド会計サービスへ一度だけ取り込む。登録の無い勘定科目への追加か変換を求められたら、どちらも選ばない                                                                                
+      | 登録された件数・借方合計・貸方合計を得た                     | `E-02` |
+    quote: 登録された件数・借方合計・貸方合計を得た
+    message: 取り込み自体が失敗した場合の扱いがなく、処理を中断するのか再試行するのか判断できません。完了条件に達しない場合の停止と再開条件を明示してください。
+    message_ja: 取り込み自体が失敗した場合の扱いがなく、処理を中断するのか再試行するのか判断できません。完了条件に達しない場合の停止と再開条件を明示してください。
+  - id: F002
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 38
+    anchor: >-
+      | `S-01`      | `P-02-01`     | 店主 | 月次の仕訳ファイル                         |
+      クラウド会計サービスへ一度だけ取り込む。登録の無い勘定科目への追加か変換を求められたら、どちらも選ばない                                                                                
+      | 登録された件数・借方合計・貸方合計を得た                     | `E-02` |
+    quote: 登録された件数・借方合計・貸方合計を得た
+    message: 取り込み失敗時の停止・再開条件がないため、処理の完了判定と再実行時の重複防止を実装できません。失敗時に残す状態と再開位置を定義してください。
+    message_ja: 取り込み失敗時の停止・再開条件がないため、処理の完了判定と再実行時の重複防止を実装できません。失敗時に残す状態と再開位置を定義してください。
+  - id: F003
+    severity: major
+    rule: vp-qe-verifiability
+    line: 65
+    anchor: >-
+      | 条件付き（不一致） | 1 月分のファイルを誤って二度取り込み、登録件数が 84 件になった   | 照合済みにならず、24 締めが二重の登録として残る        | 取り込み記録                    
+      |
+    quote: 24 締めが二重の登録として残る
+    message: 不一致時は S-04 で締めごとに登録を確認し、締めごとに状態を残す定義ですが、受入例は全24締めを二重登録として扱っています。締めごとの登録状況が異なる場合も判定できる期待結果にしてください。
+    message_ja: 不一致時は S-04 で締めごとに登録を確認し、締めごとに状態を残す定義ですが、受入例は全24締めを二重登録として扱っています。締めごとの登録状況が異なる場合も判定できる期待結果にしてください。
+  - id: F004
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 65
+    anchor: >-
+      | 条件付き（不一致） | 1 月分のファイルを誤って二度取り込み、登録件数が 84 件になった   | 照合済みにならず、24 締めが二重の登録として残る        | 取り込み記録                    
+      |
+    quote: 24 締めが二重の登録として残る
+    message: S-04 は締めごとの登録状況に応じて照合済み・二重登録・未登録を記録する一方、受入例は24締めすべてが二重登録としています。異なる登録状況を含む例でも処理定義と一致するよう修正してください。
+    message_ja: S-04 は締めごとの登録状況に応じて照合済み・二重登録・未登録を記録する一方、受入例は24締めすべてが二重登録としています。異なる登録状況を含む例でも処理定義と一致するよう修正してください。
+  - id: F005
+    severity: major
+    rule: vp-ops-release-readiness
+    line: 65
+    anchor: >-
+      | 条件付き（不一致） | 1 月分のファイルを誤って二度取り込み、登録件数が 84 件になった   | 照合済みにならず、24 締めが二重の登録として残る        | 取り込み記録                    
+      |
+    quote: 24 締めが二重の登録として残る
+    message: 不一致時の受入例が S-04 の締めごとの判定と一致せず、記載どおりの処理を確認できません。締めごとの結果に対応する期待成果へ修正してください。
+    message_ja: 不一致時の受入例が S-04 の締めごとの判定と一致せず、記載どおりの処理を確認できません。締めごとの結果に対応する期待成果へ修正してください。
+  - id: F006
+    severity: minor
+    rule: vp-ops-operability
+    line: 38
+    anchor: >-
+      | `S-01`      | `P-02-01`     | 店主 | 月次の仕訳ファイル                         |
+      クラウド会計サービスへ一度だけ取り込む。登録の無い勘定科目への追加か変換を求められたら、どちらも選ばない                                                                                
+      | 登録された件数・借方合計・貸方合計を得た                     | `E-02` |
+    quote: 登録された件数・借方合計・貸方合計を得た
+    message: 取り込み結果を得られない場合に処理を止める記録と再開条件がなく、店主が次の対応を判断できません。失敗時の扱いを明示してください。
+    message_ja: 取り込み結果を得られない場合に処理を止める記録と再開条件がなく、店主が次の対応を判断できません。失敗時の扱いを明示してください。
+level_corrections:
+  - viewpoint: vp-qe-verifiability
+    original_level: 3
+    corrected_level: 2
+  - viewpoint: vp-qe-omissions-consistency
+    original_level: 3
+    corrected_level: 2
+  - viewpoint: vp-ops-release-readiness
+    original_level: 3
+    corrected_level: 2
+size_metrics:
+  characters: 2606
+  operations_characters: 318
+  operations_ratio: 0.12

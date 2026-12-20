@@ -42,6 +42,8 @@ specdojo:
 
 - 作業場所の specdojo は、npm の 0.19.0 ではなく手元の cli の develop を使う（`npm install /workspaces/specdojo-workspace/specdojo-cli` か `npm link specdojo`）。今日の型の直し（dmd・sac・mtp の recipe と template、ready にした型など）を含めて試すため（indie と決めた、2026-12-20）。使った specdojo の版と cli の develop の commit を対応結果に書く。
 
+- 使う specdojo の版の変更（indie の判断、2026-12-20）: 0.19.1 を公開したため、作業場所の specdojo は手元の cli の develop ではなく npm の `specdojo@0.19.1` を使う（`npm install --save-dev specdojo@0.19.1`）。今日の型の直しは 0.19.1 に入っている。使った版を対応結果に書く。この行は、上の「手元の cli の develop を使う」の行より優先する。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

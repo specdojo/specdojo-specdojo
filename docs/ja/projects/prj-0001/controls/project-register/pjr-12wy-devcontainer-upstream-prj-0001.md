@@ -30,7 +30,16 @@ prj-0001 の devcontainer で重ねてきた起動・接続の工夫のうち、
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `devcontainer scaffold` が書くファイル（`src/devcontainer/scaffold.ts` と `templates/devcontainer/`）に、次が入る。prj-0001 の `.devcontainer/` の同名のスクリプトを元に、prj-0001 固有の部分（specdojo-vscode の vsix、ComfyUI、決め打ちのリポジトリ名、日本語のコメントの prj-0001 の事情）を外し、利用者のリポジトリで動く形にする。
+  - `postStartCommand` で毎回の起動時に、agent と git の設定の置き場（scaffold が volume にする置き場と同じ一覧）の作成・持ち主・権限を整え、`GIT_CONFIG_GLOBAL` のファイルの用意と、Dev Containers が写したホストの `~/.gitconfig` の include を行う（`prepare-agent-dirs.sh` 相当）。`post-create.sh` の同じ処理はこれを呼ぶ形にして重複させない。
+  - `postAttachCommand` を、cron が動いていなければ起動する確かめ（`ensure-cron.sh` 相当）にする。cron を入れない設定では何もしない。
+  - 古い VS Code Server の残骸を一覧・停止するスクリプト（`kill-stale-vscode.sh` 相当、`--dry-run`・`--list` 付き）を置き、`postAttachCommand` から呼ぶ。稼働中の接続は落とさない。
+  - 文書サイトの閲覧用に `appPort` で 5173 を公開し、`portsAttributes` にラベルを付ける。`extractPublishedPorts` と SSH の設定の見本（`generateSshConfigSample`）が、このポートを扱えることを確かめる。
+  - `runArgs` に `--add-host=host.docker.internal:host-gateway` を足す（既存の `--security-opt=seccomp=unconfined` は保つ）。
+- 足したスクリプトは、`--preset`・`--provider`・`--editor` の組み合わせで必要なものだけが書かれ、`.specdojo/distributed-files.json` の記録と `update --files-only` の比較の対象になる。
+- テスト（`tests/src/devcontainer/`）で、生成される devcontainer.json の `postStartCommand`・`postAttachCommand`・`appPort`・`runArgs` と、スクリプトが書かれることを確かめる。生成されたシェルが `bash -n` と shellcheck（入っていれば）を通る。
+- devcontainer の説明の文書（`devcontainer scaffold` を説明するコマンドリファレンスとガイド）に、足した動き（起動・接続のたびに行うこと、公開するポート）を書く。
+- 確かめは、足したテストと関係するテストを流す。typecheck・全体のテストは親の検証で通す。`CHANGELOG.md`・`package.json` と保護された設定は変えない。specdojo-specdojo の `.devcontainer/` は読むだけで変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
 ## 4. 作業内容
 

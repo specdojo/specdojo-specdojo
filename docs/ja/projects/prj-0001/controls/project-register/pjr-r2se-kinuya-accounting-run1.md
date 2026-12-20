@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-20T06:06:11Z"
   due_on: "2026-12-26"
+  block_reason: "executor reported incomplete: 2 回目の 18 文書（prj 3・CDFD 3（D2）・BR 3・BPS 4・BES 3・dmd 1・BAC 1、CH-01 を含む）を cli の samples/ に作り、サイドバーと個票を更新した。1 回目だけにあった 13 文書は、sandbox で rm が許可されず消せていない。"
   derived_from:
     - PJR-FFTX
   depends_on:

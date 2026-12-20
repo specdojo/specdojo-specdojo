@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0002:pjr-mcwt-report-settings-deny-sync
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: low
   owner: specdojo-orchestrator
   registered_at: "2026-12-20T06:54:30Z"
+  completed_at: "2026-12-20T06:58:42Z"
+  conclusion: prj-0001 の develop の settings.report.json を写して取り込み、reporter に git push と gh の禁止が入った。原本との違いは空の allow だけ
   derived_from:
     - prj-0001:PJR-DYYZ
 ---

@@ -266,6 +266,8 @@ BR 2 本（仕訳への変換・取り込みに含める仕訳）、BPS 月次�
 
 区分: Changed。文案: 「通しの例『きぬやの会計』を作り直した。販売管理の締めの結果をクラウド会計サービスへ月ごとに渡す橋渡しと、手書きの帳面からの開始残高の移行を、prj から BAC まで（CDFD は D2、データ移行設計を含む）の 18 の draft sample で示す。」
 
+2 回目のオーケストレーターの確かめと grade（2026-12-21）: opus の executor が 18 文書（prj 3・CDFD 3・BR 3・BPS 4・BES 3・dmd 1・BAC 1）を作った。1 回目だけの 13 文書の削除は executor の sandbox で許されず、オーケストレーターが task worktree で git rm してから再開した。親の検証はすべて通り、cli の develop に --no-ff で取り込んだ。中身の確かめ: 未提供 0 件、製品名 0 件、図は D2 が 6 つで Mermaid 0、_ASSUMPTION_ の具体値が 20 か所。grade（run-id kinuya-samples-grade-r2-1221）は pass 11・needs-work 7（bac 77、bps-advisor-report 90、bps-import-reconciliation 86、br-journal-mapping 84、cdfd-overview 69、dmd-opening-balance 73、prj-scope 94）、平均点は 1 回目の 86.3 から 89.4、major は 21 件から 18 件。1 回目の主な原因（未提供の多さ）は解消した。2 回目の指摘は中身の整合（受入例と処理の定義のずれ、図の読取線の欠け、現金過不足の異常値、本文の大きさの増え方）が中心。注意: dmd-opening-balance の major 4 件（元入金を資産から負債を引いて求めると、資産＝負債＋元入金を満たさない）は採点の誤り。元入金＝資産−負債は資産＝負債＋元入金と同じ式であり、例の値も整合している。cdfd-overview と prj-scope の大きさの指標は、1 回目の版からの増え方を見ているもので、作り直しでは当てはまりにくい。grade の結果のフォルダには、1 回目だけの 13 文書の古い記録が残っている。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-pn15-scenario-sample-plan|PJR-PN15 題材と作成条件の決定]]

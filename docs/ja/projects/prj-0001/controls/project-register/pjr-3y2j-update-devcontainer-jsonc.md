@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: low
   owner: DEV
   registered_at: "2026-12-20T07:10:09Z"
   due_on: "2026-12-24"
+  block_reason: "parent validation failed: cli:typecheck, cli:test-unit"
   derived_from:
     - prj-0002:PJR-MCWT
 ---

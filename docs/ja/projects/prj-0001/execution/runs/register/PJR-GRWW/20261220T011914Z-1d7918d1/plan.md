@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-20T01:26:40.057Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- rulebook 31 件の反映はそのままでよい。`npm run check:kata-column` が、rulebook の欄を変えたために生成物の `docs/ja/specdojo/references/deliverables-reference.md` が古いとして落ちている。cli で、検査の案内どおり `specdojo build --only index` を流して生成物を作り直し（cli の `node dist/specdojo.js build --only index` でもよい）、`npm run check:kata-column`・`npm run lint:md`・`npm run lint:fm`・`npm run validate:schema:rulebook-enums` が通ることを確かめて報告に書く。rulebook の本文はこれ以上変えない。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

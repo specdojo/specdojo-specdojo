@@ -54,6 +54,7 @@ specdojo:
 | 5   | WSL の導入確認                                                      | indie                 | open  | -                        |
 | 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | open  | -                        |
 | 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | open  | -                        |
+| 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | open  | -                        |
 
 ## 5. 対応結果
 

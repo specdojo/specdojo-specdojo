@@ -38,11 +38,13 @@ prj-0001 が PJR-DYYZ の決定に従い、共有の .specdojo/claude/settings.r
 | No  | 作業                                         | 担当                  | 状態 | メモ      |
 | --- | -------------------------------------------- | --------------------- | ---- | --------- |
 | 1   | prj-0001 の develop の版を写して commit する | specdojo-orchestrator | done | bfd76afce |
-| 2   | 原本との違いを確かめ、develop へ取り込む     | specdojo-orchestrator | open | -         |
+| 2   | 原本との違いを確かめ、develop へ取り込む     | specdojo-orchestrator | done | d532a9e3c |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: prj-0001 の develop の `.specdojo/claude/settings.report.json`（4942bedd2）をそのまま写し、`feature/prj-0002/report-settings-deny` で commit した（bfd76afce）。prj-0002 の develop へ `--no-ff` で取り込んだ（d532a9e3c）。
+- 確かめたこと: 写した版は 4942bedd2 の版と一致する。0.19.0 の原本の `git push`・`gh` の禁止 9 行が入った。`update --files-only --dry-run` では差としてまだ示されるが、原本との違いは空の `allow` だけになった（完了条件で見込んだ `npx specdojo guarded-push` の禁止は原本にもあり、違いではなかった）。
+- 残り: なし。prj-0002 のブランチは prj-0001 の develop を main 経由で受け取らないため、共有の設定が変わったときは今回のように写して取り込む。
 
 ## 6. 関連ドキュメント
 

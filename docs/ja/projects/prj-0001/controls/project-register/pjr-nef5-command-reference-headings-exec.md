@@ -98,6 +98,8 @@ specdojo:
 
 - 上の検査（`npm run lint:md`・`npm run lint:fm`・`npm run docs:build`）を親の検証で確かめる。
 
+オーケストレーターの確かめ（2026-12-20）: 直す前と後で本文の行を比べ、違いは見出しの名前の変更に合わせた参照の付け替え 4 行だけだった。見出しは 11 から 28。exec の claim・block・complete・status など、job・routine の list・validate は章の冒頭の一覧の表の 1 行だけで説明の段落が無いため、見出しを立てていない（中身の無い節になるため）。develop に取り込んだ後、文書サイトのビルドが成功した（dead link 0 件）。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-index]]

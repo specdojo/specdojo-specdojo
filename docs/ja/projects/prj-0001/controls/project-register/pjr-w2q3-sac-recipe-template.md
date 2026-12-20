@@ -36,6 +36,8 @@ sac-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 - 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run check:kata-column` を通す。統合の後にオーケストレーターが 2 件を grade し、結果を対応結果に書く。
 - CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
+- 2 回目（2026-12-20 の grade の結果）: sac-template は pass（99）。sac-recipe（76）は F012・F015（major）で、recipe の「SAC は指標だけを扱う」という書き方が、SAC を機能・非機能・障害・移行のシステム全体の合格基準とする sac-rulebook（2 章・6.2 節）と食い違うという指摘。「業務シナリオの成立条件（BAC）と、システム全体の合格基準（SAC）」の対比に直し、同じ趣旨の記述を recipe 全体で直す。minor 25 件は grade の結果（`execution/grade/results/cli/specdojo.sac-recipe.yaml`）を読み、rulebook と食い違うもの・誤読を招くものを優先して直し、直さなかったものは理由を対応結果に書く。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

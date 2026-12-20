@@ -46,8 +46,12 @@ README.ja.md の手順 2 は init で exec に y を選ぶと書くが、今の�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+日本語・英語 README の初期設定を対話の provider・ニックネームと `init --exec` に合わせ、更新手順を Quick Start に揃えた。
+
+通し確認は未実施。取り込み後にオーケストレーターが一時作業場所で `init` から `exec plan` まで確認し、コマンドと結果を記録する。cli の `npm run lint:md` は親 runner が実行する。
+
+CHANGELOG に書く事項: Fixed — README の初期設定と更新手順を現行の操作に合わせた。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:quick-start-guide|クイックスタートガイド]]

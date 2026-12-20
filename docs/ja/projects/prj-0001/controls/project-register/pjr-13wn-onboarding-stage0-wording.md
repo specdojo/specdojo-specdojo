@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T02:28:46Z"
   due_on: "2026-12-24"
+  block_reason: "executor reported incomplete: 対話例と個票を更新したが、保護された skill 正本の変更と project 名の変更手順の確定が必要。"
 ---
 
 # PJR-13WN onboarding の段階 0 の返しを、初めての利用者に分かる言い方にする

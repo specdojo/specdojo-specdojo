@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-e3sc-kata-grade-fixes-samples-recipe
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-20T00:44:17Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T03:09:57Z"
+  conclusion: sample 2 件と recipe 1 件を手直しし、3 件とも grade で pass になった。
   derived_from:
     - PJR-AW56
   depends_on:

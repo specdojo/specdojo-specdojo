@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: PM
   registered_at: "2026-12-20T07:10:28Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T07:38:35Z"
+  conclusion: Quick Start に AI の実行設定を後から足すコマンドと場面を書いた。
   derived_from:
     - prj-0002:PJR-KF5F
 ---
@@ -57,6 +59,8 @@ specdojo:
 ### CHANGELOG に書く事項
 
 - 区分: Fixed。文案: Quick Start に AI の実行設定を後から追加する手順を明記。
+
+オーケストレーターの確かめ（2026-12-20）: quick-start-guide に、オーケストレーターが init --exec --provider claude --project prj-0001 を提案する場面を chat のコードブロックで足し、一般形と config scaffold --provider では名簿ができないことを書いた。init --help に --exec・--provider があり、config scaffold --help の --provider は provider の雛形を写すだけであることを確かめた。cli の develop に --no-ff で取り込んだ。
 
 ## 6. 関連ドキュメント
 

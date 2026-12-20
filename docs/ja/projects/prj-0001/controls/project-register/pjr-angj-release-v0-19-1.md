@@ -66,6 +66,14 @@ CHANGELOG の取りまとめ（2026-12-20、オーケストレーター）: 0.19
 
 空のリポジトリでの確かめ（`npm pack` の tarball、1 回目）: `init --yes --provider claude --no-tmux`・`init --exec --provider codex`・`register add`・`exec run --register --worktree`（codex-executor）が success で `review` へ遷移し、`hello.md` が commit された。init・exec・登録簿のイベントが書く YAML の modeline はどれも `https://docs.specdojo.org/schemas/v1/...` だった。`update --files-only --dry-run` は見直すファイル無し。ただし、移行するものが無いのに `yaml-modeline-schema-url-0-19` のお知らせが brief・doctor・notice list に出たため、PJR-1EEZ を起票して直す。直した後に tarball を作り直して確かめ直す。
 
+範囲の追加（2026-12-20、indie の判断）: PJR-1EEZ（お知らせの条件 files_contain）と PJR-12WY（devcontainer の雛形に prj-0001 の工夫を取り込む）を 0.19.1 に含め、どちらも確かめて close した。docs-lint は PJR-2SHA の変更で 0.7.2 に、@specdojo/update は PJR-1EEZ の変更で 0.1.1 に上げた（81e9da5）。
+
+検査（2 回目）: npm ci（本体と packages 3 つ）、check:release（テスト 7614 件、5 件 skip）、npm audit（0 件）、docs:build（schemas/v1 に 52 件）が成功した。
+
+空のリポジトリでの確かめ（2 回目の tarball）: init --yes --provider claude --no-tmux・init --exec --provider codex・register add・exec run --register --worktree（codex-executor、success で review、hello.md）・devcontainer scaffold --provider claude・update --files-only（見直し無し）が通り、notice list は「No migration notices apply.」だった。@specdojo/update 0.1.1 の notices.js は 0.19.1 のお知らせ 4 件を読め、0.1.0 は files_contain を知らない条件として止まることを確かめた。このため、0.1.1 を specdojo 0.19.1 の stage の承認より先に公開する。
+
+release-v0.19.1 を cli の develop に --no-ff で取り込んだ。PR の本文は cli の tmp/release-v0.19.1-pr.md。cli の develop の push（126 commits、1b8c55b..93e8f9c）は indie の承認を待つ。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

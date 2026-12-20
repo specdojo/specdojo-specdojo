@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1eez-notice-modeline-false-positive
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T08:36:11Z"
+  completed_at: "2026-12-20T09:06:01Z"
+  conclusion: お知らせの条件に files_contain を足し、modeline の移行のお知らせを相対の modeline があるときだけ出すようにした。0.19.1 に含め、@specdojo/update 0.1.1 も出す。
   derived_from:
     - PJR-2SHA
 ---

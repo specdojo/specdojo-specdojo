@@ -44,6 +44,8 @@ specdojo:
 - [[specdojo:skill-reference|オーケストレーターの skill リファレンス]] を作成し、サイトメニューと運用ガイドから参照した。`docs:build` は親 runner 側で実行し、結果を確認する。
 - CHANGELOG に書く事項（Added）: オーケストレーターの skill の呼び出し条件と配布先を確認できるリファレンスを追加。
 
+オーケストレーターの確かめ（2026-12-20）: 3 回目で通った（1 回目は docs:build を確かめられず incomplete、2 回目は lint-fm-changed がリファレンスの冒頭の英語名と導入ブロックの不足で止めた）。skill-reference.md に 6 つの skill の呼ばれる条件と扱う範囲の表、置き場（正本・配布原本・Claude Code のラッパー）、配る provider 5 種、呼び出しの一文の形と update --files-only の k の扱いがある。provider 5 種は src/shared/provider-scaffold.ts の SKILL_PROVIDERS と一致。メニューのリファレンスの群と運用ガイドから参照している。表の「置き場」「配る provider」列はすべて同じ値（上記共通・上記 5 種）で、列としては冗長。活用ガイド（PJR-H7KR）で引くときに直すか、そのままにするかは見てもらう。cli の develop に --no-ff で取り込んだ。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]

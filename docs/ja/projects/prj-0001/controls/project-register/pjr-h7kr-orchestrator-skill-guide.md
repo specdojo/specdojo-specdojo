@@ -38,6 +38,8 @@ specdojo:
 
 - `docs:build` は親の runner が統合の前に流す。executor は流さなくてよく、流せないことを理由に incomplete にしない。`npm run lint:md` が通れば completed で終え、`docs:build` は親の検証に任せると申し送りに書く。
 
+- ガイドの冒頭は、H1 の直後に英語名の 1 行（例: `Orchestrator Skill Guide`）と、導入ブロック（`**対象読者**`・`**この文書で分かること**` などの太字と箇条書き）を置く。形は同じフォルダの `exec-watch-guide.md` の冒頭に合わせ、cli で `npm run lint:fm:changed` を通す。
+
 ## 4. 作業内容
 
 | No  | 作業                                                           | 担当 | 状態 | メモ |

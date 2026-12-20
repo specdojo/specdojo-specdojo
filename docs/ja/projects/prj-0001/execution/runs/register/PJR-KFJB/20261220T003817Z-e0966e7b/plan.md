@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-20T00:50:13.064Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の cli の Markdown の検査（変更分）が、表示用に生成される `docs/ja/product/020-external-interface-specs/generated/ifx-index.md` の 119 行目で MD032（リストの前後に空行）に当たって止まった。原因は `ifx-index.yaml` の先頭のコメントで、「確認者と合意対象（Role code）」の行の直後に `# -` のリストが続き、リストの後にも「担当・期日・進捗は」の行が空行なしで続いていること。リストの前と後に、中身の無いコメント行（`#` だけの行）を 1 行ずつ入れて直し、yaml-pages を作り直してから、cli で `npm run lint:md:changed` が通ることを確かめる。ほかの変更はそのままでよい。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

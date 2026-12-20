@@ -59,17 +59,8 @@ approach_rules:
 #   agent : phase の capabilities / proficiency に合うエージェントが実行する
 #   human : エージェントを起動せず、人間による実行待ちとして記録する
 #
-# 設計方針: 成果物・参考資料の意図しない作り直し（churn）を避けるため、
-#   - freeform（既存記述の破棄を許す approach）は最初のたたき台 1 回だけに限定する。
-#   - 参考資料（recipe/rulebook/sample/template）は bootstrap で 1 回だけ整備し（既存は評価して
-#     維持/修正/作り直し、無ければ新規作成）凍結する。磨き込み中は編集せず、最終調整は review 後に 1 回だけ行う。
-#   - 凍結後の磨き込みは保守的な fully-guided（既存記述を尊重し最小修正）で収束させる。
-#
-# フローは bootstrap-pass → cross-deliverable-dedup → refine-pass → review-pass の4段階。
-#   bootstrap-pass: 成果物と参考資料一式を専用 approach で一括整備する（既存は評価して維持/修正/作り直し、無ければ新規作成）（1回）。
-#   cross-deliverable-dedup: 意味的に近い成果物群を一度だけ横断し、正本選択と重複の要約・参照化を行う。
-#   refine-pass   : 凍結した参考資料に沿って fully-guided で保守的に磨き込み、整合を取る（2回）。
-#   review-pass   : 完成版をレビューし、参考資料を最終調整した後、人が確定する（1回）。
+# 設計方針と各 phase の作業内容は、phase の description を正とする。
+# フローは bootstrap-pass → cross-deliverable-dedup → refine-pass → review-pass の 4 段階。
 phase_sets:
   # ブートストラップ: 専用 approach で、成果物とその参考資料一式（rulebook/recipe/sample/template）を
   # 一貫した一組として 1 タスクで作成・整備する。既存があれば評価し、維持/修正/作り直しを判断する。
@@ -321,9 +312,6 @@ owner_rules:
 
   - local_ids:
       - prj-assumptions-constraints-dependencies
-    owner: ARC
-
-  - local_ids:
       - prj-comparison-of-alternatives
     owner: ARC
 
@@ -342,20 +330,10 @@ owner_rules:
     owner: QE
 
   - local_ids:
-      - sch-milestones
-      - sch-track-launch
-      - sch-strategy-launch
-    owner: PM
-
-  - local_ids:
       - pm-organization
       - pm-roles
       - pm-members
     owner: PM
-
-  - local_ids:
-      - sch-defaults
-    owner: ARC
 
 phase_gates:
   - id: G-LAUNCH-bootstrap-pass
@@ -406,14 +384,6 @@ cross_domain_dependencies:
 # by には pm-members.yaml の nickname を指定する
 initial_state:
   completed_deliverables:
-    - local_id: sch-defaults
-      completed_on: "2026-06-14"
-      by: indie
-      note: 初期投入時点で作成済み
-    - local_id: sch-strategy-launch
-      completed_on: "2026-06-14"
-      by: indie
-      note: 初期投入時点で作成済み
     - local_id: prj-overview
       completed_on: "2026-06-14"
       by: indie

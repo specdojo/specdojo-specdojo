@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-20T00:39:44.901Z",
-    "completed_at": "2026-12-20T00:43:16.987Z",
+    "started_at": "2026-12-20T00:50:13.087Z",
+    "completed_at": "2026-12-20T00:50:37.762Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -39,73 +39,20 @@
   ],
   "attempt_changes": [
     {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-kfjb-deliverable-grade-fixes-1220.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/projects/prj-0001/schedule/sch-strategy-launch.yaml",
-      "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/product/010-business-specs/020-data-model/stsd-deliverable.md",
-      "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/product/020-external-interface-specs/ifx-cmd-github-cli.yaml",
-      "status": "M"
-    },
-    {
       "path": "cli:docs/ja/product/020-external-interface-specs/ifx-index.yaml",
-      "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md",
       "status": "M"
     }
   ],
   "diff_summary": {
     "files_changed": 6,
-    "summary": ".../pjr-kfjb-deliverable-grade-fixes-1220.md       | 56 ++++++++++++++++++++--\n .../20261220T003817Z-e0966e7b/pipeline-state.json  | 10 ++--\n .../prj-0001/schedule/sch-strategy-launch.yaml     | 34 +------------\n 3 files changed, 58 insertions(+), 42 deletions(-)\n[cli]\n.../020-data-model/stsd-deliverable.md             | 10 ++--\n .../ifx-cmd-github-cli.yaml                        | 18 ++++--\n .../020-external-interface-specs/ifx-index.yaml    | 14 ++---\n .../020-infrastructure/tsd-docs-site-hosting.md    | 66 ++++++++++++----------\n 4 files changed, 60 insertions(+), 48 deletions(-)"
+    "summary": ".../pjr-kfjb-deliverable-grade-fixes-1220.md       | 56 ++++++++++++++++++++--\n .../20261220T003817Z-e0966e7b/pipeline-state.json  | 38 +++++++--------\n .../PJR-KFJB/20261220T003817Z-e0966e7b/plan.md     |  6 +++\n .../prj-0001/schedule/sch-strategy-launch.yaml     | 34 +------------\n 4 files changed, 78 insertions(+), 56 deletions(-)\n[cli]\n.../020-data-model/stsd-deliverable.md             | 10 ++--\n .../ifx-cmd-github-cli.yaml                        | 18 ++++--\n .../020-external-interface-specs/ifx-index.yaml    | 16 +++---\n .../020-infrastructure/tsd-docs-site-hosting.md    | 66 ++++++++++++----------\n 4 files changed, 62 insertions(+), 48 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx specdojo exec validate --project prj-0001",
+      "command": "npm run lint:md:changed (in cli)",
       "status": "passed",
-      "summary": "OK: validation passed（警告は sch-track-launch の古さなど既存のもの）"
-    },
-    {
-      "source": "executor",
-      "command": "npx prettier --write (変更した Markdown)",
-      "status": "passed",
-      "summary": "tsd-docs-site-hosting・stsd-deliverable・個票を整形した"
-    },
-    {
-      "source": "executor",
-      "command": "npm run lint:md:changed",
-      "status": "not_applicable",
-      "summary": "",
-      "reason": "親の runner が実行する検査のため executor では実行しない"
-    },
-    {
-      "source": "executor",
-      "command": "npm run lint:md",
-      "status": "not_applicable",
-      "summary": "",
-      "reason": "親の runner が実行する検査のため executor では実行しない"
-    },
-    {
-      "source": "executor",
-      "command": "npm run lint:fm",
-      "status": "not_applicable",
-      "summary": "",
-      "reason": "親の runner が実行する検査のため executor では実行しない"
-    },
-    {
-      "source": "executor",
-      "command": "npm run validate:schema:yaml",
-      "status": "requires_human",
-      "summary": "親の検証（cli:validate-schema）またはオーケストレーターが cli で実行する"
+      "summary": "yaml-pages 再生成後に実行し、エラーなしで終了"
     },
     {
       "id": "lint-ts",
@@ -129,8 +76,8 @@
       "source": "runner",
       "repo": "cli",
       "command": "npm run lint:md:changed",
-      "status": "failed",
-      "summary": "exit 1: > specdojo@0.19.0 lint:md:changed\n> node tools/lint-changed.mjs md\n\n\ndocs/ja/product/020-external-interface-specs/generated/ifx-index.md:119 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \"- AI provider CLI: ARC が契約（起動・...\"]"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:md:changed\n> node tools/lint-changed.mjs md"
     },
     {
       "id": "lint-fm-changed",
@@ -272,27 +219,51 @@
       "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "cli の product 文書 4 件と sch-strategy-launch.yaml を指摘に沿って手直しし、サイズは全件 110% 以内。pm-members は保護のため未変更で案を handoff と個票に記録。個票の対応結果を更新した。grade し直しはオーケストレーターが統合後に実施する。",
-  "completion_status": "complete",
-  "handoff": [
-    "pm-members.yaml（人の名簿）は保護された設定のため直していない。直す案: 2026-12-20 の grade 結果（85 点・指摘 8）の major と明らかな誤りを直し、minor は言い換え・統合を優先する。具体の差分は利用者の承認を得て保護を外した後に作る。",
-    "sch-track-launch.yaml が sch-strategy-launch.yaml より古い。`specdojo schedule build --track launch --force` で作り直す（track は直接編集しない）。",
-    "修正後の 5 件の grade し直し（verdict が `pass` になることの確認）はオーケストレーターが統合の後に流す。",
-    "cli で `npm run lint:md`・`npm run lint:fm`・`npm run validate:schema:yaml`、project で `npm run lint:md:changed` は親の検証で実行する。",
-    "tsd-docs-site-hosting の可用性の目標値は `_UNDECIDED_` のまま。利用者の判断が要る。",
-    "直さなかった minor の指摘は個票の対応結果 5.3 に ID と理由を記録した。"
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-kfjb-deliverable-grade-fixes-1220.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-kfjb-deliverable-grade-fixes-1220.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/projects/prj-0001/schedule/sch-strategy-launch.yaml",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/schedule/sch-strategy-launch.yaml",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/product/010-business-specs/020-data-model/stsd-deliverable.md",
+      "status": "changed",
+      "path": "cli:docs/ja/product/010-business-specs/020-data-model/stsd-deliverable.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/product/020-external-interface-specs/ifx-cmd-github-cli.yaml",
+      "status": "changed",
+      "path": "cli:docs/ja/product/020-external-interface-specs/ifx-cmd-github-cli.yaml",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/product/020-external-interface-specs/ifx-index.yaml",
+      "status": "changed",
+      "path": "cli:docs/ja/product/020-external-interface-specs/ifx-index.yaml",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md",
+      "status": "changed",
+      "path": "cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md",
+      "reason": ""
+    }
   ],
+  "final_message": "ifx-index.yaml のコメントのリスト前後に空行相当の `#` 行を足し、yaml-pages を作り直した。cli の lint:md:changed は通った。",
+  "completion_status": "complete",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KFJB/20261220T003817Z-e0966e7b/executor.log",
-      "bytes": 5264,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KFJB/20261220T003817Z-e0966e7b/parent-validation-attempt-1-cli_lint-md-changed.log",
-      "bytes": 375,
+      "bytes": 2620,
       "truncated": false
     }
   ]

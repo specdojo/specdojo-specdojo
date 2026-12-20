@@ -50,6 +50,8 @@ migrate-schema-modelines.js は node_modules・.git などを除いて木全体�
 - 単体テストを足す: git のリポジトリを作り、追跡中の YAML・`.gitignore` の下の YAML・未追跡の YAML を置き、追跡中だけが書き換わることと、`--dry-run` の件数が追跡中だけであることを確かめる。
 - 確かめは親の検証（lint・typecheck・単体テスト）で通す。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
+- git を起動する箇所（`git rev-parse`・`git ls-files` など）には、`src/shared/git-environment.ts` の `gitEnvironment()` を `env` として渡す。`tests/src/shared/git-environment-isolation.test.ts` が、渡していない起動を落とす（1 回目の run は統合の段の commit の前の単体テストでこれに当たった）。
+
 ## 5. 対応結果
 
 _TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。

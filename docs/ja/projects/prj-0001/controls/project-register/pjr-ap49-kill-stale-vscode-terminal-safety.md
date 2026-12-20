@@ -62,6 +62,8 @@ specdojo:
 - 区分: Fixed
 - 文案: devcontainer 接続時の旧 VS Code Server 整理で、ターミナルや拡張 CLI の実行を既定で停止対象から除外。ターミナルを含む停止は手動の `--include-terminals` 指定時だけにし、保護対象を一覧表示する。
 
+オーケストレーターの確かめ（2026-12-21 未明）: 1 回目で通った。既定では古い server-main.js と bootstrap-fork の extensionHost・fileWatcher だけを止め、ptyHost とその子孫、拡張の下（/extensions/）から起動したプロセスとその子孫は「protected」として一覧に出すだけになった。--include-terminals で従来どおりまで止める。--dry-run・--list は保ち、--dry-run と --include-terminals は併用できる。Linux で本物のプロセスの木を作る統合テストを足し、親の検証（lint・typecheck・単体・統合テスト）はすべて通った。cli の develop に --no-ff で取り込んだ。indie に見てもらう点: (1) 拡張の下のプロセスを広く守るため、親を失った言語サーバーなども既定では止めなくなった。溜まる問題の一部が戻りうる。守る対象を agent の CLI（claude・codex など）に絞るかを決める。(2) 古い server-main.js を止めたとき、その子の ptyHost が親を失って自分から終わるか（ターミナルが閉じるか）は、本物の VS Code では確かめていない。ptyHost の下に生きたシェルがある古い server は止めない、とするかを決める。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]

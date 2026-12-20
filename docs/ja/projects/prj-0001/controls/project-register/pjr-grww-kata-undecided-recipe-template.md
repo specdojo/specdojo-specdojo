@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-grww-kata-undecided-recipe-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: BA
   registered_at: "2026-12-19T23:30:49Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T01:29:47Z"
+  conclusion: undecided の rulebook 34 件のうち 31 件の欄を not-needed または既存の型の参照に確定した。dmd・sac・mtp は作ると決め、todo に引き継いだ。
 ---
 
 # PJR-GRWW recipe・template が undecided の rulebook 34 件の扱いを決める
@@ -125,6 +127,8 @@ recipe または template を undecided のままにしている rulebook 34 件
 ### 5.6. CHANGELOG に書く事項
 
 区分「変更」: 「recipe・template が undecided だった rulebook の欄を not-needed または既存参照に確定」。
+
+オーケストレーターの確かめ（2026-12-20）: cli の feature/prj-0001/kata-undecided-recipe-template を develop に取り込み、develop で check:kata-column（Up to date）と validate:schema:rulebook-enums が通った。recipe・template が undecided の rulebook は dmd・mtp・sac の 3 件だけで、作る todo（PJR-89BF・PJR-W2Q3・PJR-72KS）に引き継いだ。lint:md・lint:fm は親の検証で通っている。tsd-index・tsd の揃え方は PJR-97PP に移した。
 
 ## 6. 関連ドキュメント
 

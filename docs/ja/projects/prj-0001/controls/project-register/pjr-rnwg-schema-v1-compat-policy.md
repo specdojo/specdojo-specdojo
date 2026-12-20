@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: easy
   owner: DEV
@@ -36,14 +36,16 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | スキーマの互換の方針を設定リファレンスに書く | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                       |
+| --- | -------------------------------------------- | ---- | ---- | ---------------------------------------------------------- |
+| 1   | スキーマの互換の方針を設定リファレンスに書く | DEV  | done | 公開処理と版管理標準を確認し、CLI リファレンスに追記した。 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- [[specdojo:command-reference|CLIコマンドリファレンス]] に互換方針、公開 URL と CLI の検査の関係を記載した。
+- `cli:packages/docs-site/.vitepress/schema-assets.ts` で stable のみ `v1` を公開することを確認した。残課題はない。
+- CHANGELOG に書く事項（区分: Changed）: YAML schema の互換方針と、公開 schema と導入済み CLI の検査結果が異なりうることを明記。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:schema-versioning-standard|Schema 版管理標準]]

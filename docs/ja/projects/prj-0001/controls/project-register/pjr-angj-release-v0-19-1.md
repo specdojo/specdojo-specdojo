@@ -80,6 +80,8 @@ release-v0.19.1 を cli の develop に --no-ff で取り込んだ。PR の本�
 
 prj-0001 を 0.19.1 に上げた（2026-12-20、オーケストレーター、indie の承認）: feature/prj-0001/specdojo-0.19.1 で npx @specdojo/update@latest を流し、依存 3 つ（specdojo 0.19.1・docs-lint 0.7.2・docs-site 0.12.1）を上げ、移行のお知らせに従って modeline を URL に書き換えた（登録簿の外 893 件は feature ブランチ 51cfccd29、登録簿のイベント 1,782 件は登録簿の決まりにより専用ブランチ 5a897a01d）。手を加えていない配った写し 6 件（オーケストレーターの本文と onboarding の skill）を --apply-unmodified でそろえた。specdojo-docs-lint yaml-schema --modeline で 2,677 件がすべて valid、移行の --dry-run は管理下のファイルで 0 件、notice list は「No migration notices apply.」。develop へ --no-ff で取り込み、登録簿の専用ブランチも取り込んだ。npm audit の 18 件（critical 1 件は文書サイトの開発サーバーの vite）は上げる前の develop と同じで、増えていない。WSL の導入確認は indie の判断で省いた。残り: prj-0001 の devcontainer の 6 件を残すと記録する（indie が update --files-only の k で行う）。
 
+後続（2026-12-20）: specdojo-specdojo の依存の更新と modeline の書き換えは、この項目の中で済ませた。prj-0001 の devcontainer の 6 件は indie が k で残すと記録し、理由の欄をオーケストレーターが直した（feature/prj-0001/retain-devcontainer）。doctor の注意は無くなった。後続として PJR-R9DV（develop の push の後の文書の公開の workflow の確かめと、prj-0002 の手元設定の回避を戻すかの判断）と PJR-TCJV（移行のコマンドが git 管理外のフォルダも書き換える）、PJR-WHMM（attach の更新の通知の重複）を起票した。npm audit の vite（critical、文書サイトの開発サーバー）は上げる前からあるもので、docs-site の依存の更新として別に扱う。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

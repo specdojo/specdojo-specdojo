@@ -59,6 +59,8 @@ cli の worktree を確認した結果、追加の変更は不要だった。
 
 区分: なし（利用者に影響が無い）。
 
+オーケストレーターの確かめ（2026-12-20）: cli の develop で pm-change-request-log-rulebook・pm-risk-register-rulebook がどちらも status: deprecated で、15 行目に後継（登録簿の change-request・risk の項目）への案内があることを確かめた。cli の変更は無い。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:pm-change-request-log-rulebook]]

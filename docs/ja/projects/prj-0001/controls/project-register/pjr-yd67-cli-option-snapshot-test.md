@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-yd67-cli-option-snapshot-test
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:52:04Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T02:32:08Z"
+  conclusion: commander の木からオプション・位置引数・別名のスナップショットを作り、stable のコマンドの互換を壊す変更でテストが落ちるようにした。
 ---
 
 # PJR-YD67 CLI のオプションのスナップショットのテストを足し、stable のコマンドの互換を壊す変更で落とす

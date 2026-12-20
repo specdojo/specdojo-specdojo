@@ -12,7 +12,7 @@ specdojo:
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T08:36:11Z"
-  block_reason: "executor reported incomplete: 内容判定の実装途中。updater 対応とテスト・検証が未完了。"
+  block_reason: "parent validation failed: cli:lint-ts"
   derived_from:
     - PJR-2SHA
 ---

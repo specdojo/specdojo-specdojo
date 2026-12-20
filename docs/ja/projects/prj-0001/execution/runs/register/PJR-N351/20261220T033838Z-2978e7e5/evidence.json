@@ -5,13 +5,17 @@
   "stage": {
     "role": "executor",
     "actor": "opus-executor",
-    "status": "rate_limited",
-    "started_at": "2026-12-20T03:40:12.149Z",
-    "completed_at": "2026-12-20T03:42:43.498Z",
-    "exit_code": 1,
+    "status": "succeeded",
+    "started_at": "2026-12-20T04:26:17.058Z",
+    "completed_at": "2026-12-20T04:27:31.635Z",
+    "exit_code": 0,
     "attempts": 1
   },
   "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-n351-docs-site-kata-status.md",
+      "status": "M"
+    },
     {
       "path": "cli:docs/ja/specdojo/standards/document-metadata-standard.md",
       "status": "M"
@@ -39,42 +43,269 @@
   ],
   "attempt_changes": [
     {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-n351-docs-site-kata-status.md",
+      "status": "M"
+    },
+    {
       "path": "cli:docs/ja/specdojo/standards/document-metadata-standard.md",
       "status": "M"
-    },
-    {
-      "path": "cli:packages/docs-site/.vitepress/config.mts",
-      "status": "M"
-    },
-    {
-      "path": "cli:packages/docs-site/.vitepress/theme/index.ts",
-      "status": "M"
-    },
-    {
-      "path": "cli:packages/docs-site/.vitepress/theme/DocStatus.vue",
-      "status": "??"
-    },
-    {
-      "path": "cli:packages/docs-site/.vitepress/theme/doc-status-view.ts",
-      "status": "??"
-    },
-    {
-      "path": "cli:tests/packages/docs-site/doc-status-view.test.ts",
-      "status": "??"
     }
   ],
   "diff_summary": {
-    "files_changed": 6,
-    "summary": ".../PJR-N351/20261220T033838Z-2978e7e5/pipeline-state.json     | 10 +++++-----\n 1 file changed, 5 insertions(+), 5 deletions(-)\n[cli]\n.../standards/document-metadata-standard.md        | 12 ++++++++++\n packages/docs-site/.vitepress/config.mts           | 28 +++++++++++++++++++++-\n packages/docs-site/.vitepress/theme/index.ts       |  3 ++-\n 3 files changed, 41 insertions(+), 2 deletions(-)"
+    "files_changed": 7,
+    "summary": ".../pjr-n351-docs-site-kata-status.md              | 31 ++++++++++++++++++----\n .../20261220T033838Z-2978e7e5/pipeline-state.json  | 30 ++++++++++-----------\n .../PJR-N351/20261220T033838Z-2978e7e5/plan.md     |  6 +++++\n 3 files changed, 47 insertions(+), 20 deletions(-)\n[cli]\n.../standards/document-metadata-standard.md        | 12 ++++++++++\n packages/docs-site/.vitepress/config.mts           | 28 +++++++++++++++++++++-\n packages/docs-site/.vitepress/theme/index.ts       |  3 ++-\n 3 files changed, 41 insertions(+), 2 deletions(-)"
   },
-  "validations": [],
-  "final_message": "You've hit your 5-hour limit · resets 1:20pm (Asia/Tokyo)",
-  "block_reason": "executor rate limit reached",
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/packages/docs-site/doc-status-view.test.ts",
+      "status": "passed",
+      "summary": "12 tests passed (cli)"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check (cli changed files)",
+      "status": "passed",
+      "summary": "cli の変更 6 ファイルが prettier の形式を満たす（標準の表は --write で整形済み）"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/specdojo/standards/document-metadata-standard.md",
+      "status": "passed",
+      "summary": "0 issues (cli)"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-n351-docs-site-kata-status.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "project リポジトリの package.json に validate:history-links の script が無い（Missing script）"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  353:8  warning  Function 'registerCatalogCommands' has too many lines (276). Maximum allowed is 200      max-lines-per-function\n  660:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  280:8  warning  Async fun\n… output omitted …\nig.ts\n  283:8  warning  Function 'applyLocalConfigs' has too many lines (232). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/shared/specdojo-config-commands.ts\n  111:8  warning  Function 'registerConfigCommands' has too many lines (213). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/test-docs/cbt/match.ts\n  284:8  warning  Function 'matchCbt' has too many lines (267). Maximum allowed is 200  max-lines-per-function\n\n✖ 52 problems (0 errors, 52 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: specdojo:document-metadata-standard\n  type: standard\n  status: draft\n---\n\n# ドキュメントメタ情報標準\n\nDocument Metadata Standard\n\nMarkdown の Frontmatter と YAML・JSON の構造化メタデータに関する共通原則、および成果物ドキュメントの記述ルールを定義します。\n\n## 1. 適用範囲\n\n- 共通原則: Frontmatter を持つすべての Markdown ドキュメント\n- 独立 YAML データファイル向け規約: SpecDojo スキーマ（`docs/specdojo/schemas/v1/`）を持つ YAML 成果物（`dct-*.yaml` / `pm-*.yaml` / `sch-*.yaml` / `bdd-*.yaml` など）\n-\n… output omitted …\nマだけを適用する。対象を追加するときは、より限定的な glob を先に置く。\n- `.vscode/settings.json` の `yaml.schemas` へ YAML データファイルの対応表を重複管理しない。VS Code の YAML 拡張は modeline を読み、CLI 検証も同じ宣言を読む。\n- schema 検証が不要な YAML には `# specdojo-schema: none reason=<reason>` を先頭コメントで明示する。template のように modeline は必要だが完成前プレースホルダにより検証対象外とする YAML には `# specdojo-schema: validate=false reason=template` を併記する。\n- スキーマの適用状況は、対象ファイルへ一時的に不正なキー（YAML データファイル・Frontmatter）や不足した章（Markdown 本文）を作り、エディタまたは検証コマンドがエラーを報告するかで確認できる。エラーが出ない場合は、意図したスキーマが適用されていない。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 643 file(s), 136 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 110 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 643 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 9ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\",\"duration_ms\":9}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests\n… output omitted …\n.94s (transform 57%, tests 28%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: packages/docs-site/.vitepress/theme/DocStatus.vue): exit 0: > specdojo@0.19.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/routine/routine-sync.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"\n… output omitted …\neline-e2e-wt-EI6yXJ/remote.git\n * [new branch]      project/test/sync/register -> project/test/sync/register\n * [new branch]      project/test/sync/exec-events -> project/test/sync/exec-events\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipe…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "non-code file changed under a source root: packages/docs-site/.vitepress/theme/DocStatus.vue"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.19.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.19.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: packages/docs-site/.vitepress/theme/DocStatus.vue): exit 0: > specdojo@0.19.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/plans.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/exec/plans.test.ts (97 tests) 1821ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":1821}\n[parent-validation:test-file] {\"event\":\"start\",\"fil\n… output omitted …\nts.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-repo-resolver-YyKsAD/other). Operations using this repository will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN:…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "non-code file changed under a source root: packages/docs-site/.vitepress/theme/DocStatus.vue"
+      }
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "cli:docs/ja/specdojo/standards/document-metadata-standard.md",
+      "status": "changed",
+      "path": "cli:docs/ja/specdojo/standards/document-metadata-standard.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:packages/docs-site/.vitepress/config.mts",
+      "status": "changed",
+      "path": "cli:packages/docs-site/.vitepress/config.mts",
+      "reason": ""
+    },
+    {
+      "target": "cli:packages/docs-site/.vitepress/theme/index.ts",
+      "status": "changed",
+      "path": "cli:packages/docs-site/.vitepress/theme/index.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:packages/docs-site/.vitepress/theme/DocStatus.vue",
+      "status": "changed",
+      "path": "cli:packages/docs-site/.vitepress/theme/DocStatus.vue",
+      "reason": ""
+    },
+    {
+      "target": "cli:packages/docs-site/.vitepress/theme/doc-status-view.ts",
+      "status": "changed",
+      "path": "cli:packages/docs-site/.vitepress/theme/doc-status-view.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/packages/docs-site/doc-status-view.test.ts",
+      "status": "changed",
+      "path": "cli:tests/packages/docs-site/doc-status-view.test.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "文書サイトの型・標準・ガイドのページに specdojo.status と意味の節へのリンクを出す実装、意味の節（ドキュメントメタ情報標準「status の意味」）、単体テスト、個票の対応結果を仕上げた。標準の表を prettier で整形した。",
+  "completion_status": "complete",
+  "handoff": [
+    "status の意味はドキュメントメタ情報標準（specdojo:document-metadata-standard）の「status の意味」の節に書いた。",
+    "cli の `npm run typecheck`・`npm run lint:ts` は親の検証、`npm run docs:build` は親の検証とオーケストレーターの確かめで通す（個票の作業内容 No.4 は open）。",
+    "CHANGELOG 文案（Added）: 文書サイトの型（rulebook・recipe・sample・template）と標準・ガイドのページの冒頭に、文書の status（ready・draft・deprecated）と、その意味の説明（ドキュメントメタ情報標準の「status の意味」）へのリンクを表示するようにした。",
+    "英語のページ（`en/specdojo/`）のリンク先は日本語の標準の節になる（英語版の標準は無い）。"
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-N351/20261220T033838Z-2978e7e5/executor.log",
-      "bytes": 369,
+      "bytes": 5972,
       "truncated": false
     }
   ]

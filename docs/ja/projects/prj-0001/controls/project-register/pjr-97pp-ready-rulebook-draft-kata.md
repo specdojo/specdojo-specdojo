@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-97pp-ready-rulebook-draft-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-20T01:14:08Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T06:13:02Z"
+  conclusion: ready の rulebook が引く draft の型 5 件は grade で pass。ready への昇格は indie が行う。
   derived_from:
     - PJR-MDBW
 ---

@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:48:17Z"
   due_on: "2026-12-24"
-  block_reason: "executor reported incomplete: Added headings 1.8 register scaffold, 1.9 register views, 1.10 register renumber to the CLI register command reference and moved the two matching paragraphs under them. T…"
   derived_from:
     - PJR-GQHB
   depends_on:

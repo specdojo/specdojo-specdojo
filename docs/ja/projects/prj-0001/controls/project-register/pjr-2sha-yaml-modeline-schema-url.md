@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2sha-yaml-modeline-schema-url
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-20T07:31:23Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T08:27:56Z"
+  conclusion: 利用者の YAML の modeline を docs.specdojo.org の schema の URL にする生成・移行のコマンド・お知らせ・文書サイトでの schema の公開を足し、schema を今の CLI の書き方に合わせた。0.19.1 に含める。
 ---
 
 # PJR-2SHA 利用者のリポジトリで YAML の modeline が schema を辿れない

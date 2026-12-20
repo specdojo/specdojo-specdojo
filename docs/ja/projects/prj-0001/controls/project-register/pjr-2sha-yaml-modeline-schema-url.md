@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-20T07:31:23Z"
   due_on: "2026-12-24"
+  block_reason: "executor reported incomplete: 生成時の schema URL 化、移行コマンドと notice、stable サイトへの schema 出力、回帰テストを追加。写しの全件 schema 検査で既存データ 72 件が不適合のため未完了。"
 ---
 
 # PJR-2SHA 利用者のリポジトリで YAML の modeline が schema を辿れない

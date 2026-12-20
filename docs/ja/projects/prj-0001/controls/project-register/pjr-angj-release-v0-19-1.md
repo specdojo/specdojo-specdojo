@@ -45,22 +45,26 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                | 担当                  | 状態 | メモ                                          |
-| --- | ------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------- |
-| 1   | 範囲の項目を close する（6CEY・01H2・3Y2J・2SHA ほか）              | specdojo-orchestrator | done | 6CEY・01H2・3Y2J・2SHA を確かめて close       |
-| 2   | CHANGELOG の 0.19.1 の節を集めて書き、件数を照合する                | specdojo-orchestrator | done | close 35 件を照合、release-v0.19.1 の 7ce1203 |
-| 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | open | -                                             |
-| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | open | -                                             |
-| 5   | WSL の導入確認                                                      | indie                 | open | -                                             |
-| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | open | -                                             |
-| 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | open | -                                             |
-| 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | open | -                                             |
+| No  | 作業                                                                | 担当                  | 状態 | メモ                                                                           |
+| --- | ------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------ |
+| 1   | 範囲の項目を close する（6CEY・01H2・3Y2J・2SHA ほか）              | specdojo-orchestrator | done | 6CEY・01H2・3Y2J・2SHA を確かめて close                                        |
+| 2   | CHANGELOG の 0.19.1 の節を集めて書き、件数を照合する                | specdojo-orchestrator | done | close 35 件を照合、release-v0.19.1 の 7ce1203                                  |
+| 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | done | check:release（テスト 7565 件）・audit 0 件・docs:build（schemas/v1 に 52 件） |
+| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | open | -                                                                              |
+| 5   | WSL の導入確認                                                      | indie                 | open | -                                                                              |
+| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | open | -                                                                              |
+| 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | open | -                                                                              |
+| 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | open | -                                                                              |
 
 ## 5. 対応結果
 
 _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
 CHANGELOG の取りまとめ（2026-12-20、オーケストレーター）: 0.19.0 のタグ（2026-12-19 22:47 JST）の後に close の記録がある項目は 35 件。『なし』以外の文案がある 25 件（8QPR・GRWW・D1AV・VWC5・GQHB・YGB8・NEF5・JF1H・GKBY・E3SC・7W4A・N351・B4PG・VJ1Z・72KS・13WN・89BF・W2Q3・CYD9・A8VH・DEDE・6CEY・01H2・3Y2J・2SHA）をすべて 0.19.1 の節に入れた。『なし』の 5 件（KFJB・YD67・6VX0・PN15・97PP）と、節の無い 5 件（556R はリリース、7FPT・4HRZ・DYYZ は決定・question、AW56 は子に分けた親）は外した。コマンドリファレンスの見出しの 5 件は 1 行にまとめた。`## [Unreleased]` は空。版は本体 0.19.1、文書サイトの package 0.12.1（feature/prj-0001/release-v0.19.1、7ce1203）。
+
+検査（2026-12-20、release-v0.19.1 の 7ce1203）: `npm ci`（本体と packages 3 つ）、`npm run check:release`（テスト 7565 件が通過、5 件 skip）、`npm audit --omit=dev --audit-level=high`（0 件）、`npm run docs:build`（出力の `schemas/v1` に schema 52 件）が成功した。
+
+空のリポジトリでの確かめ（`npm pack` の tarball、1 回目）: `init --yes --provider claude --no-tmux`・`init --exec --provider codex`・`register add`・`exec run --register --worktree`（codex-executor）が success で `review` へ遷移し、`hello.md` が commit された。init・exec・登録簿のイベントが書く YAML の modeline はどれも `https://docs.specdojo.org/schemas/v1/...` だった。`update --files-only --dry-run` は見直すファイル無し。ただし、移行するものが無いのに `yaml-modeline-schema-url-0-19` のお知らせが brief・doctor・notice list に出たため、PJR-1EEZ を起票して直す。直した後に tarball を作り直して確かめ直す。
 
 ## 6. 関連ドキュメント
 

@@ -40,6 +40,8 @@ PJR-AW56 の template の組。pm-decision-log・dct-non-functional-requirements
 
 - dct-rulebook の F003・F004（major、2026-12-20 の grade）が指す dct-project-management-template の食い違い（`sch-track-launch` と `sch-milestones` の `depends_on` に `sch-strategy-<track>` が無い）を直す。統合の後に dct-rulebook も grade し直し、pass になることを確かめる。
 
+- 2 回目（2026-12-20 の grade し直しの結果）: pjr-views-by-status-template の F001・F002（major）は、登録簿の生成一覧の名前が場所によって食い違っていることへの指摘。pjr-rulebook の「生成一覧と派生ビュー」の表（`pjr-views-by-status.md`・`pjr-views-by-priority.md`・`pjr-views-by-owner.md` など、実際に `register build` が作るファイル）を正として、cli の `templates/dct-project-management-template.yaml` の `controls/project-register/generated` の項目（`pjr-open-items`・`pjr-by-owner`・`pjr-by-priority`・`pjr-views-by-status`）の `local_id`・`path` をそろえる。生成されないもの（`pjr-open-items` など）は、rulebook の表にある生成物（`pjr-derived-items`・`pjr-epic-items`・`pjr-handoffs`・`pjr-dependent-items`・`pjr-inbox` のうち必要なもの）に置き換えるか外し、どちらにしたかを対応結果に書く。同じ直しを prj-0001 の成果物カタログ `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-project-management.yaml` にも行い、yaml-pages の生成物を作り直す。`dct-sample.yaml` も同じ名前にそろっているかを確かめる。直した後、`npm run validate:schema` と `catalog validate --project prj-0001` が通ること。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   owner: BA
   registered_at: "2026-12-20T01:14:08Z"
@@ -39,14 +39,66 @@ ready の rulebook のうち 4 件が draft の型を引いている（ifx-file 
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                              | 担当 | 状態 | メモ                                                        |
+| --- | ------------------------------------------------- | ---- | ---- | ----------------------------------------------------------- |
+| 1   | 5 件の最新 grade の指摘を確認し、直す指摘を決める | BA   | done | blocker・major は 5 件とも 0 件。minor から誤りを選んだ     |
+| 2   | pm-members-sample と ifx-file-sample の表記を直す | BA   | done | pm-members F001、ifx-file F005 を修正                       |
+| 3   | `lint:md`・`lint:fm`・`validate:schema` の実行    | BA   | open | 親 runner の担当。executor は実行しない                     |
+| 4   | 統合後の grade し直し                             | BA   | open | オーケストレーターが統合の後に実施し、5.5 に追記する        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. grade の verdict 一覧
+
+status は変えていない。5 件とも pass で、indie が ready に上げられる状態である。
+
+| 型                | verdict | score | graded_at  | blocker・major |
+| ----------------- | ------- | ----- | ---------- | -------------- |
+| ifx-file-sample   | pass    | 92    | 2026-11-27 | 0              |
+| pm-members-sample | pass    | 99    | 2026-12-19 | 0              |
+| tsd-recipe        | pass    | 99    | 2026-12-20 | 0              |
+| tsd-sample        | pass    | 98    | 2026-12-20 | 0              |
+| tsd-index-sample  | pass    | 100   | 2026-12-20 | 0              |
+
+ifx-file-sample の grade は古い。統合後の grade し直しで最新にする。
+
+### 5.2. 直した指摘
+
+- pm-members-sample F001: display_name と本文の「同行レビュー担当」を「第三者レビュー担当」にした。
+- ifx-file-sample F005: 冒頭コメントの「店主代表と DEV」を「店主代表（PO）と開発担当（DEV）」にそろえた。
+
+### 5.3. 直さなかった指摘
+
+- ifx-file-sample F001: 異常時コメントの言い直し。構造の組み替えを伴い、サイズ上限に響くため範囲外とした。
+- ifx-file-sample F002・F003・F004: 停止か継続かと終了コード、rejected の表示、控え削除の writer。いずれも仕様の決定を伴うため範囲外とし、判断を残す。
+- tsd-sample F001・F002・F004: `tsd-hosting.md`・`tsd-ci.md` の作成担当と時期の追跡。サンプルに課題 ID を持ち込めないため範囲外とした。
+- tsd-sample F003: 本番 DB・バックアップ環境の構築手順。サンプルの範囲外とした。
+- tsd-recipe F001: conciseness の minor。pass のため直さなかった。
+
+### 5.4. 大きさ
+
+| 文書              | 修正前（byte） | 修正後（byte） | 上限（byte） |
+| ----------------- | -------------- | -------------- | ------------ |
+| pm-members-sample | 3082           | 3088           | 3390         |
+| ifx-file-sample   | 13569          | 13593          | 14925        |
+| tsd-recipe        | 14040          | 14040          | 15444        |
+| tsd-sample        | 33694          | 33694          | 37063        |
+| tsd-index-sample  | 9011           | 9011           | 9912         |
+
+### 5.5. 検査
+
+- cli の `npm run check:kata-column`: 通った。
+- `lint:md`・`lint:fm`・`validate:schema`: 親 runner が実行する。
+- 統合後の grade し直しの結果: オーケストレーターが追記する。
+
+### 5.6. CHANGELOG に書く事項
+
+なし。サンプルの表記修正のみで、利用者への影響は無い。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `specdojo:pm-members-sample`
+- `specdojo:ifx-file-sample`
+- `specdojo:tsd-recipe`
+- `specdojo:tsd-sample`
+- `specdojo:tsd-index-sample`

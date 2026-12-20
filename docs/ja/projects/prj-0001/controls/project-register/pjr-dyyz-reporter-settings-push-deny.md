@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-12-19T23:43:24Z"
+  completed_at: "2026-12-20T06:53:05Z"
+  conclusion: "案 A: reporter の共有の設定に 0.19.0 の原本の git push・gh の禁止を取り込む"
 ---
 
 # PJR-DYYZ reporter の claude の設定に、0.19.0 の原本にある git push と gh の禁止を取り込むか

@@ -74,6 +74,10 @@ CHANGELOG の取りまとめ（2026-12-20、オーケストレーター）: 0.19
 
 release-v0.19.1 を cli の develop に --no-ff で取り込んだ。PR の本文は cli の tmp/release-v0.19.1-pr.md。cli の develop の push（126 commits、1b8c55b..93e8f9c）は indie の承認を待つ。
 
+公開（2026-12-20、indie）: PR #7 の Windows の検査が、テストの書き方で 2 回落ちた（attach の状態のファイルの場所のパスの区切り、kata_locale の切り替えの mtime の粗さ）。どちらもテストだけを直し、cli の develop を承認のもとで push した（93e8f9c..68c0136、68c0136..83a79ef）。検査が通った後、indie が publish.mjs で main へ取り込み（3e5fd18）、specdojo の stage の前にタグ update-v0.1.1 を付けて @specdojo/update 0.1.1 を公開し、stage を承認した。
+
+公開後の確かめ（オーケストレーター）: npm の latest は specdojo 0.19.1・@specdojo/update 0.1.1・@specdojo/docs-site 0.12.1・@specdojo/docs-lint 0.7.2。specdojo と @specdojo/update に provenance（SLSA v1）が付く。publish の 4 つの workflow と GitHub Pages の deploy が success。<https://docs.specdojo.org/schemas/v1/> の pm-members・grade-result・dct・notice の schema が 200 で取れ、dct は <repo>: の形を許す版。npm から入れた 0.19.1 で init が通り、modeline は URL、移行のお知らせは出ない。specdojo-specdojo で npx @specdojo/update@latest --dry-run が、0.19.0 から 0.19.1 への計画（依存 3 つの更新、modeline の移行の 2 段、配った写しの確かめ）を示した。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

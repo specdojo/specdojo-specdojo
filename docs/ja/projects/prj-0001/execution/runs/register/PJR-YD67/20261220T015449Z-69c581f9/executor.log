@@ -1,0 +1,36 @@
+PJR-YD67 は完了です。CLI のオプションのスナップショットのテストを cli に足しました。stable のコマンドでオプションや位置引数を消す・名前を変える・引数を変えると、テストが落ちます。cli で `typecheck` と `lint:ts` に当たる検査、足したテスト 6 件、既存の区分のテストは通りました。`npm test` 全体はまだ流しておらず、親の検証に任せています。
+
+**足したもの（cli）**
+- `tests/helpers/command-shape.ts`: commander の木を辿って 247 のコマンドの形を集め、stable の互換を壊す変更を探す部品です。コマンドごとに別名・位置引数・オプション（フラグ、値の有無と名前、既定値、必須か、選択肢）を持ちます。説明など人向けの表示は持ちません。
+  - 落とす変更: 削除と改名、引数の変更、選択肢を減らすこと、必須の引数やオプションを足すこと。
+  - 落とさない変更: 省略できるオプションや引数、コマンド、別名を足すこと。
+- `tests/src/shared/command-shape.test.ts`: スナップショットとの比べ方は 2 つです。
+  - stable の互換の検査は常に流れ、`-u` を付けても壊れた形ではスナップショットを書き換えません。
+  - 全体の一致も比べるので、足した変更や experimental の変更は、作り直せば通ります。
+- `tests/src/shared/command-shape.snapshot.json`: スナップショット本体です。commit の時の prettier と同じ形で書くので、commit で書き換わっても差分になりません。
+- `routine publish --date` の既定値が実行日になるため、テストでは時刻を 2000-01-01 に固定してスナップショットを作ります。
+
+**更新の手順と、落ちたときの対処**
+テストのファイルの冒頭に書き、そのことを個票の対応結果にも記しました。
+- 更新: `npx vitest run --config vitest.unit.config.ts tests/src/shared/command-shape.test.ts -u` の 1 コマンドで作り直せます。
+- stable で落ちたときは次のどれかで直します。
+  1. 古い形を hidden の別名として残し、`warnDeprecated` と移行のお知らせを付ける。
+  2. decision を経て、区分を experimental に見直す。
+  3. 移行の期間を終えて消すと決めたときだけ、`SPECDOJO_ALLOW_BREAKING_COMMAND_SHAPE=1` を付けて作り直す。
+
+**落ちることの確認**
+スナップショットの stable の `init` に、今の CLI に無いオプションを仮に足しました（削除と同じ状態）。`-u` を付けても 2 件とも落ち、ファイルは書き換わらないことを確かめてから戻しました。
+
+**個票**
+作業内容の表（4 行とも `done`）、対応結果、関連ドキュメントを書きました。「CHANGELOG に書く事項」は、テストだけの変更なので「なし」としています。
+
+**残っていること**
+- コマンドリファレンスの「CLI のコマンドとオプション」の行の「形を確かめる手段」は、まだ書き換えていません。スナップショットのテストと約束の範囲（人向けの表示は約束しない）は、区分を上げる候補を決める question の後に書く予定です。
+- cli の `tmp/gen-command-shape.ts` に、作業中に作った下書きを中身の無い形で残しています。削除の許可が出なかったためです。`tmp/` は commit に入りませんが、手で消してください。
+- cli 側の変更が上の 3 ファイルだけかは、git の状態を見る許可が出ず確かめられていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added the CLI option snapshot test to cli. It collects every command path's options and positional arguments from the commander tree into tests/src/shared/command-shape.snapshot.json. Removing, renaming, or changing the arguments of a stable command fails the test, even with -u. The update procedure and what to do on failure are written at the top of the test file. Updated the ticket's work table and results.","handoff":["Not yet written in the command reference: the 'CLI のコマンドとオプション' row of the promises list still lists '--help の印、コマンドの区分の表とのテスト' as the way to check its shape. Adding the snapshot test (cli:tests/src/shared/command-shape.test.ts) and the scope of the promise (human-facing output is not promised) should go there after the question that decides which commands to promote. This is also recorded in the ticket's results.","The update procedure and the response when a stable change fails are in the comment at the top of cli:tests/src/shared/command-shape.test.ts. Update: `npx vitest run --config vitest.unit.config.ts tests/src/shared/command-shape.test.ts -u`. Breaking changes are allowed only with `SPECDOJO_ALLOW_BREAKING_COMMAND_SHAPE=1` after a decision.","CHANGELOG: none (test-only change, no user impact). Recorded in the ticket's 'CHANGELOG に書く事項' subsection.","A scratch stub cli:tmp/gen-command-shape.ts remains (rm was not permitted). tmp/ is excluded from commits; remove it by hand if needed.","Could not confirm with git status that the cli changes are only the 3 files (permission denied). Expected cli changes: tests/helpers/command-shape.ts, tests/src/shared/command-shape.test.ts, tests/src/shared/command-shape.snapshot.json."],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/shared/command-shape.test.ts tests/src/shared/command-stability.test.ts (in cli)","status":"passed","summary":"13 tests passed. Also checked: with a stable init option temporarily added to the snapshot, both checks fail even with -u and the file is not rewritten."},{"command":"npx tsc -b --noEmit (in cli)","status":"passed","summary":"Same as npm run typecheck; no type errors"},{"command":"npx eslint tests/src/shared/command-shape.test.ts tests/helpers/command-shape.ts (in cli)","status":"passed","summary":"Same rules as npm run lint:ts, on the added files; no errors"},{"command":"npx prettier --check tests/src/shared/command-shape.snapshot.json tests/src/shared/command-shape.test.ts tests/helpers/command-shape.ts (in cli)","status":"passed","summary":"Formatting matches"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-yd67-cli-option-snapshot-test.md","status":"passed","summary":"Formatted the ticket"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"The project repository has no such script","reason":"The validate:history-links script does not exist in the project repository's package.json (npm error Missing script)"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

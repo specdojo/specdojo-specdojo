@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: PM
   registered_at: "2026-12-20T07:10:28Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T07:38:35Z"
+  conclusion: Quick Start に AI の実行設定を後から足すコマンドと場面を書いた。
   derived_from:
     - prj-0002:PJR-KF5F
 ---

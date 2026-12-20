@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:15:38Z"
   due_on: "2026-12-26"
-  block_reason: "parent validation failed: cli:lint-fm-changed"
 ---
 
 # PJR-2WZ9 オーケストレーターの skill のリファレンスを作る
@@ -36,14 +35,15 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                         | 担当 | 状態 | メモ |
-| --- | ------------------------------------------------------------ | ---- | ---- | ---- |
-| 1   | skill のリファレンスを書き、メニューと運用ガイドから参照する | DEV  | open | -    |
+| No  | 作業                                                         | 担当 | 状態 | メモ                                                                     |
+| --- | ------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------ |
+| 1   | skill のリファレンスを書き、メニューと運用ガイドから参照する | DEV  | done | 6 skill の一覧と配布・変更時の扱いを記載し、メニューとガイドに参照を追加 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- [[specdojo:skill-reference|オーケストレーターの skill リファレンス]] を作成し、サイトメニューと運用ガイドから参照した。`docs:build` は親 runner 側で実行し、結果を確認する。
+- CHANGELOG に書く事項（Added）: オーケストレーターの skill の呼び出し条件と配布先を確認できるリファレンスを追加。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]

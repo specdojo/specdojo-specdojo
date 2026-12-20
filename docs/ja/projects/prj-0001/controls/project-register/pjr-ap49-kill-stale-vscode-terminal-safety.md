@@ -41,12 +41,13 @@ specdojo:
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+- 対象は cli の `templates/devcontainer/kill-stale-vscode.sh`（と、それを配る `src/devcontainer/scaffold.ts`・関係する文書）とする。
+- 引数なしで流したとき（`postAttachCommand` からの自動の実行）は、古い `server-main.js` とその拡張のホストなど VS Code Server 自身のプロセスだけを止める。ターミナル（ptyHost）の下にあるシェルとその子孫は止めず、一覧に出すだけにする。
+- ターミナルの下まで止めるのは、利用者が明示する引数（例: `--include-terminals`）を付けたときだけにする。`--dry-run`・`--list` は今の動きを保つ。
+- 親を失ったプロセスの判定で、`~/.vscode-server/extensions/` の下から起動された agent の CLI（Claude 拡張の claude など）が、ターミナルの下と同じく既定で止まらないことを確かめる。
+- 本物のプロセスを使うテストを足す。古い server・拡張のホスト・ptyHost とその下の長く眠るプロセスを模したプロセスの木を作り、既定では ptyHost の下が残り、明示の引数では止まることを確かめる。テストは Linux で流れ、ほかの OS では飛ばしてよい。
+- 文書（devcontainer の説明・CHANGELOG に書く事項）に、既定の動きと明示の引数を書く。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
+- 確かめは親の検証（lint・単体テスト）で通す。
 
 ## 5. 対応結果
 

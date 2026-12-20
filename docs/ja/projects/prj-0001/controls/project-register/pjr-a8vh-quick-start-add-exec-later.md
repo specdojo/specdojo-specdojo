@@ -31,7 +31,12 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- cli の `docs/ja/specdojo/guides/quick-start-guide.md` の会話の手順で、「agent への委譲や開発環境は、その後の会話で必要に応じて設定します」の箇所に、AI に作業を任せる設定（agent の名簿と `exec-defaults.yaml`）を後から足すコマンド `npx specdojo init --exec --provider <name> --project <project-id>` と、それが要る場面（`exec run` が「agent nickname not found in agent-members.yaml」で止まるとき）を、オーケストレーターが提案する対話の例として書く。
+- `config scaffold --provider` との違い（scaffold は provider の設定のファイルを置くが名簿は作らない）を 1 行で書く。事実はコマンドの `--help` と実装で確かめ、確かめた結果を個票の対応結果に書く。
+- LP（specdojo.org、prj-0002:PJR-KF5F）が載せた場面（Do の前にオーケストレーターが `init --exec --provider claude --project prj-0001` を提案する）と食い違わない言い方にする。LP は直さない。
+- onboarding の skill（`.agents/skills/specdojo-onboarding/SKILL.md`、保護された設定）に同じ案内が要るかを確かめ、要るなら足す文の案を対応結果に書く（skill は直さない）。
+- 検査: cli で `npm run lint:md`、`npm run lint:fm` を通す。`npm test` は親の検証で通す。
+- CHANGELOG は変えない。対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く。
 
 ## 4. 作業内容
 

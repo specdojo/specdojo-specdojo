@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T02:28:46Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T06:05:41Z"
+  conclusion: 段階 0 の返しを、初めての利用者に ID の形・お勧め・名前の付け方・変えられるかを伝える形に直した（ガイドと skill）。
 ---
 
 # PJR-13WN onboarding の段階 0 の返しを、初めての利用者に分かる言い方にする
@@ -58,6 +60,8 @@ quick-start-guide の対話例と onboarding の skill で、導入直後の返�
 ### CHANGELOG に書く事項
 
 - Changed: 初期設定時にプロジェクト ID の形式と名前の付け方を分かりやすく案内する。
+
+オーケストレーターの確かめと反映（2026-12-20）: quick-start-guide の直しを cli の develop に取り込んだ。skill の正本は保護された .agents/skills/specdojo-onboarding/SKILL.md で（.claude 側は入口だけ、templates 側は写し）、indie の承認を得て、段階 0 の手順 1 を上の文案の趣旨で直し、orchestrator:sync で写しを作り直した。lint:orchestrator-sync（22 targets OK）と markdownlint を通し、feature/prj-0001/onboarding-skill-stage0 で commit して cli の develop へ --no-ff で取り込んだ。
 
 ## 6. 関連ドキュメント
 

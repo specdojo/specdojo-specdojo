@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:48:05Z"
@@ -39,14 +39,53 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                     | 担当 | 状態 | メモ                                                                                                                                                                           |
+| --- | ------------------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | 群の名前と章の割り当てを決め、入口と 6 ファイルに分ける                  | DEV  | done | 章の範囲は元の 28〜2930 行を切れ目なく割り当て、見出しの番号だけを振り直した                                                                                                   |
+| 2   | 入口に「コマンドの一覧」と関連ガイドを置き、各ファイルに関連ガイドを置く | DEV  | done | 関連ガイドは群に関わる行だけを置いた                                                                                                                                           |
+| 3   | 本文の行が欠けていないことを確かめる                                     | DEV  | done | 方法と結果は対応結果に書いた                                                                                                                                                   |
+| 4   | ほかの文書の wikilink・章名の参照を付け替える                            | DEV  | done | 47 ファイル・122 か所                                                                                                                                                          |
+| 5   | テストと文書サイトのメニューを直す                                       | DEV  | done | `specs-sample.test.ts` を直し、`sidebar-config.test.ts` にメニューの確かめを足した                                                                                             |
+| 6   | 検査を流す                                                               | DEV  | done | `check:kata-column` と整形は executor で通した。`typecheck`・`lint:ts`・`lint:md`・`lint:fm`・`npm test` は親の検証で流す。`npm run docs:build` はオーケストレーターが確かめる |
+| 7   | CHANGELOG の文案を書く                                                   | DEV  | done | 「CHANGELOG に書く事項」に書いた                                                                                                                                               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+specdojo-cli の `docs/ja/specdojo/references/command-reference.md` を、入口と群ごとの 6 ファイルに分けた。
+
+| ファイル                            | id                                        | 入れた章                                                                                       |
+| ----------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `command-reference.md`（入口）      | `specdojo:command-reference`              | 共通オプション（保存先の確認・運用メモの雛形・安定度の区分を含む）、コマンドの一覧、関連ガイド |
+| `command-reference-setup.md`        | `specdojo:command-reference-setup`        | init / config / project（kata・doctor を含む）、update（notice を含む）、devcontainer          |
+| `command-reference-deliverables.md` | `specdojo:command-reference-deliverables` | catalog / deliverable、schedule、timeline、index、watch / build、trace、test-docs              |
+| `command-reference-register.md`     | `specdojo:command-reference-register`     | register                                                                                       |
+| `command-reference-exec.md`         | `specdojo:command-reference-exec`         | exec、exec worktree、job、routine、agent                                                       |
+| `command-reference-grade.md`        | `specdojo:command-reference-grade`        | grade                                                                                          |
+| `command-reference-orchestrator.md` | `specdojo:command-reference-orchestrator` | orchestrator、coordinator、git（guarded-push を含む）                                          |
+
+- 名前の理由: register・exec・grade・orchestrator は群の中心のコマンド名をそのまま使った。導入と設定は `init` などのコマンド名と重ならない `setup` にした。成果物と計画は、文書の言葉の「成果物」（deliverable）に合わせて `deliverables` にした。`deliverable` コマンドそのものと見分けるため複数形にした。
+- 入口に残したもの: `where` と `playbook scaffold` は「共通オプション」の小節のため入口に残した。安定度の区分は PJR-XRD5 も触るため、中身を変えずに入口に残した。
+- 各ファイルの H1 は「CLIコマンドリファレンス（群）」の形にし、frontmatter に `part_of: [specdojo:command-reference]` を置いた。
+- 本文で直したのは、別のファイルへ移った章を指す 4 か所だけ。入口の「移行のお知らせ（notice）」、register の「orchestrator」と「本書の `routine`」、exec の表の「grade」に、移した先のファイルへの wikilink を足した。
+- 付け替え: ほかの文書の参照を 47 ファイル・122 か所付け替えた（cli の docs 46 ファイル、specdojo-specdojo の `pm-orchestrator-playbook.md` 1 ファイル）。アンカー付きの参照（`#7-exec` など）は移した先の番号（`command-reference-exec#1-exec` など）に直した。特定の章を指さない参照と、入口に残した「共通オプション」「保存先の確認（where）」への参照は入口のまま残した。
+- 保護された設定の参照: cli の `templates/*/orchestrator.md`・`templates/claude/agents/`・`templates/codex/agents/`・`templates/opencode/agents/`・`templates/agent-skills/specdojo-onboarding/SKILL.md` と、それぞれの写し（`.claude/agents/` など）は `docs/ja/specdojo/references/command-reference.md` のパスを指す。入口は同じパスに残るため直さなくても読める。直す案: 「詳細は `docs/ja/specdojo/references/command-reference.md`（コマンドの一覧から群ごとのファイルへ進む）」のように、入口から群のファイルへ進むことを書き足す。
+- `src/shared/markdownlint-scaffold.ts` の案内文のパスを、CLI2 の配置が移った `command-reference-setup.md` に直した。
+- テスト: `tests/src/trace/specs-sample.test.ts` は `command-reference-deliverables.md` の「6.1. trace specs」を読むように直した。`tests/src/shared/command-stability.test.ts` は入口の「1.3. 安定度の区分」から次の「## 2.」までを読むため、そのままで通る（直していない）。`tests/packages/docs-site/sidebar-config.test.ts` に、入口と群のファイルがすべてメニューに H1 の表示名で並ぶことの確かめを足した。
+- 文書サイトのメニュー: `packages/docs-site/.vitepress/sidebar-config.ts` のリファレンスに、入口の後へ群の 6 ファイルを並べた。
+- 本文の行の確かめ方: 分ける前のファイルを写しておき、章ごとの行の範囲（元の 28〜2930 行を 16 の範囲に切れ目なく分けたもの）から見出しの行（`##`〜`####` で番号の付く行）を除いた本文を、移した先の順に並べた。分けた後の各ファイルも、frontmatter・H1・導入文と関連ガイドの章を除き、見出しの行を除いた本文を取り出し、ファイルごとに `diff` で比べた。分けた直後は 7 ファイルとも差がなく、行数も 2,839 行で一致した。整形の後にもう一度比べ、差は上の 4 か所の付け替えと、そのうち表のセルの付け替えで列の幅がそろえ直された 1 つの表だけだった。
+- 残り: 群の 6 ファイルは成果物カタログ（`dct-framework-docs.yaml`）に載っていない。grade の対象にするなら、入口の行にならって 6 行を足す。見出しの整理は後続の群ごとの 4 項目で行う。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: 変更
+- 行の文案: CLI コマンドリファレンスを、入口（`command-reference`）とコマンドの群ごとの 6 ファイル（導入と設定・成果物と計画・register・exec・grade・オーケストレーター）に分けました。入口の「コマンドの一覧」から、各コマンドの説明のあるファイルへ進めます（PJR-GQHB）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]
+- [[specdojo:command-reference-deliverables|CLIコマンドリファレンス（成果物と計画）]]
+- [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]]
+- [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]]
+- [[specdojo:command-reference-grade|CLIコマンドリファレンス（grade）]]
+- [[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（オーケストレーター）]]

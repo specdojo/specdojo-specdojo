@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:18Z"
   due_on: "2026-12-24"
-  block_reason: executor rate limit reached
   derived_from:
     - PJR-GRWW
 ---

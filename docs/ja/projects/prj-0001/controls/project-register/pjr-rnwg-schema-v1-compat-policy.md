@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-rnwg-schema-v1-compat-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-20T13:05:50Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-20T15:35:48Z"
+  conclusion: スキーマの互換の方針（v1 は追加だけ、壊す変更は v2、検査の正本は CLI）を command-reference に明記し、版管理標準を引いた。
   derived_from:
     - PJR-2SHA
 ---

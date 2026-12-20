@@ -16,16 +16,16 @@ specdojo:
 
 ## 1. 概要
 
-grade の結果が fail（pm-risk-register-template）と needs-work（rulebook 11・sample 5・template 7・recipe 1、12/20 夜の dct の雛形 3 を含む）の型 25 件を、最新の指摘で手直しして grade し直す。
+grade の結果が needs-work の型 16 件（rulebook 8・template 5・sample 2・recipe 1）を、最新の指摘で手直しして grade し直す（2026-12-20 の採点し直しの後の判定。fail は 0 件）。
 
 ## 2. 入力
 
-- 対象（fail）: pm-risk-register-template。
-- 対象（needs-work の rulebook）: br・cstd・dct・ntp・opr・pm-change-request-log・sf-index・tml・trc-requirements-to-tests・tsp-index・utc。
-- 対象（needs-work の sample）: bes・cld・ntp・pm-change-request-log・pm-risk-register。
-- 対象（needs-work の template）: pjr-views-by-status・pm-change-request-log・pm-decision-log・pm-plan、dct-external-interface-specs・dct-non-functional-requirements・dct-project-management（12/20 夜の grade）。
-- 対象（needs-work の recipe）: exec-human-finalize-recipe。
-- 古くなった型 282 件の採点し直しは未決（2026-12-20 時点）。指摘が古い型は、先に grade し直してから直す。同じ型の手直しが既にある todo は、その todo に回目を足す。
+- 対象（needs-work の rulebook）: utc（76 点・指摘 16）・tml（76・8）・cstd（85・10）・bdd（86・7）・dct（89・5）・trc-requirements-to-tests（90・7）・tsp-index（94・5）・sf-index（97・1）。
+- 対象（needs-work の template）: pm-decision-log（74・10）・dct-non-functional-requirements（83・9）・dct-project-management（85・10）・dct-external-interface-specs（85・4）・pjr-views-by-status（88・5）。
+- 対象（needs-work の sample）: pm-risk-register（93・4）・pm-communication-plan（97・2）。
+- 対象（needs-work の recipe）: exec-human-finalize-recipe（75・10）。
+- 2026-12-20 に古くなった型 245 件を採点し直し（pass 234・needs-work 13）、起票時の 25 件から差し替えた。外した 11 件（pm-risk-register-template の fail、rulebook の br・ntp・opr・pm-change-request-log、sample の bes・cld・ntp・pm-change-request-log、template の pm-change-request-log・pm-plan）は pass。足したのは bdd-rulebook と pm-communication-plan-sample。
+- 同じ型の手直しが既にある todo は、その todo に回目を足す。
 
 ## 3. 完了条件
 

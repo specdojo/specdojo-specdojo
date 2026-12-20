@@ -65,7 +65,7 @@ npx specdojo exec run --project prj-0001 --register <PJR-ID> --worktree \
 - 列は本体の checkout のルートから `nohup setsid npx specdojo exec queue run <queue-id> --project prj-0001` で流す。`npx` で流すと、統合の後の dist の作り直しの間に npx の置き場が作り直され、次の段が `MODULE_NOT_FOUND` で始まらないことがある。
 - `exec resume --task`（schedule のタスクの再開）は列の段にできない。列には `exec run` だけを並べ、再開は単独で流す。
 - `exec queue status` の出力を `head` で途中で切ると EPIPE で落ちる。状態を読むときは `awk` などで最後まで読む。
-- 列の終わりを待って次を流すときは、待機のスクリプトを書かず `exec queue` で予約する（[[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]] の「実行の予約（exec queue）」）。予約ファイル（`execution/queues/<queue-id>.json`）は記帳と同じく commit する。どうしても待機を書く場合も、相手のプロセスを `pgrep -f` のパターンで探さない（`落とし穴` を参照）。
+- 列の終わりを待って次を流すときは、待機のスクリプトを書かず `exec queue` で予約する（[[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]] の「exec queue」）。予約ファイル（`execution/queues/<queue-id>.json`）は記帳と同じく commit する。どうしても待機を書く場合も、相手のプロセスを `pgrep -f` のパターンで探さない（`落とし穴` を参照）。
 
 ## 4. agent の使い分けと癖
 
@@ -117,7 +117,7 @@ npx specdojo exec smoke --project prj-0001 --register PJR-JSEY \
 
 コマンドは対象一覧への重複しない ID 追記と commit、done の JSEY の reopen と commit、`exec run --register --worktree`、今回の start → review と実体 actor の照合を順に行う。対象は実行時点で review または done を要求する。複数項目は `--targets PJR-XXXX,PJR-YYYY` でまとめて確かめる。
 
-成功後に JSEY と対象の項目の完了条件を確認し、既存の `register close --commit` で close する。失敗時は出力の `[smoke:<段>]` と run の記録を調べる。waiting / in-progress の JSEY は先に既存の再開手順で解決する。オプションと他 project の確認用個票の書式は [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]] の「統合後の runner 動作確認」を参照する。
+成功後に JSEY と対象の項目の完了条件を確認し、既存の `register close --commit` で close する。失敗時は出力の `[smoke:<段>]` と run の記録を調べる。waiting / in-progress の JSEY は先に既存の再開手順で解決する。オプションと他 project の確認用個票の書式は [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]] の「exec smoke」を参照する。
 
 docs だけの項目や、runner の通らないコード（kata、docs-site など）の項目では JSEY は要らない。
 

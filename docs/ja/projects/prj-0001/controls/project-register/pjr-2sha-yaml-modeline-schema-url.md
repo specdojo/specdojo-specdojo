@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-20T07:31:23Z"
   due_on: "2026-12-24"
-  block_reason: "parent validation failed: cli:test-docs, cli:test-unit"
 ---
 
 # PJR-2SHA 利用者のリポジトリで YAML の modeline が schema を辿れない
@@ -29,13 +28,13 @@ specdojo:
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                      |
+| ------------ | --------------------------------------------------------- |
+| スコープ     | CLI の生成・移行処理、docs-lint、文書サイト、運用文書     |
+| スケジュール | npm と stable サイトの同時公開に合わせる                  |
+| コスト       | 外部サービスの利用・公開操作なし                          |
+| 品質         | modeline の解決、移行の冪等性、オフライン検証を確認       |
+| 関係者       | DEV、公開と実ファイル移行を担う利用者・オーケストレーター |
 
 ## 4. 対応方針
 
@@ -59,10 +58,43 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 作業内容
+
+| 作業                     | 状態 | 実績・残作業                                                                                                                |
+| ------------------------ | ---- | --------------------------------------------------------------------------------------------------------------------------- |
+| schema の公開            | done | stable のビルド終了処理で 52 ファイルを `schemas/v1/` に複写。全ファイルの一致と next の除外を確認                          |
+| YAML の生成              | done | 共通処理を init・kata eject・schedule・grade・登録簿イベントへ適用。生成設定の schema 関連付けも URL 化。回帰テストを追加   |
+| 移行のコマンドとお知らせ | done | `migrate-schema-modelines.js` と notice を追加。doctor の既存 notice 導線に接続                                             |
+| prj-0001 の写しで移行    | done | YAML 2,675 件すべてを URL 化。差分は modeline だけ。再実行の変更は 0 件                                                     |
+| 写しの全件 schema 検査   | done | 2,675 件すべて成功。不適合 0 件・schema 未解決 0 件。本文は変更していない                                                   |
+| CLI と schema の整合     | done | `base_path` のリポジトリ指定と `source_hashes` の `authoring-standard` を許容。CLI の出力との整合を確認する回帰テストを追加 |
+| 公開の手順と互換の約束   | done | npm と stable の同時公開、next での非公開、開発中の警告の扱いを記載                                                         |
+
+### 実装と検証
+
+cli の template・sample は開発中の schema を参照できるよう相対パスを維持し、利用者側に書く際に共通処理で URL に変換する。独自 schema の参照と YAML 本文は維持する。CLI と docs-lint は公開 URL を導入済みの同名 schema に対応付けるため、公開前でもネットワークに依存せず検査できる。`dct.schema.yaml` のルートの `base_path` に `[a-z0-9-]+:<path>` を許し、グループの `base_path`・成果物の `path` も既にこの形を許すことを確認して説明を更新した。`grade-result.schema.yaml` は `source_hashes` に `authoring-standard` を許す。いずれも制約の緩和であり、[[specdojo:schema-versioning-standard|Schema 版管理標準]] に従って `v1` の版を据え置いた。
+
+移行コマンドはリポジトリを走査し、隣の CLI や過去の worktree を指す modeline も扱う。symlink・依存ディレクトリ・秘密情報の置き場は辿らない。実ファイルへの移行は行っていない。
+
+`npm run lint:md`（cli）、文書サイトの typecheck、notice の schema 検査、project の catalog 検査は成功。型からの生成・移行・公開出力に加え、CLI のリポジトリパス変換結果と schema、grade が記録する全種の `source_hashes` キー（未知キーと不正な値の拒否を含む）の整合を確かめるテストを追加し、CLI の typecheck・TypeScript lint・unit / integration / docs テスト等は親 runner の検証に委ねる。ページ全体のサイトビルドは索引を再生成するため executor では実行せず、ビルド終了処理を直接実行して schema の出力を確認した。
+
+3 回目の再開では、親の unit・docs 検証で失敗した grade 詳細ファイルのテストを修正した。CLI 内の `logs/grade-apply-criteria-test/criteria/` では `../../../docs/specdojo/schemas/v1/grade-done-criteria.schema.yaml` を期待し、schema のない利用者リポジトリを模した一時ディレクトリでは公開 URL を期待する。実装は変更せず、両ケースの再検証は親 runner に委ねる。
+
+### 残作業・申し送り
+
+再開後の全件検査は 2,675 件成功、不適合 0 件・schema 未解決 0 件。前回の 72 件（カタログ 22 件、grade 記録 50 件）は schema の遅れによるもので、今回の schema 修正で解消した。prj-0001 の実ファイルから新しく作った写しで移行し、差分が modeline だけであること、再実行の変更が 0 件であることを確認した。導入先を模した写しに今回の CLI を関連付け、docs-lint の modeline 検査を全件実行した。元データの YAML は変更していない。
+
+公開と実ファイルへの移行は利用者・オーケストレーターが行う。npm と stable を同時公開した後に schema URL の取得を確認し、移行の `--dry-run` で対象を確認して承認後に適用する。result には全件検査の成功とこの公開・移行手順を記載する。CLI の unit / integration / docs テスト・型検査・lint は親 runner が実行する。
+
+### CHANGELOG に書く事項
+
+- Fixed: 利用者の YAML の schema modeline を docs.specdojo.org の URL にし、CLI の生成とオフライン検証に対応した。
+- 移行の注意: `node node_modules/specdojo/dist/migrations/migrate-schema-modelines.js --dry-run` で対象を確認後、同コマンドから `--dry-run` を外して移行する。npm と文書サイトの stable は同じリリースで公開する。
 
 indie の承認（2026-12-20）: prj-0001 の YAML の modeline を URL へ書き換えてよい。順番は、この項目を取り込む → 文書サイトを公開して /schemas/v1/ に schema が出る → prj-0001 の modeline を書き換える（オーケストレーターが行う）。公開の前に書き換えると URL に中身が無く、VS Code は読めない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
+- [[specdojo:schema-versioning-standard|Schema 版管理標準]]
+- [[opr-docs-site-publishing|文書サイトの公開手順]]

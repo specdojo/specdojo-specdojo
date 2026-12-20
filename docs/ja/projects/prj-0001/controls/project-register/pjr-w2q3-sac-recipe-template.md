@@ -83,6 +83,8 @@ sac-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 - 区分: Added
 - 文案: システム受入条件仕様（SAC）の recipe と template（`sac-recipe`・`sac-template`）を追加した。
 
+オーケストレーターの確かめ（2026-12-20）: 2 回目（SAC を指標だけとする書き方を、BAC との対比のシステム全体の合格基準に直した）を cli の develop に取り込み、grade で sac-recipe が pass（99）、sac-template が pass（99）。recipe に「指標だけ」の記述が残っていないことを確かめた。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:sac-rulebook|システム受入条件仕様（SAC）作成ルール]]

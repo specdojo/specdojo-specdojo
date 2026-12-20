@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-gqhb-command-reference-split
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:48:05Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T02:38:51Z"
+  conclusion: コマンドリファレンスを入口と群ごとの 6 ファイルに分け、122 か所の参照・テスト・文書サイトのメニューを付け替えた。本文の欠けは無い。
 ---
 
 # PJR-GQHB コマンドリファレンスを入口と群ごとのファイルに分ける

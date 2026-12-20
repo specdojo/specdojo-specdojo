@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-20T08:41:32.246Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の作業ツリーの変更（CLI 側の `files_contain`）を引き継ぎ、残りを終える。1 つ目は、`packages/update/src/notices.js` の条件の検証と判定を `files_contain` に対応させること（CLI と同じ意味、同じ除外）。2 つ目は、新しく init しただけのリポジトリでは出ず相対の modeline があると出ること、秘密のパスと symlink を読まないことのテストを足すこと。3 つ目は、変えたファイルを整え、関係するテストを流すこと。`packages/update/package.json` の版は変えない（オーケストレーターがリリースで上げる）。終えたら complete で終える。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

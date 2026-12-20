@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:15:07Z"
@@ -39,12 +39,28 @@ deprecated の rulebook 21 件のうち、pm-change-request-log と pm-risk-regi
 
 | No  | 作業   | 担当   | 状態 | メモ |
 | --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| 1   | 2 件の rulebook と sample の案内の有無を確認 | BA | done | 案内は既に入っていた |
+| 2   | 後継の根拠を `pjr-rulebook` と rulebook の位置づけ節で確認 | BA | done | 後継は登録簿の `change-request`・`risk` |
+| 3   | template の deprecated 有無を確認 | BA | done | 対象外（deprecated ではない） |
+| 4   | lint の実行 | BA | done | 文書の変更が無いため親の検証に委ねる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+cli の worktree を確認した結果、追加の変更は不要だった。
+
+- `pm-change-request-log-rulebook` の冒頭に「変更要求の正本は登録簿の `change-request` の項目。一覧は `register build` が `generated/pm-change-request-log.md` に作る」とある。
+- `pm-risk-register-rulebook` の冒頭に「リスクの正本は登録簿の `risk` の項目。一覧は `register build` が `generated/pm-risk-register.md` に作る」とある。
+- 対応する sample 3 件（`pm-change-request-log-sample`・`pm-risk-register-sample`・`pm-issue-log-sample`）にも同じ趣旨の案内がある。
+- template 3 件は deprecated ではないため、案内は足していない。
+- 後継の根拠は、各 rulebook の「位置づけ」節（`item_type: change-request`・`item_type: risk` の個票を使う）である。
+- 足した文書: なし。
+
+### 5.1. CHANGELOG に書く事項
+
+区分: なし（利用者に影響が無い）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:pm-change-request-log-rulebook]]
+- [[specdojo:pm-risk-register-rulebook]]
+- [[specdojo:pjr-rulebook]]

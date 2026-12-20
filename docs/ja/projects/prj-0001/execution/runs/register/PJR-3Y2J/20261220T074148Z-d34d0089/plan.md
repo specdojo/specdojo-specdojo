@@ -79,4 +79,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - JSONC の読み取りと比較のテストまでは済んでいる。残りの 2 つを足して終える。1 つ目は、`update --files-only --dry-run` の経路で、コメント付きの devcontainer.json が「not compared」に出ないことを確かめるテスト（既存の `tests/src/update/run.test.ts` の files-only のテストの形に合わせる）。2 つ目は、JSONC としても壊れたファイルの知らせの文（読めなかった位置と手で確かめる方法）を確かめるテスト。足したテストと `npm run typecheck`・`npm run lint:ts` を通して complete で終える。
 
+## 再開の指示（2026-12-20T07:55:28.977Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の typecheck と test-unit が、`tests/src/update/generated-drift.test.ts` の 92 行目で落ちた。正規表現 `/}\s*$/u` は u フラグでは `}` を単独で書けない（TS1508、Invalid regular expression）。`/\}\s*$/u` に直す。ほかの足したテストにも同じ書き方が無いかを確かめ、関係するテストと `npm run typecheck` を通して complete で終える。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

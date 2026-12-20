@@ -39,14 +39,30 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                  | 担当 | 状態 | メモ                                                                                                                       |
+| --- | ----------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------- |
+| 1   | stable の保証範囲と形を確かめる手段を記載する         | DEV  | done | PJR-7FPT の決定に従い、コマンドリファレンスの「安定度の区分」を更新                                                        |
+| 2   | 指定したコマンドを stable に上げ、区分の表を合わせる  | DEV  | done | `config`・`exec status`・`exec validate`・`exec plan`・`where`・`doctor`。ほかの区分は維持                                 |
+| 3   | 区分・help のテストとスナップショットの比較を合わせる | DEV  | done | 区分だけの変更ではスナップショットを作り直さず、最新の区分で互換を判定する                                                 |
+| 4   | 整形と文書の検査を実施する                            | DEV  | done | cli の `npm run lint:md`・`npm run lint:fm` とカタログ検証が成功。単体・統合・型・TS lint などの指定検査は親 runner が実行 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 完了条件を正本として、[[prj-0001:pjr-7fpt-command-stability-promotion|stable に上げるコマンドの決定]]を反映した。概要の入力より後の決定であるため、`--json` の出力は保証対象外とした。
+- `cli:docs/ja/specdojo/references/command-reference.md`: stable が保証する範囲を経路・オプション・位置引数・終了コードと明記。人向けの表示の文面・並びと `--json` の出力は experimental、ファイルへの出力は「約束ごとの一覧」の各行に従うと記載した。CLI の行の検証手段にオプション・位置引数・別名のスナップショットのテストを記載した。
+- `cli:src/shared/command-stability.ts`: 指定の 6 項目を stable に上げ、文書の表も合わせた。`config init`・`show`・`set-user`・`scaffold` は親の区分を引き継ぐ。
+- `cli:tests/src/shared/command-stability.test.ts`: `exec status` の旧期待値を更新し、指定したサブコマンドの区分継承と、区分表の全経路の説明・自身の help の印を確認するよう変更した。既存のコードと文書の表の一致検査は維持した。
+- `cli:tests/src/shared/command-shape.test.ts`: スナップショットは区分も保存していたため、形の一致検査では既存経路の区分を記録値に揃えるよう変更した。互換判定は揃える前の形と最新の正本で行う。区分変更を比較から除いても形の変更・新規経路を保持し、experimental から stable に上げた経路の削除を検出する回帰テストを追加した。`command-shape.snapshot.json` は変更していない。
+- 検証: cli の `npm run lint:md`・`npm run lint:fm` は成功。`npx specdojo catalog validate --project prj-0001` は成功（設定上の製品リポジトリのパスに文書が見つからない旨の警告あり）。Prettier で変更ファイルを整形した。親 runner の指定検査は executor で重複実行せず、テスト結果は親の evidence に委ねる。
+- 残課題: なし。CHANGELOG と登録簿の状態は変更していない。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: `config`（`init`・`show`・`set-user`・`scaffold`）、`exec status`・`exec validate`・`exec plan`、`where`、`doctor` を stable に変更。stable のコマンドの保証範囲を経路・オプション・位置引数・終了コードと明記し、人向けの表示と `--json` 出力は experimental、ファイル出力は各形式の区分に従うことを明確にした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]: 保証範囲とコマンドの区分の変更先。
+- [[prj-0001:pjr-7fpt-command-stability-promotion|stable に上げるコマンドを決める]]: 保証範囲と昇格対象の決定。
+- [[prj-0001:pjr-yd67-cli-option-snapshot-test|CLI のオプションのスナップショットのテスト]]: 形を確かめる手段。

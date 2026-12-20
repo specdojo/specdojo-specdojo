@@ -26,6 +26,10 @@ specdojo:
 
 - PJR-6CEY・PJR-01H2 は確かめて cli の develop に取り込んだ（2026-12-20、7dcfd3c・f049663）。dashboard は experimental のため、変更をパッチで出す（indie の判断、2026-12-19）。
 - 0.19.1 を公開すると、specdojo-specdojo の文書の公開の workflow の失敗（12/18 から）と、prj-0002 の手元設定の回避（`SPECDOJO_LOCAL_CONFIG=none`、lp の repos を外した）が要らなくなる見込み。公開の後に specdojo-specdojo の依存を 0.19.1 に上げ、lp の repos を戻すかを決める。
+- 版は 0.19.1 とする。0.20.0 は英語版（PJR-CYHR・PJR-C0HH）のために取っておく。機能の追加を含むが、1.0 の前のため patch の版で出し、CHANGELOG の「追加」に書く（indie と決めた、2026-12-20）。
+- PJR-2SHA と PJR-3Y2J を 0.19.1 に含める（indie の判断、2026-12-20）。PJR-2SHA の schema は `https://docs.specdojo.org/schemas/v1/` に置くため、npm の公開と同じときに文書サイトを公開する。
+- 公開の後に、prj-0001 の YAML の modeline を移行のコマンドで URL に書き換える（indie の承認、2026-12-20。担い手はオーケストレーター）。
+- indie から、リリースの準備を進めてよいと任された（2026-12-20）。push・PR・タグ・npm と文書サイトの公開は indie が行い、cli の develop の push は guarded-push の範囲を示して承認を得てから行う。
 
 ## 3. 完了条件
 

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-97pp-ready-rulebook-draft-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-20T01:14:08Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T06:13:02Z"
+  conclusion: ready の rulebook が引く draft の型 5 件は grade で pass。ready への昇格は indie が行う。
   derived_from:
     - PJR-MDBW
 ---
@@ -94,6 +96,8 @@ ifx-file-sample の grade は古い。統合後の grade し直しで最新に�
 ### 5.6. CHANGELOG に書く事項
 
 なし。サンプルの表記修正のみで、利用者への影響は無い。
+
+オーケストレーターの確かめ（2026-12-20）: 直しを cli の develop に取り込み、grade し直した。ifx-file-sample（92）・pm-members-sample（100）が pass。tsd-recipe（99）・tsd-sample（98）・tsd-index-sample（100）は 12/20 の grade で pass のまま。5 件とも ready に上げられる状態で、上げるのは indie が行う。PJR-7W4A の check:kata-column の警告で、この 5 件が ready の rulebook から draft として引かれていることが出ている。
 
 ## 6. 関連ドキュメント
 

@@ -39,12 +39,35 @@ stsd-rulebook の章構成の表は「未決事項」、同じ rulebook の記�
 
 | No  | 作業   | 担当   | 状態 | メモ |
 | --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| 1   | 他の template の章名を数え、揃え先を決める | BA | done | 見出しに「未決事項」を持つ template は 11 件、「今後の検討メモ」は stsd のみ |
+| 2   | stsd の rulebook・template・recipe と stsd の成果物の章名を直す | BA | done | 下記の一覧 |
+| 3   | lint を確認する | BA | done | `npm run lint:md`、`npm run lint:fm`、`npm run check:kata-column` が通った |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 揃え先の判断
+
+「未決事項」に揃えた。見出しに「未決事項」を持つ template は prj-charter・bps・cdfd・pm-plan など 11 件あり、「今後の検討メモ」は stsd だけだったため。rulebook の章構成の表は元から「未決事項」で、条件付きの章の扱いの文は変えていない。
+
+### 5.2. 直した文書
+
+cli の `docs/ja/` 配下:
+
+- `specdojo/rulebooks/stsd-rulebook.md`（6.6 の見出し）
+- `specdojo/templates/stsd-template.md`（6 の見出し）
+- `specdojo/recipes/stsd-recipe.md`（4.6 の見出しと本文の参照 2 箇所）
+- `product/.../stsd-task-execution.md`、`stsd-deliverable.md`、`stsd-job-run.md`、`stsd-register-entry.md`（見出し。deliverable・job-run は本文の言及も）
+- `product/.../stsd-routine-run.md`（「決定事項と今後の検討メモ」を「決定事項と未決事項」へ）
+
+`stsd-sample.md` には該当の章名がなく、変更していない。検査の誤検出は lint の通過で確認した。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: stsd の rulebook・template・recipe で、未決の論点を書く章の名前を「未決事項」に統一した（旧「今後の検討メモ」）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `specdojo:stsd-rulebook`
+- `specdojo:stsd-template`
+- `specdojo:stsd-recipe`

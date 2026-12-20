@@ -78,7 +78,14 @@ specdojo:
 
 ### 5.4. pm-members の直す案（保護のため未反映）
 
-- 指摘は 2026-12-20 の grade 結果 `prj-0001.pm-members.yaml` を正とする。反映は利用者の承認のもとで行う。案は、major と明らかな誤りを直し、minor は言い換え・統合を優先する。具体の差分は、承認を得た後に保護の設定を外して作る。
+オーケストレーターが 2026-12-20 の grade（night-deliv-1220、85 点・指摘 8 件）から作った案。保護された設定のため反映していない。
+
+- 対象の指摘: major の F002・F007（agent と stage_role を前提にする規則が、人の名簿だけを扱う rulebook の禁止事項と矛盾する）、F004（agent の設定の再掲が rules の約半数）、F005（agent の実行設定が人の名簿の責務を越える）。
+- 案 1: `rules` から agent の規則 4 行を外す。外すのは「汎用 agent の roles は空配列」「起動コマンドは exec-defaults の command_template から解決」「command を上書きする場合も認証情報を書かない」「type: agent のメンバーは全員 stage_role を持つ」の 4 行。
+- 案 2: 外した行の代わりに、参照の 1 行を足す。文案は「agent の定義・起動コマンド・stage_role は `.specdojo/agent-members.yaml` と `.specdojo/exec-defaults.yaml` を正とし、この名簿には書かない。」。
+- 残す行: Schedule の owner、`--by` の nickname、roles の意味、agent の支援範囲と人の PO の最終承認、公開文書に個人情報を書かない、の 5 行。最終承認の行は人の責務の境界なので残す。
+- minor の F001・F003・F006・F008 は、案 1・2 の後に grade し直して残っていれば扱う。
+- 大きさ: 修正前 2,928 バイト。案のとおりなら約 2,300 バイトに減る見込み。
 
 ### 5.5. CHANGELOG に書く事項
 

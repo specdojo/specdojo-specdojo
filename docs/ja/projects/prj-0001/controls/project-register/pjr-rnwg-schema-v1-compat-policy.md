@@ -30,7 +30,9 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 設定リファレンスなど、スキーマの公開と modeline を説明している文書に、スキーマの互換の方針を書く: `schemas/v1/` の中では項目や値を足すだけにする、既存の値を消す・意味を変えるなど壊す変更は `v2` に分ける、公開の URL は最新の stable の内容である、検査の正本は CLI（`validate:schema` など）でありエディタの表示は補助である。
+- 方針が既存の実装と合っていることを確かめる（`packages/docs-site/.vitepress/schema-assets.ts` が stable で `v1` を公開していること）。
+- 確かめは `npm run lint:md`。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
 ## 4. 作業内容
 

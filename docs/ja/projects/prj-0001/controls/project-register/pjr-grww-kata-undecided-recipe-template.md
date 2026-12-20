@@ -126,6 +126,8 @@ recipe または template を undecided のままにしている rulebook 34 件
 
 区分「変更」: 「recipe・template が undecided だった rulebook の欄を not-needed または既存参照に確定」。
 
+オーケストレーターの確かめ（2026-12-20）: cli の feature/prj-0001/kata-undecided-recipe-template を develop に取り込み、develop で check:kata-column（Up to date）と validate:schema:rulebook-enums が通った。recipe・template が undecided の rulebook は dmd・mtp・sac の 3 件だけで、作る todo（PJR-89BF・PJR-W2Q3・PJR-72KS）に引き継いだ。lint:md・lint:fm は親の検証で通っている。tsd-index・tsd の揃え方は PJR-97PP に移した。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:pjr-rulebook]]

@@ -28,7 +28,14 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-cli の `docs/ja/specdojo/references/command-reference.md` を、入口とコマンドの群ごとのファイルに分ける。入口は id `specdojo:command-reference` のまま残し、共通オプション、安定度の区分、コマンドの一覧（どのファイルに書いてあるか）を置く。
+- 群ごとのファイルは次の 6 つを基本とする。導入と設定（init・config・project・kata・update・devcontainer）、成果物と計画（catalog・deliverable・schedule・timeline・index・watch・build・trace・test-docs）、register、exec（exec・exec worktree・job・routine・agent）、grade、オーケストレーター（orchestrator・coordinator・git）。ファイル名と id は `command-reference-<群>` の形にし、決めた名前と理由を個票の対応結果に書く。
+- 章の中身の文は変えず、そのまま移す。章番号は各ファイルで 1 から振り直す。関連ガイドの章は、入口と各ファイルに必要な分だけ置く。
+- ほかの文書（cli の docs、specdojo-specdojo の docs、skill・agent の定義の写しを除く）から `command-reference` を指す wikilink と「の「…」」の章の名前での参照を、移した先のファイルに付け替える。付け替えた件数を対応結果に書く。保護された設定（agent の定義・skill の写しなど）に参照があれば直さず、直す案を対応結果に書く。
+- command-reference を読むテスト（`tests/src/shared/command-stability.test.ts`、`tests/src/trace/specs-sample.test.ts`）を、分けた後のファイルで通るように直す。
+- 文書サイトのメニュー（`packages/docs-site/.vitepress/sidebar-config.ts`）のリファレンスに、入口と群ごとのファイルを並べる。
+- 検査: cli で `npm run typecheck`、`npm run lint:ts`、`npm run lint:md`、`npm run lint:fm`、`npm run check:kata-column` を通し、`npm test` と `npm run docs:build` は親の検証とオーケストレーターの確かめで通す。分ける前と後で、本文の行（見出しと関連ガイドの章を除く）が欠けていないことを確かめる方法を決めて、結果を対応結果に書く。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く。
 
 ## 4. 作業内容
 

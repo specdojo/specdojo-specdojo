@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2wz9-skill-reference
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:15:38Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-20T14:10:04Z"
+  conclusion: skill-reference.md を作り、6 つの skill の呼ばれる条件・扱う範囲・置き場・配る provider と、変更時の扱いを示した。メニューと運用ガイドから参照し、cli の develop に取り込んだ。
 ---
 
 # PJR-2WZ9 オーケストレーターの skill のリファレンスを作る

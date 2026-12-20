@@ -36,6 +36,8 @@ dmd-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 - 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run check:kata-column` を通す。統合の後にオーケストレーターが 2 件を grade し、結果を対応結果に書く。
 - CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
+- 2 回目（2026-12-20 の grade の結果）: dmd-template は pass（91）。dmd-recipe（93）の F002（major、`vp-qe-kata-conformance`）は「rulebook・recipe・sample・template の型の宣言と H1 の規定を照らし、recipe が指す sample が DMD の成果物の完成例として一貫するように直す」という指摘。recipe の frontmatter の型の欄と、recipe の本文が sample として示す例・H1 の形が、dmd-rulebook と dmd-sample・dmd-template と一致しているかを照らし、食い違いを recipe 側で直す。rulebook・sample は変えない（食い違いが rulebook・sample 側にあるときは、直す案を対応結果に書く）。
+
 ## 4. 作業内容
 
 | No  | 作業                                                          | 担当 | 状態 | メモ                                                               |

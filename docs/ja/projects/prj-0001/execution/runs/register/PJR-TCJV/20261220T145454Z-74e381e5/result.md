@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-TCJV
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-TCJV/20261220T145454Z-74e381e5/plan.md
   started_at: "2026-12-20T14:55:05.154Z"
-  completed_at: "2026-12-20T15:08:10.513Z"
+  completed_at: "2026-12-20T15:20:42.777Z"
   agent: terra-executor
-  block_reason: "integrate failed: cli: cli: commit failed: test: FAIL  /unit/ tests/src/shared/git-environment-isolation.test.ts > git 起動の環境隔離 > TypeScript から git を起動する箇所はすべて gitEnvironment() を使う; tests/fixtures/d.ya…"
 ---
 
 # Edit Result

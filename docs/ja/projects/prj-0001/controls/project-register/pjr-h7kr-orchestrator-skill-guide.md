@@ -29,7 +29,12 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- cli の `docs/ja/specdojo/guides/` に skill の活用ガイド（例: `orchestrator-skill-guide.md`）がある。frontmatter・見出しはガイドの書き方の標準に従う。
+- 利用者の目線で、オーケストレーターがどの場面でどの skill を使うかを、流れの順に書く（段階 0〜2 の onboarding、新しく加わる人の joining、完了条件を書く criteria-writing、close の前の close-check、止まったときの exec-recover、会話の中で実装する exec-in-session）。各場面に、利用者とオーケストレーターの短い会話の例を ```chat のコードブロックで 1 つ置く。
+- 自分の運用に合わせて skill を直したいときの手順（直す場所、`update --files-only` の `k` で残すと記録する、版を上げたときの見直し方、オーケストレーターの本文との関係）を書く。
+- 名前・置き場などの事実はリファレンス（先行の項目で作る skill のリファレンス）の表を引き、同じ表を重ねない。
+- 文書サイトのメニューの「技で回す」の「オーケストレーター」の群に載せ、技の全体ガイドとオーケストレーター運用ガイドから参照する。
+- 確かめは `npm run lint:md` とリンクの検査。`docs:build` は親の検証で通す。`.agents/skills`・`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
 ## 4. 作業内容
 

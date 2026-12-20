@@ -90,7 +90,13 @@ PJR-AW56 の sample・recipe の組。pm-risk-register・pm-communication-plan �
 - `lint:md`・`lint:fm`・`validate:schema` は親 runner が流す。
 - grade の再実行は統合の後にオーケストレーターが流す。結果は後で追記する。
 
-### 5.6. CHANGELOG に書く事項
+### 5.6. 2 回目の対応
+
+- `pm-communication-plan-sample` F002: 「見直し条件と未決事項」の表を箇条書きに置き換え、情報管理の表の語句を短くした。運用・検証の章（4・5 章）は 3,543 バイトで全体 12,127 バイトの約 29% になった（修正前の 13,171 バイトから 8% 減）。
+- `pjr-by-status` は `dct-sample.yaml` にはなく、`dct-project-management-template.yaml` の `local_id` と `path` にあった。`pjr-views-by-status` に直した。生成物 `templates/generated/dct-project-management-template.md` の該当行も同じ名前に直した。`samples/generated/dct-sample.md` には該当がなく変更なし。cli の docs と templates に `pjr-by-status` は残っていない。
+- YAML の template を変えたため `npm run validate:schema:yaml` が要る。親 runner の検証に任せる。grade の再実行は統合の後にオーケストレーターが流す。
+
+### 5.7. CHANGELOG に書く事項
 
 - 区分: Changed（文書）
 - 文案: リスク登録簿・コミュニケーション計画の sample と human finalize の recipe を、grade の指摘に合わせて直した（承認と差し戻しの手順の分離など）。

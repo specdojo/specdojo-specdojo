@@ -60,6 +60,8 @@ prj-0001 の devcontainer で重ねてきた起動・接続の工夫のうち、
 
 - 区分: Changed（0.19.1）。文案: `devcontainer scaffold` の雛形に、起動ごとの Git・agent 設定 volume の準備、接続ごとの cron 稼働確認と古い VS Code Server の整理、文書サイト用 5173 の公開、ホスト gateway の設定を追加。追加スクリプトも `update --files-only` の比較対象にした。
 
+オーケストレーターの確かめ（2026-12-20）: ブランチを別の worktree で build し、空のリポジトリで devcontainer scaffold --provider claude を流した。prepare-agent-dirs.sh・post-start.sh・kill-stale-vscode.sh が書かれ、置き場の一覧は選んだ provider の volume（git・claude）だけになった。--cron のときだけ ensure-cron.sh が書かれ、postAttachCommand が cron の確かめと残骸の停止をつなぐ。devcontainer.json の postStartCommand・appPort 5173・runArgs の host-gateway を確かめ、4 つのスクリプトが bash -n を通り、kill-stale-vscode.sh --dry-run が動いた。cli の develop に --no-ff で取り込んだ。prj-0001 の devcontainer の記録（k）は、0.19.1 で雛形が変わった後に、prj-0001 だけの部分を残すとして行う。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]

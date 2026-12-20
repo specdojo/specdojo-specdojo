@@ -53,7 +53,9 @@ migrate-schema-modelines.js は node_modules・.git などを除いて木全体�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+Git 作業ツリーでは追跡中の YAML に限定し、Git 外では従来の走査を維持した。無視・未追跡ファイルと dry-run を単体テストで確認する。Git の起動には `gitEnvironment()` を使用する。lint・型検査・単体テストは親 runner が実行する。
+
+CHANGELOG に書く事項: Fixed — schema modeline の移行時、Git 管理外の YAML を変更しないよう修正。
 
 ## 6. 関連ドキュメント
 

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-6vx0-deprecated-successor-guidance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:15:07Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T03:25:45Z"
+  conclusion: deprecated の rulebook 2 件には後継への案内がすでに入っていた。変更なし。
   derived_from:
     - PJR-MDBW
 ---

@@ -46,6 +46,8 @@ specdojo:
 - `cli:packages/docs-site/.vitepress/schema-assets.ts` で stable のみ `v1` を公開することを確認した。残課題はない。
 - CHANGELOG に書く事項（区分: Changed）: YAML schema の互換方針と、公開 schema と導入済み CLI の検査結果が異なりうることを明記。
 
+オーケストレーターの確かめ（2026-12-21 未明）: 1 回目で通った。command-reference.md のスキーマの説明に、v1 では互換を保つ追加だけを行い壊す変更は v2 に分けること、公開 URL は最新の stable であり古い CLI の project ではエディタの表示と CLI の検査がずれうること、検査の正本は導入済みの CLI の schema であることを書き、既存の Schema 版管理標準（schema-versioning-standard）を引いた。親の検証は通った。cli の develop に --no-ff で取り込んだ。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:schema-versioning-standard|Schema 版管理標準]]

@@ -153,6 +153,8 @@ specdojo:
 
 区分: Added。文案: 「駄菓子屋きぬやの会計業務について、日次仕訳から月次締め・年度決算までと、税理士向け月次出力の追加を追える通しの draft sample を追加。」
 
+オーケストレーターの確かめ（2026-12-20）: 1 回目は親の検証の lint:mermaid で止まった（cdfd-overview の図で `[("…") ]` の空白）。直す場所を示して executor から再開し、2 回目で通った。親の検証は cli の lint-md・lint-fm・lint-mermaid・lint-d2・validate-schema・test-docs がすべて通った（check:kata-column は executor が代わりの起動で確かめた）。18 文書（prj 3・CDFD 2・BR 4・BPS 4・BES 4・BAC 1）がすべて draft で samples の直下にあり、grade の未採点の一覧にちょうど 18 件として出ることを確かめた。使った版は npm の specdojo 0.19.1。cli の develop に --no-ff で取り込んだ。完了条件の「統合の後の grade」は、実行中の run が終わってから流す。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-pn15-scenario-sample-plan|PJR-PN15 題材と作成条件の決定]]

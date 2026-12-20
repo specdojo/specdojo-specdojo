@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-w2q3-sac-recipe-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:18Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T06:12:24Z"
+  conclusion: sac の recipe と template を draft で作り、grade で pass。
   derived_from:
     - PJR-GRWW
 ---
@@ -82,6 +84,8 @@ sac-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 
 - 区分: Added
 - 文案: システム受入条件仕様（SAC）の recipe と template（`sac-recipe`・`sac-template`）を追加した。
+
+オーケストレーターの確かめ（2026-12-20）: 2 回目（SAC を指標だけとする書き方を、BAC との対比のシステム全体の合格基準に直した）を cli の develop に取り込み、grade で sac-recipe が pass（99）、sac-template が pass（99）。recipe に「指標だけ」の記述が残っていないことを確かめた。
 
 ## 6. 関連ドキュメント
 

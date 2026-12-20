@@ -58,6 +58,8 @@ specdojo:
 
 - 区分: Fixed。文案: Quick Start に AI の実行設定を後から追加する手順を明記。
 
+オーケストレーターの確かめ（2026-12-20）: quick-start-guide に、オーケストレーターが init --exec --provider claude --project prj-0001 を提案する場面を chat のコードブロックで足し、一般形と config scaffold --provider では名簿ができないことを書いた。init --help に --exec・--provider があり、config scaffold --help の --provider は provider の雛形を写すだけであることを確かめた。cli の develop に --no-ff で取り込んだ。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

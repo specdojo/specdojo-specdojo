@@ -4,60 +4,75 @@ specdojo:
   type: exec-result
   task_id: PJR-2SHA
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-2SHA/20261220T074328Z-6c325ed1/plan.md
   started_at: "2026-12-20T07:43:42.126Z"
-  completed_at: "2026-12-20T08:07:59.940Z"
+  completed_at: "2026-12-20T08:17:51.804Z"
   agent: sol-executor
-  block_reason: "parent validation failed: cli:test-docs, cli:test-unit"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 写し2,675件のYAML modelineをURL化し、schema検査は全件成功、不適合0件、schema未解決0件。移行差分はmodelineのみで、再実行による変更は0件でした。
-- schemaの制約を緩和し、v1を維持しました。親runnerのunitテストとdocsテストでは失敗があり、`tests/src/grade/grade.test.ts`でschema URLを含む出力の期待値が不一致でした。
+- grade 詳細 YAML のテスト期待値を方針に合わせて修正。CLI 内の相対パスと利用者側の公開 URL をそれぞれ検証する。実装とデータ YAML は変更していない。
 
 ## 2. 変更ファイル
 
-- `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`: schema URLの公開とnpmリリースを同時に行う運用を記載。
-- `cli:docs/ja/specdojo/references/command-reference.md`: YAML modelineの移行コマンドと挙動を説明。
-- `cli:docs/specdojo/schemas/v1/dct.schema.yaml`: `base_path`で`&lt;repo&gt;:&lt;path&gt;`形式を許可。
-- `cli:docs/specdojo/schemas/v1/grade-result.schema.yaml`: `source_hashes`で`authoring-standard`を許可。
-- `cli:packages/docs-lint/src/validate-yaml-schema.ts`: YAML modeline schema参照の検査を更新。
-- `cli:packages/docs-site/.vitepress/config.mts`: 公開サイトでschema資産を配信する設定を追加。
-- `cli:src/devcontainer/scaffold.ts`: 生成する利用者向けYAMLのmodelineをschema URLに対応。
-- `cli:src/grade/apply.ts`: grade関連の生成YAMLで共有modeline処理を利用。
-- `cli:src/grade/result.ts`: grade結果YAMLのmodeline生成を更新。
-- `cli:src/init/init.ts`: 初期化で生成するYAMLのmodelineを更新。
-- `cli:src/kata/command.ts`: kata生成物のschema modeline処理を更新。
-- `cli:src/kata/yaml-schema-modeline.ts`: 利用者向けYAMLのmodelineにschema URLを設定。
-- `cli:src/register/events.ts`: registerイベントのYAML modeline処理を更新。
-- `cli:src/schedule/schedule.ts`: schedule関連YAMLのmodeline生成を更新。
-- `cli:src/schedule/strategy-generate.ts`: strategy生成YAMLのmodeline処理を更新。
-- `cli:tests/src/devcontainer/scaffold.test.ts`: devcontainer生成物のmodelineを検証。
-- `cli:tests/src/grade/grade.test.ts`: grade生成物のschema URL modelineを検証。親runnerでは期待値不一致の失敗あり。
-- `cli:tests/src/grade/triggers.test.ts`: grade schema制約に関するテストを更新。
-- `cli:tests/src/init/init.test.ts`: 初期化生成物のmodelineを検証。
-- `cli:tests/src/register/events-schema-modeline.test.ts`: registerイベントのschema modelineを検証。
-- `cli:tests/src/schedule/command.test.ts`: schedule生成物のmodelineを検証。
-- `cli:packages/docs-site/.vitepress/schema-assets.ts`: 公開するschema資産の処理を追加。
-- `cli:src/migrations/migrate-schema-modelines.ts`: 既存YAMLのschema modelineを移行する処理を追加。
-- `cli:src/shared/schema-modeline.ts`: schema modelineの共通処理を追加。
-- `cli:templates/notices/yaml-modeline-schema-url-0-19.yaml`: schema URL化を案内する移行noticeを追加。
-- `cli:tests/packages/docs-site/schema-assets.test.ts`: schema資産処理のテストを追加。
-- `cli:tests/src/catalog/schema-paths.test.ts`: schemaパスの回帰テストを追加。
-- `cli:tests/src/shared/schema-modeline.test.ts`: 共通modeline処理のテストを追加。
+- `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`: 変更
+- `cli:docs/ja/specdojo/references/command-reference.md`: 変更
+- `cli:docs/specdojo/schemas/v1/dct.schema.yaml`: 変更
+- `cli:docs/specdojo/schemas/v1/grade-result.schema.yaml`: 変更
+- `cli:packages/docs-lint/src/validate-yaml-schema.ts`: 変更
+- `cli:packages/docs-site/.vitepress/config.mts`: 変更
+- `cli:src/devcontainer/scaffold.ts`: 変更
+- `cli:src/grade/apply.ts`: 変更
+- `cli:src/grade/result.ts`: 変更
+- `cli:src/init/init.ts`: 変更
+- `cli:src/kata/command.ts`: 変更
+- `cli:src/kata/yaml-schema-modeline.ts`: 変更
+- `cli:src/register/events.ts`: 変更
+- `cli:src/schedule/schedule.ts`: 変更
+- `cli:src/schedule/strategy-generate.ts`: 変更
+- `cli:tests/src/devcontainer/scaffold.test.ts`: 変更
+- `cli:tests/src/grade/grade.test.ts`: 変更
+- `cli:tests/src/grade/triggers.test.ts`: 変更
+- `cli:tests/src/init/init.test.ts`: 変更
+- `cli:tests/src/register/events-schema-modeline.test.ts`: 変更
+- `cli:tests/src/schedule/command.test.ts`: 変更
+- `cli:packages/docs-site/.vitepress/schema-assets.ts`: 追加
+- `cli:src/migrations/migrate-schema-modelines.ts`: 追加
+- `cli:src/shared/schema-modeline.ts`: 追加
+- `cli:templates/notices/yaml-modeline-schema-url-0-19.yaml`: 追加
+- `cli:tests/packages/docs-site/schema-assets.test.ts`: 追加
+- `cli:tests/src/catalog/schema-paths.test.ts`: 追加
+- `cli:tests/src/shared/schema-modeline.test.ts`: 追加
 
 ## 3. 申し送り
 
-- result に、写し 2,675 件の schema 検査成功、不適合 0 件・schema 未解決 0 件、移行差分は modeline のみ、再実行の変更 0 件と記載する。schema は制約の緩和のため v1 を維持した。
-- 追加した回帰テスト、CLI の型検査・lint・unit / integration / docs テスト等は指定された親 runner の検証に委ねる。
-- npm と stable サイトを同時公開した後、schema URL の取得を確認する。利用者リポジトリの実ファイル移行は、オーケストレーターが dry-run と利用者の承認を経て行う。CHANGELOG の文案は個票に記載済み。
+- CLI の unit・docs テストを含む指定済み検査は親 runner が再実行する。今回の executor は親検証との重複実行を避け、テスト期待値の修正・追加と整形・個票検査を完了した。
+- result に、前回確認済みの写し 2,675 件の schema 検査成功、不適合 0 件・schema 未解決 0 件、移行差分は modeline のみ、再実行の変更 0 件を記載する。今回のテスト修正も個票に記録済み。
+- npm と stable サイトを同時公開した後に schema URL の取得を確認する。利用者リポジトリの実ファイル移行はオーケストレーターが承認済みの順序で行う。CHANGELOG の文案は個票に記載済み。
 
 ## 4. 進め方
 
-CLIが生成する利用者向けYAMLのmodelineをschema URLへ切り替え、既存ファイルの移行処理と公開schema資産の配信を追加しました。schema制約と回帰テストも更新しました。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-2SHA` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch                          | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-2SHA` | `cli`      | `feature/prj-0001/yaml-modeline-schema-url` | `exec/prj-0001-PJR-2SHA` | merged    | not applicable | `573585c36b45e25d540820e0a94905bae7addcc4` | 2026-12-20T08:26:01.214Z |
+| `prj-0001:PJR-2SHA` | `vscode`   | `develop`                                   | `exec/prj-0001-PJR-2SHA` | unchanged | not applicable | not applicable (no changes)                | 2026-12-20T08:26:01.214Z |
+
+<!-- markdownlint-enable MD013 -->

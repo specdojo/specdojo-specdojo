@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sol-executor",
     "status": "succeeded",
-    "started_at": "2026-12-20T07:57:55.743Z",
-    "completed_at": "2026-12-20T08:03:54.061Z",
+    "started_at": "2026-12-20T08:12:33.697Z",
+    "completed_at": "2026-12-20T08:14:40.768Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -135,74 +135,26 @@
       "status": "M"
     },
     {
-      "path": "cli:docs/specdojo/schemas/v1/dct.schema.yaml",
+      "path": "cli:tests/src/grade/grade.test.ts",
       "status": "M"
-    },
-    {
-      "path": "cli:docs/specdojo/schemas/v1/grade-result.schema.yaml",
-      "status": "M"
-    },
-    {
-      "path": "cli:tests/src/grade/triggers.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "cli:tests/src/catalog/schema-paths.test.ts",
-      "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 29,
-    "summary": ".../pjr-2sha-yaml-modeline-schema-url.md           | 49 ++++++++++++++++++----\n .../20261220T074328Z-6c325ed1/pipeline-state.json  | 30 ++++++-------\n .../PJR-2SHA/20261220T074328Z-6c325ed1/plan.md     |  6 +++\n 3 files changed, 61 insertions(+), 24 deletions(-)\n[cli]\n.../090-operations/opr-docs-site-publishing.md     |  4 +++\n docs/ja/specdojo/references/command-reference.md   |  4 ++-\n docs/specdojo/schemas/v1/dct.schema.yaml           | 22 +++++++-----\n docs/specdojo/schemas/v1/grade-result.schema.yaml  |  4 +--\n packages/docs-lint/src/validate-yaml-schema.ts     |  6 +++-\n packages/docs-site/.vitepress/config.mts           |  6 ++++\n src/devcontainer/scaffold.ts                       | 25 ++++++++------\n src/grade/apply.ts                                 | 11 ++----\n src/grade/result.ts                                | 11 ++----\n src/init/init.ts                                   | 16 ++++++++-\n src/kata/command.ts                                | 18 ++++++++--\n src/kata/yaml-schema-modeline.ts                   |  3 ++\n src/register/events.ts                             | 12 +++----\n src/schedule/schedule.ts                           |  8 ++---\n src/schedule/strategy-generate.ts                  | 15 ++++-----\n tests/src/devcontainer/scaffold.test.ts            |  2 +-\n tests/src/grade/grade.test.ts                      |  2 +-\n tests/src/grade/triggers.test.ts                   | 39 ++++++++++++++++++++++\n tests/src/init/init.test.ts                        |  5 +++\n tests/src/register/events-schema-modeline.test.ts  | 17 +++-------\n tests/src/schedule/command.test.ts                 |  5 ++-\n 21 files changed, 153 insertions(+), 82 deletions(-)"
+    "summary": ".../pjr-2sha-yaml-modeline-schema-url.md           | 51 ++++++++++++++++++----\n .../20261220T074328Z-6c325ed1/pipeline-state.json  | 28 +++++++-----\n .../PJR-2SHA/20261220T074328Z-6c325ed1/plan.md     |  6 +++\n 3 files changed, 65 insertions(+), 20 deletions(-)\n[cli]\n.../090-operations/opr-docs-site-publishing.md     |  4 +++\n docs/ja/specdojo/references/command-reference.md   |  4 ++-\n docs/specdojo/schemas/v1/dct.schema.yaml           | 22 +++++++-----\n docs/specdojo/schemas/v1/grade-result.schema.yaml  |  4 +--\n packages/docs-lint/src/validate-yaml-schema.ts     |  6 +++-\n packages/docs-site/.vitepress/config.mts           |  6 ++++\n src/devcontainer/scaffold.ts                       | 25 ++++++++------\n src/grade/apply.ts                                 | 11 ++----\n src/grade/result.ts                                | 11 ++----\n src/init/init.ts                                   | 16 ++++++++-\n src/kata/command.ts                                | 18 ++++++++--\n src/kata/yaml-schema-modeline.ts                   |  3 ++\n src/register/events.ts                             | 12 +++----\n src/schedule/schedule.ts                           |  8 ++---\n src/schedule/strategy-generate.ts                  | 15 ++++-----\n tests/src/devcontainer/scaffold.test.ts            |  2 +-\n tests/src/grade/grade.test.ts                      |  5 ++-\n tests/src/grade/triggers.test.ts                   | 39 ++++++++++++++++++++++\n tests/src/init/init.test.ts                        |  5 +++\n tests/src/register/events-schema-modeline.test.ts  | 17 +++-------\n tests/src/schedule/command.test.ts                 |  5 ++-\n 21 files changed, 156 insertions(+), 82 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "node --import tsx tmp/verify-modeline-copy.ts",
+      "command": "npx prettier --write tests/src/grade/grade.test.ts",
       "status": "passed",
-      "summary": "写し 2,675 件を URL 化。dry-run は書き込みなし、本文差分 0 件、再実行の変更 0 件。stable の schema 52 ファイルが正本と一致し、next では除外。一時スクリプトは削除済み。"
-    },
-    {
-      "source": "executor",
-      "command": "node <repo:cli>/packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline 'docs/**/*.{yaml,yml}' > /tmp/pjr-2sha-schema-check.log 2>&1",
-      "status": "passed",
-      "summary": "導入先を模した写しで実行。2,675 件成功、不適合 0 件、schema 未解決 0 件。終了コード 0。写しと一時ログは削除済み。"
-    },
-    {
-      "source": "executor",
-      "command": "npm --prefix packages/docs-site run typecheck",
-      "status": "passed",
-      "summary": "cli の文書サイトの型検査成功。"
-    },
-    {
-      "source": "executor",
-      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/notice.schema.yaml --data templates/notices/yaml-modeline-schema-url-0-19.yaml",
-      "status": "passed",
-      "summary": "cli の移行 notice の schema 検査成功。"
-    },
-    {
-      "source": "executor",
-      "command": "npm run validate:schema:file -- --schema tmp/json-schema.meta.json --data docs/specdojo/schemas/v1/dct.schema.yaml --data docs/specdojo/schemas/v1/grade-result.schema.yaml",
-      "status": "passed",
-      "summary": "変更した両 schema の draft 2020-12 メタスキーマ検査成功。組み込みメタスキーマへの参照を持つ一時ファイルを使用し、検査後に削除。"
-    },
-    {
-      "source": "executor",
-      "command": "node node_modules/specdojo/dist/specdojo.js catalog validate --project prj-0001",
-      "status": "passed",
-      "summary": "project のカタログ検査成功。設定されたプロダクト文書の配置先に関する既存警告あり。"
-    },
-    {
-      "source": "executor",
-      "command": "npx prettier --write docs/specdojo/schemas/v1/dct.schema.yaml docs/specdojo/schemas/v1/grade-result.schema.yaml tests/src/catalog/schema-paths.test.ts tests/src/grade/triggers.test.ts",
-      "status": "passed",
-      "summary": "追加・変更した schema と回帰テストを整形。累積変更ファイルも Prettier で整形済み。"
+      "summary": "cli の修正テストを整形済み。"
     },
     {
       "source": "executor",
       "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-2sha-yaml-modeline-schema-url.md",
       "status": "passed",
-      "summary": "個票の整形成功。"
+      "summary": "個票を整形済み。"
     },
     {
       "source": "executor",
@@ -218,9 +170,15 @@
     },
     {
       "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "カタログ検査成功。プロダクト参照先を解決できない警告あり。"
+    },
+    {
+      "source": "executor",
       "command": "git diff --check",
       "status": "passed",
-      "summary": "project と cli の差分検査成功。"
+      "summary": "project・cli 両リポジトリの差分検査成功。"
     },
     {
       "id": "lint-ts",
@@ -319,8 +277,8 @@
       "source": "runner",
       "repo": "cli",
       "command": "npm run test:docs",
-      "status": "failed",
-      "summary": "exit 1: > specdojo@0.19.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 11ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\",\"duration_ms\":11}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tes\n… output omitted …\n  - PM\n    viewpoint: vp-po-decision-readiness\n    status: unsatisfied\n    reason: 承認時点の記載がない。\n\"\n\n ❯ tests/src/grade/grade.test.ts:2148:22\n    2146|       expect(detailPath).toMatch(/[\\\\/]criteria[\\\\/]example-doc-[0-9a-…\n    2147|       const detail = readFileSync(detailPath, \"utf8\");\n    2148|       expect(detail).toMatch(\n       |                      ^\n    2149|         /^# yaml-language-server: \\$schema=https:\\/\\/docs\\.specdojo\\.o…\n    2150|       );\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-site/kata-staging.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/pack\n… output omitted …\n.14s (tests 50%, import 23%, transform 23%, setup 3%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
     },
     {
       "id": "test-integration",
@@ -328,7 +286,7 @@
       "repo": "cli",
       "command": "npm run test:integration",
       "status": "passed",
-      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml, docs/specdojo/schemas/v1/grade-result.schema.yaml): exit 0: > specdojo@0.19.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/routine/routine-sync.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"\n… output omitted …\neline-e2e-wt-NKw5m7/remote.git\n * [new branch]      project/test/sync/register -> project/test/sync/register\n * [new branch]      project/test/sync/exec-events -> project/test/sync/exec-events\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nIn…",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml, docs/specdojo/schemas/v1/grade-result.schema.yaml): exit 0: > specdojo@0.19.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/local-project-hooks.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"sta\n… output omitted …\npository will fail.\nWARN: projects.prj-test.repos[2].path \"../app3\" does not exist (repository \"app3\", resolved to /tmp/specdojo-repo-resolver-it-QRy8H1/wt/PJR-MULTI/app3). Operations using this repository will fail.\nWARN: projects.test.repos[0].path \"../app1\" does not exist (repository \"app1\", resolved to /tmp/specdojo-trace-stale-h9YvGm/app…",
       "test_selection": {
         "mode": "full",
         "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml, docs/specdojo/schemas/v1/grade-result.schema.yaml"
@@ -355,8 +313,8 @@
       "source": "runner",
       "repo": "cli",
       "command": "npm run test:unit",
-      "status": "failed",
-      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml, docs/specdojo/schemas/v1/grade-result.schema.yaml): exit 1: > specdojo@0.19.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ❯ tests/src/grade/grade.test.ts (75 tests | 1 failed) 223ms\n   ✓ grade target filters (9)\n     ✓ discovers artifact templates but excludes internal exec templates from kata 24ms\n     ✓ excludes generate\n… output omitted …\n  - PM\n    viewpoint: vp-po-decision-readiness\n    status: unsatisfied\n    reason: 承認時点の記載がない。\n\"\n\n ❯ tests/src/grade/grade.test.ts:2148:22\n    2146|       expect(detailPath).toMatch(/[\\\\/]criteria[\\\\/]example-doc-[0-9a-…\n    2147|       const detail = readFileSync(detailPath, \"utf8\");\n    2148|       expect(detail).toMatch(\n       |          …",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml, docs/specdojo/schemas/v1/grade-result.schema.yaml): exit 0: > specdojo@0.19.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/grade-per-document.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/orchestrator/attach.test.ts\"}\n ✓ tests/src/orchestrator/attach.test.ts (93 tests) 5528ms\n   ✓ runOrchestratorAttach with the watch in another process (6)\n     ✓ relays input and output during a check that takes seconds, wi\n… output omitted …\ne dashboard build.\n[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed\n[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed\nWARN: external_projects.customer.path \"external-project\" does not exist (project_id \"remote\", resolved to /tmp/specdojo-orchestrator-external-5ykBpl/external-project). Operations usin…",
       "test_selection": {
         "mode": "full",
         "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml, docs/specdojo/schemas/v1/grade-result.schema.yaml"
@@ -566,12 +524,12 @@
       "reason": ""
     }
   ],
-  "final_message": "schema の遅れによる 72 件の不適合を解消。移行した写し 2,675 件すべてが schema 検査に成功した。データの YAML 本文は変更していない。",
+  "final_message": "grade 詳細 YAML のテスト期待値を方針に合わせて修正。CLI 内の相対パスと利用者側の公開 URL をそれぞれ検証する。実装とデータ YAML は変更していない。",
   "completion_status": "complete",
   "handoff": [
-    "result に、写し 2,675 件の schema 検査成功、不適合 0 件・schema 未解決 0 件、移行差分は modeline のみ、再実行の変更 0 件と記載する。schema は制約の緩和のため v1 を維持した。",
-    "追加した回帰テスト、CLI の型検査・lint・unit / integration / docs テスト等は指定された親 runner の検証に委ねる。",
-    "npm と stable サイトを同時公開した後、schema URL の取得を確認する。利用者リポジトリの実ファイル移行は、オーケストレーターが dry-run と利用者の承認を経て行う。CHANGELOG の文案は個票に記載済み。"
+    "CLI の unit・docs テストを含む指定済み検査は親 runner が再実行する。今回の executor は親検証との重複実行を避け、テスト期待値の修正・追加と整形・個票検査を完了した。",
+    "result に、前回確認済みの写し 2,675 件の schema 検査成功、不適合 0 件・schema 未解決 0 件、移行差分は modeline のみ、再実行の変更 0 件を記載する。今回のテスト修正も個票に記録済み。",
+    "npm と stable サイトを同時公開した後に schema URL の取得を確認する。利用者リポジトリの実ファイル移行はオーケストレーターが承認済みの順序で行う。CHANGELOG の文案は個票に記載済み。"
   ],
   "log_refs": [
     {
@@ -579,24 +537,6 @@
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2SHA/20261220T074328Z-6c325ed1/executor.log",
       "bytes": 65536,
       "truncated": true
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2SHA/20261220T074328Z-6c325ed1/parent-validation-attempt-1-cli_test-docs.log",
-      "bytes": 14964,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2SHA/20261220T074328Z-6c325ed1/parent-validation-attempt-1-cli_test-unit.log",
-      "bytes": 161890,
-      "truncated": false
-    },
-    {
-      "kind": "agent-output-excerpt",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2SHA/20261220T074328Z-6c325ed1/reporter-attempt-1.stderr.log",
-      "bytes": 47220,
-      "truncated": false
     }
   ]
 }

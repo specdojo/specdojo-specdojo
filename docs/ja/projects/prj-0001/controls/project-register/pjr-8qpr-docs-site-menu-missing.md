@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-8qpr-docs-site-menu-missing
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-19T23:30:31Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T00:50:49Z"
+  conclusion: 文書サイトのメニューに guide 3 件・standard 4 件と deprecated の guide 2 件を載せ、「技で回す」を 5 群に分けた。docs:build で確かめ、cli の develop に取り込んだ。
 ---
 
 # PJR-8QPR 文書サイトのメニューに載っていない guide・standard 7 件を載せる

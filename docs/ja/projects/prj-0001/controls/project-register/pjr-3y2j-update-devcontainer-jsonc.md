@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-12-20T07:10:09Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T08:11:15Z"
+  conclusion: update --files-only がコメント付きの devcontainer.json を JSONC として読んで比べるようにした。0.19.1 に含める。
   derived_from:
     - prj-0002:PJR-MCWT
 ---

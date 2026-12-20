@@ -38,6 +38,8 @@ PJR-AW56 の template の組。pm-decision-log・dct-non-functional-requirements
 - 修正後に対象を grade し直し、verdict が `pass` になることを確かめる。grade はオーケストレーターが統合の後に流し、結果を対応結果に書く。
 - CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
+- dct-rulebook の F003・F004（major、2026-12-20 の grade）が指す dct-project-management-template の食い違い（`sch-track-launch` と `sch-milestones` の `depends_on` に `sch-strategy-<track>` が無い）を直す。統合の後に dct-rulebook も grade し直し、pass になることを確かめる。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

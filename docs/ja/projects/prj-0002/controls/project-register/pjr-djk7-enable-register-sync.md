@@ -36,12 +36,12 @@ PJR-WJAA の決定（A）に従い、prj-0002 の設定で sync を有効にし�
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当                  | 状態 | メモ                                  |
-| --- | ------------------------------------------------------ | --------------------- | ---- | ------------------------------------- |
-| 1   | 設定に sync を足し、develop へ取り込んで push する     | specdojo-orchestrator | done | 437b86548・c210aa6d5、develop を push |
-| 2   | register branch-push で専用ブランチを作る              | specdojo-orchestrator | open | -                                     |
-| 3   | 記帳と取り込みが専用ブランチ経由になったことを確かめる | specdojo-orchestrator | open | -                                     |
-| 4   | 運用メモに同期の運用を書く                             | specdojo-orchestrator | open | -                                     |
+| No  | 作業                                                   | 担当                  | 状態 | メモ                                                              |
+| --- | ------------------------------------------------------ | --------------------- | ---- | ----------------------------------------------------------------- |
+| 1   | 設定に sync を足し、develop へ取り込んで push する     | specdojo-orchestrator | done | 437b86548・c210aa6d5、develop を push                             |
+| 2   | register branch-push で専用ブランチを作る              | specdojo-orchestrator | done | sync/register・exec-events・routine-reports を c210aa6d5 から作成 |
+| 3   | 記帳と取り込みが専用ブランチ経由になったことを確かめる | specdojo-orchestrator | open | -                                                                 |
+| 4   | 運用メモに同期の運用を書く                             | specdojo-orchestrator | open | -                                                                 |
 
 ## 5. 対応結果
 

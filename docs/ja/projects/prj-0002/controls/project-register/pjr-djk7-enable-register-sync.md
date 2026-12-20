@@ -41,11 +41,17 @@ PJR-WJAA の決定（A）に従い、prj-0002 の設定で sync を有効にし�
 | 1   | 設定に sync を足し、develop へ取り込んで push する     | specdojo-orchestrator | done | 437b86548・c210aa6d5、develop を push                             |
 | 2   | register branch-push で専用ブランチを作る              | specdojo-orchestrator | done | sync/register・exec-events・routine-reports を c210aa6d5 から作成 |
 | 3   | 記帳と取り込みが専用ブランチ経由になったことを確かめる | specdojo-orchestrator | done | e1728d8b1                                                         |
-| 4   | 運用メモに同期の運用を書く                             | specdojo-orchestrator | open | -                                                                 |
+| 4   | 運用メモに同期の運用を書く                             | specdojo-orchestrator | done | 2baf0d4d0                                                         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: `projects.prj-0002` に `"sync": { "enabled": true }` だけを足し（437b86548）、develop へ取り込んで（c210aa6d5）origin へ送った。`register branch-push --project prj-0002` で `sync/register`・`sync/exec-events`・`sync/routine-reports` を c210aa6d5 から作り、origin へ送った。運用メモの「ブランチと置き場」を同期を使う運用に書き換えた（2baf0d4d0、develop へ 7af311113）。
+- 確かめたこと:
+  - `git ls-remote` で origin に 3 本の専用ブランチがある。
+  - この todo の作業 1・2 の記帳（000490ae1・fd7a8d394）は専用 worktree に書かれて `origin/project/prj-0002/sync/register` へ送られ、develop は変わらなかった。`register branch-merge --project prj-0002` で develop へ取り込まれた（e1728d8b1）。
+  - doctor に設定の誤りは無い（残る `[!!]` は意図して残した配布ファイルの違いだけ、prj-0001:PJR-DEDE）。`register changes --project prj-0002` と `exec validate --project prj-0002 --records-only` が通った。
+- 補足: PJR-WJAA の入力には「使わないと決めた記録も無い」とあったが、運用メモに 2026-12-09 の indie の判断（使わない）が残っていた。WJAA の決定でこれを改め、運用メモにその旨を書いた。
+- 残り: prj-0001 からの次の起票が専用ブランチへ届くことは、次の起票のときに確かめる。
 
 ## 6. 関連ドキュメント
 

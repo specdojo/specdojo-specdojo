@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-20T07:47:19.755Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- indie が `jsonc-parser` を cli の直接の依存にすることを承認した。`package.json` と `package-lock.json` への追加はオーケストレーターが別の feature ブランチで行うので、executor は触らない。`jsonc-parser`（3.3.1、node_modules にある）を import して devcontainer.json を JSONC として読む実装とテストを、完了条件のとおりに進める。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

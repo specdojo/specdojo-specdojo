@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-3Y2J/20261220T074148Z-d34d0089/plan.md
   started_at: "2026-12-20T07:41:56.780Z"
-  completed_at: "2026-12-20T07:44:46.142Z"
+  completed_at: "2026-12-20T07:48:51.176Z"
   agent: terra-executor
-  block_reason: "executor reported incomplete: jsonc-parser の直接依存追加が必要だが package.json は保護設定のため、提案を個票に記録して停止した。"
+  block_reason: "executor reported incomplete: JSONC 読み取りと比較処理のテストを追加したが、files-only dry-run の経路と通知文を直接確認するテストが未完成。"
 ---
 
 # Edit Result

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-n351-docs-site-kata-status
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:14:51Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T05:10:11Z"
+  conclusion: 文書サイトの型・標準・ガイドのページに status を表示し、意味の説明へリンクした。
   derived_from:
     - PJR-MDBW
 ---

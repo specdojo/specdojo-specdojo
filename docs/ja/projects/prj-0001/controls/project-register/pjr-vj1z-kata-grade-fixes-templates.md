@@ -58,6 +58,8 @@ PJR-AW56 の template の組。pm-decision-log・dct-non-functional-requirements
 - dct-project-management: `sch-milestones` と `sch-track-launch` の `depends_on` に `sch-strategy-launch` を追加した（dct-rulebook F003・F004、F001〜F003・F005・F008 を解消）。`kind: generated` の 2 件の `done_criteria` を削除した（F007・F009）。pm-raci の `overview` から規模条件を削除した（F004）。状態別ビューの `local_id`・`path` を `pjr-views-by-status` に統一した（pjr-views-by-status F002・F005）。
 - dct-external-interface-specs: `ifx-file-_TERM_` に DEV の完了条件を追加した（F001）。
 
+- 2 回目（pjr-views-by-status F001・F002）: pjr-rulebook の生成一覧の表に合わせ、cli の `dct-project-management-template.yaml` と `dct-project-management.yaml`（prj-0001）の `controls/project-register/generated` を `pjr-views-by-owner`・`pjr-views-by-priority`・`pjr-views-by-status`（`path` も同名の `.md`）にそろえた。生成されない `pjr-open-items` は外した（表の `pjr-derived-items` などへの置き換えはしない）。`dct-sample.yaml` はリポジトリ内に見つからず、E3SC の組の範囲として確認できていない。yaml-pages の生成物は git 管理外のため作り直しておらず、統合後に作り直しが要る。`validate:schema`・`check:kata-column` は通過。なお prj-0001 の `catalog validate` は executor から起動していない（親の検証で確認）。
+
 ### 5.2. 大きさ
 
 | 文書 | 修正前（バイト） | 修正後（バイト） | 上限 |

@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: low
   registered_at: "2026-12-20T01:15:21Z"
+  completed_at: "2026-12-20T04:38:14Z"
+  conclusion: "案 B': 変更シナリオで主要な型を通しで作らせ、型を直して作り直す周回で磨き、全件 pass したら通しの sample として保存する"
   derived_from:
     - PJR-MDBW
 ---

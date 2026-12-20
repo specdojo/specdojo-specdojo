@@ -93,6 +93,8 @@ cli の template・sample は開発中の schema を参照できるよう相対�
 
 indie の承認（2026-12-20）: prj-0001 の YAML の modeline を URL へ書き換えてよい。順番は、この項目を取り込む → 文書サイトを公開して /schemas/v1/ に schema が出る → prj-0001 の modeline を書き換える（オーケストレーターが行う）。公開の前に書き換えると URL に中身が無く、VS Code は読めない。
 
+オーケストレーターの確かめ（2026-12-20）: 4 回目で親の検証が通った（3 回目の失敗は cli の中でのテストの期待の誤りで、実装は方針どおり cli の中では相対を書く）。ブランチを別の worktree で build し、prj-0001 で移行を --dry-run で流すと 2,741 件（prj-0001 の文書 2,675 件、.specdojo の 2 件、git 管理外の tmp/ の 64 件）が対象になり、たとえば grade の結果の ../specdojo-cli/... の相対の modeline が https://docs.specdojo.org/schemas/v1/grade-result.schema.yaml になった。schema の直し（dct の base_path が <repo>: を許す、grade-result の source_hashes が authoring-standard を許す）を差分で確かめ、移行した写しの全件検査が不適合 0 件であることを run の記録で確かめた。文書サイトは stable の版だけ schemas/v1 を出す。cli の develop に --no-ff で取り込んだ。気づいた点: 移行は git 管理外のフォルダ（tmp/ など）も書き換える。prj-0001 の modeline の書き換えは公開の後に行う（PJR-ANGJ の後続）。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference|CLIコマンドリファレンス]]

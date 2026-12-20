@@ -4,11 +4,11 @@ document: specdojo:trc-requirements-to-tests-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/trc-requirements-to-tests-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 90
-graded_at: "2026-12-19T23:49:24.682Z"
+verdict: pass
+score: 92
+graded_at: "2026-12-20T01:11:05.396Z"
 graded_by: sonnet-review-executor
-content_hash: 1ae79d7a389158907803e5b4e1cb24b19a402bf4bcb1022d5fe4fce6ed1949cf
+content_hash: 3b4b11357f5f64ceba3bb8bf597d471885e44b636810797a013ee021746a6b43
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 92
   implementation:
     score: 88
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -103,24 +103,18 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 6
+  major: 0
+  minor: 7
   note: 0
 findings:
   - id: F001
-    severity: major
+    severity: minor
     rule: vp-arc-conciseness
-    line: 21
-    anchor: >-
-      本ビューは、要求（業務の受入基準 `bac-*`、システム受入条件 `sac-*`
-      など）と、それを検証するテスト（受入テスト・総合テストのコードと自動化しないケース）の作成後に生成し、テストのレビュー時と要求・テストの変更時に再生成します。段の割り当てのない要求項目は、母集団に入れる場合はカタログ概要の割り当ての不備としてギャップに記録します。どの要求をどの段（受入・総合）で確かめるかは人が決め、カタログ概要（`atc-index`・`stc-index`）に書きます。
-    quote: 段の割り当てのない要求項目は、母集団に入れる場合はカタログ概要の割り当ての不備としてギャップに記録します
-    message: >-
-      段の割り当てのない要求項目をギャップに記録する判断を、位置づけ（19 行目）・標準列の「確かめる段」（64 行目）・充足状況の判定（74 行目）の 3
-      か所で言い直しているため、充足状況の判定の章に集約し、ほかは参照に置き換えてください。
-    message_ja: >-
-      段の割り当てのない要求項目をギャップに記録する判断を、位置づけ（19 行目）・標準列の「確かめる段」（64 行目）・充足状況の判定（74 行目）の 3
-      か所で言い直しているため、充足状況の判定の章に集約し、ほかは参照に置き換えてください。
+    line: 68
+    anchor: "| 確かめる段 | カタログ概要が割り当てた段（受入・総合）。割り当てのない要求は `未割り当て` と書く（扱いは充足状況の判定）  |"
+    quote: 割り当てのない要求は `未割り当て` と書く（扱いは充足状況の判定）
+    message: 段の割り当てのない要求の扱いが「確かめる段」の列と「充足状況の判定」の章に分かれているため、列側は判定の章を参照する 1 文に絞ってください。
+    message_ja: 段の割り当てのない要求の扱いが「確かめる段」の列と「充足状況の判定」の章に分かれているため、列側は判定の章を参照する 1 文に絞ってください。
   - id: F002
     severity: minor
     rule: vp-dev-implementation-readiness
@@ -140,7 +134,7 @@ findings:
     anchor: >-
       2. 対応を集める: 受入テスト・総合テストのコードから `@req:` tag を、自動化しないケースの表から「要求」列を、すべて集め、要求文書 ID・項目 ID・テスト（パスとテスト名）・段・状態（有効、または
       `skip`・`fixme`・`todo`）を取り出す。下位項目（例: `BAC-01` の `C-01`）を指す tag は上位の項目 ID への対応とする。
-    quote: 受入テスト・総合テストのコードから `@req:` tag を
+    quote: "対応を集める: 受入テスト・総合テストのコードから `@req:` tag を"
     message: >-
       手順2はコードからtagと状態を集めると説明していますが、実際の `generate.ts` の `readRecords` は設定の `catalogs[].reports` に指定したPlaywright
       JSONまたはJUnit XMLを読み、ソースを直接走査しません。コード変更を反映したレポートの作成・更新と設定への指定を生成の前提に加え、古いレポートのまま再生成して対応漏れを見逃さない手順にしてください。
@@ -155,7 +149,7 @@ findings:
       `specdojo test-docs generate`（コマンドリファレンスの
       `test-docs`）が次の手順を実行します。手作業で生成する場合も同じ手順に従い、手作業で生成したことを「トレース対象の前提」に書きます。生成後は `specdojo test-docs generate --check`
       で、生成元との差が無いことを確かめます。差があるときは本書の表を直さず、生成し直します。
-    quote: 生成後は `specdojo test-docs generate --check` で
+    quote: 生成後は `specdojo test-docs generate --check` で、生成元との差が無いことを確かめます。
     message: >-
       確認手順の `specdojo test-docs generate —check` は必須の `—config ＜設定のパス＞` がないため、`command.ts`
       の引数検査で終了し生成元との差分を確認できません。生成と確認の実行例に同じ設定パスを指定する形を示してください。
@@ -183,13 +177,13 @@ findings:
       [[specdojo:cbt-test-code-rulebook|テストの実装（Contract-Based Testing）作成ルール]]
       の「テストの名前と契約」に従います。自動化しないケースは、ケースの表の「要求」列に同じ `@req:<要求文書ID>:<項目ID>` を書きます（atc・stc の rulebook と `specdojo test-docs
       generate` が読む書式で、`@req:` は省けない）。空白で区切る `<要求文書ID> <項目ID>` はコマンドが読めないため、tag・要求列には使いません。これら以外（別の表やコメント）には書きません。
-    quote: 空白で区切る `<要求文書ID> <項目ID>` はコマンドが読めないため
+    quote: "`@req:` は省けない"
     message: >-
-      sample のギャップと対応方針（sample 88 行目）が自動化しないケースの要求列に「SC-07 を入れる」と書き、本書が必須とする `@req:＜要求文書ID＞:＜項目ID＞` の書式（省くと
+      sample のギャップと対応方針（sample 90 行目）が自動化しないケースの要求列に「SC-07 を入れる」と書き、本書が必須とする `@req:＜要求文書ID＞:＜項目ID＞` の書式（省くと
       `readManualCases` が読まない）と食い違うため、sample を `@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07`
       を書く形に直してください。
     message_ja: >-
-      sample のギャップと対応方針（sample 88 行目）が自動化しないケースの要求列に「SC-07 を入れる」と書き、本書が必須とする `@req:＜要求文書ID＞:＜項目ID＞` の書式（省くと
+      sample のギャップと対応方針（sample 90 行目）が自動化しないケースの要求列に「SC-07 を入れる」と書き、本書が必須とする `@req:＜要求文書ID＞:＜項目ID＞` の書式（省くと
       `readManualCases` が読まない）と食い違うため、sample を `@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07`
       を書く形に直してください。
   - id: F007
@@ -199,7 +193,7 @@ findings:
     anchor: >-
       - **判断基準**:
       ギャップはマトリクスから転記し、対応方針にはどのテストコードまたは要求文書をどう直せば再生成で解消と判定できるかを書くこと。優先して直す要求項目には、業務上の影響など判断の理由を添えます。担当・期限は登録簿で追跡し、本ビューに列を設けません。
-    quote: 優先して直す要求項目には、業務上の影響など判断の理由を添えます
+    quote: 優先して直す要求項目には、業務上の影響など判断の理由を添えます。
     message: >-
       本書は優先する要求項目と理由をギャップと対応方針に書きサマリは件数だけとした（42・106 行目）が、sample は生成される充足状況サマリ（sample 77〜81
       行目）に優先する要求項目と理由を残しており、再生成で消える箇所を手書きする例になっているため、sample の優先の理由をギャップと対応方針へ移してください。
@@ -207,8 +201,8 @@ findings:
       本書は優先する要求項目と理由をギャップと対応方針に書きサマリは件数だけとした（42・106 行目）が、sample は生成される充足状況サマリ（sample 77〜81
       行目）に優先する要求項目と理由を残しており、再生成で消える箇所を手書きする例になっているため、sample の優先の理由をギャップと対応方針へ移してください。
 size_metrics:
-  characters: 6758
-  previous_characters: 6411
-  growth_ratio: 1.05
+  characters: 6725
+  previous_characters: 6758
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

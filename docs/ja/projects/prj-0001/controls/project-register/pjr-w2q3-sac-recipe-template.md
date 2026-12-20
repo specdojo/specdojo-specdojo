@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:18Z"
   due_on: "2026-12-24"
+  block_reason: "executor reported incomplete: sac-recipe・sac-template を draft で作成し、sac-rulebook の欄を直し、個票を更新した。lint と prettier は承認待ちで実行できず、grade も未実施。"
   derived_from:
     - PJR-GRWW
 ---

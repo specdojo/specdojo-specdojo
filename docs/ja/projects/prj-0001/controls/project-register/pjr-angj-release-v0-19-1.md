@@ -45,16 +45,16 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                | 担当                  | 状態 | メモ                                    |
-| --- | ------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------- |
-| 1   | 範囲の項目を close する（6CEY・01H2・3Y2J・2SHA ほか）              | specdojo-orchestrator | done | 6CEY・01H2・3Y2J・2SHA を確かめて close |
-| 2   | CHANGELOG の 0.19.1 の節を集めて書き、件数を照合する                | specdojo-orchestrator | open | -                                       |
-| 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | open | -                                       |
-| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | open | -                                       |
-| 5   | WSL の導入確認                                                      | indie                 | open | -                                       |
-| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | open | -                                       |
-| 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | open | -                                       |
-| 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | open | -                                       |
+| No  | 作業                                                                | 担当                  | 状態 | メモ                                          |
+| --- | ------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------- |
+| 1   | 範囲の項目を close する（6CEY・01H2・3Y2J・2SHA ほか）              | specdojo-orchestrator | done | 6CEY・01H2・3Y2J・2SHA を確かめて close       |
+| 2   | CHANGELOG の 0.19.1 の節を集めて書き、件数を照合する                | specdojo-orchestrator | done | close 35 件を照合、release-v0.19.1 の 7ce1203 |
+| 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | open | -                                             |
+| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | open | -                                             |
+| 5   | WSL の導入確認                                                      | indie                 | open | -                                             |
+| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | open | -                                             |
+| 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | open | -                                             |
+| 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | open | -                                             |
 
 ## 5. 対応結果
 

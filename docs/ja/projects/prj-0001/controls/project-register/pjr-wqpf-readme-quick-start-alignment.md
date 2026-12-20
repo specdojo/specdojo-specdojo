@@ -52,6 +52,8 @@ README.ja.md の手順 2 は init で exec に y を選ぶと書くが、今の�
 
 CHANGELOG に書く事項: Fixed — README の初期設定と更新手順を現行の操作に合わせた。
 
+オーケストレーターの確かめ（2026-12-21 未明）: 2 回目で通った（1 回目は通しの確かめを executor が行えず incomplete）。README.ja.md と README.md の手順 2 を「対話の init で provider とニックネームを答え、続けて init --exec --provider claude --project prj-0001 で exec を足す」に、版の上げ方を @specdojo/update の --dry-run → 実行、配ったファイルだけは update --files-only に直した。親の検証は通った。cli の develop に --no-ff で取り込んだ。残り: 一時フォルダでの通しの確かめは、オーケストレーターの実行が自動の確認で止められたため、まだ行っていない（indie の許可を得て行う）。気になる点: Quick Start は init の後に一度 commit してから init --exec を流すが、README は 2 つを続けて流してから 1 回 commit する。通しの確かめでどちらでも動くかを見る。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:quick-start-guide|クイックスタートガイド]]

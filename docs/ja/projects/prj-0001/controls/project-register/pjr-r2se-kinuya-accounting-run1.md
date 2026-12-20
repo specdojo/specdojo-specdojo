@@ -155,6 +155,8 @@ specdojo:
 
 オーケストレーターの確かめ（2026-12-20）: 1 回目は親の検証の lint:mermaid で止まった（cdfd-overview の図で `[("…") ]` の空白）。直す場所を示して executor から再開し、2 回目で通った。親の検証は cli の lint-md・lint-fm・lint-mermaid・lint-d2・validate-schema・test-docs がすべて通った（check:kata-column は executor が代わりの起動で確かめた）。18 文書（prj 3・CDFD 2・BR 4・BPS 4・BES 4・BAC 1）がすべて draft で samples の直下にあり、grade の未採点の一覧にちょうど 18 件として出ることを確かめた。使った版は npm の specdojo 0.19.1。cli の develop に --no-ff で取り込んだ。完了条件の「統合の後の grade」は、実行中の run が終わってから流す。
 
+統合の後の grade（2026-12-20、codex の review executor、run-id kinuya-samples-grade-1220）: 18 文書のうち pass 12・needs-work 6（bac 71、bes-export 74、bes-monthly 81、bps-annual 81、cdfd 83、cdfd-overview 87）。major は 21 件。多くは「会計方針・期待値・権限・受領契約・状態の定義が未提供のため、合否や確定の条件を判定できない」という指摘で、シナリオに具体値を与えずに未提供と書いた結果である。ほかに cdfd が型の求める D2 ではなく Mermaid で図を描いている指摘がある。オーケストレーターの見立て: sample は完成した成果物の最小例のため、2 周目は具体値（会計方針・金額の例・権限・税理士への受け渡しの契約）をシナリオの事実として与えるか、_ASSUMPTION_ で具体値を置くかを indie に決めてもらい、CDFD は D2 で描く。close は indie の判断を待つ。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-pn15-scenario-sample-plan|PJR-PN15 題材と作成条件の決定]]

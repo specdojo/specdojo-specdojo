@@ -66,6 +66,8 @@ cli の `docs/ja/` 配下:
 - 区分: Changed
 - 文案: stsd の rulebook・template・recipe で、未決の論点を書く章の名前を「未決事項」に統一した（旧「今後の検討メモ」）。
 
+オーケストレーターの確かめ（2026-12-20）: 差分を読み、stsd の rulebook・template・recipe と product の stsd の成果物 5 件で、章名が「未決事項」に揃ったことを確かめた（develop に取り込み後、cli の docs の stsd に「今後の検討メモ」は残っていない）。親の検証は通っている。
+
 ## 6. 関連ドキュメント
 
 - `specdojo:stsd-rulebook`

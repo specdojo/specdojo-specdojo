@@ -40,6 +40,8 @@ specdojo:
 - 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run check:kata-column` を通す（索引の作り直しは `specdojo build --only index`）。統合の後にオーケストレーターが一式を grade する。
 - CHANGELOG は変えない。対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く。
 
+- 作業場所の specdojo は、npm の 0.19.0 ではなく手元の cli の develop を使う（`npm install /workspaces/specdojo-workspace/specdojo-cli` か `npm link specdojo`）。今日の型の直し（dmd・sac・mtp の recipe と template、ready にした型など）を含めて試すため（indie と決めた、2026-12-20）。使った specdojo の版と cli の develop の commit を対応結果に書く。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

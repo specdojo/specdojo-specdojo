@@ -38,6 +38,8 @@ PJR-AW56 の sample・recipe の組。pm-risk-register・pm-communication-plan �
 - 修正後に対象を grade し直し、verdict が `pass` になることを確かめる。grade はオーケストレーターが統合の後に流し、結果を対応結果に書く。
 - CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
+- 2 回目（2026-12-20 の grade し直しの結果）: exec-human-finalize-recipe（100）と pm-risk-register-sample（99）は pass。pm-communication-plan-sample（97）の F002（major、`vp-arc-conciseness`）は、文書の運用・検証の章が本文の 31% を占めるという指摘なので、共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲を正本への参照に置き換えて 30% 未満にする。あわせて、template の組（PJR-VJ1Z）の grade で見つかった食い違いとして、`dct-sample.yaml` の状態別一覧の `local_id`・`path` の `pjr-by-status` を、テンプレート・rulebook・実装に合わせて `pjr-views-by-status` に直し、yaml-pages の生成物（`samples/generated/dct-sample.md`・`templates/generated/dct-project-management-template.md`）を作り直す。cli の docs と templates に `pjr-by-status` が残っていないことを確かめる。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                 | 担当 | 状態 | メモ                                                |

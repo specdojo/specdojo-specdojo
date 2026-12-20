@@ -73,6 +73,8 @@ mtp-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 - 区分: Added
 - 文案: 移行テスト計画（mtp）の recipe と template を追加した。
 
+オーケストレーターの確かめ（2026-12-20）: cli の develop に取り込み（生成物 deliverables-reference.md の衝突は作り直して解いた）、grade で mtp-recipe（95）・mtp-template（97）がどちらも pass。check:kata-column は Up to date。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:mtp-rulebook]]

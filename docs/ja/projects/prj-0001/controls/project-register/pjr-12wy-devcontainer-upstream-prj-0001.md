@@ -18,7 +18,7 @@ specdojo:
 
 ## 1. 概要
 
-devcontainer scaffold の雛形に、起動ごとの置き場の準備・cron の確かめ・古い VS Code Server の停止・文書サイトのポート・host-gateway を、prj-0001 の .devcontainer から取り込む（0.19.1）。
+prj-0001 の devcontainer で重ねてきた起動・接続の工夫のうち、利用者にも効くものを、devcontainer scaffold の雛形に取り込む。
 
 ## 2. 入力
 

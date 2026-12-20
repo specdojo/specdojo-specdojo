@@ -55,6 +55,8 @@ CLI の devcontainer 設定の推定を `jsonc-parser` に変更し、コメン�
 
 - Fixed: `update --files-only` でコメントや末尾カンマを含む devcontainer.json を比較できるようにする。
 
+オーケストレーターの確かめ（2026-12-20）: jsonc-parser を cli の直接の依存に足し（indie の承認、feature/prj-0001/add-jsonc-parser）、この項目の直しを cli の develop に --no-ff で取り込んで dist を作り直した。prj-0001 で update --files-only --dry-run を流すと、コメント付きの .devcontainer/devcontainer.json が not compared に出ず、原本との比較の一覧に出るようになった（同時に post-create.sh も比べられるようになり、どちらも原本と違うと出た。prj-0001 の devcontainer を原本にそろえるか残すかは別に扱う）。親の検証（typecheck・unit）は 3 回目で通った。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

@@ -33,7 +33,15 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 0.19.1 に入れる項目がすべて close されている。少なくとも PJR-6CEY・PJR-01H2・PJR-3Y2J・PJR-2SHA と、0.19.0 の公開の後に cli の develop へ取り込んだ項目を含む。
+- cli の `CHANGELOG.md` に `## [0.19.1] - <日付>` の節がある。0.19.0 の公開の後に close した項目の「CHANGELOG に書く事項」のうち『なし』以外がすべて入り、register event の close の件数と集めた個票の件数の照合の結果を対応結果に書いている。`## [Unreleased]` は空になっている。
+- 0.19.1 の節に、YAML の modeline を URL に書き換える移行（お知らせと移行のコマンド）の案内がある。
+- `feature/prj-0001/release-v0.19.1` で package の版が 0.19.1 になっている。`jsonc-parser` が直接の依存として `package.json` と `package-lock.json` に入っている。docs-lint に変更があればその版も上がっている。
+- そのブランチで `npm ci`（`packages/*` も）の後、`npm run check:release`・`npm audit --omit=dev --audit-level=high`・`npm run docs:build` が成功し、文書サイトの出力に `schemas/v1/` の schema が入っている。
+- `npm pack` の tarball を空のリポジトリに入れ、`init --yes --provider claude`・`register add`・`exec run --register`・`update --files-only`（コメント付きの devcontainer.json を比べられる）が成功している。WSL の導入確認（担当 indie）の結果を対応結果に書いている。
+- feature ブランチが develop へ取り込まれ、cli の develop が承認のもとで push され、PR の本文ファイルを渡し、indie が `tools/release/publish.mjs` を流して stage を承認している。
+- 公開後に、npm の `latest` が 0.19.1・provenance が付く・GitHub Pages の deploy の完了・`https://docs.specdojo.org/schemas/v1/` の schema が取れる・npm から入れた 0.19.1 で `init` が通ることを確かめて対応結果に書いている。
+- 後続の todo（specdojo-specdojo の依存を 0.19.1 に上げる、prj-0001 の YAML の modeline を移行のコマンドで書き換える、lp の repos を戻すかを決める）を起票している。
 
 ## 4. 作業内容
 

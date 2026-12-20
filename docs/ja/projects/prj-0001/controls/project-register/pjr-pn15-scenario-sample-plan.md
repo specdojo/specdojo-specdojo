@@ -83,6 +83,17 @@ A を推奨する。ID は全成果物で一意にし、追加前に doc index �
 
 なし
 
+### PO の決定（2026-12-20、indie）
+
+- 題材: 駄菓子屋きぬやの会計システムを作る。今の販売管理の sample は会計を範囲の外としており（prj-scope-sample の「本格的な会計連携は対象外」）、決算・仕訳を扱う sample は無い。当初のつけ販売は、今の sample にすでにある（CDFD の P-04 つけ販売・つけ上限）ため取りやめた。
+- 範囲: 日次の売上・仕入・つけの入金から仕訳を起こし、月次で試算表を作って締め、年度の決算書を作るまで。消費税の細かい計算と申告そのものは範囲の外。税・会計の制度に関わる点は `_ASSUMPTION_` で前提として明示し、税率や制度の細かい規定を事実として書かない。
+- 販売管理との境目: シナリオのメモに「販売管理から日次の締めの結果を受け取る」という境目だけを書き、販売管理の sample そのものは渡さない。
+- 途中で入れる変更: 月次で税理士に渡すデータの出力を足す。
+- ファイル名と ID: `kinuya-accounting-` を付けて `samples/` の直下に並べる（例: `kinuya-accounting-prj-overview-sample.md`、ID は `specdojo:kinuya-accounting-prj-overview-sample`）。別のフォルダは作らない。
+- prj の型: 概要・範囲・成功と受け入れの基準の 3 つに絞る。
+- 作業場所: 一時的なフォルダで `specdojo init` した捨てられる場所。このリポジトリに新しい project は作らない。保存のときに文書の ID と文書どうしの参照を `specdojo:kinuya-accounting-…-sample` に置き換える。
+- 見せ方: `kata list`・`kata eject` は今のまま。文書サイトに一式の目次のページを置く。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-4hrz-kata-scenario-regression|PJR-4HRZ 決定]]

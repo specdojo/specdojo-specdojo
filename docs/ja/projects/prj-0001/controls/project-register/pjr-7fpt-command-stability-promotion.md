@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-12-20T01:52:18Z"
+  completed_at: "2026-12-20T04:29:14Z"
+  conclusion: "案 B: stable は経路・オプション・位置引数・終了コードを約束し、config・exec status/validate/plan・where・doctor を上げる"
   derived_from:
     - PJR-YD67
 ---

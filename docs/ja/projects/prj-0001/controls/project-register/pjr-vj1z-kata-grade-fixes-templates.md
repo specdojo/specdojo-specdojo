@@ -86,6 +86,8 @@ PJR-AW56 の template の組。pm-decision-log・dct-non-functional-requirements
 - 区分: Changed
 - 文案: プロジェクト管理の成果物カタログ template で、スケジュール生成物の依存と状態別ビューの ID を `pjr-views-by-status` に統一した。
 
+オーケストレーターの確かめ（2026-12-20、途中）: develop に取り込み後に grade し直した。pm-decision-log（100）・dct-external-interface-specs（100）・dct-project-management（95）が pass、引き継いだ dct-rulebook も 99 で pass。pjr-views-by-status（93）の F001・F002（major）は dct-sample.yaml に残る pjr-by-status との食い違いで、sample の組（PJR-E3SC の 2 回目）で直す。dct-non-functional-requirements（83）の F007・F008（major）は「vp-ba-business-value が観点 ID に無い」という指摘だが、cli の defaults/pm-review-viewpoints.yaml に定義があり（337 行目）、採点の誤りと判断した。E3SC の 2 回目の後に pjr-views-by-status を grade し直して close を判断する。
+
 ## 6. 関連ドキュメント
 
 - `specdojo:pjr-rulebook`

@@ -69,4 +69,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 2026-12-20T05:52:30.813Z: `PJR-W2Q3` は `PJR-89BF` の統合を待った。重複: `project:docs/ja/specdojo/recipes <> project:docs/ja/specdojo/recipes`。
 
+## 再開の指示（2026-12-20T06:08:35.852Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回は agy の executor の利用枠が尽きて止まった。完了条件の 2 回目のとおりに sac-recipe を直す。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

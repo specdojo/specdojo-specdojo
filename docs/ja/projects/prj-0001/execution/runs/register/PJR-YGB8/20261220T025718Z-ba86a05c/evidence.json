@@ -6,12 +6,16 @@
     "role": "executor",
     "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-20T02:59:18.285Z",
-    "completed_at": "2026-12-20T02:59:56.890Z",
+    "started_at": "2026-12-20T03:02:42.649Z",
+    "completed_at": "2026-12-20T03:02:56.571Z",
     "exit_code": 0,
     "attempts": 1
   },
   "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ygb8-command-reference-headings-register.md",
+      "status": "M"
+    },
     {
       "path": "cli:docs/ja/specdojo/references/command-reference-register.md",
       "status": "M"
@@ -19,54 +23,212 @@
   ],
   "attempt_changes": [
     {
-      "path": "cli:docs/ja/specdojo/references/command-reference-register.md",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ygb8-command-reference-headings-register.md",
       "status": "M"
     }
   ],
   "diff_summary": {
-    "files_changed": 1,
-    "summary": ".../PJR-YGB8/20261220T025718Z-ba86a05c/pipeline-state.json     | 10 +++++-----\n 1 file changed, 5 insertions(+), 5 deletions(-)\n[cli]\n.../references/command-reference-register.md       | 26 ++++++++++++++++++----\n 1 file changed, 22 insertions(+), 4 deletions(-)"
+    "files_changed": 2,
+    "summary": "...pjr-ygb8-command-reference-headings-register.md | 10 +++++---\n .../20261220T025718Z-ba86a05c/pipeline-state.json  | 30 +++++++++++-----------\n .../PJR-YGB8/20261220T025718Z-ba86a05c/plan.md     |  6 +++++\n 3 files changed, 28 insertions(+), 18 deletions(-)\n[cli]\n.../references/command-reference-register.md       | 26 ++++++++++++++++++----\n 1 file changed, 22 insertions(+), 4 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
       "command": "npm run lint:md",
-      "status": "not_applicable",
-      "summary": "",
-      "reason": "Parent-run validation (lint-md) is authoritative; not run inside the agent sandbox."
+      "status": "not_run",
+      "summary": "親の検証で実行する。"
     },
     {
       "source": "executor",
       "command": "npm run lint:fm",
-      "status": "not_applicable",
-      "summary": "",
-      "reason": "Parent-run validation (lint-fm) is authoritative; not run inside the agent sandbox."
+      "status": "not_run",
+      "summary": "親の検証で実行する。"
     },
     {
-      "source": "executor",
-      "command": "npm run docs:build",
-      "status": "requires_human",
-      "summary": "To be confirmed by the orchestrator and the parent validations, as the ticket states."
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: specdojo:command-reference-register\n  type: reference\n  status: draft\n  part_of:\n    - specdojo:command-reference\n---\n\n# CLIコマンドリファレンス（register）\n\nCLI Command Reference: Register\n\n`register` の用途、代表例、主要オプションを説明します。共通オプション、安定度の区分、ほかのコマンドの置き場は \\[\\[specdojo:command-reference|CLIコマンドリファレンス]] を参照します。\n\n## 1. register\n\n`register` は個票を正本とするプロジェクト登録簿と、その生成ビューを扱います。\n\n| コマンド | 用途 | 例 |\n| - | - | - |\n| `r\n… output omitted …\n状態連鎖、最新 event と現在値の一致を検証します。\n\n```sh\nspecdojo build --only register --project prj-0001\n```\n\n### 1.10. register renumber\n\n`renumber` による ID 重複の復旧手順、登録の判断、type の選び方、状態遷移、個票の作成などの台帳運用は [登録簿運用ガイド](../guides/register-operation-guide.md) を参照します。\n\n```sh\nspecdojo register renumber --project prj-0001 --id PJR-0137 --to PJR-0140\n```\n\n## 2. 関連ガイド\n\n| 詳細 | 参照先 |\n| - | - |\n| 登録簿運用 | [登録簿運用ガイド](../guides/register-operation-guide.md) |\n| exec運用（経路の選び方） | [exec運用ガイド](../guides/exec-operation-guide.md) |"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 641 file(s), 136 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 110 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 641 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 9ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schem\n… output omitted …\n.70s (transform 55%, tests 29%, import 14%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.19.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.19.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "Added headings 1.8 register scaffold, 1.9 register views, 1.10 register renumber to the CLI register command reference and moved the two matching paragraphs under them. The ticket's work table and response section were not updated. The line-preservation check was not run because git is unavailable in the sandbox.",
-  "completion_status": "incomplete",
-  "handoff": [
-    "Ticket (pjr-ygb8) work table and response section were not updated in this run. The response still says register scaffold and register renumber have no headings, which is now wrong; update it after the orchestrator checks. Work rows 3 (line-preservation check) and 4 (lint and docs:build) stay open.",
-    "The new headings 1.8 register scaffold, 1.9 register views and 1.10 register renumber were appended after 1.7 so that the numbers and names of the first-round headings did not change. As a result they read after the branch-* section.",
-    "The original file has no paragraph that names register scaffold, register views or register list. Under register scaffold there is only an example sh code block, taken from the table, and no sentence was added because the body text must not change.",
-    "register views holds only the register build validation paragraph; no register list description exists in the file, so none was included.",
-    "Moved two paragraphs out of the chapter intro: the build-validation paragraph into 1.9 and the renumber/operation-guide paragraph into 1.10.",
-    "Cross-reference re-pointing in other documents this round: 0 items, since no existing heading was renamed.",
-    "Line preservation was not verified because git and python3 are not allowed in the sandbox. The orchestrator should compare the file against HEAD, ignoring headings, blank lines and the added example code blocks.",
-    "CHANGELOG entry from the first round (category 変更) still applies."
+  "target_coverage": [
+    {
+      "target": "cli:docs/ja/specdojo/references/command-reference-register.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/references/command-reference-register.md",
+      "reason": ""
+    }
   ],
-  "block_reason": "executor reported incomplete: Added headings 1.8 register scaffold, 1.9 register views, 1.10 register renumber to the CLI register command reference and moved the two matching paragraphs under them. The ticket's work table and response section were not updated. The line-preservation check was not run because git is unavailable in the sandbox.",
+  "final_message": "register のコマンドリファレンスに 1.8 register scaffold、1.9 register views、1.10 register renumber の見出しを立て、該当の段落を移した。個票の対応結果と作業内容の表も更新した。本文はこれ以上変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "本文の行が欠けていないかの確かめ（HEAD との比較。見出し・空行・足した例のコードブロックを除く）は、統合の後にオーケストレーターが Git で行う。",
+    "1.8〜1.10 は 1 回目の見出しの番号と名前を変えないため 1.7 の後ろに足しており、読み順では branch-* の節の後ろになる。",
+    "元のファイルに register scaffold・register list の説明の段落は無く、文は足していない。",
+    "CHANGELOG に書く事項（区分: 変更）は 1 回目の文案のままで、個票に記載済み。"
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-YGB8/20261220T025718Z-ba86a05c/executor.log",
-      "bytes": 5369,
+      "bytes": 1750,
       "truncated": false
     }
   ]

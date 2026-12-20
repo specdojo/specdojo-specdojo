@@ -37,14 +37,91 @@ recipe または template を undecided のままにしている rulebook 34 件
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                    |
+| --- | -------------------------------------------- | ---- | ---- | ------------------------------------------------------- |
+| 1   | 34 件の現状と近い rulebook の扱いを調べる    | BA   | done | `cli:docs/ja/specdojo/rulebooks/` を grep で確認        |
+| 2   | recipe・template ごとの案を表にまとめる      | BA   | done | 対応結果の表                                            |
+| 3   | tsd-index・tsd の揃え方の案を書く            | BA   | done | 対応結果                                                |
+| 4   | indie の承認を得る                           | BA   | open | executor は承認を取れない。承認前は rulebook を変えない |
+| 5   | 承認された not-needed を rulebook に反映する | BA   | open | 承認後に実施。rulebook 検査もその時に流す               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 判断の基準
+
+- 成果物を作る手順（recipe）や雛形（template）が、利用者が書くときに迷う点を減らすかで判断する。
+- 似た rulebook の扱いに揃える。一覧だけの index は `tsd-index`、実装の写しは `imp-operations`、非機能は `nfr-availability` を前例にした（いずれも recipe・template が `not-needed`）。
+- 非推奨（`deprecated`）の rulebook は新しく作る意味が無いので `not-needed`。
+- recipe・template が既にある型は、欄を既存の id へ直す（作り直さない）。
+
+### 5.2. 案の表
+
+数え直し: 個票の 34 件は、recipe か template の少なくとも一方が `undecided` のもの 33 件と、sample 欄だけが `undecided` の `sysd` の合計。`pm-orchestrator-playbook` は recipe だけが `undecided`。
+
+| rulebook                   | 状態       | recipe の案                       | 理由                                                | template の案                                            | 理由                                            |
+| -------------------------- | ---------- | --------------------------------- | --------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------- |
+| `atc`                      | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `atc-index`                | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `etc`                      | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `etc-index`                | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `itc`                      | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `itc-index`                | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `stc`                      | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `utc`                      | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `utc-index`                | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `tsp-index`                | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `imp-test`                 | deprecated | not-needed                        | 非推奨で新規作成の対象外                            | not-needed                                               | 同左                                            |
+| `cnd-mermaid`              | draft      | 既存参照（`specdojo:cnd-recipe`） | recipe が既にあり、rulebook の欄に参照が無いだけ    | 既存参照（`specdojo:cnd-template`）                      | template が既にある                             |
+| `cpd-mermaid`              | draft      | 既存参照（`specdojo:cpd-recipe`） | recipe が既にあり、rulebook の欄に参照が無いだけ    | 既存参照（`specdojo:cpd-template`）                      | template が既にある                             |
+| `cxd-mermaid`              | draft      | 既存参照（`specdojo:cxd-recipe`） | recipe が既にあり、rulebook の欄に参照が無いだけ    | 既存参照（`specdojo:cxd-template`）                      | template が既にある                             |
+| `cop-index`                | draft      | not-needed                        | 一覧だけの文書。tsd-index と同じ扱い                | not-needed                                               | 雛形が要るほどの構造が無い                      |
+| `dmd-index`                | draft      | not-needed                        | 一覧だけの文書。tsd-index と同じ扱い                | not-needed                                               | 雛形が要るほどの構造が無い                      |
+| `mip-index`                | draft      | not-needed                        | 一覧だけの文書。tsd-index と同じ扱い                | not-needed                                               | 雛形が要るほどの構造が無い                      |
+| `nfr-index`                | draft      | not-needed                        | 一覧だけの文書。tsd-index と同じ扱い                | not-needed                                               | 雛形が要るほどの構造が無い                      |
+| `otp-index`                | draft      | not-needed                        | 一覧だけの文書。tsd-index と同じ扱い                | not-needed                                               | 雛形が要るほどの構造が無い                      |
+| `dmd`                      | draft      | 作る（候補）                      | データモデル記述は手順で迷うため役に立つ            | 作る（候補）                                             | 章構成の雛形が役に立つ                          |
+| `sac`                      | draft      | 作る（候補）                      | 受入基準の導き方に手順が要る                        | 作る（候補）                                             | 章構成の雛形が役に立つ                          |
+| `mtp`                      | draft      | 作る（候補）                      | 移行計画の作り方に手順が要る                        | 作る（候補）                                             | 章構成の雛形が役に立つ                          |
+| `imp-business`             | draft      | not-needed                        | imp-operations と同じ扱い（実装の写しで手順が薄い） | not-needed                                               | 同左                                            |
+| `imp-data`                 | draft      | not-needed                        | imp-operations と同じ扱い（実装の写しで手順が薄い） | not-needed                                               | 同左                                            |
+| `imp-interface`            | draft      | not-needed                        | imp-operations と同じ扱い（実装の写しで手順が薄い） | not-needed                                               | 同左                                            |
+| `nfr-integrity`            | draft      | not-needed                        | nfr-availability と同じ扱い                         | not-needed                                               | 同左                                            |
+| `nfr-maintainability`      | draft      | not-needed                        | nfr-availability と同じ扱い                         | not-needed                                               | 同左                                            |
+| `nfr-operations`           | draft      | not-needed                        | nfr-availability と同じ扱い                         | not-needed                                               | 同左                                            |
+| `nfr-performance`          | draft      | not-needed                        | nfr-availability と同じ扱い                         | not-needed                                               | 同左                                            |
+| `nfr-reliability`          | draft      | not-needed                        | nfr-availability と同じ扱い                         | not-needed                                               | 同左                                            |
+| `nfr-security-safety`      | draft      | not-needed                        | nfr-availability と同じ扱い                         | not-needed                                               | 同左                                            |
+| `nfr-usability`            | draft      | not-needed                        | nfr-availability と同じ扱い                         | not-needed                                               | 同左                                            |
+| `pm-orchestrator-playbook` | draft      | not-needed                        | 運用メモは単一で、手順は rulebook に書いてある      | 変更なし（`specdojo:pm-orchestrator-playbook-template`） | 既にある                                        |
+| `sysd`                     | draft      | 変更なし（not-needed）            | recipe は既に not-needed。undecided は sample 欄    | 変更なし（not-needed）                                   | sample 欄の扱いは indie の判断（not-needed 案） |
+
+案の集計: 両方 `not-needed` にする 26 件、既存参照へ直す 3 件（`cnd-mermaid`・`cpd-mermaid`・`cxd-mermaid`）、作る候補 3 件（`dmd`・`sac`・`mtp`）、欄 1 つだけを扱う 2 件（`pm-orchestrator-playbook`・`sysd`）。
+
+### 5.3. 作る todo の候補
+
+- `dmd` の recipe と template。
+- `sac` の recipe と template。
+- `mtp` の recipe と template。
+- いずれもこの項目では作らない。承認後に別の todo として起票する。
+
+### 5.4. tsd-index・tsd の揃え方
+
+- 現状: rulebook は `ready`、sample（`specdojo:tsd-index-sample`・`specdojo:tsd-sample`）は `draft`。
+- 案: sample を採点して `ready` に上げる。`ready` への昇格は人間のみが行うため、indie の承認と昇格を待つ。
+- 代案: sample が仕上がるまで rulebook を `draft` に戻す。rulebook を使う側が影響を受けるため推奨しない。
+- 承認前なので、どちらも変えていない。
+
+### 5.5. 実施状況
+
+- 承認を得るまで rulebook は一つも変更していない（完了条件のとおり）。作業内容の No 4・5 は `open` のまま残す。
+- 申し送り: 承認後に not-needed の反映、`cnd-mermaid` などの参照の修正、作る todo の起票を行う。
+
+### 5.6. CHANGELOG に書く事項
+
+なし（この時点で rulebook を変えていない）。承認後の反映時は、区分「変更」で「recipe・template が undecided だった rulebook の欄を not-needed または既存参照に確定」と書く案。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:pjr-rulebook]]
+- [[specdojo:tsd-index-rulebook]]
+- [[specdojo:tsd-rulebook]]

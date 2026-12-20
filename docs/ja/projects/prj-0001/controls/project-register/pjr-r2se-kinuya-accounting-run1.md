@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-20T06:06:11Z"
   due_on: "2026-12-26"
+  block_reason: "parent validation failed: cli:lint-mermaid"
   derived_from:
     - PJR-FFTX
   depends_on:

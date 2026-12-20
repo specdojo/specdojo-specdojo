@@ -1,0 +1,53 @@
+---
+specdojo:
+  id: prj-0001:pjr-wqpf-readme-quick-start-alignment
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: issue
+  item_status: open
+  priority: high
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-20T12:57:11Z"
+  due_on: "2026-12-26"
+---
+
+# PJR-WQPF README の始め方が今の init と版の上げ方に合っていない
+
+## 1. 課題内容
+
+README.ja.md の手順 2 は init で exec に y を選ぶと書くが、今の対話の init は provider とニックネームの 2 問だけで exec は有効にならない。版の上げ方も README は specdojo update、Quick Start は @specdojo/update と食い違う。英語版の前に直す。
+
+## 2. 入力
+
+- 外部のレビュー（ChatGPT による 0.19.1 のリリースレビュー、2026-12-20）の改善提案。オーケストレーターが cli の develop の実物と照らし合わせて当たっていると確かめ、indie が起票を承認した。
+- 確かめたこと: src/init/init.ts の collectInitAnswers は --project・--yes が無いとき provider と nickname だけを聞き、exec は --exec が無ければ無効。Quick Start は init --exec を案内しており正しい。README の手順 6 の exec run は agent の設定が無く止まる見込み（未確認）。
+
+## 3. 影響範囲
+
+| 観点         | 影響   |
+| ------------ | ------ |
+| スコープ     | _TODO_ |
+| スケジュール | _TODO_ |
+| コスト       | _TODO_ |
+| 品質         | _TODO_ |
+| 関係者       | _TODO_ |
+
+## 4. 対応方針
+
+- cli の `README.ja.md` の始め方の手順を、今の `npx specdojo init` の動き（対話では provider とニックネームの 2 問、exec は `--exec` か起動後のオーケストレーターで足す）に合わせる。Quick Start ガイドと同じ流れ・同じコマンドにする。
+- 版の上げ方を Quick Start と同じく `npx @specdojo/update --dry-run` → `npx @specdojo/update` と書き、配ったファイルだけの確かめは `npx specdojo update --files-only` と書き分ける。
+- 英語の README（`README.md`）がある場合は、同じ食い違いを同じように直す。
+- README の手順どおりに、git 管理外の一時的なフォルダの新しい作業場所で `init` から `exec run` の前まで流し、手順が止まらないことを確かめる（agent は起動しなくてよい。`exec run --dry-run` か `exec plan` まで）。流したコマンドと結果を対応結果に書く。
+- 確かめは `npm run lint:md`。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
+
+## 5. 対応結果
+
+_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

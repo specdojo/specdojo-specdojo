@@ -99,6 +99,8 @@ ifx-file-sample の grade は古い。統合後の grade し直しで最新に�
 
 オーケストレーターの確かめ（2026-12-20）: 直しを cli の develop に取り込み、grade し直した。ifx-file-sample（92）・pm-members-sample（100）が pass。tsd-recipe（99）・tsd-sample（98）・tsd-index-sample（100）は 12/20 の grade で pass のまま。5 件とも ready に上げられる状態で、上げるのは indie が行う。PJR-7W4A の check:kata-column の警告で、この 5 件が ready の rulebook から draft として引かれていることが出ている。
 
+ready への昇格（2026-12-20、indie の決定）: 5 件（ifx-file-sample・pm-members-sample・tsd-index-sample・tsd-recipe・tsd-sample）の status を ready にし、cli の feature/prj-0001/ready-97pp-kata で commit して develop へ --no-ff で取り込んだ。lint:fm・validate:schema が通り、check:kata-column の成熟度の警告が 0 件になった。
+
 ## 6. 関連ドキュメント
 
 - `specdojo:pm-members-sample`

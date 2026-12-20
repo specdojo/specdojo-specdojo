@@ -41,12 +41,12 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当 | 状態 | メモ                                                                                                                       |
-| --- | ----------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------- |
-| 1   | stable の保証範囲と形を確かめる手段を記載する         | DEV  | done | PJR-7FPT の決定に従い、コマンドリファレンスの「安定度の区分」を更新                                                        |
-| 2   | 指定したコマンドを stable に上げ、区分の表を合わせる  | DEV  | done | `config`・`exec status`・`exec validate`・`exec plan`・`where`・`doctor`。ほかの区分は維持                                 |
-| 3   | 区分・help のテストとスナップショットの比較を合わせる | DEV  | done | 区分だけの変更ではスナップショットを作り直さず、最新の区分で互換を判定する                                                 |
-| 4   | 整形と文書の検査を実施する                            | DEV  | done | cli の `npm run lint:md`・`npm run lint:fm` とカタログ検証が成功。単体・統合・型・TS lint などの指定検査は親 runner が実行 |
+| No  | 作業                                                  | 担当 | 状態 | メモ                                                                                                                                   |
+| --- | ----------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | stable の保証範囲と形を確かめる手段を記載する         | DEV  | done | PJR-7FPT の決定に従い、コマンドリファレンスの「安定度の区分」を更新                                                                    |
+| 2   | 指定したコマンドを stable に上げ、区分の表を合わせる  | DEV  | done | `config`・`exec status`・`exec validate`・`exec plan`・`where`・`doctor`。ほかの区分は維持                                             |
+| 3   | 区分・help のテストとスナップショットの比較を合わせる | DEV  | done | 2 回目の指示に従い、古い区分を保つ処理とそのテストを削除。スナップショットを再生成し、指定対象の 10 経路の区分だけが変わったことを確認 |
+| 4   | 整形と文書の検査を実施する                            | DEV  | done | cli の `npm run lint:md`・`npm run lint:fm` とカタログ検証が成功。単体・統合・型・TS lint などの指定検査は親 runner が実行             |
 
 ## 5. 対応結果
 
@@ -54,8 +54,9 @@ specdojo:
 - `cli:docs/ja/specdojo/references/command-reference.md`: stable が保証する範囲を経路・オプション・位置引数・終了コードと明記。人向けの表示の文面・並びと `--json` の出力は experimental、ファイルへの出力は「約束ごとの一覧」の各行に従うと記載した。CLI の行の検証手段にオプション・位置引数・別名のスナップショットのテストを記載した。
 - `cli:src/shared/command-stability.ts`: 指定の 6 項目を stable に上げ、文書の表も合わせた。`config init`・`show`・`set-user`・`scaffold` は親の区分を引き継ぐ。
 - `cli:tests/src/shared/command-stability.test.ts`: `exec status` の旧期待値を更新し、指定したサブコマンドの区分継承と、区分表の全経路の説明・自身の help の印を確認するよう変更した。既存のコードと文書の表の一致検査は維持した。
-- `cli:tests/src/shared/command-shape.test.ts`: スナップショットは区分も保存していたため、形の一致検査では既存経路の区分を記録値に揃えるよう変更した。互換判定は揃える前の形と最新の正本で行う。区分変更を比較から除いても形の変更・新規経路を保持し、experimental から stable に上げた経路の削除を検出する回帰テストを追加した。`command-shape.snapshot.json` は変更していない。
-- 検証: cli の `npm run lint:md`・`npm run lint:fm` は成功。`npx specdojo catalog validate --project prj-0001` は成功（設定上の製品リポジトリのパスに文書が見つからない旨の警告あり）。Prettier で変更ファイルを整形した。親 runner の指定検査は executor で重複実行せず、テスト結果は親の evidence に委ねる。
+- `cli:tests/src/shared/command-shape.test.ts`: 2 回目の指示に従い、`withRecordedStability` とそのテストを削除し、現在の形を区分も含めて直接比較するようにした。冒頭の更新手順も、区分を変えたときに作り直す記述に訂正した。stable の互換判定と、互換を壊す場合に `-u` でも更新を止める検査は維持した。
+- `cli:tests/src/shared/command-shape.snapshot.json`: 指定の `npx vitest run --config vitest.unit.config.ts tests/src/shared/command-shape.test.ts -u` で再生成した。完了条件の「8 つ」は列挙された経路数と一致せず、実際は `config` と 4 サブコマンド、`exec status`・`exec validate`・`exec plan`、`where`、`doctor` の 10 経路だった。JSON の比較で、この 10 経路の `stability` が experimental から stable に変わったことと、他の形の変更がないことを確認した。差分は追加 10 行・削除 16 行（計 26 行）。`config` の区分が短くなり Prettier が 7 行のオブジェクトを 1 行に整形した分を含み、意味上の変更は区分 10 件だけである。
+- 検証（2 回目）: 再生成のコマンドは 6 テスト成功、スナップショット 1 件更新。cli の `npm run lint:md`・`npm run lint:fm` は成功。`npx specdojo catalog validate --project prj-0001` は成功（設定上の製品リポジトリのパスに文書が見つからない旨の警告あり）。Prettier で変更ファイルを整形した。再生成以外の親 runner の指定検査は executor で重複実行せず、結果は親の evidence に委ねる。
 - 残課題: なし。CHANGELOG と登録簿の状態は変更していない。
 
 ### 5.1. CHANGELOG に書く事項

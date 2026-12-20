@@ -35,10 +35,10 @@ prj-0001 が PJR-DYYZ の決定に従い、共有の .specdojo/claude/settings.r
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当                  | 状態 | メモ |
-| --- | -------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | prj-0001 の develop の版を写して commit する | specdojo-orchestrator | open | -    |
-| 2   | 原本との違いを確かめ、develop へ取り込む     | specdojo-orchestrator | open | -    |
+| No  | 作業                                         | 担当                  | 状態 | メモ      |
+| --- | -------------------------------------------- | --------------------- | ---- | --------- |
+| 1   | prj-0001 の develop の版を写して commit する | specdojo-orchestrator | done | bfd76afce |
+| 2   | 原本との違いを確かめ、develop へ取り込む     | specdojo-orchestrator | open | -         |
 
 ## 5. 対応結果
 

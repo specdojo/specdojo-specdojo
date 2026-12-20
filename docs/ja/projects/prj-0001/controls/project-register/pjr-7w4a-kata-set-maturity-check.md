@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-7w4a-kata-set-maturity-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-12-20T01:14:28Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T04:58:12Z"
+  conclusion: check:kata-column に、ready の rulebook が ready でない型を引く組の警告を足した（失敗にしない）。
   derived_from:
     - PJR-MDBW
 ---
@@ -87,6 +89,8 @@ Warning: ready rulebook specdojo:tsd-rulebook references sample specdojo:tsd-sam
 
 - 該当の 4 組の型を `ready` にするかは、型の grade と人の承認で決める（本件の範囲外）。
 - 失敗への切り替えは、上の案で別の項目として扱う。
+
+オーケストレーターの確かめ（2026-12-20）: ブランチで typecheck が通り、足したテスト 5 件が通った。`specdojo index kata-column --check`（`npm run check:kata-column`）で、ready の rulebook が draft の型を引く組の警告が 5 件（ifx-file・pm-members・tsd-index の sample、tsd の recipe・sample）出て、終了コードは 0 だった（失敗にしない）。cli の develop へ --no-ff で取り込んだ。
 
 ## 6. 関連ドキュメント
 

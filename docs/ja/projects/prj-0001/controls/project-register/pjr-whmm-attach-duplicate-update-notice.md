@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: medium
   owner: DEV
@@ -42,8 +42,18 @@ dist の作り直しの後、見張りが起動し直すまでの確認ごとに
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 完了基準は第 4 節の対応方針とした。同じビルドの検知を繰り返しても通知は 1 件、待ち受けまでの連続更新は最初の版から最新の版へまとめる。
+- `cli:src/orchestrator/attach-version.ts` で検知後に比較基準を更新し、更新情報に指紋を含めた。子の差し替え前にも同じ更新を繰り返し返さない。
+- `cli:src/orchestrator/attach-watch.ts` で連続した子の差し替え中も最初の `before` と最新の更新先・指紋を保持する。`cli:src/orchestrator/attach.ts` では指紋で重複を除き、未送信の通知を 1 件にまとめる。
+- 回帰テストを `cli:tests/src/orchestrator/attach-version.test.ts`・`cli:tests/src/orchestrator/attach-watch.test.ts`・`cli:tests/src/orchestrator/attach.test.ts` に追加・更新した。差し替え前後の反復確認、連続更新、通知済み更新の再通知抑止、同じ版番号の別ビルド、再起動オプションの有無を対象とする。
+- 検証: 変更ファイルの Prettier 整形と `git diff --check` を実施。単体テスト・型検査・文書 lint は pipeline の指定に従い親 runner が実行する。`npx specdojo catalog validate --project prj-0001` は成功（別リポジトリ文書の `based_on` 解決・sample 宣言などの警告あり）。
+
+### CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `orchestrator attach` が同じビルド更新を繰り返し通知する問題を修正し、待ち受けまでの連続更新を最新の状態にまとめて通知する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:coordinator-orchestrator-guide|統括オーケストレーターガイド]]（register の変化の通知）
+- [[specdojo:command-reference-orchestrator|オーケストレーターコマンドリファレンス]]

@@ -1,13 +1,13 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:ifx-cmd-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/ifx-cmd-template.yaml
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
 score: 94
-graded_at: "2026-11-23T05:11:08.229Z"
-graded_by: opus-review-executor
+graded_at: "2026-12-20T00:15:14.432Z"
+graded_by: luna-review-executor
 content_hash: 1836d1175ea6a18786aea431e155abe2e5ee39eb5d0158cc167bf0ae8928e9bd
 categories:
   purpose:
@@ -23,7 +23,7 @@ categories:
   usability:
     score: 100
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 92
   consistency:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -104,25 +104,23 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 84
-    anchor: "# 制約は根拠に従って埋める。未決定なら現在動作・必要な判断・確認先をコメント等に残す。"
-    message: >-
-      未決定の制約の残し方が「コメント等に残す」だけで、rulebook と recipe が定める共通ラベル `_UNDECIDED_` を示していないため、`_UNDECIDED_`
-      で現在動作・必要な判断・確認先を残すよう記入指示を揃えるべきである。
-    message_ja: >-
-      未決定の制約の残し方が「コメント等に残す」だけで、rulebook と recipe が定める共通ラベル `_UNDECIDED_` を示していないため、`_UNDECIDED_`
-      で現在動作・必要な判断・確認先を残すよう記入指示を揃えるべきである。
-  - id: F002
-    severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-dev-implementation-readiness
     line: 36
     anchor: "encoding: UTF-8"
+    quote: "encoding: UTF-8"
+    message: stdin を使わない連携でも固定の encoding が残り、不要な文字コード宣言となるため、該当時に省略するコメントを添えるかプレースホルダにすべきである。
+    message_ja: stdin を使わない連携でも固定の encoding が残り、不要な文字コード宣言となるため、該当時に省略するコメントを添えるかプレースホルダにすべきである。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 36
+    anchor: "encoding: UTF-8"
+    quote: "encoding: UTF-8"
     message: >-
       stdin の `encoding: UTF-8` が固定値のため、stdin を使わない連携（sample の `mode: none` / `format: none`）でも文字コードが宣言されたまま残り sample
       と食い違う。stdin を使わない場合は `encoding` を省略する旨のコメントを添えるか、プレースホルダにすべきである。
@@ -131,9 +129,22 @@ findings:
       と食い違う。stdin を使わない場合は `encoding` を省略する旨のコメントを添えるか、プレースホルダにすべきである。
   - id: F003
     severity: minor
+    rule: vp-qe-kata-conformance
+    line: 36
+    anchor: "encoding: UTF-8"
+    quote: "encoding: UTF-8"
+    message: >-
+      stdin の `encoding: UTF-8` が固定値のため、stdin を使わない連携（sample の `mode: none` / `format: none`）でも文字コードが宣言されたまま残り sample
+      と食い違う。stdin を使わない場合は `encoding` を省略する旨のコメントを添えるか、プレースホルダにすべきである。
+    message_ja: >-
+      stdin の `encoding: UTF-8` が固定値のため、stdin を使わない連携（sample の `mode: none` / `format: none`）でも文字コードが宣言されたまま残り sample
+      と食い違う。stdin を使わない場合は `encoding` を省略する旨のコメントを添えるか、プレースホルダにすべきである。
+  - id: F004
+    severity: minor
     rule: vp-ops-release-readiness
     line: 8
     anchor: "status: ready"
+    quote: "status: ready"
     message: >-
       テンプレートが `status: ready` だが、`metadata_template.rulebook` で参照する `specdojo:ifx-cmd-rulebook` が `status: draft`
       のままで、依拠する rulebook より先に ready 化している。rulebook の ready 化と順序を揃えるか、未確定の前提を明示すべきである。

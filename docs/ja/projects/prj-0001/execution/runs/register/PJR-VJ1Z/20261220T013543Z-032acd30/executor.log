@@ -1,0 +1,32 @@
+template 5 件のうち 4 件を直し、`dct-non-functional-requirements` は直していません。その 1 件を含め、範囲外にした指摘は個票の対応結果に理由を書きました。静的検査は `validate:schema`・`check:kata-column`・`validate:schema:yaml` が通りました。grade し直しは executor から起動できないため、統合の後にオーケストレーターが流します。dct-rulebook の再 grade も同じ段で行います。
+
+- **`pm-decision-log` と `pjr-views-by-status`**: 冒頭の注記を、`pjr-rulebook` に合わせて置き換えました。個票から `register build` で生成した派生ビューであることと、直接編集せずに個票の Frontmatter・H1・本文を直して再生成することを書いています。
+- **`dct-project-management`**:
+  - `sch-milestones` と `sch-track-launch` の `depends_on` に `sch-strategy-launch` を足しました。これは dct-rulebook の F003・F004 が指す食い違いです。
+  - `kind: generated` の 2 件から `done_criteria` を削りました。
+  - pm-raci の `overview` から「（中規模以上）」を外しました。
+  - 状態別ビューの `local_id` と `path` を `pjr-views-by-status` に統一しました。
+- **`dct-external-interface-specs`**: `ifx-file-_TERM_` に DEV の完了条件を 1 件足しました。
+- **`dct-non-functional-requirements`**: 手を入れていません。指摘のうち major の F007・F008 は誤検出と判断しました。`vp-ba-business-value` は `pm-review-viewpoints.yaml` に実在します。minor は、追記すると上限と簡潔さに反するため直していません。
+
+`dct-external-interface-specs` の F002〜F004 も、`vp-arc-document-structure` が実在するため誤検出として直していません。`pm-decision-log` の F001〜F005 は、表のスロットだけの template に欄を足す性質の指摘ではないため範囲外にしました。
+
+大きさは `wc -c` で測り、5 件とも上限内でした。
+
+| 文書 | 修正前 | 修正後 |
+| --- | --- | --- |
+| `pm-decision-log` | 540 | 534 |
+| `dct-non-functional-requirements` | 10346 | 10346 |
+| `dct-project-management` | 18136 | 16908 |
+| `dct-external-interface-specs` | 5309 | 5471 |
+| `pjr-views-by-status` | 587 | 581 |
+
+`sch-milestones`（small 以上）は `sch-strategy-launch`（medium 以上）に依存するため、small では依存先がありません。rulebook の規則どおりの記述で、検査は通っています。
+
+個票の作業内容・対応結果と、CHANGELOG に書く事項（区分は Changed）も記入しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"template 5 件のうち 4 件を手直しし、dct-non-functional-requirements は誤検出と minor のみのため変更していません。範囲外の指摘は個票の対応結果に記録しました。grade の再実行は統合の後にオーケストレーターが行います。","handoff":["統合の後に対象 5 件と dct-rulebook を grade し直し、verdict が pass になることを確かめて個票の対応結果に追記する（executor は grade を起動できない）。","状態別ビューの local_id を pjr-by-status から pjr-views-by-status へ統一した。これを参照するプロジェクトの dct があれば追従が要る。","sch-milestones（small+）は sch-strategy-launch（medium+）に依存するため、small では依存先が無い。rulebook の規則どおりの記述で、validate:schema は通った。","CHANGELOG に書く事項（区分 Changed）は個票の対応結果 5.5 に記載した。"],"validations":[{"command":"npm run validate:schema","status":"passed","summary":"cli で通過"},{"command":"npm run check:kata-column","status":"passed","summary":"Up to date"},{"command":"npm run validate:schema:yaml","status":"passed","summary":"cli で通過"},{"command":"npm run lint:md","status":"not_applicable","reason":"親 runner の allowlist 検査（lint-md）として実行されるため、executor では実行しない"},{"command":"npm run lint:fm","status":"not_applicable","reason":"親 runner の allowlist 検査（lint-fm）として実行されるため、executor では実行しない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

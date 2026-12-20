@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -40,14 +40,24 @@ command-reference-exec の章立てを、目的ごとの ## とサブコマン�
 
 ## 4. 作業内容
 
-| No  | 作業                                                    | 担当 | 状態 | メモ |
-| --- | ------------------------------------------------------- | ---- | ---- | ---- |
-| 1   | exec の章を目的で分け、サブコマンドの小見出しをそろえる | DEV  | open | -    |
+| No  | 作業                                                    | 担当 | 状態 | メモ                                                                      |
+| --- | ------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------- |
+| 1   | exec の章を目的で分け、サブコマンドの小見出しをそろえる | DEV  | done | 目的別の5群・27節に再構成し、本文・例・リンクを照合。入口と参照元を更新。 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- cli の `command-reference-exec.md` を「実行する」「止める・見張る・再開する」「確かめる」「記録と作業場所の保守」「非推奨・内部」に再構成。各コマンド節を「何をするか」「書式と主なオプション」「例」「詳しい動き」「終了コードと安定度」の順にそろえ、該当しない小見出しを省略した。内部用と明記されている `agent` は末尾に置いた。
+- `exec run` の基本例を詳細条件より前へ移動。説明文と例は保持し、追加は用途の要約と `--help` に一致する書式行、小見出しに限定した。
+- 入口 `command-reference.md` の一覧を目的別の5行へ変更。`clis-exec-commands.md`・`clis-rulebook.md` のアンカーと章名、`exec-worktree-guide.md` の参照先の節名を更新した。他の群のリファレンス、CHANGELOG、package、保護設定は変更していない。
+- 検証: 整形後も元の本文398行（見出し・空行を除外、表の空白を正規化）が同じ出現回数以上残り、11個のコード例は完全一致。27節の小見出し順、22件の参照アンカー、36件の出力リンクを検証した。アンカーは VitePress の実際の描画結果で照合し、追加した27書式行はローカル CLI の `--help` と照合した。
+- 検査: Prettier と `catalog validate --project prj-0001` は成功。カタログ検査には設定先のプロダクト文書を見つけられない警告があるが終了コードは0。lint と文書ビルドは pipeline の指示に従い親 runner に委ねる。`npm run docs:build`（cli）は個票の完了条件として親での実行結果を確認する必要がある。
+- CHANGELOG に書く事項: 区分 Changed。文案「コマンドリファレンスの exec を目的別に再構成し、各コマンドの用途・書式・例・詳細を共通の小見出しで整理しました。」
+- 残課題: 成果物編集の残件なし。親 runner の lint・文書ビルドの結果確認と result への反映を申し送る。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]]
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
+- [[clis-exec-commands|exec コマンド体系]]
+- [[specdojo:clis-rulebook|CLI コマンド体系ルールブック]]
+- [[specdojo:exec-worktree-guide|exec worktree運用ガイド]]

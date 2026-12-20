@@ -44,8 +44,8 @@ recipe または template を undecided のままにしている rulebook 34 件
 | 1   | 34 件の現状と近い rulebook の扱いを調べる    | BA   | done | `cli:docs/ja/specdojo/rulebooks/` を grep で確認        |
 | 2   | recipe・template ごとの案を表にまとめる      | BA   | done | 対応結果の表                                            |
 | 3   | tsd-index・tsd の揃え方の案を書く            | BA   | done | 対応結果                                                |
-| 4   | indie の承認を得る                           | BA   | open | executor は承認を取れない。承認前は rulebook を変えない |
-| 5   | 承認された not-needed を rulebook に反映する | BA   | open | 承認後に実施。rulebook 検査もその時に流す               |
+| 4   | indie の承認を得る                           | BA   | done | 2026-12-20 に承認済み（完了条件の承認の項）             |
+| 5   | 承認された not-needed を rulebook に反映する | BA   | done | `cli:docs/ja/specdojo/rulebooks/` の 31 件を直した      |
 
 ## 5. 対応結果
 
@@ -115,12 +115,16 @@ recipe または template を undecided のままにしている rulebook 34 件
 
 ### 5.5. 実施状況
 
-- 承認を得るまで rulebook は一つも変更していない（完了条件のとおり）。作業内容の No 4・5 は `open` のまま残す。
-- 申し送り: 承認後に not-needed の反映、`cnd-mermaid` などの参照の修正、作る todo の起票を行う。
+- 承認（2026-12-20）後に `cli:docs/ja/specdojo/rulebooks/` を直した。
+  - 両方 `not-needed` にした 26 件、既存参照へ直した 3 件（`cnd-mermaid`・`cpd-mermaid`・`cxd-mermaid`）、`pm-orchestrator-playbook` の recipe と `sysd` の sample を `not-needed` にした。
+  - `dmd`・`sac`・`mtp` は承認のとおり `undecided` のまま。`tsd-index`・`tsd` は PJR-97PP で扱う。
+  - 該当 rulebook に `undecided` が残らないことを grep で確認した。
+- 検査: `npm run validate:schema:rulebook-enums` は通った。`npm run check:kata-column` は `deliverables-reference.md` が古いと出た。生成物なので直さず、`specdojo build --only index` での再生成を親の検証か commit の hook に委ねる（agent は実行できなかった）。`lint:md`・`lint:fm` は親の検証で実行する。
+- 申し送り: `dmd`・`sac`・`mtp` の recipe・template を作る別 todo の起票はオーケストレーターが行う。
 
 ### 5.6. CHANGELOG に書く事項
 
-なし（この時点で rulebook を変えていない）。承認後の反映時は、区分「変更」で「recipe・template が undecided だった rulebook の欄を not-needed または既存参照に確定」と書く案。
+区分「変更」: 「recipe・template が undecided だった rulebook の欄を not-needed または既存参照に確定」。
 
 ## 6. 関連ドキュメント
 

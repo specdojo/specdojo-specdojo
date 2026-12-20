@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  owner: specdojo-orchestrator
   registered_at: "2026-12-20T06:54:30Z"
   derived_from:
     - prj-0001:PJR-DYYZ
@@ -28,13 +29,16 @@ prj-0001 が PJR-DYYZ の決定に従い、共有の .specdojo/claude/settings.r
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- prj-0002 の `.specdojo/claude/settings.report.json` が、prj-0001 の develop の版（4942bedd2 の時点）と一致する。0.19.0 の原本の `git push`・`gh` の禁止 9 行が入っている。
+- `npx specdojo update --files-only --dry-run` で、この 1 件に残る 0.19.0 の原本との違いが、prj-0001 独自の 2 点（`npx specdojo guarded-push` の禁止と空の `allow`）だけになる。
+- 変更は `feature/prj-0002/report-settings-deny` で commit し、prj-0002 の develop へ `--no-ff` で取り込まれている。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当                  | 状態 | メモ |
+| --- | -------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | prj-0001 の develop の版を写して commit する | specdojo-orchestrator | open | -    |
+| 2   | 原本との違いを確かめ、develop へ取り込む     | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 
@@ -42,4 +46,5 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 依頼元: prj-0001:PJR-DYYZ
+- 前の取り込み: 配ったファイルを 0.19.0 の原本に揃えた変更（9622bed79）

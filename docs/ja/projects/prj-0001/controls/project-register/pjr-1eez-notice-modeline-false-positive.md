@@ -30,13 +30,8 @@ init しただけで modeline がすでに URL のリポジトリにも yaml-mod
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+- 利用者: 0.19.1 を新しく入れた人の `orchestrator brief`・`doctor` に、することの無い移行のお知らせが出て、`notice apply` で中身の無い todo ができる。
+- 直す範囲: `src/notice/`・`docs/specdojo/schemas/v1/notice.schema.yaml`・`templates/notices/yaml-modeline-schema-url-0-19.yaml`・そのテストと、お知らせの条件を説明する文書。
 
 ## 4. 対応方針
 

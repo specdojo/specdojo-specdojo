@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: low
   owner: DEV
   registered_at: "2026-12-20T07:10:09Z"
   due_on: "2026-12-24"
-  block_reason: "executor reported incomplete: jsonc-parser の直接依存追加が必要だが package.json は保護設定のため、提案を個票に記録して停止した。"
   derived_from:
     - prj-0002:PJR-MCWT
 ---

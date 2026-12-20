@@ -49,6 +49,8 @@ grade の結果が needs-work の型 16 件（rulebook 8・template 5・sample 2
 
 _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
+2026-12-20: 3 つの子 todo に分けた（indie の判断）。rulebook の組 PJR-D1AV、template の組 PJR-VJ1Z、sample・recipe の組 PJR-E3SC。後の 2 つは PJR-D1AV に depends_on。この項目自体は実行せず、子の完了を確かめて close する。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

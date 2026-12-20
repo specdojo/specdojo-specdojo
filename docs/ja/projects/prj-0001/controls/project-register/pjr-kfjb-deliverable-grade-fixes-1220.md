@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   owner: PM
   registered_at: "2026-12-19T23:30:13Z"
   due_on: "2026-12-24"
+  block_reason: "parent validation failed: cli:lint-md-changed"
 ---
 
 # PJR-KFJB 12/20 夜の grade で needs-work の成果物を手直しする

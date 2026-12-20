@@ -27,7 +27,17 @@ quick-start-guide の対話例と onboarding の skill で、導入直後の返�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-cli の onboarding の skill の正本（`templates/agent-skills/specdojo-onboarding/SKILL.md` と、同じ内容の `templates/claude/skills/specdojo-onboarding/SKILL.md`）の「段階 0」の手順に、初めての利用者への聞き方を書く。段階の番号や「未設定」などの内部の言い方を利用者に向けて使わず、次の 4 点を 1 つの返しで伝えて ID の案を聞く。
+  - このリポジトリには、まだ project の初期設定が無いこと。
+  - project の ID は `prj-` と 4 桁以上の数字の形で、お勧めは `prj-0001` であること（`init` が `prj-[0-9]{4,}` だけを受け付ける事実に合わせる）。
+  - project の名前は、日本語の分かりやすい名前でよいこと。
+  - ID は記録の中に入るため後から変えないこと、名前は後から設定で変えられること。
+- quick-start-guide の対話の例（`orchestrator brief` の段階 0 の返し）を、上の聞き方に合わせて直す。ガイドの本文の「段階 0」の説明は、利用者向けの言い方に直す必要があれば直す。
+- 名前を後から変える手順（今は設定の `name` を書き換える）を、事実を確かめて skill かガイドに 1 行で書く。変えるコマンドが無いことも確かめ、結果を個票の対応結果に書く。
+- 配る写し（cli の `.agents/skills`・`.claude/skills` など、protected のもの）は直さない。正本を直した後の写しの更新の要否と手順を対応結果に書き、オーケストレーターが利用者の承認のもとで反映する。`npm run lint:orchestrator-sync` が写しとの差で落ちる場合は、その旨を対応結果と報告の handoff に書く。
+- `orchestrator brief` の英語の出力（`stage: 0 unconfigured`）は agent が読む機械向けの出力なので変えない。
+- 検査: cli で `npm run lint:md`、`npm run lint:fm` を通す。`npm test` は親の検証で通す。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く。
 
 ## 4. 作業内容
 

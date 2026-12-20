@@ -1,0 +1,55 @@
+---
+specdojo:
+  id: prj-0001:pjr-dyyz-reporter-settings-push-deny
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: question
+  item_status: open
+  priority: medium
+  registered_at: "2026-12-19T23:43:24Z"
+---
+
+# PJR-DYYZ reporter の claude の設定に、0.19.0 の原本にある git push と gh の禁止を取り込むか
+
+## 1. 確認事項
+
+共有の .specdojo/claude/settings.report.json は guarded-push だけを禁じ、0.19.0 の原本が reporter に禁じる git push・gh（/usr/bin・/usr/local/bin の絶対パスを含む）を禁じていない。取り込むかを決める。
+
+## 2. 入力
+
+- 見つけた経緯（prj-0002、2026-12-20）: prj-0002 の配ったファイルを 0.19.0 に揃える際、prj-0001 と共有する手直しの 8 件（claude の settings.edit・report・review、opencode の executor・reporter・review-executor、opencode.json、lefthook.yml）は今のまま残した。そのうち settings.report.json だけ、原本と比べて禁止が少ない。
+- 差分: 0.19.0 の原本の deny にある Bash(git push)・Bash(git push `*)`・Bash(gh `*)`・Bash(/usr/bin/git push)・Bash(/usr/bin/git push `*)`・Bash(/usr/bin/gh `*)`・Bash(/usr/local/bin/git push)・Bash(/usr/local/bin/git push `*)`・Bash(/usr/local/bin/gh `*)` が共有の版に無い。共有の版にあり原本に無いのは Bash(npx specdojo `guarded-push*)` の deny と空の allow。
+- prj-0002 の側では直さない。共有の設定のため、取り込むなら prj-0001 の develop で変え、prj-0002 はそれに合わせる。担当と期限は prj-0001 の側で決める。
+
+## 3. 背景
+
+_TODO_: この確認が必要になった背景、前提、制約を記載する。
+
+## 4. 回答候補
+
+| 候補 | 内容   | 利点   | 懸念   |
+| ---- | ------ | ------ | ------ |
+| A    | _TODO_ | _TODO_ | _TODO_ |
+
+## 5. 回答・結論
+
+_TODO_: 回答または採択した方針を記載する。未回答の場合は `-` とする。
+
+## 6. 承認
+
+| 項目     | 内容   |
+| -------- | ------ |
+| 回答者   | _TODO_ |
+| 回答日   | _TODO_ |
+| 承認方式 | _TODO_ |
+| 証跡     | _TODO_ |
+
+- 承認方式は既定で `commit`（`register close` により `decided` へ遷移）を用いる。
+- 回答が不可逆・高リスク・framework schema 破壊的変更を伴う場合は `PR` 方式で承認し、証跡に PR URL と merge SHA を記載する。
+
+## 7. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

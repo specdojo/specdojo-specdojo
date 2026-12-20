@@ -108,6 +108,8 @@ PJR-AW56 の rulebook の組。utc・tml・cstd・bdd・dct・trc-requirements-t
 - 区分: Changed（文書）
 - 文案: 非推奨の rulebook（utc・cstd・trc-requirements-to-tests・tsp-index）と tml・bdd・sf-index の記述を、grade の指摘に合わせて直した（utc の未実行判定の検出範囲、tml の `planned_start_date`、bdd の技術的属性の禁止の向きなど）。
 
+オーケストレーターの確かめ（2026-12-20）: 2 回の直しを cli の develop に取り込み、grade し直した。utc（91）・tml（99）・cstd（95）・bdd（97）・trc-requirements-to-tests（92）・tsp-index（98）・sf-index（99）の 7 件が pass。dct-rulebook（89、needs-work）の major F003・F004 は template 側の食い違いで、完了条件の 2 回目のとおり PJR-VJ1Z に引き継いだ。大きさは 8 件とも上限の内。静的検査は親の検証と executor の報告で通っている。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:pjr-rulebook]]

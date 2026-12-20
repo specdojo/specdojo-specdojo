@@ -57,6 +57,8 @@ Git 作業ツリーでは追跡中の YAML に限定し、Git 外では従来の
 
 CHANGELOG に書く事項: Fixed — schema modeline の移行時、Git 管理外の YAML を変更しないよう修正。
 
+オーケストレーターの確かめ（2026-12-21 未明）: 1 回目は git の起動に gitEnvironment() を渡しておらず、統合の段の単体テストで止まった。完了条件に足して --force-restart で流し直し、2 回目で通った。git のリポジトリでは git ls-files --cached の追跡中の YAML だけを書き換え、git でない場所では従来どおり歩く。単体テストを足し、親の検証は通った。cli の develop に --no-ff で取り込んだ。気になる点: git でない場所かどうかを git rev-parse の stderr の英語の文（not a git repository）で判定している。git の表示が英語以外の言語の環境では、git でない場所で例外になりうる。終了コードで判定するか、LC_ALL=C で起動するように直すとよい（0.20.0 の英語版の前に直すかを indie に見てもらう）。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

@@ -1,0 +1,46 @@
+コマンドリファレンスを入口と群ごとの 6 ファイルに分け、ほかの文書のリンク・テスト・文書サイトのメニューを付け替えました。中身の文は変えていません。検査は `check:kata-column`・Prettier・個票の markdownlint・project の `catalog validate` が通りました。`typecheck`・`lint:ts`・`lint:md`・`lint:fm`・テストは親の検証で、`docs:build` はオーケストレーターの確かめで流す前提で、まだ流していません。
+
+**分けたファイル（cli の `docs/ja/specdojo/references/`）**
+
+| ファイル | 入れた章 |
+| --- | --- |
+| `command-reference.md`（入口、id は `specdojo:command-reference` のまま） | 共通オプション（`where`・`playbook scaffold`・安定度の区分を含む）、新しく足した「コマンドの一覧」、関連ガイド |
+| `command-reference-setup.md` | init / config / project（kata・doctor を含む）、update（notice を含む）、devcontainer |
+| `command-reference-deliverables.md` | catalog / deliverable、schedule、timeline、index、watch / build、trace、test-docs |
+| `command-reference-register.md` | register |
+| `command-reference-exec.md` | exec、exec worktree、job、routine、agent |
+| `command-reference-grade.md` | grade |
+| `command-reference-orchestrator.md` | orchestrator、coordinator、git（guarded-push を含む） |
+
+- **名前の理由:** register・exec・grade・orchestrator は群の中心のコマンド名をそのまま使いました。導入と設定はコマンド名と重ならない `setup` にしました。成果物と計画は文書の用語「成果物」に合わせて `deliverables` とし、`deliverable` コマンドと見分けるため複数形にしました。
+- **入口に残したもの:** 安定度の区分は PJR-XRD5 も触るため、中身を変えずに入口に置いています。
+- **本文が欠けていないことの確かめ方:** 元の 28〜2930 行を 16 の範囲に切れ目なく割り当てました。見出しの行を除いた本文を、ファイルごとに分割前後で `diff` しました。
+  - 分けた直後は 7 ファイルとも差がなく、行数も 2,839 行で一致しました。
+  - 整形後の差は、別ファイルへ移った章を指す本文 4 か所に wikilink を足した分だけです。うち 1 つは表のセルで、表の列幅がそろえ直されています。
+
+**付け替えとテスト・メニュー**
+
+- **リンクの付け替え:** 47 ファイル・122 か所を移した先に向けました（cli の docs 46 ファイル、project の `pm-orchestrator-playbook.md` 1 ファイル）。
+  - `#7-exec` のようなアンカーは、`command-reference-exec#1-exec` のように移した先の番号に直しました。
+  - 特定の章を指さない参照と、入口に残した章への参照は入口のままです。
+- **テスト:**
+  - `specs-sample.test.ts` は、`command-reference-deliverables.md` の「6.1. trace specs」を読むように直しました。
+  - `command-stability.test.ts` は入口の安定度の区分を読むので、直さなくても通る作りです（まだ流してはいません）。
+  - `sidebar-config.test.ts` に、全ファイルが H1 の名前でメニューに並ぶことの確かめを足しました。
+- **メニュー:** `sidebar-config.ts` のリファレンスで、入口の後に 6 ファイルを並べました。
+- **案内文:** `src/shared/markdownlint-scaffold.ts` の案内文のパスを `command-reference-setup.md` に直しました。
+- **CHANGELOG:** 変えていません。区分と文案は個票の「CHANGELOG に書く事項」に書きました。
+
+**残っていること**
+
+- 群の 6 ファイルは成果物カタログ（`dct-framework-docs.yaml`）に載っていません。grade の対象にするなら、入口の行にならって 6 行を足す必要があります。
+- agent の定義と skill の写し、およびその元（`templates/`）はリンクを直していません。入口のパスを指しており、入口が同じパスに残るので切れません。「入口のコマンドの一覧から群のファイルへ進む」と書き足す案を個票に書きました。
+- 作業用の `tmp/gqhb/` は削除が許可されず残っています。commit の対象外なので害はありませんが、要らなければ消してください。
+
+個票は作業内容の表（全行 `done`）・対応結果・関連ドキュメントまで書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"command-reference.md を入口（id は specdojo:command-reference のまま）と群ごとの 6 ファイル（setup・deliverables・register・exec・grade・orchestrator）に分け、見出しの番号を振り直した。分割前後で見出しを除く本文 2,839 行が一致した。差は、別ファイルへ移った章を指す本文 4 か所への wikilink の追加と、それに伴う表 1 つの列幅の整え直しだけ。ほかの文書の参照を 47 ファイル・122 か所付け替え、specs-sample のテスト、sidebar-config とそのテスト、markdownlint-scaffold の案内文のパスを直した。個票の作業内容と対応結果（CHANGELOG の文案を含む）を書いた。","handoff":["群の 6 ファイル（`specdojo:command-reference-setup` / `-deliverables` / `-register` / `-exec` / `-grade` / `-orchestrator`）は成果物カタログ `dct-framework-docs.yaml` に未登録。grade の対象にするなら、`command-reference` の行にならって 6 行を足す。","保護された設定（cli の `templates/*/orchestrator.md`、`templates/*/agents/`、`templates/agent-skills/specdojo-onboarding/SKILL.md` と、`.claude/agents/`・`.agents/`・`.codex/`・`.opencode/` の写し）は `docs/ja/specdojo/references/command-reference.md` を指したまま。入口は同じパスに残るため切れないので、直していない。直す案: 「詳細は `docs/ja/specdojo/references/command-reference.md`（コマンドの一覧から群ごとのファイルへ進む）」と書き足す。","`npm run docs:build` と `npm test` の確かめは、親の検証とオーケストレーターで行う。","CHANGELOG の文案（区分: 変更）: CLI コマンドリファレンスを、入口（`command-reference`）とコマンドの群ごとの 6 ファイル（導入と設定・成果物と計画・register・exec・grade・オーケストレーター）に分けました。入口の「コマンドの一覧」から、各コマンドの説明のあるファイルへ進めます（PJR-GQHB）。","作業用の `tmp/gqhb/` は削除が許可されず残っている（commit の対象外）。"],"validations":[{"command":"npm run check:kata-column","status":"passed","summary":"cli で実行。Up to date: docs/ja/specdojo/references/deliverables-reference.md"},{"command":"npx prettier --write","status":"passed","summary":"cli の分割後 7 ファイル・clis-exec-commands.md・sf-task-execution.md・clis-rulebook.md・sidebar-config.ts・テスト 2 本・markdownlint-scaffold.ts と、project の playbook・個票を整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-gqhb-command-reference-split.md","status":"passed","summary":"0 issues"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"OK: dct-index.yaml（警告は based_on の参照先が無いという既存のもの）"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の package.json に script が無い","reason":"project repository の package.json に validate:history-links script が定義されていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

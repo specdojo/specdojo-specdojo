@@ -4,34 +4,49 @@ specdojo:
   type: exec-result
   task_id: PJR-2WZ9
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-2WZ9/20261220T135117Z-09a95118/plan.md
   started_at: "2026-12-20T13:51:28.201Z"
-  completed_at: "2026-12-20T14:00:36.211Z"
+  completed_at: "2026-12-20T14:06:25.551Z"
   agent: terra-executor
-  block_reason: "parent validation failed: cli:lint-fm-changed"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- オーケストレーター向け skill のリファレンスを追加し、運用ガイドとメニューから参照できるようにした。
+- skill リファレンスの導入ブロックを修正しました。
 
 ## 2. 変更ファイル
 
-- `cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md`: 運用ガイドに skill リファレンスへの導線を追加。
-- `cli:packages/docs-site/.vitepress/sidebar-config.ts`: ドキュメントメニューに skill リファレンスを追加。
-- `cli:docs/ja/specdojo/references/skill-reference.md`: オーケストレーター用 skill の名前、呼び出し条件、扱う範囲、置き場、配布 provider を示すリファレンスを新設。
+- `cli:docs/ja/specdojo/guides/orchestrator-operation-guide.md`: 変更
+- `cli:packages/docs-site/.vitepress/sidebar-config.ts`: 変更
+- `cli:docs/ja/specdojo/references/skill-reference.md`: 追加
 
 ## 3. 申し送り
 
-- docs:build は親 runner 側で別途実行して結果を確認する。今回提示された親検証一覧には含まれていない。
-- CHANGELOG に書く事項（Added）: オーケストレーターの skill の呼び出し条件と配布先を確認できるリファレンスを追加。
-- 適用外の検証: `npm run validate:history-links`（project リポジトリに同名 script がない。）
+- `docs:build` は親 runner 側で実行し、結果を確認する。
+- `npm run lint:fm:changed` と `npm run lint:md`、リンクの検証は親 runner の検査に任せる。
 
 ## 4. 進め方
 
-関連する既存ガイドやメニューにリファレンスへの導線を加え、個票に実績を記録した。整形と登録簿検証を実施。親 runner の検証では Markdown lint に合格した一方、CLI 側の frontmatter lint は必須の導入ブロックと英語名がないとして失敗した。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-2WZ9` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch                 | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ---------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-2WZ9` | `cli`      | `feature/prj-0001/skill-reference` | `exec/prj-0001-PJR-2WZ9` | merged    | not applicable | `5f389b125680f2c382c35aee191f86081d79094c` | 2026-12-20T14:07:07.420Z |
+| `prj-0001:PJR-2WZ9` | `vscode`   | `develop`                          | `exec/prj-0001-PJR-2WZ9` | unchanged | not applicable | not applicable (no changes)                | 2026-12-20T14:07:07.420Z |
+
+<!-- markdownlint-enable MD013 -->

@@ -70,4 +70,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 前回はリファレンスと導線を書き終えたが、`docs:build` を確かめられないため incomplete と報告した。`docs:build` は完了条件のとおり親の runner の検証で通すもので、executor が流す必要はない。書いた内容を見直し、`npm run lint:md` が通れば、`docs:build` は親の検証に任せると申し送りに書いて completed で終える。
 
+## 再開の指示（2026-12-20T14:03:31.423Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `lint:fm:changed` が `skill-reference.md` の冒頭で 2 件止めた。H1 の直後に英語名の 1 行（例: `Skill Reference`）と、導入ブロック（太字の `**対象範囲**`・`**ここで引けるもの**`・`**詳細の参照先**` とそれぞれの箇条書き）が要る。形は同じフォルダの `approach-reference.md` の冒頭に合わせる。直したら cli で `npm run lint:fm:changed` と `npm run lint:md` を通して completed で終える。ほかの書いた内容は保つ。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

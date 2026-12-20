@@ -9,7 +9,9 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  owner: BA
   registered_at: "2026-12-19T23:30:49Z"
+  due_on: "2026-12-24"
 ---
 
 # PJR-GRWW recipe・template が undecided の rulebook 34 件の扱いを決める
@@ -26,7 +28,12 @@ recipe または template を undecided のままにしている rulebook 34 件
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 個票の入力に挙げた rulebook 34 件について、recipe と template のそれぞれを「作る」か「not-needed」にするかの案を、理由と合わせて個票の対応結果に表で書く。判断の基準（成果物を作る手順や雛形が利用者の役に立つか、似た rulebook の扱い）も対応結果に書く。
+- 案は indie の承認を得てから rulebook に反映する。承認の前に rulebook を変えない。
+- 承認された「not-needed」は、該当する rulebook の recipe・template の欄を `not-needed` に直す。「作る」としたものは、作る todo の候補として対応結果に並べ、この項目では作らない。
+- ready の rulebook に draft の sample が付く組（tsd-index・tsd）について、どちらに揃えるかの案を同じ表に書き、承認されたら揃える。
+- 検査: specdojo-cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema:rulebook-enums`、`npm run check:kata-column` を通す。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く（影響が無ければ『なし』）。
 
 ## 4. 作業内容
 

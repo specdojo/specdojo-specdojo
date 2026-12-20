@@ -9,7 +9,9 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  owner: BA
   registered_at: "2026-12-19T23:29:55Z"
+  due_on: "2026-12-24"
 ---
 
 # PJR-AW56 grade で fail・needs-work の型を手直しする
@@ -29,7 +31,13 @@ grade の結果が needs-work の型 16 件（rulebook 8・template 5・sample 2
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 直す範囲: 個票の入力に挙げた needs-work の型 16 件について、最新の grade の指摘のうち major と明らかな誤りを直す。minor は言い換え・統合を優先する。範囲外の指摘は、直さずに指摘 ID と観点と理由を個票の対応結果に記録する。
+- 対象は specdojo-cli の `docs/ja/specdojo/` 配下の rulebook 8 件（utc・tml・cstd・bdd・dct・trc-requirements-to-tests・tsp-index・sf-index）、template 5 件（pm-decision-log・dct-non-functional-requirements・dct-project-management・dct-external-interface-specs・pjr-views-by-status）、sample 2 件（pm-risk-register・pm-communication-plan）、recipe 1 件（exec-human-finalize）とする。
+- 大きさ: 文書ごとに `wc -c` のファイル全体のバイト数を修正の前後で測り、個票の対応結果に表で残す。上限は修正前の 110%（修正前が 1,000 バイト未満の文書は 130%）とする。上限を超えそうなら追記をやめ、既存の記述の置き換えで直す。
+- rulebook を変えたときは、対応する sample・template との食い違いが出ていないかを確かめ、食い違えば同じ範囲で揃える。揃えた文書と理由は対応結果に書く。
+- 静的検査: specdojo-cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run check:kata-column` を通す。YAML の template を変えたときは `npm run validate:schema:yaml` も通す。
+- 修正後に 16 件を grade し直し、rulebook・sample・template・recipe のどれも verdict が `pass` になることを確かめる。grade はオーケストレーターが統合の後に流し、結果を対応結果に書く。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
 ## 4. 作業内容
 

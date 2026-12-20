@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pn15-scenario-sample-plan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-20T04:39:06Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-20T06:06:03Z"
+  conclusion: 案を示し、indie が題材（きぬやの会計システム）・置き場（samples/ の直下に kinuya-accounting- を付ける）・作業場所・見せ方を決めた。
   derived_from:
     - PJR-FFTX
 ---

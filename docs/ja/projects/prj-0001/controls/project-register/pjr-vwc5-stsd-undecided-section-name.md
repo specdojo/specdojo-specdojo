@@ -29,7 +29,11 @@ stsd-rulebook の章構成の表は「未決事項」、同じ rulebook の記�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- specdojo-cli の stsd-rulebook の章構成の表と記述ガイドの章、stsd-template の章で、未決の論点を書く章の名前を 1 つに揃える。どちらに揃えるかは、他の rulebook の同じ役目の章の名前（「未決事項」が多いか）を数えて決め、理由を個票の対応結果に書く。
+- stsd の sample と、specdojo-cli の product 文書の stsd の成果物（`stsd-*.md`）で、揃えた名前と違う章名があれば同じ名前に直す。直した文書の一覧を対応結果に書く。
+- 条件付きの章（未決事項が無ければ省く章）の扱いの文は変えない。
+- 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run check:kata-column` を通す。
+- CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く（利用者に影響が無ければ『なし』）。
 
 ## 4. 作業内容
 

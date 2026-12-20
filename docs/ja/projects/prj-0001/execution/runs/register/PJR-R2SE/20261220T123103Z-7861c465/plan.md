@@ -69,4 +69,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 2026-12-20T12:25:00.289Z: `PJR-R2SE` は `PJR-Z195` の統合を待った。重複: `project:docs/ja/specdojo <> project:docs/ja/specdojo/references/command-reference-exec.md`。
 
+## 再開の指示（2026-12-20T13:46:32.003Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `lint:mermaid` で 1 件の構文の誤りが見つかった。`docs/ja/specdojo/samples/kinuya-accounting-cdfd-overview-sample.md` の mermaid の図で、`仕訳記録[("仕訳記録") ]` のように閉じの `)` と `]` の間に空白がある行（仕訳記録・月次締め記録・年度決算書・月次出力記録）を、`[("…")]` の形に直す。ほかの sample の mermaid の図も同じ形の誤りが無いか見直し、cli で `npm run lint:mermaid` を通してから終える。前回書いた 18 文書と個票の対応結果は保つ。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

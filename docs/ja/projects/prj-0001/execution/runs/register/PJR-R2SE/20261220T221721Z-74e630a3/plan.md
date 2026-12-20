@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-20T22:41:14.827Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 申し送りの 1 回目だけにあった 13 文書は、オーケストレーターが cli の作業場所で `git rm` 済み（samples の下のきぬやの文書は 2 回目の 18 件だけ）。残った文書とメニューがこれらの ID を参照していないことを確かめた。executor は新しく書き直さず、消した文書への参照が無いことだけを確かめて completed で終える。`d2 validate`・`docs:build` は親の runner の検査に任せる。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

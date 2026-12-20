@@ -1,0 +1,37 @@
+2 回目の 18 文書は cli の `samples/` に作りましたが、完了条件の一つが残っているため `incomplete` で返します。1 回目だけにあった 13 文書を消す作業で、この sandbox では `rm`・`mkdir`・`cp` の実行が許可されませんでした。統合の前に、オーケストレーターが `git rm` で消す必要があります。
+
+**作った文書**
+- 18 文書すべて draft で、ID は `specdojo:kinuya-accounting-…-sample` です。
+- 内訳は prj 3・CDFD 3・BR 3・BPS 4・BES 3・データ移行設計（dmd）1・BAC 1 です。CDFD は D2 で描き、Mermaid は使っていません。
+- 題材は、販売管理の締めの結果をクラウド会計サービスへ月ごとに渡す「橋渡し」と、手書きの帳面からの開始残高の移行です。仕訳帳・試算表・決算書・申告書は、作らないと範囲の文書に書きました。
+- 取り込みの仕様の性質は、規則として次のとおり反映しました。
+  - 同じ締めを二度取り込まない。
+  - 訂正は打ち消しの仕訳と正しい仕訳で直す。
+  - 二重に登録された分は、次の月のファイルで打ち消す。
+  - 今の会計年度に入らない取引は取り込まない。
+  - 登録の無い勘定科目を求められたら、追加も変換も選ばずに取り込みをやめる。
+- シナリオに無い細部（金額の例・勘定科目・営業日など）は `_ASSUMPTION_` で具体値を置き、BR と BAC の期待値をその値で判定できる形にしました。
+- 途中の変更 CH-01 は、後継の税理士への月次の確認資料として足しました。新しく 3 文書を作り、既存の 9 文書を直しました。
+- サイドバーの「通しの例: きぬやの会計」の群を、新しい一式の読む順に直しました。
+
+**個票に書いたこと**
+- 作業内容の表に 2 回目の行（7〜14）を足しました。1 回目の grade の行 6 は、個票に残っているオーケストレーターの記録に基づいて done にしました。
+- 対応結果に 2 回目の小節を足しました: 実行条件とシナリオ、成果物と読む順番、CH-01 の前と後、型ごとの迷い・不足、横断確認の結果、検証結果、CHANGELOG に書く事項。
+- 型の不足は G-01〜G-15 で整理しました。1 回目の G-01〜G-03・G-06 は入力が足りなかっただけで、今回は解消しました。G-08 は大部分を解消し、G-04・G-05・G-07・G-09 は残りました。新しく G-10〜G-15 を記録しました。型そのものは直していません。
+
+**このほかに実行できなかったこと**
+- `specdojo init` を起動できず、`tmp/scenario/kinuya-accounting/scenario-memo.md` を手で書きました。
+- 変更前の写しは作れなかったため、CH-01 の変更前後は個票の表で残しました。
+- `d2` を直接起動して図を確かめることも許可されませんでした。D2 の文法の誤りは親の `npm run lint:d2` で初めて分かります。
+- cli の commit も `git log` が許可されず、記録できていません。使った specdojo は npm の 0.19.1 です。
+
+**検査**
+- cli の `npm run check:kata-column` は通りました。
+- `lint:md`・`lint:fm`・`validate:schema`・`lint:d2` は親の runner の検査なので流していません。
+- 表の整形は commit の hook の prettier に任せます。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"2 回目の 18 文書（prj 3・CDFD 3（D2）・BR 3・BPS 4・BES 3・dmd 1・BAC 1、CH-01 を含む）を cli の samples/ に作り、サイドバーと個票を更新した。1 回目だけにあった 13 文書は、sandbox で rm が許可されず消せていない。","handoff":["統合の前に、cli の worktree で 1 回目だけにあった 13 文書を `git rm` で消す: `docs/ja/specdojo/samples/` の `kinuya-accounting-cdfd-sample.md` と、`kinuya-accounting-{br,bps,bes}-{daily,monthly,annual,export}-sample.md` の 12 文書。executor の sandbox では rm・mkdir・cp が許可されなかった。新しい文書はこれらの ID を参照していない。","`specdojo init`・`d2 validate`・prettier・cli の `git log` は sandbox で許可されず実行できなかった。D2 の文法は親の `npm run lint:d2`、表の整形は commit の hook の prettier を正とする。使った specdojo は npm の 0.19.1。cli の commit は記録できていない。","統合の後に、オーケストレーターが 18 文書を一式で grade する（個票の作業内容の行 14）。","後の todo への型の直しの候補として、個票の G-04・G-05・G-07・G-09〜G-15 を残した。新しい 6 件は、dmd が DB 前提で小さな手入力の移行に合わない、D2 の起点イベントの決まりで日付の到来の起こした側が無い、D2 の番号に合流後の規則が無い、CDFD 概要で領域 ID が連続しない場合の範囲の書き方が無い、BPS で一つの領域の全プロセスを BPS で覆うかが分からない、prj の型に途中の変更の記録先が無い。","CHANGELOG の文案（区分 Changed）は個票の「2 回目: CHANGELOG に書く事項」に書いた。"],"validations":[{"command":"npm run check:kata-column (in cli)","status":"passed","summary":"Up to date: docs/ja/specdojo/references/deliverables-reference.md"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script なし","reason":"project の package.json に validate:history-links の script が無い（npm error Missing script）"},{"command":"npm run lint:d2 (in cli)","status":"not_run","summary":"親の runner の検査（cli:lint-d2）に含まれるため、executor では流していない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

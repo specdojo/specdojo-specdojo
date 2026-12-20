@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-72ks-mtp-recipe-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:34Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T05:48:22Z"
+  conclusion: mtp の recipe と template を draft で作り、rulebook の欄を直した。grade で pass。
   derived_from:
     - PJR-GRWW
 ---

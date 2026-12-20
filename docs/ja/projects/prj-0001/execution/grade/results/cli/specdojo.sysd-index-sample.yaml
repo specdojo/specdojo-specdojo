@@ -1,17 +1,17 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:sysd-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/sysd-index-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-11-15T10:44:30.715Z"
-graded_by: sol-review-executor
-content_hash: 3af9e86879427d78aebbc1b5faa706f013b3953dfc090cabb2748acd7b440c41
+score: 96
+graded_at: "2026-12-20T00:02:00.950Z"
+graded_by: sonnet-review-executor
+content_hash: 311e59a90efea60f3133f4f8959657348f2369eebab47980c4439e0fa5310911
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
@@ -33,8 +33,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -101,6 +101,42 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 3
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 80
+    anchor: >-
+      | API の結果照合・回復 | _UNDECIDED_: 受付照会・重複排除・保存失敗後の回復契約が未合意。結果不明の取引を自動再送できず、売上 API
+      の正本と生成型を確定できない。当面は保持記録を照合待ちにして手動で照合する | 回復契約の合意後、受付済み・未受付・応答欠落の期待結果をテストで確かめる。更新先は
+      `contracts/sales.openapi.yaml`、API クライアント型、変更の入口の本部 API 契約の行 |
+    quote: API の結果照合・回復
+    message: 未決事項の表に判断者（PO か DEV か）と判断時機の列・記述がなく、承認・保留を判断する際に誰がいつ決めるかが読み取れない。
+    message_ja: 未決事項の表に判断者（PO か DEV か）と判断時機の列・記述がなく、承認・保留を判断する際に誰がいつ決めるかが読み取れない。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 88
+    anchor: "- 通信結果不明、保存失敗、印字警告の引継ぎで同じ取引を追跡でき、期待結果が変更の入口の表と食い違っていない。"
+    quote: 通信結果不明、保存失敗、印字警告の引継ぎで同じ取引を追跡でき
+    message: 公開前確認の2項目目が変更の入口の表の期待結果を言い直しており、表への参照だけで足りる。
+    message_ja: 公開前確認の2項目目が変更の入口の表の期待結果を言い直しており、表への参照だけで足りる。
+  - id: F003
+    severity: minor
+    rule: vp-ux-readability
+    line: 55
+    anchor: >-
+      | 保存形式・移行の変更         |
+      `schemas/session.schema.json`、`schemas/sales-record.schema.json`、`src/storage/migrate-records.ts` |
+      保存レコード型、復旧手順                                              | `npm run records:generate`、`npm run
+      validate:records`、`npm run test:unit -- tests/storage/migration.test.ts
+      tests/storage/recovery.test.ts`。旧形式を読み、再移行で販売記録を重複させない。容量不足・権限拒否で保存に失敗したときは取引番号・保存済み範囲・本部受付状態を残し、売上を再登録しない |
+    quote: 容量不足・権限拒否で保存に失敗したときは取引番号
+    message: 保存形式・移行の行の検証セルが、コマンド、正常系、失敗系の期待結果を1セルに詰めており、読み取りに時間がかかる。
+    message_ja: 保存形式・移行の行の検証セルが、コマンド、正常系、失敗系の期待結果を1セルに詰めており、読み取りに時間がかかる。
+size_metrics:
+  characters: 7200
+  operations_characters: 926
+  operations_ratio: 0.13

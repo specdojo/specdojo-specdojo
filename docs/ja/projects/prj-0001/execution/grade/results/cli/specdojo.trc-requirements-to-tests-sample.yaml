@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:trc-requirements-to-tests-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/trc-requirements-to-tests-sample.md
@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 95
-graded_at: "2026-12-13T08:42:50.693Z"
-graded_by: sol-review-executor
-content_hash: 732a16e421b26d44478f113554c76a5f70a297ae601f0e63bdc73e924925c05f
+graded_at: "2026-12-20T00:02:06.317Z"
+graded_by: sonnet-review-executor
+content_hash: e912ee93378c549ec01803cc4e0b14783a0829cb3c17cad54e9a96ed558f91a5
 categories:
   purpose:
     score: 100
@@ -110,8 +110,9 @@ findings:
   - id: F001
     severity: minor
     rule: vp-dev-testability
-    line: 28
+    line: 30
     anchor: "- 確認の手順: 同じ版で `specdojo test-docs generate --check` を実行し、差分がないことを確かめる。差分があれば生成元を確かめ、本書を直さずに再生成する。"
+    quote: 同じ版で `specdojo test-docs generate --check` を実行し、差分がないことを確かめる
     message: >-
       確認の手順を「`specdojo test-docs generate —check` で差分がないことを確かめる」としているが、実装のコマンドは `—config` を必須とし、既定の
       `—fail-on`（`unknown-id,untested`）で本書の BAC-09 と未着手 6 件を検出して差分がなくても exit 1 になるため、使った `—config`
@@ -123,12 +124,13 @@ findings:
   - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 75
+    line: 77
     anchor: >-
       | `prj-success-criteria-and-acceptance-criteria-sample SC-09`,
       `prj-success-criteria-and-acceptance-criteria-sample AC-02`, `prj-success-criteria-and-acceptance-criteria-sample
       AC-05` | 対応テストがない         | つけ残高と在庫の受入テストを `tests/acceptance/stock-credit-check/` に、AC-02・AC-05 の総合テストを
       `tests/system/stock-update/` に作成し、該当の `@req:` tag を付ける | 再生成で 3 行が `充足` になる              |
+    quote: AC-02・AC-05 の総合テストを `tests/system/stock-update/` に作成し
     message: >-
       SC-09・AC-02・AC-05 の行で AC-02・AC-05 の総合テストを `tests/system/stock-update/` にだけ作るとしているが、`stc-index-sample` は
       AC-05・AC-02 を `stc-stock-update`（`tests/system/stock-update/`）と
@@ -142,12 +144,13 @@ findings:
   - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 74
+    line: 76
     anchor: >-
       | `prj-success-criteria-and-acceptance-criteria-sample
       SC-07`                                                                                                                          
       | 対応テストがない         | 両代表の答えの一致を確かめる自動化しないケースを `atc-stock-credit-check` の表に書き、要求列に SC-07
       を入れる                                                          | 再生成で該当行が `充足` になる             |
+    quote: 要求列に SC-07 を入れる
     message: >-
       自動化しないケースの要求列に「SC-07 を入れる」とだけ指示しているが、rulebook は `@req:` を省略できないと定め、生成処理も裸の `SC-07`
       を対応として読まないため、`@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07` を記入することを明記し、再生成後も未着手のままになる誤記を防ぐ。
@@ -157,8 +160,9 @@ findings:
   - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 63
+    line: 65
     anchor: 優先する要求項目と理由は次のとおり。
+    quote: 優先する要求項目と理由は次のとおり。
     message: >-
       優先順位と業務上の理由を生成対象の「充足状況サマリ」に置いているが、rulebook
       と生成処理が前の版から引き継ぐのは「目的と適用範囲」「ギャップと対応方針」「変更履歴と更新ルール」の3章だけであり、再生成するとこの判断情報が失われるため、優先順位と理由を「ギャップと対応方針」へ移す。
@@ -168,11 +172,12 @@ findings:
   - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 37
+    line: 39
     anchor: >-
       | `prj-success-criteria-and-acceptance-criteria-sample SC-01` | 主要操作を迷わず完了できる                   | 受入       | 受入:
       `tests/acceptance/cash-sale/cash-sale.spec.ts`「初めての店番が迷わず会計を終える」                                                                     
       | 充足     | なし                   | 受入: 有効                |
+    quote: "受入: `tests/acceptance/cash-sale/cash-sale.spec.ts`「初めての店番が迷わず会計を終える」"
     message: >-
       SC-01 と AC-03（42行目）の対応を Playwright の同じ自動テストだけで示しているが、参照する `atc-index-sample`
       第8章は両代表の説明なしの操作と所要時間・質問・支援・誤操作の確認を自動化しないと定めているため、`atc-cash-sale` の手動ケースの要求列に両条件の `@req:`
@@ -184,8 +189,9 @@ findings:
   - id: F006
     severity: minor
     rule: vp-ops-operability
-    line: 86
+    line: 88
     anchor: "- 受入・総合テストのコードで `@req:` tag が追加・変更・削除された、またはテストが有効・無効（`skip`・`fixme`）に変わった。"
+    quote: 受入・総合テストのコードで `@req:` tag が追加・変更・削除された
     message: >-
       再生成の契機にテストコードの tag や状態の変更だけを挙げ、自動化しないケースの追加・削除と要求列の変更を含めていないため、`atc-＜term＞` の手動ケースを変更した場合も再生成することを追記し、SC-07
       などの対応追加・削除がマトリクスとサマリへ反映されない状態を防ぐ。
@@ -193,8 +199,8 @@ findings:
       再生成の契機にテストコードの tag や状態の変更だけを挙げ、自動化しないケースの追加・削除と要求列の変更を含めていないため、`atc-＜term＞` の手動ケースを変更した場合も再生成することを追記し、SC-07
       などの対応追加・削除がマトリクスとサマリへ反映されない状態を防ぐ。
 size_metrics:
-  characters: 5018
+  characters: 5165
   previous_characters: 5018
-  growth_ratio: 1
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

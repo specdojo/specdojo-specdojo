@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:sf-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/sf-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-11-17T22:58:26.662Z"
-graded_by: sol-review-executor
-content_hash: 7576e1a48502ad80a0f9a6e1e11608000770c030ef1250ca1aaf807a22f01f4c
+score: 99
+graded_at: "2026-12-20T00:01:06.943Z"
+graded_by: sonnet-review-executor
+content_hash: 46e903e4c3b94060c2d0d8b97af955444e93dfb25b65f171f3c76d340d893e27
 categories:
   purpose:
     score: 100
@@ -23,9 +23,9 @@ categories:
   usability:
     score: 100
   implementation:
-    score: 75
+    score: 100
   quality:
-    score: 83
+    score: 100
   consistency:
     score: 100
 viewpoints:
@@ -66,14 +66,14 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,26 +104,31 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
-  note: 0
+  minor: 2
+  note: 1
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-plan-feasibility
-    line: 117
+    line: 131
     anchor: >-
-      | `Q-01` `_UNDECIDED_`: `sf-index` の対応、BPS の詳細対応、税計算、取引状態、在庫・印刷・記録先の連携契約が未整備 |
-      設計境界・税額・再送時の一意性を保証できない。確定までは未照合部分を確定した設計入力に使わず、確定後に「業務プロセス・画面との対応」と `FR-03` を照合する |
+      | `Q-01` `_UNDECIDED_`: BPS の詳細対応、税計算（業務データ辞書に未定義の税率区分の正本を含む）、取引状態、在庫・印刷・記録先の連携契約が未整備 |
+      設計境界・税額・再送時の一意性を保証できない。確定までは未照合部分を確定した設計入力に使わない | 「業務プロセス・画面との対応」と `FR-02`・`FR-03` を照合する。`V-02`
+      に税率区分・端数処理の条件を加え、`V-04`・`V-05` を照合する。結果をコンポーネント設計と連携仕様へ反映する |
+    quote: "`Q-01` `_UNDECIDED_`: BPS の詳細対応"
     message: Q-01・Q-02には解消を担当するRole codeと判断時期がなく、契約整備・実端末測定・代替運用の合意を誰がいつ進めるか計画できません。各論点の担当と「設計着手前」「統合受入前」などの判断時期を明記してください。
     message_ja: Q-01・Q-02には解消を担当するRole codeと判断時期がなく、契約整備・実端末測定・代替運用の合意を誰がいつ進めるか計画できません。各論点の担当と「設計着手前」「統合受入前」などの判断時期を明記してください。
   - id: F002
     severity: minor
     rule: vp-pm-control-reporting
-    line: 115
+    line: 129
     anchor: >-
-      | 論点                                                                                                            |
-      影響と当面の扱い                                                                                                                                         
       |
+      論点                                                                                                                                        
+      | 影響と当面の扱い                                                                               |
+      確定後に見直す箇所                                                                                                                                                            
+      |
+    quote: 影響と当面の扱い
     message: >-
       Q-01・Q-02は文書内の未決事項に留まり、契約整備の課題、営業停止・二重転記のリスク、受入値・代替運用の決定をどの管理記録へ引き継ぐか不明です。転記先の種別または参照先と報告担当Role
       codeを対応付け、進捗と判断結果を追跡できるようにしてください。
@@ -131,38 +136,17 @@ findings:
       Q-01・Q-02は文書内の未決事項に留まり、契約整備の課題、営業停止・二重転記のリスク、受入値・代替運用の決定をどの管理記録へ引き継ぐか不明です。転記先の種別または参照先と報告担当Role
       codeを対応付け、進捗と判断結果を追跡できるようにしてください。
   - id: F003
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 44
-    anchor: >-
-      | 入力 | 在庫反映結果、保存済みの販売と処理結果 | 在庫確認機能・販売記録 / 確定・再開判定 | 確定要求時と結果照合時に必須           |
-      `sf-inventory`、`ifx-api-store-sales`                 | `FR-03`          |
-    message: 「在庫反映結果、保存済みの販売と処理結果」を「確定要求時」に必須としているため、保存済み結果のない初回確定にも要求されると読めます。初回・再送・結果照合ごとの必須性と、未記録・未反映の場合の扱いを分けてください。
-    message_ja: 「在庫反映結果、保存済みの販売と処理結果」を「確定要求時」に必須としているため、保存済み結果のない初回確定にも要求されると読めます。初回・再送・結果照合ごとの必須性と、未記録・未反映の場合の扱いを分けてください。
-  - id: F004
-    severity: minor
-    rule: vp-dev-change-impact
-    line: 117
-    anchor: >-
-      | `Q-01` `_UNDECIDED_`: `sf-index` の対応、BPS の詳細対応、税計算、取引状態、在庫・印刷・記録先の連携契約が未整備 |
-      設計境界・税額・再送時の一意性を保証できない。確定までは未照合部分を確定した設計入力に使わず、確定後に「業務プロセス・画面との対応」と `FR-03` を照合する |
-    message: Q-01の確定後の照合先は第2章とFR-03だけですが、税計算はFR-02と金額の検証条件にも影響します。またQ-02の代替運用は回復手順にも影響します。論点ごとに更新・再確認する要件、受入観点、連携仕様・運用手順を対応付けてください。
-    message_ja: Q-01の確定後の照合先は第2章とFR-03だけですが、税計算はFR-02と金額の検証条件にも影響します。またQ-02の代替運用は回復手順にも影響します。論点ごとに更新・再確認する要件、受入観点、連携仕様・運用手順を対応付けてください。
-  - id: F005
-    severity: minor
-    rule: vp-dev-testability
-    line: 105
-    anchor: >-
-      | `V-02`  | `FR-02`・`FR-03` | 請求額108円の明細に、預かり金107円・108円・200円を与える                      |
-      107円は確定不可、108円は釣銭0円、200円は釣銭92円。完了時は売上記録と在庫反映を確認できる                      | 結合試験、金額表示・記録照合       | QE・BA       |
-    message: V-02は請求額108円を前提に預かり金と釣銭を検証しており、FR-02の税額・請求額の算出自体を確認できません。Q-01で税計算を確定する際に、税区分と端数処理の正常・境界条件、観測する税額・請求額、正本との照合方法を検証表へ追加することを明記してください。
-    message_ja: V-02は請求額108円を前提に預かり金と釣銭を検証しており、FR-02の税額・請求額の算出自体を確認できません。Q-01で税計算を確定する際に、税区分と端数処理の正常・境界条件、観測する税額・請求額、正本との照合方法を検証表へ追加することを明記してください。
-  - id: F006
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 42
-    anchor: >-
-      | 入力 | 販売単価、税区分、販売可能な在庫数量   | 商品台帳・在庫確認機能 / 会計確認       | 会計前に確認できること                 |
-      業務データ辞書、`br-tax-calculation`、`sf-inventory`  | `FR-01`・`FR-02` |
-    message: 販売単価の正本として業務データ辞書を参照する一方、販売登録画面は税込単価、業務データ辞書の販売単価は税抜価格を定義しており、本書では表示・計算・保存に使う価格の対応を特定できません。Q-01の税計算・連携契約の論点にこの差を明記し、確定時に価格の対応とFR-02・FR-03への適用を照合してください。
-    message_ja: 販売単価の正本として業務データ辞書を参照する一方、販売登録画面は税込単価、業務データ辞書の販売単価は税抜価格を定義しており、本書では表示・計算・保存に使う価格の対応を特定できません。Q-01の税計算・連携契約の論点にこの差を明記し、確定時に価格の対応とFR-02・FR-03への適用を照合してください。
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 駄菓子屋きぬや 商品販売機能仕様"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 27%（1,557 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 27%（1,557 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+size_metrics:
+  characters: 5705
+  operations_characters: 1557
+  operations_ratio: 0.27

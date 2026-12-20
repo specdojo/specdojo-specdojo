@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:cnd-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/cnd-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-11-23T09:28:57.255Z"
-graded_by: sonnet-review-executor
-content_hash: fc006c4dad54931d9de126c8f4949d6bf4617db42611afcae2eefa9a8f686470
+score: 91
+graded_at: "2026-12-19T23:40:02.480Z"
+graded_by: luna-review-executor
+content_hash: 8a0e8128cba3ca2ff734a3d7c762e6f898a276b6f4af24936bb9492b6c992f9c
 categories:
   purpose:
     score: 100
@@ -25,9 +25,9 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -75,11 +75,11 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-verifiability:
-    level: 3
-    score: 75
-  vp-qe-omissions-consistency:
     level: 4
     score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -110,8 +110,11 @@ findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 90
-    anchor: "### 6.6. 検証・承認前の確認"
+    line: 101
+    anchor: >-
+      | 要素と境界 | 図の文字・矢印・境界を読み取り、定義表と双方向に照合する                                       |
+      「要素と境界の定義」の対応条件を満たし、境界内外と関係の向きを判読できる                           |
+    quote: "| 要素と境界 | 図の文字・矢印・境界を読み取り、定義表と双方向に照合する"
     message: 記述ガイド（要素と境界の定義、技術前提・制約と検証観点）と「検証・承認前の確認」表で合格条件が二重に書かれている。どちらか一方を正本にし、もう一方は参照に置き換えて重複を解消する。
     message_ja: 記述ガイド（要素と境界の定義、技術前提・制約と検証観点）と「検証・承認前の確認」表で合格条件が二重に書かれている。どちらか一方を正本にし、もう一方は参照に置き換えて重複を解消する。
   - id: F002
@@ -121,19 +124,28 @@ findings:
     anchor: >-
       - **共通の運用**: `status`、改訂と廃止、未決事項の登録簿への引き継ぎは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従います。文書の整形・lint
       はリポジトリの検証で扱い、業務の受入確認に含めません。
+    quote: 文書の整形・lint はリポジトリの検証で扱い
     message: lint や schema 検証が必要であることは書かれているが、実行するコマンド名と期待結果、エラー時の対応が参照先を含めて示されていない。
     message_ja: lint や schema 検証が必要であることは書かれているが、実行するコマンド名と期待結果、エラー時の対応が参照先を含めて示されていない。
   - id: F003
     severity: minor
-    rule: vp-qe-verifiability
-    line: 81
-    anchor: "- 下流の結合検証へ渡す各経路には正常時の結果を、外部依存・保存先には不在・失敗・結果不明時に区別する状態を記します。未確定の期待結果は検証済みの保証にせず、引き継ぐ論点にします。"
+    rule: vp-qe-omissions-consistency
+    line: 49
+    anchor: >-
+      | 技術前提・検証対象   | 必須     | 実行時と構築時、ローカルとリモート、読み書きの境界を区別する。結合確認の対象を関係 ID
+      または要素名で識別する                                     |
+    quote: "| 技術前提・検証対象   | 必須     | 実行時と構築時、ローカルとリモート、読み書きの境界を区別する。"
     message: 検証対象表の各行に Pass / Fail / 未判定の判定条件を記すことが、rulebook の要件として明記されていない。template と sample に先行して存在する要件なので、rulebook に追加する。
     message_ja: 検証対象表の各行に Pass / Fail / 未判定の判定条件を記すことが、rulebook の要件として明記されていない。template と sample に先行して存在する要件なので、rulebook に追加する。
   - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 70
+    line: 74
     anchor: "- 境界、Person、Container、Data Store、External Software System、Relationship に分けて説明します。名称と関係ラベルは図と一致させます。"
+    quote: "- 境界、Person、Container、Data Store、External Software System、Relationship に分けて説明します。"
     message: sample の Person 表だけが「判断・確認の責務」列を持ち、template と rulebook の要件にはない。列を標準にするか、sample から外すかを決めて揃える。
     message_ja: sample の Person 表だけが「判断・確認の責務」列を持ち、template と rulebook の要件にはない。列を標準にするか、sample から外すかを決めて揃える。
+size_metrics:
+  characters: 4303
+  operations_characters: 678
+  operations_ratio: 0.16

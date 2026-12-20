@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:bes-index-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/bes-index-rulebook.md
@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 93
-graded_at: "2026-12-12T15:15:45.230Z"
-graded_by: sol-review-executor
-content_hash: 99ed948204999ee229646eb413e11fce73ddbe0d251ee52777b01d20fb336e9d
+graded_at: "2026-12-19T23:37:43.296Z"
+graded_by: sonnet-review-executor
+content_hash: 20de264b8d2ea04e4cbbb5a599678d823db3812482a7c2d897e0dd57ae187321
 categories:
   purpose:
     score: 100
@@ -107,19 +107,21 @@ findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 158
+    line: 156
     anchor: >-
       | 発生後にしか分からない結果を事実データにする                                                   | 観測時点と事実が矛盾するため                      
       |
+    quote: 発生後にしか分からない結果を事実データにする
     message: 158行の「発生後にしか分からない結果」の禁止と159行の「廃止したイベントIDの再利用」の禁止は、それぞれ126行と30行に記載済みです。理由を元の規則へまとめ、禁止事項側は該当箇所への参照に置き換えることで、判断情報を保ったまま重複を減らしてください。
     message_ja: 158行の「発生後にしか分からない結果」の禁止と159行の「廃止したイベントIDの再利用」の禁止は、それぞれ126行と30行に記載済みです。理由を元の規則へまとめ、禁止事項側は該当箇所への参照に置き換えることで、判断情報を保ったまま重複を減らしてください。
   - id: F002
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 96
+    line: 94
     anchor: >-
       - 判断基準:
       上位文書の起点イベントに「、」で別々の出来事が並ぶ場合は行を分け、「または」で同じ出来事の成立の仕方が並ぶ場合は一行にして発生条件で区別します。複数の領域に同じ出来事が書かれていても、同じ事実か判断できなければ別の行にして未決事項へ挙げます。
+    quote: 複数の領域に同じ出来事が書かれていても
     message: 複数領域に書かれた出来事が同じ事実か判断できない場合の扱いはありますが、同じ事実と確認できた場合に行を統合するか領域ごとに分けるかが未定義です。10行の一行一領域の方針と68行の起点領域列に沿って、行・イベントID・複数領域の対応方法を示してください。
     message_ja: 複数領域に書かれた出来事が同じ事実か判断できない場合の扱いはありますが、同じ事実と確認できた場合に行を統合するか領域ごとに分けるかが未定義です。10行の一行一領域の方針と68行の起点領域列に沿って、行・イベントID・複数領域の対応方法を示してください。
   - id: F003
@@ -129,8 +131,9 @@ findings:
     anchor: >-
       - 個別 BES が行の全体を詳細化する場合は、個別 BES の文書 ID を行のイベント ID と一致させます。行の一部の成立の仕方だけを詳細化する場合は、個別 BES に別の ID
       を付け、「個別仕様への詳細化」の表で対応を示します。sample の文書 ID はメタ情報標準に従って実物と区別し、イベント ID との対応を詳細化表で示します。
-    message: イベントIDは本文23行の正規表現でauthorityを含まない一方、個別BESの文書IDはbes-rulebookによりプロジェクト配下でauthorityを付けるため、文書ID全体をイベントIDと一致させる条件を満たせません。一致させるのは文書IDのlocal-id部分であることを明記し、イベントIDと完全な文書IDの対応例を示してください。
-    message_ja: イベントIDは本文23行の正規表現でauthorityを含まない一方、個別BESの文書IDはbes-rulebookによりプロジェクト配下でauthorityを付けるため、文書ID全体をイベントIDと一致させる条件を満たせません。一致させるのは文書IDのlocal-id部分であることを明記し、イベントIDと完全な文書IDの対応例を示してください。
+    quote: 個別 BES の文書 ID を行のイベント ID と一致させます
+    message: イベントIDは本文23行の正規表現でauthorityを含まない一方、個別BESの文書IDはbes-rulebookによりプロジェクト配下でauthorityを付けるため、文書ID全体をイベントIDと一致させる条件を満たせません。一致させるのはlocal-id部分であることを明記し、イベントIDと完全な文書IDの対応例を示してください。
+    message_ja: イベントIDは本文23行の正規表現でauthorityを含まない一方、個別BESの文書IDはbes-rulebookによりプロジェクト配下でauthorityを付けるため、文書ID全体をイベントIDと一致させる条件を満たせません。一致させるのはlocal-id部分であることを明記し、イベントIDと完全な文書IDの対応例を示してください。
   - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
@@ -138,6 +141,7 @@ findings:
     anchor: >-
       - イベント自体の廃止・置換では行を残し、イベント名に「（廃止）」を付け、発生条件に理由・時期・後継 ID（なければ代替運用）を記載します。廃止行は現行領域の網羅件数に含めず、イベント ID
       は再利用しません。行の存廃は本書を正とし、BES 作成ルールの行削除の選択肢は本一覧では採りません。
+    quote: BES 作成ルールの行削除の選択肢は本一覧では採りません
     message: >-
       イベント廃止と個別BES廃止の区別および一覧側の優先規則が追加され、前回の廃止方針の不整合は解消しています。ただし、現在のbes-rulebookには一覧行の削除を許可する記述がないため、「BES
       作成ルールの行削除の選択肢」という説明は現行の正本と一致しません。この説明を削除するか、現在の規則に即した表現へ更新してください。
@@ -145,6 +149,8 @@ findings:
       イベント廃止と個別BES廃止の区別および一覧側の優先規則が追加され、前回の廃止方針の不整合は解消しています。ただし、現在のbes-rulebookには一覧行の削除を許可する記述がないため、「BES
       作成ルールの行削除の選択肢」という説明は現行の正本と一致しません。この説明を削除するか、現在の規則に即した表現へ更新してください。
 size_metrics:
-  characters: 5467
+  characters: 5485
+  previous_characters: 5467
+  growth_ratio: 1
   operations_characters: 963
   operations_ratio: 0.18

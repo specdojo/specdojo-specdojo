@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:itc-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/itc-sample.md
@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 95
-graded_at: "2026-12-13T08:25:07.331Z"
-graded_by: sol-review-executor
-content_hash: 2aff3572914dca70f9c02246fb6172529dd459d25ccf535663835da6bb15cf4d
+graded_at: "2026-12-19T23:55:42.911Z"
+graded_by: sonnet-review-executor
+content_hash: dd046c20be54c65cdb6448909f52223f905bf37b31bdf1d99528cd79a236da0f
 categories:
   purpose:
     score: 100
@@ -110,10 +110,11 @@ findings:
   - id: F001
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 33
+    line: 35
     anchor: >-
       | 未確定の購入の保留             | 商品が特定できない購入は `pending-product` を応答し、販売記録0件・在庫5個のまま                                  | 有効
       | `passed` | `tests/it/sales-checkout/pending.it.test.ts`        |
+    quote: 商品が特定できない購入は `pending-product` を応答し
     message: >-
       itc-index-sample の「観点の立て方（共通）」は `itc-sales-checkout`
       の状態遷移の整合性を「未確定から確定への遷移」としているが、テストの一覧には未確定の購入を保留したままにするテストしかなく、商品・数量を補完した後に確定して販売記録が保存され在庫が減ることを確かめるテストがない。テストコードに遷移のテストを足して再生成するか、index
@@ -125,10 +126,11 @@ findings:
   - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 31
+    line: 33
     anchor: >-
       | 確定できない会計のロールバック | 在庫5個で商品Aを6個確定すると、`out-of-stock` を応答し販売記録0件・在庫5個で差分がない                           | 有効 |
       `passed` | `tests/it/sales-checkout/rollback.it.test.ts`       |
+    quote: 在庫5個で商品Aを6個確定すると、`out-of-stock` を応答し販売記録0件
     message: >-
       itc-index-sample の「テストコードの共通規則」は最上位の `describe`
       に「観点の立て方（共通）」の観点名を付けると定めているが、テストの一覧の観点「確定できない会計のロールバック」「未確定の購入の保留」は index
@@ -140,8 +142,9 @@ findings:
   - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 22
+    line: 24
     anchor: "| 生成の手段   | rulebook の「生成の手順」による手作業（生成のコマンドは未実装） |"
+    quote: rulebook の「生成の手順」による手作業（生成のコマンドは未実装）
     message: >-
       生成の手段を「rulebook の『生成の手順』による手作業（生成のコマンドは未実装）」としているが、現行 itc-rulebook の「生成の手順」は `npx specdojo test-docs generate
       —config ＜設定のパス＞` と CI での `—check` を定めており、sample
@@ -153,10 +156,11 @@ findings:
   - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 35
+    line: 37
     anchor: >-
       | 応答欠落時の照合待ちの識別     | 保存後の応答を破棄すると、要求元が `awaiting-reconciliation` を識別して再送せず、DB に販売記録1件・在庫3個が残る | 有効 | `passed` |
       `tests/it/sales-checkout/reconciliation.it.test.ts` |
+    quote: 保存後の応答を破棄すると、要求元が `awaiting-reconciliation` を識別して再送せず
     message: >-
       itc-index-sample の「対象外・除外理由（共通）」は例外を適用するテスト名に置き換えた Stub
       と応答の種類を出すと定めているが、このテスト名には応答の破棄だけがあり、「内部結合テスト共通の境界/依存の扱い」で例外として認めた要求元と記録サービスの間の Stub が示されていない。テストコードの名前に応答破棄用 Stub
@@ -166,8 +170,8 @@ findings:
       と応答の種類を出すと定めているが、このテスト名には応答の破棄だけがあり、「内部結合テスト共通の境界/依存の扱い」で例外として認めた要求元と記録サービスの間の Stub が示されていない。テストコードの名前に応答破棄用 Stub
       を明記して再生成し、例外の適用方法を一覧から確認できるようにする必要がある。
 size_metrics:
-  characters: 2092
+  characters: 2282
   previous_characters: 2092
-  growth_ratio: 1
+  growth_ratio: 1.09
   operations_characters: 0
   operations_ratio: 0

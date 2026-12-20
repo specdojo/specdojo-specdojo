@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:bdd-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/bdd-rulebook.md
 target: kata
-rubric: grade-rubric-v2
-verdict: pass
-score: 100
-graded_at: "2026-11-12T20:14:02.224Z"
-graded_by: flash-high-executor
-content_hash: 859d592685dad808ba5e2c9c64b096e1277d63331df59eb23f02fd2174dee2da
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 86
+graded_at: "2026-12-19T23:37:24.627Z"
+graded_by: sonnet-review-executor
+content_hash: 9dde56f24364362b80331358658ebc9fdb2adbdecc10f3624de67da3765104a8
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 83
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -57,8 +57,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -72,17 +72,17 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -100,7 +100,76 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 0
+  major: 1
+  minor: 6
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 129
+    anchor: "- データ型（`type`）、必須（`required`）、最小/最大（`min` / `max`）、パターン（`pattern`）など、スキーマに定義済みの制約は絶対に繰り返さない。"
+    quote: スキーマに定義済みの制約は絶対に繰り返さない。
+    message: スキーマ定義済みの制約を再掲しない規則が、全体方針、6.2.1、6.5.2 の二重管理の防止、禁止事項で言い直されている。正本を 1 か所に決め、他は参照にまとめられる。
+    message_ja: スキーマ定義済みの制約を再掲しない規則が、全体方針、6.2.1、6.5.2 の二重管理の防止、禁止事項で言い直されている。正本を 1 か所に決め、他は参照にまとめられる。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 205
+    anchor: >-
+      | `schema_ref` や `type_ref` を指定したエンティティにおいて、正本側に既に定義されているデータ型（`type`）や制約条件（`constraints`）を `fields`
+      内に再掲・重複記述する                                                                                                                                                 
+      | スキーマ・実装定義との二重管理・重複記述を避けるため |
+    quote: 正本側に既に定義されているデータ型（`type`）や制約条件（`constraints`）を
+    message: 禁止事項の二重記述の項目は、6.2.1 と 6.5.2 の再掲である。参照で置き換えられる。
+    message_ja: 禁止事項の二重記述の項目は、6.2.1 と 6.5.2 の再掲である。参照で置き換えられる。
+  - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 204
+    anchor: >-
+      | 業務要件として監査証跡や有効期限管理・世代管理が明示的に要求され、プロダクトオーナー（PO）またはアーキテクト（ARC）が認めた場合を除き、技術的属性（`created_at`, `updated_at`,
+      `deleted_at` 等）を含める。例外として含める場合は、業務上の必要性（法的要件・監査要件等）をフィールドの説明（`description`）に明記する |
+      技術的属性の無断追加を避けるため                     |
+    quote: 技術的属性（`created_at`, `updated_at`, `deleted_at` 等）を含める。
+    message: 技術的属性の禁止事項が「含める」と読める書き方で、判定の向きを誤らせる。「含めない」に直す。
+    message_ja: 技術的属性の禁止事項が「含める」と読める書き方で、判定の向きを誤らせる。「含めない」に直す。
+  - id: F004
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 204
+    anchor: >-
+      | 業務要件として監査証跡や有効期限管理・世代管理が明示的に要求され、プロダクトオーナー（PO）またはアーキテクト（ARC）が認めた場合を除き、技術的属性（`created_at`, `updated_at`,
+      `deleted_at` 等）を含める。例外として含める場合は、業務上の必要性（法的要件・監査要件等）をフィールドの説明（`description`）に明記する |
+      技術的属性の無断追加を避けるため                     |
+    quote: 技術的属性（`created_at`, `updated_at`, `deleted_at` 等）を含める。
+    message: 「例外を除き」の後が「含める」となっていて、禁止の趣旨と逆に読める。「含めない」に直す。
+    message_ja: 「例外を除き」の後が「含める」となっていて、禁止の趣旨と逆に読める。「含めない」に直す。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 37
+    anchor: "## 4. 推奨 Frontmatter 項目"
+    quote: 推奨 Frontmatter 項目
+    message: 見出しは「推奨 Frontmatter 項目」だが、表は必須列で ○ を指定しており、推奨と必須の位置づけが一致しない。
+    message_ja: 見出しは「推奨 Frontmatter 項目」だが、表は必須列で ○ を指定しており、推奨と必須の位置づけが一致しない。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 37
+    anchor: "## 4. 推奨 Frontmatter 項目"
+    quote: 推奨 Frontmatter 項目
+    message: Frontmatter の項目表は、独立 YAML の必須項目を定める。見出しの「推奨」が rulebook の型の責務と整合しないため、「Frontmatter 項目」などに直す。
+    message_ja: Frontmatter の項目表は、独立 YAML の必須項目を定める。見出しの「推奨」が rulebook の型の責務と整合しないため、「Frontmatter 項目」などに直す。
+  - id: F007
+    severity: minor
+    rule: vp-ux-readability
+    line: 29
+    anchor: "- 成果物メタデータの `type` は `data` 固定とする。"
+    quote: 成果物メタデータの `type` は `data` 固定とする。
+    message: 成果物メタデータの `type` は `data` 固定という説明が 2 つの章（位置づけ、ID規約）に分散している。1 か所にまとめれば読みやすくなる。
+    message_ja: 成果物メタデータの `type` は `data` 固定という説明が 2 つの章（位置づけ、ID規約）に分散している。1 か所にまとめれば読みやすくなる。
+size_metrics:
+  characters: 8657
+  operations_characters: 359
+  operations_ratio: 0.04

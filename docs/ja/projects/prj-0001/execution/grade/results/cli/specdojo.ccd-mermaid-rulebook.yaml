@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:ccd-mermaid-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/ccd-mermaid-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-11-12T20:19:12.052Z"
-graded_by: flash-high-executor
-content_hash: 3eb1f71025e3ef14863730e40b337f0e26919c6a3c3081f0096d3e3e9dad4b92
+score: 91
+graded_at: "2026-12-19T23:38:12.716Z"
+graded_by: sonnet-review-executor
+content_hash: a398d94221c22b309834c21f5b54e53d41154e69ef060d129872cef85ed28fa9
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -72,17 +72,17 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,6 +104,71 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 6
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 151
+    anchor: >-
+      | schema・リファレンスの値・構文・構造を再掲する                                                        | 値・型・構造の詳細は BDD が参照する
+      schema・型定義・リファレンスを正本とするため |
+    quote: schema・リファレンスの値・構文・構造を再掲する
+    message: 禁止事項の表にある「schema・リファレンスの値・構文・構造を再掲する」の理由は、「参照業務データ辞書」の記述ガイドにある「定義の正本を一つに保つ」の行と、同じ判断を言い直している。
+    message_ja: 禁止事項の表にある「schema・リファレンスの値・構文・構造を再掲する」の理由は、「参照業務データ辞書」の記述ガイドにある「定義の正本を一つに保つ」の行と、同じ判断を言い直している。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 11
+    anchor: "- クラスの属性は主キー（PK）のみとし、そのほかの属性は BDD に委ねます。"
+    quote: クラスの属性は主キー（PK）のみとし、そのほかの属性は BDD に委ねます。
+    message: 位置づけの章と「全体方針」の「BDD に委ねる」という主張が、「クラスと主キー」の記述ガイドの「個々の属性の定義を辞書へ委ねる」の行、および禁止事項の表と重複している。
+    message_ja: 位置づけの章と「全体方針」の「BDD に委ねる」という主張が、「クラスと主キー」の記述ガイドの「個々の属性の定義を辞書へ委ねる」の行、および禁止事項の表と重複している。
+  - id: F003
+    severity: minor
+    rule: vp-dev-testability
+    line: 14
+    anchor: >-
+      - **共通の運用**: 役割の割り当ては適用先のメンバー定義に、`status` の昇格と承認、改訂と廃止、未決事項の登録簿への引き継ぎは
+      [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従い、本書と成果物で言い直しません。文書の整形・lint はリポジトリの検証で扱い、成果物の業務の検証に含めません。
+    quote: 文書の整形・lint はリポジトリの検証で扱い
+    message: 文書の整形・lint はリポジトリの検証に任せるとだけ書かれており、成果物の確認に使う具体的なコマンドや期待結果が分からない。
+    message_ja: 文書の整形・lint はリポジトリの検証に任せるとだけ書かれており、成果物の確認に使う具体的なコマンドや期待結果が分からない。
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 150
+    anchor: >-
+      | `created_at`・`is_deleted` 等のシステム管理カラムを書く、DTO をクラス化する                           |
+      -                                                                                |
+    quote: "`created_at`・`is_deleted` 等のシステム管理カラムを書く、DTO をクラス化する"
+    message: 禁止事項の表で、システム管理カラム、多重度の省略、継承の向きと階層の 3 行は、理由が「-」のままで根拠が分からない。
+    message_ja: 禁止事項の表で、システム管理カラム、多重度の省略、継承の向きと階層の 3 行は、理由が「-」のままで根拠が分からない。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 32
+    anchor: >-
+      | `type`     | `data`                                 | ○    |
+      概念クラス図を表す                                                                                                                                                                                               
+      |
+    quote: 概念クラス図を表す
+    message: >-
+      frontmatter の説明で、成果物の `type` を `data` としている。一方、冒頭の rulebook 自身の frontmatter では `type: rulebook`、`deliverable_type:
+      data` としており、カタログの種別と frontmatter の `type` の対応が読み取りにくい。
+    message_ja: >-
+      frontmatter の説明で、成果物の `type` を `data` としている。一方、冒頭の rulebook 自身の frontmatter では `type: rulebook`、`deliverable_type:
+      data` としており、カタログの種別と frontmatter の `type` の対応が読み取りにくい。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 62
+    anchor: "- クラス名は日本語の単数形とし、BDD の論理名と対応させます。抽象概念を置く場合は、共通化する識別・関連と、独立した保存対象かどうかを補足します。"
+    quote: 抽象概念を置く場合は、共通化する識別・関連と、独立した保存対象かどうかを補足します。
+    message: 記述ガイドでは、継承のクラスに「抽象概念を置く場合の補足」を求めている。一方、本文要件の「概念クラス図」の章の受入条件は「継承したキーや抽象概念」と書いており、sample の継承キーの補足と範囲の対応が弱い。
+    message_ja: 記述ガイドでは、継承のクラスに「抽象概念を置く場合の補足」を求めている。一方、本文要件の「概念クラス図」の章の受入条件は「継承したキーや抽象概念」と書いており、sample の継承キーの補足と範囲の対応が弱い。
+size_metrics:
+  characters: 5392
+  operations_characters: 227
+  operations_ratio: 0.04

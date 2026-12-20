@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:sysd-cross-cutting-policy-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/sysd-cross-cutting-policy-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 99
-graded_at: "2026-11-15T02:21:06.439Z"
-graded_by: sol-review-executor
-content_hash: 152b923b5001a455b41722b90c1b247f2dd65880ca603f8b6889f9dadd188592
+score: 95
+graded_at: "2026-12-20T00:01:41.633Z"
+graded_by: sonnet-review-executor
+content_hash: 8a269f1a4b0fad6e36bf2672205a39f21c48f1ffa94f76a2caeede08f8c606bb
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   quality:
     score: 100
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 4
     score: 100
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -104,19 +104,31 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 2
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 149
-    anchor: "## 5. 関連ドキュメント導線（SYSD/SYSD-CF/NFR/OPD/OPR/DEC）"
-    message: >-
-      The section 5 heading lists SYSD, SYSD-CF, NFR, OPD, OPR, and DEC without mapping them to the document names used
-      in the reference table; replace the abbreviations with those names or provide an explicit mapping, as required by
-      rulebook section 6.5.
-    message_ja: >-
-      The section 5 heading lists SYSD, SYSD-CF, NFR, OPD, OPR, and DEC without mapping them to the document names used
-      in the reference table; replace the abbreviations with those names or provide an explicit mapping, as required by
-      rulebook section 6.5.
+    rule: vp-arc-conciseness
+    line: 127
+    anchor: >-
+      - **Rule（MUST）**: CLI は操作と表示、販売処理は受付と保存、印刷 adapter は保存済み控えの印字を担当する。印刷 adapter
+      は印刷コマンドに控えの読取だけを許し、売上登録を呼び出さず、印刷の失敗で確定済み会計を巻き戻さない。OS 権限拒否時に adapter が権限を自動拡大しない。
+    quote: OS 権限拒否時に adapter が権限を自動拡大しない
+    message: 印刷 adapter が OS 権限拒否時に権限を自動拡大しない旨が scp-SEC-001 の Enforcement と重複しています。どちらかに寄せ、他方は参照に置き換えられます。
+    message_ja: 印刷 adapter が OS 権限拒否時に権限を自動拡大しない旨が scp-SEC-001 の Enforcement と重複しています。どちらかに寄せ、他方は参照に置き換えられます。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 184
+    anchor: >-
+      | Q-K2: 監視・保持・回復手順       | OPS が案、PO が判断       | K3 着手前                                         | _UNDECIDED_:
+      scp-LOG-001 / scp-TRC-001 / scp-SEC-001 の定期確認間隔、保存期間、閲覧権限、窓口の具体的な連絡手段が未確定。引継ぎの受入を保留 | PM が依存 risk と整備作業を登録。OPS
+      が運用設計・回復手順を整え、QE と検知・照合・引継ぎを実演。PO が運用負荷と留保範囲を判断                   |
+    quote: scp-LOG-001 / scp-TRC-001 / scp-SEC-001 の定期確認間隔
+    message: Q-K2 の影響対象に scp-SEC-001 が含まれていますが、SEC-001 は K1 で確認する規則で、保持・閲覧・連絡手段の未決に依存しません。2.1 と整合するよう対象を見直してください。
+    message_ja: Q-K2 の影響対象に scp-SEC-001 が含まれていますが、SEC-001 は K1 で確認する規則で、保持・閲覧・連絡手段の未決に依存しません。2.1 と整合するよう対象を見直してください。
+size_metrics:
+  characters: 9808
+  operations_characters: 919
+  operations_ratio: 0.09

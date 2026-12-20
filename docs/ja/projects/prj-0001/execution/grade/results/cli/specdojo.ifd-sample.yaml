@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:ifd-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/ifd-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-11-15T02:09:02.332Z"
-graded_by: sol-review-executor
-content_hash: ad479072d1fe0826d4eecec66f90a75cb109df4a28c50d007315f6d5974c2fda
+score: 96
+graded_at: "2026-12-19T23:54:56.604Z"
+graded_by: sonnet-review-executor
+content_hash: 0125b1099ea2a6bda962de0607557710f278f7101144bd2f782715facfe58569
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 100
+    score: 92
   consistency:
     score: 100
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -69,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,6 +104,49 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 4
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 43
+    anchor: >-
+      全経路は未検証の配置仮説である。矢印は操作・参照・転送の起点から終点への向きで描き、1
+      本で依頼とその応答を表す。実線は店頭利用・保全、破線は復元時だけの経路を示し、常時の双方向同期を表さない。枠は管理・到達範囲を検討する論理区分で、通信制御の実装を保証しない。記録サービスは利用入口を介して呼び出す想定である。図では入口の中継方式を省略し、タブレットからの依頼を一つの論理線で描く。
+    quote: 記録サービスは利用入口を介して呼び出す想定である。
+    message: 図の直後の段落で「全経路は未検証」「破線は復元時だけ」「記録サービスは利用入口を介する」といった内容が、図の枠名・ラベル、章3、章5.1の記述と重なっている。重なる文を整理するか参照に置き換えられる。
+    message_ja: 図の直後の段落で「全経路は未検証」「破線は復元時だけ」「記録サービスは利用入口を介する」といった内容が、図の枠名・ラベル、章3、章5.1の記述と重なっている。重なる文を整理するか参照に置き換えられる。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理システム インフラ構成図"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 20%（1,004 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 20%（1,004 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F003
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 5
+    anchor: >-
+      単一店舗のタブレットから販売・在庫・つけの情報を記録する配置案を示す。店主代表は本図で店舗外へ渡る情報と通信依存を判断する。技術メンターと開発担当は接続境界を設計し、同行レビュー担当は通信断・保存失敗・復元の検証対象を選ぶ。技術メンターが
+      ARC、開発担当が DEV、同行レビュー担当が QE、店主代表が公開・利用判断の PO を担う学習用の責務対応とする。
+    quote: 単一店舗のタブレットから販売・在庫・つけの情報を記録する配置案を示す。
+    message: template の概要が求める、改訂・廃止時の境界・経路変更の追従先と影響（ARC・QE・OPS・PO）の記述が見当たらない。
+    message_ja: template の概要が求める、改訂・廃止時の境界・経路変更の追従先と影響（ARC・QE・OPS・PO）の記述が見当たらない。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理システム インフラ構成図"
+    quote: 駄菓子屋きぬや 販売管理システム インフラ構成図
+    message: "template の frontmatter_template にある `owner: ARC` が、sample の frontmatter に含まれていない。"
+    message_ja: "template の frontmatter_template にある `owner: ARC` が、sample の frontmatter に含まれていない。"
+size_metrics:
+  characters: 5108
+  operations_characters: 1004
+  operations_ratio: 0.2

@@ -1,19 +1,19 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:dmd-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/dmd-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-11-23T09:21:25.687Z"
+score: 93
+graded_at: "2026-12-19T23:40:46.463Z"
 graded_by: sonnet-review-executor
-content_hash: bd8647641496ccfbd4fbb32bf34989ce660d103c193198c54fdafafead33ae8d
+content_hash: 5e86b628079779336bf4e06ff67f8019608199b053cf0b06254e594630e440ff
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,11 +78,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -90,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
     level: 4
     score: 100
@@ -104,6 +104,56 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 5
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 151
+    anchor: "| 対象データの範囲（期間/抽出条件/件数/方式）を曖昧に書く            | 再現性と品質担保ができないため                                     |"
+    quote: 対象データの範囲（期間/抽出条件/件数/方式）を曖昧に書く
+    message: 禁止事項の表が、記述ガイドで既に定めた「曖昧に書かない」「lint を含めない」などを言い直しており、まとめるか参照に置き換えられる。
+    message_ja: 禁止事項の表が、記述ガイドで既に定めた「曖昧に書かない」「lint を含めない」などを言い直しており、まとめるか参照に置き換えられる。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 37
+    anchor: >-
+      | `type`     | `data`                  | ○    |
+      データ移行設計を表す                                                                                         |
+    quote: データ移行設計を表す
+    message: >-
+      Frontmatter の `type` の値を、推奨項目表では `data` としているが、rulebook の自身の宣言（`deliverable_type: data`）と sample（`type:
+      data`）の扱いとそろっているかが不明瞭である。`rulebook` の宣言も sample 側で確認できるように説明を補うこと。
+    message_ja: >-
+      Frontmatter の `type` の値を、推奨項目表では `data` としているが、rulebook の自身の宣言（`deliverable_type: data`）と sample（`type:
+      data`）の扱いとそろっているかが不明瞭である。`rulebook` の宣言も sample 側で確認できるように説明を補うこと。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 7
+    anchor: "## 1. 全体方針"
+    quote: "## 1. 全体方針"
+    message: "見出しの H1 規則（`データ移行設計: ＜対象名＞`）と、本書自身の H1 の表記の違いは区別されているが、sample の章番号付きの見出しが必須表と一致する点を明記すると、より確認しやすくなる。"
+    message_ja: "見出しの H1 規則（`データ移行設計: ＜対象名＞`）と、本書自身の H1 の表記の違いは区別されているが、sample の章番号付きの見出しが必須表と一致する点を明記すると、より確認しやすくなる。"
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 5
+    anchor: 対象別データ移行設計（`dmd-<term>`）で、旧→新のデータ移行を再現可能に定義し、正確性・完全性を確かめる基準を定めます。
+    quote: 対象別データ移行設計（`dmd-<term>`）で
+    message: Frontmatter の `recipe` と `template` が `undecided` のままで、型の組が完結していない。ready にする前に決めるか、決めない理由を記すこと。
+    message_ja: Frontmatter の `recipe` と `template` が `undecided` のままで、型の組が完結していない。ready にする前に決めるか、決めない理由を記すこと。
+  - id: F005
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 5
+    anchor: 対象別データ移行設計（`dmd-<term>`）で、旧→新のデータ移行を再現可能に定義し、正確性・完全性を確かめる基準を定めます。
+    quote: 対象別データ移行設計（`dmd-<term>`）で
+    message: ready にするための条件として、`recipe` と `template` の未決を解く必要があることを示す記述がない。
+    message_ja: ready にするための条件として、`recipe` と `template` の未決を解く必要があることを示す記述がない。
+size_metrics:
+  characters: 4053
+  operations_characters: 451
+  operations_ratio: 0.11

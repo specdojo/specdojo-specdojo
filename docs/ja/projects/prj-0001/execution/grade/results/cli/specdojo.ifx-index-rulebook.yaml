@@ -1,14 +1,14 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:ifx-index-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/ifx-index-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-11-15T02:27:01.798Z"
-graded_by: sol-review-executor
-content_hash: bcf82188ab0fa355fbf37ba4c6d0d276de9794613ec913d20bef1d71db6156cd
+score: 92
+graded_at: "2026-12-19T23:42:26.291Z"
+graded_by: sonnet-review-executor
+content_hash: 6811d90c3ca83866385c164c1e2d49a7adb3ca65dd55fdf644ec166ebfe1dfb4
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -57,8 +57,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -72,14 +72,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -98,6 +98,62 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 5
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 93
+    anchor: 共通条件は一覧冒頭、契約固有条件は詳細仕様を正本とする。詳細仕様が存在しても未決事項があれば `spec_ref` だけで解決済みとせず、残る論点と影響を一覧に残す。
+    quote: 詳細仕様が存在しても未決事項があれば `spec_ref` だけで解決済みとせず
+    message: 6.6 末尾の「共通条件は…」の段落は、同じ節の判断基準と良い例に既にある「`spec_ref` だけで解決済みとしない」を言い直しています。統合してよい箇所です。
+    message_ja: 6.6 末尾の「共通条件は…」の段落は、同じ節の判断基準と良い例に既にある「`spec_ref` だけで解決済みとしない」を言い直しています。統合してよい箇所です。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 32
+    anchor: >-
+      | `id`       | `ifx-index`                      | ○    |
+      一覧と対象システムを識別できる内容にする                                                         |
+    quote: "| `id`       | `ifx-index`"
+    message: >-
+      4章の表は `id` の値を `ifx-index` とします。一方で 3章は修飾 ID を求め、sample は `specdojo:ifx-index-sample` です。表の値を修飾 ID
+      の例か説明に改め、矛盾を除いてください。
+    message_ja: >-
+      4章の表は `id` の値を `ifx-index` とします。一方で 3章は修飾 ID を求め、sample は `specdojo:ifx-index-sample` です。表の値を修飾 ID
+      の例か説明に改め、矛盾を除いてください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 34
+    anchor: >-
+      | `title`    | 表示名                           | ○    |
+      一覧と対象システムを識別できる内容にする                                                         |
+    quote: "| `title`    | 表示名"
+    message: sample と template が持つ `supersedes` が 4章の表にありません。`id` と `title` の説明も同文の重複です。
+    message_ja: sample と template が持つ `supersedes` が 4章の表にありません。`id` と `title` の説明も同文の重複です。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 130
+    anchor: >-
+      | schema にない担当・期限・進捗・リスクのキーを追加する、Schedule・管理簿・決定記録を一覧へ複製する |
+      -                                                                              |
+    quote: schema にない担当・期限・進捗・リスクのキーを追加する、Schedule・管理簿・決定記録を一覧へ複製する
+    message: 禁止事項の最終行は、理由の欄が「-」のままです。ほかの行と同様に、なぜ禁止かを書いてください。
+    message_ja: 禁止事項の最終行は、理由の欄が「-」のままです。ほかの行と同様に、なぜ禁止かを書いてください。
+  - id: F005
+    severity: minor
+    rule: vp-ux-readability
+    line: 17
+    anchor: >-
+      連携境界は、対象システムと別システム・外部プロセス・外部管理データの間の受け渡しを指す。一覧は上位の要求を受けて詳細 I/F
+      仕様へ接続し、連携名と詳細仕様から正常・失敗時の結合テスト対象を選ぶ入口とする。内部の関数・全依存パッケージやテスト手順の一覧にはしない。
+    quote: 内部の関数・全依存パッケージやテスト手順の一覧にはしない
+    message: 「内部の関数・全依存パッケージ」は意味が取りにくい表現です。何を除外するのかが分かる語に直してください。
+    message_ja: 「内部の関数・全依存パッケージ」は意味が取りにくい表現です。何を除外するのかが分かる語に直してください。
+size_metrics:
+  characters: 5149
+  operations_characters: 637
+  operations_ratio: 0.12

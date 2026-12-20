@@ -1,33 +1,33 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:opd-access-control-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opd-access-control-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-11-23T17:39:29.465Z"
-graded_by: sonnet-review-executor
-content_hash: 95ce830dd94714812287cfbebe04a86009ee2199c04ed6855f9c4a527a5dc57d
+score: 92
+graded_at: "2026-12-19T23:57:21.276Z"
+graded_by: luna-review-executor
+content_hash: 186181be1e7fef2dee3c353aea7252dd2ea539f88cfe84b59385b242630cdc8a
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
     score: 100
   architecture:
-    score: 100
+    score: 92
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -57,11 +57,11 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,11 +78,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -90,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
     level: 4
     score: 100
@@ -104,6 +104,50 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 5
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 67
+    anchor: "_ASSUMPTION_: 区分を元に戻す操作は、販売管理システムの期限付きの権限変更で自動で行う。自動で戻せない場合は、`OPS` が失効の時刻に手で戻し、権限変更記録に残す。"
+    quote: "_ASSUMPTION_: 区分を元に戻す操作は"
+    message: 期限付き変更の自動化が利用できない場合の手動復帰は、失効時刻に実施する必須の代替統制として明記してください。
+    message_ja: 期限付き変更の自動化が利用できない場合の手動復帰は、失効時刻に実施する必須の代替統制として明記してください。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 51
+    anchor: "- 店番を交代するときは、前の店番担当がログアウトし、次の店番担当が自分のアカウントでログインする。"
+    quote: "- 店番を交代するときは、前の店番担当がログアウトし"
+    message: タブレット交代時の操作手順は `opr-access-control` の手順へ移し、本文には個人別記録を守る統制と例外時の判断だけを残してください。
+    message_ja: タブレット交代時の操作手順は `opr-access-control` の手順へ移し、本文には個人別記録を守る統制と例外時の判断だけを残してください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 45
+    anchor: 付与・剥奪のたびに、`OPS` は申請日・対象の権限区分・承認者・実施日を権限変更記録に残す。承認の記録がない付与は、不正な付与として扱う。
+    quote: 付与・剥奪のたびに、`OPS` は申請日
+    message: 権限変更記録と棚卸し記録の正本または管理先を示し、各記録を同じ名前で参照できるようにしてください。
+    message_ja: 権限変更記録と棚卸し記録の正本または管理先を示し、各記録を同じ名前で参照できるようにしてください。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 15
+    anchor: "## 2. 権限・アカウント運用（棚卸し・監査ログ）"
+    quote: "## 2. 権限・アカウント運用"
+    message: "`opd-index` の差分元と同じ章見出しを使い、権限・アカウント運用の差分が対応する章を明確にしてください。"
+    message_ja: "`opd-index` の差分元と同じ章見出しを使い、権限・アカウント運用の差分が対応する章を明確にしてください。"
+  - id: F005
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理システム 運用方針・設計（権限・アカウント）"
+    quote: "# 駄菓子屋きぬや 販売管理システム 運用方針・設計（権限・アカウント）"
+    message: 公開・配布に進める場合は、未決事項の決定状況を確認し、メタ情報標準に従って承認後の状態へ更新してください。
+    message_ja: 公開・配布に進める場合は、未決事項の決定状況を確認し、メタ情報標準に従って承認後の状態へ更新してください。
+size_metrics:
+  characters: 3791
+  operations_characters: 0
+  operations_ratio: 0

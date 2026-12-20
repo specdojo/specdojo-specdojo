@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+# yaml-language-server: $schema=../../../../../../../../../specdojo-cli/docs/specdojo/schemas/v1/grade-result.schema.yaml
 version: 1
 document: specdojo:ifx-file-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/ifx-file-sample.yaml
@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 92
-graded_at: "2026-11-27T12:10:40.942Z"
-graded_by: opus-review-executor
-content_hash: 2abadbefb9b77454fc11c07915f0f435a04133223aac0d853d5a4b979c49f665
+graded_at: "2026-12-20T03:06:46.400Z"
+graded_by: sonnet-review-executor
+content_hash: 29bd4f8d3f1eebf6e35244ceac45d0c395a08a871da3b7a7c0eac9d51f5e3183
 categories:
   purpose:
     score: 100
@@ -112,6 +112,7 @@ findings:
     rule: vp-arc-conciseness
     line: 50
     anchor: "# 異常時の利用者の次の手:"
+    quote: "# 異常時の利用者の次の手:"
     message: >-
       冒頭コメント「異常時の利用者の次の手」の 51・52 行は error_handling.missing.current_tx_json（152〜157
       行）と同じ停止条件・終了コードを言い直しているため、error_handling 側に利用者の次の手を寄せ、コメントは error_handling にない取引の二重開始（53 行）の扱いだけに絞る。
@@ -123,6 +124,7 @@ findings:
     rule: vp-qe-verifiability
     line: 171
     anchor: "action: >-"
+    quote: "action: >-"
     message: >-
       malformed.sales_record_json の action（受入ケース 44・47
       行も同様）は退避と引き継ぎだけを定め、コマンドを停止するか継続するか、その際の終了コードを示していないため、current_tx_json の malformed（exit code
@@ -136,6 +138,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 154
     anchor: 「売上登録失敗（exit code 3、受付結果不明）」で停止して店主代表（PO）と開発担当（DEV）の本部受付照合へ引き継ぐ。
+    quote: 「売上登録失敗（exit code 3、受付結果不明）」で停止して
     message: >-
       sales start で rejected の控えを検出した場合にも「受付結果不明」の表示で停止するとしており、24 行の rejected の定義（未受付と確認済み）と矛盾するため、rejected
       の場合は受付結果不明を付けない表示に分けるか、表示を状態に依存しない文言にする。
@@ -147,6 +150,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 94
     anchor: "writer: 販売管理 CLI（sales complete の送信前に pending で新規生成し、本部受付応答受領・receipt-print 実行後にアトミック更新）"
+    quote: "writer: 販売管理 CLI（sales complete の送信前に pending で新規生成し"
     message: >-
       31 行の再開判定で sales add / cancel が open / pending の控えを削除するとしているが、TX-*.json の writer
       には新規生成と更新しか書かれておらず削除の主体と契機が抜けているため、writer に会計要求前の控えの削除を追記する。
@@ -156,9 +160,8 @@ findings:
   - id: F005
     severity: minor
     rule: vp-ux-language-consistency
-    line: 52
-    anchor: >-
-      # - 未解決の控えがある（sales start で pending / unknown / rejected の控えがある）: 新規取引を始めず exit code 3 で停止。店主代表と DEV が data/sales/
-      の控えを本部受付と照合して解決する。
-    message: 「店主代表と DEV」と役割名と Role code を混ぜて書いており、154・162・169 行の「店主代表（PO）と開発担当（DEV）」と表記がそろっていないため、同じ形式に統一する。
-    message_ja: 「店主代表と DEV」と役割名と Role code を混ぜて書いており、154・162・169 行の「店主代表（PO）と開発担当（DEV）」と表記がそろっていないため、同じ形式に統一する。
+    line: 73
+    anchor: "reader: 販売管理 CLI（各サブコマンド起動時の状態検証・再開判定）および店主代表・開発担当（障害時の状態照合）"
+    quote: "reader: 販売管理 CLI（各サブコマンド起動時の状態検証・再開判定）および店主代表・開発担当"
+    message: reader の「店主代表・開発担当」は Role code を付けておらず、95・154・162 行の「店主代表（PO）と開発担当（DEV）」と表記がそろっていないため、同じ形式に統一する。
+    message_ja: reader の「店主代表・開発担当」は Role code を付けておらず、95・154・162 行の「店主代表（PO）と開発担当（DEV）」と表記がそろっていないため、同じ形式に統一する。

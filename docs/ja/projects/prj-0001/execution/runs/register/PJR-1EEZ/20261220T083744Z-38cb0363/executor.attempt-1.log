@@ -1,0 +1,907 @@
+お知らせの内容判定を実装途中です。CLI 側に `files_contain` 条件を追加しましたが、updater 側は未対応で、テストと必要な検証も未実施のため、完了にはできません。変更は作業ツリーに残しています。
+
+個票の対応結果には未完了事項と CHANGELOG の文案を記録しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"内容判定の実装途中。updater 対応とテスト・検証が未完了。","handoff":["packages/update/src/notices.js の条件検証と判定を新条件に対応させる。","新規 init と相対 modeline の brief・doctor・notice list、秘密パスと symlink の除外をテストする。","変更ファイルの整形と適用される検査を実施し、実装と正規表現の動作を確認する。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md","status":"passed","summary":"個票の整形を確認。"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.178.0
+--------
+workdir: <worktree>
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, <repo:cli>, <repo:vscode>]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2929a-9d6f-7641-a533-9d6543b29d19
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-1eez-20261220t083744z-38cb0363
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-1EEZ
+  name: "modeline の移行のお知らせが、新しいリポジトリにも出る"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-1EEZ modeline の移行のお知らせが、新しいリポジトリにも出る
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-1EEZ「modeline の移行のお知らせが、新しいリポジトリにも出る」に対応する。
+
+init しただけで modeline がすでに URL のリポジトリにも yaml-modeline-schema-url-0-19 が出る。お知らせの条件にファイルの中身を見るものを足し、相対の modeline があるときだけ出す。
+
+## 2. 対象項目
+
+- `id`: PJR-1EEZ
+- `type`: issue
+- `priority`: high
+- `owner`: DEV
+- `due`: _TODO_
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- - 0.19.1 の `npm pack` の確かめ（2026-12-20、オーケストレーター）で、新しく `init --yes --provider claude` しただけのリポジトリの `orchestrator brief` に、お知らせ `yaml-modeline-schema-url-0-19` が出た。init はすでに URL の modeline を書くため、移行の `--dry-run` は 0 件だった。
+  - 原因: お知らせの条件が「`docs/specdojo/schemas/v1` が無い」かつ「`{base_path}/**/*.yaml` がある」だけで、modeline の中身を見ていない。お知らせの条件には、ファイルの中身を見るものが無い。
+  - 0.19.1 の目玉の直しのため、リリースの前に直す（indie からリリースの準備を任されている、2026-12-20）。
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- 生成された写し（commit の hook や生成のスクリプトが正本から作り直すファイル）は直さず、正本を直す。写しだけを直すと commit の時に正本の内容へ戻って変更が消え、run は統合で止まる。正本が保護された設定で直せないときは、写しも直さず、変更の案を申し送り（pipeline では報告の `handoff`）に書く。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: cli:lint-ts, lint-md-changed, cli:lint-md-changed, lint-fm-changed, cli:lint-fm-changed, lint-md, lint-fm, lint-mermaid, cli:lint-mermaid, lint-d2, cli:lint-d2, cli:test-docs, cli:test-integration, cli:validate-schema, cli:typecheck, cli:test-unit, vscode:typecheck, vscode:lint-ts, vscode:test-unit (npm run lint:ts (in cli), npm run lint:md:changed, npm run lint:md:changed (in cli), npm run lint:fm:changed, npm run lint:fm:changed (in cli), npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:mermaid (in cli), npm run lint:d2, npm run lint:d2 (in cli), npm run test:docs (in cli), npm run test:integration (in cli), npm run validate:schema (in cli), npm run typecheck (in cli), npm run test:unit (in cli), npm run typecheck (in vscode), npm run lint:ts (in vscode), npm run test:unit (in vscode)). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}]}
+</specdojo_executor_evidence>
+
+# Task repositories
+
+This task spans several repositories. The working directory is the project repository worktree. The product repositories are checked out as separate worktrees of the same task:
+
+- `cli`: <repo:cli> (environment variable `SPECDOJO_REPO_CLI`)
+- `vscode`: <repo:vscode> (environment variable `SPECDOJO_REPO_VSCODE`)
+
+Edit product files under those absolute paths (or via the environment variables); paths relative to the working directory refer to the project repository only. When reporting a product file (for example in target_coverage), write it as `<repo>:<path>` relative to that repository root, e.g. `cli:src/index.ts`. Do not commit or change Git configuration in any repository.
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票と関連する設計・共通規約を確認し、お知らせの判定と検証対象を特定します。
+exec
+/bin/bash -lc 'cat node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md' in <worktree>
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- 生成された写し（commit の hook や生成のスクリプトが正本から作り直すファイル）は直さず、正本を直す。写しだけを直すと commit の時に正本の内容へ戻って変更が消え、run は統合で止まる。正本が保護された設定で直せないときは、写しも直さず、変更の案を申し送り（pipeline では報告の `handoff`）に書く。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+---
+specdojo:
+  id: prj-0001:pjr-1eez-notice-modeline-false-positive
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: issue
+  item_status: open
+  priority: high
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-20T08:36:11Z"
+  derived_from:
+    - PJR-2SHA
+---
+
+# PJR-1EEZ modeline の移行のお知らせが、新しいリポジトリにも出る
+
+## 1. 課題内容
+
+init しただけで modeline がすでに URL のリポジトリにも yaml-modeline-schema-url-0-19 が出る。お知らせの条件にファイルの中身を見るものを足し、相対の modeline があるときだけ出す。
+
+## 2. 入力
+
+- - 0.19.1 の `npm pack` の確かめ（2026-12-20、オーケストレーター）で、新しく `init --yes --provider claude` しただけのリポジトリの `orchestrator brief` に、お知らせ `yaml-modeline-schema-url-0-19` が出た。init はすでに URL の modeline を書くため、移行の `--dry-run` は 0 件だった。
+  - 原因: お知らせの条件が「`docs/specdojo/schemas/v1` が無い」かつ「`{base_path}/**/*.yaml` がある」だけで、modeline の中身を見ていない。お知らせの条件には、ファイルの中身を見るものが無い。
+  - 0.19.1 の目玉の直しのため、リリースの前に直す（indie からリリースの準備を任されている、2026-12-20）。
+
+## 3. 影響範囲
+
+- 利用者: 0.19.1 を新しく入れた人の `orchestrator brief`・`doctor` に、することの無い移行のお知らせが出て、`notice apply` で中身の無い todo ができる。
+- 直す範囲: `src/notice/`・`docs/specdojo/schemas/v1/notice.schema.yaml`・`templates/notices/yaml-modeline-schema-url-0-19.yaml`・そのテストと、お知らせの条件を説明する文書。
+
+## 4. 対応方針
+
+- 移行のお知らせの条件（`applies_when`）に、glob に合うファイルのうち、どれかの中身が正規表現に合うことを表す条件（例: `files_contain: { glob: <glob>, pattern: <正規表現> }`。名前と形は既存の条件に合わせて決めてよい）がある。`docs/specdojo/schemas/v1/notice.schema.yaml` と `src/notice/notice.ts` の両方で使え、symlink は辿らず、`node_modules`・`.git` と秘密のファイル（`.env`・`secrets/`）は読まない。
+- お知らせ `yaml-modeline-schema-url-0-19`（`templates/notices/yaml-modeline-schema-url-0-19.yaml`）は、その条件で、先頭の modeline が `specdojo/schemas/v1/<name>.schema.yaml` を相対パスで指す YAML があるときだけ出る（`src/shared/schema-modeline.ts` の `rewriteSchemaModeline` が書き換える対象と同じ形）。
+- 新しく `init --yes --provider claude` しただけのリポジトリ（modeline がすでに URL）では、`orchestrator brief`・`doctor`・`notice list` にこのお知らせが出ない。相対の modeline の YAML が 1 つでもあるリポジトリでは出る。この 2 つをテストで確かめる。
+- 既存のお知らせと、新しい条件を使わないお知らせの判定は変わらない。
+- コマンドリファレンスなど、お知らせの条件を説明している文書があれば、新しい条件を書き足す。
+- 確かめは、足したテストと関係するテストを流す。typecheck・全体のテストは親の検証で通す。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に文案を書く（0.19.1 の modeline の移行の行に含める形でよい）。
+
+## 5. 対応結果
+
+_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+
+exec
+/bin/bash -lc "rg -n 'files_exist|files_contain|applies_when|yaml-modeline-schema-url' src/notice templates/notices docs/specdojo/schemas/v1/notice.schema.yaml src/shared/schema-modeline.ts" in <repo:cli>
+ succeeded in 0ms:
+docs/specdojo/schemas/v1/notice.schema.yaml:13:required: [id, title, versions, applies_when, summary, steps, verification, todo]
+docs/specdojo/schemas/v1/notice.schema.yaml:45:  applies_when:
+templates/notices/legacy-agent-settings-0-19.yaml:6:applies_when:
+templates/notices/records-migration-0-15.yaml:6:applies_when:
+templates/notices/register-sync-removal-0-19.yaml:8:applies_when:
+templates/notices/yaml-modeline-schema-url-0-19.yaml:2:id: yaml-modeline-schema-url-0-19
+templates/notices/yaml-modeline-schema-url-0-19.yaml:6:applies_when:
+src/notice/notice.ts:77:  applies_when: NoticeConditionGroup;
+src/notice/notice.ts:324:  const group = notice.applies_when;
+
+exec
+/bin/bash -lc 'cat src/notice/notice.ts docs/specdojo/schemas/v1/notice.schema.yaml templates/notices/yaml-modeline-schema-url-0-19.yaml src/shared/schema-modeline.ts' in <repo:cli>
+ succeeded in 0ms:
+// 版に付けて配る「移行のお知らせ」（PJR-XDAY）。
+//
+// お知らせは package の templates/notices/<id>.yaml に置き、notice.schema.yaml で検査する。
+// 当てはまるかの判定は宣言的な条件（ファイルやディレクトリの有無、ディレクトリの直下のファイル、
+// 名前の形（glob）に合うファイル、設定のキーの有無）だけで書き、
+// 配った定義から利用者の環境でコマンドを流すことはしない。起票済みかどうかは、登録簿の個票に
+// 残した印（`notice:<id>`）で見分ける。
+
+import { spawnSync } from "node:child_process";
+import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import Ajv2020Module from "ajv/dist/2020.js";
+import type { ValidateFunction } from "ajv";
+import { gitEnvironment } from "../shared/git.js";
+import { registerSyncBranchName } from "../shared/register-branch.js";
+import {
+  getProjectExecutionPath,
+  getProjectRegisterPath,
+  type SpecDojoConfig,
+  type SpecDojoProjectConfig,
+} from "../shared/specdojo-config.js";
+import { load } from "../shared/yaml.js";
+import { compareVersions } from "../update/version.js";
+
+export const NOTICES_DIRECTORY = path.join("templates", "notices");
+export const NOTICE_SCHEMA_PATH = path.join(
+  "docs",
+  "specdojo",
+  "schemas",
+  "v1",
+  "notice.schema.yaml",
+);
+
+export type NoticeCondition = {
+  path_exists?: string;
+  path_missing?: string;
+  dir_has_files?: string;
+  dir_has_direct_files?: string;
+  files_match?: string;
+  config_key_present?: string;
+  config_key_missing?: string;
+};
+
+export type NoticeConditionGroup = { all?: NoticeCondition[]; any?: NoticeCondition[] };
+
+/** `edit_config` の 1 つの操作（キーは project の設定の中の `.` 区切り）。 */
+export type NoticeConfigOperation =
+  | { move: { from: string; to: string } }
+  | { copy: { from: string; to: string } }
+  | { delete: string }
+  | { require_missing: { key: string; message: string } };
+
+/**
+ * 移行の 1 段（PJR-370Y）。流すのは `@specdojo/update` だけで、本体は示すだけ。
+ * 文字列の段は人が行う段（`manual`）として読む（後方互換）。
+ */
+export type NoticeStep =
+  | string
+  | {
+      when: "before_install" | "after_install";
+      version?: "installed" | "target";
+      description?: string;
+      run?: string[];
+      edit_config?: NoticeConfigOperation[];
+      manual?: string;
+    };
+
+export type Notice = {
+  id: string;
+  title: string;
+  versions: { min: string; below?: string };
+  /**
+   * 古い版のうちに済ませる移行（PJR-YZEV）。`specdojo update` は、この印のあるお知らせが
+   * 上げる先の版で範囲に入り、利用リポジトリに当てはまるとき、新しい版を入れる前に止まる。
+   */
+  before_update?: boolean;
+  applies_when: NoticeConditionGroup;
+  summary: string;
+  steps: NoticeStep[];
+  verification: string[];
+  todo: {
+    title: string;
+    priority?: "high" | "medium" | "low";
+    owner?: string;
+    done_criteria: string[];
+  };
+};
+
+export type NoticeProject = {
+  repoRoot: string;
+  projectId: string;
+  project: SpecDojoProjectConfig;
+};
+
+export type NoticeState = "pending" | "filed" | "not-applicable" | "out-of-version";
+
+export type NoticeEvaluation = {
+  projectId: string;
+  notice: Notice;
+  state: NoticeState;
+};
+
+/** 個票に残す印。`notice apply` が入力の行に書き、起票済みの判定に使う。 */
+export function noticeMarker(id: string): string {
+  return `notice:${id}`;
+}
+
+const MARKER_PATTERN = /`notice:([a-z0-9][a-z0-9-]*)`/gu;
+
+const Ajv2020 = Ajv2020Module.default;
+const validators = new Map<string, ValidateFunction>();
+
+function validatorFor(schemaPath: string): ValidateFunction {
+  let validate = validators.get(schemaPath);
+  if (!validate) {
+    const schema = load(readFileSync(schemaPath, "utf8")) as Record<string, unknown>;
+    validate = new Ajv2020({ allErrors: true, strict: false }).compile(schema);
+    validators.set(schemaPath, validate);
+  }
+  return validate;
+}
+
+/** package の templates/notices/*.yaml を読み、schema で検査して ID 順に返す。置き場が無ければ空。 */
+export function loadNotices(packageRoot: string): Notice[] {
+  const directory = path.join(packageRoot, NOTICES_DIRECTORY);
+  if (!existsSync(directory)) return [];
+  const files = readdirSync(directory)
+    .filter((name) => name.endsWith(".yaml"))
+    .sort();
+  if (files.length === 0) return [];
+  const schemaPath = path.join(packageRoot, NOTICE_SCHEMA_PATH);
+  if (!existsSync(schemaPath)) {
+    throw new Error(`Notice schema not found: ${schemaPath}`);
+  }
+  const validate = validatorFor(schemaPath);
+  const problems: string[] = [];
+  const notices: Notice[] = [];
+  for (const file of files) {
+    const filePath = path.join(directory, file);
+    let data: unknown;
+    try {
+      data = load(readFileSync(filePath, "utf8"));
+    } catch (error) {
+      problems.push(`${filePath}: invalid YAML: ${(error as Error).message}`);
+      continue;
+    }
+    if (!validate(data)) {
+      for (const error of validate.errors ?? []) {
+        problems.push(`${filePath}: ${error.instancePath || "/"} ${error.message ?? "is invalid"}`);
+      }
+      continue;
+    }
+    const notice = data as Notice;
+    if (`${notice.id}.yaml` !== file) {
+      problems.push(`${filePath}: id "${notice.id}" must match the file name`);
+      continue;
+    }
+    notices.push(notice);
+  }
+  if (problems.length > 0) {
+    throw new Error(`Invalid migration notice definitions:\n  ${problems.join("\n  ")}`);
+  }
+  return notices;
+}
+
+/** 動いている specdojo の版がお知らせの版の範囲に入るか。 */
+export function noticeVersionApplies(notice: Notice, version: string): boolean {
+  if (compareVersions(version, notice.versions.min) < 0) return false;
+  return notice.versions.below === undefined || compareVersions(version, notice.versions.below) < 0;
+}
+
+function placeholderValues(project: NoticeProject): Record<string, string | undefined> {
+  return {
+    project_id: project.projectId,
+    base_path: project.project.base_path?.trim() || ".",
+    execution_path: getProjectExecutionPath(project.project),
+    project_register_path: getProjectRegisterPath(project.project),
+  };
+}
+
+/** `{execution_path}` などを project の値に置き換える。値の無い置き換えがあれば undefined。 */
+export function expandNoticeText(text: string, project: NoticeProject): string | undefined {
+  const values = placeholderValues(project);
+  let unresolved = false;
+  const expanded = text.replace(/\{([a-z_]+)\}/gu, (whole, key: string) => {
+    if (!(key in values)) return whole;
+    const value = values[key];
+    if (value === undefined) {
+      unresolved = true;
+      return whole;
+    }
+    return value;
+  });
+  return unresolved ? undefined : expanded;
+}
+
+/** 説明や手順の文に使う置き換え。値の無いものは元の `{...}` のまま残す。 */
+function expandForDisplay(text: string, project: NoticeProject): string {
+  return expandNoticeText(text, project) ?? text;
+}
+
+function resolveConditionPath(template: string, project: NoticeProject): string | undefined {
+  const expanded = expandNoticeText(template, project);
+  if (expanded === undefined) return undefined;
+  const root = path.resolve(project.repoRoot);
+  const resolved = path.resolve(root, expanded);
+  const relative = path.relative(root, resolved);
+  if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+    throw new Error(`Notice path is outside the repository: ${template} -> ${resolved}`);
+  }
+  return resolved;
+}
+
+function hasRegularFile(directory: string): boolean {
+  if (!existsSync(directory) || !lstatSync(directory).isDirectory()) return false;
+  // symlink は辿らない。配った定義の条件で、リポジトリの外を読みに行かないため。
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isFile()) return true;
+    if (entry.isDirectory() && hasRegularFile(path.join(directory, entry.name))) return true;
+  }
+  return false;
+}
+
+function hasDirectRegularFile(directory: string): boolean {
+  if (!existsSync(directory) || !lstatSync(directory).isDirectory()) return false;
+  return readdirSync(directory, { withFileTypes: true }).some((entry) => entry.isFile());
+}
+
+/** 1 つの区切りの glob（`*`・`?`・`[...]`）を正規表現にする。`/` はまたがない。 */
+function globSegmentPattern(segment: string): RegExp {
+  let source = "";
+  for (let index = 0; index < segment.length; index += 1) {
+    const char = segment[index] as string;
+    if (char === "*") source += "[^/]*";
+    else if (char === "?") source += "[^/]";
+    else if (char === "[") {
+      const end = segment.indexOf("]", index + 2);
+      if (end < 0) {
+        source += "\\[";
+        continue;
+      }
+      const body = segment.slice(index + 1, end);
+      const negated = body.startsWith("!");
+      const members = (negated ? body.slice(1) : body).replace(/[\\\]^]/gu, "\\$&");
+      source += `[${negated ? "^" : ""}${members}]`;
+      index = end;
+    } else source += char.replace(/[.+^${}()|\\\]]/gu, "\\$&");
+  }
+  return new RegExp(`^${source}$`, "u");
+}
+
+/**
+ * glob（区切りごとの `*`・`?`・`[...]` と、任意の深さの `**`）に合う普通のファイルがあるか。
+ * symlink は辿らない。
+ */
+function hasMatchingFile(directory: string, segments: readonly string[]): boolean {
+  if (segments.length === 0) return false;
+  if (!existsSync(directory) || !lstatSync(directory).isDirectory()) return false;
+  const [head, ...rest] = segments as [string, ...string[]];
+  const entries = readdirSync(directory, { withFileTypes: true });
+  if (head === "**") {
+    if (hasMatchingFile(directory, rest)) return true;
+    return entries.some(
+      (entry) => entry.isDirectory() && hasMatchingFile(path.join(directory, entry.name), segments),
+    );
+  }
+  const pattern = globSegmentPattern(head);
+  return entries.some((entry) => {
+    if (!pattern.test(entry.name)) return false;
+    if (rest.length === 0) return entry.isFile();
+    return entry.isDirectory() && hasMatchingFile(path.join(directory, entry.name), rest);
+  });
+}
+
+/** glob の前の、ワイルドカードを含まない区切りまでを置き場とし、残りを glob の区切りとする。 */
+function splitGlob(template: string): { base: string; segments: string[] } {
+  const parts = template.split("/");
+  const first = parts.findIndex((part) => /[*?[]/u.test(part));
+  if (first < 0) return { base: parts.slice(0, -1).join("/") || ".", segments: parts.slice(-1) };
+  return { base: parts.slice(0, first).join("/") || ".", segments: parts.slice(first) };
+}
+
+function hasConfigKey(project: SpecDojoProjectConfig, key: string): boolean {
+  let current: unknown = project;
+  for (const part of key.split(".")) {
+    if (typeof current !== "object" || current === null || Array.isArray(current)) return false;
+    current = (current as Record<string, unknown>)[part];
+  }
+  return current !== undefined;
+}
+
+export function evaluateNoticeCondition(
+  condition: NoticeCondition,
+  project: NoticeProject,
+): boolean {
+  if (condition.config_key_present !== undefined) {
+    return hasConfigKey(project.project, condition.config_key_present);
+  }
+  if (condition.config_key_missing !== undefined) {
+    return !hasConfigKey(project.project, condition.config_key_missing);
+  }
+  if (condition.files_match !== undefined) {
+    const { base, segments } = splitGlob(condition.files_match);
+    const directory = resolveConditionPath(base, project);
+    if (directory === undefined) return false;
+    return hasMatchingFile(directory, segments);
+  }
+  const template =
+    condition.path_exists ??
+    condition.path_missing ??
+    condition.dir_has_files ??
+    condition.dir_has_direct_files;
+  if (template === undefined) return false;
+  // 置き換えの値が無い（登録簿の置き場が無いなど）ときは、どの条件も当てはまらないとみなす。
+  const target = resolveConditionPath(template, project);
+  if (target === undefined) return false;
+  if (condition.path_exists !== undefined) return existsSync(target);
+  if (condition.path_missing !== undefined) return !existsSync(target);
+  if (condition.dir_has_direct_files !== undefined) return hasDirectRegularFile(target);
+  return hasRegularFile(target);
+}
+
+export function noticeConditionsApply(notice: Notice, project: NoticeProject): boolean {
+  const group = notice.applies_when;
+  if (group.all) return group.all.every((condition) => evaluateNoticeCondition(condition, project));
+  if (group.any) return group.any.some((condition) => evaluateNoticeCondition(condition, project));
+  return false;
+}
+
+function collectMarkers(content: string, into: Set<string>): void {
+  for (const match of content.matchAll(MARKER_PATTERN)) into.add(match[1] as string);
+}
+
+function scanMarkdownFiles(directory: string, into: Set<string>): void {
+  if (!existsSync(directory) || !lstatSync(directory).isDirectory()) return;
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const entryPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name !== "generated") scanMarkdownFiles(entryPath, into);
+    } else if (
+      entry.isFile() &&
+      /^pjr-.*\.md$/u.test(entry.name) &&
+      entry.name !== "pjr-index.md"
+    ) {
+      collectMarkers(readFileSync(entryPath, "utf8"), into);
+    }
+  }
+}
+
+/**
+ * 登録簿の個票に残した印から、起票済みのお知らせ ID を集める。
+ * 同期の専用ブランチを使う project では、作業ツリーへまだ届いていない個票もあるため、
+ * ローカルにある同期ブランチとその追跡ブランチの登録簿も `git grep` で読む。
+ */
+export function filedNoticeIds(project: NoticeProject): Set<string> {
+  const ids = new Set<string>();
+  const registerPath = getProjectRegisterPath(project.project);
+  if (!registerPath) return ids;
+  scanMarkdownFiles(path.resolve(project.repoRoot, registerPath), ids);
+  const sync = registerSyncBranchName(project.projectId, project.project);
+  if (!sync) return ids;
+  // ローカルの同期ブランチと、`git fetch` で取り込んだ追跡ブランチの両方を読む。完全な ref 名で
+  // 渡し、設定のブランチ名が `-` で始まっても git の option と取り違えないようにする。
+  for (const ref of [`refs/heads/${sync.branch}`, `refs/remotes/${sync.remote}/${sync.branch}`]) {
+    const verified = spawnSync("git", ["rev-parse", "--verify", "--quiet", ref], {
+      cwd: project.repoRoot,
+      encoding: "utf8",
+      env: gitEnvironment(),
+    });
+    if (verified.status !== 0) continue;
+    const result = spawnSync(
+      "git",
+      ["grep", "-h", "-o", "-E", "`notice:[a-z0-9][a-z0-9-]*`", ref, "--", registerPath],
+      { cwd: project.repoRoot, encoding: "utf8", env: gitEnvironment() },
+    );
+    // 一致が無いとき（status 1）は何も足さない。
+    if (result.status === 0) collectMarkers(result.stdout, ids);
+  }
+  return ids;
+}
+
+/** 設定の project を ID 順に並べる。`projectId` を渡すとその project だけ。 */
+export function noticeProjects(
+  repoRoot: string,
+  config: SpecDojoConfig,
+  projectId?: string,
+): NoticeProject[] {
+  if (projectId !== undefined) {
+    const project = config.projects[projectId];
+    if (!project) throw new Error(`Unknown project: ${projectId}`);
+    return [{ repoRoot, projectId, project }];
+  }
+  return Object.keys(config.projects)
+    .sort()
+    .map((id) => ({
+      repoRoot,
+      projectId: id,
+      project: config.projects[id] as SpecDojoProjectConfig,
+    }));
+}
+
+/** project ごとに各お知らせの状態を決める。 */
+export function evaluateNotices(
+  notices: readonly Notice[],
+  projects: readonly NoticeProject[],
+  version: string,
+): NoticeEvaluation[] {
+  const evaluations: NoticeEvaluation[] = [];
+  for (const project of projects) {
+    const filed = filedNoticeIds(project);
+    for (const notice of notices) {
+      let state: NoticeState;
+      if (!noticeVersionApplies(notice, version)) state = "out-of-version";
+      else if (filed.has(notice.id)) state = "filed";
+      else if (!noticeConditionsApply(notice, project)) state = "not-applicable";
+      else state = "pending";
+      evaluations.push({ projectId: project.projectId, notice, state });
+    }
+  }
+  return evaluations;
+}
+
+export function pendingNotices(evaluations: readonly NoticeEvaluation[]): NoticeEvaluation[] {
+  return evaluations.filter((evaluation) => evaluation.state === "pending");
+}
+
+/** `doctor`・`update` で出す、当てはまるお知らせの一覧。無ければ空文字。 */
+export function formatPendingNotices(evaluations: readonly NoticeEvaluation[]): string {
+  const pending = pendingNotices(evaluations);
+  if (pending.length === 0) return "";
+  const lines = ["Migration notices that apply to your projects:"];
+  for (const { projectId, notice } of pending) {
+    lines.push(`  - ${projectId}: ${notice.id} — ${notice.title}`);
+  }
+  const projectIds = [...new Set(pending.map((evaluation) => evaluation.projectId))];
+  lines.push("To file them as todo items in the project's register:");
+  for (const projectId of projectIds) {
+    lines.push(`  npx specdojo notice apply --project ${projectId} --dry-run`);
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+/** `specdojo update` を入れる前に止める、古い版のうちに済ませる移行。 */
+export type BeforeUpdateNotice = { project: NoticeProject; notice: Notice };
+
+/**
+ * `before_update` のお知らせのうち、今の版では範囲の外で上げる先の版で範囲に入り、project に
+ * 当てはまるものを返す（PJR-YZEV）。起票済みでも、当てはまる（移行を終えていない）うちは返す。
+ * 今の版で既に範囲に入るお知らせは、上げる前に止めても直らないため返さない。
+ */
+export function beforeUpdateNotices(
+  notices: readonly Notice[],
+  projects: readonly NoticeProject[],
+  currentVersion: string,
+  targetVersion: string,
+): BeforeUpdateNotice[] {
+  const found: BeforeUpdateNotice[] = [];
+  for (const project of projects) {
+    for (const notice of notices) {
+      if (!notice.before_update) continue;
+      if (!noticeVersionApplies(notice, targetVersion)) continue;
+      if (noticeVersionApplies(notice, currentVersion)) continue;
+      if (noticeConditionsApply(notice, project)) found.push({ project, notice });
+    }
+  }
+  return found;
+}
+
+/** update が止まるときに示す、移行の手順と確かめ方。無ければ空文字。 */
+export function formatBeforeUpdateNotices(
+  found: readonly BeforeUpdateNotice[],
+  currentVersion: string,
+  targetVersion: string,
+): string {
+  if (found.length === 0) return "";
+  const lines = [
+    `Migrations to finish with specdojo ${currentVersion} before installing ${targetVersion}:`,
+  ];
+  for (const { project, notice } of found) {
+    const expand = (text: string) => singleLine(expandForDisplay(text, project));
+    lines.push("", `== ${project.projectId}: ${notice.id} — ${expand(notice.title)}`);
+    lines.push(expand(notice.summary));
+    lines.push("Steps:");
+    notice.steps.forEach((step, index) =>
+      lines.push(`  ${index + 1}. ${expand(noticeStepText(step))}`),
+    );
+    lines.push("Verify:");
+    for (const line of notice.verification) lines.push(`  - ${expand(line)}`);
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+const STEP_PHASE_LABEL: Record<"before_install" | "after_install", string> = {
+  before_install: "入れる前・今の版",
+  after_install: "入れた後・新しい版",
+};
+
+function configOperationText(operation: NoticeConfigOperation): string {
+  if ("move" in operation) return `\`${operation.move.from}\` → \`${operation.move.to}\``;
+  if ("copy" in operation) return `\`${operation.copy.from}\` を \`${operation.copy.to}\` へ写す`;
+  if ("delete" in operation) return `\`${operation.delete}\` を消す`;
+  return `\`${operation.require_missing.key}\` があれば止まる`;
+}
+
+/**
+ * 段を示す文にする（PJR-370Y）。文字列の段はそのまま、`run` は流すコマンド、`edit_config` は
+ * 設定の書き換え、`manual` は人が行うことを、流す時を添えて返す。置き換え（`{project_id}` など）は
+ * 呼び出し側で行う。
+ */
+export function noticeStepText(step: NoticeStep): string {
+  if (typeof step === "string") return step;
+  const phase = STEP_PHASE_LABEL[step.when];
+  const description = step.description ? `${step.description} ` : "";
+  if (step.run) {
+    return `[${phase}] ${description}\`npx specdojo ${step.run.join(" ")}\` を流す。`;
+  }
+  if (step.edit_config) {
+    return `[設定の書き換え] ${description}（\`.specdojo/specdojo.config.json\` の project の設定: ${step.edit_config.map(configOperationText).join("、")}）`;
+  }
+  return `[${step.when === "before_install" ? "入れる前" : "入れた後"}・人が行う] ${step.manual ?? ""}`;
+}
+
+function tableCell(text: string): string {
+  return text.replace(/\s+/gu, " ").trim().replaceAll("|", "\\|");
+}
+
+function singleLine(text: string): string {
+  return text.replace(/\s+/gu, " ").trim();
+}
+
+/** `register add --batch` の 1 項目（snake_case のキー）を組み立てる。 */
+export function noticeBatchItem(
+  notice: Notice,
+  project: NoticeProject,
+  version: string,
+): Record<string, unknown> {
+  const expand = (text: string) => expandForDisplay(text, project);
+  const criteria = [...notice.todo.done_criteria, ...notice.verification].map(
+    (line) => `- ${singleLine(expand(line))}`,
+  );
+  const rows = notice.steps.map(
+    (step, index) => `| ${index + 1} | ${tableCell(expand(noticeStepText(step)))} | - | open | - |`,
+  );
+  return {
+    type: "todo",
+    title: singleLine(expand(notice.todo.title)),
+    topic: `notice-${notice.id}`,
+    description: singleLine(expand(notice.summary)),
+    priority: notice.todo.priority ?? "medium",
+    ...(notice.todo.owner ? { owner: notice.todo.owner } : {}),
+    input: [
+      `specdojo ${version} の移行のお知らせ \`${noticeMarker(notice.id)}\` から起票した（この印で同じお知らせを 2 回は起票しない）`,
+    ],
+    sections: {
+      完了条件: `${criteria.join("\n")}\n`,
+      作業内容: [
+        "| No  | 作業 | 担当 | 状態 | メモ |",
+        "| --- | ---- | ---- | ---- | ---- |",
+        ...rows,
+        "",
+      ].join("\n"),
+    },
+  };
+}
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SpecDojo Migration Notice
+description: >-
+  A migration notice shipped in the npm package under templates

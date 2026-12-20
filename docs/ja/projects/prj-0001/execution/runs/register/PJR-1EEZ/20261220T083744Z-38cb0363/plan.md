@@ -72,4 +72,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 前回の作業ツリーの変更（CLI 側の `files_contain`）を引き継ぎ、残りを終える。1 つ目は、`packages/update/src/notices.js` の条件の検証と判定を `files_contain` に対応させること（CLI と同じ意味、同じ除外）。2 つ目は、新しく init しただけのリポジトリでは出ず相対の modeline があると出ること、秘密のパスと symlink を読まないことのテストを足すこと。3 つ目は、変えたファイルを整え、関係するテストを流すこと。`packages/update/package.json` の版は変えない（オーケストレーターがリリースで上げる）。終えたら complete で終える。
 
+## 再開の指示（2026-12-20T08:51:33.928Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の lint:ts で、`tests/src/notice/notice.test.ts` の 26 行目の `import()` の型注釈がエラー（`@typescript-eslint/consistent-type-imports`）になった。ファイルの先頭の `import type` に直す。ほかの変更は済んでいるので、これを直して `npx eslint tests/src/notice/notice.test.ts` と関係するテストを通し、complete で終える。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

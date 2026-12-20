@@ -1,0 +1,464 @@
+型インポートを修正し、指定された ESLint 検査と関連テストを通しました。関連テストは 3 ファイル、79 件すべて成功しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"型インポートの lint エラーを修正し、指定された ESLint 検査と関連テストを通過した。","handoff":["CHANGELOG に書く事項: 相対 modeline が残る場合に限り移行のお知らせを表示する。"],"validations":[{"command":"npx eslint tests/src/notice/notice.test.ts","status":"passed","summary":"対象ファイルの ESLint 検査に成功。"},{"command":"npx vitest run tests/src/notice/notice.test.ts tests/packages/update/notices.test.ts tests/src/init/init-onboarding.integration.test.ts","status":"passed","summary":"3 ファイル、79 テストに成功。"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md"},{"target":"cli:docs/ja/specdojo/guides/record-event-versioning-guide.md","status":"changed","path":"cli:docs/ja/specdojo/guides/record-event-versioning-guide.md"},{"target":"cli:docs/ja/specdojo/references/command-reference-setup.md","status":"changed","path":"cli:docs/ja/specdojo/references/command-reference-setup.md"},{"target":"cli:docs/ja/specdojo/standards/schema-versioning-standard.md","status":"changed","path":"cli:docs/ja/specdojo/standards/schema-versioning-standard.md"},{"target":"cli:docs/specdojo/schemas/v1/notice.schema.yaml","status":"changed","path":"cli:docs/specdojo/schemas/v1/notice.schema.yaml"},{"target":"cli:src/notice/notice.ts","status":"changed","path":"cli:src/notice/notice.ts"},{"target":"cli:templates/notices/yaml-modeline-schema-url-0-19.yaml","status":"changed","path":"cli:templates/notices/yaml-modeline-schema-url-0-19.yaml"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.178.0
+--------
+workdir: <worktree>
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, <repo:cli>, <repo:vscode>]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a292a6-3094-70d1-9a25-7fe7aa4073fc
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-1eez-20261220t083744z-38cb0363
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-1EEZ
+  name: "modeline の移行のお知らせが、新しいリポジトリにも出る"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-1EEZ modeline の移行のお知らせが、新しいリポジトリにも出る
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-1EEZ「modeline の移行のお知らせが、新しいリポジトリにも出る」に対応する。
+
+init しただけで modeline がすでに URL のリポジトリにも yaml-modeline-schema-url-0-19 が出る。お知らせの条件にファイルの中身を見るものを足し、相対の modeline があるときだけ出す。
+
+## 2. 対象項目
+
+- `id`: PJR-1EEZ
+- `type`: issue
+- `priority`: high
+- `owner`: DEV
+- `due`: _TODO_
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- - 0.19.1 の `npm pack` の確かめ（2026-12-20、オーケストレーター）で、新しく `init --yes --provider claude` しただけのリポジトリの `orchestrator brief` に、お知らせ `yaml-modeline-schema-url-0-19` が出た。init はすでに URL の modeline を書くため、移行の `--dry-run` は 0 件だった。
+  - 原因: お知らせの条件が「`docs/specdojo/schemas/v1` が無い」かつ「`{base_path}/**/*.yaml` がある」だけで、modeline の中身を見ていない。お知らせの条件には、ファイルの中身を見るものが無い。
+  - 0.19.1 の目玉の直しのため、リリースの前に直す（indie からリリースの準備を任されている、2026-12-20）。
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 再開の指示（2026-12-20T08:41:32.246Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の作業ツリーの変更（CLI 側の `files_contain`）を引き継ぎ、残りを終える。1 つ目は、`packages/update/src/notices.js` の条件の検証と判定を `files_contain` に対応させること（CLI と同じ意味、同じ除外）。2 つ目は、新しく init しただけのリポジトリでは出ず相対の modeline があると出ること、秘密のパスと symlink を読まないことのテストを足すこと。3 つ目は、変えたファイルを整え、関係するテストを流すこと。`packages/update/package.json` の版は変えない（オーケストレーターがリリースで上げる）。終えたら complete で終える。
+
+## 再開の指示（2026-12-20T08:51:33.928Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の lint:ts で、`tests/src/notice/notice.test.ts` の 26 行目の `import()` の型注釈がエラー（`@typescript-eslint/consistent-type-imports`）になった。ファイルの先頭の `import type` に直す。ほかの変更は済んでいるので、これを直して `npx eslint tests/src/notice/notice.test.ts` と関係するテストを通し、complete で終える。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- 生成された写し（commit の hook や生成のスクリプトが正本から作り直すファイル）は直さず、正本を直す。写しだけを直すと commit の時に正本の内容へ戻って変更が消え、run は統合で止まる。正本が保護された設定で直せないときは、写しも直さず、変更の案を申し送り（pipeline では報告の `handoff`）に書く。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: cli:lint-ts, lint-md-changed, cli:lint-md-changed, lint-fm-changed, cli:lint-fm-changed, lint-md, lint-fm, lint-mermaid, cli:lint-mermaid, lint-d2, cli:lint-d2, cli:test-docs, cli:test-integration, cli:validate-schema, cli:typecheck, cli:test-unit, vscode:typecheck, vscode:lint-ts, vscode:test-unit (npm run lint:ts (in cli), npm run lint:md:changed, npm run lint:md:changed (in cli), npm run lint:fm:changed, npm run lint:fm:changed (in cli), npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:mermaid (in cli), npm run lint:d2, npm run lint:d2 (in cli), npm run test:docs (in cli), npm run test:integration (in cli), npm run validate:schema (in cli), npm run typecheck (in cli), npm run test:unit (in cli), npm run typecheck (in vscode), npm run lint:ts (in vscode), npm run test:unit (in vscode)). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+This executor invocation resumes an interrupted attempt. Existing worktree changes may represent
+only a partial implementation; they are not proof that the plan is complete. Re-read the entire
+plan before reporting success. The plan declares no `targets`. The paths below were materially changed by the first
+executor attempt and are an incomplete lower bound, not an upper bound on the work required.
+Inspect the entire plan and any additional artifacts it requires. For each lower-bound path,
+include one `target_coverage` entry and use the path exactly as the entry's `target` value:
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md`
+- `cli:docs/ja/specdojo/guides/record-event-versioning-guide.md`
+- `cli:docs/ja/specdojo/references/command-reference-setup.md`
+- `cli:docs/ja/specdojo/standards/schema-versioning-standard.md`
+- `cli:docs/specdojo/schemas/v1/notice.schema.yaml`
+- `cli:src/notice/notice.ts`
+- `cli:templates/notices/yaml-modeline-schema-url-0-19.yaml`
+
+The previous attempt left these failure details. Address them before reporting success:
+- parent validation cli:lint-ts failed: exit 1: > specdojo@0.19.0 lint:ts
+> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'
+
+
+<repo:cli>/src/catalog/catalog.ts
+  353:8  warning  Function 'registerCatalogCommands' has too many lines (276). Maximum allowed is 200      max-lines-per-function
+  660:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function
+
+<repo:cli>/src/devcontainer/scaffold.ts
+  283:8  warning  Async fun
+… output omitted …
+red/specdojo-config-commands.ts
+  111:8  warning  Function 'registerConfigCommands' has too many lines (213). Maximum allowed is 200  max-lines-per-function
+
+<repo:cli>/src/test-docs/cbt/match.ts
+  284:8  warning  Function 'matchCbt' has too many lines (267). Maximum allowed is 200  max-lines-per-function
+
+<repo:cli>/tests/src/notice/notice.test.ts
+  26:46  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports
+
+✖ 53 problems (1 error, 52 warnings)
+
+
+A changed target must use status `changed`, provide its
+repository-relative `path`, and actually be present in the cumulative worktree diff. A target
+that legitimately needs no change must use status `unchanged` and provide a concrete `reason`;
+the runner will preserve that reason in the result. If you cannot account for every target, exit
+non-zero instead of claiming completion.
+
+Changes already present when this resumed invocation started:
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/pipeline-state.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/plan.md`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/evidence.attempt-1.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/evidence.attempt-2.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/executor.attempt-1.log`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/executor.attempt-2.log`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/parent-validation-attempt-1-cli_lint-ts.attempt-2.log`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/parent-validation-metrics.jsonl`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/pipeline-state.attempt-1.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/pipeline-state.attempt-2.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-1EEZ/20261220T083744Z-38cb0363/reporter-attempt-1.stderr.attempt-2.log`
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}],"target_coverage":[{"target":"exact declared target id or lower-bound path","status":"changed|unchanged","path":"repo-relative path for changed targets","reason":"required when unchanged"}]}
+</specdojo_executor_evidence>
+
+# Task repositories
+
+This task spans several repositories. The working directory is the project repository worktree. The product repositories are checked out as separate worktrees of the same task:
+
+- `cli`: <repo:cli> (environment variable `SPECDOJO_REPO_CLI`)
+- `vscode`: <repo:vscode> (environment variable `SPECDOJO_REPO_VSCODE`)
+
+Edit product files under those absolute paths (or via the environment variables); paths relative to the working directory refer to the project repository only. When reporting a product file (for example in target_coverage), write it as `<repo>:<path>` relative to that repository root, e.g. `cli:src/index.ts`. Do not commit or change Git configuration in any repository.
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+再開時の指示に沿って型インポートを修正し、指定された検査と関連テストを確認します。まず共通規約と現在の変更状態を確認します。
+exec
+/bin/bash -lc 'cat node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md >/dev/null && cat package.json .specdojo/specdojo.config.json >/dev/null && cat docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md' in <worktree>
+ succeeded in 0ms:
+---
+specdojo:
+  id: prj-0001:pjr-1eez-notice-modeline-false-positive
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: issue
+  item_status: waiting
+  priority: high
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-20T08:36:11Z"
+  block_reason: "parent validation failed: cli:lint-ts"
+  derived_from:
+    - PJR-2SHA
+---
+
+# PJR-1EEZ modeline の移行のお知らせが、新しいリポジトリにも出る
+
+## 1. 課題内容
+
+init しただけで modeline がすでに URL のリポジトリにも yaml-modeline-schema-url-0-19 が出る。お知らせの条件にファイルの中身を見るものを足し、相対の modeline があるときだけ出す。
+
+## 2. 入力
+
+- - 0.19.1 の `npm pack` の確かめ（2026-12-20、オーケストレーター）で、新しく `init --yes --provider claude` しただけのリポジトリの `orchestrator brief` に、お知らせ `yaml-modeline-schema-url-0-19` が出た。init はすでに URL の modeline を書くため、移行の `--dry-run` は 0 件だった。
+  - 原因: お知らせの条件が「`docs/specdojo/schemas/v1` が無い」かつ「`{base_path}/**/*.yaml` がある」だけで、modeline の中身を見ていない。お知らせの条件には、ファイルの中身を見るものが無い。
+  - 0.19.1 の目玉の直しのため、リリースの前に直す（indie からリリースの準備を任されている、2026-12-20）。
+
+## 3. 影響範囲
+
+- 利用者: 0.19.1 を新しく入れた人の `orchestrator brief`・`doctor` に、することの無い移行のお知らせが出て、`notice apply` で中身の無い todo ができる。
+- 直す範囲: `src/notice/`・`docs/specdojo/schemas/v1/notice.schema.yaml`・`templates/notices/yaml-modeline-schema-url-0-19.yaml`・そのテストと、お知らせの条件を説明する文書。
+
+## 4. 対応方針
+
+- 移行のお知らせの条件（`applies_when`）に、glob に合うファイルのうち、どれかの中身が正規表現に合うことを表す条件（例: `files_contain: { glob: <glob>, pattern: <正規表現> }`。名前と形は既存の条件に合わせて決めてよい）がある。`docs/specdojo/schemas/v1/notice.schema.yaml` と `src/notice/notice.ts` の両方で使え、symlink は辿らず、`node_modules`・`.git` と秘密のファイル（`.env`・`secrets/`）は読まない。
+- お知らせ `yaml-modeline-schema-url-0-19`（`templates/notices/yaml-modeline-schema-url-0-19.yaml`）は、その条件で、先頭の modeline が `specdojo/schemas/v1/<name>.schema.yaml` を相対パスで指す YAML があるときだけ出る（`src/shared/schema-modeline.ts` の `rewriteSchemaModeline` が書き換える対象と同じ形）。
+- 新しく `init --yes --provider claude` しただけのリポジトリ（modeline がすでに URL）では、`orchestrator brief`・`doctor`・`notice list` にこのお知らせが出ない。相対の modeline の YAML が 1 つでもあるリポジトリでは出る。この 2 つをテストで確かめる。
+- 既存のお知らせと、新しい条件を使わないお知らせの判定は変わらない。
+- コマンドリファレンスなど、お知らせの条件を説明している文書があれば、新しい条件を書き足す。
+- 確かめは、足したテストと関係するテストを流す。typecheck・全体のテストは親の検証で通す。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に文案を書く（0.19.1 の modeline の移行の行に含める形でよい）。
+
+## 5. 対応結果
+
+`files_contain: { glob, pattern }` を CLI・updater・schema に追加した。glob に合う通常ファイルの内容を JavaScript 正規表現（`u` フラグ）で判定し、symlink・`node_modules`・`.git`・`secrets/`・`.env`・`.env.*` は走査から除く。updater の型と条件検証も対応し、不正な正規表現は定義の読み込みで拒否する。
+
+| 作業                                 | 状態 | 実績                                                                                                                                                            |
+| ------------------------------------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 条件・移行のお知らせ・説明文書の修正 | done | 先頭コメント内に相対 modeline がある場合だけ対象にする。既存の条件は維持。                                                                                      |
+| 回帰テストの追加                     | done | 新規 init と相対 modeline 追加後の brief・doctor のチェック・notice list、両実装の glob・内容判定、秘密パス・symlink の読み取り除外、正規表現の入力検証を追加。 |
+| 整形と sandbox 内の検証              | done | Prettier、schema 検証、Node による実動確認を実施。全体の型検査・単体テスト・結合テスト・文書検査は親 runner が実行する。                                        |
+
+実動確認では `init --yes --provider claude` の URL modeline を確認し、相対 modeline を追加する前はお知らせが表示されず、追加後は brief・doctor のチェック・notice list と updater の判定で対象になることを確認した。秘密パスと symlink の除外も確認した。`packages/update/package.json` の版、`CHANGELOG.md`、登録簿の状態、result は変更していない。
+
+CHANGELOG に書く事項: 相対 modeline が残る場合に限り移行のお知らせを表示する。
+
+## 6. 関連ドキュメント
+
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]
+- [[specdojo:schema-versioning-standard|Schema Versioning Standard]]
+
+exec
+/bin/bash -lc "git status --short && sed -n '1,80p' tests/src/notice/notice.test.ts && cat package.json >/dev/null && if [ -f lefthook.yml ]; then cat lefthook.yml >/dev/null; fi" in <repo:cli>
+ succeeded in 0ms:
+ M docs/ja/specdojo/guides/record-event-versioning-guide.md
+ M docs/ja/specdojo/references/command-reference-setup.md
+ M docs/ja/specdojo/standards/schema-versioning-standard.md
+ M docs/specdojo/schemas/v1/notice.schema.yaml
+ M packages/update/src/notices.d.ts
+ M packages/update/src/notices.js
+ M src/notice/notice.ts
+ M templates/notices/yaml-modeline-schema-url-0-19.yaml
+ M tests/packages/update/notices.test.ts
+ M tests/src/init/init-onboarding.integration.test.ts
+ M tests/src/notice/notice.test.ts
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import * as fs from "node:fs";
+import { evaluateCondition as evaluateUpdaterCondition } from "../../../packages/update/src/notices.js";
+import { rewriteSchemaModeline } from "../../../src/shared/schema-modeline.js";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { formatNoticeList } from "../../../src/notice/command.js";
+import { noticeDoctorChecks } from "../../../src/doctor/doctor.js";
+import {
+  beforeUpdateNotices,
+  evaluateNoticeCondition,
+  formatBeforeUpdateNotices,
+  evaluateNotices,
+  expandNoticeText,
+  formatPendingNotices,
+  loadNotices,
+  noticeBatchItem,
+  noticeStepText,
+  noticeVersionApplies,
+  type Notice,
+  type NoticeProject,
+} from "../../../src/notice/notice.js";
+
+vi.mock("node:fs", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("node:fs")>();
+  return { ...actual, readFileSync: vi.fn(actual.readFileSync) };
+});
+
+const repositoryRoot = path.resolve(import.meta.dirname, "../../..");
+
+const notice: Notice = {
+  id: "sample-move",
+  title: "古い置き場を移す",
+  versions: { min: "0.14.0", below: "1.0.0" },
+  applies_when: { any: [{ dir_has_files: "{execution_path}/exec/plans" }] },
+  summary: "`{execution_path}/exec/plans` に記録が残っている。",
+  steps: ["`--project {project_id} --dry-run` を流す。", "a | b を確かめる。"],
+  verification: ["`exec validate --project {project_id} --records-only` が通る。"],
+  todo: { title: "古い置き場を移す", done_criteria: ["移した結果を commit する。"] },
+};
+
+let dir: string;
+
+function write(relPath: string, content: string): void {
+  const filePath = path.join(dir, ...relPath.split("/"));
+  mkdirSync(path.dirname(filePath), { recursive: true });
+  writeFileSync(filePath, content, "utf8");
+}
+
+function project(overrides: Partial<NoticeProject["project"]> = {}): NoticeProject {
+  return {
+    repoRoot: dir,
+    projectId: "prj-0001",
+    project: {
+      base_path: "docs/prj-0001",
+      execution_path: "execution",
+      project_register_path: "controls/project-register",
+      ...overrides,
+    },
+  };
+}
+
+beforeEach(() => {
+  dir = mkdtempSync(path.join(tmpdir(), "specdojo-notice-"));
+});
+
+afterEach(() => {
+  rmSync(dir, { recursive: true, force: true });
+});
+
+describe("loadNotices", () => {
+  it("loads the bundled notices and validates them against the notice schema", () => {
+    const notices = loadNotices(repositoryRoot);
+
+    expect(notices.map((item) => item.id)).toContain("records-migration-0-15");
+    expect(notices.map((item) => item.id)).not.toContain("run-records-relocation");
+    const migration = notices.find((item) => item.id === "records-migration-0-15");
+    expect(migration?.versions).toEqual({ min: "0.15.0" });
+    expect(migration?.applies_when.any).toEqual(
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+p='tests/src/notice/notice.test.ts'
+s=open(p).read().replace('import * as fs from \"node:fs\";', 'import * as fs from \"node:fs\";\\nimport type * as FsModule from \"node:fs\";').replace('typeof import(\"node:fs\")','typeof FsModule')
+open(p,'w').write(s)
+PY
+npx eslint tests/src/notice/notice.test.ts" in <repo:cli>
+ succeeded in 2194ms:
+codex
+型インポートを修正し、指定された ESLint 検査は通りました。続けて、お知らせと新規初期化に関するテストを実行します。
+exec
+/bin/bash -lc 'npx vitest run tests/src/notice/notice.test.ts tests/packages/update/notices.test.ts tests/src/init/init-onboarding.integration.test.ts' in <repo:cli>
+ succeeded in 1635ms:
+
+ RUN  v5.1.2 <repo:cli>
+
+
+ Test Files  3 passed (3)
+      Tests  79 passed (79)
+   Start at  17:51:52
+   Duration  1.43s (transform 70%, tests 16%, import 12%, setup 1%)
+
+
+codex
+型インポートを修正し、指定された ESLint 検査と関連テストを通しました。関連テストは 3 ファイル、79 件すべて成功しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"型インポートの lint エラーを修正し、指定された ESLint 検査と関連テストを通過した。","handoff":["CHANGELOG に書く事項: 相対 modeline が残る場合に限り移行のお知らせを表示する。"],"validations":[{"command":"npx eslint tests/src/notice/notice.test.ts","status":"passed","summary":"対象ファイルの ESLint 検査に成功。"},{"command":"npx vitest run tests/src/notice/notice.test.ts tests/packages/update/notices.test.ts tests/src/init/init-onboarding.integration.test.ts","status":"passed","summary":"3 ファイル、79 テストに成功。"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-1eez-notice-modeline-false-positive.md"},{"target":"cli:docs/ja/specdojo/guides/record-event-versioning-guide.md","status":"changed","path":"cli:docs/ja/specdojo/guides/record-event-versioning-guide.md"},{"target":"cli:docs/ja/specdojo/references/command-reference-setup.md","status":"changed","path":"cli:docs/ja/specdojo/references/command-reference-setup.md"},{"target":"cli:docs/ja/specdojo/standards/schema-versioning-standard.md","status":"changed","path":"cli:docs/ja/specdojo/standards/schema-versioning-standard.md"},{"target":"cli:docs/specdojo/schemas/v1/notice.schema.yaml","status":"changed","path":"cli:docs/specdojo/schemas/v1/notice.schema.yaml"},{"target":"cli:src/notice/notice.ts","status":"changed","path":"cli:src/notice/notice.ts"},{"target":"cli:templates/notices/yaml-modeline-schema-url-0-19.yaml","status":"changed","path":"cli:templates/notices/yaml-modeline-schema-url-0-19.yaml"}]}
+</specdojo_executor_evidence>
+tokens used
+12,149

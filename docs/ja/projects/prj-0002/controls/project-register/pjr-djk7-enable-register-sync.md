@@ -28,13 +28,20 @@ PJR-WJAA の決定（A）に従い、prj-0002 の設定で sync を有効にし�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- prj-0002 の `.specdojo/specdojo.config.json` の `projects.prj-0002` に `"sync": { "enabled": true }` だけが足され、ほかのキーは変わっていない。変更は `feature/prj-0002/register-sync` で commit し、develop へ `--no-ff` で取り込み、`guarded-push` で origin の develop へ送ってある。
+- `register branch-push --project prj-0002` で、origin に `project/prj-0002/sync/register`・`project/prj-0002/sync/exec-events`・`project/prj-0002/sync/routine-reports` ができている（`git ls-remote` で確かめる）。
+- この todo の記帳（`register update --commit`）が専用ブランチへ commit・push され、develop へは `register branch-merge --project prj-0002` で取り込まれる。develop で直接記帳していない。
+- `npx specdojo doctor`・`register changes --project prj-0002`・`exec validate --project prj-0002 --records-only` が誤りなく通る。
+- 運用メモ（`where playbook --project prj-0002`）の「ブランチと置き場」に、記帳は専用ブランチへ送られること、develop の作業の前に `register branch-merge` を流すこと、develop の設定や workflow を変えたら `register branch-refresh` を流すことを書いている。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                   | 担当                  | 状態 | メモ |
+| --- | ------------------------------------------------------ | --------------------- | ---- | ---- |
+| 1   | 設定に sync を足し、develop へ取り込んで push する     | specdojo-orchestrator | open | -    |
+| 2   | register branch-push で専用ブランチを作る              | specdojo-orchestrator | open | -    |
+| 3   | 記帳と取り込みが専用ブランチ経由になったことを確かめる | specdojo-orchestrator | open | -    |
+| 4   | 運用メモに同期の運用を書く                             | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果
 
@@ -42,4 +49,5 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 決定: prj-0002:PJR-WJAA
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]

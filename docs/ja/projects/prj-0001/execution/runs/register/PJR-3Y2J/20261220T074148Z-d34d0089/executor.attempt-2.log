@@ -1,0 +1,662 @@
+JSONC の読み取りと構文エラー時の案内、比較処理の単体テストを追加しました。`update --files-only --dry-run` の経路と通知文を直接確認するテストは未追加のため、作業は未完了です。
+
+型検査・lint・単体テストは親 runner に委ねています。直接依存の追加と統合後の実環境確認は、指示どおりオーケストレーターの担当です。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"JSONC 読み取りと比較処理のテストを追加したが、files-only dry-run の経路と通知文を直接確認するテストが未完成。","handoff":["`update --files-only --dry-run` の経路でコメント・末尾カンマ付き入力と不正入力の通知文を検証するテストを追加する。","オーケストレーターが `jsonc-parser` の直接依存と lockfile を別ブランチで追加し、統合後に prj-0001 で dry-run を確認する。","CHANGELOG 文案は個票の対応結果に記載済み。"],"validations":[{"command":"npx prettier --write src/update/generated-drift.ts tests/src/update/generated-drift.test.ts","status":"passed","summary":"CLI の変更ファイルを整形。"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-3y2j-update-devcontainer-jsonc.md","status":"passed","summary":"個票を整形。"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-3y2j-update-devcontainer-jsonc.md","status":"passed","summary":"個票の Markdown 検査に成功。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0。設定された製品リポジトリの文書を見つけられない警告あり。"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-3y2j-update-devcontainer-jsonc.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-3y2j-update-devcontainer-jsonc.md"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.178.0
+--------
+workdir: <worktree>
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, <repo:cli>, <repo:vscode>]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2926b-6118-7220-a5bf-56f51d12082e
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-3y2j-20261220t074148z-d34d0089
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-3Y2J
+  name: "update --files-only がコメント付きの devcontainer.json を比べられない"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-3Y2J update --files-only がコメント付きの devcontainer.json を比べられない
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-3Y2J「update --files-only がコメント付きの devcontainer.json を比べられない」に対応する。
+
+配った写しの確かめで、.devcontainer/devcontainer.json を JSON.parse で読むため、コメント付き（JSONC）の devcontainer.json は比べられずに飛ばされる。
+
+## 2. 対象項目
+
+- `id`: PJR-3Y2J
+- `type`: issue
+- `priority`: low
+- `owner`: DEV
+- `due`: 2026-12-24
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-3y2j-update-devcontainer-jsonc.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-3Y2J/20261220T074148Z-d34d0089/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- 現象（prj-0002、0.19.0、2026-12-20）: npx specdojo update --files-only --dry-run が『Distributed files that were not compared (review them by hand): .devcontainer/devcontainer.json (devcontainer): Expected double-quoted property name in JSON at position 361 (line 13 column 3)』と出す。prj-0002 の devcontainer.json は prj-0001 の develop と同じ（PJR-QHCK で揃えた）で、コメントを含む。
+- 原因の見立て: 0.19.0 の dist/update/generated-drift.js の inferDevcontainerOptions が、既存の devcontainer.json を JSON.parse で読む。VS Code の devcontainer.json はコメントを許すため、手で直した利用者のファイルで起きやすい。
+- 直し方の候補（prj-0001 で決める）: JSONC として読む（jsonc-parser など）、または読めないときに理由と手で確かめる方法を今より具体的に示す。担当と期限は prj-0001 の側で決める。
+- 仕分け（2026-12-20、specdojo-orchestrator）: 優先度の案は low（今は low）。理由: prj-0002 からの issue。prj-0001 の devcontainer.json も同じ内容で同じく起きる。受け付けて JSONC として読む方向で直す。担当 DEV・期限 2026-12-24（indie）。
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 再開の指示（2026-12-20T07:47:19.755Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- indie が `jsonc-parser` を cli の直接の依存にすることを承認した。`package.json` と `package-lock.json` への追加はオーケストレーターが別の feature ブランチで行うので、executor は触らない。`jsonc-parser`（3.3.1、node_modules にある）を import して devcontainer.json を JSONC として読む実装とテストを、完了条件のとおりに進める。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `node_modules/specdojo/docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`node_modules/specdojo/docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- 生成された写し（commit の hook や生成のスクリプトが正本から作り直すファイル）は直さず、正本を直す。写しだけを直すと commit の時に正本の内容へ戻って変更が消え、run は統合で止まる。正本が保護された設定で直せないときは、写しも直さず、変更の案を申し送り（pipeline では報告の `handoff`）に書く。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: cli:lint-ts, lint-md-changed, cli:lint-md-changed, lint-fm-changed, cli:lint-fm-changed, lint-md, lint-fm, lint-mermaid, cli:lint-mermaid, lint-d2, cli:lint-d2, cli:test-docs, cli:test-integration, cli:validate-schema, cli:typecheck, cli:test-unit, vscode:typecheck, vscode:lint-ts, vscode:test-unit (npm run lint:ts (in cli), npm run lint:md:changed, npm run lint:md:changed (in cli), npm run lint:fm:changed, npm run lint:fm:changed (in cli), npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:mermaid (in cli), npm run lint:d2, npm run lint:d2 (in cli), npm run test:docs (in cli), npm run test:integration (in cli), npm run validate:schema (in cli), npm run typecheck (in cli), npm run test:unit (in cli), npm run typecheck (in vscode), npm run lint:ts (in vscode), npm run test:unit (in vscode)). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+This executor invocation resumes an interrupted attempt. Existing worktree changes may represent
+only a partial implementation; they are not proof that the plan is complete. Re-read the entire
+plan before reporting success. The plan declares no `targets`. The paths below were materially changed by the first
+executor attempt and are an incomplete lower bound, not an upper bound on the work required.
+Inspect the entire plan and any additional artifacts it requires. For each lower-bound path,
+include one `target_coverage` entry and use the path exactly as the entry's `target` value:
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-3y2j-update-devcontainer-jsonc.md`
+
+The previous attempt left these failure details. Address them before reporting success:
+- executor reported incomplete: jsonc-parser の直接依存追加が必要だが package.json は保護設定のため、提案を個票に記録して停止した。
+- cli:package.json の dependencies に jsonc-parser を追加し lockfile を更新した後、JSONC の読み取り、不正入力の位置と手動比較方法の通知、単体テストを実装する。
+- 統合後に prj-0001 で update --files-only --dry-run を実行して比較を確認する。
+- CHANGELOG 文案は個票の対応結果に記録した。
+
+
+A changed target must use status `changed`, provide its
+repository-relative `path`, and actually be present in the cumulative worktree diff. A target
+that legitimately needs no change must use status `unchanged` and provide a concrete `reason`;
+the runner will preserve that reason in the result. If you cannot account for every target, exit
+non-zero instead of claiming completion.
+
+Changes already present when this resumed invocation started:
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-3y2j-update-devcontainer-jsonc.md`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3Y2J/20261220T074148Z-d34d0089/pipeline-state.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3Y2J/20261220T074148Z-d34d0089/plan.md`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3Y2J/20261220T074148Z-d34d0089/evidence.attempt-1.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3Y2J/20261220T074148Z-d34d0089/executor.attempt-1.log`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3Y2J/20261220T074148Z-d34d0089/pipeline-state.attempt-1.json`
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}],"target_coverage":[{"target":"exact declared target id or lower-bound path","status":"changed|unchanged","path":"repo-relative path for changed targets","reason":"required when unchanged"}]}
+</specdojo_executor_evidence>
+
+# Task repositories
+
+This task spans several repositories. The working directory is the project repository worktree. The product repositories are checked out as separate worktrees of the same task:
+
+- `cli`: <repo:cli> (environment variable `SPECDOJO_REPO_CLI`)
+- `vscode`: <repo:vscode> (environment variable `SPECDOJO_REPO_VSCODE`)
+
+Edit product files under those absolute paths (or via the environment variables); paths relative to the working directory refer to the project repository only. When reporting a product file (for example in target_coverage), write it as `<repo>:<path>` relative to that repository root, e.g. `cli:src/index.ts`. Do not commit or change Git configuration in any repository.
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票と共通規約、関連する実装・設計を確認し、JSONC 対応と検証を進めます。
+exec
+/bin/bash -lc 'cat node_modules/specdojo/docs/ja/specdojo/exec-templates/{xp-common-conventions-template,xep-common-conventions-template}.md docs/ja/projects/prj-0001/controls/project-register/pjr-3y2j-update-devcontainer-jsonc.md' in <worktree>
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- 生成された写し（commit の hook や生成のスクリプトが正本から作り直すファイル）は直さず、正本を直す。写しだけを直すと commit の時に正本の内容へ戻って変更が消え、run は統合で止まる。正本が保護された設定で直せないときは、写しも直さず、変更の案を申し送り（pipeline では報告の `handoff`）に書く。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+---
+specdojo:
+  id: prj-0001:pjr-3y2j-update-devcontainer-jsonc
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: issue
+  item_status: waiting
+  priority: low
+  owner: DEV
+  registered_at: "2026-12-20T07:10:09Z"
+  due_on: "2026-12-24"
+  block_reason: "executor reported incomplete: jsonc-parser の直接依存追加が必要だが package.json は保護設定のため、提案を個票に記録して停止した。"
+  derived_from:
+    - prj-0002:PJR-MCWT
+---
+
+# PJR-3Y2J update --files-only がコメント付きの devcontainer.json を比べられない
+
+## 1. 課題内容
+
+配った写しの確かめで、.devcontainer/devcontainer.json を JSON.parse で読むため、コメント付き（JSONC）の devcontainer.json は比べられずに飛ばされる。
+
+## 2. 入力
+
+- 現象（prj-0002、0.19.0、2026-12-20）: npx specdojo update --files-only --dry-run が『Distributed files that were not compared (review them by hand): .devcontainer/devcontainer.json (devcontainer): Expected double-quoted property name in JSON at position 361 (line 13 column 3)』と出す。prj-0002 の devcontainer.json は prj-0001 の develop と同じ（PJR-QHCK で揃えた）で、コメントを含む。
+- 原因の見立て: 0.19.0 の dist/update/generated-drift.js の inferDevcontainerOptions が、既存の devcontainer.json を JSON.parse で読む。VS Code の devcontainer.json はコメントを許すため、手で直した利用者のファイルで起きやすい。
+- 直し方の候補（prj-0001 で決める）: JSONC として読む（jsonc-parser など）、または読めないときに理由と手で確かめる方法を今より具体的に示す。担当と期限は prj-0001 の側で決める。
+- 仕分け（2026-12-20、specdojo-orchestrator）: 優先度の案は low（今は low）。理由: prj-0002 からの issue。prj-0001 の devcontainer.json も同じ内容で同じく起きる。受け付けて JSONC として読む方向で直す。担当 DEV・期限 2026-12-24（indie）。
+
+## 3. 影響範囲
+
+| 観点         | 影響   |
+| ------------ | ------ |
+| スコープ     | _TODO_ |
+| スケジュール | _TODO_ |
+| コスト       | _TODO_ |
+| 品質         | _TODO_ |
+| 関係者       | _TODO_ |
+
+## 4. 対応方針
+
+- 原因: 配った写しの確かめ（`src/update/generated-drift.ts` の devcontainer の推定）が、既存の `.devcontainer/devcontainer.json` を `JSON.parse` で読むため、コメントや末尾のカンマを含む（JSONC の）ファイルを読めず、比べずに飛ばしている。
+- 対応策: devcontainer.json を JSONC として読む。cli ですでに使っている `jsonc-parser`（`src/exec/plan-markdownlint.ts` で使用）を使い、コメントと末尾のカンマを許す。依存を足す必要があれば、`package.json` は保護された設定のため、足す案を対応結果に書いて止める。
+- 読めないとき（JSONC としても壊れているとき）は、今までどおり比べずに飛ばし、知らせの文に、読めなかった位置と、手で確かめる方法（原本のパスと比べ方）を具体的に示す。
+- 完了条件: コメント付き・末尾のカンマ付きの devcontainer.json で `update --files-only --dry-run` が比べられ、「not compared」に出ないことを単体テストで確かめる。壊れたファイルの知らせの文もテストで確かめる。cli で `npm run typecheck`、`npm run lint:ts` と足したテストを通し、`npm test` は親の検証で通す。統合の後に、オーケストレーターが prj-0001 で `update --files-only --dry-run` を流し、devcontainer.json が比べられることを確かめる。
+- CHANGELOG は変えない。対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く。
+
+## 5. 対応結果
+
+未解決。CLI の `package.json` には `jsonc-parser` の直接依存がなく、現在は推移的な依存として存在する。配布後も確実に利用するには本番依存への追加が必要だが、`package.json` は保護された設定のため変更していない。
+
+提案: `cli:package.json` の `dependencies` に `jsonc-parser` を追加し、lockfile を更新する。その後、JSONC の構文エラー位置と手動比較方法を通知し、コメント・末尾カンマ・不正入力をテストする。統合後はオーケストレーターが prj-0001 で dry-run を確認する。
+
+### CHANGELOG に書く事項
+
+- Fixed: `update --files-only` でコメントや末尾カンマを含む devcontainer.json を比較できるようにする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+
+exec
+/bin/bash -lc "rg -n 'inferDevcontainerOptions|not compared|devcontainer' src/update/generated-drift.ts tests | head -80" in <repo:cli>
+ succeeded in 0ms:
+src/update/generated-drift.ts:9:} from "../devcontainer/scaffold.js";
+src/update/generated-drift.ts:16:// init と config scaffold が設定から組み立てて配る lefthook.yml・workflow・devcontainer を、
+src/update/generated-drift.ts:19:export const GENERATED_GROUPS = ["lefthook", "github-actions", "devcontainer"] as const;
+src/update/generated-drift.ts:39:  devcontainer(options: RenderDevcontainerOptions): Promise<DevcontainerFiles>;
+src/update/generated-drift.ts:45:  devcontainer: renderDevcontainerFiles,
+src/update/generated-drift.ts:50:const DEVCONTAINER_JSON_PATH = ".devcontainer/devcontainer.json";
+src/update/generated-drift.ts:76:  const devcontainer = await importFunction(
+src/update/generated-drift.ts:78:    "devcontainer/scaffold.js",
+src/update/generated-drift.ts:84:    devcontainer:
+src/update/generated-drift.ts:85:      (devcontainer as Renderers["devcontainer"] | undefined) ?? IN_PROCESS_RENDERERS.devcontainer,
+src/update/generated-drift.ts:93:/** 既存の devcontainer.json などから、scaffold の条件（preset・provider など）を推し量る。 */
+src/update/generated-drift.ts:94:async function inferDevcontainerOptions(
+src/update/generated-drift.ts:100:  if (!isRecord(parsed)) throw new Error("devcontainer.json is not an object");
+src/update/generated-drift.ts:113:  const apt = features["ghcr.io/rocker-org/devcontainer-features/apt-packages:1"];
+src/update/generated-drift.ts:116:  const devcontainerDir = path.join(repoRoot, ".devcontainer");
+src/update/generated-drift.ts:128:      existsSync(path.join(devcontainerDir, "emacs")) ? "emacs" : "",
+src/update/generated-drift.ts:129:      existsSync(path.join(devcontainerDir, "vim")) ? "vim" : "",
+src/update/generated-drift.ts:133:    tmux: existsSync(path.join(devcontainerDir, "tmux.conf")),
+src/update/generated-drift.ts:137:function devcontainerFileMap(files: DevcontainerFiles): RenderedFiles {
+src/update/generated-drift.ts:139:    [DEVCONTAINER_JSON_PATH, `${JSON.stringify(files.devcontainer, null, 2)}\n`],
+src/update/generated-drift.ts:140:    [".devcontainer/post-create.sh", files.postCreateScript],
+src/update/generated-drift.ts:141:    [".devcontainer/remote-host/specdojo-tmux.sh.sample", files.specdojoTmuxScript],
+src/update/generated-drift.ts:142:    [".devcontainer/remote-host/ssh-config.sample", files.sshConfigScript],
+src/update/generated-drift.ts:145:    map.set(".devcontainer/tmux.conf", files.tmuxConfTemplate);
+src/update/generated-drift.ts:148:    map.set(".devcontainer/emacs/init.el", files.emacsInitTemplate);
+src/update/generated-drift.ts:151:    map.set(".devcontainer/vim/vimrc", files.vimrcTemplate);
+src/update/generated-drift.ts:167:  if (group === "devcontainer") {
+src/update/generated-drift.ts:168:    const options = await inferDevcontainerOptions(context.repoRoot);
+src/update/generated-drift.ts:169:    return devcontainerFileMap(await renderers.devcontainer({ ...options, packageRoot }));
+tests/src/commands/deprecated-options.test.ts:171:describe("init --devcontainer-preset", () => {
+tests/src/commands/deprecated-options.test.ts:176:      collectInitAnswers({ yes: true, devcontainer: true, devcontainerPreset: preset }),
+tests/src/commands/deprecated-options.test.ts:177:    ).resolves.toMatchObject({ devcontainerPreset: "minimal" });
+tests/src/commands/deprecated-options.test.ts:179:      `WARN: init --devcontainer-preset ${preset} is deprecated. Use --devcontainer-preset minimal instead (e.g. \`specdojo init --devcontainer --devcontainer-preset minimal\`).`,
+tests/src/commands/deprecated-options.test.ts:186:    await collectInitAnswers({ yes: true, devcontainer: true, devcontainerPreset: "minimal" });
+tests/src/devcontainer/host-script-docker.test.ts:42:    mkdirSync(join(workspace, ".devcontainer"), { recursive: true });
+tests/src/devcontainer/host-script-docker.test.ts:45:    writeFileSync(join(workspace, ".devcontainer/devcontainer.json"), '{"remoteUser":"node"}');
+tests/src/devcontainer/host-script-docker.test.ts:58:      join(specdojoPackageRootDir(), "templates/devcontainer/remote-host/devcontainer-tmux.sh"),
+tests/src/devcontainer/host-script-docker.test.ts:281:    "preserves the discovered Docker PATH for devcontainer up via %s",
+tests/src/devcontainer/host-script-docker.test.ts:288:      executable(join(nodeBin, "devcontainer"), 'docker info || exit 92; : >"$CREATED"');
+tests/src/devcontainer/scaffold.integration.test.ts:14:import { runDevcontainerScaffold } from "../../../src/devcontainer/scaffold.js";
+tests/src/devcontainer/scaffold.integration.test.ts:15:import { runDevcontainerHostScript } from "../../../src/devcontainer/host-script.js";
+tests/src/devcontainer/scaffold.integration.test.ts:39:  const root = mkdtempSync(join(tmpdir(), "specdojo-devcontainer-scripts-"));
+tests/src/devcontainer/scaffold.integration.test.ts:69:    postCreateScript: join(repo, ".devcontainer", "post-create.sh"),
+tests/src/devcontainer/scaffold.integration.test.ts:70:    tmuxScript: join(repo, ".devcontainer", "remote-host", "specdojo-tmux.sh.sample"),
+tests/src/devcontainer/scaffold.integration.test.ts:116:describe("scaffolded devcontainer shell scripts", () => {
+tests/src/devcontainer/scaffold.integration.test.ts:151:      join(fakeBin, "devcontainer"),
+tests/src/devcontainer/scaffold.integration.test.ts:153:        "devcontainer",
+tests/src/devcontainer/scaffold.integration.test.ts:172:    expect(calls).toContain(`devcontainer\tup\t--workspace-folder\t${fixture.repo}`);
+tests/src/devcontainer/scaffold.integration.test.ts:178:  it("calls devcontainer up instead of execing into an unrelated vsc container when matching container is stopped", async () => {
+tests/src/devcontainer/scaffold.integration.test.ts:218:      join(fakeBin, "devcontainer"),
+tests/src/devcontainer/scaffold.integration.test.ts:220:        "devcontainer",
+tests/src/devcontainer/scaffold.integration.test.ts:239:    expect(calls).toContain(`devcontainer\tup\t--workspace-folder\t${fixture.repo}`);
+tests/src/devcontainer/scaffold.integration.test.ts:281:    writeExecutable(join(fakeBin, "devcontainer"), fakeCommandBody("devcontainer"));
+tests/src/devcontainer/scaffold.integration.test.ts:307:    writeExecutable(join(fakeBin, "devcontainer"), fakeCommandBody("devcontainer", "exit 0"));
+tests/src/devcontainer/scaffold.integration.test.ts:320:    expect(result.stderr).toContain("Failed to start or find devcontainer");
+tests/src/devcontainer/scaffold.integration.test.ts:323:  it("fails when devcontainer-tmux.sh is missing in the workspace", async () => {
+tests/src/devcontainer/scaffold.integration.test.ts:329:    rmSync(join(fixture.repo, ".specdojo", "host", "devcontainer-tmux.sh"));
+tests/src/devcontainer/host-script.test.ts:15:import { runDevcontainerHostScript } from "../../../src/devcontainer/host-script.js";
+tests/src/devcontainer/host-script.test.ts:49:describe("devcontainer host-script", () => {
+tests/src/devcontainer/host-script.test.ts:65:    it("writes executable devcontainer-tmux.sh into .specdojo/host/", async () => {
+tests/src/devcontainer/host-script.test.ts:72:      const targetPath = join(tempRoot, ".specdojo", "host", "devcontainer-tmux.sh");
+tests/src/devcontainer/host-script.test.ts:81:      expect(content).toContain("devcontainer-tmux.sh");
+tests/src/devcontainer/host-script.test.ts:91:      const targetPath = join(tempRoot, ".specdojo", "host", "devcontainer-tmux.sh");
+tests/src/devcontainer/host-script.test.ts:102:      const targetPath = join(tempRoot, ".specdojo", "host", "devcontainer-tmux.sh");
+tests/src/devcontainer/host-script.test.ts:117:  describe.skipIf(process.platform === "win32")("devcontainer-tmux.sh script behavior", () => {
+tests/src/devcontainer/host-script.test.ts:127:      const devcontainerDir = join(workspaceDir, ".devcontainer");
+tests/src/devcontainer/host-script.test.ts:128:      mkdirSync(devcontainerDir, { recursive: true });
+tests/src/devcontainer/host-script.test.ts:130:        join(devcontainerDir, "devcontainer.json"),
+tests/src/devcontainer/host-script.test.ts:145:      hostScript = join(workspaceDir, ".specdojo", "host", "devcontainer-tmux.sh");
+tests/src/devcontainer/host-script.test.ts:151:    it("Path 1: connects directly to running container without calling docker start or devcontainer up", () => {
+tests/src/devcontainer/host-script.test.ts:185:        join(fakeBin, "devcontainer"),
+tests/src/devcontainer/host-script.test.ts:187:          "devcontainer",
+tests/src/devcontainer/host-script.test.ts:188:          "printf 'devcontainer should not be called\\n' >&2; exit 1",
+tests/src/devcontainer/host-script.test.ts:201:      // docker start や devcontainer up は呼ばれていないこと
+tests/src/devcontainer/host-script.test.ts:203:      expect(calls.some((c) => c.startsWith("devcontainer"))).toBe(false);
+tests/src/devcontainer/host-script.test.ts:210:    it("Path 2: wakes stopped container with docker start and connects without node/devcontainer", () => {
+tests/src/devcontainer/host-script.test.ts:241:      // fakeBin には devcontainer を置かない（node が要らないことの確認）
+tests/src/devcontainer/host-script.test.ts:252:      // devcontainer は呼ばれていないこと
+tests/src/devcontainer/host-script.test.ts:253:      expect(calls.some((c) => c.startsWith("devcontainer"))).toBe(false);
+tests/src/devcontainer/host-script.test.ts:260:    it("Path 3-a: runs devcontainer up with SPECDOJO_NODE_BIN added to PATH when no container exists", () => {
+
+exec
+/bin/bash -lc 'cat src/update/generated-drift.ts' in <repo:cli>
+ succeeded in 0ms:
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import {
+  renderDevcontainerFiles,
+  type DevcontainerFiles,
+  type RenderDevcontainerOptions,
+} from "../devcontainer/scaffold.js";
+import { renderGithubActionsWorkflow } from "../shared/github-actions-scaffold.js";
+import { LEFTHOOK_TOOL_FILES, renderLefthookConfig } from "../shared/lefthook-scaffold.js";
+import { loadConfig, type SpecDojoConfig } from "../shared/specdojo-config.js";
+import { retainedReview, type DistributedFiles } from "../shared/distributed-files.js";
+import { classifyCopy, type DriftCandidate } from "./scaffold-drift.js";
+
+// init と config scaffold が設定から組み立てて配る lefthook.yml・workflow・devcontainer を、
+// 新しい版の描画結果と比べる。原本のファイルは無く、利用リポジトリの設定から生成する。
+
+export const GENERATED_GROUPS = ["lefthook", "github-actions", "devcontainer"] as const;
+export type GeneratedGroup = (typeof GENERATED_GROUPS)[number];
+
+/** 比べられなかった配布物と、その理由。 */
+export interface SkippedGenerated {
+  group: GeneratedGroup;
+  path: string;
+  reason: string;
+}
+
+export interface GeneratedDriftResult {
+  candidates: DriftCandidate[];
+  skipped: SkippedGenerated[];
+}
+
+type RenderedFiles = Map<string, string>;
+
+interface Renderers {
+  lefthook(config: SpecDojoConfig, options: { protectMain?: boolean }): string;
+  workflow(config: SpecDojoConfig): string;
+  devcontainer(options: RenderDevcontainerOptions): Promise<DevcontainerFiles>;
+}
+
+const IN_PROCESS_RENDERERS: Renderers = {
+  lefthook: renderLefthookConfig,
+  workflow: renderGithubActionsWorkflow,
+  devcontainer: renderDevcontainerFiles,
+};
+
+const LEFTHOOK_PATH = "lefthook.yml";
+const WORKFLOW_PATH = ".github/workflows/specdojo-checks.yml";
+const DEVCONTAINER_JSON_PATH = ".devcontainer/devcontainer.json";
+
+async function importFunction(root: string, relDist: string, name: string): Promise<unknown> {
+  const file = path.join(root, "dist", ...relDist.split("/"));
+  if (!existsSync(file)) return undefined;
+  const loaded: unknown = await import(pathToFileURL(file).href);
+  if (typeof loaded !== "object" || loaded === null) return undefined;
+  const value = (loaded as Record<string, unknown>)[name];
+  return typeof value === "function" ? value : undefined;
+}
+
+/**
+ * パッケージの dist から描画の関数を読む。dist が無い、またはその版に関数が無いときは、
+ * 動いている版の関数を使う（配る原本のテンプレートはパッケージのものを読む）。
+ */
+async function loadRenderers(packageRoot: string): Promise<Renderers> {
+  const lefthook = await importFunction(
+    packageRoot,
+    "shared/lefthook-scaffold.js",
+    "renderLefthookConfig",
+  );
+  const workflow = await importFunction(
+    packageRoot,
+    "shared/github-actions-scaffold.js",
+    "renderGithubActionsWorkflow",
+  );
+  const devcontainer = await importFunction(
+    packageRoot,
+    "devcontainer/scaffold.js",
+    "renderDevcontainerFiles",
+  );
+  return {
+    lefthook: (lefthook as Renderers["lefthook"] | undefined) ?? IN_PROCESS_RENDERERS.lefthook,
+    workflow: (workflow as Renderers["workflow"] | undefined) ?? IN_PROCESS_RENDERERS.workflow,
+    devcontainer:
+      (devcontainer as Renderers["devcontainer"] | undefined) ?? IN_PROCESS_RENDERERS.devcontainer,
+  };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** 既存の devcontainer.json などから、scaffold の条件（preset・provider など）を推し量る。 */
+async function inferDevcontainerOptions(
+  repoRoot: string,
+): Promise<Omit<RenderDevcontainerOptions, "packageRoot">> {
+  const parsed: unknown = JSON.parse(
+    await readFile(path.join(repoRoot, ...DEVCONTAINER_JSON_PATH.split("/")), "utf8"),
+  );
+  if (!isRecord(parsed)) throw new Error("devcontainer.json is not an object");
+  const mounts = Array.isArray(parsed.mounts)
+    ? parsed.mounts.filter((mount): mount is string => typeof mount === "string")
+    : [];
+  const hasMount = (target: string) => mounts.some((mount) => mount.includes(`target=${target},`));
+  const workspaceMount = typeof parsed.workspaceMount === "string" ? parsed.workspaceMount : "";
+  const workspaceName = /target=\/workspaces\/([^,]+),/u.exec(workspaceMount)?.[1];
+  const providers = [
+    hasMount("~/.claude") ? "claude" : "",
+    hasMount("~/.codex") ? "codex" : "",
+    hasMount("~/.config/opencode") ? "opencode" : "",
+  ].filter((name) => name !== "");
+  const features = isRecord(parsed.features) ? parsed.features : {};
+  const apt = features["ghcr.io/rocker-org/devcontainer-features/apt-packages:1"];
+  const aptPackages = isRecord(apt) && typeof apt.packages === "string" ? apt.packages : "";
+  const containerEnv = isRecord(parsed.containerEnv) ? parsed.containerEnv : {};
+  const devcontainerDir = path.join(repoRoot, ".devcontainer");
+  const preset = aptPackages.split(",").includes("shellcheck")
+    ? "full"
+    : hasMount("~/.config/gh")
+      ? "recommended"
+      : undefined;
+  return {
+    repoRoot,
+    workspaceName,
+    preset,
+    providers,
+    editors: [
+      existsSync(path.join(devcontainerDir, "emacs")) ? "emacs" : "",
+      existsSync(path.join(devcontainerDir, "vim")) ? "vim" : "",
+    ].filter((name) => name !== ""),
+    ollama: typeof containerEnv.OLLAMA_BASE_URL === "string",
+    cron: typeof parsed.postAttachCommand === "string" && parsed.postAttachCommand.includes("cron"),
+    tmux: existsSync(path.join(devcontainerDir, "tmux.conf")),
+  };
+}
+
+function devcontainerFileMap(files: DevcontainerFiles): RenderedFiles {
+  const map: RenderedFiles = new Map([
+    [DEVCONTAINER_JSON_PATH, `${JSON.stringify(files.devcontainer, null, 2)}\n`],
+    [".devcontainer/post-create.sh", files.postCreateScript],
+    [".devcontainer/remote-host/specdojo-tmux.sh.sample", files.specdojoTmuxScript],
+    [".devcontainer/remote-host/ssh-config.sample", files.sshConfigScript],
+  ]);
+  if (files.tmuxConfTemplate !== undefined) {
+    map.set(".devcontainer/tmux.conf", files.tmuxConfTemplate);
+  }
+  if (files.emacsInitTemplate !== undefined) {
+    map.set(".devcontainer/emacs/init.el", files.emacsInitTemplate);
+  }
+  if (files.vimrcTemplate !== undefined) {
+    map.set(".devcontainer/vim/vimrc", files.vimrcTemplate);
+  }
+  return map;
+}
+
+interface RenderContext {
+  repoRoot: string;
+  config: SpecDojoConfig | null;
+}
+
+async function renderGroup(
+  group: GeneratedGroup,
+  renderers: Renderers,
+  packageRoot: string,
+  context: RenderContext,
+): Promise<RenderedFiles> {
+  if (group === "devcontainer") {
+    const options = await inferDevcontainerOptions(context.repoRoot);
+    return devcontainerFileMap(await renderers.devcontainer({ ...options, packageRoot }));
+  }
+  if (!context.config) {
+    throw new Error("`.specdojo/specdojo.config.json` is missing; the file is generated from it");
+  }
+  if (group === "github-actions") {
+    return new Map([[WORKFLOW_PATH, renderers.workflow(context.config)]]);
+  }
+  const current = await readFile(path.join(context.repoRoot, LEFTHOOK_PATH), "utf8");
+  const protectMain = current.includes("--protect-main");
+  const files: RenderedFiles = new Map([
+    [LEFTHOOK_PATH, renderers.lefthook(context.config, { protectMain })],
+  ]);
+  // hook の入口のファイルは、パッケージの templates/lefthook/tools をそのまま配る。
+  for (const filename of LEFTHOOK_TOOL_FILES) {
+    const source = path.join(packageRoot, "templates", "lefthook", "tools", filename);
+    if (existsSync(source)) files.set(`tools/${filename}`, await readFile(source, "utf8"));
+  }
+  return files;
+}
+
+/** グループの目印のファイルがあれば、その配布物を使っているとみなす。 */
+function groupMarkerPath(group: GeneratedGroup): string {
+  if (group === "lefthook") return LEFTHOOK_PATH;
+  return group === "github-actions" ? WORKFLOW_PATH : DEVCONTAINER_JSON_PATH;
+}
+
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/**
+ * 設定から生成して配るファイルのうち、利用リポジトリが使っているものを新しい版の描画と比べる。
+ * previousRoot は今の版。渡すと、今の版の描画と比べて手で直したかを分け、今の版にもあったのに
+ * 無いファイルは利用者が消したものとみなして候補にしない。record（配った写しの記録）があれば、
+ * 由来はそれを正とす

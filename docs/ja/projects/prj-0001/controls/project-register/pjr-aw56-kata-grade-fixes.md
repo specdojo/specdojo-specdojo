@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-19T23:29:55Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T05:49:32Z"
+  conclusion: 型の手直しを 3 つの組に分けて行い、子がすべて done になった。
 ---
 
 # PJR-AW56 grade で fail・needs-work の型を手直しする
@@ -41,15 +43,17 @@ grade の結果が needs-work の型 16 件（rulebook 8・template 5・sample 2
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                          | 担当 | 状態 | メモ                                          |
+| --- | ----------------------------------------------------------------------------- | ---- | ---- | --------------------------------------------- |
+| 1   | 型の手直しを 3 つの組（rulebook・template・sample と recipe）の子に分けて流す | BA   | done | 子 PJR-D1AV・PJR-VJ1Z・PJR-E3SC がすべて done |
 
 ## 5. 対応結果
 
 _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
 2026-12-20: 3 つの子 todo に分けた（indie の判断）。rulebook の組 PJR-D1AV、template の組 PJR-VJ1Z、sample・recipe の組 PJR-E3SC。後の 2 つは PJR-D1AV に depends_on。この項目自体は実行せず、子の完了を確かめて close する。
+
+オーケストレーターの確かめ（2026-12-20）: 子の PJR-D1AV（rulebook の組）・PJR-VJ1Z（template の組）・PJR-E3SC（sample・recipe の組）がすべて done になった。tsd-docs-site-hosting の例外は PJR-KFJB に記録。
 
 オーケストレーターの確かめ（2026-12-20）: 子の PJR-D1AV（rulebook の組）・PJR-VJ1Z（template の組）・PJR-E3SC（sample・recipe の組）がすべて done になった。tsd-docs-site-hosting の例外は PJR-KFJB に記録。
 

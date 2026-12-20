@@ -4,30 +4,52 @@ specdojo:
   type: exec-result
   task_id: PJR-72KS
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-72KS/20261220T042510Z-615d5164/plan.md
   started_at: "2026-12-20T04:26:36.795Z"
-  completed_at: "2026-12-20T04:45:25.208Z"
+  completed_at: "2026-12-20T04:48:36.575Z"
   agent: sonnet-executor
-  block_reason: "executor reported incomplete: mtp-recipe と mtp-template を作り、mtp-rulebook の欄を直し、個票を更新した。lint:md・lint:fm・validate:schema は通過。check:kata-column は生成物 deliverables-reference.md が古いと報告し、再生成コマンドが承認待ちで実行できなかっ…"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- mtp の recipe・template と rulebook を更新し、成果物一覧を再生成した。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- `cli:docs/ja/specdojo/references/deliverables-reference.md`: 変更
+- `cli:docs/ja/specdojo/rulebooks/mtp-rulebook.md`: 変更
+- `cli:docs/ja/specdojo/recipes/mtp-recipe.md`: 追加
+- `cli:docs/ja/specdojo/templates/mtp-template.md`: 追加
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- npm run check:kata-column は sandbox の IPC 制限で起動できなかったため、親の検証に委ねる。ビルド済み CLI の同等検査は通過した。
+- 統合後に specdojo:mtp-recipe と specdojo:mtp-template を grade し、結果を個票に記録する。
+- CHANGELOG の文案: Added — 移行テスト計画（mtp）の recipe と template を追加した。
+- 人の確認が必要: `npm run check:kata-column`（sandbox の IPC 制限で tsx が起動できず、親の環境での実行が必要。）
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-72KS` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch               | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | -------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-72KS` | `cli`      | `feature/prj-0001/mtp-undecided` | `exec/prj-0001-PJR-72KS` | merged    | not applicable | `1c796830aff157a8e31e0b88a51d5ad5fd689991` | 2026-12-20T04:56:30.410Z |
+| `prj-0001:PJR-72KS` | `vscode`   | `develop`                        | `exec/prj-0001-PJR-72KS` | unchanged | not applicable | not applicable (no changes)                | 2026-12-20T04:56:30.410Z |
+
+<!-- markdownlint-enable MD013 -->

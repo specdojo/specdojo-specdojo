@@ -50,10 +50,10 @@ specdojo:
 | 1   | 範囲の項目を close する（6CEY・01H2・3Y2J・2SHA ほか）              | specdojo-orchestrator | done | 6CEY・01H2・3Y2J・2SHA を確かめて close                                        |
 | 2   | CHANGELOG の 0.19.1 の節を集めて書き、件数を照合する                | specdojo-orchestrator | done | close 35 件を照合、release-v0.19.1 の 7ce1203                                  |
 | 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | done | check:release（テスト 7565 件）・audit 0 件・docs:build（schemas/v1 に 52 件） |
-| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | open | -                                                                              |
+| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | done | 2 回目の tarball で init・exec run（codex）・devcontainer・update まで         |
 | 5   | WSL の導入確認                                                      | indie                 | open | -                                                                              |
-| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | open | -                                                                              |
-| 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | open | -                                                                              |
+| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | done | cli の develop を push（1b8c55b..93e8f9c、126 commits、indie の承認）          |
+| 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | done | PR #7、タグ v0.19.1・update-v0.1.1・docs-site-v0.12.1・docs-lint-v0.7.2        |
 | 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | open | -                                                                              |
 
 ## 5. 対応結果
@@ -65,6 +65,18 @@ CHANGELOG の取りまとめ（2026-12-20、オーケストレーター）: 0.19
 検査（2026-12-20、release-v0.19.1 の 7ce1203）: `npm ci`（本体と packages 3 つ）、`npm run check:release`（テスト 7565 件が通過、5 件 skip）、`npm audit --omit=dev --audit-level=high`（0 件）、`npm run docs:build`（出力の `schemas/v1` に schema 52 件）が成功した。
 
 空のリポジトリでの確かめ（`npm pack` の tarball、1 回目）: `init --yes --provider claude --no-tmux`・`init --exec --provider codex`・`register add`・`exec run --register --worktree`（codex-executor）が success で `review` へ遷移し、`hello.md` が commit された。init・exec・登録簿のイベントが書く YAML の modeline はどれも `https://docs.specdojo.org/schemas/v1/...` だった。`update --files-only --dry-run` は見直すファイル無し。ただし、移行するものが無いのに `yaml-modeline-schema-url-0-19` のお知らせが brief・doctor・notice list に出たため、PJR-1EEZ を起票して直す。直した後に tarball を作り直して確かめ直す。
+
+範囲の追加（2026-12-20、indie の判断）: PJR-1EEZ（お知らせの条件 files_contain）と PJR-12WY（devcontainer の雛形に prj-0001 の工夫を取り込む）を 0.19.1 に含め、どちらも確かめて close した。docs-lint は PJR-2SHA の変更で 0.7.2 に、@specdojo/update は PJR-1EEZ の変更で 0.1.1 に上げた（81e9da5）。
+
+検査（2 回目）: npm ci（本体と packages 3 つ）、check:release（テスト 7614 件、5 件 skip）、npm audit（0 件）、docs:build（schemas/v1 に 52 件）が成功した。
+
+空のリポジトリでの確かめ（2 回目の tarball）: init --yes --provider claude --no-tmux・init --exec --provider codex・register add・exec run --register --worktree（codex-executor、success で review、hello.md）・devcontainer scaffold --provider claude・update --files-only（見直し無し）が通り、notice list は「No migration notices apply.」だった。@specdojo/update 0.1.1 の notices.js は 0.19.1 のお知らせ 4 件を読め、0.1.0 は files_contain を知らない条件として止まることを確かめた。このため、0.1.1 を specdojo 0.19.1 の stage の承認より先に公開する。
+
+release-v0.19.1 を cli の develop に --no-ff で取り込んだ。PR の本文は cli の tmp/release-v0.19.1-pr.md。cli の develop の push（126 commits、1b8c55b..93e8f9c）は indie の承認を待つ。
+
+公開（2026-12-20、indie）: PR #7 の Windows の検査が、テストの書き方で 2 回落ちた（attach の状態のファイルの場所のパスの区切り、kata_locale の切り替えの mtime の粗さ）。どちらもテストだけを直し、cli の develop を承認のもとで push した（93e8f9c..68c0136、68c0136..83a79ef）。検査が通った後、indie が publish.mjs で main へ取り込み（3e5fd18）、specdojo の stage の前にタグ update-v0.1.1 を付けて @specdojo/update 0.1.1 を公開し、stage を承認した。
+
+公開後の確かめ（オーケストレーター）: npm の latest は specdojo 0.19.1・@specdojo/update 0.1.1・@specdojo/docs-site 0.12.1・@specdojo/docs-lint 0.7.2。specdojo と @specdojo/update に provenance（SLSA v1）が付く。publish の 4 つの workflow と GitHub Pages の deploy が success。<https://docs.specdojo.org/schemas/v1/> の pm-members・grade-result・dct・notice の schema が 200 で取れ、dct は <repo>: の形を許す版。npm から入れた 0.19.1 で init が通り、modeline は URL、移行のお知らせは出ない。specdojo-specdojo で npx @specdojo/update@latest --dry-run が、0.19.0 から 0.19.1 への計画（依存 3 つの更新、modeline の移行の 2 段、配った写しの確かめ）を示した。
 
 ## 6. 関連ドキュメント
 

@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://docs.specdojo.org/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c8d8c0c9cf24494ba8c33c33b25db7c3
+  ts: "2026-12-20T10:03:30Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: attach が同じビルドの更新の通知を何度も入れる
+    - field: description
+      from: ""
+      to: dist の作り直しの後、見張りが起動し直すまでの確認ごとに同じ更新の通知を積み、待ち受けのたびに同じ 1 行が繰り返し入る。同じ更新は 1 回だけ知らせる。
+    - field: input
+      from: ""
+      to: "[\"- 観測（2026-12-20、prj-0001 の attach）: 18:23 に cli の dist を作り直した後、「[specdojo] specdojo 0.19.0 → 0.19.0（同じ版番号ならビルド更新）。監視を更新しました。…」が 18:4x〜19:0x に 4 回入り、続けて 18:32 の版の更新の分（0.19.0 → 0.19.1）も入った。見張りの子プロセスが新しいビルドで起動し直したのは 18:33 で、その後 dist もパッケージも変わっていない。\\n- 原因の見込み（オーケストレーターがコードを読んだ）: 見張りの子（`src/orchestrator/attach-watch-process.ts`）は、版の確かめの基準（`createAttachVersionProbe` の baseline）を起動時にしか取らないため、作り直しの後は起動し直すまで確認のたびに同じ `versionUpdate` を返す。親（`src/orchestrator/attach.ts` の `watch`）はそのたびに `updateNotices` に同じ文を積み、注入のたびに 1 件ずつ取り出すため、同じ通知が待ち受けのたびに繰り返し入る。\\n- indie の判断（2026-12-20）: 不具合として起票し、0.19.1 には入れず次の版で直す。\"]"
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: low
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-20"
+    - field: due
+      from: ""
+      to: "2026-12-26"
+- v: 1
+  id: reg_04669a367f5b4b37955eb6f3ef228fc0
+  ts: "2026-12-20T10:03:47Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 起票の後の記入
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_c8d8c0c9cf24494ba8c33c33b25db7c3
+- v: 1
+  id: reg_e789d7efcecd416e912e8404aa376700
+  ts: "2026-12-20T10:03:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 起票の後の記入
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+  previous_event_id: reg_04669a367f5b4b37955eb6f3ef228fc0

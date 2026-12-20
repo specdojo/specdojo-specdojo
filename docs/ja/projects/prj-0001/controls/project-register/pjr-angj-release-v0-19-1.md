@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-19T15:23:25Z"
+  completed_at: "2026-12-20T12:04:52Z"
+  conclusion: specdojo 0.19.1・@specdojo/update 0.1.1・docs-site 0.12.1・docs-lint 0.7.2 を公開し、公開後の確かめと prj-0001 の 0.19.1 への更新を済ませた。
   derived_from:
     - PJR-6CEY
     - PJR-01H2
@@ -45,16 +47,16 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                | 担当                  | 状態 | メモ                                                                           |
-| --- | ------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------ |
-| 1   | 範囲の項目を close する（6CEY・01H2・3Y2J・2SHA ほか）              | specdojo-orchestrator | done | 6CEY・01H2・3Y2J・2SHA を確かめて close                                        |
-| 2   | CHANGELOG の 0.19.1 の節を集めて書き、件数を照合する                | specdojo-orchestrator | done | close 35 件を照合、release-v0.19.1 の 7ce1203                                  |
-| 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | done | check:release（テスト 7565 件）・audit 0 件・docs:build（schemas/v1 に 52 件） |
-| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | done | 2 回目の tarball で init・exec run（codex）・devcontainer・update まで         |
-| 5   | WSL の導入確認                                                      | indie                 | open | -                                                                              |
-| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | done | cli の develop を push（1b8c55b..93e8f9c、126 commits、indie の承認）          |
-| 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | done | PR #7、タグ v0.19.1・update-v0.1.1・docs-site-v0.12.1・docs-lint-v0.7.2        |
-| 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | open | -                                                                              |
+| No  | 作業                                                                | 担当                  | 状態 | メモ                                                                              |
+| --- | ------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------------------- |
+| 1   | 範囲の項目を close する（6CEY・01H2・3Y2J・2SHA ほか）              | specdojo-orchestrator | done | 6CEY・01H2・3Y2J・2SHA を確かめて close                                           |
+| 2   | CHANGELOG の 0.19.1 の節を集めて書き、件数を照合する                | specdojo-orchestrator | done | close 35 件を照合、release-v0.19.1 の 7ce1203                                     |
+| 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | done | check:release（テスト 7565 件）・audit 0 件・docs:build（schemas/v1 に 52 件）    |
+| 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | done | 2 回目の tarball で init・exec run（codex）・devcontainer・update まで            |
+| 5   | WSL の導入確認                                                      | indie                 | done | indie の判断で省いた                                                              |
+| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | done | cli の develop を push（1b8c55b..93e8f9c、126 commits、indie の承認）             |
+| 7   | publish.mjs を流し、PR・タグ・npm と文書サイトを公開する            | indie                 | done | PR #7、タグ v0.19.1・update-v0.1.1・docs-site-v0.12.1・docs-lint-v0.7.2           |
+| 8   | 公開後の確かめと後続の todo の起票                                  | specdojo-orchestrator | done | prj-0001 を 0.19.1 に上げ modeline を書き換え済み。後続 PJR-R9DV・PJR-TCJV を起票 |
 
 ## 5. 対応結果
 
@@ -77,6 +79,10 @@ release-v0.19.1 を cli の develop に --no-ff で取り込んだ。PR の本�
 公開（2026-12-20、indie）: PR #7 の Windows の検査が、テストの書き方で 2 回落ちた（attach の状態のファイルの場所のパスの区切り、kata_locale の切り替えの mtime の粗さ）。どちらもテストだけを直し、cli の develop を承認のもとで push した（93e8f9c..68c0136、68c0136..83a79ef）。検査が通った後、indie が publish.mjs で main へ取り込み（3e5fd18）、specdojo の stage の前にタグ update-v0.1.1 を付けて @specdojo/update 0.1.1 を公開し、stage を承認した。
 
 公開後の確かめ（オーケストレーター）: npm の latest は specdojo 0.19.1・@specdojo/update 0.1.1・@specdojo/docs-site 0.12.1・@specdojo/docs-lint 0.7.2。specdojo と @specdojo/update に provenance（SLSA v1）が付く。publish の 4 つの workflow と GitHub Pages の deploy が success。<https://docs.specdojo.org/schemas/v1/> の pm-members・grade-result・dct・notice の schema が 200 で取れ、dct は <repo>: の形を許す版。npm から入れた 0.19.1 で init が通り、modeline は URL、移行のお知らせは出ない。specdojo-specdojo で npx @specdojo/update@latest --dry-run が、0.19.0 から 0.19.1 への計画（依存 3 つの更新、modeline の移行の 2 段、配った写しの確かめ）を示した。
+
+prj-0001 を 0.19.1 に上げた（2026-12-20、オーケストレーター、indie の承認）: feature/prj-0001/specdojo-0.19.1 で npx @specdojo/update@latest を流し、依存 3 つ（specdojo 0.19.1・docs-lint 0.7.2・docs-site 0.12.1）を上げ、移行のお知らせに従って modeline を URL に書き換えた（登録簿の外 893 件は feature ブランチ 51cfccd29、登録簿のイベント 1,782 件は登録簿の決まりにより専用ブランチ 5a897a01d）。手を加えていない配った写し 6 件（オーケストレーターの本文と onboarding の skill）を --apply-unmodified でそろえた。specdojo-docs-lint yaml-schema --modeline で 2,677 件がすべて valid、移行の --dry-run は管理下のファイルで 0 件、notice list は「No migration notices apply.」。develop へ --no-ff で取り込み、登録簿の専用ブランチも取り込んだ。npm audit の 18 件（critical 1 件は文書サイトの開発サーバーの vite）は上げる前の develop と同じで、増えていない。WSL の導入確認は indie の判断で省いた。残り: prj-0001 の devcontainer の 6 件を残すと記録する（indie が update --files-only の k で行う）。
+
+後続（2026-12-20）: specdojo-specdojo の依存の更新と modeline の書き換えは、この項目の中で済ませた。prj-0001 の devcontainer の 6 件は indie が k で残すと記録し、理由の欄をオーケストレーターが直した（feature/prj-0001/retain-devcontainer）。doctor の注意は無くなった。後続として PJR-R9DV（develop の push の後の文書の公開の workflow の確かめと、prj-0002 の手元設定の回避を戻すかの判断）と PJR-TCJV（移行のコマンドが git 管理外のフォルダも書き換える）、PJR-WHMM（attach の更新の通知の重複）を起票した。npm audit の vite（critical、文書サイトの開発サーバー）は上げる前からあるもので、docs-site の依存の更新として別に扱う。
 
 ## 6. 関連ドキュメント
 

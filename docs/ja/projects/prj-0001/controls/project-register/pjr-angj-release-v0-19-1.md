@@ -60,6 +60,8 @@ specdojo:
 
 _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
+CHANGELOG の取りまとめ（2026-12-20、オーケストレーター）: 0.19.0 のタグ（2026-12-19 22:47 JST）の後に close の記録がある項目は 35 件。『なし』以外の文案がある 25 件（8QPR・GRWW・D1AV・VWC5・GQHB・YGB8・NEF5・JF1H・GKBY・E3SC・7W4A・N351・B4PG・VJ1Z・72KS・13WN・89BF・W2Q3・CYD9・A8VH・DEDE・6CEY・01H2・3Y2J・2SHA）をすべて 0.19.1 の節に入れた。『なし』の 5 件（KFJB・YD67・6VX0・PN15・97PP）と、節の無い 5 件（556R はリリース、7FPT・4HRZ・DYYZ は決定・question、AW56 は子に分けた親）は外した。コマンドリファレンスの見出しの 5 件は 1 行にまとめた。`## [Unreleased]` は空。版は本体 0.19.1、文書サイトの package 0.12.1（feature/prj-0001/release-v0.19.1、7ce1203）。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

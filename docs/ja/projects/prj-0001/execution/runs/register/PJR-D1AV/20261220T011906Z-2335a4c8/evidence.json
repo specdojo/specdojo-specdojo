@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-20T01:20:12.657Z",
-    "completed_at": "2026-12-20T01:20:43.789Z",
+    "started_at": "2026-12-20T01:24:25.491Z",
+    "completed_at": "2026-12-20T01:24:43.672Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -21,26 +21,35 @@
       "status": "M"
     }
   ],
-  "attempt_changes": [
-    {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-d1av-kata-grade-fixes-rulebooks.md",
-      "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/specdojo/rulebooks/tsp-index-rulebook.md",
-      "status": "M"
-    }
-  ],
+  "attempt_changes": [],
   "diff_summary": {
     "files_changed": 2,
-    "summary": ".../project-register/pjr-d1av-kata-grade-fixes-rulebooks.md    |  5 +++--\n .../PJR-D1AV/20261220T011906Z-2335a4c8/pipeline-state.json     | 10 +++++-----\n 2 files changed, 8 insertions(+), 7 deletions(-)\n[cli]\ndocs/ja/specdojo/rulebooks/tsp-index-rulebook.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "summary": ".../pjr-d1av-kata-grade-fixes-rulebooks.md         |  5 +--\n .../20261220T011906Z-2335a4c8/pipeline-state.json  | 38 +++++++++++-----------\n .../PJR-D1AV/20261220T011906Z-2335a4c8/plan.md     |  6 ++++\n 3 files changed, 28 insertions(+), 21 deletions(-)\n[cli]\ndocs/ja/specdojo/rulebooks/tsp-index-rulebook.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npm run check:kata-column (in cli)",
-      "status": "not_run",
-      "summary": "1 回目の修正後に通った。2 回目は tsp-index の本文 1 文のみの変更で、この回は流していない。"
+      "command": "npm run lint:md",
+      "status": "passed",
+      "summary": "cli で通過（エラー出力なし）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:fm",
+      "status": "passed",
+      "summary": "cli で通過"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "cli で通過（enum coverage valid、glossary-references も通過）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run check:kata-column",
+      "status": "passed",
+      "summary": "cli で通過（deliverables-reference.md は Up to date）"
     },
     {
       "id": "lint-ts",
@@ -73,7 +82,7 @@
       "repo": "project",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-d1av-kata-grade-fixes-rulebooks\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: review\n  priority: medium\n  owner: BA\n  registered_at: \"2026-12-20T00:43:24Z\"\n  due_on: \"2026-12-24\"\n  derived_from:\n    - PJR-AW56\n---\n\n# PJR-D1AV grade で needs-work の rulebook 8 件を手直しする\n\n## 1. 概要\n\nPJR-AW56 の rulebook の組。utc・tml・c\n… output omitted …\n004 は template の組（PJR-VJ1Z）で扱い、触っていない。\n- `npm run check:kata-column`: 1 回目の修正後に通った。2 回目は tsp-index の本文 1 文の変更のみで、親 runner の検証に任せる。\n- `lint:md`・`lint:fm`・`validate:schema` は親 runner が流す。\n- grade の再実行は統合の後にオーケストレーターが流す。結果は後で追記する。\n\n### 5.6. CHANGELOG に書く事項\n\n- 区分: Changed（文書）\n- 文案: 非推奨の rulebook（utc・cstd・trc-requirements-to-tests・tsp-index）と tml・bdd・sf-index の記述を、grade の指摘に合わせて直した（utc の未実行判定の検出範囲、tml の `planned_start_date`、bdd の技術的属性の禁止の向きなど）。\n\n## 6. 関連ドキュメント\n\n- \\[\\[specdojo:pjr-rulebook]]"
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
     },
     {
       "id": "lint-fm-changed",
@@ -141,7 +150,7 @@
       "repo": "cli",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.19.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (65 tests) 9ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schem\n… output omitted …\n.92s (transform 54%, tests 30%, import 14%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+      "summary": "exit 0: > specdojo@0.19.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-site/kata-staging.test.ts\"}\n ✓ tests/docs/specdojo/shipped-doc-links.test.ts (3 tests) 76ms\n[\n… output omitted …\n.19s (tests 51%, import 25%, transform 21%, setup 3%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
     },
     {
       "id": "test-integration",
@@ -206,18 +215,27 @@
       "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "tsp-index-rulebook の F001（major）を、標準の適用範囲を責務の境界に限りケースの正本はテストコードで本書を優先すると明示して直した。サイズは 21852 バイトで上限内。個票の大きさの表と対応結果を更新した。dct-rulebook の F003・F004 は PJR-VJ1Z に回した。",
-  "completion_status": "complete",
-  "handoff": [
-    "dct-rulebook の F003・F004 は template 側の食い違いのため、template の組（PJR-VJ1Z）で直す。この項目では触っていない。",
-    "grade の再実行（tsp-index-rulebook を含む 7 件の pass の確認）は、統合後にオーケストレーターが流す。",
-    "lint:md・lint:fm・validate:schema・check:kata-column は親 runner の検証で確かめる。check:kata-column は 1 回目の修正後に通っており、2 回目は流していない。"
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-d1av-kata-grade-fixes-rulebooks.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-d1av-kata-grade-fixes-rulebooks.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/specdojo/rulebooks/tsp-index-rulebook.md",
+      "status": "changed",
+      "path": "cli:docs/ja/specdojo/rulebooks/tsp-index-rulebook.md",
+      "reason": ""
+    }
   ],
+  "final_message": "cli で lint:md、lint:fm、validate:schema、check:kata-column を流し、すべて通った。tsp-index-rulebook の本文は変えていない。",
+  "completion_status": "complete",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-D1AV/20261220T011906Z-2335a4c8/executor.log",
-      "bytes": 2923,
+      "bytes": 1484,
       "truncated": false
     }
   ]

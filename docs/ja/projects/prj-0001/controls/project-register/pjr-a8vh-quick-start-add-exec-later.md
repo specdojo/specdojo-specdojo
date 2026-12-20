@@ -40,13 +40,20 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                  |
+| --- | -------------------------------------------- | ---- | ---- | ------------------------------------- |
+| 1   | Quick Start と設定方法を確認し、会話例を追加 | PM   | done | CLI のヘルプと実装を確認              |
+| 2   | onboarding と CHANGELOG の扱いを確認         | PM   | done | skill の追記案と CHANGELOG 文案を記録 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- Quick Start に Do の前の提案例、一般形、名簿が見つからない場合の案内と scaffold との違いを追加した。
+- `init --help` は `--exec` を executor・reporter の設定と説明する。`src/init/init.ts` は名簿と既定値を生成する。`config scaffold --help` は provider テンプレートの配置を示し、`src/shared/provider-scaffold.ts` は名簿を別途定義するよう案内する。
+- onboarding の skill は両コマンドを挙げるが違いとエラー時の案内がないため追記が望ましい。文案: 「`config scaffold --provider` は provider 設定を配置し、名簿は作らない。`exec run` で agent nickname が見つからない場合は `init --exec --provider <name> --project <project-id>` を提案する。」保護設定のため変更していない。
+
+### CHANGELOG に書く事項
+
+- 区分: Fixed。文案: Quick Start に AI の実行設定を後から追加する手順を明記。
 
 ## 6. 関連ドキュメント
 

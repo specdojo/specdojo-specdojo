@@ -79,6 +79,8 @@ guide 3 件（coordinator-orchestrator・job-sequence・record-event-versioning�
 
 - `npm run typecheck`・`npm run lint:ts`・`npm run docs:build`（specdojo-cli）は親の検証で行う。
 
+オーケストレーターの確かめ（2026-12-20）: cli の feature/prj-0001/docs-site-menu-missing（f08c111）を別の worktree で docs:build し、成功した（dead link 0 件）。7 件のページが生成され、メニュー（waza-guide のページの sidebar）から 7 件すべてへのリンクがあることを確かめた。typecheck・lint:ts は親の検証で通っている。差分は sidebar-config.ts だけで、既存の文書をメニューから外していない。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]]

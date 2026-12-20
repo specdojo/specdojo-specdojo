@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:34Z"
   due_on: "2026-12-24"
+  block_reason: "executor reported incomplete: mtp-recipe と mtp-template を作り、mtp-rulebook の欄を直し、個票を更新した。lint:md・lint:fm・validate:schema は通過。check:kata-column は生成物 deliverables-reference.md が古いと報告し、再生成コマンドが承認待ちで実行できなかっ…"
   derived_from:
     - PJR-GRWW
 ---

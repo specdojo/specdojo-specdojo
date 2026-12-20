@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-nef5-command-reference-headings-exec
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:48:45Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T03:08:54Z"
+  conclusion: exec の群の章にサブコマンドごとの見出しを立てた（見出し 11 → 28）。表だけで説明されるサブコマンドは見出しにしていない。
   derived_from:
     - PJR-GQHB
   depends_on:
@@ -97,6 +99,8 @@ specdojo:
 ### 5.6. 残課題
 
 - 上の検査（`npm run lint:md`・`npm run lint:fm`・`npm run docs:build`）を親の検証で確かめる。
+
+オーケストレーターの確かめ（2026-12-20）: 直す前と後で本文の行を比べ、違いは見出しの名前の変更に合わせた参照の付け替え 4 行だけだった。見出しは 11 から 28。exec の claim・block・complete・status など、job・routine の list・validate は章の冒頭の一覧の表の 1 行だけで説明の段落が無いため、見出しを立てていない（中身の無い節になるため）。develop に取り込んだ後、文書サイトのビルドが成功した（dead link 0 件）。
 
 ## 6. 関連ドキュメント
 

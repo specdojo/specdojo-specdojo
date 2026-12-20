@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-gkby-command-reference-headings-others
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:49:37Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T03:09:35Z"
+  conclusion: 導入と設定・成果物と計画・オーケストレーターの章にサブコマンドごとの見出しを立てた。
   derived_from:
     - PJR-GQHB
   depends_on:
@@ -78,6 +80,8 @@ executor のサンドボックスでは、スクリプトと `git diff` を流�
 ### 5.5. CHANGELOG に書く事項
 
 CHANGELOG は変えていない。区分は「Changed（文書）」。行の文案: `コマンドリファレンス（導入と設定・成果物と計画・オーケストレーター）に、サブコマンドごとの見出しを立てた。本文の文は変えていない。`
+
+オーケストレーターの確かめ（2026-12-20）: 直す前と後で 3 ファイルの本文の行を比べ、欠けも追加も無かった。見出しは導入と設定 9 → 17、成果物と計画 19 → 32、オーケストレーター 9 → 19。develop に取り込んだ後、文書サイトのビルドが成功した（dead link 0 件）。
 
 ## 6. 関連ドキュメント
 

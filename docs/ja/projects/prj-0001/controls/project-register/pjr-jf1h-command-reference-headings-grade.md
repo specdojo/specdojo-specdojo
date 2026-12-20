@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-jf1h-command-reference-headings-grade
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:49:12Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T03:09:15Z"
+  conclusion: grade の章にサブコマンドごとの見出しを立てた（見出し 8 → 13）。
   derived_from:
     - PJR-GQHB
   depends_on:
@@ -90,6 +92,8 @@ CHANGELOG は変えない。区分と行の案を示す。
 - 検査: executor では `lint:md`・`lint:fm`・`docs:build` を流していない。親の検証で `npm run lint:md`・`npm run lint:fm`、オーケストレーターで `npm run docs:build` を確かめる。
 - 直す前後の本文の行の突き合わせ（見出しとコードの囲みを除く）は、オーケストレーターが `git show HEAD:<path>` との行の集合の比較で確かめる。
 - 作業用のファイル `tmp/restructure-grade.cjs`・`tmp/restructure-grade.py` は使っていない（実行が承認されなかった）。`tmp/` 配下でコミットされない。
+
+オーケストレーターの確かめ（2026-12-20）: 直す前と後で本文の行を比べ、欠けは無かった（足した 8 行は内部用のコマンドの表を分けた行）。見出しは 8 から 13。develop に取り込んだ後、文書サイトのビルドが成功した（dead link 0 件）。
 
 ## 6. 関連ドキュメント
 

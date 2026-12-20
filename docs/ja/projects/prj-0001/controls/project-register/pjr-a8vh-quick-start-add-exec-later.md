@@ -38,6 +38,8 @@ specdojo:
 - 検査: cli で `npm run lint:md`、`npm run lint:fm` を通す。`npm test` は親の検証で通す。
 - CHANGELOG は変えない。対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く。
 
+- 2 回目（2026-12-20 のオーケストレーターの確かめ）: 1 回目で足した対話の例が引用（`>` の行）で書かれている。`.github/instructions/markdown.instructions.md` の「対話コードブロック（chat）」に従い、quick-start-guide のほかの対話の例と同じく ```` ```chat ```` のコードブロックに直す（話者は `オーケストレーター:`、必要なら `あなた:` の発言も足して、どの場面で提案するかが分かるようにする）。中身の文と、一般形・`config scaffold` との違いの文はそのままでよい。
+
 ## 4. 作業内容
 
 | No  | 作業                                         | 担当 | 状態 | メモ                                  |

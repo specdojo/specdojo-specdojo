@@ -24,6 +24,7 @@ prj-0001 が PJR-DYYZ の決定に従い、共有の .specdojo/claude/settings.r
 
 - prj-0001 の PJR-DYYZ（indie が案 A を決定、2026-12-20）。変更は feature/prj-0001/report-settings-deny を project/prj-0001/develop に --no-ff で取り込んだ commit 4942bedd2。
 - 担当と期限は prj-0002 の側で決める。
+- 仕分け（2026-12-20、specdojo-orchestrator）: 理由: 着手する。prj-0002 のブランチは main 経由で受け取らないため、prj-0001 の develop の版を写して取り込む（indie の承認、2026-12-20）
 
 ## 3. 完了条件
 

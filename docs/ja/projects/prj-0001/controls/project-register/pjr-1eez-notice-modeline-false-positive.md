@@ -40,12 +40,12 @@ init しただけで modeline がすでに URL のリポジトリにも yaml-mod
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+- 移行のお知らせの条件（`applies_when`）に、glob に合うファイルのうち、どれかの中身が正規表現に合うことを表す条件（例: `files_contain: { glob: <glob>, pattern: <正規表現> }`。名前と形は既存の条件に合わせて決めてよい）がある。`docs/specdojo/schemas/v1/notice.schema.yaml` と `src/notice/notice.ts` の両方で使え、symlink は辿らず、`node_modules`・`.git` と秘密のファイル（`.env`・`secrets/`）は読まない。
+- お知らせ `yaml-modeline-schema-url-0-19`（`templates/notices/yaml-modeline-schema-url-0-19.yaml`）は、その条件で、先頭の modeline が `specdojo/schemas/v1/<name>.schema.yaml` を相対パスで指す YAML があるときだけ出る（`src/shared/schema-modeline.ts` の `rewriteSchemaModeline` が書き換える対象と同じ形）。
+- 新しく `init --yes --provider claude` しただけのリポジトリ（modeline がすでに URL）では、`orchestrator brief`・`doctor`・`notice list` にこのお知らせが出ない。相対の modeline の YAML が 1 つでもあるリポジトリでは出る。この 2 つをテストで確かめる。
+- 既存のお知らせと、新しい条件を使わないお知らせの判定は変わらない。
+- コマンドリファレンスなど、お知らせの条件を説明している文書があれば、新しい条件を書き足す。
+- 確かめは、足したテストと関係するテストを流す。typecheck・全体のテストは親の検証で通す。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に文案を書く（0.19.1 の modeline の移行の行に含める形でよい）。
 
 ## 5. 対応結果
 

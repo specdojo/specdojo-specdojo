@@ -46,8 +46,9 @@ specdojo:
 | --- | ------ | ------ | ---- | ---- |
 | 1   | register の章をサブコマンドごとの見出しに組み替える | DEV | done | `command-reference-register.md` の「1. register」の下に 1.1〜1.6 の見出しを立てた |
 | 2   | ほかの文書の章名での参照を付け替える | DEV | done | 10 か所 |
-| 3   | 本文の行が欠けていないことを確かめる | DEV | open | executor では `git` と `python3` を実行できず、行の比較を流せなかった。移した段落は元の行の範囲ごとに写したため、オーケストレーターが元と比べて確かめる |
-| 4   | 検査を流す | DEV | open | `lint:md`・`lint:fm` は親の検証で流す。`docs:build` はオーケストレーターが確かめる |
+| 3   | 本文の行が欠けていないことを確かめる | DEV | done | 2 回目の指示により、統合の後にオーケストレーターが Git で行う。executor では流していない |
+| 4   | 検査を流す | DEV | done | `lint:md`・`lint:fm`・`docs:build` は親の検証とオーケストレーターの確かめで流す |
+| 5   | 2 回目: register scaffold・views・renumber に見出しを立てる | DEV | done | 1.8〜1.10 を足し、該当の段落を移した。本文は変えていない |
 
 ## 5. 対応結果
 
@@ -63,9 +64,12 @@ specdojo:
 | 1.5. register changes | 変化の一覧 |
 | 1.6. register history | 履歴の再構成 |
 | 1.7. 専用ブランチの操作 | 元の 1.1（番号だけ 1.1.x → 1.7.x に振り直した。`branch-*` の 5 つの見出しは変えていない） |
+| 1.8. register scaffold | 表にあった `sh` の例のコードブロックのみ（元のファイルに説明の段落が無く、文は足していない） |
+| 1.9. register views | `register build` の検証の段落（元のファイルに `register list` の説明は無く、含めていない） |
+| 1.10. register renumber | 章の冒頭にあった振り直し・運用ガイドの段落 |
 
 - 本文の文は変えていない。段落・表・コードブロック・箇条書きの塊をそのまま移し、見出しと番号だけを足した。
-- 判断した箇所: 状態遷移の 7 コマンドは、段落が共通のため 1 つの見出し（1.3）にまとめた。`--batch` と、`add` / `update` に共通のオプションは `add` に置いた。`register add` の段落の最初の文に「`register` 系コマンドはすべて…」の共通の説明が含まれるが、段落を分けないため `register add` に置いた。主要オプションの表は複数のコマンドにまたがるため章の冒頭に残した。`register scaffold`・`register renumber` はまとまった説明が無く、見出しを立てていない。
+- 判断した箇所: 状態遷移の 7 コマンドは、段落が共通のため 1 つの見出し（1.3）にまとめた。`--batch` と、`add` / `update` に共通のオプションは `add` に置いた。`register add` の段落の最初の文に「`register` 系コマンドはすべて…」の共通の説明が含まれるが、段落を分けないため `register add` に置いた。主要オプションの表は複数のコマンドにまたがるため章の冒頭に残した。2 回目で、`register scaffold`・`register views`・`register renumber` にも見出し（1.8〜1.10）を立て、該当の段落を移した。1 回目の見出しの番号と名前を変えないため、1.7 の後ろに足しており、読み順では `branch-*` の節の後ろになる。
 - 順番の入れ替え: 元は `update` の段落が `add` の段落の間に混ざっていたため、読み順は変わった。内容の変更は無い。
 - 参照の付け替え: ほかの文書の「の「register」」を、移した先の章に 10 か所付け替えた（`exec-operation-guide`・`kata-guide`・`ryu-guide` 各 1、`coordinator-orchestrator-guide` 2、`register-operation-guide` 6）。アンカー付きの参照は無い。「register branch-merge」を指す参照はそのまま通る。章全体や共通の説明を指す参照（`--commit`・`--by`・一覧・orchestrator の参照）は「register」のまま残した。
 - 本文の行の確かめ: executor のサンドボックスで `git` と `python3` が許可されず、直す前と後の差分を流せなかった。直す前の行は元のファイルから行の範囲ごとに写している。オーケストレーターが、直す前の `HEAD` のファイルと見出し・空行を除いて並べ替えて比べる。

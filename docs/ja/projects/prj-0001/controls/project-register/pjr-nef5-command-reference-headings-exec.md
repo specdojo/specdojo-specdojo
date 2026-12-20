@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-nef5-command-reference-headings-exec
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T01:48:45Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T03:08:54Z"
+  conclusion: exec の群の章にサブコマンドごとの見出しを立てた（見出し 11 → 28）。表だけで説明されるサブコマンドは見出しにしていない。
   derived_from:
     - PJR-GQHB
   depends_on:

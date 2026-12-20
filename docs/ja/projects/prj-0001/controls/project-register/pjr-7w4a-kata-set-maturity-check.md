@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-12-20T01:14:28Z"
@@ -38,13 +38,13 @@ rulebook の recipe・sample・template の欄が指す型の status を照ら�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                     | 担当 | 状態 | メモ                                                                                       |
-| --- | ------------------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------------ |
-| 1   | 検査の置き場所を決める（`check:kata-column` に足す）                     | DEV  | done | 理由は対応結果に書いた                                                                     |
-| 2   | `cli:src/docs/kata-maturity.ts` を足し `index kata-column` から呼ぶ      | DEV  | done | 警告は標準エラー、終了コードは変えない                                                     |
-| 3   | テスト `cli:tests/src/docs/kata-maturity.test.ts` を足す                 | DEV  | done | 足したテストと関連の 2 ファイルが通った（18 件）                                           |
-| 4   | コマンドリファレンスに検査と出力例を書く                                 | DEV  | done | `index` の `build --only index` の節                                                       |
-| 5   | `npm run typecheck`・`npm run lint:ts`・`npm test` を cli で通す         | DEV  | done | 親の検証（runner）で流す。executor は足したテストを流した                                  |
+| No  | 作業                                                                | 担当 | 状態 | メモ                                                      |
+| --- | ------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------------- |
+| 1   | 検査の置き場所を決める（`check:kata-column` に足す）                | DEV  | done | 理由は対応結果に書いた                                    |
+| 2   | `cli:src/docs/kata-maturity.ts` を足し `index kata-column` から呼ぶ | DEV  | done | 警告は標準エラー、終了コードは変えない                    |
+| 3   | テスト `cli:tests/src/docs/kata-maturity.test.ts` を足す            | DEV  | done | 足したテストと関連の 2 ファイルが通った（18 件）          |
+| 4   | コマンドリファレンスに検査と出力例を書く                            | DEV  | done | `index` の `build --only index` の節                      |
+| 5   | `npm run typecheck`・`npm run lint:ts`・`npm test` を cli で通す    | DEV  | done | 親の検証（runner）で流す。executor は足したテストを流した |
 
 ## 5. 対応結果
 

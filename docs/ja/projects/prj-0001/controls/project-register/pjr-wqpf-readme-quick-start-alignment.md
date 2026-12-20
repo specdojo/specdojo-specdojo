@@ -38,12 +38,11 @@ README.ja.md の手順 2 は init で exec に y を選ぶと書くが、今の�
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+- cli の `README.ja.md` の始め方の手順を、今の `npx specdojo init` の動き（対話では provider とニックネームの 2 問、exec は `--exec` か起動後のオーケストレーターで足す）に合わせる。Quick Start ガイドと同じ流れ・同じコマンドにする。
+- 版の上げ方を Quick Start と同じく `npx @specdojo/update --dry-run` → `npx @specdojo/update` と書き、配ったファイルだけの確かめは `npx specdojo update --files-only` と書き分ける。
+- 英語の README（`README.md`）がある場合は、同じ食い違いを同じように直す。
+- README の手順どおりに、git 管理外の一時的なフォルダの新しい作業場所で `init` から `exec run` の前まで流し、手順が止まらないことを確かめる（agent は起動しなくてよい。`exec run --dry-run` か `exec plan` まで）。流したコマンドと結果を対応結果に書く。
+- 確かめは `npm run lint:md`。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
 ## 5. 対応結果
 

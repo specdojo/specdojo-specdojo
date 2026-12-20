@@ -104,6 +104,8 @@ cli の `src/orchestrator/` の attach（`attach.ts`・`attach-idle.ts`・`attac
 - 区分: 追加
 - 行の文案: `orchestrator attach` が、監視の状態と、通知を注入できずに待っている理由（入力中・処理中・承認の確認・待ち受けと見分けられない画面・利用上限）を、Git の共通ディレクトリの `specdojo/orchestrator-attach/<project-id>.json` に書くようにしました。通知が届かないときは、端末を見ずにこのファイルで理由を確かめられます。待ち受けと見分けられないときは、見分けに使った画面の末尾も残します。attach が終わるとファイルを消します（PJR-CYD9）。
 
+attach の再起動での確かめ（2026-12-20 15:41 起動、indie）: ターミナルに [orchestrator attach] の行は出なかった。この行は失敗・警告（見張りの停止、fetch の準備の失敗、user の email が無いときの案内など）のときだけ出るため、出ないのは正常。画面の下に shift+tab to cycle が出ており、待っている画面の判定の目印は合っている。状態のファイル（.git/specdojo/orchestrator-attach/prj-0001.json）は watch.state が running で約 30 秒ごとに更新され、error は null、last_injected_at は null（受信箱が空のため）。残る確かめは、受信箱に項目が届いたときに通知が入るか（次の prj-0002 からの起票で確かめる）。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]]: 「注入を待つ理由の記録」を足した。

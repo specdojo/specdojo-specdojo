@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-20T07:31:23Z"
   due_on: "2026-12-24"
+  block_reason: "executor reported incomplete: 生成時の schema URL 化、移行コマンドと notice、stable サイトへの schema 出力、回帰テストを追加。写しの全件 schema 検査で既存データ 72 件が不適合のため未完了。"
 ---
 
 # PJR-2SHA 利用者のリポジトリで YAML の modeline が schema を辿れない
@@ -52,6 +53,8 @@ specdojo:
 ## 5. 対応結果
 
 _TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+
+indie の承認（2026-12-20）: prj-0001 の YAML の modeline を URL へ書き換えてよい。順番は、この項目を取り込む → 文書サイトを公開して /schemas/v1/ に schema が出る → prj-0001 の modeline を書き換える（オーケストレーターが行う）。公開の前に書き換えると URL に中身が無く、VS Code は読めない。
 
 ## 6. 関連ドキュメント
 

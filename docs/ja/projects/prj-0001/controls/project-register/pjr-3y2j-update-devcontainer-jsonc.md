@@ -12,7 +12,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-20T07:10:09Z"
   due_on: "2026-12-24"
-  block_reason: "executor reported incomplete: JSONC 読み取りと比較処理のテストを追加したが、files-only dry-run の経路と通知文を直接確認するテストが未完成。"
+  block_reason: "parent validation failed: cli:typecheck, cli:test-unit"
   derived_from:
     - prj-0002:PJR-MCWT
 ---

@@ -20,7 +20,7 @@ specdojo:
 
 ## 1. 概要
 
-ダッシュボードの全体計画ガントチャートを外す直し（PJR-6CEY）と、worktree が引き継いだ手元設定で宣言の無い project を読み飛ばす直し（PJR-01H2）を、skill prj-0001-release の手順で 0.19.1 として公開する。
+0.19.0 の公開（2026-12-19 22:47 JST）の後に cli の develop へ取り込んだ直しと追加を、skill prj-0001-release の手順で 0.19.1 として公開する。範囲は PJR-6CEY・PJR-01H2 に加え、その後に close した項目（型の手直し、コマンドリファレンスの分割、stable の約束の範囲、配布ファイルの手直しの記録など）と、PJR-3Y2J（コメント付きの devcontainer.json）・PJR-2SHA（YAML の modeline を文書サイトの schema の URL にする）を含める（indie の判断、2026-12-20）。
 
 ## 2. 入力
 

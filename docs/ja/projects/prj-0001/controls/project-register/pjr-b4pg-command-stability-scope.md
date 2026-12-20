@@ -64,6 +64,8 @@ specdojo:
 - 区分: Changed
 - 文案: `config`（`init`・`show`・`set-user`・`scaffold`）、`exec status`・`exec validate`・`exec plan`、`where`、`doctor` を stable に変更。stable のコマンドの保証範囲を経路・オプション・位置引数・終了コードと明記し、人向けの表示と `--json` 出力は experimental、ファイル出力は各形式の区分に従うことを明確にした。
 
+オーケストレーターの確かめ（2026-12-20）: 2 回目で古い区分を保つ処理は外れた。スナップショットの差分は、上げた 10 の経路（config とその 4 サブコマンド、exec status・validate・plan、where、doctor）の stability の行と、config の項目の整形だけだった。cli の develop に --no-ff で取り込み、develop で command-shape・command-stability のテスト 13 件が通り、--help の印（例: exec status に [stable]）が表と一致した。コマンドリファレンスに約束の範囲（経路・オプション・位置引数・終了コード。表示の文面・並びと --json は約束しない）が書かれた。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference|CLIコマンドリファレンス]]: 保証範囲とコマンドの区分の変更先。

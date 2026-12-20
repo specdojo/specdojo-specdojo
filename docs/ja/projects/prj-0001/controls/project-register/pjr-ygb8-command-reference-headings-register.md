@@ -80,6 +80,8 @@ specdojo:
 - 区分: 変更
 - 行の文案: CLI コマンドリファレンス（register）の章に、サブコマンドごとの見出し（`register add`・`register update` など）を立てました。説明の文は変えていません（PJR-YGB8）。
 
+オーケストレーターの確かめ（2026-12-20）: 直す前と後で本文の行を比べ、欠けは無かった（足した 9 行は一覧の表にある例と同じコマンドの例と、そのコードブロックの行）。見出しは 8 から 17。develop に取り込んだ後、文書サイトのビルドが成功した（dead link 0 件）。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]]

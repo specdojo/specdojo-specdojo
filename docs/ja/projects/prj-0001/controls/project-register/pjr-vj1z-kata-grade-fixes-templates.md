@@ -44,12 +44,49 @@ PJR-AW56 の template の組。pm-decision-log・dct-non-functional-requirements
 
 | No  | 作業   | 担当   | 状態 | メモ |
 | --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| 1   | 最新 grade の指摘の確認と template 5 件の修正 | BA | done | 範囲外は対応結果に記録 |
+| 2   | 静的検査（`validate:schema`・`check:kata-column`・`validate:schema:yaml`） | BA | done | 通過。`lint:md`・`lint:fm` は親の検証で確認する |
+| 3   | 対象 5 件の grade し直しと dct-rulebook の再 grade | オーケストレーター | open | executor は grade を起動できない。統合の後に流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- pm-decision-log（F006〜F010）・pjr-views-by-status（F001・F003・F004）: 注記を「個票から `register build` で生成した派生ビュー。直接編集せず、個票の Frontmatter・H1・本文を直して再生成する」に置き換えた（`pjr-rulebook` の規則に合わせた）。
+- dct-project-management: `sch-milestones` と `sch-track-launch` の `depends_on` に `sch-strategy-launch` を追加した（dct-rulebook F003・F004、F001〜F003・F005・F008 を解消）。`kind: generated` の 2 件の `done_criteria` を削除した（F007・F009）。pm-raci の `overview` から規模条件を削除した（F004）。状態別ビューの `local_id`・`path` を `pjr-views-by-status` に統一した（pjr-views-by-status F002・F005）。
+- dct-external-interface-specs: `ifx-file-_TERM_` に DEV の完了条件を追加した（F001）。
+
+### 5.2. 大きさ
+
+| 文書 | 修正前（バイト） | 修正後（バイト） | 上限 |
+| --- | --- | --- | --- |
+| pm-decision-log-template | 540 | 534 | 702 |
+| dct-non-functional-requirements-template | 10346 | 10346 | 11380 |
+| dct-project-management-template | 18136 | 16908 | 19949 |
+| dct-external-interface-specs-template | 5309 | 5471 | 5839 |
+| pjr-views-by-status-template | 587 | 581 | 763 |
+
+### 5.3. 範囲外とした指摘
+
+| 文書 | 指摘 ID | 観点 | 理由 |
+| --- | --- | --- | --- |
+| pm-decision-log | F001〜F005 | `vp-po-decision-readiness` ほか | 生成ビューの表スロットのみの template で、欄の定義は個票・rulebook の責務。template に欄を足す対象ではない |
+| dct-non-functional-requirements | F007・F008・F009 | `vp-qe-omissions-consistency`・`vp-qe-kata-conformance`・`vp-ux-language-consistency` | `vp-ba-business-value` は `pm-review-viewpoints.yaml` に存在する。grade 側の観点 ID 群が不完全な誤検出 |
+| dct-non-functional-requirements | F001〜F006 | `vp-pm-plan-feasibility` ほか | すべて minor で、追記は大きさの上限と記述の簡潔さに反するため直さない |
+| dct-external-interface-specs | F002・F003・F004 | `vp-qe-omissions-consistency`・`vp-qe-kata-conformance` | `vp-arc-document-structure` は `pm-review-viewpoints.yaml` に存在する。誤検出 |
+
+### 5.4. 申し送り
+
+- 統合の後に対象 5 件と dct-rulebook を grade し直し、verdict が `pass` になることを確かめる。結果はこの節に追記する。
+- 成果物カタログの状態別ビューは `pjr-by-status` から `pjr-views-by-status` に統一した。これを参照するプロジェクトの dct があれば、`local_id` の追従が要る。
+- `sch-milestones`（small+）は `sch-strategy-launch`（medium+）に依存するため、small では依存先が無い。rulebook の規則どおりの記述とし、検査（`validate:schema`）は通った。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: プロジェクト管理の成果物カタログ template で、スケジュール生成物の依存と状態別ビューの ID を `pjr-views-by-status` に統一した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `specdojo:pjr-rulebook`
+- `specdojo:dct-rulebook`

@@ -50,6 +50,13 @@ specdojo:
 - 完了条件: 文書サイトのビルドの成果物に `schemas/v1/*.schema.yaml` が出る。型から作った YAML の modeline が URL になることをテストで確かめる。移行のコマンドを prj-0001 の写しで流して、modeline が URL に変わり、CLI の検査が通ることを確かめる（prj-0001 の実ファイルへの反映はオーケストレーターが承認のもとで行う）。cli で `npm run typecheck`、`npm run lint:ts`、`npm run lint:md` と足したテストを通し、`npm test` は親の検証で通す。
 - CHANGELOG は変えない。対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く。
 
+2 回目（2026-12-20、オーケストレーターの調べ）: 72 件の不適合は移行のせいではなく、schema が今の CLI の書き方に追いついていないため。公開する schema は利用者の VS Code が使うので、この項目で直す。
+
+- `dct.schema.yaml` の `base_path` が、プロダクトリポジトリを指す `<repo>:<path>` の形（例: `cli:docs/ja/product/030-architecture`。リポジトリ名は `[a-z0-9-]+` で、CLI の `src/catalog/rewrite-repo-paths.ts` の `REPO_PREFIX` と同じ）を許す。同じ形を取るほかのパスの項目も、CLI の読み方に合わせて確かめる。
+- `grade-result.schema.yaml` の `source_hashes` の `propertyNames` が、CLI が書く `authoring-standard`（`src/grade/targets.ts` の `AUTHORING_STANDARD_SOURCE_KEY`）を許す。CLI が書くほかのキーと schema の一覧が一致していることを、テストで確かめる。
+- 写しの全件 schema 検査で、不適合が 0 件になる。
+- schema の description（英語）も、許す形に合わせて直す。
+
 ## 5. 対応結果
 
 _TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。

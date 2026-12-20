@@ -52,6 +52,7 @@ specdojo:
 | 3   | release-v0.19.1 で版を上げ、check:release・audit・docs:build を流す | specdojo-orchestrator | open  | -                        |
 | 4   | npm pack を空のリポジトリで確かめる                                 | specdojo-orchestrator | open  | -                        |
 | 5   | WSL の導入確認                                                      | indie                 | open  | -                        |
+| 6   | develop へ取り込み、cli の develop を push する（承認を得て）       | specdojo-orchestrator | open  | -                        |
 
 ## 5. 対応結果
 

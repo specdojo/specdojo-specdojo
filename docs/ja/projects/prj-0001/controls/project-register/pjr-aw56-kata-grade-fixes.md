@@ -53,6 +53,8 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 オーケストレーターの確かめ（2026-12-20）: 子の PJR-D1AV（rulebook の組）・PJR-VJ1Z（template の組）・PJR-E3SC（sample・recipe の組）がすべて done になった。tsd-docs-site-hosting の例外は PJR-KFJB に記録。
 
+オーケストレーターの確かめ（2026-12-20）: 子の PJR-D1AV（rulebook の組）・PJR-VJ1Z（template の組）・PJR-E3SC（sample・recipe の組）がすべて done になった。tsd-docs-site-hosting の例外は PJR-KFJB に記録。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

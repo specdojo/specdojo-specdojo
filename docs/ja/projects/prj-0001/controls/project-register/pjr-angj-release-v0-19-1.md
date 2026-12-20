@@ -78,6 +78,8 @@ release-v0.19.1 を cli の develop に --no-ff で取り込んだ。PR の本�
 
 公開後の確かめ（オーケストレーター）: npm の latest は specdojo 0.19.1・@specdojo/update 0.1.1・@specdojo/docs-site 0.12.1・@specdojo/docs-lint 0.7.2。specdojo と @specdojo/update に provenance（SLSA v1）が付く。publish の 4 つの workflow と GitHub Pages の deploy が success。<https://docs.specdojo.org/schemas/v1/> の pm-members・grade-result・dct・notice の schema が 200 で取れ、dct は <repo>: の形を許す版。npm から入れた 0.19.1 で init が通り、modeline は URL、移行のお知らせは出ない。specdojo-specdojo で npx @specdojo/update@latest --dry-run が、0.19.0 から 0.19.1 への計画（依存 3 つの更新、modeline の移行の 2 段、配った写しの確かめ）を示した。
 
+prj-0001 を 0.19.1 に上げた（2026-12-20、オーケストレーター、indie の承認）: feature/prj-0001/specdojo-0.19.1 で npx @specdojo/update@latest を流し、依存 3 つ（specdojo 0.19.1・docs-lint 0.7.2・docs-site 0.12.1）を上げ、移行のお知らせに従って modeline を URL に書き換えた（登録簿の外 893 件は feature ブランチ 51cfccd29、登録簿のイベント 1,782 件は登録簿の決まりにより専用ブランチ 5a897a01d）。手を加えていない配った写し 6 件（オーケストレーターの本文と onboarding の skill）を --apply-unmodified でそろえた。specdojo-docs-lint yaml-schema --modeline で 2,677 件がすべて valid、移行の --dry-run は管理下のファイルで 0 件、notice list は「No migration notices apply.」。develop へ --no-ff で取り込み、登録簿の専用ブランチも取り込んだ。npm audit の 18 件（critical 1 件は文書サイトの開発サーバーの vite）は上げる前の develop と同じで、増えていない。WSL の導入確認は indie の判断で省いた。残り: prj-0001 の devcontainer の 6 件を残すと記録する（indie が update --files-only の k で行う）。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-vwc5-stsd-undecided-section-name
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-20T01:13:46Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T02:32:42Z"
+  conclusion: stsd の rulebook・template・recipe と既存の stsd の成果物で、未決の論点の章名を「未決事項」に揃えた。
   derived_from:
     - PJR-MDBW
 ---
@@ -65,6 +67,8 @@ cli の `docs/ja/` 配下:
 
 - 区分: Changed
 - 文案: stsd の rulebook・template・recipe で、未決の論点を書く章の名前を「未決事項」に統一した（旧「今後の検討メモ」）。
+
+オーケストレーターの確かめ（2026-12-20）: 差分を読み、stsd の rulebook・template・recipe と product の stsd の成果物 5 件で、章名が「未決事項」に揃ったことを確かめた（develop に取り込み後、cli の docs の stsd に「今後の検討メモ」は残っていない）。親の検証は通っている。
 
 ## 6. 関連ドキュメント
 

@@ -38,6 +38,8 @@ specdojo:
 - 検査: cli で `npm run lint:md`、`npm run lint:fm` を通し、`npm run docs:build` は親の検証とオーケストレーターの確かめで通す。直す前と後で、本文の行（見出しを除く）が欠けていないことを確かめ、結果を対応結果に書く。
 - CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く。
 
+- 2 回目（2026-12-20 のオーケストレーターの確かめ）: 1 回目で本文の欠けは無かったが、見出しの無いサブコマンドが残った。`specdojo register --help` の一覧のうち、`register scaffold`・`register views`（`build`・`list` の説明を含む）・`register renumber` にも見出しを立て、その説明の段落・表・例を見出しの下に移す。1 回目の見出しの名前は変えない。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

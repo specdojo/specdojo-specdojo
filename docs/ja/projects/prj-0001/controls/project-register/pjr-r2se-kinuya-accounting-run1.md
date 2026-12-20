@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-20T06:06:11Z"
   due_on: "2026-12-26"
-  block_reason: "executor reported incomplete: 2 回目の 18 文書（prj 3・CDFD 3（D2）・BR 3・BPS 4・BES 3・dmd 1・BAC 1、CH-01 を含む）を cli の samples/ に作り、サイドバーと個票を更新した。1 回目だけにあった 13 文書は、sandbox で rm が許可されず消せていない。"
   derived_from:
     - PJR-FFTX
   depends_on:
@@ -63,14 +62,22 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                           | 担当               | 状態 | メモ                                                                       |
-| --- | ------------------------------ | ------------------ | ---- | -------------------------------------------------------------------------- |
-| 1   | 独立環境の初期化とシナリオ固定 | BA                 | done | npm 配布版 0.19.1 を使用。作業場所・再取得制約は対応結果に記録             |
-| 2   | 型だけから初回一式を作成       | BA                 | done | prj 3、CDFD 2、BR 3、BPS 3、BES 3、BAC 1 の計 15 文書                      |
-| 3   | 月次出力の変更と保存           | BA                 | done | CH-01 を投入し、最終 18 文書を cli の samples/ 直下へ保存                  |
-| 4   | 横断確認と型・入力の不足記録   | BA                 | done | ID・参照・用語・追跡・変更波及を確認。未決事項を隠さず記録                 |
-| 5   | 整形・静的検査                 | BA                 | done | executor の検査結果を下記に記録。親検証は runner が実行                    |
-| 6   | 統合後の一式 grade             | オーケストレーター | open | 実 agent CLI と使用枠を要する統合後の作業。executor からは起動せず申し送る |
+| No  | 作業                                   | 担当               | 状態 | メモ                                                                                                                                              |
+| --- | -------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 独立環境の初期化とシナリオ固定         | BA                 | done | npm 配布版 0.19.1 を使用。作業場所・再取得制約は対応結果に記録                                                                                    |
+| 2   | 型だけから初回一式を作成               | BA                 | done | prj 3、CDFD 2、BR 3、BPS 3、BES 3、BAC 1 の計 15 文書                                                                                             |
+| 3   | 月次出力の変更と保存                   | BA                 | done | CH-01 を投入し、最終 18 文書を cli の samples/ 直下へ保存                                                                                         |
+| 4   | 横断確認と型・入力の不足記録           | BA                 | done | ID・参照・用語・追跡・変更波及を確認。未決事項を隠さず記録                                                                                        |
+| 5   | 整形・静的検査                         | BA                 | done | executor の検査結果を下記に記録。親検証は runner が実行                                                                                           |
+| 6   | 統合後の一式 grade                     | オーケストレーター | done | 2026-12-20 にオーケストレーターが実施（pass 12・needs-work 6）。下の記録のとおり                                                                  |
+| 7   | 2 回目: シナリオの確定と実行条件       | BA                 | done | 入力の「2 回目のシナリオ」を事実として使い、細部は `_ASSUMPTION_` で置いた。`specdojo init` は sandbox で起動できず、シナリオメモだけを書いた     |
+| 8   | 2 回目: 型だけから初回の一式を作り直し | BA                 | done | prj 3、CDFD 3、BR 2、BPS 3、BES 2、DMD 1、BAC 1 の 15 文書                                                                                        |
+| 9   | 2 回目: 途中の変更 CH-01 を入れる      | BA                 | done | 新規 3 文書（BR・BPS・BES）と既存 9 文書の手直しで 18 文書                                                                                        |
+| 10  | 2 回目: 1 回目の 13 文書を消す         | BA                 | done | オーケストレーターが cli の作業場所で `git rm` した。再開した executor が、残った文書・サイドバー・本個票に消した ID への参照が無いことを確かめた |
+| 11  | 2 回目: サイドバーの群を直す           | BA                 | done | `cli:packages/docs-site/.vitepress/sidebar-config.ts` の「通しの例: きぬやの会計」                                                                |
+| 12  | 2 回目: 横断確認と型の不足の記録       | BA                 | done | 下の 2 回目の記録のとおり                                                                                                                         |
+| 13  | 2 回目: 検査                           | BA                 | done | `check:kata-column` は executor が通した。lint・schema・d2 は親の runner の検査を正とする                                                         |
+| 14  | 2 回目: 統合後の一式 grade             | オーケストレーター | open | 実 agent CLI と使用枠を要する統合後の作業。executor からは起動しない                                                                              |
 
 ## 5. 対応結果
 
@@ -98,15 +105,15 @@ specdojo:
 すべて `cli:docs/ja/specdojo/samples/` の直下。ファイル名は `kinuya-accounting-<型名または型名と対象>-sample.md`、ID は `specdojo:` とファイル名の拡張子以外を結合したもの。複数の BR・BPS・BES は型の一文書一責務の規則に従って対象を付けた。全 18 文書が draft で、各型の成果物 type と rulebook を宣言する。
 
 1. [[specdojo:kinuya-accounting-prj-overview-sample|概要と一式の目次]] → [[specdojo:kinuya-accounting-prj-scope-sample|範囲]] → [[specdojo:kinuya-accounting-prj-success-criteria-and-acceptance-criteria-sample|成功基準と受入条件]]。
-2. [[specdojo:kinuya-accounting-cdfd-overview-sample|CDFD 全体概要]] → [[specdojo:kinuya-accounting-cdfd-sample|CDFD 会計グループ]]。一つのグループ内に日次・月次・年度・出力の領域を置き、グループ横断 CDFD は非該当とした。
-3. 下表の BR → BPS → BES → [[specdojo:kinuya-accounting-bac-sample|BAC]]。初回作成時に後続の BES を必要とした箇所は ID を予約し、一式保存時に参照を照合した。
+2. [[specdojo:kinuya-accounting-cdfd-overview-sample|CDFD 全体概要]] → CDFD 会計グループ（`specdojo:kinuya-accounting-cdfd-sample`、2 回目で削除）。一つのグループ内に日次・月次・年度・出力の領域を置き、グループ横断 CDFD は非該当とした。
+3. 下表の BR → BPS → BES → BAC。初回作成時に後続の BES を必要とした箇所は ID を予約し、一式保存時に参照を照合した。表の 12 文書は 2 回目で削除したため、ID をインラインコードで残す（BAC は 2 回目で上書き）。
 
-| 対象     | BR                                                     | BPS                                                     | BES                                                                      |
-| -------- | ------------------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 日次     | [[specdojo:kinuya-accounting-br-daily-sample\|判定]]   | [[specdojo:kinuya-accounting-bps-daily-sample\|仕訳]]   | [[specdojo:kinuya-accounting-bes-daily-sample\|日次仕訳が確定した]]      |
-| 月次     | [[specdojo:kinuya-accounting-br-monthly-sample\|判定]] | [[specdojo:kinuya-accounting-bps-monthly-sample\|締め]] | [[specdojo:kinuya-accounting-bes-monthly-sample\|月次締めが確定した]]    |
-| 年度     | [[specdojo:kinuya-accounting-br-annual-sample\|判定]]  | [[specdojo:kinuya-accounting-bps-annual-sample\|決算]]  | [[specdojo:kinuya-accounting-bes-annual-sample\|年度決算書が確定した]]   |
-| 月次出力 | [[specdojo:kinuya-accounting-br-export-sample\|判定]]  | [[specdojo:kinuya-accounting-bps-export-sample\|出力]]  | [[specdojo:kinuya-accounting-bes-export-sample\|月次データが出力された]] |
+| 対象     | BR（判定）                                     | BPS                                                     | BES                                                                      |
+| -------- | ---------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 日次     | `specdojo:kinuya-accounting-br-daily-sample`   | `specdojo:kinuya-accounting-bps-daily-sample`（仕訳）   | `specdojo:kinuya-accounting-bes-daily-sample`（日次仕訳が確定した）      |
+| 月次     | `specdojo:kinuya-accounting-br-monthly-sample` | `specdojo:kinuya-accounting-bps-monthly-sample`（締め） | `specdojo:kinuya-accounting-bes-monthly-sample`（月次締めが確定した）    |
+| 年度     | `specdojo:kinuya-accounting-br-annual-sample`  | `specdojo:kinuya-accounting-bps-annual-sample`（決算）  | `specdojo:kinuya-accounting-bes-annual-sample`（年度決算書が確定した）   |
+| 月次出力 | `specdojo:kinuya-accounting-br-export-sample`  | `specdojo:kinuya-accounting-bps-export-sample`（出力）  | `specdojo:kinuya-accounting-bes-export-sample`（月次データが出力された） |
 
 ### 変更 CH-01 の前後と波及
 
@@ -173,6 +180,91 @@ specdojo:
 オーケストレーターの確かめ（2026-12-20）: 1 回目は親の検証の lint:mermaid で止まった（cdfd-overview の図で `[("…") ]` の空白）。直す場所を示して executor から再開し、2 回目で通った。親の検証は cli の lint-md・lint-fm・lint-mermaid・lint-d2・validate-schema・test-docs がすべて通った（check:kata-column は executor が代わりの起動で確かめた）。18 文書（prj 3・CDFD 2・BR 4・BPS 4・BES 4・BAC 1）がすべて draft で samples の直下にあり、grade の未採点の一覧にちょうど 18 件として出ることを確かめた。使った版は npm の specdojo 0.19.1。cli の develop に --no-ff で取り込んだ。完了条件の「統合の後の grade」は、実行中の run が終わってから流す。
 
 統合の後の grade（2026-12-20、codex の review executor、run-id kinuya-samples-grade-1220）: 18 文書のうち pass 12・needs-work 6（bac 71、bes-export 74、bes-monthly 81、bps-annual 81、cdfd 83、cdfd-overview 87）。major は 21 件。多くは「会計方針・期待値・権限・受領契約・状態の定義が未提供のため、合否や確定の条件を判定できない」という指摘で、シナリオに具体値を与えずに未提供と書いた結果である。ほかに cdfd が型の求める D2 ではなく Mermaid で図を描いている指摘がある。オーケストレーターの見立て: sample は完成した成果物の最小例のため、2 周目は具体値（会計方針・金額の例・権限・税理士への受け渡しの契約）をシナリオの事実として与えるか、_ASSUMPTION_ で具体値を置くかを indie に決めてもらい、CDFD は D2 で描く。close は indie の判断を待つ。
+
+### 2 回目: 実行条件とシナリオ
+
+- 完了条件は第 3 節の「2 回目」の小節を採用した。1 回目の文書の手直しではなく、型（cli の `docs/ja/specdojo/` の rulebook・template と、BR・DMD の recipe）だけを読んで作り直した。今の sample の本文は手本として読んでいない（`samples/bac-sample.md` は、現金販売だけを扱う前提の参照先として ID と対象外の行だけを確かめた）。
+- 使った specdojo は、project の `node_modules` に入っている npm の `specdojo@0.19.1`。cli の worktree の `npm run check:kata-column` の出力でも 0.19.1 を確かめた。cli の commit は executor の sandbox で `git log` が許可されず記録できなかった。
+- 作業場所は git 管理外の `tmp/scenario/kinuya-accounting/` で、シナリオメモ `scenario-memo.md`（目的・関係者・制約・範囲・販売管理との境目・途中の変更）を書いた。`specdojo init` と `mkdir`・`cp`・`rm` は sandbox で許可されず、init した作業場所と変更前の写しは作れなかった。変更前後は下の表で残す。
+- 題材の位置づけ: きぬやのシステムは、販売管理の日次の締めの結果をクラウド会計サービスの取り込み形式で月ごとに渡す橋渡しと、手書きの帳面からの移行を扱う。仕訳帳・試算表・決算書・申告書は「作らない判断」としてスコープ外に書いた。仕入・経費はシナリオに渡し方が無いため、店主がクラウド会計サービスへ直接入力すると `_ASSUMPTION_` で置いた。
+- シナリオに無い具体値は `_ASSUMPTION_` で置いた。主なもの: 1 月の営業日 24 日（日曜と 1 月 1〜3 日が休業）、1 月の締めの合計（現金売上 480,000 円・つけ売上 12,000 円・つけの入金 9,600 円・現金不足 50 円・現金過剰 30 円、仕訳 42 件、借方合計 501,680 円）、勘定科目（現金・売上高・売掛金（補助科目 つけ）・雑損失・雑収入）、開始残高（現金 85,000 円・普通預金 420,000 円・売掛金 23,400 円・買掛金 61,000 円・商品 150,000 円、元入金 617,400 円）、月の作業時間のベースライン月 6 時間。免税事業者の税区分は `_UNDECIDED_`（後継の税理士が 2026 年 12 月に決める）とした。
+- 取り込みの仕様の性質は、二重の取り込みの防止（判定 I-04）、訂正の打ち消し（I-05）、二重に登録された分の打ち消し（I-06）、年度外（I-01・I-05、12 月分は年度を切り替える前に取り込む）、登録の無い勘定科目では追加も変換も選ばずにやめる（E-02-01）として反映した。列の並びは写していない。
+- 途中の変更 CH-01: 後継の税理士が、月ごとに取り込みの結果とつけ残高の一致を確かめたいと求めた、として「月次で税理士に渡すデータの出力」を「税理士への月次の確認資料」（領域 P-04）として足した。
+
+### 2 回目: 成果物と読む順番
+
+すべて `cli:docs/ja/specdojo/samples/` の直下に、`kinuya-accounting-<型の名前と対象>-sample.md`、ID は `specdojo:` とファイル名の拡張子以外、status は draft で置いた。サイドバーの群も同じ順に直した。
+
+1. prj: [[specdojo:kinuya-accounting-prj-overview-sample|概要]] → [[specdojo:kinuya-accounting-prj-scope-sample|スコープ]] → [[specdojo:kinuya-accounting-prj-success-criteria-and-acceptance-criteria-sample|成功基準と受入条件]]。
+2. CDFD（D2）: [[specdojo:kinuya-accounting-cdfd-overview-sample|全体概要]] → [[specdojo:kinuya-accounting-cdfd-bridge-sample|橋渡し]] → [[specdojo:kinuya-accounting-cdfd-migration-sample|移行]]。
+3. 月次の仕訳ファイル: [[specdojo:kinuya-accounting-br-journal-mapping-sample|BR 仕訳への変換]]、[[specdojo:kinuya-accounting-br-monthly-import-content-sample|BR 取り込みに含める仕訳]]、[[specdojo:kinuya-accounting-bps-monthly-journal-file-sample|BPS]]、[[specdojo:kinuya-accounting-bes-journal-file-issued-sample|BES]]。
+4. 取り込みの照合: [[specdojo:kinuya-accounting-bps-import-reconciliation-sample|BPS]]、[[specdojo:kinuya-accounting-bes-import-reconciled-sample|BES]]。
+5. 税理士への月次の確認資料（CH-01）: [[specdojo:kinuya-accounting-br-receivable-check-sample|BR]]、[[specdojo:kinuya-accounting-bps-advisor-report-sample|BPS]]、[[specdojo:kinuya-accounting-bes-advisor-report-sent-sample|BES]]。
+6. 開始残高の移行: [[specdojo:kinuya-accounting-bps-opening-balance-sample|BPS]]、[[specdojo:kinuya-accounting-dmd-opening-balance-sample|データ移行設計]]。
+7. [[specdojo:kinuya-accounting-bac-sample|業務受入条件]]（BAC-01〜BAC-08）。
+
+1 回目だけにあった 13 文書（`kinuya-accounting-cdfd-sample` と、`br`・`bps`・`bes` の `daily`・`monthly`・`annual`・`export`）は、2 回目の一式で置き換えた。executor の sandbox で消せなかったため、オーケストレーターが cli の作業場所で `git rm` した。再開した executor が、残った文書・サイドバー・本個票に消した ID への wikilink が無いことを確かめた。名前の変わらない 5 文書（prj 3・`cdfd-overview`・`bac`）は上書きした。
+
+### 2 回目: 変更 CH-01 の前と後
+
+初回の一式は 15 文書（上の 1〜4・6・7 から CH-01 の 3 文書を除いたもの）。CH-01 で型から直す文書を、各型の「位置づけ」「改訂時の追従対象」（CDFD）と BPS の出力・BES の「確定後の処理を委ねる先」から特定した。
+
+| 文書                         | 変更前                            | 変更後・理由                                                                                                           |
+| ---------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| prj 概要                     | 価値仮説 3、実現したいこと 3      | 税理士の求めを必要性に、価値仮説 4・実現したいこと・短期指標「月次の確認」・依存条件を足した                           |
+| prj スコープ                 | 対象業務 3、対象システム 5        | 対象業務と対象システム（確認資料・共有フォルダ）を足し、顧客ごとの明細のスコープ外を税理士へ広げ、変更の記録先に CH-01 |
+| 成功基準と受入条件           | BV-01〜03、SC-01〜03、AC-01〜05   | BV-04・SC-04・AC-06 を足し、判定の範囲と手順を直した                                                                   |
+| CDFD 全体概要                | 3 領域、ストア 6                  | P-04 を橋渡しグループへ、ストア「月次の確認資料」と後継の税理士への線を足した                                          |
+| CDFD 橋渡し                  | P-01〜P-02、図 2                  | P-04-01・P-04-02、図 5.3、入出力 6.3、例外 E-04-01、ストアの読み書きを足した                                           |
+| CDFD 移行                    | 橋渡しの縦の線の見出し P-01〜P-02 | 見出しを全体概要と同じ表示に直し、売掛金の開始残高が P-04-01 の前提になることを注記した                                |
+| BPS 取り込みの照合           | 出力の後続処理は次の月の作成だけ  | 確認資料の起動を足した                                                                                                 |
+| BES 月次の取り込みを照合した | 委ねる先は判定だけ                | 確認資料の作成を委ねる先に足した                                                                                       |
+| BAC                          | BAC-01〜07                        | BAC-08 と根拠・確認者・業務価値の対応を足した                                                                          |
+| 新規 3 文書                  | なし                              | BR つけ残高の照合、BPS 税理士への月次の確認資料、BES 月次の確認資料を税理士へ渡した                                    |
+
+BR 2 本（仕訳への変換・取り込みに含める仕訳）、BPS 月次の仕訳ファイル・開始残高、BES ファイルを確定した、DMD は CH-01 で意味を変える必要がないと判断した。ただし横断確認で見つけた食い違い（照合が不一致の月の後に次の月を作ってよいか）を直すため、BR 取り込みに含める仕訳の I-03・Y-02 と BPS 月次の仕訳ファイルの前提条件を「前の月の照合が終わっている（締めごとに照合済み・二重の登録・未登録のどれかが残る）」に直した。
+
+### 2 回目: 型ごとの迷い・不足
+
+1 回目の G-01〜G-09 の扱いと、新しく気づいた点。型そのものは直していない。
+
+| ID   | 型                 | 2 回目の扱い | 内容・次のアクション                                                                                                                                                                                                                                                                                    |
+| ---- | ------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G-01 | prj 概要           | 解消（入力） | 具体値を与えると、ベースラインと判定時期まで書けた。recipe 側の不足ではなく入力の不足だった                                                                                                                                                                                                             |
+| G-02 | prj 範囲           | 解消（入力） | 期日・移行の時期が入力にあり、対象期間を日付で書けた                                                                                                                                                                                                                                                    |
+| G-03 | 成功基準と受入条件 | 解消（入力） | 目標値と確認者・承認者を役割名で置けた                                                                                                                                                                                                                                                                  |
+| G-04 | CDFD 概要          | 残る         | 「CDFD」の指定だけでは全体概要・グループ別・ユースケース別のどれを作るかが型から決まらず、三つの rulebook を読み比べた。通しで作るときの型の選び方の案内を足す                                                                                                                                          |
+| G-05 | CDFD 詳細          | 残る         | 状態遷移の参照に STSD の ID が要るが、作る順に STSD が無い。`stsd-closing-import` を未作成の ID で置いた                                                                                                                                                                                                |
+| G-06 | BR                 | 解消（入力） | 判定例を具体値で置け、期待値を判定できた                                                                                                                                                                                                                                                                |
+| G-07 | BPS・BES           | 残る         | BES は上位の一覧（`bes-index-accounting`）、事実データはデータモデル（`dm-accounting`）を求めるが、作る順に無い。未作成として置いた                                                                                                                                                                     |
+| G-08 | BAC                | 大部分解消   | 期待値を数値で判定できる形にした。税区分の `_UNDECIDED_` が BAC-01〜05 の開始を止める点だけ残る（入力の論点）                                                                                                                                                                                           |
+| G-09 | ID                 | 残る         | BAC の rulebook は新規 ID に project の authority を勧め、sample の特例は個票の指定に頼った。DMD も同じ                                                                                                                                                                                                 |
+| G-10 | DMD                | 新規         | rulebook・template がテーブル・増分基準・`run_id`・ジョブと、上位の `dmd-index`・`mip-index`・`mtp-<term>` を前提にしており、紙の帳面からの手入力の移行では列の読み替えが要った（`run_id` を「手順の回」に）。`<term>` を用語集のキーにする規則も、作る順に用語集が無い。小さな移行の書き方の案内を足す |
+| G-11 | CDFD 詳細（D2）    | 新規         | 起点のイベントを「起こした側」から引く決まりで、日付の到来のような起こした側の無い出来事の描き方が無い。P-03-01 の起点を外部主体からの受領に置き換えて避けた                                                                                                                                            |
+| G-12 | CDFD 詳細（D2）    | 新規         | 条件で分かれた経路の番号の振り方はあるが、合流した後の番号の振り方が無い。合流後は続きの番号（11）にした                                                                                                                                                                                                |
+| G-13 | CDFD 概要          | 新規         | 変更で領域を足すと、グループの領域 ID が連続しない（P-01〜P-02、P-04）。代表ノードの「範囲」の書き方が定まっていない                                                                                                                                                                                    |
+| G-14 | BPS                | 新規         | 一つの領域のプロセスが別々の起点と成果を持つとき（P-03-01 と P-03-02〜03）、全プロセスを BPS で覆う必要があるかが型から分からない。P-03-01 は BPS を作らず前提条件で扱った                                                                                                                              |
+| G-15 | prj 概要・スコープ | 新規         | 途中の変更の記録（CH-01）を残す場所が prj の型に無い。スコープの「スコープ変更方針」の記録先に書いた                                                                                                                                                                                                    |
+
+### 2 回目: 横断確認の結果
+
+- **ID・参照**: 新しい 18 文書の ID は一意で、ファイル名と一致する。新しい文書からの `specdojo:kinuya-accounting-…` の参照は 18 文書のどれかに解決することを grep で確かめた。未作成の文書は `stsd-closing-import`・`bes-index-accounting`・`dm-accounting`・`dmd-index`・`mip-index`・`mtp-opening-balance` をインラインコードで置いた。1 回目の 13 文書の ID は新しい ID と重ならない。
+- **用語**: 日次の締めの結果・締めの版・照合済みの締め・二重の登録・未登録・打ち消しの仕訳・年度外・年度外の訂正・月次の確認資料を、BR・BPS・BES・BAC で同じ意味に使った。取り込み（登録）と照合（一致の確認）、資料を置くことと知らせることを別の出来事にした。
+- **目的からの追跡**: BV-01 → P-01・P-02 → 2 本の BR → BPS 月次の仕訳ファイル・取り込みの照合 → BES 2 本 → AC-01〜03 → BAC-01〜05。BV-02 → P-03 → BPS 開始残高・DMD → AC-04 → BAC-06。BV-03 → 摘要の規則 M-05 → AC-05 → BAC-01・03・07。BV-04 → P-04 → BR つけ残高・BPS 確認資料・BES → AC-06 → BAC-08。
+- **数値の整合**: 42 件・501,680 円・売上高 492,000 円、つけ残高 23,400 + 12,000 − 9,600 = 25,800 円、開始残高の資産 678,400 円 = 買掛金 61,000 円 + 元入金 617,400 円を、BR・BPS・DMD・BAC で突き合わせた。
+- **変更の波及**: CH-01 の波及は上の表のとおり。P-04 の起点（照合したイベント）、前提（売掛金の開始残高）、受け手（後継の税理士）まで、CDFD・BPS・BES・BAC がつながることを確かめた。
+- **規約**: 全 18 文書が draft で、type が各 rulebook の `deliverable_type` と一致する（prj は project、CDFD・BPS は flow、BR は rule、BES・BAC は requirement、DMD は data）。CDFD は D2 だけで描き、Mermaid を使っていない。今の sample と rulebook の `sample` の欄、`CHANGELOG.md`・`package.json`・保護された設定は変えていない。
+
+### 2 回目: 検証結果
+
+- cli の `npm run check:kata-column` は通った（`Up to date: docs/ja/specdojo/references/deliverables-reference.md`）。
+- cli の `npm run lint:md`・`npm run lint:fm`・`npm run validate:schema`・`npm run lint:d2` は親の runner の検査に含まれるため、executor では流さず、親の結果を正とする。`d2` と prettier の直接の起動も sandbox で許可されなかった。表の整形は commit の hook の prettier に任せる。
+- `docs:build` は親の runner が統合の前に流す。
+- 再開時（13 文書の `git rm` の後）: cli の `docs/ja/specdojo/samples/` に残るきぬやの文書が 2 回目の 18 件だけであること、cli の `docs/`・`packages/docs-site/.vitepress/` と本個票に消した 13 文書の ID への wikilink が無いことを grep で確かめた。本個票の 1 回目の記録にあった消した文書への wikilink は、ID のインラインコードに置き換えた。
+
+### 2 回目: CHANGELOG に書く事項
+
+区分: Changed。文案: 「通しの例『きぬやの会計』を作り直した。販売管理の締めの結果をクラウド会計サービスへ月ごとに渡す橋渡しと、手書きの帳面からの開始残高の移行を、prj から BAC まで（CDFD は D2、データ移行設計を含む）の 18 の draft sample で示す。」
 
 ## 6. 関連ドキュメント
 

@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-19T15:23:25Z"
+  completed_at: "2026-12-20T12:04:52Z"
+  conclusion: specdojo 0.19.1・@specdojo/update 0.1.1・docs-site 0.12.1・docs-lint 0.7.2 を公開し、公開後の確かめと prj-0001 の 0.19.1 への更新を済ませた。
   derived_from:
     - PJR-6CEY
     - PJR-01H2

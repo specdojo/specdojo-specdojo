@@ -62,6 +62,8 @@ dmd-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 - 区分: Added
 - 文案: データ移行設計（対象別）の recipe と template（`dmd-recipe`・`dmd-template`）を追加した。
 
+オーケストレーターの確かめ（2026-12-20）: 2 回の直しを cli の develop に取り込み、grade で dmd-recipe が pass（100、指摘 0）、dmd-template が pass（91）。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:dmd-rulebook|データ移行設計 作成ルール]]

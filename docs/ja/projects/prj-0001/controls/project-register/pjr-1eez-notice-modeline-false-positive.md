@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -44,8 +44,19 @@ init しただけで modeline がすでに URL のリポジトリにも yaml-mod
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+`files_contain: { glob, pattern }` を CLI・updater・schema に追加した。glob に合う通常ファイルの内容を JavaScript 正規表現（`u` フラグ）で判定し、symlink・`node_modules`・`.git`・`secrets/`・`.env`・`.env.*` は走査から除く。updater の型と条件検証も対応し、不正な正規表現は定義の読み込みで拒否する。
+
+| 作業                                 | 状態 | 実績                                                                                                                                                            |
+| ------------------------------------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 条件・移行のお知らせ・説明文書の修正 | done | 先頭コメント内に相対 modeline がある場合だけ対象にする。既存の条件は維持。                                                                                      |
+| 回帰テストの追加                     | done | 新規 init と相対 modeline 追加後の brief・doctor のチェック・notice list、両実装の glob・内容判定、秘密パス・symlink の読み取り除外、正規表現の入力検証を追加。 |
+| 整形と sandbox 内の検証              | done | Prettier、schema 検証、Node による実動確認を実施。全体の型検査・単体テスト・結合テスト・文書検査は親 runner が実行する。                                        |
+
+実動確認では `init --yes --provider claude` の URL modeline を確認し、相対 modeline を追加する前はお知らせが表示されず、追加後は brief・doctor のチェック・notice list と updater の判定で対象になることを確認した。秘密パスと symlink の除外も確認した。`packages/update/package.json` の版、`CHANGELOG.md`、登録簿の状態、result は変更していない。
+
+CHANGELOG に書く事項: 相対 modeline が残る場合に限り移行のお知らせを表示する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]
+- [[specdojo:schema-versioning-standard|Schema Versioning Standard]]

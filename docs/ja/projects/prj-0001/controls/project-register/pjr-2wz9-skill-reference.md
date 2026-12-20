@@ -27,7 +27,11 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- cli の `docs/ja/specdojo/references/` に skill のリファレンス（例: `skill-reference.md`、id は既存のリファレンスに合わせる）がある。frontmatter・見出しは `.github/instructions/markdown.instructions.md` とリファレンスの書き方の標準に従う。
+- 配っている skill（`.agents/skills/` の正本: specdojo-onboarding・specdojo-joining・specdojo-criteria-writing・specdojo-close-check・specdojo-exec-recover・specdojo-exec-in-session）を、1 つずつ表で示す。列は、名前・呼ばれる条件（オーケストレーターの本文のどの場面から呼ばれるか）・扱う範囲・置き場（正本と provider ごとの写し、`templates/agent-skills/`・`templates/claude/skills/` などの配布原本）・配る provider。中身は各 `SKILL.md` とオーケストレーターの本文、`tools/validate-orchestrator-sync.mjs`、`config scaffold` の配り方から事実だけを書く。
+- 手を加えたいときの扱い（`update --files-only` で原本と比べる・`k` で残すと記録する）と、オーケストレーターの本文が skill を呼ぶ一文の形を、事実として短く書く。
+- 文書サイトのメニューのリファレンスの群に載せ、オーケストレーター運用ガイドの skill の記述から参照する。
+- 確かめは `npm run lint:md` とリンクの検査。`docs:build` は親の検証で通す。`.agents/skills`・`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
 ## 4. 作業内容
 

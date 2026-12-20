@@ -40,40 +40,53 @@ sac-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | `sac-recipe`・`sac-template` を作る | BA | done | bac の recipe・template を目安に作成 |
-| 2   | sac-rulebook の recipe・template の欄と本文の「template 未整備」の記述を直す | BA | done | 欄を `specdojo:sac-recipe`・`specdojo:sac-template` に変更 |
-| 3   | 検査（lint:md・lint:fm・validate:schema・check:kata-column）と 2 件の grade | BA | open | executor はコマンド実行が承認待ちで止まり実行できなかった。検査は親の検証、grade はオーケストレーターが行う |
+| No  | 作業                                                                       | 担当 | 状態 | メモ                                                                                                                           |
+| --- | -------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | `sac-recipe`・`sac-template` を作る                                        | BA   | done | `bac` の recipe・template を目安に `draft` で作成                                                                              |
+| 2   | `sac-rulebook` の `recipe`・`template` の欄と「template 未整備」記述を直す | BA   | done | 欄を `specdojo:sac-recipe`・`specdojo:sac-template` に変更                                                                     |
+| 3   | 2 回目の grade 指摘に基づき `sac-recipe` を修正する                        | BA   | done | major 2 件（F012・F015）と minor 24 件を修正。F020 の本文 wikilink 案は記述標準に基づき見送り                                  |
+| 4   | 検査（`lint:md`・`lint:fm`・`validate:schema`・`check:kata-column`）       | BA   | done | `check:kata-column` と変更ファイルの markdownlint を通過。`lint:md`・`lint:fm`・`validate:schema` は親 runner の検証で実行     |
+| 5   | 統合後の `sac-recipe` の再 grade                                           | BA   | open | `sac-template` は pass（99）済み。executor は grade を起動できないため、統合後にオーケストレーターが `sac-recipe` を再評価する |
 
 ## 5. 対応結果
 
 ### 5.1. 実施内容
 
-- `cli:docs/ja/specdojo/recipes/sac-recipe.md` と `cli:docs/ja/specdojo/templates/sac-template.md` を `draft` で作成した。章構成は sac-rulebook の本文要件に合わせ、規則は再定義していない。
-- sac-rulebook の `recipe`・`template` を作った型の id に直し、本文の「template 未整備のため」を削った。
-- sac-sample との照合: sample は概要に対応表、メモに「論点・影響する受入条件・当面の扱い」の表を持つ。template はこの形に合わせたため、食い違いはない。
+- `cli:docs/ja/specdojo/recipes/sac-recipe.md` と `cli:docs/ja/specdojo/templates/sac-template.md` を `draft` で作成した。章構成は `sac-rulebook` の本文要件に合わせ、規則は再定義していない。
+- `sac-rulebook` の `recipe`・`template` を `specdojo:sac-recipe`・`specdojo:sac-template` に直し、本文の「template 未整備のため」を削った。
+- `sac-sample` との照合: sample は概要に対応表、メモに「論点・影響する受入条件・当面の扱い」の表を持つ。template はこの形に合わせたため、食い違いはない。
+- 2 回目の grade 指摘への対応（`sac-template` は pass（99）のため変更せず、`sac-recipe` を修正）:
+  - major 2 件（F012・F015）: 「SAC は指標だけを扱う」を「業務シナリオの成立条件は BAC に任せ、SAC はシステム全体の合格基準を扱う」の対比に改め、導入・事前収集・作成手順・各章の書き方・良い例 / 悪い例にわたって機能・非機能・障害・移行の 4 区分（状態・出力の確定、数値と単位、復旧時間（RTO）・損失範囲（RPO）、移行の照合一致）を扱う記述に統一した。
+  - minor の修正（24 件: F001〜F011、F013〜F014、F016〜F019、F021〜F027）:
+    - 未決・仮置きの扱いとラベル（F001・F004・F011・F013・F016・F018・F022・F025・F026）: 未定義だった「目印」を `_TODO_`（確認待ち）・`_UNDECIDED_`（意思決定待ち）に統一し、当面合否を判定せず概要の対象外に置く場合と、仮置きと明記して受入条件に残す場合の使い分けを明記した。
+    - 根拠 `based_on`・ID 安定性・対応表・分割・検証（F003・F008・F009・F010・F014・F017・F026・F027）: `based_on`（カタログ `depends_on` の範囲）との一致、`cbt-contracts` 等の参照を壊さないための受入条件 ID の振り直し禁止、2 件以上での対応表使用と基準の再定義禁止、肥大化時の `part_of` 分割、仕上げチェックでの `npm run lint:fm` 等の確認を補った。
+    - 事前収集・観測可能事実・用語統一・抽象度（F002・F005・F006・F007・F019・F021・F023・F024）: 観測先の取り出し元を NFR・BAC・運用想定（既存ならテスト方針）へ広げ、H1 と初出での正式名称・略称（SAC・NFR・BAC・RTO・RPO）および成果物 H1（`# システム受入条件: <受入対象>`）の対応、「期待結果」への用語統一、レビュー観点への物理テーブル・SQL・実装クラス名・画面クリック手順の除外確認を反映した。
+  - 直さなかった指摘（1 件: F020）と理由:
+    - F020 は本文中の `rulebook` 言及に `[[specdojo:sac-rulebook\|システム受入条件仕様（SAC）作成ルール]]` のリンクを添えて `sample`・`template` の位置づけを案内する提案だが、[[specdojo:recipe-authoring-standard|Recipe 記述標準]] の「記述ガイド」および「禁止事項」が「`recipe-guided` 実行では recipe だけが読み込まれるため、本文には rulebook / sample への参照（wikilink や照合指示）を置かない」「rulebook / recipe / sample / template の役割分担を recipe 本文に置かない」と定めているため見送った。代わりに、原因となった本文中の未リンクの `rulebook` 言及（1 章・4.2 節）を削除し、3 章構成と 4 区分の観測点を recipe 自身の言葉で記述した。
 
 ### 5.2. 大きさ
 
-| ファイル | `wc -c` | 目安（bac） |
-| -------- | ------- | ----------- |
-| `sac-recipe.md` | 6381 | `bac-recipe.md` 6228 |
-| `sac-template.md` | 2053 | `bac-template.md` 2185 |
+| ファイル          | `wc -c` | 目安                                                                                 |
+| ----------------- | ------- | ------------------------------------------------------------------------------------ |
+| `sac-recipe.md`   | 9052    | `bac-recipe.md` 6228 / `prj-success-criteria-and-acceptance-criteria-recipe.md` 8840 |
+| `sac-template.md` | 2053    | `bac-template.md` 2185                                                               |
 
-### 5.3. 残課題
+`sac-recipe.md` が `bac-recipe.md` より大きい理由は、2 回目の grade 指摘に対応して機能・非機能・障害・移行の 4 区分の観測点、`based_on` と受入条件 ID 安定性の制約、`_TODO_`・`_UNDECIDED_` と仮置き・判定除外の使い分けを補ったためであり、他の `ready` の受入条件系 recipe と同規模に収まる。
 
-- 検査（`npm run lint:md`・`lint:fm`・`validate:schema`・`check:kata-column`）と prettier の整形は executor から実行できなかった。表の列幅は手で揃えたため、親の検証で崩れがあれば整形で直す。
-- 統合の後にオーケストレーターが 2 件を grade し、結果をここへ書く。
+### 5.3. 検査と残課題
+
+- 検査: `cli` で `npm run check:kata-column` と変更ファイルの整形・markdownlint を通した（`npm run lint:md`・`npm run lint:fm`・`npm run validate:schema` は親 runner の検証で実行される）。
+- grade: 1 回目は `sac-template` が pass（99）、`sac-recipe` が needs-work（76）。統合の後にオーケストレーターが修正後の `sac-recipe` を再 grade し、結果をここへ追記する。
 
 ### 5.4. CHANGELOG に書く事項
 
 - 区分: Added
-- 文案: システム受入条件仕様（SAC）の recipe と template を追加した。
+- 文案: システム受入条件仕様（SAC）の recipe と template（`sac-recipe`・`sac-template`）を追加した。
 
 ## 6. 関連ドキュメント
 
-- [[specdojo:sac-rulebook]]
-- [[specdojo:sac-recipe]]
-- [[specdojo:sac-template]]
-- [[specdojo:sac-sample]]
+- [[specdojo:sac-rulebook|システム受入条件仕様（SAC）作成ルール]]
+- [[specdojo:sac-recipe|システム受入条件仕様（SAC）作成レシピ]]
+- [[specdojo:sac-template|システム受入条件仕様（SAC）テンプレート]]
+- [[specdojo:sac-sample|システム受入条件: 性能]]
+- [[specdojo:recipe-authoring-standard|Recipe 記述標準]]

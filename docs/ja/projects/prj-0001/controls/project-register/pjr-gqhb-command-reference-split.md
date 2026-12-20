@@ -80,6 +80,8 @@ specdojo-cli の `docs/ja/specdojo/references/command-reference.md` を、入口
 - 区分: 変更
 - 行の文案: CLI コマンドリファレンスを、入口（`command-reference`）とコマンドの群ごとの 6 ファイル（導入と設定・成果物と計画・register・exec・grade・オーケストレーター）に分けました。入口の「コマンドの一覧」から、各コマンドの説明のあるファイルへ進めます（PJR-GQHB）。
 
+オーケストレーターの確かめ（2026-12-20）: develop に取り込み、分ける前と後で本文の行を比べた（空行・見出し・frontmatter を除き、表の区切りと空白を正規化）。違いは 4 行で、どれも別のファイルへ移った章へのリンクの付け替えだった。develop で command-stability・command-shape のテスト 13 件が通り、文書サイトのビルドが成功（dead link 0 件、7 ページを生成）。保護された設定の参照の直す案は利用者の承認待ちとして残す（入口のパスは残るため読める）。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference|CLIコマンドリファレンス]]

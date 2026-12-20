@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-12wy-devcontainer-upstream-prj-0001
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T09:01:04Z"
+  completed_at: "2026-12-20T09:24:10Z"
+  conclusion: devcontainer scaffold の雛形に、起動ごとの置き場の準備・cron の確かめ・古い VS Code Server の停止・文書サイトのポート・host-gateway を取り込んだ。0.19.1 に含める。
 ---
 
 # PJR-12WY devcontainer の雛形に、prj-0001 の起動と接続の工夫を取り込む

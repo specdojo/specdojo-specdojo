@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-kfjb-deliverable-grade-fixes-1220
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-19T23:30:13Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T01:36:30Z"
+  conclusion: needs-work の成果物 6 件を手直しし、5 件が grade で pass になった。tsd-docs-site-hosting の F007 は未決事項の表で応えたものとして例外扱いにした（indie の承認）。
 ---
 
 # PJR-KFJB 12/20 夜の grade で needs-work の成果物を手直しする

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: PM
   registered_at: "2026-12-19T23:30:13Z"
@@ -48,6 +48,7 @@ specdojo:
 | 3   | pm-members の直す案の作成         | PM   | done | 保護のため直さず案を記録                                                  |
 | 4   | 静的検査（親の runner が実行）    | PM   | open | `npm run lint:md` などは親の検証で実行するため、executor では流していない |
 | 5   | 5 件の grade し直し               | PM   | open | grade はオーケストレーターが統合の後に流す                                |
+| 6   | 2 回目の手直し（ifx-index・tsd）  | PM   | done | F008・F017・F007 を直した。5.2.1 に記録                                   |
 
 ## 5. 対応結果
 
@@ -68,6 +69,12 @@ specdojo:
 | ifx-cmd-github-cli    | 8555   | 9129   | 9410         |
 | stsd-deliverable      | 9126   | 9151   | 10038        |
 | sch-strategy-launch   | 17315  | 15767  | 19046        |
+
+### 5.2.1. 2 回目の手直し（grade し直しの指摘）
+
+- ifx-index（F008・F017、major）: 末尾の共通コメントを廃し、確認者と合意対象（Role code）を各連携の項目の末尾コメントへ移した。先頭コメントとの重複は残していない。大きさは 5718 バイト（上限 6414）。
+- tsd-docs-site-hosting（F007、major）: 章「未決事項」に、ライセンス・版の方針、CI/CD・テスト環境の参照、ライブラリ選定の参照の 3 行を足した。いずれも決まっていないため未決として明示した。表の幅を狭めて大きさは 21917 バイト（上限 22589）。
+- minor は直していない。pm-members はオーケストレーターが反映済みのため触れていない。ifx-cmd-github-cli はオーケストレーターが採点し直す。
 
 ### 5.3. 直さなかった指摘
 

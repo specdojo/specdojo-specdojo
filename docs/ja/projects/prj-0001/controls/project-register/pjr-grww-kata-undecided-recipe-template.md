@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-grww-kata-undecided-recipe-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: BA
   registered_at: "2026-12-19T23:30:49Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-20T01:29:47Z"
+  conclusion: undecided の rulebook 34 件のうち 31 件の欄を not-needed または既存の型の参照に確定した。dmd・sac・mtp は作ると決め、todo に引き継いだ。
 ---
 
 # PJR-GRWW recipe・template が undecided の rulebook 34 件の扱いを決める

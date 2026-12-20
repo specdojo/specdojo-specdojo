@@ -37,6 +37,8 @@ specdojo:
 - 検査: cli で `npm run lint:md`、`npm run lint:fm` を通し、`npm test` は親の検証で通す（区分の表とコードの一致のテスト、オプションのスナップショットのテストを含む。スナップショットは区分の変更だけなら作り直さない）。
 - CHANGELOG は変えない。個票の対応結果の「CHANGELOG に書く事項」の小節に、区分と行の文案を書く。
 
+- 2 回目（2026-12-20 のオーケストレーターの確かめ）: 1 回目の完了条件の「スナップショットは区分の変更だけなら作り直さない」は書き誤りだった。スナップショットは各コマンドの `stability` を持つため、区分を変えたら作り直して今の区分に合わせる。`tests/src/shared/command-shape.test.ts` に足した `withRecordedStability`（記録した古い区分を保つ処理）とそのテストを外し、`npx vitest run --config vitest.unit.config.ts tests/src/shared/command-shape.test.ts -u` でスナップショットを作り直す。スナップショットの差分が、上げた 8 つの経路（`config` と 4 つのサブコマンド、`exec status`・`exec validate`・`exec plan`、`where`、`doctor`。サブコマンドは親の区分を引き継ぐものを含む）の `stability` の行だけであることを確かめ、対応結果に差分の行数を書く。区分の表・コマンドリファレンスの直しはそのままでよい。
+
 ## 4. 作業内容
 
 | No  | 作業                                                  | 担当 | 状態 | メモ                                                                                                                       |

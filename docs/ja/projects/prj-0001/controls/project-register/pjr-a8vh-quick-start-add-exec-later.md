@@ -38,7 +38,7 @@ specdojo:
 - 検査: cli で `npm run lint:md`、`npm run lint:fm` を通す。`npm test` は親の検証で通す。
 - CHANGELOG は変えない。対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書く。
 
-- 2 回目（2026-12-20 のオーケストレーターの確かめ）: 1 回目で足した対話の例が引用（`>` の行）で書かれている。`.github/instructions/markdown.instructions.md` の「対話コードブロック（chat）」に従い、quick-start-guide のほかの対話の例と同じく ```` ```chat ```` のコードブロックに直す（話者は `オーケストレーター:`、必要なら `あなた:` の発言も足して、どの場面で提案するかが分かるようにする）。中身の文と、一般形・`config scaffold` との違いの文はそのままでよい。
+- 2 回目（2026-12-20 のオーケストレーターの確かめ）: 1 回目で足した対話の例が引用（`>` の行）で書かれている。`.github/instructions/markdown.instructions.md` の「対話コードブロック（chat）」に従い、quick-start-guide のほかの対話の例と同じく ` ```chat ` のコードブロックに直す（話者は `オーケストレーター:`、必要なら `あなた:` の発言も足して、どの場面で提案するかが分かるようにする）。中身の文と、一般形・`config scaffold` との違いの文はそのままでよい。
 
 ## 4. 作業内容
 
@@ -46,10 +46,11 @@ specdojo:
 | --- | -------------------------------------------- | ---- | ---- | ------------------------------------- |
 | 1   | Quick Start と設定方法を確認し、会話例を追加 | PM   | done | CLI のヘルプと実装を確認              |
 | 2   | onboarding と CHANGELOG の扱いを確認         | PM   | done | skill の追記案と CHANGELOG 文案を記録 |
+| 3   | 対話例の表示形式を修正                       | PM   | done | 引用を `chat` コードブロックに変更    |
 
 ## 5. 対応結果
 
-- Quick Start に Do の前の提案例、一般形、名簿が見つからない場合の案内と scaffold との違いを追加した。
+- Quick Start に Do の前の提案例、一般形、名簿が見つからない場合の案内と scaffold との違いを追加した。対話例は `chat` コードブロックに修正した。
 - `init --help` は `--exec` を executor・reporter の設定と説明する。`src/init/init.ts` は名簿と既定値を生成する。`config scaffold --help` は provider テンプレートの配置を示し、`src/shared/provider-scaffold.ts` は名簿を別途定義するよう案内する。
 - onboarding の skill は両コマンドを挙げるが違いとエラー時の案内がないため追記が望ましい。文案: 「`config scaffold --provider` は provider 設定を配置し、名簿は作らない。`exec run` で agent nickname が見つからない場合は `init --exec --provider <name> --project <project-id>` を提案する。」保護設定のため変更していない。
 

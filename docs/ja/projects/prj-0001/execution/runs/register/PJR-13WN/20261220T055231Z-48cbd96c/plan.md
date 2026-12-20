@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-20T05:57:33.489Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- skill の正本が保護された `.agents/skills` で、`templates/` 側はそこから作る写しだと分かったので、skill のファイルはどれも直さない。完了条件の「skill の正本を直す」は、段階 0 の手順に足す文の案を個票の対応結果と報告の handoff に書くことに置き換える（オーケストレーターが利用者の承認のもとで反映する）。名前を後から変える手順は確かめ済みの事実として、「`.specdojo/specdojo.config.json` の project の `name` を書き換える。名前を変えるコマンドは無い。ID を変える手段も無い」を使ってよい。quick-start-guide の対話の例と、要ればガイドの本文を直し、lint を通して complete で終える。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

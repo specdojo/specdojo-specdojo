@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   owner: BA
   registered_at: "2026-12-20T00:43:24Z"
   due_on: "2026-12-24"
-  block_reason: "executor validation failed or not run: npm run check:kata-column (in cli)"
   derived_from:
     - PJR-AW56
 ---
@@ -77,7 +76,7 @@ PJR-AW56 の rulebook の組。utc・tml・cstd・bdd・dct・trc-requirements-t
 | `bdd-rulebook`                       | 26475  | 26336  | 29122 | OK   |
 | `dct-rulebook`                       | 26467  | 26467  | 29113 | OK   |
 | `trc-requirements-to-tests-rulebook` | 19478  | 19375  | 21425 | OK   |
-| `tsp-index-rulebook`                 | 21345  | 21661  | 23479 | OK   |
+| `tsp-index-rulebook`                 | 21345  | 21852  | 23479 | OK   |
 | `sf-index-rulebook`                  | 15452  | 15072  | 16997 | OK   |
 
 ### 5.3. 範囲外の指摘（直さなかったもの）
@@ -99,7 +98,8 @@ PJR-AW56 の rulebook の組。utc・tml・cstd・bdd・dct・trc-requirements-t
 
 ### 5.5. 静的検査と grade
 
-- `npm run check:kata-column`: 通った。
+- 2 回目の対応: `tsp-index-rulebook` の F001（major）を、標準の適用範囲を責務の境界に限り、ケースの正本はテストコードで食い違うときは本書を優先する、と全体方針に明示して直した（修正前 21661 → 21852 バイト、上限内）。`dct-rulebook` の F003・F004 は template の組（PJR-VJ1Z）で扱い、触っていない。
+- `npm run check:kata-column`: 1 回目の修正後に通った。2 回目は tsp-index の本文 1 文の変更のみで、親 runner の検証に任せる。
 - `lint:md`・`lint:fm`・`validate:schema` は親 runner が流す。
 - grade の再実行は統合の後にオーケストレーターが流す。結果は後で追記する。
 

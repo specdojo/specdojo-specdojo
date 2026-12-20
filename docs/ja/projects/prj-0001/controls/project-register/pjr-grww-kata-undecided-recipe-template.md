@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: low
   owner: BA
   registered_at: "2026-12-19T23:30:49Z"
   due_on: "2026-12-24"
+  block_reason: "executor validation failed or not run: npm run check:kata-column"
 ---
 
 # PJR-GRWW recipe・template が undecided の rulebook 34 件の扱いを決める

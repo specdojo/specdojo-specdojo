@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   owner: BA
   registered_at: "2026-12-20T01:17:03Z"
@@ -51,10 +51,11 @@ dmd-rulebook の recipe・template は undecided だった。PJR-GRWW で「作�
 ## 5. 対応結果
 
 - 作成: cli の `docs/ja/specdojo/recipes/dmd-recipe.md` と `docs/ja/specdojo/templates/dmd-template.md`（いずれも draft）。rulebook の `recipe`・`template` の欄を `specdojo:dmd-recipe`・`specdojo:dmd-template` に直した。参照表 `deliverables-reference.md` の dmd の行に te・re を足した（`check:kata-column` の stale 解消）。
-- 大きさ（`wc -c`）: recipe 約 12000 バイト、template 約 3900 バイト。似た型の cpd は recipe 8754・template 6440。recipe が大きいのは、rulebook の章が 10 あり、各章に問いとコツを置いたため。template は表と記入欄だけで小さい。
+- 大きさ（`wc -c`）: recipe 12376 バイト、template 3901 バイト。似た型の cpd は recipe 8754・template 6440。recipe が大きいのは、rulebook の章が 10 あり、各章に問いとコツを置いたため。template は表と記入欄だけで小さい。
 - sample との整合: `dmd-sample` の章構成（10 章の見出し・表の列）は template と食い違わない。見出しの `（_TERM_）` は sample の `（credit-data）` に対応する。
 - 検査: lint:md・lint:fm・validate:schema は通過。check:kata-column は上の直しで通過。
 - grade: 統合後にオーケストレーターが 2 件を実施する（結果は未記入）。
+- 2 回目の grade: template は pass（91）。recipe の F002 に対応し、recipe 自身の `type: recipe` と成果物の `type: data` を区別し、sample の H1 と成果物の H1 の形式を明記した。sample と rulebook は変更していない。修正後の recipe の grade は統合後に再実施する。
 
 ### 5.1. CHANGELOG に書く事項
 

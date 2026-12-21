@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-9nrn-doc-trial-specdojo-itself
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   registered_at: "2026-12-21T22:54:21Z"
+  completed_at: "2026-12-21T23:29:02Z"
+  conclusion: SpecDojo の登録簿を題材に、型と事実の台帳だけで 9 文書を作り、既存の文書と実装に突き合わせた。食い違い 22 件、問題 27 件（入力 12・文書の間の整合 6・型の誤り 4・組み合わせ 3・合わせ込み 2）。たどった流れの表も残した。
   derived_from:
     - PJR-5C60
   depends_on:

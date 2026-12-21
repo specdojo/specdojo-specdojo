@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-33r7-kata-cdfd-from-kinuya-run
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-21T13:03:57Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T15:04:47Z"
+  conclusion: CDFD の型を、通しの sample で迷った 11 点に答えるように直した。
   derived_from:
     - PJR-R2SE
 ---

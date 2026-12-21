@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T15:38:10Z"
   due_on: "2026-12-26"
+  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> sonnet-executor at 2026-12-21T15:47:42.540Z"
 ---
 
 # PJR-PNJ3 採点の大きさの指標が、型が必須とする本体の章まで運用の章として数える

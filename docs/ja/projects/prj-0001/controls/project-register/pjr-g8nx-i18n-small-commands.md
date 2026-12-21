@@ -39,14 +39,49 @@ coordinator・update・notice・routine・build・kata・review・job・doctor�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                           | 担当 | 状態 | メモ                                                                          |
+| --- | ------------------------------------------------------------------------------ | ---- | ---- | ----------------------------------------------------------------------------- |
+| 1   | 変える前の実装で、日本語の出力の期待値を作る                                   | DEV  | done | `cli:tests/fixtures/` の `coordinator-locale`・`notice-locale`・`init-locale` |
+| 2   | `coordinator`・`notice`・`review`・`init` の固定の文を表へ移し、英語の表を作る | DEV  | done | 各フォルダの `messages/`                                                      |
+| 3   | 計画の題・章・表の列を、どちらの言語でも読めるようにする                       | DEV  | done | `cli:src/coordinator/plan.ts`、`cli:src/register/ticket-headings.ts`          |
+| 4   | `init` が成果物カタログの題名を英語の形でも読むようにする                      | DEV  | done | `cli:src/init/init.ts` の `catalogDomainName`                                 |
+| 5   | 対象の 15 フォルダと `specdojo.ts` を日本語の固定の文の検査の対象に入れる      | DEV  | done | `cli:tools/check-japanese-literals.mjs`                                       |
+| 6   | 設定とコマンドの説明を直す                                                     | DEV  | done | 設定リファレンス、コマンドリファレンス（オーケストレーター、導入と設定）      |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 対象の 15 フォルダと `specdojo.ts` をすべて検査の対象に入れた。日本語の固定の文が残っていたのは `coordinator`・`notice`・`review`・`job`・`init` の 5 つで、ほかはもともと英語だけだった。
+- 設定の `output_locale` を `en` にすると、`coordinator dashboard` の表、`coordinator plan draft` が起票する計画の題・表・入力、`notice apply` が起票する項目に CLI が付ける文、`init` が書くメンバー名簿と成果物カタログの索引の題名・説明、`exec run` が review の前の採点を実行しない理由の表示が英語になる。
+- 計画の decision は、題・章・表の列をどちらの言語でも読む。英語で起票した計画を日本語の設定で承認するテストを付けた。承認の要約値は行の値だけから作るため、言語では変わらない。
+- `init` は成果物カタログの題名を `成果物カタログ（<名前>）`・`Deliverables Catalog: <名前>`・`Deliverables Catalog (<名前>)` のどの形でも読む。
+- `init` は、すでにある設定の `output_locale` に従う。以前は、設定に `en` があっても登録簿の派生ビューを日本語で書いていた。
+- 日本語の出力は、変える前の実装で作った期待値と変わらないことをテストで確かめた。
+
+### 5.1. 範囲の外として日本語のまま残した文
+
+- `cli:src/review/grade.ts` の、review plan に載せる評価結果の要約。
+- `cli:src/job/job.ts` の、Job の plan と review plan の説明・コマンドの節・名前。
+- 移行のお知らせの本文（`cli:templates/notices/`）。英語の設定では、英語の枠の中に日本語の本文が入る。
+- `init` の yes/no の質問で受ける `はい`・`いいえ`。入力として受けるだけで、出力しない。
+
+### 5.2. 申し送り
+
+- `init` が書く成果物カタログの索引の領域の表示名は、英語の設定でも日本語になる。`dct-*-template.yaml` が日本語版だけで、その題名から取るため。英語版の template を足し、`init` が言語に応じて読むようにすれば英語になる。
+- 新しく `init` を流すときは設定がまだ無いため、文書は日本語になる。英語で始めるには、先に `output_locale` を書いた設定（`projects` は空）を置いて `config init --project` を流す。`init` に言語の指定を足すかは、設定の名前（PJR-E83H）が決まった後に判断する。
+- 英語の設定では、日本語の review plan の「実行していない」の理由の部分だけが英語になる。画面と plan が同じ値を使うため。
+- 英語で起票した計画は、この変更より前の版の CLI では計画と認識されない。別のリポジトリの project を管理する統括は、相手の CLI も上げてから `en` に切り替える。
+- `cli:src/orchestrator`・`cli:src/devcontainer`・`cli:src/exec` などには日本語の固定の文が残る。この項目の対象ではない。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: 追加
+- 文案: 設定の `output_locale` を `en` にすると、`specdojo coordinator dashboard` の表、`coordinator plan draft` が起票する計画、`notice apply` が起票する項目に CLI が付ける文、`config init` が書く名簿とカタログの索引の題名・説明も英語で書きます。計画はどちらの言語で起票したものも読めます。設定していない場合の出力は変わりません（PJR-G8NX）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-c0hh-i18n-cli-messages|PJR-C0HH]]（epic）
+- [[prj-0001:pjr-w0v1-i18n-message-catalog-dashboard|PJR-W0V1]]（文の表と言語の選び方の土台）
+- [[prj-0001:pjr-e83h-output-locale-name|PJR-E83H]]（設定の名前の確認）
+- [[prj-0001:pjr-brcg-english-edition-approach]]（agent への指示の文を範囲の外とする決定）
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]（`output_locale` の説明）
+- [[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（オーケストレーター）]]（`coordinator` の説明）

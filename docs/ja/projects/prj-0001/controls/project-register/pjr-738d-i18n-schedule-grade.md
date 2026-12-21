@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T22:50:42Z"
   due_on: "2026-12-26"
-  block_reason: "parent validation failed: cli:lint-ts"
   derived_from:
     - PJR-C0HH
 ---

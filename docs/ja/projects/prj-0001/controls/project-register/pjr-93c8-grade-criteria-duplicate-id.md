@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-93c8-grade-criteria-duplicate-id
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T21:54:07Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T22:13:20Z"
+  conclusion: 文書を移した後の採点で、同じ文書の前の場所の記録（criteria・results・pipeline）を消し、記録が 1 件になるようにした。
 ---
 
 # PJR-93C8 文書の場所が変わった後に採点すると、判定条件の ID が重なって作業ツリーを作れなくなる

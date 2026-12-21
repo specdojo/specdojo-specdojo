@@ -3,39 +3,39 @@ version: 1
 document: sysd-cross-cutting-policy
 path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-cross-cutting-policy.md
 target: deliverable
-rubric: grade-rubric-v2
-verdict: needs-work
-score: 93
-graded_at: "2026-11-14T19:33:38.136Z"
-graded_by: sonnet-review-executor
-content_hash: 0d92cdb702c154a2f396fd8019ee7a14f0ddd44db10595260575d73be27f0206
+rubric: grade-rubric-v3
+verdict: pass
+score: 89
+graded_at: "2026-12-21T22:45:02.752Z"
+graded_by: opus-review-executor
+content_hash: 7fb0c3c529d2dcab4d665a3ebdec8aa433c94cc7e23370775431e79e6d3305ad
 source_hashes:
-  catalog-entry: 4dd86c0645a196cb89d7adc4d401315d2fe8f64f5e930d3b2d8c0814f55b654c
+  catalog-entry: 05723ae9d491fb15666570ae1ae41d6532d2464564fcd9da34b4907774da39c0
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
-  dependency:sysd-index: 2f51b5005b850cbf1253640828169ae6090315a685fb416eb8633a80b010bab4
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: e1b1ac8e03711fdc6f6fe9146e78131470f82de72c4f27074163053cbee53419
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:sysd-index: 0ebc4f7002b9dae85f456522b8c5fc71071fba0a6d5b28641c56985ea3a6a33c
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   consistency:
-    score: 100
+    score: 75
   architecture:
     score: 92
   usability:
-    score: 94
+    score: 81
   implementation:
     score: 88
   quality:
-    score: 81
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -50,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -65,14 +65,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 3
     score: 75
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -92,11 +92,11 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -116,88 +116,251 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 4
+  major: 0
+  minor: 15
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-technical-constraints
-    line: 142
+    rule: vp-pm-dependency-risk
+    line: 335
     anchor: >-
-      - **Rule（MUST）**: provider や register の実行計画で解決される criticality に応じて、`on_non_critical` / `on_critical` の policy
-      を選び、retry・fallback・block の条件と上限を確定する。正常時は `skip`、critical 時は候補順で `try_next` し、candidate が尽きたら `block`
-      する。再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し、quota exhausted は自動 retry しない。設定・条件が確認できない経路を自動化の受入済みとしない。
+      | Q1: RET-002 の criticality / signal / attempt / backoff / 上限到達時処置、`nfr-index`                  | retry / fallback
+      の変更着手前・無人実行の受入前 |
+      数値境界の合否は判断不能。自動制御の受入を保留。留保                                                                                |
+      照合の結果、実装は `on_non_critical` を読まず、criticality によらず `on_critical.retry` を使う。規則を実装へ合わせるか切替えを実装するかを decision
+      で決め、本書へ接続                                |
+    quote: 規則を実装へ合わせるか切替えを実装するかを decision で決め、本書へ接続
     message: >-
-      `scp-RET-002` leaves the criticality classes, signal mapping and attempt/backoff limit keys undefined (deferred to
-      Q1), so the retry/fallback/block choice cannot yet be pinned to an implementation.
+      Q1 の残る論点（`on_non_critical` を規則に合わせるか実装するかの decision）に、追跡先の登録簿 ID も未起票の明示もない。照合元の PJR-39AB
+      は完了済みのため、留保が追跡から漏れる恐れがある。Q2〜Q4 も含め、実 ID または「未起票」を各行に示す必要がある。
     message_ja: >-
-      `scp-RET-002` leaves the criticality classes, signal mapping and attempt/backoff limit keys undefined (deferred to
-      Q1), so the retry/fallback/block choice cannot yet be pinned to an implementation.
+      Q1 の残る論点（`on_non_critical` を規則に合わせるか実装するかの decision）に、追跡先の登録簿 ID も未起票の明示もない。照合元の PJR-39AB
+      は完了済みのため、留保が追跡から漏れる恐れがある。Q2〜Q4 も含め、実 ID または「未起票」を各行に示す必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 142
+    rule: vp-arc-cross-document-consistency
+    line: 137
     anchor: >-
       - **Rule（MUST）**: provider や register の実行計画で解決される criticality に応じて、`on_non_critical` / `on_critical` の policy
       を選び、retry・fallback・block の条件と上限を確定する。正常時は `skip`、critical 時は候補順で `try_next` し、candidate が尽きたら `block`
       する。再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し、quota exhausted は自動 retry しない。設定・条件が確認できない経路を自動化の受入済みとしない。
+    quote: "`on_non_critical` / `on_critical` の policy を選び"
     message: >-
-      Concrete setting keys, units and limits for retry (`scp-RET-002`) and timeout (`scp-TIM-001`) remain unresolved
-      pending Q1/Q2, so DEV cannot finalize configuration changes for those paths.
+      本書は criticality に応じて `on_non_critical` / `on_critical` の policy を選ぶことを MUST とする。一方、設定の正本
+      `docs/specdojo/schemas/v1/exec-defaults.schema.yaml` は、critical path に属するかによらず全タスクで `on_critical.retry`
+      を使うと記述しており、相反する。Q1 の decision で一方に揃え、それまでは規則の箇所に現行動作との差を示す必要がある。
     message_ja: >-
-      Concrete setting keys, units and limits for retry (`scp-RET-002`) and timeout (`scp-TIM-001`) remain unresolved
-      pending Q1/Q2, so DEV cannot finalize configuration changes for those paths.
+      本書は criticality に応じて `on_non_critical` / `on_critical` の policy を選ぶことを MUST とする。一方、設定の正本
+      `docs/specdojo/schemas/v1/exec-defaults.schema.yaml` は、critical path に属するかによらず全タスクで `on_critical.retry`
+      を使うと記述しており、相反する。Q1 の decision で一方に揃え、それまでは規則の箇所に現行動作との差を示す必要がある。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-qe-verifiability
-    line: 142
+    rule: vp-arc-technical-constraints
+    line: 137
     anchor: >-
       - **Rule（MUST）**: provider や register の実行計画で解決される criticality に応じて、`on_non_critical` / `on_critical` の policy
       を選び、retry・fallback・block の条件と上限を確定する。正常時は `skip`、critical 時は候補順で `try_next` し、candidate が尽きたら `block`
       する。再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し、quota exhausted は自動 retry しない。設定・条件が確認できない経路を自動化の受入済みとしない。
+    quote: retry・fallback・block の条件と上限を確定する
     message: >-
-      The pass/fail of `scp-RET-002` and `scp-TIM-001` depends on numeric limits and signal mapping that are still
-      pending in Q1/Q2, so boundary results are not judgeable yet.
+      `scp-RET-002` leaves the criticality classes, signal mapping and attempt/backoff limit keys undefined (deferred to
+      Q1), so the retry/fallback/block choice cannot yet be pinned to an implementation.
     message_ja: >-
-      The pass/fail of `scp-RET-002` and `scp-TIM-001` depends on numeric limits and signal mapping that are still
-      pending in Q1/Q2, so boundary results are not judgeable yet.
+      `scp-RET-002` leaves the criticality classes, signal mapping and attempt/backoff limit keys undefined (deferred to
+      Q1), so the retry/fallback/block choice cannot yet be pinned to an implementation.
     cause:
       type: document
   - id: F004
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 312
+    rule: vp-arc-conciseness
+    line: 331
     anchor: >-
-      | STA / GIT / IDM             |
-      [[stsd-task-execution\|タスク状態遷移]]、[[cdfd-uc-register\|登録簿フロー]]、[[cdfd-uc-schedule\|Schedule
-      フロー]]、[[specdojo:exec-worktree-guide\|Worktree ガイド]] | 現行の状態・統合契約へ進む                                        |
-    message: >-
-      The same targets are labelled inconsistently (e.g. "タスク状態遷移" vs "状態遷移仕様（タスク実行）", "Job 設計" vs "Job 実行設計", "exec 運用"
-      vs "exec運用ガイド"); unify reference labels to the target document names.
-    message_ja: >-
-      The same targets are labelled inconsistently (e.g. "タスク状態遷移" vs "状態遷移仕様（タスク実行）", "Job 設計" vs "Job 実行設計", "exec 運用"
-      vs "exec運用ガイド"); unify reference labels to the target document names.
+      次表は今回の参照範囲では確定できない事項である。Q ID は本書内の論点 ID であり、PJR や Schedule の発行済み ID ではない。各項目は期限付きの留保として扱う。Q1・Q2・Q4 の照合は
+      [[prj-0001:pjr-39ab-sysd-cross-cutting-policy-conformance|PJR-39AB]] で終え、残る論点だけを留保とする。Q3 は非機能要件と運用方針・手順の整備に回す。
+    quote: Q1・Q2・Q4 の照合は
+    message: PJR-39AB で照合を終えたことは「適合確認の順序と時機」で説明済みで、ここで言い直している。Q3 の回し先も Q3 の行と重複する。前置きは Q ID の意味と留保の扱いだけに絞れる。
+    message_ja: PJR-39AB で照合を終えたことは「適合確認の順序と時機」で説明済みで、ここで言い直している。Q3 の回し先も Q3 の行と重複する。前置きは Q ID の意味と留保の扱いだけに絞れる。
     cause:
       type: document
   - id: F005
-    severity: major
-    rule: vp-qe-config-validity
-    line: 336
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 150
+    anchor: "| 推測の再開時刻しかない                               | 自動再開せず人間の判断を待つ（RET-003）                                 |"
+    quote: 推測の再開時刻しかない
+    message: 推測の再開時刻では自動再開しないという判断は、`scp-RET-003` の Rule と Exception にあり、RET-002 の表で三度目の言い直しになっている。この行を削り、RET-003 への参照に置き換えられる。
+    message_ja: 推測の再開時刻では自動再開しないという判断は、`scp-RET-003` の Rule と Exception にあり、RET-002 の表で三度目の言い直しになっている。この行を削り、RET-003 への参照に置き換えられる。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: 本書は、横断制約・適用境界・変更影響と正本への導線の保守、各規則の適合状況の照合、入力別期待結果と検証証跡による適合・不適合の判定、未決事項・不適合の追跡に使う。
+    quote: 本書は、横断制約・適用境界・変更影響と正本への導線の保守
+    message: 「利用場面」の一文は、冒頭の「適用条件、意図、検証、未決事項を管理する」と、適合確認・未決事項の各章の役割をほぼ言い直している。冒頭文へ統合して節を削れる。
+    message_ja: 「利用場面」の一文は、冒頭の「適用条件、意図、検証、未決事項を管理する」と、適合確認・未決事項の各章の役割をほぼ言い直している。冒頭文へ統合して節を削れる。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# SpecDojo システム設計横断ルール"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-cross-cutting-policy-sample）の 1.98 倍（19,430 字、sample は 9,808 字）で、上限（minor
+      1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-cross-cutting-policy-sample）の 1.98 倍（19,430 字、sample は 9,808 字）で、上限（minor
+      1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F008
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 137
     anchor: >-
-      _TODO_: 次表は今回の参照範囲では確定できない事項である。Q ID は本書内の論点 ID であり、PJR や Schedule の発行済み ID ではない。PM は次の計画更新時かつ各表の確認期限までに issue /
-      risk と必要な変更タスクを登録し、実 ID を本表へ接続する。未起票のまま完了済みとは扱わない。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+      - **Rule（MUST）**: provider や register の実行計画で解決される criticality に応じて、`on_non_critical` / `on_critical` の policy
+      を選び、retry・fallback・block の条件と上限を確定する。正常時は `skip`、critical 時は候補順で `try_next` し、candidate が尽きたら `block`
+      する。再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し、quota exhausted は自動 retry しない。設定・条件が確認できない経路を自動化の受入済みとしない。
+    quote: 有限の attempt・待機上限を要求し
+    message: >-
+      Concrete setting keys, units and limits for retry (`scp-RET-002`) and timeout (`scp-TIM-001`) remain unresolved
+      pending Q1/Q2, so DEV cannot finalize configuration changes for those paths.
+    message_ja: >-
+      Concrete setting keys, units and limits for retry (`scp-RET-002`) and timeout (`scp-TIM-001`) remain unresolved
+      pending Q1/Q2, so DEV cannot finalize configuration changes for those paths.
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 137
+    anchor: >-
+      - **Rule（MUST）**: provider や register の実行計画で解決される criticality に応じて、`on_non_critical` / `on_critical` の policy
+      を選び、retry・fallback・block の条件と上限を確定する。正常時は `skip`、critical 時は候補順で `try_next` し、candidate が尽きたら `block`
+      する。再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し、quota exhausted は自動 retry しない。設定・条件が確認できない経路を自動化の受入済みとしない。
+    quote: 設定・条件が確認できない経路を自動化の受入済みとしない
+    message: >-
+      The pass/fail of `scp-RET-002` and `scp-TIM-001` depends on numeric limits and signal mapping that are still
+      pending in Q1/Q2, so boundary results are not judgeable yet.
+    message_ja: >-
+      The pass/fail of `scp-RET-002` and `scp-TIM-001` depends on numeric limits and signal mapping that are still
+      pending in Q1/Q2, so boundary results are not judgeable yet.
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 66
+    anchor: "- **Enforcement（検証）**: agent指示、runner統合テスト、event actorと状態遷移の検証。"
+    quote: agent指示、runner統合テスト、event actorと状態遷移の検証
+    message: >-
+      `scp-EXE-001` の Enforcement は検査名の列挙だけで、どの入力でどの結果なら適合かを示していない。`scp-EXE-002`・`scp-CFG-002` も同様である。agent
+      が状態を変更した場合の停止や、秘密値を模した設定の検出など、入力と期待結果を補う必要がある。
+    message_ja: >-
+      `scp-EXE-001` の Enforcement は検査名の列挙だけで、どの入力でどの結果なら適合かを示していない。`scp-EXE-002`・`scp-CFG-002` も同様である。agent
+      が状態を変更した場合の停止や、秘密値を模した設定の検出など、入力と期待結果を補う必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 17
+    anchor: "## 2. ルール一覧（ID/カテゴリ/要約/必須度）"
+    quote: ルール一覧（ID/カテゴリ/要約/必須度）
+    message: rulebook の本文要件が必須とするルールごとの Owner が、一覧にも詳細にもない。規則の変更・廃止時に、参照先と検証の追従を誰が確かめるかを特定できない。一覧に Owner 列を加える必要がある。
+    message_ja: rulebook の本文要件が必須とするルールごとの Owner が、一覧にも詳細にもない。規則の変更・廃止時に、参照先と検証の追従を誰が確かめるかを特定できない。一覧に Owner 列を加える必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 25
+    anchor: "| scp-CFG-002 | Configuration | 秘密情報を設定・文書へ保存しない                         | MUST NOT |"
+    quote: 秘密情報を設定・文書へ保存しない
+    message: >-
+      必須度が MUST NOT の規則で、要約が「保存しない」と否定形になっている。組み合わせると二重否定で、rulebook が避けるよう求める逆の意味に読める。`scp-SEC-001`・`scp-SEC-002`
+      も含め、要約を禁止する行為そのものの表現に直す必要がある。
+    message_ja: >-
+      必須度が MUST NOT の規則で、要約が「保存しない」と否定形になっている。組み合わせると二重否定で、rulebook が避けるよう求める逆の意味に読める。`scp-SEC-001`・`scp-SEC-002`
+      も含め、要約を禁止する行為そのものの表現に直す必要がある。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 140
+    anchor: >-
+      - **Enforcement（検証）**: 次表の入力別期待結果を V3 で確認する。signal 対応、attempt・backoff 上限値、候補順、`on_exhausted: block` までの判定は Q1
+      の判断まで保留する。
+    quote: signal 対応、attempt・backoff 上限値、候補順
+    message: >-
+      RET-002 は signal 対応、attempt・backoff 上限、候補順、上限到達時の処置まで、すべて Q1 まで保留とする。一方、Q1 の行と PJR-39AB の照合結果では、残る論点は主に
+      criticality による切替えである。照合済みの項目を保留から外し、保留範囲を揃える必要がある。
+    message_ja: >-
+      RET-002 は signal 対応、attempt・backoff 上限、候補順、上限到達時の処置まで、すべて Q1 まで保留とする。一方、Q1 の行と PJR-39AB の照合結果では、残る論点は主に
+      criticality による切替えである。照合済みの項目を保留から外し、保留範囲を揃える必要がある。
+    cause:
+      type: document
+  - id: F014
+    severity: minor
+    rule: vp-ux-readability
+    line: 315
+    anchor: >-
+      Rule 変更時は、まず本文で Rule ID・Rationale・Scope・Enforcement を更新し、実装・schema・設定・生成物に影響がある場合は、関連導線表の「参照」列を実在する wikilink
+      か未作成のバッククォート表記で揃える。以下は将来の変更時の手順であり、本タスクでの実行済み証跡ではない。検証はリポジトリルートで行い、単体・統合各 script
+      の該当ケースが全件成功し、規則詳細の期待結果を満たすことを要求する。
+    quote: 本タスクでの実行済み証跡ではない
+    message: 「本タスク」は作成時の作業を指す語で、初見の読者にはどの作業か分からない。後の章の「今回の参照範囲」も同様である。「本書は実行済みの証跡を示さない」など、文書を主語にした表現へ直す必要がある。
+    message_ja: 「本タスク」は作成時の作業を指す語で、初見の読者にはどの作業か分からない。後の章の「今回の参照範囲」も同様である。「本書は実行済みの証跡を示さない」など、文書を主語にした表現へ直す必要がある。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 306
+    anchor: >-
+      | EXE / SEL / CFG / RET / SEC | [[sysd-agent-settings\|agent 実行設計 hub]]、[[ifx-cmd-ai-provider-cli\|AI CLI
+      連携契約]]、[[opr-agent-cli-update\|外部 CLI 更新手順]]                                                 | provider
+      別起動・認証・更新の詳細へ進む                           |
+    quote: agent 実行設計 hub
+    message: >-
+      参照の呼称が参照先の文書名と一致していない。`sysd-agent-settings` の題名は「エージェント実行・共通設計」だが「agent 実行設計 hub」、`stsd-task-execution`
+      は「ステータス定義（タスク実行）」だが「状態遷移仕様（タスク実行）」と書かれている。各規則の参照欄も含め、文書名に揃える必要がある。
+    message_ja: >-
+      参照の呼称が参照先の文書名と一致していない。`sysd-agent-settings` の題名は「エージェント実行・共通設計」だが「agent 実行設計 hub」、`stsd-task-execution`
+      は「ステータス定義（タスク実行）」だが「状態遷移仕様（タスク実行）」と書かれている。各規則の参照欄も含め、文書名に揃える必要がある。
+    cause:
+      type: document
+previous_findings:
+  shown: 4
+  restated: 3
+  dropped: 0
 done_criteria:
   satisfied: 4
   total: 4
   detail_ref: sysd-cross-cutting-policy-grade-criteria
+size_metrics:
+  characters: 19430
+  sample: specdojo:sysd-cross-cutting-policy-sample
+  sample_characters: 9808
+  sample_ratio: 1.98
+  operations_characters: 1573
+  operations_ratio: 0.08
+evidence_baseline:
+  recorded_at: "2026-12-21T22:45:02.752Z"
+  method: grade
+  run_id: deliv-r5-1222
+  by: opus-review-executor
+  content_hash: 7fb0c3c529d2dcab4d665a3ebdec8aa433c94cc7e23370775431e79e6d3305ad
+  refs:
+    - path: cli:src/exec/limit.ts
+      hash: 4766ec8692f7c5aacf2ae18f72cab1619488503fb99b4d6d48289608f2bb8800

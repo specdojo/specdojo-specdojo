@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-nfg6-kata-follow-up-from-grade-1222
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-21T15:26:53Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T21:35:17Z"
+  conclusion: CDFD・BPS・BR・BAC・sample の標準・カタログの template に残った重複と食い違いを直した。
 ---
 
 # PJR-NFG6 採点と通しの作業で残った型の食い違いをまとめて直す

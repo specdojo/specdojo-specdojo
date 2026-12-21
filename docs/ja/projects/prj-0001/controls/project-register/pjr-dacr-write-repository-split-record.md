@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dacr-write-repository-split-record
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T10:24:12Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T11:08:09Z"
+  conclusion: fable-executor が移行の記録の本文を書き、下書きの git・ログ・個票と照らして直し、PJR-2BMJ のメモの節へ移した
   derived_from:
     - PJR-2BMJ
 ---

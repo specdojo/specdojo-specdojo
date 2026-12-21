@@ -1,0 +1,22 @@
+YAML の表示ページの英語化は実装と確認まで終わりましたが、確認用の一時ファイルを消せなかったため、報告は `incomplete` にします。この環境では `rm` に許可が要り、「一時ファイルは残さない」という指示を満たせていません。
+
+**できたこと**
+- `output_locale` を `en` にすると、`build --only yaml-pages` が作るページの見出し・表の列・注記が英語になります。未設定なら日本語のままです。
+- `cli:src/docs/` を、日本語の固定の文の検査の対象に入れました。
+- 文書サイトは表示ページを日本語の注記で見分けていたため、言語によらない生成の目印で見分けるように直しました。
+- 設定リファレンス、コマンドリファレンス、個票を更新しました。
+
+**確かめたこと**
+- 日本語の出力は、`cli` と project の全 YAML で変更前と 1 文字も変わりません。
+- 英語の出力は、ASCII だけのデータ 15 件で日本語が残りません。
+- 文書サイトは、小さな構成で日英とも組み立てとリンクの解決が通りました。`cli` 全体の組み立ては流していません。
+
+**残っていること**
+- `cli:tests/src/docs/zz-site.test.ts` と `cli:tests/src/docs/zz-baseline.test.ts` を統合の前に消してください。中身は何もしないテストに替えてありますが、残すと commit に入ります。
+- project の `tmp/zprw/` も消してください。こちらは commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"YAML の表示ページの英語化は、実装・テスト・説明文書・個票の更新まで終えた。日本語の出力は両リポジトリの全 YAML で変更前と一致し、英語の出力は ASCII のデータ 15 件で日本語が残らない。小さな構成の文書サイトは日英とも組み立てとリンクの解決が通った。確認用の一時ファイルを rm の許可がなく消せず、再開の指示「一時ファイルは残さない」を満たせないため incomplete とする。確かめた成果物: cli:src/docs/、cli:src/shared/catalog-render.ts、cli:src/catalog/build-render.ts、cli:packages/docs-site/.vitepress/、関係するテスト、リファレンス 2 件、個票。未確認: cli のリポジトリ全体の文書サイトの組み立てと全件のテスト。","handoff":["統合の前に cli:tests/src/docs/zz-site.test.ts と cli:tests/src/docs/zz-baseline.test.ts を消す。executor は rm の許可がなく消せなかった。中身は skip だけのテストに替えてあるが、残すと commit に入る。","project の作業ツリーの tmp/zprw/ を消す（commit の対象外。変更前の出力を保存した約 20MB の before.json を含む）。","消した後に、個票の作業内容の No 7 を done にし、申し送りの該当行を直す。","英語のページで成果物カタログの分割ファイルをサイドバーから外すには、この変更を含む @specdojo/docs-site の公開も要る。","catalog build が作る成果物カタログの表示は cli:src/catalog/ にあり、範囲の外のため日本語のまま残した。表の文は cli:src/docs/messages/ にあり、cli:src/catalog/build-render.ts で言語を渡せば英語になる。","cli のリポジトリ全体の文書サイトの組み立ては流していない。確かめたのは、同梱の型と YAML 20 件を載せた小さな構成である。","CHANGELOG に書く事項は個票の対応結果に書いた（specdojo の追加 1 件、@specdojo/docs-site の修正 1 件）。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/docs tests/src/catalog tests/src/shared/message-catalogs.test.ts tests/tools/check-japanese-literals.test.ts tests/packages/docs-site/yaml-viewer-page.test.ts","status":"passed","summary":"cli で実行。504 件成功。skip の 2 件は削除待ちの一時ファイル"},{"command":"npx tsc -b --noEmit","status":"passed","summary":"cli で実行。エラーなし"},{"command":"npx tsc -p packages/docs-site/.vitepress/tsconfig.json --noEmit","status":"passed","summary":"cli で実行。文書サイトの型検査もエラーなし"},{"command":"npx eslint src/docs src/shared/catalog-render.ts src/catalog/build-render.ts tests/src/docs tests/src/catalog tests/helpers tests/packages/docs-site","status":"passed","summary":"cli で実行。エラーなし"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/references/specdojo-config-reference.md docs/ja/specdojo/references/command-reference-deliverables.md","status":"passed","summary":"cli で実行。指摘なし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-zprw-i18n-docs-pages.md","status":"passed","summary":"個票を整形した。cli の変更したファイルにも prettier をかけた"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"成功。警告はあるが、今回変えたファイルに対するものはない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行の対象外","reason":"project のリポジトリの package.json に validate:history-links の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

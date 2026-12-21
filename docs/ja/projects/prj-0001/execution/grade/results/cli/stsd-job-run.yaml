@@ -3,36 +3,37 @@ version: 1
 document: stsd-job-run
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/stsd-job-run.md
 target: deliverable
-rubric: grade-rubric-v2
-verdict: needs-work
-score: 94
-graded_at: "2026-11-09T16:44:41.431Z"
-graded_by: flash-high-executor
-content_hash: fbfb01cb4afe503a7ac07b2d0b75f639e936d449f2e898012d6cccf44f310338
+rubric: grade-rubric-v3
+verdict: pass
+score: 87
+graded_at: "2026-12-21T22:23:11.956Z"
+graded_by: opus-review-executor
+content_hash: 67707418338d070acc79b98f3ae598351e000535d9f52a07adc8e88a8201b32d
 source_hashes:
-  catalog-entry: 5231b15f91c65f998adac4468c770f3db84e6b2f9039317d6f46f27cf57e0072
+  catalog-entry: 79467c2c1a7b324d823c4346005006fb131149f8a59b4056fe9fe5d0ad8f076d
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 448c5c998a746821876b7f08987a2e8950f9e1e857988e16e7dff5290e0518d3
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bdd-job-run: b52a63bf2c738fb704cfa81c56304555f7a2427cf4a7d49564e7aad2dababbe3
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 94
   planning:
     score: 92
   business:
-    score: 83
+    score: 92
   consistency:
-    score: 100
+    score: 75
   architecture:
-    score: 100
+    score: 92
   usability:
-    score: 100
-  implementation:
     score: 88
+  implementation:
+    score: 75
   quality:
     score: 88
 viewpoints:
@@ -58,26 +59,26 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -91,14 +92,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-user-flow:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -106,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -119,115 +120,214 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 4
+  major: 0
+  minor: 12
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-plan-feasibility
-    line: 91
+    line: 97
     anchor: >-
       | _UNDECIDED_:
-      実行中の再実行で前の試行が実行中のまま残る。指定実装に生存確認・重複実行の排除はなく、呼出元の排他制御は未確認。安全な再試行の判断責任と残留試行の確定方法を合意する                                                                                                                                                   
-      | 実行中、`T-07`                                 | PO、運用担当、ARC | 再試行・復旧方針の合意時           |
-    message: >-
-      The retry and result-correction rows use agreement on the same policy as their decision timing; identify an
-      actionable investigation owner and a checkpoint such as completion of caller analysis or the document approval
-      review so these items can be sequenced and tracked.
-    message_ja: リトライおよび結果修正の行は、決定のタイミングについて同じポリシーに基づいた合意を使用しています。これらの項目を順序立てて追跡できるように、実行可能な調査担当者と、呼び出し元分析の完了やドキュメントの承認レビューといったチェックポイントを特定してください。
+      実行中の再実行で前の試行が実行中のまま残る。同時の実行は、実行中に取る排他ロック（`src/exec/run/lock.ts`・`job-lock.ts`）で防ぐが、異常終了した試行の結果は確定しない。残った試行の確定方法と再試行の判断方法を合意する。決まるまでは、人が前の処理の終了を確かめてから再実行する
+      | 実行中、`T-07`                                 | 再試行・復旧方針の合意時 |
+    quote: 残った試行の確定方法と再試行の判断方法を合意する
+    message: 決定時期が「再試行・復旧方針の合意時」で、合意すべき論点自体の言い換えになっており、いつまでに決めるかを判断できない。結果訂正の行も同様である。本書の確定前、残留試行の復旧機能の着手前など、外から確かめられる契機に置き換える必要がある。
+    message_ja: 決定時期が「再試行・復旧方針の合意時」で、合意すべき論点自体の言い換えになっており、いつまでに決めるかを判断できない。結果訂正の行も同様である。本書の確定前、残留試行の復旧機能の着手前など、外から確かめられる契機に置き換える必要がある。
     cause:
       type: document
   - id: F002
-    severity: major
+    severity: minor
     rule: vp-ba-requirements-completeness
-    line: 90
+    line: 31
     anchor: >-
-      | _UNDECIDED_: `prj-0001:bdd-job-run`
-      は未作成。状態名・イベント名、部分成功と処理不要の業務上の境界、および成功の受入条件を合意する必要がある。指定実装は結果の受取・保存を確認できるが、呼出元による終了コード・agent
-      の成否・レビュー・統合結果からの状態選択は未確認。`partial_exit_code` の宣言だけでは選択規則全体を確定できない | 全状態、`T-02`〜`T-05`                         |
-      BA、PO、QE        | 業務データ辞書の策定・本書の承認時 |
+      | `partial`   | 部分成功 | -    | 部分成功として結果が記録された Run。同じ Run の自動的な再試行対象にはならない    | Run の `state` が `partial`   | job
+      run 記録 |
+    quote: 部分成功として結果が記録された Run
     message: >-
-      The meanings and entry criteria for success, partial success, failure, and noop depend on receiving identically
-      named result notifications, while their business selection and acceptance rules remain unconfirmed; define or
-      reference the observable business facts that distinguish these outcomes before treating T-02 through T-05 as
-      complete business requirements.
+      部分成功の意味が「部分成功として結果が記録された Run」、成立条件が state
+      の値だけで循環しており、状態一覧だけでは成功・失敗との業務上の違いが分からない。部分成功はコマンドの作業が宣言した終了コードと一致した場合だけ生じることなどを意味に書くか、選択規則への参照を添える必要がある。成功・失敗・処理不要の行も同様である。
     message_ja: >-
-      success、partial success、failure、および noop
-      の意味とエントリ基準は、同一の名前を持つ結果通知を受け取ることに依存していますが、それらのビジネス上の選択および受け入れルールは未確認のままです。T-02 から T-05
-      を完了したビジネス要件として扱う前に、これらの結果を区別する観察可能なビジネス的事実を定義するか、参照してください。
+      部分成功の意味が「部分成功として結果が記録された Run」、成立条件が state
+      の値だけで循環しており、状態一覧だけでは成功・失敗との業務上の違いが分からない。部分成功はコマンドの作業が宣言した終了コードと一致した場合だけ生じることなどを意味に書くか、選択規則への参照を添える必要がある。成功・失敗・処理不要の行も同様である。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-dev-change-impact
-    line: 92
+    rule: vp-arc-cross-document-consistency
+    line: 13
     anchor: >-
-      | _UNDECIDED_:
-      結果の保存処理は試行の存在を確認するが、遷移元が実行中かは確認せず、記録済み結果を再更新できる。本図は開始から結果記録までの経路を扱い、結果訂正を承認済みの業務遷移として追加しない。結果訂正を許すか、遷移元を制限するかを決める                                                                                     
-      | 成功・部分成功・失敗・処理不要、`T-02`〜`T-05` | BA、PO、ARC       | 結果訂正方針の合意時               |
+      - 業務上の到達点と継続管理:
+      成功・部分成功・失敗・処理不要の結果記録を一試行の到達点とする。結果記録後もレビュー結果と確認時刻を更新する管理が続くため、終了点は置かない。成功・部分成功・処理不要は、本図で出力遷移のない継続状態とする。
+    quote: 結果記録後もレビュー結果と確認時刻を更新する管理が続くため
     message: >-
-      Decisions to restrict completion sources or change outcome selection affect callers in src/exec/run/job.ts and
-      regression expectations in tests/src/job/job.test.ts, but these consumers are not identified; attach the affected
-      caller and test references to the pending decisions so their compatibility impact is reviewed with the state
-      policy.
+      本書は「結果記録後もレビュー結果と確認時刻を更新する管理が続く」とし、成功から処理不要への記録し直しも認めている。一方、項目の正本とする bdd-job-run の job run の説明は「完了済みの同じ Run
+      は変更しない」とする。同じ要求による再実行では変更しないという意味に範囲をそろえるなど、両文書の記述を整合させる必要がある。
     message_ja: >-
-      完了ソースの制限や、結果の選択を変更する決定は、src/exec/run/job.ts の呼び出し元と tests/src/job/job.test.ts
-      の回帰テストの期待値に影響を与えますが、これらのコンシューマーが特定されていません。互換性への影響をステートポリシーとともに確認できるように、影響を受ける呼び出し元とテストの参照を保留中の決定に紐付けてください。
+      本書は「結果記録後もレビュー結果と確認時刻を更新する管理が続く」とし、成功から処理不要への記録し直しも認めている。一方、項目の正本とする bdd-job-run の job run の説明は「完了済みの同じ Run
+      は変更しない」とする。同じ要求による再実行では変更しないという意味に範囲をそろえるなど、両文書の記述を整合させる必要がある。
     cause:
       type: document
   - id: F004
     severity: minor
-    rule: vp-dev-testability
-    line: 21
-    anchor: >-
-      状態値・試行の型は `src/job/definition.ts` の `JobRunState`・`JobRunAttempt`、開始・結果・レビュー記録は `src/job/job.ts` の
-      `materializeJobRun`・`completeJobRun`・`recordJobRunReview` に基づく。結果を選ぶ業務判断の未確認範囲は「今後の検討メモ」に残す。
+    rule: vp-arc-technical-constraints
+    line: 45
+    anchor: "- review 用の作業場所を使わない実行では、成功を記録した後に成果の差分がなければ処理不要へ記録し直す。"
+    quote: 成功を記録した後に成果の差分がなければ処理不要へ記録し直す
     message: >-
-      The implementation references do not identify how to verify a state-definition change; link the applicable
-      Markdown, frontmatter, and Mermaid checks and the focused Job Run test command, including their expected
-      successful result.
+      成功後に差分がなければ処理不要へ記録し直すとあるが、`src/exec/run/job.ts` の `runJobMode` は Git の作業ツリーでない場所では差分判定を行わず、成功のまま残す。Git
+      管理下に限るという前提を加えないと、Git を使わないプロジェクトでの結果を誤って予測する。
     message_ja: >-
-      実装の参照箇所では、ステート定義の変更をどのように検証するかが特定されていません。該当する Markdown、frontmatter、Mermaid のチェック、および期待される成功結果を含む、特定の Job Run
-      テストコマンドをリンクしてください。
+      成功後に差分がなければ処理不要へ記録し直すとあるが、`src/exec/run/job.ts` の `runJobMode` は Git の作業ツリーでない場所では差分判定を行わず、成功のまま残す。Git
+      管理下に限るという前提を加えないと、Git を使わないプロジェクトでの結果を誤って予測する。
     cause:
       type: document
   - id: F005
     severity: minor
-    rule: vp-qe-verifiability
+    rule: vp-arc-conciseness
     line: 41
     anchor: >-
       `T-01`・`T-06`・`T-07` は `src/job/job.ts` の `materializeJobRun`、`T-02`〜`T-05` は同ファイルの `completeJobRun`
-      で確認できる。結果通知は四つのうち一つを受け取る記録上の条件であり、終了コードなどから通知を選ぶ規則は参照範囲では確定しない。
+      で確認できる。結果の通知は、`src/exec/run/job.ts` が次の規則で選ぶ。
+    quote: は同ファイルの `completeJobRun` で確認できる
     message: >-
-      Notification-based conditions make persistence transitions testable, but they do not provide expected outcomes for
-      actual command, agent, reporter, or review results; add or reference an outcome decision table with representative
-      boundary cases once the caller investigation is complete.
-    message_ja: 通知ベースの条件により、永続的な遷移のテストが可能になりますが、実際のコマンド、エージェント、リポーター、またはレビュー結果に対する期待される結果が提供されていません。呼び出し元の調査が完了したら、代表的な境界ケースを含む結果決定テーブルを追加するか、参照してください。
+      遷移ごとの `materializeJobRun`・`completeJobRun` の所在は、「状態の判定」の章末にある実装参照の段落と重複する。遷移 ID
+      との対応を一方へまとめ、この文は結果通知の選択規則の導入だけにすれば、判断情報を失わず短くできる。
+    message_ja: >-
+      遷移ごとの `materializeJobRun`・`completeJobRun` の所在は、「状態の判定」の章末にある実装参照の段落と重複する。遷移 ID
+      との対応を一方へまとめ、この文は結果通知の選択規則の導入だけにすれば、判断情報を失わず短くできる。
     cause:
       type: document
   - id: F006
-    severity: major
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 41
+    anchor: >-
+      `T-01`・`T-06`・`T-07` は `src/job/job.ts` の `materializeJobRun`、`T-02`〜`T-05` は同ファイルの `completeJobRun`
+      で確認できる。結果の通知は、`src/exec/run/job.ts` が次の規則で選ぶ。
+    quote: 結果の通知は、`src/exec/run/job.ts` が次の規則で選ぶ
+    message: >-
+      結果の通知はすべて `src/exec/run/job.ts` が選ぶと書くが、コマンドの作業の成功・部分成功・失敗と分析 agent の失敗の判定は `src/exec/run/job-command.ts` の
+      `runCommandJobMode` にある。変更箇所を誤らないよう、コマンドの作業の参照先としてこのファイルを加える必要がある。
+    message_ja: >-
+      結果の通知はすべて `src/exec/run/job.ts` が選ぶと書くが、コマンドの作業の成功・部分成功・失敗と分析 agent の失敗の判定は `src/exec/run/job-command.ts` の
+      `runCommandJobMode` にある。変更箇所を誤らないよう、コマンドの作業の参照先としてこのファイルを加える必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 98
+    anchor: >-
+      | _UNDECIDED_:
+      結果の保存処理は試行の存在を確認するが、遷移元が実行中かは確認せず、記録済み結果を再更新できる。現行で使うのは成功から処理不要への記録し直しだけであり、本図は一つの試行の結果記録（`T-05`）として扱う。結果訂正を許すか、遷移元を制限するかを決める                             
+      | 成功・部分成功・失敗・処理不要、`T-02`〜`T-05` | 結果訂正方針の合意時     |
+    quote: 結果訂正を許すか、遷移元を制限するかを決める
+    message: >-
+      遷移元を実行中に制限すると決めた場合、成功を保存した後に `completeJobRun` を再度呼ぶ現行の処理不要の経路が成り立たなくなるが、その影響が書かれていない。影響を受ける `src/exec/run/job.ts`
+      の `runJobMode` と `src/job/noop.ts` をこの論点に結び付ける必要がある。
+    message_ja: >-
+      遷移元を実行中に制限すると決めた場合、成功を保存した後に `completeJobRun` を再度呼ぶ現行の処理不要の経路が成り立たなくなるが、その影響が書かれていない。影響を受ける `src/exec/run/job.ts`
+      の `runJobMode` と `src/job/noop.ts` をこの論点に結び付ける必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-dev-testability
+    line: 100
+    anchor: 遷移の変更時は `tests/src/job/job.test.ts` と `tests/src/job/noop.test.ts` で確かめる。
+    quote: 遷移の変更時は `tests/src/job/job.test.ts`
+    message: >-
+      挙げた2ファイルは記録関数と差分判定を直接試すもので、終了コード・`partial_exit_code`・result の記入有無から結果を選ぶ規則は確かめられない。規則を通しで扱う
+      `tests/src/exec/run/inplace.test.ts` なども加え、全件成功を期待結果として示す必要がある。
+    message_ja: >-
+      挙げた2ファイルは記録関数と差分判定を直接試すもので、終了コード・`partial_exit_code`・result の記入有無から結果を選ぶ規則は確かめられない。規則を通しで扱う
+      `tests/src/exec/run/inplace.test.ts` なども加え、全件成功を期待結果として示す必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 76
+    anchor: >-
+      | `T-05`  | 実行中 | 処理不要 | 結果記録 | 処理不要の結果通知を受けた  |
+      -                                                                                         |
+    quote: "| `T-05`  | 実行中 | 処理不要 | 結果記録 | 処理不要の結果通知を受けた"
+    message: >-
+      `T-05` は遷移元を実行中とするが、選択規則と未決事項では成功を保存した後に処理不要へ記録し直すとしており、保存される `state`
+      は成功から処理不要へ変わる。図表から作るテストは成功に出力遷移がないと期待して実際と食い違うため、補足にこの経路と成功が一時的に保存されることを明記する必要がある。
+    message_ja: >-
+      `T-05` は遷移元を実行中とするが、選択規則と未決事項では成功を保存した後に処理不要へ記録し直すとしており、保存される `state`
+      は成功から処理不要へ変わる。図表から作るテストは成功に出力遷移がないと期待して実際と食い違うため、補足にこの経路と成功が一時的に保存されることを明記する必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 98
+    anchor: >-
+      | _UNDECIDED_:
+      結果の保存処理は試行の存在を確認するが、遷移元が実行中かは確認せず、記録済み結果を再更新できる。現行で使うのは成功から処理不要への記録し直しだけであり、本図は一つの試行の結果記録（`T-05`）として扱う。結果訂正を許すか、遷移元を制限するかを決める                             
+      | 成功・部分成功・失敗・処理不要、`T-02`〜`T-05` | 結果訂正方針の合意時     |
+    quote: 遷移元が実行中かは確認せず、記録済み結果を再更新できる
+    message: >-
+      rulebook
+      は未決事項に「決まるまでの扱い」を求めるが、表にはその列がなく、結果訂正の行は現行の動きを述べるだけで、決まるまで手動の訂正や再更新を認めるかが分からない。列を設け、当面は成功から処理不要への記録し直し以外を行わないなどの扱いを示す必要がある。
+    message_ja: >-
+      rulebook
+      は未決事項に「決まるまでの扱い」を求めるが、表にはその列がなく、結果訂正の行は現行の動きを述べるだけで、決まるまで手動の訂正や再更新を認めるかが分からない。列を設け、当面は成功から処理不要への記録し直し以外を行わないなどの扱いを示す必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 100
+    anchor: 遷移の変更時は `tests/src/job/job.test.ts` と `tests/src/job/noop.test.ts` で確かめる。
+    quote: "`tests/src/job/noop.test.ts` で確かめる"
+    message: 遷移を変更するときのテスト案内が未決事項の章の末尾にあり、目次から探す実装者は到達しにくい。未決の論点でもないため、「状態遷移」の章の実装参照の近くへ移す必要がある。
+    message_ja: 遷移を変更するときのテスト案内が未決事項の章の末尾にあり、目次から探す実装者は到達しにくい。未決の論点でもないため、「状態遷移」の章の実装参照の近くへ移す必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
     rule: vp-ops-operability
     line: 91
     anchor: >-
-      | _UNDECIDED_:
-      実行中の再実行で前の試行が実行中のまま残る。指定実装に生存確認・重複実行の排除はなく、呼出元の排他制御は未確認。安全な再試行の判断責任と残留試行の確定方法を合意する                                                                                                                                                   
-      | 実行中、`T-07`                                 | PO、運用担当、ARC | 再試行・復旧方針の合意時           |
+      | `T-07`  | 実行中 | 実行中 | 試行開始 | 同一 Run の再実行要求を受けた |
+      新しい試行を追加するための自己遷移。前の試行を失敗扱いにはせず、実行中のまま保持する。新規作成時の事前判定は再実施しない                 |
+    quote: 新しい試行を追加するための自己遷移
     message: >-
-      T-07 can append a new attempt while the previous attempt remains running, but no agreed liveness check,
-      authorization condition, or disposition of abandoned attempts is available; define or reference that operational
-      boundary and explicitly gate use of this retry path pending human agreement so operators can make a safe retry
-      decision.
+      `T-07`
+      の条件と補足には、人が前の処理の終了を確かめるまで再実行しないという当面の制限への参照がなく、ロックや実行プロセスなど何を見て終了と判断するかも示されていない。補足から未決事項の扱いを参照し、確認する対象か運用ガイドへの参照を加える必要がある。
     message_ja: >-
-      T-07
-      は、前の試行が実行中のまま新しい試行を追加できますが、合意された生存確認、認可条件、または放棄された試行の処置がありません。オペレーターが安全にリトライの決定を行えるよう、その運用境界を定義または参照し、人間の合意が得られるまで、このリトライパスの使用を明示的に制限してください。
+      `T-07`
+      の条件と補足には、人が前の処理の終了を確かめるまで再実行しないという当面の制限への参照がなく、ロックや実行プロセスなど何を見て終了と判断するかも示されていない。補足から未決事項の扱いを参照し、確認する対象か運用ガイドへの参照を加える必要がある。
     cause:
       type: document
+previous_findings:
+  shown: 6
+  restated: 0
+  dropped: 0
 done_criteria:
-  satisfied: 4
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-001:
-      - BA
   detail_ref: stsd-job-run-grade-criteria
+size_metrics:
+  characters: 4047
+  sample: specdojo:stsd-sample
+  sample_characters: 3184
+  sample_ratio: 1.27
+  operations_characters: 468
+  operations_ratio: 0.12
+evidence_baseline:
+  recorded_at: "2026-12-21T22:23:11.956Z"
+  method: grade
+  run_id: deliv-r5-1222
+  by: opus-review-executor
+  content_hash: 67707418338d070acc79b98f3ae598351e000535d9f52a07adc8e88a8201b32d
+  refs:
+    - path: cli:src/job/job.ts
+      hash: 3850c72a831ad47888491c5b5a607c15420542e482b82d500c818e1489f01f81
+    - path: cli:src/job/definition.ts
+      hash: 750d36ac2c4411c56df007e635abd42416d49885011598013577d32bf807020d

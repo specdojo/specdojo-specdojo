@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-ZPRW/20261221T153616Z-f5900d3a/plan.md
   started_at: "2026-12-21T15:36:31.165Z"
-  completed_at: "2026-12-21T15:38:20.823Z"
+  completed_at: "2026-12-21T21:17:21.322Z"
   agent: opus-executor
-  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> sonnet-executor at 2026-12-21T15:37:52.369Z"
+  block_reason: "executor reported incomplete: YAML の表示ページの英語化は、実装・テスト・説明文書・個票の更新まで終えた。日本語の出力は両リポジトリの全 YAML で変更前と一致し、英語の出力は ASCII のデータ 15 件で日本語が残らない。小さな構成の文書サイトは日英とも組み立てとリンクの解決が通った。確認用の一時ファイルを rm の許可がなく消せず、再開の指示「一時ファイ…"
 ---
 
 # Edit Result

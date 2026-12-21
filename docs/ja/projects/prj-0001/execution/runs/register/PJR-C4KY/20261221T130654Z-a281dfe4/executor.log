@@ -1,0 +1,21 @@
+`node tools/release/publish.mjs` を流すだけで、`@specdojo/update` も含めて公開が進むようにしました。利用者の操作は npm の login（していないときだけ）と 2FA、`--yes` を付けないときの段ごとの確認だけです。実際の login・承認・公開・タグの push は流しておらず、テストは外部コマンドを置き換えて確かめています。
+
+- **対象と順番**: `@specdojo/update` を公開の対象に足しました。npm の `latest` に反映されてから、`specdojo` などほかの package の承認へ進みます。
+- **承認**: 同じ端末で承認のコマンドを起動します。起動できない・失敗したときは、コマンドを表示して反映を待ちます。反映済みの package は承認を呼びません。
+- **タグの push（追加した対応）**: 対象が 4 つになりうるため、3 つずつに分けて push します。GitHub は 1 回に 4 つ以上のタグを受けると push のイベントを作らず、公開の workflow が起動しません。GitHub の文書は直接読めておらず、それを引用する CircleCI の記事を根拠にしています。
+
+変更したファイル:
+
+- `cli:tools/release/publish.mjs`
+- `cli:tools/release/publish.d.mts`
+- `cli:tests/tools/release-publish.test.ts`
+- `cli:CONTRIBUTING.md`
+- 個票 `pjr-c4ky-release-script-update-package.md`（skill の文案と CHANGELOG の扱いを記載）
+
+Sources: [When I Push 4 or More Tags in a Single Push, No CircleCI Workflows Are Triggered](https://support.circleci.com/hc/en-us/articles/360052198651-When-I-Push-4-or-More-Tags-in-a-Single-Push-No-CircleCI-Workflows-Are-Triggered)、[npm stage](https://docs.npmjs.com/cli/v11/commands/npm-stage)
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"publish.mjs の公開対象に @specdojo/update を足し、latest への反映後にほかの package を承認する順番と、同じ端末からの login・承認の起動を実装した。タグの push は GitHub の制限に合わせて 3 つずつに分けた。テスト・--help・CONTRIBUTING.md・個票も更新した。実際の公開・承認・login は流していない。","handoff":["skill `.agents/skills/prj-0001-release/SKILL.md` は保護された設定のため変えていない。手順 9・10 の置き換え案と、手順 5 で docs-site・update の版も上げる案を個票の対応結果 `skill の文案` に書いた。indie の承認の後にオーケストレーターが反映する。","CHANGELOG に書く事項: なし（`tools/release/` と `CONTRIBUTING.md` は配布物に含まれない）。","作業内容の No.3（実物での確かめと skill の反映、オーケストレーター）と No.4（次のリリースで最後まで進むことの確かめ、indie）は executor が実行できないため open のまま残した。`--help` の実行も sandbox で許可されず、起動しての表示は確かめていない。","_ASSUMPTION_: 承認の後、`latest` に反映される前に止めて再開すると、承認のコマンドをもう一度起動する。npm が承認済みとして失敗を返しても、反映を待って続きへ進む。次のリリースで挙動を確かめる。","タグが 4 つ以上の push で GitHub がイベントを作らない制限は、GitHub の文書を引用する CircleCI の記事で確かめた。GitHub の文書そのものは確認していない。","`tmp/edit.py` は削除が許可されず、空のファイルとして残した。`tmp/` は commit の対象外。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/tools/release-publish.test.ts","status":"passed","summary":"cli で実行し、31 件すべて通過"},{"command":"npx tsc -b --noEmit","status":"passed","summary":"cli で型の誤りなし"},{"command":"npx eslint tests/tools/release-publish.test.ts","status":"passed","summary":"cli で指摘なし"},{"command":"npx prettier --check tools/release/publish.mjs tools/release/publish.d.mts tests/tools/release-publish.test.ts CONTRIBUTING.md","status":"passed","summary":"cli の変更ファイルはすべて整形済み"},{"command":"npx markdownlint CONTRIBUTING.md","status":"passed","summary":"cli で指摘なし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-c4ky-release-script-update-package.md","status":"passed","summary":"個票を整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-c4ky-release-script-update-package.md","status":"passed","summary":"番号付きリストの指摘 2 件を直し、指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0（既存の sample の警告のみ）"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの package.json に `validate:history-links` script がない。個票には wikilink と autolink だけを使った"},{"command":"node tools/release/publish.mjs --version <次の版> --body <PR本文ファイル>","status":"requires_human","summary":"npm の login・2FA・実際の公開が要るため、次のリリースで indie が最後まで進むことを確かめる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -1,0 +1,16 @@
+PJR-3G1Q の実装は終わりました。設定の `output_locale` を `en` にすると、`test-docs generate` が作る文書・画面の表示・エラーが英語になります。設定していない場合の日本語の出力は、変える前の実装で作った期待値と 1 文字も変わりません。
+
+- **文の表**: 固定の文を `cli:src/test-docs/messages/` に移し、英語の表を作りました。`cli:src/test-docs/` は、日本語の固定の文の検査の対象に入れました。
+- **読み戻し**: 契約一覧や道筋の表などは、設定によらず日英どちらの名前でも読みます。片方の言語で作った文書を、もう片方の設定で作り直せることもテストで確かめました。
+- **schema**: `cbt-report.json` の `side`・`layer` には契約一覧に書いた言語の値が入るため、英語の値を足しました。日本語の値はそのままです。
+- **文書**: 設定リファレンス、コマンドリファレンス、個票（作業内容・対応結果・CHANGELOG に書く事項）を更新しました。
+
+関係するテスト 358 件、型検査、変更したコードの eslint は通りました。eslint の警告が 1 件あり、`matchCbt` の行数が上限を超えています。
+
+個票のリンク記法の検査は流せていません。project に該当の script がなく、検査コマンドの直接実行は承認が要るためです。代わりに、個票に Markdown リンクがないことを検索で確かめました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"test-docs の固定の文を cli:src/test-docs/messages/ の日英の表へ移し、設定の output_locale で test-docs generate の文書・画面の表示・エラーを英語にできるようにした。日本語の出力は、変える前の実装で作った期待値と一致する。人が書く表と前の版の文書は日英どちらの名前でも読む。cbt-report.schema.yaml に英語の side・layer の値を足し、日本語の固定の文の検査の対象に src/test-docs を入れ、設定リファレンス・コマンドリファレンス・個票を更新した。","handoff":["言語の設定の名前は、PJR-E83H の確認が終わるまで `output_locale` のままとした。","`test-docs generate` は言語を選ぶために `.specdojo/specdojo.config.json` を読むようになった。ファイルが無ければ日本語で動く。内容が不正なときは止まる（終了コードは旧形式の設定で 1、`kind: cbt-report` で 2）。","`cbt-report.json` の `side`・`layer`・`stage` は、契約一覧と設定ファイルに書いたとおりの言語の値を残す。英語の契約一覧では英語の値になるため、schema の `side`・`layer` の値を足した。日本語の契約一覧から作る値は変わらない。","`Smoke tests` と `Scenario contract tests` は、日本語の設定でも決まった段の名前として読む。この英語の名前を自由に決めた段の名前として使っていた場合は扱いが変わる。","要求文書の要約の列は、今までどおり日本語の列の名前で探す。英語の表では、項目 ID でない最初のセルを要約にする。英語の列の名前を足すと、言語を設定していない利用者の出力が変わりうるため足していない。","rulebook と CBT の文書の型の英語版は、この項目の範囲の外。","CHANGELOG に書く事項は個票の対応結果に書いた。`CHANGELOG.md` は変えていない。","個票に対する history-links の検査（`npx specdojo-docs-lint history-links`）は、直接の実行に承認が要り流せなかった。Markdown リンクがないことは検索で確かめた。"],"validations":[{"command":"npx vitest run tests/src/test-docs tests/src/trace tests/src/shared/message-catalogs.test.ts tests/tools/check-japanese-literals.test.ts (cli)","status":"passed","summary":"24 ファイル 358 件が合格。日本語の期待値との一致、英語の出力に日本語が残らないこと、言語をまたぐ読み戻し、固定の文の検査を含む。"},{"command":"npx tsc --noEmit -p tsconfig.json / tsconfig.test.json (cli)","status":"passed","summary":"型エラーなし。"},{"command":"npx eslint src/test-docs tests/src/test-docs tests/helpers/test-docs-locale-fixture.ts (cli)","status":"passed","summary":"エラー 0 件。警告 1 件（`matchCbt` の行数が上限 200 を超える）。"},{"command":"npx prettier --write <変更ファイル> (cli・project)","status":"passed","summary":"変更したコード・テスト・schema・リファレンス 2 件・個票を整形した。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0。based_on の対象の文書がない、sample を宣言する rulebook がないという警告が出たが、変更したファイルに関するものは確認した範囲になかった。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project 側では流していない。cli 側では終了コード 0 だが対象のファイルが 0 件。個票に Markdown リンクがないことは検索で確かめた。","reason":"project の package.json に validate:history-links の script がなく、検査コマンドの直接の実行は承認が要るため。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

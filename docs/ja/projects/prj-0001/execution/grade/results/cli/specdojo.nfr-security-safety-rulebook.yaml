@@ -5,15 +5,15 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/nfr-security-safety-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-15T09:56:43.283Z"
-graded_by: sol-review-executor
-content_hash: 4bd790ddbeedbd2f038f7c0ffa7e643f60781dedf5a9be5e2473f505848789e8
+score: 93
+graded_at: "2026-12-21T15:09:14.839Z"
+graded_by: opus-review-executor
+content_hash: 20dad6b822d1b254e4a325282330b8e7f34188b1eab425c382d1b708962832ab
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -27,7 +27,7 @@ categories:
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -90,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
     level: 4
     score: 100
@@ -104,37 +104,94 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
-  note: 0
+  minor: 6
+  note: 1
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
     line: 108
     anchor: "| 権限範囲を定めずに認可要件を書く  | 「権限外」が特定できず判定できないため |"
+    quote: 権限範囲を定めずに認可要件を書く
     message: 前回の例外運用規則の3か所反復は解消している。一方、この禁止事項と理由は本文76・78行の権限範囲と判定不能の説明を言い直しているため、「適用範囲・脅威前提」の記述ガイドへの参照に置き換えること。
     message_ja: 前回の例外運用規則の3か所反復は解消している。一方、この禁止事項と理由は本文76・78行の権限範囲と判定不能の説明を言い直しているため、「適用範囲・脅威前提」の記述ガイドへの参照に置き換えること。
   - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 55
+    anchor: "| 3    | 機密性・安全性要件一覧 | ○    | 全要件が標準 5 列で、指標と基準から pass / fail を判定できる                                 |"
+    quote: 全要件が標準 5 列で、指標と基準から pass / fail を判定できる
+    message: >-
+      全要件が pass / fail を判定できることを受入条件にしているが、基準値が未決の要件の扱いを定めていない。sample の `nfr-sec-012` は基準を `_UNDECIDED_`
+      とし達成・未達を判定しないため、この条件では不合格になる。未決の基準には論点と暫定の扱いを `備考` に書くことを認める、などの規則を足すこと。
+    message_ja: >-
+      全要件が pass / fail を判定できることを受入条件にしているが、基準値が未決の要件の扱いを定めていない。sample の `nfr-sec-012` は基準を `_UNDECIDED_`
+      とし達成・未達を判定しないため、この条件では不合格になる。未決の基準には論点と暫定の扱いを `備考` に書くことを認める、などの規則を足すこと。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 33
+    anchor: "- 生成対象ドキュメント ID は `nfr-security-safety` を推奨する。"
+    quote: 生成対象ドキュメント ID は `nfr-security-safety` を推奨する。
+    message: >-
+      Rulebook 記述標準はこの章に ID・ファイル名・命名規則を求めるが、文書IDと要件・例外のIDしかない。`nfr-index`
+      の作成ルールと同様に、成果物のファイル名と配置先（または配置を定める正本への参照）を足すこと。
+    message_ja: >-
+      Rulebook 記述標準はこの章に ID・ファイル名・命名規則を求めるが、文書IDと要件・例外のIDしかない。`nfr-index`
+      の作成ルールと同様に、成果物のファイル名と配置先（または配置を定める正本への参照）を足すこと。
+  - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
     line: 12
     anchor: >-
       - _UNDECIDED_: `recipe`・`template` の要否は未判断である。NFR 分冊で共通の template にできるかを判断し、本書を `ready` にする前提条件とする。判断までは sample
       を参照して作成する。
-    message: "`recipe` と `template` が `undecided` のままで、Kata の対応が揃っていない。ready 化の前に、対応する recipe と template を決めること。"
-    message_ja: "`recipe` と `template` が `undecided` のままで、Kata の対応が揃っていない。ready 化の前に、対応する recipe と template を決めること。"
-  - id: F003
+    quote: "`recipe`・`template` の要否は未判断である"
+    message: >-
+      Frontmatter は `recipe: not-needed`・`template: not-needed`（不要と判断済み）と宣言しているのに、本文は要否を未判断とし、その判断を `ready`
+      の前提条件にしている。Rulebook 記述標準では Frontmatter が要否の正本なので、不要が確定しているならこの `_UNDECIDED_` の項目を削り、未判断なら宣言を `undecided` に戻すこと。
+    message_ja: >-
+      Frontmatter は `recipe: not-needed`・`template: not-needed`（不要と判断済み）と宣言しているのに、本文は要否を未判断とし、その判断を `ready`
+      の前提条件にしている。Rulebook 記述標準では Frontmatter が要否の正本なので、不要が確定しているならこの `_UNDECIDED_` の項目を削り、未判断なら宣言を `undecided` に戻すこと。
+  - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
     line: 16
     anchor: >-
       NFR の検証は、[[specdojo:nfr-index-rulebook|非機能要件インデックス 作成ルール]] の「関連ドキュメント導線」に従い、`cbt-contracts`
       の「サービスの品質」の行と、その行のテストへ接続する。
+    quote: NFR の検証は、[[specdojo:nfr-index-rulebook|非機能要件インデックス 作成ルール]]
     message: 「位置づけと用語定義」に検証先への接続規則が置かれている。Rulebook 記述標準では位置づけ章に規則を置かないため、この規則を「測定・検証方法」または「関連ドキュメント導線」の記述ガイドへ移すこと。
     message_ja: 「位置づけと用語定義」に検証先への接続規則が置かれている。Rulebook 記述標準では位置づけ章に規則を置かないため、この規則を「測定・検証方法」または「関連ドキュメント導線」の記述ガイドへ移すこと。
+  - id: F006
+    severity: note
+    rule: vp-qe-kata-conformance
+    line: 45
+    anchor: "| `based_on` | 根拠文書                                | 任意 | 適合が必要な規制・監査基準（個人情報保護法、社内セキュリティポリシー等）がある場合は、その根拠文書を挙げる |"
+    quote: 適合が必要な規制・監査基準
+    message: "`based_on` の説明は規制・監査基準の根拠文書だけを挙げているが、sample はプロジェクト概要・前提制約・運用方針・横断ルールを挙げている。どこまでを根拠文書に含めるかを説明に足すと、sample と揃う。"
+    message_ja: "`based_on` の説明は規制・監査基準の根拠文書だけを挙げているが、sample はプロジェクト概要・前提制約・運用方針・横断ルールを挙げている。どこまでを根拠文書に含めるかを説明に足すと、sample と揃う。"
+  - id: F007
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 12
+    anchor: >-
+      - _UNDECIDED_: `recipe`・`template` の要否は未判断である。NFR 分冊で共通の template にできるかを判断し、本書を `ready` にする前提条件とする。判断までは sample
+      を参照して作成する。
+    quote: 本書を `ready` にする前提条件とする
+    message: >-
+      `ready` の前提条件に挙げた recipe・template の要否判断は、Frontmatter の `not-needed` では完了済みに見え、本文では未完了とされるため、ready
+      化してよいかを判定できない。判断済みなら前提条件を外し、未判断なら残る論点だけを前提条件として書くこと。
+    message_ja: >-
+      `ready` の前提条件に挙げた recipe・template の要否判断は、Frontmatter の `not-needed` では完了済みに見え、本文では未完了とされるため、ready
+      化してよいかを判定できない。判断済みなら前提条件を外し、未判断なら残る論点だけを前提条件として書くこと。
+previous_findings:
+  shown: 3
+  restated: 2
+  dropped: 0
 size_metrics:
   characters: 3407
-  previous_characters: 3338
-  growth_ratio: 1.02
+  previous_characters: 3407
+  growth_ratio: 1
   operations_characters: 332
   operations_ratio: 0.1

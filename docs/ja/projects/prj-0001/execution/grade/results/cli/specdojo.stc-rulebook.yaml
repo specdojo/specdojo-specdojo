@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/stc-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-12-19T23:47:57.486Z"
-graded_by: sonnet-review-executor
-content_hash: b4729c55ea16e025ea68e9261d6f84d90b3141987259d664c7c93f99efb98ba7
+score: 90
+graded_at: "2026-12-21T15:11:12.022Z"
+graded_by: opus-review-executor
+content_hash: 18594ffe56fa736846333a9d66e78c22d0dbcf9aff9cac2e4f9ee0bf0e3ad2bb
 categories:
   purpose:
     score: 100
@@ -23,7 +23,7 @@ categories:
   usability:
     score: 83
   implementation:
-    score: 88
+    score: 75
   quality:
     score: 92
   consistency:
@@ -69,8 +69,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 10
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -136,7 +136,7 @@ findings:
     rule: vp-dev-implementation-readiness
     line: 90
     anchor: "| テストコード | テストコードのパス。テストコードの場所の中の記載順に並べ、同じ観点の行を続けて並べる |"
-    quote: 同じ観点の行を続けて並べる
+    quote: テストコードの場所の中の記載順に並べ、同じ観点の行を続けて並べる
     message: >-
       「テストコードの場所の中の記載順に並べ、同じ観点の行を続けて並べる」ではファイルをまたぐときの順序が決まらず、sample では `commit.spec.ts` の行が `print.spec.ts`
       をはさんで分かれているため、ファイルの順と観点の順のどちらを優先するかを明記する必要がある。
@@ -157,6 +157,18 @@ findings:
       を出しており、作成者がどの値を書けば `判定保留` になるか読み取れないため、結果の取り得る値に `判定保留` とその書き方を加えるか、実装側の扱いと揃える必要がある。
   - id: F005
     severity: minor
+    rule: vp-dev-change-impact
+    line: 110
+    anchor: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。"
+    quote: "`specdojo test-docs generate` で生成する。"
+    message: >-
+      生成の手順が使う `catalogs` の設定は、コマンドリファレンスの「旧形式の設定（非推奨）」に当たり 0.21.0 以降の版で外す予定だが、本書にはその旨がなく、参照先も「`test-docs`」とだけあって現行の
+      `kind: cbt-report` の設定と区別できないため、旧形式の節を名指しで参照し、外れた後は既存の文書を再生成できないことを明記する必要がある。
+    message_ja: >-
+      生成の手順が使う `catalogs` の設定は、コマンドリファレンスの「旧形式の設定（非推奨）」に当たり 0.21.0 以降の版で外す予定だが、本書にはその旨がなく、参照先も「`test-docs`」とだけあって現行の
+      `kind: cbt-report` の設定と区別できないため、旧形式の節を名指しで参照し、外れた後は既存の文書を再生成できないことを明記する必要がある。
+  - id: F006
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 13
     anchor: >-
@@ -170,21 +182,49 @@ findings:
     message_ja: >-
       「総合テストは要求（BAC・SAC）と項目単位で結ぶ」と要求を BAC・SAC に限っているが、sample はプロジェクトの受入条件 `AC-01`
       も要求として結んでおり食い違うため、受入条件を含む対象の要求文書を列挙するか、`stc-index` の割り当てに従うと書き直す必要がある（位置づけの図の `bac-* ・ sac-*` も同様）。
-  - id: F006
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 16
+    anchor: "- _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。`ready` 化の前に解消する。"
+    quote: "`recipe`・`template` の要否は未判断である"
+    message: >-
+      `recipe`・`template` の要否を未判断とし `ready` 化の前に解消するとしているが、Frontmatter は両方を `not-needed` と宣言し、`status` は `deprecated` で
+      `ready` 化の予定もないため、この未決事項を削除するか、不要と判断した理由に書き換える必要がある。
+    message_ja: >-
+      `recipe`・`template` の要否を未判断とし `ready` 化の前に解消するとしているが、Frontmatter は両方を `not-needed` と宣言し、`status` は `deprecated` で
+      `ready` 化の予定もないため、この未決事項を削除するか、不要と判断した理由に書き換える必要がある。
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 62
+    anchor: >-
+      | `based_on` | `tsp-index`・`stc-index` と、テストの tag と自動化しないケースが指す要求文書 | ○    |
+      生成のときに写す。手で足さない                                                               |
+    quote: "`tsp-index`・`stc-index` と、テストの tag と自動化しないケースが指す要求文書"
+    message: >-
+      `based_on` に tag と自動化しないケースが指す要求文書を写すとしているが、「生成の手順」の手順 2 は `based_on` に `tsp-index`・`stc-index` だけを書き、手順 3
+      と実装（`src/test-docs/render.ts`）は tag が指す要求文書を `relations.verifies` に出すため、表の `based_on` の値を直し、表にない
+      `relations.verifies` の行を加える必要がある。
+    message_ja: >-
+      `based_on` に tag と自動化しないケースが指す要求文書を写すとしているが、「生成の手順」の手順 2 は `based_on` に `tsp-index`・`stc-index` だけを書き、手順 3
+      と実装（`src/test-docs/render.ts`）は tag が指す要求文書を `relations.verifies` に出すため、表の `based_on` の値を直し、表にない
+      `relations.verifies` の行を加える必要がある。
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
     line: 125
     anchor: >-
       - **良い例**: 「生成元 `release/1.0` の `9b2e4f0`、`kinuya-ci-st` run 311 の `reports/st/results.json`、環境の版数 1.0.0-rc2。10 件中
       `passed` 9 件・`failed` 1 件（`P1`）。割り当てた要求のうちテストがないもの 0 件。」
-    quote: reports/st/results.json
+    quote: "`kinuya-ci-st` run 311 の `reports/st/results.json`"
     message: >-
       6.1 の良い例は sample と同じ `9b2e4f0`・`kinuya-ci-st` run 311 を示しながら、レポートを `reports/st/results.json`、件数を 10 件としていて、sample
       の `reports/st/cash-sale.json`・8 件と食い違うため、sample の値に揃えるか、別の run の例と分かる値に改める必要がある。
     message_ja: >-
       6.1 の良い例は sample と同じ `9b2e4f0`・`kinuya-ci-st` run 311 を示しながら、レポートを `reports/st/results.json`、件数を 10 件としていて、sample
       の `reports/st/cash-sale.json`・8 件と食い違うため、sample の値に揃えるか、別の run の例と分かる値に改める必要がある。
-  - id: F007
+  - id: F010
     severity: minor
     rule: vp-qe-kata-conformance
     line: 110
@@ -196,7 +236,7 @@ findings:
     message_ja: >-
       生成の手順は `specdojo test-docs generate` で生成するとしているが、sample の「生成の前提」は生成の手段を「手作業（生成のコマンドは未実装）」としており、サマリの列にも `flaky`
       がなく、rulebook・実装と食い違うため、sample をコマンドで生成した形に改めるか、rulebook に手作業で作る場合の扱いを書く必要がある。
-  - id: F008
+  - id: F011
     severity: minor
     rule: vp-qe-kata-conformance
     line: 87
@@ -208,7 +248,7 @@ findings:
     message_ja: >-
       「テストの一覧」の優先度は tag の `@p0`・`@p1`・`@p2` を表示する規則だが、現行の `src/test-docs/render.ts` は `priorityOf` が返す `P0` 等を小文字化して
       `p0`・`p1`・`p2` を出力するため、生成したビューが列定義に従うよう rulebook と生成処理の表示を揃える必要がある。
-  - id: F009
+  - id: F012
     severity: minor
     rule: vp-qe-kata-conformance
     line: 89
@@ -222,7 +262,7 @@ findings:
       「レポートにないテストは `未実行`」としているが、現行の `src/test-docs/generate.ts`
       はテストコードを走査せずレポートに現れるテストだけを取り込むため、実行レポートから欠落したテストは一覧にも出ない。全テストの `playwright test —list —reporter=json` 出力を実行結果より前の
       `reports` に含める手順を「生成の手順」に加えるか、`未実行` として表示できる範囲を明記する必要がある。
-  - id: F010
+  - id: F013
     severity: minor
     rule: vp-ux-language-consistency
     line: 87
@@ -230,9 +270,13 @@ findings:
     quote: 優先度の tag（`@p0`・`@p1`・`@p2`）
     message: 「テストの一覧」の優先度は `@p0`、自動化しないケース（本文 94 行目）とサマリは `P0` と表記が分かれ、両者の対応が書かれていないため、`@p0` を `P0` として数えることを明記するか、表記を揃える必要がある。
     message_ja: 「テストの一覧」の優先度は `@p0`、自動化しないケース（本文 94 行目）とサマリは `P0` と表記が分かれ、両者の対応が書かれていないため、`@p0` を `P0` として数えることを明記するか、表記を揃える必要がある。
+previous_findings:
+  shown: 10
+  restated: 10
+  dropped: 0
 size_metrics:
   characters: 5548
-  previous_characters: 5243
-  growth_ratio: 1.06
+  previous_characters: 5548
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

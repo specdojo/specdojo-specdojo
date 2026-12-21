@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/stsd-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-12-13T09:01:18.147Z"
-graded_by: sol-review-executor
-content_hash: 7300b39f51159c23217a5ee1a346a496cdc891e39e3a48eb9d14ba542c5bd54c
+score: 89
+graded_at: "2026-12-21T15:11:37.832Z"
+graded_by: opus-review-executor
+content_hash: 57c39df0b852eeec349690cb605ceb6152d48be43a632fd97fbdc33920c433e1
 categories:
   purpose:
     score: 100
@@ -21,9 +21,9 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 83
   consistency:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -69,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -104,47 +104,92 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-arc-conciseness
+    line: 175
+    anchor: >-
+      | 「状態遷移」の図と表を別章へ分ける、分割図の表を一括して後置する                                   |
+      -                                                              |
+    quote: 「状態遷移」の図と表を別章へ分ける、分割図の表を一括して後置する
+    message: >-
+      「図と表を別章へ分ける、分割図の表を一括して後置する」の禁止は、「状態遷移」にある「図と遷移表を同じ章へ置き、各図のすぐ下にその図の遷移表を置く」という規則の裏返しで、理由欄も `-`
+      のため新しい判断情報がありません。この行を削って「状態遷移」の規則に一本化するか、残すなら規則側にない理由を書いてください。
+    message_ja: >-
+      「図と表を別章へ分ける、分割図の表を一括して後置する」の禁止は、「状態遷移」にある「図と遷移表を同じ章へ置き、各図のすぐ下にその図の遷移表を置く」という規則の裏返しで、理由欄も `-`
+      のため新しい判断情報がありません。この行を削って「状態遷移」の規則に一本化するか、残すなら規則側にない理由を書いてください。
+  - id: F002
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 164
+    anchor: "- 状態値・状態名・遷移 ID を変えるときは、参照する業務データ辞書・CDFD・業務ルール、型・schema、状態遷移テスト・受入条件の追従を確認します。"
+    quote: 状態値・状態名・遷移 ID を変えるときは
+    message: >-
+      影響確認の契機が「状態値・状態名・遷移 ID
+      を変えるとき」に限られ、状態や遷移の追加・削除、成立条件・遷移条件の変更が含まれていません。これらは識別子が同じままでも業務ルールや状態遷移テスト・受入条件に影響するため、契機に加えてください。
+    message_ja: >-
+      影響確認の契機が「状態値・状態名・遷移 ID
+      を変えるとき」に限られ、状態や遷移の追加・削除、成立条件・遷移条件の変更が含まれていません。これらは識別子が同じままでも業務ルールや状態遷移テスト・受入条件に影響するため、契機に加えてください。
+  - id: F003
+    severity: minor
     rule: vp-qe-verifiability
     line: 156
     anchor: "- 各 `値` から状態を一つに特定できます。"
+    quote: 各 `値` から状態を一つに特定できます
     message: >-
       完成判定の「各 `値` から状態を一つに特定できます」には、複数状態の値が許可された `-`
       である場合の判定方法がありません。コード付き状態は値で、コードを持たない状態は状態名で一意に識別できることを合格条件として示し、許容された記述を一律に不合格としない基準にしてください。
     message_ja: >-
       完成判定の「各 `値` から状態を一つに特定できます」には、複数状態の値が許可された `-`
       である場合の判定方法がありません。コード付き状態は値で、コードを持たない状態は状態名で一意に識別できることを合格条件として示し、許容された記述を一律に不合格としない基準にしてください。
-  - id: F002
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 156
     anchor: "- 各 `値` から状態を一つに特定できます。"
+    quote: 各 `値` から状態を一つに特定できます
     message: >-
       「各 `値` から状態を一つに特定できます」は、「ファイル命名・ID規則」で一意性の対象外とし、「状態一覧」で複数行への使用を許可した `-`
       にも適用される表現です。コードを持たない状態が複数ある文書も完成判定を満たせるよう、値による一意識別の対象を `-` 以外に限定し、コードを持たない状態は状態名で識別することを明記してください。
     message_ja: >-
       「各 `値` から状態を一つに特定できます」は、「ファイル命名・ID規則」で一意性の対象外とし、「状態一覧」で複数行への使用を許可した `-`
       にも適用される表現です。コードを持たない状態が複数ある文書も完成判定を満たせるよう、値による一意識別の対象を `-` 以外に限定し、コードを持たない状態は状態名で識別することを明記してください。
-  - id: F003
+  - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 126
-    anchor: "- 同じ遷移元から同じイベントで分岐する場合は、遷移先ごとの矢印へ同じイベントと相互排他的な条件を記載します。異なるイベントで出る遷移は分岐として扱いません。"
+    line: 171
+    anchor: >-
+      | 状態名に `is_active`、`FLAG_01`、数値だけのコードなど、実装上の識別子を使う                        |
+      -                                                              |
+    quote: 数値だけのコードなど、実装上の識別子を使う
     message: >-
-      6.5.1 節は「同じ遷移元から出る複数の遷移」に同じイベントと相互排他的な条件を求める表現でしたが、現在は同じイベントの限定が付いています。template
-      の図コメント（分岐は同じ遷移元からの複数矢印）には同じイベントの限定がなく、rulebook・mermaid rulebook と表現が食い違います。template
-      のコメントにも同じイベントの限定を足し、異なる業務イベントで出る遷移が分岐の違反と誤解されないようにしてください。
+      「禁止事項」の7行のうち4行の理由欄が `-` で、rulebook 記述標準の「1 行に 1
+      つの禁止事項と、その理由を書く」を満たしていません。例えば実装上の識別子の禁止には、業務の担当者が状態名だけで状態を判断できなくなるためなどの理由を補い、理由を書けない行は記述ガイドの規則へ統合してください。
     message_ja: >-
-      6.5.1 節は「同じ遷移元から出る複数の遷移」に同じイベントと相互排他的な条件を求める表現でしたが、現在は同じイベントの限定が付いています。template
-      の図コメント（分岐は同じ遷移元からの複数矢印）には同じイベントの限定がなく、rulebook・mermaid rulebook と表現が食い違います。template
-      のコメントにも同じイベントの限定を足し、異なる業務イベントで出る遷移が分岐の違反と誤解されないようにしてください。
+      「禁止事項」の7行のうち4行の理由欄が `-` で、rulebook 記述標準の「1 行に 1
+      つの禁止事項と、その理由を書く」を満たしていません。例えば実装上の識別子の禁止には、業務の担当者が状態名だけで状態を判断できなくなるためなどの理由を補い、理由を書けない行は記述ガイドの規則へ統合してください。
+  - id: F006
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 22
+    anchor: "| 初期・終了 | Mermaid の `[*]` で表すライフサイクルの開始点・終了点。業務上の状態一覧には含めない |"
+    quote: 表すライフサイクルの開始点・終了点
+    message: >-
+      用語定義は見出し語を「初期・終了」、説明を「開始点・終了点」としていますが、「状態一覧」と「状態遷移」の本文は一貫して「初期点」「終了点」を使います。見出し語を「初期点・終了点」にそろえ、説明の「開始点」も本文の用語と対応させて、同じ
+      `[*]` を指すと分かるようにしてください。
+    message_ja: >-
+      用語定義は見出し語を「初期・終了」、説明を「開始点・終了点」としていますが、「状態一覧」と「状態遷移」の本文は一貫して「初期点」「終了点」を使います。見出し語を「初期点・終了点」にそろえ、説明の「開始点」も本文の用語と対応させて、同じ
+      `[*]` を指すと分かるようにしてください。
+previous_findings:
+  shown: 3
+  restated: 2
+  dropped: 0
 size_metrics:
-  characters: 5595
-  previous_characters: 5433
-  growth_ratio: 1.03
-  operations_characters: 90
-  operations_ratio: 0.02
+  characters: 5592
+  previous_characters: 5595
+  growth_ratio: 1
+  operations_characters: 305
+  operations_ratio: 0.05

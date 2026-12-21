@@ -5,15 +5,15 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/nfr-integrity-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-15T09:54:50.087Z"
-graded_by: sol-review-executor
-content_hash: 53f108a093012bc855e309d261d47d0d55ff5c3dd9c77febe3a0d7ea9abf0a61
+score: 91
+graded_at: "2026-12-21T15:07:13.445Z"
+graded_by: opus-review-executor
+content_hash: 667adb2ebcb0e54f4898bf2aa9a4baecdb7ce490432c7f7a1f6f060beed640f9
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -23,7 +23,7 @@ categories:
   usability:
     score: 100
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 83
   consistency:
@@ -69,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
@@ -90,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -112,6 +112,7 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 67
     anchor: "- 対象データ、整合性境界（どのデータ間の一致を保つか）、除外条件、監査証跡の保持期間とその根拠を書く。"
+    quote: 除外条件、監査証跡の保持期間とその根拠を書く
     message: >-
       監査証跡について保持期間と根拠は要求しているが、追跡に必要な記録項目を定義させる規則がない。参考 sample
       は操作者・操作日時・対象記録・変更前後の値・変更理由を定めているため、その完成例との対応を踏まえ、適用先で監査証跡の必須項目を定義する要件を追加する必要がある。
@@ -120,71 +121,107 @@ findings:
       は操作者・操作日時・対象記録・変更前後の値・変更理由を定めているため、その完成例との対応を踏まえ、適用先で監査証跡の必須項目を定義する要件を追加する必要がある。
   - id: F002
     severity: minor
+    rule: vp-dev-change-impact
+    line: 32
+    anchor: "- 要件 ID は `nfr-int-<連番>`（例: `nfr-int-001`）とし、欠番を作らない。"
+    quote: "（例: `nfr-int-001`）とし、欠番を作らない"
+    message: >-
+      要件 ID に「欠番を作らない」とだけ定めているため、要件を廃止・統合したときに後続 ID の振り直しや廃止 ID の再利用が必要と読める。要件 ID は `cbt-contracts`
+      の行・`sac-*`・テストから参照されるので、振り直すと既存の参照が別の要件を指す。採番時は連番とし、廃止・統合した ID は欠番のまま再利用しないと定める必要がある。
+    message_ja: >-
+      要件 ID に「欠番を作らない」とだけ定めているため、要件を廃止・統合したときに後続 ID の振り直しや廃止 ID の再利用が必要と読める。要件 ID は `cbt-contracts`
+      の行・`sac-*`・テストから参照されるので、振り直すと既存の参照が別の要件を指す。採番時は連番とし、廃止・統合した ID は欠番のまま再利用しないと定める必要がある。
+  - id: F003
+    severity: minor
     rule: vp-qe-verifiability
     line: 75
     anchor: "- `基準` は数値・単位・集計期間で書き、割合の指標は分子と分母を定義する。基準だけで pass/fail を一意に判定できるかで判断する。"
+    quote: 割合の指標は分子と分母を定義する
     message: 割合の指標に分子と分母の定義を求めているが、集計期間内に変更がなく分母が0になる場合の扱いがない。76行の監査証跡欠落率も算出不能になるため、対象なしとするか別の判定を行うかを適用先で定義させ、合否が一意になるようにする必要がある。
     message_ja: 割合の指標に分子と分母の定義を求めているが、集計期間内に変更がなく分母が0になる場合の扱いがない。76行の監査証跡欠落率も算出不能になるため、対象なしとするか別の判定を行うかを適用先で定義させ、合否が一意になるようにする必要がある。
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 42
     anchor: >-
       | `part_of`  | `nfr-index`                       | 任意 |
       分冊として属する入口を示す                                                   |
+    quote: 分冊として属する入口を示す
     message: >-
       本文22行では nfr-index に「part_of で属する」と定めている一方、Frontmatter の part_of
       は任意になっている。所属を必須とするか、所属を省略できる条件を示すかを決め、両方の記述を一致させる必要がある。
     message_ja: >-
       本文22行では nfr-index に「part_of で属する」と定めている一方、Frontmatter の part_of
       は任意になっている。所属を必須とするか、所属を省略できる条件を示すかを決め、両方の記述を一致させる必要がある。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 24
     anchor: "| `sac-*` / `cbt-contracts` | 完全性要件の受入条件と、サービスの品質の契約・テストへの索引                                 | 必須           |"
+    quote: 完全性要件の受入条件と、サービスの品質の契約・テストへの索引
     message: >-
       「sac-* / cbt-contracts」を一括して必須とし、88行でもその指定に従わせている一方、83行では sac-* を「受入条件を設ける場合」に限定している。cbt-contracts の必須導線と sac-*
       の条件付き導線を分け、受入条件を設けない場合の扱いを明確にする必要がある。
     message_ja: >-
       「sac-* / cbt-contracts」を一括して必須とし、88行でもその指定に従わせている一方、83行では sac-* を「受入条件を設ける場合」に限定している。cbt-contracts の必須導線と sac-*
       の条件付き導線を分け、受入条件を設けない場合の扱いを明確にする必要がある。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
     line: 12
     anchor: >-
       - _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample は「本文要件」の 5 章に揃っている。同じ構成を NFR 分冊で共通の template にできるかの判断を、本書を
       `ready` にする前提条件とする。
+    quote: "`recipe`・`template` の要否は未判断である"
     message: >-
-      Frontmatter の `recipe` / `template` が `undecided` のままで、Kata の rulebook / recipe / sample / template
-      の対応関係が定まっていない。ready 化の前に、recipe と template を作成するか不要と判断して Frontmatter を確定する必要がある。
+      Frontmatter は `recipe` / `template` を `not-needed`（不要）と確定しているのに、本文は「要否は未判断」と `_UNDECIDED_` のまま残している。Rulebook
+      記述標準では要否の正本は Frontmatter であり、確定済みの内容をラベル付きで放置することも禁止しているため、この記述を削除するか、不要と判断した理由に置き換える必要がある。
     message_ja: >-
-      Frontmatter の `recipe` / `template` が `undecided` のままで、Kata の rulebook / recipe / sample / template
-      の対応関係が定まっていない。ready 化の前に、recipe と template を作成するか不要と判断して Frontmatter を確定する必要がある。
-  - id: F006
+      Frontmatter は `recipe` / `template` を `not-needed`（不要）と確定しているのに、本文は「要否は未判断」と `_UNDECIDED_` のまま残している。Rulebook
+      記述標準では要否の正本は Frontmatter であり、確定済みの内容をラベル付きで放置することも禁止しているため、この記述を削除するか、不要と判断した理由に置き換える必要がある。
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
     line: 16
     anchor: >-
       NFR の検証は、[[specdojo:nfr-index-rulebook|非機能要件インデックス 作成ルール]] の「関連ドキュメント導線」に従い、`cbt-contracts`
       の「サービスの品質」の行と、その行のテストへ接続する。
+    quote: "`cbt-contracts` の「サービスの品質」の行と、その行のテストへ接続する"
     message: >-
       Rulebook
       記述標準は「位置づけ」の章に規則を置かず、本文要件か記述ガイドへ置くよう定めている。本章の検証先への接続指示と表の必須・任意指定は「関連ドキュメント導線」の記述ガイドへ移し、位置づけには文書間の関係を残す必要がある。
     message_ja: >-
       Rulebook
       記述標準は「位置づけ」の章に規則を置かず、本文要件か記述ガイドへ置くよう定めている。本章の検証先への接続指示と表の必須・任意指定は「関連ドキュメント導線」の記述ガイドへ移し、位置づけには文書間の関係を残す必要がある。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-kata-conformance
     line: 98
     anchor: "| 実装手段を要件・基準として書く（6.3 の悪い例）         | 実装依存で保守不能になるため     |"
+    quote: 実装手段を要件・基準として書く（6.3 の悪い例）
     message: 「6.3 の悪い例」という章番号による参照は、章への参照を章タイトルで記載する Rulebook 記述標準に従っていない。「完全性要件一覧」の悪い例を参照する表現に変更し、章番号の変更で参照が陳腐化しないようにする必要がある。
     message_ja: 「6.3 の悪い例」という章番号による参照は、章への参照を章タイトルで記載する Rulebook 記述標準に従っていない。「完全性要件一覧」の悪い例を参照する表現に変更し、章番号の変更で参照が陳腐化しないようにする必要がある。
+  - id: F009
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 12
+    anchor: >-
+      - _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample は「本文要件」の 5 章に揃っている。同じ構成を NFR 分冊で共通の template にできるかの判断を、本書を
+      `ready` にする前提条件とする。
+    quote: 本書を `ready` にする前提条件とする
+    message: >-
+      `ready` にする前提条件として template の共通化の判断を挙げているが、Frontmatter の `template` はすでに `not-needed`
+      であり、前提条件を満たしたのか判断が残っているのかを読み取れない。判断済みなら前提条件を外し、残っているなら Frontmatter を `undecided` に戻して、ready 化の条件を一意にする必要がある。
+    message_ja: >-
+      `ready` にする前提条件として template の共通化の判断を挙げているが、Frontmatter の `template` はすでに `not-needed`
+      であり、前提条件を満たしたのか判断が残っているのかを読み取れない。判断済みなら前提条件を外し、残っているなら Frontmatter を `undecided` に戻して、ready 化の条件を一意にする必要がある。
+previous_findings:
+  shown: 7
+  restated: 6
+  dropped: 0
 size_metrics:
   characters: 2871
-  previous_characters: 2979
-  growth_ratio: 0.96
+  previous_characters: 2871
+  growth_ratio: 1
   operations_characters: 300
   operations_ratio: 0.1

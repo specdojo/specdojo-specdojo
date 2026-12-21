@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/ifx-file-sample.yaml
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-20T03:06:46.400Z"
-graded_by: sonnet-review-executor
-content_hash: 29bd4f8d3f1eebf6e35244ceac45d0c395a08a871da3b7a7c0eac9d51f5e3183
+score: 89
+graded_at: "2026-12-21T15:13:19.058Z"
+graded_by: opus-review-executor
+content_hash: c9e8b46a94b3e3382da914acea8bb0ee0fe32fccd8e095f2150186e4e004d996
 categories:
   purpose:
     score: 100
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 83
   consistency:
     score: 75
 viewpoints:
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -104,15 +104,15 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
-  note: 0
+  minor: 8
+  note: 1
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
     line: 50
     anchor: "# 異常時の利用者の次の手:"
-    quote: "# 異常時の利用者の次の手:"
+    quote: 異常時の利用者の次の手
     message: >-
       冒頭コメント「異常時の利用者の次の手」の 51・52 行は error_handling.missing.current_tx_json（152〜157
       行）と同じ停止条件・終了コードを言い直しているため、error_handling 側に利用者の次の手を寄せ、コメントは error_handling にない取引の二重開始（53 行）の扱いだけに絞る。
@@ -120,11 +120,35 @@ findings:
       冒頭コメント「異常時の利用者の次の手」の 51・52 行は error_handling.missing.current_tx_json（152〜157
       行）と同じ停止条件・終了コードを言い直しているため、error_handling 側に利用者の次の手を寄せ、コメントは error_handling にない取引の二重開始（53 行）の扱いだけに絞る。
   - id: F002
+    severity: note
+    rule: vp-dev-implementation-readiness
+    line: 131
+    anchor: (3) 本部売上登録 API へ送り、応答で TX-*.json の api_sync_status を accepted / rejected / unknown にする。
+    quote: (3) 本部売上登録 API へ送り、応答で TX-*.json
+    message: >-
+      参照する ifx-api-sample は同じ取引 ID の再送に 409 で既存の sale_id を返すが、この応答を accepted / rejected / unknown
+      のどれに写すかが書かれていないため、登録済みとして accepted に写すことを補うと、再送時の実装が一意になる。
+    message_ja: >-
+      参照する ifx-api-sample は同じ取引 ID の再送に 409 で既存の sale_id を返すが、この応答を accepted / rejected / unknown
+      のどれに写すかが書かれていないため、登録済みとして accepted に写すことを補うと、再送時の実装が一意になる。
+  - id: F003
+    severity: minor
+    rule: vp-dev-testability
+    line: 16
+    anchor: "# 検証は JSON Schema 2020-12 対応のバリデータ（format 検査を有効）で、current-tx.json を kinuya-session-schema、"
+    quote: 検証は JSON Schema 2020-12 対応のバリデータ
+    message: >-
+      検証に使う kinuya-session-schema と kinuya-sales-record-schema（76・98・145・146 行の参照先）はリポジトリに存在せず、clis-sample
+      は未同梱の架空参照名と断っているのに本書にはその断りがないため、未同梱の架空参照であることと、実際の適用時には実在する正本に置き換えて検証することを冒頭コメントに明記する。
+    message_ja: >-
+      検証に使う kinuya-session-schema と kinuya-sales-record-schema（76・98・145・146 行の参照先）はリポジトリに存在せず、clis-sample
+      は未同梱の架空参照名と断っているのに本書にはその断りがないため、未同梱の架空参照であることと、実際の適用時には実在する正本に置き換えて検証することを冒頭コメントに明記する。
+  - id: F004
     severity: minor
     rule: vp-qe-verifiability
-    line: 171
-    anchor: "action: >-"
-    quote: "action: >-"
+    line: 172
+    anchor: JSON 解析失敗またはスキーマ不整合を検知した場合は、自動再送や上書きを行わず
+    quote: JSON 解析失敗またはスキーマ不整合を検知した場合は、自動再送や上書きを行わず
     message: >-
       malformed.sales_record_json の action（受入ケース 44・47
       行も同様）は退避と引き継ぎだけを定め、コマンドを停止するか継続するか、その際の終了コードを示していないため、current_tx_json の malformed（exit code
@@ -133,35 +157,65 @@ findings:
       malformed.sales_record_json の action（受入ケース 44・47
       行も同様）は退避と引き継ぎだけを定め、コマンドを停止するか継続するか、その際の終了コードを示していないため、current_tx_json の malformed（exit code
       2）と同様に停止か継続かと終了コードを明記して期待結果を一意にする。
-  - id: F003
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 53
+    anchor: >-
+      # - 取引の二重開始（current-tx.json が既にある）: 店番担当が sales total で既存明細を確認し、open なら続けるか取り消し、payment_requested
+      なら店主代表が本部受付と控えを照合する。
+    quote: 取引の二重開始（current-tx.json が既にある）
+    message: >-
+      取引の二重開始は店番担当の次の手だけを示し、sales start が既存の current-tx.json を変更せず停止することと終了コード（clis-sample では 2）が本書のどこにもないため、51・52
+      行と同じ粒度で停止と exit code 2 を明記する。
+    message_ja: >-
+      取引の二重開始は店番担当の次の手だけを示し、sales start が既存の current-tx.json を変更せず停止することと終了コード（clis-sample では 2）が本書のどこにもないため、51・52
+      行と同じ粒度で停止と exit code 2 を明記する。
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 154
     anchor: 「売上登録失敗（exit code 3、受付結果不明）」で停止して店主代表（PO）と開発担当（DEV）の本部受付照合へ引き継ぐ。
-    quote: 「売上登録失敗（exit code 3、受付結果不明）」で停止して
+    quote: で停止して店主代表（PO）と開発担当（DEV）の本部受付照合へ引き継ぐ
     message: >-
       sales start で rejected の控えを検出した場合にも「受付結果不明」の表示で停止するとしており、24 行の rejected の定義（未受付と確認済み）と矛盾するため、rejected
       の場合は受付結果不明を付けない表示に分けるか、表示を状態に依存しない文言にする。
     message_ja: >-
       sales start で rejected の控えを検出した場合にも「受付結果不明」の表示で停止するとしており、24 行の rejected の定義（未受付と確認済み）と矛盾するため、rejected
       の場合は受付結果不明を付けない表示に分けるか、表示を状態に依存しない文言にする。
-  - id: F004
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 94
     anchor: "writer: 販売管理 CLI（sales complete の送信前に pending で新規生成し、本部受付応答受領・receipt-print 実行後にアトミック更新）"
-    quote: "writer: 販売管理 CLI（sales complete の送信前に pending で新規生成し"
+    quote: sales complete の送信前に pending で新規生成し
     message: >-
       31 行の再開判定で sales add / cancel が open / pending の控えを削除するとしているが、TX-*.json の writer
       には新規生成と更新しか書かれておらず削除の主体と契機が抜けているため、writer に会計要求前の控えの削除を追記する。
     message_ja: >-
       31 行の再開判定で sales add / cancel が open / pending の控えを削除するとしているが、TX-*.json の writer
       には新規生成と更新しか書かれておらず削除の主体と契機が抜けているため、writer に会計要求前の控えの削除を追記する。
-  - id: F005
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 167
+    anchor: JSON 構文不正または required_fields 欠落を検知した場合は、二重会計や明細消失を防ぐため
+    quote: JSON 構文不正または required_fields 欠落を検知した場合は
+    message: >-
+      current_tx_json の malformed の検知条件が JSON 構文不正と required_fields 欠落だけで、受入ケース 46 行が malformed とする status の enum
+      違反や、12・13 行の未定義項目・payment_requested での明細なしを含まないため、sales_record_json と同じく「スキーマ不整合」まで検知条件を広げる。
+    message_ja: >-
+      current_tx_json の malformed の検知条件が JSON 構文不正と required_fields 欠落だけで、受入ケース 46 行が malformed とする status の enum
+      違反や、12・13 行の未定義項目・payment_requested での明細なしを含まないため、sales_record_json と同じく「スキーマ不整合」まで検知条件を広げる。
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 73
     anchor: "reader: 販売管理 CLI（各サブコマンド起動時の状態検証・再開判定）および店主代表・開発担当（障害時の状態照合）"
-    quote: "reader: 販売管理 CLI（各サブコマンド起動時の状態検証・再開判定）および店主代表・開発担当"
+    quote: および店主代表・開発担当（障害時の状態照合）
     message: reader の「店主代表・開発担当」は Role code を付けておらず、95・154・162 行の「店主代表（PO）と開発担当（DEV）」と表記がそろっていないため、同じ形式に統一する。
     message_ja: reader の「店主代表・開発担当」は Role code を付けておらず、95・154・162 行の「店主代表（PO）と開発担当（DEV）」と表記がそろっていないため、同じ形式に統一する。
+previous_findings:
+  shown: 5
+  restated: 5
+  dropped: 0

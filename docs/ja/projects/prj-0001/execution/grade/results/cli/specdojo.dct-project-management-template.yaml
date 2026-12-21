@@ -4,18 +4,18 @@ document: specdojo:dct-project-management-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/dct-project-management-template.yaml
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 95
-graded_at: "2026-12-20T02:35:24.473Z"
-graded_by: luna-review-executor
-content_hash: 79acf5849217f1e6db23e3198b4de293cbe5acbab520cf326fc7cd1d99a61c44
+verdict: needs-work
+score: 90
+graded_at: "2026-12-21T15:24:28.057Z"
+graded_by: opus-review-executor
+content_hash: a353d43f2205c1186c3b03cd0c7cd6e2bf8a93991d048edfb239761ed22af5cd
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 92
+    score: 83
   business:
     score: 100
   architecture:
@@ -23,11 +23,11 @@ categories:
   usability:
     score: 100
   implementation:
-    score: 88
-  quality:
-    score: 83
-  consistency:
     score: 100
+  quality:
+    score: 75
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -42,8 +42,8 @@ viewpoints:
     level: 3
     score: 75
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 4
     score: 100
@@ -75,11 +75,11 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -100,39 +100,127 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 1
+  minor: 10
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-plan-feasibility
-    line: 345
-    anchor: "- local_id: sch-track-launch"
-    quote: "- local_id: sch-track-launch"
-    message: "`sch-track-launch` は `sch-strategy-launch` から再生成されるため、生成元を依存に入れないと順序付けと再生成の起点を追えません。"
-    message_ja: "`sch-track-launch` は `sch-strategy-launch` から再生成されるため、生成元を依存に入れないと順序付けと再生成の起点を追えません。"
+    line: 305
+    anchor: "- local_id: sch-milestones # small+"
+    quote: "local_id: sch-milestones # small+"
+    message: >-
+      `sch-milestones` は small でも出力されるが、依存先で生成元の `sch-strategy-launch` は `min_size: medium` のため small
+      では除外され、依存先のない生成物が残る。両者の最小規模をそろえる必要がある。
+    message_ja: >-
+      `sch-milestones` は small でも出力されるが、依存先で生成元の `sch-strategy-launch` は `min_size: medium` のため small
+      では除外され、依存先のない生成物が残る。両者の最小規模をそろえる必要がある。
   - id: F002
     severity: minor
-    rule: vp-dev-change-impact
-    line: 345
-    anchor: "- local_id: sch-track-launch"
-    quote: "- local_id: sch-track-launch"
-    message: "`sch-strategy-launch` の変更が `sch-track-launch` に及ぶ影響を、`depends_on` から追えない。"
-    message_ja: "`sch-strategy-launch` の変更が `sch-track-launch` に及ぶ影響を、`depends_on` から追えない。"
+    rule: vp-pm-dependency-risk
+    line: 346
+    anchor: "- local_id: sch-strategy-launch"
+    quote: "local_id: sch-strategy-launch"
+    message: >-
+      `sch-strategy-launch` は完了条件で `owner_rules` とプロジェクト体制の整合を求めるのに `depends_on` が空で、照合元の `pm-roles`
+      などの体制定義が先に完成する必要があることと、体制変更の影響を依存関係から追えない。照合元を `depends_on` に加える必要がある。
+    message_ja: >-
+      `sch-strategy-launch` は完了条件で `owner_rules` とプロジェクト体制の整合を求めるのに `depends_on` が空で、照合元の `pm-roles`
+      などの体制定義が先に完成する必要があることと、体制変更の影響を依存関係から追えない。照合元を `depends_on` に加える必要がある。
   - id: F003
     severity: minor
     rule: vp-qe-verifiability
     line: 140
     anchor: "- text: PM ロールが定義されていること"
-    quote: "- text: PM ロールが定義されていること"
+    quote: "text: PM ロールが定義されていること"
     message: 「PM ロールが定義されていること」は存在だけを確認する条件で、`pm-roles.yaml` のどの項目がそろえば合格かが判定できない。
     message_ja: 「PM ロールが定義されていること」は存在だけを確認する条件で、`pm-roles.yaml` のどの項目がそろえば合格かが判定できない。
   - id: F004
     severity: minor
+    rule: vp-qe-verifiability
+    line: 332
+    anchor: "- text: 設定値の妥当性が確認できること"
+    quote: "text: 設定値の妥当性が確認できること"
+    message: 「設定値の妥当性が確認できること」は対象の設定項目も妥当とする基準も示さず、確認者によって合否が変わる。開始日やカレンダーなどの対象と照合先を示す必要がある。
+    message_ja: 「設定値の妥当性が確認できること」は対象の設定項目も妥当とする基準も示さず、確認者によって合否が変わる。開始日やカレンダーなどの対象と照合先を示す必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 162
+    anchor: "- local_id: pm-members # small+"
+    quote: "local_id: pm-members # small+"
+    message: >-
+      `pm-roles` では DEV・UX・OPS の定義も確認するのに、`pm-members` の完了条件には、この 3 ロールを担う member
+      または兼務の確認がなく、担い手の欠落を見落とす。採用した全ロールを対象にする条件が必要である。
+    message_ja: >-
+      `pm-roles` では DEV・UX・OPS の定義も確認するのに、`pm-members` の完了条件には、この 3 ロールを担う member
+      または兼務の確認がなく、担い手の欠落を見落とす。採用した全ロールを対象にする条件が必要である。
+  - id: F006
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 168
+    anchor: "overview: yaml で実行主体（人間・agent）と担当ロールリスト（roles）を定義"
+    quote: yaml で実行主体（人間・agent）と担当ロールリスト（roles）を定義
+    message: >-
+      `pm-members` の概要と PO の完了条件が agent の定義まで求めているが、pm-members-rulebook は `pm-members.yaml` を人間の名簿に限り、`type: agent`
+      の記載を禁止して agent は `.specdojo/agent-members.yaml` で管理すると定める。このまま従うと禁止された内容を書くため、対象を人間に限る必要がある。
+    message_ja: >-
+      `pm-members` の概要と PO の完了条件が agent の定義まで求めているが、pm-members-rulebook は `pm-members.yaml` を人間の名簿に限り、`type: agent`
+      の記載を禁止して agent は `.specdojo/agent-members.yaml` で管理すると定める。このまま従うと禁止された内容を書くため、対象を人間に限る必要がある。
+  - id: F007
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 140
     anchor: "- text: PM ロールが定義されていること"
-    quote: "- text: PM ロールが定義されていること"
+    quote: "text: PM ロールが定義されていること"
     message: 「PM ロールが定義されていること」は存在だけを確認する条件で、`pm-roles.yaml` のどの項目がそろえば合格かが判定できない。
     message_ja: 「PM ロールが定義されていること」は存在だけを確認する条件で、`pm-roles.yaml` のどの項目がそろえば合格かが判定できない。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 155
+    anchor: "- text: UX ロールが定義されていること"
+    quote: "text: UX ロールが定義されていること"
+    message: >-
+      pm-roles-rulebook は組織定義で採用したコードとの一致を求めるが、本テンプレートは UX を含む 8
+      ロールの定義を固定で求めるため、一部を採用しないプロジェクトでは完了条件を満たせない。採用集合との一致を条件にする必要がある。
+    message_ja: >-
+      pm-roles-rulebook は組織定義で採用したコードとの一致を求めるが、本テンプレートは UX を含む 8
+      ロールの定義を固定で求めるため、一部を採用しないプロジェクトでは完了条件を満たせない。採用集合との一致を条件にする必要がある。
+  - id: F009
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 230
+    anchor: "note: sequence は4桁連番、term は件名の略称（kebab-case）"
+    quote: sequence は4桁連番、term は件名の略称
+    message: >-
+      `sequence` を「4桁連番」と説明しているが、pjr-rulebook の ID は数字と英字（I・L・O・U を除く）の 4 文字で連番ではない（例: `PJR-AB12`）。説明を rulebook
+      の規則に合わせる必要がある。
+    message_ja: >-
+      `sequence` を「4桁連番」と説明しているが、pjr-rulebook の ID は数字と英字（I・L・O・U を除く）の 4 文字で連番ではない（例: `PJR-AB12`）。説明を rulebook
+      の規則に合わせる必要がある。
+  - id: F010
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 376
+    anchor: "instance_id_pattern: pr-{yyyy}-{mm}-{dd}"
+    quote: "instance_id_pattern: pr-{yyyy}-{mm}-{dd}"
+    message: >-
+      pr-rulebook のファイル名は `pr-＜yyyy-mm-dd＞-＜nn＞.md` で同日内の連番を必要とするが、`instance_id_pattern` に連番がない。`note` の「報告日」も、rulebook
+      が定める報告期間の終了日と異なる。
+    message_ja: >-
+      pr-rulebook のファイル名は `pr-＜yyyy-mm-dd＞-＜nn＞.md` で同日内の連番を必要とするが、`instance_id_pattern` に連番がない。`note` の「報告日」も、rulebook
+      が定める報告期間の終了日と異なる。
+  - id: F011
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 388
+    anchor: "instance_id_pattern: mm-{yyyy}-{mm}-{dd}"
+    quote: "instance_id_pattern: mm-{yyyy}-{mm}-{dd}"
+    message: mm-rulebook は `mm-＜yyyy-mm-dd＞-＜nn＞.md` を必須とするが、`instance_id_pattern` に同日内の連番がなく、同じ日の複数の会議を区別できない。
+    message_ja: mm-rulebook は `mm-＜yyyy-mm-dd＞-＜nn＞.md` を必須とするが、`instance_id_pattern` に同日内の連番がなく、同じ日の複数の会議を区別できない。
+previous_findings:
+  shown: 4
+  restated: 2
+  dropped: 0

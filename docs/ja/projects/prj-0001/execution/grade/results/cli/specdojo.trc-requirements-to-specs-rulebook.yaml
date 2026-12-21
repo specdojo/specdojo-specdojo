@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 93
-graded_at: "2026-12-17T17:14:29.311Z"
+graded_at: "2026-12-21T15:12:00.738Z"
 graded_by: opus-review-executor
-content_hash: 2938e0942f275282394c79277384af12fb72760d7e848ca90899ba143c81aea6
+content_hash: f7eecb21d941edfe5bbeb0fbde832003b2be9984a56a5c611d5f4bafe04e6d40
 categories:
   purpose:
     score: 100
@@ -104,17 +104,15 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 66
-    anchor: >-
-      | 種別                  |
-      検出するもの                                                                                      | 既定で止める |
-    quote: 検出するもの
+    line: 68
+    anchor: "| `unknown-id`          | 存在しない要求文書・項目を指す `relations.satisfies` と本文の `@req:`（存在しない要求を指す仕様） | ○            |"
+    quote: 存在しない要求文書・項目を指す `relations.satisfies` と本文の `@req:`
     message: >-
       検査種別の表（6種別・検出するもの・既定で止めるか）が、同じ節で参照しているコマンドリファレンスの `trace specs`
       にもほぼ同文で載り、種別や既定値の変更時に二重更新が要るため、正本をどちらかに決め、もう一方は参照に置き換えるとよい。
@@ -126,40 +124,58 @@ findings:
     rule: vp-qe-verifiability
     line: 86
     anchor: どの母集団の要求項目にも対応しない仕様は、マトリクスの後に「仕様ID / `relations.satisfies` の宣言 / ギャップ」の表で示します。この表の行は充足状況を持たず、サマリの充足状況ごとの件数に含めません。
-    quote: どの母集団の要求項目にも対応しない仕様は、マトリクスの後に
+    quote: マトリクスの後に「仕様ID / `relations.satisfies` の宣言 / ギャップ」の表で示します
     message: "本文要件はマトリクスで母集団の全要求を並べ、要求に対応しない仕様は別表とするため、前回の矛盾は縮小した。ただし要求に対応しない仕様のギャップ記入条件（例: 空の宣言をどう書くか）は未規定で、判定が書き手に依存する。"
     message_ja: "本文要件はマトリクスで母集団の全要求を並べ、要求に対応しない仕様は別表とするため、前回の矛盾は縮小した。ただし要求に対応しない仕様のギャップ記入条件（例: 空の宣言をどう書くか）は未規定で、判定が書き手に依存する。"
   - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 115
+    anchor: >-
+      - **良い例**: 「req-2026-r1 REQ-004 ／ 対応する仕様がない ／ `bes-audit-log` に保持方針を追記し、`relations.satisfies` に `req-2026-r1`、本文に
+      `@req:req-2026-r1:REQ-004` を書く ／ 再生成で `一部充足` 以上になる」
+    quote: 再生成で `一部充足` 以上になる
+    message: >-
+      良い例の解消条件が「再生成で `一部充足` 以上になる」だが、本文要件では `充足` でない要求項目はすべてギャップに残るため、`一部充足` で登録簿の項目を閉じるとギャップが残ったまま解消扱いになる。解消条件を `充足`
+      にするか、残りを別項目で追う条件を添える必要がある。
+    message_ja: >-
+      良い例の解消条件が「再生成で `一部充足` 以上になる」だが、本文要件では `充足` でない要求項目はすべてギャップに残るため、`一部充足` で登録簿の項目を閉じるとギャップが残ったまま解消扱いになる。解消条件を `充足`
+      にするか、残りを別項目で追う条件を添える必要がある。
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 34
     anchor: >-
       項目に数えるのは、要求文書を `relations.satisfies` で宣言し、かつ本文に項目 ID を書いた組だけです。本文だけに書いた項目は数えず、宣言の漏れとして検出します。項目 ID が ID
       参照の形（英小文字・数字・ハイフン）に合う要求文書では、`relations.satisfies` に項目 ID を直接書いてもかまいません。
-    quote: 項目に数えるのは、要求文書を `relations.satisfies` で宣言し
+    quote: 項目に数えるのは、要求文書を `relations.satisfies` で宣言し、かつ本文に項目 ID を書いた組だけです
     message: >-
       「項目に数えるのは宣言と本文の項目IDの組だけ」とした直後に `relations.satisfies` へ項目IDを直接書く形を認めており、その場合に本文の `@req:`
       なしで対応に数えるかが不明で規定が矛盾して読めるため、数え方を明記する必要がある。
     message_ja: >-
       「項目に数えるのは宣言と本文の項目IDの組だけ」とした直後に `relations.satisfies` へ項目IDを直接書く形を認めており、その場合に本文の `@req:`
       なしで対応に数えるかが不明で規定が矛盾して読めるため、数え方を明記する必要がある。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 66
+    line: 70
     anchor: >-
-      | 種別                  |
-      検出するもの                                                                                      | 既定で止める |
-    quote: 検出するもの
+      | `out-of-population`   | 存在するが母集団外の要求項目を指す仕様                                                            |
+      -            |
+    quote: 存在するが母集団外の要求項目を指す仕様
     message: >-
       既定で止めない検査種別（`out-of-population`・`undeclared-relation`・`document-only`）の検出結果を生成したビューのどの章に出すか、また `document-only`
       の仕様を `unmapped-spec` の表にも重ねて出すかが規定されていないため、出力先と重複時の扱いを定める必要がある。
     message_ja: >-
       既定で止めない検査種別（`out-of-population`・`undeclared-relation`・`document-only`）の検出結果を生成したビューのどの章に出すか、また `document-only`
       の仕様を `unmapped-spec` の表にも重ねて出すかが規定されていないため、出力先と重複時の扱いを定める必要がある。
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0
 size_metrics:
-  characters: 5744
-  previous_characters: 5490
-  growth_ratio: 1.05
+  characters: 5765
+  previous_characters: 5744
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

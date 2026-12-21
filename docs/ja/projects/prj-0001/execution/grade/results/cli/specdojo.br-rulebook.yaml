@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/br-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 96
-graded_at: "2026-12-19T23:38:14.197Z"
-graded_by: sonnet-review-executor
-content_hash: ea2a460d4211b92b407d03a41ab0695ef6a8ce074efc9a59c8b59c6da4c43c41
+score: 92
+graded_at: "2026-12-21T15:04:49.745Z"
+graded_by: opus-review-executor
+content_hash: ff8bab5dc871ae745c9e97cfc2b6b7a6a00b78f0be99e0c24114cfb180e9ce22
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
-    score: 88
+    score: 100
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -69,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -104,20 +104,36 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 7
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-dev-change-impact
-    line: 12
+    rule: vp-arc-conciseness
+    line: 96
     anchor: >-
-      - **共通の運用**: 役割の割り当ては適用先のメンバー定義に、`status` の昇格と承認、改訂と廃止、未決事項の登録簿への引き継ぎは
-      [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従う。文書の整形・lint はリポジトリの検証で扱い、成果物の業務の検証に含めない。
-    quote: 改訂と廃止、未決事項の登録簿への引き継ぎは
-    message: BR の改訂・廃止時に確認する下流（呼出元 BPS、概念データ定義、実装、受入条件・判定例）と、BA・DEV・QE 等の分担が共通標準への参照だけで、BR 固有の影響範囲を識別できません。簡潔に補ってください。
-    message_ja: BR の改訂・廃止時に確認する下流（呼出元 BPS、概念データ定義、実装、受入条件・判定例）と、BA・DEV・QE 等の分担が共通標準への参照だけで、BR 固有の影響範囲を識別できません。簡潔に補ってください。
+      | 業務プロセスの手順、画面操作、物理テーブル、SQL、実装クラスを BR の判断規則として持ち込む              | 画面操作・保存方法などはそれぞれの責務を持つ成果物へ委譲し、物理構造は
+      schema・リファレンスを参照して、実装コードを仕様の代替にしないため |
+    quote: 業務プロセスの手順、画面操作、物理テーブル、SQL、実装クラスを
+    message: >-
+      画面操作・保存方法・物理構造・実装コードを BR
+      に持ち込まない判断が全体方針と位置づけに既にあり、この行の理由欄は両章の文をほぼそのまま言い直しています。理由は「判断の正本が手順や実装の変更に引きずられるため」のような持ち込んだときの弊害だけに縮め、委譲先の説明は位置づけの1か所にまとめてください。
+    message_ja: >-
+      画面操作・保存方法・物理構造・実装コードを BR
+      に持ち込まない判断が全体方針と位置づけに既にあり、この行の理由欄は両章の文をほぼそのまま言い直しています。理由は「判断の正本が手順や実装の変更に引きずられるため」のような持ち込んだときの弊害だけに縮め、委譲先の説明は位置づけの1か所にまとめてください。
   - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 45
+    anchor: "| ルール（判定/計算） | 適用順、条件、結果、境界値が対応する。複数条件の優先順位、同順位・欠損時の扱いを定め、代表的な判定例を置く     |"
+    quote: 適用順、条件、結果、境界値が対応する。
+    message: >-
+      判定例の推奨列に「適用規則」がありますが、判定規則へ文書内で一意の識別子を付ける要件が本文要件にも記述ガイドにもありません。template は識別子の記入を、recipe は条件・判定例・未決事項を ID
+      で結ぶことを求めています。成立条件に「各規則に識別子を付け、判定例から参照できる」ことを加えてください。
+    message_ja: >-
+      判定例の推奨列に「適用規則」がありますが、判定規則へ文書内で一意の識別子を付ける要件が本文要件にも記述ガイドにもありません。template は識別子の記入を、recipe は条件・判定例・未決事項を ID
+      で結ぶことを求めています。成立条件に「各規則に識別子を付け、判定例から参照できる」ことを加えてください。
+  - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
     line: 12
@@ -127,7 +143,46 @@ findings:
     quote: 改訂と廃止、未決事項の登録簿への引き継ぎは
     message: 改訂・廃止を共通標準への参照だけで扱っており、rulebook-authoring-standardが要求する自系統の具体的な追従対象と役割分担がありません。呼出元BPS、入力の概念データ定義、実装、受入条件・判定例について、BR変更時に何を確認するかとBA・DEV・QE等の分担を簡潔に補ってください。
     message_ja: 改訂・廃止を共通標準への参照だけで扱っており、rulebook-authoring-standardが要求する自系統の具体的な追従対象と役割分担がありません。呼出元BPS、入力の概念データ定義、実装、受入条件・判定例について、BR変更時に何を確認するかとBA・DEV・QE等の分担を簡潔に補ってください。
-  - id: F003
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 48
+    anchor: "| メモ / 将来課題     | 未決事項の論点、下流への影響、当面の扱い、確定に必要な根拠を記し、決定後に反映する入力・規則・判定例を特定する |"
+    quote: 未決事項の論点、下流への影響、当面の扱い
+    message: >-
+      メモ / 将来課題の成立条件と template の記入欄が一致しません。本文要件が求める「当面の扱い」と「決定後に反映する入力・規則・判定例」は template の表に記入欄がなく、template
+      にある「判断依頼先」「判断時点」は本文要件にありません。必須とする項目を決め、rulebook と template をそろえてください。
+    message_ja: >-
+      メモ / 将来課題の成立条件と template の記入欄が一致しません。本文要件が求める「当面の扱い」と「決定後に反映する入力・規則・判定例」は template の表に記入欄がなく、template
+      にある「判断依頼先」「判断時点」は本文要件にありません。必須とする項目を決め、rulebook と template をそろえてください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 18
+    anchor: 独立して承認・変更できる判断目的が複数ある場合は文書を分ける。同じ判断を完結させる入力検証・計算・例外は、条件数だけを理由に分割しない。
+    quote: 独立して承認・変更できる判断目的が複数ある場合は文書を分ける。
+    message: >-
+      位置づけの章に文書を分ける条件という規則が置かれています。rulebook-authoring-standard
+      は2章に規則を置かず、本文要件か記述ガイドに置くと定めています。1文書で一つの判断目的を扱う規定の近くか、本文要件へ移してください。
+    message_ja: >-
+      位置づけの章に文書を分ける条件という規則が置かれています。rulebook-authoring-standard
+      は2章に規則を置かず、本文要件か記述ガイドに置くと定めています。1文書で一つの判断目的を扱う規定の近くか、本文要件へ移してください。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 98
+    anchor: >-
+      | 不明な既定値、欠損時の順位、例外時の継続可否を推測で確定する。未決事項を通常の判定例の期待値として扱う |
+      -                                                                                                                                        
+      |
+    quote: 未決事項を通常の判定例の期待値として扱う
+    message: >-
+      推測による確定の禁止と、未決事項を判定例の期待値として扱うことの禁止が1行に入っています。rulebook-authoring-standard
+      は禁止事項の表で1行に1つの禁止事項とその理由を書くと定めています。2行に分け、それぞれに理由を書いてください。
+    message_ja: >-
+      推測による確定の禁止と、未決事項を判定例の期待値として扱うことの禁止が1行に入っています。rulebook-authoring-standard
+      は禁止事項の表で1行に1つの禁止事項とその理由を書くと定めています。2行に分け、それぞれに理由を書いてください。
+  - id: F007
     severity: minor
     rule: vp-ux-readability
     line: 97
@@ -138,7 +193,13 @@ findings:
     quote: 複数の BR に同じ規則を複写する
     message: 禁止事項の表で「理由」列が「-」のままの行があり、禁止の根拠が読み取れません。複写の禁止と推測による確定の禁止の理由を記入してください。
     message_ja: 禁止事項の表で「理由」列が「-」のままの行があり、禁止の根拠が読み取れません。複写の禁止と推測による確定の禁止の理由を記入してください。
+previous_findings:
+  shown: 3
+  restated: 2
+  dropped: 0
 size_metrics:
-  characters: 3289
+  characters: 3372
+  previous_characters: 3289
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

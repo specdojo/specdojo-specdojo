@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-dmd-opening-bal
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-12-21T03:25:26.899Z"
+score: 87
+graded_at: "2026-12-21T11:29:16.357Z"
 graded_by: luna-review-executor
-content_hash: d022155b61f1a62283e1daeb6541869c79c1016bd6c3cf1e576c70332019e300
+content_hash: c8539ecca6c5d76394277b5ba97e76c3317c4fe73f6f9de7bba359c8311c115c
 categories:
   purpose:
     score: 88
@@ -27,7 +27,7 @@ categories:
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 12
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -115,8 +115,8 @@ findings:
       | 4    | 商品と元入金の入力           | 2026 年分の決算の商品                              | クラウド会計サービスの開始残高                 |
       手動（店主）。2026 年分の決算の確定後 | 元入金を上書きする。決算の確定は遅くとも 2026 年分の申告の期限（2027 年 3 月 15 日）まで。それまでは仮の元入金のまま、1 月分以降の取り込みを進めてよい |
     quote: "| 4    | 商品と元入金の入力"
-    message: 商品の決算確定が遅れた場合の仮の元入金の期限、開始残高の確定判断、影響と次アクションが読み取れません。
-    message_ja: 商品の決算確定が遅れた場合の仮の元入金の期限、開始残高の確定判断、影響と次アクションが読み取れません。
+    message: 商品額の入力と元入金の再計算・照合について期限と完了条件がなく、決算確定が遅れた場合の判断先も示されていません。期限または判断タイミング、完了条件、遅延時の次アクションを追記してください。
+    message_ja: 商品額の入力と元入金の再計算・照合について期限と完了条件がなく、決算確定が遅れた場合の判断先も示されていません。期限または判断タイミング、完了条件、遅延時の次アクションを追記してください。
   - id: F002
     severity: minor
     rule: vp-pm-plan-feasibility
@@ -130,17 +130,16 @@ findings:
   - id: F003
     severity: minor
     rule: vp-pm-dependency-risk
-    line: 99
+    line: 94
     anchor: >-
-      - `mip-index`: 移行の計画と成功条件（未作成）。本書では成功条件を
-      [[specdojo:kinuya-accounting-prj-success-criteria-and-acceptance-criteria-sample|成功基準と受入条件]] の AC-04 で代える。
-    quote: "- `mip-index`: 移行の計画と成功条件"
+      | 重要値照合   | 現金・普通預金・売掛金・買掛金・商品 | 科目ごとに移行元の値とクラウド会計サービスの開始残高を比べる               | 差分 0 円。帳簿の開始の値そのものであるため       |
+      移行の記録                     |
     message: 商品の決算確定が遅れた場合の開始残高確定や後続計画への影響・対応が示されていません。遅延時の扱いを関連計画へ登録する候補として明記してください。
     message_ja: 商品の決算確定が遅れた場合の開始残高確定や後続計画への影響・対応が示されていません。遅延時の扱いを関連計画へ登録する候補として明記してください。
   - id: F004
     severity: minor
     rule: vp-pm-control-reporting
-    line: 87
+    line: 89
     anchor: 合否は店主が決め、後継の税理士が確かめる。科目ごとの照合の値は移行の記録に、合否は受入確認記録に残す。
     quote: 合否は店主が決め、後継の税理士が確かめる。
     message: 合格基準の記録先はあるものの、商品確定の遅れなどの課題・リスクの報告先と対応担当がありません。移行計画または課題記録への転記先を示してください。
@@ -152,23 +151,23 @@ findings:
     anchor: >-
       手書きの帳面と販売管理から、勘定科目と 2027 年 1 月 1 日の開始残高をクラウド会計サービスへ移す。2026 年中の取引の明細は移さない。移行は店主の手入力で行い、成功条件は
       [[specdojo:kinuya-accounting-prj-success-criteria-and-acceptance-criteria-sample|成功基準と受入条件]] の AC-04（科目ごとの差 0
-      円と、資産と負債・元入金の釣り合い）とする。手順の流れは [[specdojo:kinuya-accounting-bps-opening-balance-sample|開始残高の移行]] に従う。
-    quote: 手書きの帳面と販売管理から
+      円と、資産と負債・元入金の釣り合い）とする。時期・判定点（GO1〜GO3）・戻し方は [[specdojo:kinuya-accounting-mip-index-sample|移行計画]] に従う。
+    quote: 手書きの帳面と販売管理から、
     message: 開始残高移行によって店主や税理士のどの業務課題を解決するか、期待効果が成功条件にどう結び付くかが不明です。
     message_ja: 開始残高移行によって店主や税理士のどの業務課題を解決するか、期待効果が成功条件にどう結び付くかが不明です。
   - id: F006
     severity: minor
     rule: vp-arc-technical-constraints
     line: 26
-    anchor: "| 締めの区分（現金売上・つけ売上・つけの入金・現金不足・現金過剰） | 勘定科目対応表の業務上の科目と、クラウド会計サービスの勘定科目・補助科目・税区分 | 変換ルール C-01       |"
+    anchor: "| 締めの区分（現金売上・つけ売上・つけの入金・仕入・現金不足・現金過剰） | 勘定科目対応表の業務上の科目と、クラウド会計サービスの勘定科目・補助科目・税区分 | 変換ルール C-01       |"
     quote: 勘定科目・補助科目・税区分
-    message: 補助科目・税区分を含む移行先の設定要件と確認資料が特定されていません。サービス仕様または確認項目を示してください。
-    message_ja: 補助科目・税区分を含む移行先の設定要件と確認資料が特定されていません。サービス仕様または確認項目を示してください。
+    message: 補助科目・税区分を含む移行先の設定要件と確認資料が特定されていません。サービス仕様または具体的な確認項目を示してください。
+    message_ja: 補助科目・税区分を含む移行先の設定要件と確認資料が特定されていません。サービス仕様または具体的な確認項目を示してください。
   - id: F007
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 26
-    anchor: "| 締めの区分（現金売上・つけ売上・つけの入金・現金不足・現金過剰） | 勘定科目対応表の業務上の科目と、クラウド会計サービスの勘定科目・補助科目・税区分 | 変換ルール C-01       |"
+    anchor: "| 締めの区分（現金売上・つけ売上・つけの入金・仕入・現金不足・現金過剰） | 勘定科目対応表の業務上の科目と、クラウド会計サービスの勘定科目・補助科目・税区分 | 変換ルール C-01       |"
     quote: 勘定科目・補助科目・税区分
     message: 対応表に記録する移行先設定項目や、設定完了の判定条件が定義されていません。
     message_ja: 対応表に記録する移行先設定項目や、設定完了の判定条件が定義されていません。
@@ -179,7 +178,7 @@ findings:
     anchor: >-
       - **C-01 勘定科目**: 締めの区分を [[specdojo:kinuya-accounting-br-journal-mapping-sample|締めの結果から仕訳への変換]] の M-02
       の業務上の科目に対応させ、クラウド会計サービスに同じ名前の勘定科目が無ければ、後継の税理士の確認を経て店主が追加する。取り込み時の追加・変換は使わない。
-    quote: 勘定科目が無ければ
+    quote: "**C-01 勘定科目**"
     message: 科目追加と開始残高設定が後続の会計運用や関連成果物へ及ぼす影響・確認対象が示されていません。
     message_ja: 科目追加と開始残高設定が後続の会計運用や関連成果物へ及ぼす影響・確認対象が示されていません。
   - id: F009
@@ -189,37 +188,48 @@ findings:
     anchor: >-
       _ASSUMPTION_: クラウド会計サービスには開始残高を入力する機能があり、入れ直すと前の値が置き換わる。取り込みと違い、新しい仕訳として増えない。2026 年 12
       月の勘定科目のそろえのときに、店主が値を二度入れて後の値だけが残ることを確かめ、移行の記録に残す。置き換わらなければ手順 3 を始めず、入れ方を後継の税理士と決め直す。
-    quote: 店主が値を二度入れて後の値だけが残ることを確かめ
-    message: 上書きの確認について、置換動作の合格条件と、満たさない場合の代替手順が未定義です。
-    message_ja: 上書きの確認について、置換動作の合格条件と、満たさない場合の代替手順が未定義です。
+    quote: 店主が値を二度入れて後の値だけが残ること
+    message: 上書き確認の置換動作に対する合格条件・確認結果の記録先と、置換されない場合の代替手順が明示されていません。
+    message_ja: 上書き確認の置換動作に対する合格条件・確認結果の記録先と、置換されない場合の代替手順が明示されていません。
   - id: F010
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 60
+    anchor: >-
+      | 4    | 商品と元入金の入力           | 2026 年分の決算の商品                              | クラウド会計サービスの開始残高                 |
+      手動（店主）。2026 年分の決算の確定後 | 元入金を上書きする。決算の確定は遅くとも 2026 年分の申告の期限（2027 年 3 月 15 日）まで。それまでは仮の元入金のまま、1 月分以降の取り込みを進めてよい |
+    quote: "| 4    | 商品と元入金の入力"
+    message: 商品の決算確定が遅れた場合の開始残高確定や後続計画への影響・対応が示されていません。
+    message_ja: 商品の決算確定が遅れた場合の開始残高確定や後続計画への影響・対応が示されていません。
+  - id: F011
+    severity: minor
     rule: vp-ux-language-consistency
-    line: 81
-    anchor: "| 冪等性方式   | 開始残高の上書き入力。同じ値を入れ直しても結果が変わらない                                                 |"
+    line: 89
+    anchor: 合否は店主が決め、後継の税理士が確かめる。科目ごとの照合の値は移行の記録に、合否は受入確認記録に残す。
+    quote: 合否は店主が決め、後継の税理士が確かめる。
     message: 「受入確認記録」と「移行の記録」の関係が未定義で、証跡の所在を特定できません。名称を統一するか関係を説明してください。
     message_ja: 「受入確認記録」と「移行の記録」の関係が未定義で、証跡の所在を特定できません。名称を統一するか関係を説明してください。
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-ops-release-readiness
     line: 62
     anchor: >-
       _ASSUMPTION_: クラウド会計サービスには開始残高を入力する機能があり、入れ直すと前の値が置き換わる。取り込みと違い、新しい仕訳として増えない。2026 年 12
       月の勘定科目のそろえのときに、店主が値を二度入れて後の値だけが残ることを確かめ、移行の記録に残す。置き換わらなければ手順 3 を始めず、入れ方を後継の税理士と決め直す。
-    quote: 二度入れて後の値だけが残ることを確かめ
+    quote: 店主が値を二度入れて後の値だけが残ること
     message: 上書き機能の確認完了を記録する先と合格条件が明記されず、ready 化を判定できません。確認条件と記録先を示してください。
     message_ja: 上書き機能の確認完了を記録する先と合格条件が明記されず、ready 化を判定できません。確認条件と記録先を示してください。
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-ops-operability
     line: 82
     anchor: "| 再実行可否   | 手順 2〜4 は何度でも入れ直せる。手順 1 で追加した勘定科目は消さずに残す                                    |"
-    quote: 手順 2〜4 は何度でも入れ直せる
+    quote: "| 再実行可否"
     message: 再実行時に照合結果から採用回を確定する手順と、誤入力時の問い合わせ窓口が未定義です。
     message_ja: 再実行時に照合結果から採用回を確定する手順と、誤入力時の問い合わせ窓口が未定義です。
 size_metrics:
-  characters: 4082
-  previous_characters: 3915
+  characters: 4238
+  previous_characters: 4082
   growth_ratio: 1.04
-  operations_characters: 427
-  operations_ratio: 0.1
+  operations_characters: 571
+  operations_ratio: 0.13

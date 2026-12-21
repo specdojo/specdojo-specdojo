@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-5c60-doc-production-structure-gaps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-12-21T22:53:52Z"
+  completed_at: "2026-12-21T23:01:26Z"
+  conclusion: 選択肢 A。SpecDojo 自身を題材にした試行（PJR-9NRN）を先に流し、その結果で、通しで読む段・ID の突き合わせ・事実の台帳の型の範囲を決める。
   derived_from:
     - PJR-Q3FQ
 ---

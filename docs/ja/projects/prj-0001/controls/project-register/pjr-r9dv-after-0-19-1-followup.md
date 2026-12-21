@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T12:03:16Z"
+  completed_at: "2026-12-21T21:05:13Z"
+  conclusion: 0.19.1 で文書の公開が通り、prj-0002 は手元設定の回避なしで設定を読める。
   derived_from:
     - PJR-ANGJ
 ---

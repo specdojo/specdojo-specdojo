@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c7xk-product-commit-hook-skips
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T13:36:23Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T15:02:55Z"
+  conclusion: 統合の commit で、親の検証で通った検査の hook をプロダクト側でも飛ばすようにした。検証した内容と commit する内容が同じときに限る。
   derived_from:
     - PJR-BQXF
 ---

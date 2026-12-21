@@ -1,0 +1,32 @@
+6 回目の完了条件にある 6 つの点を、cli の 7 文書で直しました。重い指摘 14 件は、すべてこの 6 つに含まれます。文書の数・ID・status と、例の件数・金額は変えていません。lint・schema・d2・単体テスト・`docs:build` は、親の検証の結果を待つ状態です。
+
+| 点 | 決めたこと |
+| --- | --- |
+| 休業日の締め | 締めのそろいの確認からだけ除きます。含めるかは I-03〜I-06 に従います（判定例 K-10 を追加）。 |
+| 旧版の打ち消し | 元の仕訳は、それが登録された月次の仕訳ファイルから取ります。勘定科目対応表が後で変わっても、元の仕訳どおりに打ち消せます。 |
+| 営業日の無い月 | ほかの月と同じ手順を通し、含める仕訳が 0 件のときだけ対象なしとします。 |
+| 一部だけの登録・打ち消しの二重登録 | 仕訳の単位で受け渡し、適用した規則が返す仕訳がそろえば完了とします。 |
+| 取り込みの途中の失敗 | 橋渡しの CDFD に E-02-03 を足しました。登録が 0 件ならやり直し、1 件でもあれば照合へ進みます。 |
+| 成功基準と受入条件 | 言い直しを削りました。受入条件の表は 902 字から約 710 字になりましたが、割合は約 29% の見込みです。型が必須とする表がそのまま数えられるため、G-28 に記録しました。 |
+
+規則は増やさず、I-03〜I-06 を「最新の版の仕訳は 1 回、古い版の仕訳は 0 回にそろえる」という一つの考えにまとめました。
+
+直した文書は次のとおりです（いずれも `kinuya-accounting-…-sample.md`）。
+
+- `br-monthly-import-content`
+- `bps-monthly-journal-file`
+- `bps-import-reconciliation`
+- `cdfd-bridge`
+- `cdfd-overview`
+- `bac`
+- `prj-success-criteria-and-acceptance-criteria`
+
+個票には、「6 回目」の記録、作業内容の 27〜29 行、型の側の原因 G-28〜G-30 を書きました。
+
+作業用の `tmp/r6-edit.mjs` は、削除が許可されず残っています。実行はしておらず、commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-R2SE の 6 回目の完了条件にある 6 つの点（重い指摘 14 件）を、cli の kinuya-accounting の 7 文書で直し、個票に記録した。文書の数・ID・status と例の件数・金額は変えていない。","handoff":["統合の後に、変わった 7 文書（br-monthly-import-content、bps-monthly-journal-file、bps-import-reconciliation、cdfd-bridge、cdfd-overview、bac、prj-success-criteria-and-acceptance-criteria）をオーケストレーターが grade する。","型の側の原因 G-28〜G-30 を、G-16〜G-27 と合わせて型の改善の todo で扱う。G-28 は、grade の大きさの指標が、型が必須とする「受入条件」の章を文書の運用・検証の章として数える点である。","成功基準と受入条件の「受入条件」の章は 902 字から約 710 字に減らしたが、割合は約 29% の見込みで、minor の上限 20% は超える。必須の表そのものが数えられるためである（G-28）。","直す範囲の外のため残した軽い指摘が 1 つある。取り込みの照合の E-01 の処置「年度を切り替えていなければ、前の年度に戻せるか確かめる」は条件が逆で、「切り替え済みなら」が正しいと考える。次に直すかを決める。","CHANGELOG に書く事項: 4 回目の文案のままでよい。6 回目は未公開の sample の手直しである。","作業用の tmp/r6-edit.mjs は削除が許可されず残っている。実行しておらず、commit の対象外である。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-r2se-kinuya-accounting-run1.md cli:docs/ja/specdojo/samples/kinuya-accounting-*.md","status":"passed","summary":"個票と、きぬやの会計の 17 文書を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-r2se-kinuya-accounting-run1.md cli:docs/ja/specdojo/samples/kinuya-accounting-*.md","status":"passed","summary":"個票と 17 文書に指摘は無い"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"カタログはすべて OK。文書が見つからない警告と、rulebook が kinuya-accounting の sample を宣言していない警告が出るが、エラーは無い"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない検査ではなく、script が無い","reason":"project の package.json に validate:history-links script が無い（Missing script）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

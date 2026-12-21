@@ -306,6 +306,8 @@ CHANGELOG に書く事項は 2 回目の文案のままでよい。3 回目は�
 - cli の `npm run lint:md`・`npm run lint:fm`・`npm run validate:schema`・`npm run lint:d2` は親の runner の検査を正とする。`docs:build` も親の runner が流す。
 - 数値を突き合わせた: 仮の元入金 528,400 − 61,000 = 467,400 円、確定 678,400 − 61,000 = 617,400 円、締めごとに違う例の登録件数 42 + 1 − 2 = 41 件、つけ残高 22,800 + 12,000 − 9,600 = 25,200 円。
 
+3 回目のオーケストレーターの確かめと grade（2026-12-21）: opus の executor が 1 回で通り、needs-work の 7 文書と、参照を合わせた bps-monthly-journal-file を直した。dmd の元入金の式は変えず、意味が読み違えられない一文に直した。親の検証は通り、cli の develop に --no-ff で取り込んだ。直した 8 文書の grade（run-id kinuya-samples-grade-r3-1221、cdfd-overview は出力が読めず単独で kinuya-cdfd-overview-r3b-1221）: pass 6（bac 84、bps-advisor-report 98、bps-import-reconciliation 94、bps-monthly-journal-file 95、dmd-opening-balance 91、prj-scope 96）、needs-work 2（br-journal-mapping 82、cdfd-overview 71）。18 文書では pass 16・needs-work 2。br-journal-mapping の major 2 件（現金過不足の範囲と異常値、税区分の未決）は採点の誤りと判断した。本文の入力の表と X-03・X-04・J-06 で範囲と異常値を定め、税区分は対応表に無ければ止める業務ルールで未決ではない。cdfd-overview の major 2 件（領域表を正本とする説明の繰り返し、D2 の sequence_diagram と凡例の記法ルールの不一致）は中身の指摘で、残っている。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-pn15-scenario-sample-plan|PJR-PN15 題材と作成条件の決定]]

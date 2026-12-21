@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pnj3-grade-size-metric-counts-required-chapters
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T15:38:10Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T21:33:45Z"
+  conclusion: 採点の大きさの指標で、rulebook が宣言する template の見出しと一致する本体の章を、運用・検証の割合から外した。
 ---
 
 # PJR-PNJ3 採点の大きさの指標が、型が必須とする本体の章まで運用の章として数える

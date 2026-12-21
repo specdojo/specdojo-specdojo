@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: ARC
@@ -63,11 +63,12 @@ git の push・fetch、公開済みのサイト、データの置き場など、
 
 ## 4. 作業内容
 
-| No  | 作業                                            | 担当 | 状態 | メモ                                             |
-| --- | ----------------------------------------------- | ---- | ---- | ------------------------------------------------ |
-| 1   | 申し送りを実装・設定と突き合わせる              | ARC  | done | 根拠は対応結果の表                               |
-| 2   | 対象の 9 件を直す                               | ARC  | done | `status` は変えていない                          |
-| 3   | 整形・lint・schema の検査・関係するテストを流す | ARC  | done | 全件のテストと `docs:build` は親の検証で確かめる |
+| No  | 作業                                                       | 担当 | 状態 | メモ                                             |
+| --- | ---------------------------------------------------------- | ---- | ---- | ------------------------------------------------ |
+| 1   | 申し送りを実装・設定と突き合わせる                         | ARC  | done | 根拠は対応結果の表                               |
+| 2   | 対象の 9 件を直す                                          | ARC  | done | `status` は変えていない                          |
+| 3   | 整形・lint・schema の検査・関係するテストを流す            | ARC  | done | 全件のテストと `docs:build` は親の検証で確かめる |
+| 4   | 2 回目の 3 件（重い指摘と `cdfd-overview` の置き場）を直す | ARC  | done | 根拠は対応結果の「2 回目に直した点と根拠」       |
 
 ## 5. 対応結果
 
@@ -89,14 +90,32 @@ git の push・fetch、公開済みのサイト、データの置き場など、
 
 申し送りのうち、「モデルの表に Gemma 4 26B が無い」は一部だけ当たった。`gemma4:26b-mlx-work-64k` は直す前から表にあり、無かったのは `gemma4:26b-mlx-work-128k`・`gemma4:e4b-mlx` と oMLX の 2 つである。
 
-### 5.2. CHANGELOG に書く事項
+### 5.2. 2 回目に直した点と根拠
+
+| 文書                                            | 直した点                                                                                                                                                                                                                                                                                | 確かめた場所                                                                                                                                                                                                                                                    |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ifx-cmd-git-cli`                               | 起動を「共通の起動」と「個別の起動」に分けた。出力の上限 256 MiB と、`index.lock`・所有権の再試行は共通の起動だけに当てた。`guarded-push` の照合（既定の 1 MiB）、`guarded-push` の push と `specdojo git`（端末へ引き継ぐ）、attach の fetch（上限なし）の扱いと、失敗後の処置を書いた | `cli:src/shared/git.ts`（`gitResult`・`gitResultAsync`・`gitTransientRetryPolicy`）、`cli:src/git/guarded-push.ts`（`git`・`runGuardedPush`）、`cli:src/git/git.ts`（`runGitChild`・`runSerializedGit`）、`cli:src/orchestrator/attach-fetch.ts`（`GitRunner`） |
+| `opr-docs-site-publishing` の手動公開           | `--ref` を付ける例と、`--ref` が決めるもの・workflow が組み立てる ref の違いを書いた                                                                                                                                                                                                    | `cli:.github/workflows/deploy.yml`（`Resolve the refs to publish`）、`project:.github/workflows/publish-project-docs.yml`、`tsd-docs-site-hosting` の採用設定、`gh workflow run` の公式の説明                                                                   |
+| `opr-docs-site-publishing` の戻し方             | 流し直しでは戻らないことと、stable・`/next/`・projects.specdojo.org を戻す手順、戻ったことの確かめを書いた                                                                                                                                                                              | 上の 2 つの workflow、`cli:.github/workflows/publish-specdojo.yml`（同じ `v*` のタグで npm に公開する）、`cli:src/git/guarded-push.ts`（fast-forward だけ）                                                                                                     |
+| `opr-docs-site-publishing` の公開を止める       | workflow の無効化、実行中と待ちの実行の取り消し、停止の確かめ、再開を足した                                                                                                                                                                                                             | 上の 2 つの workflow のきっかけと `concurrency`、GitHub の「Unpublish」と workflow の無効化の説明、`gh run list` の `--all` の説明                                                                                                                              |
+| `opr-docs-site-publishing` の公開した後の確かめ | 成果物の中身で、実行記録・範囲外の文書・認証情報の形・private のリポジトリへのリンクが無いことを確かめる手順を足した                                                                                                                                                                    | `cli:packages/docs-site/.vitepress/exec-record-paths.ts`、`ifd-specdojo` の公開の対象外、`actions/upload-pages-artifact` v5 の既定（名前 `github-pages`、保管 1 日）                                                                                            |
+| `opr-docs-site-publishing` の優先度             | サイトが全く開けないときも P1 とし、第 4 章とそろえた                                                                                                                                                                                                                                   | 同じ文書の「障害対応手順」                                                                                                                                                                                                                                      |
+| `cdfd-overview`                                 | plan・result・evidence・agent 実行ログの保管先を `execution/runs/` の下に改めた。`exec/events/`・`exec/trials/` は今の置き場なので残した                                                                                                                                                | `cli:src/shared/run-records.ts`、`cli:src/exec/event-paths.ts`、`cli:src/exec/trial-layout.ts`、`sld-specdojo`                                                                                                                                                  |
+
+公開手順に足したコマンドは、workflow の起動・停止や成果物の取得を伴うため、実物では流していない。
+
+### 5.3. CHANGELOG に書く事項
 
 - 製品の文書 9 件を実装に合わせた。git によるリモートとの同期（専用ブランチ・guarded-push など）の契約、job run の置き場と識別子、projects.specdojo.org の公開後の運用手順、OpenCode のモデルの一覧を改めた。
+- 文書サイトの運用手順に、手動公開の `--ref`、前の版への戻し方、再配備を抑える停止の手順、公開してはいけないページの確かめを足した。git の連携仕様の出力の上限と再試行を、起動の経路ごとに分けた。
 
-### 5.3. 残課題
+### 5.4. 残課題
 
 人の判断が要る点:
 
+- stable の戻し方を「公開済みのタグは消さず、打ち消したパッチ版を出す」とした。npm にも公開されるため、この方針でよいかを利用者が確かめる。
+- 公開を止める手順と、成果物による公開後の確かめを、実物で 1 回流して確かめる（次の公開のとき。停止は利用者が時期を決める）。
+- `github-pages` の environment が許す ref について、運用メモは `main` も挙げ、`tsd-docs-site-hosting` は `v*` と `site/next` だけを挙げる。実際の設定を確かめてそろえる。
 - リモートの認証方式・権限範囲の標準、gh の書き込みを SpecDojo が担うか、git の実行時間の上限と並列数は未決のまま残した（PJR-CJMN）。
 - `opr-docs-site-publishing` はオーケストレーターが `gh workflow run` を流すとするが、`project:.specdojo/claude/settings.orchestrator.json` は拒む。担い手を利用者にするか、許可を足すかを決める。
 - `cnd-specdojo` に、公開範囲・到達先が未確定という記述（PJR-PST5 の留保）が残る。公開済みの今の扱いを決める。
@@ -105,15 +124,12 @@ git の push・fetch、公開済みのサイト、データの置き場など、
 
 範囲の外で古い記述:
 
-- `ifx-index`: push・fetch を呼ぶ実装が無いとする。
-- `cxd-specdojo`: `ifx-cmd-git-cli` をローカル操作だけの契約とする。
-- `cdfd-overview`: job run の置き場が `jobs/runs/` のままである。
 - `cdsd-execution`: `sld-specdojo` の追加候補の扱いを申し送っているが、本項目で解消した。
 - `cli:package.json` の `validate:schema:job-run`: 旧配置の `execution/jobs/runs/*.json` だけを検査する。
 
 ## 6. 関連ドキュメント
 
-- 直した文書: [[ifx-cmd-git-cli]]、[[ifx-cmd-github-cli]]、[[cnd-specdojo]]、[[ifd-specdojo]]、[[opr-docs-site-publishing]]、[[sysd-opencode-agent-settings]]、[[sld-specdojo]]、[[bdd-job-run]]、[[stsd-task-execution]]
+- 直した文書: [[ifx-cmd-git-cli]]、[[ifx-cmd-github-cli]]、[[cnd-specdojo]]、[[ifd-specdojo]]、[[opr-docs-site-publishing]]、[[sysd-opencode-agent-settings]]、[[sld-specdojo]]、[[bdd-job-run]]、[[stsd-task-execution]]、[[cdfd-overview]]（2 回目）
 - 申し送りの元: [[prj-0001:pjr-32da-fix-needs-work-business-specs]]、[[prj-0001:pjr-pjhr-fix-needs-work-architecture-docs]]
 - 公開の根拠: [[prj-0001:pjr-56gf-project-docs-site]]、[[prj-0001:pjr-kcva-project-docs-site-published-docs-site]]
 - 残課題の追跡先: [[prj-0001:pjr-cjmn-ifx-cmd-git-github]]、[[prj-0001:pjr-pst5-docs-site-auth-and-delivery]]、[[prj-0001:pjr-tn43-user-decisions-pending]]

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1kts-attach-test-windows-ebusy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-19T14:12:09Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T22:53:36Z"
+  conclusion: attach のテストの後片付けで、監視の子と孫のプロセスが終わるのを待ってから一時フォルダを消すようにした。
   derived_from:
     - PJR-556R
 ---

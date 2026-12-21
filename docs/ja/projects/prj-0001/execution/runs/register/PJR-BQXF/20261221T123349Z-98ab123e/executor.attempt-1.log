@@ -1,0 +1,23 @@
+再採点で前回の指摘を残すには、今の本文からの引用が必要になりました。引用が無いか本文と合わない指摘は、`grade apply` が結果から外します。関係する単体テスト 6 ファイル 164 件は通りました。型検査・lint・全件テストは親の検証に任せています。
+
+**原因:** 前回の採点で引用が本文と合わなくても、申告された行の文が `anchor` として記録されていました。次の plan がその文を採点者に見せていたため、本文を読まなくても引用欄に写せました。実際に `kinuya-accounting-bac-sample` では、3 回目に 16 件中 13 件の引用が本文と合わず、4 回目の引用には `anchor` の文がそのまま入っていました。
+
+**変更点:**
+- **plan:** 前回の指摘の行番号だけを示し、その行の文は示しません。
+- **根拠の無い再掲:** 結果から外し、理由と件数を警告します。件数は結果の `previous_findings` にも残ります。
+- **警告:** 指摘が 5 件以上で、その 9 割以上が前回と同じ文のときに出します。点と verdict は変えません。
+- **`grade run --without-previous-findings`:** 前回の指摘を渡さずに採点します。
+
+**採点者ごとの割合:** 2026-12-01〜21 の再採点で、前回と同じ文の指摘は luna 56%、sol 55%、opus 66%、sonnet 57% でした。平均では luna だけが多いとは言えません。
+
+**残る限界:**
+- 引用が本文にあるかは確かめますが、指摘の中身と合うかは判定しません。4 回目の bac の記録は引用がすべて本文にあるので、外れる指摘は無く、警告だけが出ます。
+- 指摘がすべて外れた文書は `pass` になりえます。
+
+統合後に luna で bac を採点し直し、効果を確かめる必要があります。詳細と CHANGELOG に書く事項は個票の対応結果に書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"再採点で前回の指摘を残すには今の本文にある QUOTE を必須とし、根拠の無い再掲を結果から外して件数を previous_findings と警告に残すようにした。前回と同じ文が多いときの警告（5 件以上かつ 9 割以上）と grade run --without-previous-findings を足し、plan に前回の指摘の行の文（anchor）を示さないようにした。変更ファイル: cli:src/grade/previous-findings.ts（新規）、cli:src/grade/plan.ts、cli:src/grade/apply.ts、cli:src/grade/run.ts、cli:src/grade/command-run.ts、cli:src/shared/grade-result.ts、cli:docs/specdojo/schemas/v1/grade-result.schema.yaml、cli:docs/ja/specdojo/references/command-reference-grade.md、cli:tests/src/grade/previous-findings.test.ts（新規）、cli:tests/src/grade/finding-location.test.ts、cli:tests/src/grade/finding-cause.test.ts、cli:tests/src/grade/grade.test.ts、個票 PJR-BQXF の対応結果。","handoff":["次のアクション: 統合の後、luna で kinuya-accounting-bac-sample を再採点し、`previous_findings` と警告を確かめる。plan に行の文を示さない変更で写しにくくなるかは、実際の採点者で未確認である。","限界: 機械で確かめるのは引用が今の本文にあることまでで、引用した行と指摘の中身が合うかは判定しない。4 回目の bac の記録は引用がすべて本文にあるため、今回の照合だけでは 1 件も外れず、警告（16/16）だけが出る。","限界: 指摘がすべて外れた文書は level が戻り `pass` になりうる。警告と `previous_findings.dropped` を見て、別の採点者で採点し直す。","採点者の割り当て（保護された設定）は変えていない。2026-12-01〜21 の再採点で前回と同じ文の指摘の割合は luna 56%、sol 55%、opus 66%、sonnet 57% で、平均からは見直しが要るとは言えない。出力の形の崩れと見落としの差は、上の再採点の結果と合わせて判断する。","CHANGELOG に書く事項（追加）: `grade run --without-previous-findings`、grade result の任意の項目 `previous_findings`（`shown`・`restated`・`dropped`）、指摘が 5 件以上でその 9 割以上が前回と同じ文のときの警告。","CHANGELOG に書く事項（変更）: 前回の指摘の再掲は今の本文にある `QUOTE` が無ければ結果に入れず件数を警告する。grade plan は前回の指摘の行の文（`anchor`）を示さない。"],"validations":[{"command":"npm --prefix ../cli run test:unit -- tests/src/grade/previous-findings.test.ts tests/src/grade/finding-location.test.ts tests/src/grade/finding-cause.test.ts tests/src/grade/size-metrics.test.ts tests/src/grade/grade.test.ts tests/src/grade/result.test.ts","status":"passed","summary":"個票の完了条件が求める関係の単体テスト。6 ファイル 164 件が通過"},{"command":"npx prettier --write <変更した md・ts・yaml>","status":"passed","summary":"変更したファイルを整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-bqxf-grade-copies-previous-findings.md","status":"passed","summary":"指摘なし"},{"command":"npx markdownlint ../cli/docs/ja/specdojo/references/command-reference-grade.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0、ERROR 0 件（今回の変更と関係のない、sample を宣言する rulebook が無い旨の WARN あり）"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"プロジェクトリポジトリに script が無い","reason":"プロジェクトリポジトリの package.json に validate:history-links script が無い。個票には Markdown リンクを書いていない"},{"command":"luna での kinuya-accounting-bac-sample の再採点（grade run）","status":"requires_human","summary":"実際の採点者で、写しが減るかと previous_findings・警告の出方を確かめる。agent の起動と利用枠が要る"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

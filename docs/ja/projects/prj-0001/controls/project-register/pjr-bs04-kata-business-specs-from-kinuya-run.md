@@ -30,7 +30,23 @@ specdojo:
 
 ## 3. 完了条件
 
-対象は BR・BPS・BES・BAC の型（`cli:docs/ja/specdojo/` の `br-*`・`bps-*`・`bes-*`・`bac-*` の rulebook・recipe・template）だけとする。
+対象は次のファイルだけとする。
+
+- `cli:docs/ja/specdojo/rulebooks/br-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/bps-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/bes-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/bes-index-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/bac-rulebook.md`
+- `cli:docs/ja/specdojo/recipes/br-recipe.md`
+- `cli:docs/ja/specdojo/recipes/bps-recipe.md`
+- `cli:docs/ja/specdojo/recipes/bes-recipe.md`
+- `cli:docs/ja/specdojo/recipes/bac-recipe.md`
+- `cli:docs/ja/specdojo/templates/br-template.md`
+- `cli:docs/ja/specdojo/templates/bps-template.md`
+- `cli:docs/ja/specdojo/templates/bes-template.md`
+- `cli:docs/ja/specdojo/templates/bac-template.md`
+
+直すこと:
 
 - G-22（BR）: 判定例ごとに、入力の表の範囲だけから期待値を導けるかを逆にたどる確かめが、recipe の手順にある。
 - G-23（BR・BPS）: 直しを次の周期へ送る業務で、次の周期が使えない境目（年度末など）を確かめる問いがある。

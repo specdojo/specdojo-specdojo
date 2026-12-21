@@ -28,7 +28,23 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+対象は次のファイルだけとする。
+
+- `cli:docs/ja/product/020-external-interface-specs/ifx-index.yaml`
+- `cli:docs/ja/product/030-architecture/010-c4/cxd-specdojo.md`
+- `cli:docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md`
+- `cli:docs/ja/product/010-business-specs/020-data-model/cdsd-execution.md`
+
+直すこと（それぞれ、実装と、PJR-H8HW で直した文書を読んで確かめてから直す。当たらなければ直さず理由を書く）:
+
+- 外部 I/F の索引: push・fetch を呼ぶ実装が無いとする記述を、git の連携仕様（`ifx-cmd-git-cli`）に合わせる。
+- コンテキスト図: `ifx-cmd-git-cli` をローカルの操作だけの契約とする記述を直す。
+- CDFD の全体概要: job run の置き場が `jobs/runs/` のままの記述を、今の置き場（`execution/runs/job/`）に合わせる。
+- 実行の CDSD: `sld-specdojo` の追加候補を申し送っている記述が、PJR-H8HW で解消したことに合わせる。
+- `cli:package.json` の `validate:schema:job-run` が旧配置だけを検査している件は、保護された設定のため変えない。直す案を対応結果に書く。
+- 直した点ごとに、確かめた実装や文書の場所を対応結果に表で書く。人の判断が要る点は決めず、残課題に書く。
+- 範囲の外の文書は変えない。`status` は変えない。`CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。一時ファイルを残さない。
+- 整形・lint・関係する単体テストを流す。全件のテストと `docs:build` は親の検証で確かめるので、流せないことだけを理由に incomplete にしない。
 
 ## 4. 作業内容
 

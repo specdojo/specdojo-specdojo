@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-21T15:26:53Z"
   due_on: "2026-12-26"
-  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> sonnet-executor at 2026-12-21T15:42:36.629Z"
 ---
 
 # PJR-NFG6 採点と通しの作業で残った型の食い違いをまとめて直す

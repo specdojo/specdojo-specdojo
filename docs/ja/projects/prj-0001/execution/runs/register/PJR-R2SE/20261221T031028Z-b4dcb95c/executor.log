@@ -1,0 +1,24 @@
+3 回目の作業として、needs-work だった 7 文書を直しました。波及で pass の文書も 1 件（BPS 月次の仕訳ファイル）だけ直しています。lint・schema・d2・`docs:build` は親の runner の検査待ちです。
+
+**主な直し**
+- **BAC**: 受入の保留の理由・解消条件・確認者・記録先を第 3 章の表にそろえ、繰り返しを共通前提へまとめました。税区分の影響に BAC-07・08 が抜けていた点と、BAC-08 の帳簿の食い違いも直しました。
+- **取り込みの照合（BPS）**: 受入例を締めごとの判定に合わせ、取り込みが失敗したときの例外 E-04 を足しました。
+- **税理士への報告（BPS）**: E-01 の止める範囲と再開条件を書き、受入例を停止と再開に分けました。
+- **仕訳への変換（BR）**: 現金過不足の範囲と異常値の扱い、取引 No の決め方、承認の条件を決めました。
+- **CDFD 全体概要**: 図のラベルを表と詳細 CDFD に合わせ、繰り返しをまとめました。
+- **データ移行設計とスコープ**: 元入金の式は変えず意味を書き足し、決算の確定が遅れたときの扱いを足しました。
+
+**直さなかった major**
+- 大きさの指標だけの指摘と、元入金の式の指摘（採点の誤り）です。
+- CDFD の読取線の「線が無い」「向きが逆」は、線が元からあり、向きも D2 の記法どおりでした。
+- BAC の指摘のうち、在庫や販売プロセスに触れる部分は、本書に無い内容です。
+
+文書ごとの理由は個票の「3 回目」に書きました。
+
+作業用の `tmp/r2se3/edit.py` は sandbox で消せずに残っています（使っておらず、commit の対象外です）。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-R2SE の 3 回目として、2 回目の grade で needs-work になった 7 文書（BAC、BPS 取り込みの照合、BPS 税理士への月次の確認資料、BR 締めの結果から仕訳への変換、CDFD 全体概要、データ移行設計、スコープ）を直した。波及で直した pass の文書は cli:docs/ja/specdojo/samples/kinuya-accounting-bps-monthly-journal-file-sample.md の S-04 だけ。個票の対応結果に「3 回目」の小見出しで、文書ごとに直した指摘と直さなかった指摘の理由を記録し、作業内容の表を更新した。文書の名前・ID・status（draft）・サイドバー・CHANGELOG・package.json は変えていない。","handoff":["統合の後に、オーケストレーターが 7 文書を grade し直す（個票の作業 No 17、open のまま）。波及で変えた BPS 月次の仕訳ファイルの作成も中身が変わったため、grade の対象に足すかを決める。","再採点で同じ誤りの指摘が出る可能性がある: BAC への在庫・販売プロセスの指摘（別の文書の内容との取り違え）、CDFD の読取線の向き（データストアからプロセスへ向かう向きは D2 記法ルールどおり）、元入金の式（資産−負債は資産＝負債＋元入金と同じ式）、1 回目の版からの大きさの増え方。直さなかった理由は個票の「3 回目」の表にある。","新しく _ASSUMPTION_ で置いた値: 現金過不足は 1,000 円を超えたら要確認（BR の M-07・X-04）、取り込みが失敗しても一つの締めの仕訳の一部だけは登録されない（BPS 取り込みの照合の E-04）。indie が題材の前提として妥当かを確かめる。","作業用の tmp/r2se3/edit.py は sandbox で rm が許可されず残っている。使っておらず tmp/ 配下のため commit の対象外で、worktree の片付けのときに消してよい。"],"validations":[{"command":"npx prettier --write（変更した cli の 8 文書と個票）","status":"passed","summary":"9 ファイルを整形した"},{"command":"npx markdownlint（変更した cli の 8 文書と個票）","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"カタログはすべて OK。警告は既存の未作成文書と、rulebook の sample 欄に宣言しない通しの sample（完了条件どおり）によるもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行対象の script が無い","reason":"project の package.json に validate:history-links script が無い（npm error Missing script）。個票の参照は wikilink とインラインコードだけで書いた"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

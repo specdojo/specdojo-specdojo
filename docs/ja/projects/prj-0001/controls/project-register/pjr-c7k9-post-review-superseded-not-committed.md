@@ -38,12 +38,20 @@ specdojo:
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                             |
+| -------- | ---------------------------------------------------------------- |
+| 原因     | 入力のとおり                                                     |
+| 対応策   | 完了条件の範囲で executor が案を比べて決め、理由を対応結果に書く |
+| 依存事項 | なし                                                             |
+| 完了条件 | 下の一覧                                                         |
+
+完了条件:
+
+- post-review をやり直すとき、前の未完了の post-review の `result.md` を `superseded` に書き換えたら、その記録（`result.md` と、そろって要る記録）が同じ記帳の commit に入る。作業ツリーに未 commit の変更が残らない。
+- 原因の場所（`cli:src/exec/run/register-post-review.ts` の `scaffoldResult` の呼び出しなど）を確かめ、対応方針に書く。PJR-1V39 で足した `cli:src/exec/run/superseded-records.ts` を使えるなら使い、同じ処理を写さない。
+- 使い捨てのリポジトリのテストで、post-review を 2 回流した後に未 commit の変更が無いことと、`specdojo exec validate` が通ることを確かめる。直す前の実装で失敗するテストにする。実際の agent は呼ばない。
+- `CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。一時ファイルを残さない。
+- typecheck・lint・関係する単体テストを流す。全件のテストは親の検証で確かめるので、流せないことだけを理由に incomplete にしない。
 
 ## 5. 対応結果
 

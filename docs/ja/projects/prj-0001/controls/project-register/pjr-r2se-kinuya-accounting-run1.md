@@ -60,6 +60,17 @@ specdojo:
 - 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run check:kata-column`、`npm run lint:d2` を通す。`docs:build` は親の runner が統合の前に流すので、executor が流せなくても incomplete にしない。統合の後にオーケストレーターが一式を grade する。
 - `CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 
+### 3 回目（2026-12-21、indie の依頼で 2 回目の needs-work を直す）
+
+- 対象は 2 回目の grade（run-id `kinuya-samples-grade-r2-1221`）で needs-work になった 7 文書: `kinuya-accounting-bac-sample.md`・`kinuya-accounting-bps-import-reconciliation-sample.md`・`kinuya-accounting-bps-advisor-report-sample.md`・`kinuya-accounting-br-journal-mapping-sample.md`・`kinuya-accounting-cdfd-overview-sample.md`・`kinuya-accounting-dmd-opening-balance-sample.md`・`kinuya-accounting-prj-scope-sample.md`。指摘は project の `docs/ja/projects/prj-0001/execution/grade/results/cli/specdojo.kinuya-accounting-<名前>-sample.yaml` の findings を読む。
+- 直す範囲: 各文書の major と、明らかな誤りの minor を直す。指摘に合わせるために別の文書の判断を変える必要があれば、参照先の文書も最小限で直し、直した理由を対応結果に書く。新しい章や説明を足して文書を大きくしない。繰り返しの指摘は、まとめる・参照に置き換えるで直す。
+- 主な直し（記録の findings が正）: BAC は受入の保留の理由・解く条件・確認者をはっきりさせ、繰り返しを共通前提へまとめる。取り込みの照合の BPS は受入例を締めごとの判定（照合済み・二重登録・未登録）に合わせる。税理士への報告の BPS は照合できないときの例外（止める範囲・再開の条件）を受入の観点で確かめられるようにする。仕訳への変換の BR は現金過不足の許す範囲と異常な値の扱いを決める（`_ASSUMPTION_` で具体値を置いてよい）。CDFD 全体概要は図と表の読取線のずれを直し、繰り返しをまとめる。
+- 直さない指摘: `dmd-opening-balance` の「元入金を資産から負債を引いて求めると資産＝負債＋元入金を満たさない」という major は採点の誤り（元入金＝資産−負債は資産＝負債＋元入金と同じ式）。式は変えず、必要なら「資産＝負債＋元入金を満たすように、元入金を資産−負債で求める」と式の意味が読み違えられない一文にとどめる。`cdfd-overview`・`prj-scope` の「本文の大きさの指標」は 1 回目の版からの増え方を見たもので、作り直しでは当てはまらないため、それだけを理由に削らない。
+- pass の 11 文書は変えない（直しの波及で参照を合わせる場合を除く）。メニューは文書名が変わらない限り変えない。
+- 個票の対応結果に「3 回目」の小見出しで、文書ごとに直した指摘・直さなかった指摘と理由を書く。
+- 検査: cli で `npm run lint:md`、`npm run lint:fm`、`npm run validate:schema`、`npm run lint:d2` を通す。`docs:build` は親の runner が流すので、executor が流せなくても incomplete にしない。統合の後にオーケストレーターが 7 文書を grade し直す。
+- `CHANGELOG.md`・`package.json` と保護された設定は変えない。
+
 ## 4. 作業内容
 
 | No  | 作業                                   | 担当               | 状態 | メモ                                                                                                                                              |

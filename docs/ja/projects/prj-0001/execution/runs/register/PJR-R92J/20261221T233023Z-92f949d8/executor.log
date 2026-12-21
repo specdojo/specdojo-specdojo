@@ -1,0 +1,20 @@
+採点 `deliv-r5-1222` の重い指摘 34 件を実装と照らし、当たっていた 30 件を 7 文書で直しました。残る 4 件は直さず、理由を個票に書いています。Prettier・markdownlint・`catalog validate` は通りました（`catalog validate` の警告は、未作成の文書と宣言のない sample のもの）。全件のテストと lint は、このあと親の検証が流します。
+
+**主な修正（`cli:docs/ja/product/` の下）**
+- `sysd-agent-settings`: 関係するテストだけの合格でも commit の hook が外れることを明記し、ガイドの再掲を縮めました。
+- `sysd-codex-agent-settings`・`sysd-github-copilot-agent-settings`: ほかの provider との使い分けを足し、繰り返しを集約しました。Copilot は、無効のままではできなかった確認手順も直しました。
+- `sysd-job-execution`: routine の失敗の記録は commit しないこと、正しいファイル名を書きました。
+- `sysd-opencode-agent-settings`: 入力を外部へ送れない作業に使うための条件、配布原本との差、正しい検証先を書きました。
+- `sysd-orchestrator-agent-settings`: 承認を省く範囲、書き込みを許す範囲、OpenCode の権限の不一致、承認の確かめ方を書きました。
+- `opr-agent-cli-update`: 前の版へ戻す操作を CLI 別に足しました。公式の文書と配布スクリプトで確かめましたが、実行はしていません。
+
+**直さなかった 4 件**
+- `sysd-critical-flows` の 1 件: 11 月の古い指摘で、今の本文では解消済みです。
+- `opr-agent-cli-update` の 1 件: 障害の優先度や判断者を求めるもので、手元で使う手順書の役割に合いません。
+- `sysd-antigravity-agent-settings`・`sysd-github-copilot-agent-settings` の各 1 件: 実機で確かめるまで仮定の記述を消せません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"採点 deliv-r5-1222 の対象 9 文書の重い指摘 34 件を実装・設定・関係する文書と照らして分けた。\n当たっていた 30 件を cli:docs/ja/product の 7 文書（sysd-agent-settings、sysd-codex-agent-settings、sysd-github-copilot-agent-settings、sysd-job-execution、sysd-opencode-agent-settings、sysd-orchestrator-agent-settings、opr-agent-cli-update）で直した。\nsysd-critical-flows（古い指摘で解消済み）と sysd-antigravity-agent-settings（実機確認が要る）は変更していない。\n個票に文書ごとの仕分けの表、根拠、残課題、CHANGELOG に書く事項を書いた。","handoff":["保護された設定の変更案: OpenCode のオーケストレーターの定義（cli:templates/opencode/agents/specdojo-orchestrator.md と project:.opencode/agents/ の 3 つの定義）の `permission.bash` に、`specdojo` の各規則と同じ `npx specdojo` の規則を足す。`npx specdojo *` の ask を先に、`npx specdojo exec status*` などの読み取りの allow を後に置く。OpenCode は最後に合った規則を使うため、今の `specdojo *` の ask も読み取りの allow より前へ移す。実機では確かめていない。","review executor と reporter の `edit: deny` を確かめる単体テストを cli:tests/src/shared/provider-scaffold.test.ts に足す案。今は自動テストがない。","opr-agent-cli-update に足した前の版へ戻す操作は、公式の文書と配布スクリプトで確かめただけで実行していない。使い捨てのコンテナで人が一度試す。","sysd-critical-flows の CF-U01 は追跡先を PJR-Y2X4 とするが、PJR-Y2X4 の対応結果は CF-U01 を照合していないと書いている。追跡先を決める必要がある。","sysd-antigravity-agent-settings の F021 と sysd-github-copilot-agent-settings の F025 は、実機確認まで `_ASSUMPTION_` が残り、再採点でも機械的な検査で major が付く。","CHANGELOG に書く事項: なし（設計・運用の文書だけの変更で、CLI の動作は変わらない）。"],"validations":[{"command":"npx prettier --write <変更した cli の 7 文書と個票>","status":"passed","summary":"変更した 8 ファイルを整形した"},{"command":"npx markdownlint <cli:docs/ja/product/040-system-design/*.md、opr-agent-cli-update.md、個票>","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。警告は未作成の文書と、rulebook が宣言していない sample のもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの package.json に validate:history-links script がない"},{"command":"npm test","status":"not_applicable","summary":"実行していない","reason":"親の検証が流す"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

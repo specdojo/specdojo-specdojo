@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-21T14:00:04Z"
   due_on: "2026-12-26"
+  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> sonnet-executor at 2026-12-21T14:38:49.683Z"
 ---
 
 # PJR-32DA 採点で needs-work の業務仕様と外部 I/F の文書を直す

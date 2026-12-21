@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zgdc-dmd-recipe-exclusion-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-21T21:31:05Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T21:43:20Z"
+  conclusion: データ移行設計の recipe で、業務上の理由による除外を消してしまう確かめを直し、重なりを 1 か所にまとめた。
 ---
 
 # PJR-ZGDC データ移行設計の recipe の、対象から外す条件を消してしまう確かめを直す

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: ARC
@@ -55,14 +55,57 @@ git の push・fetch、公開済みのサイト、データの置き場など、
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                            | 担当 | 状態 | メモ                                             |
+| --- | ----------------------------------------------- | ---- | ---- | ------------------------------------------------ |
+| 1   | 申し送りを実装・設定と突き合わせる              | ARC  | done | 根拠は対応結果の表                               |
+| 2   | 対象の 9 件を直す                               | ARC  | done | `status` は変えていない                          |
+| 3   | 整形・lint・schema の検査・関係するテストを流す | ARC  | done | 全件のテストと `docs:build` は親の検証で確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+対象の 9 件を、実装と設定に合わせて直した。
+
+### 5.1. 直した点と根拠
+
+| 文書                           | 直した点                                                                                                                                                                                | 確かめた場所                                                                                                                                                                                                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ifx-cmd-git-cli`              | 専用ブランチの同期、routine の実行機会と報告、取り込み、attach の監視、guarded-push の 5 つについて、操作・相手・条件・失敗後に残るものを書いた。認証・ログ・ネットワーク要否も合わせた | `cli:src/shared/register-branch.ts`、`cli:src/shared/register-merge.ts`、`cli:src/register/branch-push.ts`、`cli:src/register/branch-refresh.ts`、`cli:src/routine/sync.ts`、`cli:src/git/guarded-push.ts`、`cli:src/orchestrator/attach-fetch.ts`、`cli:src/git/git.ts` |
+| `ifx-cmd-github-cli`           | リモートとの転送は git が受け持ち、gh は読み取りに使うと書いた。git 側の契約は `ifx-cmd-git-cli` を正とした                                                                             | 上と同じ。`cli:src` に gh を起動する実装が無いこと、`project:.specdojo/claude/settings.orchestrator.json`                                                                                                                                                                |
+| `cnd-specdojo`                 | `ifx-cmd-git-cli`・`ifx-cmd-github-cli` を wikilink にし、`REL-10` を仮定から実装済みの経路に改めた。認証の留保は残した                                                                 | 両文書の実体、上の git の実装                                                                                                                                                                                                                                            |
+| `ifd-specdojo`                 | `PATH-03`・`PATH-04`・`PATH-07` を同様に改め、2 つのサイトを公開済みにした                                                                                                              | 同上、`project:.github/workflows/publish-project-docs.yml`、PJR-56GF の対応結果                                                                                                                                                                                          |
+| `opr-docs-site-publishing`     | 公開前の断りと案 B の記述を外し、公開済みの状態と、公開版の docs-site の版を上げる手順に改めた                                                                                          | `project:.github/workflows/publish-project-docs.yml`、`project:package.json`、PJR-56GF・PJR-KCVA・PJR-2TQS の対応結果                                                                                                                                                    |
+| `sysd-opencode-agent-settings` | モデルの表に provider と配布の有無を足し、`opencode.json` の 7 つのモデルをすべて載せた。現状差分も合わせた                                                                             | `project:opencode.json`、`project:.specdojo/agent-members.yaml`、`cli:templates/opencode/opencode.json`、`cli:templates/init-agent-members.yaml`                                                                                                                         |
+| `sld-specdojo`                 | job run の置き場を `execution/runs/job/` に改め、Git で共有しない領域として分けた。端末側の処理不要の記録と旧配置の扱いを足し、「追加候補」を CDSD の正式な管理単位の名前に替えた       | `cli:src/shared/run-records.ts`、`cli:src/job/run-state.ts`、`cli:src/job/noop.ts`、`cli:src/job/checkpoint-seed.ts`、`cli:src/shared/specdojo-gitignore.ts`、`cdsd-planning`・`cdsd-execution`・`cdsd-sharing`                                                          |
+| `bdd-job-run`                  | 識別子を新形式に改め、旧形式の `JBR-` の記録を続きに使うことを書いた                                                                                                                    | `cli:src/shared/run-records.ts`（`jobRunId`）、`cli:src/job/job.ts`（`runIdFor`）                                                                                                                                                                                        |
+| `stsd-task-execution`          | 辞書が未作成という未決事項を外し、照合して食い違いがないことを書いた                                                                                                                    | `bdd-exec-state`、`bdd-exec-event`、`cli:src/exec/types.ts`、`cli:src/exec/events.ts`                                                                                                                                                                                    |
+
+申し送りのうち、「モデルの表に Gemma 4 26B が無い」は一部だけ当たった。`gemma4:26b-mlx-work-64k` は直す前から表にあり、無かったのは `gemma4:26b-mlx-work-128k`・`gemma4:e4b-mlx` と oMLX の 2 つである。
+
+### 5.2. CHANGELOG に書く事項
+
+- 製品の文書 9 件を実装に合わせた。git によるリモートとの同期（専用ブランチ・guarded-push など）の契約、job run の置き場と識別子、projects.specdojo.org の公開後の運用手順、OpenCode のモデルの一覧を改めた。
+
+### 5.3. 残課題
+
+人の判断が要る点:
+
+- リモートの認証方式・権限範囲の標準、gh の書き込みを SpecDojo が担うか、git の実行時間の上限と並列数は未決のまま残した（PJR-CJMN）。
+- `opr-docs-site-publishing` はオーケストレーターが `gh workflow run` を流すとするが、`project:.specdojo/claude/settings.orchestrator.json` は拒む。担い手を利用者にするか、許可を足すかを決める。
+- `cnd-specdojo` に、公開範囲・到達先が未確定という記述（PJR-PST5 の留保）が残る。公開済みの今の扱いを決める。
+- 品質評価結果と実践の型を CDSD の管理単位に加えるか、`sld-specdojo` に `execution/` のほかの手元だけの記録（`watch/` など）の行を足すかを決める。
+- `stsd-task-execution` の担当アクターの権限規則の業務上の確定（PJR-TN43）。
+
+範囲の外で古い記述:
+
+- `ifx-index`: push・fetch を呼ぶ実装が無いとする。
+- `cxd-specdojo`: `ifx-cmd-git-cli` をローカル操作だけの契約とする。
+- `cdfd-overview`: job run の置き場が `jobs/runs/` のままである。
+- `cdsd-execution`: `sld-specdojo` の追加候補の扱いを申し送っているが、本項目で解消した。
+- `cli:package.json` の `validate:schema:job-run`: 旧配置の `execution/jobs/runs/*.json` だけを検査する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 直した文書: [[ifx-cmd-git-cli]]、[[ifx-cmd-github-cli]]、[[cnd-specdojo]]、[[ifd-specdojo]]、[[opr-docs-site-publishing]]、[[sysd-opencode-agent-settings]]、[[sld-specdojo]]、[[bdd-job-run]]、[[stsd-task-execution]]
+- 申し送りの元: [[prj-0001:pjr-32da-fix-needs-work-business-specs]]、[[prj-0001:pjr-pjhr-fix-needs-work-architecture-docs]]
+- 公開の根拠: [[prj-0001:pjr-56gf-project-docs-site]]、[[prj-0001:pjr-kcva-project-docs-site-published-docs-site]]
+- 残課題の追跡先: [[prj-0001:pjr-cjmn-ifx-cmd-git-github]]、[[prj-0001:pjr-pst5-docs-site-auth-and-delivery]]、[[prj-0001:pjr-tn43-user-decisions-pending]]

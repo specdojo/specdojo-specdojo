@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-91ds-i18n-trace
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T13:12:50Z"
+  completed_at: "2026-12-21T21:00:13Z"
+  conclusion: trace specs の対応表と trace stale の朝報告を、設定の output_locale で英語でも作れるようにした。
   derived_from:
     - PJR-C0HH
   depends_on:

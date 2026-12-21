@@ -1,0 +1,23 @@
+2 回目の対象 3 ファイルを、実装と workflow に合わせて直しました。公開手順に足した `gh` コマンドと成果物の検査は、実際の公開では試していません。
+
+変更ファイル:
+
+- `cli:docs/ja/product/020-external-interface-specs/ifx-cmd-git-cli.yaml`: 出力の上限（256 MiB）と `index.lock`・所有権の再試行を、共通の起動だけに当てました。`guarded-push`・`specdojo git`・attach の fetch の扱いは分けて書いています。
+- `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`:
+  - 手動公開に `--ref` を付ける例と、workflow が実際に組み立てる ref の表を足しました。
+  - 流し直すだけでは前の版に戻らないことと、stable・next・projects.specdojo.org を戻す手順を書きました。
+  - 公開を止めるときに、再配備も抑える手順を足しました。
+  - 公開してはいけないページが無いことを、成果物の中身で確かめる手順を足しました。
+  - サイトが全く開けないときも P1 とし、第 4 章とそろえました。
+- `cli:docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md`: plan・result・evidence・ログの保管先を `execution/runs/` の下に直しました。
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-h8hw-product-docs-stale-facts.md`（個票）: 作業内容、根拠の表、CHANGELOG に書く事項、残課題を更新しました。
+
+整形・markdownlint・schema・カタログの検査は通りました。カタログの検査は、未作成の文書などへの警告だけです。
+
+作業用の `tmp/h8hw-edit.py` は、削除コマンドが許可されず残っています。`tmp/` は commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の対象 3 ファイル（`ifx-cmd-git-cli`・`opr-docs-site-publishing`・`cdfd-overview`）を実装と workflow の実物に合わせて直し、個票の作業内容・対応結果・残課題を更新した。公開手順に足した `gh` コマンドと成果物の検査は実物では流していない。","handoff":["stable の戻し方を「公開済みの `v*` のタグは消さず、打ち消したパッチ版を出す」とした。同じタグで npm にも公開されるため、この方針でよいかを利用者が確かめる。","公開を止める手順（workflow の無効化・実行の取り消し・Unpublish）と、成果物による公開後の確かめは、実物では流していない。次の公開のときに 1 回流して確かめる。停止の確かめの時期は利用者が決める。","`opr-docs-site-publishing` はオーケストレーターが `gh workflow run` を流すとするが、`project:.specdojo/claude/settings.orchestrator.json` は拒む。担い手を利用者にするか、許可を足すかを決める。","`github-pages` の environment が許す ref について、運用メモは `main` も挙げ、`tsd-docs-site-hosting` は `v*` と `site/next` だけを挙げる。実際の設定を確かめてそろえる。","CHANGELOG に書く事項: 文書サイトの運用手順に、手動公開の `--ref`、前の版への戻し方、再配備を抑える停止の手順、公開してはいけないページの確かめを足した。git の連携仕様の出力の上限と再試行を、起動の経路ごとに分けた。","作業用の `tmp/h8hw-edit.py` が project の worktree に残っている（`rm` が許可されず消せなかった。中身は使わなかった編集用スクリプトで、`tmp/` は commit の対象外）。worktree の片付けのときに消す。","1 回目からの残課題（認証方式の標準・gh の書き込み・時間上限と並列数の未決、`cnd-specdojo` の留保など）は、個票の「残課題」に残した。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-h8hw-product-docs-stale-facts.md <repo:cli>/docs/ja/product/090-operations/opr-docs-site-publishing.md","status":"passed","summary":"整形済み。`ifx-cmd-git-cli.yaml` と `cdfd-overview.md` は `prettier --write` で変更なし"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-h8hw-product-docs-stale-facts.md <repo:cli>/docs/ja/product/090-operations/opr-docs-site-publishing.md <repo:cli>/docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md","status":"passed","summary":"指摘なし。個票は最後の編集の後にも単独で流し、指摘なし"},{"command":"npm --prefix <repo:cli> run validate:schema:file -- --schema docs/specdojo/schemas/v1/ifx-cmd.schema.yaml --data docs/ja/product/020-external-interface-specs/ifx-cmd-git-cli.yaml","status":"passed","summary":"valid"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。未作成の文書と、rulebook が宣言しない sample への警告だけ"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project のリポジトリに script が無い","reason":"個票を変更した project リポジトリの `package.json` に `validate:history-links` script が無い（実行すると Missing script）。個票には Markdown リンクを書いていない"},{"command":"gh run download <run_id> --repo <リポジトリ> --name github-pages --dir tmp/pages","status":"requires_human","summary":"公開後の確かめと停止の手順は、GitHub の認証と本番の workflow の操作が要る。次の公開のときに、手順どおりに動くかを確かめる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -1,0 +1,23 @@
+post-review をやり直すと、置き換えた post-review の `result.md` が同じ記帳の commit に入り、作業ツリーに未 commit の変更が残らないようになりました。
+
+**原因**: `runRegisterPostReview` が、`scaffoldResult` の返す `supersededPaths` を捨てていました。
+
+**変更ファイル**
+- `cli:src/exec/run/register-post-review.ts`: 置き換えた run の記録を、PJR-1V39 の `supersededRunRecordPaths` で選んで記帳の commit に足しました。
+- `cli:src/exec/run/superseded-records.ts`: ログも対象にする `includeLogs` を足しました。使うのは post-review だけで、ほかの呼び出し元の範囲は変わりません。
+- `cli:tests/src/exec/register-post-review-superseded.integration.test.ts`: テストを 2 件足しました。
+- `cli:docs/ja/specdojo/guides/exec-operation-guide.md`: やり直した時の記録の扱いを 1 文足しました。
+- 個票 PJR-C7K9: 影響範囲・対応方針・対応結果・関連ドキュメントを埋めました。
+
+**検証**
+- 新しいテスト 2 件は、直す前の実装で失敗し、直した後に通りました。どちらも、やり直しの後に未 commit の変更が無いことと、`exec validate --records-only` が通ることを確かめます。`--records-only` を付けない検査は流していません。
+- PJR-1V39 のテスト 4 件と、関係する単体テスト 16 件も通りました。
+- 完了条件にあるため、typecheck と ESLint も流し、エラーはありませんでした。
+
+**残る点**: やり直した post-review の親も記帳の前に止まると、先に `superseded` になった記録は未 commit で残ります。コードを読んで分かったことで、試していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"post-review をやり直したとき、置き換えた post-review の `result.md` と同じ run の未 commit の記録を、同じ記帳の commit に入れるようにした。原因は `cli:src/exec/run/register-post-review.ts` が `scaffoldResult` の返す `supersededPaths` を捨てていたこと。PJR-1V39 の `supersededRunRecordPaths` を使い、post-review だけログも含める `includeLogs` を足した。直す前の実装で失敗する統合テスト 2 件を足し、exec 運用ガイドと個票を更新した。","handoff":["CHANGELOG に書く事項: 修正: register の post-review をやり直すと、置き換えた post-review の `result.md`（`superseded`）が commit されず、作業ツリーに残る問題を直した。やり直した post-review の記帳の commit に、未 commit の記録とともに入れる。","やり直した post-review の親も記帳の前に止まった場合、その前に `superseded` になった記録は、次のやり直しでも対象に入らず未 commit で残る。`scaffoldResult` は、今回 `superseded` に変えた result だけを返すため。コードを読んで分かったことで、試していない。手で commit すれば解消する。直すかは別の項目で判断する。","新しいテストの検査は `exec validate --records-only`（実行記録の検査）で行った。`--records-only` を付けない検査は流していない。"],"validations":[{"command":"npm --prefix ../cli run test:integration -- tests/src/exec/register-post-review-superseded.integration.test.ts tests/src/exec/register-superseded-records.integration.test.ts --silent --reporter=verbose","status":"passed","summary":"6 件すべて成功。新しい 2 件は、直す前の実装では失敗することを確かめた。"},{"command":"npm --prefix ../cli run test:unit -- tests/src/exec/register-post-review.test.ts tests/src/exec/run/superseded-records.test.ts","status":"passed","summary":"16 件すべて成功。"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-c7k9-post-review-superseded-not-committed.md","status":"passed","summary":"個票を整形した。cli の変更ファイル 4 件も同じく整形した。"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-c7k9-post-review-superseded-not-committed.md","status":"passed","summary":"エラーなし。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。未作成の文書などの警告だけで、今回の変更とは関係しない。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない。","reason":"プロジェクトリポジトリの package.json に validate:history-links script が無い。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

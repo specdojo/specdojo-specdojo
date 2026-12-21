@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-tfje-product-docs-stale-facts-2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-21T22:15:34Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T22:38:40Z"
+  conclusion: 外部 I/F の索引・コンテキスト図・CDFD の全体概要・実行の CDSD の古い記述 4 件を直した。
 ---
 
 # PJR-TFJE 製品の文書に残る、git の連携と job run の置き場の古い記述 4 件を直す

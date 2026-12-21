@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-h8hw-product-docs-stale-facts
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-21T21:04:12Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T21:51:11Z"
+  conclusion: 実装と食い違っていた製品の文書 9 件を、実装と設定に合わせて直した。
 ---
 
 # PJR-H8HW 実装と食い違っている製品の文書 9 件を直す

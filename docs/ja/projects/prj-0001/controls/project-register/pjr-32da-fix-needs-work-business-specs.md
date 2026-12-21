@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-32da-fix-needs-work-business-specs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-21T14:00:04Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T21:01:22Z"
+  conclusion: 業務仕様の 13 文書を実装と照らして直し、直さない指摘には理由を残した。
 ---
 
 # PJR-32DA 採点で needs-work の業務仕様と外部 I/F の文書を直す

@@ -4,11 +4,11 @@ document: specdojo:kinuya-accounting-cdfd-bridge-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-cdfd-bridge-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 100
-graded_at: "2026-12-20T22:51:47.383Z"
-graded_by: luna-review-executor
-content_hash: b9cc7ac3b279b02c3f54c137b9dbec026c8f8f9647ac183a6ef22896bc4193a2
+verdict: needs-work
+score: 90
+graded_at: "2026-12-21T11:37:48.107Z"
+graded_by: sol-review-executor
+content_hash: be321ef3b1750cf33df84d1c009e87bef077c068d83e86f888e50bf5f3e49d13
 categories:
   purpose:
     score: 100
@@ -17,17 +17,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 83
   architecture:
     score: 100
   usability:
     score: 100
   implementation:
-    score: 100
+    score: 75
   quality:
-    score: 100
+    score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,8 +51,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -75,14 +75,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,11 +103,94 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 0
-  note: 0
-findings: []
+  major: 2
+  minor: 3
+  note: 1
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 24
+    anchor: >-
+      | `P-01-03`   | ファイルの確定   | 店主が件数と合計を確かめ、取り込むファイルを一つに決める                           | 店主                          
+      | 新規の仕訳と訂正の仕訳（0 件を含む）を受けた    | 月次の仕訳ファイルに件数・借方合計・貸方合計が付き、店主が確定した           |
+      必須                                                                                                              |
+    quote: 月次の仕訳ファイルに件数・借方合計・貸方合計が付き、店主が確定した
+    message: >-
+      参照先「月次の取り込みに含める仕訳の判定」の I-07 は仕訳が0件ならファイルを作らず正常終了すると定めるが、本書は P-01-03
+      を必須として以後の取り込みへ進む経路しか示していない。対象なしの場合にファイル確定・取り込みを起動しない条件と、店主が確認する正常終了結果を定める必要がある。
+    message_ja: >-
+      参照先「月次の取り込みに含める仕訳の判定」の I-07 は仕訳が0件ならファイルを作らず正常終了すると定めるが、本書は P-01-03
+      を必須として以後の取り込みへ進む経路しか示していない。対象なしの場合にファイル確定・取り込みを起動しない条件と、店主が確認する正常終了結果を定める必要がある。
+  - id: F002
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 概念データフロー図（プロセスグループ別）: 橋渡し"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 20%（2,289 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 20%（2,289 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F003
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 142
+    anchor: 'sales_mgmt -> new_entries: "1. 対象月の日次の締めの結果" { class: flow_actor }'
+    quote: 対象月の日次の締めの結果
+    message: >-
+      P-01-01 への販売管理の入力を「対象月の日次の締めの結果」に限定しているため、参照先の業務規則 I-05・判定例 K-03
+      が要求する過去月の照合済み締めの新版を取得できない。今の会計年度の照合済み締めの日についても最新の確定版を取得する入力と、訂正対象の抽出先を図・主要入出力に明示する必要がある。
+    message_ja: >-
+      P-01-01 への販売管理の入力を「対象月の日次の締めの結果」に限定しているため、参照先の業務規則 I-05・判定例 K-03
+      が要求する過去月の照合済み締めの新版を取得できない。今の会計年度の照合済み締めの日についても最新の確定版を取得する入力と、訂正対象の抽出先を図・主要入出力に明示する必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 23
+    anchor: >-
+      | `P-01-02`   | 訂正の仕訳の作成 | 取り込み後に訂正された締めを、打ち消しと正しい仕訳で直す                           | 店主（きぬやのシステムで行う） |
+      新規の仕訳ができ、訂正された締めが 1 件以上ある | 訂正された締めごとに打ち消しの仕訳と正しい仕訳がそろった                     |
+      条件付き。照合済みの締めに新しい版があるときだけ起動し、無ければ起動せずに P-01-01 から訂正 0 件で P-01-03 へ進む |
+    quote: 訂正された締めごとに打ち消しの仕訳と正しい仕訳がそろった
+    message: >-
+      P-01-02 の完了条件は訂正された締めすべてに打ち消しと正しい仕訳がそろうことを求めるが、E-01-03
+      は年度外の訂正を作成せず後続へ進めるとしている。年度外として除外した締めを除く旨と、その除外を確認できる条件を追記し、例外を含む完了判定を一意にする必要がある。
+    message_ja: >-
+      P-01-02 の完了条件は訂正された締めすべてに打ち消しと正しい仕訳がそろうことを求めるが、E-01-03
+      は年度外の訂正を作成せず後続へ進めるとしている。年度外として除外した締めを除く旨と、その除外を確認できる条件を追記し、例外を含む完了判定を一意にする必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 407
+    anchor: >-
+      | `P-01-02`   | 訂正の仕訳の作成 | 訂正された締め、訂正前の照合済みの締め、勘定科目の対応   | 打ち消しの仕訳と正しい仕訳                       |
+      取り込み記録、勘定科目対応表             |
+    quote: 訂正された締め、訂正前の照合済みの締め、勘定科目の対応
+    message: >-
+      図5.1では P-01-02 が新規の仕訳を受け取り訂正の仕訳とともに P-01-03
+      へ渡すが、この行の主要入力・主要出力には新規の仕訳がない。新規の仕訳の受け渡しを本行に追加するか図の経路を変更し、受け渡しの正本と入出力の正本を一致させる必要がある。
+    message_ja: >-
+      図5.1では P-01-02 が新規の仕訳を受け取り訂正の仕訳とともに P-01-03
+      へ渡すが、この行の主要入力・主要出力には新規の仕訳がない。新規の仕訳の受け渡しを本行に追加するか図の経路を変更し、受け渡しの正本と入出力の正本を一致させる必要がある。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 465
+    anchor: >-
+      | _UNDECIDED_: 取り込み状態の STSD（`stsd-closing-import`）の作成 | `P-01-02`、`P-01-03`、`P-02-02`    | 店主   | 2027 年 1
+      月分の取り込みの前 |
+    quote: "_UNDECIDED_: 取り込み状態の STSD"
+    message: >-
+      cdfd-rulebook の6.8は未決事項の決定者を Role code で示すよう求めるが、この行は業務上の呼称「店主」になっている。適用先の役割定義で対応する Role code
+      を確認して記載し、業務プロセスの担当表記と未決事項の決定責任の識別方法を区別する必要がある。
+    message_ja: >-
+      cdfd-rulebook の6.8は未決事項の決定者を Role code で示すよう求めるが、この行は業務上の呼称「店主」になっている。適用先の役割定義で対応する Role code
+      を確認して記載し、業務プロセスの担当表記と未決事項の決定責任の識別方法を区別する必要がある。
 size_metrics:
-  characters: 8824
-  operations_characters: 139
-  operations_ratio: 0.02
+  characters: 11262
+  previous_characters: 8824
+  growth_ratio: 1.28
+  operations_characters: 2289
+  operations_ratio: 0.2

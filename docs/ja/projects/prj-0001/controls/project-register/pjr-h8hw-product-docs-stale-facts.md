@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-21T21:04:12Z"
   due_on: "2026-12-26"
-  conclusion: 実装と食い違っていた製品の文書 9 件を、実装と設定に合わせて直した。
+  completed_at: "2026-12-21T22:57:07Z"
+  conclusion: 2 回目で、git の連携仕様の出力の上限と再試行を起動の経路ごとに分け、文書サイトの運用手順に手動公開・戻し方・停止・公開後の確かめを足した。CDFD の全体概要の保管先も改めた。
 ---
 
 # PJR-H8HW 実装と食い違っている製品の文書 9 件を直す

@@ -9,7 +9,9 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  owner: DEV
   registered_at: "2026-12-19T14:12:09Z"
+  due_on: "2026-12-26"
   derived_from:
     - PJR-556R
 ---
@@ -26,7 +28,13 @@ tests/src/orchestrator/attach.test.ts の「runOrchestratorAttach with the watch
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:tests/src/orchestrator/attach.test.ts` の「runOrchestratorAttach with the watch in another process」で、後片付けの前に、テストが起動した子のプロセスがすべて終わったことを待つ。`rmSync` の再試行の回数や待ち時間を増やすだけの直し方はしない。
+- 子のプロセスを止める処理（`createWatchProcess` の `close()` など）が、終わりを待てる形をすでに持つか確かめる。製品のコードを変える場合は、終わりを待てるようにするだけに留め、利用者から見える動きを変えない。変えたら対応結果に理由を書く。
+- 待つ処理に上限の時間を設け、上限を超えたら、どの子が残ったかが分かる失敗にする。テストが黙って長く止まらないようにする。
+- 同じテストファイルのほかの describe や、ほかの attach のテストに同じ片付けの書き方があれば、同じ直し方にそろえる。
+- Linux で、対象のテストを続けて 20 回流して通ることを確かめる（`--repeat` などを使ってよい）。Windows の CI では流せないので、Windows で揺れが消える理由を対応結果に書く。
+- `CHANGELOG.md` は変えない（テストだけの直しなら書く事項は無いと対応結果に書く）。一時ファイルを残さない。
+- typecheck・lint・関係する単体テストを流す。全件のテストは親の検証で確かめるので、流せないことだけを理由に incomplete にしない。
 
 ## 4. 作業内容
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3g1q-i18n-test-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T21:39:30Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T22:08:31Z"
+  conclusion: test-docs が作るレポート・文書と画面の診断を、設定の output_locale で英語でも作れるようにした。
   derived_from:
     - PJR-C0HH
 ---

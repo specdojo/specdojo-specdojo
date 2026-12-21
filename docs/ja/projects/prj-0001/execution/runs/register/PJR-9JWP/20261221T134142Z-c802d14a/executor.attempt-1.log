@@ -1,0 +1,21 @@
+文書サイトの組み立てを止めるタグを、commit の前に見つける検査を作りました。ただし、一時ファイルの削除が残っているため、`incomplete` で報告します。`rm` に承認が要り、消せませんでした。
+
+**作ったもの**
+- **規則:** `@specdojo/docs-lint` に、markdownlint の独自の規則 `MD063` を足しました。ファイル・行・該当のタグと、コードの書式で囲む直し方を示します。
+- **hook:** 配布する pre-commit の雛形は、`@specdojo/docs-lint` があればこの規則も流します。
+- **文書など:** `result` を書く前の検査、説明の文書 4 件、個票の対応結果も更新しました。
+
+**確かめたこと**
+- **誤検出:** このリポジトリの `docs/` 9,176 件と cli の `docs/` 666 件で 0 件でした。本物の VitePress と Vue の結果とすべて一致しています。
+- **検出:** 修正前の PJR-2SHA と PJR-ANGJ の個票を、どちらも見つけました。
+- **時間:** 1 件の commit で約 30 ms 増えます（116 → 145 ms）。
+
+**残っていること**
+- **削除（commit の前）:** `cli:tests/packages/docs-lint/` に一時テストが 6 件残っています。中身は `it.todo` だけにしてあります。
+- **リリース:** このリポジトリで効くのは、新しい版をリリースして導入し、`tools/specdojo-pre-commit.mjs` を更新した後です。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"docs-lint に MD063（no-unbalanced-html-tags）を追加し、配布する pre-commit の雛形、result の書く前の検査、テスト、説明の文書、個票を更新した。docs/ の全 9,842 件で誤検出は 0 件、修正前の PJR-2SHA と PJR-ANGJ は検出した。executor の権限で rm を使えず、cli に一時テスト 6 件が残っているため incomplete とする。","handoff":["残作業: commit の前に、cli の tests/packages/docs-lint/ にある一時テスト 6 件（`tmp-compare.test.ts`、`tmp-compare-0.test.ts`、`tmp-compare-1.test.ts`、`tmp-compare-2.test.ts`、`tmp-compare-3.test.ts`、`tmp-time.test.ts`）を削除する。中身は it.todo だけにしてある。git 管理外の project の `tmp/9jwp/` も消してよい。削除後、個票の申し送りの「一時ファイルの削除」の項も外す。","このリポジトリの個票の commit で効くのは、新しい specdojo と `@specdojo/docs-lint` をリリースして導入し、`tools/specdojo-pre-commit.mjs` を配布物から更新した後になる。このファイルは配布の写しなので直していない。","リリースでは `cli:packages/docs-lint/package.json` の版を上げる。保護された設定のため変えていない。","`@specdojo/docs-lint` を入れていない利用者の hook では MD063 は動かず、今までどおり markdownlint-cli だけが動く。","新しい hook では、lint:md だけにあった MD061 と MD062 も commit の時に効く。","CHANGELOG に書く事項: docs-lint に MD063（`no-unbalanced-html-tags`）を足し、文書サイトの組み立てを止める HTML のタグを lint:md で見つける。配布する pre-commit は、docs-lint があれば独自の規則（MD061・MD062・MD063）も流す。効かせるには `tools/specdojo-pre-commit.mjs` を更新する。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/packages/docs-lint/markdownlint-rule tests/src/exec/result-markdownlint.test.ts","status":"passed","summary":"cli で 4 ファイル 55 件が通過。止める形と通す形を、本物の VitePress と Vue の結果とも照合した"},{"command":"npx vitest run --config vitest.integration.config.ts tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts tests/templates/lefthook tests/tools/hook-tool.integration.test.ts","status":"passed","summary":"cli で 4 ファイル 41 件が通過"},{"command":"npx tsc -p tsconfig.test.json --noEmit","status":"passed","summary":"cli で型の誤りなし"},{"command":"npx eslint src/exec/result-markdownlint.ts tests/helpers/docs-site-template.ts tests/packages/docs-lint/markdownlint-rule-no-unbalanced-html-tags.test.ts tests/src/exec/result-markdownlint.test.ts","status":"passed","summary":"cli で違反なし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-9jwp-docs-site-breaking-tag-check.md","status":"passed","summary":"個票を整形した。cli の変更ファイルも整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-9jwp-docs-site-breaking-tag-check.md","status":"passed","summary":"個票に違反なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"カタログはすべて OK。警告は、未作成の文書や rulebook が宣言していない sample についてのもので、今回の変更の対象外"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの package.json に validate:history-links script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

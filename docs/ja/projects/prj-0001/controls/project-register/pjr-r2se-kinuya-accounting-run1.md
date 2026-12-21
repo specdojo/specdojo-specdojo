@@ -94,25 +94,30 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当               | 状態 | メモ                                                                                                                                              |
-| --- | -------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 独立環境の初期化とシナリオ固定         | BA                 | done | npm 配布版 0.19.1 を使用。作業場所・再取得制約は対応結果に記録                                                                                    |
-| 2   | 型だけから初回一式を作成               | BA                 | done | prj 3、CDFD 2、BR 3、BPS 3、BES 3、BAC 1 の計 15 文書                                                                                             |
-| 3   | 月次出力の変更と保存                   | BA                 | done | CH-01 を投入し、最終 18 文書を cli の samples/ 直下へ保存                                                                                         |
-| 4   | 横断確認と型・入力の不足記録           | BA                 | done | ID・参照・用語・追跡・変更波及を確認。未決事項を隠さず記録                                                                                        |
-| 5   | 整形・静的検査                         | BA                 | done | executor の検査結果を下記に記録。親検証は runner が実行                                                                                           |
-| 6   | 統合後の一式 grade                     | オーケストレーター | done | 2026-12-20 にオーケストレーターが実施（pass 12・needs-work 6）。下の記録のとおり                                                                  |
-| 7   | 2 回目: シナリオの確定と実行条件       | BA                 | done | 入力の「2 回目のシナリオ」を事実として使い、細部は `_ASSUMPTION_` で置いた。`specdojo init` は sandbox で起動できず、シナリオメモだけを書いた     |
-| 8   | 2 回目: 型だけから初回の一式を作り直し | BA                 | done | prj 3、CDFD 3、BR 2、BPS 3、BES 2、DMD 1、BAC 1 の 15 文書                                                                                        |
-| 9   | 2 回目: 途中の変更 CH-01 を入れる      | BA                 | done | 新規 3 文書（BR・BPS・BES）と既存 9 文書の手直しで 18 文書                                                                                        |
-| 10  | 2 回目: 1 回目の 13 文書を消す         | BA                 | done | オーケストレーターが cli の作業場所で `git rm` した。再開した executor が、残った文書・サイドバー・本個票に消した ID への参照が無いことを確かめた |
-| 11  | 2 回目: サイドバーの群を直す           | BA                 | done | `cli:packages/docs-site/.vitepress/sidebar-config.ts` の「通しの例: きぬやの会計」                                                                |
-| 12  | 2 回目: 横断確認と型の不足の記録       | BA                 | done | 下の 2 回目の記録のとおり                                                                                                                         |
-| 13  | 2 回目: 検査                           | BA                 | done | `check:kata-column` は executor が通した。lint・schema・d2 は親の runner の検査を正とする                                                         |
-| 14  | 2 回目: 統合後の一式 grade             | オーケストレーター | done | 2026-12-21 にオーケストレーターが実施（pass 11・needs-work 7）。下の「2 回目のオーケストレーターの確かめと grade」のとおり                        |
-| 15  | 3 回目: needs-work の 7 文書を直す     | BA                 | done | 7 文書と、波及した BPS 月次の仕訳ファイル。直した指摘と直さなかった理由は「3 回目」の記録のとおり                                                 |
-| 16  | 3 回目: 整形と参照の確かめ             | BA                 | done | prettier で整形した。lint・schema・d2 は親の runner の検査を正とする                                                                              |
-| 17  | 3 回目: 統合後に 7 文書を grade し直す | オーケストレーター | open | 実 agent CLI と使用枠を要する統合後の作業。executor からは起動しない                                                                              |
+| No  | 作業                                               | 担当               | 状態 | メモ                                                                                                                                              |
+| --- | -------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 独立環境の初期化とシナリオ固定                     | BA                 | done | npm 配布版 0.19.1 を使用。作業場所・再取得制約は対応結果に記録                                                                                    |
+| 2   | 型だけから初回一式を作成                           | BA                 | done | prj 3、CDFD 2、BR 3、BPS 3、BES 3、BAC 1 の計 15 文書                                                                                             |
+| 3   | 月次出力の変更と保存                               | BA                 | done | CH-01 を投入し、最終 18 文書を cli の samples/ 直下へ保存                                                                                         |
+| 4   | 横断確認と型・入力の不足記録                       | BA                 | done | ID・参照・用語・追跡・変更波及を確認。未決事項を隠さず記録                                                                                        |
+| 5   | 整形・静的検査                                     | BA                 | done | executor の検査結果を下記に記録。親検証は runner が実行                                                                                           |
+| 6   | 統合後の一式 grade                                 | オーケストレーター | done | 2026-12-20 にオーケストレーターが実施（pass 12・needs-work 6）。下の記録のとおり                                                                  |
+| 7   | 2 回目: シナリオの確定と実行条件                   | BA                 | done | 入力の「2 回目のシナリオ」を事実として使い、細部は `_ASSUMPTION_` で置いた。`specdojo init` は sandbox で起動できず、シナリオメモだけを書いた     |
+| 8   | 2 回目: 型だけから初回の一式を作り直し             | BA                 | done | prj 3、CDFD 3、BR 2、BPS 3、BES 2、DMD 1、BAC 1 の 15 文書                                                                                        |
+| 9   | 2 回目: 途中の変更 CH-01 を入れる                  | BA                 | done | 新規 3 文書（BR・BPS・BES）と既存 9 文書の手直しで 18 文書                                                                                        |
+| 10  | 2 回目: 1 回目の 13 文書を消す                     | BA                 | done | オーケストレーターが cli の作業場所で `git rm` した。再開した executor が、残った文書・サイドバー・本個票に消した ID への参照が無いことを確かめた |
+| 11  | 2 回目: サイドバーの群を直す                       | BA                 | done | `cli:packages/docs-site/.vitepress/sidebar-config.ts` の「通しの例: きぬやの会計」                                                                |
+| 12  | 2 回目: 横断確認と型の不足の記録                   | BA                 | done | 下の 2 回目の記録のとおり                                                                                                                         |
+| 13  | 2 回目: 検査                                       | BA                 | done | `check:kata-column` は executor が通した。lint・schema・d2 は親の runner の検査を正とする                                                         |
+| 14  | 2 回目: 統合後の一式 grade                         | オーケストレーター | done | 2026-12-21 にオーケストレーターが実施（pass 11・needs-work 7）。下の「2 回目のオーケストレーターの確かめと grade」のとおり                        |
+| 15  | 3 回目: needs-work の 7 文書を直す                 | BA                 | done | 7 文書と、波及した BPS 月次の仕訳ファイル。直した指摘と直さなかった理由は「3 回目」の記録のとおり                                                 |
+| 16  | 3 回目: 整形と参照の確かめ                         | BA                 | done | prettier で整形した。lint・schema・d2 は親の runner の検査を正とする                                                                              |
+| 17  | 3 回目: 統合後に 7 文書を grade し直す             | オーケストレーター | done | 2026-12-21 にオーケストレーターが実施（直した 8 文書で pass 6・needs-work 2）。下の「3 回目のオーケストレーターの確かめと grade」のとおり         |
+| 18  | 4 回目: 仕入の仕訳を範囲に入れ、波及する文書を直す | BA                 | done | 14 文書を直した。件数・合計・例は「4 回目」の記録のとおり                                                                                         |
+| 19  | 4 回目: 移行計画を作り、CDFD から移行を外す        | BA                 | done | `mip-index` を新規に作り、廃止する 2 文書の中身を移行計画とデータ移行設計へ移した                                                                 |
+| 20  | 4 回目: サイドバー・参照・整形の確かめ             | BA                 | done | 残る 17 文書とサイドバーに廃止した ID と古い参照が無い。lint・schema・d2 と `docs:build` は親の runner の検査を正とする                           |
+| 21  | 4 回目: 廃止した 2 文書を `git rm` で消す          | オーケストレーター | done | オーケストレーターが cli の作業場所で消した。再開した executor が、ファイルと参照が残っていないことを確かめた                                     |
+| 22  | 4 回目: 統合後に変わった文書を grade する          | オーケストレーター | open | 実 agent CLI と使用枠を要する統合後の作業。executor からは起動しない                                                                              |
 
 ## 5. 対応結果
 
@@ -231,11 +236,11 @@ specdojo:
 すべて `cli:docs/ja/specdojo/samples/` の直下に、`kinuya-accounting-<型の名前と対象>-sample.md`、ID は `specdojo:` とファイル名の拡張子以外、status は draft で置いた。サイドバーの群も同じ順に直した。
 
 1. prj: [[specdojo:kinuya-accounting-prj-overview-sample|概要]] → [[specdojo:kinuya-accounting-prj-scope-sample|スコープ]] → [[specdojo:kinuya-accounting-prj-success-criteria-and-acceptance-criteria-sample|成功基準と受入条件]]。
-2. CDFD（D2）: [[specdojo:kinuya-accounting-cdfd-overview-sample|全体概要]] → [[specdojo:kinuya-accounting-cdfd-bridge-sample|橋渡し]] → [[specdojo:kinuya-accounting-cdfd-migration-sample|移行]]。
+2. CDFD（D2）: [[specdojo:kinuya-accounting-cdfd-overview-sample|全体概要]] → [[specdojo:kinuya-accounting-cdfd-bridge-sample|橋渡し]] → 移行（`specdojo:kinuya-accounting-cdfd-migration-sample`、4 回目で廃止）。
 3. 月次の仕訳ファイル: [[specdojo:kinuya-accounting-br-journal-mapping-sample|BR 仕訳への変換]]、[[specdojo:kinuya-accounting-br-monthly-import-content-sample|BR 取り込みに含める仕訳]]、[[specdojo:kinuya-accounting-bps-monthly-journal-file-sample|BPS]]、[[specdojo:kinuya-accounting-bes-journal-file-issued-sample|BES]]。
 4. 取り込みの照合: [[specdojo:kinuya-accounting-bps-import-reconciliation-sample|BPS]]、[[specdojo:kinuya-accounting-bes-import-reconciled-sample|BES]]。
 5. 税理士への月次の確認資料（CH-01）: [[specdojo:kinuya-accounting-br-receivable-check-sample|BR]]、[[specdojo:kinuya-accounting-bps-advisor-report-sample|BPS]]、[[specdojo:kinuya-accounting-bes-advisor-report-sent-sample|BES]]。
-6. 開始残高の移行: [[specdojo:kinuya-accounting-bps-opening-balance-sample|BPS]]、[[specdojo:kinuya-accounting-dmd-opening-balance-sample|データ移行設計]]。
+6. 開始残高の移行: BPS（`specdojo:kinuya-accounting-bps-opening-balance-sample`、4 回目で廃止）、[[specdojo:kinuya-accounting-dmd-opening-balance-sample|データ移行設計]]。
 7. [[specdojo:kinuya-accounting-bac-sample|業務受入条件]]（BAC-01〜BAC-08）。
 
 1 回目だけにあった 13 文書（`kinuya-accounting-cdfd-sample` と、`br`・`bps`・`bes` の `daily`・`monthly`・`annual`・`export`）は、2 回目の一式で置き換えた。executor の sandbox で消せなかったため、オーケストレーターが cli の作業場所で `git rm` した。再開した executor が、残った文書・サイドバー・本個票に消した ID への wikilink が無いことを確かめた。名前の変わらない 5 文書（prj 3・`cdfd-overview`・`bac`）は上書きした。
@@ -328,6 +333,83 @@ CHANGELOG に書く事項は 2 回目の文案のままでよい。3 回目は�
 - 数値を突き合わせた: 仮の元入金 528,400 − 61,000 = 467,400 円、確定 678,400 − 61,000 = 617,400 円、締めごとに違う例の登録件数 42 + 1 − 2 = 41 件、つけ残高 22,800 + 12,000 − 9,600 = 25,200 円。
 
 3 回目のオーケストレーターの確かめと grade（2026-12-21）: opus の executor が 1 回で通り、needs-work の 7 文書と、参照を合わせた bps-monthly-journal-file を直した。dmd の元入金の式は変えず、意味が読み違えられない一文に直した。親の検証は通り、cli の develop に --no-ff で取り込んだ。直した 8 文書の grade（run-id kinuya-samples-grade-r3-1221、cdfd-overview は出力が読めず単独で kinuya-cdfd-overview-r3b-1221）: pass 6（bac 84、bps-advisor-report 98、bps-import-reconciliation 94、bps-monthly-journal-file 95、dmd-opening-balance 91、prj-scope 96）、needs-work 2（br-journal-mapping 82、cdfd-overview 71）。18 文書では pass 16・needs-work 2。br-journal-mapping の major 2 件（現金過不足の範囲と異常値、税区分の未決）は採点の誤りと判断した。本文の入力の表と X-03・X-04・J-06 で範囲と異常値を定め、税区分は対応表に無ければ止める業務ルールで未決ではない。cdfd-overview の major 2 件（領域表を正本とする説明の繰り返し、D2 の sequence_diagram と凡例の記法ルールの不一致）は中身の指摘で、残っている。
+
+### 4 回目: 直した文書と理由
+
+indie の 2 つの判断（仕入の仕訳を範囲に入れる、帳簿の移行を CDFD に含めず移行計画に置く）を反映した。文書は、2 文書の廃止と 1 文書の追加で 18 から 17 になる。status はすべて draft のままで、型と今の sample は変えていない。きぬやの販売管理の全体概要は、日次締め記録と仕入記録の項目を確かめるためだけに読んだ。
+
+| 文書                                                                                                                                                                                                                                                                                                                                       | 直した点と理由                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [[specdojo:kinuya-accounting-mip-index-sample\|移行計画]]（新規）                                                                                                                                                                                                                                                                          | 方式・時期・対象と対象外・成功条件（MC-01〜MC-03）・判定点（GO1〜GO3）・戻し方・移行後の見守り。項目ごとの対応と検証はデータ移行設計を参照する                                                                                                     |
+| `specdojo:kinuya-accounting-cdfd-migration-sample`・`specdojo:kinuya-accounting-bps-opening-balance-sample`（廃止）                                                                                                                                                                                                                        | 担当・判定点・例外の止め方と再開は移行計画へ、確認日と会計年度の前提・照合の順・入れ誤りの例はデータ移行設計へ移した。ファイルはオーケストレーターが `git rm` で消した                                                                             |
+| [[specdojo:kinuya-accounting-prj-overview-sample\|概要]]・[[specdojo:kinuya-accounting-prj-scope-sample\|スコープ]]・[[specdojo:kinuya-accounting-prj-success-criteria-and-acceptance-criteria-sample\|成功基準と受入条件]]                                                                                                                | 仕入を対象に入れ、「仕入・経費は販売管理の外」という誤った理由を消した。対象外を、問屋への支払・問屋ごとの買掛金の照合・経費に分け、理由を書いた。「売上側」を「売上と仕入」に直した                                                               |
+| [[specdojo:kinuya-accounting-cdfd-overview-sample\|CDFD 全体概要]]                                                                                                                                                                                                                                                                         | 移行の領域・手書きの帳面・移行の記録を外し、`P-05` 勘定科目対応表の見直しを足した。3 回目の major 2 件を直した（正本の説明を章の冒頭の一度にまとめた。凡例を図の種類ごとの記法ルールに結び、使わない六角形を外し、使う線をすべて見本と表に載せた） |
+| [[specdojo:kinuya-accounting-cdfd-bridge-sample\|CDFD 橋渡し]]                                                                                                                                                                                                                                                                             | `P-05-01`（担当・起動・完了・再開）、図 5.4、例外 E-05-01 を足し、E-01-02・E-02-01 の渡し先を `P-05-01` にした。グループ外への委譲は無しになった                                                                                                   |
+| [[specdojo:kinuya-accounting-br-journal-mapping-sample\|BR 仕訳への変換]]・[[specdojo:kinuya-accounting-br-monthly-import-content-sample\|BR 取り込みに含める仕訳]]・[[specdojo:kinuya-accounting-br-receivable-check-sample\|BR つけ残高の照合]]                                                                                          | 区分「仕入」（仕入高 / 買掛金）を足し、欠けた値（J-04）・現金払い（J-08）・訂正（K-03）の例を仕入で確かめられるようにした。つけ残高の照合は、買掛金を対象外と書き、開始残高の参照先をデータ移行設計に替えた                                        |
+| [[specdojo:kinuya-accounting-bps-monthly-journal-file-sample\|BPS 月次の仕訳ファイル]]・[[specdojo:kinuya-accounting-bps-import-reconciliation-sample\|BPS 取り込みの照合]]・[[specdojo:kinuya-accounting-bps-advisor-report-sample\|BPS 確認資料]]・[[specdojo:kinuya-accounting-bes-journal-file-issued-sample\|BES ファイルを確定した]] | 確定の前に仕入高も販売管理の仕入額と照らす。科目が足りないときの渡し先を `P-05-01` にした。例の件数と合計を計算し直した                                                                                                                            |
+| [[specdojo:kinuya-accounting-dmd-opening-balance-sample\|データ移行設計]]                                                                                                                                                                                                                                                                  | 上位を移行計画に替え、勘定科目を 10 件（仕入高・買掛金を足し、重なりを除く）、買掛金を 12 月 31 日までの入荷分とした                                                                                                                               |
+| [[specdojo:kinuya-accounting-bac-sample\|BAC]]                                                                                                                                                                                                                                                                                             | BAC-01〜BAC-05・BAC-08 の期待値を直し、BAC-05 に見直しの後の再開を足した。BAC-06 の根拠を移行計画とデータ移行設計へ付け替えた                                                                                                                      |
+| `cli:packages/docs-site/.vitepress/sidebar-config.ts`                                                                                                                                                                                                                                                                                      | 「CDFD（移行）」を外し、群「帳簿の移行」を移行計画 → データ移行設計の順にした                                                                                                                                                                      |
+
+BES の「月次の取り込みを照合した」「月次の確認資料を税理士へ渡した」は、区分にも移行にも触れておらず、直していない。
+
+### 4 回目: 決めたこと
+
+- **領域 ID**: 外した領域の番号は欠番にし、`P-04` は変えず、新しい領域は `P-05` にした。全体概要の rulebook が、同じ責務なら ID を保つと定めているため。全体概要に「振り直さず、番号の並びに意味を持たせない」と書いた。
+- **グループが 1 つの CDFD**: 全体概要は橋渡しと外（外部主体・データストア）の境界と共通の凡例、橋渡しの CDFD は中のプロセス・順序・例外を定める。税理士への確認資料を別のグループにする案は、同じ取り込み記録を引き継ぐ業務を 2 文書に割るため採らなかった。
+- **対応の無い科目**: `P-05` は、固有の起点（見つかった）・成果（確認日の付いた対応）・更新する正本（勘定科目対応表）を持つため、独立した領域にした。最初のそろえは移行計画のフェーズ 1 で行う。
+- **年末の境目**: 2026 年 12 月 31 日までの入荷の未払は開始残高、2027 年 1 月 1 日以降の入荷は月次の仕訳とし、重ねない。
+- _ASSUMPTION_: 返品・値引きは、販売管理で元の入荷日の仕入額を直し、締めの新しい版になると置いた。店主が 2026 年 12 月に確かめる前提として、BR のメモに残した。
+
+### 4 回目: 金額の例の前と後
+
+| 項目                         | 前                                         | 後                                                                              |
+| ---------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------- |
+| 1 月の仕入                   | なし                                       | 330,000 円（8 日）                                                              |
+| 1 月分のファイル             | 42 件、501,680 円                          | 50 件、831,680 円（501,680 + 330,000）                                          |
+| 販売管理と照らす合計         | 売上高 492,000 円                          | 売上高 492,000 円、仕入高 330,000 円                                            |
+| 二度取り込んだときの登録件数 | 84 件                                      | 100 件                                                                          |
+| 締めごとに違う例の登録件数   | 41 件（42 + 1 − 2）                        | 48 件（50 + 1 − 3）                                                             |
+| J-01（1/5 の締め）           | 4 件、20,430 円                            | 5 件、56,430 円（仕入 36,000 円）                                               |
+| 1/20 の訂正                  | 打ち消し 2 件・版2 の 2 件、売上高 −500 円 | 打ち消し 3 件・版2 の 3 件、売上高 −500 円、仕入高 −3,000 円（45,000 → 42,000） |
+| 勘定科目のそろえ             | 9 件、約 45 分                             | 10 件、約 50 分                                                                 |
+
+つけ残高（25,800 円・25,200 円）と開始残高（仮の元入金 467,400 円、確定 617,400 円、資産の合計 678,400 円）は、仕入の影響を受けないため変えていない。
+
+### 4 回目: 横断確認の結果
+
+- **古い参照**: 残る 17 文書とサイドバーを検索し、廃止した 2 文書の ID、「移行グループ」、「P-03」、前の件数と合計（42 件・84 件・41 件・501,680 円）、「売上側」が無いことを確かめた。2 文書のファイルを消した後にも検索し直し、`samples/` のきぬやの会計の文書が 17 件だけで、cli の文書・サイドバー・テストに 2 文書の ID が無いことを確かめた（索引 `.specdojo/doc-index.json` に残る古い項目は、runner が統合の前に作り直す）。
+- **参照先**: 17 文書の間の `specdojo:kinuya-accounting-…` の参照は、すべて 17 文書のどれかを指す。本個票の廃止した 2 文書へのリンクは、ID のインラインコードに替えた。
+- **区分**: 現金売上・つけ売上・つけの入金・仕入・現金過不足が、スコープ・CDFD 全体概要・BR・データ移行設計・BAC でそろう。
+- **追跡**: 仕入は、BV-01 → `P-01` → M-02 → S-04 → AC-01 → BAC-01・BAC-03・BAC-04 とつながる。帳簿の移行は、BV-02 → AC-04 → MC-01〜MC-03 → データ移行設計の手順と検証 → BAC-06 とつながる。
+
+### 4 回目: 型で迷った点・型の不足
+
+型は直していない。G-16・G-17 が、移行を CDFD に入れた原因である。
+
+| ID   | 型                         | 内容・次のアクション                                                                                                                                                                                                                                                                     |
+| ---- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G-16 | CDFD 概要・CDFD 詳細       | 適用範囲の書き方に、くり返す業務だけを対象とし、移行・初期設定のような一度きりの作業を外すという説明が無い。独立領域の条件（固有の起点と成果、区別できる入出力とストア）は移行も満たすため、領域にしてしまう。対象外の例に「一度きりの移行（`mip-index`・`dmd-<term>` に任せる）」を足す |
+| G-17 | BPS・CDFD 詳細・DMD        | BPS の rulebook にも移行の扱いが無く、DMD は手順の流れと例外を書く場所が薄い。このため開始残高の移行を BPS で補い、続けて CDFD にも置いた。移行の手順・例外は DMD と `mip-index` に書き、BPS を作らないという分担を示す                                                                  |
+| G-18 | CDFD 概要                  | グループが一つの場合の扱いが無い。全体概要の代表ノードが一つになり、詳細との役割の分け方を自分で決めた。小さなプロダクトで全体概要と詳細を分ける基準を足す                                                                                                                               |
+| G-19 | CDFD 概要                  | G-13 の続き。領域を外したときの欠番の扱いと、見出し・代表ノードの範囲の書き方が無い。「`P-01`〜`P-02`、`P-04`〜`P-05`」とした                                                                                                                                                            |
+| G-20 | CDFD 概要・D2 シーケンス図 | 凡例の見本の図は一つだが、起点イベントの線はシーケンス図だけで使う。全体概要の図に無い線が凡例に載るため、表に「使う図」の列を足した。凡例の表の標準の列を決める                                                                                                                         |
+| G-21 | MIP                        | recipe と template が無く、9 章の書き出しを rulebook の表だけから起こした。下流の `mtp`・`cop`・`otp` を作らない小さな移行の書き方も無い。作らない理由を本書に書く形にした                                                                                                               |
+
+### 4 回目: 検証結果
+
+- cli の直した 15 文書と本個票を prettier で整形し、新しい移行計画と CDFD 2 文書に markdownlint をかけて指摘が無いことを確かめた。
+- cli の `npm run lint:md`・`npm run lint:fm`・`npm run validate:schema`・`npm run lint:d2` と `docs:build` は、親の検証の結果を正とする。
+- 最初の親の検証では、廃止した 2 文書のファイルが残っていたため、サイドバーの網羅を確かめる `sidebar-kata.test.ts` が落ちた。削除の後に `sidebar-kata.test.ts` と `sidebar-config.test.ts` が通ることを、オーケストレーターが確かめた。
+
+### 4 回目: CHANGELOG に書く事項
+
+区分: Changed。文案（2 回目の文案と置き換える）: 「通しの例『きぬやの会計』を作り直した。販売管理の締めの結果（売上・つけ・仕入・現金過不足）をクラウド会計サービスへ月ごとに渡す橋渡しを prj から BAC まで（CDFD は D2）で、手書きの帳面からの一度きりの移行を移行計画とデータ移行設計で示す、17 の draft sample である。」
+
+### 4 回目: 申し送り
+
+1. 統合の後に、変わった 15 文書を grade する。
+2. G-16〜G-21 を、型の改善の todo で扱う。
 
 ## 6. 関連ドキュメント
 

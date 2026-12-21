@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T12:16:17Z"
   due_on: "2026-12-26"
+  block_reason: "parent validation failed: cli:test-unit"
   derived_from:
     - PJR-R2SE
 ---

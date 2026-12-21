@@ -30,13 +30,13 @@ specdojo:
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                  |
+| ------------ | --------------------------------------------------------------------- |
+| スコープ     | docs-lint の規則、配布する pre-commit の入口、`result` の書く前の検査 |
+| スケジュール | 影響なし。効くのは次のリリースを導入した後                            |
+| コスト       | commit の待ちが約 30 ms 増える                                        |
+| 品質         | 文書サイトの組み立てを止める書き方を commit の前に止める              |
+| 関係者       | docs-lint を導入し、配布の pre-commit を使う利用者                    |
 
 ## 4. 対応方針
 
@@ -60,8 +60,41 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- docs-lint に markdownlint の独自の規則 `MD063`（`no-unbalanced-html-tags`）を足した。ファイル・行・該当のタグと、コードの書式で囲む直し方を示す。
+- 判定は、VitePress が使う HTML の切り出し方で Markdown を読み直し、Vue と同じ数え方でタグの開始と閉じをそろえて見る。
+- 配布する pre-commit の雛形（`cli:templates/lefthook/tools/specdojo-pre-commit.mjs`）は、`@specdojo/docs-lint` があれば `specdojo-docs-lint markdownlint` を使う。無ければ今までどおり `markdownlint-cli` を直接使う。
+- `result` の書く前の検査も、導入した `@specdojo/docs-lint` の独自の規則を読む。hook と同じ規則で、書く前に見つけるため。
+- docs-lint の README、文書編集ガイド、コマンドリファレンス、exec 運用ガイドを直した。
+
+### 5.2. 置き場の理由
+
+- 既にある remark の規則（`no-unescaped-angle-placeholder`）は `lint:fm` で動き、commit の hook からは呼ばれない。実在する HTML の名前は、閉じていなくても通す。
+- markdownlint の規則なら、`lint:md`・`lint:md:changed`・cli の hook に、保護された設定を変えずに入る。
+- `@vue/compiler-dom` を呼ぶ案は、docs-lint の `package.json` に依存を足す必要があるため採らなかった。代わりに、テストで同じ例を本物の VitePress と Vue にも渡し、判定が一致することを確かめる。
+
+### 5.3. 確認結果
+
+- 全件: prj-0001 のリポジトリの `docs/` 9,176 件（うち実行記録の配下 6,968 件）と cli の `docs/` 666 件で、誤って止めるものは 0 件。本物の VitePress と Vue の結果とすべて一致した。
+- 修正前の PJR-2SHA（98 行目）と PJR-ANGJ（81 行目）の個票を、どちらも `MD063` で見つけた。
+- 時間（5 回の中央値。`markdownlint-cli` の直接実行 → 新しい入口）: 1 件 116 → 145 ms、20 件 145 → 178 ms、200 件 462 → 612 ms。
+- `{{ }}` の中身と、属性の誤りは対象にしていない。
+
+### 5.4. 申し送り
+
+- このリポジトリで効くのは、新しい `specdojo` と `@specdojo/docs-lint` をリリースして導入し、`tools/specdojo-pre-commit.mjs` を配布物から更新した後になる。このファイルは配布の写しなので、ここでは直していない。
+- リリースでは `cli:packages/docs-lint/package.json` の版を上げる（保護された設定のため変えていない）。
+- `@specdojo/docs-lint` を入れていない利用者の hook では、`MD063` は動かない。
+- 新しい hook では、`lint:md` だけにあった `MD061` と `MD062` も commit の時に効く。
+
+CHANGELOG に書く事項:
+
+- docs-lint に `MD063`（`no-unbalanced-html-tags`）を足し、文書サイトの組み立てを止める HTML のタグを `lint:md` で見つける。
+- 配布する pre-commit は、`@specdojo/docs-lint` があれば独自の規則（`MD061`・`MD062`・`MD063`）も流す。効かせるには `tools/specdojo-pre-commit.mjs` を更新する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-r9dv-after-0-19-1-followup|PJR-R9DV]]
+- [[prj-0001:pjr-zpt3-lint-docs-site-breaking-markdown|PJR-ZPT3（MD062 の追加）]]
+- [[specdojo:docs-editing-guide|文書編集ガイド]]

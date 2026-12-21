@@ -1,0 +1,21 @@
+設定の `output_locale` を `en` にすると、`trace specs` の対応表と検査の表示、`trace stale --report` の朝報告が英語で出るようになりました。完了条件はすべて満たしています。全件テストと lint は親の検証に任せました。
+
+- **日本語の出力**: 変更前の実装で期待値を作り、変更後も 1 文字も変わらないことをテストで確かめました。設定していない利用者の出力は変わりません。
+- **英語の出力**: ASCII だけのデータで作り、日本語が残らないことを確かめました。
+- **読み戻し**: 日本語で作った対応表を英語の設定で、またその逆でも作り直せます。
+- **検査**: `cli:src/trace/` を日本語の固定の文の検査の対象に入れました。
+- **文書**: 設定リファレンスとコマンドリファレンスを直し、個票に対応結果と「CHANGELOG に書く事項」を書きました。
+
+英語の設定でも日本語が出る場面が 1 つあります。以前の版の手書きの章が残っているときの案内では、前の文書にある日本語の見出しをそのまま引用します。利用者が該当の章を探せるようにするためです。
+
+主な変更ファイル:
+- `cli:src/trace/`（文の表は `messages/`）
+- `cli:tools/check-japanese-literals.mjs`
+- `cli:tests/src/trace/trace-locale.test.ts`
+- `cli:tests/fixtures/trace-locale/`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli:src/trace/ の固定の文を日本語と英語の表へ移し、設定の output_locale が en のとき trace specs の対応表と検査の表示、trace stale --report の朝報告を英語で書くようにした。日本語の出力は、変更前の実装で作った期待値と一致する。cli:src/trace/ を日本語の固定の文の検査の対象に加え、設定リファレンス、コマンドリファレンス、個票を更新した。","handoff":["以前の版が日本語だけで書いた章の見出しと表は、読み戻しの目印のため訳さず、`i18n-exempt` のコメントで検査から外した。英語の設定でも、手書きの章が残っているときの案内には、前の文書にある日本語の見出しが引用符の中に出る。","`trace specs` は、言語を選ぶために `.specdojo/specdojo.config.json` を読むようになった。ファイルが無ければ今までどおり日本語で動く。内容が不正なときは、ほかのコマンドと同じくエラーで止まる。","生成した対応表は、どちらの言語でも日本語の `trc-requirements-to-specs-rulebook` を指す。rulebook の英語版はこの項目の範囲の外。","要求→テストの対応表（`cli:src/test-docs/`）は対象のフォルダの外のため、日本語のまま残した。","CHANGELOG に書く事項（区分: 追加）: 設定の `output_locale` を `en` にすると、`specdojo trace specs` が作る要求→仕様の対応表と検査の表示、`specdojo trace stale --report` が書く朝報告も英語で書きます。設定していない場合の出力は変わりません（PJR-91DS）。"],"validations":[{"command":"npm run --prefix ../cli test:unit -- tests/src/trace tests/src/shared/message-catalogs.test.ts tests/tools/check-japanese-literals.test.ts","status":"passed","summary":"整形後に 7 ファイル、69 件が成功。日本語の期待値の一致、英語の出力に日本語が残らないこと、両方向の作り直し、文の表の鍵と値、日本語の固定の文の検査を含む。"},{"command":"npx prettier --write","status":"passed","summary":"変更した TypeScript、mjs、Markdown を整形した。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0。全カタログが OK。sample を宣言する rulebook が無いという WARN が出るが、今回変更していないファイルについてのもの。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない。個票の参照は wikilink とインラインコードだけで書いた。","reason":"project リポジトリの package.json に validate:history-links script がない。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

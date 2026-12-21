@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -42,17 +42,47 @@ specdojo:
 
 ## 4. 作業内容
 
-| No. | 作業                                                       | 担当               | 状態 | メモ                                 |
-| --- | ---------------------------------------------------------- | ------------------ | ---- | ------------------------------------ |
-| 1   | 公開の対象と順番、スクリプトの中からの承認を実装する       | DEV                | open |                                      |
-| 2   | テスト・`--help`・`CONTRIBUTING.md` を直す                 | DEV                | open |                                      |
-| 3   | 実物で確かめ、skill の文案を反映する                       | オーケストレーター | open | skill の反映は indie の承認の後      |
-| 4   | 次のリリースで、1 つのコマンドで最後まで進むことを確かめる | indie              | open | 2FA は実際の公開でしか確かめられない |
+| No. | 作業                                                       | 担当               | 状態 | メモ                                                                       |
+| --- | ---------------------------------------------------------- | ------------------ | ---- | -------------------------------------------------------------------------- |
+| 1   | 公開の対象と順番、スクリプトの中からの承認を実装する       | DEV                | done | `cli:tools/release/publish.mjs`・`publish.d.mts`                           |
+| 2   | テスト・`--help`・`CONTRIBUTING.md` を直す                 | DEV                | done | `cli:tests/tools/release-publish.test.ts` は 31 件が通過                   |
+| 3   | 実物で確かめ、skill の文案を反映する                       | オーケストレーター | open | executor は実行できない。skill は保護された設定で、反映は indie の承認の後 |
+| 4   | 次のリリースで、1 つのコマンドで最後まで進むことを確かめる | indie              | open | executor は実行できない。2FA は実際の公開でしか確かめられない              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 公開の対象に `@specdojo/update` を足した。`RELEASE_PACKAGES` の各 package に承認の組 `approvalGroup` を持たせ、update を 1、ほかを 2 とした。1 の組が npm の `latest` に反映されるまで、2 の組の承認へ進まない。
+- 段 7 で、package ごとに `npx -y npm@^11.15.0 stage approve <stage-id>` を端末の入出力をつないで起動する。先に `whoami` で login を確かめ、していなければ同じ端末で `login` を起動する。2FA の入力は npm が直接受け取り、スクリプトは読まない。
+- 承認の直前に `latest` を確かめ、反映済みの package は承認を呼ばない。承認・login の失敗、標準入力か標準出力が端末でない場合、stage の ID が取れない場合は、理由とコマンドを表示して反映を待つ。
+- `--dry-run` は承認の順番と予定のコマンドを表示する。`--help` と `cli:CONTRIBUTING.md` も合わせた。
+- 対象が 4 つになりうるため、タグの push を 3 つずつに分けた。GitHub は 1 回の push のタグが 3 つを超えると push のイベントを作らず、公開の workflow が起動しない（<https://support.circleci.com/hc/en-us/articles/360052198651-When-I-Push-4-or-More-Tags-in-a-Single-Push-No-CircleCI-Workflows-Are-Triggered> が GitHub の文書を引用している）。
+
+### 5.2. 残る点
+
+- 実際の `login`・`whoami`・`stage approve`・公開・タグの push は流していない。テストは外部コマンドを置き換えて確かめた。
+- 承認の後、`latest` に反映される前に止めて再開すると、承認のコマンドをもう一度起動する。すでに承認済みとして失敗しても、反映を待って続きへ進む（_ASSUMPTION_: npm は承認済みの stage の ID への再承認を失敗として返す）。
+
+### 5.3. skill の文案
+
+`.agents/skills/prj-0001-release/SKILL.md` の手順 9・10 を次に置き換える案。
+
+手順 9:
+
+> 利用者が `develop` で、端末から `node tools/release/publish.mjs --version <版> --body <PR本文ファイル>` を流す（段ごとの確認は `--yes` で省略でき、途中で止まっても同じコマンドで再開できる）。スクリプトは PR 作成・必須 CI 待機（CodeQL 等の止めない扱いの確認を除く）・merge commit でのマージ・版を上げた package（`@specdojo/update` を含む）の軽量タグ作成と push・公開 workflow の完了待機・npm の承認の起動までを進める。利用者は npm の login（していないときだけ）と 2FA の操作だけを行う。`@specdojo/update` が対象のときは先に承認し、`latest` に反映されてからほかの package の承認へ進むため、別にタグを打ったり待ったりしない。承認を起動できないときはスクリプトがコマンドを表示して反映を待つので、別の端末か npmjs.com で 2FA を通して承認する（2FA を迂回する token では 401 になる）。
+
+手順 10:
+
+> スクリプトは npm の `latest` 反映・`provenance`・GitHub Pages の deploy 完了までを確かめて終了する。続いて npm から入れた版での導入を確かめ、リリースの todo を `register close` で close する。あわせて、`specdojo-specdojo` の依存（`devDependencies` の `specdojo`）を新しい版に上げる todo を `register add` で起票する。
+
+手順 5 の「docs-lint に変更があれば、その版も上げる」も、「docs-lint・docs-site・update に変更があれば、その版も上げる」にする案とする。版を上げないと公開の対象に入らないためである。
+
+### 5.4. CHANGELOG に書く事項
+
+- なし（`tools/release/` と `CONTRIBUTING.md` は配布物に含まれない）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-5kry-release-publish-script]]: 公開のスクリプトを作った項目。2FA を迂回する token では承認できないことの記録。
+- [[prj-0001:pjr-556r-release-v0-19-0]]、[[prj-0001:pjr-angj-release-v0-19-1]]: `@specdojo/update` を別に公開したリリース。

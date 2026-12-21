@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-21T21:31:05Z"
   due_on: "2026-12-26"
-  conclusion: データ移行設計の recipe で、業務上の理由による除外を消してしまう確かめを直し、重なりを 1 か所にまとめた。
+  completed_at: "2026-12-21T22:38:18Z"
+  conclusion: 2 回目で、データ移行設計の recipe の変換ルールの確かめと、業務プロセス仕様の recipe の例外の範囲の再掲を直した。
 ---
 
 # PJR-ZGDC データ移行設計の recipe の、対象から外す条件を消してしまう確かめを直す

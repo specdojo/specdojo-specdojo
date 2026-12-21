@@ -1,0 +1,22 @@
+5 回目の完了条件に沿って、きぬやの会計の 17 文書と個票を直しました。文書の数・ID・status（draft）、型、サイドバー、これまでの例の件数と金額は変えていません。
+
+**7 つの食い違いの直し**
+- **締めの入力の範囲**: 前の月と前の会計年度を含む全締め日の最新の版を読むようにしました。仕訳ごとの登録回数で判定するため、判定例 K-01〜K-09 は規則から導けます。
+- **橋渡しの CDFD の入力**: 過去の月の訂正と未登録を読めるように、図・表・全体概要を直しました。
+- **0 件の月**: 「対象なし」として正常に終わります。取り込みへ進まず、確認資料も作りません。
+- **二重の登録だけの場合**: 打ち消しだけで完了とし、訂正だけ・両方の場合と分けました。
+- **年度外の訂正**: 打ち消しと訂正後の仕訳を、どちらもファイルに含めません。
+- **12 月分の不一致**: 同じ 12 月をもう一度判定し、直しが残っていないと確かめてから会計年度を切り替えます。元の規則だけでは成り立たなかったため、確定前の金額の照らし方と、照合前のファイルがあるときの扱いも直しました。
+- **開始残高の受入**: 年末の残高は AC-04 で 2 月 10 日まで、商品と元入金は新しい AC-07 で 3 月 29 日までに分けました。
+
+スコープで重なっていた除外の説明もまとめました。軽い指摘は 111 件のうち 80 件を直し、31 件は理由の種類ごとの件数を個票に残しました。
+
+prettier・markdownlint・`catalog validate` は通りました。残りの lint・schema・d2・テスト・`docs:build` は親の検証に任せます。
+
+作業用の `tmp/r2se/edit.mjs` は、削除が許可されず残っています。commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-R2SE の 5 回目として、7 つの食い違いとスコープの除外の再掲を直した。軽い指摘は 111 件のうち 80 件を直し、31 件は理由の種類ごとの件数を個票に残した。変更は cli のきぬやの会計の 17 文書（cli:docs/ja/specdojo/samples/kinuya-accounting-*-sample.md）と個票 1 件。文書の数・ID・status、型、サイドバー、既存の例の件数と金額は変えていない。","handoff":["統合の後に、オーケストレーターが変わった 17 文書を grade する。","型の側の原因 G-22〜G-27（BR の入力範囲の確かめ、次の周期が使えない境目、CDFD の 0 件での正常終了、成功基準の判定時期の分け方、凡例の章の要否、DMD で検証計画を省く条件）を、G-16〜G-21 と合わせて型の改善の todo で扱う。","受入条件に AC-07（商品と元入金の確定）、業務受入条件に BAC-09（12 月分の不一致を年度の切り替え前に直す）を足した。文書の数と ID は変えていないが、indie の確認のときに見てほしい。","CHANGELOG に書く事項は 4 回目の文案のままでよい。5 回目は未公開の sample の手直しである。","executor が作った作業用のファイル `tmp/r2se/edit.mjs` は、sandbox で削除が許可されず project の worktree に残っている。使っておらず、`tmp/` は commit の対象外である。"],"validations":[{"command":"npx prettier --write <cli のきぬやの会計の 17 文書と個票>","status":"passed","summary":"17 文書と個票を整形した。その後の本文の小さな置換 2 か所（BES 取り込みを照合した）は表の外である"},{"command":"npx markdownlint <cli のきぬやの会計の 17 文書と個票>","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。既存の参照先の警告と、きぬやの会計の sample が rulebook の `sample` 欄に無いという従来どおりの警告だけが出た"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行対象の script が無い","reason":"project の package.json に `validate:history-links` script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

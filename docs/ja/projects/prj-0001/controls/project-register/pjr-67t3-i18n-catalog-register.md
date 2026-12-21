@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-67t3-i18n-catalog-register
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T22:08:53Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T22:50:07Z"
+  conclusion: 成果物カタログと登録簿の文書・画面の表示を、設定の output_locale で英語でも作れるようにした。
   derived_from:
     - PJR-C0HH
 ---

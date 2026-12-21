@@ -30,7 +30,12 @@ orchestrator と devcontainer の画面の表示・注意の文を言語ごと�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 対象: `cli:src/orchestrator/` と `cli:src/devcontainer/`。利用者に見える日本語の固定の文（画面の表示とエラー、`orchestrator brief` の注意の文、`orchestrator handoff` が起票する項目に CLI が付ける文、生成する設定や文書の見出し）を、土台の項目（PJR-W0V1）で作った表へ移し、英語の表を作る。
+- agent への指示の文は範囲の外とし、日本語のまま残す（PJR-BRCG の決定）。`orchestrator attach` が会話に入れる合図（`[specdojo]` で始まる行）や、起動時に agent へ渡す指示もこれに当たる。どれを外したかを対応結果に書く。
+- `orchestrator brief --format json` の項目名と値の形（`stage`・`cautions` の `kind` など）は変えない。人が読む説明の文だけを対象にする。
+- 英語の設定で `orchestrator brief`・`orchestrator handoff --dry-run` などを代表して流し、画面の表示に日本語の固定の文が残らないことをテストで固定する。日本語の出力は、変える前の実装で作った期待値と変わらないことをテストで確かめる。
+- 移し終えたフォルダを、日本語の固定の文の検査の対象に入れる。範囲が 1 日の run に収まらないと分かったら、移し終えたフォルダだけを検査の対象に入れ、残りを申し送りに書いて完了としてよい。
+- typecheck・lint（ESLint は、新しく足したテストのファイルも含めて流す。型にしか使わない import は `import type` にする）・関係する単体テストを流す。全件のテストは親の検証で確かめるので、流せないことだけを理由に incomplete にしない。報告の validations では、全件のテストを `not_applicable` とし、理由に「親の検証が流す」と書く（`not_run` は runner が失敗と扱う）。
 
 ## 4. 作業内容
 

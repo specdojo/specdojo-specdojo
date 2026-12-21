@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-f1wq-attach-limit-screen-record
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T22:17:28Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T22:36:29Z"
+  conclusion: attach の状態ファイルに、利用上限の表示・リセットの時刻・合図を入れなかった理由と、上限と読めなかった画面の末尾を残すようにした。
 ---
 
 # PJR-F1WQ 利用上限で再開の合図を入れなかった理由を、attach の状態ファイルに残す

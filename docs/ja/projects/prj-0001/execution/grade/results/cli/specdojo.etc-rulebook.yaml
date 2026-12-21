@@ -5,15 +5,15 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/etc-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 96
-graded_at: "2026-12-19T23:41:12.250Z"
-graded_by: sonnet-review-executor
-content_hash: 6af7f444930d15dcfe22cb26f2eff39e1d206cc4c747075ca8cfef8fd93bd0f9
+score: 91
+graded_at: "2026-12-21T14:05:21.014Z"
+graded_by: opus-review-executor
+content_hash: 3496b1664ff909bce0793f74aa35d1eef4f05bb744031322cfd77afac18d0c4a
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -23,11 +23,11 @@ categories:
   usability:
     score: 92
   implementation:
-    score: 88
+    score: 75
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -69,8 +69,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -112,7 +112,7 @@ findings:
     rule: vp-dev-implementation-readiness
     line: 48
     anchor: "- ファイル名は `etc-<term>.md` を基本とし、成果物カタログの宣言に合わせる（例: `etc-010-外部結合テストカタログ-決済ゲートウェイ.md`）。表示名は H1 に日本語で書いてよい。"
-    quote: "例: `etc-010-外部結合テストカタログ-決済ゲートウェイ.md`"
+    quote: etc-010-外部結合テストカタログ-決済ゲートウェイ.md
     message: >-
       ファイル名は「`etc-＜term＞.md` を基本とし、成果物カタログの宣言に合わせる」と正本を示したことで前回より改善したが、例の `etc-010-外部結合テストカタログ-決済ゲートウェイ.md` が基本形
       `etc-＜term＞.md` とも `id` の例 `etc-payment-gateway` とも異なり、番号部 `010`
@@ -133,6 +133,42 @@ findings:
     message_ja: 「実行結果のサマリ」に書く内容が「件数と該当するテスト」だけで、区分（自動化したテスト／自動化しないテストのケース）と結果（`passed`・`failed`・`skipped`・`未実行`・`未実施`）ごとの件数の表という形が定められていないため、生成のコマンドの実装で出力を一意に決められるよう、サマリの表の行と列を「本文要件」に定義する必要がある。
   - id: F003
     severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 87
+    anchor: "| 結果         | レポートの `passed`・`failed`・`skipped`。レポートにないテストは `未実行`              |"
+    quote: レポートの `passed`・`failed`・`skipped`。レポートにないテストは `未実行`
+    message: >-
+      「結果」列の値を `passed`・`failed`・`skipped`・`未実行` に限っているが、生成のコマンドは Playwright の再実行で通ったテストを `flaky` と出力し、自動化しないケースでも
+      `判定保留` を集計するため、両方の値と確認時の扱いを列の定義と「生成の手順」の確認対象に加える必要がある。
+    message_ja: >-
+      「結果」列の値を `passed`・`failed`・`skipped`・`未実行` に限っているが、生成のコマンドは Playwright の再実行で通ったテストを `flaky` と出力し、自動化しないケースでも
+      `判定保留` を集計するため、両方の値と確認時の扱いを列の定義と「生成の手順」の確認対象に加える必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 105
+    anchor: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。"
+    quote: コマンドリファレンスの `test-docs` を正本とする
+    message: >-
+      本書の手順が使う `kind` のない設定は、コマンドリファレンスで非推奨の旧形式とされ 0.21.0 以降の版で外す予定だが、本書は参照先を `test-docs`
+      とだけ書き廃止の予定に触れないため、参照先を「旧形式の設定（非推奨）」と明示し、廃止後は再生成できなくなることと手で書いた章を人が移す必要があることを書き添える必要がある。
+    message_ja: >-
+      本書の手順が使う `kind` のない設定は、コマンドリファレンスで非推奨の旧形式とされ 0.21.0 以降の版で外す予定だが、本書は参照先を `test-docs`
+      とだけ書き廃止の予定に触れないため、参照先を「旧形式の設定（非推奨）」と明示し、廃止後は再生成できなくなることと手で書いた章を人が移す必要があることを書き添える必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 16
+    anchor: "- _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。ready 化前に解消する。"
+    quote: "`recipe`・`template` の要否は未判断である"
+    message: >-
+      Frontmatter は `recipe`・`template` を `not-needed`、`status` を `deprecated` と確定しているのに、本文は両者の要否を未判断とし「ready
+      化前に解消する」と書いており、非推奨で ready 化の予定がない現状と矛盾するため、この未決事項を削除するか、作らないと決まったことに書き換える必要がある。
+    message_ja: >-
+      Frontmatter は `recipe`・`template` を `not-needed`、`status` を `deprecated` と確定しているのに、本文は両者の要否を未判断とし「ready
+      化前に解消する」と書いており、非推奨で ready 化の予定がない現状と矛盾するため、この未決事項を削除するか、作らないと決まったことに書き換える必要がある。
+  - id: F006
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 126
     anchor: >-
@@ -147,12 +183,12 @@ findings:
       「自動化しないテストのケース」の良い例が `et-receipt-print-manual-010` を「用紙を抜く物理操作が要る」ケースとしているが、対応 sample では manual-010
       は紙面の目視のケースで用紙切れは manual-020 であり、同じ節の良い例（本文115行目）のレポートのパス `reports/et/receipt-print.json` も sample の
       `reports/et/receipt-print-junit.xml` と異なるため、rulebook の例を sample の完成例に合わせる必要がある。
-  - id: F004
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
     line: 105
     anchor: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。"
-    quote: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別"
+    quote: "`specdojo test-docs generate` で生成する。設定の項目"
     message: >-
       「生成の手順」は `specdojo test-docs generate` で生成すると定めているが、対応 sample の「生成の前提」は生成の手段を「rulebook
       の『生成の手順』による手作業（生成のコマンドは未実装）」としており、コマンドが実装済みの現状と食い違うため、sample の生成の手段をコマンドに合わせる（外部 ID と実行運用メモだけを手作業で補う旨を含む）よう
@@ -161,35 +197,51 @@ findings:
       「生成の手順」は `specdojo test-docs generate` で生成すると定めているが、対応 sample の「生成の前提」は生成の手段を「rulebook
       の『生成の手順』による手作業（生成のコマンドは未実装）」としており、コマンドが実装済みの現状と食い違うため、sample の生成の手段をコマンドに合わせる（外部 ID と実行運用メモだけを手作業で補う旨を含む）よう
       rulebook と sample を揃える必要がある。
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-kata-conformance
     line: 47
     anchor: >-
       - `id` は `etc-<term>`（kebab-case。例: `etc-payment-gateway`）とする。`<term>` は `etc-index` の対象の表の行と一致させ、表にない term
       の文書は生成しない。
-    quote: "`id` は `etc-<term>`（kebab-case。例: `etc-payment-gateway`）とする。"
+    quote: "（kebab-case。例: `etc-payment-gateway`）とする"
     message: >-
       `id` を一律に `etc-＜term＞` としているが、ID・ファイル命名標準と `etc-index-rulebook` はプロジェクト文書の正規 ID を `＜project-id＞:etc-＜term＞`
       とするため、`etc-＜term＞` は local_id であることを明示し、プロジェクト文書とプロダクト文書の正規 ID の区分を参照または記載する必要がある。
     message_ja: >-
       `id` を一律に `etc-＜term＞` としているが、ID・ファイル命名標準と `etc-index-rulebook` はプロジェクト文書の正規 ID を `＜project-id＞:etc-＜term＞`
       とするため、`etc-＜term＞` は local_id であることを明示し、プロジェクト文書とプロダクト文書の正規 ID の区分を参照または記載する必要がある。
-  - id: F006
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 7
     anchor: 外部結合テストカタログの対象別 `etc-<term>` を、テストコードとテストのレポートから生成するビューとして示す形式と、手で書く自動化しないテストのケース・実行運用メモの基準を定めます。
-    quote: 手で書く自動化しないテストのケース・実行運用メモの基準を定めます。
+    quote: 手で書く自動化しないテストのケース・実行運用メモの基準を定めます
     message: >-
       前回指摘した「推奨 Frontmatter
       項目」「本文要件」の敬体は常体に直って解消したが、導入文だけ「〜基準を定めます。」と敬体が残り本文の常体と混在しているため、「定める。」に統一する必要がある（残る箇所が導入文1か所に限られるため minor とする）。
     message_ja: >-
       前回指摘した「推奨 Frontmatter
       項目」「本文要件」の敬体は常体に直って解消したが、導入文だけ「〜基準を定めます。」と敬体が残り本文の常体と混在しているため、「定める。」に統一する必要がある（残る箇所が導入文1か所に限られるため minor とする）。
+  - id: F010
+    severity: minor
+    rule: vp-ops-operability
+    line: 111
+    anchor: 5. CI では `--check` を付けて実行し、コミットした文書が生成した結果と違えば（`outdated`）失敗させる。
+    quote: CI では `--check` を付けて実行し
+    message: >-
+      「生成の手順」は CI で `—check` を付けて実行するとだけ書くが、「全体方針」では外部 ID と実行運用メモを手作業で戻す間は etc の段を `—check` から外すと定めており、手順だけに従うと CI
+      が失敗し実行運用メモも失われるため、生成後に手作業で補う段と `—check` の例外を手順に加えるか、全体方針の該当項目への参照を置く必要がある。
+    message_ja: >-
+      「生成の手順」は CI で `—check` を付けて実行するとだけ書くが、「全体方針」では外部 ID と実行運用メモを手作業で戻す間は etc の段を `—check` から外すと定めており、手順だけに従うと CI
+      が失敗し実行運用メモも失われるため、生成後に手作業で補う段と `—check` の例外を手順に加えるか、全体方針の該当項目への参照を置く必要がある。
+previous_findings:
+  shown: 6
+  restated: 6
+  dropped: 0
 size_metrics:
   characters: 5542
-  previous_characters: 5232
-  growth_ratio: 1.06
+  previous_characters: 5542
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

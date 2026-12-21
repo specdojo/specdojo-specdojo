@@ -5,27 +5,27 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/cop-index-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-19T23:39:58.611Z"
-graded_by: sonnet-review-executor
-content_hash: 01c16b651b672a0ca6932fb2aa35fe7e4d2810a02e572f85d0b7362533575e72
+score: 94
+graded_at: "2026-12-21T14:04:07.702Z"
+graded_by: opus-review-executor
+content_hash: fa2cda0c7f7c54a3577fba3ce9d15370416680f2b76a3d3d784c66b725d6c265
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 83
   consistency:
     score: 100
 viewpoints:
@@ -45,8 +45,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-control-reporting:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-business-value:
     level: 4
     score: 100
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
@@ -101,22 +101,64 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-pm-control-reporting
+    line: 11
+    anchor: >-
+      - **当日の決定と課題の引き継ぎ**: GO/NO-GO
+      の判定結果とロールバックの発動は決定記録（`pm-decision-log`）へ、当日の障害と積み残しは課題管理簿（`pm-issue-log`）へ、各判定点の判断者が切替の終了報告までに転記する。本書には転記先の登録簿を書き、判定結果は書き足さない。
+    quote: 決定記録（`pm-decision-log`）へ、当日の障害と積み残しは課題管理簿（`pm-issue-log`）へ
+    message: >-
+      判定結果と障害の転記先を `pm-decision-log`・`pm-issue-log`
+      としているが、ドキュメントメタ情報標準では両者は個票から再生成される閲覧用ビューで、直接書き込みは禁止されている。文字どおり書き込むと再生成で当日の記録が失われるため、`cop-rulebook` と同様に、登録簿の
+      decision 個票・issue 個票へ起票し、両ログはその集約先であると書き分ける。
+    message_ja: >-
+      判定結果と障害の転記先を `pm-decision-log`・`pm-issue-log`
+      としているが、ドキュメントメタ情報標準では両者は個票から再生成される閲覧用ビューで、直接書き込みは禁止されている。文字どおり書き込むと再生成で当日の記録が失われるため、`cop-rulebook` と同様に、登録簿の
+      decision 個票・issue 個票へ起票し、両ログはその集約先であると書き分ける。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 38
+    anchor: "| `specdojo.based_on` | 切替判断に直接使った作成済み成果物の ID | 任意 | 切替判断に直接使った作成済み成果物だけを記載する |"
+    quote: 切替判断に直接使った作成済み成果物だけを記載する
+    message: >-
+      `specdojo.based_on` の行は、値の列と説明の列が「切替判断に直接使った作成済み成果物」という同じ内容を言い直している。説明を `-` にするか、`mip-index`・`dmd-*`・`mtp-*`
+      などの具体例に置き換えれば、判断情報を失わずに重複を除ける。
+    message_ja: >-
+      `specdojo.based_on` の行は、値の列と説明の列が「切替判断に直接使った作成済み成果物」という同じ内容を言い直している。説明を `-` にするか、`mip-index`・`dmd-*`・`mtp-*`
+      などの具体例に置き換えれば、判断情報を失わずに重複を除ける。
+  - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 65
+    anchor: "- **判断基準**: 判定点の時刻・条件・失敗時の扱いが、タイムラインと判定ポイントの表で一致していること。"
+    quote: 判定点の時刻・条件・失敗時の扱いが、タイムラインと判定ポイントの表で一致していること
+    message: 時刻・条件・失敗時の扱いが両表で一致することを求めているが、本文要件の列ではタイムラインに「失敗時の扱い」がなく、判定ポイントの表に「時刻」がないため、この2項目は突き合わせられず合否を判定できない。両表で照合するのは判定点の番号と条件に限り、時刻はタイムライン、失敗時の扱いは判定ポイントの表で確かめると書き分けるか、必要な列を足す。
+    message_ja: 時刻・条件・失敗時の扱いが両表で一致することを求めているが、本文要件の列ではタイムラインに「失敗時の扱い」がなく、判定ポイントの表に「時刻」がないため、この2項目は突き合わせられず合否を判定できない。両表で照合するのは判定点の番号と条件に限り、時刻はタイムライン、失敗時の扱いは判定ポイントの表で確かめると書き分けるか、必要な列を足す。
+  - id: F004
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 59
     anchor: "## 6. 記述ガイド"
-    quote: "## 6. 記述ガイド"
+    quote: 6. 記述ガイド
     message: >-
       記述ガイドが 概要、作業手順チェックリスト、実施条件、関連ドキュメントの4章を扱っておらず、判断基準と良い例・悪い例がない（前回指摘した記述ガイドの不足は大きく改善し、残るのはこの点だけのため minor
       とする）。特に実施条件は、未達時の扱いと判断者の書き方に誤用の余地があるため、ガイドを足すことを勧める。
     message_ja: >-
       記述ガイドが 概要、作業手順チェックリスト、実施条件、関連ドキュメントの4章を扱っておらず、判断基準と良い例・悪い例がない（前回指摘した記述ガイドの不足は大きく改善し、残るのはこの点だけのため minor
       とする）。特に実施条件は、未達時の扱いと判断者の書き方に誤用の余地があるため、ガイドを足すことを勧める。
+previous_findings:
+  shown: 1
+  restated: 1
+  dropped: 0
 size_metrics:
   characters: 3102
+  previous_characters: 3102
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

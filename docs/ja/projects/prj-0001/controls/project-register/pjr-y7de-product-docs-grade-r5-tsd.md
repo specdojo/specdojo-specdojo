@@ -1,0 +1,56 @@
+---
+specdojo:
+  id: prj-0001:pjr-y7de-product-docs-grade-r5-tsd
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-21T22:59:30Z"
+  due_on: "2026-12-26"
+  derived_from:
+    - PJR-H8HW
+---
+
+# PJR-Y7DE 製品の文書の採点の指摘を直す（技術スタックの 7 件）
+
+## 1. 概要
+
+採点 deliv-r5-1222 の重い指摘を実装と照らして分け、当たっているものを直す（ローカル LLM と手元の開発サーバーの技術スタック）
+
+## 2. 入力
+
+- 採点 run-id deliv-r5-1222（2026-12-22、sol と opus の採点者）で needs-work になった文書の直し
+- 製品の文書は開発者が使う手順書や設計で、型の観点のうち業務の価値・承認者・ライセンスなどは合わないことがある。合わない指摘は直さず理由を残す
+
+## 3. 完了条件
+
+- 対象（`cli:docs/ja/product/` の下）: `tsd-index`・`tsd-ollama`・`tsd-omlx`・`tsd-omlx-opencode`・`tsd-home-mac-dev-server`・`tsd-home-mac-dev-server-usage`。`tsd-ollama-opencode` は、採点の記録が秘密の検査で止まり 10 月の古い記録しか無いため、今の本文を読んで、ほかの 6 件と同じ種類の食い違いがあれば直す。
+- 本文に認証情報の値（API キーなど）の形の文字列を書かない。設定例ではプレースホルダを使う。
+- 採点 run-id `deliv-r5-1222` の記録（`project:docs/ja/projects/prj-0001/execution/grade/results/cli/` の各文書の YAML）の重い指摘（major）を 1 件ずつ読み、本文・実装・関係する文書と照らして、次の 3 つに分ける。分けた結果を、文書ごとの表で対応結果に書く。
+  - 当たっている（実装や決定済みの項目と食い違う、文書の中で食い違う、必要な事実が欠けている）: 直す。
+  - 文書の役割に合わない（開発者が手元で使う手順書に、ライセンス・承認者・業務の価値などを求めるもの）: 直さず、理由を書く。
+  - 事実と違う（本文にすでにある、実装と違う）: 直さず、根拠を書く。
+- 直すときは実装（`cli:src/`）・設定・決定済みの登録簿の項目を確かめ、根拠の場所を対応結果に書く。判断が要るもの（方針が決まっていないもの）は推測で埋めず、残課題に書く。
+- 軽い指摘は、直す箇所の近くで手間なく直せるものだけ直してよい。
+- 範囲の外の文書と、保護された設定（`package.json`・agent の定義・`.specdojo/` の設定など）は変えない。直す必要があれば、案を対応結果に書く。`status` は変えない。`CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。
+- 整形・lint を流す。全件のテストと `docs:build` は親の検証が流す。報告の validations では、全件のテストを `not_applicable` とし、理由に「親の検証が流す」と書く（`not_run` は runner が失敗と扱う）。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

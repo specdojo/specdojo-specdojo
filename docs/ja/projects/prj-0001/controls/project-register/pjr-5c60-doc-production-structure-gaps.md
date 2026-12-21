@@ -75,4 +75,5 @@ specdojo:
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-q3fq-kinuya-accounting-run-record|PJR-Q3FQ]]: 根拠となる通しの実績。
+- [[prj-0001:pjr-fftx-scenario-sample|PJR-FFTX]]: 通しの sample の epic。

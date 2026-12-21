@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T13:26:48Z"
   due_on: "2026-12-26"
+  block_reason: "executor reported incomplete: docs-lint に MD063（no-unbalanced-html-tags）を追加し、配布する pre-commit の雛形、result の書く前の検査、テスト、説明の文書、個票を更新した。docs/ の全 9,842 件で誤検出は 0 件、修正前の PJR-2SHA と PJR-ANGJ は検出した。executor の権限で…"
   derived_from:
     - PJR-R9DV
 ---

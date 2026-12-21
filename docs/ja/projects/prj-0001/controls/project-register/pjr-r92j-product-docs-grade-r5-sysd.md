@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-r92j-product-docs-grade-r5-sysd
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T23:01:02Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T23:52:44Z"
+  conclusion: agent の設定と方式設計の文書で、採点の重い指摘 34 件のうち当たっている 30 件を直した。
   derived_from:
     - PJR-H8HW
 ---

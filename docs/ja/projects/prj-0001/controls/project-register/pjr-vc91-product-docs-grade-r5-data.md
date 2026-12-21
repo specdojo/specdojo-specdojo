@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vc91-product-docs-grade-r5-data
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T22:58:05Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T23:51:46Z"
+  conclusion: データと業務の 8 文書で、採点の重い指摘を実装と照らして分け、当たっているものを直した。
   derived_from:
     - PJR-H8HW
 ---

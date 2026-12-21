@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ns0y-kata-project-docs-from-kinuya-run
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-21T13:12:01Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T15:43:41Z"
+  conclusion: prj の型と ID・ファイル命名の標準を、通しの sample で迷った 3 点に答えるように直した。
   derived_from:
     - PJR-R2SE
 ---

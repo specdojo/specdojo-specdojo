@@ -29,7 +29,14 @@ SpecDojo 自身の試行で見つかった型の誤り 4 件（STSD の遷移の
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-9NRN の比較の結果（`cli:docs/ja/trials/specdojo-itself/trial-comparison.md`、ブランチ `feature/prj-0001/doc-trial-specdojo-itself`）の「型の誤り」`R-01`〜`R-04` を、`cli:docs/ja/specdojo/` の型で直す。
+  - `R-01`: どの状態からでもどの終わりへも移れる題材で、STSD の遷移が同じ行の繰り返しになる。`stsd-mermaid-rulebook` などに、共通の遷移をまとめて書ける最小の決まりを足すか、今の決まりで足りる理由を書く。
+  - `R-02`: `cdfd-overview-template` が、選ばないうちに D2 の採用を宣言する。rulebook の既定（Mermaid）と食い違わないように雛形を直す。
+  - `R-03`: BES の雛形が、`bes-rulebook` が他の文書に任せる承認者・決定者などの記入を求める。どちらかにそろえる。
+  - `R-04`: 未決事項の表の列が、`cdfd-rulebook` と `cdfd-overview-rulebook` で逆を向く。そろえる。
+- 決まりを足すときは最小の文にし、同じ決まりを rulebook・recipe・template に重ねない。ほかの型と食い違わないかを、同じ種類の型を読んで確かめる。
+- 範囲の外の文書は変えない。`status` は変えない。`CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。
+- 整形・lint を流す。全件のテストと `docs:build` は親の検証が流す。報告の validations では、全件のテストを `not_applicable` とし、理由に「親の検証が流す」と書く（`not_run` は runner が失敗と扱う）。
 
 ## 4. 作業内容
 

@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-19T23:39:11.088Z"
-graded_by: luna-review-executor
-content_hash: 0f87709b588609a625c74e1d3398ca5f1b5d30cb7c2b8383ccb49d5a440e68c4
+graded_at: "2026-12-21T13:57:24.935Z"
+graded_by: sol-review-executor
+content_hash: f8749f303853a3a9b0d3e3066a5565a485f08cd4dee9734f62547b17757aa088
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -114,17 +114,17 @@ findings:
     anchor: >-
       - 全体概要の「凡例（本プロダクト共通）」で選ばれた記法のシーケンス図記法ルール（[[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]] または
       [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]]）を適用し、記法未宣言時は Mermaid とします。
-    quote: 全体概要の「凡例（本プロダクト共通）」で選ばれた記法のシーケンス図記法ルール
+    quote: 記法未宣言時は Mermaid とします。
     message: >-
-      `status: ready` の本 rulebook が `status: draft` の `specdojo:cdfd-mermaid-rulebook` を `includes`
-      しているにもかかわらず、記法変更の影響範囲と依存先確定までの扱いが示されていないため、依存リスクと解消条件を明記してください。
+      適用する `specdojo:cdfd-mermaid-sequence-rulebook` と `specdojo:cdfd-d2-sequence-rulebook` はともに `status: draft`
+      ですが、本書には確定までの適用条件と変更時の再確認時期がありません。記法変更が図・注記・完成判定に及ぼすリスクと、その解消条件を明記してください。
     message_ja: >-
-      `status: ready` の本 rulebook が `status: draft` の `specdojo:cdfd-mermaid-rulebook` を `includes`
-      しているにもかかわらず、記法変更の影響範囲と依存先確定までの扱いが示されていないため、依存リスクと解消条件を明記してください。
+      適用する `specdojo:cdfd-mermaid-sequence-rulebook` と `specdojo:cdfd-d2-sequence-rulebook` はともに `status: draft`
+      ですが、本書には確定までの適用条件と変更時の再確認時期がありません。記法変更が図・注記・完成判定に及ぼすリスクと、その解消条件を明記してください。
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 154
+    line: 156
     anchor: >-
       | プロセス表・入出力表・図直後注記・例外表の間で同じ事実を重複記載する                           |
       表・図ごとに正本を分けているため                                           |
@@ -134,7 +134,7 @@ findings:
   - id: F003
     severity: minor
     rule: vp-qe-verifiability
-    line: 154
+    line: 156
     anchor: >-
       | プロセス表・入出力表・図直後注記・例外表の間で同じ事実を重複記載する                           |
       表・図ごとに正本を分けているため                                           |
@@ -148,7 +148,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 154
+    line: 156
     anchor: >-
       | プロセス表・入出力表・図直後注記・例外表の間で同じ事実を重複記載する                           |
       表・図ごとに正本を分けているため                                           |
@@ -162,7 +162,7 @@ findings:
     anchor: >-
       - 全体概要の「凡例（本プロダクト共通）」で選ばれた記法のシーケンス図記法ルール（[[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]] または
       [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]]）を適用し、記法未宣言時は Mermaid とします。
-    quote: 全体概要の「凡例（本プロダクト共通）」で選ばれた記法のシーケンス図記法ルール
+    quote: specdojo:cdfd-mermaid-sequence-rulebook
     message: >-
       `status: ready` の主 rulebook と ready の template・sample が `status: draft` の共通記法 rulebook に依存しているため、共通部品を ready
       化するか、未確定な記法依存として各成果物の状態と適用条件を整合させてください。
@@ -173,7 +173,9 @@ findings:
     severity: minor
     rule: vp-qe-kata-conformance
     line: 109
-    anchor: "- 領域ごと、または業務の性質が近いプロセスごとに分けます。条件付き・選択プロセスは、起動時と非起動でも正常完了する経路をたどれるようにします。"
+    anchor: >-
+      - 領域ごと、または業務の性質が近いプロセスごとに分けます。条件付き・選択プロセスは、起動時と非起動でも正常完了する経路をたどれるようにします。必須プロセスが 0
+      件で正常に終わる経路も同じとし、描き方は選んだシーケンス図記法ルールの「受け渡しの矢印」に従います。
     quote: 領域ごと、または業務の性質が近いプロセスごとに分けます。
     message: >-
       `cdfd-template` は一図のプロセスノードが15個を超える場合の分割を必須としていますが、本 rulebook にはその条件がなく、両記法 rulebook
@@ -183,21 +185,42 @@ findings:
       もノード数の目安を包含元に委ねています。15個という境界と分割の必須性を本 rulebook に定義するか、template 側を推奨に改め、適用条件を統一してください。
   - id: F007
     severity: minor
-    rule: vp-ops-release-readiness
-    line: 104
+    rule: vp-qe-kata-conformance
+    line: 20
     anchor: >-
-      - 全体概要の「凡例（本プロダクト共通）」で選ばれた記法のシーケンス図記法ルール（[[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]] または
-      [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]]）を適用し、記法未宣言時は Mermaid とします。
-    quote: 全体概要の「凡例（本プロダクト共通）」で選ばれた記法のシーケンス図記法ルール
+      全体概要は領域・グループの分割とグループ・データストア間の受け渡し、本書は一グループの内部、ユースケース別 CDFD は複数グループを横断する順序と引き渡し条件を定義します。どれを作るかと、グループが一つの場合の分け方は
+      [[specdojo:cdfd-overview-rulebook|全体概要の作成ルール]] の「位置づけと用語定義」に従います。次の文書が変わったときは、本書の該当箇所を `BA` が更新し、`ARC` が表・図・ID
+      の整合を確かめます。
+    quote: 次の文書が変わったときは、本書の該当箇所を `BA` が更新し
+    message: >-
+      上位の Rulebook 記述標準は位置づけの章に規則を置かず、本文要件か記述ガイドに置くと定めていますが、本章には BA・ARC
+      の更新手順と見直し箇所の表があります。この手順と表を記述ガイドへ移し、位置づけの章から参照してください。
+    message_ja: >-
+      上位の Rulebook 記述標準は位置づけの章に規則を置かず、本文要件か記述ガイドに置くと定めていますが、本章には BA・ARC
+      の更新手順と見直し箇所の表があります。この手順と表を記述ガイドへ移し、位置づけの章から参照してください。
+  - id: F008
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 105
+    anchor: >-
+      - **色と線の決まり**: D2 では 3 種類の CDFD に [[specdojo:cdfd-d2-rulebook|D2 記法ルール]]
+      の「色と線の決まり」を共通適用し、グループへの配色は全体概要の「凡例（本プロダクト共通）」に置きます。同じ配色・太さ・点線を求めるのは D2 に限ります。Mermaid
+      は受け渡しの意味をそろえ、外観は各記法ルールを優先します。全体概要は [[specdojo:cdfd-mermaid-rulebook|Mermaid 記法ルール]] の「エッジ」「見栄えを整える最小限スタイル」、詳細 2
+      種類は [[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]] の「受け渡しの矢印」「見栄えを整える最小限スタイル」に従い、シーケンス図には色を付けません。
+    quote: specdojo:cdfd-mermaid-rulebook|Mermaid 記法ルール
     message: >-
       本rulebookは`status: ready`ですが、適用必須の`specdojo:cdfd-mermaid-rulebook`が`status:
       draft`であるため、依存先のready化または未確定依存を許容する明示的なリリース判断を行ってください。
     message_ja: >-
       本rulebookは`status: ready`ですが、適用必須の`specdojo:cdfd-mermaid-rulebook`が`status:
       draft`であるため、依存先のready化または未確定依存を許容する明示的なリリース判断を行ってください。
+previous_findings:
+  shown: 7
+  restated: 6
+  dropped: 0
 size_metrics:
-  characters: 6177
-  previous_characters: 5962
-  growth_ratio: 1.04
+  characters: 6586
+  previous_characters: 6177
+  growth_ratio: 1.07
   operations_characters: 235
   operations_ratio: 0.04

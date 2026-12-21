@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-y7de-product-docs-grade-r5-tsd
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T22:59:30Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T23:52:09Z"
+  conclusion: 技術スタックの 7 文書で、採点の重い指摘を実装と決定に照らして分け、当たっているものを直した。
   derived_from:
     - PJR-H8HW
 ---

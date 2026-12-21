@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-g8nx-i18n-small-commands
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T23:24:13Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T23:52:26Z"
+  conclusion: coordinator・notice・review・job・init の表示を output_locale で英語でも作れるようにし、対象の 15 フォルダを検査の対象に入れた。
   derived_from:
     - PJR-C0HH
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1v39-superseded-run-plan-not-committed
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T21:05:29Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T22:00:33Z"
+  conclusion: 作り直した run の plan・result・pipeline-state をそろえて commit し、止まった段を閉じるようにした。
 ---
 
 # PJR-1V39 作り直した run の plan が commit されず、push の前の検査で止まる

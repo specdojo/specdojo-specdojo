@@ -4,14 +4,14 @@ document: specdojo:kinuya-accounting-bps-monthly-journal-file-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-bps-monthly-journal-file-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 95
-graded_at: "2026-12-21T11:26:22.189Z"
-graded_by: luna-review-executor
+verdict: needs-work
+score: 85
+graded_at: "2026-12-21T12:21:50.068Z"
+graded_by: sol-review-executor
 content_hash: 35a7b32e46a2dbbffc15666db15f5c9d7b5933a9abe693adafeb1ccc7c92cef4
 categories:
   purpose:
-    score: 88
+    score: 100
   operations:
     score: 94
   planning:
@@ -23,18 +23,18 @@ categories:
   usability:
     score: 100
   implementation:
-    score: 100
-  quality:
-    score: 100
-  consistency:
     score: 75
+  quality:
+    score: 75
+  consistency:
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -66,23 +66,23 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -90,11 +90,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 3
-    score: 75
-  vp-ops-operability:
     level: 4
     score: 100
+  vp-ops-operability:
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -103,37 +103,87 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 3
+  major: 3
+  minor: 2
   note: 0
 findings:
   - id: F001
-    severity: minor
-    rule: vp-po-decision-readiness
-    line: 3
-    anchor: 月の最終営業日の日次の締めが確定したことを受け、対象月の締めの結果と訂正から取り込む仕訳を決め、月次の仕訳ファイルを確定する。
-    quote: 月の最終営業日の日次の締めが確定したことを受け、対象月の締めの結果と訂正から取り込む仕訳を決め、月次の仕訳ファイルを確定する。
-    message: 販売停止・終売品に未完了依頼がある場合の取消先が未決で、既存依頼を残す当面の扱いだけでは後続の処理判断が定まらないため、影響する流れまたは判断の保留条件を明示してください。
-    message_ja: 販売停止・終売品に未完了依頼がある場合の取消先が未決で、既存依頼を残す当面の扱いだけでは後続の処理判断が定まらないため、影響する流れまたは判断の保留条件を明示してください。
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 43
+    anchor: >-
+      | `S-03`      | `P-01-02`     | 店主 | 訂正・二重の登録のある締め、取り込み記録   | 条件付き。訂正か二重の登録があれば、判定の I-05・I-06
+      で打ち消しの仕訳と訂正後の仕訳を作る。無ければ行わず S-04
+      へ進む                                                                                               |
+      該当する締めすべてに打ち消しと訂正後の仕訳がそろった         | `E-03` |
+    quote: 該当する締めすべてに打ち消しと訂正後の仕訳がそろった
+    message: >-
+      S-03 は二重登録だけの場合にも「訂正後の仕訳」を作ってそろえる指示になっていますが、参照先の I-06
+      は二度目の登録分の打ち消しだけを要求しています。二重登録のみ・訂正のみ・両方がある場合を区別し、二重登録のみでは打ち消しだけで完了できる条件を示してください。
+    message_ja: >-
+      S-03 は二重登録だけの場合にも「訂正後の仕訳」を作ってそろえる指示になっていますが、参照先の I-06
+      は二度目の登録分の打ち消しだけを要求しています。二重登録のみ・訂正のみ・両方がある場合を区別し、二重登録のみでは打ち消しだけで完了できる条件を示してください。
   - id: F002
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 3
-    anchor: 月の最終営業日の日次の締めが確定したことを受け、対象月の締めの結果と訂正から取り込む仕訳を決め、月次の仕訳ファイルを確定する。
-    quote: 月の最終営業日の日次の締めが確定したことを受け、対象月の締めの結果と訂正から取り込む仕訳を決め、月次の仕訳ファイルを確定する。
-    message: 未決事項の当面の扱いに決定までの開始可否と、確定できない業務成果が示されていないため、template の要求に合わせて補い、暫定運用の境界を明確にしてください。
-    message_ja: 未決事項の当面の扱いに決定までの開始可否と、確定できない業務成果が示されていないため、template の要求に合わせて補い、暫定運用の境界を明確にしてください。
+    rule: vp-dev-testability
+    line: 65
+    anchor: "## 8. 検証・受入観点"
+    quote: "## 8. 検証・受入観点"
+    message: >-
+      主要例外 E-02 と E-03
+      の受入観点がありません。項目・科目不足から補完後に再開するケース、対象月が年度外で作成しないケース、年度外訂正を除外して他の仕訳で続行するケースについて、入力条件・期待成果・確認記録を追加してください。
+    message_ja: >-
+      主要例外 E-02 と E-03
+      の受入観点がありません。項目・科目不足から補完後に再開するケース、対象月が年度外で作成しないケース、年度外訂正を除外して他の仕訳で続行するケースについて、入力条件・期待成果・確認記録を追加してください。
   - id: F003
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 62
+    anchor: >-
+      | `E-03`  | `S-01`、`S-03` | 判定が年度外、または年度外の訂正を返した                                             |
+      年度外ならすべて。年度外の訂正ならその締めの打ち消しだけ | 店主 | 年度外ならファイルを作らない。年度外の訂正は後継の税理士へ伝える        | 年度外の訂正を除いた仕訳で S-04
+      へ進んでよい                   |
+    quote: 年度外の訂正ならその締めの打ち消しだけ
+    message: >-
+      E-03 の停止範囲は年度外訂正について「その締めの打ち消しだけ」としていますが、同じ行の再開条件は年度外訂正を除外し、参照先 I-05
+      も打ち消しと訂正後の仕訳をともに含めない扱いです。訂正後の仕訳だけが残らないよう、停止・除外する範囲をその締めの訂正一式に統一してください。
+    message_ja: >-
+      E-03 の停止範囲は年度外訂正について「その締めの打ち消しだけ」としていますが、同じ行の再開条件は年度外訂正を除外し、参照先 I-05
+      も打ち消しと訂正後の仕訳をともに含めない扱いです。訂正後の仕訳だけが残らないよう、停止・除外する範囲をその締めの訂正一式に統一してください。
+  - id: F004
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 43
+    anchor: >-
+      | `S-03`      | `P-01-02`     | 店主 | 訂正・二重の登録のある締め、取り込み記録   | 条件付き。訂正か二重の登録があれば、判定の I-05・I-06
+      で打ち消しの仕訳と訂正後の仕訳を作る。無ければ行わず S-04
+      へ進む                                                                                               |
+      該当する締めすべてに打ち消しと訂正後の仕訳がそろった         | `E-03` |
+    quote: 該当する締めすべてに打ち消しと訂正後の仕訳がそろった
+    message: >-
+      参照する「月次の取り込みに含める仕訳の判定」の I-06 は二重登録分の打ち消しのみを返すため、S-03 が一律に打ち消しと訂正後の仕訳を要求する完了条件とは整合しません。BR
+      を正本として、適用した規則ごとに必要な仕訳がそろえば完了する記述へ修正してください。
+    message_ja: >-
+      参照する「月次の取り込みに含める仕訳の判定」の I-06 は二重登録分の打ち消しのみを返すため、S-03 が一律に打ち消しと訂正後の仕訳を要求する完了条件とは整合しません。BR
+      を正本として、適用した規則ごとに必要な仕訳がそろえば完了する記述へ修正してください。
+  - id: F005
     severity: minor
-    rule: vp-ops-release-readiness
-    line: 3
-    anchor: 月の最終営業日の日次の締めが確定したことを受け、対象月の締めの結果と訂正から取り込む仕訳を決め、月次の仕訳ファイルを確定する。
-    quote: 月の最終営業日の日次の締めが確定したことを受け、対象月の締めの結果と訂正から取り込む仕訳を決め、月次の仕訳ファイルを確定する。
-    message: 販売停止・終売品の未完了依頼を取り消す流れが未決のままで、既存依頼を残す暫定扱いの適用範囲と後続責任が分からず、公開後の運用判断に迷いが生じるため、保留条件または委譲先を示してください。
-    message_ja: 販売停止・終売品の未完了依頼を取り消す流れが未決のままで、既存依頼を残す暫定扱いの適用範囲と後続責任が分からず、公開後の運用判断に迷いが生じるため、保留条件または委譲先を示してください。
+    rule: vp-ops-operability
+    line: 61
+    anchor: >-
+      | `E-02`  | `S-02`         | 締めの項目が欠けた、または科目が対応表に無い                                         |
+      S-02〜S-04                                               | 店主 | 欠けは販売管理で確かめる。科目は勘定科目対応表の見直し（P-05-01）へ渡す |
+      締めが直るか、対応表に科目と確認日が入ったら S-01 からやり直す |
+    quote: 締めの項目が欠けた、または科目が対応表に無い
+    message: >-
+      E-02 は項目欠落と科目不足だけを検出条件としており、参照 BR の X-03（金額の範囲・形式の不正）と
+      Y-03（照合済みより古い版）が返す判定不能の扱いが対応付いていません。該当時の停止範囲、店主が確認・修正する対象、再開位置を例外経路に追加してください。
+    message_ja: >-
+      E-02 は項目欠落と科目不足だけを検出条件としており、参照 BR の X-03（金額の範囲・形式の不正）と
+      Y-03（照合済みより古い版）が返す判定不能の扱いが対応付いていません。該当時の停止範囲、店主が確認・修正する対象、再開位置を例外経路に追加してください。
 size_metrics:
   characters: 3092
-  previous_characters: 2996
-  growth_ratio: 1.03
+  previous_characters: 3092
+  growth_ratio: 1
   operations_characters: 390
   operations_ratio: 0.13

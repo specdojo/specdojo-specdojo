@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/etc-index-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 88
-graded_at: "2026-12-19T23:41:09.871Z"
-graded_by: sonnet-review-executor
-content_hash: a3b0d591bb4e856cc05e792c5731473378d84d65750418915b9d1a7f3047adda
+score: 89
+graded_at: "2026-12-21T14:05:03.636Z"
+graded_by: opus-review-executor
+content_hash: 55511f265e3bb2b2ecc553acd38b59df863647bbe62ff8092752d50fa9e0bbf2
 categories:
   purpose:
     score: 100
@@ -23,7 +23,7 @@ categories:
   usability:
     score: 83
   implementation:
-    score: 88
+    score: 100
   quality:
     score: 83
   consistency:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 4
     score: 100
@@ -101,7 +101,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -111,7 +111,7 @@ findings:
     anchor: >-
       - `etc-index` は考え方・共通方針・対象の表を手で書く。ケースの正本はテストコード、実行結果の正本はテストのレポートとし、`etc-<term>`
       はそこから生成するビューとする。手で書くケースは自動化しないテストだけとする。
-    quote: "`etc-index` は考え方・共通方針・対象の表を手で書く。ケースの正本はテストコード"
+    quote: は考え方・共通方針・対象の表を手で書く。ケースの正本はテストコード
     message: >-
       正本の分担（ケースの正本はテストコード、`etc-＜term＞` は生成するビュー）を導入（本文8行）と全体方針（本文15行）で二度述べているため、導入は生成元の rulebook
       への参照だけに絞り、方針の記述は全体方針の1か所にまとめるべきである。
@@ -120,113 +120,79 @@ findings:
       への参照だけに絞り、方針の記述は全体方針の1か所にまとめるべきである。
   - id: F002
     severity: minor
-    rule: vp-dev-change-impact
-    line: 52
-    anchor: "- `<term>` は用語集（GL）の論理名キー（英小文字 kebab-case）とし、日本語の表示名は本文の H1 に記載する。"
-    quote: "`<term>` は用語集（GL）の論理名キー（英小文字 kebab-case）とし"
-    message: >-
-      `＜term＞` を用語集（GL）の論理名キーとする規定が、適用先 `dct-test-specs-template.yaml` の `etc-_TARGET_.md` の
-      note（「対象外部システム・I/F名の略称（kebab-case）」）と食い違っており、対象別ファイルの命名根拠が作成者ごとにぶれるため、どちらかに揃えるか両者の関係を明記すべきである。
-    message_ja: >-
-      `＜term＞` を用語集（GL）の論理名キーとする規定が、適用先 `dct-test-specs-template.yaml` の `etc-_TARGET_.md` の
-      note（「対象外部システム・I/F名の略称（kebab-case）」）と食い違っており、対象別ファイルの命名根拠が作成者ごとにぶれるため、どちらかに揃えるか両者の関係を明記すべきである。
-  - id: F003
-    severity: minor
     rule: vp-qe-verifiability
-    line: 142
-    anchor: "- タイムアウト・リトライ・冪等性：規定値を明文化し、境界（上限・回数）と、冪等キー・重複送信・部分失敗からの再実行を観測可能にする。"
-    quote: タイムアウト・リトライ・冪等性：規定値を明文化し
+    line: 144
+    anchor: "- **良い例**: 「応答待ち 2 秒・再送 1 回を上限とし、同じ冪等キーで再送して課金が 1 件に留まることを確認する」。**悪い例**: 「外部 API は実環境で疎通確認する」（再現性・安全性の扱いと観測点がない）。"
+    quote: 「応答待ち 2 秒・再送 1 回を上限とし、同じ冪等キーで再送して
     message: >-
       6.7 は良い例で数値の上限を示すだけで、合格基準を数値か状態で書き観測点を必ず含めるという規定がなく（sample
       の「外部結合テスト共通の境界/依存/環境の扱い」にはある）、合否を判定できない基準を防げないため、規定として明記すべきである。
     message_ja: >-
       6.7 は良い例で数値の上限を示すだけで、合格基準を数値か状態で書き観測点を必ず含めるという規定がなく（sample
       の「外部結合テスト共通の境界/依存/環境の扱い」にはある）、合否を判定できない基準を防げないため、規定として明記すべきである。
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 18
     anchor: "- `tsp-index` の方針を根拠に、分割基準・観点と条件の立て方・外部依存境界・合格基準・テストコードの共通規則を定義する。"
-    quote: 分割基準・観点と条件の立て方・外部依存境界・合格基準・テストコードの共通規則を定義する
+    quote: 分割基準・観点と条件の立て方・外部依存境界・合格基準
     message: >-
       全体方針と推奨 Frontmatter 項目では etc-index
       に共通の合格基準を定めるとしているが、本文構成（標準テンプレ）と記述ガイドに合格基準を書く章・記述規約がなく置き場所が作成者ごとにぶれるため、該当章（例：外部結合テスト共通の境界/依存/環境の扱い）に合格基準の書き方を明記すべきである。
     message_ja: >-
       全体方針と推奨 Frontmatter 項目では etc-index
       に共通の合格基準を定めるとしているが、本文構成（標準テンプレ）と記述ガイドに合格基準を書く章・記述規約がなく置き場所が作成者ごとにぶれるため、該当章（例：外部結合テスト共通の境界/依存/環境の扱い）に合格基準の書き方を明記すべきである。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 101
+    anchor: >-
+      - 括った結果は「`<term>`」「外部 I/F・経路」「根拠仕様」「テストコードの場所」「失敗モードの性質」「運用責任」の列の対象の表で示し、`etc-<term>` はこの表の行ごとに生成する。根拠仕様には外部 I/F
+      の連携仕様など term が確かめる文書の ID を書き、テストごとに要求の ID を付けない。テストコードの場所は term の間で重ねない。
+    quote: 「失敗モードの性質」「運用責任」の列の対象の表で示し
+    message: >-
+      対象の表の列を rulebook は6列（`＜term＞`・外部 I/F・経路・根拠仕様・テストコードの場所・失敗モードの性質・運用責任）と定めるが、sample は「表示名」列を加えており、対象別 H1
+      の表示名をどこから取るかが rulebook と sample で食い違うため、列定義に表示名を加えるか sample から外すべきである。
+    message_ja: >-
+      対象の表の列を rulebook は6列（`＜term＞`・外部 I/F・経路・根拠仕様・テストコードの場所・失敗モードの性質・運用責任）と定めるが、sample は「表示名」列を加えており、対象別 H1
+      の表示名をどこから取るかが rulebook と sample で食い違うため、列定義に表示名を加えるか sample から外すべきである。
   - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 1
-    anchor: "# 外部結合テストカタログ概要 作成ルール"
-    quote: "# 外部結合テストカタログ概要 作成ルール"
+    line: 101
+    anchor: >-
+      - 括った結果は「`<term>`」「外部 I/F・経路」「根拠仕様」「テストコードの場所」「失敗モードの性質」「運用責任」の列の対象の表で示し、`etc-<term>` はこの表の行ごとに生成する。根拠仕様には外部 I/F
+      の連携仕様など term が確かめる文書の ID を書き、テストごとに要求の ID を付けない。テストコードの場所は term の間で重ねない。
+    quote: 「失敗モードの性質」「運用責任」の列の対象の表で示し
     message: >-
-      Frontmatter の `recipe` と `template` が `undecided` のままで `target_format` も宣言されておらず、kata
-      の組（rulebook・recipe・sample・template）の対応と対象形式が決まっていないため、作成するか、宣言を補うべきである。
+      参照先 `etc-rulebook` は「概要」の依存の扱い（実接続かスタブか）を対象の表から写すと定めるが、本書の対象表にはその列がなく、6.7
+      の共通方針から対象別へ対応付ける規則もないため、対象表に入力を追加するか、共通方針から取得する規則を両 rulebook で揃えるべきである。
     message_ja: >-
-      Frontmatter の `recipe` と `template` が `undecided` のままで `target_format` も宣言されておらず、kata
-      の組（rulebook・recipe・sample・template）の対応と対象形式が決まっていないため、作成するか、宣言を補うべきである。
+      参照先 `etc-rulebook` は「概要」の依存の扱い（実接続かスタブか）を対象の表から写すと定めるが、本書の対象表にはその列がなく、6.7
+      の共通方針から対象別へ対応付ける規則もないため、対象表に入力を追加するか、共通方針から取得する規則を両 rulebook で揃えるべきである。
   - id: F006
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 52
-    anchor: "- `<term>` は用語集（GL）の論理名キー（英小文字 kebab-case）とし、日本語の表示名は本文の H1 に記載する。"
-    quote: "`<term>` は用語集（GL）の論理名キー（英小文字 kebab-case）とし"
-    message: >-
-      適用先 `dct-test-specs-template.yaml` は対象別の `_TARGET_` を「対象外部システム・I/F名の略称」とし、rulebook は `＜term＞`
-      を用語集（GL）の論理名キーとしているため、rulebook と適用先の命名規則が矛盾しており、どちらを正とするかを揃えるべきである。
-    message_ja: >-
-      適用先 `dct-test-specs-template.yaml` は対象別の `_TARGET_` を「対象外部システム・I/F名の略称」とし、rulebook は `＜term＞`
-      を用語集（GL）の論理名キーとしているため、rulebook と適用先の命名規則が矛盾しており、どちらを正とするかを揃えるべきである。
-  - id: F007
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 101
-    anchor: >-
-      - 括った結果は「`<term>`」「外部 I/F・経路」「根拠仕様」「テストコードの場所」「失敗モードの性質」「運用責任」の列の対象の表で示し、`etc-<term>` はこの表の行ごとに生成する。根拠仕様には外部 I/F
-      の連携仕様など term が確かめる文書の ID を書き、テストごとに要求の ID を付けない。テストコードの場所は term の間で重ねない。
-    quote: 「外部 I/F・経路」「根拠仕様」「テストコードの場所」
-    message: >-
-      対象の表の列を rulebook は6列（`＜term＞`・外部 I/F・経路・根拠仕様・テストコードの場所・失敗モードの性質・運用責任）と定めるが、sample は「表示名」列を加えており、対象別 H1
-      の表示名をどこから取るかが rulebook と sample で食い違うため、列定義に表示名を加えるか sample から外すべきである。
-    message_ja: >-
-      対象の表の列を rulebook は6列（`＜term＞`・外部 I/F・経路・根拠仕様・テストコードの場所・失敗モードの性質・運用責任）と定めるが、sample は「表示名」列を加えており、対象別 H1
-      の表示名をどこから取るかが rulebook と sample で食い違うため、列定義に表示名を加えるか sample から外すべきである。
-  - id: F008
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 101
-    anchor: >-
-      - 括った結果は「`<term>`」「外部 I/F・経路」「根拠仕様」「テストコードの場所」「失敗モードの性質」「運用責任」の列の対象の表で示し、`etc-<term>` はこの表の行ごとに生成する。根拠仕様には外部 I/F
-      の連携仕様など term が確かめる文書の ID を書き、テストごとに要求の ID を付けない。テストコードの場所は term の間で重ねない。
-    quote: "`etc-<term>` はこの表の行ごとに生成する"
-    message: >-
-      参照先 `etc-rulebook` は「概要」の依存の扱い（実接続かスタブか）を対象の表から写すと定めるが、本書の対象表にはその列がなく、6.7
-      の共通方針から対象別へ対応付ける規則もないため、対象表に入力を追加するか、共通方針から取得する規則を両 rulebook で揃えるべきである。
-    message_ja: >-
-      参照先 `etc-rulebook` は「概要」の依存の扱い（実接続かスタブか）を対象の表から写すと定めるが、本書の対象表にはその列がなく、6.7
-      の共通方針から対象別へ対応付ける規則もないため、対象表に入力を追加するか、共通方針から取得する規則を両 rulebook で揃えるべきである。
-  - id: F009
-    severity: minor
     rule: vp-ux-language-consistency
-    line: 1
-    anchor: "# 外部結合テストカタログ概要 作成ルール"
-    quote: "# 外部結合テストカタログ概要 作成ルール"
+    line: 88
+    anchor: >-
+      - 非適用：同一システム内のコンポーネント・内部サービス・DB 等の結合は結合テスト（`itc-index`）、総合・受入は `stc-index` / `atc-index`
+      で扱う。判定に迷う場合は「外部」の定義（テスト対象の括り方と分割基準）で決める。
+    quote: DB 等の結合は結合テスト（`itc-index`）
     message: >-
-      rulebook の呼び名「外部結合テストカタログ 概要／対象別」が、適用先 `dct-test-specs-template.yaml` の
-      name「外部結合テスト（全体構成）」「外部結合テスト（対象別）」と一致しておらず、同じ成果物が別名で並び誤読されるため、dct 側と呼び名を揃えるか対応を明記すべきである。
+      `itc-index` が扱うテストを本書は「結合テスト」と呼ぶが、`itc-index-rulebook` と本書の sample
+      は「内部結合テスト」と呼んでおり、外部結合テストを含む総称とも読めて責務境界を誤読しうるため、禁止事項の表の記述も含めて「内部結合テスト」に揃えるべきである。
     message_ja: >-
-      rulebook の呼び名「外部結合テストカタログ 概要／対象別」が、適用先 `dct-test-specs-template.yaml` の
-      name「外部結合テスト（全体構成）」「外部結合テスト（対象別）」と一致しておらず、同じ成果物が別名で並び誤読されるため、dct 側と呼び名を揃えるか対応を明記すべきである。
-  - id: F010
+      `itc-index` が扱うテストを本書は「結合テスト」と呼ぶが、`itc-index-rulebook` と本書の sample
+      は「内部結合テスト」と呼んでおり、外部結合テストを含む総称とも読めて責務境界を誤読しうるため、禁止事項の表の記述も含めて「内部結合テスト」に揃えるべきである。
+  - id: F007
     severity: minor
     rule: vp-ops-operability
     line: 140
     anchor: "- 外部サービス接続：sandbox / test environment で契約を検証する。sandbox がない・不安定な場合はスタブ・モックサーバを併用し、どの観点をどちらで担保するかを書く。"
-    quote: 外部サービス接続：sandbox / test environment で契約を検証する。
+    quote: sandbox がない・不安定な場合はスタブ・モックサーバを併用し
     message: sandbox が使えない場合にスタブを併用する規定だけでは、実接続で担保すべき観点が未実施のまま合格扱いになることを防げないため、未実施の記録、判定を保留する条件、復旧後の再実施方針を記載するよう定めるべきである。
     message_ja: sandbox が使えない場合にスタブを併用する規定だけでは、実接続で担保すべき観点が未実施のまま合格扱いになることを防げないため、未実施の記録、判定を保留する条件、復旧後の再実施方針を記載するよう定めるべきである。
-  - id: F011
+  - id: F008
     severity: minor
     rule: vp-ops-operability
     line: 166
@@ -238,9 +204,13 @@ findings:
     message_ja: >-
       生成コマンドの導入を将来課題として挙げているが、参照先 `etc-rulebook` は `specdojo test-docs generate`
       による生成手順を既に定めているため、現行手順への参照と未対応部分を区別し、現在使える再生成方法が分かる記述に更新すべきである。
+previous_findings:
+  shown: 11
+  restated: 7
+  dropped: 0
 size_metrics:
   characters: 6631
-  previous_characters: 6325
-  growth_ratio: 1.05
+  previous_characters: 6631
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

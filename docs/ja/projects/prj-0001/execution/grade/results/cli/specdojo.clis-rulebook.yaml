@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/clis-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-19T23:39:39.478Z"
-graded_by: sonnet-review-executor
-content_hash: c7ef2ae79f36bac409ce1986ab2b416b807ac15b099901b03a941990a0251266
+score: 92
+graded_at: "2026-12-21T14:04:20.629Z"
+graded_by: opus-review-executor
+content_hash: 8955656100360025e8d678e7f3913bb871ae32dde660783b473e4535d6d6a674
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -104,24 +104,70 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 11
-    anchor: "- CLIS は利用者側の操作仕様として `ui`、システムが外部コマンドを呼ぶ契約は `ifx-cmd` として `api` に分類します。"
-    quote: CLIS は利用者側の操作仕様として `ui`
+    rule: vp-arc-conciseness
+    line: 155
+    anchor: "| 次の手を伴わないエラー列挙、一律の再実行指示 | 回復条件を判断できず、二重処理や成果消失につながる       |"
+    quote: 次の手を伴わないエラー列挙、一律の再実行指示
+    message: 一律の再実行を避け回復条件を示すという同じ判断が、終了コードの記述ガイドの判断基準と悪い例、禁止事項、運用ルールの合格条件で言い直されている。詳細は記述ガイドに集約し、禁止事項の行は短い禁止と理由だけに、運用ルールは照合の合否だけに絞れば、判断情報を失わずに短くできる。
+    message_ja: 一律の再実行を避け回復条件を示すという同じ判断が、終了コードの記述ガイドの判断基準と悪い例、禁止事項、運用ルールの合格条件で言い直されている。詳細は記述ガイドに集約し、禁止事項の行は短い禁止と理由だけに、運用ルールは照合の合否だけに絞れば、判断情報を失わずに短くできる。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 13
+    anchor: "- 共通事項は上位の索引、個別仕様は差分と参照先を示します。索引が未作成なら、その旨と作成後の照合対象を記録します。"
+    quote: 共通事項は上位の索引、個別仕様は差分と参照先を示します
     message: >-
-      CLIS is assigned type ui, but the cited document-metadata-standard defines ui as screen/report specifications and
-      places commands under api; reconcile the canonical definitions and explain the classification of user-facing CLI
-      operation specifications so authors can distinguish them from command integration contracts.
+      共通事項の置き場を「上位の索引」とし、`part_of` にも索引を求めるが、索引の名前・ID・準拠する型を示していない。sample は `kinuya-clis-index`
+      を挙げるのに、命名規則は個別仕様の形だけを扱う。作成者が接続先を特定できるよう、索引の ID の形（例: `clis-index`）と、専用の型がない場合の扱いを補う必要がある。
     message_ja: >-
-      CLIS is assigned type ui, but the cited document-metadata-standard defines ui as screen/report specifications and
-      places commands under api; reconcile the canonical definitions and explain the classification of user-facing CLI
-      operation specifications so authors can distinguish them from command integration contracts.
+      共通事項の置き場を「上位の索引」とし、`part_of` にも索引を求めるが、索引の名前・ID・準拠する型を示していない。sample は `kinuya-clis-index`
+      を挙げるのに、命名規則は個別仕様の形だけを扱う。作成者が接続先を特定できるよう、索引の ID の形（例: `clis-index`）と、専用の型がない場合の扱いを補う必要がある。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 19
+    anchor: CLIS は業務プロセス仕様やシステム化機能を受け、利用者とシステムの操作境界を定めます。
+    quote: CLIS は業務プロセス仕様やシステム化機能を受け
+    message: >-
+      本文は業務プロセス仕様とシステム化機能の両方を上流とし、`based_on`
+      の説明も両方を挙げるが、直後の図の上流はシステム化機能だけである。業務プロセス仕様を直接の根拠にできるかが読み取れないため、図へ追加するか、間接の上流であることを本文に書く必要がある。
+    message_ja: >-
+      本文は業務プロセス仕様とシステム化機能の両方を上流とし、`based_on`
+      の説明も両方を挙げるが、直後の図の上流はシステム化機能だけである。業務プロセス仕様を直接の根拠にできるかが読み取れないため、図へ追加するか、間接の上流であることを本文に書く必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 31
+    anchor: 命名の共通原則は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] に従います。
+    quote: 命名の共通原則は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] に従います
+    message: >-
+      `rulebook-authoring-standard` はファイル命名・ID規則の準拠先を `id-and-file-naming-standard` と定め、`clis-` の prefix の対応表もそこにあるが、本章は
+      `docs-structure-guide` だけを命名の共通原則の参照先としている。同ガイドの命名の章はディレクトリの番号や ID との対応が中心のため、`id-and-file-naming-standard`
+      を正本として参照に加える必要がある。
+    message_ja: >-
+      `rulebook-authoring-standard` はファイル命名・ID規則の準拠先を `id-and-file-naming-standard` と定め、`clis-` の prefix の対応表もそこにあるが、本章は
+      `docs-structure-guide` だけを命名の共通原則の参照先としている。同ガイドの命名の章はディレクトリの番号や ID との対応が中心のため、`id-and-file-naming-standard`
+      を正本として参照に加える必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 101
+    anchor: "- 失敗時は停止・代替・再入力・警告継続を区別し、対応する事象名または参照でエラー章につなげます。欠落と破損で扱いが異なれば分けて示します。"
+    quote: 対応する事象名または参照でエラー章につなげます
+    message: 章「終了コードとエラー表示・利用者の次の手」を「エラー章」と呼び、別の箇所では「入力と出力の要点」を「入出力章」「入力章」と呼んでいる。定義のない略称では参照先の章を検索で特定しにくいため、正式な章名または小節名に統一する必要がある。
+    message_ja: 章「終了コードとエラー表示・利用者の次の手」を「エラー章」と呼び、別の箇所では「入力と出力の要点」を「入出力章」「入力章」と呼んでいる。定義のない略称では参照先の章を検索で特定しにくいため、正式な章名または小節名に統一する必要がある。
+previous_findings:
+  shown: 1
+  restated: 0
+  dropped: 0
 size_metrics:
-  characters: 5279
+  characters: 5291
+  previous_characters: 5279
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

@@ -30,7 +30,12 @@ coordinator・update・notice・routine・build・kata・review・job・doctor�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 対象: `cli:src/` の `coordinator`・`update`・`notice`・`routine`・`build`・`kata`・`review`・`job`・`doctor`・`init`・`git`・`agent`・`watch`・`deliverable`・`project` の各フォルダ（`specdojo.ts` の直下の表示を含む）。利用者に見える日本語の固定の文（生成する文書の見出し・表の列・説明、画面の表示とエラー）を、土台の項目（PJR-W0V1）で作った表へ移し、英語の表を作る。
+- agent への指示の文（plan・prompt の本文、reporter や executor へ渡す文）と、移行のお知らせの本文（notice の中身）は範囲の外とし、日本語のまま残す（PJR-BRCG の決定）。どれを外したかを対応結果に書く。
+- `cli:src/init/init.ts` が成果物カタログの題名を日本語の形でだけ読む点（PJR-738D の申し送り）を、英語の形でも読むように直す。
+- 英語の設定で、対象のフォルダのコマンドを代表して流し、画面の表示と作る文書に日本語の固定の文が残らないことをテストで固定する。日本語の出力は、変える前の実装で作った期待値と変わらないことをテストで確かめる。
+- 移し終えたフォルダを、日本語の固定の文の検査の対象に入れる。範囲が 1 日の run に収まらないと分かったら、移し終えたフォルダだけを検査の対象に入れ、残りを対応結果の申し送りに書いて完了としてよい。
+- typecheck・lint（ESLint は、新しく足したテストのファイルも含めて流す。型にしか使わない import は `import type` にする）・関係する単体テストを流す。全件のテストは親の検証で確かめるので、流せないことだけを理由に incomplete にしない。報告の validations では、全件のテストを `not_applicable` とし、理由に「親の検証が流す」と書く（`not_run` は runner が失敗と扱う）。
 
 ## 4. 作業内容
 

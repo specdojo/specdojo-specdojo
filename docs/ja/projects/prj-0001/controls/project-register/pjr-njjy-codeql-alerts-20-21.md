@@ -7,9 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: low
   registered_at: "2026-12-19T14:12:29Z"
+  block_reason: executor rate limit reached
   derived_from:
     - PJR-556R
 ---

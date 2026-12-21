@@ -6,14 +6,14 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-19T23:49:06.279Z"
-graded_by: luna-review-executor
-content_hash: 8c3cc63774c0e804294570576d839e77e6f5beea39c8bf112c7f7c8417b1edd8
+graded_at: "2026-12-21T15:12:03.758Z"
+graded_by: opus-review-executor
+content_hash: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
@@ -90,8 +90,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-release-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -112,7 +112,7 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 50
     anchor: "| 設定・インターフェース       | 導線のみ | 必要時○          | SSOT の所在、解決規則、互換性          |"
-    quote: 設定・インターフェース       | 導線のみ | 必要時○
+    quote: SSOT の所在、解決規則、互換性
     message: 「必要時○」とする条件がなく、子設計で必要な観点を省略してよいか判断できないため、外部設定や永続化・外部呼び出しの有無など記載を求める条件を明示すべきである。
     message_ja: 「必要時○」とする条件がなく、子設計で必要な観点を省略してよいか判断できないため、外部設定や永続化・外部呼び出しの有無など記載を求める条件を明示すべきである。
   - id: F002
@@ -120,7 +120,7 @@ findings:
     rule: vp-dev-implementation-readiness
     line: 52
     anchor: "| 子設計一覧                   | ○        | -                | 選択条件、責務、参照先                 |"
-    quote: 子設計一覧                   | ○        | -                | 選択条件、責務、参照先
+    quote: 選択条件、責務、参照先
     message: 観点表の子設計一覧の内容「選択条件、責務、参照先」と、記述ガイドの列定義「子設計 ID、対象、固有責務、選択条件」が一致しないため、どちらかに統一すべきである。
     message_ja: 観点表の子設計一覧の内容「選択条件、責務、参照先」と、記述ガイドの列定義「子設計 ID、対象、固有責務、選択条件」が一致しないため、どちらかに統一すべきである。
   - id: F003
@@ -137,49 +137,63 @@ findings:
       は「導線のみ」、子設計は「必要時○」という扱い（本文48行目）と衝突し、違反かどうか判定できないため、「該当する場合に記載も導線も欠く」のように禁止の条件を絞るべきである。
   - id: F004
     severity: minor
+    rule: vp-qe-verifiability
+    line: 93
+    anchor: "| 運用コマンドを長い手順として記載する          | OPR の責務を侵食するため             |"
+    quote: 運用コマンドを長い手順として記載する
+    message: 「長い手順」の基準がなく、どの分量から違反になるか判定できないため、「OPR に置くべき順序付きの操作手順を記載する」のように、分量ではなく内容で判定できる条件へ改めるべきである。
+    message_ja: 「長い手順」の基準がなく、どの分量から違反になるか判定できないため、「OPR に置くべき順序付きの操作手順を記載する」のように、分量ではなく内容で判定できる条件へ改めるべきである。
+  - id: F005
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 71
     anchor: "- 子設計一覧の列は子設計 ID、対象、固有責務、選択条件とする。"
-    quote: 子設計一覧の列は子設計 ID、対象、固有責務、選択条件とする。
+    quote: 子設計一覧の列は子設計 ID、対象、固有責務、選択条件とする
     message: 記述ガイドで定める子設計一覧の列（子設計 ID、対象、固有責務、選択条件）が、観点表の内容欄（本文49行目「選択条件、責務、参照先」）と一致せず、必須の列に抜けや矛盾が出るため、列定義をどちらか一方にそろえるべきである。
     message_ja: 記述ガイドで定める子設計一覧の列（子設計 ID、対象、固有責務、選択条件）が、観点表の内容欄（本文49行目「選択条件、責務、参照先」）と一致せず、必須の列に抜けや矛盾が出るため、列定義をどちらか一方にそろえるべきである。
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 21
+    anchor: "| `sysd-<term>`（子設計）     | 一つの方式・provider・機能の詳細設計 |"
+    quote: 一つの方式・provider・機能の詳細設計
+    message: 観点表の列には「子設計・単独設計」があるが、位置づけの表には hub と子設計しかなく、hub に属さない単独設計の責務と `part_of` の扱いが読み取れないため、位置づけの表に単独設計を加えるべきである。
+    message_ja: 観点表の列には「子設計・単独設計」があるが、位置づけの表には hub と子設計しかなく、hub に属さない単独設計の責務と `part_of` の扱いが読み取れないため、位置づけの表に単独設計を加えるべきである。
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 1
-    anchor: "# 個別システム設計（SYSD）作成ルール"
-    quote: "# 個別システム設計（SYSD）作成ルール"
+    line: 42
+    anchor: 章構成は任意だが、次の観点を追跡可能にする。観点表と記述ガイドで作成判断ができるため、recipe・template は不要とする。
+    quote: recipe・template は不要とする
     message: >-
-      Frontmatter の `sample: undecided` は要否が未判断の状態であり、同じ系統の tsd-rulebook は sample を整備済みなので、ready 化の前に sample の要否を決めて完全
-      ID か `not-needed` を宣言すべきである。
+      Frontmatter は `sample: not-needed` も宣言しているが、本文が不要とするのは recipe・template だけで、完成例を置かない判断の理由が読み取れないため、sample
+      も含めて不要とする理由を示すべきである。
     message_ja: >-
-      Frontmatter の `sample: undecided` は要否が未判断の状態であり、同じ系統の tsd-rulebook は sample を整備済みなので、ready 化の前に sample の要否を決めて完全
-      ID か `not-needed` を宣言すべきである。
-  - id: F006
+      Frontmatter は `sample: not-needed` も宣言しているが、本文が不要とするのは recipe・template だけで、完成例を置かない判断の理由が読み取れないため、sample
+      も含めて不要とする理由を示すべきである。
+  - id: F008
     severity: minor
     rule: vp-ux-readability
     line: 61
     anchor: "- 現行と将来構想を分け、未確定事項は共通ラベルで論点と影響を示す。"
-    quote: 未確定事項は共通ラベルで論点と影響を示す。
+    quote: 未確定事項は共通ラベルで論点と影響を示す
     message: 「共通ラベル」「共通の未確定ラベル」（本文82行目）が何を指すかが示されていないため、`_TODO_`／`_UNDECIDED_` などの具体名を書くか、ドキュメントメタ情報標準の該当箇所への参照を添えるべきである。
     message_ja: 「共通ラベル」「共通の未確定ラベル」（本文82行目）が何を指すかが示されていないため、`_TODO_`／`_UNDECIDED_` などの具体名を書くか、ドキュメントメタ情報標準の該当箇所への参照を添えるべきである。
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 85
     anchor: "- 参照先がなければ `（なし）` または共通の未確定ラベルを記す。"
-    quote: 参照先がなければ `（なし）` または共通の未確定ラベルを記す。
+    quote: または共通の未確定ラベルを記す
     message: 「共通の未確定ラベル」と本文58行目の「共通ラベル」で表記が揺れているため、一つの用語に統一すべきである。
     message_ja: 「共通の未確定ラベル」と本文58行目の「共通ラベル」で表記が揺れているため、一つの用語に統一すべきである。
-  - id: F008
-    severity: minor
-    rule: vp-ops-release-readiness
-    line: 1
-    anchor: "# 個別システム設計（SYSD）作成ルール"
-    quote: "# 個別システム設計（SYSD）作成ルール"
-    message: "`sample: undecided` が未決のまま ready 化すると、Kata の対応関係が確定しないため、ready 化の前に sample の要否を決めるべきである。"
-    message_ja: "`sample: undecided` が未決のまま ready 化すると、Kata の対応関係が確定しないため、ready 化の前に sample の要否を決めるべきである。"
+previous_findings:
+  shown: 8
+  restated: 6
+  dropped: 0
 size_metrics:
   characters: 2352
+  previous_characters: 2352
+  growth_ratio: 1
   operations_characters: 145
   operations_ratio: 0.06

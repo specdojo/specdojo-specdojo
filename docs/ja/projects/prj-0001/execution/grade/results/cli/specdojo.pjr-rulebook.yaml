@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 87
-graded_at: "2026-12-17T20:48:11.686Z"
+graded_at: "2026-12-21T15:10:26.135Z"
 graded_by: opus-review-executor
-content_hash: 174f83385c31ada86e203e86b059f3552ecdc14d902f6477950b8e815132aeb9
+content_hash: 94bfba001ad6a2050d04bd014799cde2cde05da930aadccbe09ee6eb4082455f
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -124,7 +124,7 @@ findings:
     rule: vp-dev-testability
     line: 13
     anchor: "- `generated/pjr-index.md` とすべての派生ビューは個票から `register build` で生成し、直接編集しない。"
-    quote: すべての派生ビューは個票から `register build` で生成し
+    quote: すべての派生ビューは個票から `register build` で生成し、直接編集しない
     message: >-
       再生成・検証のコマンドとして `register build` と `index build` だけを案内しているが、CLIコマンドリファレンスは両者をヘルプに表示しない内部入口とし、利用者は `build —only
       register` / `build —only index` を使うと定めており、登録簿運用ガイドも後者で案内しているため、本書のコマンド表記を利用者向けの入口へそろえる必要がある。
@@ -136,7 +136,7 @@ findings:
     rule: vp-qe-verifiability
     line: 206
     anchor: "### 5.4. 個票 status の遷移基準"
-    quote: 5.4. 個票 status の遷移基準
+    quote: "### 5.4. 個票 status の遷移基準"
     message: >-
       個票 status の遷移基準の表は `register close` 時に必須節を満たす場合と `register reject` だけを定め、`_TODO_` が残ったまま close
       した場合（運用ガイドは「昇格せず警告して据え置く」とする）や `register defer`・`register reopen` 後の `status` を定めていないため、各遷移で `status`
@@ -166,7 +166,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 41
     anchor: "## 3. 推奨 Frontmatter 項目"
-    quote: 3. 推奨 Frontmatter 項目
+    quote: "## 3. 推奨 Frontmatter 項目"
     message: >-
       本書は個票に「表に示す、schema が定義する項目」を置くとするが、schema が定義しコマンドでも設定できる `sources`（kata authoring
       の手本）、`autopilot`（夜間実行の承認）、`commit_type`、`commit_scope` が表になく、個票に置いてよい項目か判断できないため、表へ追加するか、schema
@@ -191,10 +191,26 @@ findings:
       は `track:＜id＞` を対象に指定するため、この 2 つの approach で使う作業単位の書式を値と説明に加える必要がある。
   - id: F007
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 125
+    anchor: >-
+      - `depends_on` は実行順序、`derived_from` は起票の由来を表す。両者を相互に推測・転記しない。参照書式と存在確認は `derived_from` と同じとし、存在しない ID、自己参照、project
+      をまたぐ循環を記帳前と `register build` で拒否する。
+    quote: 存在しない ID、自己参照、project をまたぐ循環を記帳前と `register build` で拒否する
+    message: >-
+      存在しない ID を `register build` でも一律に拒否するとしているが、CLIコマンドリファレンス（register）と登録簿運用ガイドは、別 project の項目が見つからない・読めない場合の
+      `register build` は `WARN:` を出して一覧の作成を続け、存在確認では統合ブランチに加えて登録簿の専用ブランチも読むと定めているため、同じ project と別 project
+      で拒否・警告の条件を分け、直前の `derived_from` の箇条にある確認先も合わせて直す必要がある。
+    message_ja: >-
+      存在しない ID を `register build` でも一律に拒否するとしているが、CLIコマンドリファレンス（register）と登録簿運用ガイドは、別 project の項目が見つからない・読めない場合の
+      `register build` は `WARN:` を出して一覧の作成を続け、存在確認では統合ブランチに加えて登録簿の専用ブランチも読むと定めているため、同じ project と別 project
+      で拒否・警告の条件を分け、直前の `derived_from` の箇条にある確認先も合わせて直す必要がある。
+  - id: F008
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 100
     anchor: "| 生成物                               | 内容                                 | 編集可否 |"
-    quote: "| 編集可否 |"
+    quote: "| 生成物                               | 内容"
     message: >-
       前回指摘の個票 template の対応は `本文構成（標準テンプレ）` の表で解消したが、`specdojo:pjr-rulebook` を参照する生成物用
       template（`pjr-index-template`、`pjr-views-by-status-template`、`pjr-views-by-priority-template`、`pjr-views-by-owner-template`、`pjr-derived-items-template`、`pjr-epic-items-template`、`pjr-dependent-items-template`）が生成一覧と派生ビューの表に対応づけられておらず、生成物と
@@ -203,21 +219,21 @@ findings:
       前回指摘の個票 template の対応は `本文構成（標準テンプレ）` の表で解消したが、`specdojo:pjr-rulebook` を参照する生成物用
       template（`pjr-index-template`、`pjr-views-by-status-template`、`pjr-views-by-priority-template`、`pjr-views-by-owner-template`、`pjr-derived-items-template`、`pjr-epic-items-template`、`pjr-dependent-items-template`）が生成一覧と派生ビューの表に対応づけられておらず、生成物と
       template の対応を rulebook から辿れないため、表に template 列を追加する必要がある。
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
     line: 238
     anchor: >-
       | 一覧と個票の同期、一覧から個票への書き戻し、または個票を作るかどうかの分離基準を設ける                            |
       -                                                          |
-    quote: 個票を作るかどうかの分離基準を設ける
+    quote: 一覧と個票の同期、一覧から個票への書き戻し
     message: >-
       rulebook 記述標準は禁止事項の表に「1 行に 1 つの禁止事項と、その理由」を書くと定めているが、この行を含む 4 行（分離基準、`＜topic＞` の省略、空欄のままの終端、実行していない主体の actor
       記録）は理由が `-` のままなので、各行に禁止の理由を記入する必要がある。
     message_ja: >-
       rulebook 記述標準は禁止事項の表に「1 行に 1 つの禁止事項と、その理由」を書くと定めているが、この行を含む 4 行（分離基準、`＜topic＞` の省略、空欄のままの終端、実行していない主体の actor
       記録）は理由が `-` のままなので、各行に禁止の理由を記入する必要がある。
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-ux-readability
     line: 121
@@ -231,7 +247,13 @@ findings:
     message_ja: >-
       epic の責務、`track` の書式・重複禁止・削除禁止、`domains` の省略時と空配列の意味という独立した 6 論点が 1 つの箇条に詰め込まれ、初見の読者が epic 固有の判断点を拾いにくいため、`track`
       と `domains` の規則を別の箇条へ分ける必要がある。
+previous_findings:
+  shown: 9
+  restated: 9
+  dropped: 0
 size_metrics:
-  characters: 11907
+  characters: 11926
+  previous_characters: 11907
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

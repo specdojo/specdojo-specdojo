@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-cdfd-overview-s
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-21T13:01:44.571Z"
-graded_by: sol-review-executor
-content_hash: a2c93f1264f62be842f95b7c72efb11e7754bc2174b6185122aa1be971b63a6f
+score: 92
+graded_at: "2026-12-21T15:19:17.284Z"
+graded_by: opus-review-executor
+content_hash: 0d3cf316a6b2686ef5d6c8317ad128d2b08a33d8529a3268f20399f4f1dc51f5
 categories:
   purpose:
     score: 100
@@ -21,9 +21,9 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
-    score: 88
+    score: 100
   quality:
     score: 92
   consistency:
@@ -63,8 +63,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -81,11 +81,11 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,42 +101,94 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 7
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 274
-    anchor: "| _UNDECIDED_: 取り込み状態の定義と遷移。`stsd-closing-import` は未作成である   | 橋渡しの CDFD の「状態遷移の参照」。作るまで、締めの状態は取り込み記録の照合結果の別で見分ける |"
-    quote: 取り込み状態の定義と遷移。`stsd-closing-import` は未作成である
-    message: STSD が未作成で状態契約が確定せず、取り込み処理の実装条件を確定できません。必要な状態と遷移の決定条件を定義してください。
-    message_ja: STSD が未作成で状態契約が確定せず、取り込み処理の実装条件を確定できません。必要な状態と遷移の決定条件を定義してください。
-  - id: F002
-    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 146
+    line: 147
     anchor: >-
       販売管理の締めの結果は、橋渡しを通ってだけクラウド会計サービスへ入る。前の月までの締めも読むのは、取り込み後の訂正と未登録を見つけるためである。記号は「凡例（本プロダクト共通）」に従い、使用線種は
       `flow_bridge`・`flow_actor`・`read_flow`・`review_flow` である。物の流れは対象外とし、担当である店主からの入力は省く。
-    quote: 担当である店主からの入力は省く。
+    quote: 物の流れは対象外とし、担当である店主からの入力は省く。
     message: 店主からの入力を省くことは明記されていますが、template が求める省略した主要入力の列挙がありません。ファイルの確定、取り込みの実行判断、照合の合否など、店主が直接渡す入力を図の直後に具体的に示してください。
     message_ja: 店主からの入力を省くことは明記されていますが、template が求める省略した主要入力の列挙がありません。ファイルの確定、取り込みの実行判断、照合の合否など、店主が直接渡す入力を図の直後に具体的に示してください。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 140
+    anchor: 'bridge -> import_log: "照合結果、締めごと・仕訳ごとの登録の結果、対象なしの月" { class: flow_bridge }'
+    quote: 'bridge -> import_log: "照合結果、締めごと・仕訳ごとの登録の結果、対象なしの月"'
+    message: 取り込み記録は、月次の仕訳ファイルと月次の確認資料の生成元とされていますが、図には橋渡しからの更新の線しかなく、参照の線がありません。勘定科目対応表と月次の仕訳ファイルは参照と更新を別の線で描いているため、取り込み記録だけが読まれないように見えます。「締めごとの登録の結果」などの参照の線を足してください。
+    message_ja: 取り込み記録は、月次の仕訳ファイルと月次の確認資料の生成元とされていますが、図には橋渡しからの更新の線しかなく、参照の線がありません。勘定科目対応表と月次の仕訳ファイルは参照と更新を別の線で描いているため、取り込み記録だけが読まれないように見えます。「締めごとの登録の結果」などの参照の線を足してください。
   - id: F003
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 163
-    anchor: "## 7. 凡例（本プロダクト共通）"
-    quote: "## 7. 凡例（本プロダクト共通）"
+    rule: vp-qe-omissions-consistency
+    line: 39
+    anchor: "| 勘定科目対応表 | 締めの区分（現金売上・つけ売上・つけの入金・仕入・現金過不足）と開始残高の科目ごとの、クラウド会計サービスの勘定科目・補助科目・税区分。後継の税理士の確認日 |"
+    quote: クラウド会計サービスの勘定科目・補助科目・税区分。後継の税理士の確認日
     message: >-
-      詳細 CDFD 一覧には橋渡しの1文書だけがありますが、共通凡例の章を設けています。recipe 4.7 と template は詳細 CDFD
-      が一つだけの場合に章を設けない構成を示しています。記法の参照と必要な配色情報の配置を整理し、単一の詳細 CDFD に対する章構成を合わせてください。
+      未決事項では免税事業者の取引に付ける税区分が未確定ですが、勘定科目対応表の税区分の記述に `_UNDECIDED_` の目印がなく、確定した内容に読めます。rulebook と template
+      に従い、本文の未確定箇所に目印を付けて未決事項の論点と対応させてください。
     message_ja: >-
-      詳細 CDFD 一覧には橋渡しの1文書だけがありますが、共通凡例の章を設けています。recipe 4.7 と template は詳細 CDFD
-      が一つだけの場合に章を設けない構成を示しています。記法の参照と必要な配色情報の配置を整理し、単一の詳細 CDFD に対する章構成を合わせてください。
+      未決事項では免税事業者の取引に付ける税区分が未確定ですが、勘定科目対応表の税区分の記述に `_UNDECIDED_` の目印がなく、確定した内容に読めます。rulebook と template
+      に従い、本文の未確定箇所に目印を付けて未決事項の論点と対応させてください。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 11
+    anchor: >-
+      - 対象は、2027 年 1 月分以降の毎月、月の最終営業日の日次の締めが確定してから、後継の税理士へ月次の確認資料を知らせるまでの、きぬやの店主の業務とする。取り込みを妨げる勘定科目対応表の不足を直す業務を含む。含める仕訳が
+      0 件の月は、P-01 が対象なしと決めた時点で正常に終わり、取り込み・照合・確認資料へ進まない。
+    quote: 含める仕訳が 0 件の月は、P-01 が対象なしと決めた時点で正常に終わり
+    message: >-
+      rulebook は対象を 1 行（1 文）で示し、領域内部の処理分岐を詳細 CDFD へ委ねると定めていますが、対象の項目が 3 文にわたり、仕訳が 0 件の月に P-01 が終わる分岐まで書いています。対象を 1
+      文に絞り、0 件の月の分岐は橋渡しの CDFD へ委ねてください。
+    message_ja: >-
+      rulebook は対象を 1 行（1 文）で示し、領域内部の処理分岐を詳細 CDFD へ委ねると定めていますが、対象の項目が 3 文にわたり、仕訳が 0 件の月に P-01 が終わる分岐まで書いています。対象を 1
+      文に絞り、0 件の月の分岐は橋渡しの CDFD へ委ねてください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 271
+    anchor: どちらも領域の分割と本書の図を変えないため、本書の承認は待たせない。2027 年 1 月分の取り込みの前までに決める。
+    quote: 2027 年 1 月分の取り込みの前までに決める。
+    message: >-
+      rulebook
+      は未決事項の決定者・決定時期を登録簿の個票で追うと定めていますが、章の冒頭文に決定期限と承認の扱いを書いており、完成例として本文に管理情報を書いてよいと誤解させます。冒頭文は領域の分割と図に影響しないことだけにし、期限と承認の扱いは登録簿へ移してください。
+    message_ja: >-
+      rulebook
+      は未決事項の決定者・決定時期を登録簿の個票で追うと定めていますが、章の冒頭文に決定期限と承認の扱いを書いており、完成例として本文に管理情報を書いてよいと誤解させます。冒頭文は領域の分割と図に影響しないことだけにし、期限と承認の扱いは登録簿へ移してください。
+  - id: F006
+    severity: minor
+    rule: vp-ux-readability
+    line: 25
+    anchor: >-
+      | `P-01` | 月次の仕訳ファイルの作成 | 対象月の売上・つけ・仕入・現金過不足と、前の月までの締めに残る直しを、打ち直さず、二重に登録されない取り込み形式の仕訳にそろえる | 店主 |
+      月の最終営業日の日次の締めが確定した。営業日の無い月は、月の末日に始める。年末は、12 月分の照合結果が残ったときも |
+    quote: 年末は、12 月分の照合結果が残ったときも
+    message: >-
+      P-01 の起点イベントにある年末の条件は、「照合結果が残ったときも」で文が途切れ、12 月分の照合後になぜ再び仕訳ファイルを作るのかが読み取れません。年末に始め直す目的（12
+      月分の照合後に残る直しを反映するなど、実際の理由）を補い、始まる条件を文として完結させてください。
+    message_ja: >-
+      P-01 の起点イベントにある年末の条件は、「照合結果が残ったときも」で文が途切れ、12 月分の照合後になぜ再び仕訳ファイルを作るのかが読み取れません。年末に始め直す目的（12
+      月分の照合後に残る直しを反映するなど、実際の理由）を補い、始まる条件を文として完結させてください。
+  - id: F007
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 142
+    anchor: 'bridge -> cloud: "仕訳の取り込みファイル" { class: flow_bridge }'
+    quote: 'bridge -> cloud: "仕訳の取り込みファイル"'
+    message: クラウド会計サービスへ渡すファイルを図の線だけ「仕訳の取り込みファイル」と呼んでおり、データストアの「月次の仕訳ファイル」と同じ物か別の物かを判断できません。同じ物なら「月次の仕訳ファイル」に統一し、別の物なら違いをデータストアの説明で示してください。
+    message_ja: クラウド会計サービスへ渡すファイルを図の線だけ「仕訳の取り込みファイル」と呼んでおり、データストアの「月次の仕訳ファイル」と同じ物か別の物かを判断できません。同じ物なら「月次の仕訳ファイル」に統一し、別の物なら違いをデータストアの説明で示してください。
+previous_findings:
+  shown: 3
+  restated: 1
+  dropped: 0
 size_metrics:
-  characters: 6314
-  previous_characters: 6119
-  growth_ratio: 1.03
+  characters: 6444
+  previous_characters: 6314
+  growth_ratio: 1.02
   operations_characters: 253
   operations_ratio: 0.04

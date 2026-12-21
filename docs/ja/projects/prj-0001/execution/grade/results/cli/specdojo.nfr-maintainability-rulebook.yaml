@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/nfr-maintainability-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-14T23:25:13.917Z"
-graded_by: sol-review-executor
-content_hash: b90f663c5eac9235dfa32c31ad1b99b7780b7f712eee1f6e37d823a8aed4a0c6
+score: 88
+graded_at: "2026-12-21T15:08:07.023Z"
+graded_by: opus-review-executor
+content_hash: d2c875074e2e6be186dbbab21d5fe9191e884e0c9530fa2bdffd987c80fd5852
 categories:
   purpose:
     score: 88
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -72,14 +72,14 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 3
     score: 75
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -112,22 +112,31 @@ findings:
     rule: vp-po-decision-readiness
     line: 12
     anchor: "- _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample を「本文要件」の構成に揃えた後、同じ構成を NFR 分冊で共通の template にできるかを論点として判断する。"
-    message: "`recipe` / `template` の要否判断について、判断者と次アクション（登録簿への起票、判断時期）を示し、PO が承認や差し戻しを判断できるようにする。"
-    message_ja: "`recipe` / `template` の要否判断について、判断者と次アクション（登録簿への起票、判断時期）を示し、PO が承認や差し戻しを判断できるようにする。"
+    quote: "`recipe`・`template` の要否は未判断である"
+    message: >-
+      Frontmatter の `recipe`・`template` は `not-needed`（不要と判断済み）なのに、本文は「未判断」「論点として判断する」としており、PO
+      がまだ判断を求められていると誤読する。`_UNDECIDED_` を外し、不要とした理由を示す確定の記述へ置き換える。
+    message_ja: >-
+      Frontmatter の `recipe`・`template` は `not-needed`（不要と判断済み）なのに、本文は「未判断」「論点として判断する」としており、PO
+      がまだ判断を求められていると誤読する。`_UNDECIDED_` を外し、不要とした理由を示す確定の記述へ置き換える。
   - id: F002
     severity: minor
-    rule: vp-dev-testability
-    line: 11
-    anchor: >-
-      - **共通の運用**: 役割の割り当ては適用先のメンバー定義に、`status` の昇格と承認、改訂と廃止、未決事項の登録簿への引き継ぎは
-      [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従い、本書と成果物で言い直さない。文書の整形・lint はリポジトリの検証で扱い、「測定・検証方法」に含めない。
-    message: 成果物作成後に実行する検証コマンド（`npm run -s lint:md`、`npm run lint:fm`）の所在を、正本への参照として1行で示す。
-    message_ja: 成果物作成後に実行する検証コマンド（`npm run -s lint:md`、`npm run lint:fm`）の所在を、正本への参照として1行で示す。
+    rule: vp-arc-conciseness
+    line: 99
+    anchor: "- 閾値を見直す契機（基準未達が続く、測定の前提となる基盤が変わる、業務時間帯が変わる）を書き、見直した結果は `dec-*` に残して「位置づけ」の表の波及先を直す。"
+    quote: 見直した結果は `dec-*` に残して
+    message: >-
+      閾値を見直した判断を `dec-*` に残すことが、「位置づけ」の表の `dec-*`
+      の行、直前の記録先の箇条書き、この行の3か所で言い直されている。この行は見直しの契機と波及先の修正だけに絞り、記録先は直前の箇条書きに一本化しても判断情報は失われない。
+    message_ja: >-
+      閾値を見直した判断を `dec-*` に残すことが、「位置づけ」の表の `dec-*`
+      の行、直前の記録先の箇条書き、この行の3か所で言い直されている。この行は見直しの契機と波及先の修正だけに絞り、記録先は直前の箇条書きに一本化しても判断情報は失われない。
   - id: F003
     severity: minor
     rule: vp-qe-verifiability
     line: 65
     anchor: "| 3    | 保守性要件一覧       | ○    | 全要件が標準 5 列で、基準から pass / fail を一意に判定できる                       |"
+    quote: 全要件が標準 5 列で、基準から pass / fail を一意に判定できる
     message: >-
       閾値を `_UNDECIDED_` で残せる方針に合わせ、未決要件を pass / fail
       判定の対象外とする条件と、確定までの測定・報告の扱いを明記する。「全要件」の一意判定要求との関係が不明なため、未決要件を含む成果物の受入判定がぶれる。
@@ -136,26 +145,59 @@ findings:
       判定の対象外とする条件と、確定までの測定・報告の扱いを明記する。「全要件」の一意判定要求との関係が不明なため、未決要件を含む成果物の受入判定がぶれる。
   - id: F004
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 29
-    anchor: "| `dec-*`            | 閾値・測定方法を決めた・見直した判断の記録             | 見直しの判断を新しい `dec-*` に残す                   |"
-    message: rulebook の `dec-*` と sample の「登録簿の decision」の呼称を統一する。または、ID を持たない導線の書き方を記述ガイドに明記する。
-    message_ja: rulebook の `dec-*` と sample の「登録簿の decision」の呼称を統一する。または、ID を持たない導線の書き方を記述ガイドに明記する。
+    rule: vp-qe-omissions-consistency
+    line: 10
+    anchor: "- 保守性の中核の要件（障害の切り分け・切り戻し・軽微変更の反映）は未決に回さない。利用者が決める閾値は推測で埋めず `_UNDECIDED_` で残す。"
+    quote: 保守性の中核の要件（障害の切り分け・切り戻し・軽微変更の反映）は未決に回さない
+    message: 切り分け・切り戻し・軽微変更の反映を中核の要件とし、未決に回さないと定めているが、「本文要件」の「保守性要件一覧」の受入条件にも記述ガイドにも、この3種を必ず含めて閾値を確定させる条件がない。中核の要件が欠けた成果物も受入条件を満たしてしまうため、受入条件に加える。
+    message_ja: 切り分け・切り戻し・軽微変更の反映を中核の要件とし、未決に回さないと定めているが、「本文要件」の「保守性要件一覧」の受入条件にも記述ガイドにも、この3種を必ず含めて閾値を確定させる条件がない。中核の要件が欠けた成果物も受入条件を満たしてしまうため、受入条件に加える。
   - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
     line: 12
     anchor: "- _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample を「本文要件」の構成に揃えた後、同じ構成を NFR 分冊で共通の template にできるかを論点として判断する。"
-    message: "`recipe` / `template` が `undecided` のままなので、Kata 一式が揃うまでの判断期限を示し、型の対応関係を確定させる。"
-    message_ja: "`recipe` / `template` が `undecided` のままなので、Kata 一式が揃うまでの判断期限を示し、型の対応関係を確定させる。"
+    quote: sample を「本文要件」の構成に揃えた後
+    message: >-
+      `rulebook-authoring-standard` では要否未判断を `undecided`、不要を `not-needed` と区別する。Frontmatter は `not-needed`
+      なのに本文は「未判断」としており、型の宣言と矛盾する。sample も既に「本文要件」の構成に揃っているので、`nfr-availability-rulebook` と同様に、不要とする理由を書いた確定の記述へ改める。
+    message_ja: >-
+      `rulebook-authoring-standard` では要否未判断を `undecided`、不要を `not-needed` と区別する。Frontmatter は `not-needed`
+      なのに本文は「未判断」としており、型の宣言と矛盾する。sample も既に「本文要件」の構成に揃っているので、`nfr-availability-rulebook` と同様に、不要とする理由を書いた確定の記述へ改める。
   - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 29
+    anchor: "| `dec-*`            | 閾値・測定方法を決めた・見直した判断の記録             | 見直しの判断を新しい `dec-*` に残す                   |"
+    quote: 閾値・測定方法を決めた・見直した判断の記録
+    message: rulebook の `dec-*` と sample の「登録簿の decision」の呼称を統一する。または、ID を持たない導線の書き方を記述ガイドに明記する。
+    message_ja: rulebook の `dec-*` と sample の「登録簿の decision」の呼称を統一する。または、ID を持たない導線の書き方を記述ガイドに明記する。
+  - id: F007
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 92
+    anchor: "- **良い例**: 「一次切り分け時間 / 各障害で最大 15 分以内（障害ごとに判定）」「変更リードタイム / 標準変更の 90 パーセンタイルで 3 営業日以内（月次集計）」"
+    quote: 標準変更の 90 パーセンタイルで 3 営業日以内
+    message: 中核の要件では「軽微変更」、良い例では「標準変更」と書かれ、どちらも用語定義にない。同じ範囲を指すのか判断できず、変更リードタイムの対象がぶれるため、用語を一つに揃えて対象の変更の範囲を定義する。
+    message_ja: 中核の要件では「軽微変更」、良い例では「標準変更」と書かれ、どちらも用語定義にない。同じ範囲を指すのか判断できず、変更リードタイムの対象がぶれるため、用語を一つに揃えて対象の変更の範囲を定義する。
+  - id: F008
     severity: minor
     rule: vp-ops-release-readiness
     line: 12
     anchor: "- _UNDECIDED_: `recipe`・`template` の要否は未判断である。sample を「本文要件」の構成に揃えた後、同じ構成を NFR 分冊で共通の template にできるかを論点として判断する。"
-    message: ready 化の前に、`recipe` / `template` の要否判断を完了させる条件（判断者と時期）を明記する。
-    message_ja: ready 化の前に、`recipe` / `template` の要否判断を完了させる条件（判断者と時期）を明記する。
+    quote: NFR 分冊で共通の template にできるかを論点として判断する
+    message: >-
+      `recipe`・`template` は Frontmatter で `not-needed` と確定しているのに `_UNDECIDED_` の目印が残り、ready
+      化を妨げる未解決事項があるように見える。目印を外して確定の記述にするか、実際に未判断なら Frontmatter を `undecided` に戻し、ready 化の前提条件かどうかを示す。
+    message_ja: >-
+      `recipe`・`template` は Frontmatter で `not-needed` と確定しているのに `_UNDECIDED_` の目印が残り、ready
+      化を妨げる未解決事項があるように見える。目印を外して確定の記述にするか、実際に未判断なら Frontmatter を `undecided` に戻し、ready 化の前提条件かどうかを示す。
+previous_findings:
+  shown: 6
+  restated: 2
+  dropped: 0
 size_metrics:
   characters: 4052
+  previous_characters: 4052
+  growth_ratio: 1
   operations_characters: 415
   operations_ratio: 0.1

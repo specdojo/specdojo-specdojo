@@ -5,13 +5,13 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/tsd-index-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-12-20T00:02:23.785Z"
-graded_by: sonnet-review-executor
-content_hash: 9113575a599d67592bba8e1cf1feeaa0affa2f01909d0c3ae745424682caeb57
+score: 96
+graded_at: "2026-12-21T15:21:30.825Z"
+graded_by: opus-review-executor
+content_hash: 5f8073b62e36617e1ce829cbcf1e958390ba173f1ae560583e6575b14566439e
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
     score: 100
 viewpoints:
@@ -33,8 +33,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
@@ -84,8 +84,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,10 +101,55 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 3
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 26
+    anchor: "- _UNDECIDED_: 店頭タブレットの OS と対応ブラウザ。決まった時点で区分「クライアント実行環境」の行を追加する。"
+    quote: 店頭タブレットの OS と対応ブラウザ
+    message: >-
+      店頭タブレットの OS
+      と対応ブラウザの未決事項に、決まるまで影響を受ける技術や作業(店頭画面の対応範囲、動作確認など)と、判断を追う登録簿の個票などの追跡先がない。保留の可否や次の行動を判断できないため、影響と追跡先を短く添える。
+    message_ja: >-
+      店頭タブレットの OS
+      と対応ブラウザの未決事項に、決まるまで影響を受ける技術や作業(店頭画面の対応範囲、動作確認など)と、判断を追う登録簿の個票などの追跡先がない。保留の可否や次の行動を判断できないため、影響と追跡先を短く添える。
+  - id: F002
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 16
+    anchor: >-
+      | コンテナ           | Docker / Docker Compose | 本番デプロイ用イメージの作成と、開発端末での PostgreSQL
+      の起動                                                   | 26.x 以上・Compose v2.x / `Dockerfile`                 |
+      本番イメージ作成・開発（必須）                       | 「参照先の役割と適用条件」参照                   |
+    quote: 26.x 以上・Compose v2.x / `Dockerfile`
+    message: >-
+      Docker 26.x 以上・Compose v2.x の正本を `Dockerfile` としているが、`Dockerfile` は Docker 本体と Compose
+      の版を管理しないため、版の一致を判定できない。版の前提を記した文書(DB 詳細定義の前提条件など)を版の正本として示し、`Dockerfile` と `docker-compose.yml` は構成の正本として区別する。
+    message_ja: >-
+      Docker 26.x 以上・Compose v2.x の正本を `Dockerfile` としているが、`Dockerfile` は Docker 本体と Compose
+      の版を管理しないため、版の一致を判定できない。版の前提を記した文書(DB 詳細定義の前提条件など)を版の正本として示し、`Dockerfile` と `docker-compose.yml` は構成の正本として区別する。
+  - id: F003
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 14
+    anchor: >-
+      | DB                 | PostgreSQL              |
+      販売履歴、在庫数、常連客のつけ残高の永続化                                                                       | 16.x /
+      `docker-compose.yml`、`kinuya-db` の `fly.toml` | 本番・開発（必須）                                   |
+      [[specdojo:tsd-sample\|DB 詳細定義（TSD）]]      |
+    quote: 本番・開発（必須）
+    message: >-
+      「適用範囲」列で「全環境」と「本番・開発」が使い分けられているが、冒頭の対象は本番環境と開発環境だけで両者の違いが読み取れない。CI/CD
+      の行の「開発・運用」も環境名と活動名が混ざっている。環境・実行場所の呼び名を本番環境・開発環境・CI などにそろえ、差があるなら「全環境」に含む範囲を示す。
+    message_ja: >-
+      「適用範囲」列で「全環境」と「本番・開発」が使い分けられているが、冒頭の対象は本番環境と開発環境だけで両者の違いが読み取れない。CI/CD
+      の行の「開発・運用」も環境名と活動名が混ざっている。環境・実行場所の呼び名を本番環境・開発環境・CI などにそろえ、差があるなら「全環境」に含む範囲を示す。
 size_metrics:
   characters: 2420
+  previous_characters: 2420
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

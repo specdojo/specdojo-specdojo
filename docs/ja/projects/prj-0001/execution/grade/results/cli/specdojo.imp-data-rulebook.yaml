@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 89
-graded_at: "2026-12-17T17:13:40.148Z"
+graded_at: "2026-12-21T15:05:03.949Z"
 graded_by: opus-review-executor
-content_hash: 2ef10cf8be04f43d48a25da333b9db121e591eb997068bcea0b335d8519ff13c
+content_hash: 1fc43e22e9de2d9734a2594ed32a4e10f4e93b6ba5307317e6786b9b3790ce4d
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -114,7 +114,7 @@ findings:
     anchor: >-
       - 反映先: I/F・テスト・運用への波及の詳細は I/F 仕様（`ifx-*`）、テストは契約一覧（[[specdojo:cbt-contracts-rulebook|契約一覧（Contract-Based
       Testing）作成ルール]]）、運用設計（`opd-*`）へ委ね、「影響詳細一覧」の備考に適用先カタログの成果物 ID を示す。
-    quote: "反映先: I/F・テスト・運用への波及の詳細は"
+    quote: "反映先: I/F・テスト・運用への波及の詳細は I/F 仕様"
     message: 反映先に I/F・テスト・運用しかなく、移行への影響を判断対象とするのに、`imp-data` に依存する後続のデータ移行設計（`dmd-index`）が示されていないため、移行の詳細の委譲先として追記する必要がある。
     message_ja: 反映先に I/F・テスト・運用しかなく、移行への影響を判断対象とするのに、`imp-data` に依存する後続のデータ移行設計（`dmd-index`）が示されていないため、移行の詳細の委譲先として追記する必要がある。
   - id: F002
@@ -135,13 +135,33 @@ findings:
     message_ja: 「影響あり」「要対応」だけの判定は「影響詳細一覧」の判断根拠の必須内容と悪い例ですでに排除されており、理由欄も `-` で追加の情報がないため、この行は削っても判断情報を失わない。
   - id: F004
     severity: minor
+    rule: vp-arc-conciseness
+    line: 141
+    anchor: "| 本文要件と異なる列名で同じ項目を書く（例: 「影響度」の代わりに「優先度」） | -                              |"
+    quote: 本文要件と異なる列名で同じ項目を書く
+    message: 列名を変えない定めは「本文要件」の「列名はこのとおりに揃える」の言い直しで、理由欄も `-` のため、「優先度」の例だけを「本文要件」へ移せばこの行は削っても判断情報を失わない。
+    message_ja: 列名を変えない定めは「本文要件」の「列名はこのとおりに揃える」の言い直しで、理由欄も `-` のため、「優先度」の例だけを「本文要件」へ移せばこの行は削っても判断情報を失わない。
+  - id: F005
+    severity: minor
     rule: vp-qe-verifiability
     line: 63
     anchor: "| 影響分析サマリ | 影響度、件数、主な影響対象データ、優先対応（`要` / `否`）                        |"
-    quote: 影響度、件数、主な影響対象データ、優先対応
+    quote: 影響度、件数、主な影響対象データ、優先対応（`要` / `否`）
     message: 優先対応を `要` / `否` で書かせる一方、どの影響度を `要` とするかの基準も、その範囲を成果物に書く定めもなく、同じ影響度でも書き手により判定が分かれるため、「影響分析サマリ」の記述ガイドに基準を追加する必要がある。
     message_ja: 優先対応を `要` / `否` で書かせる一方、どの影響度を `要` とするかの基準も、その範囲を成果物に書く定めもなく、同じ影響度でも書き手により判定が分かれるため、「影響分析サマリ」の記述ガイドに基準を追加する必要がある。
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 94
+    anchor: "- 中: 高に該当せず、補正で解消できる不整合、移行手順、または利用者の操作変更が必要。"
+    quote: "中: 高に該当せず、補正で解消できる不整合"
+    message: >-
+      尺度の「高」は許容時間を超える停止を挙げるが、「中」は許容時間内の停止に触れず、可用性の観点で中と低のどちらにするか決まらない（sample
+      は閉店後の停止を中とする）ため、許容時間内の停止の扱いを「中」の条件に加える必要がある。
+    message_ja: >-
+      尺度の「高」は許容時間を超える停止を挙げるが、「中」は許容時間内の停止に触れず、可用性の観点で中と低のどちらにするか決まらない（sample
+      は閉店後の停止を中とする）ため、許容時間内の停止の扱いを「中」の条件に加える必要がある。
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 100
@@ -149,7 +169,19 @@ findings:
     quote: 本文要件の4観点で評価する
     message: 良い例が「本文要件の4観点」を参照しているが、整合性・可用性・移行難易度・利用者影響の4観点は「本文要件」の章になく「影響分析サマリ」の記述ガイドだけにあるため、参照先を直す必要がある。
     message_ja: 良い例が「本文要件の4観点」を参照しているが、整合性・可用性・移行難易度・利用者影響の4観点は「本文要件」の章になく「影響分析サマリ」の記述ガイドだけにあるため、参照先を直す必要がある。
-  - id: F006
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 115
+    anchor: "- 受入確認として、業務影響の各対象が「影響詳細一覧」に欠落なく対応し、データ検証・移行テストの確認手順と合格条件（「変更要求の概要」の成功条件）が特定できることを示す。"
+    quote: 受入確認として、業務影響の各対象が「影響詳細一覧」に欠落なく対応し
+    message: >-
+      受入確認は業務影響の各対象との対応を必ず示すよう求めるが、「位置づけ」と Frontmatter の定めは `imp-business`
+      を作成しない場合を認めており、その場合に何と照合するかがないため、変更要求の個票の影響評価と照合するなどの代わりの扱いを追記する必要がある。
+    message_ja: >-
+      受入確認は業務影響の各対象との対応を必ず示すよう求めるが、「位置づけ」と Frontmatter の定めは `imp-business`
+      を作成しない場合を認めており、その場合に何と照合するかがないため、変更要求の個票の影響評価と照合するなどの代わりの扱いを追記する必要がある。
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
     line: 132
@@ -161,21 +193,27 @@ findings:
     message_ja: >-
       見送り・代替の `decision` の ID は「未解決事項」で記載する定めだが、参照 sample は決定記録 `PJR-D4D1`
       を「未解決事項」の表ではなく「影響詳細一覧」の備考に書いており、記載場所が食い違うため、決定済み事項の ID を書く章と列を rulebook に明記する必要がある。
-  - id: F007
+  - id: F010
     severity: minor
     rule: vp-ux-readability
     line: 17
     anchor: >-
       - 反映先: I/F・テスト・運用への波及の詳細は I/F 仕様（`ifx-*`）、テストは契約一覧（[[specdojo:cbt-contracts-rulebook|契約一覧（Contract-Based
       Testing）作成ルール]]）、運用設計（`opd-*`）へ委ね、「影響詳細一覧」の備考に適用先カタログの成果物 ID を示す。
-    quote: テストは契約一覧（[[specdojo:cbt-contracts-rulebook
+    quote: 運用設計（`opd-*`）へ委ね、「影響詳細一覧」の備考に
     message: >-
       「I/F・テスト・運用への波及の詳細は I/F
       仕様、テストは契約一覧、運用設計へ委ね」と主語と委譲先の並びが崩れ、どの波及をどこへ委ねるか一読で対応付けられないため、I/F・テスト・運用ごとに委譲先を並べた形へ書き直す必要がある。
     message_ja: >-
       「I/F・テスト・運用への波及の詳細は I/F
       仕様、テストは契約一覧、運用設計へ委ね」と主語と委譲先の並びが崩れ、どの波及をどこへ委ねるか一読で対応付けられないため、I/F・テスト・運用ごとに委譲先を並べた形へ書き直す必要がある。
+previous_findings:
+  shown: 7
+  restated: 7
+  dropped: 0
 size_metrics:
   characters: 4141
+  previous_characters: 4141
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

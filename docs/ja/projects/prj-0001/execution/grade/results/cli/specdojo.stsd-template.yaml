@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/templates/stsd-template.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-20T00:18:00.866Z"
-graded_by: sonnet-review-executor
-content_hash: 3ea49e5a745d1c82b63706ca28bf3a62830c692482f815779f84037c3397aa86
+score: 96
+graded_at: "2026-12-21T15:24:04.297Z"
+graded_by: opus-review-executor
+content_hash: 9c752ee32064151b20aaef051262bfb512d93ac75d7394f7630975e41031a490
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 75
   implementation:
     score: 100
   quality:
     score: 100
   consistency:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-kata-conformance:
     level: 4
     score: 100
@@ -87,8 +87,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -114,28 +114,40 @@ findings:
     anchor: >-
       <!-- 業務状態が 15、遷移が 20、または一状態の入出力遷移合計が 6 を超える場合は、業務フェーズまたは通常系・例外系で図を分割する。分割理由・各図が扱う遷移 ID の範囲・共有状態は図の前へ記載する。共有状態の表示名と
       `state_id` をそろえ、全図をつないで到達性を判断できるようにする。図と直下の表を一組として繰り返し、図と表の間に説明文や別の図を挟まない。 -->
-    quote: 業務状態が 15、遷移が 20、または一状態の入出力遷移合計が 6 を超える場合は
+    quote: 業務状態が 15、遷移が 20、または一状態の入出力遷移合計が 6 を超える場合
     message: 図の分割条件と共有状態の規則が rulebook 側の「図の分割」と重複している。しきい値の再掲を参照へ置き換えるとコメントを短くできる。
     message_ja: 図の分割条件と共有状態の規則が rulebook 側の「図の分割」と重複している。しきい値の再掲を参照へ置き換えるとコメントを短くできる。
   - id: F002
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 32
-    anchor: >-
-      <!-- 対象の状態に合わせて行を増減する。値は lower-kebab-case とし、`-` を除いて文書内で一意にする。コードを持たない場合、通称がない場合は `-` とする。状態名は状態遷移の図・表と完全一致させる。
-      -->
-    quote: コードを持たない場合、通称がない場合は `-` とする
-    message: "`-` を複数行で使える旨を rulebook に合わせて明記すると、解釈のずれを防げる。"
-    message_ja: "`-` を複数行で使える旨を rulebook に合わせて明記すると、解釈のずれを防げる。"
-  - id: F003
-    severity: minor
     rule: vp-ux-readability
-    line: 34
-    anchor: "## 5. 状態遷移"
-    quote: "## 5. 状態遷移"
+    line: 36
+    anchor: >-
+      <!-- 状態一覧の全状態を図へ配置する。図にだけ存在する業務状態や ＜＜choice＞＞ などの疑似状態を残さず、分岐は同じ遷移元からの複数矢印として示す。全遷移に `T-01 イベント / 条件` の形（遷移
+      ID・イベント・条件）で記載し、無条件の場合は条件を `イベント発生時` とする。 -->
+    quote: 状態一覧の全状態を図へ配置する。
     message: 状態遷移の章の記入指示コメントが 4 つ連続して密度が高い。図の作り方と表の作り方の 2 つに整理すると読みやすくなる。
     message_ja: 状態遷移の章の記入指示コメントが 4 つ連続して密度が高い。図の作り方と表の作り方の 2 つに整理すると読みやすくなる。
+  - id: F003
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 36
+    anchor: >-
+      <!-- 状態一覧の全状態を図へ配置する。図にだけ存在する業務状態や ＜＜choice＞＞ などの疑似状態を残さず、分岐は同じ遷移元からの複数矢印として示す。全遷移に `T-01 イベント / 条件` の形（遷移
+      ID・イベント・条件）で記載し、無条件の場合は条件を `イベント発生時` とする。 -->
+    quote: ＜＜choice＞＞ などの疑似状態
+    message: >-
+      疑似状態が全角の「＜＜choice＞＞」で書かれ、stsd-mermaid-rulebook の半角表記 `＜＜choice＞＞` と食い違う。実際の Mermaid 記法と異なり、rulebook
+      との検索・照合もできないため、半角にしてインラインコードで囲む。
+    message_ja: >-
+      疑似状態が全角の「＜＜choice＞＞」で書かれ、stsd-mermaid-rulebook の半角表記 `＜＜choice＞＞` と食い違う。実際の Mermaid 記法と異なり、rulebook
+      との検索・照合もできないため、半角にしてインラインコードで囲む。
+previous_findings:
+  shown: 3
+  restated: 2
+  dropped: 0
 size_metrics:
-  characters: 2460
-  operations_characters: 0
-  operations_ratio: 0
+  characters: 2457
+  previous_characters: 2460
+  growth_ratio: 1
+  operations_characters: 118
+  operations_ratio: 0.05

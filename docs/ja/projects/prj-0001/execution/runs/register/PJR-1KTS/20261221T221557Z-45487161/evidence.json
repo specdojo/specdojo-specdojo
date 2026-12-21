@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-21T22:17:42.158Z",
-    "completed_at": "2026-12-21T22:26:26.293Z",
+    "started_at": "2026-12-21T22:39:36.565Z",
+    "completed_at": "2026-12-21T22:44:06.893Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -33,44 +33,50 @@
   ],
   "diff_summary": {
     "files_changed": 2,
-    "summary": ".../pjr-1kts-attach-test-windows-ebusy.md          | 40 +++++++++++++++++++---\n .../20261221T221557Z-45487161/pipeline-state.json  | 10 +++---\n 2 files changed, 40 insertions(+), 10 deletions(-)\n[cli]\ntests/src/orchestrator/attach.test.ts | 100 ++++++++++++++++++++++++++++++++--\n 1 file changed, 94 insertions(+), 6 deletions(-)"
+    "summary": ".../pjr-1kts-attach-test-windows-ebusy.md          | 43 +++++++++++++++++++---\n .../20261221T221557Z-45487161/pipeline-state.json  | 38 +++++++++----------\n .../PJR-1KTS/20261221T221557Z-45487161/plan.md     |  6 +++\n 3 files changed, 63 insertions(+), 24 deletions(-)\n[cli]\ntests/src/orchestrator/attach.test.ts | 101 ++++++++++++++++++++++++++++++++--\n 1 file changed, 95 insertions(+), 6 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npm --prefix ../cli test -- --project unit tests/src/orchestrator/attach.test.ts tests/src/orchestrator/attach-watch.test.ts",
+      "command": "npx eslint tests/src/orchestrator/attach.test.ts",
       "status": "passed",
-      "summary": "最初の実装は 8 件失敗した(close イベントが届かないため)。待つ条件を直した後の再実行で 2 ファイル 99 件が通った"
+      "summary": "cli で実行。誤りも警告もなし（再開の指示による対象限定の確認）"
     },
     {
       "source": "executor",
       "command": "npm --prefix ../cli test -- --project unit tests/src/orchestrator/attach.test.ts -t \"watch in another process\" --repeats 19 --testTimeout 600000 --reporter verbose",
       "status": "passed",
-      "summary": "対象の 8 件が、初回を含めて 20 回続けて通った(Linux)。繰り返しの合計時間に合わせ、テストの時間の上限を延ばして流した"
+      "summary": "ESLint の直しの後に実行。対象の 8 件が初回を含めて 20 回続けて通った（Linux）。繰り返しの合計時間に合わせ、テストの時間の上限を延ばした"
     },
     {
       "source": "executor",
-      "command": "npx prettier --write ../cli/tests/src/orchestrator/attach.test.ts",
+      "command": "npm --prefix ../cli test -- --project unit tests/src/orchestrator/attach-watch.test.ts",
       "status": "passed",
-      "summary": "整形済み"
+      "summary": "2 件が通った"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check ../cli/tests/src/orchestrator/attach.test.ts",
+      "status": "passed",
+      "summary": "整形の差なし"
     },
     {
       "source": "executor",
       "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-1kts-attach-test-windows-ebusy.md",
       "status": "passed",
-      "summary": "整形済み"
+      "summary": "整形済み（変更なし）"
     },
     {
       "source": "executor",
       "command": "npx specdojo catalog validate --project prj-0001",
       "status": "passed",
-      "summary": "エラーなし。今回の変更と関係のない WARN だけが出た"
+      "summary": "終了コード 0。確認した出力の末尾は、cli の sample が rulebook に宣言されていないという WARN だった"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "not_applicable",
-      "summary": "実行したが script が無く、検査は動かなかった",
+      "summary": "実行していない",
       "reason": "project の package.json に validate:history-links の script が無い"
     },
     {
@@ -78,9 +84,9 @@
       "source": "runner",
       "repo": "cli",
       "command": "npm run lint:ts",
-      "status": "failed",
-      "summary": "exit 1: > specdojo@0.19.1 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  353:8  warning  Function 'registerCatalogCommands' has too many lines (276). Maximum allowed is 200      max-lines-per-function\n  660:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  284:8  warning  Async fun\n… output omitted …\necdojo-config-commands.ts\n  111:8  warning  Function 'registerConfigCommands' has too many lines (213). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/test-docs/cbt/match.ts\n  284:8  warning  Function 'matchCbt' has too many lines (267). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/tests/src/orchestrator/attach.test.ts\n  68:48  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports\n\n✖ 53 problems (1 error, 52 warnings)",
-      "content_fingerprint": "39bb8a8f2cfb39ecc8191b9a299420e5f86dc9f224dc51e6e6751a2e25b80a51"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.19.1 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  353:8  warning  Function 'registerCatalogCommands' has too many lines (276). Maximum allowed is 200      max-lines-per-function\n  660:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  284:8  warning  Async fun\n… output omitted …\nig.ts\n  283:8  warning  Function 'applyLocalConfigs' has too many lines (232). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/shared/specdojo-config-commands.ts\n  111:8  warning  Function 'registerConfigCommands' has too many lines (213). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/test-docs/cbt/match.ts\n  284:8  warning  Function 'matchCbt' has too many lines (267). Maximum allowed is 200  max-lines-per-function\n\n✖ 52 problems (0 errors, 52 warnings)",
+      "content_fingerprint": "638312063c555c57be79c49286b71b5b5669354a5ff75300964e5d49d91b3c84"
     },
     {
       "id": "lint-md-changed",
@@ -97,7 +103,7 @@
       "command": "npm run lint:md:changed",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.19.1 lint:md:changed\n> node tools/lint-changed.mjs md\n\nlint:md:changed: no changed files",
-      "content_fingerprint": "39bb8a8f2cfb39ecc8191b9a299420e5f86dc9f224dc51e6e6751a2e25b80a51"
+      "content_fingerprint": "638312063c555c57be79c49286b71b5b5669354a5ff75300964e5d49d91b3c84"
     },
     {
       "id": "lint-fm-changed",
@@ -105,7 +111,7 @@
       "repo": "project",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-1kts-attach-test-windows-ebusy\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  owner: DEV\n  registered_at: \"2026-12-19T14:12:09Z\"\n  due_on: \"2026-12-26\"\n  derived_from:\n    - PJR-556R\n---\n\n# PJR-1KTS Windows で attach のテストの片付けが EBUSY で揺れて失敗するのを直す\n\n## 1. 概要\n\ntests/src/orchestrator/attac\n… output omitted …\nn.test.ts` は Git の終わりを待ってから片付ける。途中で止めるテストは Windows では流さない。\n\nテストだけの直しのため、`CHANGELOG.md` に書く事項は無い。typecheck・lint・全件のテストは親の検証で確かめる。\n\n残課題:\n\n- 取り込んだ後の Onboarding の windows-git-bash で、同じ失敗が出ないことを確かめる。\n- 作業用の `tmp/probe.mjs` と `tmp/edit.py` が、この task の project の worktree に残っている。executor の権限では消せなかった。Git の対象外で commit には入らない。worktree を片付けるときに消す。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-556r-release-v0-19-0|PJR-556R]]: 起票の元。\n- \\[\\[prj-0001:pjr-wwvv-attach-watch-blocks-relay|PJR-WWVV]]: 監視を別のプロセスにした項目。"
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
     },
     {
       "id": "lint-fm-changed",
@@ -114,7 +120,7 @@
       "command": "npm run lint:fm:changed",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.19.1 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\nlint:fm:changed: no changed files",
-      "content_fingerprint": "39bb8a8f2cfb39ecc8191b9a299420e5f86dc9f224dc51e6e6751a2e25b80a51"
+      "content_fingerprint": "638312063c555c57be79c49286b71b5b5669354a5ff75300964e5d49d91b3c84"
     },
     {
       "id": "lint-md",
@@ -185,12 +191,12 @@
       "repo": "cli",
       "command": "npm run test:integration",
       "status": "passed",
-      "summary": "full run (no related test found for the changed files): exit 0: > specdojo@0.19.1 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/devcontainer/scaffold.integration.test.ts\"}\nWritten: .devcontainer/prepare-agent-dirs.sh\nWritten: .devcontainer/post-start.sh\nWritten: .devcontainer/kill-stale-vscode.sh\nWritten: .devcontainer/devcontainer.json\nWritten: .devcontainer/post-create.sh\nWritten: .devcontainer/tmux.conf\nWritten: .devcontainer\n… output omitted …\nxec-events -> project/test/sync/exec-events\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id …",
+      "summary": "full run (no related test found for the changed files): exit 0: > specdojo@0.19.1 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/local-project-hooks.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/routine/routine-sync.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\n… output omitted …\nRN: projects.prj-test.repos[1].path \"../app2\" does not exist (repository \"app2\", resolved to /tmp/specdojo-repo-resolver-it-HfBRhW/wt/PJR-MULTI/app2). Operations using this repository will fail.\nWARN: projects.prj-test.repos[2].path \"../app3\" does not exist (repository \"app3\", resolved to /tmp/specdojo-repo-resolver-it-HfBRhW/wt/PJR-MULTI/app3). Operations using this repository will fail.\nPreparing worktree (new branch 'worktree/…",
       "test_selection": {
         "mode": "full",
         "reason": "no related test found for the changed files"
       },
-      "content_fingerprint": "39bb8a8f2cfb39ecc8191b9a299420e5f86dc9f224dc51e6e6751a2e25b80a51"
+      "content_fingerprint": "638312063c555c57be79c49286b71b5b5669354a5ff75300964e5d49d91b3c84"
     },
     {
       "id": "validate-schema",
@@ -199,7 +205,7 @@
       "command": "npm run validate:schema",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.19.1 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.19.1 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.19.1 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
-      "content_fingerprint": "39bb8a8f2cfb39ecc8191b9a299420e5f86dc9f224dc51e6e6751a2e25b80a51"
+      "content_fingerprint": "638312063c555c57be79c49286b71b5b5669354a5ff75300964e5d49d91b3c84"
     },
     {
       "id": "typecheck",
@@ -208,7 +214,7 @@
       "command": "npm run typecheck",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.19.1 typecheck\n> tsc -b --noEmit",
-      "content_fingerprint": "39bb8a8f2cfb39ecc8191b9a299420e5f86dc9f224dc51e6e6751a2e25b80a51"
+      "content_fingerprint": "638312063c555c57be79c49286b71b5b5669354a5ff75300964e5d49d91b3c84"
     },
     {
       "id": "test-unit",
@@ -216,7 +222,7 @@
       "repo": "cli",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "related tests only (1 of 394 test files depend on the changed files): exit 0: > specdojo@0.19.1 test:unit\n> vitest run --config vitest.unit.config.ts tests/src/orchestrator/attach.test.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/orchestrator/attach.test.ts\"}\n ✓ tests/src/orchestrator/attach.test.ts (97 tests) 7291ms\n   ✓ runOrchestratorAttach with the watch in another process (8)\n     ✓ relays input and output during a check that takes seconds, without queueing checks 4090ms\n     ✓ waits for a process started by the watch process 1542ms\n     ✓ runs the real register check in the watch process 402ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/orchestrator/attach.test.ts\",\"duration_ms\":7291}\n\n Test Files  1 passed (1)\n      Tests  97 passed (97)\n   Start at  07:29:02\n   Duration  9.00s (tests 82%, transform 16%, import 3%)",
+      "summary": "related tests only (1 of 394 test files depend on the changed files): exit 0: > specdojo@0.19.1 test:unit\n> vitest run --config vitest.unit.config.ts tests/src/orchestrator/attach.test.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/orchestrator/attach.test.ts\"}\n ✓ tests/src/orchestrator/attach.test.ts (97 tests) 7294ms\n   ✓ runOrchestratorAttach with the watch in another process (8)\n     ✓ relays input and output during a check that takes seconds, without queueing checks 4090ms\n     ✓ waits for a process started by the watch process 1543ms\n     ✓ runs the real register check in the watch process 400ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/orchestrator/attach.test.ts\",\"duration_ms\":7294}\n\n Test Files  1 passed (1)\n      Tests  97 passed (97)\n   Start at  07:48:08\n   Duration  7.91s (tests 93%, transform 4%, import 3%)",
       "test_selection": {
         "mode": "related",
         "reason": "1 of 394 test files depend on the changed files",
@@ -619,7 +625,7 @@
           "tests/tools/validate-orchestrator-sync.test.ts"
         ]
       },
-      "content_fingerprint": "39bb8a8f2cfb39ecc8191b9a299420e5f86dc9f224dc51e6e6751a2e25b80a51"
+      "content_fingerprint": "638312063c555c57be79c49286b71b5b5669354a5ff75300964e5d49d91b3c84"
     },
     {
       "id": "typecheck",
@@ -649,25 +655,34 @@
       "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "attach のテストの後片付けを、起動した子と孫のプロセスがすべて終わってから一時フォルダを消す形に直した。待つ上限は 15 秒で、超えたら残ったプロセスを示して失敗する。変更は cli:tests/src/orchestrator/attach.test.ts と個票だけで、製品のコードは変えていない。Linux で対象の 8 件が 20 回続けて通った。Windows では未確認。",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-1kts-attach-test-windows-ebusy.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-1kts-attach-test-windows-ebusy.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/orchestrator/attach.test.ts",
+      "status": "changed",
+      "path": "cli:tests/src/orchestrator/attach.test.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "親の検証 cli:lint-ts の誤り（import() の型注釈）を import type に直し、対象ファイルの ESLint が通ることを確かめた。直した後に対象の 8 件を Linux で 20 回続けて流して通り、個票の作業内容と対応結果を更新した。製品のコードと CHANGELOG.md は変えていない。",
   "completion_status": "complete",
   "handoff": [
-    "Windows で揺れが消える見込みの理由: Windows では、プロセスが作業フォルダにしているフォルダを消せない。実際の register の確認を動かすテストでは、子と、子の tsx が起動する esbuild(孫)が一時フォルダを作業フォルダにする。直した後は、子の exit と、孫も引き継ぐ標準エラー出力のパイプの終わりの両方を待ってから消す。",
-    "未確認の前提: CI の EBUSY がこの子か孫によるものかは、Windows で再現できないため確かめていない。再試行 20 回でも足りなかった理由も特定できていない。取り込んだ後の Onboarding の windows-git-bash で、同じ失敗が出ないことを確かめる。再発した場合、残ったプロセスを示す失敗なら子か孫、`rm` の EBUSY なら別の原因を調べる。",
-    "製品の `createWatchProcess` の `close()` は終わりを待つ形を持たないが、待つのはテストの都合だけのため製品のコードは変えなかった。テストだけの直しのため `CHANGELOG.md` に書く事項は無い。",
-    "作業用の `tmp/probe.mjs` と `tmp/edit.py` が project の worktree に残っている。executor の権限では削除に承認が要り、消せなかった。`git status` には出ない。worktree を片付けるときに消す。"
+    "Windows では確かめていない。取り込んだ後の Onboarding の windows-git-bash で、同じ EBUSY の失敗が出ないことを確かめる。",
+    "_ASSUMPTION_: CI の失敗は、監視の子か、子の tsx が起動する esbuild（孫）が一時フォルダを作業フォルダにしたまま残ることによると見込む。再試行 20 回でも足りなかった理由は特定できていない。ほかの原因なら rm の EBUSY として現れ、子か孫が終わらないことが原因なら、残ったプロセスを示す失敗になる。",
+    "製品の createWatchProcess の close() は SIGKILL を送るだけで終わりを待つ形を持たない。待つのはテストの後片付けだけの都合のため、製品のコードは変えなかった。",
+    "テストだけの直しのため、CHANGELOG.md に書く事項は無い。",
+    "前回の作業用の `tmp/probe.mjs` と `tmp/edit.py` が project の worktree に残っている。rm に承認が要り、executor では消せなかった。commit の対象外なので、worktree を片付けるときに消す。"
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1KTS/20261221T221557Z-45487161/executor.log",
-      "bytes": 5205,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1KTS/20261221T221557Z-45487161/parent-validation-attempt-1-cli_lint-ts.log",
-      "bytes": 8594,
+      "bytes": 4669,
       "truncated": false
     }
   ]

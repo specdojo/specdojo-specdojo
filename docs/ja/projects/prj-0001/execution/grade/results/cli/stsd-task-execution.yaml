@@ -6,18 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 97
-graded_at: "2026-12-12T16:05:20.004Z"
+graded_at: "2026-12-21T22:06:32.744Z"
 graded_by: sol-review-executor
-content_hash: a86c5d18f63372bb90eaed24eeee98ee87a89086ea7541e274efbc910adf171c
+content_hash: 3822e4702ba1c06a14628a7400fb27fb85c05f037fdba82e9223b280093264a3
 source_hashes:
   catalog-entry: 58747bb7694d0d00ece229eb2284d2589ffa2409902566548f0caf49ca92b7ce
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bdd-exec-event: f10984af4984066cabf88d5830e4c70b2f88cf7664f4c8889d17a0ec4e48ed54
-  dependency:bdd-exec-state: b2ad0dccd0fb90596c6bbfd97ea48a9203b812c84f31ec22a86dfde08d638e3e
-  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+  dependency:bdd-exec-state: 32ef770788e704073cdf32913aebc7ce065225d84e3be0941cb27a6c6ea4de87
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -130,17 +130,17 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 119
     anchor: >-
-      - _UNDECIDED_: 上流の `bdd-exec-state`・`bdd-exec-event`
-      が未作成のため、状態名・イベント名・担当アクターの項目は、統合済みの実装の現在動作（[[prj-0001:pjr-m495-exec-unblock-keeps-claim-owner]]、[[prj-0001:pjr-t4g3-exec-block-after-actor-switch]]）に合わせている。両辞書の作成時に照合し、食い違う場合は本書と辞書のどちらを正とするかを決めて、本書または実装を直す。辞書が本書の確定（140）までに作成されない場合は、140
-      で現在の名称を正として確定するかを決める。影響は全状態と `T-05`〜`T-12`、追跡は [[prj-0001:pjr-tn43-user-decisions-pending]] とする。
+      状態名・イベント名・担当アクターの項目は、統合済みの実装の現在動作（[[prj-0001:pjr-m495-exec-unblock-keeps-claim-owner]]、[[prj-0001:pjr-t4g3-exec-block-after-actor-switch]]）に合わせており、[[bdd-exec-state|業務データ辞書（実行状態・計画情報）]]
+      と [[bdd-exec-event|業務データ辞書（実行イベント）]] との食い違いはない。
+    quote: との食い違いはない。
     message: >-
-      「bdd-exec-state・bdd-exec-event
-      が未作成」という記述は、../../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec-state.yaml
-      が実行状態・担当アクターを、同ディレクトリの bdd-exec-event.yaml がイベント種別・付帯情報をすでに定義している現在内容と矛盾するため、作成待ちの記述を現在の辞書との照合・確定待ちの内容へ更新する。
+      ../../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec-event.yaml
+      の「記録日時」は同時刻のイベントを「中断・完了→再開」の種別順で並べると定義しているが、本書29行は条件により complete を block・unblock
+      の後に並べると定義しているため、「食い違いはない」と断定せず、この差を整合確認の対象として明記し、辞書の説明を既定順に限定するか詳細規則を本書へ委ねる調整を行う。
     message_ja: >-
-      「bdd-exec-state・bdd-exec-event
-      が未作成」という記述は、../../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec-state.yaml
-      が実行状態・担当アクターを、同ディレクトリの bdd-exec-event.yaml がイベント種別・付帯情報をすでに定義している現在内容と矛盾するため、作成待ちの記述を現在の辞書との照合・確定待ちの内容へ更新する。
+      ../../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec-event.yaml
+      の「記録日時」は同時刻のイベントを「中断・完了→再開」の種別順で並べると定義しているが、本書29行は条件により complete を block・unblock
+      の後に並べると定義しているため、「食い違いはない」と断定せず、この差を整合確認の対象として明記し、辞書の説明を既定順に限定するか詳細規則を本書へ委ねる調整を行う。
     cause:
       type: document
   - id: F002
@@ -150,6 +150,7 @@ findings:
     anchor: >-
       - `T-06`・`T-07` の操作権限は、要求したアクターが担当アクター（「状態の判定」の claim
       の持ち主）と一致すること、または強制操作を明示した人間からの要求であることを指す。最新イベントの記録者とは照合しない。人間の強制操作による記録でも担当アクターは変わらない。
+    quote: 人間の強制操作による記録でも担当アクターは変わらない。
     message: 末尾の「人間の強制操作による記録でも担当アクターは変わらない。」は、本文23行ですでに block の人間による強制操作を含めて定義しているため、この再掲を削り、同項には操作権限の条件と担当アクターの定義への参照を残す。
     message_ja: 末尾の「人間の強制操作による記録でも担当アクターは変わらない。」は、本文23行ですでに block の人間による強制操作を含めて定義しているため、この再掲を削り、同項には操作権限の条件と担当アクターの定義への参照を残す。
     cause:
@@ -160,28 +161,34 @@ findings:
     line: 1
     anchor: "# ステータス定義（タスク実行）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.14 倍（6,824 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.1 倍（6,674 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.14 倍（6,824 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.1 倍（6,674 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+previous_findings:
+  shown: 2
+  restated: 1
+  dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: stsd-task-execution-grade-criteria
 size_metrics:
-  characters: 6824
+  characters: 6674
   sample: specdojo:stsd-sample
   sample_characters: 3184
-  sample_ratio: 2.14
-  operations_characters: 0
-  operations_ratio: 0
+  sample_ratio: 2.1
+  previous_characters: 6824
+  growth_ratio: 0.98
+  operations_characters: 486
+  operations_ratio: 0.07
 evidence_baseline:
-  recorded_at: "2026-12-12T16:05:20.004Z"
+  recorded_at: "2026-12-21T22:06:32.744Z"
   method: grade
-  run_id: finalize-deliv-20261213
+  run_id: deliv-r4-1222
   by: sol-review-executor
-  content_hash: a86c5d18f63372bb90eaed24eeee98ee87a89086ea7541e274efbc910adf171c
+  content_hash: 3822e4702ba1c06a14628a7400fb27fb85c05f037fdba82e9223b280093264a3
   refs:
     - path: cli:src/exec/events.ts
       hash: 63d795839a89d673ea8e63f99af88e28512b4d0886a61d5e078e462a6f04300f

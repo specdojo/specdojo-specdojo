@@ -5,15 +5,15 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/mip-index-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-19T23:43:09.766Z"
-graded_by: sonnet-review-executor
-content_hash: 178499caba37139cb23564b21579cc7eaeaae329b4099946b069b7302f877197
+score: 97
+graded_at: "2026-12-21T21:13:16.206Z"
+graded_by: sol-review-executor
+content_hash: d0971d4662b0cf76725562c8312d1541d25e7b7da1c931744e60b9b69488f889
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
     score: 92
   consistency:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -106,36 +106,51 @@ finding_counts:
 findings:
   - id: F001
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 40
+    rule: vp-arc-conciseness
+    line: 65
     anchor: >-
-      | `rulebook` | `specdojo:mip-index-rulebook`            | ○    | 本 rulebook の ID
-      を宣言する                                                                                                                                                       
-      |
-    quote: "| `rulebook` | `specdojo:mip-index-rulebook`"
+      | 移行方式と期間（方式/フェーズ/タイムライン）                   | 方式（一斉・並行など）と、列「フェーズ / 期間 / 目的 /
+      成果物/完了条件」の表を時系列で書く                                             |
+    quote: 列「フェーズ / 期間 / 目的 / 成果物/完了条件」
     message: >-
-      推奨 Frontmatter 項目の表に、宣言されている `sample` と `recipe`・`template` の扱いがなく、`rulebook` と `based_on`
-      だけを載せているため、型宣言との対応が確認しにくくなっています。
+      本文要件の複数行で、宣言済み template にある表の列構成を再掲しています。列構成は template に集約し、rulebook
+      には時系列、測定対象、失敗時の扱いなどの内容要件を残すことで、判断情報を失わず二重管理を減らせます。
     message_ja: >-
-      推奨 Frontmatter 項目の表に、宣言されている `sample` と `recipe`・`template` の扱いがなく、`rulebook` と `based_on`
-      だけを載せているため、型宣言との対応が確認しにくくなっています。
+      本文要件の複数行で、宣言済み template にある表の列構成を再掲しています。列構成は template に集約し、rulebook
+      には時系列、測定対象、失敗時の扱いなどの内容要件を残すことで、判断情報を失わず二重管理を減らせます。
   - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
     line: 1
     anchor: "# 移行計画 作成ルール"
     quote: "# 移行計画 作成ルール"
-    message: "`recipe` と `template` が `undecided` のままです。対応する recipe と template を確定して宣言するか、不要なら不要である旨を整理してください。"
-    message_ja: "`recipe` と `template` が `undecided` のままです。対応する recipe と template を確定して宣言するか、不要なら不要である旨を整理してください。"
+    message: >-
+      同じ rulebook に準拠する完成例として `specdojo:mip-index-sample` と `specdojo:kinuya-accounting-mip-index-sample`
+      が存在しますが、Frontmatter の `sample` は前者だけです。Rulebook 記述標準に従って両方を ID 配列で宣言し、既定例を先頭に置いて、plan から双方を参照できるようにしてください。
+    message_ja: >-
+      同じ rulebook に準拠する完成例として `specdojo:mip-index-sample` と `specdojo:kinuya-accounting-mip-index-sample`
+      が存在しますが、Frontmatter の `sample` は前者だけです。Rulebook 記述標準に従って両方を ID 配列で宣言し、既定例を先頭に置いて、plan から双方を参照できるようにしてください。
   - id: F003
     severity: minor
-    rule: vp-ops-release-readiness
-    line: 1
-    anchor: "# 移行計画 作成ルール"
-    quote: "# 移行計画 作成ルール"
-    message: "`status` が draft で、`recipe` と `template` が未確定です。ready 化の前に、これらを確定する条件を明確にしてください。"
-    message_ja: "`status` が draft で、`recipe` と `template` が未確定です。ready 化の前に、これらを確定する条件を明確にしてください。"
+    rule: vp-qe-kata-conformance
+    line: 30
+    anchor: >-
+      小さな移行では、次の条件を満たす下流の成果物を作らなくてよい。作らないものは、「移行後ハイパーケア方針」の導線に ID
+      と理由を書き、内容を「代わりに書く場所」に置く。本書の9章は省かず、当てはまらない事項は「なし」と理由を書く。
+    quote: 小さな移行では、次の条件を満たす下流の成果物を作らなくてよい。
+    message: >-
+      「位置づけ」の配下に、下流成果物を作らない条件、代替記載先、章を省かない規則が置かれています。Rulebook
+      記述標準では位置づけ章に記述規則を置かないため、この規則と条件表を「本文要件」または「記述ガイド」へ移し、適用条件を探す場所を統一してください。
+    message_ja: >-
+      「位置づけ」の配下に、下流成果物を作らない条件、代替記載先、章を省かない規則が置かれています。Rulebook
+      記述標準では位置づけ章に記述規則を置かないため、この規則と条件表を「本文要件」または「記述ガイド」へ移し、適用条件を探す場所を統一してください。
+previous_findings:
+  shown: 3
+  restated: 0
+  dropped: 0
 size_metrics:
-  characters: 3145
+  characters: 3681
+  previous_characters: 3145
+  growth_ratio: 1.17
   operations_characters: 219
-  operations_ratio: 0.07
+  operations_ratio: 0.06

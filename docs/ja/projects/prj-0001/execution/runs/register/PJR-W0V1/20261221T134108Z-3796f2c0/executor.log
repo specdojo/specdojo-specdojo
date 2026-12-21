@@ -1,0 +1,23 @@
+設定 `output_locale: en` で、`dashboard build` が作る 3 つの文書（`dashboard.md`・`exec-records.md`・`catalog-scaffold.md`）の固定の文が英語になります。既定は `ja` のままです。日本語の出力は変更前の実装で作った期待値と 1 文字も変わらず、英語の出力には日本語が残らないことをテストで確かめました。
+
+**変更した主なファイル**
+- **言語の選択:** `cli:src/shared/output-locale.ts`（新規）、`cli:src/shared/specdojo-config.ts`、設定の schema
+- **文の表:** `cli:src/shared/messages.ts`（新規）、`cli:src/dashboard/messages/`（日本語と英語の表）。`cli:src/dashboard/` の日本語の文字列はすべて表へ移しました。
+- **日本語が戻ったら落ちる検査:** `cli:tools/check-japanese-literals.mjs`。今の対象は `src/dashboard` で、`npm run test:unit` の中で動きます。
+- **テスト:** 出力の期待値、表の鍵と差し込む値の一致、設定の検査
+- **文書:** `cli:CONTRIBUTING.md` に次の人の移し方の手順、設定とコマンドのリファレンスに `output_locale` の説明、個票に比較表と CHANGELOG の文案
+
+**検証の範囲**
+- 関係する単体テストと cli の build は通りました。
+- テストを含む型検査、lint、全件のテスト、`test:docs` は親の検証に任せ、こちらでは流していません。
+- 実際の prj-0001 のデータでは英語の `dashboard build` を流していません。
+
+**indie に見てほしい点**
+- キーの名前 `output_locale`
+- 環境変数とオプションを足さない判断
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"設定 `output_locale`（`ja`・`en`、既定は `ja`）と言語ごとの文の表の仕組みを作り、`cli:src/dashboard/` の日本語の文字列をすべて表へ移して英語の表を作った。日本語の出力は変更前の実装で作った期待値と一致し、英語の出力には日本語の固定の文が残らないことをテストで確かめた。日本語の文字列が移行済みのフォルダに戻ると落ちる検査を `test:unit` に入れ、次の人の手順を `cli:CONTRIBUTING.md` に書いた。","handoff":["indie の確かめ: 設定のキーの名前 `output_locale` と、環境変数・オプションを足さず、設定が無いときは `kata_locale` に関わらず `ja` とする判断。比べた案と理由は個票の「言語の選び方の比較」にある。","`node tools/check-japanese-literals.mjs` を直接動かしてフォルダごとの件数を見ることは、executor の実行権限では確かめられなかった（数える関数は単体テストで確認済み）。cli のルートで流して確かめる。","実際の prj-0001 のデータで英語の `dashboard build` は流していない。英語の確認は ASCII だけのテスト用の project で行った。","`init` は `output_locale` を質問も書き込みもしない。英語になる範囲がまだ `dashboard` だけのため、`docs`・`trace` などを移した後に決める。","文書サイトのサイドバーの表示名（`cli:packages/docs-site/`）と統括の dashboard（`cli:src/coordinator/dashboard.ts`）は、対象のフォルダの外のため日本語のまま残した。","CHANGELOG に書く事項（追加）: 設定の最上位に `output_locale`（experimental、`ja` か `en`、既定は `ja`）を足しました。`en` にすると、`specdojo build --only dashboard` が作るダッシュボード・実行記録一覧・未作成カタログの一覧の見出し・表の列・説明の文を英語で書きます。ほかの文は今は日本語のままです。`kata_locale` の意味と、設定していない場合の出力は変わりません（PJR-W0V1）。"],"validations":[{"command":"npm --prefix ../cli test -- --project unit tests/src/dashboard tests/src/shared/message-catalogs.test.ts tests/src/shared/specdojo-config.test.ts tests/src/shared/command-stability.test.ts tests/tools/check-japanese-literals.test.ts tests/src/trace tests/src/register/track-domains.test.ts tests/src/commands/build.test.ts tests/src/build","status":"passed","summary":"17 ファイル 242 件が成功。日本語の期待値の一致と、英語の出力に日本語が残らないことを含む"},{"command":"npm --prefix ../cli run build","status":"passed","summary":"src の tsc が成功"},{"command":"npx prettier --write (変更した md・ts・mjs・yaml)","status":"passed","summary":"整形済み"},{"command":"npx markdownlint ../cli/CONTRIBUTING.md ../cli/docs/ja/specdojo/references/specdojo-config-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-w0v1-i18n-message-catalog-dashboard.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"すべて OK。未作成の文書と sample の宣言についての警告があるが、今回変更したファイルについてのものではない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project のリポジトリには適用されない","reason":"project の `package.json` に `validate:history-links` の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

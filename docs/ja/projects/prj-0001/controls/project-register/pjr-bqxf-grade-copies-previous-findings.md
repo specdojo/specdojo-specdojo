@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bqxf-grade-copies-previous-findings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T12:16:17Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T13:14:48Z"
+  conclusion: 再採点で、本文からの引用を示せない前回の指摘を外し、写しが多いときに警告するようにした。前回の指摘を渡さない採点も選べる。
   derived_from:
     - PJR-R2SE
 ---

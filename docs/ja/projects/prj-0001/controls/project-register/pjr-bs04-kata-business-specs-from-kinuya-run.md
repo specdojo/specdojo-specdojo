@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bs04-kata-business-specs-from-kinuya-run
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-21T13:06:21Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T15:05:27Z"
+  conclusion: BR・BPS・BES の型を、通しの sample で迷った 5 点に答えるように直した。BAC は直す点が無かった。
   derived_from:
     - PJR-R2SE
 ---

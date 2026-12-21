@@ -1,0 +1,22 @@
+設定の `output_locale` を `en` にすると、`catalog` と `register` が作る文書・画面の表示・エラーが英語になるようにしました。既定は日本語のままで、設定していない場合の出力は変わりません。型の検査、ESLint、関係する単体テスト（2467 件成功、2 件はスキップ）は通っています。
+
+- **日本語の出力**: 変更前の実装で書き出した期待値と一致することをテストで固定しました。設定の読み込み時に 1 回だけ出る警告の行は、テストの順番で出方が変わるため比較から除いています。
+- **英語の出力**: 固定の文に日本語が残らないことをテストで固定しました。
+- **読み戻し**: 個票の章と「作業内容」の表は、設定に関わらず日本語と英語のどちらの名前でも読めます。`register update --section` の章の名前も同じです。
+- **検査**: 両フォルダを、日本語の固定の文の検査の対象に入れました。
+- **日本語のまま残したもの**: agent への指示と個票の雛形です。一覧は個票に書いています。
+
+確認してほしい判断が 1 つあります。完了条件は「雛形の言語を変えない」と「一覧の見出しを英語にする」の両方を求めています。そこで個票の雛形は変えず、一覧・派生ビュー・索引の枠だけを `output_locale` に従わせました。英語の枠がなかった 6 件は `draft` で足しています。
+
+主な変更ファイル:
+- `cli:src/catalog/`、`cli:src/register/`（それぞれに `messages/` を新設）
+- `cli:src/deliverable/deliverable.ts`、`cli:src/init/init.ts`、`cli:src/exec/run/register-post-review.ts`
+- `cli:tools/check-japanese-literals.mjs`
+- `cli:docs/en/specdojo/templates/`（追加 6 件、`pjr-index-template.md` を修正）
+- `cli:docs/ja/specdojo/references/`（4 件）
+- `cli:tests/src/catalog/`、`cli:tests/src/register/`、`cli:tests/fixtures/`
+- 個票 `pjr-67t3-i18n-catalog-register.md`
+
+<specdojo_executor_evidence>{"completion_status":"complete","final_message":"`output_locale` を `en` にすると、catalog と register が作る文書・画面の表示・エラーが英語になるようにした。既定は日本語のままで、日本語の出力は変更前の実装で書き出した期待値と一致する（1 プロセスに 1 回だけ出る設定の警告の行は、出方がテストの順番で変わるため比較から除いた）。個票の章と作業内容の表は、どちらの言語の名前でも読める。両フォルダを日本語の固定の文の検査の対象に入れ、リファレンス 4 件と個票を更新した。","handoff":["判断の確認: 完了条件は雛形の言語を変えないことと、一覧の見出しを英語にすることの両方を求めている。個票の雛形は変えず、一覧・派生ビュー・カタログの索引の枠だけを `output_locale` に従わせた。","英語の枠 6 件（dct-index・pjr-inbox・pm-risk-register・pm-issue-log・pm-change-request-log・pm-decision-log の template）を status: draft で足した。PJR-CYHR で訳語を見直すときの対象になる。","agent への指示（`cli:src/catalog/plan-prompt.ts` など）と個票の雛形は日本語のまま残した。一覧は個票の対応結果にある。","文書サイトのサイドバーの固定の名前（プロジェクト登録簿・台帳ビューなど）は範囲の外のため日本語のまま。","CHANGELOG.md は変えていない。文案は個票の「CHANGELOG に書く事項」にある。"],"validations":[{"command":"npm --prefix <cli> run typecheck","status":"passed","summary":"型エラーなし"},{"command":"npm --prefix <cli> run lint:ts","status":"passed","summary":"エラー 0 件、警告 52 件（表示を確かめた末尾の警告は max-lines-per-function）"},{"command":"npm --prefix <cli> run test:unit -- tests/src/register tests/src/catalog tests/src/deliverable tests/src/init tests/src/kata tests/src/shared tests/src/dashboard tests/src/exec/run tests/tools tests/repo","status":"passed","summary":"148 ファイル・2467 件成功、1 ファイル・2 件スキップ。日本語と英語の出力の期待値と、日本語の固定の文の検査を含む"},{"command":"npm --prefix <cli> run check:kata-column","status":"passed","summary":"deliverables-reference.md は最新"},{"command":"npx prettier --check（cli の src・tests/src・tools・docs/en・references と個票）","status":"passed","summary":"整形の違反なし。この後に個票の表示名を 1 か所だけ直した"},{"command":"npx markdownlint（変更したリファレンス・英語の template・個票）","status":"passed","summary":"違反なし"},{"command":"npm run validate:history-links","status":"not_run","summary":"個票の履歴リンクの検査は流していない","reason":"project リポジトリにこの名前の script がない。個票の参照は wikilink とインラインコードだけで書いた"},{"command":"全件のテスト","status":"not_run","summary":"関係する単体テストだけを流した","reason":"個票の完了条件で親の検証の担当と定めている"}]}</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

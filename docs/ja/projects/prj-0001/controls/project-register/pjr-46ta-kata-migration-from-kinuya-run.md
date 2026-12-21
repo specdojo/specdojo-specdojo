@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-46ta-kata-migration-from-kinuya-run
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-21T13:08:45Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T20:59:49Z"
+  conclusion: 移行計画の recipe と template を作り、小さな移行と手入力の移行の書き方を型に足した。
   derived_from:
     - PJR-R2SE
 ---

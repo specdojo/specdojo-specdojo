@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pjhr-fix-needs-work-architecture-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-21T14:11:19Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T21:03:13Z"
+  conclusion: アーキテクチャと運用の 11 文書を実物と照らして直し、直さない指摘には理由を残した。
 ---
 
 # PJR-PJHR 採点で needs-work のアーキテクチャと運用の文書を直す

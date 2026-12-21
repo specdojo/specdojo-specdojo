@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-20T12:03:16Z"
+  completed_at: "2026-12-21T21:05:13Z"
+  conclusion: 0.19.1 で文書の公開が通り、prj-0002 は手元設定の回避なしで設定を読める。
   derived_from:
     - PJR-ANGJ
 ---
@@ -39,7 +41,10 @@ specdojo-specdojo の develop を push した後に Publish project documents si
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 文書の公開の workflow は、2026-12-21 の push（`3f4434403`）で成功した。その前の `3a37bc0ca` では失敗していた。
+- prj-0002 の作業ツリーで、環境変数を付けずに `specdojo config show`（0.19.1）を流すと、手元の設定を読んで正常に終わり、`specdojo-lp` と `specdojo-assets` が共有の設定として出た。`specdojo orchestrator brief` も動いた。
+- 回避を戻す作業は要らない。
+- 残課題: なし
 
 ## 6. 関連ドキュメント
 

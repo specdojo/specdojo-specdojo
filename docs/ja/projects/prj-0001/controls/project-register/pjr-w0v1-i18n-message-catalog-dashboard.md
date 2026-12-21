@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-w0v1-i18n-message-catalog-dashboard
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T13:09:10Z"
+  completed_at: "2026-12-21T15:04:26Z"
+  conclusion: 言語ごとの文の表と、設定 output_locale で選ぶ仕組みを作り、dashboard を英語で作れるようにした。設定の名前は question で indie が決める。
   derived_from:
     - PJR-C0HH
 ---

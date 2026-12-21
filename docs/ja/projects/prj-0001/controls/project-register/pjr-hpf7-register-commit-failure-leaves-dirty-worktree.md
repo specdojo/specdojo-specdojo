@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hpf7-register-commit-failure-leaves-dirty-worktree
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T13:15:08Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T15:03:21Z"
+  conclusion: register の commit が失敗・中断したとき、そのコマンドの変更だけを始める前へ戻し、ほかの記帳と run を止めないようにした。
   derived_from:
     - PJR-2SHA
 ---

@@ -30,9 +30,19 @@ mip-index に recipe と template が無い。紙の帳面からの手入力の�
 
 ## 3. 完了条件
 
-対象は移行の型（`cli:docs/ja/specdojo/` の `mip-index-*`・`dmd-*`。`dmd-index-*` を含む）だけとする。`mtp-*` は読むだけとし、変えない。
+対象は次のファイルだけとする。`mtp` の型は読むだけとし、変えない。
 
-- G-21（MIP）: `mip-index` の recipe と template を新しく作る。rulebook の宣言・カタログ・文書サイトのメニューなど、recipe・template を足すときに要る登録もそろえる（`dmd`・`mtp` の recipe と template を足した PJR-89BF・PJR-72KS の直し方に合わせる）。下流の `mtp`・`cop`・`otp` を作らない小さな移行の書き方も分かる。
+- `cli:docs/ja/specdojo/rulebooks/mip-index-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/dmd-index-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/dmd-rulebook.md`
+- `cli:docs/ja/specdojo/recipes/dmd-recipe.md`
+- `cli:docs/ja/specdojo/templates/dmd-template.md`
+- `cli:docs/ja/specdojo/recipes/mip-index-recipe.md`
+- `cli:docs/ja/specdojo/templates/mip-index-template.md`
+
+直すこと:
+
+- G-21（MIP）: `mip-index` の recipe と template を新しく作る。rulebook の宣言・カタログ・文書サイトのメニューなど、recipe・template を足すときに要る登録もそろえる（`dmd` と `mtp` の recipe と template を足した PJR-89BF・PJR-72KS の直し方に合わせる）。下流の `mtp`・`cop`・`otp` を作らない小さな移行の書き方も分かる。
 - G-10・G-27（DMD）: 紙の帳面からの手入力のような小さな移行で、テーブル・増分基準・`run_id`・ジョブの欄をどう書くか、省いてよいかが分かる。検証計画を作らず、DMD の中の照合の手順で終えてよい条件が分かる。
 - G-17（DMD の側）: 移行の手順と例外を DMD と `mip-index` のどちらに書くかが分かる。BPS を作らない。
 - 直した番号ごとに、直した箇所と、直さないと決めたものの理由を対応結果に表で書く。番号の詳しい説明は PJR-R2SE の対応結果にある。

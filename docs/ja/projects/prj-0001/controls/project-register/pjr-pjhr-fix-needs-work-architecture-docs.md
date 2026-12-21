@@ -28,7 +28,29 @@ C4・基盤・運用手順の 11 文書を、採点の指摘と実物に照ら�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+対象は次の文書だけとする。
+
+- `cli:docs/ja/product/030-architecture/010-c4/cpd-specdojo-cli.md`
+- `cli:docs/ja/product/030-architecture/010-c4/cxd-specdojo.md`
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-docs-site-hosting.md`
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-home-mac-dev-server-usage.md`
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-home-mac-dev-server.md`
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-index.md`
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-ollama-opencode.md`
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-ollama.md`
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-omlx-opencode.md`
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-omlx.md`
+- `cli:docs/ja/product/090-operations/opr-agent-cli-update.md`
+
+直し方:
+
+- 先に、文書ごとの採点の記録（project の `docs/ja/projects/prj-0001/execution/grade/results/cli/` にある、文書の ID の名前のファイル）を読む。指摘を今の本文・型（rulebook）・実装と照らし、当たるものだけを直す。当たらない指摘は、文書ごとに理由を対応結果に書いて直さない。
+- 重い指摘（major 以上）は、直すか、直さない理由を 1 件ずつ書く。軽い指摘は、読み手が判断を誤る食い違いと、事実の誤りを優先する。
+- 書いてあることが実装と違えば、`cli:src/` と設定の実物を確かめ、確かめた場所を対応結果に書いてから本文を合わせる。実装の側が誤りに見えるときは、本文を変えずに対応結果へ書く。
+- 決まった方針・業務の決め方・ID・見出しの構成は変えない。人の判断が要るものは `_UNDECIDED_` か対応結果に残し、推測で決めない。
+- 指摘に応じて文を足すより、重複と再掲を減らす。全体の文字数を増やさないことを目安にする。
+- `status` は変えない。型・`src`・範囲の外の文書は変えない。型の側が原因なら文案を対応結果に書く。`CHANGELOG.md` は変えない。
+- 整形と lint・参照の検査を流す。全件のテストと `docs:build` は親の検証で確かめるので、流せないことだけを理由に incomplete にしない。
 
 ## 4. 作業内容
 

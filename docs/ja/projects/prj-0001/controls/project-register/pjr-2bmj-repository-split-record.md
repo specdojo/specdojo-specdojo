@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-2bmj-repository-split-record
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-21T10:22:15Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T12:26:12Z"
+  conclusion: 2026-12-06〜12-08 のリポジトリの分割の経緯・下書き・監査・移した後の不具合 15 件・次の移行への助言をまとめた。記録は完成し、残る作業は無い
   derived_from:
     - PJR-S3PZ
 ---

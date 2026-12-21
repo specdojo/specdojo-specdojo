@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T13:10:57Z"
+  block_reason: "executor reported incomplete: YAML の表示ページの英語化は、実装・テスト・説明文書・個票の更新まで終えた。日本語の出力は両リポジトリの全 YAML で変更前と一致し、英語の出力は ASCII のデータ 15 件で日本語が残らない。小さな構成の文書サイトは日英とも組み立てとリンクの解決が通った。確認用の一時ファイルを rm の許可がなく消せず、再開の指示「一時ファイ…"
   derived_from:
     - PJR-C0HH
   depends_on:

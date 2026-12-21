@@ -42,14 +42,41 @@ test-docs が作る文書と表示の固定の文を言語ごとの表へ分け�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                         | 担当 | 状態 | メモ                                                                                                |
+| --- | ------------------------------------------------------------ | ---- | ---- | --------------------------------------------------------------------------------------------------- |
+| 1   | 変える前の実装で、日本語の出力の期待値を作る                 | DEV  | done | `cli:tests/src/test-docs/test-docs-locale.test.ts`、`cli:tests/fixtures/test-docs-locale/ja-*.snap` |
+| 2   | `cli:src/test-docs/` の固定の文を表へ移し、英語の表を作る    | DEV  | done | `cli:src/test-docs/messages/`                                                                       |
+| 3   | 設定の `output_locale` を `test-docs generate` に渡す        | DEV  | done | `cli:src/test-docs/command.ts`                                                                      |
+| 4   | 人が書く表と前の版の文書を、どちらの言語でも読めるようにする | DEV  | done | `cli:src/test-docs/cbt/table.ts`・`cli:src/test-docs/cbt/stage.ts`・`cli:src/test-docs/render.ts`   |
+| 5   | JSON の schema に、英語の契約一覧の値を足す                  | DEV  | done | `cli:docs/specdojo/schemas/v1/cbt-report.schema.yaml`                                               |
+| 6   | `cli:src/test-docs/` を日本語の固定の文の検査の対象に入れる  | DEV  | done | `cli:tools/check-japanese-literals.mjs`                                                             |
+| 7   | 設定とコマンドの説明を直す                                   | DEV  | done | 設定リファレンス、コマンドリファレンス（成果物と計画）                                              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 設定の `output_locale` を `en` にすると、`test-docs generate` が作る派生レポート（`cbt-report.md`）と、旧形式の設定で作る対象別の文書・トレースの表、画面の診断とエラーの固定の文が英語になる。`test-docs collect`・`test-docs stamp` の表示は、もともとどの設定でも英語のため変えていない。
+- 日本語の出力は、変える前の実装で作った期待値（派生レポート 3 通り、CBT の誤り 27 通り、旧形式の文書 3 通りと誤り 1 通り）と 1 文字も変わらないことをテストで確かめた。英語の出力は、データを ASCII だけにして日本語が 1 文字も残らないことを同じ入力で確かめた。
+- 読み戻し: 契約一覧・道筋の表・母集団の表・旧形式の対象の表・自動化しないケースの表は、設定によらず日本語と英語のどちらの名前でも読む。日本語の名前を先に探すため、今までの文書の読み方は変わらない。日本語の文書を英語の設定で、英語の文書を日本語の設定で読んだレポートが、設定と同じ言語の文書から作ったものと一致するテストを付けた。
+- 旧形式の文書は、片方の言語で作った後にもう片方の言語で作り直せる。手で書いた章と表は訳さず、そのまま引き継ぐ。
+
+### 5.1. 申し送り
+
+- 言語の設定の名前は PJR-E83H の確認が終わるまで `output_locale` のままとした。
+- `test-docs generate` は、言語を選ぶために `.specdojo/specdojo.config.json` を読むようになった。ファイルが無ければ今までどおり日本語で動く。ファイルの内容が不正なときはエラーで止まる（終了コードは旧形式の設定で 1、`kind: cbt-report` で 2）。
+- `cbt-report.json` の `side`・`layer`・`stage` は、契約一覧と設定ファイルに書いたとおりの言語の値を残す。英語の契約一覧では英語の値が入るため、schema の `side`・`layer` の値を足した。日本語の契約一覧から作る JSON の値は変わらない。
+- `Smoke tests` と `Scenario contract tests` は、日本語の設定でも決まった段の名前として読む。この英語の名前を、自由に決めた段の名前として使っていた場合は扱いが変わる。
+- 要求文書の要約の列は、今までどおり日本語の列の名前（`条件`・`内容` など）で探す。英語の表では、項目 ID でない最初のセルを要約にする。英語の列の名前を足すと、言語を設定していない利用者の出力が変わりうるため足していない。
+- 生成した旧形式の文書は、どちらの言語でも同じ ID の rulebook を指す。rulebook と CBT の文書の型の英語版はこの項目の範囲の外。
+
+### 5.2. CHANGELOG に書く事項
+
+- 区分: 追加
+- 文案: 設定の `output_locale` を `en` にすると、`specdojo test-docs generate` が作るレポート・文書と、画面の診断・エラーも英語で書きます。契約一覧と導通テストの道筋の表は、設定によらず英語の節・列・値の名前でも書けます。`cbt-report.json` の `side` と `layer` は、英語の契約一覧では英語の値になります。設定していない場合の出力は変わりません（PJR-3G1Q）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-c0hh-i18n-cli-messages|PJR-C0HH]]（epic）
+- [[prj-0001:pjr-w0v1-i18n-message-catalog-dashboard|PJR-W0V1]]（文の表と言語の選び方の土台）
+- [[prj-0001:pjr-91ds-i18n-trace|PJR-91DS]]（同じ進め方の先行項目）
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]（`output_locale` の説明）
+- [[specdojo:command-reference-deliverables|CLIコマンドリファレンス（成果物と計画）]]（`test-docs` の説明）

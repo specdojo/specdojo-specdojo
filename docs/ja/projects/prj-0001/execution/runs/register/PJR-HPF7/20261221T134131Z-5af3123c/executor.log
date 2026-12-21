@@ -1,0 +1,26 @@
+PJR-HPF7 の対応を終えました。`register ... --commit` の commit が hook で失敗しても書きかけが残らず、ほかの記帳や `exec run` の始めの記帳は止まりません。
+
+**変えた動き**
+- **戻す範囲:** commit が失敗・中断したら、そのコマンドが変えたファイルと stage だけを始める前へ戻します。hook の整形を取り込む amend で失敗したときは、途中の commit も取り消します。
+- **残すもの:** 利用者の先の編集と、commit 済みで未送信の記帳には触りません。同期が無効な project でも同じです。
+- **失敗の表示:** hook の指摘(ファイル・行・規則など、最大 20 行)と、戻したファイルを出します。
+- **戻せないとき、すでに書きかけがあるとき:** これまでどおり止まり、対象のファイルと直し方を示します。push の失敗の扱いは変えていません。
+
+個票の文面にはありませんが、run が個票の対応結果を専用ブランチへ送る commit も、同じ失敗で同じように止まるため、あわせて直しました。
+
+**変更ファイル**
+- 実装: `cli:src/shared/commit-rollback.ts`(新規)、`cli:src/register/register.ts`、`cli:src/shared/register-branch.ts`、`cli:src/exec/run/register-sync.ts`
+- テスト: `cli:tests/src/shared/commit-rollback.test.ts`(新規)、`cli:tests/src/register/commit.integration.test.ts`、`cli:tests/src/register/register-branch.integration.test.ts`
+- 文書: 登録簿運用ガイド、コマンドリファレンス(register)、個票
+
+**検証**
+- 登録簿まわりのテストは 51 ファイル・752 件がすべて通りました。その後の変更は、`register.ts` への Prettier の整形だけです。
+- typecheck・lint・全件のテストは流しておらず、親の検証で確かめます。
+
+`project/tmp/patch.py` は使わなかった作業用スクリプトです。削除に承認が要るため残っており、消して構いません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"register の --commit が hook などで失敗・中断したとき、そのコマンドの変更だけを始める前へ戻し、ほかの記帳と exec run の始めの記帳を止めないようにした。失敗の表示に hook の指摘と戻したファイルを出す。run が個票の対応結果を専用ブランチへ送る commit も同じ処理にした。ガイド・コマンドリファレンス・個票を更新した。","handoff":["CHANGELOG に書く事項（修正）: `register ... --commit` の commit が hook などで失敗・中断したとき、そのコマンドの変更だけを始める前へ戻し、ほかの記帳と `exec run` を止めないようにした。失敗の表示に hook の指摘（ファイル・行・規則）を出す。","CHANGELOG に書く事項（動作の変更）: これまで失敗の後に作業ツリーへ残っていた記帳の本文は残らない。原因を直して同じコマンドを再実行する。","個票の文面に無い範囲として、run が executor の対応結果を専用ブランチへ送る commit（`cli:src/exec/run/register-sync.ts`）も、同じ失敗で同じ停止が起きるため同じ処理で戻すようにした。元の編集は task の worktree に残る。","使わなかった作業用スクリプト `tmp/patch.py` が project の worktree に残っている。executor では削除に承認が要り消せなかった。`tmp/` は commit の対象外で、消してよい。"],"validations":[{"command":"npx vitest run --maxWorkers=4 tests/src/shared/commit-rollback.test.ts tests/src/register/","status":"passed","summary":"cli で実行。51 ファイル・752 件が通過。この後の変更は register.ts への Prettier の整形だけ"},{"command":"npx vitest run tests/src/register/register-branch-merge.integration.test.ts tests/src/exec/register-multiple-ids.integration.test.ts","status":"passed","summary":"cli で実行。2 ファイル・12 件が通過"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-hpf7-register-commit-failure-leaves-dirty-worktree.md","status":"passed","summary":"個票を整形した"},{"command":"npx prettier --write src/shared/commit-rollback.ts src/shared/register-branch.ts src/register/register.ts src/exec/run/register-sync.ts tests/src/shared/commit-rollback.test.ts tests/src/register/commit.integration.test.ts tests/src/register/register-branch.integration.test.ts docs/ja/specdojo/guides/register-operation-guide.md docs/ja/specdojo/references/command-reference-register.md","status":"passed","summary":"cli の変更ファイルを整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。警告は未作成の成果物の based_on と sample の宣言に関するもので、今回の変更ファイルを指すものはない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリに該当の script が無い","reason":"変更した履歴ファイル（個票）は project リポジトリにあり、その package.json に validate:history-links script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

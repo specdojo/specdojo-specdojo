@@ -30,7 +30,23 @@ specdojo:
 
 ## 3. 完了条件
 
-対象は CDFD の型（`cli:docs/ja/specdojo/` の `cdfd-*` の rulebook・recipe・template）だけとする。
+対象は次のファイルだけとする。
+
+- `cli:docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/cdfd-d2-sequence-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/cdfd-mermaid-sequence-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/cdfd-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/cdfd-uc-rulebook.md`
+- `cli:docs/ja/specdojo/recipes/cdfd-overview-recipe.md`
+- `cli:docs/ja/specdojo/recipes/cdfd-recipe.md`
+- `cli:docs/ja/specdojo/recipes/cdfd-uc-recipe.md`
+- `cli:docs/ja/specdojo/templates/cdfd-overview-template.md`
+- `cli:docs/ja/specdojo/templates/cdfd-template.md`
+- `cli:docs/ja/specdojo/templates/cdfd-uc-template.md`
+
+直すこと:
 
 - G-04・G-18: 全体概要・グループ別・ユースケース別のどれを作るかを、rulebook を読み比べなくても選べる。グループが一つだけの小さなプロダクトで、全体概要と詳細を分ける基準と、役割の分け方が分かる。
 - G-16: くり返す業務だけを対象とし、移行・初期設定のような一度きりの作業は `mip-index`・`dmd-<term>` に任せると分かる。独立領域の条件を移行が満たしても、領域にしない。

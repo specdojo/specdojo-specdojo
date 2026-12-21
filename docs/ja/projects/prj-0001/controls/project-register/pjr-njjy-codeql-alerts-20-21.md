@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-njjy-codeql-alerts-20-21
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   registered_at: "2026-12-19T14:12:29Z"
+  completed_at: "2026-12-21T21:31:34Z"
+  conclusion: "表のセルに置くバックスラッシュと縦棒の逃がし方を直した（CodeQL の #18・#19・#21）。"
   derived_from:
     - PJR-556R
 ---

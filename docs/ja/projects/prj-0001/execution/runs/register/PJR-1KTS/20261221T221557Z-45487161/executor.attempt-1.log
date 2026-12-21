@@ -1,0 +1,21 @@
+attach のテストの後片付けを、起動した子と孫のプロセスがすべて終わってから一時フォルダを消す形に直しました。Linux では対象の 8 件が 20 回続けて通りましたが、Windows で揺れが消えることはまだ確かめていません。
+
+**変更したファイル**
+- `cli:tests/src/orchestrator/attach.test.ts`
+  - 子の終了と、標準エラー出力のパイプが閉じることの両方を待ちます。`tsx` が起動する esbuild(孫)もパイプを引き継ぐので、孫の終わりも分かります。
+  - 待つ上限は 15 秒です。超えたら、残ったプロセスの pid とコマンドを示して失敗します。
+  - 上限の失敗と孫の待ちを確かめるテストを 1 件ずつ足しました。
+  - 消す処理は `rmSync` から非同期の `rm` へ替え、再試行は 20 回から 5 回へ減らしました。
+- 個票 PJR-1KTS の作業内容・対応結果・関連ドキュメント
+
+製品のコードと `CHANGELOG.md` は変えていません。ほかの attach のテストに、同じ直しが要る片付けはありませんでした。
+
+**残っていること**
+- CI の失敗が子か孫の残りによるものだという点は推定です。以前の再試行 20 回で足りなかった理由も特定できていません。
+- 作業用の `tmp/probe.mjs` と `tmp/edit.py` が project の worktree に残っています。削除に承認が必要で、消せませんでした。`git status` には出ていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"attach のテストの後片付けを、起動した子と孫のプロセスがすべて終わってから一時フォルダを消す形に直した。待つ上限は 15 秒で、超えたら残ったプロセスを示して失敗する。変更は cli:tests/src/orchestrator/attach.test.ts と個票だけで、製品のコードは変えていない。Linux で対象の 8 件が 20 回続けて通った。Windows では未確認。","handoff":["Windows で揺れが消える見込みの理由: Windows では、プロセスが作業フォルダにしているフォルダを消せない。実際の register の確認を動かすテストでは、子と、子の tsx が起動する esbuild(孫)が一時フォルダを作業フォルダにする。直した後は、子の exit と、孫も引き継ぐ標準エラー出力のパイプの終わりの両方を待ってから消す。","未確認の前提: CI の EBUSY がこの子か孫によるものかは、Windows で再現できないため確かめていない。再試行 20 回でも足りなかった理由も特定できていない。取り込んだ後の Onboarding の windows-git-bash で、同じ失敗が出ないことを確かめる。再発した場合、残ったプロセスを示す失敗なら子か孫、`rm` の EBUSY なら別の原因を調べる。","製品の `createWatchProcess` の `close()` は終わりを待つ形を持たないが、待つのはテストの都合だけのため製品のコードは変えなかった。テストだけの直しのため `CHANGELOG.md` に書く事項は無い。","作業用の `tmp/probe.mjs` と `tmp/edit.py` が project の worktree に残っている。executor の権限では削除に承認が要り、消せなかった。`git status` には出ない。worktree を片付けるときに消す。"],"validations":[{"command":"npm --prefix ../cli test -- --project unit tests/src/orchestrator/attach.test.ts tests/src/orchestrator/attach-watch.test.ts","status":"passed","summary":"最初の実装は 8 件失敗した(close イベントが届かないため)。待つ条件を直した後の再実行で 2 ファイル 99 件が通った"},{"command":"npm --prefix ../cli test -- --project unit tests/src/orchestrator/attach.test.ts -t \"watch in another process\" --repeats 19 --testTimeout 600000 --reporter verbose","status":"passed","summary":"対象の 8 件が、初回を含めて 20 回続けて通った(Linux)。繰り返しの合計時間に合わせ、テストの時間の上限を延ばして流した"},{"command":"npx prettier --write ../cli/tests/src/orchestrator/attach.test.ts","status":"passed","summary":"整形済み"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-1kts-attach-test-windows-ebusy.md","status":"passed","summary":"整形済み"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。今回の変更と関係のない WARN だけが出た"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行したが script が無く、検査は動かなかった","reason":"project の package.json に validate:history-links の script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

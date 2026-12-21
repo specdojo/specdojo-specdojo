@@ -38,12 +38,21 @@ specdojo:
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                             |
+| -------- | ---------------------------------------------------------------- |
+| 原因     | 入力のとおり                                                     |
+| 対応策   | 完了条件の範囲で executor が案を比べて決め、理由を対応結果に書く |
+| 依存事項 | なし                                                             |
+| 完了条件 | 下の一覧                                                         |
+
+完了条件:
+
+- 親が途中で止まった run を `--force-restart` で作り直したとき、置き換えた run の記録（`run.json`・`plan.md`・`result.md`）が 1 回の記帳でそろって commit される。`result.md` だけが commit される状態を無くす。
+- 置き換えた run の `plan.md` が手元にも無いときは、run を止めず、何が無いかを画面に出す。
+- 使い捨てのリポジトリのテストで、作り直しの後に commit した記録が `specdojo exec validate` を通ることと、これまでの正常な run の commit の範囲が変わらないことを確かめる。直す前の実装で失敗するテストにする。
+- 原因の場所（`cli:src/exec/run/register-core.ts`・`cli:src/exec/run/register-worktree.ts` の `supersededPaths` など）を確かめ、対応方針に書く。schedule のタスクと BYO の run に同じ誤りがあるかも見て、あれば直す。
+- `CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。一時ファイルを残さない。
+- typecheck・lint・関係する単体テストを流す。全件のテストは親の検証で確かめるので、流せないことだけを理由に incomplete にしない。
 
 ## 5. 対応結果
 

@@ -5,9 +5,9 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-bac-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-12-21T12:53:07.401Z"
-graded_by: sol-review-executor
+score: 95
+graded_at: "2026-12-21T13:11:04.478Z"
+graded_by: luna-review-executor
 content_hash: 74b82812998041fead8cb52b6e653f6bcee90a4a10c7294d85de808ca30e641e
 categories:
   purpose:
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 92
   consistency:
     score: 75
 viewpoints:
@@ -75,14 +75,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,48 +104,32 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 2
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-dev-testability
-    line: 161
-    anchor: "#### 2.6.1. 前提"
-    quote: "#### 2.6.1. 前提"
+    line: 174
+    anchor: "- 停止時に確定しないもの: 釣り合わなければ元入金は確定しない。"
+    quote: "停止時に確定しないもの: 釣り合わなければ元入金は確定しない。"
     message: BAC-06に、入力後の資産と負債・元入金が釣り合わない開始状態または入力差分を追加してください。現行の入力は期待値どおりに釣り合うため、「釣り合わなければ元入金は確定しない」という停止動作を再現して確認できません。
     message_ja: BAC-06に、入力後の資産と負債・元入金が釣り合わない開始状態または入力差分を追加してください。現行の入力は期待値どおりに釣り合うため、「釣り合わなければ元入金は確定しない」という停止動作を再現して確認できません。
   - id: F002
     severity: minor
-    rule: vp-qe-verifiability
-    line: 242
-    anchor: >-
-      | BAC-08-C の停止             | 店主         | 止まった直後                 | 店主の作業の記録、共有フォルダ | 対象月 2027/01 と理由 Z-03 があり、1
-      月分の確認資料が 0 件 |
-    quote: BAC-08-C の停止
-    message: BAC-08-Cの停止時の照合対象に、知らせた日が記録されていないことを追加し、その記録を確認できる観測先を示してください。追加された停止確認は理由Z-03と資料0件を扱っていますが、期待結果にある「知らせた日も残らない」ことは判定できません。
-    message_ja: BAC-08-Cの停止時の照合対象に、知らせた日が記録されていないことを追加し、その記録を確認できる観測先を示してください。追加された停止確認は理由Z-03と資料0件を扱っていますが、期待結果にある「知らせた日も残らない」ことは判定できません。
-  - id: F003
-    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 204
-    anchor: "#### 2.7.4. 判定方法"
-    quote: "#### 2.7.4. 判定方法"
+    line: 200
+    anchor: "- 状態・記録の変化: ファイルに 2028 年 1 月の新規の仕訳だけが入り、2027/12/28 の打ち消しと版2 の仕訳は入らない。年度外の訂正として 2027/12/28 が示される。"
+    quote: 年度外の訂正として 2027/12/28 が示される。
     message: BAC-07の判定方法に、2028年1月の新規仕訳がファイルに含まれることと、2027/12/28の版2が照合済みになっていないことの確認を追加してください。現行の判定表は年度外の仕訳の除外と連絡記録だけを扱い、新年度分まで欠落した場合や旧年度の版2を誤って照合済みにした場合を検出できません。
     message_ja: BAC-07の判定方法に、2028年1月の新規仕訳がファイルに含まれることと、2027/12/28の版2が照合済みになっていないことの確認を追加してください。現行の判定表は年度外の仕訳の除外と連絡記録だけを扱い、新年度分まで欠落した場合や旧年度の版2を誤って照合済みにした場合を検出できません。
-  - id: F004
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 120
-    anchor: >-
-      - 状態・記録の変化: 1 月分の照合で登録件数 100 件となり不一致になる。24 締めすべてが二度登録されているため、取り込み記録に照合済みと二重の登録の両方で残る。2 月分のファイルに 1 月の 50
-      件の打ち消しだけが入り（1 月の訂正後の仕訳は 0 件）、2 月分の照合が一致すると、クラウド会計サービスの 1 月の売上高の合計は 492,000 円、仕入高の合計は 330,000 円に戻る。
-    quote: 2 月分のファイルに 1 月の 50 件の打ち消しだけが入り
-    message: BAC-04の2月分のファイルについて、2月の新規仕訳に加えて、1月由来の仕訳として50件の打ち消しだけが入ると明記してください。参照する仕訳判定のK-06は2月の新規仕訳も含めますが、現行の「1月の50件の打ち消しだけが入り」はファイル全体が打ち消しだけであるとも読め、正本と異なる受入条件になるおそれがあります。
-    message_ja: BAC-04の2月分のファイルについて、2月の新規仕訳に加えて、1月由来の仕訳として50件の打ち消しだけが入ると明記してください。参照する仕訳判定のK-06は2月の新規仕訳も含めますが、現行の「1月の50件の打ち消しだけが入り」はファイル全体が打ち消しだけであるとも読め、正本と異なる受入条件になるおそれがあります。
+previous_findings:
+  shown: 4
+  restated: 5
+  dropped: 3
 size_metrics:
   characters: 9544
-  previous_characters: 7899
-  growth_ratio: 1.21
+  previous_characters: 9544
+  growth_ratio: 1
   operations_characters: 349
   operations_ratio: 0.04

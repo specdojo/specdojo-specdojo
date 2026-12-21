@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9jwp-docs-site-breaking-tag-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T13:26:48Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T21:00:37Z"
+  conclusion: 文書サイトの組み立てを止める HTML のタグを、MD063 として lint で見つけられるようにした。
   derived_from:
     - PJR-R9DV
 ---

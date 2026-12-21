@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-21T21:04:12Z"
   due_on: "2026-12-26"
-  completed_at: "2026-12-21T21:51:11Z"
   conclusion: 実装と食い違っていた製品の文書 9 件を、実装と設定に合わせて直した。
 ---
 

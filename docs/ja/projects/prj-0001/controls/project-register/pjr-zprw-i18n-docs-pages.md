@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-zprw-i18n-docs-pages
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-21T13:10:57Z"
+  completed_at: "2026-12-21T21:38:38Z"
+  conclusion: YAML の成果物の表示ページを、設定の output_locale で英語でも作れるようにした。
   derived_from:
     - PJR-C0HH
   depends_on:

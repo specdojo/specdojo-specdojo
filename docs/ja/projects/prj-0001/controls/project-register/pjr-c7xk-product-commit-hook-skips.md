@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -30,13 +30,13 @@ run の統合で、project 側の commit は通った検査の hook を飛ばす
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                               |
+| ------------ | ---------------------------------------------------------------------------------- |
+| スコープ     | `cli` の統合の commit（register・schedule の worktree の run）と evidence の記録   |
+| スケジュール | `cli` を変える run ごとに、統合が全件テストの分（観測では 8 分ほど）延びていた     |
+| コスト       | 同じ検査を 2 回流す計算の資源と、ロックを待つほかの run・記帳の時間                |
+| 品質         | 検証した内容と commit する内容が同じときだけ外すため、確かめていない内容は通さない |
+| 関係者       | run を並べて流すオーケストレーターと利用者                                         |
 
 ## 4. 対応方針
 
@@ -60,8 +60,54 @@ run の統合で、project 側の commit は通った検査の hook を飛ばす
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 変えたこと
+
+- プロダクトへの commit でも `pipeline.commit_hook_skips` に従い、`LEFTHOOK_EXCLUDE` で hook を外す。register の run（`register-finalize.ts`）と schedule の run（`schedule-integrate.ts`）が、同じ関数 `productCommitHooks` を使う。
+- 外したときは `cli: commit hooks skipped (covered by passed parent validations): typecheck, test` とログに出す。検証は通ったが内容が変わったため外さなかったときは `cli: commit hooks kept (...)` と出す。
+- 統合の順番、ロックの取り方、失敗したときの記録は変えていない。
+
+### 5.2. どのリポジトリの hook を覆うかの決め方
+
+`covered_by` のラベルのリポジトリと、commit 先のリポジトリが一致する要素だけを効かせる。設定の書き方は増やしていない。
+
+| 案                                   | 判断     | 理由                                                                                             |
+| ------------------------------------ | -------- | ------------------------------------------------------------------------------------------------ |
+| ラベルのリポジトリから決める         | 採る     | いまの `cli:typecheck` などの設定のまま `cli` に効き、書き間違いで別のリポジトリに効くことがない |
+| 要素に `repo` を足す                 | 採らない | ラベルと二重になり、食い違いの検査が要る。保護された設定の変更も要る                             |
+| すべてのリポジトリに同じ hook を使う | 採らない | `cli:test-unit` の結果で vscode の hook を外してしまう                                           |
+
+- 複数のリポジトリのラベルを混ぜた要素は、どこにも効かせない（hook を流す側に倒す）。
+- 同じ名前の hook は、リポジトリが違えば並べて書けるようにした。同じリポジトリでの重複は、これまでどおりエラーにする。
+- project への commit も同じ決め方になる。これまでは `cli:` の検証で project 側の同じ名前の hook も外していた。いまの project の `lefthook.yml` に `typecheck`・`test` は無いため、動きは変わらず、ログの行だけが出なくなる。
+
+### 5.3. 検証の後に内容が変わったときの扱い
+
+それまでの evidence には、変わったファイルの名前と検証の結果しか無く、検証の後の内容の変化は分からなかった。そこで、親の検証を始める前のプロダクトの worktree の指紋（`HEAD` の tree と、未 commit のファイルの種類・内容）を、検証の記録の `content_fingerprint` に残すようにした。commit の直前に計算し直し、同じときだけ hook を外す。
+
+- schedule の統合の再試行は、検証をやり直さずに統合先を取り込む。取り込みで内容が変わった場合は hook を流す。
+- register の再開は、統合先を取り込むと親の検証をやり直す。指紋も新しくなるため、通れば hook を外す。
+- 指紋の無い古い evidence からの再開、指紋を計算できない場合は hook を流す。
+- 分からない範囲: git が無視するファイル（`node_modules` など）の変化は見ない。project 側は、検証の後に runner が result・個票を書くため指紋で比べず、これまでの判断のままとした。
+- hook の整形で commit の後に差分が残ると、runner は `--amend` で入れ直す。内容が変わっているため、この commit では hook を外さない（project 側と同じ）。
+
+### 5.4. 確認結果
+
+- 追加した統合テスト `product-commit-hooks.integration.test.ts`（7 件）が通った。schedule の commit の段で、外す場合、検証の失敗・記録なし、別のリポジトリの検証しか無い場合（vscode と project）、再試行で統合先に変化が無い場合とある場合を確かめた。
+- register の run は、2 リポジトリの E2E に hook の記録の確認を足して通った。register の再開で検証をやり直した後の commit は、同じ関数を通ることをコードで確かめ、専用のテストは足していない。
+- `not_applicable` の扱いは、既存の単体テストで確かめている。関係する単体テスト 7 ファイル、既存の `task-repos.integration.test.ts`、typecheck、lint（エラー 0 件）も通った。全件は親の検証に任せる。
+- 実際の `cli` への統合で短くなる時間は測っていない。この変更を含む版で流した run から効く。
+
+### 5.5. CHANGELOG に書く事項
+
+- 変更: `pipeline.commit_hook_skips` が、プロダクトリポジトリへの統合の commit にも効く。`<repo>:<id>` のラベルはそのプロダクトの commit に、`<id>` は project の commit にだけ効く。複数のリポジトリのラベルを混ぜた要素は、どの hook も外さなくなった。
+- 追加: 親の検証の evidence に `content_fingerprint` を記録し、検証の後に内容が変わったプロダクトの commit では hook を外さない。
+- 追加: `pipeline.commit_hook_skips` に、同じ名前の hook をリポジトリごとに書ける。
+
+保護された設定（`.specdojo/exec-defaults.yaml`・`lefthook.yml`）の変更は要らない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:exec-config-guide|exec設定ガイド]]
+- [[sysd-agent-settings|エージェント実行・共通設計]]
+- [[prj-0001:pjr-t01p-exec-stage-speedup|PJR-T01P]]
+- [[prj-0001:pjr-bqxf-grade-copies-previous-findings|PJR-BQXF]]

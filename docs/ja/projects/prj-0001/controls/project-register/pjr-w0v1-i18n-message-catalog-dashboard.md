@@ -44,14 +44,66 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                            | 担当 | 状態 | メモ                                                                                                                               |
+| --- | --------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 変える前の実装で、日本語の出力の期待値を作る                    | DEV  | done | `cli:tests/fixtures/dashboard-locale/ja-*.snap`、`cli:tests/helpers/dashboard-locale-fixture.ts`                                   |
+| 2   | 言語の選び方（`output_locale`）を決め、設定と schema に足す     | DEV  | done | `cli:src/shared/output-locale.ts`、`cli:src/shared/specdojo-config.ts`、`cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml` |
+| 3   | 言語ごとの文の表の仕組みを作る                                  | DEV  | done | `cli:src/shared/messages.ts`、`cli:tests/src/shared/message-catalogs.test.ts`                                                      |
+| 4   | `cli:src/dashboard/` の日本語の文字列を表へ移し、英語の表を作る | DEV  | done | `cli:src/dashboard/messages/`                                                                                                      |
+| 5   | 表へ移していない日本語の文字列を数え、戻ったら落ちる検査を作る  | DEV  | done | `cli:tools/check-japanese-literals.mjs`、`cli:tests/tools/check-japanese-literals.test.ts`                                         |
+| 6   | 次の人の手順と、設定・コマンドの説明を書く                      | DEV  | done | `cli:CONTRIBUTING.md`、設定リファレンス、コマンドリファレンス                                                                      |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 設定の最上位に `output_locale`（`ja`・`en`、既定は `ja`）を足した。`en` にすると、`dashboard build` が作る `dashboard.md`・`exec-records.md`・`catalog-scaffold.md` の固定の文が英語になる。
+- 日本語の出力は、変える前の実装で作った期待値（項目のある project とない project の 3 文書ずつ）と 1 文字も変わらないことをテストで確かめた。英語の出力は、データを ASCII だけにした project で日本語が 1 文字も残らないことを確かめた。
+- `dashboard` の内部の判別に使っていた日本語の値（昨日・本日・予定・未実行）は、文書に出ないため表に置かず、英語の識別子（`yesterday`・`today`・`scheduled`・`not-run`）に替えた。
+- 読み戻し: `dashboard` が作る 3 つの文書の見出しや列の名前を読む所は、`cli:src/`・`cli:packages/docs-site/`・`vscode:src/` を検索した範囲ではなかった。英語で作った後に日本語で作り直しても、日本語の期待値と一致する。
+- 次の人の手順（鍵の付け方、文の組み立て方、日付・数・一覧の区切り、読み戻しの扱い）は、`cli:CONTRIBUTING.md` の「CLI が作る文を言語ごとの表へ移す」に書いた。
+
+### 5.1. 言語の選び方の比較（indie の確かめが要る）
+
+| 論点                 | 案                                               | 判断     | 理由                                                                                                                       |
+| -------------------- | ------------------------------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 設定のキー           | `output_locale`（最上位）                        | **勧め** | `kata_locale` と対になり、kata の言語ではなく CLI が書き出すものの言語だと名前で分かる                                     |
+| 設定のキー           | `locale`                                         | 不採用   | `kata_locale` も含めて全部を切り替えるように読める                                                                         |
+| 設定のキー           | `cli_locale`                                     | 不採用   | 画面の表示だけに読め、project に残る文書の言語も変わることが伝わりにくい                                                   |
+| 設定のキー           | `kata_locale` を兼用                             | 不採用   | kata だけを英語にしている今の利用者の出力が変わり、`kata_locale` の意味も変わる                                            |
+| 置き場               | 最上位（リポジトリ全体）                         | **勧め** | `kata_locale` と同じ範囲で覚えやすい。project ごとの上書きは、要る人が出たときに互換を保って足せる                         |
+| 置き場               | project ごと                                     | 今は不要 | 1 つのリポジトリで言語を分ける需要がまだない                                                                               |
+| 環境変数・オプション | どちらも足さない                                 | **勧め** | 生成物は人・cron・agent が同じ場所へ作り直すため、起動した環境で言語が変わると文書の言語が混ざる。後から足すのは互換を保つ |
+| 環境変数・オプション | `SPECDOJO_OUTPUT_LOCALE`・`--locale`             | 今は不要 | 一時的に試すときは便利だが、公開すると外せない                                                                             |
+| 設定が無いとき       | `ja`                                             | **勧め** | 設定していない利用者の動きを変えない                                                                                       |
+| 設定が無いとき       | `LANG` から推測、または `kata_locale` に合わせる | 不採用   | 今の利用者の出力が、更新しただけで英語に変わりうる                                                                         |
+
+### 5.2. 外部の i18n のライブラリーの比較
+
+| 案                          | 判断     | 理由                                                                                                                                                                   |
+| --------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 足さない（TypeScript の表） | **採用** | 要るのは 2 言語の表・値の差し込み・単数と複数だけで、`cli:src/shared/messages.ts` の小さな関数と標準の `Intl.PluralRules` で足りる。鍵と値の誤りを型検査で見つけられる |
+| i18next など                | 不採用   | 言語の自動判別・遅延読み込みなど使わない機能が多く、配布の依存が増える。鍵と値の型検査には別の設定か生成が要る                                                         |
+| ICU MessageFormat           | 不採用   | 複雑な複数形や性の一致に強いが、日本語と英語では要らず、文の書き方が読みにくくなる                                                                                     |
+
+### 5.3. 検査の範囲
+
+- 鍵の抜けと余り、呼び出しで渡す値の抜けは型検査で見つける。訳文に差し込む値の違いは `cli:tests/src/shared/message-catalogs.test.ts` が、`messages/ja.ts` を持つすべての機能について見つける。
+- 日本語の文字列の検査は、文字列・テンプレート・正規表現を数え、コメントと `messages/ja.ts` を除く。`MIGRATED_PATHS` に足したパスだけが失敗の対象で、今は `src/dashboard`。`npm run test:unit` の中で動く。agent への指示の文は、`EXEMPT_PATHS` か `i18n-exempt: <理由>` のコメントで外せる。
+
+### 5.4. 申し送り
+
+- indie が見る点: 「言語の選び方の比較」のキーの名前と、環境変数・オプションを足さない判断。
+- `node tools/check-japanese-literals.mjs` を直接動かしてフォルダごとの件数を見ることは、executor の実行権限では確かめられなかった（数える関数は単体テストで確かめた）。確かめのときに cli のルートで流す。
+- `init` は `output_locale` を質問も書き込みもしない。英語になる範囲がまだ `dashboard` だけのため、`docs`・`trace` などを移した後に決める。
+- 文書サイトのサイドバーの表示名（`cli:packages/docs-site/` の「実行記録一覧」など）と、統括の dashboard（`cli:src/coordinator/dashboard.ts`）は、対象のフォルダの外のため日本語のまま残した。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: 追加
+- 文案: 設定の最上位に `output_locale`（experimental、`ja` か `en`、既定は `ja`）を足しました。`en` にすると、`specdojo build --only dashboard` が作るダッシュボード・実行記録一覧・未作成カタログの一覧の見出し・表の列・説明の文を英語で書きます。ほかの文は今は日本語のままです。`kata_locale` の意味と、設定していない場合の出力は変わりません（PJR-W0V1）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-c0hh-i18n-cli-messages|PJR-C0HH]]（epic）
+- [[prj-0001:pjr-brcg-english-edition-approach|PJR-BRCG]]（agent への指示の文を対象から外す根拠）
+- [[prj-0001:pjr-91ds-i18n-trace|PJR-91DS]]・[[prj-0001:pjr-zprw-i18n-docs-pages|PJR-ZPRW]]（この仕組みを使う次の項目）
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]（`output_locale` の説明）

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-21T14:22:14Z"
   due_on: "2026-12-26"
+  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> sonnet-executor at 2026-12-21T15:26:40.851Z"
 ---
 
 # PJR-DKTV 採点で needs-work のシステム設計の文書を直す

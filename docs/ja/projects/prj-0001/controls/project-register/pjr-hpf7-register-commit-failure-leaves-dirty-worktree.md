@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -30,13 +30,13 @@ commit の失敗の後に sync の専用 worktree へ変更が残り、別の項
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                        |
+| ------------ | --------------------------------------------------------------------------- |
+| スコープ     | `register ... --commit` と、run が個票の対応結果を専用ブランチへ送る commit |
+| スケジュール | 書きかけが残る間、ほかの項目の記帳と run の始めの記帳が止まる               |
+| コスト       | オーケストレーターが手で直して commit・push する手間                        |
+| 品質         | 書きかけの記帳を、別の作業のつもりで commit するおそれ                      |
+| 関係者       | 同じ project で記帳・run を行う全員                                         |
 
 ## 4. 対応方針
 
@@ -59,8 +59,37 @@ commit の失敗の後に sync の専用 worktree へ変更が残り、別の項
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 決めたことと理由
+
+書く前に対象ファイルの内容を覚えておき、commit が失敗・中断したら、そのファイルと stage だけを覚えた内容へ戻す。比べた案は次のとおり。
+
+- 専用 worktree を丸ごと HEAD へ戻す: ほかの変更も消えるため採らない。
+- 対象を HEAD から取り出し直す: Git 管理外の対象を消すおそれがあるため、覚えた内容を書き戻す方にした。
+
+hook の整形を取り込む amend で失敗したときは、そのコマンドの途中の commit も取り消す。残すと、未送信の commit として次の記帳を止めるためである。後から別の commit が積まれていれば何も戻さず、確かめるファイルと直し方を示して止まる。
+
+### 5.2. 変えた動き
+
+- 失敗の表示に、hook の指摘（ファイル・行・規則など、最大 20 行）と戻したファイルを出す。
+- 戻せたときは、専用 worktree に復旧待ちの印を付けない。先に commit 済みで未送信の記帳もそのまま残る。
+- すでに書きかけがあるときは、これまでどおり止め、ファイルと直し方を示す。
+- push の失敗の扱いは変えていない。
+- run が executor の対応結果を専用ブランチへ送る commit でも、同じ失敗で同じ停止が起きるため、同じ処理で戻す。元の編集は task の worktree に残る。
+
+実装は `cli:src/shared/commit-rollback.ts`（新規）、`cli:src/register/register.ts`、`cli:src/shared/register-branch.ts`、`cli:src/exec/run/register-sync.ts`。登録簿運用ガイドとコマンドリファレンス（register）の説明も直した。
+
+### 5.3. 確かめたこと
+
+- 専用 worktree で MD034 を模した hook が `update` と `add` を拒否した後、作業ツリーと HEAD が元のとおりで、別の項目の `register start`（`exec run` の始めの記帳と同じコマンド）と、内容を直した同じ `update` が通る。
+- 同期が無効な project で、利用者の staged・未 stage の編集が残り、コマンドの変更だけが消える。中断と amend の拒否でも同じ。
+- 関係するテスト（`tests/src/register/` と `tests/src/shared/commit-rollback.test.ts`）を流した。typecheck・lint・全件のテストは親の検証で確かめる。
+
+### 5.4. CHANGELOG に書く事項
+
+- 修正: `register ... --commit` の commit が hook などで失敗・中断したとき、そのコマンドの変更だけを始める前へ戻し、ほかの記帳と `exec run` を止めないようにした。失敗の表示に hook の指摘（ファイル・行・規則）を出す。
+- 動作の変更: これまで失敗の後に作業ツリーへ残っていた記帳の本文は残らない。原因を直して同じコマンドを再実行する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]
+- [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]]

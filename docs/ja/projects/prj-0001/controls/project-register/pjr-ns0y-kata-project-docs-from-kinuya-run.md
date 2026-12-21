@@ -30,7 +30,29 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+対象は次のファイルだけとする。
+
+- `cli:docs/ja/specdojo/rulebooks/prj-overview-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/prj-scope-rulebook.md`
+- `cli:docs/ja/specdojo/rulebooks/prj-success-criteria-and-acceptance-criteria-rulebook.md`
+- `cli:docs/ja/specdojo/recipes/prj-overview-recipe.md`
+- `cli:docs/ja/specdojo/recipes/prj-scope-recipe.md`
+- `cli:docs/ja/specdojo/recipes/prj-success-criteria-and-acceptance-criteria-recipe.md`
+- `cli:docs/ja/specdojo/templates/prj-overview-template.md`
+- `cli:docs/ja/specdojo/templates/prj-scope-template.md`
+- `cli:docs/ja/specdojo/templates/prj-success-criteria-and-acceptance-criteria-template.md`
+- `cli:docs/ja/specdojo/standards/id-and-file-naming-standard.md`
+
+直すこと:
+
+- G-25（成功基準と受入条件）: 判定できる時期が違うものは条件の ID を分け、初期受入に要る範囲を示すと分かる。
+- G-15（概要・スコープ）: 途中の変更（スコープの追加など）の記録をどこに残すかが分かる。
+- G-09（ID）: 一つの題材で通しの文書を作るときの ID とファイル名の付け方（同じ型の文書が複数あるときの対象の語、authority の選び方）が分かる。今の決まりと食い違う型があれば、直さずに対応結果に挙げる。
+- 直した番号ごとに、直した箇所と、直さないと決めたものの理由を対応結果に表で書く。番号の詳しい説明は PJR-R2SE の対応結果にある。
+- 決まりを足すときは、小さな題材で実際に迷った場面に答える最小の文にする。同じ決まりを rulebook・recipe・template に重ねて書かず、rulebook を正とし、recipe は手順、template は記入欄にとどめる。必須・禁止・推奨の強さを、ほかの型と食い違わせない。
+- この項目の範囲の外の型・標準は変えない。必要だと分かったら、文案を対応結果に書く。きぬやの会計の sample（`kinuya-accounting-*`）も変えず、直しが要る箇所があれば対応結果に書く。
+- 変えた型の `status` は変えない。`CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。
+- 変えた文書の prettier・markdownlint・カタログの検査・関係する単体テストを流す。全件のテストと `docs:build` は親の検証で、採点は統合の後にオーケストレーターが行うので、流せないことだけを理由に incomplete にしない。
 
 ## 4. 作業内容
 

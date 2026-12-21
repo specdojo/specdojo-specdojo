@@ -54,6 +54,13 @@ git の push・fetch、公開済みのサイト、データの置き場など、
 - 範囲の外の文書は変えない。`status` は変えない。`CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。一時ファイルを残さない。
 - 整形・lint・関係する単体テストを流す。全件のテストと `docs:build` は親の検証で確かめるので、流せないことだけを理由に incomplete にしない。
 
+2 回目（2026-12-22、採点 run-id `deliv-r4-1222` の重い指摘。外部 I/F の索引との食い違い F001・F009 は PJR-TFJE で解消済み）:
+
+- `cli:docs/ja/product/020-external-interface-specs/ifx-cmd-git-cli.yaml`: 出力の上限（256 MiB）と超過時の扱いを、出力を受け取る共通の起動にだけ当て、stdio を引き継ぐ経路（`guarded-push` の push、`specdojo git`、attach の fetch など）とは分けて書く。再試行（`index.lock`・所有権）も、共通の起動と個別の起動とで区別して書く。`cli:src/git/` の実装で確かめる。
+- `cli:docs/ja/product/090-operations/opr-docs-site-publishing.md`: 手動公開の手順に、許された ref（`v*` のタグ・`site/next`）を `--ref` で指定する例と、workflow が組み立てる stable・next の ref の違いを書く。不具合のある stable・next を直前の正常な版へ戻す手順と確かめ方、公開を止めた後に再配備を抑える操作、公開してはいけないページが無いことの確かめ方を足し、障害の優先度の分け方を第 4 章とそろえる。workflow の実物で確かめる。
+- `cli:docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md`: 実行計画・実行記録の保管先に残る `execution/exec/plans/`・`results/`・`evidence/` を、今の `execution/runs/` の下の置き場に直す（PJR-TFJE の申し送り）。
+- 2 回目で変えるのは、この 3 つのファイルだけとする。
+
 ## 4. 作業内容
 
 | No  | 作業                                            | 担当 | 状態 | メモ                                             |

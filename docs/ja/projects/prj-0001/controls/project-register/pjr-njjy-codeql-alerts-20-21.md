@@ -26,7 +26,12 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- CodeQL の警告 #21（`cli:src/test-docs/cbt/report-markdown.ts` の `code()`）を直す。コードの中のバックスラッシュと `|` を含む値を表のセルに置いても、列がずれず、表示される値が元と同じになる。GitHub の Markdown の表とインラインコードの読み方に照らして決め、理由を対応結果に書く。
+- バックスラッシュ・`|`・バッククォートと、その組み合わせをテストで確かめる。これまでの値の出力は変えない。
+- 同じ規則の警告のうち #19（`cli:src/coordinator/plan.ts` 86 行）と #18（`cli:src/coordinator/dashboard.ts` 103 行）も見て、同じ誤りなら直し、違えば理由を書く。
+- 警告 #20（`cli:tests/packages/docs-site/grade-records.test.ts`）は直さない。誤検知とする理由の文案を対応結果に書く。GitHub で閉じるのは人が行う。
+- `CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。一時ファイルを残さない。
+- typecheck・lint・関係する単体テストを流す。全件のテストは親の検証で確かめるので、流せないことだけを理由に incomplete にしない。
 
 ## 4. 作業内容
 

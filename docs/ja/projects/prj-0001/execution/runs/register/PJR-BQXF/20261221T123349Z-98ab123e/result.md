@@ -4,53 +4,63 @@ specdojo:
   type: exec-result
   task_id: PJR-BQXF
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-BQXF/20261221T123349Z-98ab123e/plan.md
   started_at: "2026-12-21T12:35:19.740Z"
-  completed_at: "2026-12-21T12:49:19.374Z"
+  completed_at: "2026-12-21T12:56:52.227Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:test-unit"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 再採点で前回の指摘が本文と照らされないまま写される問題に対し、前回の指摘の再掲に今の本文にある `QUOTE` を必須とした。根拠の無い再掲は結果から外し、件数を `previous_findings`（`shown`・`restated`・`dropped`）と警告に残す。
-- 指摘が 5 件以上で、その 9 割以上が前回と同じ文のときに `grade run` と `grade apply` が警告するようにした。`grade run --without-previous-findings` を追加し、grade plan は前回の指摘の行の文（`anchor`）を示さないようにした。
-- executor の個別テスト（6 ファイル 164 件）、markdownlint、`catalog validate` は通過した。runner の `npm run test:unit`（cli）は `tests/src/grade/` 以外の `tests/src/shared/command-shape.test.ts` で失敗した。このテストはコマンド形のスナップショット比較で、新しいオプション `--without-previous-findings` の追加が原因である可能性があるが、evidence の抜粋だけでは断定できない。
-- 実際の採点者（luna）での再採点確認は `requires_human` として未実施である。
+- 親の検証 cli:test-unit で落ちた 2 件を、実装の方針を変えずに直した。cli:tests/src/shared/command-shape.snapshot.json は差分が --without-previous-findings の追加だけと確かめて更新し、cli:tests/src/grade/repo-results.test.ts は再掲する指摘に本文の引用を付けて試験の狙いを保った。tests/src/grade と tests/src/shared の 62 ファイル 1014 件が通り、個票の対応結果にも反映した。
 
 ## 2. 変更ファイル
 
-- `cli:docs/ja/specdojo/references/command-reference-grade.md`: `--without-previous-findings`、`previous_findings`、警告、`QUOTE` による照合の説明を追記した。
-- `cli:docs/specdojo/schemas/v1/grade-result.schema.yaml`: スキーマに任意の `previous_findings` を追加した。
-- `cli:src/grade/apply.ts`: 結果の反映時に前回の指摘の照合を行い、外した件数と同文が多い場合の警告、`previous_findings` の記録を追加した。
-- `cli:src/grade/command-run.ts`: `grade run` に `--without-previous-findings` オプションを追加した。
-- `cli:src/grade/plan.ts`: plan に渡す前回の指摘から行の文（`anchor`）を除いた。
-- `cli:src/grade/run.ts`: `grade run` が前回の指摘の照合と警告、`previous_findings` を扱うようにし、前回の指摘を渡さない指定に対応した。
-- `cli:src/shared/grade-result.ts`: grade result の型に任意の項目 `previous_findings`（`shown`・`restated`・`dropped`）を追加した。
-- `cli:tests/src/grade/finding-cause.test.ts`: 前回の指摘の扱いの変更に合わせてテストを更新した。
-- `cli:tests/src/grade/finding-location.test.ts`: 前回の指摘の照合と行の文を示さない変更に合わせてテストを更新した。
-- `cli:tests/src/grade/grade.test.ts`: plan に行の文が出ないこと、`previous_findings` の記録、警告のテストを追加・更新した。
-- `cli:src/grade/previous-findings.ts`: 新規。前回の指摘の再掲を今の本文の `QUOTE` で照合し、根拠の無いものを外す処理と、前回と同じ文が多いときの判定を実装した。
-- `cli:tests/src/grade/previous-findings.test.ts`: 新規。照合、外した件数、同文が多い警告の単体テストを追加した。
+- `cli:docs/ja/specdojo/references/command-reference-grade.md`: 変更
+- `cli:docs/specdojo/schemas/v1/grade-result.schema.yaml`: 変更
+- `cli:src/grade/apply.ts`: 変更
+- `cli:src/grade/command-run.ts`: 変更
+- `cli:src/grade/plan.ts`: 変更
+- `cli:src/grade/run.ts`: 変更
+- `cli:src/shared/grade-result.ts`: 変更
+- `cli:tests/src/grade/finding-cause.test.ts`: 変更
+- `cli:tests/src/grade/finding-location.test.ts`: 変更
+- `cli:tests/src/grade/grade.test.ts`: 変更
+- `cli:tests/src/grade/repo-results.test.ts`: 変更
+- `cli:tests/src/shared/command-shape.snapshot.json`: 変更
+- `cli:src/grade/previous-findings.ts`: 追加
+- `cli:tests/src/grade/previous-findings.test.ts`: 追加
 
 ## 3. 申し送り
 
-- runner の `npm run test:unit`（cli）が `failed`。抜粋では `tests/src/shared/command-shape.test.ts` のスナップショット差分（`--work-dir &lt;directory&gt;` 付近）が見えている。新しい `--without-previous-findings` の追加でスナップショットの更新が要る可能性があるので、ログ `parent-validation-attempt-1-cli_test-unit.log` で確認し、互換を壊さない追加なら `-u` で更新する。
-- luna での `kinuya-accounting-bac-sample` の再採点は未実施で、写しが減るかは未確認。
-- 次のアクション: 統合の後、luna で kinuya-accounting-bac-sample を再採点し、`previous_findings` と警告を確かめる。plan に行の文を示さない変更で写しにくくなるかは、実際の採点者で未確認である。
-- 限界: 機械で確かめるのは引用が今の本文にあることまでで、引用した行と指摘の中身が合うかは判定しない。4 回目の bac の記録は引用がすべて本文にあるため、今回の照合だけでは 1 件も外れず、警告（16/16）だけが出る。
-- 限界: 指摘がすべて外れた文書は level が戻り `pass` になりうる。警告と `previous_findings.dropped` を見て、別の採点者で採点し直す。
-- 採点者の割り当て（保護された設定）は変えていない。2026-12-01〜21 の再採点で前回と同じ文の指摘の割合は luna 56%、sol 55%、opus 66%、sonnet 57% で、平均からは見直しが要るとは言えない。出力の形の崩れと見落としの差は、上の再採点の結果と合わせて判断する。
-- CHANGELOG に書く事項（追加）: `grade run --without-previous-findings`、grade result の任意の項目 `previous_findings`（`shown`・`restated`・`dropped`）、指摘が 5 件以上でその 9 割以上が前回と同じ文のときの警告。
-- CHANGELOG に書く事項（変更）: 前回の指摘の再掲は今の本文にある `QUOTE` が無ければ結果に入れず件数を警告する。grade plan は前回の指摘の行の文（`anchor`）を示さない。
-- 適用外の検証: `npm run validate:history-links`（プロジェクトリポジトリの package.json に validate:history-links script が無い。個票には Markdown リンクを書いていない）
-- 人の確認が必要: `luna での kinuya-accounting-bac-sample の再採点（grade run）`（実際の採点者で、写しが減るかと `previous_findings`・警告の出方を確かめる。agent の起動と利用枠が要る）
+- 次のアクション: 統合の後、luna-review-executor で kinuya-accounting-bac-sample を再採点し、grade result の `previous_findings` と警告を確かめる（agent の起動が要るため executor では行えない）。
+- 残る限界: 機械で確かめられるのは引用が今の本文にあることまでで、引用した行と指摘の中身が合うかは判定しない。指摘がすべて外れた文書は level が戻って pass になりうるため、警告と `previous_findings.dropped` を見て別の採点者で採点し直す。
+- 採点者の割り当て（保護された設定）は変えていない。記録の集計では前回と同じ文の指摘の割合は採点者の間で大きく違わず、見直しが要るとは言えない。上の再採点の結果と合わせて判断する。
+- CHANGELOG に書く事項は個票の「CHANGELOG に書く事項」に記録した（追加: `grade run --without-previous-findings`、grade result の任意の項目 `previous_findings`、同じ文が多いときの警告。変更: 引用で根拠を示せない再掲を結果に入れない、grade plan は前回の指摘の行の文を示さない）。
+- 適用外の検証: `npm run validate:history-links`（project の package.json に validate:history-links script が存在しない）
 
 ## 4. 進め方
 
-個票の観測と `cli:src/grade/plan.ts` の仕組みを手掛かりに、機械で確かめられる範囲（引用が今の本文にあること）を再掲の条件にした。写しの疑いは警告と `previous_findings` で見えるようにし、採点者の割り当て（保護された設定）は変えなかった。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-BQXF` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch                                  | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | --------------------------------------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-BQXF` | `cli`      | `feature/prj-0001/grade-previous-findings-evidence` | `exec/prj-0001-PJR-BQXF` | merged    | not applicable | `4e29e1238277461f5505a88e076b37f8300578e6` | 2026-12-21T13:06:04.869Z |
+| `prj-0001:PJR-BQXF` | `vscode`   | `develop`                                           | `exec/prj-0001-PJR-BQXF` | unchanged | not applicable | not applicable (no changes)                | 2026-12-21T13:06:04.869Z |
+
+<!-- markdownlint-enable MD013 -->

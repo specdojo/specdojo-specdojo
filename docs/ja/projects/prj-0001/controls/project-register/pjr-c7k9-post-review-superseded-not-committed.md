@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c7k9-post-review-superseded-not-committed
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T22:14:36Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-21T22:37:47Z"
+  conclusion: post-review をやり直したとき、置き換えた記録を同じ記帳の commit に入れるようにした。
 ---
 
 # PJR-C7K9 post-review をやり直すと、置き換えた result が commit されずに残る

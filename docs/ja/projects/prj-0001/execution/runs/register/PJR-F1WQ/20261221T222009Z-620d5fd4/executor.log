@@ -1,0 +1,23 @@
+利用上限の記録と、再開の合図を入れなかった理由を、attach の状態ファイルに残すようにしました。関係する単体テスト（2 ファイル、127 件）は通っています。typecheck・lint・全件テストは流しておらず、親の検証で確かめます。
+
+**状態ファイルに足した項目**
+- `usage_limit`: 上限の表示の行、見つけた時刻、リセットの時刻（読めなければ `null`）、合図を入れなかった理由と判断した時刻、合図を入れた時刻です。上限が解けた後も、次の上限まで残します。
+- `unread_limit_screens`: 上限らしい文言があるのに型で読めなかった画面の末尾です。10 件、1 件 12 行、1 行 160 文字までに抑え、入力欄の中身は残しません。
+
+合図を入れる時期と回数は変えていません。
+
+**確認してほしい点**
+- **24 時間より先のリセット:** 今の実装は合図をやめず、リセットまで待ちます。そのため、この場合は「先のリセットを待っている」（`reset-beyond-24h`）と記録します。12/22 の件がこれに当たるかは、当時の記録が無く分かりません。
+- **理由の残し方:** 理由は種類ごとに残します。最後の 1 件だけにすると、利用者が入力した時点で、止まっていた原因が消えるためです。
+
+**変更ファイル**
+- `cli:src/orchestrator/` の `attach-limit-record.ts`（新規）・`attach-limit.ts`・`attach-status.ts`・`attach-idle.ts`・`attach.ts`
+- `cli:tests/src/orchestrator/` の `attach-limit.test.ts`・`attach.test.ts`
+- `cli:docs/ja/specdojo/` の `references/command-reference-orchestrator.md`・`guides/coordinator-orchestrator-guide.md`
+- 個票 PJR-F1WQ（作業内容・対応結果）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"orchestrator attach（claude）の状態ファイルに `usage_limit` と `unread_limit_screens` を追加し、上限の表示・リセットの時刻・合図を入れなかった理由・型で読めなかった画面を残すようにした。合図の時期と回数は変えていない。単体テスト、コマンドリファレンス、設計ガイド、個票を更新した。","handoff":["CHANGELOG に書く事項: `orchestrator attach`（`claude`）の状態ファイルに `usage_limit` と `unread_limit_screens` を追加。利用上限のリセットの時刻と、再開の合図を入れなかった理由、上限と読めなかった画面を後から確かめられる。","今の実装は、リセットが 24 時間より先でも合図をやめず、リセットまで待つ。そのため `reset-beyond-24h` は、先のリセットを待っているという理由として記録する。2026-12-22 の件がこれに当たるかは、当時の記録が無いため分からない。","`⎿` の有無は実機で未確認のまま（`_ASSUMPTION_`）。次に上限に達したら、attach を終える前に状態ファイルの `usage_limit` と `unread_limit_screens` を読み、型との違いを確かめる。attach が終わるとファイルは消える。","会話の本文に上限の話が出ただけの画面も `unread_limit_screens` に入る。10 件を超えると古いものから消えるため、早めに読む。"],"validations":[{"command":"npm --prefix ../cli exec -- vitest run --root ../cli tests/src/orchestrator/attach-limit.test.ts tests/src/orchestrator/attach.test.ts","status":"passed","summary":"個票の完了条件にある関係する単体テスト。2 ファイル、127 件が成功"},{"command":"npx prettier --write","status":"passed","summary":"変更した cli の 9 ファイルと個票を整形"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。WARN は変更していない文書についてのもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票は wikilink だけを使い、Markdown リンクは書いていない","reason":"project リポジトリの package.json に validate:history-links の script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

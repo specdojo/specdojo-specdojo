@@ -1,0 +1,79 @@
+parent validation: cli:test-unit
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.19.1 test:unit
+> vitest run --config vitest.unit.config.ts tests/packages/docs-site/sidebar-config.test.ts tests/packages/docs-site/sidebar-kata.test.ts
+
+
+ RUN  v5.1.2 <repo:cli>
+
+[parent-validation:test-file] {"event":"start","file":"tests/packages/docs-site/sidebar-config.test.ts"}
+ ✓ tests/packages/docs-site/sidebar-config.test.ts (6 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/packages/docs-site/sidebar-config.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/packages/docs-site/sidebar-kata.test.ts"}
+ ❯ tests/packages/docs-site/sidebar-kata.test.ts (15 tests | 1 failed) 42ms
+   ❯ specdojo sidebar kata menus (5)
+     × covers all non-deprecated rulebooks, recipes, samples, and templates 5ms
+     ✓ does not include deprecated kata outside the deprecated subgroup 0ms
+     ✓ lists the old test kata in the deprecated subgroup at the end of the test group 24ms
+     ✓ lists each kata only once 0ms
+     ✓ resolves all kata sidebar links to real files 2ms
+   ✓ buildKataMenus (6)
+     ✓ places a new rulebook by deliverable_type without changing the config 2ms
+     ✓ puts a rulebook with an unknown deliverable_type into the fallback group 1ms
+     ✓ omits deprecated kata and links YAML kata to the generated viewer page 1ms
+     ✓ puts kata listed in the deprecated subgroup at the end of the group 1ms
+     ✓ nests rulebooks included by a single parent and extra samples under the entry 1ms
+     ✓ attaches kata the rulebook does not list by file name prefix, attach, or fallback 1ms
+   ✓ readKataMetadata (2)
+     ✓ reads scalars and block lists under the specdojo namespace 0ms
+     ✓ reads YAML kata metadata from the top level or x-spec-meta 0ms
+   ✓ kata labels from titles (2)
+     ✓ drops the rulebook suffix and an ASCII-only abbreviation 0ms
+     ✓ keeps the subject after the colon and ignores placeholder titles 0ms
+[parent-validation:test-file] {"event":"end","file":"tests/packages/docs-site/sidebar-kata.test.ts","duration_ms":42}
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 20 passed (21)
+   Start at  20:11:10
+   Duration  303ms (transform 58%, import 23%, tests 11%, setup 7%, worker 1%)
+
+
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/packages/docs-site/sidebar-kata.test.ts > specdojo sidebar kata menus > covers all non-deprecated rulebooks, recipes, samples, and templates
+AssertionError: expected [ { kind: 'samples', …(2) }, …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "expectedLink": "/ja/specdojo/samples/kinuya-accounting-bps-opening-balance-sample",
++     "file": "kinuya-accounting-bps-opening-balance-sample.md",
++     "kind": "samples",
++   },
++   {
++     "expectedLink": "/ja/specdojo/samples/kinuya-accounting-cdfd-migration-sample",
++     "file": "kinuya-accounting-cdfd-migration-sample.md",
++     "kind": "samples",
++   },
++ ]
+
+ ❯ tests/packages/docs-site/sidebar-kata.test.ts:80:21
+     78|       .map((kata) => ({ kind: kata.kind, file: kata.fileName, expected…
+     79|
+     80|     expect(missing).toEqual([]);
+       |                     ^
+     81|   });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

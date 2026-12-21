@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-21T11:16:43.394Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 4 回目の続き。止まった理由は、廃止した 2 文書のファイルが残り、サイドバーの網羅のテストが落ちたこと。オーケストレーターが cli の作業場所で `git rm` で消し、`sidebar-kata.test.ts` と `sidebar-config.test.ts` が通ることを確かめた。サンプルの中身は直さなくてよい。個票の 4 回目の記録の「オーケストレーターが消す」という申し送りを、消した後の記述に直し、消した 2 文書への参照が無いことを確かめて完了とする。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

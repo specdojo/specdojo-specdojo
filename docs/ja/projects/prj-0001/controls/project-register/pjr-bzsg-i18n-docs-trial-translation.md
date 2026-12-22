@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bzsg-i18n-docs-trial-translation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-22T03:47:26Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T04:40:29Z"
+  conclusion: 入口の文書 4 件・CDFD の型の 1 組・Schedule と保管場所の rulebook の計 10 件を英語に訳し（draft）、迷った訳 18 語と用語集に無い語を一覧にした。
   derived_from:
     - PJR-CYHR
   depends_on:

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-480w-i18n-cross-agent-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T15:49:26Z"
+  completed_at: "2026-12-22T16:24:33Z"
+  conclusion: codex が英語版 4 件を原文と 1 文ずつ照合し、英語だけでも通読して直した。強さの誤り 1 件、意味と範囲の誤り 3 件などを直し、全件の英訳で使うレビューの手順の案を出した。
   derived_from:
     - PJR-CYHR
   depends_on:

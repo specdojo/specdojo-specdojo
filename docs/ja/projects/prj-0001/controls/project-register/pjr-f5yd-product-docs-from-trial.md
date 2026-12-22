@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-21T23:29:30Z"
   due_on: "2026-12-26"
-  block_reason: "executor validation failed or not run: npm --prefix cli test"
+  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> sol-executor at 2026-12-22T00:18:49.625Z"
   derived_from:
     - PJR-9NRN
 ---

@@ -1,0 +1,21 @@
+git の表示が英語以外の環境でも、一時的な失敗を見分けて再試行するようになりました。`gitResult` と `gitResultAsync` が、git に `LANGUAGE=C` を渡します。
+
+**変更ファイル**
+
+- `cli:src/shared/git.ts`: `gitEnvironment()` の後、`extraEnv` の前に `LANGUAGE=C` を足しました。`LC_ALL`・`LC_CTYPE`・`LANG`、`gitEnvironment()`、判定の正規表現は変えていません。
+- `cli:tests/src/shared/git.test.ts`: 翻訳を持つ模擬の `git` を使うテストを、同期版と非同期版で計 4 件足しました。
+- 個票 PJR-3WFM: 対応結果、「CHANGELOG に書く事項」、関連ドキュメントを記入しました。
+
+**確認結果**
+
+- 再試行のテスト 2 件は、直す前のコードで落ち、直した後に通りました。関係する単体テスト 3 ファイルの 76 件も通りました。
+- これらの判定を使うのに `gitResult`・`gitResultAsync` を通らない git の起動は、`cli:src` にありませんでした。
+- ESLint と typecheck は手元では流していません。親の検証で確かめます。
+
+**残る影響**: git が起動する hook にも `LANGUAGE=C` が引き継がれるため、`LANGUAGE` に従う hook の表示は英語になります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`gitResult` と `gitResultAsync` が git に `LANGUAGE=C` を渡すようにし、表示が英語以外の環境でも一時的な失敗を再試行するようにした。模擬の git を使う単体テストを足し、再試行の 2 件が直す前に落ち、直した後に通ることを確かめた。変更ファイルは `cli:src/shared/git.ts`、`cli:tests/src/shared/git.test.ts`、個票 PJR-3WFM。","handoff":["CHANGELOG に書く事項（区分: 不具合修正）: git の表示が英語以外の環境で、git の一時的な失敗（dubious ownership・not a git repository）を見分けられず、再試行せずに失敗する問題を直しました。SpecDojo が再試行付きで起動する git の表示は英語になります。日本語のファイル名などの文字の扱いは変わりません（PJR-3WFM）。","調査の結果: `isGitDubiousOwnership`・`isGitNotRepositoryWithGitMetadata`・`transientGitFailureReason` を使うのに `gitResult`・`gitResultAsync` を通らない git の起動は `cli:src` に無い（`src/exec/worktree.ts` は再公開のみ）。","残る影響: `LANGUAGE=C` は git が起動する hook にも引き継がれるため、`LANGUAGE` に従う hook の表示は英語になる。`LC_ALL`・`LC_CTYPE`・`LANG` は変わらない。"],"validations":[{"command":"npm --prefix cli run test:unit -- tests/src/shared/git.test.ts tests/src/exec/worktree.test.ts tests/src/shared/schema-modeline.test.ts","status":"passed","summary":"3 ファイル 76 件が通過。修正前のコードでは git.test.ts の再試行の 2 件が失敗することも確認した"},{"command":"npx prettier --check cli:src/shared/git.ts cli:tests/src/shared/git.test.ts","status":"passed","summary":"整形の差分なし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-3wfm-git-transient-failure-locale.md","status":"passed","summary":"整形の差分なし"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-3wfm-git-transient-failure-locale.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。今回変えていない文書についての WARN のみ"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票に Markdown リンクは書いていない","reason":"project リポジトリの package.json に validate:history-links script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

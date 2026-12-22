@@ -29,13 +29,13 @@ src/shared/git.ts の isGitDubiousOwnership と isGitNotRepositoryWithGitMetadat
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------------ |
+| スコープ     | `cli:src/shared/git.ts` の `gitResult`・`gitResultAsync` が git に渡す環境                 |
+| スケジュール | cli の develop に取り込む（2026-12-22、indie の承認）                                      |
+| コスト       | 小さい                                                                                     |
+| 品質         | git の表示が英語以外でも一時的な失敗を再試行する。specdojo が出す git のエラーは英語になる |
+| 関係者       | 英語以外の表示の git を使う利用者                                                          |
 
 ## 4. 対応方針
 

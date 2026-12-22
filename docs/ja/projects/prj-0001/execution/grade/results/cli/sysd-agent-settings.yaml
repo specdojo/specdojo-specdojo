@@ -4,11 +4,11 @@ document: sysd-agent-settings
 path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-agent-settings.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 86
-graded_at: "2026-12-21T22:39:03.194Z"
+verdict: pass
+score: 90
+graded_at: "2026-12-22T00:13:37.747Z"
 graded_by: opus-review-executor
-content_hash: ccadc20b8683596b78b0d424bd3415a6b2bfd5b72e41ddfd640a15db7cc8d0ab
+content_hash: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
 source_hashes:
   catalog-entry: baff953c167b44e6f5a328c5337c83f1a0954ac92020784ffb8c3cef2fecd498
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -27,13 +27,13 @@ categories:
   business:
     score: 92
   consistency:
-    score: 63
+    score: 88
   architecture:
     score: 92
   usability:
-    score: 75
+    score: 81
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 88
 viewpoints:
@@ -65,20 +65,20 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 3
     score: 75
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -120,8 +120,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 11
+  major: 0
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -133,7 +133,7 @@ findings:
       `scp-CFG-001`〜`scp-CFG-003`、利用制限 `scp-RET-001`〜`scp-RET-003`、イベント `scp-STA-001`・`scp-STA-002`、worktree
       `scp-GIT-001`〜`scp-GIT-004`、保護 `scp-SEC-001`・`scp-SEC-002`。事故予防が必要な順序と失敗経路は [[sysd-critical-flows|システム設計重要フロー]]
       を参照する。
-    quote: 利用制限 `scp-RET-001`〜`scp-RET-003`
+    quote: 設定解決 `scp-CFG-001`〜`scp-CFG-003`、利用制限 `scp-RET-001`〜`scp-RET-003`
     message: >-
       規範として挙げる `scp-RET-002`・`scp-CFG-003` は、正本 `sysd-cross-cutting-policy` で実装状況が「一部」とされ、Q1・Q4
       の判断待ちが残っています。本書はこれを示さず確定した規範として列挙しており、後続の子設計や実装が留保に気づけないため、未決事項への参照を1文添えてください。
@@ -149,47 +149,12 @@ findings:
     anchor: >-
       対象は`specdojo exec
       run`による非対話実行と、対話型オーケストレーターからSpecDojoを操作する構成である。provider固有の認証・モデル・権限・agent定義は子設計、CLI更新操作は`opr-agent-cli-update`へ委ねる。
-    quote: 対話型オーケストレーターからSpecDojoを操作する構成である
+    quote: 対象は`specdojo exec run`による非対話実行と
     message: 対象と委譲先は示されていますが、rulebook が「目的・適用範囲」に求める利用者がありません。provider 追加、実行基盤の変更、障害調査など、誰がどの場面で本書を使うかを1文で示してください。
     message_ja: 対象と委譲先は示されていますが、rulebook が「目的・適用範囲」に求める利用者がありません。provider 追加、実行基盤の変更、障害調査など、誰がどの場面で本書を使うかを1文で示してください。
     cause:
       type: document
   - id: F003
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 51
-    anchor: >-
-      統合の commit で hook を外してよいのは、親の検証が同じ worktree の同じ変更に対して同じ検査を流し、その結果が evidence に `source: runner`・`passed`
-      として残っているからである。親の検証の後に変わるのは、reporter・runner が書く result・個票・event と、hook（`stage_fixed`）による整形だけで、型や振る舞いは変わらない。根拠の
-      evidence を読めない場合と、ファイルを書き換える整形の hook は外さない。
-    quote: 親の検証が同じ worktree の同じ変更に対して同じ検査を流し
-    message: >-
-      本書は hook を外せる根拠を「親の検証が同じ検査を流し」たこととしますが、`specdojo:exec-config-guide` の「変更に応じた検証の選び方」は、`related: true`
-      で関係するテストだけに絞った `passed` も `covered_by` を満たし、全件の hook も流れないとしています。全件検査済みと誤読されるため、絞り込み時の例外と全件を流す時機への参照を加えてください。
-    message_ja: >-
-      本書は hook を外せる根拠を「親の検証が同じ検査を流し」たこととしますが、`specdojo:exec-config-guide` の「変更に応じた検証の選び方」は、`related: true`
-      で関係するテストだけに絞った `passed` も `covered_by` を満たし、全件の hook も流れないとしています。全件検査済みと誤読されるため、絞り込み時の例外と全件を流す時機への参照を加えてください。
-    cause:
-      type: document
-  - id: F004
-    severity: major
-    rule: vp-arc-conciseness
-    line: 46
-    anchor: >-
-      | 親の検証        | `pipeline.parent_validations` の要素に `paths` を書いた検証は、executor が変えたファイルが合わなければ流さず `not_applicable`
-      を記録する | `paths` が無い、変更一覧が無いか上限で切れた、統合先を取り込んだ後の再検証                                                            |
-    quote: "`pipeline.parent_validations` の要素に `paths` を書いた検証は"
-    message: >-
-      表の親の検証・統合の commit・reporter の各行は、`paths`・`commit_hook_skips`・`mechanical_result` の動作と省かない条件を
-      exec設定ガイドの「変更に応じた検証の選び方」「統合と result の作成の設定」から再掲しています。routing
-      の段落と後続の説明を含む再掲は概算で本文の2割を超えるため、省略の方針と安全の根拠だけを残し、条件はガイドへの参照に置き換えてください。
-    message_ja: >-
-      表の親の検証・統合の commit・reporter の各行は、`paths`・`commit_hook_skips`・`mechanical_result` の動作と省かない条件を
-      exec設定ガイドの「変更に応じた検証の選び方」「統合と result の作成の設定」から再掲しています。routing
-      の段落と後続の説明を含む再掲は概算で本文の2割を超えるため、省略の方針と安全の根拠だけを残し、条件はガイドへの参照に置き換えてください。
-    cause:
-      type: document
-  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 36
@@ -197,7 +162,7 @@ findings:
       register pipeline は、個票の `difficulty` と `.specdojo/exec-defaults.yaml` の `routing` がそろう場合、難易度別に
       executor・reporter・rate limit 対応を解決する。CLI の段別指定を最優先し、難易度または表がない場合は `stage_role` と `priority` による従来の自動選択へ戻す。夜間
       orchestrator も独自選択を持たず、同じ `exec run --register` の解決を使用する。
-    quote: 難易度別に executor・reporter・rate limit 対応を解決する
+    quote: CLI の段別指定を最優先し、難易度または表がない場合は
     message: >-
       難易度別の解決、CLI 指定の優先、表がない場合の自動選択は、exec設定ガイドの「register の難易度別振り分け」と同じ内容です。夜間 orchestrator
       も同じ解決を使うという設計判断だけを残し、ほかは参照に縮約してください。
@@ -206,19 +171,37 @@ findings:
       も同じ解決を使うという設計判断だけを残し、ほかは参照に縮約してください。
     cause:
       type: document
-  - id: F006
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 55
     anchor: >-
       reporter なしで作る result の項目は次のとおりで、要約や判断が要る review の verdict、block の説明は従来どおり reporter が書く。pipeline state の reporter
       の actor には、register の遷移と再開で実行者として使うため割り当てた reporter を記録し、runner が書いたことは result の「進め方」とログに残す。
-    quote: 要約や判断が要る review の verdict、block の説明は従来どおり reporter が書く
+    quote: reporter なしで作る result の項目は次のとおりで
     message: reporter を使わない条件は直前の表の reporter 行と重複し、続く箇条書きの2項目は「従来から runner が作る」と変更のない内容を説明しています。変わる項目と actor の記録規則だけに絞ってください。
     message_ja: reporter を使わない条件は直前の表の reporter 行と重複し、続く箇条書きの2項目は「従来から runner が作る」と変更のない内容を説明しています。変わる項目と actor の記録規則だけに絞ってください。
     cause:
       type: document
-  - id: F007
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 53
+    anchor: >-
+      プロダクトリポジトリの commit でも同じ設定を使い、`covered_by` のラベルのリポジトリと commit 先が一致する要素だけを効かせる（PJR-C7XK）。プロダクトには runner
+      が書く記録が入らないため、内容が変わらないことを厳密に確かめる。runner は親の検証を始める前に、worktree の内容（`HEAD` の tree と未 commit のファイル）の指紋を、プロダクトの検証の
+      `content_fingerprint` として evidence に記録し、commit の直前に計算し直して一致したときだけ hook を外す。統合の段の再試行で統合先を取り込んだ場合や、指紋の無い古い evidence
+      では外さない。
+    quote: "`covered_by` のラベルのリポジトリと commit 先が一致する要素だけを効かせる"
+    message: >-
+      `covered_by` のラベルと commit 先の一致、内容が同じときだけ hook を外すこと、統合先の取り込み後は外さないことは、exec設定ガイドの「統合と result
+      の作成の設定」の箇条書きと同じ内容です。同じ節で省く条件の正本をガイドと定めているため、指紋を evidence に記録して照合する仕組みとその理由だけを残し、条件は参照に置き換えてください。
+    message_ja: >-
+      `covered_by` のラベルと commit 先の一致、内容が同じときだけ hook を外すこと、統合先の取り込み後は外さないことは、exec設定ガイドの「統合と result
+      の作成の設定」の箇条書きと同じ内容です。同じ節で省く条件の正本をガイドと定めているため、指紋を evidence に記録して照合する仕組みとその理由だけを残し、条件は参照に置き換えてください。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -229,7 +212,7 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 20%（1,056 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-arc-single-responsibility
     line: 40
@@ -243,6 +226,25 @@ findings:
       構成と異なるため、pipeline 実行の子設計を境界候補として切り出し、カタログと子設計一覧へ登録して、hub には要点と参照を残してください。
     cause:
       type: document
+  - id: F008
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 51
+    anchor: >-
+      統合の commit で hook を外してよいのは、親の検証が同じ worktree の同じ変更に対して対応する検査を流し、その結果が evidence に `source: runner`・`passed`
+      として残っているからである。ただし `related: true` の検証は、関係するテストだけに絞った `passed` でも hook を外す根拠になり、その run では全件のテストが流れない。全件か絞ったかは
+      evidence の `test_selection` に残る。全件を流す時機（夜間・リリースの前）は [[specdojo:exec-operation-guide|exec運用ガイド]] の「executor /
+      reporter pipelineの実行と復旧」に従う。親の検証の後に変わるのは、reporter・runner が書く result・個票・event
+      と、hook（`stage_fixed`）による整形だけで、型や振る舞いは変わらない。根拠の evidence を読めない場合と、ファイルを書き換える整形の hook は外さない。
+    quote: ファイルを書き換える整形の hook は外さない
+    message: >-
+      「ファイルを書き換える整形の hook は外さない」は runner が保証する動作と読めますが、`src/exec/commit-hook-skips.ts` は `commit_hook_skips` に整形の hook
+      名を書いても拒否せず、`covered_by` が合格すれば外します。設定する人が守る制約であることを明記し、runner が判定する「evidence を読めない場合」と分けて書いてください。
+    message_ja: >-
+      「ファイルを書き換える整形の hook は外さない」は runner が保証する動作と読めますが、`src/exec/commit-hook-skips.ts` は `commit_hook_skips` に整形の hook
+      名を書いても拒否せず、`covered_by` が合格すれば外します。設定する人が守る制約であることを明記し、runner が判定する「evidence を読めない場合」と分けて書いてください。
+    cause:
+      type: document
   - id: F009
     severity: minor
     rule: vp-dev-testability
@@ -251,7 +253,7 @@ findings:
       | 段の処理の省略    |
       `commit-hook-skips.test.ts`、`parent-validation.test.ts`、`mechanical-result.test.ts`                     |
       条件を満たさなければ省かない                                     |
-    quote: "`commit-hook-skips.test.ts`、`parent-validation.test.ts`、`mechanical-result.test.ts`"
+    quote: "`commit-hook-skips.test.ts`、`parent-validation.test.ts`"
     message: >-
       プロダクトリポジトリの内容の指紋が一致したときだけ hook を外す制約は、`product-commit-hooks.integration.test.ts`
       が再試行・内容変更・未記録の各場合を検証していますが、対応表にありません。変更後に流すべき統合テストを見落とすため、検証先へ追加してください。
@@ -282,7 +284,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 11
     anchor: "| 層                  | 責務                                                    | 責務外                         |"
-    quote: "| 層                  | 責務"
+    quote: 責務外                         |
     message: rulebook の「設計方針・責務境界」は、責務表に参照する SSOT の列を求めていますが、この表は層・責務・責務外の3列だけです。各層の実装または設計の正本を示す列を追加してください。
     message_ja: rulebook の「設計方針・責務境界」は、責務表に参照する SSOT の列を求めていますが、この表は層・責務・責務外の3列だけです。各層の実装または設計の正本を示す列を追加してください。
     cause:
@@ -291,7 +293,10 @@ findings:
     severity: minor
     rule: vp-ux-readability
     line: 42
-    anchor: pipeline の 1 段（worktree の準備、executor、親の検証、reporter、統合）のうち、結果を変えずに省ける処理を次のように省く（PJR-T01P）。どれも設定が無ければ従来どおり動く。
+    anchor: >-
+      pipeline の 1 段（worktree
+      の準備、executor、親の検証、reporter、統合）のうち、結果を変えずに省ける処理を次のように省く（PJR-T01P）。設定で選ぶ処理は、設定が無ければ従来どおり動く。省く・省かない条件は
+      [[specdojo:exec-config-guide|exec設定ガイド]] の「変更に応じた検証の選び方」と「統合と result の作成の設定」を正本とする。
     quote: pipeline の 1 段（worktree の準備、executor、親の検証、reporter、統合）
     message: >-
       executor・親の検証・reporter の段がここで初めて並びますが、責務表と共通実行モデルの図には agent しかなく、reporter の役割や executor
@@ -319,14 +324,27 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 26
-  restated: 0
+  shown: 12
+  restated: 10
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: sysd-agent-settings-grade-criteria
 size_metrics:
-  characters: 5278
+  characters: 5368
+  previous_characters: 5278
+  growth_ratio: 1.02
   operations_characters: 1056
   operations_ratio: 0.2
+evidence_baseline:
+  recorded_at: "2026-12-22T00:13:37.747Z"
+  method: grade
+  run_id: deliv-r6-1222
+  by: opus-review-executor
+  content_hash: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
+  refs:
+    - path: cli:src/shared/specdojo-config.ts
+      hash: c47e5e6308ade47c0ad4e6cc7366ad56e76f3c507635fc6b39a2065729c7e32b
+    - path: cli:src/exec/agent-config.ts
+      hash: 4a75ad030be1ddadd6ea7e9f8b03653b43c55dc7640c21f98fbefe2363efe8a1

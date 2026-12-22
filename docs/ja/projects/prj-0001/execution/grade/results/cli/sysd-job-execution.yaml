@@ -4,11 +4,11 @@ document: sysd-job-execution
 path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-job-execution.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-21T22:46:48.520Z"
+verdict: pass
+score: 88
+graded_at: "2026-12-22T00:15:44.616Z"
 graded_by: opus-review-executor
-content_hash: a316e397aebad758b165a31aab398a4fa90b23ce52e5bc19602fd0e2abf147f8
+content_hash: a4da92574f995fc5d3db6cff9246bd8927189c923a1d8bbe2030409c875db50b
 source_hashes:
   catalog-entry: c9f6d568edf6e8af0cb4c797da6d3e68b9c0110e77b8d591221a1fa24d4b917d
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -26,11 +26,11 @@ categories:
   business:
     score: 92
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 92
   usability:
-    score: 75
+    score: 81
   implementation:
     score: 88
   quality:
@@ -64,14 +64,14 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 3
     score: 75
@@ -119,8 +119,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 11
+  major: 0
+  minor: 14
   note: 0
 findings:
   - id: F001
@@ -128,67 +128,64 @@ findings:
     rule: vp-ba-stakeholder-clarity
     line: 7
     anchor: "## 1. 目的と適用範囲"
-    quote: 目的と適用範囲
+    quote: "## 1. 目的と適用範囲"
     message: 対象と対象外は示されているが、本設計の利用者（Job 定義の作成者、runner の実装者、運用者など）と利用場面の記載がないため、この章へ1文で補う必要がある。
     message_ja: 対象と対象外は示されているが、本設計の利用者（Job 定義の作成者、runner の実装者、運用者など）と利用場面の記載がないため、この章へ1文で補う必要がある。
     cause:
       type: document
   - id: F002
-    severity: major
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 224
+    line: 89
     anchor: >-
-      routine の状態・履歴・lock は `src/routine/storage.ts` で解決する端末側の保存先へ置き、CLI と dashboard が共有する。repository の識別には既存の端末用記録
-      `src/exec/product-branch-records.ts` と同じ Git 共通ディレクトリを使い、保存先自体は `$XDG_STATE_HOME/specdojo/`（既定
-      `~/.local/state/specdojo/`）以下とする。旧 `generated/` の状態・履歴はコピーして引き継ぎ、新しいファイルを上書きしない。job run のない routine の失敗だけは
-      `<execution-path>/routines/failures/<routine-id>/<UUID>.json` に履歴項目と `run_id` を保存して単独で commit する。成功・skip の routine
-      履歴と無変更 Job の記録は端末側だけに置く。保存先と移行手順は [[specdojo:routine-operation-guide|routine 運用ガイド]] を参照する。
-    quote: 単独で commit する
+      Run と review の記録（`execution/runs/job/`）は作業ツリーに保存し、Git に入れない。review 付き Run も成果物だけを commit し、統合後に呼び出し元へ実行記録を写してから
+      worktree を撤去する。読み返し・idempotency・checkpoint はこの clone の記録を使う。clone 間の同じ routine の二重実行は lease
+      で防ぐ。見張りの記録も手元に残し、報告だけを日次公開する。公開経路は [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]] の `routine` に従う。
+    quote: 見張りの記録も手元に残し、報告だけを日次公開する
     message: >-
-      本書は job run のない routine の失敗を `＜UUID＞.json` に保存し「単独で commit する」とするが、`specdojo:routine-operation-guide` は
-      `＜UTC＞-＜乱数＞.json` で「この記録は commit しない」とし、`specdojo:command-reference-exec` と `src/routine/failure.ts`
-      も手元だけの診断としているため、ファイル名と commit しない扱いへ直す必要がある。
+      本書は見張りの記録に続けて「報告だけを日次公開する」とするが、`specdojo:routine-operation-guide` の「lease と記録の公開」は見張り・`night-orchestrator`・`trace
+      stale —report` の報告を手元の状態の報告として `routine publish` で公開しないと定め、`specdojo:exec-watch-guide`
+      も見張りの朝報告を公開しないとしているため、公開するのは共有の状態の報告だけだと分かる記述へ直す必要がある。
     message_ja: >-
-      本書は job run のない routine の失敗を `＜UUID＞.json` に保存し「単独で commit する」とするが、`specdojo:routine-operation-guide` は
-      `＜UTC＞-＜乱数＞.json` で「この記録は commit しない」とし、`specdojo:command-reference-exec` と `src/routine/failure.ts`
-      も手元だけの診断としているため、ファイル名と commit しない扱いへ直す必要がある。
+      本書は見張りの記録に続けて「報告だけを日次公開する」とするが、`specdojo:routine-operation-guide` の「lease と記録の公開」は見張り・`night-orchestrator`・`trace
+      stale —report` の報告を手元の状態の報告として `routine publish` で公開しないと定め、`specdojo:exec-watch-guide`
+      も見張りの朝報告を公開しないとしているため、公開するのは共有の状態の報告だけだと分かる記述へ直す必要がある。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 5
+    line: 324
     anchor: >-
-      本設計は`job-*.yaml`、`exec run --job`、routineの`action.kind: job`として実装されている。routine の action は Job 参照へ統一し、register
-      sweep、Schedule auto、利用制限後の再開、exec cycle も command Job として扱う。job runは既存exec基盤を使い、通常はin-place、Job が `task.review`
-      で統合前 review を宣言した場合（互換として routine action が `commit: true` の場合も）は exec worktree
-      で実行される。決定論的コマンドはrunnerが直接実行し、判断が必要な処理だけをagentへ委譲する。
-    quote: routine の action は Job 参照へ統一し
+      Job 自体は `task.review` を宣言し、個別項目の統合に加えて朝報告と派生 issue を外側の Job review でも確認してから統合する。routine は時刻だけを担当し、保護された `enabled`
+      の変更は人が行う。
+    quote: 個別項目の統合に加えて朝報告と派生 issue を外側の Job review でも確認してから統合する
     message: >-
-      本書は「routine の action は Job 参照へ統一し」とするが、`specdojo:routine-operation-guide` は `kind: job` と `kind: specdojo`
-      の2種類を定め、本書の「止まった実行の見張り」も後者を使うため、exec を伴う処理だけを Job に統一し、直接起動もあると分かる表現へ直す必要がある。
+      本書は夜間実行の朝報告を外側の Job review で確認してから「統合する」とするが、`specdojo:routine-operation-guide` は `night-orchestrator` の報告を
+      `.gitignore` で外して手元に残すとし、`src/shared/specdojo-gitignore.ts` も `reports/night-orchestrator/` を除外しているため、統合の対象は派生
+      issue などの成果物で、朝報告は手元に残ると分かる記述へ直す必要がある。
     message_ja: >-
-      本書は「routine の action は Job 参照へ統一し」とするが、`specdojo:routine-operation-guide` は `kind: job` と `kind: specdojo`
-      の2種類を定め、本書の「止まった実行の見張り」も後者を使うため、exec を伴う処理だけを Job に統一し、直接起動もあると分かる表現へ直す必要がある。
+      本書は夜間実行の朝報告を外側の Job review で確認してから「統合する」とするが、`specdojo:routine-operation-guide` は `night-orchestrator` の報告を
+      `.gitignore` で外して手元に残すとし、`src/shared/specdojo-gitignore.ts` も `reports/night-orchestrator/` を除外しているため、統合の対象は派生
+      issue などの成果物で、朝報告は手元に残ると分かる記述へ直す必要がある。
     cause:
       type: document
   - id: F004
-    severity: major
+    severity: minor
     rule: vp-arc-conciseness
     line: 218
     anchor: >-
-      出力に LLM の判断を含み統合前レビューが必要な Job は、routine ではなく Job の `task.review` で宣言する。routine action の `commit`
-      は互換として読むが、新たには推奨しない。`commit: true` は宣言のない Job を同じ流れで実行させ、Job が `task.review` を宣言している場合は `commit` の有無や値によらず Job
-      を優先する。precondition が skip した場合は空の exec branch を残さず撤去する。routine の `last_result` は、統合まで完了した `succeeded` Run を
-      `success`、統合まで完了した `partial` Run を `partial`、waiting になった Run を `failure` として記録し、`last_reason` と
+      出力に LLM の判断を含み統合前レビューが必要な場合は、Job の `task.review` で宣言する。routine action の `commit` は互換のために残すもので、新たには使わず、Job に宣言があれば
+      `commit` の値によらず宣言を優先する。precondition が skip した場合は空の exec branch を残さず撤去する。routine の `last_result` は、統合まで完了した
+      `succeeded` Run を `success`、統合まで完了した `partial` Run を `partial`、waiting になった Run を `failure` として記録し、`last_reason` と
       `routine-runs.jsonl` の `reason` に待機理由を残す。
-    quote: "`commit: true` は宣言のない Job を同じ流れで実行させ"
+    quote: 出力に LLM の判断を含み統合前レビューが必要な場合は
     message: >-
-      `task.review` の宣言があれば worktree で実行し `commit: true`
-      は互換とする同じ判断が、冒頭・目的と適用範囲・起動フローの手順7・この段落の4か所で繰り返されているため、1か所を正として残し、ほかは参照へ置き換える必要がある。
+      冒頭と手順7は参照へ置き換わり前回の major は大部分が解消したが、`task.review` で宣言し `commit`
+      は互換とする判断が「目的と適用範囲」と「定義形式」に続きこの段落でも言い直されているため、宣言と優先順位は参照に置き換え、routine 固有の `last_result` と待機理由の記録だけを残す必要がある。
     message_ja: >-
-      `task.review` の宣言があれば worktree で実行し `commit: true`
-      は互換とする同じ判断が、冒頭・目的と適用範囲・起動フローの手順7・この段落の4か所で繰り返されているため、1か所を正として残し、ほかは参照へ置き換える必要がある。
+      冒頭と手順7は参照へ置き換わり前回の major は大部分が解消したが、`task.review` で宣言し `commit`
+      は互換とする判断が「目的と適用範囲」と「定義形式」に続きこの段落でも言い直されているため、宣言と優先順位は参照に置き換え、routine 固有の `last_result` と待機理由の記録だけを残す必要がある。
     cause:
       type: document
   - id: F005
@@ -201,7 +198,7 @@ findings:
       の切り替えを持つため、手で再開したときと同じ動きになる。見張りが実行ロックを取らないまま起動を 1 回に 1 件に限り、別の run がロックを持つ間は起動しないことで、手で始めた run
       とぶつからない。同じ対象への手当ては期間ごとの回数で止め、止めたものは判断が要るものと同じく朝報告で人へ渡す。手当ての記録は見張りの記録の `remedy`・`remedy_stopped` 行と、schedule のタスクでは
       `watch-scan` を actor にした `note` の event に残す。動きと記録の項目は同じガイドの「止まった実行に手当てを打つ」を正本とする。
-    quote: 見張りは手当てを自分で実装せず
+    quote: 手当ては exec-defaults の `watch.remedies` で種類ごとに選び
     message: >-
       手当ての回数制限や記録の行の種類など、動きと記録の項目は `specdojo:exec-watch-guide`
       を正本とすると書きながら要約を続けているため、実行ロックを取らない理由などの設計判断だけを残し、動作の説明は参照へ置き換える必要がある。
@@ -218,7 +215,7 @@ findings:
       見張りは Job を通さず、routine `rtn-exec-watch-scan` の `action.kind: specdojo` から `orchestrator watch-scan` を直接呼ぶ。Job
       はプロジェクト実行ロックを待つため、夜間の run の間に止まったものを見つけられない。見張りそのものは読み取りと、見張りの記録・朝報告の書き込みだけを行い、登録簿・worktree
       を変えない。この境界により実行ロックを取らずに並行して動ける。
-    quote: 見張りは Job を通さず
+    quote: 見張りは Job を通さず、routine `rtn-exec-watch-scan` の
     message: >-
       見張りは Job を通さないと明記しながら Job のユースケースとして検知・手当て・共存・診断まで設計しているため、`sysd-exec-watch` のような別の設計へ分ける候補とし、分ける場合は `sysd-index`
       と `dct-system-design.yaml` への登録、本書からの参照への置き換えが必要になる。
@@ -236,7 +233,7 @@ findings:
       entryを表す`specdojo`、検証済み`inputs`、トリガーが渡した`scheduled_at`、読み取り専用の前回成功checkpointに限定する。job run
       IDの確定後に解決するtaskとcheckpointでは、これらに加えて`job_run_id`を参照できる。`run.idempotency_key`から`job_run_id`を参照すると循環するため許可しない。任意コード実行や環境変数の無制限な展開は許可しない。入力の`enum`はscalar値またはlistの各要素へ、integerの`minimum`
       / `maximum`は値域へ適用し、既定値と実行時入力を同じ規則で検証する。入れ子条件は検証可能なflat入力へ分解する。
-    quote: テンプレート式で参照できる値は
+    quote: テンプレート式で参照できる値は、`job_id`、`project_id`
     message: >-
       参照できる値を列挙した範囲に「限定する」としているが、`repo` を宣言した Job で使える `repo` と `repo_root`（Job 定義標準と `src/job/template.ts`
       が対応）が抜けているため、追加するか一覧を標準への参照に置き換える必要がある。
@@ -250,7 +247,7 @@ findings:
     rule: vp-dev-testability
     line: 371
     anchor: Job DefinitionとRunは`job validate`とschemaで検証する。設計制約ごとの検証先は次のとおりとし、該当ケースの成功を合格とする。
-    quote: 設計制約ごとの検証先は次のとおりとし
+    quote: Job DefinitionとRunは`job validate`とschemaで検証する
     message: "`job validate` とテストファイルは示されているが、単体テストと統合テストを実行するコマンドがないため、実行コマンドか、それを示す `sysd-index` の該当箇所への参照を添える必要がある。"
     message_ja: "`job validate` とテストファイルは示されているが、単体テストと統合テストを実行するコマンドがないため、実行コマンドか、それを示す `sysd-index` の該当箇所への参照を添える必要がある。"
     cause:
@@ -260,7 +257,7 @@ findings:
     rule: vp-qe-verifiability
     line: 371
     anchor: Job DefinitionとRunは`job validate`とschemaで検証する。設計制約ごとの検証先は次のとおりとし、該当ケースの成功を合格とする。
-    quote: 該当ケースの成功を合格とする
+    quote: 設計制約ごとの検証先は次のとおりとし
     message: >-
       冪等性・checkpoint・順次実行などの対応表が追加され主要部は解消したため minor とするが、precondition の skip、秘密情報の redact、project lock
       の継承について検証先と期待結果がないため、表へ追加する必要がある。
@@ -274,7 +271,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 7
     anchor: "## 1. 目的と適用範囲"
-    quote: 目的と適用範囲
+    quote: "## 1. 目的と適用範囲"
     message: "`specdojo:sysd-rulebook` の本文要件は「目的・適用範囲」に対象・対象外・利用者を求めるが、利用者の記載が欠けているため補う必要がある。"
     message_ja: "`specdojo:sysd-rulebook` の本文要件は「目的・適用範囲」に対象・対象外・利用者を求めるが、利用者の記載が欠けているため補う必要がある。"
     cause:
@@ -295,6 +292,20 @@ findings:
       type: document
   - id: F012
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 214
+    anchor: "missed_run: latest"
+    quote: "missed_run: latest"
+    message: >-
+      週報の routine 例は `missed_run: latest` だが、「取りこぼしと重複実行」は週報のように各期間を残す Job は `all` を明示するとし、実際の `rtn-weekly-report.yaml`
+      も `all` であるため、例を写すと停止中の週報が欠けることになり、`all` へ直す必要がある。
+    message_ja: >-
+      週報の routine 例は `missed_run: latest` だが、「取りこぼしと重複実行」は週報のように各期間を残す Job は `all` を明示するとし、実際の `rtn-weekly-report.yaml`
+      も `all` であるため、例を写すと停止中の週報が欠けることになり、`all` へ直す必要がある。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
     rule: vp-ux-readability
     line: 189
     anchor: >-
@@ -303,12 +314,12 @@ findings:
       の記録は復元する。precondition の有無や in-place / worktree によらず適用し、冪等性と checkpoint は端末側で維持する。worktree も撤去し、commit・review
       は行わない。それ以外の worktree Run は、Job が作った差分だけを `chore(routine): …` で exec ブランチへ commit する。本文には job run ID と Run
       の状態を含める。初回 commit 前はファイルの差分で判定し、Git 未初期化の in-place 実行は差分を確定できないため従来どおり記録する。
-    quote: 成功した Run は実行前後のファイル内容・モードと
+    quote: 成功した Run は実行前後のファイル内容・モードと HEAD 間の差分を比べ
     message: 手順11に `noop` の判定、記録の復元、適用範囲、worktree の撤去、commit の形式、Git 未初期化時の例外が集中しているため、`noop` の場合と変更がある場合に分け、例外を別項目にする必要がある。
     message_ja: 手順11に `noop` の判定、記録の復元、適用範囲、worktree の撤去、commit の形式、Git 未初期化時の例外が集中しているため、`noop` の場合と変更がある場合に分け、例外を別項目にする必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
     line: 220
@@ -323,14 +334,27 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 10
-  restated: 0
+  shown: 13
+  restated: 10
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: sysd-job-execution-grade-criteria
 size_metrics:
-  characters: 18195
+  characters: 18113
+  previous_characters: 18195
+  growth_ratio: 1
   operations_characters: 1573
   operations_ratio: 0.09
+evidence_baseline:
+  recorded_at: "2026-12-22T00:15:44.616Z"
+  method: grade
+  run_id: deliv-r6-1222
+  by: opus-review-executor
+  content_hash: a4da92574f995fc5d3db6cff9246bd8927189c923a1d8bbe2030409c875db50b
+  refs:
+    - path: cli:src/job/job.ts
+      hash: 3850c72a831ad47888491c5b5a607c15420542e482b82d500c818e1489f01f81
+    - path: cli:src/routine/routine.ts
+      hash: 7c94eb8709977b3b756f69bd8c147baa0401b5ba67091941883b206d517017fd

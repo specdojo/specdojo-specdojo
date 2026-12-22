@@ -5,17 +5,17 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/010-data-flow/cdfd-over
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 96
-graded_at: "2026-12-03T22:34:43.054Z"
-graded_by: sol-review-executor
-content_hash: 457ea3495c665ec701758f31b6ab9e362f84b01a9fd6c42ca8a099d1815f047b
+score: 94
+graded_at: "2026-12-21T23:55:57.787Z"
+graded_by: opus-review-executor
+content_hash: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
 source_hashes:
-  catalog-entry: 4aad45cc1c891ce33192fb41ac4656064eb2b08574b8b3d986237f79d6bc6577
+  catalog-entry: 9980a72c6697855a479e22c08513a9796b08d40a428326047ce2d08d141a3142
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 88
@@ -26,7 +26,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -88,8 +88,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -117,51 +117,75 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
-  note: 0
+  minor: 9
+  note: 1
 findings:
   - id: F001
     severity: minor
     rule: vp-po-decision-readiness
-    line: 107
-    anchor: >-
-      端末ローカル状態領域は Git の共通ディレクトリからリポジトリを識別し、同一端末の linked worktree 間で共有する。絶対パスの `XDG_STATE_HOME`、未設定時は `~/.local/state`
-      の下の `specdojo/<リポジトリ識別子>/` に置く。定義は承認された変更で、状態と履歴は実行のたびに更新する。所在の確認と復旧上の制約は [[cdfd-routine|routine 系（プロセスグループ別）]] 第
-      4 章・第 8 章を参照する。
+    line: 633
+    anchor: 'orchestrator -> routine_sys: "定義要求・定時の起動" { class: flow_orchestrator }'
+    quote: 'orchestrator -> routine_sys: "定義要求・定時の起動"'
     message: >-
-      前回の C-01 の完了経路の矛盾は675行の修正で解消していますが、端末ローカル保存の説明には、cdfd-routine.md
-      第9章で「引き継ぎ・複数端末運転の業務方針として採用するか」が未決であることへの案内がありません。現行の所在を示す記述であることと、採用判断が必要な共有範囲・復旧・移行条件を短く注記し、第9章へ参照を追加してください。
+      本書は Orchestrator が routine 系へ「定時の起動」を渡すと確定的に描いていますが、cdfd-orchestrator.md 第9章では、発行する主体が外部のスケジューラか Orchestrator かは
+      `_UNDECIDED_` です。承認者が確定事項と誤認しないよう、未決事項の章にこの論点と影響（P-14 の責務、5.3 の図の線）を示し、同章への参照を加えてください。
     message_ja: >-
-      前回の C-01 の完了経路の矛盾は675行の修正で解消していますが、端末ローカル保存の説明には、cdfd-routine.md
-      第9章で「引き継ぎ・複数端末運転の業務方針として採用するか」が未決であることへの案内がありません。現行の所在を示す記述であることと、採用判断が必要な共有範囲・復旧・移行条件を短く注記し、第9章へ参照を追加してください。
+      本書は Orchestrator が routine 系へ「定時の起動」を渡すと確定的に描いていますが、cdfd-orchestrator.md 第9章では、発行する主体が外部のスケジューラか Orchestrator かは
+      `_UNDECIDED_` です。承認者が確定事項と誤認しないよう、未決事項の章にこの論点と影響（P-14 の責務、5.3 の図の線）を示し、同章への参照を加えてください。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
+    line: 295
+    anchor: 'deprecation -> trash: "保管文書" { class: flow_deprecation }'
+    quote: 'deprecation -> trash: "保管文書"'
+    message: >-
+      本書の図では P-13 の更新先が成果物と保管庫だけですが、cdfd-deprecation.md 第4・5章は P-13-02 が成果物カタログの対象項目の `path`
+      を移動先へ更新すると定めています。カタログ更新の漏れは参照切れにつながるため、文書の廃棄から成果物カタログへの線を 5.2 の図などに加えてください。
+    message_ja: >-
+      本書の図では P-13 の更新先が成果物と保管庫だけですが、cdfd-deprecation.md 第4・5章は P-13-02 が成果物カタログの対象項目の `path`
+      を移動先へ更新すると定めています。カタログ更新の漏れは参照切れにつながるため、文書の廃棄から成果物カタログへの線を 5.2 の図などに加えてください。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 463
+    anchor: 'project_config -> config: "稼働構成" { class: flow_project-config }'
+    quote: 'project_config -> config: "稼働構成"'
+    message: >-
+      本書の図ではプロジェクト構成の構築・管理の更新先が稼働構成と Kata だけですが、cdfd-project-config.md 第5章は P-12 の評価結果・構成案・承認判断・検証結果を登録簿へ、P-01
+      のカタログ雛形を成果物カタログへ書くと定めています。承認の証跡の行き先が分かるよう、登録簿と成果物カタログへの線を加えてください。
+    message_ja: >-
+      本書の図ではプロジェクト構成の構築・管理の更新先が稼働構成と Kata だけですが、cdfd-project-config.md 第5章は P-12 の評価結果・構成案・承認判断・検証結果を登録簿へ、P-01
+      のカタログ雛形を成果物カタログへ書くと定めています。承認の証跡の行き先が分かるよう、登録簿と成果物カタログへの線を加えてください。
+    cause:
+      type: document
+  - id: F004
+    severity: note
+    rule: vp-arc-cross-document-consistency
     line: 17
     anchor: >-
       業務は 14 のプロセス領域を、プロジェクト構成の構築・管理、3 系統（register・schedule・routine）、3 系統が共用してタスクを実行・評価・完了する実行サイクル、文書の廃棄、および
       Orchestrator の 7 区分に整理し、主な担当は [[prj-0001:pm-roles|ロール一覧]] の Role code に統一する。
+    quote: 業務は 14 のプロセス領域を
     message: >-
-      前回の register の完了経路と routine
-      の保存先の不整合は解消していますが、本書は14領域を定義する一方、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bes.yaml の
-      bes-index.overview は「cdfd-overview.md
-      の10プロセス領域の起点イベントを一覧で定義する」としています。後続のイベント一覧で対象領域を取り違えないよう、カタログの領域数と対象範囲を現行の14領域へ同期してください。
+      本書は14領域を定義していますが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-acceptance-criteria.yaml
+      の冒頭コメントは「cdfd-overview.md の10プロセス領域を1受入対象とする」のままです。本書の誤りではないため note とし、カタログ側の記述を現行の領域構成に合わせることを勧めます。
     message_ja: >-
-      前回の register の完了経路と routine
-      の保存先の不整合は解消していますが、本書は14領域を定義する一方、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bes.yaml の
-      bes-index.overview は「cdfd-overview.md
-      の10プロセス領域の起点イベントを一覧で定義する」としています。後続のイベント一覧で対象領域を取り違えないよう、カタログの領域数と対象範囲を現行の14領域へ同期してください。
+      本書は14領域を定義していますが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-acceptance-criteria.yaml
+      の冒頭コメントは「cdfd-overview.md の10プロセス領域を1受入対象とする」のままです。本書の誤りではないため note とし、カタログ側の記述を現行の領域構成に合わせることを勧めます。
     cause:
       type: document
-  - id: F003
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 651
     anchor: >-
       Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・実行記録を直接読み書きして PDCA
       を進める関係を示す。稼働構成への承認済構成の書き込みは、人の承認を条件に稼働構成管理（`P-12`）の作業を代行するものである。
+    quote: 稼働構成への承認済構成の書き込みは、人の承認を条件に
     message: >-
       第2文の「人の承認を条件に P-12 の作業を代行する」という説明は、25行の P-12 の定義と637行の「承認済構成（P-12
       の代行）」を再掲しています。25行に承認条件を残し、この第2文は削除または同定義への短い参照にまとめることで、判断情報を失わず重複を減らしてください。
@@ -170,27 +194,94 @@ findings:
       の代行）」を再掲しています。25行に承認条件を残し、この第2文は削除または同定義への短い参照にまとめることで、判断情報を失わず重複を減らしてください。
     cause:
       type: document
-  - id: F004
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 809
+    anchor: "| 物理保管 | 大角丸四角形（`style.border-radius: 20`） | `physical_store`（`#c8e6c9` / `#2e7d32`） | 🏬 |"
+    quote: "| 物理保管 | 大角丸四角形"
+    message: >-
+      凡例の「物理保管」「業務のまとまり」「物の流れ」「見直し」は、本プロダクトのどの CDFD の図でも使われていません。rulebook
+      は凡例の行を実際に使う種類だけに限っているため、この4行と、凡例の図の物理保管・物の流れの見本および class を削除してください。
+    message_ja: >-
+      凡例の「物理保管」「業務のまとまり」「物の流れ」「見直し」は、本プロダクトのどの CDFD の図でも使われていません。rulebook
+      は凡例の行を実際に使う種類だけに限っているため、この4行と、凡例の図の物理保管・物の流れの見本および class を削除してください。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 818
+    anchor: >-
+      ノード形状・線種・スタイルの記法は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]]、詳細図は [[specdojo:cdfd-d2-sequence-rulebook|D2
+      シーケンス図記法ルール]] に従う。
+    quote: ノード形状・線種・スタイルの記法は
+    message: D2 記法ルールに従うという記述は、同じ章の冒頭（681行）と重複しています。シーケンス図記法ルールへの参照だけを冒頭へ移し、この段落を削除してください。
+    message_ja: D2 記法ルールに従うという記述は、同じ章の冒頭（681行）と重複しています。シーケンス図記法ルールへの参照だけを冒頭へ移し、この段落を削除してください。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 概念データフロー図（全体概要）: SpecDojo"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.55 倍（20,512 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.55 倍（20,504 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
       2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.55 倍（20,512 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.55 倍（20,504 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
       2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 111
+    anchor: 「プロセス領域」の区分ごとに、PDCA のプロセスとデータの関係、プロセスを実行する設定・構成情報の流れ、Orchestrator による PDCA の調整の 3 つの図で示す。
+    quote: 「プロセス領域」の区分ごとに、PDCA のプロセスとデータの関係
+    message: >-
+      rulebook が章冒頭に求める構成方式の宣言がなく、宣言がない場合の既定はプロセスグループ方式です。本書は系統・実行サイクル・Orchestrator を代表ノードにし、系統ごとのユースケース別 CDFD
+      も持つため、「系統の関係を描く方式」を採ることと、グループ別 CDFD を併用する理由を一文で示してください。
+    message_ja: >-
+      rulebook が章冒頭に求める構成方式の宣言がなく、宣言がない場合の既定はプロセスグループ方式です。本書は系統・実行サイクル・Orchestrator を代表ノードにし、系統ごとのユースケース別 CDFD
+      も持つため、「系統の関係を描く方式」を採ることと、グループ別 CDFD を併用する理由を一文で示してください。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 791
+    anchor: 'process_node -> master_store: "参照・更新" { class: flow_register }'
+    quote: 'process_node -> master_store: "参照・更新"'
+    message: >-
+      凡例の図は `process_node -＞ master_store` を「参照・更新」の太い線で示すだけで、5.1〜5.3 の図で多用する
+      `read_flow`（データストアから読む細線）の見本がありません。rulebook は線種の見本を凡例の図に載せるよう求めているため、ストアからプロセスへの細線を加え、更新の線と区別してください。
+    message_ja: >-
+      凡例の図は `process_node -＞ master_store` を「参照・更新」の太い線で示すだけで、5.1〜5.3 の図で多用する
+      `read_flow`（データストアから読む細線）の見本がありません。rulebook は線種の見本を凡例の図に載せるよう求めているため、ストアからプロセスへの細線を加え、更新の線と区別してください。
+    cause:
+      type: document
+previous_findings:
+  shown: 3
+  restated: 1
+  dropped: 0
 done_criteria:
   satisfied: 4
   total: 4
   detail_ref: cdfd-overview-grade-criteria
 size_metrics:
-  characters: 20512
+  characters: 20504
   sample: specdojo:cdfd-overview-sample
   sample_characters: 13227
   sample_ratio: 1.55
-  previous_characters: 19296
-  growth_ratio: 1.06
+  previous_characters: 20512
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0
+evidence_baseline:
+  recorded_at: "2026-12-21T23:55:57.787Z"
+  method: grade
+  run_id: deliv-r6-1222
+  by: opus-review-executor
+  content_hash: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
+  refs:
+    - path: cli:src/specdojo.ts
+      hash: b857639e8718568e969d52cf04a4cf6e225339e26947b9dfbc5fc5885ebc7dab

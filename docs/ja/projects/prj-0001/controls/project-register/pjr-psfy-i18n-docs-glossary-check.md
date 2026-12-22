@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-psfy-i18n-docs-glossary-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-22T03:46:43Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T04:05:07Z"
+  conclusion: 型の語の用語集 gl-kata を足して訳語の正本とし、翻訳標準と、原文と英語版の構造を突き合わせる docs-lint の translation-structure を作った。今ある英語版 41 件の食い違いを一覧にした。
   derived_from:
     - PJR-CYHR
 ---

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-bqat-lp-english-prerequisites
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-22T23:05:34Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-22T23:14:59Z"
+  conclusion: 論点 1 は 1-C（設定を変えず、子の todo の起票時に用語集と翻訳標準を書き写す）、論点 2 は 2-A と 2-C（当面は日本語の文書へリンクし、公開は英語の文書の公開に合わせる）
   derived_from:
     - PJR-Z6NM
 ---

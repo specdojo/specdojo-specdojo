@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: specdojo-orchestrator
   registered_at: "2026-12-19T14:11:31Z"
+  completed_at: "2026-12-22T14:06:14Z"
+  conclusion: specdojo の依存を 0.19.0（その後 0.19.1）に上げ、prj-0000 の仮の .gitkeep を外した。文書サイトのビルドも通っている
   derived_from:
     - PJR-556R
   depends_on:

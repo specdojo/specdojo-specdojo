@@ -30,7 +30,13 @@ exec の status・validate・queue・events と状態を変えるコマンドの
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 対象: `cli:src/exec/` のうち、記録と状態を扱うコマンドの表示（`exec status`・`exec validate`・`exec queue`・`exec events` と、`claim`・`complete`・`release`・`reopen`・`resume` などの状態を変えるコマンド）の、利用者に見える日本語の固定の文（画面の表示とエラー、作る文書の見出し・表の列）を、土台の項目（PJR-W0V1）で作った表へ移し、英語の表を作る。
+- `exec run` の実行の段（agent の起動・親の検証・統合）の表示と、見張りの朝報告（`watch-scan`）は、次の項目で扱う。この項目では変えない。どのファイルが次の項目に残るかを、対応結果に一覧で書く。
+- agent への指示の文（plan・prompt の本文、共通の規約、executor・reporter・採点者へ渡す文、exec-templates）は範囲の外とし、日本語のまま残す（PJR-BRCG の決定）。どれを外したかを対応結果に書く。
+- 記録（events・result・pipeline-state などの JSON・YAML・frontmatter）の項目名と値の形は変えない。
+- 英語の設定で対象のコマンドを代表して流し、画面の表示に日本語の固定の文が残らないことをテストで固定する。日本語の出力は、変える前の実装で作った期待値と変わらないことをテストで確かめる。
+- `cli:src/exec/` は 1 つのフォルダのため、この項目では検査の対象に入れなくてよい。移し終えたファイルの一覧を対応結果に書く。
+- typecheck・lint（ESLint は、新しく足したテストのファイルも含めて流す。型にしか使わない import は `import type` にする）・関係する単体テストを流す。全件のテストは親の検証で確かめるので、流せないことだけを理由に incomplete にしない。報告の validations では、全件のテストを `not_applicable` とし、理由に「親の検証が流す」と書く（`not_run` は runner が失敗と扱う）。
 
 ## 4. 作業内容
 

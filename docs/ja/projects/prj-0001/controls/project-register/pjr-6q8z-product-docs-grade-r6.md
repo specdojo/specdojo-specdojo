@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6q8z-product-docs-grade-r6
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T02:03:02Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T02:35:21Z"
+  conclusion: 保管場所の trash、ロックを消す条件、routine の busy スキップ、オーケストレーターの承認の範囲、構成の更新責務を実装に合わせ、2 つの CDSD の検証の章を正本への参照に縮めた。
   derived_from:
     - PJR-VC91
 ---

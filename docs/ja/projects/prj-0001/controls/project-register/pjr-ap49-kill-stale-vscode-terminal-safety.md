@@ -59,16 +59,18 @@ specdojo:
 
 ## 5. 対応結果
 
-- `cli:templates/devcontainer/kill-stale-vscode.sh` の既定の停止対象を、旧 server と既知の拡張ホスト・file watcher に限定した。ptyHost 自身とその子孫、拡張ディレクトリから起動した CLI とその子孫、不明なプロセスは保護対象として表示する。ptyHost の停止によるターミナルへの間接的な影響も避けるため、ホスト自身も残す。
-- 明示指定の `--include-terminals` で従来の子孫を含めた停止を可能にした。`--dry-run` との併用、`--list`、最新 server・接続中ツリーの保護、接続状態を調べられない場合の見送りを維持した。
-- `scaffold.ts` は正本テンプレートをそのまま配布し、自動実行は引数なしのため変更不要。全 preset の配布内容一致と、自動実行に `--include-terminals` が混入しない検査を既存の統合テストへ追加した。
-- Linux 向け統合テストに、実 server・拡張ホスト・ptyHost・シェル・長時間 sleep・拡張 CLI を模したプロセスツリーを追加した。実シグナルによる既定の保護と明示指定時の停止、最新 server の保持、接続中・接続確認不能時の見送りを検証する。対象 PID は fixture のみに限定し、経過時間・socket 状態・孤児 CLI の PPID 1 はアダプターで再現する。Linux 以外はスキップする。
-- Bash 構文検査・ShellCheck、変更 Markdown の整形・markdownlint、カタログ検証を実施し、いずれも成功した。カタログ検証には対象外の製品文書の参照先未検出・sample 未宣言の警告が残る。単体・統合テスト、型・共通 lint は指定された親 runner の検証に委ねる。
+- 2 回目の対応として、`cli:templates/devcontainer/kill-stale-vscode.sh` の agent 名を先頭の配列 1 か所に集約した。実行ファイル名が `claude`・`codex`・`agy`・`copilot`・`opencode` のプロセスとその子孫を保護する。Node.js のエントリーポイント（同名の `.js`・`.cjs`・`.mjs` も含む）も判定し、単に引数に agent 名を含むプロセスとは区別する。親を失った言語サーバーなどは、接続が無ければ停止する。
+- ptyHost とその子孫の保護は維持し、その配下のシェルに tmux 以外の子が動いていれば、古い `server-main.js` 自身も `protected` として表示する。子が無い場合、または子が tmux クライアントだけの場合は古い server を停止する。`--include-terminals` はこれらの保護を解除する。
+- 最新 server・接続中ツリーの保持、接続確認不能時の見送り、`--dry-run`・`--list` は維持した。`scaffold.ts` は正本テンプレートを配り、自動実行は引数なしのため変更不要。既存の配布内容一致・自動実行引数の統合テストも維持した。
+- Linux 向け実プロセス統合テストに、子あり・子なし・tmux のみのターミナル、親を失った言語サーバー、5 種の agent 名の直接起動と Node.js 起動を追加した。agent の子孫の保持と明示指定時の停止、server の保護表示、一覧・接続状態の保護も確認する構成とした。PID は fixture のみに限定し、経過時間・socket 状態・孤児の PPID 1 はアダプターで再現する。Linux 以外はスキップする。
+- devcontainer のコマンドリファレンスと運用ガイドを更新した。Bash 構文検査・ShellCheck、変更ファイルの Prettier 整形・Markdown lint、カタログ検証はいずれも成功した。カタログには対象外の製品文書の参照先未検出・sample 未宣言の警告が残る。共通 lint（新しいテストを含む ESLint）、型検査、単体テストは親 runner に委ねる。
+- 再開時に、一覧などのコマンド表示を 110 文字で切る処理を除き、`ps -ww` で取得時の幅制限も避けた。統合テストの一覧検査は、長い `server-main.js` のパス全体が出ることを確認する形に強めた。
+- 前回の sandbox 実行では PID と `/proc` の不整合により統合テストがタイムアウトしたが、2026-12-22 の再開指示で、オーケストレーターが作業ツリーで `npx vitest run --config vitest.integration.config.ts tests/src/devcontainer/kill-stale-vscode.integration.test.ts` を実行し、4 件すべて成功したと確認された。最新の指示に従い sandbox での再実行は行わず、この成功結果をもって対応完了とする。
 
 ### CHANGELOG に書く事項
 
 - 区分: Fixed
-- 文案: devcontainer 接続時の旧 VS Code Server 整理で、ターミナルや拡張 CLI の実行を既定で停止対象から除外。ターミナルを含む停止は手動の `--include-terminals` 指定時だけにし、保護対象を一覧表示する。
+- 文案: devcontainer 接続時の旧 VS Code Server 整理で、実行中の子を持つターミナルの server と、ptyHost・agent CLI（claude・codex・agy・copilot・opencode）およびその子孫を既定で保護。子が無いターミナルや tmux クライアントだけの場合は旧 server を整理し、親を失った言語サーバーなどは停止対象に戻す。保護対象を含む停止は手動の `--include-terminals` 指定時だけにする。
 
 オーケストレーターの確かめ（2026-12-21 未明）: 1 回目で通った。既定では古い server-main.js と bootstrap-fork の extensionHost・fileWatcher だけを止め、ptyHost とその子孫、拡張の下（/extensions/）から起動したプロセスとその子孫は「protected」として一覧に出すだけになった。--include-terminals で従来どおりまで止める。--dry-run・--list は保ち、--dry-run と --include-terminals は併用できる。Linux で本物のプロセスの木を作る統合テストを足し、親の検証（lint・typecheck・単体・統合テスト）はすべて通った。cli の develop に --no-ff で取り込んだ。indie に見てもらう点: (1) 拡張の下のプロセスを広く守るため、親を失った言語サーバーなども既定では止めなくなった。溜まる問題の一部が戻りうる。守る対象を agent の CLI（claude・codex など）に絞るかを決める。(2) 古い server-main.js を止めたとき、その子の ptyHost が親を失って自分から終わるか（ターミナルが閉じるか）は、本物の VS Code では確かめていない。ptyHost の下に生きたシェルがある古い server は止めない、とするかを決める。
 

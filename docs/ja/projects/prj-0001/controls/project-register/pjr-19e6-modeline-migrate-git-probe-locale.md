@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-19e6-modeline-migrate-git-probe-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T09:41:51Z"
+  completed_at: "2026-12-22T13:54:50Z"
+  conclusion: modeline の移行の git rev-parse の起動だけに LC_ALL=C を渡し、git の表示が英語以外でも git でない場所を見分けられるようにした
   derived_from:
     - PJR-TCJV
 ---

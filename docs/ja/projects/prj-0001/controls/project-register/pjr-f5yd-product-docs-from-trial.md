@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -41,14 +41,37 @@ SpecDojo 自身の試行で既存の製品の文書の誤りと分かった 4 �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                        | 担当     | 状態 | メモ                                                      |
+| --- | --------------------------- | -------- | ---- | --------------------------------------------------------- |
+| 1   | `B-01` handoff の種類を足す | executor | done | 分類一覧・辞書・STSD・用語集・BPS と、同じ一覧を持つ CDSD |
+| 2   | `B-02` note の完了を直す    | executor | done | 用語集と、同じ誤りのあった CDSD                           |
+| 3   | `B-04` 受信箱と仕分けを扱う | executor | done | CDFD・BPS・`sf-index`・用語集                             |
+| 4   | `B-05` 名簿の読み取りを書く | executor | done | register の CDFD                                          |
+| 5   | 整形と schema の検査        | executor | done | 全件のテスト・lint は親の検証が流す                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+4 件を実装に合わせて直した。`status`、`CHANGELOG.md`、試行の一式、`B-03`（`bps-register-response` の `U-01`）は変えていない。
+
+| ID     | 直した文書と内容                                                                                                                                                                                                                                                        | 根拠の実装                                                                                                                             |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `B-01` | `cdt-register-type`・`bdd-register-entry`・`gl-register`・`cdsd-planning` に handoff を追加。`stsd-register-entry` に受け取り（`T-43`）と再開（`T-44`）、使える状態の制限を追加。`bps-register-required` に type 別経路を追加                                           | `src/register/item.ts` の `VALID_TYPES`・`ITEM_TYPE_ALLOWED_STATUSES`、`src/register/update.ts`、`src/register/transition-commands.ts` |
+| `B-02` | `gl-register` の note・`register close`・完了を、結論を必須として `done` にできる記述へ変更。`cdsd-planning` の「終端させない」も変更                                                                                                                                   | `src/register/transition-commands.ts` の close、`src/register/update.ts` の `assertTerminalOperationAllowed`                           |
+| `B-04` | `cdfd-register` に `P-02-05`（受信箱の仕分け）と例外 `E-02-10`、`bps-register-required` に `T-03`・`S-06`・`E-03`、`cdfd-orchestrator` に委譲を追加。`sf-index` は仕分けを `SF-REG-01` に割り当て、`Q-05` から外した。`gl-register` に受信箱と `register triage` を追加 | `src/register/inbox.ts`、`src/register/triage-command.ts`、`src/orchestrator/inbox-triage.ts`                                          |
+| `B-05` | `cdfd-register` のデータストア・図・主要入出力に名簿の読み取りを追加し、記録者を確かめられない場合を例外 `E-02-09` とした                                                                                                                                               | `src/register/core.ts` の `registerEventActor`、`src/shared/specdojo-members.ts` の `resolveRegisterActor`                             |
+
+確かめ・判断の残り:
+
+- 比較の結果（`trial-comparison.md`）の原文は読めていない。cli の作業ツリーになく、別ブランチを読む `git show` が承認待ちで実行できなかった。完了条件の記述と実装から直したため、`B-01`・`B-02`・`B-04`・`B-05` の原文との突き合わせが要る。
+- _ASSUMPTION_: 受信箱の仕分けは `P-02` に属するため、`sf-index` では既存の `SF-REG-01` に割り当てた。`Q-05` の判断者は ARC・BA であり、この割り当ての確認が要る。
+- _ASSUMPTION_: handoff の受け取り（`T-43`）は AI Agent も記録できるとした。登録簿 作成ルールの「次のセッション・LLM・人が受け取った」に基づく。再開（`T-44`）はほかの type と同じく人の判断とした。
+
+CHANGELOG に書く事項:
+
+- 製品の文書を実装に合わせた。登録項目の種類 handoff、note の完了、受信箱の仕分け、記録者の名簿での確認を、データモデル・業務フロー・用語集・機能一覧に反映した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 起票元: [[prj-0001:pjr-9nrn-doc-trial-specdojo-itself]]
+- 根拠の決定・実装の記録: [[prj-0001:pjr-2q86-register-type-handoff]]、[[prj-0001:pjr-ca6g-note-closable]]、[[prj-0001:pjr-h9jd-orchestrator-inbox]]
+- 直した文書: [[cdt-register-type]]、[[bdd-register-entry]]、[[cdsd-planning]]、[[stsd-register-entry]]、[[gl-register]]、[[cdfd-register]]、[[cdfd-orchestrator]]、[[bps-register-required]]、[[sf-index]]

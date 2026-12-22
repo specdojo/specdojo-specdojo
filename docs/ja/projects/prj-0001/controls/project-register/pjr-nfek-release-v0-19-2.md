@@ -27,7 +27,14 @@ specdojo 0.19.2・@specdojo/docs-lint 0.8.0・@specdojo/docs-site 0.12.2 を公�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 0.19.1 の公開の後に cli の develop へ入った項目のうち、利用者に影響するものが `cli:CHANGELOG.md` の `## [0.19.2]` の節にすべてあり、`## [Unreleased]` は空である。載せない項目と理由を対応結果に書いている。
+- `package.json` の版が specdojo 0.19.2・`@specdojo/docs-lint` 0.8.0・`@specdojo/docs-site` 0.12.2 である。
+- リリースの内容で `npm run check:release`・`npm audit --omit=dev --audit-level=high`・`npm run docs:build` が成功している。
+- `npm pack` の tarball を空のリポジトリに入れ、`init`・`register add`・`exec run --register` が成功している。WSL の導入確認は、行うか省くかを indie が決め、対応結果に書いている。
+- cli の develop が、範囲を示した承認のもとで push され、CI が通っている。
+- indie が `node tools/release/publish.mjs` を流し、1 つのコマンドで公開まで進んだか（PJR-C4KY の作業 4）を対応結果に書いている。
+- 公開の後に、npm の `latest`・provenance・GitHub Pages の deploy を確かめ、npm から入れた 0.19.2 で `init` が通っている。
+- 後続の todo（specdojo-specdojo の `specdojo`・`@specdojo/docs-lint`・`@specdojo/docs-site` を上げる）を起票している。
 
 ## 4. 作業内容
 

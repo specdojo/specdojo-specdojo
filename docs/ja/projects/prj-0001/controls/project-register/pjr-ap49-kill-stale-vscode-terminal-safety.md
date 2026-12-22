@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:50:44Z"
   due_on: "2026-12-26"
+  block_reason: "parent validation failed: cli:test-integration"
   derived_from:
     - PJR-12WY
 ---

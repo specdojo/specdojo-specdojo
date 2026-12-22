@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-f1dq-i18n-exec-records
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T00:10:23Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T02:02:26Z"
+  conclusion: exec のガントチャートを output_locale で英語でも作れるようにした。記録と状態のコマンドの画面は、もともと英語だった。
   derived_from:
     - PJR-C0HH
 ---

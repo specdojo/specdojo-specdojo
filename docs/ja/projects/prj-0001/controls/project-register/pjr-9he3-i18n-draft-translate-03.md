@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T22:40:05Z"
+  block_reason: "executor reported incomplete: Translated all 8 target documents into cli:docs/en/ with the same paths and ids (translated_from with locale, source_hash, and date; status draft) and filled in the ticke…"
   derived_from:
     - PJR-CYHR
 ---

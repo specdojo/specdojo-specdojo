@@ -76,4 +76,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 前の報告は、`npm --prefix cli test` を `not_applicable`（理由: 親の検証が流す）としたため、runner に失敗と扱われた。全件のテストは validations から外す。実際に流した検査だけを載せて、完了を報告する。文書は変えない。
 
+## 再開の指示（2026-12-22T01:52:55.900Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前の run は利用上限で止まった。作業ツリーの直しを確かめ、残りがあれば続ける。全件のテストは報告の validations に載せない（`not_run` も、決まった理由のない `not_applicable` も runner が失敗と扱う）。実際に流した検査だけを載せ、個票の作業内容と対応結果をそろえて完了を報告する。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

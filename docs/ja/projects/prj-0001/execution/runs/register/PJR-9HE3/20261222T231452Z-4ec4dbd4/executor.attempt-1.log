@@ -1,0 +1,42 @@
+8 件の英語版を `cli:docs/en/` の同じ相対パスに作りました。CLI の構造の検査（`translations.test.ts`）は通り、error は 0 です。ただ、検査用に作った一時ファイルを消せなかったため、完了の報告は incomplete にしています。
+
+**残っている一時ファイル:** `cli:tmp/pjr9he3/` の `check.test.ts`・`vitest.config.ts`・`out.txt` です。削除のコマンドに承認が要り、この実行環境では消せませんでした。`tmp/` は `.gitignore` の対象で、commit にもテストの対象にも入りません。それでも完了条件は「一時ファイルを残さない」なので、誰かが消す必要があります。
+
+**訳したもの:**
+- `references/deliverables-reference.md`
+- `references/directory-layout-reference.md`
+- `guides/exec-watch-guide.md`
+- `guides/job-sequence-guide.md`
+- `guides/multi-repository-guide.md`
+- `philosophy/needs-to-implementation-philosophy.md`（`philosophy/` フォルダも新しく作った）
+- `guides/orchestrator-skill-guide.md`
+- `guides/project-move-guide.md`
+
+どれも `specdojo.id` は原文と同じで、`status` は draft です。`translated_from` は `locale`・`source_hash`（原文の sha256）・`date` の形式です。Mermaid の日本語のノード ID も英字に替え、8 件に日本語は残っていません。
+
+**用語の warning:** 8 件に限った構造と用語の検査では warning が 8 件出ました。うち 2 件は当たっていたので直しました。
+- `exec-watch-guide`: 朝報告の章名・「見張りの対象外」・`next_action` を、CLI の英語の表示（`cli:src/exec/messages/en.ts`）に合わせた。
+- `job-sequence-guide`: 「延期」を状態の値 `deferred` に合わせた。
+
+残りの 6 件は原文を見て、用語集とは別の意味で使われていると判断し、直していません（例: 「モデル」はデータモデル・業務モデルの意味）。
+
+**決めてほしいこと:**
+- **表題:** `project-move-guide` の英語の表題は、原文の英語名の行に合わせて Project Move Guide にしました。既存の英語版には Project Migration Guide という表示名が 1 か所あります。どちらにそろえるかは統括の項目で決める必要があります。
+- **用語集に無い語:** 次の語は訳した上で個票に一覧にしました。用語集へ足すかどうかは決まっていません。
+  - 三要素分析法 → three-element analysis method
+  - 算野 → Sanno（読みは推定）
+  - 手当て → remedy、トレースキー → trace key、逆参照 → back-reference など
+
+**参照先の英語版がまだ無い章名:** 次の章は参照先の英語版がまだ無いため、訳して書きました。一覧は個票の対応結果にあります。
+- `specdojo-config-reference`: 「`repos`のキー」「リポジトリをまたぐ wikilink」
+- `specdojo-philosophy`: 2 つの章
+- `sample-authoring-standard`: 「共通サンプル文脈」
+- `sysd-rulebook`・`cbt-policy-rulebook`: 「全体方針」「位置づけ」
+
+**個票:** 作業内容の 2 行は `done` にし、対応結果・関連ドキュメントを埋めました。prettier と markdownlint は 8 件と個票で通っています。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"Translated all 8 target documents into cli:docs/en/ with the same paths and ids (translated_from with locale, source_hash, and date; status draft) and filled in the ticket's 作業内容 and 対応結果. The only unfinished item is the scratch files under cli:tmp/pjr9he3/: deleting them needed approval that the sandbox did not grant. They are gitignored and outside every test glob.","handoff":["Delete the scratch files left in cli:tmp/pjr9he3/ (check.test.ts, vitest.config.ts, out.txt). The sandbox needed approval to delete them, so they remain. tmp/ is gitignored and not picked up by any test config, but the done criteria say no temporary files may remain.","Title decision: the H1 of project-move-guide is 'Project Move Guide', taken from the English-name line in the source. One existing English doc links to it as 'Project Migration Guide'. Decide which name to use in the umbrella item. job-sequence-guide uses 'Examples of Sequential Jobs', matching the link text already used in existing English docs.","Terms translated that are not in the glossary (listed in the ticket): 三要素分析法 → three-element analysis method; ハイパーケア → hypercare; 業務設計/業務実装 → business design/business implementation; 算野きぬ/算野創太 → Kinu Sanno/Sota Sanno (the reading is assumed); 理解の負債 → comprehension debt (as in existing English docs); 手当て/診断案/解除の時刻/実行ロック → remedy/diagnosis proposal/lift time/execution lock; トレースキー/逆参照 → trace key/back-reference. Decide whether to add them to the glossary.","Referenced sections whose target has no English version yet, so the Japanese section names were translated: specdojo-config-reference 'Keys of `repos`' and 'Wikilinks across repositories'; specdojo-philosophy 'The problem SpecDojo solves: comprehension debt' and 'The field: Continuous Specification Engineering'; sample-authoring-standard 'Shared sample context'; sysd-rulebook 'General policy' and 'Position in the documentation'; cbt-policy-rulebook 'General policy'.","Six term warnings remain and are judged false positives: モデル (data model / business model), つけ (partial match on 付けます), 完了 x2 (completion, not item status done), 論点 (table column), 対象外 ('excluded from the watch', which follows the CLI English message watch.report.held)."],"validations":[{"command":"npx vitest run --config vitest.docs.config.ts tests/docs/specdojo/translations.test.ts (in cli)","status":"passed","summary":"1 test passed. A scoped validateTranslationStructure report on the 8 files shows 0 errors and 6 term warnings, all reviewed as false positives."},{"command":"npx prettier --check (8 English files in cli; ticket written with --write)","status":"passed","summary":"All files use Prettier code style"},{"command":"npx markdownlint (8 English files in cli and the ticket)","status":"passed","summary":"No findings"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script not defined in the project repository's package.json","reason":"The project repository's package.json has no validate:history-links script (npm reported Missing script)."}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

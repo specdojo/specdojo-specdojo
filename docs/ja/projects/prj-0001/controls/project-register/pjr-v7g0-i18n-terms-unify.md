@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-v7g0-i18n-terms-unify
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T22:37:18Z"
+  completed_at: "2026-12-22T23:01:39Z"
+  conclusion: 承認された訳語と決まりを用語集・翻訳標準に入れ、訳した文書に当てた。
   derived_from:
     - PJR-CYHR
 ---

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-msth-flow-level-ryu
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-21T23:16:49Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T16:06:35Z"
+  conclusion: 案 A。名前付きの流れの定義は作らず、事実の台帳と文書の間の確かめの 2 つの段を作り、標準の流れをガイドに書く。違う流れが 2 つ目に要るときに定義を改めて検討する。
   derived_from:
     - PJR-5C60
 ---

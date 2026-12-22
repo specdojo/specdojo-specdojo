@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wqpf-readme-quick-start-alignment
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:57:11Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T09:41:07Z"
+  conclusion: README（日英）の始め方を今の init と版の上げ方に合わせた。npm pack した cli develop で手順 1〜6 を通し、init と init --exec を続けて流してから 1 回 commit する README の順で動くことを確かめた
 ---
 
 # PJR-WQPF README の始め方が今の init と版の上げ方に合っていない

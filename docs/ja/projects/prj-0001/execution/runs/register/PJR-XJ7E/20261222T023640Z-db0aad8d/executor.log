@@ -1,0 +1,22 @@
+`cli:src/` に残っていた日本語の固定の文を言語ごとの表へ移し、`output_locale: en` で英語が出るようにしました。残っていたのは `cli:src/shared/` だけで、`commands` と `migrations` にはありませんでした。
+
+- **英語になる表示**: `dist` が古いときの警告と再 build の表示、`.gitignore`・`.gitattributes` に足すコメント、レビュー観点の題名、廃止した `register_sync` の手順の案内、版を読めないときのエラーです。
+- **日本語の出力**: 変更前の実装で作った期待値と一致することをテストで固定しました。
+- **検査の対象**: `cli:src/` の全体にしました。後から足すフォルダも自動で入ります。
+- **検査から外したもの**: agent への指示の文、plan を読み戻す目印、読み取りだけに使う記号です。理由は個票の対応結果に書きました。
+- **`--help`**: どの設定でも英語で、切り替える仕組みがないため変えていません。`register update` の説明にだけ、個票の章と列の日本語の名前が出ます。
+
+主な変更ファイル:
+- `cli:src/shared/` の各ファイルと、新しい `cli:src/shared/messages/`
+- 言語を渡す入口: `cli:src/specdojo.ts`・`cli:src/commands/cli-program.ts`・`cli:src/routine/routine.ts`・`cli:src/init/init.ts`
+- `cli:tools/check-japanese-literals.mjs`
+- テストと期待値: `cli:tests/src/shared/shared-locale.test.ts`、`cli:tests/fixtures/shared-locale/` ほか
+- 文書: `cli:CONTRIBUTING.md`、設定リファレンス、個票
+
+関係するテスト 74 ファイル（1,147 件）は成功し、整形後に関係する 4 ファイルをもう一度流して成功しました。型検査はエラーなし、ESLint もエラー 0 件です（警告 52 件は、関数やファイルの行数の上限に関するもの）。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cli:src/shared/` に残っていた利用者に見える日本語の固定の文を `cli:src/shared/messages/` の日英の表へ移し、`output_locale` で選べるようにした。`cli:src/commands/` と `cli:src/migrations/` には対象の文がなかった。日本語の固定の文の検査の対象を `cli:src/` の全体にした。日本語の出力が変更前の期待値と一致すること、英語の出力に日本語が残らないことをテストで固定した。`--help` はどの設定でも英語のため変えていない。","handoff":["`--help` の言語: 今の実装ではどの設定でも英語で、切り替える仕組みがないため変えていない。`register update` の説明にだけ、個票の章と列の日本語の名前が出る（個票を日本語の雛形から作るため）。","検査から外したもの: agent への指示の文（`cli:src/shared/plan-templates.ts`、`cli:src/shared/package-paths.ts` の埋め込みの見出しと案内）、plan の読み戻しの目印（`cli:src/shared/plan-conventions.ts` の `共通規約 sha256:`）、読み取りだけに使う語と記号（`cli:src/shared/git.ts`、`cli:src/shared/text.ts`）。理由は個票の対応結果に書いた。","`register_sync` の移行の手順のガイドは日本語版だけのため、英語の案内は日本語の節だと断って同じ URL を示す。英語版のガイドができたら案内を直す。","`cli:templates/` から写すファイルのコメントは `cli:src/` の外のため、日本語のまま残した。","設定の名前 `output_locale` は PJR-E83H の結論を待つ。変わる場合は、設定を読む所と説明の文書を直す。","CHANGELOG に書く事項（追加）: 設定の `output_locale` を `en` にすると、`dist` の build が古いときの表示、`init`・`config init` が `.gitignore`・`.gitattributes` に足すコメント、`config scaffold --viewpoints` が書く題名、廃止した `register_sync` のエラーの案内も英語で書く。設定していない場合の出力は変わらない（PJR-XJ7E）。"],"validations":[{"command":"npm --prefix <repo:cli> run test -- tests/src/shared tests/src/init tests/src/review tests/src/routine tests/src/commands tests/src/exec/post-integration.test.ts tests/tools/check-japanese-literals.test.ts tests/tools/build-if-stale.test.ts tests/src/notice","status":"passed","summary":"74 ファイル・1147 件が成功（整形の前に実行）"},{"command":"npm --prefix <repo:cli> run test -- tests/src/shared/shared-locale.test.ts tests/src/init/init-locale.test.ts tests/tools/check-japanese-literals.test.ts tests/src/shared/message-catalogs.test.ts","status":"passed","summary":"整形の後に再実行し、4 ファイル・58 件が成功"},{"command":"npx tsc -b --noEmit <repo:cli>","status":"passed","summary":"型エラーなし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-xj7e-i18n-shared-commands.md","status":"passed","summary":"個票を整形した。cli の変更ファイルも同じく整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-xj7e-i18n-shared-commands.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。警告は、まだない文書と sample の宣言に関するもので、変更したファイルへの指摘はない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの package.json に `validate:history-links` の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xj7e-i18n-shared-commands
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T02:34:58Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T02:49:45Z"
+  conclusion: shared に残っていた利用者に見える文を output_locale で英語でも作れるようにし、日本語の固定の文の検査の対象を src 全体にした。
   derived_from:
     - PJR-C0HH
 ---

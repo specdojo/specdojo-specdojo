@@ -39,14 +39,60 @@ exec の実行の段（親の検証・統合など）と見張りの朝報告の
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                 | 担当 | 状態 | メモ                                                                                               |
+| --- | -------------------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------- |
+| 1   | 変える前の実装で、日本語の出力の期待値を作る                         | DEV  | done | `cli:tests/fixtures/exec-run-locale/ja-*.snap`                                                     |
+| 2   | 実行の段の表示と runner が result に書く文を表へ移し、英語の表を作る | DEV  | done | `cli:src/exec/messages/`                                                                           |
+| 3   | 見張りの朝報告・記録・画面の文を表へ移す                             | DEV  | done | `cli:src/exec/watch-*.ts`、`cli:src/orchestrator/watch-scan.ts`                                    |
+| 4   | 読み戻す見出しと文を、両方の言語で読めるようにする                   | DEV  | done | 引き継ぎ・トレーサビリティ・診断の節、review の判定など                                            |
+| 5   | 英語の設定で実行の段と朝報告を流し、言語をテストで固定する           | DEV  | done | `cli:tests/src/exec/exec-run-locale*.test.ts`、`cli:tests/src/exec/review-result-decision.test.ts` |
+| 6   | `cli:src/exec` を日本語の固定の文の検査の対象に入れる                | DEV  | done | `cli:tools/check-japanese-literals.mjs`                                                            |
+| 7   | 設定とコマンドの説明を直す                                           | DEV  | done | 設定リファレンス、コマンドリファレンス（exec・orchestrator）                                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 設定の `output_locale` を `en` にすると、`exec run` で runner が result に書く文、`exec smoke` が起票する待ちの理由、`orchestrator watch-scan` の朝報告・記録・画面の文が英語になる。
+- 日本語の出力は、変える前の実装で作った期待値と 1 文字も変わらない。期待値を作らなかった review の失敗と判定の文、診断の決まった文は、変える前の文面をテストに直接書いて確かめた。
+- 英語の設定では、偽の agent で複数リポジトリの統合、保護された設定の変更による停止、診断つきの見張りを CLI の経路で流し、CLI が作る文に日本語が残らないことをテストで固定した。
+- 前の言語で書いた result の引き継ぎ・最上位の新規ファイル・トレーサビリティの章は、設定を切り替えた後も二重にならずに更新できる。朝報告は、前の言語で書いた記録の決まった文も報告の言語に直して載せる。
+- 記録の項目名と値の形は変えていない。
+- `cli:src/exec` の全体を検査の対象に入れた。次の項目に残るファイルはない。
+
+### 5.1. 移し終えたファイル
+
+いずれも `cli:src/exec/` の下にある。
+
+- 実行の段と result: `agent-git-state.ts`、`agent-protected-config.ts`、`protection-handoff.ts`、`handoff.ts`、`mechanical-result.ts`、`repo-integration.ts`、`repo-trace.ts`、`reporter-validation-applicability.ts`、`result-reporter-body.ts`、`results.ts`、`review-kata.ts`、`smoke.ts`、`worktree-ops-commit.ts`、`run/change-scope.ts`、`run/job.ts`、`run/job-command.ts`、`run/register-post-review.ts`
+- 見張り: `watch-control.ts`、`watch-diagnosis.ts`、`watch-remedy.ts`、`watch-scan-classify.ts`、`watch-scan.ts`
+- 新しく分けたもの: `review-result-decision.ts`（job の review と統合後 review が同じ形で書く判定の文）
+
+### 5.2. agent への指示などとして外したもの
+
+PJR-BRCG の決定により日本語のまま残した。
+
+- ファイルごと除外の一覧に載せたもの（plan の本文だけのファイル）: `plans-core.ts`、`plans-generation.ts`、`plans-kata-findings.ts`、`plans-planning.ts`、`plans-storage.ts`、`run/resume-notes.ts`
+- 理由のコメントを付けて一部だけ外した、agent へ渡す文: `register.ts`、`reporter.ts`、`run/agent.ts`、`run/schedule-prepare.ts`、`run/job.ts` と `run/register-post-review.ts` の plan の名前、`review-kata.ts` の追加完了条件、`results.ts` の記入の案内、`watch-diagnosis.ts` の診断の指示
+- 出力せず、読み取るだけの語と記号: `parent-validation.ts`、`reporter-repair.ts`、`result-reporter-body.ts`、`results.ts`、`review-result-decision.ts`、`smoke.ts`、`run/change-scope.ts`
+- exec-templates と共通の規約
+
+### 5.3. 申し送り
+
+- result の雛形（exec-templates）は日本語だけなので、reporter の本文に置き換わる前の result と、executor が止まった result には、英語の設定でも雛形の日本語が残る。
+- 診断の agent には日本語で答えるよう指示しているため、朝報告に転記する診断案は、英語の設定でも日本語になることがある。
+- 何も検査しない一時ファイル `cli:tests/tools/zz-list-tmp.test.ts`（PJR-F1DQ の申し送り）がまだ残っている。この項目では触っていない。
+- 言語の設定の名前は PJR-E83H の決定まで `output_locale` のままとした。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 追加
+- 文案: 設定の `output_locale` を `en` にすると、`specdojo exec run` が result に書く見出し・注記・引き継ぎと、`specdojo orchestrator watch-scan` の朝報告・記録・画面の表示も英語で書きます。plan と agent への指示は日本語のままです。設定していない場合の出力は変わりません（PJR-JBHR）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-c0hh-i18n-cli-messages|PJR-C0HH]]（epic）
+- [[prj-0001:pjr-w0v1-i18n-message-catalog-dashboard|PJR-W0V1]]（文の表と言語の選び方の土台）
+- [[prj-0001:pjr-f1dq-i18n-exec-records|PJR-F1DQ]]（対象のファイルを引き継いだ項目）
+- [[prj-0001:pjr-brcg-english-edition-approach|PJR-BRCG]]（agent への指示を日本語のまま残す決定）
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]（`output_locale` の説明）
+- [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]]（`exec run` の説明）
+- [[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（orchestrator）]]（`watch-scan` の説明）

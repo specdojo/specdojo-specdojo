@@ -1,0 +1,32 @@
+設定の `output_locale` を `en` にすると、orchestrator と devcontainer の利用者向けの固定の文が英語で出るようになりました。日本語の出力は変わっていません。型検査、ESLint、関係する単体テスト（57 ファイル・1,047 件）は通りました。全件のテストは親の検証に任せています。
+
+**英語になるもの**
+- `orchestrator handoff` が起票する項目の題と、「進行中」「判断待ち」の章の中身
+- `orchestrator night` と `orchestrator integration-tests` の朝報告、および夜間に起票する承認待ちの題と説明
+- `orchestrator inbox-triage` が案を拒否した理由
+- `devcontainer scaffold` と `init` が書く `ssh-config.sample` のコメント
+
+`orchestrator brief` はもともと英語だったので変えていません。JSON の形も同じです。
+
+**日本語のまま残したもの**
+- `orchestrator attach` が会話に入れる `[specdojo]` の行
+- 利用上限の後の再開の合図
+- 仕分けの agent への指示
+- 夜間実行の失敗理由から、承認が要るかを見分ける語（出力しない）
+
+**変更ファイル（`cli`）**
+- 文の表: `src/orchestrator/messages/`、`src/devcontainer/messages/`
+- 表を使う側: `src/orchestrator/` の `handoff.ts`・`night.ts`・`nightly-integration-tests.ts`・`inbox-triage.ts`、`src/devcontainer/` の `scaffold.ts`・`command.ts`
+- 対象外の印だけを足したもの: `src/orchestrator/` の `attach.ts`・`attach-limit.ts`・`attach-notify.ts`
+- 言語の受け渡しと読み戻し: `src/init/init.ts`、`src/update/generated-drift.ts`、`src/register/ticket-headings.ts`
+- 検査の対象に 2 つのフォルダを追加: `tools/check-japanese-literals.mjs`
+- テストと期待値: `orchestrator-locale.test.ts`、`devcontainer-locale.test.ts` とその snapshot
+- 説明: 設定リファレンス、コマンドリファレンス（オーケストレーター）
+
+プロジェクト側で変えたのは、個票 `pjr-s4j0-i18n-orchestrator.md` だけです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`output_locale` を `en` にすると、`orchestrator handoff`・`night`・`integration-tests`・`inbox-triage` と `devcontainer scaffold` の利用者向けの固定の文が英語になるようにした。日本語の出力は、変える前の実装で作った期待値と一致する。`cli:src/orchestrator` と `cli:src/devcontainer` を日本語の固定の文の検査の対象に入れた。","handoff":["日本語のまま外した文（`i18n-exempt` のコメントで理由を記載）: `orchestrator attach` の `[specdojo]` の行（版の更新、register の変化と依頼）、利用上限のリセットの後の再開の合図、`orchestrator inbox-triage` が agent に渡す指示、`orchestrator night` が失敗の理由を読み取る語（`範囲`・`承認`、出力しない）。","`orchestrator brief` の文は、もともとどの設定でも英語だったため変えていない。JSON の項目名と値の形も変わらない。","`handoff` の個票の章の見出しと、手で書く章の案内は、英語の設定でも日本語で出る。個票を日本語の雛形だけから作るため。","`cli:templates/devcontainer/` の雛形（`kill-stale-vscode.sh`、`remote-host/` の `specdojo-tmux.sh.sample` と `devcontainer-tmux.sh`）のコメントは日本語のまま。ファイルの言語の版が要るため、英語にするかは別の項目で決める。","仕分けの agent への指示は、理由（`note`）を日本語で書くよう求める。英語の設定でも、`register triage` が個票に書く理由は日本語になる。","見張りの朝報告（`orchestrator watch-scan`）の文は `cli:src/exec/` にあり、この項目の範囲の外。","設定の名前は PJR-E83H の結論が出るまで `output_locale` のまま使った。","CHANGELOG に書く事項（区分: 追加）: 設定の `output_locale` を `en` にすると、`specdojo orchestrator handoff` が起票する引き継ぎ、`orchestrator night` と `orchestrator integration-tests` の朝報告、`orchestrator inbox-triage` の拒否の理由、`devcontainer scaffold` が書く `ssh-config.sample` のコメントも英語で書きます。設定していない場合の出力は変わりません（PJR-S4J0）。","作業用の 2 ファイル（`tmp/list-ja.mjs`・`tmp/s4j0-edit.py`）は、削除のコマンドが許可されず worktree の `tmp/` に残った。どちらも実行しておらず、commit の対象にはならない。worktree の片付けのときに消してよい。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/orchestrator tests/src/devcontainer tests/src/update tests/src/shared/message-catalogs.test.ts tests/tools/check-japanese-literals.test.ts tests/src/register --silent","status":"passed","summary":"cli で実行。57 ファイル・1047 件が成功"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/orchestrator tests/src/devcontainer tests/src/update tests/src/shared/message-catalogs.test.ts tests/tools/check-japanese-literals.test.ts tests/src/register/section.test.ts tests/src/init","status":"passed","summary":"cli で実行。`init` のテストを含む 28 ファイル・521 件が成功。この後に変えたのは英語の文 1 つと、そのテスト・期待値だけ"},{"command":"npx tsc -b --noEmit","status":"passed","summary":"cli で実行。型の誤りなし"},{"command":"npx eslint src/orchestrator src/devcontainer src/update/generated-drift.ts src/init/init.ts src/register/ticket-headings.ts tests/src/orchestrator/orchestrator-locale.test.ts tests/src/devcontainer/devcontainer-locale.test.ts","status":"passed","summary":"cli で実行。誤り 0 件。関数の行数の警告が 3 件（`renderDevcontainerFiles`・`runOrchestratorAttach` とその中の関数）"},{"command":"npx prettier --check src/orchestrator src/devcontainer src/update src/init src/register tests/src/orchestrator tests/src/devcontainer tools/check-japanese-literals.mjs docs/ja/specdojo/references","status":"passed","summary":"cli で実行。整形の違いなし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-s4j0-i18n-orchestrator.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-s4j0-i18n-orchestrator.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。`based_on` を検証する文書が見つからない、sample を宣言する rulebook がない、という警告だけで、変更したファイルに関するものはない"},{"command":"npm test","status":"not_applicable","summary":"全件のテストは executor では流していない","reason":"親の検証が流す"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変更したが、検査の script がない","reason":"プロジェクトリポジトリの package.json に `validate:history-links` の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-jbhr-i18n-exec-run
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T02:03:45Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T02:34:41Z"
+  conclusion: exec の実行の段が result に書く文、smoke の待ちの理由、見張りの朝報告を output_locale で英語でも作れるようにし、src/exec 全体を検査の対象に入れた。
   derived_from:
     - PJR-C0HH
 ---

@@ -48,14 +48,66 @@ cli の `feature/v0.20.0-i18n` の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                                      |
+| --- | -------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------- |
+| 1   | 標準 5 件を英訳する                          | DEV  | done | `cli:docs/en/specdojo/standards/` に 5 件を新規作成                                       |
+| 2   | 原文との構造・リンク・日本語の残りを照合する | DEV  | done | 行数・表の行数・リンクの回数を grep で照合。構造の検査は CLI を起動できず親の検証に任せる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件の 5 件の英語版を、`status: draft` で `cli:docs/en/specdojo/standards/` に作った。`specdojo-docs-lint translation-structure` は executor から起動できなかったため、error と用語の warning は確かめていない。error は親の検証の `test:docs` で確かめる。
+
+### 5.1. 日本語を残した箇所
+
+`id-and-file-naming-standard.md` だけに残し、どれも英語の説明を添えた。
+
+- 日本語ファイル名の実例と接尾辞 `-共通`: 日本語ファイル名の規則の例そのものであるため。
+- `Term mapping table` と `Mapping between main English terms and Japanese terms` の日本語の用語: 英語と日本語の対応を示すことが目的であるため。
+
+### 5.2. 用語集に無い語
+
+| 語                                        | 訳                                                | 場所                          |
+| ----------------------------------------- | ------------------------------------------------- | ----------------------------- |
+| レビュー単位                              | review unit                                       | `git-branching-standard`      |
+| 単独運用 / 複数人運用 / 複数 actor 運用   | solo / multi-person / multi-actor operation       | `git-branching-standard`      |
+| sync ブランチ                             | sync branch                                       | `git-branching-standard`      |
+| 3層の変更経路                             | three layers of change paths                      | `git-branching-standard`      |
+| 防護柵                                    | guardrail                                         | `git-branching-standard`      |
+| 職務分離                                  | segregation of duties                             | `git-branching-standard`      |
+| 文脈の目印                                | context marker                                    | `document-metadata-standard`  |
+| 生成時プレースホルダ / 記入プレースホルダ | generation-time placeholder / fill-in placeholder | `document-metadata-standard`  |
+| 導入ブロック                              | introduction block                                | `guide-authoring-standard`    |
+| 正規ID / ローカル参照                     | canonical ID / local reference                    | `id-and-file-naming-standard` |
+| 言語中立 / 言語スコープ                   | language-neutral / language scope                 | `id-and-file-naming-standard` |
+| 実行枠                                    | execution slot                                    | `job-definition-standard`     |
+| 凍結                                      | freeze                                            | `job-definition-standard`     |
+
+guide の導入ブロックの「対象読者」は、用語集の `intended readers` ではなく、既存の英語版 guide のラベル `Audience` に合わせた。
+
+### 5.3. 英語版がまだ無い参照先
+
+章の名前は、既存の英語版が使う訳に合わせた。英語版ができたら、見出しと照合する。
+
+| 参照先                                                                                                                          | 挙げた章                                    |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `reference-authoring-standard`、`standard-authoring-standard`、`philosophy-authoring-standard`                                  | `Frontmatter conventions`                   |
+| `specdojo-config-reference`                                                                                                     | “Keys of `repos`”、“Local settings”、`sync` |
+| `command-reference-deliverables`                                                                                                | `index stale-translations`                  |
+| `command-reference-grade`                                                                                                       | `grade`                                     |
+| `command-reference-exec`                                                                                                        | `job`                                       |
+| `template-authoring-standard`、`cdr-rulebook`、`needs-to-implementation-philosophy`、`job-sequence-guide`、`sysd-job-execution` | 章の指定なし                                |
+
+Markdown リンクで参照する未訳の標準 4 件と `guide-content.schema.yaml` は、リンク切れを避けるため `docs/ja/` の側を指した。英語版ができたら `docs/en/` の側へ替える。
+
+### 5.4. 残課題
+
+- `cli:docs/en/specdojo/rulebooks/prj-overview-rulebook.md` は、メタ情報標準の章を “Document revision and retirement, and life cycle change management” と呼ぶ。見出しは `rulebook-authoring-standard` の呼び方 “Revising and retiring documents and managing life cycle changes” に合わせたため、この 1 件だけ一致しない。範囲の外なので直していない。
+- `git-branching-standard` の commit メッセージの例は、翻訳標準の「コードブロックの日本語の行は訳す」に従って英語にした。本文の「要約は日本語で書く」と見た目が食い違うため、レビューで扱いを確かめる。
+
+- 作業用の `tmp/t1965/terms.mjs`（用語の抽出用、未実行）が task worktree に残っている。executor から削除の許可が出なかった。`tmp/` は commit の対象外だが、worktree を残す場合は手で消す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[gl-kata|用語集（型の記述）]]
+- [[gl-common|用語集（共通）]]

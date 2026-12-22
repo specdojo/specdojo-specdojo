@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-yqf3-i18n-term-decisions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T15:17:06Z"
+  completed_at: "2026-12-22T16:02:14Z"
+  conclusion: 用語集・英語版・CLI の見出しを 2026-12-23 の訳語の決定にそろえた。古い見出し Completion criteria も同じ章として読める。
   derived_from:
     - PJR-CYHR
 ---

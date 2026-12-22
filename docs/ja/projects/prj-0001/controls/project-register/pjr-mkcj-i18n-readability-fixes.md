@@ -59,16 +59,52 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                       | 担当 | 状態 | メモ |
-| --- | ------------------------------------------ | ---- | ---- | ---- |
-| 1   | 用語集と翻訳標準に訳し分けを足す           | DEV  | open | -    |
-| 2   | 英語版 3 件を直し、pjr-rulebook を訳し直す | DEV  | open | -    |
-| 3   | ほかの英語版を検索して直し、検証する       | DEV  | open | -    |
+| No  | 作業                                       | 担当 | 状態 | メモ                                        |
+| --- | ------------------------------------------ | ---- | ---- | ------------------------------------------- |
+| 1   | 用語集と翻訳標準に訳し分けを足す           | DEV  | done | 記帳は用語集、ほかの 5 点は翻訳標準に置いた |
+| 2   | 英語版 3 件を直し、pjr-rulebook を訳し直す | DEV  | done | 見出しの参照も合わせた                      |
+| 3   | ほかの英語版を検索して直し、検証する       | DEV  | done | 構造の検査は親の `test:docs` で確かめる     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- 用語集（共通）の「記帳」の `englishName` を `record-keeping` から `recording` に変え、使わない訳を注記に足した。用語 ID `tm-record-keeping` は、ほかの文書が参照しているため変えていない。
+- 翻訳標準の「強さと言い回し」に、必須性の「選択」・見直す・補う・根拠のない具体化・見送るの訳を足した。
+- `ryu-guide.md`・`cdfd-rulebook.md`・`register-operation-guide.md` の英語版を全文読み、6 点の訳し分けに合わせ、意味を取り違える直訳を直した。`ryu-guide.md` で変えた見出しは、文書内の参照も合わせた。
+- 個票の節の名前は、英語版の template の見出し（`Inputs`・`Awaiting decisions`・`Rationale` など）に合わせた。
+- `pjr-rulebook.md` を今の原文から訳し直し、`translated_from` を `source_hash` と `date` の形式にした。`register-operation-guide.md` が指す 3 つの見出し（`Ending without going through intermediate statuses`・`Transition criteria for the ticket status`・`Generated list and derived views`）がある。
+
+ほかの英語版の検索の結果（`docs/en` 全体）:
+
+| 検索した訳                  | 直した文書                                                                                              | 直した後 |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- | -------- |
+| `record-keeping`            | `exec-operation-guide.md`                                                                               | 0 件     |
+| `Selectable`                | `cdfd-recipe.md`・`cdfd-template.md`                                                                    | 0 件     |
+| `pass over`                 | 3 件のほかには無い                                                                                      | 0 件     |
+| `supplement`                | `exec-operation-guide.md`・`sch-rulebook.md`                                                            | 0 件     |
+| 「見直す」の意味の `review` | `cdfd-recipe.md`、`prj-issues-and-approach` の rulebook・recipe・sample・template、`sf-index-sample.md` | 0 件     |
+
+`review` は、レビュー・審査・人による確かめの意味のものだけを残した。
+
+検証:
+
+- 用語集の schema の検査と参照の検査、Prettier の検査を通した。
+- 見出しの階層、表の数と行数、wikilink が `pjr-rulebook.md` の原文と一致することを照合した。ほかの 3 件は、表の行の総数が原文と一致することを照合した。
+- 構造の検査の CLI は executor の権限では実行できなかった。`translations.test.ts` は親の `test:docs` で流れ、この 4 件の error が 0 件であることを確かめる。
+
+CHANGELOG に書く事項:
+
+- 英語版の流のガイド・概念データフロー図の rulebook・登録簿運用ガイドなどの読みにくい訳を直し、プロジェクト登録簿の rulebook の英語版を今の原文から訳し直した。用語集の「記帳」の英語名を `recording` に変え、翻訳標準に訳し分けを足した。
+
+残課題:
+
+- `register-operation-guide.md` の原文は、内容が変質したときに type を `register update` で見直すと書くが、用語集（登録簿）は `register update` では分類を変えられないとする。原文は対象外のため変えず、訳は原文のままにした。どちらが正しいかを確かめて原文を直す。
+- `exec-operation-guide.md` の英語版は、個票の「作業内容」の表を “Work content” と訳しているが、英語版の template の見出しは `Work items` である。今回の 6 点の外のため変えていない。
+- worktree の `tmp/mkcj-edit.py` は、削除に承認が要り消せなかったため空にした。commit の対象外で、worktree を外すと消える。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-cyhr-i18n-docs-and-kata]]: 起票元
+- [[specdojo:translation-standard|翻訳標準]]: 訳し分けの追加先
+- [[gl-common|用語集（共通）]]: 「記帳」の訳の正本

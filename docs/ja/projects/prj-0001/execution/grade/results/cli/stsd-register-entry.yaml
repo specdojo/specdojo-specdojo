@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/stsd-reg
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 78
-graded_at: "2026-12-21T22:25:45.097Z"
+score: 90
+graded_at: "2026-12-21T23:59:54.700Z"
 graded_by: opus-review-executor
-content_hash: 07a2c0d4ea398cdb0f000207e826f6e98a101360110bb7ad16ab5dcc6d728b92
+content_hash: ed63b8858ea10e7de61bffddfd46471b842b527953ae38e8920cbe989f0438d4
 source_hashes:
   catalog-entry: 45f414cef39fac704a5e6434e58bca9828044e4f746007aa47c6763c7dee4871
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -25,17 +25,17 @@ categories:
   planning:
     score: 83
   business:
-    score: 83
+    score: 100
   consistency:
-    score: 50
-  architecture:
-    score: 92
-  usability:
     score: 75
+  architecture:
+    score: 100
+  usability:
+    score: 88
   implementation:
-    score: 63
+    score: 75
   quality:
-    score: 81
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,26 +59,26 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
-  vp-arc-technical-constraints:
     level: 3
     score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
   vp-arc-conciseness:
-    level: 1
-    score: 25
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -86,17 +86,17 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
-  vp-ux-readability:
     level: 3
     score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -120,14 +120,14 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 7
+  major: 1
   minor: 10
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-plan-feasibility
-    line: 232
+    line: 246
     anchor: "`M-01` は本書内の追跡番号であり、登録簿への起票と日程は未設定である。"
     quote: 登録簿への起票と日程は未設定である
     message: "`M-01` の決定は後続の設計・テストの確定を留保させるが、判断の時期や契機がなく、作業の順序付けと進捗確認に使えない。どの作業の前までに決めるかを示す必要がある。"
@@ -137,10 +137,11 @@ findings:
   - id: F002
     severity: minor
     rule: vp-pm-control-reporting
-    line: 236
+    line: 250
     anchor: >-
-      | `M-01` _UNDECIDED_: 業務条件の強制と、CLI で許可される未承認経路の採否。「現行制約との対応」で示す現在動作だけでは、業務上の承認・証跡・`note` 以外の type 別終了先・`note`
-      の着手・待機・審査の採否を確定できない | 全状態、`T-01`、`T-03`〜`T-40`、図表にない直接変更 | 実装差異と方針判断を PJR に接続する。自動強制や経路制限を採用する場合は change-request
+      | `M-01` _UNDECIDED_: 業務条件の強制と、CLI で許可される未承認経路の採否。「現行制約との対応」で示す現在動作だけでは、業務上の承認・証跡・`note`・`handoff` 以外の type
+      別終了先・`note` の着手・待機・審査・`handoff` の再開の採否を確定できない | 全状態、`T-01`、`T-03`〜`T-40`、図表にない直接変更 | 実装差異と方針判断を PJR
+      に接続する。自動強制や経路制限を採用する場合は change-request
       で実装・テスト・schema・運用規則の変更を扱い、採用しない場合は人間の確認と記録を受入手順へ明記する。経路を追加する場合も先に条件を承認する。決定までは当該経路・自動強制を前提とする設計・テストの確定を留保し、Schedule
       の影響を評価する |
     quote: 実装差異と方針判断を PJR に接続する
@@ -153,246 +154,150 @@ findings:
     cause:
       type: document
   - id: F003
-    severity: major
-    rule: vp-ba-requirements-completeness
-    line: 11
-    anchor: "- 対象: 登録簿の一項目一ファイルの個票で管理する登録項目（`epic`、`todo`、`question`、`risk`、`issue`、`change-request`、`decision`、`note`）"
-    quote: "`change-request`、`decision`、`note`）"
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 51
+    anchor: >-
+      - `note` は [[prj-0001:pjr-ca6g-note-closable|PJR-CA6G の決定]] に従い、`T-02`・`T-41`・`T-42`
+      だけを使う。対応・回答・判断が必要になったら別項目を起票する。
+    quote: "`T-02`・`T-41`・`T-42` だけを使う"
     message: >-
-      登録項目の種別 `handoff`
-      が対象にも対象外にも書かれていない。このため、受け取り待ちと受け取り済みだけを使うこと、受け取った主体が完了させること、結論に残す内容を利用者が判断できない。対象に加え、起票・完了の条件と使わない状態を定義する必要がある。
+      本書は `note` を `T-41` で完了させると定めるが、本書を出典とする `gl-register` の `tm-register-close` は「note は終了させない」と記し、相反している。PJR-CA6G
+      の決定に合わせて用語集側の追従を手配し、両者をそろえる必要がある。
     message_ja: >-
-      登録項目の種別 `handoff`
-      が対象にも対象外にも書かれていない。このため、受け取り待ちと受け取り済みだけを使うこと、受け取った主体が完了させること、結論に残す内容を利用者が判断できない。対象に加え、起票・完了の条件と使わない状態を定義する必要がある。
+      本書は `note` を `T-41` で完了させると定めるが、本書を出典とする `gl-register` の `tm-register-close` は「note は終了させない」と記し、相反している。PJR-CA6G
+      の決定に合わせて用語集側の追従を手配し、両者をそろえる必要がある。
     cause:
       type: document
   - id: F004
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 48
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 250
     anchor: >-
-      - `T-03`〜`T-40`: `note` 以外を対象とする。`note` は [[prj-0001:pjr-ca6g-note-closable|PJR-CA6G の決定]] に従い、`T-02`
-      で記録を更新し、使い終わったら `T-41` で完了、必要になれば `T-42` で再開する。決定済み・却下・延期は使わず、対応・回答・判断が必要になったら別項目を起票する。
-    quote: "`T-03`〜`T-40`: `note` 以外を対象とする"
+      | `M-01` _UNDECIDED_: 業務条件の強制と、CLI で許可される未承認経路の採否。「現行制約との対応」で示す現在動作だけでは、業務上の承認・証跡・`note`・`handoff` 以外の type
+      別終了先・`note` の着手・待機・審査・`handoff` の再開の採否を確定できない | 全状態、`T-01`、`T-03`〜`T-40`、図表にない直接変更 | 実装差異と方針判断を PJR
+      に接続する。自動強制や経路制限を採用する場合は change-request
+      で実装・テスト・schema・運用規則の変更を扱い、採用しない場合は人間の確認と記録を受入手順へ明記する。経路を追加する場合も先に条件を承認する。決定までは当該経路・自動強制を前提とする設計・テストの確定を留保し、Schedule
+      の影響を評価する |
+    quote: "`note` の着手・待機・審査・`handoff` の再開の採否を確定できない"
     message: >-
-      本書は `T-03`〜`T-40` を `note` 以外のすべてに適用するため、`handoff` の着手・待機・審査・却下・延期も許可する。一方、`register-operation-guide` と
-      `src/register/item.ts` の `ITEM_TYPE_ALLOWED_STATUSES` は `handoff` を `open` と `done` に限定している。適用範囲と共通条件を合わせる必要がある。
+      `M-01` の論点欄は、`note` の着手・待機・審査と `handoff` の再開を挙げ直しており、「採否は `M-01`
+      の判断待ちとする」に続く直前の箇条書きと重なる。論点欄は「現行制約との対応」の箇条書きへの参照に縮められる。
     message_ja: >-
-      本書は `T-03`〜`T-40` を `note` 以外のすべてに適用するため、`handoff` の着手・待機・審査・却下・延期も許可する。一方、`register-operation-guide` と
-      `src/register/item.ts` の `ITEM_TYPE_ALLOWED_STATUSES` は `handoff` を `open` と `done` に限定している。適用範囲と共通条件を合わせる必要がある。
+      `M-01` の論点欄は、`note` の着手・待機・審査と `handoff` の再開を挙げ直しており、「採否は `M-01`
+      の判断待ちとする」に続く直前の箇条書きと重なる。論点欄は「現行制約との対応」の箇条書きへの参照に縮められる。
     cause:
       type: document
   - id: F005
     severity: minor
-    rule: vp-arc-technical-constraints
-    line: 212
-    anchor: >-
-      | `T-11`、`T-12`、`T-15`〜`T-20` | `register close`  | `item_status`、`completed_at`（指定値または現在の UTC）、指定時に
-      `conclusion`                                                    | 終端・遷移先が `done` / `decided` 以外・完了日時なし、作業内容の表に
-      `_TODO_` または理由のない未完了行があるものを拒否する。既定の遷移先は `decision` / `question` が `decided`、他が `done`。`note` 以外では明示指定の type
-      別制限を強制しない |
-    quote: "`T-11`、`T-12`、`T-15`〜`T-20`"
+    rule: vp-arc-conciseness
+    line: 206
+    anchor: "| `T-42`  | 完了     | 起票済み | 記録の再開 | type が `note` で、継続更新が再び必要となり、権限者が再開を承認した        | 共通条件。旧結論を保持し、完了日時を削除する |"
+    quote: 共通条件。旧結論を保持し、完了日時を削除する
     message: >-
-      close は個票の `status` を `ready` へ、reject は `deprecated` へ更新するが、記録の変更に書かれていない。`status`
-      を別の状態軸とする説明だけでは、終了操作で連動することを見落とすため、副作用として追記する必要がある。
+      `T-42` の補足にある旧結論の保持と完了日時の削除は、`T-42` を含む再開の共通条件と `register reopen` の行に既にある。`T-41` の補足の `—conclusion`
+      必須も現行制約の表と重なるため、どちらも「共通条件」だけに縮められる。
     message_ja: >-
-      close は個票の `status` を `ready` へ、reject は `deprecated` へ更新するが、記録の変更に書かれていない。`status`
-      を別の状態軸とする説明だけでは、終了操作で連動することを見落とすため、副作用として追記する必要がある。
+      `T-42` の補足にある旧結論の保持と完了日時の削除は、`T-42` を含む再開の共通条件と `register reopen` の行に既にある。`T-41` の補足の `—conclusion`
+      必須も現行制約の表と重なるため、どちらも「共通条件」だけに縮められる。
     cause:
       type: document
   - id: F006
     severity: major
     rule: vp-arc-conciseness
-    line: 226
-    anchor: >-
-      - `note` は `T-41` の完了と `T-42` の再開を確認する。close の既定・明示の `done`、他状態・結論未記入・reject・defer
-      の拒否を確認し、再開では旧結論の保持と完了日時の削除を確認する。
-    quote: "`note` は `T-41` の完了と `T-42` の再開を確認する"
+    line: 1
+    anchor: "# ステータス定義（登録項目個票）"
     message: >-
-      `note` は完了と再開だけを使い、却下・延期などを使わないという同じ判断を、共通条件、type 別の表、遷移表、現行制約の表と段落、検証の箇条書きで言い直している。業務規則は共通条件、CLI
-      の拒否は現行制約の表に集約し、この箇条書きは遷移 ID の参照に縮める必要がある。
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 4.43 倍（14,118 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      `note` は完了と再開だけを使い、却下・延期などを使わないという同じ判断を、共通条件、type 別の表、遷移表、現行制約の表と段落、検証の箇条書きで言い直している。業務規則は共通条件、CLI
-      の拒否は現行制約の表に集約し、この箇条書きは遷移 ID の参照に縮める必要がある。
-    cause:
-      type: document
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 4.43 倍（14,118 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F007
     severity: minor
     rule: vp-arc-conciseness
-    line: 218
-    anchor: >-
-      `note` の着手・待機・審査も CLI は拒否しない。業務図にない起票済み・待機中から審査待ち、審査待ちから対応中への直接変更も受け付けるが、採否は `M-01`
-      の判断待ちとする。`start`・`wait`・`review` は活動中のどの状態からも受け付け、現在と同じ状態の指定も受け付ける。同じ状態の指定や通常のフィールド更新は業務状態の変化を増やさないため、`note`
-      の継続記録を表す `T-02` を除き自己遷移として列挙しない。活動中から起票済みへ戻す操作、終端から別の終端への直接変更は定義しない。終端の状態変更には再開を先に行う。現行 CLI と業務上の制限が異なる点は `M-01`
-      に残す。
-    quote: 現行 CLI と業務上の制限が異なる点は `M-01` に残す
-    message: "`M-01` の判断待ちであることを同じ段落で 2 回述べ、共通条件の章と未決事項でも繰り返している。論点は未決事項に集約し、ここは現在動作の差異だけに絞れる。"
-    message_ja: "`M-01` の判断待ちであることを同じ段落で 2 回述べ、共通条件の章と未決事項でも繰り返している。論点は未決事項に集約し、ここは現在動作の差異だけに絞れる。"
-    cause:
-      type: document
+    line: 1
+    anchor: "# ステータス定義（登録項目個票）"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 26%（3,639 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 26%（3,639 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F008
     severity: minor
-    rule: vp-arc-conciseness
-    line: 25
-    anchor: >-
-      登録日時・完了日時・結論はそれぞれ `registered_at`・`completed_at`・`conclusion` で保持する。日時は UTC・RFC 3339・秒精度とし、一覧の登録日・完了日はプロジェクトの IANA
-      タイムゾーンへ変換した暦日として導出し、期限は同タイムゾーン上の暦日として保持する。旧日付キーの `registered_on`・`completed_on`
-      は移行専用とし、現在状態の判定には使わない。`owner`・`due_on` は省略でき、`due_on` の省略は期限未定、明示的な null は期限なしを示す。
-    quote: "`due_on` の省略は期限未定、明示的な null は期限なしを示す"
-    message: "`owner`・`due_on` の省略と null の意味、完了日時や結論の項目定義は `bdd-register-entry` に既にある。現在状態の判定に使わないことだけを残し、項目の意味は参照に置き換えられる。"
-    message_ja: "`owner`・`due_on` の省略と null の意味、完了日時や結論の項目定義は `bdd-register-entry` に既にある。現在状態の判定に使わないことだけを残し、項目の意味は参照に置き換えられる。"
+    rule: vp-dev-implementation-readiness
+    line: 226
+    anchor: 業務図にないが CLI が受け付ける次の操作は、採否を `M-01` の判断待ちとする。
+    quote: 業務図にないが CLI が受け付ける次の操作は
+    message: >-
+      業務図にないが CLI が受け付ける操作の一覧に、完了した `note` を対応中・待機中・審査待ちへ再開する操作がない。`register reopen` の行は再開先を限定しないと記し、`T-42`
+      は起票済みだけを許すため、`M-01` で採否を決める対象として一覧に加える必要がある。
+    message_ja: >-
+      業務図にないが CLI が受け付ける操作の一覧に、完了した `note` を対応中・待機中・審査待ちへ再開する操作がない。`register reopen` の行は再開先を限定しないと記し、`T-42`
+      は起票済みだけを許すため、`M-01` で採否を決める対象として一覧に加える必要がある。
     cause:
       type: document
   - id: F009
     severity: minor
-    rule: vp-arc-conciseness
-    line: 68
-    anchor: >-
-      既定は commit による証跡とする。PR 承認を強制するのは、`develop → main` 昇格、`change-request` 承認、不可逆・高リスク・framework schema
-      破壊的変更の三ケースである。詳細は [[specdojo:register-operation-guide|登録簿運用ガイド]] と [[specdojo:git-branching-standard|Git
-      ブランチ運用標準]] を正とする。
-    quote: PR 承認を強制するのは
-    message: PR 承認を強制する三ケースは、直後に正本とする登録簿運用ガイドと Git ブランチ運用標準の再掲である。既定の証跡は表にあるため、正本への参照だけに縮められる。
-    message_ja: PR 承認を強制する三ケースは、直後に正本とする登録簿運用ガイドと Git ブランチ運用標準の再掲である。既定の証跡は表にあるため、正本への参照だけに縮められる。
-    cause:
-      type: document
-  - id: F010
-    severity: major
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# ステータス定義（登録項目個票）"
-    message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 4.25 倍（13,546 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 4.25 倍（13,546 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F011
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# ステータス定義（登録項目個票）"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（3,414 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（3,414 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F012
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 212
-    anchor: >-
-      | `T-11`、`T-12`、`T-15`〜`T-20` | `register close`  | `item_status`、`completed_at`（指定値または現在の UTC）、指定時に
-      `conclusion`                                                    | 終端・遷移先が `done` / `decided` 以外・完了日時なし、作業内容の表に
-      `_TODO_` または理由のない未完了行があるものを拒否する。既定の遷移先は `decision` / `question` が `decided`、他が `done`。`note` 以外では明示指定の type
-      別制限を強制しない |
-    quote: "`note` 以外では明示指定の type 別制限を強制しない"
-    message: >-
-      `note` 以外では明示指定の type 別制限を強制しないとあるが、実装は `handoff` を `open` と `done` に限定し、`decided`
-      を拒否する。着手・待機・審査・却下・延期の拒否も表にないため、この表を基に実装すると既存の制約を落とす。`handoff` の拒否条件を追記する必要がある。
-    message_ja: >-
-      `note` 以外では明示指定の type 別制限を強制しないとあるが、実装は `handoff` を `open` と `done` に限定し、`decided`
-      を拒否する。着手・待機・審査・却下・延期の拒否も表にないため、この表を基に実装すると既存の制約を落とす。`handoff` の拒否条件を追記する必要がある。
-    cause:
-      type: document
-  - id: F013
-    severity: minor
     rule: vp-dev-change-impact
-    line: 238
+    line: 252
     anchor: >-
       方針の決定後は本書を更新し、遷移が変われば図・遷移表を同じ変更で反映する。実装・運用の影響先は
       `src/register/register.ts`、`src/register/item.ts`、`src/register/transition-commands.ts`、`src/register/create-commands.ts`、`src/register/update.ts`、「後続検証へ渡す判定基準」に示す
-      schema とテスト、`pjr-rulebook.md`、`register-operation-guide.md` とする。
-    quote: 実装・運用の影響先は
-    message: >-
-      影響先に、本書の遷移 ID を参照する `cdfd-register` と `bac-task-completion`、状態値を持つ `bdd-register-entry`、分類別の終端を参照する
-      `cdt-register-type` がない。方針決定で遷移が変わると参照が古くなるため、追従の対象に加える必要がある。
-    message_ja: >-
-      影響先に、本書の遷移 ID を参照する `cdfd-register` と `bac-task-completion`、状態値を持つ `bdd-register-entry`、分類別の終端を参照する
-      `cdt-register-type` がない。方針決定で遷移が変わると参照が古くなるため、追従の対象に加える必要がある。
+      schema とテスト、`pjr-rulebook.md`、`register-operation-guide.md` とする。関係する仕様は
+      [[bdd-register-entry|業務データ辞書（登録項目個票）]]、[[cdt-register-type|分類一覧（登録項目の種別）]]、[[cdfd-register|register 系のプロセスグループ別
+      CDFD]]（遷移 ID を参照する）、[[bac-task-completion|業務受入条件（タスクの評価と完了）]] とする。
+    quote: 関係する仕様は [[bdd-register-entry|業務データ辞書（登録項目個票）]]
+    message: 関係する仕様に、状態と各操作の用語が本書を出典とする `gl-register` がない。実際に `note` の終了の説明が古いまま残っているため、状態・遷移を変えるときの追従対象に加える必要がある。
+    message_ja: 関係する仕様に、状態と各操作の用語が本書を出典とする `gl-register` がない。実際に `note` の終了の説明が古いまま残っているため、状態・遷移を変えるときの追従対象に加える必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F010
     severity: minor
     rule: vp-dev-testability
-    line: 228
+    line: 242
     anchor: >-
       `register build` は個票 ID とファイル名の対応・一意性、派生元・依存関係、外部 event の検証を呼び出す整合検査として接続する。コマンドの許可・拒否とフィールド更新は
-      `tests/src/register/` の `transition-commands.test.ts`・`work-table.test.ts`・`history.test.ts`、記録の形は
+      `tests/src/register/` の `commands.test.ts`・`register.test.ts`・`work-table.test.ts`・`history.test.ts`、記録の形は
       `register-item-frontmatter.schema.yaml` と `register-events.schema.yaml` で確かめる。全 T-ID との対応は未照合である。
-    quote: "`transition-commands.test.ts`"
+    quote: コマンドの許可・拒否とフィールド更新は `tests/src/register/`
     message: >-
-      コマンドの許可・拒否とフィールド更新の確認先に `transition-commands.test.ts` を挙げているが、このテストは `—id` の収集と重複の検査しか行わない。close・wait・reopen
-      の更新と拒否を検証する `commands.test.ts` を示し、実行するコマンドも併記する必要がある。
+      コマンドの許可・拒否を確かめるテストファイルと schema は挙げているが、それらを実行するコマンドがない。`npm run test:unit` と `npm run validate:schema`
+      のように、実行するコマンドと合格の条件を併記する必要がある。
     message_ja: >-
-      コマンドの許可・拒否とフィールド更新の確認先に `transition-commands.test.ts` を挙げているが、このテストは `—id` の収集と重複の検査しか行わない。close・wait・reopen
-      の更新と拒否を検証する `commands.test.ts` を示し、実行するコマンドも併記する必要がある。
+      コマンドの許可・拒否を確かめるテストファイルと schema は挙げているが、それらを実行するコマンドがない。`npm run test:unit` と `npm run validate:schema`
+      のように、実行するコマンドと合格の条件を併記する必要がある。
     cause:
       type: document
-  - id: F015
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 11
-    anchor: "- 対象: 登録簿の一項目一ファイルの個票で管理する登録項目（`epic`、`todo`、`question`、`risk`、`issue`、`change-request`、`decision`、`note`）"
-    quote: "`change-request`、`decision`、`note`）"
-    message: >-
-      カタログの done_criteria は状態・遷移・条件が正確に定義されることと、状態管理実装の参照として使えることを求める。しかし `handoff` の状態と遷移の制限がないため、DC-001 と DC-005
-      を満たさない。対象と条件を補う必要がある。
-    message_ja: >-
-      カタログの done_criteria は状態・遷移・条件が正確に定義されることと、状態管理実装の参照として使えることを求める。しかし `handoff` の状態と遷移の制限がないため、DC-001 と DC-005
-      を満たさない。対象と条件を補う必要がある。
-    cause:
-      type: document
-  - id: F016
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 66
-    anchor: "| `note`           | 項目 owner・レビュー担当   | 記録を更新し、使い終わったら完了、必要なら再開     | 個票と commit    |"
-    quote: 記録を更新し、使い終わったら完了、必要なら再開
-    message: >-
-      type 別の審査・承認表が `note` で終わり、`handoff` の行がない。共通条件はこの表の承認者を満たすことを求めるため、`handoff`
-      の完了と再開は誰が何を確認すれば成立するか判定できない。受け取った主体、終了の判断、証跡の行を加える必要がある。
-    message_ja: >-
-      type 別の審査・承認表が `note` で終わり、`handoff` の行がない。共通条件はこの表の承認者を満たすことを求めるため、`handoff`
-      の完了と再開は誰が何を確認すれば成立するか判定できない。受け取った主体、終了の判断、証跡の行を加える必要がある。
-    cause:
-      type: document
-  - id: F017
+  - id: F011
     severity: minor
-    rule: vp-ux-readability
-    line: 218
-    anchor: >-
-      `note` の着手・待機・審査も CLI は拒否しない。業務図にない起票済み・待機中から審査待ち、審査待ちから対応中への直接変更も受け付けるが、採否は `M-01`
-      の判断待ちとする。`start`・`wait`・`review` は活動中のどの状態からも受け付け、現在と同じ状態の指定も受け付ける。同じ状態の指定や通常のフィールド更新は業務状態の変化を増やさないため、`note`
-      の継続記録を表す `T-02` を除き自己遷移として列挙しない。活動中から起票済みへ戻す操作、終端から別の終端への直接変更は定義しない。終端の状態変更には再開を先に行う。現行 CLI と業務上の制限が異なる点は `M-01`
-      に残す。
-    quote: "`note` の着手・待機・審査も CLI は拒否しない"
+    rule: vp-qe-omissions-consistency
+    line: 13
+    anchor: "- 到達点: 完了・決定済み・却下・延期。いずれも再評価のため再開できる状態として管理を続け、ライフサイクルを閉じないため終了点は置かない。本書の全図を通して、出力遷移のない継続状態はない"
+    quote: いずれも再評価のため再開できる状態として管理を続け
     message: >-
-      一段落に、`note` の拒否漏れ、図にない直接変更、同じ状態の指定、自己遷移を列挙しない理由、定義しない遷移、`M-01` への委譲が詰まっており、許可と禁止を拾いにくい。CLI
-      が受け付ける差異と、定義しない遷移を箇条書きに分ける必要がある。
+      到達点は、完了を含む終端を「いずれも再評価のため再開できる」とするが、共通条件は `handoff` を `T-43` だけに限り、再開を認めていない。`handoff` の完了は再開しない例外であることと、再開の採否が
+      `M-01` の判断待ちであることを補う必要がある。
     message_ja: >-
-      一段落に、`note` の拒否漏れ、図にない直接変更、同じ状態の指定、自己遷移を列挙しない理由、定義しない遷移、`M-01` への委譲が詰まっており、許可と禁止を拾いにくい。CLI
-      が受け付ける差異と、定義しない遷移を箇条書きに分ける必要がある。
+      到達点は、完了を含む終端を「いずれも再評価のため再開できる」とするが、共通条件は `handoff` を `T-43` だけに限り、再開を認めていない。`handoff` の完了は再開しない例外であることと、再開の採否が
+      `M-01` の判断待ちであることを補う必要がある。
     cause:
       type: document
 previous_findings:
-  shown: 10
-  restated: 0
+  shown: 15
+  restated: 2
   dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-001:
-      - BA
-    DC-005:
-      - DEV
   detail_ref: stsd-register-entry-grade-criteria
 size_metrics:
-  characters: 13546
+  characters: 14118
   sample: specdojo:stsd-sample
   sample_characters: 3184
-  sample_ratio: 4.25
-  operations_characters: 3414
-  operations_ratio: 0.25
+  sample_ratio: 4.43
+  previous_characters: 13546
+  growth_ratio: 1.04
+  operations_characters: 3639
+  operations_ratio: 0.26

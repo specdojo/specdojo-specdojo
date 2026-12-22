@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/product/030-architecture/020-infrastructure/tsd-in
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 84
-graded_at: "2026-12-21T22:35:23.438Z"
+score: 86
+graded_at: "2026-12-22T00:08:11.277Z"
 graded_by: opus-review-executor
-content_hash: 3d74301f7a4c0b43da28a0d58696c7a58d0dd60910972604a9b6c3ca9e0fd668
+content_hash: a5d8404750423540380da6782598cd5205f0692f91493adb46deae2858033463
 source_hashes:
   catalog-entry: e78ad55f23ff4f9a502d6f215ec1cb5c04e0338b4ade6f5079c516f4bb58f232
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -32,9 +32,9 @@ categories:
   usability:
     score: 94
   implementation:
-    score: 88
+    score: 100
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -73,14 +73,14 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-done-criteria:
     level: 2
     score: 50
@@ -117,15 +117,17 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 4
-  minor: 7
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: major
     rule: vp-po-decision-readiness
-    line: 39
-    anchor: "## 2. 補足"
-    quote: "## 2. 補足"
+    line: 46
+    anchor: >-
+      - 選定理由は登録簿の `decision` の項目に残す。ローカル LLM の基盤を Ollama とした理由は [[prj-0001:pjr-0zas-local-llm-consolidation]]
+      を参照。ほかの技術には選定時の記録がないものがあり、一覧は今の採用の事実だけを示す。
+    quote: ほかの技術には選定時の記録がないものがあり
     message: 各技術の選定理由、前提・制約、未決事項、影響範囲が示されておらず、PO が技術スタック選定を承認できません。
     message_ja: 各技術の選定理由、前提・制約、未決事項、影響範囲が示されておらず、PO が技術スタック選定を承認できません。
     cause:
@@ -143,11 +145,11 @@ findings:
   - id: F003
     severity: major
     rule: vp-ba-requirements-completeness
-    line: 9
+    line: 46
     anchor: >-
-      | 言語                 | TypeScript                             | 6.x（CLI）           | 必須           |
-      CLI・ドキュメント生成ツールの実装言語                                    |
-    quote: CLI・ドキュメント生成ツールの実装言語
+      - 選定理由は登録簿の `decision` の項目に残す。ローカル LLM の基盤を Ollama とした理由は [[prj-0001:pjr-0zas-local-llm-consolidation]]
+      を参照。ほかの技術には選定時の記録がないものがあり、一覧は今の採用の事実だけを示す。
+    quote: 選定理由は登録簿の `decision` の項目に残す。
     message: 採用技術ごとの選定理由と、対応する業務要件・制約・受入条件がなく、業務要件との整合を確認できません。
     message_ja: 採用技術ごとの選定理由と、対応する業務要件・制約・受入条件がなく、業務要件との整合を確認できません。
     cause:
@@ -155,116 +157,88 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 30
+    line: 20
     anchor: >-
-      | パッケージ配信       | npm (npmjs.com)                        | サービス             | 必須           | CLI
-      と文書サイトの独立パッケージ公開・配布                               |
-    quote: CLI と文書サイトの独立パッケージ公開・配布
+      | コードフォーマット   | Prettier                               | 3.x（CLI）               | 開発           |
+      Markdown・TypeScript のフォーマット統一                                  |
+    quote: Markdown・TypeScript のフォーマット統一
     message: >-
-      本文は npm の配信対象を「CLI と文書サイトの独立パッケージ」としますが、`packages/docs-lint/package.json` は `@specdojo/docs-lint` を `private:
-      false`・`publishConfig.access: public` で定義し、公開用の `.github/workflows/publish-docs-lint.yml`
-      もあります。`publish-update.yml` を持つ `@specdojo/update` も含め、配信対象の記述を実際の公開パッケージに合わせる必要があります。
+      本文は Prettier の適用範囲を「開発」としますが、specdojo-cli の `package.json` は `prettier` を `devDependencies` ではなく `dependencies`
+      に置き、`src/shared/markdown-format.ts` や `src/trace/specs-generate.ts` が実行時に import しています。CLI
+      の実行にも必須であることを適用範囲と担当責務に反映する必要があります。
     message_ja: >-
-      本文は npm の配信対象を「CLI と文書サイトの独立パッケージ」としますが、`packages/docs-lint/package.json` は `@specdojo/docs-lint` を `private:
-      false`・`publishConfig.access: public` で定義し、公開用の `.github/workflows/publish-docs-lint.yml`
-      もあります。`publish-update.yml` を持つ `@specdojo/update` も含め、配信対象の記述を実際の公開パッケージに合わせる必要があります。
+      本文は Prettier の適用範囲を「開発」としますが、specdojo-cli の `package.json` は `prettier` を `devDependencies` ではなく `dependencies`
+      に置き、`src/shared/markdown-format.ts` や `src/trace/specs-generate.ts` が実行時に import しています。CLI
+      の実行にも必須であることを適用範囲と担当責務に反映する必要があります。
     cause:
       type: document
   - id: F005
     severity: minor
     rule: vp-arc-technical-constraints
-    line: 32
-    anchor: 「版・正本」の括弧は、版の範囲を決めるファイルを示す。解決済みの版と依存の `license` は `package-lock.json` を正とする。
-    quote: 解決済みの版と依存の `license` は `package-lock.json` を正とする。
+    line: 36
+    anchor: "- lock: `package-lock.json`。ESLint は直接の依存に書かず、typescript-eslint の peer 依存として入る。"
+    quote: "- lock: `package-lock.json`。"
     message: >-
-      ライセンスの正本を `package-lock.json` だけとしているため、npm 依存ではない D2・Ollama・oMLX・agent CLI・Tailscale・Amphetamine
-      のライセンスや利用条件をどこで確認するかが分かりません。これらの確認先を示す必要があります。
+      解決済みの版と `license` の正本を `package-lock.json` とだけ示していますが、ルートの同ファイルに VitePress と Mermaid CLI
+      は含まれず、`packages/docs-site/package-lock.json` にあります。この 2 つの版とライセンスを確認できるよう、パッケージごとの lockfile を正本に加える必要があります。
     message_ja: >-
-      ライセンスの正本を `package-lock.json` だけとしているため、npm 依存ではない D2・Ollama・oMLX・agent CLI・Tailscale・Amphetamine
-      のライセンスや利用条件をどこで確認するかが分かりません。これらの確認先を示す必要があります。
+      解決済みの版と `license` の正本を `package-lock.json` とだけ示していますが、ルートの同ファイルに VitePress と Mermaid CLI
+      は含まれず、`packages/docs-site/package-lock.json` にあります。この 2 つの版とライセンスを確認できるよう、パッケージごとの lockfile を正本に加える必要があります。
     cause:
       type: document
   - id: F006
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 16
-    anchor: >-
-      | 静的解析             | ESLint + typescript-eslint             | CLI                  | 開発           | TypeScript
-      の規約チェック                                                |
-    quote: ESLint + typescript-eslint
-    message: >-
-      ESLint の行は版を示さず、正本を `CLI`（`package.json`）としていますが、`package.json` に `eslint` の直接依存はなく、`package-lock.json` に peer
-      依存として 10.15.0 があるだけです。示された正本から ESLint の版を確認できないため、版の範囲と実際の確認先を書く必要があります。
-    message_ja: >-
-      ESLint の行は版を示さず、正本を `CLI`（`package.json`）としていますが、`package.json` に `eslint` の直接依存はなく、`package-lock.json` に peer
-      依存として 10.15.0 があるだけです。示された正本から ESLint の版を確認できないため、版の範囲と実際の確認先を書く必要があります。
-    cause:
-      type: document
-  - id: F007
-    severity: minor
-    rule: vp-dev-testability
-    line: 46
-    anchor: "- テストと検査の実行条件は `.github/workflows/ci.yml` を正とする。"
-    quote: テストと検査の実行条件は `.github/workflows/ci.yml` を正とする。
-    message: >-
-      検査の実行条件の正本を `ci.yml` だけとしていますが、同ファイルは markdownlint・remark・Prettier・commitlint を実行しません。一覧に載るこれらの検査は `package.json`
-      の scripts など別の場所で定義されているため、変更後の確認方法へ進めるよう参照先を加える必要があります。
-    message_ja: >-
-      検査の実行条件の正本を `ci.yml` だけとしていますが、同ファイルは markdownlint・remark・Prettier・commitlint を実行しません。一覧に載るこれらの検査は `package.json`
-      の scripts など別の場所で定義されているため、変更後の確認方法へ進めるよう参照先を加える必要があります。
-    cause:
-      type: document
-  - id: F008
     severity: major
     rule: vp-qe-done-criteria
-    line: 39
-    anchor: "## 2. 補足"
-    quote: "## 2. 補足"
+    line: 46
+    anchor: >-
+      - 選定理由は登録簿の `decision` の項目に残す。ローカル LLM の基盤を Ollama とした理由は [[prj-0001:pjr-0zas-local-llm-consolidation]]
+      を参照。ほかの技術には選定時の記録がないものがあり、一覧は今の採用の事実だけを示す。
+    quote: 一覧は今の採用の事実だけを示す
     message: DC-001 が要求する採用技術の選定理由と業務要件との整合、および DC-002 が要求する選定を承認するための判断根拠が本文にも参照先にもなく、2件の完了条件が未充足です。未充足であることも明示されていません。
     message_ja: DC-001 が要求する採用技術の選定理由と業務要件との整合、および DC-002 が要求する選定を承認するための判断根拠が本文にも参照先にもなく、2件の完了条件が未充足です。未充足であることも明示されていません。
     cause:
       type: document
-  - id: F009
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 7
-    anchor: >-
-      | 区分                 | 採用技術                               | 版・正本             | 適用範囲       |
-      担当責務                                                                 |
-    quote: "| 区分"
+    line: 3
+    anchor: SpecDojo が採用する技術の一覧。各技術の担当責務を明示し、設計・実装・運用における前提条件として扱う。
+    quote: SpecDojo が採用する技術の一覧。
     message: >-
-      `ifd-specdojo` が今の構成とし、`tsd-home-mac-dev-server` が主作業環境とする devcontainer と、その実行に使う Docker が一覧にありません。本文も D2 の版の正本に
-      `.devcontainer/install-d2.sh` を挙げているため、開発の実行基盤として区分・正本・適用範囲を加える必要があります。
+      rulebook は冒頭で対象システムと対象範囲を示すことを求めますが、本文は「SpecDojo が採用する技術」とだけ述べています。版の正本は specdojo-cli と開発コンテナに限られ、別リポジトリの VS Code
+      拡張（specdojo-vscode）などを含むかが分からないため、対象と対象外のプロダクトを明示する必要があります。
     message_ja: >-
-      `ifd-specdojo` が今の構成とし、`tsd-home-mac-dev-server` が主作業環境とする devcontainer と、その実行に使う Docker が一覧にありません。本文も D2 の版の正本に
-      `.devcontainer/install-d2.sh` を挙げているため、開発の実行基盤として区分・正本・適用範囲を加える必要があります。
+      rulebook は冒頭で対象システムと対象範囲を示すことを求めますが、本文は「SpecDojo が採用する技術」とだけ述べています。版の正本は specdojo-cli と開発コンテナに限られ、別リポジトリの VS Code
+      拡張（specdojo-vscode）などを含むかが分からないため、対象と対象外のプロダクトを明示する必要があります。
     cause:
       type: document
-  - id: F010
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
-    line: 29
+    line: 21
     anchor: >-
-      | 文書のサイトの公開   | onamae.com + Cloudflare + GitHub Pages | サービス             | 文書サイト     | `specdojo.org` の登録・DNS
-      と公開の入口・2 つの文書のサイトの origin     |
-    quote: 文書のサイトの公開
-    message: 同じ対象を「文書のサイト」「文書サイト」「ドキュメントサイト」の3通りで呼んでおり、区分と適用範囲の対応が読み取りにくくなっています。適用範囲の値である「文書サイト」などに統一する必要があります。
-    message_ja: 同じ対象を「文書のサイト」「文書サイト」「ドキュメントサイト」の3通りで呼んでおり、区分と適用範囲の対応が読み取りにくくなっています。適用範囲の値である「文書サイト」などに統一する必要があります。
+      | ドキュメントサイト   | VitePress                              | 1.x（site）              | 文書サイト     | 仕様書・設計書の HTML
+      ドキュメントビルド・配信                           |
+    quote: "| ドキュメントサイト"
+    message: 区分名だけが「ドキュメントサイト」で、同じ行の適用範囲と公開・配信の行は「文書サイト」です。同じ対象を指すと分かるよう「文書サイト」に統一する必要があります。
+    message_ja: 区分名だけが「ドキュメントサイト」で、同じ行の適用範囲と公開・配信の行は「文書サイト」です。同じ対象を指すと分かるよう「文書サイト」に統一する必要があります。
     cause:
       type: document
-  - id: F011
+  - id: F009
     severity: minor
     rule: vp-ops-release-readiness
-    line: 39
-    anchor: "## 2. 補足"
-    quote: "## 2. 補足"
+    line: 46
+    anchor: >-
+      - 選定理由は登録簿の `decision` の項目に残す。ローカル LLM の基盤を Ollama とした理由は [[prj-0001:pjr-0zas-local-llm-consolidation]]
+      を参照。ほかの技術には選定時の記録がないものがあり、一覧は今の採用の事実だけを示す。
+    quote: ほかの技術には選定時の記録がないものがあり
     message: 選定理由の記録が見つかっていないという未解決事項が `_UNDECIDED_` や `_TODO_` で示されておらず、`ready` にする前に何を解消すべきかを本文から判断できません。
     message_ja: 選定理由の記録が見つかっていないという未解決事項が `_UNDECIDED_` や `_TODO_` で示されておらず、`ready` にする前に何を解消すべきかを本文から判断できません。
     cause:
       type: document
 previous_findings:
-  shown: 15
-  restated: 3
+  shown: 11
+  restated: 5
   dropped: 0
 done_criteria:
   satisfied: 3
@@ -276,9 +250,11 @@ done_criteria:
       - PO
   detail_ref: tsd-index-grade-criteria
 size_metrics:
-  characters: 2404
+  characters: 2976
   sample: specdojo:tsd-index-sample
   sample_characters: 2420
-  sample_ratio: 0.99
+  sample_ratio: 1.23
+  previous_characters: 2404
+  growth_ratio: 1.24
   operations_characters: 0
   operations_ratio: 0

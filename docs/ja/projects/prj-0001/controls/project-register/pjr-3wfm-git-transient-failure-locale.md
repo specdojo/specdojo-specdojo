@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T13:55:08Z"
@@ -53,8 +53,17 @@ src/shared/git.ts の isGitDubiousOwnership と isGitNotRepositoryWithGitMetadat
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 解決内容: `cli:src/shared/git.ts` の `gitResult` と `gitResultAsync` が、共通の `gitEnvironment()` の後、`extraEnv` の前に `LANGUAGE=C` を足して git を起動するようにした。`LC_ALL`・`LC_CTYPE`・`LANG`、`gitEnvironment()`、判定の正規表現は変えていない。
+- 他の起動の調査: `isGitDubiousOwnership`・`isGitNotRepositoryWithGitMetadata`・`transientGitFailureReason` と、それを使う `runGitWithTransientRetry`・`runGitWithTransientRetryAsync` を `cli:src` で検索した。使う箇所は `src/shared/git.ts` の中だけで、`src/exec/worktree.ts` は再公開のみである。`gitResult`・`gitResultAsync` を通らずにこれらの判定を使う git の起動は無い。
+- 確認結果: `cli:tests/src/shared/git.test.ts` に、翻訳を持つ模擬の `git` を使うテストを足した。同期版と非同期版の再試行の 2 件は、直す前のコードで落ち（終了コード 128）、直した後に通った。`LC_ALL`・`LC_CTYPE`・`LANG` が変わらないことと、`extraEnv` の `LANGUAGE` が最後に効くことも確かめた。再試行の待ちはテストの中でなくした。ESLint・typecheck・全件のテストは親の検証で確かめる。
+- 再発防止策: 上のテストが、git に渡す表示の言語の環境が変わったことを検出する。
+- 残る影響: `LANGUAGE=C` は git が起動する hook にも引き継がれるため、`gitResult`・`gitResultAsync` で動く hook の表示も、`LANGUAGE` に従うものは英語になる。文字の扱いは変わらない。
+
+CHANGELOG に書く事項:
+
+- 区分: 不具合修正
+- 文案: 「git の表示が英語以外の環境で、git の一時的な失敗（dubious ownership・not a git repository）を見分けられず、再試行せずに失敗する問題を直しました。SpecDojo が再試行付きで起動する git の表示は英語になります。日本語のファイル名などの文字の扱いは変わりません（PJR-3WFM）。」
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 起票の元: [[prj-0001:pjr-19e6-modeline-migrate-git-probe-locale]]

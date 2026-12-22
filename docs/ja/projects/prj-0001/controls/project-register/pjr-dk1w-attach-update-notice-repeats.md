@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T02:56:47Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T14:08:34Z"
+  conclusion: PJR-WHMM の直しで解決した。起きていたのは直す前のコードで動く attach だった
   derived_from:
     - PJR-F1WQ
 ---
@@ -48,7 +50,10 @@ orchestrator attach（12/20 起動の pid 1398045）が、0.19.1 から 0.19.1 �
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 解決内容: PJR-WHMM の直しと同じ原因だった。起きていた attach は 12/20 に起動した、直す前のコードである。この項目での追加の変更は無い。
+- 確認結果（2026-12-22）: attach を cli develop の開発版で 22:43 に起動し直した。22:54 に PJR-19E6 の取り込みで dist が作り直されると、22:55:36 に通知が 1 回だけ入った。その後 5 回の応答を挟んでも同じ通知は来ず、23:07 の状態ファイルは `last_injected_at` が 22:55:36 のまま、`waiting` は null だった。
+- 再発防止: PJR-WHMM で足した単体テストが、同じビルドの更新を 1 回だけ知らせることを確かめる。
+- 残課題: 0.19.1 までの版で動く attach では起きる。0.19.2 に上げて起動し直すと直る。
 
 ## 6. 関連ドキュメント
 

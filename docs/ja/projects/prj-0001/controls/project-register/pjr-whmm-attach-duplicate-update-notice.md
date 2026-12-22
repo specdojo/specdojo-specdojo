@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-whmm-attach-duplicate-update-notice
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T10:03:27Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T14:07:40Z"
+  conclusion: 同じビルドの更新を 1 回だけ知らせるようにした。本物の attach でも 1 回だけだった
 ---
 
 # PJR-WHMM attach が同じビルドの更新の通知を何度も入れる

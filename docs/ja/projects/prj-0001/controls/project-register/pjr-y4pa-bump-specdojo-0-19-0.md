@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: specdojo-orchestrator
   registered_at: "2026-12-19T14:11:31Z"
+  completed_at: "2026-12-22T14:06:14Z"
+  conclusion: specdojo の依存を 0.19.0（その後 0.19.1）に上げ、prj-0000 の仮の .gitkeep を外した。文書サイトのビルドも通っている
   derived_from:
     - PJR-556R
   depends_on:
@@ -44,12 +46,15 @@ specdojo:
 | 1   | `@specdojo/update` で 0.19.0 に上げる          | specdojo-orchestrator | done | feature の 0e6073c4e。specdojo 0.19.0・docs-site 0.12.0                                                               |
 | 2   | 配った写しを確かめる                           | specdojo-orchestrator | done | 768972a31 で古いだけの写し 16 件を 0.19.0 にそろえた。手を加えた settings・opencode・copilot の雛形など 10 件は残した |
 | 3   | prj-0000 の仮の `.gitkeep` を外して build する | specdojo-orchestrator | done | 0e6073c4e で外し、引数なしの build が prj-0000 を飛ばして通った                                                       |
-| 4   | doctor・pre-commit・docs:build を確かめる      | specdojo-orchestrator | open | doctor は配った写しの 1 件だけ。pre-commit は通過。文書サイトのビルドは PJR-6CEY で止まるため、直した後に確かめる     |
+| 4   | doctor・pre-commit・docs:build を確かめる      | specdojo-orchestrator | done | 文書サイトのビルドは publish-project-docs の Actions（0.19.1、2 回成功）で確かめた                                    |
 | 5   | develop へ取り込む                             | indie                 | done | indie の承認で 105603698 に取り込んだ                                                                                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: `@specdojo/update` で specdojo を 0.19.0 に上げ、配った写しを確かめ、prj-0000 の仮の `.gitkeep` を外して develop に取り込んだ（105603698）。その後、51cfccd29 で 0.19.1 に上げている。
+- 確認結果（2026-12-22）: 文書サイトのビルドは、GitHub Actions の `publish-project-docs.yml` で確かめた。0.19.1 に上げた後の develop（3f4434403）で、2026-12-21 と 2026-12-22 の 2 回とも成功した（<https://github.com/specdojo/specdojo-specdojo/actions/runs/50813215128>、<https://github.com/specdojo/specdojo-specdojo/actions/runs/50939935886>）。`docs/ja/projects/prj-0000` に git で管理しているファイルは無く、`npx specdojo doctor` に `[!!]` は出ない。
+- 完了条件との違い: 完了条件の `npm run docs:build` は、このリポジトリに無い script である。同じ組み立てを行う上の workflow のビルドで代えた。
+- 残課題: なし。
 
 ## 6. 関連ドキュメント
 

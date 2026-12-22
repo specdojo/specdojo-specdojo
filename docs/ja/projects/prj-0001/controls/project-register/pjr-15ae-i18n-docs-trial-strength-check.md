@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-15ae-i18n-docs-trial-strength-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T04:29:25Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T04:40:11Z"
+  conclusion: 試しの訳の rulebook 3 件と recipe 1 件を、訳した opus と別の sol が全文 1 文ずつ原文と突き合わせ、強さや条件の食い違い 5 か所を直した。
   derived_from:
     - PJR-BZSG
 ---

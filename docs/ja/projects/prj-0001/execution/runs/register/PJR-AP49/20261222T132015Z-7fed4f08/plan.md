@@ -72,4 +72,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 親の検証の統合テスト（`tests/src/devcontainer/kill-stale-vscode.integration.test.ts`）が 4 件とも落ちた。`--list` の出力がコマンド行を途中で切るため、`server-main.js` が出力に現れず、テストの 168 行目の `toContain("server-main.js")` が失敗する。`--list` の表示を切らないように直すか、テストを PID など表示が切れない値で確かめる形に直す。このテストは数秒で終わるので、`npx vitest run --config vitest.integration.config.ts tests/src/devcontainer/kill-stale-vscode.integration.test.ts` を自分で流して通ることを確かめる。
 
+## 再開の指示（2026-12-22T13:36:21.679Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが作業ツリーで `npx vitest run --config vitest.integration.config.ts tests/src/devcontainer/kill-stale-vscode.integration.test.ts` を流し、4 件とも通った（2026-12-22）。この統合テストは sandbox では動かないので、自分では流さず、親の検証に任せる。報告の validations には載せない。今の変更のまま complete として報告する。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

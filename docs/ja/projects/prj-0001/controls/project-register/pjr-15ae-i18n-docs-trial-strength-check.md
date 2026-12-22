@@ -29,7 +29,12 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-BZSG で訳した英語版のうち、規則を定める 4 件（`cli:docs/en/specdojo/rulebooks/cdfd-rulebook.md`・`sch-rulebook.md`・`sld-rulebook.md` と `cli:docs/en/specdojo/recipes/cdfd-recipe.md`）を、原文（`cli:docs/ja/specdojo/` の同じパス）と 1 文ずつ突き合わせる。
+- 確かめるのは、必須・禁止・推奨・任意の強さが原文と同じか（`translation-standard` の規則の強さの訳し方に従っているか）、条件・例外・数値・対象の範囲が抜けたり足されたりしていないか。
+- 食い違いは英語版を直す。原文は変えない。直した箇所と、直さなかった判断を、文書ごとの表で対応結果に書く（原文の文、訳、判定、直した訳）。
+- 構造の検査（`translation-structure`）が直した後も error 0 件で通ることを、`cli:tests/docs/specdojo/translations.test.ts` で確かめる。
+- 範囲の外の文書と、保護された設定は変えない。`CHANGELOG.md` は変えない。
+- 整形・lint を流す。全件のテストは報告の validations に載せない（`not_run` も、決まった理由のない `not_applicable` も、runner が失敗と扱う）。
 
 ## 4. 作業内容
 

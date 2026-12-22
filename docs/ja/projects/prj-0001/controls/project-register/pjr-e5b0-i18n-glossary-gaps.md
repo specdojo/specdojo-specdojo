@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-e5b0-i18n-glossary-gaps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T16:12:23Z"
+  completed_at: "2026-12-22T16:39:09Z"
+  conclusion: ready の文書と型から用語集に無い 453 語を洗い出し、英訳と定義を足した。訳が分かれる約 45 語は、indie が確かめる一覧にした。
   derived_from:
     - PJR-CYHR
 ---

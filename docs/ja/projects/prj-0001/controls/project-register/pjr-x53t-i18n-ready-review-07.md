@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-x53t-i18n-ready-review-07
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T16:29:15Z"
+  completed_at: "2026-12-22T20:27:13Z"
+  conclusion: 第 07 組の英語版を Codex が原文と突き合わせて直し、feature/v0.20.0-i18n に入った。
   derived_from:
     - PJR-CYHR
 ---

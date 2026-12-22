@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T02:56:47Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T14:08:34Z"
+  conclusion: PJR-WHMM の直しで解決した。起きていたのは直す前のコードで動く attach だった
   derived_from:
     - PJR-F1WQ
 ---

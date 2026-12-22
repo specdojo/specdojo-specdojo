@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-F5YD/20261222T000406Z-22852fc3/plan.md
   started_at: "2026-12-22T00:04:17.395Z"
-  completed_at: "2026-12-22T00:16:21.920Z"
+  completed_at: "2026-12-22T00:19:21.674Z"
   agent: opus-executor
-  block_reason: "executor validation failed or not run: npm --prefix cli test"
+  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> sol-executor at 2026-12-22T00:18:49.625Z"
 ---
 
 # Edit Result

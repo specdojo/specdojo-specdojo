@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -57,14 +57,44 @@ cli の `feature/v0.20.0-i18n` で直す。日本語の原文のうち直して�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                                                           |
+| --- | -------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | 用語集と完成例の用語集に訳を入れる           | DEV  | done | `gl-kata.yaml`・`gl-sample.yaml`。`gl-register.yaml` と `gl-execution.yaml` は元から合っていたので変えていない |
+| 2   | 翻訳標準に決まりを足す                       | DEV  | done | 今ある決まりと重なるものは、そこへ例を足した                                                                   |
+| 3   | 訳した文書を原文と照らして直す               | DEV  | done | `cli:docs/en/`                                                                                                 |
+| 4   | 整形・用語集の構造の確認と、残りの検索をする | DEV  | done | 翻訳の構造と登録簿の英語の表示のテストは通った。リポジトリ全体の lint は親の検証で確かめる                     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+用語集・完成例の用語集・翻訳標準に訳と決まりを入れ、`cli:docs/en/` の文書に当てた。一つの文書を複数の語で数えている。
+
+| 語・決まり                                 | 直した文書 | 残した箇所と理由                                                                                                                                                                                           |
+| ------------------------------------------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 引き継ぎ（handoff）                        | 32 件      | 物・情報の引渡しや受け渡しを指す handover / hand over は残した（CDFD・SF の各文書、`bds-rulebook`、`tsd-recipe` など）。未決事項を登録簿へ引き継ぐ carry over、受け手から見た take over / inherit も残した |
+| 引渡し（handover）                         | 1 件       | `ifx-index-rulebook` の見出しは原文が引渡しなので、handoff から handover へ直した                                                                                                                          |
+| 店舗（shop）                               | 15 件      | 販売控えの store copy を shop copy にした。データストアの store、動詞の store、`store-config.yaml` などの識別子は残した                                                                                    |
+| 来店客（visitor）                          | 3 件       | なし。customer は顧客の訳として残した                                                                                                                                                                      |
+| 退避（move aside / backup）                | 8 件       | 外部の媒体へ写しを取る箇所の backup と、処理を切り替える意味の fall back は残した                                                                                                                          |
+| 責任配置（assignment of responsibilities） | 2 件       | なし。`cpd-rulebook` の「責務の配置」は置き場所の意味なので、where each responsibility is placed に直した（別に 1 件）                                                                                     |
+| 逸脱のトリガー（deviation trigger）        | 3 件       | なし                                                                                                                                                                                                       |
+| 入口（entry point）                        | 2 件       | 「変更の入口」の where to start a change と、出口と対になる entry は残した                                                                                                                                 |
+| 対象者（affected people）                  | 0 件       | 事故の影響を受ける人は元から affected people、情報を伝える相手は intended audience だった                                                                                                                  |
+| 必須（for which fields are required）      | 2 件       | なし                                                                                                                                                                                                       |
+| 追加・削除・変更（add / remove / change）  | 0 件       | 削除を reduce にした箇所は無かった。残る reduce は原文が縮小・削減・減少のもの                                                                                                                             |
+| 原文に無い具体化                           | 1 件       | `sld-sample` の再起動に補っていた tablet を外した。ほかの tablet は原文がタブレットのもの                                                                                                                  |
+| 疑問詞が重なる文                           | 15 件      | when が「〜とき」の意味の文と、疑問詞が 2 つの文は残した                                                                                                                                                   |
+| 陥りやすい誤り（It is easy to …）          | 10 件      | easily missed など誤りだと読める言い方と、よい意味の easy は残した                                                                                                                                         |
+| 完成条件（done criteria）                  | 1 件       | なし                                                                                                                                                                                                       |
+
+- `required status`・`evacuat`・`trigger of deviation`・`placement of responsibilit` の検索は 0 件である。
+- 見出しを変えた箇所について、その名前を挙げている英語の文書に古い文字列が残っていないことを検索で確かめた。
+- 用語集の「退避」の `tm-kata-evacuation` は、訳ではなく安定した ID なので変えていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-cyhr-i18n-docs-and-kata]]
+- [[prj-0001:pjr-g3ad-i18n-ready-review-01]]
+- [[prj-0001:pjr-2ptp-i18n-ready-review-12]]
+- [[specdojo:translation-standard]]
+- [[specdojo:gl-sample]]
+- 用語集の本体: `cli:docs/ja/product/010-business-specs/060-glossary/gl-kata.yaml`（ID は `gl-kata`）

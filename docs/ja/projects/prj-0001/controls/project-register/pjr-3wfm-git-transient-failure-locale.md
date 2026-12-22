@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-3wfm-git-transient-failure-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T13:55:08Z"
+  completed_at: "2026-12-22T14:10:09Z"
+  conclusion: 再試行付きで起動する git に LANGUAGE=C を渡し、git の表示が英語以外でも一時的な失敗を見分けて再試行するようにした
   derived_from:
     - PJR-19E6
 ---

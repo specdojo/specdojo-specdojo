@@ -45,14 +45,49 @@ cli の `feature/v0.20.0-i18n` の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                          | 担当     | 状態 | メモ                                             |
+| --- | ----------------------------- | -------- | ---- | ------------------------------------------------ |
+| 1   | `exec-config-guide` の英訳    | executor | done | 原文の `source_hash` を記録し、`status` は draft |
+| 2   | `exec-worktree-guide` の英訳  | executor | done | 同上                                             |
+| 3   | 構造の検査・整形・lint の確認 | executor | done | 用語の warning の一覧は未確認（対応結果を参照）  |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 成果物: `cli:docs/en/specdojo/guides/exec-config-guide.md` と `cli:docs/en/specdojo/guides/exec-worktree-guide.md` を新しく作った。日本語は残っていない。
+- 検査: `translations.test.ts`、Prettier、markdownlint が通った。`specdojo-docs-lint translation-structure` は executor の権限で動かせず、用語の warning の一覧は見ていない。
+- 既存の英語版が引用している見出し（“Difficulty routing of register”、“Policy for passing evidence and logs”、“Distribution and scaffolding of provider settings”、“Two-part structure of the agent rosters and migration”、“merge”）は、同じ文字列にした。
+
+用語集に無く、訳して使った語は次のとおり。
+
+| 語           | 訳                   | 場所                                                          |
+| ------------ | -------------------- | ------------------------------------------------------------- |
+| 分割コマンド | split commands       | `exec-worktree-guide` の全体                                  |
+| 実体         | entity               | `exec-config-guide` の “Defining agents” と、名簿の移行の章   |
+| 合流         | join                 | `exec-config-guide` の “Settings for the whole run” など      |
+| 枠           | slot                 | 同上                                                          |
+| 手当て       | remedy               | `exec-config-guide` の “Remedies of the watch”                |
+| 止まり       | stop                 | 同上と “Diagnosing stops that need a decision”                |
+| 無人実行     | unattended execution | `exec-config-guide` の権限の章                                |
+| 秘匿処理     | masking              | `exec-config-guide` の “Policy for passing evidence and logs” |
+| 合成コマンド | composite command    | `exec-config-guide` の “Judging validation results”           |
+| 畳む         | fold                 | `exec-worktree-guide` の “Merge in automatic execution”       |
+
+参照先の英語版がまだ無いものは次のとおり。見出しを挙げた箇所は仮の訳なので、英語版ができたら文字列をそろえる。
+
+| 参照先                                                                                                                                 | 仮に訳した見出し                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `multi-repository-guide`                                                                                                               | “Worktrees of multiple repositories and the order of integration”、“Failure and resumption of integrating multiple repositories” |
+| `schedule-operation-guide`                                                                                                             | “Recording execution records”                                                                                                    |
+| `schedule-design-guide`                                                                                                                | `executor / reporter pipeline`                                                                                                   |
+| `exec-watch-guide`                                                                                                                     | “Applying remedies to stopped executions”、“Proposed diagnosis of stops that need a decision”                                    |
+| `specdojo-config-reference`                                                                                                            | “Keys of `run`”                                                                                                                  |
+| `template-authoring-standard`                                                                                                          | `When to use other placeholder notations`                                                                                        |
+| `approach-reference`、`git-branching-standard`、`command-reference-exec`、`command-reference-grade`、`sysd-antigravity-agent-settings` | なし（文書名だけを参照）                                                                                                         |
+
+残課題: 作業用の下書き 2 件（project の `tmp/assemble.mjs` と `tmp/exec-worktree-guide.draft.md`）は、executor に削除の権限が無く task worktree に残っている。`tmp/` は commit の対象外である。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:exec-config-guide|exec設定ガイド]]
+- [[specdojo:exec-worktree-guide|exec worktree運用ガイド]]
+- [[specdojo:translation-standard|翻訳標準]]

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-3wfm-git-transient-failure-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T13:55:08Z"
+  completed_at: "2026-12-22T14:10:09Z"
+  conclusion: 再試行付きで起動する git に LANGUAGE=C を渡し、git の表示が英語以外でも一時的な失敗を見分けて再試行するようにした
   derived_from:
     - PJR-19E6
 ---
@@ -63,6 +65,8 @@ CHANGELOG に書く事項:
 
 - 区分: 不具合修正
 - 文案: 「git の表示が英語以外の環境で、git の一時的な失敗（dubious ownership・not a git repository）を見分けられず、再試行せずに失敗する問題を直しました。SpecDojo が再試行付きで起動する git の表示は英語になります。日本語のファイル名などの文字の扱いは変わりません（PJR-3WFM）。」
+
+close の後の手直し（2026-12-22、オーケストレーター）: 0.19.2 のリリース前の検査（全件のテスト）で、`cli:tests/src/shared/git-environment-isolation.test.ts` が 1 件落ちた。git に渡す環境を補助の関数にまとめたため、「git の起動はすべて `gitEnvironment()` を使う」ことをソースから確かめる検査が、隔離していない起動と判定した。動きは変えず、`gitResult`・`gitResultAsync` の中に `{ ...gitEnvironment(), LANGUAGE: "C", ...extraEnv }` を直接書く形に直した。親の検証は `related: true` で関係するテストだけを流し、ソースの全体を読むこの検査は選ばれなかったため、取り込みの前に見つからなかった。
 
 ## 6. 関連ドキュメント
 

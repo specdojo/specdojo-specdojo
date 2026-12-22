@@ -69,4 +69,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 2026-12-22T19:52:46.465Z: `PJR-EG5Q` は `PJR-FSV4` の統合を待った。重複: `cli:docs/ja <> cli:docs/ja`。
 
+## 再開の指示（2026-12-22T21:28:57.797Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 2026-12-23 に indie の依頼で、レビューの担い手を codex から fable に替えた。概要の codex は fable と読み替える。レビューの手順と完了条件は変わらない。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

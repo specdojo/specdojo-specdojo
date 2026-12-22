@@ -53,8 +53,16 @@ migrate-schema-modelines は git rev-parse の stderr の英語の文で git で
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 解決内容: `cli:src/migrations/migrate-schema-modelines.ts` の `git rev-parse` の起動だけに `LC_ALL=C` を渡し、判定に使う文を英語に固定した。共通の `gitEnvironment()` は変えていない。
+- 再発防止: `cli:tests/src/shared/schema-modeline.test.ts` に、模擬の `git` を使う単体テストを 2 件足した（Windows では飛ばす）。git でない場所ではフォルダを歩いて書き換えること、同じ終了コード 128 でも dubious ownership なら例外にすることを確かめる。環境変数は `afterEach` で元へ戻す。
+- 確認結果: 足した 2 件は直す前のコードで落ち、直した後は同じファイルの 7 件がすべて通った。変えた 2 ファイルの Prettier と ESLint も通った。typecheck と全件のテストは親の検証で確かめる。
+- 見つけた懸念（変えていない）: `cli:src/shared/git.ts` の `isGitDubiousOwnership` と `isGitNotRepositoryWithGitMetadata` も英語の文だけで判定する。git の表示が英語以外だと、この 2 つの一時的な失敗を見分けられず、再試行せずに失敗する。`index.lock` の取り合いの判定は、翻訳された文にも対応済みである。直すかどうかは別の項目で判断する。
+
+CHANGELOG に書く事項:
+
+- 区分: 不具合修正
+- 文案: YAML の schema の modeline の移行（`migrate-schema-modelines`）が、git の表示の言語が英語以外の環境で、git のリポジトリでない場所に対して例外で止まる問題を直しました（PJR-19E6）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-tcjv-migrate-modeline-ignored-dirs|PJR-TCJV]]: この課題の派生元。

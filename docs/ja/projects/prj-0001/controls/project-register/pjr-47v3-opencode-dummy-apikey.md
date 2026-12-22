@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-47v3-opencode-dummy-apikey
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-22T02:44:11Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T02:51:47Z"
+  conclusion: OpenCode の設定例から認証情報の形をしたダミーの値の行を外し、ダミーである理由を本文に書いた。
   derived_from:
     - PJR-Y7DE
 ---

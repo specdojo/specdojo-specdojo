@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-mkcj-i18n-readability-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T15:49:05Z"
+  completed_at: "2026-12-22T16:12:04Z"
+  conclusion: 6 点の訳し分けを用語集と翻訳標準に入れ、英語版 3 件を直し、pjr-rulebook を今の原文から訳し直した。
   derived_from:
     - PJR-CYHR
 ---

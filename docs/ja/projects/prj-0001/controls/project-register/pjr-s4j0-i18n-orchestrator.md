@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-s4j0-i18n-orchestrator
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T23:52:59Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T00:10:05Z"
+  conclusion: orchestrator と devcontainer の画面の表示・朝報告・引き継ぎの文を output_locale で英語でも作れるようにし、2 つのフォルダを検査の対象に入れた。
   derived_from:
     - PJR-C0HH
 ---

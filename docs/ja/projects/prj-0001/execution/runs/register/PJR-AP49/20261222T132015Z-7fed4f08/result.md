@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-AP49/20261222T132015Z-7fed4f08/plan.md
   started_at: "2026-12-22T13:20:23.286Z"
-  completed_at: "2026-12-22T13:27:50.674Z"
+  completed_at: "2026-12-22T13:34:03.499Z"
   agent: sol-executor
-  block_reason: "parent validation failed: cli:test-integration"
+  block_reason: "executor reported incomplete: コマンド表示の110文字制限を除去し、ps -ww と長いパスの出力検査を追加した。静的検査は成功。指定の統合テストは sandbox のプロセス環境で4件ともタイムアウトし、成功確認が残っている。"
 ---
 
 # Edit Result

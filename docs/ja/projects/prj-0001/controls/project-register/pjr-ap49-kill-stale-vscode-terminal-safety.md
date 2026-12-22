@@ -49,6 +49,14 @@ specdojo:
 - 文書（devcontainer の説明・CHANGELOG に書く事項）に、既定の動きと明示の引数を書く。`CHANGELOG.md`・`package.json` と保護された設定は変えない。対応結果の「CHANGELOG に書く事項」に区分と文案を書く。
 - 確かめは親の検証（lint・単体テスト）で通す。
 
+2 回目の実行（2026-12-22、indie の判断）:
+
+- 守る対象を agent の CLI に絞る。ptyHost とその子孫に加えて守るのは、コマンドの実行ファイル名が `claude`・`codex`・`agy`・`copilot`・`opencode` のプロセス（`node .../claude` のように node で起動したものを含む）とその子孫だけとする。`/extensions/` の下から起動したそれ以外のプロセス（言語サーバーなど）は、親を失っていれば 1 回目より前と同じく止める。名前の一覧はスクリプトの先頭の 1 か所にまとめる。
+- 古い `server-main.js` は、その ptyHost の下のシェルに、実行中の子のプロセスがあるときだけ止めない（一覧に `protected` として出す）。シェルの子が無いとき、または子が `tmux` のクライアントだけのときは、1 回目と同じく止める。`--include-terminals` を付けたときは、これまでどおり止める。
+- 本物のプロセスを使うテストに足す: 親を失った拡張の下の言語サーバーを模したプロセスは止まり、agent の名前のプロセスは残ること。ptyHost の下のシェルに長く眠る子があるときは古い server が残り、子が無いとき・tmux のクライアントを模した子だけのときは止まること。
+- 文書（devcontainer の説明）と対応結果の「CHANGELOG に書く事項」を、この動きに合わせる。
+- 整形・lint（ESLint は、新しく足したテストのファイルも含めて流す。型にしか使わない import は `import type` にする）・ShellCheck・関係するテストを流す。全件のテストは親の検証で確かめるので、流せないことだけを理由に incomplete にしない。全件のテストは報告の validations に載せない（`not_run` も、決まった理由のない `not_applicable` も、runner が失敗と扱う）。
+
 ## 5. 対応結果
 
 - `cli:templates/devcontainer/kill-stale-vscode.sh` の既定の停止対象を、旧 server と既知の拡張ホスト・file watcher に限定した。ptyHost 自身とその子孫、拡張ディレクトリから起動した CLI とその子孫、不明なプロセスは保護対象として表示する。ptyHost の停止によるターミナルへの間接的な影響も避けるため、ホスト自身も残す。

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -48,14 +48,47 @@ cli の `feature/v0.20.0-i18n` の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                     | 担当 | 状態 | メモ                                              |
+| --- | ---------------------------------------- | ---- | ---- | ------------------------------------------------- |
+| 1   | 5 件の英語版を作る                       | DEV  | done | `cli:docs/en/specdojo/guides/` に新規 5 件        |
+| 2   | 見出しの参照を英語版と照らしてそろえる   | DEV  | done | 英語版がまだ無い参照先は対応結果に一覧            |
+| 3   | 整形・markdownlint・構造の検査を実行する | DEV  | done | 用語の warning の一覧は未確認（対応結果の残課題） |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+5 件（`routine-operation-guide`、`schedule-design-guide`、`schedule-operation-guide`、`specdojo-overview-guide`、`track-design-guide`）の英語版を `cli:docs/en/specdojo/guides/` に新規に作った。`status` は draft、`translated_from` は今の原文の hash である。本文・表・図・例に日本語は残していない。`translations.test.ts` は通った（見出し・リンク・コード・表・版の error なし）。
+
+用語集に無く、訳した主な語は次のとおり。
+
+| 語                                 | 訳                                                             | 場所                                               |
+| ---------------------------------- | -------------------------------------------------------------- | -------------------------------------------------- |
+| 理解の負債                         | comprehension debt（README と同じ）                            | `specdojo-overview-guide`                          |
+| 継続的仕様工学、仕様道             | Continuous Specification Engineering、Spec-Dō（README と同じ） | `specdojo-overview-guide`                          |
+| 記して、形にして、磨き続ける       | Record, give it form, and keep sharpening it（README と同じ）  | `specdojo-overview-guide`                          |
+| 回し方                             | way of running                                                 | `specdojo-overview-guide`                          |
+| 実行枠、回                         | execution slot、scheduled run                                  | `routine-operation-guide`                          |
+| 手元の状態の報告、共有の状態の報告 | reports on local state、reports on shared state                | `routine-operation-guide`                          |
+| 内容分類軸、実行管理軸             | content classification axis、execution management axis         | `schedule-design-guide`、`specdojo-overview-guide` |
+| 配布物の Kata                      | bundled Kata                                                   | `schedule-design-guide`                            |
+| 選択戦略、工程計算                 | selection strategy、CPM calculation                            | `schedule-operation-guide`                         |
+| 作業系列、ドメイン別トラック       | stream of work、track by domain                                | `track-design-guide`                               |
+| 恒常運用、関与の仕方               | ongoing operations、involvement                                | `track-design-guide`                               |
+
+名前を挙げた章のうち、参照先の英語版がまだ無いものは次のとおり。英語版ができたら、見出しを次の訳と照らす。
+
+| 参照先                             | 使った訳                                                                                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `specdojo-philosophy`              | The field: Continuous Specification Engineering、The problem SpecDojo solves: comprehension debt                                                                         |
+| `document-metadata-standard`       | Context markers                                                                                                                                                          |
+| `job-definition-standard`          | Declaring a review before integration and conventions for the review agent                                                                                               |
+| `exec-watch-guide`                 | Watching for stopped executions、Applying remedies to stopped executions、Coexisting with an orchestrator left running、Proposed diagnoses of stops that need a decision |
+| `command-reference-deliverables`   | trace stale / trace confirm、schedule strategy (deterministic strategy generation)                                                                                       |
+| `command-reference-exec`・`-grade` | routine、exec run、grade（コマンド名のまま）                                                                                                                             |
+
+残課題: `translation-structure` の CLI は権限の都合で実行できず、用語の warning の一覧は見ていない。レビューの項目で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[gl-common|用語集（共通）]]
+- [[gl-kata|用語集（型の記述）]]

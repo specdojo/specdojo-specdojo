@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -49,14 +49,39 @@ cli の `feature/v0.20.0-i18n` の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                | 担当 | 状態 | メモ                                                      |
+| --- | ------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------------- |
+| 1   | 対象の 6 件を翻訳標準と用語集に従って英訳する                       | DEV  | done | `cli:docs/en/specdojo/` の同じ相対パスに追加した          |
+| 2   | 整形・lint と、見出し・表・箇条書き・リンクの数の原文との突き合わせ | DEV  | done | 構造の検査は CLI を実行できなかったため、親の検証に任せる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+対象の 6 件の英語版を、同じ相対パス・同じ `specdojo.id`・`status: draft` で追加した。`translated_from` には今の原文の版を記録した。日本語の残りはない。
+
+英語版がまだ無い参照先は次のとおり。英語版ができた時に、名前を照合する。
+
+- `specdojo:opd-index-sample`: 章の名前を “Backup and restore policy (RTO/RPO)” と仮に訳した（`tsd-sample.md` の「Scope and responsibility boundaries」）。
+- `specdojo:document-metadata-standard`: 表示名だけの参照で、章の名前は挙げていない。
+
+用語集に無い語は次のとおり訳した。
+
+| 語                   | 訳                                                                 | 場所                                                                         |
+| -------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| 技術スタック詳細定義 | detailed technology stack definition（既存の英語版のガイドと同じ） | `tsd-rulebook.md`、`tsd-recipe.md`、`tsd-sample.md`                          |
+| 技術領域             | technology area                                                    | `tsd-rulebook.md`、`tsd-recipe.md`、`tsd-index-rulebook.md`                  |
+| 分冊・別冊           | separate document                                                  | `tsd-rulebook.md`、`tsd-recipe.md`、`tsd-index-rulebook.md`                  |
+| 動作確認             | operation check                                                    | `tsd-rulebook.md`、`tsd-recipe.md`、`tsd-sample.md`、`tsd-index-rulebook.md` |
+| 切り戻し             | switch back                                                        | `tsd-rulebook.md`、`tsd-recipe.md`、`tsd-sample.md`                          |
+| 切り分け             | isolating the cause                                                | `tsd-rulebook.md`、`tsd-sample.md`                                           |
+| 店頭タブレット       | shop tablet                                                        | `tsd-sample.md`、`tsd-index-sample.md`                                       |
+| 開発端末             | development machine                                                | `tsd-sample.md`、`tsd-index-sample.md`                                       |
+| 作業端末             | operations machine                                                 | `tsd-sample.md`                                                              |
+
+コード表記の中の日本語のプレースホルダは、`<CONNECTION_STRING>`・`<change-summary>`・`<timestamp>` に訳した。
+
+残課題: 用語集に無い語を用語集へ足すかの判断。英訳のレビューは同じ組の別の項目で行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `cli:docs/ja/specdojo/standards/translation-standard.md`（翻訳標準）
+- `cli:docs/ja/product/010-business-specs/060-glossary/`（用語集）

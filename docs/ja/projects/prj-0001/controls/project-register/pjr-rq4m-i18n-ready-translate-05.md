@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -48,14 +48,74 @@ cli の `feature/v0.20.0-i18n` の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                         | 担当 | 状態 | メモ                                                    |
+| --- | ---------------------------- | ---- | ---- | ------------------------------------------------------- |
+| 1   | 5 件の英語版を作る           | DEV  | done | `cli:docs/en/specdojo/` の `guides/` と `standards/`    |
+| 2   | 整形・lint・構造の検査を流す | DEV  | done | 用語の warning は未確認（理由は「対応結果」の「検証」） |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+5 件の英語版を `status: draft` で新しく作った。日本語の文字は残っていない。原文・用語集・翻訳標準・`CHANGELOG.md`・保護された設定は変えていない。
+
+### 5.1. 検証
+
+- `translations.test.ts`、Prettier、markdownlint が通った。
+- `specdojo-docs-lint translation-structure` は executor の権限で起動できず、用語の warning は見ていない。
+
+### 5.2. 日本語版へ向けたリンク
+
+次の 3 つのリンクは、参照先の英語版が無く、同じパスのままではリンク切れになるため、`docs/ja/` の文書へ向けた。英語版ができたら `docs/en/` の相対パスへ戻す。
+
+- `exec-human-finalize-standard.md`: `xer-human-finalize-template.md`、`xer-human-bootstrap-finalize-template.md`
+- `rulebook-authoring-standard.md`: `deliverables-reference.md`
+
+### 5.3. 用語集に無い語
+
+| 語                          | 訳                     | 場所                                                                |
+| --------------------------- | ---------------------- | ------------------------------------------------------------------- |
+| 実戦（`exec` の技の名前）   | Live practice          | `waza-guide.md`                                                     |
+| 評定（`grade` の技の名前）  | Grading                | `waza-guide.md`                                                     |
+| 講評（`review` の技の名前） | Critique               | `waza-guide.md`                                                     |
+| Spec道（仕様道）            | Spec-do                | `waza-guide.md`（初出に意味を添えた）                               |
+| 完成イメージ                | intended result        | `use-case-guide.md`                                                 |
+| 統合軸                      | integration line       | `use-case-guide.md`                                                 |
+| 日次巡回                    | daily rounds           | `use-case-guide.md`                                                 |
+| 材料化                      | materialize            | `waza-guide.md`                                                     |
+| 規範                        | norm                   | `exec-human-finalize-standard.md`                                   |
+| 差し戻し（確定判断）        | sending back           | `exec-human-finalize-standard.md`、`rulebook-authoring-standard.md` |
+| 確認チェックリスト          | Confirmation checklist | `exec-human-finalize-standard.md`                                   |
+| 確定対象                    | Targets to finalize    | `exec-human-finalize-standard.md`                                   |
+| 確定判断                    | Finalization decision  | `exec-human-finalize-standard.md`                                   |
+| 型の確認                    | Kata check             | `exec-human-finalize-standard.md`                                   |
+| 系統（rulebook・成果物の）  | family                 | `rulebook-authoring-standard.md`、`waza-guide.md`                   |
+| 記法部品                    | notation part          | `rulebook-authoring-standard.md`                                    |
+
+### 5.4. 英語版がまだ無い参照先の章
+
+次の章の名前は仮の訳である。参照先を訳すときに見出しをこれに合わせるか、参照の側を直す。
+
+| 参照先                                    | 章の仮の訳                                                                                                                                                                         |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `specdojo:specdojo-overview-guide`        | Roles of kata、What to read next by purpose                                                                                                                                        |
+| `specdojo:schedule-design-guide`          | Division of responsibilities with the deliverable catalog                                                                                                                          |
+| `specdojo:specdojo-config-reference`      | Keys of `repos`、Non-path keys of a project                                                                                                                                        |
+| `specdojo:command-reference-exec`         | exec queue                                                                                                                                                                         |
+| `specdojo:command-reference-deliverables` | watch / build                                                                                                                                                                      |
+| `specdojo:id-and-file-naming-standard`    | IDs of kata documents、local-id of kata documents、Mapping between document types and prefixes (updated)                                                                           |
+| `specdojo:document-metadata-standard`     | Common principles、Context markers、Validation、Frontmatter template for generated files (`frontmatter_template`)、Revising and retiring documents and managing life cycle changes |
+| `specdojo:deliverables-reference`         | Purpose、Main content（表の列名）                                                                                                                                                  |
+| finalize の result のテンプレート 2 件    | Confirmation checklist、Targets to finalize、Finalization decision、Kata check                                                                                                     |
+
+章を挙げずに文書だけを参照し、英語版がまだ無いものは次のとおり。
+
+- `schedule-operation-guide`、`routine-operation-guide`、`orchestrator-skill-guide`、`directory-layout-reference`、`exec-human-finalize-recipe`
+- 型の rulebook: `prj-scope`、`prj-success-criteria-and-acceptance-criteria`、`uis`、`dss`、`sysd-index`、`sysd`、`sf`、`ccd-mermaid`、`cdsd`、`ifx-api`、`nfr-security-safety`、`cbt-policy`、`cbt-contracts`
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[specdojo:use-case-guide|ユースケース別ガイド]]
+- [[specdojo:waza-guide|技の全体ガイド]]
+- [[specdojo:exec-human-finalize-standard|Human Finalize 実行標準]]
+- [[specdojo:recipe-authoring-standard|Recipe 記述標準]]
+- [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]]

@@ -2,12 +2,12 @@
 id: stsd-routine-run-grade-criteria
 document: stsd-routine-run
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md
-graded_at: "2026-12-22T00:01:41.588Z"
-graded_by: opus-review-executor
-content_hash: e4c75690d1284d244bb80180206680b60791b4919fd26cde6bea354f41ee2b32
+graded_at: "2026-12-22T02:41:15.472Z"
+graded_by: sol-review-executor
+content_hash: d21f5a83f83cfaa0c7fdb96f7b914f6e83938ba856b01d01782aa26b60ab7c6c
 summary:
-  satisfied: 3
-  unsatisfied: 2
+  satisfied: 2
+  unsatisfied: 3
   total: 5
 criteria:
   - id: DC-001
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: lease が有効な定義で busy スキップの後に同じ実行機会が消化済みとなる条件が定義されておらず、流し直しの規則が実装と一致しない。
+    reason: 共通開始条件が lease 取得を必須としており、本文で認める `--force` による取得省略の遷移条件と一致していない。
   - id: DC-002
     text: 状態遷移の業務的妥当性を承認できること
     roles:
@@ -28,17 +28,18 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: satisfied
+    status: unsatisfied
+    reason: 試行中に残る `last_skip_reason` の解釈と、`--force` 時の開始条件を補う必要がある。
   - id: DC-004
     text: 状態ベースのテスト設計に活用できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: lease が有効な定義の busy スキップ後について、次の due の起動で `T-09` と `T-17` のどちらを期待結果とするかが本文から定まらない。
+    status: satisfied
   - id: DC-005
     text: 状態管理実装の参照として使えること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: satisfied
+    status: unsatisfied
+    reason: "`last_skip_reason` を結果確定時に消す実装と本文の説明が一致せず、試行中の値の扱いが不足している。"

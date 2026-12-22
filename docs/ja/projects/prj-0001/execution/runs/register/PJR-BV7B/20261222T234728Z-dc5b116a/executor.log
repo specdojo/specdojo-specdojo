@@ -1,0 +1,41 @@
+PJR-BV7B のレビューを終えました。英語版 5 件を原文と照合して 42 か所を直し、個票に対応結果を書いています。ただし Markdown lint と構造の検査は sandbox で起動に承認が要り実行できなかったため、親の検証に任せます。
+
+## 実施内容
+
+- **照合と通読**: 5 件の全文を原文と 1 文ずつ（表はセルごと、コードは訳した行ごと）照合し、英語だけで通読し、直した箇所を原文に戻って確かめました。
+- **直しの件数**: 意味・強さ・範囲・訳語の直しが 10 件、読みやすさだけの直しが 32 件です。数値・条件・例外・コマンド・ID の食い違いと抜けはありませんでした。
+
+| 文書 | 意味・強さ・範囲・訳語 | 読みやすさだけ |
+| --- | --- | --- |
+| `document-metadata-standard.md` | 1 | 5 |
+| `git-branching-standard.md` | 5 | 9 |
+| `guide-authoring-standard.md` | 0 | 3 |
+| `id-and-file-naming-standard.md` | 1 | 8 |
+| `job-definition-standard.md` | 3 | 7 |
+
+- **主な誤り**: `git-branching-standard.md` の「不可逆・高リスク・framework schema 破壊的変更」が、PJR-480W と同じ範囲の誤りでした。ほかに「人による強制ゲート」の意味、sync ブランチの取り込みの主体、原文に無い語の足しすぎを直しています。
+- **日本語の残り**: `id-and-file-naming-standard.md` だけに残り、日本語ファイル名の例と、日本語名称の対応を示す表の値です。どれも英語の語と並べてあります。
+- **章の名前**: 同じ文書の中と、英語版のある参照先の見出しに一致しました。英語版がまだ無い参照先は個票に一覧にしています。
+- **変えていないもの**: 見出し・リンクの ID とパス・コードブロック・表の行数と列数・`translated_from`、日本語の原文・用語集・翻訳標準・`CHANGELOG.md`・設定。一時ファイルは作っていません。
+
+## 変更ファイル
+
+- `cli:docs/en/specdojo/standards/document-metadata-standard.md`
+- `cli:docs/en/specdojo/standards/git-branching-standard.md`
+- `cli:docs/en/specdojo/standards/guide-authoring-standard.md`
+- `cli:docs/en/specdojo/standards/id-and-file-naming-standard.md`
+- `cli:docs/en/specdojo/standards/job-definition-standard.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-bv7b-i18n-draft-review-01.md`（作業内容・対応結果・関連ドキュメント）
+
+## 検証
+
+- 英語版 5 件と個票に `npx prettier --write` を流しました。
+- `npx specdojo catalog validate --project prj-0001` はエラーの報告なし（全カタログ OK）で、今回の変更と関係のない既存の warning だけが出ました。
+- 個票に Markdown リンクと `_TODO_` が残っていないことを確かめました。
+- 個票の作業内容の表は、検査の行だけ `open` のまま理由を書いてあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"英語版 5 件を原文と 1 文ずつ照合し、英語だけで通読して 42 か所を直した（意味・強さ・範囲・訳語 10 件、読みやすさだけ 32 件）。対比の表、決まりの案 3 件、原文の側の食い違い 6 件を個票の対応結果に書いた。Markdown lint と構造の検査は sandbox で起動できず、親の検証に任せる。","handoff":["Markdown lint と構造の検査（specdojo-docs-lint の markdownlint・translation-structure、cli:tests/docs/specdojo/translations.test.ts）は、sandbox で起動に承認が要り実行できなかった。親の検証の cli:lint-md-changed と cli:test-docs の結果で確かめる。見出し・リンクの ID とパス・コードブロック・表の行数と列数・`translated_from` は変えていない。","個票の作業内容の表の No 5（整形・lint・構造の検査）は、上の理由で状態を open のまま残した。整形は実施済み。","翻訳標準に足す決まりの案（翻訳標準と用語集は変えていない）: (1) 並んだ修飾語が一つの名詞にかかる句（不可逆・高リスク・framework schema 破壊的変更）は、名詞を修飾語ごとに繰り返して訳す。git-branching-standard と PJR-480W の register-operation-guide にあった。(2) バッククォートの中の山括弧のプレースホルダ名が日本語のときの扱いを「訳さないもの」に明記する。git-branching-standard と id-and-file-naming-standard は名前を英語に訳しており、今の決まり（バッククォートの中の値はそのまま残す）と違う。プレースホルダ名は説明なので訳すと決めるのがよい。今回は訳されたままにした。(3) 主語の無い文は、動作の主体が仕組み（CLI・runner・hook）か読み手かを前後から決め、仕組みは平叙文、読み手への規則は命令形にする。git-branching-standard と job-definition-standard にあった。","原文の側の誤り・食い違い（直していない）: git-branching-standard の `<kind>` の列挙に routine-reports が無く、図と表にはある。git-branching-standard の commit メッセージ規約は要約を日本語で書くと定め、英語で書くプロジェクトの扱いが無い。guide-authoring-standard は対象を docs/ja の guide とし、英語名の行と「です・ます」体を求めるため、英語版の guide に当てはめられない。document-metadata-standard の「文脈の目印」の draft・fully-guided・finalize が approach の名前だという説明が無い。document-metadata-standard の requirement の行が「受入基準」で、用語集の「受入条件」と違う。id-and-file-naming-standard の English の列（Requirements Traceability、Deliverables Catalog）が用語集の need・deliverable catalog と違う。","英語版がまだ無く、章の名前を照合できなかった参照先: reference-authoring-standard・standard-authoring-standard・philosophy-authoring-standard の Frontmatter conventions、specdojo-config-reference の Local settings・Keys of repos・sync、command-reference-deliverables の index stale-translations、command-reference-grade の grade、command-reference-exec の job。英訳を足す時に照合し直す。","日本語が残るのは id-and-file-naming-standard.md だけで、日本語ファイル名の例 6 か所、日本語名称の対応を示す表の 9 か所、その前の文の用語 5 語。どれも値として残すもので、英語の語と並べてある。","一時ファイルは作っていない。"],"validations":[{"command":"npx prettier --write docs/en/specdojo/standards/document-metadata-standard.md docs/en/specdojo/standards/git-branching-standard.md docs/en/specdojo/standards/guide-authoring-standard.md docs/en/specdojo/standards/id-and-file-naming-standard.md docs/en/specdojo/standards/job-definition-standard.md","status":"passed","summary":"cli で実行。2 件は表の幅を整形、3 件は変更なし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-bv7b-i18n-draft-review-01.md","status":"passed","summary":"個票を整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーの報告なし（全カタログ OK）。今回の変更と関係のない既存の warning（`based_on` の文書なし、未宣言の sample）だけが出た"},{"command":"npx specdojo-docs-lint translation-structure docs/en/specdojo/standards/document-metadata-standard.md docs/en/specdojo/standards/git-branching-standard.md docs/en/specdojo/standards/guide-authoring-standard.md docs/en/specdojo/standards/id-and-file-naming-standard.md docs/en/specdojo/standards/job-definition-standard.md","status":"requires_human","summary":"sandbox で起動に承認が要り実行できなかった。構造は親の検証の cli:test-docs（translations.test.ts）で確かめる"},{"command":"npx specdojo-docs-lint markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-bv7b-i18n-draft-review-01.md","status":"requires_human","summary":"sandbox で起動に承認が要り実行できなかった。親の検証の lint-md-changed と cli:lint-md-changed で確かめる"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"プロジェクトリポジトリの package.json に `validate:history-links` の script が無い。個票に Markdown リンクと bare URL が無いことは grep で確かめた"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

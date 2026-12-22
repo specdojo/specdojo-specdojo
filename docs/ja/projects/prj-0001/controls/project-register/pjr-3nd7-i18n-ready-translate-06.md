@@ -60,14 +60,43 @@ cli の `feature/v0.20.0-i18n` の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                    | 担当 | 状態 | メモ                                                                        |
+| --- | ------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------- |
+| 1   | 17 件を今の原文から英訳する（`br-*` の 4 件は訳し直し） | DEV  | done | 新規 13 件、訳し直し 4 件                                                   |
+| 2   | 整形・lint・構造の検査を行い、結果を記録する            | DEV  | done | 17 件とも `source_hash` が今の原文と一致。用語の warning は一覧にしていない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 完了条件の 17 件の英語版を `cli:docs/en/specdojo/` に置いた。`status` は draft、`translated_from` は今の形式である。日本語は残していない。
+- 構造の検査（`translations.test.ts`）、Prettier、markdownlint は合格した。`index stale-translations` でも 17 件は古い訳に挙がらない。
+- `specdojo-docs-lint translation-structure` の直接の実行は承認が要り、できなかった。error はテストで確かめたが、用語の warning は見ていない。レビューで流して確かめる。
+
+用語集に無く、訳した語は次のとおり。繰り返し使う語は用語集への追加を検討する。
+
+| 語                                           | 訳                                                                                    | 場所                         |
+| -------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------- |
+| 業務担当者                                   | people in charge of the business（business owner は事業主と読めるため避けた）         | `bac-*`、`br-*`、`bes-*`     |
+| 受入対象、証跡、引き継ぎ                     | acceptance target、evidence、handoff                                                  | `bac-*`                      |
+| 引き継ぎメモ                                 | handoff notes                                                                         | `bac-sample`                 |
+| 業務イベント一覧、発生境界、相関情報、後処理 | business event list、boundary of occurrence、correlation information、post-processing | `bes-*`                      |
+| 事実を成立させる主体                         | party that makes the fact hold                                                        | `bes-*`                      |
+| 受領金額                                     | amount received                                                                       | `bac-sample`、`bes-sample`   |
+| 日次締め記録、日次販売集計、確認版           | daily closing record、daily sales summary、confirmation version                       | `bds-sample`                 |
+| 補充候補、休業日、締め未確定、再出力         | replenishment candidate、shop holiday、closing not finalized、re-output               | `bds-sample`、`bds-rulebook` |
+| 簡易列挙、詳細列挙                           | simple enumeration、detailed enumeration                                              | `bdd-rulebook`               |
+| 継承、親子、役割名、下位概念、識別範囲       | inheritance、parent-child、role name、subconcept、identification range                | `ccd-*`                      |
+
+参照先の英語版がまだ無く、見出しや表題を用語集に沿って仮に訳したものは次のとおり。英語版ができたら照合する。
+
+- 章の名前: `specdojo:sample-authoring-standard` の “Maintenance rules”、`specdojo:document-metadata-standard` の “Typed references”（いずれも `bac-*`）
+- 文書の表題: `specdojo:document-metadata-standard`、`specdojo:id-and-file-naming-standard`、`specdojo:deliverables-reference`、`specdojo:sample-authoring-standard`、`specdojo:bdd-sample`、`specdojo:bes-index-sample`、`specdojo:cdsd-sample`、`specdojo:clis-sample`、`specdojo:prj-success-criteria-and-acceptance-criteria-sample`
+
+残課題:
+
+- `bdd-rulebook` と `ccd-mermaid-rulebook` の原文は、論理名・クラス名・役割名を日本語にすると定めている。強さを変えずに訳したため、英語版でも規則は「日本語」のままで、例と完成例の図は英語になっている。英語で文書を書く利用者に合わせて規則を「文書の言語」へ改めるかは、原文側で判断する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-index]]
+- 翻訳標準: `cli:docs/ja/specdojo/standards/translation-standard.md`
+- 派生元: PJR-CYHR

@@ -74,6 +74,8 @@ specdojo:
 
 オーケストレーターの確かめ（2026-12-21 未明）: 1 回目で通った。既定では古い server-main.js と bootstrap-fork の extensionHost・fileWatcher だけを止め、ptyHost とその子孫、拡張の下（/extensions/）から起動したプロセスとその子孫は「protected」として一覧に出すだけになった。--include-terminals で従来どおりまで止める。--dry-run・--list は保ち、--dry-run と --include-terminals は併用できる。Linux で本物のプロセスの木を作る統合テストを足し、親の検証（lint・typecheck・単体・統合テスト）はすべて通った。cli の develop に --no-ff で取り込んだ。indie に見てもらう点: (1) 拡張の下のプロセスを広く守るため、親を失った言語サーバーなども既定では止めなくなった。溜まる問題の一部が戻りうる。守る対象を agent の CLI（claude・codex など）に絞るかを決める。(2) 古い server-main.js を止めたとき、その子の ptyHost が親を失って自分から終わるか（ターミナルが閉じるか）は、本物の VS Code では確かめていない。ptyHost の下に生きたシェルがある古い server は止めない、とするかを決める。
 
+オーケストレーターの確かめ（2026-12-22、2 回目）: 1 回目の再開前は、--list がコマンド行を 110 文字で切るため統合テスト 4 件が落ちた。executor が表示の切り詰めを外し、ps -ww で読むように直した。統合テストは sandbox で流せないため、オーケストレーターが作業ツリーで流して 4 件とも通ることを確かめた。差分は対応方針の 2 回目どおり（agent の名前の一覧を先頭の 1 か所に置き、node の起動も実行ファイル名で判定。tmux のクライアント以外の子を持つ ptyHost の古い server は守り、親を失った言語サーバーは止める）。cli の develop に --no-ff で取り込んだ（9f5fa65）。この devcontainer での --dry-run は「no stale processes」。残り: VS Code の更新の後、本物の古い server で --dry-run の止める対象を indie が見る。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]

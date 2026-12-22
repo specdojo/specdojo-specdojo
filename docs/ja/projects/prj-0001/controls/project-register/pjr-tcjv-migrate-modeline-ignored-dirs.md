@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:03:36Z"
+  completed_at: "2026-12-22T09:41:33Z"
+  conclusion: modeline の移行は、git のリポジトリでは追跡中の YAML だけを書き換えるようにした。git でない場所の判定が英語の表示に頼る点は、別の issue に分けた
   derived_from:
     - PJR-2SHA
 ---

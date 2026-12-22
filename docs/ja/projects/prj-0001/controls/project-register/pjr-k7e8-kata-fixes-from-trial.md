@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-k7e8-kata-fixes-from-trial
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T23:30:34Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T00:02:20Z"
+  conclusion: 試行で見つかった型の誤り 4 件（STSD の共通の遷移、全体概要の雛形の記法、BES の承認者の欄、未決事項の表の列）を直した。
   derived_from:
     - PJR-9NRN
 ---

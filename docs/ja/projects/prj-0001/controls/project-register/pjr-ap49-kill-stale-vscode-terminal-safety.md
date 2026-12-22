@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:50:44Z"
   due_on: "2026-12-26"
+  block_reason: "executor reported incomplete: コマンド表示の110文字制限を除去し、ps -ww と長いパスの出力検査を追加した。静的検査は成功。指定の統合テストは sandbox のプロセス環境で4件ともタイムアウトし、成功確認が残っている。"
   derived_from:
     - PJR-12WY
 ---

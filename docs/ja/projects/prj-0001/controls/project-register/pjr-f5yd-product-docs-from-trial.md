@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-f5yd-product-docs-from-trial
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T23:29:30Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-22T02:02:45Z"
+  conclusion: 試行で見つかった製品の文書の誤り 4 件（handoff の種類、note の完了、受信箱の仕分け、名簿での記録者の確認）を、先の直しの上で実装に合わせて直した。
   derived_from:
     - PJR-9NRN
 ---

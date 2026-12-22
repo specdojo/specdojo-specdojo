@@ -44,7 +44,12 @@ specdojo 0.19.2・@specdojo/docs-lint 0.8.0・@specdojo/docs-site 0.12.2 を公�
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+準備の結果（2026-12-23 時点、オーケストレーター）:
+
+- CHANGELOG: 0.19.1 の後の develop の commit にある項目をすべて突き合わせた。載せていないのは、利用者に届かないもの（製品の内部の文書の PJR-32DA・47V3・6Q8Z・DKTV・F5YD・H8HW・PJHR・R92J・TFJE・VC91・Y7DE、テストの PJR-1KTS、公開の道具の PJR-C4KY）である。
+- 検査: `check:release` は 1 回目に PJR-3WFM の書き方が原因で 1 件落ち、直した後に静的な検査 10 種とテスト 7,750 件が通った。`npm audit --omit=dev --audit-level=high` も通った。
+- 導入の確認: 空のリポジトリで `init`・`init --exec`・`register add`・`exec run --register`（claude）が通った。docs-lint 0.8.0 の `MD063`、modeline の移行の対象、きぬやの sample 17 件も確かめた。docs-lint を入れると、`npm audit` に依存先の `glob` の中程度の指摘が出る（直した版はまだ無い）。
+- 取り込み: cli の develop の e412c65。
 
 ## 6. 関連ドキュメント
 

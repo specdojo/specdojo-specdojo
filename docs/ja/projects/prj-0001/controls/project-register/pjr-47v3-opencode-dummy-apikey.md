@@ -29,7 +29,12 @@ tsd-ollama-opencode・tsd-omlx-opencode の設定例の認証情報の形をし�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cli:docs/ja/product/030-architecture/020-infrastructure/tsd-ollama-opencode.md` と `tsd-omlx-opencode.md` の設定例にある `"apiKey": "not-needed"` のような、認証情報の形をしたダミーの値の書き方を直す。採点者がこの行を指摘に引用すると、採点の記録が commit 前の秘密の検査（`evidence-secret-scan`）に当たり、2026-12-22 に 3 回、採点が残せなかった。
+- 検査の決まり（`cli:src/` の evidence の秘密の検査）を読み、検査を弱めずに済む書き方を選ぶ。例: opencode の設定が環境変数の参照を受け付けるならそれを使う、または値をプレースホルダにしてダミーであることを本文で説明する。今の `opencode.json` の実物（`project:opencode.json`）と食い違わないことを確かめる。
+- ダミーの値が、認証を持たない Ollama・oMLX に対して SDK の必須の項目を満たすためのものだと、本文に書く（採点の指摘）。
+- 検査の決まり自体は変えない。変えたほうがよいと判断したら、案を対応結果に書く。
+- 範囲の外の文書と、保護された設定は変えない。`status` は変えない。`CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」を書く。
+- 整形・lint を流す。全件のテストは報告の validations に載せない（`not_run` も、決まった理由のない `not_applicable` も、runner が失敗と扱う）。
 
 ## 4. 作業内容
 

@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T12:59:22Z"
   due_on: "2026-12-31"
-  block_reason: executor rate limit reached
   derived_from:
     - PJR-CYHR
   depends_on:
@@ -69,15 +68,48 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業                  | 担当 | 状態 | メモ |
-| --- | --------------------- | ---- | ---- | ---- |
-| 1   | 英訳する              | DEV  | open | -    |
-| 2   | plan を作って確かめる | DEV  | open | -    |
+| No  | 作業                  | 担当 | 状態 | メモ                                                                                           |
+| --- | --------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------- |
+| 1   | 英訳する              | DEV  | done | 24 件の英語版がそろった。20 件をこの項目で訳し、4 件は先の項目で訳したものを原文と突き合わせた |
+| 2   | plan を作って確かめる | DEV  | done | edit の plan を `en` で作るテストを足した。condense の修正後の結果は親の検証で確かめる         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 完了条件の 24 件の英語版がそろった。
+  - この項目で訳した 20 件: 下の 4 件を除くすべて。
+  - 先の項目で訳してあり、変えていない 4 件: `xp-common-conventions-template.md`、`xep-common-conventions-template.md`、`xep-register-template.md`、`xep-register-investigate-template.md`。
+- 「併せて適用する rulebook」の訳を、先に訳した review の雛形と同じ `Rulebooks to apply together` にそろえた。
+- `cli:tests/src/exec/plan-output-locale.test.ts` に、`output_locale` を `en` にして edit の plan を作るテストを 18 件足した（approach の指定なしと 12 種、型の新規作成 4 種、job run）。作った plan に日本語と未展開の目印が残らないことを確かめる。
+
+### 5.2. 検証結果
+
+- 上記のテストと `cli:tests/src/shared/document-headings.test.ts` を一度流し、95 件中 94 件が通った。失敗は condense の 1 件で、テストが既存の成果物を用意していなかったことが原因である。用意するように直したが、直した後は流していない。`test:unit` は親の検証に割り当てられているため、結果はそこで確かめる。
+- `catalog-planning` と `strategy-planning` は、plan を実際に作る英語のテストを足していない。雛形の見出し・目印・日本語の有無は `document-headings.test.ts` で通っており、差し込む文の英語版があることは目で確かめた。
+- `cli:docs/en/specdojo/exec-templates/` に日本語の文字が残っていないことを検索で確かめた。残した日本語はない。
+
+### 5.3. 用語集に無い語の訳
+
+| 原文                    | 訳                              |
+| ----------------------- | ------------------------------- |
+| 併せて適用する rulebook | Rulebooks to apply together     |
+| 手本                    | example                         |
+| 章構成                  | section structure               |
+| 文体                    | writing style                   |
+| 規範                    | norm                            |
+| 判定根拠                | basis for the judgment          |
+| 磨き込み                | polishing                       |
+| 深掘り手順              | steps for going deeper          |
+| 丸写し                  | straight copy、copying as it is |
+| 乖離                    | gap                             |
+
+### 5.4. 申し送り
+
+- 原文の `xep-bootstrap-template.md` は「`対象成果物` セクション」と書くが、実際の章は「対象成果物と型」である。英語版は実際の章の見出しに合わせた。原文は変えない条件のため、直すかどうかの判断が要る。
+- CHANGELOG に書く事項: `output_locale` を `en` にしたとき、すべての approach の edit の plan と job の plan が英語の雛形から作られる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[prj-0001:pjr-index|プロジェクト登録簿]]

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fjvr-audit-0200-docs-quality
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:09:25Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-23T17:39:13Z"
+  conclusion: 採点・カタログ・検査・サイトのコードを監査し、22 件（高 0・中 11・低 11）を挙げた。読んでいない範囲が半分ほど残る。直す範囲は 3 つの監査をまとめて indie に確かめる
 ---
 
 # PJR-FJVR 0.20.0 の前の監査 3: 採点・カタログ・schedule・文書サイト

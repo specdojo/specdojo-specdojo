@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ewg0-audit-0200-exec-git
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:07:59Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-23T17:38:33Z"
+  conclusion: 実行のしくみと登録簿のコードを監査し、20 件（高 1・中 8・低 11）を挙げた。直す範囲は 3 つの監査をまとめて indie に確かめる
 ---
 
 # PJR-EWG0 0.20.0 の前の監査 1: 実行の仕組みと git の操作

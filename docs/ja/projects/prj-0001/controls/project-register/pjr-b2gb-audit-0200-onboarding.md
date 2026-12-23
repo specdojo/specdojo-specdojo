@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b2gb-audit-0200-onboarding
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:08:42Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-23T17:38:53Z"
+  conclusion: 初めて使う人の道のりを監査し、20 件（高 2・中 4・低 14）を挙げた。直す範囲は 3 つの監査をまとめて indie に確かめる
 ---
 
 # PJR-B2GB 0.20.0 の前の監査 2: 導入から最初の利用まで

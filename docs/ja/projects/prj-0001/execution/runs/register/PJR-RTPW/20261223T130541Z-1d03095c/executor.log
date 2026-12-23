@@ -1,0 +1,28 @@
+`publish.mjs` は、npm の自動の確認が終わっていないという E409 で承認が失敗しても、待って自動でやり直すようになりました。追加したテストはまだ実行していません。`npm run test:unit` が親 runner の担当のためです。実際の公開でも確かめていません。
+
+**動き**
+- **やり直し:** 失敗した package を後回しにして、同じ組のほかの package を先に承認します。その後、3 分おきに 5 回まで承認をやり直します。
+- **二重の承認の防止:** やり直しの直前に毎回 `latest` を確かめ、反映済みなら承認を呼びません。
+- **表示:** 待つ間は「自動の確認待ち」と「手動の承認が必要」を分けて出し、後者には承認のコマンドも示します。
+- **上限:** 5 回やり直しても確認が終わらなければ、手動の承認を案内して反映を待ち続けます。
+- **変えていない点:** E409 以外の失敗、端末でない場合、stage の ID が取れない場合の扱いと、`@specdojo/update` を先に承認する順番は同じです。変わるのは、手動の承認を待つ間の表示が増える点だけです。
+
+**2FA**
+- npm の公式の文書は、承認のたびに 2FA を求めると説明しています。やり直しで省けるかは書かれていないため、毎回要る前提にしました。
+- 操作は 1 つの package につき最大 6 回です。
+- 確認は 1〜4 分から数分で終わるという、ほかのプロジェクトの報告に合わせて 3 分おきにしました。
+
+**変更ファイル**
+- `cli:tools/release/publish.mjs`
+- `cli:tools/release/publish.d.mts`
+- `cli:tests/tools/release-publish.test.ts`
+- `cli:CONTRIBUTING.md`
+- 個票 `pjr-rtpw-release-approval-retry.md`
+
+作業用の `tmp/rtpw-edit.mjs` と `tmp/rtpw-catalog.log` が残っています。`rm` が許可されず消せませんでしたが、commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"publish.mjs の承認の段を直した。npm の自動の確認待ちの E409 で失敗した package は後回しにし、ほかの package を承認してから 3 分おきに 5 回まで承認をやり直す。やり直しの前に latest を確かめ、上限に達したら手動の承認を案内する。型定義・テスト・CONTRIBUTING.md・個票も更新した。追加したテストは executor では実行しておらず、親 runner の test:unit で確かめる。","handoff":["2FA の確認結果: npm の公式の文書（https://docs.npmjs.com/staged-publishing 、https://docs.npmjs.com/cli/v11/commands/npm-stage ）は承認のたびに 2FA を求めると説明しており、E409 の後のやり直しで省けるかの記載はない。やり直しでも 2FA が要る前提で、3 分おき・最大 5 回とした（1 つの package につき操作は最大 6 回）。E409 が 2FA の後に返ることと、確認が 1〜4 分から数分で終わることは、公式の文書ではなくほかのプロジェクトの報告（https://github.com/navels/neal/pull/90 、https://github.com/ErikBean/factory/pull/29 ）による。","2022 年の告知にある「5 分間 2FA を省ける」動きが stage approve にも効くかは未確認。実際の公開・承認・login は行っていないため、次の公開で、やり直しの動きと 2FA を求められる回数を確かめる。","作業用の tmp/rtpw-edit.mjs と tmp/rtpw-catalog.log が project の worktree に残っている（rm が許可されず削除できなかった）。commit の対象外で、削除してよい。"],"validations":[{"command":"npx prettier --write ../cli/tools/release/publish.mjs ../cli/tools/release/publish.d.mts ../cli/tests/tools/release-publish.test.ts ../cli/CONTRIBUTING.md","status":"passed","summary":"4 ファイルとも整形済み（変更なし）"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-rtpw-release-approval-retry.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-rtpw-release-approval-retry.md","status":"passed","summary":"指摘なし"},{"command":"npx markdownlint ../cli/CONTRIBUTING.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0。末尾の出力で見えたのは、今回の変更と関係のない sample の警告"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票に Markdown リンクは書いていない","reason":"個票のある project リポジトリの package.json に validate:history-links script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

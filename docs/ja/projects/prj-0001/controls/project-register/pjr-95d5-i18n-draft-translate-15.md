@@ -46,14 +46,50 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                    | 担当         | 状態 | メモ                                                                            |
+| --- | --------------------------------------- | ------------ | ---- | ------------------------------------------------------------------------------- |
+| 1   | 3 件を英訳する                          | executor     | done | orchestrator・register・setup のコマンドリファレンス                            |
+| 2   | 整形・lint と、原文との構造の突き合わせ | executor     | done | 見出し・表・リンクの数を手で突き合わせた                                        |
+| 3   | `translation-structure` の検査を流す    | orchestrator | open | executor の権限では流せない。error は親の検証、用語の警告は orchestrator が見る |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件の 3 件の英語版を、翻訳標準と用語集に従って作った。`specdojo.id` は原文と同じ、`status` は draft、`translated_from` は今の形式である。
+
+日本語を残した箇所（どれもバッククォートの中の実際の値で、英語の説明を添えた）:
+
+- orchestrator: `orchestrator handoff` の題の既定値、`coordinator plan` の計画の題と表の列名（`順`・`理由`・`難しさ`）。`output_locale` が `ja` のときに出る値である。
+- register: 個票の章の名前（`入力`・`完了条件`・`作業内容`）、作業内容の表の列名、event に残る値の例。日本語の個票での実際の名前である。
+
+用語集に無い語の訳:
+
+| 語                 | 訳                                 | 場所                         |
+| ------------------ | ---------------------------------- | ---------------------------- |
+| 統括               | coordinator                        | orchestrator・register       |
+| 待ち受け           | waiting for input                  | orchestrator の attach       |
+| 合図（再開の合図） | signal（resume signal）            | orchestrator の attach       |
+| 標準の自動継続     | standard automatic continuation    | orchestrator の attach       |
+| 手当て             | remedy                             | orchestrator の watch-scan   |
+| 要約値             | digest                             | orchestrator・register       |
+| 公開用のブランチ   | branch for publication             | orchestrator の guarded-push |
+| 移行のお知らせ     | migration notice                   | orchestrator・setup          |
+| 配った写し         | distributed copy                   | orchestrator・setup          |
+| 残す判断           | decision to keep                   | setup の update              |
+| 利用リポジトリ     | adopting repository                | setup                        |
+| 本体の作業版       | working version of SpecDojo itself | setup の kata                |
+| 付属ファイル       | supplementary file                 | setup の kata                |
+| 常時稼働ホスト     | always-on host                     | setup                        |
+
+参照先の英語版がまだ無いもの: `specdojo:command-reference-exec`（register の `register branch-merge` から参照）。
+
+原文の気になる点（原文は変えていない）:
+
+- setup の「移行のお知らせ（notice）」にある、本書の「入れる前の移行の確かめ」という章は、原文に無い。訳は “Checking migrations before installing” とした。原文の参照を直すかの判断が要る。
+- register の「register update」の「次を確かめ、どれかに当たれば」は、続く箇条書きが満たすべき条件なので、文字どおりには逆の意味になる。訳は「満たさないものがあれば拒否する」とした。原文を直すのが望ましい。
+
+範囲の外の気づき: 英語版の `quick-start-guide.md` に、setup を “CLI Command Reference: Setup and Configuration (Japanese)” と呼ぶ表示名が 2 か所残る。今の題は “CLI Command Reference (Setup and Settings)” である。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 翻訳の決まり: [[specdojo:translation-standard|翻訳標準]]
+- 原文: [[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（オーケストレーター）]]、[[specdojo:command-reference-register|CLIコマンドリファレンス（register）]]、[[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]

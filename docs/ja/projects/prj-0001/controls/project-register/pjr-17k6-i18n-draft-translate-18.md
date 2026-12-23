@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -47,14 +47,45 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                             | 担当         | 状態 | メモ                                                                                         |
+| --- | -------------------------------- | ------------ | ---- | -------------------------------------------------------------------------------------------- |
+| 1   | 4 件を英訳する                   | DEV          | done | 完了条件に挙げた 4 件を新しく作った                                                          |
+| 2   | 原文と突き合わせ、整形する       | DEV          | done | 見出し番号・wikilink・表の行数の一致と、日本語が残っていないことを確かめた                   |
+| 3   | 構造の検査と用語の警告を確かめる | orchestrator | open | `translation-structure` は executor に許可されていないため、親の検証と orchestrator に任せる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 完了条件に挙げた 4 件を英訳した。日本語のまま残した箇所は無い。原文・翻訳標準・用語集は変えていない。
+- 参照先の英語版がまだ無い章の名前は、次のとおり。訳は既存の `dmd-sample` の英語版の見出しに合わせた。参照先を訳すときは同じ文字列にする。
+  - `kinuya-accounting-dmd-opening-balance-sample`（参照元は `mip-index`）: “Performance / time estimates”、“Migration procedure (manual / batch / tool)”、“Verification method (count comparison / sample comparison / key values)”
+  - `kinuya-accounting-bac-sample`（参照元は `prj-overview`）: 章の名前ではなく、本文の「共通前提」を common premises として挙げた
+- 用語集に無い語は、次の訳にした。場所の `mip`・`overview`・`scope`・`criteria` は、4 件を上から順に指す。
+
+| 語                                   | 訳                                                         | 場所                                |
+| ------------------------------------ | ---------------------------------------------------------- | ----------------------------------- |
+| 橋渡し                               | bridge                                                     | 4 件                                |
+| 今の税理士 / 後継の税理士            | current / successor tax accountant                         | 4 件                                |
+| クラウド会計サービス                 | cloud accounting service                                   | `mip`・`overview`・`scope`          |
+| 手書きの帳面 / 帳簿                  | handwritten books / books                                  | 4 件                                |
+| 仕訳 / 打ち消しの仕訳 / 仕訳帳       | journal entry / reversing journal entry / journal          | 4 件（打ち消しは `mip` 以外）       |
+| 取り込み / 取り込み記録              | import / import record                                     | 4 件                                |
+| 月次の確認資料                       | monthly check report                                       | 4 件                                |
+| 勘定科目 / 補助科目 / 勘定科目対応表 | account / subaccount / account mapping table               | 4 件（補助科目は `scope` だけ）     |
+| 税区分                               | tax category                                               | 4 件                                |
+| 開始残高                             | opening balance                                            | 4 件                                |
+| 元入金                               | owner's capital                                            | 4 件                                |
+| 商品（勘定科目）                     | product inventory                                          | 4 件                                |
+| 普通預金 / 売掛金 / 買掛金           | ordinary deposits / accounts receivable / accounts payable | `mip`・`scope`・`criteria`          |
+| 現金過不足                           | cash overages and shortages                                | `overview`・`scope`                 |
+| 決算 / 決算書 / 試算表               | annual accounts / financial statements / trial balance     | 4 件（決算書・試算表は `mip` 以外） |
+| 青色申告 / 白色申告                  | blue tax return / white tax return                         | `overview`・`criteria`              |
+| 免税事業者                           | tax-exempt business                                        | `mip`・`overview`・`criteria`       |
+| 問屋                                 | wholesaler                                                 | `mip`・`overview`・`scope`          |
+| 営業日の暦                           | business day calendar                                      | `scope`                             |
+
+- 残課題: 用語集に無い上の語は、きぬや会計の他の完成例の英訳とそろえる必要がある。用語集へ足すかは orchestrator が決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[specdojo:gl-sample|用語集（駄菓子屋きぬやの販売・在庫・つけ管理）]]

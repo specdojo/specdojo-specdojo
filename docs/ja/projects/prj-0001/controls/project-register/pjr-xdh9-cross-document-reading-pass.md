@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-xdh9-cross-document-reading-pass
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-22T16:07:18Z"
+  completed_at: "2026-12-23T17:37:34Z"
+  conclusion: 文書の一式を突き合わせて読む段を、schedule と todo のどちらからも流せる
   derived_from:
     - PJR-MSTH
     - PJR-5C60

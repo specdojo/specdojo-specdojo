@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9he3-i18n-draft-translate-03
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T22:40:05Z"
+  completed_at: "2026-12-23T06:48:27Z"
+  conclusion: 第 03 組の英語版が feature/v0.20.0-i18n にそろった。
   derived_from:
     - PJR-CYHR
 ---

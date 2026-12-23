@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-D78F/20261223T180350Z-3b395ea1/plan.md
   started_at: "2026-12-23T18:04:35.819Z"
-  completed_at: "2026-12-23T18:30:45.757Z"
+  completed_at: "2026-12-23T19:04:12.212Z"
   agent: opus-executor
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/v0.20.0-i18n: docs/ja/specdojo/references/approach-reference.md; i…"
+  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # Edit Result

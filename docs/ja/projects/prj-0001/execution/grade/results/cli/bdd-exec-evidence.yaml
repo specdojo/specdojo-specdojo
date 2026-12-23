@@ -5,17 +5,17 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-05T00:17:12.624Z"
-graded_by: neon-review-executor
+score: 89
+graded_at: "2026-12-23T18:53:24.262Z"
+graded_by: sonnet-review-executor
 content_hash: efcd18219f5dd12cb73cc46255705df83f7c2d7cc708a516efbdc9647467e24c
 source_hashes:
-  catalog-entry: db6a07934470bad18892ddaacb5508a1c02286101e2da024c140c3c007fecb29
+  catalog-entry: ad8d1f44f12a830fe9325309d2f04679a0a9d843141d6d4457593af1226e89d7
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -30,11 +30,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 81
   implementation:
     score: 88
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -67,8 +67,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -82,8 +82,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -97,8 +97,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -117,7 +117,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -127,6 +127,7 @@ findings:
     anchor: >-
       準備（登録簿の task の worktree の準備。段ができる前の run
       にはない）・executor・reporter・統合の段ごとの状態。各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで、統合の段は対象リポジトリごとの統合結果も持つ。
+    quote: 各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで
     message: >-
       `pipeline_state` の `stages`
       の説明で各段の状態を「待機・実行中・成功・失敗・上限停止・中断」と日本語のみで記載しており、正本スキーマ（`pipeline-state.schema.yaml`）の許容値（`pending` / `running` /
@@ -144,6 +145,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 92
     anchor: "key_fields: [command]"
+    quote: "key_fields: [command]"
     message: >-
       `evidence_validation` の `key_fields: [command]` は、96行目の「同じ検査を両方が報告した場合は親の結果を正とする」および
       `docs/specdojo/schemas/v1/exec-evidence.schema.yaml` の `properties.validations.items`（`source`・`repo`・`id`
@@ -156,11 +158,22 @@ findings:
       type: document
   - id: F003
     severity: minor
+    rule: vp-arc-conciseness
+    line: 87
+    anchor: run で行った 1 つの検査の結果。executor が行ったものと、親（runner）が固定の引数で行ったものを出どころで区別し、親の結果を正とする。
+    quote: 出どころで区別し、親の結果を正とする。
+    message: 「親の結果を正とする」は96行目の `source` の説明と同じ判断の言い直しのため、エンティティの説明か項目の説明の一方にまとめること。
+    message_ja: 「親の結果を正とする」は96行目の `source` の説明と同じ判断の言い直しのため、エンティティの説明か項目の説明の一方にまとめること。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-dev-implementation-readiness
     line: 134
     anchor: >-
       準備（登録簿の task の worktree の準備。段ができる前の run
       にはない）・executor・reporter・統合の段ごとの状態。各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで、統合の段は対象リポジトリごとの統合結果も持つ。
+    quote: 各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで
     message: >-
       `pipeline_state` の `stages` に記載された6つの状態（待機・実行中・成功・失敗・上限停止・中断）について、`pipeline-state.schema.yaml` の列挙値（`pending` /
       `running` / `succeeded` / `failed` / `rate_limited` / `blocked`）との対応が明示されていないため、モデル定義や実装時の誤読を防ぐよう詳細列挙で対応を示すこと。
@@ -169,13 +182,38 @@ findings:
       `running` / `succeeded` / `failed` / `rate_limited` / `blocked`）との対応が明示されていないため、モデル定義や実装時の誤読を防ぐよう詳細列挙で対応を示すこと。
     cause:
       type: document
-  - id: F004
+  - id: F005
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 29
+    anchor: "key_fields: [task_id, run_id]"
+    quote: "key_fields: [task_id, run_id]"
+    message: >-
+      `key_fields: [task_id, run_id]` では、15行目で述べる退避済みの前の試行の記録と現在の記録を区別できないため、キーが指すのは現在の記録だけか、退避分をファイル名の試行番号で区別するのかを
+      `description` に明記すること。
+    message_ja: >-
+      `key_fields: [task_id, run_id]` では、15行目で述べる退避済みの前の試行の記録と現在の記録を区別できないため、キーが指すのは現在の記録だけか、退避分をファイル名の試行番号で区別するのかを
+      `description` に明記すること。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 92
+    anchor: "key_fields: [command]"
+    quote: "key_fields: [command]"
+    message: 完了条件の「DB設計・システム設計の入力」「テーブル設計・モデル定義の基礎」を満たすには、検証結果を一意に識別できるキー（`source`・`repo`・`id` などを含む識別の前提）を示す必要がある。
+    message_ja: 完了条件の「DB設計・システム設計の入力」「テーブル設計・モデル定義の基礎」を満たすには、検証結果を一意に識別できるキー（`source`・`repo`・`id` などを含む識別の前提）を示す必要がある。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 134
     anchor: >-
       準備（登録簿の task の worktree の準備。段ができる前の run
       にはない）・executor・reporter・統合の段ごとの状態。各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで、統合の段は対象リポジトリごとの統合結果も持つ。
+    quote: 各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで
     message: >-
       `pipeline_state` の `stages` の状態説明が日本語名のみで、正本スキーマ（`pipeline-state.schema.yaml`）の列挙値（`pending` / `running` /
       `succeeded` / `failed` / `rate_limited` / `blocked`）と対応付いていないため、検証時に値と業務意味の過不足を機械的・明確に照合できるよう
@@ -186,11 +224,12 @@ findings:
       `allowed_values_detailed` で明記すること。
     cause:
       type: document
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 92
     anchor: "key_fields: [command]"
+    quote: "key_fields: [command]"
     message: >-
       `evidence_validation` の `key_fields: [command]` は、96行目で同一検査を `executor` と `runner`
       の双方が報告する前提と整合していないため、識別単位に合うキー構成へ見直すか説明で識別範囲を補足すること。
@@ -199,13 +238,14 @@ findings:
       の双方が報告する前提と整合していないため、識別単位に合うキー構成へ見直すか説明で識別範囲を補足すること。
     cause:
       type: document
-  - id: F006
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 134
     anchor: >-
       準備（登録簿の task の worktree の準備。段ができる前の run
       にはない）・executor・reporter・統合の段ごとの状態。各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで、統合の段は対象リポジトリごとの統合結果も持つ。
+    quote: 各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで
     message: >-
       `pipeline_state` の `stages` で言及している各段の状態について、`bdd-rulebook.md` 6.4
       の「スキーマ参照エンティティで状態の業務的意味を定義する際は、原則として詳細列挙を用いる」に従い、正本スキーマの6値と日本語ラベルを `allowed_values_detailed` で明示すること。
@@ -214,11 +254,12 @@ findings:
       の「スキーマ参照エンティティで状態の業務的意味を定義する際は、原則として詳細列挙を用いる」に従い、正本スキーマの6値と日本語ラベルを `allowed_values_detailed` で明示すること。
     cause:
       type: document
-  - id: F007
+  - id: F010
     severity: minor
     rule: vp-ux-readability
     line: 12
     anchor: "description: >-"
+    quote: "description: >-"
     message: >-
       `exec_evidence`（および `pipeline_state`）の `description` に、正本スキーマの項目のうち業務注釈を付けるフィールドを選定した方針（例:
       完了判断・報告・再開に必要な項目のみ注釈し、その他の構造は正本スキーマを参照する旨）を追記し、`bdd-rulebook.md` 5章の「注釈を付けるフィールドの選定理由が説明から判断できること」を満たすこと。
@@ -227,7 +268,61 @@ findings:
       完了判断・報告・再開に必要な項目のみ注釈し、その他の構造は正本スキーマを参照する旨）を追記し、`bdd-rulebook.md` 5章の「注釈を付けるフィールドの選定理由が説明から判断できること」を満たすこと。
     cause:
       type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-readability
+    line: 134
+    anchor: >-
+      準備（登録簿の task の worktree の準備。段ができる前の run
+      にはない）・executor・reporter・統合の段ごとの状態。各段は待機・実行中・成功・失敗・上限停止・中断のいずれかで、統合の段は対象リポジトリごとの統合結果も持つ。
+    quote: 段ができる前の run にはない
+    message: 「段ができる前の run にはない」は何がいつの run にないのかを読み取りにくいため、「準備の段を導入する前に記録した run には、この段がない」のように書き直すこと。
+    message_ja: 「段ができる前の run にはない」は何がいつの run にないのかを読み取りにくいため、「準備の段を導入する前に記録した run には、この段がない」のように書き直すこと。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 10
+    anchor: "- logical_name: 実施根拠記録"
+    quote: "logical_name: 実施根拠記録"
+    message: >-
+      論理名「実施根拠記録」は、`glossary_term_id` が指す `tm-evidence` の用語「evidence」・別名「証跡」のどちらとも異なるため、用語集の名称に合わせるか、同じものを指すことを
+      `description` に明記するか用語集の別名に加えること。
+    message_ja: >-
+      論理名「実施根拠記録」は、`glossary_term_id` が指す `tm-evidence` の用語「evidence」・別名「証跡」のどちらとも異なるため、用語集の名称に合わせるか、同じものを指すことを
+      `description` に明記するか用語集の別名に加えること。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 120
+    anchor: "- logical_name: 実行の進行状態"
+    quote: "logical_name: 実行の進行状態"
+    message: 論理名「実行の進行状態」は、`tm-pipeline-state` の用語「pipeline の状態」・別名「実行段状態記録」と異なるため、名称をそろえるか対応関係を明記すること。
+    message_ja: 論理名「実行の進行状態」は、`tm-pipeline-state` の用語「pipeline の状態」・別名「実行段状態記録」と異なるため、名称をそろえるか対応関係を明記すること。
+    cause:
+      type: document
+previous_findings:
+  shown: 7
+  restated: 7
+  dropped: 0
 done_criteria:
-  satisfied: 5
+  satisfied: 3
   total: 5
+  unsatisfied:
+    DC-003:
+      - ARC
+    DC-005:
+      - DEV
   detail_ref: bdd-exec-evidence-grade-criteria
+evidence_baseline:
+  recorded_at: "2026-12-23T18:53:24.262Z"
+  method: grade
+  run_id: regrade-1224
+  by: sonnet-review-executor
+  content_hash: efcd18219f5dd12cb73cc46255705df83f7c2d7cc708a516efbdc9647467e24c
+  refs:
+    - path: cli:src/exec/evidence.ts
+      hash: 0d52f6021b223f73e823d5f724a66d7da89b4f89d3f2a85eb6f2e3a453bfcd3c

@@ -4,18 +4,18 @@ document: bdd-worktree-branch
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-worktree-branch.yaml
 target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 97
-graded_at: "2026-12-05T00:35:41.035Z"
-graded_by: neon-review-executor
+verdict: needs-work
+score: 78
+graded_at: "2026-12-23T18:56:11.462Z"
+graded_by: sonnet-review-executor
 content_hash: 19b498480dcb7d236ccf4fb7b2e5055d206c1e4912da26bb94288ab2faa4284b
 source_hashes:
-  catalog-entry: a0dc62018ac91d70363962dd36f32c697466891a263916660d93624d8b64ace4
+  catalog-entry: 479a855e66802f01ac93875ff61207f9f7fabc0b60252ac382ffaa92cff716cf
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -24,17 +24,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 75
   consistency:
-    score: 88
+    score: 38
   architecture:
-    score: 100
+    score: 83
   usability:
-    score: 94
+    score: 88
   implementation:
-    score: 100
+    score: 75
   quality:
-    score: 100
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -55,26 +55,26 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 2
+    score: 50
+  vp-arc-conciseness:
     level: 3
     score: 75
-  vp-arc-technical-constraints:
-    level: 4
-    score: 100
-  vp-arc-conciseness:
-    level: 4
-    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -82,14 +82,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 1
+    score: 25
   vp-ux-readability:
     level: 4
     score: 100
@@ -116,15 +116,46 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 7
+  minor: 4
   note: 0
 findings:
   - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 68
+    anchor: "label: 同期ブランチ（既定 `project/<id>/sync/register`・`project/<id>/sync/exec-events`）。登録簿と実行イベントを端末間で共有する"
+    quote: "`project/<id>/sync/register`・`project/<id>/sync/exec-events`"
+    message: >-
+      同期ブランチの定義が登録簿と実行イベントの2本だけで、`SYNC_BRANCH_KINDS` の `routine`（lease の `project/＜id＞/sync/routine` と日次報告の
+      `project/＜id＞/sync/routine-reports`）が抜けているため、種類の値か説明に追加し、lease ブランチは統合しないことも示すこと。
+    message_ja: >-
+      同期ブランチの定義が登録簿と実行イベントの2本だけで、`SYNC_BRANCH_KINDS` の `routine`（lease の `project/＜id＞/sync/routine` と日次報告の
+      `project/＜id＞/sync/routine-reports`）が抜けているため、種類の値か説明に追加し、lease ブランチは統合しないことも示すこと。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 70
+    anchor: "label: 旧来の同期ブランチ（既定 `project/<id>/register`）。登録簿と実行イベントを 1 本で共有する互換用"
+    quote: 旧来の同期ブランチ（既定 `project/<id>/register`）
+    message: >-
+      `register-legacy` を登録簿と実行イベントを共有する互換用の種類としているが、`docs/ja/specdojo/references/specdojo-config-reference.md`
+      の「`register_sync` の廃止」と `src/shared/register-sync-removal.ts` では 0.19.0
+      で廃止され旧ブランチを読まないため、値を削除するか廃止済みで移行元としてだけ扱うことを明記すること。
+    message_ja: >-
+      `register-legacy` を登録簿と実行イベントを共有する互換用の種類としているが、`docs/ja/specdojo/references/specdojo-config-reference.md`
+      の「`register_sync` の廃止」と `src/shared/register-sync-removal.ts` では 0.19.0
+      で廃止され旧ブランチを読まないため、値を削除するか廃止済みで移行元としてだけ扱うことを明記すること。
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 66
     anchor: "label: task 専用ブランチ（`exec/<task-name>`）。タスク作業ツリーと 1 対 1 で、統合後に片付ける"
+    quote: タスク作業ツリーと 1 対 1 で、統合後に片付ける
     message: >-
       `operation_branch.fields.branch_kind` の `exec`
       の説明に「統合後に片付ける」とあるが、`docs/ja/product/010-business-specs/020-data-model/sld-specdojo.md`（56行目・82行目）では `branch-only`
@@ -135,11 +166,98 @@ findings:
       の統合方式で作業ツリー撤去後も `exec` ブランチを残す仕様となっているため、例外（または対象が project リポジトリ側のブランチであること）を明記して整合させること。
     cause:
       type: document
-  - id: F002
+  - id: F004
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 57
+    anchor: "description: ブランチの役割。push してよいのは統合ブランチと機能ブランチだけで、同期ブランチは SpecDojo のコマンドが push する。"
+    quote: push してよいのは統合ブランチと機能ブランチだけで
+    message: >-
+      push してよい範囲を統合ブランチと機能ブランチだけとしているが、`src/git/guarded-push.ts` は product リポジトリの
+      `hotfix/＜topic＞`・`feature/＜topic＞`・宣言した `preview_branch` と `develop` 形の統合ブランチも許可するため、対象リポジトリを限定するか product
+      側の種類と形を追加すること。
+    message_ja: >-
+      push してよい範囲を統合ブランチと機能ブランチだけとしているが、`src/git/guarded-push.ts` は product リポジトリの
+      `hotfix/＜topic＞`・`feature/＜topic＞`・宣言した `preview_branch` と `develop` 形の統合ブランチも許可するため、対象リポジトリを限定するか product
+      側の種類と形を追加すること。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 16
+    anchor: >-
+      統合の段で止まった作業ツリーへ別の変更を merge せず、統合後に片付ける。正本区分・更新責務は [[cdsd-execution|概念データストア定義（プロジェクト実行）]]、置き場所の区分・寿命・削除可否は
+      [[sld-specdojo|保管場所一覧（SpecDojo）]] に従う。
+    quote: 統合の段で止まった作業ツリーへ別の変更を merge せず
+    message: 「統合の段で止まった作業ツリーへ別の変更を merge せず、統合後に片付ける」は直後に参照する cdsd-execution の扱いの制約の再掲なので、参照へまとめること。
+    message_ja: 「統合の段で止まった作業ツリーへ別の変更を merge せず、統合後に片付ける」は直後に参照する cdsd-execution の扱いの制約の再掲なので、参照へまとめること。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 52
+    anchor: "unique: true"
+    quote: "unique: true"
+    message: >-
+      `branch_name` を単独で一意かつキーとしているが、product リポジトリを宣言すると同じ `exec/＜task-name＞` や `develop`
+      が複数のリポジトリに存在するため、リポジトリを識別する項目を加えて複合キーにするか、対象を project リポジトリに限定すること。
+    message_ja: >-
+      `branch_name` を単独で一意かつキーとしているが、product リポジトリを宣言すると同じ `exec/＜task-name＞` や `develop`
+      が複数のリポジトリに存在するため、リポジトリを識別する項目を加えて複合キーにするか、対象を project リポジトリに限定すること。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 57
+    anchor: "description: ブランチの役割。push してよいのは統合ブランチと機能ブランチだけで、同期ブランチは SpecDojo のコマンドが push する。"
+    quote: push してよいのは統合ブランチと機能ブランチだけで
+    message: ブランチの種類と push 範囲の定義が実装と食い違い、業務定義と検証ルールを確認する完了条件（DC-001・DC-004）を満たせないため、実装に合わせて直すこと。
+    message_ja: ブランチの種類と push 範囲の定義が実装と食い違い、業務定義と検証ルールを確認する完了条件（DC-001・DC-004）を満たせないため、実装に合わせて直すこと。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 74
+    anchor: "description: ブランチが属する project。ブランチ名に埋め込まれ、複数の project が同じリポジトリに同居しても区別できるようにする。"
+    quote: ブランチ名に埋め込まれ、複数の project が
+    message: >-
+      対象 project がブランチ名に埋め込まれるとしているが、product リポジトリの `develop`・`feature/＜topic＞`・`hotfix/＜topic＞` には project ID
+      が含まれないため、適用する範囲を限定して合否を判定できるようにすること。
+    message_ja: >-
+      対象 project がブランチ名に埋め込まれるとしているが、product リポジトリの `develop`・`feature/＜topic＞`・`hotfix/＜topic＞` には project ID
+      が含まれないため、適用する範囲を限定して合否を判定できるようにすること。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 68
+    anchor: "label: 同期ブランチ（既定 `project/<id>/sync/register`・`project/<id>/sync/exec-events`）。登録簿と実行イベントを端末間で共有する"
+    quote: "`project/<id>/sync/register`・`project/<id>/sync/exec-events`"
+    message: 根拠に挙げた `SYNC_BRANCH_KINDS` には `routine` があるのに、`branch_kind` の説明には routine の lease と日次報告のブランチがないため追加すること。
+    message_ja: 根拠に挙げた `SYNC_BRANCH_KINDS` には `routine` があるのに、`branch_kind` の説明には routine の lease と日次報告のブランチがないため追加すること。
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 70
+    anchor: "label: 旧来の同期ブランチ（既定 `project/<id>/register`）。登録簿と実行イベントを 1 本で共有する互換用"
+    quote: 旧来の同期ブランチ（既定 `project/<id>/register`）
+    message: 0.19.0 で廃止された `register_sync` のブランチが現行の許容値として残っているため、削除するか廃止済みと明記すること。
+    message_ja: 0.19.0 で廃止された `register_sync` のブランチが現行の許容値として残っているため、削除するか廃止済みと明記すること。
+    cause:
+      type: document
+  - id: F011
     severity: minor
     rule: vp-ux-language-consistency
     line: 15
     anchor: product リポジトリを宣言した project では、`<task-name>/` の下に project リポジトリ（`project/`）と product リポジトリごとの作業ツリーを並べる。
+    quote: product リポジトリを宣言した project では
     message: >-
       15行目および36行目で「product リポジトリ」と記述しているが、`related_terms` で参照する
       `tm-product-repository`（`docs/ja/product/010-business-specs/060-glossary/gl-setup.yaml`
@@ -150,7 +268,26 @@ findings:
       35行目）の用語名「プロダクトリポジトリ」に合わせて表記を統一すること。
     cause:
       type: document
+previous_findings:
+  shown: 2
+  restated: 2
+  dropped: 0
+level_corrections:
+  - viewpoint: vp-qe-omissions-consistency
+    original_level: 2
+    corrected_level: 1
 done_criteria:
-  satisfied: 5
+  satisfied: 0
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-002:
+      - PO
+    DC-003:
+      - ARC
+    DC-004:
+      - QE
+    DC-005:
+      - DEV
   detail_ref: bdd-worktree-branch-grade-criteria

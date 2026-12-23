@@ -3,20 +3,20 @@ version: 1
 document: gl-execution
 path: ../specdojo-cli/docs/ja/product/010-business-specs/060-glossary/gl-execution.yaml
 target: deliverable
-rubric: grade-rubric-v2
-verdict: pass
-score: 100
-graded_at: "2026-11-13T12:36:07.701Z"
-graded_by: sol-review-executor
-content_hash: 3e99447175437bc2eb8533c2973d718e9edc0f2bb295080752a1afc56ae0e5eb
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 84
+graded_at: "2026-12-23T19:30:12.632Z"
+graded_by: sonnet-review-executor
+content_hash: 5a51c35855a7161903a007ec6047046353031fac4bccf86a8ae30df36128ae6a
 source_hashes:
-  catalog-entry: 7c74feb97a71ddd57cac34f01aa00e3fee6155c0aaa762a51f8b2d0ab665a372
+  catalog-entry: fb5b15cdaac86b8b27cb02fdcbd4a17c072e015dce3fb16aad41e5e76395f345
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
-  dependency:gl-common: fdd7a60fb4fbcecb72d88addd74d20c583bafca5ca410a7164a8ca32b95918a3
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 1bd233283dc93b916e0783284633349b63610f498ea9d6bf3e9368e6020c854c
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:gl-common: d78ae776e658c7c076cd5b13b67b31827dbdd5df541598d079593f83da47c744
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -25,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 75
   consistency:
-    score: 100
+    score: 38
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,14 +56,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 1
+    score: 25
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,8 +74,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -83,14 +83,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -98,8 +98,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -117,11 +117,144 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 0
+  major: 5
+  minor: 5
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 10
+    anchor: "terms:"
+    quote: "terms:"
+    message: 実行固有の管理単位である `exec queue`（grade・`exec run`・統合後の処理の順番を予約して流す列）と、その段・停止の扱いが収録されていないため、用語を追加してください。
+    message_ja: 実行固有の管理単位である `exec queue`（grade・`exec run`・統合後の処理の順番を予約して流す列）と、その段・停止の扱いが収録されていないため、用語を追加してください。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 329
+    anchor: >-
+      notes: "取りこぼした予定（`missed_run`）と、前の回がまだ動いているときの重複（`overlap`）の扱いを決める。別の実行が lock を持っているために skip
+      した回は、取りこぼしとして流し直されない。"
+    quote: 別の実行が lock を持っているために skip した回は、取りこぼしとして流し直されない。
+    message: >-
+      lock による skip
+      の回は流し直されないとありますが、`specdojo:routine-operation-guide`・`bdd-routine-definition.yaml`・`src/routine/routine.ts` の
+      `settleRoutineSkip` では busy の回を上限24回まで流し直すため、例外（`missed_run: skip` の cron、上限超過、lease の扱い）と合わせて直してください。
+    message_ja: >-
+      lock による skip
+      の回は流し直されないとありますが、`specdojo:routine-operation-guide`・`bdd-routine-definition.yaml`・`src/routine/routine.ts` の
+      `settleRoutineSkip` では busy の回を上限24回まで流し直すため、例外（`missed_run: skip` の cron、上限超過、lease の扱い）と合わせて直してください。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 262
+    anchor: >-
+      notes: "`task.mode: command` と `task.command` に対応する。必要な場合だけ実行前の判定と実行後の agent 分析を組み合わせる。部分成功として扱う終了コードは
+      `partial_exit_code` で宣言し、任意の異常終了を成功に読み替えない。"
+    quote: "`task.mode: command` と `task.command` に対応する。"
+    message: >-
+      `job.schema.yaml` の `commandTask` は `task.command` か `task.steps` のどちらかを指定しますが、本文は `task.command`
+      だけに対応するとしているため、`task.steps` の形式との関係を加えてください。
+    message_ja: >-
+      `job.schema.yaml` の `commandTask` は `task.command` か `task.steps` のどちらかを指定しますが、本文は `task.command`
+      だけに対応するとしているため、`task.steps` の形式との関係を加えてください。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 156
+    anchor: >-
+      notes: 段状態の `stages.executor`・`stages.reporter`・`stages.integrate` に対応する。段の `status` はタスク実行状態や証跡内の executor
+      のプロセス結果（`stage.status`）と区別する。
+    quote: 段状態の `stages.executor`・`stages.reporter`・`stages.integrate` に対応する。
+    message: >-
+      `pipeline-state.schema.yaml` の `stages` には `prepare` もありますが、対応する段が executor・reporter・integrate
+      の3つだけになっているため、register の worktree 準備段を加えてください。
+    message_ja: >-
+      `pipeline-state.schema.yaml` の `stages` には `prepare` もありますが、対応する段が executor・reporter・integrate
+      の3つだけになっているため、register の worktree 準備段を加えてください。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 287
+    anchor: 'notes: "agent に任せる Job にもコマンドの Job にも使え、手動でも routine からでも同じに働く。review の agent も Job の側で指名する。"'
+    quote: review の agent も Job の側で指名する。
+    message: "`job.schema.yaml` の `review` は agent の指名を省略でき、CLI の指定や自動選択でも決まるため、「Job の側で指名する」を任意の指定に直してください。"
+    message_ja: "`job.schema.yaml` の `review` は agent の指名を省略でき、CLI の指定や自動選択でも決まるため、「Job の側で指名する」を任意の指定に直してください。"
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 183
+    anchor: >-
+      notes: "成功・失敗のほか、流さなかった（`not_run`）、当てはまらない（`not_applicable`、理由を付ける）、人が確かめる（`requires_human`、sandbox
+      で流せない検査だけ）を区別する。検査の出力は記録へのリンクで残す。"
+    quote: 成功・失敗のほか、流さなかった（`not_run`）
+    message: "`validations.status` の値のうち成功と失敗の識別子 `passed`・`failed` が書かれていないため、他の3値と同じ形で併記してください。"
+    message_ja: "`validations.status` の値のうち成功と失敗の識別子 `passed`・`failed` が書かれていないため、他の3値と同じ形で併記してください。"
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 10
+    anchor: "terms:"
+    quote: "terms:"
+    message: 主要用語 `exec queue` の欠落、定期実行の流し直しの誤り、`task.steps` の欠落により、完了条件の DC-001・002・003・005 を満たしていないため、これらを直してください。
+    message_ja: 主要用語 `exec queue` の欠落、定期実行の流し直しの誤り、`task.steps` の欠落により、完了条件の DC-001・002・003・005 を満たしていないため、これらを直してください。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 329
+    anchor: >-
+      notes: "取りこぼした予定（`missed_run`）と、前の回がまだ動いているときの重複（`overlap`）の扱いを決める。別の実行が lock を持っているために skip
+      した回は、取りこぼしとして流し直されない。"
+    quote: 取りこぼしとして流し直されない。
+    message: busy による skip の流し直しを否定する記述が routine の正本と矛盾し、取りこぼした回は実行されないと誤解させるため、正本に合わせて直してください。
+    message_ja: busy による skip の流し直しを否定する記述が routine の正本と矛盾し、取りこぼした回は実行されないと誤解させるため、正本に合わせて直してください。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 283
+    anchor: "term: Job の統合前 review"
+    quote: "term: Job の統合前 review"
+    message: 同じ概念が「ジョブ」と「Job」で混在し、rulebook の英語表記を小文字にする規則にも合わないため、見出しと本文の表記を統一してください。
+    message_ja: 同じ概念が「ジョブ」と「Job」で混在し、rulebook の英語表記を小文字にする規則にも合わないため、見出しと本文の表記を統一してください。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 48
+    anchor: "notes: CLI は `exec claim`。状態追跡する自動実行では runner が記録する。plan の生成や worktree の準備だけではclaim にならない。"
+    quote: worktree の準備だけではclaim にならない。
+    message: 「ではclaim」の空白が抜けており、66行目の「またはrelease」も同様のため、表記をそろえてください。
+    message_ja: 「ではclaim」の空白が抜けており、66行目の「またはrelease」も同様のため、表記をそろえてください。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 5
+  satisfied: 1
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-002:
+      - PO
+    DC-003:
+      - ARC
+    DC-005:
+      - ARC
   detail_ref: gl-execution-grade-criteria

@@ -3,19 +3,19 @@ version: 1
 document: uis-open-document-by-id
 path: ../specdojo-cli/docs/ja/product/010-business-specs/040-user-interface-model/uis-open-document-by-id.md
 target: deliverable
-rubric: grade-rubric-v2
-verdict: pass
-score: 93
-graded_at: "2026-11-17T23:07:59.746Z"
-graded_by: sol-review-executor
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 83
+graded_at: "2026-12-23T19:26:43.683Z"
+graded_by: sonnet-review-executor
 content_hash: a1b23e9ee708f21484ca73195317bf762108dfe4b8dbac5751d61e84c5fda33b
 source_hashes:
-  catalog-entry: 5f432aaf0709e0d173619bb07df2ff97dff9a06318f798ce47d6c9fded3ac7fd
+  catalog-entry: 19f2e84078e6030142aa3b37f7ed24aaf101e1028bc8c2e6966f2e67b192b3a4
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 2e284eadf464d3d86452d8a79d79967a4af07b35436a8b8567c5a357df540592
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -24,17 +24,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 83
   consistency:
-    score: 75
+    score: 63
   architecture:
-    score: 100
+    score: 83
   usability:
     score: 94
   implementation:
-    score: 100
+    score: 75
   quality:
-    score: 88
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -58,8 +58,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -67,8 +67,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -76,8 +76,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -85,14 +85,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -119,11 +119,27 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 5
+  major: 6
+  minor: 7
   note: 0
 findings:
   - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 61
+    anchor: "## 7. エラー表示と利用者の次の手"
+    quote: "## 7. エラー表示と利用者の次の手"
+    message: >-
+      索引の値が `＜repo＞:＜path＞` 形式の ID
+      で、リポジトリが未宣言・パス未設定・リポジトリ外を指す・ローカルにない場合は、拡張が理由を示す警告を出して文書を開かないが、その発生条件・表示要点・利用者の次の手（`repos[]` の宣言や `path`
+      の修正、clone）の行がない。
+    message_ja: >-
+      索引の値が `＜repo＞:＜path＞` 形式の ID
+      で、リポジトリが未宣言・パス未設定・リポジトリ外を指す・ローカルにない場合は、拡張が理由を示す警告を出して文書を開かないが、その発生条件・表示要点・利用者の次の手（`repos[]` の宣言や `path`
+      の修正、clone）の行がない。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 65
@@ -131,6 +147,7 @@ findings:
       | 索引なし     | ワークスペースを開いていない、索引のファイルがない・JSON として読めない、または項目が 0 件 | 警告「SpecDojo index not found. Run: specdojo index
       build」                     | 入力を破棄し、文書は開かない | リポジトリをワークスペースとして開き、リポジトリのルートで `specdojo index build`
       を実行してから、コマンドを実行し直す |
+    quote: 索引のファイルがない・JSON として読めない
     message: >-
       「索引のファイルがない」を無条件に「索引なし」警告の発生条件としているが、packages/vscode-specdojo/src/extension.ts の loadIndex
       はファイル不在時に読み込み済み索引を消さず、specdojo.openById はその索引が非空なら文書を開く。本文71行の例外をこの条件にも反映し、起動時の索引不在と読み込み後の削除を区別する必要がある。
@@ -139,16 +156,65 @@ findings:
       はファイル不在時に読み込み済み索引を消さず、specdojo.openById はその索引が非空なら文書を開く。本文71行の例外をこの条件にも反映し、起動時の索引不在と読み込み後の削除を区別する必要がある。
     cause:
       type: document
-  - id: F002
+  - id: F003
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 7
+    anchor: >-
+      - 対象はワークスペースとして開いたリポジトリの 1 つ目のフォルダと、その
+      `.specdojo/doc-index.json`（文書索引）である。索引は拡張の起動時に読み、索引のファイルが作られたとき・変わったときに読み直す。
+    quote: 1 つ目のフォルダと、その `.specdojo/doc-index.json`
+    message: >-
+      文書を開くには索引に加えて `.specdojo/specdojo.config.json`・`specdojo.local.config.json` の `repos[]`
+      によるリポジトリ解決が前提になる場合があるが、対象・外部依存がフォルダと文書索引だけになっており、実装の解決失敗の分岐と食い違う。
+    message_ja: >-
+      文書を開くには索引に加えて `.specdojo/specdojo.config.json`・`specdojo.local.config.json` の `repos[]`
+      によるリポジトリ解決が前提になる場合があるが、対象・外部依存がフォルダと文書索引だけになっており、実装の解決失敗の分岐と食い違う。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 71
+    anchor: >-
+      - _UNDECIDED_:
+      索引のファイルを消しても、拡張は読み込み済みの索引を使い続ける（読み直すのは作成と変更のときだけ）。消した後も「索引なし」にならず古い対応で開く点を、仕様として許すか、削除でも読み直すかは決まっていない。
+    quote: 読み直すのは作成と変更のときだけ
+    message: 実装は索引の削除時にも再読み込みを呼び（`onDidDelete`）、ファイルがないため読み込み済みの索引が残るので、「読み直すのは作成と変更のときだけ」という説明と「削除でも読み直すか」という論点は実装と合わない。
+    message_ja: 実装は索引の削除時にも再読み込みを呼び（`onDidDelete`）、ファイルがないため読み込み済みの索引が残るので、「読み直すのは作成と変更のときだけ」という説明と「削除でも読み直すか」という論点は実装と合わない。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 73
     anchor: "- 複数フォルダのワークスペースでは 1 つ目のフォルダだけを対象にする。2 つ目以降のフォルダの文書を開く手段は本画面の対象外とする。"
+    quote: 複数フォルダのワークスペースでは 1 つ目のフォルダだけを対象にする
     message: 1つ目のフォルダだけを対象とする制約は本文7行ですでに定義されている。2つ目以降が対象外である旨を概要の同じ箇条にまとめ、末尾の再掲を削除すると、判断情報を保ったまま範囲定義を一元化できる。
     message_ja: 1つ目のフォルダだけを対象とする制約は本文7行ですでに定義されている。2つ目以降が対象外である旨を概要の同じ箇条にまとめ、末尾の再掲を削除すると、判断情報を保ったまま範囲定義を一元化できる。
     cause:
       type: document
-  - id: F003
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 39
+    anchor: "- 入力欄は確定の時点で閉じ、警告の後に入力は残らない。入力し直すにはコマンドを実行し直す。"
+    quote: 入力欄は確定の時点で閉じ、警告の後に入力は残らない
+    message: 確定時に入力欄が閉じて入力が残らないことは「遷移」と「エラー表示と利用者の次の手」の表にもあり、この箇条は削っても判断情報を失わない。
+    message_ja: 確定時に入力欄が閉じて入力が残らないことは「遷移」と「エラー表示と利用者の次の手」の表にもあり、この箇条は削っても判断情報を失わない。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 38
+    anchor: "- 索引の値が `<path>:<line>` の形の ID は、その行にカーソルを置いて開く。値がパスだけの ID は 1 行目で開く。"
+    quote: 索引の値が `<path>:<line>` の形の ID は
+    message: 索引の値の形を `＜path＞:＜line＞` とパスのみとして説明しており、`＜repo＞:＜path＞[:＜line＞]` 形式の入力、解決に使う設定、解決できない場合の結果が読み取れないため、実装や改修の条件が不足する。
+    message_ja: 索引の値の形を `＜path＞:＜line＞` とパスのみとして説明しており、`＜repo＞:＜path＞[:＜line＞]` 形式の入力、解決に使う設定、解決できない場合の結果が読み取れないため、実装や改修の条件が不足する。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-qe-done-criteria
     line: 65
@@ -156,28 +222,53 @@ findings:
       | 索引なし     | ワークスペースを開いていない、索引のファイルがない・JSON として読めない、または項目が 0 件 | 警告「SpecDojo index not found. Run: specdojo index
       build」                     | 入力を破棄し、文書は開かない | リポジトリをワークスペースとして開き、リポジトリのルートで `specdojo index build`
       を実行してから、コマンドを実行し直す |
+    quote: 索引のファイルがない・JSON として読めない
     message: 索引ファイル不在を警告条件とする7章と、読み込み済みなら削除後も文書を開くとする8章の対応が明示されていない。DC-002の実装一致とDC-003の受入テスト設計を確認できるよう、読み込み済み索引の有無ごとに期待結果を区別する必要がある。
     message_ja: 索引ファイル不在を警告条件とする7章と、読み込み済みなら削除後も文書を開くとする8章の対応が明示されていない。DC-002の実装一致とDC-003の受入テスト設計を確認できるよう、読み込み済み索引の有無ごとに期待結果を区別する必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F009
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 26
+    anchor: >-
+      | 警告       | 状態 | 索引がないとき、または ID が見つからないときの文言（「エラー表示と利用者の次の手」の表） | 不可     |
+      確定した入力で文書を開けないとき                        |
+    quote: 索引がないとき、または ID が見つからないときの文言
+    message: 警告の表示内容を索引なしと ID 未登録の2種に限定しているが、実装はリポジトリを解決できない場合にも警告を出すため、DC-001 の警告と次の手、DC-002 の実装との一致を満たさない。
+    message_ja: 警告の表示内容を索引なしと ID 未登録の2種に限定しているが、実装はリポジトリを解決できない場合にも警告を出すため、DC-001 の警告と次の手、DC-002 の実装との一致を満たさない。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-qe-verifiability
     line: 71
     anchor: >-
       - _UNDECIDED_:
       索引のファイルを消しても、拡張は読み込み済みの索引を使い続ける（読み直すのは作成と変更のときだけ）。消した後も「索引なし」にならず古い対応で開く点を、仕様として許すか、削除でも読み直すかは決まっていない。
+    quote: 索引のファイルを消しても、拡張は読み込み済みの索引を使い続ける
     message: 読み込み済み索引の削除後は文書を開くと明記している一方、本文65行では索引ファイル不在を警告条件としている。同じ操作系列のpass／failを一意に判定できるよう、削除後の現行動作を7章の警告条件の例外として対応づける必要がある。
     message_ja: 読み込み済み索引の削除後は文書を開くと明記している一方、本文65行では索引ファイル不在を警告条件としている。同じ操作系列のpass／failを一意に判定できるよう、削除後の現行動作を7章の警告条件の例外として対応づける必要がある。
     cause:
       type: document
-  - id: F005
+  - id: F011
+    severity: major
+    rule: vp-qe-verifiability
+    line: 47
+    anchor: "| 警告で終了 | 入力の確定          | 入力欄           | 元の画面と警告 | 索引がない、または ID がない | なし。入力した ID は保持しない     |"
+    quote: 索引がない、または ID がない
+    message: 遷移の条件では索引があり ID もあれば文書を開くことになるが、実装はリポジトリを解決できない場合に警告で終了するため、この条件で受入テストを作ると合否を誤る。
+    message_ja: 遷移の条件では索引があり ID もあれば文書を開くことになるが、実装はリポジトリを解決できない場合に警告で終了するため、この条件で受入テストを作ると合否を誤る。
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 34
     anchor: >-
       | 入力の確定     | 入力欄で Enter                                      | 文書 ID を入力済み | 索引を確かめ、ID
       に対応するファイルを開く。開けない場合は警告を出して終わる |
+    quote: 開けない場合は警告を出して終わる
     message: >-
       「開けない場合は警告を出して終わる」は、本文67行の「ファイルなし」では拡張独自の表示を持たずVS
       Codeのコマンド失敗表示に任せるという説明と一致しない。拡張の警告は索引なし・ID未登録に限定し、ファイルを開く処理の失敗とは区別して記述する必要がある。
@@ -186,12 +277,35 @@ findings:
       Codeのコマンド失敗表示に任せるという説明と一致しない。拡張の警告は索引なし・ID未登録に限定し、ファイルを開く処理の失敗とは区別して記述する必要がある。
     cause:
       type: document
+  - id: F013
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 61
+    anchor: "## 7. エラー表示と利用者の次の手"
+    quote: "## 7. エラー表示と利用者の次の手"
+    message: リポジトリ指定の索引値を解決できない場合の警告が、表示項目・遷移・エラー表のいずれにもなく、必要な分岐が欠けている。
+    message_ja: リポジトリ指定の索引値を解決できない場合の警告が、表示項目・遷移・エラー表のいずれにもなく、必要な分岐が欠けている。
+    cause:
+      type: document
+previous_findings:
+  shown: 5
+  restated: 5
+  dropped: 0
 done_criteria:
-  satisfied: 2
+  satisfied: 1
   total: 4
   unsatisfied:
+    DC-001:
+      - BA
     DC-002:
       - ARC
     DC-003:
       - QE
   detail_ref: uis-open-document-by-id-grade-criteria
+size_metrics:
+  characters: 2582
+  sample: specdojo:uis-sample
+  sample_characters: 6208
+  sample_ratio: 0.42
+  operations_characters: 0
+  operations_ratio: 0

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -57,14 +57,43 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                 | 担当 | 状態 | メモ                                                                                      |
+| --- | ---------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------- |
+| 1   | 14 件の英語版を翻訳標準と用語集に従って作る          | DEV  | done | 完了条件に挙げた 14 件を新しく作った                                                      |
+| 2   | 整形し、行数・表の行数・残った日本語を原文と照合する | DEV  | done | prettier で整形。構造の検査と lint は親の検証、用語の警告の一覧は orchestrator が確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件に挙げた 14 件の英語版を `cli:docs/en/specdojo/` に作った。日本語の原文・翻訳標準・用語集・検査は変えていない。一時ファイルは作っていない。
+
+残した日本語（翻訳標準の「バッククォートの中の値は日本語でもそのまま残し、英語の説明を添える」による）:
+
+- 影響調査の作成ルール 4 件: `要`・`否`・`高`・`中`・`低`・`実施`・`代替`・`見送り`・`受入`・`条件付き受入`。表の許可値を示す箇所で、直後に英語を添えた。
+- `imp-business-sample.md`: 優先対応の値を説明する文の `要`・`否`。表のセルは `Needed`・`Not needed` とした。
+
+用語集に無い語と訳:
+
+| 場所                | 語と訳                                                                                                                                                                                                                                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 影響調査の 8 件     | 変更要否: need for change、優先対応: priority response、対応項目: response item、判断根拠: basis for the decision、集約規則: aggregation rule、境界値: boundary value、許容停止時間: allowed downtime、転記先の登録項目: register item copied to、波及先: affected document                                    |
+| 影響調査の完成例    | 商品マスタ: product master、バーコード値: barcode value、値引き額・値引き理由: discount amount / discount reason、キャンペーン適用履歴: campaign application history、差分手順書: supplementary procedure document                                                                                             |
+| 影響調査（I/F）2 件 | 契約互換性: contract compatibility、障害波及: failure propagation、連携先: integration partner、調整先: party to coordinate with                                                                                                                                                                               |
+| 移行計画の 4 件     | 成功条件: success condition、判定点: decision point、許容誤差: tolerance、切替日: switchover day、並行記録: parallel recording、正本切替: switch of the authoritative source、転記用の表: copying sheet、最終棚卸: final stocktaking、読み合わせ: read-through check（既訳のカットオーバー計画の訳にそろえた） |
+| 議事録の 2 件       | 決定事項: decision、アクションアイテム: action item、保留事項: pending matter、欠品速報: stockout alert                                                                                                                                                                                                        |
+
+用語集の訳を使わなかった語: 影響調査の「影響度」は、用語集の訳 `influence` がステークホルダー分析の意味のため、プロジェクト登録簿の作成ルールの既訳に合わせて `degree of impact` とした。個別の決定の個票を指す「決定記録」は、一覧を指す `decision log` ではなく `decision ticket` とした。どちらも用語の警告に出ることがある。
+
+参照先の英語版がまだ無いもの:
+
+- `specdojo:dmd-rulebook`: `mip-index-rulebook.md` が挙げる章を “Position in the documentation”・“Conditions for not creating a verification plan”・“Verification method”・“Migration procedure” と訳した。英語版ができたら見出しと照らす。
+- `specdojo:ifx-index-sample`・`specdojo:ifx-msg-sample`: `imp-interface-sample.md` が挙げる文書名と I/F 名を訳した。
+
+原文で気づいた点（原文は変えず、書かれているとおりに訳した）:
+
+- `imp-interface-sample.md` の仮定が、廃止された「影響調査（テスト）」を挙げている。
+- `imp-data-rulebook.md` と `imp-operations-rulebook.md` の良い例にある「本文要件の4観点」は、実際には記述ガイドの「影響分析サマリ」で定めている。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: 翻訳標準 `cli:docs/ja/specdojo/standards/translation-standard.md`、用語集 `cli:docs/ja/product/010-business-specs/060-glossary/gl-*.yaml`
+- 派生元: `PJR-CYHR`

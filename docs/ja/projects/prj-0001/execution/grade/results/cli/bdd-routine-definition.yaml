@@ -4,44 +4,44 @@ document: bdd-routine-definition
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-routine-definition.yaml
 target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 92
-graded_at: "2026-12-05T00:32:40.626Z"
-graded_by: neon-review-executor
-content_hash: d81a7f5cbbc69c81659180a8f5f6fc3b91a6074adda73ce6a2855b0c5f2ba415
+verdict: needs-work
+score: 79
+graded_at: "2026-12-23T18:55:19.730Z"
+graded_by: sonnet-review-executor
+content_hash: 51a128bc48001c35855d2bdb55a955b663ee9f89b5c56f540db78830c521d8b0
 source_hashes:
-  catalog-entry: ce7fc93c05e57f419d7717674066cf50c2b3d5315e7c037ca94086683d137ed7
+  catalog-entry: ff76a0b57eb7af944c819ac04e61ee49e1c25c6e6a6a3113f543827c813626e0
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 94
   planning:
-    score: 100
+    score: 92
   business:
-    score: 88
-  consistency:
     score: 75
+  consistency:
+    score: 50
   architecture:
-    score: 100
+    score: 83
   usability:
-    score: 94
-  implementation:
     score: 88
+  implementation:
+    score: 63
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -49,23 +49,23 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-conciseness:
     level: 4
     score: 100
@@ -73,23 +73,23 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
     level: 3
     score: 75
-  vp-dev-change-impact:
-    level: 4
-    score: 100
   vp-dev-testability:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 3
     score: 75
@@ -97,8 +97,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 3
     score: 75
@@ -116,82 +116,210 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 7
+  major: 6
+  minor: 13
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 40
-    anchor: 重なりの扱い（`overlap`）は lock が取れなければ記録せずに止めることを明示する値で、未指定でも同じ動作になる。
-    message: >-
-      `policy.overlap` の「lock が取れなければ記録せずに止める」が `routine run` 多重起動ロックと `exec run` ロック（115〜116 行目の `last_skip_reason:
-      busy` として記録・流し直しする動作）のどちらを指すか明記し、両者の違いが誤読されないようにする。
-    message_ja: >-
-      `policy.overlap` の「lock が取れなければ記録せずに止める」が `routine run` 多重起動ロックと `exec run` ロック（115〜116 行目の `last_skip_reason:
-      busy` として記録・流し直しする動作）のどちらを指すか明記し、両者の違いが誤読されないようにする。
+    rule: vp-po-decision-readiness
+    line: 116
+    anchor: "label: 別の run が lock を持っていた。上限まで同じ実行機会を流し直す"
+    quote: 上限まで同じ実行機会を流し直す
+    message: busy の流し直しは `stsd-routine-run` の `M-04` で未決の論点を含むため、本書にも未決であることと影響範囲を参照で示す。
+    message_ja: busy の流し直しは `stsd-routine-run` の `M-04` で未決の論点を含むため、本書にも未決であることと影響範囲を参照で示す。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 54
-    anchor: "key_fields: [kind]"
-    message: >-
-      `routine_action` の `key_fields: [kind]` は参照先 `docs/specdojo/schemas/v1/routine.schema.yaml`（45〜56
-      行目）の配列内で一意な識別子にならないため、段の識別単位（1 始まりの並び順等）と `kind` が種別区分である旨を `description` に補足するか `key_fields` の扱いを見直す。
-    message_ja: >-
-      `routine_action` の `key_fields: [kind]` は参照先 `docs/specdojo/schemas/v1/routine.schema.yaml`（45〜56
-      行目）の配列内で一意な識別子にならないため、段の識別単位（1 始まりの並び順等）と `kind` が種別区分である旨を `description` に補足するか `key_fields` の扱いを見直す。
+    rule: vp-pm-dependency-risk
+    line: 124
+    anchor: busy によるスキップが同じ routine で続いた回数。正の間は次の定時の起動で同じ実行機会を流し直す。24 回を超えたらその回を消化済みとして消し、busy 以外の結果でも消す。
+    quote: 24 回を超えたらその回を消化済みとして消し
+    message: 流し直し待ち回数の仕様は未決の `M-04` に左右されるため、後続の設計への依存リスクとして参照を付ける。
+    message_ja: 流し直し待ち回数の仕様は未決の `M-04` に左右されるため、後続の設計への依存リスクとして参照を付ける。
     cause:
       type: document
   - id: F003
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 54
-    anchor: "key_fields: [kind]"
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 39
+    anchor: 取りこぼした予定時刻と、重なった起動の扱い。取りこぼしの扱い（`missed_run`）は、cron の予定時刻を古い順にすべて・最新の 1 件だけ・現在分だけのいずれで選ぶかを決める。
+    quote: 取りこぼした予定時刻と、重なった起動の扱い。
     message: >-
-      `routine_action` の `key_fields: [kind]` だけでは配列内の複数段を一意に識別できないため、モデル設計時に `kind` を一意キーと誤認しないよう、並び順（1
-      始まりの段番号）で識別される旨を明記する。
+      実行方針の説明に、端末間で実行機会を取り合う `lease`(既定で有効、project の同期が有効な場合に働く)と `lease_ttl`(既定
+      6h)の業務上の意味がなく、方針が取りこぼしと重なりの2つだけだと誤読されるため追記する。
     message_ja: >-
-      `routine_action` の `key_fields: [kind]` だけでは配列内の複数段を一意に識別できないため、モデル設計時に `kind` を一意キーと誤認しないよう、並び順（1
-      始まりの段番号）で識別される旨を明記する。
+      実行方針の説明に、端末間で実行機会を取り合う `lease`(既定で有効、project の同期が有効な場合に働く)と `lease_ttl`(既定
+      6h)の業務上の意味がなく、方針が取りこぼしと重なりの2つだけだと誤読されるため追記する。
     cause:
       type: document
   - id: F004
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 130
-    anchor: >-
-      _UNDECIDED_: 実装はスキップの内訳（`skip_reason`）と流し直し待ち（`retry_pending`）を履歴に書くが、schema はこの 2 項目を持たず追加の項目を許さない。そのため、この 2
-      項目を含む履歴は schema に照らすと合わない（履歴を schema で検査する処理は今はない）。運用ガイドは実装と同じく 2 項目を書く前提で説明している。schema へ足すか、履歴へ書くのをやめるかは判断が要る。
+    rule: vp-ba-requirements-completeness
+    line: 40
+    anchor: 重なりの扱い（`overlap`）は lock が取れなければ記録せずに止めることを明示する値で、未指定でも同じ動作になる。
+    quote: lock が取れなければ記録せずに止めることを明示する値
     message: >-
-      `routine_run_history` の `skip_reason`・`retry_pending` を履歴スキーマに含めるかが `_UNDECIDED_`
-      のまま未確定であり、DC-002（データスコープの確定・承認）を満たすため方針決定と記述の確定が必要である。
+      `policy.overlap` の「lock が取れなければ記録せずに止める」が `routine run` 多重起動ロックと `exec run` ロック（115〜116 行目の `last_skip_reason:
+      busy` として記録・流し直しする動作）のどちらを指すか明記し、両者の違いが誤読されないようにする。
     message_ja: >-
-      `routine_run_history` の `skip_reason`・`retry_pending` を履歴スキーマに含めるかが `_UNDECIDED_`
-      のまま未確定であり、DC-002（データスコープの確定・承認）を満たすため方針決定と記述の確定が必要である。
+      `policy.overlap` の「lock が取れなければ記録せずに止める」が `routine run` 多重起動ロックと `exec run` ロック（115〜116 行目の `last_skip_reason:
+      busy` として記録・流し直しする動作）のどちらを指すか明記し、両者の違いが誤読されないようにする。
     cause:
       type: document
   - id: F005
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 54
-    anchor: "key_fields: [kind]"
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 116
+    anchor: "label: 別の run が lock を持っていた。上限まで同じ実行機会を流し直す"
+    quote: 別の run が lock を持っていた。上限まで同じ実行機会を流し直す
     message: >-
-      `bdd-rulebook.md` 6.5.2 のキー識別意味の一致要件に対し、`routine_action` の `key_fields: [kind]`
-      は配列内の段を一意に識別できないため、識別方法の補足またはキー定義の見直しを行う。
+      `stsd-routine-run` では lease を取る定義の busy スキップは完了済みとなり同じ実行機会を流し直さない(`M-04`)のに無条件に流し直すと記しており、120行目の「lease
+      は次の定時の起動で取り直す」も同書の表(完了済みは消化済み)と相反するため、条件を分けて直す。
     message_ja: >-
-      `bdd-rulebook.md` 6.5.2 のキー識別意味の一致要件に対し、`routine_action` の `key_fields: [kind]`
-      は配列内の段を一意に識別できないため、識別方法の補足またはキー定義の見直しを行う。
+      `stsd-routine-run` では lease を取る定義の busy スキップは完了済みとなり同じ実行機会を流し直さない(`M-04`)のに無条件に流し直すと記しており、120行目の「lease
+      は次の定時の起動で取り直す」も同書の表(完了済みは消化済み)と相反するため、条件を分けて直す。
     cause:
       type: document
   - id: F006
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 54
+    anchor: "key_fields: [kind]"
+    quote: "key_fields: [kind]"
+    message: >-
+      `routine_action` の `key_fields: [kind]` は参照先 `docs/specdojo/schemas/v1/routine.schema.yaml`（45〜56
+      行目）の配列内で一意な識別子にならないため、段の識別単位（1 始まりの並び順等）と `kind` が種別区分である旨を `description` に補足するか `key_fields` の扱いを見直す。
+    message_ja: >-
+      `routine_action` の `key_fields: [kind]` は参照先 `docs/specdojo/schemas/v1/routine.schema.yaml`（45〜56
+      行目）の配列内で一意な識別子にならないため、段の識別単位（1 始まりの並び順等）と `kind` が種別区分である旨を `description` に補足するか `key_fields` の扱いを見直す。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 39
+    anchor: 取りこぼした予定時刻と、重なった起動の扱い。取りこぼしの扱い（`missed_run`）は、cron の予定時刻を古い順にすべて・最新の 1 件だけ・現在分だけのいずれで選ぶかを決める。
+    quote: 取りこぼした予定時刻と、重なった起動の扱い。
+    message: >-
+      lease は remote の同期ブランチに依存し、project の同期が有効かつ `policy.lease` が false でないときに働くが、この技術前提と `lease_ttl`
+      の制約が示されていないため追記する。
+    message_ja: >-
+      lease は remote の同期ブランチに依存し、project の同期が有効かつ `policy.lease` が false でないときに働くが、この技術前提と `lease_ttl`
+      の制約が示されていないため追記する。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 120
+    anchor: "label: sync/routine の実行の印を取れなかった。次の定時の起動で取り直す"
+    quote: sync/routine の実行の印を取れなかった。次の定時の起動で取り直す
+    message: >-
+      状態の `last_skip_reason: lease` は実行機会が完了済みのときだけ記録され消化済みになる(実行中・remote
+      不達は状態を変えず履歴だけに残す)ため、「取れなかった。次の定時の起動で取り直す」を状態と履歴に分けて直す。
+    message_ja: >-
+      状態の `last_skip_reason: lease` は実行機会が完了済みのときだけ記録され消化済みになる(実行中・remote
+      不達は状態を変えず履歴だけに残す)ため、「取れなかった。次の定時の起動で取り直す」を状態と履歴に分けて直す。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 54
+    anchor: "key_fields: [kind]"
+    quote: "key_fields: [kind]"
+    message: >-
+      `routine_action` の `key_fields: [kind]` だけでは配列内の複数段を一意に識別できないため、モデル設計時に `kind` を一意キーと誤認しないよう、並び順（1
+      始まりの段番号）で識別される旨を明記する。
+    message_ja: >-
+      `routine_action` の `key_fields: [kind]` だけでは配列内の複数段を一意に識別できないため、モデル設計時に `kind` を一意キーと誤認しないよう、並び順（1
+      始まりの段番号）で識別される旨を明記する。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 134
+    anchor: "key_fields: [routine_id, started_at]"
+    quote: "key_fields: [routine_id, started_at]"
+    message: "`started_at` は秒精度で一意性を保証する処理がないため、`[routine_id, started_at]` を一意キーとして扱えるか、`scheduled_for` を含めるべきかを明記する。"
+    message_ja: "`started_at` は秒精度で一意性を保証する処理がないため、`[routine_id, started_at]` を一意キーとして扱えるか、`scheduled_for` を含めるべきかを明記する。"
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 39
+    anchor: 取りこぼした予定時刻と、重なった起動の扱い。取りこぼしの扱い（`missed_run`）は、cron の予定時刻を古い順にすべて・最新の 1 件だけ・現在分だけのいずれで選ぶかを決める。
+    quote: 取りこぼしの扱い（`missed_run`）は
+    message: "`missed_run` 未指定時は `latest` と同じ動作になること(`enabled` 未指定は有効であることも)が本書から分からないため、省略時の意味を補う。"
+    message_ja: "`missed_run` 未指定時は `latest` と同じ動作になること(`enabled` 未指定は有効であることも)が本書から分からないため、省略時の意味を補う。"
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 131
+    anchor: >-
+      根拠: schema `docs/specdojo/schemas/v1/routine-run.schema.yaml`、型
+      `src/routine/definition.ts`（`RoutineRunHistoryEntry`）、追記 `src/routine/routine.ts`。
+    quote: 追記 `src/routine/routine.ts`。
+    message: lease の取り合いと `forced` の記録に関わる `src/routine/sync.ts` が根拠にないため、変更時の影響先として追加する。
+    message_ja: lease の取り合いと `forced` の記録に関わる `src/routine/sync.ts` が根拠にないため、変更時の影響先として追加する。
+    cause:
+      type: document
+  - id: F013
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 120
+    anchor: "label: sync/routine の実行の印を取れなかった。次の定時の起動で取り直す"
+    quote: sync/routine の実行の印を取れなかった。次の定時の起動で取り直す
+    message: lease によるスキップの業務定義が実装と異なり、DC-001 の「属性の業務的定義が正確」を満たさないため直す。
+    message_ja: lease によるスキップの業務定義が実装と異なり、DC-001 の「属性の業務的定義が正確」を満たさないため直す。
+    cause:
+      type: document
+  - id: F014
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 169
+    anchor: "description: busy または lease によるスキップの回を次の定時の起動で流し直すときに真を記録する。流し直さない回では省略する。"
+    quote: busy または lease によるスキップの回を次の定時の起動で流し直すときに真を記録する
+    message: lease を取る定義の busy スキップは `retry_pending` が真でも完了の印が付き同じ実行機会が流し直されないため、「次の定時の起動で流し直すときに真を記録する」という説明に例外を明記する。
+    message_ja: lease を取る定義の busy スキップは `retry_pending` が真でも完了の印が付き同じ実行機会が流し直されないため、「次の定時の起動で流し直すときに真を記録する」という説明に例外を明記する。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 156
+    anchor: "description: 取得できた結果の理由。状態の直前の理由と同じ内容を残す。"
+    quote: 状態の直前の理由と同じ内容を残す
+    message: lease の実行中・remote 不達や明示 ID 実行のスキップは状態を更新せず、完了の印の送信失敗は履歴の理由だけに追記されるため、「状態の直前の理由と同じ内容」(159行目の内訳も同様)に例外を示す。
+    message_ja: lease の実行中・remote 不達や明示 ID 実行のスキップは状態を更新せず、完了の印の送信失敗は履歴の理由だけに追記されるため、「状態の直前の理由と同じ内容」(159行目の内訳も同様)に例外を示す。
+    cause:
+      type: document
+  - id: F016
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 54
+    anchor: "key_fields: [kind]"
+    quote: "key_fields: [kind]"
+    message: >-
+      `bdd-rulebook.md` 6.5.2 のキー識別意味の一致要件に対し、`routine_action` の `key_fields: [kind]`
+      は配列内の段を一意に識別できないため、識別方法の補足またはキー定義の見直しを行う。
+    message_ja: >-
+      `bdd-rulebook.md` 6.5.2 のキー識別意味の一致要件に対し、`routine_action` の `key_fields: [kind]`
+      は配列内の段を一意に識別できないため、識別方法の補足またはキー定義の見直しを行う。
+    cause:
+      type: document
+  - id: F017
+    severity: minor
     rule: vp-ux-readability
     line: 40
     anchor: 重なりの扱い（`overlap`）は lock が取れなければ記録せずに止めることを明示する値で、未指定でも同じ動作になる。
+    quote: 重なりの扱い（`overlap`）は lock が取れなければ
     message: >-
       40 行目の `policy.overlap` のロック説明が 115〜116 行目の `busy` スキップのロック説明と別のロックを指すことが初見の読者にも分かるよう、対象となるロック（`routine run`
       多重起動ロック）を明記する。
@@ -200,23 +328,38 @@ findings:
       多重起動ロック）を明記する。
     cause:
       type: document
-  - id: F007
+  - id: F018
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 120
+    anchor: "label: sync/routine の実行の印を取れなかった。次の定時の起動で取り直す"
+    quote: sync/routine の実行の印を取れなかった
+    message: "`lease`・「実行の印」・「取り合い」の対応が本書のどこにも定義されていないため、初出で同じ概念であることを示して表記をそろえる。"
+    message_ja: "`lease`・「実行の印」・「取り合い」の対応が本書のどこにも定義されていないため、初出で同じ概念であることを示して表記をそろえる。"
+    cause:
+      type: document
+  - id: F019
     severity: minor
     rule: vp-ops-release-readiness
     line: 5
     anchor: "status: draft"
-    message: >-
-      `status: draft` であり 130 行目の `_UNDECIDED_`（`routine-run.schema.yaml` と実装の 2 項目不整合）が未解決のため、`ready`
-      化前に方針決定と正本への反映を完了させる必要がある。
-    message_ja: >-
-      `status: draft` であり 130 行目の `_UNDECIDED_`（`routine-run.schema.yaml` と実装の 2 項目不整合）が未解決のため、`ready`
-      化前に方針決定と正本への反映を完了させる必要がある。
+    quote: "status: draft"
+    message: "`status: draft` から ready にする前に、busy と lease の扱いの記述を直し、未決の `M-04` に依存する箇所を明示する。"
+    message_ja: "`status: draft` から ready にする前に、busy と lease の扱いの記述を直し、未決の `M-04` に依存する箇所を明示する。"
     cause:
       type: document
+previous_findings:
+  shown: 7
+  restated: 5
+  dropped: 0
 done_criteria:
-  satisfied: 4
+  satisfied: 2
   total: 5
   unsatisfied:
-    DC-002:
-      - PO
+    DC-001:
+      - BA
+    DC-003:
+      - ARC
+    DC-005:
+      - DEV
   detail_ref: bdd-routine-definition-grade-criteria

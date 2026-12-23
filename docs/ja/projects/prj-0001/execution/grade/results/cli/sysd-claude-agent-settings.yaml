@@ -6,14 +6,14 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-21T22:41:03.912Z"
-graded_by: opus-review-executor
+graded_at: "2026-12-23T19:39:10.953Z"
+graded_by: sonnet-review-executor
 content_hash: c808dcaa582f30a38ba7c8fcf032ddc3d8c3628854a7bcc4ffdb421ca7affbc2
 source_hashes:
   catalog-entry: 22480bf5f7f04e6ffb7cd6b5f572e1c3e560402d90a380ecd33a0d2234947162
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:sysd-agent-settings: ccadc20b8683596b78b0d424bd3415a6b2bfd5b72e41ddfd640a15db7cc8d0ab
+  dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 10
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -158,7 +158,7 @@ findings:
       `429 Too Many Requests` が Anthropic API の rate limit シグナル、`overloaded` はモデル負荷が高い場合に返るメッセージである。`session limit`
       は実行ログ（`logs/exec-auto.log`）で `You've hit your session limit · resets 4:10am (UTC)` として観測した実文言で、`rate limit` /
       `429` を含まない。exit 1 は agent 自身の失敗と区別できないため、汎用的な `exit_codes: [1]` は使わず、stderr の文言で検出する。
-    quote: "汎用的な `exit_codes: [1]` は使わず、stderr の文言で検出する"
+    quote: stderr の文言で検出する
     message: >-
       本文は制限を「stderr の文言で検出する」とするが、`src/exec/run/shared.ts` の `isRateLimitError` は stdout と stderr を合わせた出力を判定し、stdout に出る
       Claude の「hit your 5-hour limit」は組み込みのパターンで検出する。検出対象の出力と組み込み検出を実装に合わせて直す必要がある。
@@ -172,12 +172,28 @@ findings:
     rule: vp-arc-conciseness
     line: 143
     anchor: "### 8.5. エージェント一覧"
-    quote: エージェント一覧
+    quote: 8.5. エージェント一覧
     message: 「エージェント一覧」の表は、直前の3節が述べる tools、stage_role、用途と Edit/Write の有無を再掲している。表へ集約して各節は設定ファイルと例外だけにするか、表を削っても判断情報は失われない。
     message_ja: 「エージェント一覧」の表は、直前の3節が述べる tools、stage_role、用途と Edit/Write の有無を再掲している。表へ集約して各節は設定ファイルと例外だけにするか、表を削っても判断情報は失われない。
     cause:
       type: document
   - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 96
+    anchor: >-
+      - **エージェント固有の指示**: 役割ごとのツールと最小実行契約は `.claude/agents/*.md` に置く。モデルは agent member に置き、対象成果物、owner 観点、検証、終了条件は edit /
+      review plan に置いて重複記載しない。
+    quote: モデルは agent member に置き、対象成果物
+    message: >-
+      「モデルは agent 定義でなく member に置く」という同じ判断を、「設計方針」「モデル選択」「`CLAUDE.md` 設計」「frontmatter
+      フィールド一覧」などで言い直している。「モデル選択」を正とし、ほかは削るか参照にまとめても判断情報は失われない。
+    message_ja: >-
+      「モデルは agent 定義でなく member に置く」という同じ判断を、「設計方針」「モデル選択」「`CLAUDE.md` 設計」「frontmatter
+      フィールド一覧」などで言い直している。「モデル選択」を正とし、ほかは削るか参照にまとめても判断情報は失われない。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 218
@@ -193,14 +209,14 @@ findings:
       limit」がない。既存の語句を含まない週次上限の通知は制限と検出されず、通常の失敗になる。検出パターンを足すか、未対応と明記する必要がある。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 217
     anchor: >-
       | 5時間枠（session）  | 最初のメッセージからのローリング枠。stderr に reset 時刻を含む | 時間       | `session_limit`   | run 内で待たない。別候補が無ければ
       block し、読み取った reset 時刻で再開 |
-    quote: 別候補が無ければ block し、読み取った reset 時刻で再開
+    quote: run 内で待たない。別候補が無ければ block し
     message: >-
       `session_limit` は「run 内で待たない」と言い切るが、agent を指名した実行で rate limit の扱いを `wait` にすると、`src/exec/run/agent.ts` は
       `max_wait_seconds` を上限に reset まで run 内で待つ。自動選択の場合の扱いであることと、指名時の例外を示す必要がある。
@@ -209,17 +225,17 @@ findings:
       `max_wait_seconds` を上限に reset まで run 内で待つ。自動選択の場合の扱いであることと、指名時の例外を示す必要がある。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-dev-change-impact
     line: 82
     anchor: エイリアスの解決先は Claude Code 側で決まるため、モデル更新時も名簿と agent 定義を変えなくてよい。版を固定する場合だけフルモデル ID を書く。
-    quote: 版を固定する場合だけフルモデル ID を書く
+    quote: モデル更新時も名簿と agent 定義を変えなくてよい
     message: エイリアスの解決先が変わっても名簿を変えなくてよいという利点だけを述べ、出力品質や料金が予告なく変わる影響と、フルモデル ID で版を固定すべき条件を示していない。
     message_ja: エイリアスの解決先が変わっても名簿を変えなくてよいという利点だけを述べ、出力品質や料金が予告なく変わる影響と、フルモデル ID で版を固定すべき条件を示していない。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-verifiability
     line: 244
@@ -233,7 +249,7 @@ findings:
       の読み取り限定といった権限境界の合否条件がない。同テストには該当ケースがあるため、期待結果に加える必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 3
@@ -243,7 +259,7 @@ findings:
     message_ja: "`sysd-rulebook` の本文要件は子設計にも「目的・適用範囲」として対象、対象外、利用者を求めるが、本書は対象の一文だけで、対象外と利用者の記載が欠けている。"
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-ux-user-flow
     line: 209
@@ -257,9 +273,23 @@ findings:
       `templates/init-exec-defaults.yaml` を参照するか、利用先リポジトリのパスとしてインラインコードで示す必要がある。
     cause:
       type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 121
+    anchor: >-
+      対話型 orchestrator は pipeline member ではないため、`.specdojo/claude/settings.orchestrator.json` を使う。executor 用の
+      `settings.edit.json` は親 runner・hook・CI・agent 設定などの保護対象を編集できないため、利用者の承認後に設定を変更する orchestrator へ流用しない。orchestrator
+      用設定は編集対象を制限せず、`git push` と GitHub CLI の書き込み操作を deny し、`specdojo guarded-push` は都度の確認（ask）、`gh pr view` などの読み取りは
+      allow とする。
+    quote: 対話型 orchestrator は pipeline member ではないため
+    message: 対話型 orchestrator の設定と権限を説明しているが、起動方法や承認境界を定める `sysd-orchestrator-agent-settings` への参照がなく、読者は次に読む設計へ移れない。
+    message_ja: 対話型 orchestrator の設定と権限を説明しているが、起動方法や承認境界を定める `sysd-orchestrator-agent-settings` への参照がなく、読者は次に読む設計へ移れない。
+    cause:
+      type: document
 previous_findings:
-  shown: 30
-  restated: 0
+  shown: 10
+  restated: 10
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -267,13 +297,15 @@ done_criteria:
   detail_ref: sysd-claude-agent-settings-grade-criteria
 size_metrics:
   characters: 10687
+  previous_characters: 10687
+  growth_ratio: 1
   operations_characters: 575
   operations_ratio: 0.05
 evidence_baseline:
-  recorded_at: "2026-12-21T22:41:03.912Z"
+  recorded_at: "2026-12-23T19:39:10.953Z"
   method: grade
-  run_id: deliv-r5-1222
-  by: opus-review-executor
+  run_id: regrade-1224
+  by: sonnet-review-executor
   content_hash: c808dcaa582f30a38ba7c8fcf032ddc3d8c3628854a7bcc4ffdb421ca7affbc2
   refs:
     - path: cli:src/exec/agent-config.ts

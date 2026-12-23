@@ -6,15 +6,15 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-22T00:17:21.772Z"
-graded_by: opus-review-executor
+graded_at: "2026-12-23T19:41:10.157Z"
+graded_by: sonnet-review-executor
 content_hash: 2a5137aab148b73134fd88ca651a0c89f436f9886baffa9e066b81260ef01b40
 source_hashes:
   catalog-entry: 53117b17a1bbff28dcd3b0cfc25028b54f66afbb7a829736d2a243c01c1ca8b1
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
-  dependency:tsd-ollama-opencode: 68fa11da5b4bcccf37a7fbca3f09a7b38d276a39d6df2dbe5ed73e84cdbac241
+  dependency:tsd-ollama-opencode: 345ac52b2f6c40d66e6a00609b63bacb76fd72e4de42be9ccbe0fd5831d92838
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 15
+  minor: 17
   note: 0
 findings:
   - id: F001
@@ -182,7 +182,7 @@ findings:
     anchor: >-
       OpenCode は Qwen 3.8 と Gemma 4 を実体 member で使い分ける。ただし全 agent は同じ `opencode` provider を使い、`max_concurrency: 1`
       により同時実行を1件へ制限して、異なるモデルの同時ロードを防ぐ。
-    quote: 異なるモデルの同時ロードを防ぐ
+    quote: 同時実行を1件へ制限して、異なるモデルの同時ロードを防ぐ
     message: >-
       `max_concurrency: 1` が異なるモデルの同時ロードを防ぐとしているが、`tsd-ollama-opencode`
       の「モデルの使い分けと同時実行」は、使い終えたモデルが保持時間の間メモリに残り、続けて別のモデルを使うと2つがロードされた状態になると記す。防げるのは同時推論だけであると直す必要がある。
@@ -192,6 +192,39 @@ findings:
     cause:
       type: document
   - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 97
+    anchor: >-
+      | `ollama-local` | `qwen3.8:27b-mlx-work-64k` | ○    | 汎用作業・コード寄りタスク |
+      `qwen-*`                                                                                               |
+    quote: 汎用作業・コード寄りタスク
+    message: >-
+      「使用モデル」の表は `qwen-*` を汎用・コード寄りの実体として示すが、`.specdojo/agent-members.yaml` では `qwen-*` の全 member が `disabled: true`
+      で自動選択に入らない。`omlx` の行と同じく無効であることと、使う場合の指名方法を示す必要がある。
+    message_ja: >-
+      「使用モデル」の表は `qwen-*` を汎用・コード寄りの実体として示すが、`.specdojo/agent-members.yaml` では `qwen-*` の全 member が `disabled: true`
+      で自動選択に入らない。`omlx` の行と同じく無効であることと、使う場合の指名方法を示す必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 223
+    anchor: >-
+      OpenCode の executor（edit / review）は `websearch` と `webfetch` を利用できるため、`capabilities: [web_search]` とする。reporter
+      は渡された evidence だけを扱うため capability を持たせない。配布する `priority` は 3 で、codex（1）と claude（2）が適合する間はその後の候補になる。個票の
+      `difficulty` と `routing` で担当を決める場合は、routing の指名が優先する。
+    quote: reporter は渡された evidence だけを扱うため capability を持たせない
+    message: >-
+      reporter には capability を持たせないとしているが、`.specdojo/agent-members.yaml` の `gemma-reporter`・`gemma26-reporter` は
+      `document_authoring`、`qwen-reporter` は `code_generation` を持つ。`web_search` を持たせないという意味に直すか、配布原本に限る記述にする必要がある。
+    message_ja: >-
+      reporter には capability を持たせないとしているが、`.specdojo/agent-members.yaml` の `gemma-reporter`・`gemma26-reporter` は
+      `document_authoring`、`qwen-reporter` は `code_generation` を持つ。`web_search` を持たせないという意味に直すか、配布原本に限る記述にする必要がある。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-arc-technical-constraints
     line: 21
@@ -207,7 +240,7 @@ findings:
       の「メモリ安定化設定」を参照させる必要がある。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 257
@@ -220,7 +253,7 @@ findings:
     message_ja: クラウド型の利用枠を前提とせずローカル資源を主因とする判断が、1章、8.3節の冒頭、この段落、表の後の段落で繰り返されている。1章の方針と8.3節の表に集約し、ほかは固有の例外だけ残せば判断情報を失わずに短くできる。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
     line: 115
@@ -236,7 +269,7 @@ findings:
       を正本とすることが、1章、5.4節、6章で重複している。6章に集約し、ほかは削るか参照に置き換えられる。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 315
@@ -250,7 +283,7 @@ findings:
       `templates/opencode/README.md` の手順への参照を加える必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-dev-testability
     line: 331
@@ -264,7 +297,7 @@ findings:
       のうちテスト対象と期待結果は解消し、残りは補足で足りるため minor とする。親設計の `npm run test:unit` への参照と schema 検証の行を加える必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-qe-verifiability
     line: 23
@@ -277,12 +310,12 @@ findings:
     message_ja: 64k の文脈長と空きメモリを前提として確認するとしながら、確認方法と合否条件がない。派生モデルの設定値の確認方法と、メモリの判断目安または参照先を示す必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F014
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 3
     anchor: SpecDojo CLI と OpenCode を組み合わせ、Ollama のローカルLLMでマルチエージェント実行を行うための設定・構成を定義する。
-    quote: SpecDojo CLI と OpenCode を組み合わせ
+    quote: マルチエージェント実行を行うための設定・構成を定義する
     message: >-
       rulebook が求める目的・適用範囲のうち、利用者と対象外（Ollama 本体の導入、派生モデルの作成など）が明示されていない。前回の major のうち、共通事項と CLI
       更新の委譲先は1章と14章で示されたため、残る欠落を minor とする。
@@ -291,24 +324,24 @@ findings:
       更新の委譲先は1章と14章で示されたため、残る欠落を minor とする。
     cause:
       type: document
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-ux-user-flow
     line: 321
     anchor: "| 3   | 単一タスクの実行                               | executor・親検証・reporter の証跡が残り、保護違反がない      |"
-    quote: 単一タスクの実行
+    quote: executor・親検証・reporter の証跡が残り
     message: 単一タスクと複数タスクの確認には実行コマンドも参照先もなく、4段とも失敗時に見る文書が示されていない。親設計の実行コマンドと、失敗要因の表または exec運用ガイドへの導線を加える必要がある。
     message_ja: 単一タスクと複数タスクの確認には実行コマンドも参照先もなく、4段とも失敗時に見る文書が示されていない。親設計の実行コマンドと、失敗要因の表または exec運用ガイドへの導線を加える必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-ops-operability
     line: 264
     anchor: >-
       | 接続不可           | Ollama の停止・名前解決の失敗             | -            | `connection_error_detection`
       で制限と分ける               |
-    quote: Ollama の停止・名前解決の失敗
+    quote: "`connection_error_detection` で制限と分ける"
     message: >-
       Ollama の停止や名前解決の失敗は「制限と分ける」と書くだけで、検出後に切り替えるのか失敗とするのか、運用者が何を確認して再開するのかが分からない。動作と、`tsd-ollama-opencode`
       の疎通確認への参照を示す必要がある。
@@ -317,7 +350,7 @@ findings:
       の疎通確認への参照を示す必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F017
     severity: minor
     rule: vp-ops-operability
     line: 255
@@ -337,8 +370,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 18
-  restated: 12
+  shown: 15
+  restated: 15
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -346,15 +379,15 @@ done_criteria:
   detail_ref: sysd-opencode-agent-settings-grade-criteria
 size_metrics:
   characters: 14744
-  previous_characters: 13544
-  growth_ratio: 1.09
+  previous_characters: 14744
+  growth_ratio: 1
   operations_characters: 835
   operations_ratio: 0.06
 evidence_baseline:
-  recorded_at: "2026-12-22T00:17:21.772Z"
+  recorded_at: "2026-12-23T19:41:10.157Z"
   method: grade
-  run_id: deliv-r6-1222
-  by: opus-review-executor
+  run_id: regrade-1224
+  by: sonnet-review-executor
   content_hash: 2a5137aab148b73134fd88ca651a0c89f436f9886baffa9e066b81260ef01b40
   refs:
     - path: cli:src/exec/agent-config.ts

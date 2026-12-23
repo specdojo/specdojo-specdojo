@@ -5,18 +5,18 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/010-data-flow/cdfd-depr
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-03T15:24:09.617Z"
-graded_by: sol-review-executor
+score: 92
+graded_at: "2026-12-23T18:44:45.983Z"
+graded_by: sonnet-review-executor
 content_hash: ed951e0f082a5d2cae9ec94621e7cab6edddae7a7efc3e714a01cd538327a9ff
 source_hashes:
-  catalog-entry: 5894e16f7e0efe693129a197cbc96e3cc3375bba8bebe8f3815073d33e9e9320
+  catalog-entry: 15af23f77611888b30fef1bc8a5353b88bf63a5068665f4970df3d5a9ffec1b8
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdfd-overview: 7b830adfc463200b486571d7e03866ea6f8e0957dfdb0457d570bf9fb0da0dd8
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+  dependency:cdfd-overview: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -132,20 +132,36 @@ findings:
       | _UNDECIDED_:
       状態が廃止でない文書の移動を止めるか。全体概要は人間の非推奨化判断を前提とするが、現在の移動は警告だけで続く                                                |
       `P-13-02`、`E-13-07`               | PO・ARC | `stsd-deliverable` の確定前 |
+    quote: 状態が廃止でない文書の移動を止めるか
     message: 未決事項2件には決定者と決定時期があるが、PJR等の追跡先レコードへの参照がないため、担当 Role code と引き継ぎ先を示し、判断待ちから決定記録まで追跡できるようにする。
     message_ja: 未決事項2件には決定者と決定時期があるが、PJR等の追跡先レコードへの参照がないため、担当 Role code と引き継ぎ先を示し、判断待ちから決定記録まで追跡できるようにする。
     cause:
       type: document
   - id: F002
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 136
+    anchor: 'orchestrator -> move: "4. 廃棄要求" { class: flow_orchestrator }'
+    quote: 'orchestrator -> move: "4. 廃棄要求"'
+    message: >-
+      cdfd-orchestrator は廃棄要求（人間の非推奨化判断、対象文書）で非推奨化と保管庫への移動の両方を委譲するが、本書は廃棄要求を P-13-02 の移動指示にしか渡していないため、P-13-01
+      が廃棄要求の判断を受ける経路を示すか、双方で要求の範囲をそろえる。
+    message_ja: >-
+      cdfd-orchestrator は廃棄要求（人間の非推奨化判断、対象文書）で非推奨化と保管庫への移動の両方を委譲するが、本書は廃棄要求を P-13-02 の移動指示にしか渡していないため、P-13-01
+      が廃棄要求の判断を受ける経路を示すか、双方で要求の範囲をそろえる。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
     rule: vp-arc-conciseness
     line: 160
     anchor: "| 成果物 | `P-13-01`（未確定・利用可能→廃止） | [[stsd-deliverable\\|ステータス定義（成果物）]] |"
+    quote: "`P-13-01`（未確定・利用可能→廃止）"
     message: 状態遷移の参照表にある「未確定・利用可能→廃止」は stsd-deliverable の遷移定義の再掲であり、P-13-01 と参照先の対応だけを残しても判断情報を失わないため、遷移元・遷移先の記述を参照に置き換える。
     message_ja: 状態遷移の参照表にある「未確定・利用可能→廃止」は stsd-deliverable の遷移定義の再掲であり、P-13-01 と参照先の対応だけを残しても判断情報を失わないため、遷移元・遷移先の記述を参照に置き換える。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 177
@@ -153,6 +169,7 @@ findings:
       | `E-13-08` | `P-13-02`    | 文書が保管庫へ移った後に、カタログの対象項目の `path` の保存に失敗した（文書の位置とカタログの `path` が食い違う）   | 完了の扱いと、同じ
       `local_id` の移動の再指示 | 移動を完了と扱わず、移動済みの文書の位置と未更新の `path` を示して停止する。現在の実装は移動を戻さない | 担当（ARC）が、カタログの対象項目の `path`
       を移動先へ更新する、または文書を元の位置へ戻す。受入条件は、カタログの `path` が実在する文書を指し、`local_id` を含むほかの項目が変わっていないこと。再指示はその後に行う |
+    quote: "`path` を移動先へ更新する、または文書を元の位置へ戻す"
     message: >-
       前回不足していた部分完了時の整合状態と ARC の復旧責務は E-13-08 で定義されたが、path
       を移動先へ補完する場合と文書を元へ戻す場合に同じ再指示条件を適用しているため、前者は完了確認へ進み、後者は移動を再指示するよう終了・再開条件を分ける。
@@ -161,7 +178,7 @@ findings:
       を移動先へ補完する場合と文書を元へ戻す場合に同じ再指示条件を適用しているため、前者は完了確認へ進み、後者は移動を再指示するよう終了・再開条件を分ける。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 170
@@ -170,31 +187,60 @@ findings:
       旧文書の廃止の記録と `P-13-02`               | 旧文書の状態を変えず、新しい正本の作成を委譲先へ求める                                                 |
       新しい正本が用意された後に判断し直す                                                                                                                                                                                
       |
+    quote: 新しい正本が用意された後に判断し直す
     message: E-13-01 は新しい正本または移行先への案内の不足で停止するが、再開条件は新しい正本の用意だけなので、案内が欠けたままでも再開条件を満たしてしまうため、正本と移行案内の双方を確認してから再判断する条件にそろえる。
     message_ja: E-13-01 は新しい正本または移行先への案内の不足で停止するが、再開条件は新しい正本の用意だけなので、案内が欠けたままでも再開条件を満たしてしまうため、正本と移行案内の双方を確認してから再判断する条件にそろえる。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 145
     anchor: >-
       凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。1〜3
       で正常に終える場合（移動を指示しない場合）は 4 以降を起動せず、4 は人間が直接移動を指示する場合は省く。新文書の作成と新 `local_id` の展開は「グループ外への委譲」に委ねて省略した。
+    quote: 4 は人間が直接移動を指示する場合は省く
     message: 人間が直接移動を指示する場合は図の4だけを省くとしているが、残る5の起点イベントも Orchestrator からの線になっているため、人間から P-13-02 への指示として読み替えることを注記するか、その経路を図に示す。
     message_ja: 人間が直接移動を指示する場合は図の4だけを省くとしているが、残る5の起点イベントも Orchestrator からの線になっているため、人間から P-13-02 への指示として読み替えることを注記するか、その経路を図に示す。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 142
     anchor: 'move -> catalog: "10. 移動先の path" { class: flow_deprecation }'
+    quote: 'move -> catalog: "10. 移動先の path"'
     message: 8.2では Orchestrator へ移動結果または停止した例外と対象を返すと定めているが、図はカタログ更新で終わり、注記にも結果返却を省略する理由がないため、返却の受け渡しを図に追加するか、省略する出力と理由を注記する。
     message_ja: 8.2では Orchestrator へ移動結果または停止した例外と対象を返すと定めているが、図はカタログ更新で終わり、注記にも結果返却を省略する理由がないため、返却の受け渡しを図に追加するか、省略する出力と理由を注記する。
     cause:
       type: document
-  - id: F007
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 190
+    anchor: >-
+      |
+      論点                                                                                                                                                                    
+      | 影響する領域・プロセス・例外・委譲 | 決定者  | 決定時期                    |
+    quote: "| 決定者  | 決定時期"
+    message: 未決事項の表に「決定者」「決定時期」の列があるが、cdfd-rulebook は「論点」「影響する領域・プロセス・例外・委譲」の2列とし、決定者と決定時期は登録簿の個票で追うと定めているため、2列にして情報を個票へ移す。
+    message_ja: 未決事項の表に「決定者」「決定時期」の列があるが、cdfd-rulebook は「論点」「影響する領域・プロセス・例外・委譲」の2列とし、決定者と決定時期は登録簿の個票で追うと定めているため、2列にして情報を個票へ移す。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 186
+    anchor: >-
+      | [[cdfd-project-config\|プロジェクト構成の構築・管理の CDFD]] |
+      成果物カタログの置き場所の設定                                                                                 |
+      置き場所を解決できなかった対象プロジェクト     | 承認済みの変更が適用された                       |
+    quote: 置き場所を解決できなかった対象プロジェクト
+    message: 委譲表は「置き場所を解決できなかった対象プロジェクト」を引き渡すとしているが、主要例外にはカタログの置き場所を解決できない場合の検出条件・停止範囲・再開条件がないため、例外として追加する。
+    message_ja: 委譲表は「置き場所を解決できなかった対象プロジェクト」を引き渡すとしているが、主要例外にはカタログの置き場所を解決できない場合の検出条件・停止範囲・再開条件がないため、例外として追加する。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ops-operability
     line: 177
@@ -202,6 +248,7 @@ findings:
       | `E-13-08` | `P-13-02`    | 文書が保管庫へ移った後に、カタログの対象項目の `path` の保存に失敗した（文書の位置とカタログの `path` が食い違う）   | 完了の扱いと、同じ
       `local_id` の移動の再指示 | 移動を完了と扱わず、移動済みの文書の位置と未更新の `path` を示して停止する。現在の実装は移動を戻さない | 担当（ARC）が、カタログの対象項目の `path`
       を移動先へ更新する、または文書を元の位置へ戻す。受入条件は、カタログの `path` が実在する文書を指し、`local_id` を含むほかの項目が変わっていないこと。再指示はその後に行う |
+    quote: 再指示はその後に行う
     message: >-
       前回不足していた移動済み文書とカタログの照合、ARC による復旧、整合回復条件は追加されたが、path の補完後は文書が既に移動先にあるため、移動を再指示すると E-13-04 の既存ファイル条件に該当する。path
       を補完した場合は移動結果を確認して終了し、文書を元へ戻した場合だけ再指示する手順を明記する。
@@ -210,6 +257,10 @@ findings:
       を補完した場合は移動結果を確認して終了し、文書を元へ戻した場合だけ再指示する手順を明記する。
     cause:
       type: document
+previous_findings:
+  shown: 7
+  restated: 7
+  dropped: 0
 done_criteria:
   satisfied: 4
   total: 4
@@ -219,7 +270,18 @@ size_metrics:
   sample: specdojo:cdfd-sample
   sample_characters: 8915
   sample_ratio: 0.74
-  previous_characters: 6278
-  growth_ratio: 1.06
+  previous_characters: 6635
+  growth_ratio: 1
   operations_characters: 429
   operations_ratio: 0.06
+evidence_baseline:
+  recorded_at: "2026-12-23T18:44:45.983Z"
+  method: grade
+  run_id: regrade-1224
+  by: sonnet-review-executor
+  content_hash: ed951e0f082a5d2cae9ec94621e7cab6edddae7a7efc3e714a01cd538327a9ff
+  refs:
+    - path: cli:src/deliverable/deliverable.ts
+      hash: 21e0034a905d8a4d870af5ea59e769e63cba77902baa8934df6a46a45a8c18d6
+    - path: cli:src/deliverable/trash.ts
+      hash: 09b3ec9fdc035756dfdc4b0ab47e28e85fdd112e9f4161d9b3f8f8cfe5936c30

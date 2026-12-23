@@ -4,18 +4,18 @@ document: bdd-exec-event
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec-event.yaml
 target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 97
-graded_at: "2026-12-05T00:10:16.727Z"
-graded_by: neon-review-executor
+verdict: needs-work
+score: 87
+graded_at: "2026-12-23T18:52:16.738Z"
+graded_by: sonnet-review-executor
 content_hash: f10984af4984066cabf88d5830e4c70b2f88cf7664f4c8889d17a0ec4e48ed54
 source_hashes:
-  catalog-entry: 95da82bb3628f3e49b58dead36b24bab811b0b13828b078a8801f09f513d57b7
+  catalog-entry: 73f31288019b62afdedbd60a3811951b3b87d1544a6cdfa64b2b3b87f8369130
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -26,15 +26,15 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 63
   architecture:
-    score: 100
+    score: 83
   usability:
     score: 94
   implementation:
-    score: 100
+    score: 75
   quality:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -64,8 +64,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-conciseness:
     level: 4
     score: 100
@@ -73,8 +73,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -82,14 +82,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -116,8 +116,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 4
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -125,6 +125,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 31
     anchor: 出来事が起きた時点（UTC・秒精度）。event 列を並べる第一の順序であり、同じ日時の event は種別の論理順（着手→補足→中断・完了→再開・差し戻し→解放・取消）で並べる。
+    quote: 中断・完了→再開・差し戻し→解放・取消）で並べる
     message: >-
       `ts` の説明で「同じ日時の event
       は種別の論理順（着手→補足→中断・完了→再開・差し戻し→解放・取消）で並べる」とあるが、`docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md`（3.
@@ -138,10 +139,103 @@ findings:
     cause:
       type: document
   - id: F002
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 17
+    anchor: ファイル名は日時・記録者・task・種別・乱数から作り、同名があれば上書きせず連番を付けて別名で追記する。
+    quote: ファイル名は日時・記録者・task・種別・乱数から作り
+    message: >-
+      ファイル名を「日時・記録者・task・種別・乱数から作り」としているが、現行の `src/exec/events.ts`（`writeEventToDirectory`）は
+      `＜task＞/＜UTC＞-＜rand＞[-＜n＞].json` で記録者と種別を名前に含めないため、task 別ディレクトリの構成に直し、旧来の平置きの名前は旧形式として区別する必要がある。
+    message_ja: >-
+      ファイル名を「日時・記録者・task・種別・乱数から作り」としているが、現行の `src/exec/events.ts`（`writeEventToDirectory`）は
+      `＜task＞/＜UTC＞-＜rand＞[-＜n＞].json` で記録者と種別を名前に含めないため、task 別ディレクトリの構成に直し、旧来の平置きの名前は旧形式として区別する必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 17
+    anchor: ファイル名は日時・記録者・task・種別・乱数から作り、同名があれば上書きせず連番を付けて別名で追記する。
+    quote: ファイル名は日時・記録者・task・種別・乱数から作り
+    message: 保存ファイル名の説明（記録者・種別を含む）が実装の `＜task＞/＜UTC＞-＜rand＞[-＜n＞].json` と異なり、この記述を基にすると読み書きの処理を誤るため、現行の配置と命名に直す必要がある。
+    message_ja: 保存ファイル名の説明（記録者・種別を含む）が実装の `＜task＞/＜UTC＞-＜rand＞[-＜n＞].json` と異なり、この記述を基にすると読み書きの処理を誤るため、現行の配置と命名に直す必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 23
+    anchor: "key_fields: [ts, task_id, type, by]"
+    quote: "key_fields: [ts, task_id, type, by]"
+    message: >-
+      `key_fields` の `ts`・`task_id`・`type`・`by`
+      は秒精度の日時のため重複しうるのに一意でないことの説明がなく、テーブル設計で一意制約と誤読されるため、識別の意味（一意性を保証せず、個々の記録はファイルで区別すること）を補う必要がある。
+    message_ja: >-
+      `key_fields` の `ts`・`task_id`・`type`・`by`
+      は秒精度の日時のため重複しうるのに一意でないことの説明がなく、テーブル設計で一意制約と誤読されるため、識別の意味（一意性を保証せず、個々の記録はファイルで区別すること）を補う必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 17
+    anchor: ファイル名は日時・記録者・task・種別・乱数から作り、同名があれば上書きせず連番を付けて別名で追記する。
+    quote: ファイル名は日時・記録者・task・種別・乱数から作り
+    message: 保存ファイル名の説明が実装と矛盾し、定義の正確さと設計・実装の参照に関する完了条件（DC-001・DC-003・DC-005）を満たせないため、現行の命名規則に直す必要がある。
+    message_ja: 保存ファイル名の説明が実装と矛盾し、定義の正確さと設計・実装の参照に関する完了条件（DC-001・DC-003・DC-005）を満たせないため、現行の命名規則に直す必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 17
+    anchor: ファイル名は日時・記録者・task・種別・乱数から作り、同名があれば上書きせず連番を付けて別名で追記する。
+    quote: ファイル名は日時・記録者・task・種別・乱数から作り
+    message: >-
+      「ファイル名は日時・記録者・task・種別・乱数から作り」は正本の `src/exec/events.ts`・`src/exec/event-paths.ts`（task
+      別ディレクトリに日時と乱数の名前）と矛盾するため、直す必要がある。
+    message_ja: >-
+      「ファイル名は日時・記録者・task・種別・乱数から作り」は正本の `src/exec/events.ts`・`src/exec/event-paths.ts`（task
+      別ディレクトリに日時と乱数の名前）と矛盾するため、直す必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 75
+    anchor: "description: result などの関連する記録への名前付き参照。最後の event の参照が実行状態に引き継がれる。"
+    quote: 最後の event の参照が実行状態に引き継がれる
+    message: >-
+      「最後の event の参照が実行状態に引き継がれる」とあるが、`foldEventsToState` は `refs` を持つ event があるときだけ上書きするため、「`refs` を持つ最後の event
+      の参照」と直す必要がある。
+    message_ja: >-
+      「最後の event の参照が実行状態に引き継がれる」とあるが、`foldEventsToState` は `refs` を持つ event があるときだけ上書きするため、「`refs` を持つ最後の event
+      の参照」と直す必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 79
+    anchor: >-
+      遷移の扱いを補う名前付きの値。人間が中断中の task を引き取る指定（`take_over`）や、中断した pipeline
+      の段と進行状態の参照（`pipeline_stage`・`pipeline_state_ref`）など、状態の再構成や再開の判定に使われるものがある。
+    quote: 遷移の扱いを補う名前付きの値
+    message: >-
+      状態の再構成に使う `meta` の値として `take_over`・`pipeline_stage`・`pipeline_state_ref` を挙げているが、同じ秒の `claim` の順序を決める
+      `pipeline_resume_claimed`（`src/exec/events.ts`）の業務上の意味がないため、補う必要がある。
+    message_ja: >-
+      状態の再構成に使う `meta` の値として `take_over`・`pipeline_stage`・`pipeline_state_ref` を挙げているが、同じ秒の `claim` の順序を決める
+      `pipeline_resume_claimed`（`src/exec/events.ts`）の業務上の意味がないため、補う必要がある。
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 31
     anchor: 出来事が起きた時点（UTC・秒精度）。event 列を並べる第一の順序であり、同じ日時の event は種別の論理順（着手→補足→中断・完了→再開・差し戻し→解放・取消）で並べる。
+    quote: 再開・差し戻し→解放・取消）
     message: >-
       `cancel` の日本語表記が行 53 の `allowed_values_detailed`（および `gl-execution.yaml`・`stsd-task-execution.md`）では「中止」であるのに対し、行
       31 の `ts` の説明では「解放・取消」と表記ゆれしているため、「中止」へ統一する必要がある。
@@ -150,7 +244,18 @@ findings:
       31 の `ts` の説明では「解放・取消」と表記ゆれしているため、「中止」へ統一する必要がある。
     cause:
       type: document
+previous_findings:
+  shown: 2
+  restated: 2
+  dropped: 0
 done_criteria:
-  satisfied: 5
+  satisfied: 2
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-003:
+      - ARC
+    DC-005:
+      - DEV
   detail_ref: bdd-exec-event-grade-criteria

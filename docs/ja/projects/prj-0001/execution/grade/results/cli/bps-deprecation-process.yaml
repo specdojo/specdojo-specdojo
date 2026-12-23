@@ -6,17 +6,17 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-05T15:47:28.058Z"
-graded_by: opus-review-executor
+graded_at: "2026-12-23T19:03:21.945Z"
+graded_by: sonnet-review-executor
 content_hash: 3d134f04b3fee001017d8066c59e3ef2c313c0fa61338f537524c364134ea813
 source_hashes:
   catalog-entry: a3f2a64fd06d43b531341f287089c6d9992b5ba6b749c108d1c286f3ea424b78
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
-  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+  dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 10
+  minor: 11
   note: 0
 findings:
   - id: F001
@@ -132,12 +132,9 @@ findings:
       | _UNDECIDED_: 後継のない廃止（継続利用しない判断）の状態遷移が `stsd-deliverable` にない。STSD の `T-03`・`T-04` は文書置換だけを扱う（`cdfd-deprecation`
       の未決事項と同じ）                      | `S-04`、出力                   | 経路 A でも `deprecated` へ移す。STSD
       が後継のない廃止を定めたら参照を直す                     |
-    message: >-
-      第9章の未決事項4件には、登録簿で追う担当 Role code と転送先レコードへの参照がない。状態遷移・担当の不一致・BR 作成・検査追加の論点を、それぞれ課題・変更要求・決定記録等の追跡先に結び付け、S-05
-      の参照追従作業とは区別して管理できるようにする。
-    message_ja: >-
-      第9章の未決事項4件には、登録簿で追う担当 Role code と転送先レコードへの参照がない。状態遷移・担当の不一致・BR 作成・検査追加の論点を、それぞれ課題・変更要求・決定記録等の追跡先に結び付け、S-05
-      の参照追従作業とは区別して管理できるようにする。
+    quote: 後継のない廃止（継続利用しない判断）の状態遷移が
+    message: 未決事項4件に追跡先の登録簿項目 ID がないため、ドキュメントメタ情報標準の「文書の改訂・廃止とライフサイクル変更管理」に従って起票し、各論点から項目 ID で参照できるようにする（担当と期限は個票で追う）。
+    message_ja: 未決事項4件に追跡先の登録簿項目 ID がないため、ドキュメントメタ情報標準の「文書の改訂・廃止とライフサイクル変更管理」に従って起票し、各論点から項目 ID で参照できるようにする（担当と期限は個票で追う）。
     cause:
       type: document
   - id: F002
@@ -145,6 +142,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 8
     anchor: "- プロセス領域: Action グループの非推奨化保管（`P-13`）のうち、非推奨化の判断（`P-13-01`）。CDFD の `P-13-01` は判断に加え、廃止の記録・引き継ぎ元の記録・移行先への案内までを含む"
+    quote: 非推奨化の判断（`P-13-01`）。CDFD の `P-13-01` は判断に加え
     message: >-
       前回問題だった処理表のプロセス ID と _ASSUMPTION_ は修正済みだが、本書が対象を `P-13-01`、保管を `P-13-02`
       とする一方、`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` の概要は本書を `P-13-01・02`、保管を
@@ -157,11 +155,29 @@ findings:
       type: document
   - id: F003
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 51
+    anchor: >-
+      | `S-03`      | `P-13-01`     | editor | 経路 B の承認、引き継ぎ先の文書                            | 引き継ぎ先の文書が `supersedes` で旧
+      ID を示し、カタログに新 `local_id` のエントリがあり、旧エントリが削除されずに残っていることを確かめる。経路 A では本ステップを省く |
+      新旧の対応を引き継ぎ先の文書とカタログで確認できる                                                                       | `E-03` |
+    quote: 引き継ぎ先の文書が `supersedes` で旧 ID を示し
+    message: >-
+      `specdojo:document-metadata-standard` は置き換えの完了を新文書が `status: ready` へ昇格した時点とするが、本書は経路 B
+      の引き継ぎ先の状態を確認も言及もせず終了するため、置き換えの完了と本書の終了の関係（昇格の確認先または対象外であること）を示す。
+    message_ja: >-
+      `specdojo:document-metadata-standard` は置き換えの完了を新文書が `status: ready` へ昇格した時点とするが、本書は経路 B
+      の引き継ぎ先の状態を確認も言及もせず終了するため、置き換えの完了と本書の終了の関係（昇格の確認先または対象外であること）を示す。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
     line: 64
     anchor: >-
       | 非推奨にした旧文書         | プロジェクト参加者 | `specdojo.status` が `deprecated` で、移行先または廃止理由が冒頭にある。状態の意味は `stsd-deliverable` の
       `deprecated` に従う | 成果物 / deliverable     | [[bps-deprecation-storage\|保管]]    |
+    quote: 状態の意味は `stsd-deliverable` の `deprecated` に従う
     message: >-
       出力表の「状態の意味は `stsd-deliverable` の `deprecated` に従う」と、66 行目の「状態変化は stsd-deliverable を参照し、本書で遷移を定義しない」は、同じ参照方針を 2
       回書いているため、どちらか一方にまとめる。
@@ -170,13 +186,14 @@ findings:
       回書いているため、どちらか一方にまとめる。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 98
     anchor: >-
       | _UNDECIDED_: 非推奨化の反映を確かめる仕組みがない。システムは反映を担わない（sf-index の `Q-03` で確定）が、`specdojo.status` の変更や `supersedes`
       の対応を検査する処理を足すかは決まっていない | `S-03`・`S-04`、検証・受入観点 | 反映は editor の手作業とし、確認は文書とカタログの目視による。検査を足す場合は登録簿へ起票する |
+    quote: 反映は editor の手作業とし、確認は文書とカタログの目視による
     message: >-
       未決事項の「システムは反映を担わない」「反映は editor の手作業とし」は、17行目の「非推奨化の反映は editor
       の手作業であり、システムは担わない」の言い直しであるため、未決事項側は検査処理を足すかという論点と当面の確認方法だけに絞る。
@@ -185,17 +202,6 @@ findings:
       の手作業であり、システムは担わない」の言い直しであるため、未決事項側は検査処理を足すかという論点と当面の確認方法だけに絞る。
     cause:
       type: document
-  - id: F005
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 非推奨化"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 23%（1,318 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 23%（1,318 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F006
     severity: minor
     rule: vp-qe-done-criteria
@@ -203,6 +209,7 @@ findings:
     anchor: >-
       | 引き継ぎ先がない             | 引き継ぎと判断したが、引き継ぎ先の文書または新エントリがない          | 旧文書が `deprecated`
       にならず、引き継ぎ先の作成依頼が残る（`E-02`・`E-03`）                           | 登録簿、旧文書の Frontmatter                            |
+    quote: 引き継ぎと判断したが、引き継ぎ先の文書または新エントリがない
     message: E-02 の判断保留と E-03 の作成依頼を区別した受入条件がなく、DC-004 の例外とテストシナリオの対応が不足している。各例外の入力条件・期待結果・確認記録を分ける。
     message_ja: E-02 の判断保留と E-03 の作成依頼を区別した受入条件がなく、DC-004 の例外とテストシナリオの対応が不足している。各例外の入力条件・期待結果・確認記録を分ける。
     cause:
@@ -214,6 +221,7 @@ findings:
     anchor: >-
       | 引き継ぎ先がない             | 引き継ぎと判断したが、引き継ぎ先の文書または新エントリがない          | 旧文書が `deprecated`
       にならず、引き継ぎ先の作成依頼が残る（`E-02`・`E-03`）                           | 登録簿、旧文書の Frontmatter                            |
+    quote: 引き継ぎと判断したが、引き継ぎ先の文書または新エントリがない
     message: >-
       検証の「引き継ぎ先がない」の行は `E-02` と `E-03` をまとめ、期待結果を「引き継ぎ先の作成依頼が残る」としているが、`E-02` の処置は判断の保留であり、作成依頼は `E-03` だけで出る。2
       行に分け、`E-02` は判断保留の記録を、`E-03` は作成依頼の記録を、それぞれ期待結果にする。
@@ -224,14 +232,27 @@ findings:
       type: document
   - id: F008
     severity: minor
+    rule: vp-qe-verifiability
+    line: 64
+    anchor: >-
+      | 非推奨にした旧文書         | プロジェクト参加者 | `specdojo.status` が `deprecated` で、移行先または廃止理由が冒頭にある。状態の意味は `stsd-deliverable` の
+      `deprecated` に従う | 成果物 / deliverable     | [[bps-deprecation-storage\|保管]]    |
+    quote: 移行先または廃止理由が冒頭にある
+    message: "`S-04` は廃止理由・代替手段・廃止時期の記載を求めるのに、出力の確定条件と受入観点は移行先または廃止理由しか判定せず、経路 B は「案内だけ」を期待するため、経路ごとの必須記載項目を確定条件と受入観点でそろえる。"
+    message_ja: "`S-04` は廃止理由・代替手段・廃止時期の記載を求めるのに、出力の確定条件と受入観点は移行先または廃止理由しか判定せず、経路 B は「案内だけ」を期待するため、経路ごとの必須記載項目を確定条件と受入観点でそろえる。"
+    cause:
+      type: document
+  - id: F009
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 12
     anchor: "- 終了点: 旧文書の `specdojo.status` が `deprecated` になり、移行先または廃止理由を旧文書から判別でき、成果物カタログの対応が経路に沿って更新された時点"
+    quote: カタログの対応が経路に沿って更新された時点
     message: 概要の終了点は旧文書とカタログの反映だけで成立するため、S-05 の参照元ごとの付け替え確認・追従項目の起票前でも終了と読める。本文57・78行の終了条件に合わせ、S-05 の完了を概要の終了点にも含める。
     message_ja: 概要の終了点は旧文書とカタログの反映だけで成立するため、S-05 の参照元ごとの付け替え確認・追従項目の起票前でも終了と読める。本文57・78行の終了条件に合わせ、S-05 の完了を概要の終了点にも含める。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 63
@@ -239,17 +260,19 @@ findings:
       | 非推奨化の承認と経路       | PM、editor         | 対象文書、判断者、判断時点、理由、経路、第 5
       章の根拠参照を確認できる                                                          | 登録簿 / register        |
       `S-03`〜`S-05`                       |
+    quote: 第 5 章の根拠参照を確認できる
     message: 「第 5 章の根拠参照」「第 9 章」「第 5 章に従う」など章を番号だけで参照している（43・63・86・97行）ため、Markdown 記述ルールに従い章タイトル（「処理」「IDの変更・置換ルール」）で参照する。
     message_ja: 「第 5 章の根拠参照」「第 9 章」「第 5 章に従う」など章を番号だけで参照している（43・63・86・97行）ため、Markdown 記述ルールに従い章タイトル（「処理」「IDの変更・置換ルール」）で参照する。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-ux-language-consistency
     line: 84
     anchor: >-
       | 継続利用しない（経路 A）     | 後継のない文書について、PO が継続利用しないと判断した                 | 旧文書が同じ `id` のまま `deprecated`
       になり、冒頭に廃止理由がある。カタログの `local_id` は変わらない | 登録簿の判断記録、旧文書の Frontmatter と冒頭、カタログ |
+    quote: 継続利用しない（経路 A）
     message: >-
       本書は後継のない廃止を「経路 A」と呼ぶが、正本として参照する `specdojo:id-and-file-naming-standard` の9.1節は「経路A:
       ファイル名のみの変更（表示改善・構成変更）」を意味する。後継のない廃止には別の名称を付け、S-02・分岐説明・受入観点・未決事項の表記を揃える。
@@ -258,6 +281,10 @@ findings:
       ファイル名のみの変更（表示改善・構成変更）」を意味する。後継のない廃止には別の名称を付け、S-02・分岐説明・受入観点・未決事項の表記を揃える。
     cause:
       type: document
+previous_findings:
+  shown: 9
+  restated: 8
+  dropped: 0
 done_criteria:
   satisfied: 4
   total: 5
@@ -272,5 +299,5 @@ size_metrics:
   sample_ratio: 1.49
   previous_characters: 5695
   growth_ratio: 1
-  operations_characters: 1318
-  operations_ratio: 0.23
+  operations_characters: 664
+  operations_ratio: 0.12

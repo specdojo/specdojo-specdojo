@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-eer1-kill-stale-process-identity
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-23T12:21:38Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T14:32:10Z"
+  conclusion: 止める直前に、起動時刻と接続を確かめ直すようにした
   derived_from:
     - PJR-AP49
 ---

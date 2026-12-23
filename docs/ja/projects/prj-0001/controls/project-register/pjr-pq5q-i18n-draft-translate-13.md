@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -59,14 +59,50 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                             | 担当       | 状態 | メモ                                         |
+| --- | ------------------------------------------------ | ---------- | ---- | -------------------------------------------- |
+| 1   | 対象の 16 件を英訳し、版の記録を付ける           | DEV (opus) | done | 16 件とも新しく作った                        |
+| 2   | 整形・Markdown lint・構造の検査を通す            | DEV (opus) | done | 用語の警告の一覧は orchestrator が流して見る |
+| 3   | 用語集に無い語と、英語版の無い参照先を一覧にする | DEV (opus) | done | 対応結果に記載                               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件の 16 件の英語版を `cli:docs/en/specdojo/` に作った。既存の文書は変えておらず、一時ファイルも残していない。構造の検査（`cli:tests/docs/specdojo/translations.test.ts`）は通った。用語の警告は見ていない。
+
+ひらがな・カタカナ・漢字は残っていない。`stsd-template.md` のコメントにある全角記号の `＜＜choice＞＞` だけは、原文の表記のまま残した。
+
+### 5.1. 訳し方の判断
+
+- バッククォートの中の値と列名（PR の `高`・`リスク`、STSD の `開始`・`終了`・`イベント発生時`、SAC の `前提`、UIS の画面名など）は英語にした。翻訳標準の「バッククォートの中の値は残す」とは異なる。日本語を残さない完了条件と、既存の英語版の訳し方に合わせた。
+- トレーサビリティの章名・列名・充足状況の値と、完成例の定型の文は、CLI が英語で出す文（`cli:src/trace/messages/en.ts`）に合わせた。このため「充足状況」の列は `Status`、値は `not started`・`partially satisfied`・`satisfied` である。
+- トレーサビリティの「要求」は、用語集の need でなく requirement とした。CLI の表示と、既存の `cbt-*` の英語版（requirement document など）に合わせた。既存の `deliverables-reference.md` と `document-metadata-standard.md` などは “needs to specifications” としており、異なる。範囲外のため直していない。
+- STSD の「日本語の名詞句」は言語に依る決まりだが、原文のとおり Japanese noun phrase とした。
+
+### 5.2. 用語集に無い語
+
+| 語                               | 訳                                                         | 場所          |
+| -------------------------------- | ---------------------------------------------------------- | ------------- |
+| 根拠 ID、次期予定                | basis ID、next period plan                                 | `pr-*`        |
+| 補充点、補充責任者               | replenishment point、person responsible for replenishment  | `pr-sample`   |
+| 子設計                           | child design                                               | `sysd-*`      |
+| 仮置き、観測点                   | provisional value、observation point                       | `sac-*`       |
+| ケース一覧                       | case list                                                  | `sac-*`       |
+| 遷移元、遷移先、自己遷移         | source、destination、self-transition                       | `stsd-*`      |
+| 到達点、継続状態、共有状態       | end state、continuing status、shared status                | `stsd-*`      |
+| 通常系・正常系、例外系           | normal path、exception path                                | `stsd-*`      |
+| 個品、過剰納品分                 | individual item、excess delivery                           | `stsd-sample` |
+| 返品保管箱                       | return storage box（既存の `sld-sample` に合わせた）       | `stsd-sample` |
+| 母集団、抽出範囲                 | population、extraction range（完成例は CLI の Spec range） | `trc-*`       |
+| 要求漏れ、仕様漏れ               | missed requirement、missed specification                   | `trc-*`       |
+| 預かり金額、内税額、税抜小計     | amount received、included tax、tax-excluded subtotal       | `uis-*`       |
+| 在庫引落                         | inventory deduction                                        | `uis-sample`  |
+| 登録中、会計処理中、結果確認待ち | Registering、Processing checkout、Awaiting result check    | `uis-sample`  |
+
+### 5.3. 英語版の無い参照先
+
+- `specdojo:command-reference-deliverables`（`trc-requirements-to-specs-rulebook.md` から参照）。挙げている章は `trace specs` で、コマンド名のため訳による違いは生じない。表示名は仮に “CLI Command Reference (Deliverables and Planning)” とした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-rzvs-i18n-draft-review-13|draft の英語版を別の agent がレビューする（第 13 組／18）]]
+- [[specdojo:translation-standard|翻訳標準]]

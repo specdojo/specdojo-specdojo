@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j5rz-i18n-exec-result-templates
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T13:00:08Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T17:30:40Z"
+  conclusion: レビューと結果の指示書 19 件が英語でそろい、英語の設定で使われる
   derived_from:
     - PJR-CYHR
   depends_on:

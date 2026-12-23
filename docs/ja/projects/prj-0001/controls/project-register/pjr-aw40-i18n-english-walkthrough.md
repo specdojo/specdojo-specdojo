@@ -44,6 +44,12 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 - 用語集 `cli:docs/ja/product/010-business-specs/060-glossary/gl-*.yaml` は変えない。翻訳標準 `cli:docs/ja/specdojo/standards/translation-standard.md` は変えない。`CHANGELOG.md` は変えない。保護された設定は変えない。CHANGELOG に書く事項は対応結果に書く。
 - 整形・lint・関係する単体テストが通る。流せない検査は親の検証とオーケストレーターに任せ、申し送りに書く。許可されていないコマンドは試さず、報告の validations にも載せない。全件のテストと `docs:build` も validations に載せない。
 - 一時ファイルを残さない（消せなかったものは、パスを申し送りに書けば残さなかったものとみなす）。
+- 途中で見つかっている、英語の設定でも日本語が残る所を 1 件ずつ確かめ、直すか、直さない理由を書いてある。
+  - 採点の指示（grade の plan）、オーケストレーターへの合図、`catalog plan prompt`、schedule の plan に載る手順の種類の説明文。
+  - `init` の最後の案内が、英語でも日本語版の Quick Start のパスを示す。
+  - `kata list` が、日本語版の exec の雛形だけを並べる。
+  - 外部連携の一覧の schema の許可値（`コマンド`・`その他` など）が日本語だけである。英語の値も受けるようにし、日本語の値で書いた既存の文書は今までどおり通す。
+  - YAML の英語版は、原文が変わっても古くなったことが分からない。
 
 ## 4. 作業内容
 

@@ -29,6 +29,7 @@ init・config・update・doctor・登録簿・配布ファイルを、初めて�
 
 cli の develop の今の版を対象にする。読むだけで、コード・テスト・文書は変えない。
 
+- 書き換えるのは、この項目の個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-b2gb-audit-0200-onboarding.md` だけである。
 - 対象の範囲: init・config・update・doctor・devcontainer・orchestrator の起動・register・配布の雛形・README と Quick Start（cli の src の init・config・update・doctor・register・orchestrator と、packages の update）。
 - 次の観点で、対象のコードを実際に読んで問題を探してある。
   - 初めての利用者が、文書の手順どおりに進めて止まる・迷う・誤解する場合（英語の利用者を含む）
@@ -41,7 +42,7 @@ cli の develop の今の版を対象にする。読むだけで、コード・�
 - 読んだファイルと読まなかったファイルの範囲が分かる。
 - 直す項目を起票するときのまとまり（一緒に直すと良い組と、0.20.0 の前に直すべきか）の案がある。登録簿への起票はしない。
 - 利用者の秘密や認証情報が漏れうる問題は、再現の手順を詳しく書かず、場所と直し方だけを書く。
-- 認証情報・秘密鍵・`.env`・`secrets/` は読まない。外部への送信、公開、push はしない。一時ファイルを残さない（消せなかったものは、パスを申し送りに書けばよい）。
+- 認証情報・秘密鍵・環境変数のファイル・秘密の置き場は読まない。外部への送信、公開、push はしない。一時ファイルを残さない（消せなかったものは、パスを申し送りに書けばよい）。
 - コードを変えないので、全件のテストは流さない。流せない確認は申し送りに書き、報告の validations には載せない。
 
 ## 4. 作業内容

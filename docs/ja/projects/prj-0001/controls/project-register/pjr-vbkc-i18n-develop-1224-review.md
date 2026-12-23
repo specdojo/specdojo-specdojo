@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-vbkc-i18n-develop-1224-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T18:29:23Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T19:48:41Z"
+  conclusion: develop から取り込んだ文書の英訳 26 件をレビューし、意味の誤り 12 か所と読みにくい文を直した
   derived_from:
     - PJR-CYHR
   depends_on:

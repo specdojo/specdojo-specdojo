@@ -55,14 +55,86 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                             | 担当       | 状態 | メモ                                                                             |
+| --- | -------------------------------- | ---------- | ---- | -------------------------------------------------------------------------------- |
+| 1   | 12 件の英訳                      | DEV (opus) | done | 完了条件の 12 件を新しく作った                                                   |
+| 2   | 訳語・章名・訳し残しの確認と記録 | DEV (opus) | done | 用語集に無い語と、英語版のない参照先を対応結果に記録                             |
+| 3   | 整形・Markdown lint              | DEV (opus) | done | 12 件に Prettier と `markdownlint` を流した                                      |
+| 4   | 構造の検査                       | DEV (opus) | open | executor は `translation-structure` を流せない。親の検証と orchestrator に任せる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 完了条件の 12 件を英訳した。`status` は draft、`translated_from` の `source_hash` は今の原文の SHA-256 である。
+- 日本語は残っていない（ひらがな・カタカナ・漢字・全角記号を検索して 0 件）。
+- 構造は手元の代わりの確認として、行数の差が `translated_from` の追加と英語名の行の省略の分だけであることと、wikilink の ID の並びが原文と同じことを確かめた（wikilink は、下の「英語版のない参照先」に関わる 7 件が対象）。
+- 日本語の原文、翻訳標準、用語集、構造の検査、`CHANGELOG.md`、設定は変えていない。
+
+### 5.2. 用語集に無い語
+
+次の表は用語集への追加の候補であり、訳語の正本ではない。`opr` は運用手順の 5 件、`otp` は運用切替計画の 4 件、`playbook` は運用メモの 3 件を指す。
+
+| 語                                 | 訳                                                                         | 場所         |
+| ---------------------------------- | -------------------------------------------------------------------------- | ------------ |
+| 分冊                               | separate volume                                                            | `opr`・`otp` |
+| 切り分け                           | isolation                                                                  | `opr`・`otp` |
+| 初動                               | initial action                                                             | `opr`・`otp` |
+| 暫定対応 / 恒久対応                | interim response / permanent response                                      | `opr`        |
+| 誤検知                             | false positive                                                             | `opr`        |
+| 死活（の監視）                     | liveness (monitoring)                                                      | `opr`        |
+| 再実行 / 再取得                    | rerun / new capture                                                        | `opr`        |
+| 復元演習                           | restoration drill                                                          | `opr`        |
+| 棚卸し（アカウント）               | account inventory                                                          | `opr`        |
+| 権限区分（店番・運用・保守・管理） | permission category (shopkeeping, operations, maintenance, administration) | `opr`        |
+| 緊急権限                           | emergency permissions                                                      | `opr`        |
+| 紙の販売控え                       | paper shop copies of sales（2 回目以降は paper shop copies）               | `opr`        |
+| つけの新規記録 / つけの返済        | new credit entries / credit repayments                                     | `opr`        |
+| 連絡帳                             | contact notebook                                                           | `opr`        |
+| 課題管理                           | issue management                                                           | `opr`        |
+| 運用切替計画                       | Operations Transition Plan                                                 | `otp`        |
+| 初期増員体制                       | initial reinforced staffing                                                | `otp`        |
+| 当番・当番表                       | on duty・duty roster                                                       | `otp`        |
+| 正本切替                           | switch of the authoritative source                                         | `otp`        |
+| 並行記録                           | parallel recording                                                         | `otp`        |
+| 店番メモ                           | shopkeeping memo                                                           | `otp`        |
+| 問合せ記録                         | inquiry record                                                             | `opr`・`otp` |
+| ハイパーケア終了報告               | hypercare end report                                                       | `otp`        |
+| 運用メモ（オーケストレーター）     | playbook                                                                   | `playbook`   |
+| 本体（指示の本文）                 | core instructions                                                          | `playbook`   |
+| 回避策                             | workaround                                                                 | `playbook`   |
+| 落とし穴                           | pitfall                                                                    | `playbook`   |
+| 癖                                 | quirk                                                                      | `playbook`   |
+
+「照合」は、紙の控えや復元したデータとシステムの記録を突き合わせる業務では reconciliation、記録や条件を比べるだけのところでは compare とした。前者は英語版の `cbt-policy-sample.md` が引く章名に合わせた。
+
+### 5.3. 英語版のない参照先
+
+次の参照先は、この worktree に英語版がない。ID は原文のまま保ち、表示名は英語版の成果物リファレンスの名前に合わせた。英語版ができた時に、表示名と章名を照合し直す。
+
+| ID                                        | 参照する文書                                                                         | 照合し直す章名・内容                          |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------- |
+| `specdojo:opd-index-sample`               | `opr` の sample 4 件                                                                 | 問い合わせ運用方針（inquiry handling policy） |
+| `specdojo:opd-monitoring-sample`          | `opr-index-sample.md`・`opr-monitoring-sample.md`                                    | なし（表示名だけ）                            |
+| `specdojo:opd-incident-management-sample` | `opr-incident-sample.md`・`opr-index-sample.md`・`opr-monitoring-sample.md`          | なし（表示名だけ）                            |
+| `specdojo:opd-access-control-sample`      | `opr-incident-sample.md`・`opr-index-sample.md`                                      | 権限区分の名前と、できる操作・できない操作    |
+| `specdojo:opr-access-control-sample`      | `opr-incident-sample.md`・`opr-index-sample.md`・`opr-support-sample.md`             | 緊急停止・緊急権限の手順の名前                |
+| `specdojo:opr-backup-restore-sample`      | `opr-index-sample.md`                                                                | “Restoration”、“Drill”                        |
+| `specdojo:opr-batch-sample`               | `opr-incident-sample.md`・`opr-index-sample.md`・`opr-monitoring-sample.md`          | なし（表示名だけ）                            |
+| `specdojo:opr-change-sample`              | `opr-index-sample.md`・`opr-support-sample.md`・`pm-orchestrator-playbook-sample.md` | なし（表示名だけ）                            |
+
+`specdojo:opr-rulebook` の英語版もない。`opr` の sample の章名は、できた時に照合し直す。
+
+### 5.4. 原文の側の論点
+
+- `otp-rulebook.md` の「日本語の表示名は H1 に書く」は言語に依る決まりである。訳は原文のとおり Japanese display name とした。
+
+### 5.5. 申し送り
+
+- 構造の検査（`translation-structure`、`cli:tests/docs/specdojo/translations.test.ts`）は executor の環境で流せなかった。親の検証と orchestrator に任せる。
+- 一時ファイル `tmp/jnat/terms.mjs`（project の worktree、commit の対象外）は、削除が許可されず残っている。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-yqzp-i18n-draft-review-12|draft の英語版を別の agent がレビューする（第 12 組／18）]]
+- [[specdojo:translation-standard|翻訳標準]]

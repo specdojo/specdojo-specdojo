@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-mjh6-i18n-develop-1224
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T18:28:59Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T19:36:45Z"
+  conclusion: 新しい 7 件を英訳し、変わった 18 件の訳を合わせ、英語のサイトに文書のメニューを付けた
   derived_from:
     - PJR-CYHR
 ---

@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T22:40:16Z"
+  block_reason: "executor validation failed or not run: node ../cli/packages/docs-lint/bin/specdojo-docs-lint.js translation-structure --help"
   derived_from:
     - PJR-CYHR
 ---

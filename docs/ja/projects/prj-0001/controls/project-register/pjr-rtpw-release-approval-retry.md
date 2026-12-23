@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -42,16 +42,34 @@ npm の自動の確認が終わる前に承認すると E409 で失敗し、ス�
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当 | 状態 | メモ |
-| --- | ----------------------------------------------------- | ---- | ---- | ---- |
-| 1   | npm の承認のやり直しと 2FA の扱いを公式文書で確かめる | DEV  | open | -    |
-| 2   | `cli:tools/release/publish.mjs` の承認の段を直す      | DEV  | open | -    |
-| 3   | テストと説明を合わせる                                | DEV  | open | -    |
+| No  | 作業                                                  | 担当 | 状態 | メモ                             |
+| --- | ----------------------------------------------------- | ---- | ---- | -------------------------------- |
+| 1   | npm の承認のやり直しと 2FA の扱いを公式文書で確かめる | DEV  | done | 結果は対応結果の「2FA の扱い」   |
+| 2   | `cli:tools/release/publish.mjs` の承認の段を直す      | DEV  | done | 3 分おき、5 回までやり直す       |
+| 3   | テストと説明を合わせる                                | DEV  | done | テストの実行は親の検証で確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:tools/release/publish.mjs`: 承認が自動の確認待ちの E409 で失敗した package を後回しにし、同じ組のほかの package を承認してから、3 分おきに 5 回まで承認をやり直す。やり直しの直前に `latest` を確かめ、反映済みなら承認を呼ばない。上限に達したら手動の承認を案内し、反映を待ち続ける。
+- 待つ間の表示を「自動の確認待ち」（自動でやり直す）と「手動の承認が必要」（承認のコマンド付き）に分けた。
+- E409 の理由は npm の標準エラーで見分ける。標準エラーは端末へそのまま流し、判定のためにメモリーに持つだけで、ログやファイルには書かない。標準入力と標準出力は npm に直接つないだままで、2FA の入力は読まない。
+- `cli:tools/release/publish.d.mts`・`cli:CONTRIBUTING.md`・`cli:tests/tools/release-publish.test.ts` を合わせた。
+
+### 5.2. 2FA の扱い
+
+- **やり直しでも 2FA が要る前提にした。** npm の公式の文書は、承認のたびに 2FA を求めると説明している（<https://docs.npmjs.com/staged-publishing>、<https://docs.npmjs.com/cli/v11/commands/npm-stage>）。E409 の後のやり直しで 2FA を省けるかは書かれていない。
+- npm の実装（11.18.0 の `lib/utils/auth.js`）は、2FA を求められると、認証の後に同じ要求を送り直す。前の 2FA の結果は、次の起動へ引き継がない。E409 が 2FA の後に返ることは、ほかのプロジェクトの報告による（<https://github.com/navels/neal/pull/90>）。公式の文書には記載がない。
+- 公開では、同じ IP と token の 2FA を 5 分間省ける（2022 年の告知 <https://github.blog/changelog/2022-07-26-general-availability-of-improved-2fa-experience-in-npm/>）。`stage approve` にも効くかは確かめられていない。
+- `npm stage view` は確認中も `staged` のままという報告があり（<https://github.com/ErikBean/factory/pull/29>）、完了を事前に見分ける方法は見つからなかった。
+- 確認は 1〜4 分から数分という報告に合わせ、5 分より短い 3 分の間隔とした。2FA の操作は、1 つの package につき最初の 1 回とやり直しの最大 5 回になる。
+
+### 5.3. 残課題
+
+- 実際の公開では確かめていない。次の公開で、やり直しの動きと、2FA を求められる回数を確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-c4ky-release-script-update-package]]: 承認を起動する段の元の対応
+- [[prj-0001:pjr-5kry-release-publish-script]]: 公開のスクリプトの最初の対応

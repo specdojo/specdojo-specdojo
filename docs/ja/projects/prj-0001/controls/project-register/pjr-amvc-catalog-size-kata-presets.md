@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-amvc-catalog-size-kata-presets
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T14:01:59Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T18:00:32Z"
+  conclusion: 成果物カタログの規模を PJR-5TZS の組に合わせ、これまでの large と同じ全部入りの full を足した
   derived_from:
     - PJR-5TZS
 ---

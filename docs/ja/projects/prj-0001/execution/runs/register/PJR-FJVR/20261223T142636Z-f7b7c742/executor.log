@@ -1,0 +1,17 @@
+PJR-FJVR の監査を終え、個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-fjvr-audit-0200-docs-quality.md` だけを更新しました。見つけた問題は 22 件で、高 0 件・中 11 件・低 11 件です。ただし範囲の一部は読めておらず、実際に動かして確かめたのは No 3 だけです。
+
+- **見つけた問題**: 中の主なものは次のとおりです。
+  - 日本語ファイル名が `lint:md:changed`・`lint:fm:changed` で黙って読み飛ばされる（No 1）。
+  - 壊れた `dct-*.yaml` が黙って落ち、成果物が stale 判定や採点対象から消える（No 2）。
+  - `--project` を省くと `current_project` が無視される（No 3）。
+  - 前回の指摘が引用なしだと落ち、採点が pass になりうる（No 4）。
+  - 後から来た失敗のテスト結果が隠れる（No 6）。
+  - dashboard が stale な採点を pass に数える（No 7）。
+  - 文書サイトで Markdown 中の生の HTML・script がそのまま有効になる（No 9、再現手順は書いていません）。
+- **外した候補**: 12 件を、呼び出し元と既存のテストを確かめたうえで外し、主な理由を個票に書きました。
+- **読まなかった範囲**: `src/grade/run.ts` の大半、`src/schedule` の生成部分、`src/job`、`src/routine`、`src/kata`、`packages/docs-site` の大半です。
+- **起票の案**: A〜J のまとまりにしました。0.20.0 の前の候補は A（No 1・11）、B（No 2・10）、C（No 3）、G（No 8）で、No 4・9・18 は方針の判断が要ります。起票はしていません。
+
+<specdojo_executor_evidence>{"completion_status":"complete","final_message":"PJR-FJVR の監査結果を個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-fjvr-audit-0200-docs-quality.md` の「対応結果」に記録した（変更はこの 1 ファイルのみ。コード・テスト・他の文書は未変更）。見つけた問題は 22 件（高 0・中 11・低 11）、外した候補は 12 件。確かめたもの: 個票に挙げた cli `src` の grade・review・catalog・schedule（build）・trace・test-docs・dashboard と `packages/docs-lint`、`packages/docs-site` の `.vitepress/config.mts` などを読み、高・中の項目は呼び出し元と既存のテストに当てた。実際に動かして確かめたのは No 3（`--project` 省略時に `current_project` が無視される）だけで、ほかは読解による。確かめていないもの: `src/grade/run.ts` の大半、`src/schedule` の生成部分、`src/job`、`src/routine`、`src/kata`、`packages/docs-site` の大半は読んでおらず未監査。plan に `targets` の宣言がないため `target_coverage` は付けていない。","handoff":["見つかった不具合の修正は、内容を indie に見せてから進める（個票の入力の指示）。executor は起票も修正もしていない。","読まなかった範囲（`src/grade/run.ts` の大半、`src/schedule` の生成部分、`src/job`、`src/routine`、`src/kata`、`packages/docs-site` の大半）は未監査。追加の監査をするかは indie の判断が要る。","No 1（日本語ファイル名が `lint:md:changed`・`lint:fm:changed` で読み飛ばされる）の再現は、executor の権限で一時リポジトリの git 操作が拒否されたため動かしていない。日本語名の Markdown を変更した状態で `npm run lint:md:changed` を流せば確かめられる。","実際に動かして確かめたのは No 3 だけ（`npx specdojo catalog validate` を `--project` なしで流すと `prj-0000` を見て exit 1）。ほかの項目はコードの読解と既存のテストの確認による。","No 9（文書サイトで Markdown 中の生の HTML・script が有効になる）は、個票の条件に従い再現の手順を書かず、場所と直し方だけを記録した。","起票のまとまりの案は A〜J。0.20.0 の前の候補は A（No 1・11）、B（No 2・10）、C（No 3）、G（No 8）。No 4・9・18 は方針の判断が先に要る。","全件のテストと markdownlint は executor では流していない（コード未変更。lint は親の検証 `lint-md`・`lint-md-changed` に任せる）。","一時ファイルは作っていない。`git commit`・push・result の更新・`pjr-index.md` と個票の状態の変更はしていない。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-fjvr-audit-0200-docs-quality.md","status":"passed","summary":"個票を整形した（エラーなし）。","reason":""},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"exit 0。すべての `dct-*.yaml` と `dct-index.yaml` が OK。出たのは WARN だけで、いずれもカタログ側のもの（`based_on` の文書が見つからない、宣言のない sample）。今回の変更はカタログに触れていない。","reason":""},{"command":"npm run validate:history-links","status":"not_applicable","summary":"流していない。","reason":"project リポジトリの `package.json` にこの script がない。"}]}</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

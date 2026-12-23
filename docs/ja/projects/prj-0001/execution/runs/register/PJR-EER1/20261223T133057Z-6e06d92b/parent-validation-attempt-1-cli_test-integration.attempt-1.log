@@ -1,0 +1,65 @@
+parent validation: cli:test-integration
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.19.2 test:integration
+> vitest run --config vitest.integration.config.ts tests/src/devcontainer/kill-stale-vscode.integration.test.ts
+
+
+ RUN  v5.1.2 <repo:cli>
+
+[parent-validation:test-file] {"event":"start","file":"tests/src/devcontainer/kill-stale-vscode.integration.test.ts"}
+ ❯ tests/src/devcontainer/kill-stale-vscode.integration.test.ts (10 tests | 1 failed) 27876ms
+   ❯ VS Code cleanup process safety (10)
+     ✓ protects terminal trees and active servers: {"include":false,"terminal":"busy"} 3560ms
+     ✓ protects terminal trees and active servers: {"include":true,"terminal":"busy"} 3627ms
+     ✓ protects terminal trees and active servers: {"include":false,"terminal":"idle"} 3584ms
+     ✓ protects terminal trees and active servers: {"include":false,"terminal":"tmux"} 3571ms
+     ✓ rechecks processes before signaling: server connected 3289ms
+     ✓ rechecks processes before signaling: new child connected 3284ms
+     × rechecks processes before signaling: replaced before SIGTERM 3265ms
+     ✓ rechecks processes before signaling: replaced before SIGKILL 3260ms
+     ✓ rechecks processes before signaling: sockets unavailable 209ms
+     ✓ rechecks processes before signaling: start times unavailable 225ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/devcontainer/kill-stale-vscode.integration.test.ts","duration_ms":27876}
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  22:39:52
+   Duration  27.99s (tests 100%)
+
+
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/src/devcontainer/kill-stale-vscode.integration.test.ts > VS Code cleanup process safety > rechecks processes before signaling: replaced before SIGTERM
+AssertionError: other:     PID    PPID     AGE      RSS  COMMAND
+4094307       1     15m     43MB  [orphan] /usr/local/bin/node /tmp/specdojo-vscode-recheck-ZUZkEd/.vscode-server/extensions/language/other.js other
+4094300       1     15m     43MB  [orphan] /usr/local/bin/node /tmp/specdojo-vscode-recheck-ZUZkEd/.vscode-server/extensions/language/stubborn.js stubborn
+4094279       2     15m     43MB  [stale-server(aaaaaaaa)] /usr/local/bin/node /tmp/specdojo-vscode-recheck-ZUZkEd/.vscode-server/bin/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/out/server-main.js server
+kill-stale-vscode: 3 process(es), 129MB (latest server: bbbbbbbb)
+kill-stale-vscode: skipped 1 process(es) that exited, were replaced, became connected, or could not be rechecked
+kill-stale-vscode: sent SIGKILL to 2 process(es) that ignored SIGTERM
+kill-stale-vscode: done
+: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/src/devcontainer/kill-stale-vscode.integration.test.ts:330:69
+    328|       expect(alive(newest)).toBe(true);
+    329|       for (const name of ["server", "stubborn", "other"]) {
+    330|         expect(alive(processes[name]), `${name}: ${result.stdout}`).to…
+       |                                                                     ^
+    331|         expect(existsSync(join(root, `term-${name}`)), name).toBe(!unt…
+    332|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

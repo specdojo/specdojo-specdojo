@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-rtpw-release-approval-retry
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T12:13:17Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T14:31:46Z"
+  conclusion: npm の自動の確認が終わらず承認が失敗したとき、後回しにして 3 分おきに 5 回までやり直す
   derived_from:
     - PJR-C4KY
 ---

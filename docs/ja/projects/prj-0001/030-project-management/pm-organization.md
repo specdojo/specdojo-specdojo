@@ -25,9 +25,10 @@ AI Agent は記録、提案、作成、実装、検証を支援できるが、�
 
 ## 2. ロール・owner方針
 
+- 標準ロールの `PO`、`PM`、`BA`、`ARC`、`DEV`、`QE`、`UX`、`OPS` をすべて採用し、未採用はない。1人が兼務する初期から責任を分けておき、参加者の増減時に責任単位で交代・分担できるようにするためである。
 - Role code と責務は [[prj-0001:pm-roles|ロール定義]] を正本とする。
 - 実行主体と兼務は [[prj-0001:pm-members|メンバー定義]] を正本とする。
-- Schedule の `owner` には Role code だけを使用し、個人名、member nickname、agent 名は使用しない。
+- Schedule の `owner` には採用した8つの Role code だけを使用し、個人名、member nickname、agent 名は使用しない。
 - 初期 Launch Track では主に `PO`、`PM`、`BA`、`ARC`、`QE` を owner とし、実装・体験・運用の作業では必要に応じて `DEV`、`UX`、`OPS` を使用する。
 - 兼務しても、作業責任 `R` と最終責任 `A` は [[prj-0001:pm-raci|RACI]] 上で区別する。
 

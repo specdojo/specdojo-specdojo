@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:10:25Z"
   due_on: "2027-01-05"
+  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # PJR-D78F 英訳のレビューで見つかった日本語の原文の誤りを、日本語と英語の両方で直す

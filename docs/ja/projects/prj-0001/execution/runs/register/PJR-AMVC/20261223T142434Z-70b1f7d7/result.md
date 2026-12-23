@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-AMVC
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-AMVC/20261223T142434Z-70b1f7d7/plan.md
   started_at: "2026-12-23T14:26:04.532Z"
-  completed_at: "2026-12-23T17:36:07.010Z"
+  completed_at: "2026-12-23T17:58:54.360Z"
   agent: opus-executor
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/v0.20.0-i18n: docs/en/specdojo/references/command-reference-setup.…"
 ---
 
 # Edit Result
@@ -56,3 +55,20 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-AMVC` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch     | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ---------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-AMVC` | `cli`      | `feature/v0.20.0-i18n` | `exec/prj-0001-PJR-AMVC` | merged    | not applicable | `f43b9aa089559dd519c5c4b4a4d06fb0da7c00c0` | 2026-12-23T17:59:21.261Z |
+| `prj-0001:PJR-AMVC` | `vscode`   | `develop`              | `exec/prj-0001-PJR-AMVC` | unchanged | not applicable | not applicable (no changes)                | 2026-12-23T17:59:21.261Z |
+
+<!-- markdownlint-enable MD013 -->

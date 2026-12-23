@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fraw-i18n-exec-templates-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T13:00:58Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T18:06:37Z"
+  conclusion: 指示書の英語版 43 件とレビューの観点をレビューし、意味の誤り 6 か所と読みにくい文を直した
   derived_from:
     - PJR-CYHR
 ---

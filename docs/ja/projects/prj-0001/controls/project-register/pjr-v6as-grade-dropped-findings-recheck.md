@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v6as-grade-dropped-findings-recheck
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T12:21:18Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T14:31:26Z"
+  conclusion: 指摘が根拠を失ってすべて外れた観点を要再確認として残し、level と verdict を良くしない
 ---
 
 # PJR-V6AS grade で、根拠が消えて指摘が全部外れた観点を、満点にせず要再確認として残す

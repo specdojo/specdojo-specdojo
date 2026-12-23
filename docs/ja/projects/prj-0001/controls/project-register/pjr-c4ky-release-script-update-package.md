@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c4ky-release-script-update-package
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T12:53:42Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-23T12:16:16Z"
+  conclusion: 承認の起動までを publish.mjs に入れた。承認のやり直しは PJR-RTPW で直す。
 ---
 
 # PJR-C4KY publish.mjs を流すだけで、@specdojo/update も含めて公開が進むようにする

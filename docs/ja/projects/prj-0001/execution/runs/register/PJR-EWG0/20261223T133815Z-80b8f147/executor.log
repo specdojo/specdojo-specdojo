@@ -1,0 +1,35 @@
+PJR-EWG0 の監査結果を個票に書き終えました。見つけた問題は 20 件（高 1、中 8、低 11）で、すべてコードを読んだだけの確認です。小さな再現は sandbox が拒んだため、動かして確かめたものはありません。
+
+## 変更したファイル
+
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-ewg0-audit-0200-exec-git.md`（個票だけ）
+  - 作業内容の表の 2 行を `done` にしました。
+  - 対応結果に、問題の表・外した指摘 14 件と理由・読んだ範囲と読まなかった範囲・起票のまとまりの案・申し送りを書きました。
+  - 関連ドキュメントを埋めました。frontmatter の状態は変えていません。
+
+コード・テスト・ほかの文書は変えていません。commit、push、登録簿への起票もしていません。
+
+## 主な結果
+
+- **重大度 高（No 1）**: `integration_branch` を設定していないプロダクトでは、run の途中に主 checkout のブランチを切り替えると、exec ブランチが別のブランチへ merge されます。prj-0001 は設定済みなので起きません。
+- **重大度 中（No 2〜9）**:
+  - 人のタスクで対象外の編集が worktree の撤去で消える。
+  - 失敗した run の worktree を次の再実行が黙って捨てる。
+  - 他人の stash を取り違える。
+  - 共有の git 設定の変化で run が誤って block する。
+  - `scheduler.lock` に heartbeat が無い。
+  - index.lock の取り合いを誤って判定する。
+  - git 2.38 未満で統合前の検査が常に失敗する。
+  - Windows で agent への引数の引用符が壊れる。
+- **起票のまとまり**: 8 組の案を書きました。0.20.0 の前に直す案は No 1、直すのが望ましい案は No 2・3・16・5・6・4・7 です。
+
+## 確認の結果
+
+- `npx prettier --write`（個票）: 成功
+- `npx markdownlint`（個票）: 指摘なし
+- `npx specdojo catalog validate --project prj-0001`: カタログはすべて OK、エラーなし（警告は `based_on` の文書とサンプルの宣言に関するものだけ）
+- `npm run validate:history-links`: project の `package.json` にこの script が無いため流していません
+
+<specdojo_executor_evidence>{"completion_status":"complete","final_message":"PJR-EWG0 の監査を終え、個票の作業内容・対応結果・関連ドキュメントを記入した。見つけた問題は 20 件（高 1、中 8、低 11）、外した指摘は 14 件。確認はすべてコードを読んだだけで、動かして確かめたものは無い。コード・テスト・ほかの文書は変えていない。","handoff":["変更したファイルは docs/ja/projects/prj-0001/controls/project-register/pjr-ewg0-audit-0200-exec-git.md だけである。commit・push・登録簿への起票はしていない。","対象の commit のハッシュを記録できていない。sandbox が git log と git status を承認待ちにした。行番号は task worktree の cli の版のものである。","動かして確かめたものは無い。node での正規表現の確認（No 7）と一時のリポジトリでの再現（No 13）は sandbox が拒んだ。直す前に、少なくとも No 1・No 3・No 4・No 7 は小さな再現で確かめるのがよい。","No 10（統合の merge の途中で runner が落ちた場合）は裏取りが済んでいない。src/exec/run/register-resume.ts を読めておらず、再開の処理が自動で直すかは未確認である。","No 17 は selectRegisterCommitPaths の本体を読めていない。","読まなかった範囲がある: 見張り（src/exec の watch- で始まるファイルと src/watch の大半）、pipeline の状態、reporter、親の検証、src/exec/run の register-resume.ts ほか、src/shared の残り、src/git、vscode リポジトリ。一覧は個票の「読んだ範囲と読まなかった範囲」にある。","重大度 高は No 1（integration_branch を設定していないプロダクトで、run の途中に主 checkout のブランチを切り替えると別のブランチへ merge される）。prj-0001 の設定は integration_branch を設定済みなので、このプロジェクトでは起きない。","起票のまとまりの案（A〜H の 8 組）を個票に書いた。修正は、内容を indie に見せてから進める。","全件のテスト（cli の typecheck・unit・integration など）は流していない。コードを変えていないためである。","利用者の秘密や認証情報が漏れる問題は見つけていない。認証情報・秘密鍵・環境変数のファイル・秘密の置き場は読んでいない。","一時ファイルは作っていない。残したものは無い。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-ewg0-audit-0200-exec-git.md","status":"passed","summary":"個票を整形した。エラーなし。"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-ewg0-audit-0200-exec-git.md","status":"passed","summary":"指摘なし。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"カタログはすべて OK。エラーなし。警告は based_on の文書が見つからないものと、rulebook が宣言していないサンプルに関するものだけである。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"流していない。","reason":"project の package.json に validate:history-links の script が無い。個票には Markdown リンクを書いていない。"}]}</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -48,14 +48,55 @@ cli の feature/v0.20.0-i18n の版を対象にする。指摘の詳しい内容
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                       | 担当                          | 状態 | メモ                                                       |
+| --- | ---------------------------------------------------------- | ----------------------------- | ---- | ---------------------------------------------------------- |
+| 1   | 指摘を再現するテストを先に足す                             | DEV                           | done | 直す前は 24 件のうち 22 件が失敗し、すべての指摘を再現した |
+| 2   | F01・F02・F06・F09（起動と `init` の流し直し）を直す       | DEV                           | done | `init`・`orchestrator launch`・`orchestrator attach`       |
+| 3   | F04（`.gitattributes`）を直す                              | DEV                           | done | `*` の行を既存の行の前に置く                               |
+| 4   | F11・F12 と言語の質問に対応する                            | DEV                           | done | 画面の文を日英の表へ移し、雛形の注釈を英語にした           |
+| 5   | README・日本語の Quick Start・日英のリファレンスを合わせる | DEV                           | done | 英語版 3 件の `translated_from` を更新した                 |
+| 6   | 整形・lint・型検査・関係するテストを流す                   | DEV                           | done | 対象を絞って流し、誤りなし                                 |
+| 7   | 全件のテストと `docs:build` を流す                         | 親 runner・オーケストレーター | open | executor では流さない検査のため                            |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+すべての指摘を一時リポジトリで再現してから直した。再現できなかった指摘はない。再現テストは `cli:tests/src/init/init-first-run.integration.test.ts` の 24 件で、直した後はすべて通る。
+
+| 監査の ID | 直した後の動き                                                                                                                                                                                                       |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F01       | `projects` が空なら project なしで `orchestrator launch` が起動する。`orchestrator attach` は、登録簿を監視しないことと、project を作った後の起動し直しを示して起動する。設定に無い project の指定は今までどおり拒む |
+| F02       | `init --project`（`--exec`・`--provider` 付きも）が空の `projects` に project を足し、保存済みのニックネームを名簿に使う。続けて `register add` が通る。前からある名簿にその名前が無ければ、直し方を示す             |
+| F06       | 既存の設定の project と配置で、名簿・登録簿・カタログ・Git hook・`.gitignore` を作る。設定に無い project、読めない設定、`catalog_path` の無い `--catalog` は、何も書く前に止めて直し方を示す                         |
+| F09       | `config init --project` を流し直すと、足りないファイルを作って続ける                                                                                                                                                 |
+| F04       | 足す `*` の行を既存の行より前に置き、個別の指定を優先させる                                                                                                                                                          |
+| F11       | 画面で案内する文書を、公開の文書サイトの URL にした                                                                                                                                                                  |
+| F12       | 英語の設定では、画面と作るファイルに日本語が出ない。agent と skill への指示文は、日本語を正本とする仕様のため対象外とした                                                                                            |
+
+対話の `init` は最初に言語を聞き、答えを `kata_locale` と `output_locale` の両方に使う。`--kata-locale` を渡したときと、設定がすでにあるときは聞かない。
+
+CHANGELOG に書く事項は次のとおり。
+
+- 対話の `init` が最初に言語を聞く。質問は 2 問から 3 問になる。
+- `init` の画面が `output_locale` の言語になる。`--yes` と既定の設定では、英語だった画面が日本語になる。`devcontainer scaffold` と `devcontainer host-script` も同じ。
+- `projects` が空でも、`orchestrator launch` と `orchestrator attach` が起動する。
+- `init --project` が空の `projects` に project を足す。`config init --project` は途中から続けられる。
+- 既存の設定がある `init` は、設定の project と配置に従う。設定に無い project と読めない設定は、書く前に止める。
+- `.gitattributes` の `*` の行を、既存の行より前に足す。すでに末尾へ足されたファイルは自動では直さないため、個別の指定がある利用者は `*` の行を先頭へ移す。
+- 配るスクリプトと provider の設定例の注釈が英語になる。動きは変わらないが、`update` では配布ファイルの更新として出る。
+
+残課題は次のとおり。どれも直していない。
+
+- オーケストレーター本文の「対話の `init` は provider とニックネームの 2 問だけを聞き」が古くなった。正本が保護された設定のため、変えていない。
+- `config scaffold` と、`--project` を付けない `config init` の画面は、`output_locale` によらず英語のままである。
+- `config scaffold --provider` の次の手順が示す `templates/<provider>/README.md` は、利用者のリポジトリに無い。
+- `projects` が空の設定で対話の `init` を流し直すと、答えたニックネームは保存されない。
+- 英語の Quick Start は PJR-AW40 で直す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-b2gb-audit-0200-onboarding]]: 指摘の根拠
+- [[specdojo:quick-start-guide]]: 導入の手順
+- [[specdojo:command-reference-setup]]: `init` と `config init` の動き
+- [[specdojo:command-reference-orchestrator]]: `orchestrator launch` と `orchestrator attach` の動き
+- [[specdojo:specdojo-config-reference]]: `output_locale` が効く範囲
+- [[bps-init-required]]: 対話の入口の業務プロセス

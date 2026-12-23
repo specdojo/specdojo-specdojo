@@ -1,0 +1,30 @@
+監査を終え、個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-b2gb-audit-0200-onboarding.md` の対応結果に 20 件（高 2・中 4・低 14）を書きました。ただし再現は 1 件も流せておらず、すべてコードとテストを読んだ結果です（sandbox で `node` の実行が承認待ちになったため）。
+
+変更したファイルはこの個票だけで、cli・vscode のコード・テスト・文書は変えていません。
+
+## 高の 2 件
+
+- **F01: 対話の `init` の直後にオーケストレーターが起動しない。** `projects` が空の設定で `npm run orch:<name>` を流すと、`orchestrator launch` が `No project specified...` で終わります。日本語の Quick Start と `init` 自身の次の手順が、この経路を勧めています。空の `projects` で起動するテストはありません。
+- **F02: README の手順 2 が設定に project を書かない。** 対話の `init` の後の `init --exec --provider claude --project prj-0001` は、設定を `Skipped (already exists)` で飛ばし、名簿と登録簿だけを作ります。手順 4 の `register add --project prj-0001` が `Unknown project` で止まります。
+
+## 中の 4 件
+
+- **F03**: 英語の Quick Start が、対話の `init` を古い 12 問のまま示しています（実際は 2 問で、登録簿も名簿も作りません）。
+- **F04**: 既存の `.gitattributes` の末尾に `* text=auto eol=lf` を足すため、前にある拡張子ごとの改行の指定が上書きされます。
+- **F05**: Windows で `orchestrator launch` が npm の shim（`claude.cmd` など）を起動できず、`orch:sol`・`orch:luna`・`orch:agy` は `"$(cat ...)"` が展開されません。
+- **F06**: 既に設定があるリポジトリで `init` を流し直すと、設定に無い project の名簿・登録簿や、実際の設定と食い違う `lefthook.yml` を作ります。
+
+個票にはほかに、低の 14 件、外した 9 件とその理由、読んだ範囲と読まなかった範囲、起票のまとまりの案（7 組）を書いてあります。利用者の秘密や認証情報が漏れうる問題は見つかりませんでした。
+
+## 検証
+
+- `npx prettier --write`（個票）: 成功
+- `npx markdownlint`（個票）: 指摘なし
+- `npx specdojo catalog validate --project prj-0001`: 全カタログ OK（出たのは WARN だけ）
+- `npm run validate:history-links`: project の `package.json` に script が無いため適用外
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli の develop を読み、導入から最初の利用までの問題 20 件（高 2・中 4・低 14）を個票の対応結果に書いた。変更は個票 docs/ja/projects/prj-0001/controls/project-register/pjr-b2gb-audit-0200-onboarding.md だけで、cli・vscode は変えていない。再現は sandbox で node の実行が承認待ちになり流せなかったため、すべてコードとテストを読んで確かめた。","handoff":["再現を流せていない。高の F01（対話の `init` の直後に `npm run orch:<name>` が `No project specified` で止まる）と F02（README の手順 2 の `init --exec --provider claude --project prj-0001` が設定に project を書かず、`register add` が `Unknown project` で止まる）は、0.20.0 の前に空のディレクトリで README と Quick Start の手順を 1 回ずつ流して確かめるとよい。F05・F16 は Windows の実機が要る。","見つかった不具合の修正は、内容を indie に見せてから進める（個票の入力の条件）。登録簿への起票はしていない。起票のまとまりの案は個票の「起票するときのまとまりの案」にある。0.20.0 の前に直す案は、組 A（F01・F02・F06・F09）、組 B（F03）、F04、F05 の扱いの決定である。","読まなかった範囲: `cli:src/register/` の大半（起票の入口だけを読んだ）、`cli:src/orchestrator/` の `launch.ts` 以外、`cli:packages/update/src/` の `notices.js`・`edit-config.js`・`plan.js`、`cli:templates/` の provider ごとの定義。導入の後の起票から close までの監査は、別の項目で行うとよい。","再現用に書いたスクリプト `tmp/b2gb/repro-init.ts`（project の task worktree の中）を消せなかった。実行も削除も承認待ちで止まり、一度も実行していない。`tmp/` は commit の対象外である。","全件のテストは流していない（完了条件のとおり、コードを変えていないため）。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-b2gb-audit-0200-onboarding.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-b2gb-audit-0200-onboarding.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全カタログ OK。出たのは WARN だけ"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの `package.json` に `validate:history-links` の script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

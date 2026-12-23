@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-mbe4-facts-ledger-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-22T16:06:54Z"
+  completed_at: "2026-12-23T14:32:37Z"
+  conclusion: 事実の台帳の型 prj-fact-ledger と、足りない事実を question に上げる決まりを作った
   derived_from:
     - PJR-MSTH
     - PJR-5C60

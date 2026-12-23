@@ -58,14 +58,64 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                         | 担当 | 状態 | メモ                                  |
+| --- | ---------------------------- | ---- | ---- | ------------------------------------- |
+| 1   | 15 件を原文から英訳する      | DEV  | done | 15 件とも新規                         |
+| 2   | 原文と構造を照合し、整形する | DEV  | done | 構造の検査は親の `test:docs` に任せる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+第 8 組の 15 件の英語版を、完了条件に挙げたパスに置いた。`translated_from` は今の形式、`status` は draft である。
+
+### 5.1. 検証
+
+- Prettier の整形は通った。
+- 見出しの数、表の行の総数、wikilink を含む行の数が、15 件とも原文と一致することを grep で照合した。
+- `translations.test.ts` は、project の作業ディレクトリから流すと用語集の相対パスを解決できず失敗した。訳の合否は出ていないため、親の `test:docs` で確かめる。markdownlint も親の検証に任せる。用語の警告は未確認である。
+
+### 5.2. 残した日本語
+
+- `gl-rulebook.md` の記述例 3 行（`用語集（販売）`、`つけ`、`ツケ, 掛け売り`、`売掛債権取引`）: `locale: ja` の用語集に書く値の例であり、英語にすると例が成り立たない。英語の説明を添えた。
+- `ifx-cmd-rulebook.md` の `コマンド`: `interfaces[].kind` に書く値のため。英語の説明を添えた。
+
+これ以外の、図・表・バッククォートの中の例示（ノード名、画面名、章名など）は英語にした。
+
+### 5.3. 用語集に無い語
+
+| 語                                       | 訳                                                                     | 場所                       |
+| ---------------------------------------- | ---------------------------------------------------------------------- | -------------------------- |
+| 件数照合・サンプル照合・重要値照合       | count comparison, sample comparison, key value comparison              | dmd の 6 件                |
+| 照合表・照合レポート                     | comparison sheet, comparison report                                    | dmd の 6 件                |
+| 許容差・許容差ε                          | tolerance, tolerance ε                                                 | dmd の 6 件                |
+| 増分基準・概算件数                       | increment basis, estimated count                                       | dmd の 6 件                |
+| 冪等性方式・再実行性                     | method of idempotency, re-executability                                | dmd の 6 件                |
+| 停止許容時間・業務停止時間               | allowable downtime, business downtime                                  | dmd の rulebook・sample 等 |
+| 転記用の表・読み合わせ・洗い替え         | copying sheet, read-aloud check, full replacement                      | dmd の sample 2 件         |
+| 切替日・移行リハーサル・最終棚卸・現在庫 | switch date, migration rehearsal, final stocktaking, current inventory | dmd の sample 2 件         |
+| 判定計画                                 | assessment plan                                                        | `dct-rulebook.md`          |
+| 物理分割・反復成果物                     | physical split, repeated deliverable                                   | `dct-rulebook.md`          |
+| 部品・レイアウトの型・状態の見せ方       | component, layout pattern, presentation of states                      | dss の 2 件                |
+| 節目・基準版                             | stage, baseline version                                                | `dss-sample.md`            |
+| 操作性要件・操作性目標                   | usability requirements, usability target                               | dss の 2 件                |
+| 店員                                     | shop clerk                                                             | `cxd-mermaid-rulebook.md`  |
+| 発行者・購読者                           | publisher, subscriber                                                  | `ifx-msg-rulebook.md`      |
+| 起動方式・管理境界                       | startup form, management boundary                                      | `ifx-cmd-rulebook.md`      |
+
+### 5.4. 英語版がまだ無い参照先の章
+
+訳した見出しと照らせないため、参照先を訳すときに同じ文字列にそろえる。
+
+| 参照先                                                                               | 章の訳                                                  | 参照元                  |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------------------- |
+| [[specdojo:mip-index-rulebook\|移行計画 作成ルール]]                                 | “Migrations that do not create downstream deliverables” | `dmd-index-rulebook.md` |
+| [[specdojo:command-reference-deliverables\|CLIコマンドリファレンス（成果物と計画）]] | “catalog / deliverable”、“trace”                        | `dct-rulebook.md`       |
+| `dct-index`（成果物カタログ索引）                                                    | “Common rules”                                          | `dct-rulebook.md`       |
+
+### 5.5. 原文について気づいたこと
+
+- `dmd-rulebook.md` と `dmd-index-rulebook.md` は、原文の H1 がどちらも「データ移行設計 作成ルール」である。訳で区別を足さず、どちらも “Data Migration Design Rulebook” とした。区別するなら原文を先に直す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[prj-0001:pjr-cyhr-i18n-docs-and-kata]]

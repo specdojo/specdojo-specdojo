@@ -70,14 +70,67 @@ cli の feature/v0.20.0-i18n の版を対象にする。develop から取り込�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                            | 担当     | 状態 | メモ                                                      |
+| --- | --------------------------------------------------------------- | -------- | ---- | --------------------------------------------------------- |
+| 1   | 原文の変わった所を、0.19.2 の package の原文との差分で洗い出す  | executor | done | 英語版の該当行と照らし、未反映の分だけを直した            |
+| 2   | 日本語版のガイドに `catalog scaffold --size small` の説明を足す | executor | done | `作る文書を選ぶ` に 2 文                                  |
+| 3   | 新しい 7 件の英語版を作る                                       | executor | done | 見出し・表の行・差し込みの目印の数は原文と同じ            |
+| 4   | 19 件の英語版を今の原文に合わせる                               | executor | done | 18 件を変更。`pm-review-viewpoints.yaml` は変更不要だった |
+| 5   | 英語のサイトのメニューを作り、新しいガイドを載せる              | executor | done | テストを 3 件追加。実行は親の検証に任せた                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 新しい 7 件の英語版を作った。雛形の見出しは `cli:src/shared/document-headings.ts` の語に合わせた。
+- 19 件のうち 18 件に原文の変更を反映し、`translated_from` を今の原文に合わせた。
+- `cli:docs/en/specdojo/defaults/pm-review-viewpoints.yaml` は変えていない。このファイルは観点の `title` と `check` だけを持つ。原文で変わったのは判定に使う rulebook の一覧（`specdojo:prj-fact-ledger-rulebook` の追加 2 か所）だけで、英語版に対応する行が無い。
+- 日本語版と英語版の「文書の一式を作る」ガイドに、`catalog scaffold --size small` で最小の構成と同じ組のカタログを作れることと、ビジネスルールは画面に示されるコマンドで足すことを書いた。
+- 英語のサイトには SpecDojo の文書のメニューが 1 つも無かった。そのため、ガイド 1 件だけでなく、英語版のあるガイド・リファレンス・考え方・標準を、日本語のメニューと同じ並びで出すようにした（`cli:packages/docs-site/.vitepress/sidebar-config.ts` と `config.mts`）。表示名は英語版の H1 から作り、英語版の無いページは出さない。型の文書（rulebook・recipe・sample・template）は載せていない。
+
+### 5.2. 確かめたこと
+
+- `index stale-translations` で、この個票の文書は古いと出ない。exec-templates の 2 件は、ほかの英語の雛形と同じく `translated_from` を持たないため `missing-translated-from` と出る。
+- 新しい 7 件の見出しの数・表の行の数・差し込みの目印は、原文と同じである。
+- 文書サイトの型検査が通る。
+- 訳の構造の検査、lint、単体テストは親の検証で確かめる。
+
+### 5.3. 用語集に無く、今回決めた語
+
+| 日本語                                        | 英語                                             |
+| --------------------------------------------- | ------------------------------------------------ |
+| 事実の台帳                                    | Fact Ledger                                      |
+| 文書の一式                                    | set of documents                                 |
+| 題材                                          | subject                                          |
+| 出どころ                                      | source                                           |
+| 足りない事実                                  | missing facts                                    |
+| 隣のシステムと相手                            | neighboring systems and parties                  |
+| 対象の種類と状態                              | kinds and statuses of items                      |
+| 仕事の区別（一度きり・くり返し）              | classification of work (once only / recurring)   |
+| 条件と例外                                    | conditions and exceptions                        |
+| 記録だけ・仮置き                              | record only / provisional                        |
+| `question`（仮置き）・`question`（待つ）      | `question` (provisional) / `question` (wait)     |
+| 突き合わせ                                    | cross-check                                      |
+| 食い違い                                      | inconsistency                                    |
+| 通し読み                                      | read-through                                     |
+| 周回                                          | cycle                                            |
+| 追跡先                                        | tracked in                                       |
+| 要再確認（grade の `recheck`）                | recheck needed                                   |
+| 直した・対象外に直す先・`question` 候補（印） | Fixed / Fix outside targets / question candidate |
+
+### 5.4. CHANGELOG に書く事項
+
+- 英語版に、文書の一式を作るガイド、事実の台帳の型（rulebook・recipe・sample・template）、`cross-deliverable-check` の plan と result の雛形を追加した。
+- 文書サイトの英語版に、SpecDojo の文書のメニューを追加した。
+- 文書の一式を作るガイドに、`catalog scaffold --size small` の説明を追加した。
+
+### 5.5. 残ること
+
+- `cli:docs/en/specdojo/guides/quick-start-guide.md` は古い訳と出る（2026-12-04 の訳）。この個票の対象に無いため、変えていない。
+- 英語のメニューの表示は、サイトのビルドで確かめていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 起票元: `PJR-CYHR`
+- 根拠: [[specdojo:translation-standard]]
+- 影響先: [[specdojo:document-set-guide]]、[[specdojo:prj-fact-ledger-rulebook]]

@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-D78F
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-D78F/20261223T180350Z-3b395ea1/plan.md
   started_at: "2026-12-23T18:04:35.819Z"
-  completed_at: "2026-12-23T19:04:12.212Z"
+  completed_at: "2026-12-23T19:13:56.412Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # Edit Result
@@ -56,3 +55,20 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-D78F` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch     | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ---------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-D78F` | `cli`      | `feature/v0.20.0-i18n` | `exec/prj-0001-PJR-D78F` | merged    | not applicable | `f7310db46b89f5a95e4b90170249416eecd2fcad` | 2026-12-23T19:14:24.978Z |
+| `prj-0001:PJR-D78F` | `vscode`   | `develop`              | `exec/prj-0001-PJR-D78F` | unchanged | not applicable | not applicable (no changes)                | 2026-12-23T19:14:24.978Z |
+
+<!-- markdownlint-enable MD013 -->

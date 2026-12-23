@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-qf2v-kinuya-set-contradictions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T17:11:32Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-23T22:49:26Z"
+  conclusion: きぬやの会計の完成例の食い違い 12 件を、indie が決めた 6 件の答えに沿って、日英の両方で直した
   derived_from:
     - PJR-XDH9
 ---

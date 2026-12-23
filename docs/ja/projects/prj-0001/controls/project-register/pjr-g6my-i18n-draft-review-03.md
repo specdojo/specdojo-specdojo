@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-g6my-i18n-draft-review-03
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T22:41:41Z"
+  completed_at: "2026-12-23T06:48:46Z"
+  conclusion: 第 03 組の英語版を Fable が原文と突き合わせて直し、feature/v0.20.0-i18n に入った。
   derived_from:
     - PJR-CYHR
 ---

@@ -45,14 +45,53 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                              | 担当     | 状態 | メモ                                                                                        |
+| --- | ----------------------------------------------------------------- | -------- | ---- | ------------------------------------------------------------------------------------------- |
+| 1   | `command-reference-deliverables.md` の英訳                        | executor | done | `cli:docs/en/specdojo/references/`                                                          |
+| 2   | `command-reference-grade.md` の英訳                               | executor | done | 同上                                                                                        |
+| 3   | 整形・markdownlint と、原文との見出し・リンク・表の行・行数の照合 | executor | done | 指摘 0 件、食い違いなし                                                                     |
+| 4   | `specdojo-docs-lint translation-structure` による構造と用語の検査 | 親の検証 | open | executor の環境では承認が要るため流していない。親の検証と orchestrator の用語の確認に任せる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+対象の 2 件を英訳した。`translated_from` は今の形式で、`source_hash` は 2026-12-23 時点の原文の SHA-256 である。
+
+日本語を残した箇所（すべて `command-reference-deliverables.md`。CLI が日本語の設定で読み書きする固定の値のため、翻訳標準に従って残した）:
+
+- `test-docs` の入力の表の名前の対応表の「日本語」の列。原文の日本語を示すことが表の目的である。
+- 本文の `充足`・`導通テスト`・`テストコードの場所`・`未実行` と、`title` の既定値の `トレーサビリティ（要求→仕様）`。いずれも英語の説明を添えた。
+
+用語集に無い語の訳（CLI の英語の表示と、訳済みの `cbt-*` の型にそろえた）:
+
+| 語             | 訳                  | 場所                          |
+| -------------- | ------------------- | ----------------------------- |
+| 道筋           | journey             | `test-docs`                   |
+| 導通テスト     | smoke tests         | `test-docs`                   |
+| 母集団         | population          | `trace specs`、`test-docs`    |
+| 収集一覧       | test inventory      | `test-docs`                   |
+| 実行の記録     | run record          | `test-docs`                   |
+| 診断           | diagnostic          | `test-docs`                   |
+| 評価者、評価役 | grader              | `grade run`                   |
+| 突き合わせ先   | comparison source   | `grade` の「対象の選択」      |
+| 書き方の標準   | authoring standard  | `grade` の「対象の選択」      |
+| 引用           | quotation           | `grade` の前回の指摘、`apply` |
+| 忠実性の照合   | fidelity comparison | `grade apply`                 |
+| 判定計画       | judgment plan       | `catalog plan`                |
+
+用語集と違う訳を選んだ語:
+
+- 要求: 用語集は `need` だが、`trace specs`・`test-docs` の要求は CLI の表示と訳済みの `cbt-*` の型に合わせて `requirement` とした。
+- 段: テストの段と `build`・`grade` の段は、計画の段（`phase`）と意味が違うため `stage` とした。
+
+英語版がまだ無い参照先:
+
+- `timeline-design-guide`（表示名は `Guide to Migrating from Timeline` と仮に訳した）
+- `trc-requirements-to-specs-rulebook`、`trc-requirements-to-specs-sample`、`trc-requirements-to-tests-rulebook`、`atc-rulebook`（ID だけの参照で、章の名前は挙げていない）
+
+残課題: 構造の検査は親の検証で、用語の警告は orchestrator が確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[specdojo:command-reference-deliverables|CLIコマンドリファレンス（成果物と計画）]]
+- [[specdojo:command-reference-grade|CLIコマンドリファレンス（grade）]]

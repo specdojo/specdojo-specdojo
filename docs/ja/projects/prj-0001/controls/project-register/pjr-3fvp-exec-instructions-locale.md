@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3fvp-exec-instructions-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T12:58:52Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T14:18:04Z"
+  conclusion: output_locale が en のとき、plan・result・review を英語の雛形から作る。日本語と英語のどちらの文書も設定に依らず読み取る
   derived_from:
     - PJR-CYHR
 ---

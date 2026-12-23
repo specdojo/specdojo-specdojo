@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -40,16 +40,63 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                           | 担当 | 状態 | メモ |
-| --- | ---------------------------------------------- | ---- | ---- | ---- |
-| 1   | 採点の記録で件数を数え、扱いの案を比べて決める | DEV  | open | -    |
-| 2   | 結果・表示・判定を直す                         | DEV  | open | -    |
-| 3   | テストと説明を合わせる                         | DEV  | open | -    |
+| No  | 作業                                           | 担当 | 状態 | メモ                                                                  |
+| --- | ---------------------------------------------- | ---- | ---- | --------------------------------------------------------------------- |
+| 1   | 採点の記録で件数を数え、扱いの案を比べて決める | DEV  | done | 多くて 20 観点と推定した。level を保ち verdict に下限を付ける案にした |
+| 2   | 結果・表示・判定を直す                         | DEV  | done | grade result に任意の欄 `recheck` を足し、各表示に出した              |
+| 3   | テストと説明を合わせる                         | DEV  | done | 関係する単体テストが成功。全件は親の検証で確かめる                    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+指摘がすべて外れた観点を `recheck` に残し、level を外す前の値のまま保つようにした。
+
+### 5.1. 記録の件数
+
+`grade/results/` の Git の履歴で、`previous_findings.dropped` が 1 以上の結果は 5 文書、外れた指摘は計 21 件だった。前回は指摘があり、今回は指摘がなく level 4 になった agent の観点は、次の 21 件である。
+
+| 文書                                    | 外れた指摘 | 該当の観点 | verdict の変化               |
+| --------------------------------------- | ---------- | ---------- | ---------------------------- |
+| `bes-index`                             | 8          | 8          | `needs-work` から `pass`     |
+| `tsd-home-mac-dev-server`               | 5          | 5          | `needs-work` のまま（71→78） |
+| `stsd-register-entry`                   | 4          | 6          | `needs-work` のまま（80→93） |
+| `specdojo:kinuya-accounting-bac-sample` | 3          | 2          | `pass` のまま（91→95）       |
+| `opr-agent-cli-update`                  | 1          | 0          | `needs-work` のまま（60→58） |
+
+- _ASSUMPTION_: 記録には件数しか残らず、外れた観点と、評価者が指摘を取り下げた観点を区別できない。`stsd-register-entry` は外れた指摘が 4 件なので、すべて外れた観点は多くて 4 件である。前回に指摘がなかった観点への再掲が外れた場合も数えられず、全体は多くて 20 件とみる。
+- `kinuya-accounting-bac-sample` 以外の 4 文書の採点は、記録の commit `28bd2da83` の後に `822c46d5d` で戻されている。今の作業ツリーの結果に `dropped` が 1 以上のものはない。
+
+### 5.2. 扱いの決定
+
+| 案                                           | 評価                                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| level を保つだけ                             | score は上がらないが、major が件数から消えるため `needs-work` が `pass` になりうる |
+| level に一律の上限を付ける                   | 元が level 1・2 の観点は上がってしまう                                             |
+| 点数から除く                                 | 低い観点が平均から抜け、score が上がる。採点ごとに母数も変わる                     |
+| 要再確認があれば一律に `pass` にしない       | minor だけで `pass` だった文書まで落ち、外れる前より厳しくなる                     |
+| level を保ち、verdict に下限を付ける（採用） | 外した指摘が残っていた場合と同じ score・verdict になり、良くも悪くもしない         |
+
+- verdict の下限は、外した指摘に `blocker` があれば `fail`、`major` があれば `needs-work` とする。severity は前回より軽くしない。
+- minor だけなら `pass` になりうるため、要再確認がある `pass` では `evidence_baseline` を更新しない。
+- 前回の指摘を示した採点では要再確認を引き継ぐ。`--without-previous-findings` の採点か、示す指摘が残っていない採点が済むと消える。後者は plan に前回の指摘が載らず、条件が同じためである。
+
+### 5.3. 変更したもの
+
+- `cli:src/grade/previous-findings.ts`・`cli:src/grade/apply.ts`・`cli:src/grade/result.ts`・`cli:src/shared/grade-result.ts`: 要再確認の記録・引き継ぎ・level と verdict の保持・読み込みの検査。
+- `cli:docs/specdojo/schemas/v1/grade-result.schema.yaml`: 任意の欄 `recheck`（`viewpoint`・`level`・外した指摘の `severity`・`reason`・`message`）。
+- `cli:src/grade/run.ts`・`cli:src/grade/command-plan.ts`・`cli:src/dashboard/dashboard.ts`・`cli:src/review/grade.ts`・`cli:packages/docs-site/.vitepress/`: `grade run`・`grade list`・dashboard・review plan・文書サイトに、観点と採点し直すコマンドを出す。`grade list` の標準出力はパスだけのままとし、標準エラーに出す。
+- `cli:docs/ja/specdojo/references/command-reference-grade.md`: 説明。
+- `cli:tests/`: `previous-findings`・`review/grade`・`dashboard`・`grade-records` の単体テスト。
+
+### 5.4. CHANGELOG に書く事項
+
+- 前回と同じ指摘が根拠を失ってすべて外れた観点を、level 4 にせず「要再確認」（grade result の任意の欄 `recheck`）として残す。level は外す前の値を保ち、verdict も外した指摘が残っていた場合より良くしない。`--without-previous-findings` で採点し直すと消える。
+
+### 5.5. 残課題
+
+- 文書サイトの要約（`GradeSummary.vue`）の見た目は、ブラウザーで確かめていない。
+- 以前の版で level 4 になった結果は、さかのぼって要再確認にしない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-bqxf-grade-copies-previous-findings|PJR-BQXF]]: 根拠のない再掲を外す仕組みを入れた項目
+- [[specdojo:command-reference-grade|CLIコマンドリファレンス（grade）]]

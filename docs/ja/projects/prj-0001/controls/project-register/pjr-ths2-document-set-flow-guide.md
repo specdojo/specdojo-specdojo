@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ths2-document-set-flow-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T16:07:38Z"
+  completed_at: "2026-12-23T18:14:19Z"
+  conclusion: 文書の一式を作る 8 つの段を、最小の構成と 17 文書の構成の選び方とともにガイドにした
   derived_from:
     - PJR-MSTH
     - PJR-5C60

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -52,15 +52,47 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                 | 担当 | 状態 | メモ |
-| --- | ------------------------------------ | ---- | ---- | ---- |
-| 1   | 標準の流れのガイドを書く             | DEV  | open | -    |
-| 2   | メニューと関係するガイドから参照する | DEV  | open | -    |
+| No  | 作業                                 | 担当 | 状態 | メモ                                                               |
+| --- | ------------------------------------ | ---- | ---- | ------------------------------------------------------------------ |
+| 1   | 標準の流れのガイドを書く             | DEV  | done | `cli:docs/ja/specdojo/guides/document-set-guide.md` を新しく作った |
+| 2   | メニューと関係するガイドから参照する | DEV  | done | メニューの「型で作る」、7 つのガイド、型の入口の文書から参照した   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+「文書の一式を作るガイド」（[[specdojo:document-set-guide]]）を新しく作った。`status` は `draft` である。
+
+### 5.1. 新しいガイドにした理由
+
+8 つの段は、型・`approach`・登録簿・schedule・採点の 5 つの範囲をまたぐ。流のガイドに足すと、1 つのタスクの進め方を指す「流」と一式の進め方が混ざる。Schedule 設計ガイドに足すと、todo だけで進める人に届かない。
+
+### 5.2. 決めたこと
+
+- 最小の構成は、PJR-5TZS で決まった「小」の組（概要・課題と解決アプローチ・システム化機能一覧・ビジネスルール・登録簿）に合わせた。決定済みなので、仮とは書いていない。
+- きぬやの会計の完成例には、課題と解決アプローチとシステム化機能一覧が無い。ガイドにそう明記し、同じきぬやの販売管理の例を案内した。会計の完成例は足していない。
+- 事実の台帳は一式の入力なので、最小の構成にも 17 文書にも数えない。
+- `catalog scaffold --size` は案内していない。この作業場所の cli は PJR-AMVC の変更を含まず、`small` が「小」の組と一致しないためである。
+- 突き合わせの段でも見落とすことがあると書いた。PJR-XDH9 の確認で、台帳の条件の抜け 1 件を見つけられなかったためである。
+- 採点には project の `catalog_path` が要る。設定していない小さな project では採点を省き、突き合わせと通し読みで確かめると書いた。
+
+### 5.3. 直した所
+
+- メニュー: `cli:packages/docs-site/.vitepress/sidebar-config.ts`
+- 参照を足したガイド: `cli:docs/ja/specdojo/guides/` の全体概要、流（進め方）、型の活用、Schedule 設計、シビックテック入門、ユースケース別、登録簿運用
+- 型の入口: `cli:docs/ja/specdojo/index.md`
+
+### 5.4. CHANGELOG に書く事項
+
+- 追加: 文書の一式を、事実を集める段から採点と通しの確認まで進める「文書の一式を作るガイド」。最小の構成（4 文書と登録簿）と 17 文書の構成の選び方を含む（PJR-THS2）。
+
+### 5.5. 申し送り
+
+- PJR-AMVC の変更が develop に入ったら、「作る文書を選ぶ」に `catalog scaffold --size small` の案内を足せる。
+- ガイドのコマンドの例は、リファレンスで引数を確かめたが、実行はしていない。
+- 英語版は作っていない。`docs:build` はオーケストレーターが確かめる。
+- 保護された設定の変更は不要。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-msth-flow-level-ryu]]、[[prj-0001:pjr-5c60-doc-production-structure-gaps]]、[[prj-0001:pjr-5tzs-kata-presets-by-scale]]、[[prj-0001:pjr-q3fq-kinuya-accounting-run-record]]
+- 説明した型と段: [[prj-0001:pjr-mbe4-facts-ledger-kata]]、[[prj-0001:pjr-xdh9-cross-document-reading-pass]]
+- 追跡先: [[prj-0001:pjr-amvc-catalog-size-kata-presets]]、[[prj-0001:pjr-pxta-document-set-trial-2]]

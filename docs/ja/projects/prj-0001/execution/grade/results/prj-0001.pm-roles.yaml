@@ -3,20 +3,20 @@ version: 1
 document: prj-0001:pm-roles
 path: docs/ja/projects/prj-0001/030-project-management/pm-roles.yaml
 target: deliverable
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 99
-graded_at: "2026-11-13T02:05:03.524Z"
-graded_by: sol-review-executor
-content_hash: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+score: 98
+graded_at: "2026-12-23T22:29:14.813Z"
+graded_by: sonnet-review-executor
+content_hash: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
 source_hashes:
   catalog-entry: 956169d2250c9fb066052f1bd5b5be80e206509c75ff61a939792d742ba04859
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 1bd233283dc93b916e0783284633349b63610f498ea9d6bf3e9368e6020c854c
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
 categories:
   purpose:
     score: 100
@@ -31,7 +31,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 100
   quality:
@@ -68,8 +68,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -80,14 +80,14 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-done-criteria:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
@@ -118,24 +118,53 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
-  note: 0
+  minor: 3
+  note: 1
 findings:
   - id: F001
-    severity: minor
-    rule: vp-dev-testability
-    line: 1
-    anchor: "# yaml-language-server: $schema=../../../../specdojo/schemas/v1/pm-roles.schema.yaml"
-    message: >-
-      Add a comment linking to the validation procedure or specifying the targeted schema-validation command, with
-      successful validation and no undefined or duplicate Role codes as the expected result, so maintainers can
-      reproduce the checks after edits.
-    message_ja: >-
-      Add a comment linking to the validation procedure or specifying the targeted schema-validation command, with
-      successful validation and no undefined or duplicate Role codes as the expected result, so maintainers can
-      reproduce the checks after edits.
+    severity: note
+    rule: vp-arc-cross-document-consistency
+    line: 15
+    anchor: "# ロール採用の方針・根拠は pm-organization.md を参照する。"
+    quote: ロール採用の方針・根拠は pm-organization.md
+    message: 採用の方針・根拠の参照先とする `prj-0001:pm-organization` には、標準が求める採用・未採用ロールの明示的な判断がなく、owner の使い方の記述にとどまるため、参照先側での確認が望ましい。
+    message_ja: 採用の方針・根拠の参照先とする `prj-0001:pm-organization` には、標準が求める採用・未採用ロールの明示的な判断がなく、owner の使い方の記述にとどまるため、参照先側での確認が望ましい。
     cause:
       type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 41
+    anchor: "project_note: 文書群とツールのリリース・公開・配布・変更管理を担う。公開可否の最終判断は PO に残し、実行主体は pm-members.yaml で管理する。"
+    quote: PO に残し、実行主体は pm-members.yaml で管理する
+    message: 実行主体を `pm-members.yaml` で管理する扱いは14行目のコメントで示されているのに、23行目と41行目で繰り返しているため、メモ側の記述を削るとよい。
+    message_ja: 実行主体を `pm-members.yaml` で管理する扱いは14行目のコメントで示されているのに、23行目と41行目で繰り返しているため、メモ側の記述を削るとよい。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 32
+    anchor: "project_note: CLI、schema、生成・検証処理などの実装・設定・技術的変更作業を担う。実装タスクが継続増加した場合に専任化を検討する。"
+    quote: 実装・設定・技術的変更作業を担う
+    message: 「実装・設定・技術的変更作業を担う」は人と組織の定義標準の DEV の責務の再掲なので、CLI・schema などの固有の対象と専任化の条件に絞るとよい。
+    message_ja: 「実装・設定・技術的変更作業を担う」は人と組織の定義標準の DEV の責務の再掲なので、CLI・schema などの固有の対象と専任化の条件に絞るとよい。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 38
+    anchor: "project_note: 仕様作成者が迷わず使える導線、説明、文書体験を担う。小規模運用では BA 観点と合わせて扱い、必要時に専任化を検討する。"
+    quote: 必要時に専任化を検討する
+    message: UX の専任化が「必要時に」だけで条件を判定できないため、何が起きたら専任化を検討するかを具体的に書く必要がある。
+    message_ja: UX の専任化が「必要時に」だけで条件を判定できないため、何が起きたら専任化を検討するかを具体的に書く必要がある。
+    cause:
+      type: document
+previous_findings:
+  shown: 1
+  restated: 0
+  dropped: 0
 done_criteria:
   satisfied: 3
   total: 3

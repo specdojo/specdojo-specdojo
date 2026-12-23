@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-22T16:06:54Z"
+  block_reason: "executor reported incomplete: 事実の台帳の型 `prj-fact-ledger`（rulebook・recipe・template と、きぬやの会計の完成例）と、足りない事実を `question` に上げる決まりを作り、一覧・メニュー・レビュー観点・ガイドを直した。既存の「前提・制約・依存関係」はスコープの後に書く文書で、種類・条件・事業の事実を書く場所がないため、…"
   derived_from:
     - PJR-MSTH
     - PJR-5C60

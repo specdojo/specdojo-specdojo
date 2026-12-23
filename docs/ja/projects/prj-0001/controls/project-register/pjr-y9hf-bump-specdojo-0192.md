@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-y9hf-bump-specdojo-0192
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T23:19:59Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T12:26:57Z"
+  conclusion: specdojo 0.19.2・docs-lint 0.8.0・docs-site 0.12.2 に上げ、配布ファイルも 0.19.2 にそろえた。
   derived_from:
     - PJR-NFEK
 ---
@@ -24,9 +26,7 @@ specdojo:
 
 ## 2. 入力
 
-<!-- 対話で得た前提・制約・委任範囲を記録する。完了・回答の判定条件とは分ける。 -->
-
--
+- 2026-12-23 に indie が、版上げ・配布ファイルの扱い・develop への取り込みを承認し、期限を 12/31 とした
 
 ## 3. 完了条件
 
@@ -38,14 +38,21 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                        | 担当               | 状態 | メモ                     |
+| --- | ------------------------------------------- | ------------------ | ---- | ------------------------ |
+| 1   | 版を上げて検査し、develop に取り込む        | オーケストレーター | done | -                        |
+| 2   | 配布ファイルの差分を 1 件ずつ決めて反映する | オーケストレーター | done | 2 つは更新、1 つは残した |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 版: `package.json` と `package-lock.json` を specdojo 0.19.2、`@specdojo/docs-lint` 0.8.0、`@specdojo/docs-site` 0.12.2 に上げ、2026-12-23 に develop に取り込んだ。`npx specdojo --version` は 0.19.2 を返す。
+- 配布ファイル（indie が 1 件ずつ承認した）:
+  - `tools/specdojo-pre-commit.mjs`: 未編集の写しだったので、新しい版に更新した。commit 前の検査に docs-lint の独自の規則が加わる。
+  - `.devcontainer/kill-stale-vscode.sh`: 編集済みの写しだったが、新しい版に置き換えた。実行中のターミナルと agent の CLI を守る直し（PJR-AP49）が入る。
+  - `.devcontainer/devcontainer.json`: 独自の構成のため残した。理由は `.specdojo/distributed-files.json` に記録した。
+- 検査: `npm run lint:md`・`npm run lint:fm`・`npx specdojo exec validate --project prj-0001`・`npx specdojo build`・公開用の手順と同じ設定での文書サイトのビルドが通った。docs-lint 0.8.0 で新しく出た指摘は無い。
+- 残り: 無し。push は別に承認を得て行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 0.19.2 のリリースの項目は [[prj-0001:pjr-nfek-release-v0-19-2]]

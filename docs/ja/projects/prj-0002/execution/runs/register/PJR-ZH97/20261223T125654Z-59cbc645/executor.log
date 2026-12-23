@@ -1,0 +1,21 @@
+LP の英語版の土台を作り、Hero・Problems・ヘッダー・フッター・title と description を英訳しました。lint・typecheck・build と実際の表示は、まだ確かめていません。前者は親の検証で、日本語ページの HTML の差分は統合の後に確かめます。
+
+**変更したファイル**
+- `specdojo-lp`（新規）: `src/i18n/ja.ts`、`src/i18n/en.ts`、`src/i18n/index.ts`、`src/pages/en/index.astro`
+- `specdojo-lp`（変更）: `src/pages/index.astro`、`src/layouts/BaseLayout.astro`、`src/components/SiteHeader.astro`、`src/components/SiteFooter.astro`、`src/components/sections/Hero.astro`、`src/components/sections/Problems.astro`、`astro.config.mjs`（`site` を追加）
+- project: 個票 `pjr-zh97-lp-english-trial.md`（作業内容、原文と訳の対照表、決めた語と理由、CHANGELOG の文案、残課題）
+
+**確かめたこと**
+- 英語の辞書からキーや配列の要素が欠けると、型エラーになります。
+- 英語の辞書の文言に日本語の文字は残っていません。
+- マスコットの画像の中の文字は「SPEC」だけです。
+- 日本語の文言は元のソースと目で見比べただけです。機械的な照合は、コマンドが許可されず実行できませんでした。
+
+**注意すること**
+- このまま `develop` を `main` へ取り込むと、英語のページと「English」のリンクも本番に出ます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"LP の文言を日本語と英語の辞書に分け、部品と BaseLayout が言語を受け取る仕組み、英語のページ（/en/）、言語の切り替え、hreflang の alternate を作り、Hero・Problems・ヘッダー・フッター・title と description を英訳した。原文と訳の対照表と判断の記録は個票の対応結果に書いた。","handoff":["公開の注意: develop を main へ取り込むと、英語のページとヘッダーの「English」のリンクも本番に出る。英語版の公開を待つ間（PJR-BQAT の決定）に LP をリリースする場合は、先にこの変更の扱いを決める。","日本語の文言は元のソースとの目視の見比べだけで、機械的な照合はコマンドの実行が許可されず行えなかった。統合の前後の日本語のページの HTML の比較で必ず確かめる。差分は、言語の切り替え（ヘッダーの 2 つのリンクを囲む div を含む）と alternate のリンクだけになる見込みである。","判断: 英語のページの言語の切り替えは「Japanese」と表示した。「日本語」のほうが見つけやすいが、親の個票の「英語版に日本語の文字が残っていない」という条件を優先した。変えるときは `header.switchLanguage` の 1 語を直す。","判断: 英語のページの「Start in 5 steps」と「Run the cycle in 4 steps」は、指す先の始め方の節が未訳で無いため、今は押しても移動しない。残りの節を訳すと動くため、日本語のページと同じリンクのままにした。","判断: Hero の Quick Start のリンクも日本語の文書を指すため「(Japanese)」と添えた。","レビューで確かめる点: 「判断の経緯と成果物のつながりが失われる」は、経緯と成果物の間のつながりと読んで訳した。","一覧に無い語の訳を決めた: 要求／要件は needs / requirements、気づきは insight、愛称は nickname、引き継ぎは handover、回すは run the cycle、道着は dojo uniform。理由は個票の対応結果にある。","`astro.config.mjs` に `site` として https://specdojo.org を設定した。hreflang を絶対 URL で書くためである。","マスコットの画像の中の文字は英字の「SPEC」だけで、日本語の文字は無い。","CHANGELOG の文案（区分は「追加」）: 英語のページ（`/en/`）の土台を加えました。ヘッダーから日本語と英語のページを行き来できます。英語のページには、まずヒーローと「理解の負債とは」から「SpecDojo の答え」までの節を載せ、文書へのリンクには日本語の文書であることを「(Japanese)」と添えました。","次の作業: specdojo-lp の README.md の「構成」の表に `src/i18n/` と `src/pages/en/index.astro` の行を足す。この項目では変えられないため、残りの節を訳す項目に含める。","表示の確認: 320px ほどの狭い幅では、ヘッダーの 2 つのリンクが 2 段に折り返す見込みである。","作業用の `tmp/zh97/check.mjs` と `tmp/zh97/types.ts` は、削除のコマンドが許可されず project の worktree に残っている。`tmp/` は commit の対象外である。"],"validations":[{"command":"npx prettier --write src/i18n src/pages src/layouts src/components/SiteHeader.astro src/components/SiteFooter.astro src/components/sections/Hero.astro src/components/sections/Problems.astro astro.config.mjs","status":"passed","summary":"specdojo-lp の変更ファイルを整形した。すべて変更なし"},{"command":"npx tsc --ignoreConfig --noEmit --strict --skipLibCheck --module esnext --moduleResolution bundler --target esnext ../project/tmp/zh97/types.ts","status":"passed","summary":"英語の辞書が型に合い、キーや配列の要素を除くと型エラーになることを `@ts-expect-error` で確かめた"},{"command":"npx prettier --write docs/ja/projects/prj-0002/controls/project-register/pjr-zh97-lp-english-trial.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0002/controls/project-register/pjr-zh97-lp-english-trial.md","status":"passed","summary":"個票にエラーなし。この後に表の 1 セルの語句を直し、Prettier だけを再実行した"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project の package.json に validate:history-links の script が無い"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"実行していない","reason":"prj-0002 の設定に `catalog_path` が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

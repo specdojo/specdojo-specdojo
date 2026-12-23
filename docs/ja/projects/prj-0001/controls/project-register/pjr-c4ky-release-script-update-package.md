@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c4ky-release-script-update-package
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-21T12:53:42Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-23T12:16:16Z"
+  conclusion: 承認の起動までを publish.mjs に入れた。承認のやり直しは PJR-RTPW で直す。
 ---
 
 # PJR-C4KY publish.mjs を流すだけで、@specdojo/update も含めて公開が進むようにする
@@ -81,6 +83,13 @@ specdojo:
 ### 5.4. CHANGELOG に書く事項
 
 - なし（`tools/release/` と `CONTRIBUTING.md` は配布物に含まれない）。
+
+### 5.5. 0.19.2 の公開での結果
+
+- 2026-12-23 に indie が 0.19.2 の公開で流した。タグ・公開・`docs-site` と `docs-lint` の承認・反映の待ち・provenance と Pages の確かめまでは、スクリプトの中で進んだ。
+- specdojo の承認は E409（npm の自動の確認が終わっていない）で失敗した。スクリプトは設計のとおり反映を待つ動きになったが、承認をやり直さないため、indie が npmjs.com で承認した。承認しなければ時間切れになっていた。やり直しは PJR-RTPW で直す。
+- `@specdojo/update` は 0.19.2 の公開の対象に無かった。update を先に承認する順番は、テストでだけ確かめており、実際の公開では確かめていない。
+- skill の手順 9・10 の文案は、indie の承認を得て develop に反映した。
 
 ## 6. 関連ドキュメント
 

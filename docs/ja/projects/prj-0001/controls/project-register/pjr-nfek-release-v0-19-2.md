@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: indie
   registered_at: "2026-12-22T15:03:55Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-23T12:17:19Z"
+  conclusion: specdojo 0.19.2・docs-lint 0.8.0・docs-site 0.12.2 を公開した。
 ---
 
 # PJR-NFEK 0.19.2 をリリースする
@@ -38,9 +40,11 @@ specdojo 0.19.2・@specdojo/docs-lint 0.8.0・@specdojo/docs-site 0.12.2 を公�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                  | 担当               | 状態 | メモ                                       |
+| --- | ------------------------------------- | ------------------ | ---- | ------------------------------------------ |
+| 1   | CHANGELOG・版の更新・検査・導入の確認 | オーケストレーター | done | WSL の導入確認は行っていない               |
+| 2   | publish.mjs での公開と npm の承認     | indie              | done | specdojo の承認だけ npmjs.com で行った     |
+| 3   | 公開の後の確かめと後続の起票          | オーケストレーター | done | 後続は PJR-Y9HF、承認のやり直しは PJR-RTPW |
 
 ## 5. 対応結果
 
@@ -50,6 +54,14 @@ specdojo 0.19.2・@specdojo/docs-lint 0.8.0・@specdojo/docs-site 0.12.2 を公�
 - 検査: `check:release` は 1 回目に PJR-3WFM の書き方が原因で 1 件落ち、直した後に静的な検査 10 種とテスト 7,750 件が通った。`npm audit --omit=dev --audit-level=high` も通った。
 - 導入の確認: 空のリポジトリで `init`・`init --exec`・`register add`・`exec run --register`（claude）が通った。docs-lint 0.8.0 の `MD063`、modeline の移行の対象、きぬやの sample 17 件も確かめた。docs-lint を入れると、`npm audit` に依存先の `glob` の中程度の指摘が出る（直した版はまだ無い）。
 - 取り込み: cli の develop の e412c65。
+
+公開の結果（2026-12-23、オーケストレーター）:
+
+- 公開: indie が `node tools/release/publish.mjs` を流し、specdojo 0.19.2・`@specdojo/docs-lint` 0.8.0・`@specdojo/docs-site` 0.12.2 を公開した。main への取り込みは 24aaf4a。
+- 1 つのコマンドで進んだか: 途中で 2 回、手当てが要った。1 回目は、main への PR の必須の検査のうち Onboarding（macOS）の job が取り消されていて止まり、job を流し直してから再開した。2 回目は、specdojo の承認が E409（npm の自動の確認が終わっていない）で失敗し、スクリプトが承認をやり直さないため、indie が npmjs.com で承認した。やり直しは PJR-RTPW で直す。
+- 公開の後の確かめ: npm の `latest` は 3 つとも新しい版で、provenance が付いている。GitHub Pages の deploy は成功し、サイトは 200 を返す。main の CI は通った。npm から入れた 0.19.2 で `init` と `doctor` が通り、`npm audit signatures` も通った。
+- WSL の導入確認: 行っていない。省くかどうかの indie の判断も記録に無い（0.19.0 と 0.19.1 は indie が省くと決めた）。
+- 後続: 版上げは PJR-Y9HF で起票した。
 
 ## 6. 関連ドキュメント
 

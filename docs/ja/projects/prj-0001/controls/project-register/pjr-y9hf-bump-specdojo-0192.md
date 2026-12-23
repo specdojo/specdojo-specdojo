@@ -11,6 +11,7 @@ specdojo:
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T23:19:59Z"
+  due_on: "2026-12-31"
   derived_from:
     - PJR-NFEK
 ---

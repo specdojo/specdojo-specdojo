@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-21T15:03:41Z"
+  completed_at: "2026-12-23T12:23:37Z"
+  conclusion: CLI が作る文の言語を選ぶ設定は、最上位の output_locale（既定は ja）とする。環境変数とオプションは足さない。
   derived_from:
     - PJR-W0V1
 ---

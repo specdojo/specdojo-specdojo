@@ -66,4 +66,14 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-23T14:06:35.043Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で落ちたのは次の 2 つ。本体の実装は正しいので、作り直さない。
+  1 つ目は文書の検査（翻訳の構造）。英語の見出しへの wikilink を誤りとする検査の不具合で、オーケストレーターが統合先のブランチで直した。対応は要らない。
+  2 つ目は結合テスト `tests/src/exec/exec-run-locale.integration.test.ts` の 2 件。オーケストレーターが流して原因を確かめた。模擬の agent が common conventions missing from agent prompt の誤りで止まっている。模擬の agent（`tests/src/exec/register-pipeline-e2e-fixture.ts` が作る fake-agent.mjs）が、共通規約の見出しを日本語だけで探しているため、英語の規約を渡すと見つけられない。模擬の agent が日本語と英語のどちらの見出しも受けるようにする。検査そのものは外さない。英語の設定のテストでは、英語の規約が渡っていることも確かめる。同じ模擬の agent のほかの判定に日本語だけの語があれば、合わせて直す。
+  この 2 件のほかは変えない。統合先のブランチには、その後に YAML の雛形の英訳（PJR-SPYN）が入り、`src/shared/template-resolution.ts` と `docs/en/specdojo` に変更がある。重なる所は、両方の働きを残す。
+  統合先との同期で、`docs/en/specdojo/references/specdojo-config-reference.md` の原文のハッシュ値だけが衝突したため、オーケストレーターが統合先の値にそろえた。同期の後の日本語版の本文から計算し直した値に直す。本文は、両方の変更が残っていることを確かめる。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

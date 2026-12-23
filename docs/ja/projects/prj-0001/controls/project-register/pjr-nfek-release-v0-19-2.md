@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: indie
   registered_at: "2026-12-22T15:03:55Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-23T12:17:19Z"
+  conclusion: specdojo 0.19.2・docs-lint 0.8.0・docs-site 0.12.2 を公開した。
 ---
 
 # PJR-NFEK 0.19.2 をリリースする

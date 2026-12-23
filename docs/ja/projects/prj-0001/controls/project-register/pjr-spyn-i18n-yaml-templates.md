@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-spyn-i18n-yaml-templates
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T13:01:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T14:18:44Z"
+  conclusion: YAML の雛形 31 件と型の入口を英訳し、英語の設定でカタログが英語の雛形から作られるようにした
   derived_from:
     - PJR-CYHR
 ---

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -50,14 +50,55 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                            |
+| --- | -------------------------------------------- | ---- | ---- | --------------------------------------------------------------- |
+| 1   | 対象 5 件を英訳する                          | DEV  | done | `cli:docs/en/specdojo/` の同じ相対パスに新規作成                |
+| 2   | 整形し、原文と行・表・コード・リンクを比べる | DEV  | done | 構造の検査のコマンドは executor が流せず、親の検証に任せる      |
+| 3   | 用語の警告の一覧を流して確かめる             | PM   | open | 完了条件のとおり orchestrator が行うため、executor は実行しない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件の 5 件を英訳した。行数・表・コードブロック・リンク先は `diff` と `grep` で原文と比べ、食い違いは無かった。`specdojo-docs-lint translation-structure` は executor の権限で流せなかったため、構造の error は親の検証（`cli:test-docs`）で確かめる。一時ファイルは作っていない。
+
+### 5.1. 日本語を残した箇所
+
+`specdojo-philosophy.md` の 3 行だけに残した。日本語名（`継続的仕様工学`）、愛称（`Spec道`）、日本語の定義の文、読み方、日本語の文書での初出の書き方で、日本語の表記そのものを示すためである。
+
+### 5.2. 用語集に無い語の訳
+
+| 語                           | 訳                                      | 場所                               |
+| ---------------------------- | --------------------------------------- | ---------------------------------- |
+| 理解の負債                   | comprehension debt                      | `specdojo-philosophy.md`           |
+| 継続的仕様工学               | Continuous Specification Engineering    | `specdojo-philosophy.md`           |
+| 記して・形にして・磨き続ける | Record / Give it form / Keep sharpening | `specdojo-philosophy.md`           |
+| 評定                         | grading                                 | `specdojo-philosophy.md`           |
+| 常時稼働ホスト               | always-on host                          | `remote-host-development-guide.md` |
+| 作業端末                     | work terminal                           | `remote-host-development-guide.md` |
+| 昔の形の読み替え             | reading old formats                     | `record-event-versioning-guide.md` |
+| 移行のお知らせ               | migration notice                        | `record-event-versioning-guide.md` |
+| 配布原本                     | distributed original                    | `skill-reference.md`               |
+| 主の作業ツリー               | main working tree                       | `specdojo-config-reference.md`     |
+| 専用 worktree                | dedicated worktree                      | `specdojo-config-reference.md`     |
+| 統括の project               | coordinator project                     | `specdojo-config-reference.md`     |
+| 別名（設定の）               | alias                                   | `specdojo-config-reference.md`     |
+| ローカル設定                 | local settings                          | `specdojo-config-reference.md`     |
+
+### 5.3. 英語版がまだ無い参照先
+
+章の名前は仮の訳である。参照先を訳すときに、見出しをこの文字列にそろえるか、訳文を直す。
+
+- `command-reference-setup`: `Migration notices (notice)`、`doctor`、`devcontainer`、`devcontainer scaffold`
+- `command-reference-exec`: `routine`
+- `command-reference-orchestrator`: `guarded-push`
+- `timeline-design-guide`: 章の指定は無い。表示名は Guide to Migrating from Timeline とした
+- `CHANGELOG.md` の「移行の注意」は、既存の英語版と同じ Migration notes とした
+
+### 5.4. 残課題
+
+- 範囲外の既存の英語版で、表示名が今回のタイトルと違う。`quick-start-guide.md` は Always-on Host Development Guide (Japanese) と書くが、訳した H1 は Always-On Host Operation Guide である。`timeline-design-guide` の表示名も、既存の英語版の中で 2 通りある。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[gl-common|用語集（共通）]]
+- [[gl-kata|用語集（型の記述）]]

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-d78f-source-findings-from-translation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:10:25Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-23T19:36:23Z"
+  conclusion: 英訳のレビューで見つかった原文の側の論点 114 件を仕分け、71 件を日英の両方で直した。22 件は理由を付けて直さず、21 件は indie の判断に回す
 ---
 
 # PJR-D78F 英訳のレビューで見つかった日本語の原文の誤りを、日本語と英語の両方で直す

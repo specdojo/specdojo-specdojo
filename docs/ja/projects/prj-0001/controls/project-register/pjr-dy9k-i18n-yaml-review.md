@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dy9k-i18n-yaml-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T13:03:28Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T14:26:41Z"
+  conclusion: YAML の雛形・完成例・本文の schema の英訳 47 件をレビューし、意味の誤り 14 か所と読みにくい文 7 か所を直した
   derived_from:
     - PJR-CYHR
 ---

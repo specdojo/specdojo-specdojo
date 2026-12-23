@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -64,15 +64,50 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業                              | 担当 | 状態 | メモ |
-| --- | --------------------------------- | ---- | ---- | ---- |
-| 1   | 英訳する                          | DEV  | open | -    |
-| 2   | review と result を作って確かめる | DEV  | open | -    |
+| No  | 作業                              | 担当 | 状態 | メモ                                                       |
+| --- | --------------------------------- | ---- | ---- | ---------------------------------------------------------- |
+| 1   | 英訳する                          | DEV  | done | 16 件を新しく訳した。3 件と観点の一覧は英訳済みだった      |
+| 2   | review と result を作って確かめる | DEV  | done | `output_locale: en` で作るテストを足し、通ることを確かめた |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 完了条件の 19 件のうち、`cli:docs/en/specdojo/exec-templates/` に無かった 16 件を訳した。`xer-template.md`・`xrr-template.md`・`xrp-register-post-run-template.md` の 3 件は PJR-3FVP で英訳済みだったため、変えていない。
+- 観点の一覧の英語版は、PJR-3FVP が `cli:docs/en/specdojo/defaults/pm-review-viewpoints.yaml` に置いたものをそのまま使う。この英語版は ID・題・確認の文だけを持ち、重み・種別などの判定の設定は日本語版だけが正本である。ID がそろっていることは既存のテストで確かめた。
+- 雛形の原文に frontmatter の `id` は無いため、英語版にも書いていない。
+- 差し込みの目印と wikilink の ID は、ファイルごとの出現回数まで原文と同じである。見出しは `cli:src/shared/document-headings.ts` の表と同じである。英語版に日本語は残っていない。
+
+### 5.2. コードの修正
+
+`output_locale: en` で review の plan を作ると、評価対象が無いときなどの理由の文だけが日本語で入っていた。鮮度を調べる関数に言語を渡していなかったためで、`cli:src/exec/plans-core.ts` と `cli:src/exec/review-kata.ts` の 2 か所で渡すようにした。
+
+### 5.3. 確認
+
+- `cli:tests/src/exec/plan-output-locale.test.ts` に、review の plan（標準・8 種の approach・job run）と、専用の雛形を使う result 5 種を英語で作るテストを足した。関係する単体テスト 9 ファイル 276 件が通った。
+- 英語版の雛形の Prettier と markdownlint が通った。型検査・lint・全件のテストは親の検証に任せる。
+
+### 5.4. 用語集に無い語
+
+| 原文               | 訳                        |
+| ------------------ | ------------------------- |
+| 鮮度               | freshness                 |
+| 改善指示           | improvement instructions  |
+| 評価対象           | grade subject             |
+| 受入観点           | acceptance viewpoint      |
+| 差し戻し           | send back                 |
+| 再計画             | replanning                |
+| 磨き込み           | polishing                 |
+| 対応記録（実装と） | record that maps, mapping |
+| 乖離               | divergence                |
+| 雛形（成果物の）   | scaffold                  |
+
+### 5.5. 申し送り
+
+- 「評価結果」は用語集では evaluation record だが、見出しの表と英訳済みの雛形が grade result を使うため、grade result にそろえた。英語版の `review-guide.md` は evaluation record を使い、review result の章の名前も雛形と異なる。どちらかへそろえるかの判断が要る。
+- CHANGELOG に書く事項: review の plan・review と人の作業の result の雛形を英語でも用意し、`output_locale: en` で使うようにした。英語の review の plan に、評価結果の鮮度の理由が日本語で入る不具合を直した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 訳し方の決まり: [[specdojo:translation-standard|翻訳標準]]
+- review の使い方: [[specdojo:review-guide|レビューガイド]]

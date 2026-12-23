@@ -55,19 +55,107 @@ landing page の全ページの英語版を、prj-0001 の用語集・翻訳標�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                      | 担当           | 状態 | メモ                                          |
-| --- | ------------------------------------------------------------------------- | -------------- | ---- | --------------------------------------------- |
-| 1   | 着手の前の 2 点（用語集の参照の仕方、文書へのリンクと公開の時期）を決める | PO             | done | PJR-BQAT で indie が決めた（1-C、2-A と 2-C） |
-| 2   | LP の語の訳語の一覧を作り、売り文句は案を付けて利用者に確かめる           | BA             | open | -                                             |
-| 3   | Hero と Problems を試しに訳し、利用者に見てもらう                         | opus-executor  | open | 子の todo、`--on-rate-limit stop`             |
-| 4   | 残りの節を訳す                                                            | opus-executor  | open | 子の todo、`--on-rate-limit stop`             |
-| 5   | 原文と 1 文ずつ照合してレビューする                                       | fable-executor | open | 訳とは別の子の todo、`--on-rate-limit stop`   |
-| 6   | 全ページを機械的に調べ、close の前に実物で確かめる                        | BA             | open | -                                             |
-| 7   | LP だけの語の訳語を、用語集に足す案として prj-0001 へ返す                 | BA             | open | -                                             |
+| No  | 作業                                                                      | 担当           | 状態 | メモ                                                                 |
+| --- | ------------------------------------------------------------------------- | -------------- | ---- | -------------------------------------------------------------------- |
+| 1   | 着手の前の 2 点（用語集の参照の仕方、文書へのリンクと公開の時期）を決める | PO             | done | PJR-BQAT で indie が決めた（1-C、2-A と 2-C）                        |
+| 2   | LP の語の訳語の一覧を作り、売り文句は案を付けて利用者に確かめる           | BA             | done | 訳語の一覧を対応結果に記録した。売り文句 12 文は collab-a が確かめた |
+| 3   | Hero と Problems を試しに訳し、利用者に見てもらう                         | opus-executor  | open | 子の todo、`--on-rate-limit stop`                                    |
+| 4   | 残りの節を訳す                                                            | opus-executor  | open | 子の todo、`--on-rate-limit stop`                                    |
+| 5   | 原文と 1 文ずつ照合してレビューする                                       | fable-executor | open | 訳とは別の子の todo、`--on-rate-limit stop`                          |
+| 6   | 全ページを機械的に調べ、close の前に実物で確かめる                        | BA             | open | -                                                                    |
+| 7   | LP だけの語の訳語を、用語集に足す案として prj-0001 へ返す                 | BA             | open | -                                                                    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+作業 No.2 の結果（2026-12-23）。参照した版: specdojo-cli `feature/v0.20.0-i18n`（afe34db、PJR-V7G0 の直しを含む）の用語集 `gl-*.yaml`、翻訳標準、英訳済みの概要ガイド。
+
+### 5.1. 訳語の一覧（用語集の訳語にそろえる語）
+
+| LP の語                              | 訳                                                    | 用語集                   |
+| ------------------------------------ | ----------------------------------------------------- | ------------------------ |
+| register（登録簿）                   | register                                              | gl-common                |
+| 台帳                                 | ledger                                                | gl-register              |
+| 個票                                 | register ticket                                       | gl-register              |
+| 起票する                             | file（filing）                                        | gl-common                |
+| 登録項目                             | register item                                         | gl-register              |
+| 完了条件                             | done criteria                                         | gl-quality               |
+| 成果物                               | deliverable                                           | gl-common                |
+| 成果物カタログ                       | deliverable catalog                                   | gl-common                |
+| オーケストレーター                   | orchestrator                                          | gl-execution             |
+| 型（Kata）                           | kata（見出しは Kata）                                 | gl-common                |
+| 技（Waza）                           | Waza（初出で technique を補う）                       | gl-kata                  |
+| 流（Ryu）                            | Ryu（初出で approach を補う）                         | gl-kata                  |
+| 品質評価                             | quality assessment                                    | gl-quality               |
+| 人の名簿                             | human member roster                                   | gl-setup                 |
+| ニックネーム                         | member nickname                                       | gl-setup                 |
+| 文書サイト・ドキュメントサイト       | documentation site                                    | gl-setup                 |
+| 実行記録                             | execution record                                      | gl-common                |
+| 種類名・状態名・コマンド・オプション | 訳さない（todo・decision・open・`--depends-on` など） | 翻訳標準「訳さないもの」 |
+
+用語集の別名に当たるが、LP では一般の意味で使っている語（用語集の訳を当てない）:
+
+| LP の語                 | LP での意味                                        | 訳                  |
+| ----------------------- | -------------------------------------------------- | ------------------- |
+| 記録（する）            | 一般の記録。note の種類ではない                    | record              |
+| 作業                    | 一般の作業。todo の種類を指すときだけ todo         | work                |
+| 判断                    | 一般の判断。decision の種類を指すときだけ decision | decision / judgment |
+| 保留（question の説明） | 判断を後に回す。waiting の状態ではない             | put off / defer     |
+| 導入（する）            | npm で入れる                                       | install             |
+
+### 5.2. 訳語の一覧（英訳済みの文書で決まっていて、用語集に無い語）
+
+用語集に足す案として、作業 No.7 で prj-0001 へ返す。
+
+| LP の語                            | 訳                                            | 出典                      |
+| ---------------------------------- | --------------------------------------------- | ------------------------- |
+| 理解の負債                         | comprehension debt                            | 概要ガイド・docs/en/index |
+| 継続的仕様工学（CSpE）             | Continuous Specification Engineering (CSpE)   | 概要ガイド                |
+| 道場                               | dojo                                          | 概要ガイド                |
+| Spec道（仕様道）                   | Spec-Dō (the way of specification)            | 概要ガイド                |
+| 記して、形にして、磨き続ける。     | Record, give it form, and keep sharpening it. | 概要ガイド                |
+| 記して／形にして／磨き続ける（段） | Record / Give it form / Keep sharpening       | 概要ガイド                |
+
+### 5.3. 訳語の一覧（LP だけの売り文句）
+
+| No  | LP の文                                                             | 採った訳                                                                   | 見送った案                                                                     |
+| --- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| C1  | 人類最大の借金、理解の負債                                          | Humanity's greatest debt: comprehension debt                               | The biggest debt we carry: comprehension debt                                  |
+| C2  | はじめよう、Spec道（仕様道）                                        | Begin your Spec-Dō (the way of specification)                              | Start on the way of specification: Spec-Dō                                     |
+| C3  | AI は、つくる速度を変えた。では、私たちは理解し続けられるだろうか。 | AI has changed how fast we build. Can we keep understanding what we build? | AI changed the speed of making. Can our understanding keep up?                 |
+| C4  | 速くつくるだけでは、未来に残らない                                  | Building fast is not enough to last                                        | Speed alone leaves nothing for the future                                      |
+| C5  | 人が理解し、AI が実行する                                           | People understand, AI executes                                             | People understand; AI does the work                                            |
+| C6  | AI がつくる。人が理解する。判断と成果を、次につなぐ。               | AI builds. People understand. Decisions and results carry forward.         | AI makes. People understand. Pass decisions and results on to what comes next. |
+| C7  | 会話は流れても、判断は残せる。                                      | Conversations move on. Decisions can stay.                                 | The chat scrolls away; the decision remains.                                   |
+| C8  | 一度きりの文書化から、継続的な理解の維持へ。                        | From one-off documentation to understanding that is kept up continuously.  | From documenting once to keeping understanding alive.                          |
+| C9  | 既存の道具と、競うよりつなぐ                                        | Connect with your existing tools rather than compete                       | Work with the tools you already use                                            |
+| C10 | 作り方も、磨いていく                                                | Sharpening how things are made, too                                        | We keep sharpening the craft as well                                           |
+| C11 | 未来の誰かが、理解できるように                                      | So that someone in the future can understand                               | For whoever comes next                                                         |
+| C12 | その返済は、今日の小さな記録から始められます。                      | You can start paying it down today, with one small record.                 | Paying it down starts with a small record today.                               |
+
+- 売り文句の 12 文は、2026-12-23 に collab-a が「採った訳」の列のとおりと確かめた。
+- C1 の注記（「人類最大の借金」は比喩であり、実証的に比べた主張ではない）は、英語版でも同じ強さで残す。
+
+### 5.4. 訳語の一覧（画面の部品の語）
+
+試訳（作業 No.3）で利用者に見てもらって確かめる。
+
+| LP の語                                      | 訳                                                          |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| いま使える                                   | Available now                                               |
+| 一部提供・拡充中                             | Partly available, expanding                                 |
+| これから                                     | What's next                                                 |
+| 次の一歩                                     | Next steps                                                  |
+| よくある質問                                 | FAQ                                                         |
+| 補足／ほかの道具との違い                     | More details / How it differs from other tools              |
+| 会話で始める／コマンドで始める（参考）       | Start with a conversation / Start with commands (reference) |
+| ドキュメント                                 | Docs                                                        |
+| SpecDojo を始める／GitHub で見る             | Get started with SpecDojo / View on GitHub                  |
+| plan モード                                  | plan mode                                                   |
+| 協働者                                       | collaborator                                                |
+| register の 1 周                             | One cycle of the register                                   |
+| 日本語の文書へのリンクの添え書き（PJR-BQAT） | (Japanese)                                                  |
+
+- この一覧は、用語集へ足すまでの作業の記録である。訳語の正本は用語集とし、5.2 と 5.3 の語は作業 No.7 で用語集に足す案として返す。
 
 ## 6. 関連ドキュメント
 

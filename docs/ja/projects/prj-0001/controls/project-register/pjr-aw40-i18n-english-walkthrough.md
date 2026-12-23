@@ -18,6 +18,7 @@ specdojo:
   depends_on:
     - PJR-FRAW
     - PJR-DY9K
+    - PJR-7SF1
 ---
 
 # PJR-AW40 英語の設定だけで init から成果物の作成まで通し、残る日本語を直す

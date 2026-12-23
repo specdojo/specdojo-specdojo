@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -60,14 +60,55 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                      | 担当                   | 状態 | メモ                                                                                  |
+| --- | --------------------------------------------------------- | ---------------------- | ---- | ------------------------------------------------------------------------------------- |
+| 1   | 第 7 組の 17 件を英訳する                                 | DEV                    | done | `cli:docs/en/specdojo/` に作成                                                        |
+| 2   | 整形・lint と、日本語の残り・行数・リンクの行数を確かめる | DEV                    | done | `prettier` と `markdownlint` は通過                                                   |
+| 3   | 構造の検査と用語の警告を確かめる                          | 親の検証・orchestrator | open | `specdojo-docs-lint translation-structure` は executor の環境で許可されず流せないため |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件の 17 件を英訳した。`status` は draft、`translated_from` は今の原文の SHA-256 である。原文との行数の差は、足した `translated_from` と省いた英語名の行の分だけである。
+
+日本語を残した箇所と理由:
+
+- `cdr-sample` の `顧客台帳.つけ上限`: 参照先 `dmd-sample`（英語版なし）の項目を特定する値のため、英語の説明を添えて残した。
+- `clis-rulebook` の `command-reference-exec#_1-実行する`: 参照先の英語版がまだ無く、変えるとリンクが切れるため残した。
+
+用語集に無い語と訳:
+
+| 語                             | 訳                                                       | 場所                             |
+| ------------------------------ | -------------------------------------------------------- | -------------------------------- |
+| コーディング規約               | coding conventions                                       | `cdr-*`                          |
+| 参加単位                       | participating unit                                       | `cdfd-uc-template`               |
+| 例外時の戻り                   | returns on exceptions                                    | `cdfd-uc-template`               |
+| 管理単位                       | management unit                                          | `cdsd-*`                         |
+| 照合表、転記用の表、読み合わせ | comparison sheet、copying sheet、read-through check      | `cop-sample`、`cop-index-sample` |
+| 切替、切替日                   | switchover、switchover day                               | `cop-*`                          |
+| 並行記録、正本切替             | parallel recording、switch of the authoritative source   | `cop-sample`、`cop-index-sample` |
+| 最終棚卸                       | final stocktaking                                        | `cop-sample`、`cop-index-sample` |
+| 判定点                         | decision point                                           | `cop-*`                          |
+| 実施条件（事前完了条件）       | execution conditions (conditions to complete in advance) | `cop-*`                          |
+| 連絡系統、周知                 | contact chain、announcement                              | `cop-*`                          |
+| 重大度、復旧見込み             | severity、prospect of recovery                           | `cop-*`                          |
+| 分冊                           | separate volume                                          | `cop-index-*`                    |
+
+英語版がまだ無い参照先の章（英語版を作るときに見出しをそろえる）:
+
+| 参照元             | 参照先の章                              | 使った訳                                 |
+| ------------------ | --------------------------------------- | ---------------------------------------- |
+| `cdfd-uc-template` | `cdfd-uc-rulebook` の「描き方の選択」   | Choosing how to draw                     |
+| `cdfd-uc-template` | `cdfd-d2-rulebook` の「色と線の決まり」 | Rules for colors and lines（既訳と同じ） |
+| `clis-rulebook`    | `command-reference-exec` の「実行する」 | Run（既訳と同じ）                        |
+
+レビューで確かめてほしい点:
+
+- `cop-*` の「完了条件」は切替の作業の段が済んだと言える条件のため、`completion condition` と訳した。用語の警告（`done criteria`）が出る見込みである。
+- `cnd-mermaid-rulebook` の「短い日本語で書く」と `cdsd-rulebook` の「日本語の単数形を基本とし」は、規則を変えないよう `Japanese` のまま訳した。英語の成果物には合わず、`cnd-mermaid-rulebook` では英語にした表現例とも食い違う。原文の側を「文書の言語」などに直すかの判断が要る。
+- `cop-index-rulebook` の `（本書のみ）` は、完成例と同じ “(this document only)” にした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[gl-kata|用語集（型の記述）]]
+- [[gl-common|用語集（共通）]]

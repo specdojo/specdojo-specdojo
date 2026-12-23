@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: done
+  item_status: open
   priority: high
   owner: ARC
   registered_at: "2026-09-05T04:15:14Z"
-  completed_at: "2026-11-29T22:33:19Z"
   conclusion: sample の品質の観測の記録で、対処は全件レビュー（PJR-0BGE）と型の grade の周期へ移した
 ---
 

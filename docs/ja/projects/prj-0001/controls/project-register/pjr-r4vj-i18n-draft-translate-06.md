@@ -60,14 +60,40 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                       | 担当 | 状態 | メモ                       |
+| --- | -------------------------- | ---- | ---- | -------------------------- |
+| 1   | 17 件の英訳                | DEV  | done | -                          |
+| 2   | 整形と、原文との突き合わせ | DEV  | done | 構造の検査は親の検証で行う |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件に挙げた 17 件の英語版を `cli:docs/en/specdojo/` に作った。日本語はどの文書にも残していない。
+
+### 5.1. 用語集に無く、訳を決めた語
+
+| 語                                     | 訳                                                           | 場所                                   |
+| -------------------------------------- | ------------------------------------------------------------ | -------------------------------------- |
+| 道筋 / 関門                            | journey / gate                                               | cbt-policy、cbt-smoke                  |
+| 代役 / 照合先 / 照合の外               | stand-in / what it is matched against / outside the matching | cbt-policy、cbt-test-code              |
+| 観測点 / 根拠の契約 / 後始末           | observation point / basis contract / cleanup                 | cbt-smoke、cbt-test-code               |
+| 相手 / 手の内でない                    | counterpart / outside your control                           | cbt の各文書                           |
+| 参加単位 / 縦の線 / 出来事             | participating unit / vertical line / occurrence              | cdfd-uc、シーケンス図の記法ルール 2 件 |
+| 受け渡し / 戻り / 起点イベント         | handover / return / starting event                           | cdfd の各文書                          |
+| 業務のまとまり / 囲み / 配置制御用の線 | business grouping / enclosure / line for layout control      | cdfd の記法ルール、cdfd-uc             |
+| 系統 / 共用領域 / 描き方               | stream / shared area / drawing style                         | cdfd-uc                                |
+
+- cbt の「段」は stage、「要求」は requirement と訳した。先に英訳された cbt の文書に合わせたもので、用語集の「段」（phase）とは意味が違う。用語の警告に出る可能性がある。
+- バッククォートの中の日本語のテスト名と結果の値、Mermaid のノード ID も英語にした。日本語を残さない条件に合わせたものである。
+
+### 5.2. 参照先の英語版がまだ無く、見出しを仮に訳したもの
+
+| 参照先                        | 仮の見出し                                                                                               |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `nfr-performance` の rulebook | “Scope of application and load conditions”、“Measurement and verification methods”、“Unresolved matters” |
+| `opr-incident-sample`         | “Evidence”、“Switching to paper shop copies of sales, and copying and reconciliation”                    |
+
+これらの英訳のときに、見出しを上の文字列にそろえるか、本件の参照を直す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]: 訳し方の根拠。

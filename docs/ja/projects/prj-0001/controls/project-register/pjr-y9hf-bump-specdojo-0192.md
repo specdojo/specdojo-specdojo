@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-y9hf-bump-specdojo-0192
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-22T23:19:59Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T12:26:57Z"
+  conclusion: specdojo 0.19.2・docs-lint 0.8.0・docs-site 0.12.2 に上げ、配布ファイルも 0.19.2 にそろえた。
   derived_from:
     - PJR-NFEK
 ---

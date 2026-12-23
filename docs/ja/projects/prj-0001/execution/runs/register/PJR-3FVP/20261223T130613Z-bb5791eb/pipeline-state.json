@@ -2,31 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-3FVP",
   "run_id": "PJR-3FVP-20261223T130613Z-bb5791eb",
-  "updated_at": "2026-12-23T13:46:34.082Z",
+  "updated_at": "2026-12-23T14:13:48.611Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-23T13:08:45.975Z",
-      "completed_at": "2026-12-23T13:39:37.261Z",
+      "started_at": "2026-12-23T14:06:35.083Z",
+      "completed_at": "2026-12-23T14:08:43.341Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3FVP/20261223T130613Z-bb5791eb/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-23T13:46:02.119Z",
-      "completed_at": "2026-12-23T13:46:34.082Z",
+      "attempts": 0,
+      "started_at": "2026-12-23T14:12:38.406Z",
+      "completed_at": "2026-12-23T14:12:38.406Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3FVP/20261223T130613Z-bb5791eb/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-23T13:07:31.058Z",
-      "completed_at": "2026-12-23T13:08:45.924Z",
-      "artifact_ref": null
+      "started_at": "2026-12-23T14:12:46.353Z",
+      "completed_at": "2026-12-23T14:13:48.611Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "85d88881889466f00cba7cab02ff4c681184bf11",
+          "merged_at": "2026-12-23T14:13:14.349Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-23T14:13:14.351Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +52,13 @@
   },
   "integration_branches": {
     "cli": "feature/v0.20.0-i18n"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-23T14:06:35.043Z",
+      "notes": [
+        "親の検証で落ちたのは次の 2 つ。本体の実装は正しいので、作り直さない。\n1 つ目は文書の検査（翻訳の構造）。英語の見出しへの wikilink を誤りとする検査の不具合で、オーケストレーターが統合先のブランチで直した。対応は要らない。\n2 つ目は結合テスト `tests/src/exec/exec-run-locale.integration.test.ts` の 2 件。オーケストレーターが流して原因を確かめた。模擬の agent が common conventions missing from agent prompt の誤りで止まっている。模擬の agent（`tests/src/exec/register-pipeline-e2e-fixture.ts` が作る fake-agent.mjs）が、共通規約の見出しを日本語だけで探しているため、英語の規約を渡すと見つけられない。模擬の agent が日本語と英語のどちらの見出しも受けるようにする。検査そのものは外さない。英語の設定のテストでは、英語の規約が渡っていることも確かめる。同じ模擬の agent のほかの判定に日本語だけの語があれば、合わせて直す。\nこの 2 件のほかは変えない。統合先のブランチには、その後に YAML の雛形の英訳（PJR-SPYN）が入り、`src/shared/template-resolution.ts` と `docs/en/specdojo` に変更がある。重なる所は、両方の働きを残す。\n統合先との同期で、`docs/en/specdojo/references/specdojo-config-reference.md` の原文のハッシュ値だけが衝突したため、オーケストレーターが統合先の値にそろえた。同期の後の日本語版の本文から計算し直した値に直す。本文は、両方の変更が残っていることを確かめる。"
+      ]
+    }
+  ]
 }

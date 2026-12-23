@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -55,14 +55,56 @@ cli の `feature/v0.20.0-i18n` の版を対象にする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                 | 担当 | 状態 | メモ                                                                  |
+| --- | ------------------------------------ | ---- | ---- | --------------------------------------------------------------------- |
+| 1   | 10 件を英訳する                      | DEV  | done | standards 8 件、references 1 件、guides 1 件                          |
+| 2   | 残る日本語・章の名前・訳語を確かめる | DEV  | done | 対応結果に記載                                                        |
+| 3   | 整形・markdownlint・構造の検査を流す | DEV  | done | どれも通った。用語の warning の一覧は見られていない（対応結果に記載） |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+10 件の英語版を `cli:docs/en/` の同じ相対パスに作った。`status` は `draft` で、`translated_from` は今の原文の版を指す。
+
+検査は、prettier、markdownlint、`cli:tests/docs/specdojo/translations.test.ts`、`cli:tests/docs/specdojo/shipped-doc-links.test.ts` が通った。`specdojo-docs-lint translation-structure` の直接の実行は executor の権限で止まったため、用語の warning の一覧は確かめていない。
+
+残した日本語は次のとおり。どれもバッククォートの中に置いた。
+
+- `translation-standard.md`: 訳し方の対象として示す原文の語と言い回し、対話の話者名。日本語を示さないと規則が成り立たない。
+- `standard-authoring-standard.md`: 必須と推奨を書き分ける文末の例（`〜する` など）。日本語の文書の書き方の例のため。
+- `sample-authoring-standard.md`: `.github/instructions/sample.instructions.md` の章名 `最終チェック`。英語版の無いファイルの見出しのため、英語の説明を添えた。
+
+用語集に無く、訳を決めた語は次のとおり。
+
+| 語                                | 訳                                                                                                   | 場所                                             |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 型起こし / 見取り / 型寄せ        | Starting up kata / Learning by observation / Gathering into one source                               | `approach-reference.md`                          |
+| 手入れ / 免許 / 皆伝              | Upkeep / License / Full mastery                                                                      | `approach-reference.md`                          |
+| 下書き / 冗長さの整理（流の名前） | Drafting / Removing redundancy                                                                       | `approach-reference.md`                          |
+| 主責任ロール                      | primary responsible role                                                                             | `people-and-organization-definition-standard.md` |
+| 最小運用 / 標準運用 / 拡張運用    | minimal / standard / extended operation                                                              | `people-and-organization-definition-standard.md` |
+| 移行のお知らせ                    | migration notice                                                                                     | `schema-versioning-standard.md`                  |
+| 統括（オーケストレーター）        | coordinator (orchestrator)                                                                           | `coordinator-orchestrator-guide.md`              |
+| 付与 / 催促 / 要約値              | grant / reminder / digest                                                                            | `coordinator-orchestrator-guide.md`              |
+| 待ち受け / 合図 / 目印            | waiting for input / signal / marker                                                                  | `coordinator-orchestrator-guide.md`              |
+| 登場人物の名前と店名              | ローマ字（例: Susumu Donomae、Aoba Seika）。読みは原文に無く推定。算野創太・算野きぬは既訳に合わせた | `sample-authoring-standard.md`                   |
+
+英語版がまだ無い参照先と、名前を挙げた章は次のとおり。英語版を作るときに見出しを合わせる。
+
+| 参照先                           | 英語版で使った章の名前                                                                        |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `command-reference-orchestrator` | `coordinator`、`coordinator collect`、`coordinator plan`、`coordinator grant`、`orchestrator` |
+| `command-reference-register`     | `register`、`register update`、`register changes`                                             |
+| `command-reference-setup`        | `Migration notices (notice)`                                                                  |
+| `command-reference-deliverables` | `index stale-translations`                                                                    |
+| `specdojo-config-reference`      | “Keys of `coordinator` and `coordinated_by`”                                                  |
+| `record-event-versioning-guide`  | `Changes that raise the version and changes that do not`                                      |
+
+残課題（どれもこの項目の範囲の外）は次のとおり。
+
+- `coordinator-orchestrator-guide.md` の通知の文面は、翻訳標準に従ってコードブロックの中も英訳した。CLI が実際に出す文面は日本語のため、英語の読者には実物と違って見える。
+- 既にある英語版（`document-metadata-standard.md` など）には、今回訳した標準の日本語版（`../../../ja/`）を指すリンクが残る。英語版へ付け替えられる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:translation-standard|翻訳標準]]
+- [[prj-0001:pjr-cyhr-i18n-docs-and-kata|PJR-CYHR]]

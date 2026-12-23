@@ -66,4 +66,15 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-23T14:37:55.402Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で落ちたのは `tests/src/notice/notice.integration.test.ts` の英語の設定のテスト 1 件だけ。原因は、テストの準備が日本語の雛形（`docs/ja/specdojo/templates`）だけを試しのリポジトリに写しているため、取り出した日本語版が優先されたことである。本体は決めたとおりに動いているので変えない。テストの準備で英語の雛形も写すように直す。
+  統合先と同じ段落を変えていたため、オーケストレーターが次の 2 か所を統合先の文に合わせた。両方の変更が残るように書き直す。
+  1. `docs/ja/specdojo/references/command-reference-setup.md` の「rulebook / standard / recipe / sample / template は、」で始まる段落。最後の部分を「登録簿の個票・一覧・派生ビューと成果物カタログの索引の template は、`kata_locale` ではなく `output_locale` で選んだ言語を使います。plan・result の雛形（`exec-templates`）の言語も `output_locale` で選びます。」にし、個票は `ja` を使うという文を消す。
+  2. `docs/en/specdojo/references/command-reference-setup.md` の同じ段落。最後の部分を「The templates of the register tickets, the register list, its derived views, and the index of the deliverable catalog use the language selected with `output_locale`, not `kata_locale`. The language of the templates for plans and results (`exec-templates`) is also selected with `output_locale`.」にする。
+  そのうえで、`docs/en/specdojo/references/command-reference-setup.md` と `docs/en/specdojo/references/specdojo-config-reference.md` の `source_hash` を、いまの日本語の原文から計算し直す。
+  対話の `init` で言語を聞くかどうかは indie に確かめるので、残課題のままでよい。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

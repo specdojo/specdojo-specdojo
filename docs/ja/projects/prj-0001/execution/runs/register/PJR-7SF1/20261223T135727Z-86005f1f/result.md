@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-7SF1/20261223T135727Z-86005f1f/plan.md
   started_at: "2026-12-23T14:00:12.211Z"
-  completed_at: "2026-12-23T14:20:07.419Z"
+  completed_at: "2026-12-23T14:38:07.655Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:test-integration"
+  block_reason: "executor rate limit reached"
 ---
 
 # Edit Result

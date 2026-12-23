@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7sf1-ticket-template-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:17:56Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-23T17:31:16Z"
+  conclusion: output_locale が en のとき、9 種類の個票を英語の雛形から作る。init の言語の指定 1 つで両方の設定が決まる
   derived_from:
     - PJR-CYHR
 ---

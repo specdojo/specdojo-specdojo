@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5tzs-kata-presets-by-scale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-10-08T03:45:46Z"
   due_on: null
+  completed_at: "2026-12-23T14:02:27Z"
+  conclusion: 小（5 種）・中（10 種）・大（15 種）の組を採用する。既にある catalog scaffold --size の small・medium・large をこの組に合わせ、いまの全部入りは full として残す。実装は PJR-AMVC で行う
 ---
 
 # PJR-5TZS 規模別の kata の組を用意する

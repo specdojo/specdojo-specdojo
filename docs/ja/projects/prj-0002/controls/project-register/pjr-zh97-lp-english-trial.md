@@ -54,7 +54,7 @@ LP の英語版の土台として、文言を日本語と英語の辞書に分�
 | 1   | 文言の辞書と、部品・BaseLayout が言語を受け取る仕組みを作る            | opus-executor         | done | 対応結果の「実施内容」                                                |
 | 2   | Hero と Problems、ヘッダーとフッター、title と description を英訳する  | opus-executor         | done | 対応結果の「原文と訳」                                                |
 | 3   | 英語のページと言語の切り替え、alternate のリンクを作る                 | opus-executor         | done | 対応結果の「実施内容」                                                |
-| 4   | 統合の後に、日本語のページの差分と英語のページの日本語の残りを確かめる | specdojo-orchestrator | open | 統合の後の作業のため、executor は行わない                             |
+| 4   | 統合の後に、日本語のページの差分と英語のページの日本語の残りを確かめる | specdojo-orchestrator | done | 対応結果の「統合の後の確かめ」。site のドメインは利用者に確かめる     |
 | 5   | 試訳を利用者に見てもらう                                               | BA                    | open | 利用者の確認のため、executor は行わない。直す点は次の項目の入力にする |
 
 ## 5. 対応結果
@@ -178,6 +178,15 @@ Problems（`problems`）:
 - 公開の前倒しに注意する。`develop` を `main` へ取り込むと、英語のページとヘッダーの「English」のリンクも本番に出る。英語版の公開を待つ間（PJR-BQAT の決定）に LP をリリースする場合は、先にこの変更の扱いを決める。
 - specdojo-lp の `README.md` の「構成」の表に、`src/i18n/` と `src/pages/en/index.astro` の行を足す。この項目では変えられないため、残りの節を訳す項目に含める。
 - 320px ほどの狭い幅では、ヘッダーの 2 つのリンクが 2 段に折り返す見込みである。作業 No.4 と No.5 で表示を確かめる。
+
+### 5.7. 統合の後の確かめ（orchestrator、2026-12-23）
+
+- specdojo-lp の `develop`（fe404a4）で `format:check`・`lint:md`・`lint:ts`・`typecheck`・`build` を流し直し、すべて通った。
+- 統合の前後の差分は 11 ファイルで、完了条件で許したファイルだけだった。
+- 統合の前（5f6d684）と後で build した日本語のページの HTML を比べた。差分は alternate のリンク 2 行と、ヘッダーの English のリンク（とそれを包む要素）だけで、ほかの表示は変わっていない。
+- 英語のページの HTML に、日本語の文字（漢字・ひらがな・カタカナ・全角の記号）は残っていない。`lang` は `en`、title・description・代替テキストは英語で、文書へのリンク 3 か所に「(Japanese)」が添えてある。
+- 売り文句（一覧の C1〜C4・C8）は、一覧の訳のとおりだった。
+- `astro.config.mjs` の `site` の `https://specdojo.org` は executor が決めた値で、LP のリポジトリに根拠が無い。公開のドメインを利用者に確かめる。
 
 ## 6. 関連ドキュメント
 

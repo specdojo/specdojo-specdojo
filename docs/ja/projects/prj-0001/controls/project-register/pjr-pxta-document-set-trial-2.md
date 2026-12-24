@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pxta-document-set-trial-2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:11:14Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T01:58:58Z"
+  conclusion: 2 回目の試行を終えた。台帳の漏れは 1 回目の 5 件のうち 4 件を防ぎ、突き合わせで 21 件を直したが、突き合わせが逃した食い違いを採点が 6 件見つけた。問い 8 件と、一式を取り込むか、直す案 K-01〜K-09 は indie の判断を待つ
   depends_on:
     - PJR-THS2
 ---

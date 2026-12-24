@@ -4,34 +4,36 @@ document: specdojo:dct-data-model-sld-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/dct-data-model-sld-template.yaml
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 93
-graded_at: "2026-12-19T15:26:51.125Z"
+verdict: needs-work
+score: 79
+graded_at: "2026-12-24T20:48:28.070Z"
 graded_by: sonnet-review-executor
-content_hash: 741d56895bd4087b7b8591d27bc0ffdb483909421ee317394bfe025b16944dcc
+content_hash: a14883a762ea032b31a0288b6a55f016306a089a527bd49b37935a83b2cbf4ee
+source_hashes:
+  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
-    score: 83
+    score: 75
   business:
-    score: 100
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 75
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 83
+    score: 75
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -42,14 +44,14 @@ viewpoints:
     level: 3
     score: 75
   vp-pm-dependency-risk:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-pm-control-reporting:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -57,14 +59,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -75,14 +77,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
+    level: 2
+    score: 50
+  vp-ux-readability:
     level: 3
     score: 75
-  vp-ux-readability:
-    level: 4
-    score: 100
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -100,47 +102,111 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 5
+  major: 4
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-po-purpose-alignment
+    line: 27
+    anchor: "overview: 業務対象となる物の物理的な保管場所を一覧で定義する"
+    quote: 物理的な保管場所を一覧で定義する
+    message: 目的の記述が、rulebook の「消してよいかを判断する」という必要性に触れておらず、何のために保管場所を一覧化するのかが説明できません。
+    message_ja: 目的の記述が、rulebook の「消してよいかを判断する」という必要性に触れておらず、何のために保管場所を一覧化するのかが説明できません。
+  - id: F002
+    severity: minor
     rule: vp-pm-plan-feasibility
-    line: 32
+    line: 31
     anchor: "done_criteria:"
     quote: "done_criteria:"
     message: 完了条件が BA と QE の2件だけです。保管場所定義の作成者の視点（ARC や DEV など）が欠けており、タスク化と進捗確認の粒度として薄いです。
     message_ja: 完了条件が BA と QE の2件だけです。保管場所定義の作成者の視点（ARC や DEV など）が欠けており、タスク化と進捗確認の粒度として薄いです。
-  - id: F002
-    severity: minor
+  - id: F003
+    severity: major
     rule: vp-pm-dependency-risk
-    line: 27
+    line: 26
     anchor: "depends_on: []"
     quote: "depends_on: []"
     message: 業務データ辞書などの上流成果物への依存が宣言されていません。後続成果物や Schedule への影響を識別できません。
     message_ja: 業務データ辞書などの上流成果物への依存が宣言されていません。後続成果物や Schedule への影響を識別できません。
-  - id: F003
+  - id: F004
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 32
+    anchor: "- text: 保管場所・保管対象・管理頻度が業務観点で記述されていること"
+    quote: 保管場所・保管対象・管理頻度が業務観点で
+    message: 完了条件に、共有の有無と削除・処分の可否と条件がありません。この2つを欠いた一覧でも合格し、誤削除や放置を防ぐ要件を確認できません。
+    message_ja: 完了条件に、共有の有無と削除・処分の可否と条件がありません。この2つを欠いた一覧でも合格し、誤削除や放置を防ぐ要件を確認できません。
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 5
+    anchor: "# base_path is fixed to the product document directory."
+    quote: base_path is fixed to the product document directory.
+    message: "`base_path` が固定であるというコメントは、`base_path` のキーを言い直しているだけです。直前の未使用プレースホルダの説明と合わせて、削っても判断情報は失われません。"
+    message_ja: "`base_path` が固定であるというコメントは、`base_path` のキーを言い直しているだけです。直前の未使用プレースホルダの説明と合わせて、削っても判断情報は失われません。"
+  - id: F006
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 31
+    anchor: "done_criteria:"
+    quote: "done_criteria:"
+    message: 保管場所と実装の配置定義や共有除外との一致を確かめる条件がなく、rulebook の受入確認の観点が作業の完了条件として読み取れません。
+    message_ja: 保管場所と実装の配置定義や共有除外との一致を確かめる条件がなく、rulebook の受入確認の観点が作業の完了条件として読み取れません。
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
-    line: 36
+    line: 35
     anchor: "- text: 保管場所の運用・管理方針が確認できること"
-    quote: "text: 保管場所の運用・管理方針が確認できること"
+    quote: 保管場所の運用・管理方針が確認できること
     message: 「運用・管理方針が確認できること」は、何が記載されていれば合格かの判定基準が曖昧です。更新契機や責任者など具体的な記載項目で示すべきです。
     message_ja: 「運用・管理方針が確認できること」は、何が記載されていれば合格かの判定基準が曖昧です。更新契機や責任者など具体的な記載項目で示すべきです。
-  - id: F004
+  - id: F008
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 27
+    anchor: "overview: 業務対象となる物の物理的な保管場所を一覧で定義する"
+    quote: 業務対象となる物の物理的な保管場所
+    message: "`overview` が対象を「物の物理的な保管場所」に限っており、電子データや実行時ファイルの保管場所も対象とする `sld-rulebook` と矛盾します。ディレクトリや端末ローカルの領域が対象外と誤読されます。"
+    message_ja: "`overview` が対象を「物の物理的な保管場所」に限っており、電子データや実行時ファイルの保管場所も対象とする `sld-rulebook` と矛盾します。ディレクトリや端末ローカルの領域が対象外と誤読されます。"
+  - id: F009
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 26
+    anchor: "depends_on: []"
+    quote: "depends_on: []"
+    message: >-
+      `depends_on` が空のため、`sld-rulebook` が必須とする `based_on`（`depends_on` の推移閉包内に限定）を満たせません。CDSD などの上流の `local_id`
+      を宣言する必要があります。
+    message_ja: >-
+      `depends_on` が空のため、`sld-rulebook` が必須とする `based_on`（`depends_on` の推移閉包内に限定）を満たせません。CDSD などの上流の `local_id`
+      を宣言する必要があります。
+  - id: F010
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 2
-    anchor: "# specdojo-schema: validate=false reason=template"
-    quote: "# specdojo-schema: validate=false reason=template"
+    line: 3
+    anchor: "# Template: data model deliverables catalog (storage location definition)"
+    quote: "Template: data model deliverables catalog"
     message: ヘッダーコメントが英語と日本語で混在しており、sample の日本語コメントの形式とそろっていません。
     message_ja: ヘッダーコメントが英語と日本語で混在しており、sample の日本語コメントの形式とそろっていません。
-  - id: F005
+  - id: F011
+    severity: minor
+    rule: vp-ux-readability
+    line: 21
+    anchor: "- name: 業務データ辞書"
+    quote: "name: 業務データ辞書"
+    message: 保管場所定義を「業務データ辞書」という名前の章に収めており、初見の読者が保管場所定義を業務データ辞書の一部と誤解します。直すときは、同名で結合する他の data-model の雛形もそろえる必要があります。
+    message_ja: 保管場所定義を「業務データ辞書」という名前の章に収めており、初見の読者が保管場所定義を業務データ辞書の一部と誤解します。直すときは、同名で結合する他の data-model の雛形もそろえる必要があります。
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
     line: 3
     anchor: "# Template: data model deliverables catalog (storage location definition)"
-    quote: "# Template: data model deliverables catalog (storage location definition)"
+    quote: "Template: data model deliverables catalog"
     message: コメントの言語が英語（3〜8行目）と日本語（10〜11行目）で混在しています。どちらかにそろえるべきです。
     message_ja: コメントの言語が英語（3〜8行目）と日本語（10〜11行目）で混在しています。どちらかにそろえるべきです。
+previous_findings:
+  shown: 5
+  restated: 5
+  dropped: 0

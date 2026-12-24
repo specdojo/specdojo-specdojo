@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:sf-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/sf-index-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 93
-graded_at: "2026-12-24T16:20:39.637Z"
+graded_at: "2026-12-24T20:43:00.843Z"
 graded_by: sonnet-review-executor
 content_hash: 26dcc5c32c4a18cf0e6d27b2b0ac60286aafedb330a27a348f9b8ad48cba0750
 source_hashes:
-  catalog-entry: 0a80d4d02a5f0c75fbf48b903baf6bfc45133628115adc6e933d4795780dcfad
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: a3e5bca25b786d9c176082a5a19a384034b7643890af4edadeb800d51a4adb05
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -25,17 +19,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
-  consistency:
-    score: 88
+    score: 92
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 92
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,12 +53,9 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
-    level: 4
-    score: 100
-  vp-arc-cross-document-consistency:
     level: 4
     score: 100
   vp-arc-technical-constraints:
@@ -82,19 +73,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 3
-    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -112,32 +100,23 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 3
-  note: 1
+  major: 0
+  minor: 5
+  note: 2
 findings:
   - id: F001
-    severity: note
-    rule: vp-arc-cross-document-consistency
-    line: 46
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 40
     anchor: >-
-      - `SF-POS-01`・`SF-CRD-01` の払出数量と `SF-INV-02` の入荷数量は `SF-INV-01`
-      へ渡し、在庫の算出・反映は在庫確認が担う。販売とつけ販売の機能は、在庫未反映または結果不明の取引を販売完了として通知しない。店頭商品販売の回復条件は [[specdojo:sf-sample|商品販売機能仕様]]
-      を正とする。同仕様はつけ販売を対象外とするため、つけ販売の回復条件は未定である（`Q-03`）。
-    quote: 在庫の算出・反映は在庫確認が担う
-    message: >-
-      概念データフロー図（specdojo:cdfd-overview-sample）の P-05 は入荷数量を「仕入グループが反映」するとしているため、機能上は SF-INV-01
-      が反映を担うという分担の違いを一言添えると照合しやすくなります。
-    message_ja: >-
-      概念データフロー図（specdojo:cdfd-overview-sample）の P-05 は入荷数量を「仕入グループが反映」するとしているため、機能上は SF-INV-01
-      が反映を担うという分担の違いを一言添えると照合しやすくなります。
-    cause:
-      type: document
+      | `SF-INV-02` | 入荷記録     | 検品済みの商品と数量を入荷として記録し、在庫確認へ渡す                                 | `P-02` /
+      `bps-receiving`                       | `uis-inventory`                       | 一覧行で要約                            
+      |
+    quote: 検品済みの商品と数量を入荷として記録し、在庫確認へ渡す
+    message: 概念データフロー図では入荷検品が仕入記録を更新し日次締めが当日の仕入額を読むため、仕入記録・仕入額を SF-INV-02 が記録するのか、システム化しないのかを明記してください。
+    message_ja: 概念データフロー図では入荷検品が仕入記録を更新し日次締めが当日の仕入額を読むため、仕入記録・仕入額を SF-INV-02 が記録するのか、システム化しないのかを明記してください。
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
@@ -150,19 +129,7 @@ findings:
     message_ja: >-
       45行目の「画面は機能ごとに行を分ける」と47行目の「『人間に残す判断』は機能として数えず」は rulebook
       の一般規則の再掲です。画面を共有する具体的な機能と判断材料・結果の記録責務は残し、これらの一般規則は削ってください。
-    cause:
-      type: document
   - id: F003
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 18
-    anchor: 業務プロセス領域の区分は [[specdojo:cdfd-overview-sample|概念データフロー図（全体概要）]] に従う。入荷の記録（`P-02`）は在庫数量を更新する処理のため、仕入ではなく在庫の領域に含める。
-    quote: 入荷の記録（`P-02`）は在庫数量を更新する処理のため
-    message: 「目的と対象範囲」と「機能構成」の表の直前に、何と何の対応を示す表かを述べる1文がないため、Sample 記述標準の「記述ガイド」に沿って各表の前に追記してください。
-    message_ja: 「目的と対象範囲」と「機能構成」の表の直前に、何と何の対応を示す表かを述べる1文がないため、Sample 記述標準の「記述ガイド」に沿って各表の前に追記してください。
-    cause:
-      type: document
-  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 46
@@ -170,41 +137,61 @@ findings:
       - `SF-POS-01`・`SF-CRD-01` の払出数量と `SF-INV-02` の入荷数量は `SF-INV-01`
       へ渡し、在庫の算出・反映は在庫確認が担う。販売とつけ販売の機能は、在庫未反映または結果不明の取引を販売完了として通知しない。店頭商品販売の回復条件は [[specdojo:sf-sample|商品販売機能仕様]]
       を正とする。同仕様はつけ販売を対象外とするため、つけ販売の回復条件は未定である（`Q-03`）。
-    quote: つけ販売の回復条件は未定である（`Q-03`）
+    quote: つけ販売の回復条件は未定である
     message: >-
       つけ販売の回復条件を未定として Q-03 を参照していますが、Q-03 には当該条件の論点・影響・当面の扱いがありません。SF-CRD-01 の在庫未反映・結果不明時の回復条件と、確定まで保留する設計・受入の範囲を Q-03
       または独立した未決事項に記載してください。
     message_ja: >-
       つけ販売の回復条件を未定として Q-03 を参照していますが、Q-03 には当該条件の論点・影響・当面の扱いがありません。SF-CRD-01 の在庫未反映・結果不明時の回復条件と、確定まで保留する設計・受入の範囲を Q-03
       または独立した未決事項に記載してください。
-    cause:
-      type: document
-  - id: F005
-    severity: major
-    rule: vp-qe-config-validity
-    line: 56
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 25
     anchor: >-
-      | `Q-01` | _TODO_: BPS は補充依頼確定、画面仕様は販売登録画面だけが作成済みで、全9機能の業務・接点の対応は概念データフロー図の業務プロセス領域に基づく暫定である | 各
-      BPS・画面の作成時に概要と処理ステップを照合する。照合までは当該機能の責務を確定扱いにせず、設計着手を保留する |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+      | 締め     | `CLS` | `P-09`・`P-10`         | 当日の販売・入荷・在庫・つけを突き合わせ、差異と月次の集計を提示する |
+      締めの確定、売価・補充基準の見直し                                                       |
+    quote: 締めの確定、売価・補充基準の見直し
+    message: 概念データフロー図の P-10 は売価・補充基準に加えてつけ上限も見直すため、締めの「人間に残す判断」につけ上限の見直しを加えてください。
+    message_ja: 概念データフロー図の P-10 は売価・補充基準に加えてつけ上限も見直すため、締めの「人間に残す判断」につけ上限の見直しを加えてください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 18
+    anchor: 業務プロセス領域の区分は [[specdojo:cdfd-overview-sample|概念データフロー図（全体概要）]] に従う。入荷の記録（`P-02`）は在庫数量を更新する処理のため、仕入ではなく在庫の領域に含める。
+    quote: 業務プロセス領域の区分は
+    message: 「目的と対象範囲」と「機能構成」の表の直前に、何と何の対応を示す表かを述べる1文がないため、Sample 記述標準の「記述ガイド」に沿って各表の前に追記してください。
+    message_ja: 「目的と対象範囲」と「機能構成」の表の直前に、何と何の対応を示す表かを述べる1文がないため、Sample 記述標準の「記述ガイド」に沿って各表の前に追記してください。
+  - id: F006
+    severity: note
+    rule: vp-qe-kata-conformance
+    line: 46
+    anchor: >-
+      - `SF-POS-01`・`SF-CRD-01` の払出数量と `SF-INV-02` の入荷数量は `SF-INV-01`
+      へ渡し、在庫の算出・反映は在庫確認が担う。販売とつけ販売の機能は、在庫未反映または結果不明の取引を販売完了として通知しない。店頭商品販売の回復条件は [[specdojo:sf-sample|商品販売機能仕様]]
+      を正とする。同仕様はつけ販売を対象外とするため、つけ販売の回復条件は未定である（`Q-03`）。
+    quote: 在庫の算出・反映は在庫確認が担う
+    message: >-
+      概念データフロー図（specdojo:cdfd-overview-sample）の P-05 は入荷数量を「仕入グループが反映」するとしているため、機能上は SF-INV-01
+      が反映を担うという分担の違いを一言添えると照合しやすくなります。
+    message_ja: >-
+      概念データフロー図（specdojo:cdfd-overview-sample）の P-05 は入荷数量を「仕入グループが反映」するとしているため、機能上は SF-INV-01
+      が反映を担うという分担の違いを一言添えると照合しやすくなります。
+  - id: F007
+    severity: note
+    rule: vp-ux-language-consistency
+    line: 14
+    anchor: 一覧に載せた全機能を初期リリースに含むとはみなさない（導入順序は「未決事項」の `Q-03`）。本一覧でオフライン販売を保証しない。
+    quote: 一覧に載せた全機能を初期リリースに含むとはみなさない
+    message: プロジェクト概要は店頭で使い始める最初の版を「初期公開」と定義しているため、本書の「初期リリース」を「初期公開」に揃えると照合しやすくなります。
+    message_ja: プロジェクト概要は店頭で使い始める最初の版を「初期公開」と定義しているため、本書の「初期リリース」を「初期公開」に揃えると照合しやすくなります。
 previous_findings:
-  shown: 5
-  restated: 2
+  shown: 4
+  restated: 4
   dropped: 0
-done_criteria:
-  satisfied: 2
-  total: 3
-  unsatisfied:
-    DC-002:
-      - QE
-  detail_ref: specdojo:sf-index-sample-grade-criteria
 size_metrics:
   characters: 3217
-  sample: specdojo:sf-index-sample
-  sample_characters: 3217
-  sample_ratio: 1
-  previous_characters: 3333
-  growth_ratio: 0.97
+  previous_characters: 3217
+  growth_ratio: 1
   operations_characters: 627
   operations_ratio: 0.19

@@ -5,29 +5,31 @@ path: ../specdojo-cli/docs/ja/specdojo/templates/dct-business-model-bes-template
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-19T15:25:32.902Z"
+score: 87
+graded_at: "2026-12-24T20:46:56.835Z"
 graded_by: sonnet-review-executor
-content_hash: dbcc41a53e924b57be34f334ae2f3b71a10c18de93efa7364b5c8db4906bfe73
+content_hash: e3c391fc4ccd75f02bb05e9e4515648f895cfccf4b5ed6a21b70d49f208c872d
+source_hashes:
+  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 83
   business:
-    score: 100
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 75
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -39,17 +41,17 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -75,17 +77,17 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,34 +103,94 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 11
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 55
+    anchor: "overview: 業務上で発生する主要なイベントを個別に詳細定義する"
+    quote: 主要なイベントを個別に詳細定義する
+    message: >-
+      個別 BES の対象が「主要なイベント」となっていて、`bes-rulebook` の詳細化の基準（一覧の一行では発生境界・時点・条件などを判定できない出来事）と合わず、作成する件数を判断できないため、overview か
+      note を基準に合わせる。
+    message_ja: >-
+      個別 BES の対象が「主要なイベント」となっていて、`bes-rulebook` の詳細化の基準（一覧の一行では発生境界・時点・条件などを判定できない出来事）と合わず、作成する件数を判断できないため、overview か
+      note を基準に合わせる。
+  - id: F002
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 32
+    anchor: "depends_on: []"
+    quote: "depends_on: []"
+    message: >-
+      `bes-index-rulebook` は一覧の行を概念データフロー図（全体概要）の起点イベントから起こすと定めるが、`depends_on` が空で上流の変更の影響を追えないため、依存を宣言するか、上流の文書を note
+      に示す。
+    message_ja: >-
+      `bes-index-rulebook` は一覧の行を概念データフロー図（全体概要）の起点イベントから起こすと定めるが、`depends_on` が空で上流の変更の影響を追えないため、依存を宣言するか、上流の文書を note
+      に示す。
+  - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 60
+    anchor: "- text: イベント内容・発生条件・タイミングが業務観点で正確に記述されていること"
+    quote: イベント内容・発生条件・タイミングが業務観点で正確に記述されていること
+    message: BA の完了条件に、`bes-rulebook` が必須とする主体（要求する主体と成立させる主体）と事実データがなく、これらを欠いた仕様でも条件を満たすと読めるため、確認項目に加える。
+    message_ja: BA の完了条件に、`bes-rulebook` が必須とする主体（要求する主体と成立させる主体）と事実データがなく、これらを欠いた仕様でも条件を満たすと読めるため、確認項目に加える。
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
-    line: 73
+    line: 72
     anchor: "- text: イベントハンドラ・パブリッシャー実装の参照として使えること"
     quote: イベントハンドラ・パブリッシャー実装の参照として使えること
     message: ARC 条件（67行）とほぼ同じ趣旨で、DEV 向けの固有の確認内容（ハンドラの入出力や冪等性など）に絞らないと重複する。
     message_ja: ARC 条件（67行）とほぼ同じ趣旨で、DEV 向けの固有の確認内容（ハンドラの入出力や冪等性など）に絞らないと重複する。
-  - id: F002
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
-    line: 64
+    line: 63
     anchor: "- text: イベント仕様の業務的妥当性を承認できること"
     quote: イベント仕様の業務的妥当性を承認できること
     message: 「業務的妥当性を承認できること」は pass/fail の基準が曖昧。何が記載されていれば承認できるかを書くべき。
     message_ja: 「業務的妥当性を承認できること」は pass/fail の基準が曖昧。何が記載されていれば承認できるかを書くべき。
-  - id: F003
+  - id: F006
     severity: minor
     rule: vp-qe-verifiability
-    line: 70
+    line: 69
     anchor: "- text: イベントテスト設計への活用が確認できること"
     quote: イベントテスト設計への活用が確認できること
     message: 「活用が確認できること」は判定基準が不明。例えば、テスト条件を導ける情報が含まれていること、のように具体化すべき。
     message_ja: 「活用が確認できること」は判定基準が不明。例えば、テスト条件を導ける情報が含まれていること、のように具体化すべき。
-  - id: F004
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 46
+    anchor: "- text: イベントベースのテスト設計への網羅性が確認できること"
+    quote: イベントベースのテスト設計への網羅性が確認できること
+    message: 「テスト設計への網羅性」は何と何を突き合わせるのかが分からず合否を判定できないため、「各行から発生・不成立を判定できること」のように確認する対象と基準を書く。
+    message_ja: 「テスト設計への網羅性」は何と何を突き合わせるのかが分からず合否を判定できないため、「各行から発生・不成立を判定できること」のように確認する対象と基準を書く。
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 15
+    anchor: "# local_id の _TERM_ 反復方針（複数業務領域への複製 / 単一領域を複数項目に分割）は"
+    quote: local_id の _TERM_ 反復方針（複数業務領域への複製
+    message: >-
+      コメントが正とする `dct-rulebook` の反復方針は `_TERM_` を業務領域の略称として扱うが、本ファイルの `_TERM_` は対象イベント名（58行の
+      note）で食い違うため、イベント単位で反復することをコメントに明記する。
+    message_ja: >-
+      コメントが正とする `dct-rulebook` の反復方針は `_TERM_` を業務領域の略称として扱うが、本ファイルの `_TERM_` は対象イベント名（58行の
+      note）で食い違うため、イベント単位で反復することをコメントに明記する。
+  - id: F009
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 37
+    anchor: "- text: 主要な業務イベントが業務観点で網羅的に一覧化されていること"
+    quote: 主要な業務イベントが業務観点で網羅的に一覧化されていること
+    message: "`bes-index-rulebook` は上位文書のすべての起点イベントを行にすると定めるが、「主要な業務イベント」では一部の欠落を許すと読めるため、上位の起点イベントがすべて行に対応することを条件にする。"
+    message_ja: "`bes-index-rulebook` は上位文書のすべての起点イベントを行にすると定めるが、「主要な業務イベント」では一部の欠落を許すと読めるため、上位の起点イベントがすべて行に対応することを条件にする。"
+  - id: F010
     severity: minor
     rule: vp-ux-readability
     line: 3
@@ -136,3 +198,19 @@ findings:
     quote: "Template: business model deliverables catalog (business event spec)"
     message: ヘッダーコメントが英語（3〜5, 7〜10行）と日本語（12〜16行）で混在しており、sample の日本語コメントと不揃い。
     message_ja: ヘッダーコメントが英語（3〜5, 7〜10行）と日本語（12〜16行）で混在しており、sample の日本語コメントと不揃い。
+  - id: F011
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 30
+    anchor: "name: 業務イベント仕様（全体構成）"
+    quote: "name: 業務イベント仕様（全体構成）"
+    message: >-
+      `bes-index` の名称「業務イベント仕様（全体構成）」が、`bes-index-rulebook` と `bes-rulebook`
+      の呼び方「業務イベント一覧」と異なり別の文書と読めるため、名称を「業務イベント一覧」にそろえる。
+    message_ja: >-
+      `bes-index` の名称「業務イベント仕様（全体構成）」が、`bes-index-rulebook` と `bes-rulebook`
+      の呼び方「業務イベント一覧」と異なり別の文書と読めるため、名称を「業務イベント一覧」にそろえる。
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0

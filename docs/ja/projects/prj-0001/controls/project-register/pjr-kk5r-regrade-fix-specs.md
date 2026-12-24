@@ -48,15 +48,60 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                             | 担当 | 状態 | メモ |
-| --- | ------------------------------------------------ | ---- | ---- | ---- |
-| 1   | 直す箇所を今の本文・参照先と照らし直す           | DEV  | open | -    |
-| 2   | 番号ごとに直し、英語版と関係するテストをそろえる | DEV  | open | -    |
-| 3   | 検証し、対応結果の表にまとめる                   | DEV  | open | -    |
+| No  | 作業                                             | 担当 | 状態 | メモ                                           |
+| --- | ------------------------------------------------ | ---- | ---- | ---------------------------------------------- |
+| 1   | 直す箇所を今の本文・参照先と照らし直す           | DEV  | done | 20 件とも今の本文・参照先・実装と照らした      |
+| 2   | 番号ごとに直し、英語版と関係するテストをそろえる | DEV  | done | 直した文書に英語版は無い。テストは変えていない |
+| 3   | 検証し、対応結果の表にまとめる                   | DEV  | done | 全件のテストは親の検証で確かめる               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+一覧の 15 件（R）と判断が要るもの 5 件（Q、すべて案 (a)）を直した。`status`、実装、テスト、保護された設定、`CHANGELOG.md` は変えていない。
+
+### 5.1. 番号ごとの結果
+
+文書は、Q-12 が project リポジトリ、ほかは cli リポジトリの `docs/ja/product/` にある。
+
+| 番号 | 直した文書と章                                                    | 結果                                                                                                                           |
+| ---- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| R-03 | `clis-exec-commands` の 6 章                                      | 直した。release で worktree を破棄するときの退避先（`exec-backup/` のブランチ）と、ignore 済みのファイルは失われることを書いた |
+| R-11 | `sysd-index` の 1〜4 章                                           | 直した。検証コマンドの対象リポジトリ、イベントと実行状態の置き場、参照するソースを今の実装に合わせた                           |
+| R-12 | `bdd-job-run` の Job 引き継ぎ状態                                 | 直した。生成元に seed を足し、Run との優先順と `last_run_id` の値を書いた                                                      |
+| R-13 | `bdd-routine-definition` の `last_skip_reason` と `retry_pending` | 直した。cron で `missed_run` が `skip` の定義は流し直さないことを書いた                                                        |
+| R-15 | `cdsd-execution` の 4.2                                           | 直した。`validate:schema:job-run` が今の `job-run.json` を見ない限界だけを書いた                                               |
+| R-16 | `gl-execution` の `tm-execution-queue`                            | 直した。列に入る段と、止まった段からの再開に合わせた                                                                           |
+| R-18 | `gl-planning`                                                     | 直した。`tm-catalog-plan` と `tm-critical-path` を足した                                                                       |
+| R-19 | `cdsd-planning` の 5 章                                           | 直した。2 つの照合の表と、登録簿と Schedule の重複を見つけたときの手順を書いた                                                 |
+| R-20 | `cdsd-sharing` の 1 章                                            | 直した。対象者、放置したときの影響、対象外を書いた                                                                             |
+| R-21 | `tsd-ollama-opencode`・`tsd-omlx-opencode`・`tsd-omlx` の導入文   | 直した。`tsd-index` への参照と、テスト・CI/CD は対象外であることを書いた                                                       |
+| R-22 | `tsd-index` の導入文                                              | 直した。業務価値の 1 文と `prj-0001:prj-overview` への参照を足した                                                             |
+| R-33 | `bdd-worktree-branch` の運用ブランチ                              | 直した。`branch_kind` に `hotfix` と `preview` を足した                                                                        |
+| R-34 | `bdd-worktree-branch` の運用ブランチ                              | 直した。`repository` を足し、キーを `repository` と `branch_name` の組にした                                                   |
+| R-35 | `ccd-project-planning` の 3 章と 5 章                             | 直した。読み合わせ待ちの行を除き、`cdsd-planning` への参照に替えた                                                             |
+| R-40 | `sysd-critical-flows` の 5.4                                      | 直した。受け入れ条件と検証の再掲を参照に替えた。ほかの文書の分は対象外                                                         |
+| Q-01 | `ifx-index` の AI provider CLI の `error_handling`                | 直した。欠落の扱いを成果物・実行記録に限り、報告タグの欠落は詳細仕様に従うとした                                               |
+| Q-02 | `ifx-file-agent-evidence` の `error_handling`・TC-06・TC-07       | 直した。reporter からの再開で evidence が欠落・不正なら、同じ run ID で executor からやり直し、前の内容は残らないことを書いた  |
+| Q-06 | `cnd-specdojo` の図・3.5・3.6・4.2・4.3・5 章                     | 直した。文書サイトの構築・配信を GitHub に委ねる関係（`REL-11`）を足した                                                       |
+| Q-10 | `opr-agent-cli-update` の 2 章と 4 章                             | 一部。優先度と、RACI から引いた判断者（`PM`・`PO`）を書いた。既存文書に無い初動目標の時間と連絡手段は決めていない              |
+| Q-12 | `dct-data-model-ccd` の `ccd-task-execution`                      | 直した。`depends_on` に `bdd-routine-definition` と `bdd-job-run` を足した                                                     |
+
+### 5.2. CHANGELOG に書く事項
+
+該当なし。直したのは SpecDojo 自身の product 文書とプロジェクトのカタログで、利用者に配る型やガイドは変えていない。
+
+### 5.3. 検証
+
+- カタログの検証（`catalog validate`）は ERROR なし。
+- 直した `bdd-*`・`gl-*`・`ifx-index` は schema の検査に通った。`ifx-file-agent-evidence` は schema の対象外。
+- 直した Markdown は `prettier` と `markdownlint` に通った。
+- `index stale-translations` は project・cli とも古い翻訳 0 件。
+- 単体テストと全件の lint は親の検証、`docs:build` と採点は統合後にオーケストレーターが確かめる。
+
+### 5.4. 残りと申し送り
+
+- Q-10: P1・P2 の状態の区分は、既存文書に無いため本書用の暫定の書き方とした。確かめてほしい。初動目標の時間と連絡手段は、`opr-index` を整えるときに決める案とする。
+- Q-02: やり直す前の evidence を残すには実装の直しが要る。必要なら別に起票する。
+- R-15: `package.json` の `validate:schema:job-run` の対象に `execution/runs/job/**/job-run.json` を足す直しは、保護された設定のため行っていない。別の項目で扱う。
 
 ## 6. 関連ドキュメント
 

@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-24T23:39:40.093Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 完了条件から、採点の大きさの指標の 2 項目を外した。PJR-P0GT の決定を保つ（個票の案 B）ため、`src/grade/size-metrics.ts` は変えない。`trace touched` の直しはそのまま使う。個票の対応結果から大きさの指標の判断待ちの節を除き、決定に従って範囲から外したことを 1 行で書く。作業内容の表を完了に合わせ、残りの完了条件を確かめて完了する。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

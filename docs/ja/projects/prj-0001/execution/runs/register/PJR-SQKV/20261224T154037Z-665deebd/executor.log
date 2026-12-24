@@ -1,0 +1,17 @@
+統合の途中で runner が落ちて stage の控えが残ると、次の統合は始める前に止まり、控えの場所と手で戻す手順を示すようになりました。
+
+- **置き場**: 控えは OS の一時ディレクトリではなく、Git の共通ディレクトリの下の `specdojo/merge-staged/` に置きます。戻し終えると消えます。
+- **止まる所**: プロジェクト、プロダクト、grade の worktree の統合が対象です。動いている run や別の worktree の控えでは止まりません。
+- **案内**: 途中の merge の見分け方と終え方、控えの戻し方を日本語と英語で示します。変更を捨てるコマンドは含みません。register の `block_reason` にも全文が残ります。
+- **テスト**: 統合を途中で強制終了する再現テスト 4 件が、直す前に落ち、直した後に通りました。cli の `tests/src/exec` と `tests/src/grade` は 3,438 件が通り、3 件は skip です。
+- **文書**: `exec-worktree-guide` と `exec-operation-guide` の日英に手順を足しました。
+
+`index stale-translations` は sandbox で許可されず、古い翻訳が全体で 0 件かは確かめていません。変えた 2 文書は、`source_hash` が今の日本語版と一致しています。
+
+主な変更は `cli:src/exec/merge-staged-changes.ts` です。個票の作業内容と対応結果も更新しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"stage の控えを Git の共通ディレクトリの下に置き、統合の途中で落ちて控えが残っているときは、次の統合を始める前に止まって場所と戻し方を日英で示すようにした。再現テスト 4 件は直す前に落ち、直した後に通った。運用ガイド 2 件の日英と個票も更新した。","handoff":["`specdojo index stale-translations` は sandbox で許可されず、流していない。変えた 2 文書（`exec-worktree-guide`・`exec-operation-guide`）は、`source_hash` が今の日本語版の SHA-256 と一致することを確かめた。全体が 0 件であることは、オーケストレーターが確かめる。","`docs:build` は、完了条件のとおり統合の後にオーケストレーターが確かめる。","以前の版が OS の一時ディレクトリに残した控え（`specdojo-merge-index-*`）は、見つける対象にしていない。","git が merge の結果を index に書いてから `MERGE_HEAD` を作るまでの間に落ちると、途中の merge は残っていないと案内される。この場合は手順の `git diff --cached` に見覚えのない変更が出る。コードからの推定で、再現はしていない。","控えは Git に直接書かせる形に変えた。以前は UTF-8 として読み書きしており、ほかの文字コードの内容が壊れうるためである。","個票の関連ドキュメントのリンクが実在しない ID を指していたため、`prj-0001:pjr-jqya-audit-rest-after-0200` に直した。","作業用の `tmp/pjr-sqkv/edit.py`（未使用）は、削除が許可されず残っている。commit の対象には入らない。","CHANGELOG に書く事項（修正）: 統合の途中で runner が落ちると、利用者が stage していた内容の控えの場所が分からなくなる問題。控えを Git の共通ディレクトリの下に置き、残っているときは次の統合を始める前に止まって、控えの場所と戻し方を示す。"],"validations":[{"command":"npx vitest run tests/src/exec tests/src/grade","status":"passed","summary":"cli で実行。218 ファイル、3,438 件が通り、3 件が skip"},{"command":"npx vitest run tests/packages/docs-lint/translation-structure.test.ts tests/src/docs/translation-staleness.test.ts","status":"passed","summary":"cli で実行。24 件が通った"},{"command":"npx tsc -p tsconfig.test.json --noEmit","status":"passed","summary":"cli で実行。型エラーなし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-sqkv-merge-staged-backup-location.md","status":"passed","summary":"個票を整形した。cli で変えた TypeScript と Markdown も Prettier で整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-sqkv-merge-staged-backup-location.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。WARN は今回変えていないカタログと sample に対するもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"プロジェクトの package.json に validate:history-links script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

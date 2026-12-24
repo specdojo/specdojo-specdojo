@@ -1,0 +1,23 @@
+専用ブランチへ書く側の通信も、端末の無い実行では認証の入力を待たず、時間の上限で必ず止まるようにしました。関係する統合テスト 23 ファイル（180 件）と型検査が通り、ESLint もエラー 0 件です。全件のテストは親の検証に任せています。
+
+**変えた動き**
+- `--commit` の記帳、`register branch-push`、`register branch-refresh`、routine の同期の通信を、すべて PJR-APTB の `cli:src/shared/git-network.ts` に通しました。
+- 時間の上限は既存の `sync.fetch_timeout_seconds` を push にも当てました。設定のキーは増やしていません。
+- `pull --rebase` を通信と手元の rebase に分け、上限で rebase が途中で止まらないようにしました。
+- 同じ行にあたる `FETCH_HEAD` の読み取りも、専用の ref に替えました。
+- 取り直しに失敗したとき、commit が残っているのに「何も残っていない」と案内する不具合も直しました。
+
+**確かめてほしいこと**
+- 完了条件の「次の記帳で送り直せる」は、`register branch-push` で送ってから次の記帳が続くことと読みました。届いていない記帳がある間は別の記帳を止める今の決まりを残しています。
+- 新しいテスト 10 件は直す前に全件落ちました。ただし `branch-refresh` の 1 件はテストの用意の不備で落ちたもので、直す前の不具合の再現にはなっていません。
+
+**残ったもの**
+- `tmp/pjr-9s0t/edit.py` は未使用の作業ファイルで、削除に承認が要るため残っています（commit の対象外）。
+
+日英の設定リファレンスと登録簿運用ガイドをそろえ、古い翻訳は 0 件です。CHANGELOG の文案と残課題は個票の対応結果に書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"専用ブランチへ書く側（--commit の記帳、register branch-push・branch-refresh、routine の同期）の ls-remote・fetch・push を cli:src/shared/git-network.ts に通し、端末の無い実行の認証の入力待ちを止め、既存の sync.fetch_timeout_seconds を push にも当てた。pull --rebase は通信と手元の rebase に分け、FETCH_HEAD の代わりに専用の ref を読む。変更: cli:src/shared/git-network.ts, cli:src/shared/register-branch.ts, cli:src/shared/register-merge.ts, cli:src/shared/specdojo-config.ts, cli:src/register/branch-push.ts, cli:src/register/branch-refresh.ts, cli:src/routine/sync.ts, cli:tests/src/register/push-sync-unattended.integration.test.ts（新規）, 設定リファレンスと登録簿運用ガイド（日英）, cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml, cli:docs/ja/product/020-external-interface-specs/ifx-cmd-git-cli.yaml, 個票。","handoff":["_ASSUMPTION_: 完了条件の「次の記帳で送り直せる」は、`register branch-push` で送ってから次の記帳が続くことと読んだ。届いていない記帳がある間に別の記帳を止めるのは、未解決の claim を黙って公開しないための今の決まり（既存のテストと登録簿運用ガイドにある）で、変えていない。止めた push が届いていた場合は、次の記帳がそのまま続く。","新しいテスト 10 件は直す前に全件落ちたが、`branch-refresh` の 1 件はテストの用意の不備（個票の形の検査）で落ちたもので、時間の上限が無いことの再現にはなっていない。用意を直した後の成功だけが有効である。","残課題: routine の完了の印は push に失敗すると手元から外れ、送り直されない（この直しの前から同じ）。lease の期限（既定 6 時間）の後に同じ回をもう一度流しうるため、送り直すかを別の項目で決める。","残課題: 共通のロックの待ちは最大 120 秒で通信の上限より短く、通信が長引く間はほかの同期が待ちきれずに失敗しうる（今までと同じ）。macOS と Windows の実機では確かめていない。","CHANGELOG の文案（変更）: `sync.fetch_timeout_seconds` の上限を、専用ブランチの取り込みだけでなく、記帳・`register branch-push`・`register branch-refresh`・routine の同期の通信（push を含む）にも当てます。","CHANGELOG の文案（修正）: cron・CI・バックグラウンドなど端末の無い実行で、専用ブランチへの記帳と routine の同期が認証の入力を待って止まることがあったのを直しました。入力を求めず、認証が要ることを示して失敗します。","CHANGELOG の文案（修正）: 記帳の push が先を越された後の取り直しに失敗すると、手元に commit が残っているのに「何も残っていない」と案内することがあったのを直しました。","統合の後に `docs:build` を確かめる。`cli:docs/ja/product/020-external-interface-specs/generated/ifx-cmd-git-cli.md` は表示用の生成物で、作り直していない。","`tmp/pjr-9s0t/edit.py` は未使用の作業ファイルで、削除に承認が要るため残っている。commit の対象外。","保護された設定の変更は要らない。"],"validations":[{"command":"npm --prefix cli run test:integration -- tests/src/register/push-sync-unattended.integration.test.ts","status":"passed","summary":"個票が求める再現の確認。直す前は 10 件とも失敗し、直した後の回で 10 件とも成功した"},{"command":"npm --prefix cli run test:integration -- tests/src/register tests/src/routine tests/src/shared/git-network tests/src/orchestrator/attach-fetch","status":"passed","summary":"関係する 23 ファイル・180 件が成功。全件は親の検証に任せる"},{"command":"npm --prefix cli run dev -- index stale-translations","status":"passed","summary":"466 件中、古い翻訳 0 件"},{"command":"npx prettier --write <変更ファイル>","status":"passed","summary":"変更した ts・md・yaml を整形した。設定リファレンスの英語版は、整形の後に translated_from のハッシュだけを変えた"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-9s0t-sync-write-noninteractive-auth.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。警告は今回変更していない文書についてのもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリに script が無い","reason":"project の package.json に validate:history-links が無い（Missing script）。個票に Markdown リンクは書いていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

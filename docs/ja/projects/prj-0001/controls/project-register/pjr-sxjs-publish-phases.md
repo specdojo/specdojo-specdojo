@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-sxjs-publish-phases
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T11:18:27Z"
+  completed_at: "2026-12-24T12:24:45Z"
+  conclusion: 公開スクリプトを --phase merge と --phase publish に区切れるようにし、main の検査が通るまでタグを打たないようにした。手順の skill も合わせた
 ---
 
 # PJR-SXJS publish.mjs を main への取り込みまでと公開に区切れるようにする
@@ -42,12 +44,12 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当         | 状態 | メモ                                   |
-| --- | -------------------------------------------- | ------------ | ---- | -------------------------------------- |
-| 1   | 段を選ぶ指定と、`main` の検査の待機を足す    | DEV          | done | `cli:tools/release/publish.mjs`        |
-| 2   | テストを足す                                 | DEV          | done | 実行の結果は親の検証で確かめる         |
-| 3   | `CONTRIBUTING.md` を合わせ、skill の案を書く | DEV          | done | 案は対応結果に書いた                   |
-| 4   | skill に反映する                             | orchestrator | open | 保護されたファイル。indie の承認が要る |
+| No  | 作業                                         | 担当         | 状態 | メモ                                                                           |
+| --- | -------------------------------------------- | ------------ | ---- | ------------------------------------------------------------------------------ |
+| 1   | 段を選ぶ指定と、`main` の検査の待機を足す    | DEV          | done | `cli:tools/release/publish.mjs`                                                |
+| 2   | テストを足す                                 | DEV          | done | 実行の結果は親の検証で確かめる                                                 |
+| 3   | `CONTRIBUTING.md` を合わせ、skill の案を書く | DEV          | done | 案は対応結果に書いた                                                           |
+| 4   | skill に反映する                             | orchestrator | done | indie が 2026-12-24 に承認。公開前の検査を GitHub と同じ条件で流すことも足した |
 
 ## 5. 対応結果
 
@@ -78,6 +80,14 @@ specdojo:
 ### 5.4. CHANGELOG に書く事項
 
 - なし（`tools/release/` と `CONTRIBUTING.md` は配布物に含まれない）。
+
+### オーケストレーターの確かめ（2026-12-24）
+
+- cli の `develop` へ取り込んだ（`a31b5bb`）。関係するテスト 61 件が通った。
+- 公開済みの 0.20.0 を相手に、`--phase merge`・`--phase publish`・指定なしの `--dry-run` を実際の GitHub で流し、選んだ段だけが出て、済んだ段が飛ばされることを確かめた。知らない値は、使える値を示して止まった。
+- `--phase merge` を本番で流し（PR は取り込み済みなので読み取りだけになる）、`main` の検査を読んで通ったと判定し、タグを打たずに後半のコマンドを示して終わった。
+- 段 7〜9 の見出しの空白の抜けを直した。
+- タグを打つ前に `main` の検査を待つ動きの本番は、次のリリースで確かめる。
 
 ## 6. 関連ドキュメント
 

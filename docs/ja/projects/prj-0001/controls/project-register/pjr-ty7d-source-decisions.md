@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ty7d-source-decisions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T22:19:42Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T00:07:24Z"
+  conclusion: J1〜J21 のうち対象の 18 件を日英で直し、文書の言語の読み替えの決まりをドキュメントメタ情報標準に置いた
   derived_from:
     - PJR-D78F
 ---

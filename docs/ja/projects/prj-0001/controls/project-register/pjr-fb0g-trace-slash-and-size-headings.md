@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fb0g-trace-slash-and-size-headings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-24T22:15:56Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T23:46:38Z"
+  conclusion: trace touched が、lib/ や ./lib と書いた根拠の配下の変更も警告するようにした
   derived_from:
     - PJR-10A1
   commit_type: fix

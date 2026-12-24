@@ -1,0 +1,24 @@
+監査の No 4・6・7 は 3 件とも再現テストで確かめ、直しました。足したテストは、直す前は失敗し、直した後はすべて通ります。変更は cli のリポジトリと個票だけです。
+
+- **統合のロック（No 6）**
+  - `scheduler.lock` を heartbeat つきにし、取り上げと解放で持ち主を確かめるようにしました。
+  - runner の待ちの上限は、10 秒から既定 40 分に延ばしました。待っている間は 30 秒ごとに経過と持ち主を出します。
+- **他人の stash（No 4）**
+  - 一意の印で自分の stash だけを探して apply・drop します。
+  - `git stash` が何も保存しなかったときは、作業ツリーにも他人の stash にも触れずに止まります。
+- **hook の失敗（No 7）**
+  - hook の出力に `index.lock` があっても、やり直さずに hook の失敗として返します。
+  - 本当の取り合いは今までどおり待ちます。
+- **監査の案から変えた点**
+  - No 7 の「ロックのファイルが実在するときだけやり直す」は採りませんでした。失敗の直後に解放されると、本当の取り合いをやり直せなくなるためです。
+- **文の表とガイド**
+  - 画面の文は日英の両方に足しました。
+  - ガイド 3 件も日英で合わせ、英語版の `translated_from` を更新しました。
+
+型検査と、関係する単体・統合テストは通りました。全件のテストと Markdown の lint は親の検証に任せます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"監査 PJR-EWG0 の No 4・6・7 を再現テストで確かめてから直した。scheduler.lock を heartbeat つきにして持ち主を確かめ、同期は自分の stash だけを apply・drop し、hook の失敗を index.lock の取り合いと区別する。日英の文の表、ガイド 3 件の日英、`ifx-cmd-git-cli`、個票を更新した。","handoff":["`exec claim` などの `--lock-timeout-ms` の既定（10 秒）は変えていない。安定コマンドの既定値の変更は互換の検査で破壊的変更になるため。統合中に手で実行すると 10 秒で失敗しうるので、ガイドに値を延ばすよう書いた。既定を変えるかは判断が要る。","`pull --rebase` と `worktree add` は hook の失敗を見分ける対象に入れていない。その hook の中の git が index.lock の `fatal:` の行を行頭に出した場合だけ、今も取り合いとしてやり直す。","監査にない点（直していない、再現もしていない）: `src/shared/cross-process-lock.ts` の heartbeat の process は、時刻の更新に 1 回失敗しただけで終了する。一時的な失敗でも、30 秒後に生きている持ち主のロックが古く見える。","取り上げを一度に 1 プロセスに限る変更は `tryRemoveStaleLock` に入れたため、同じ関数を使うほかのロック（exec-run・provider の枠など）にも効く。","監査の No 7 の案のうち、ロックのファイルが実在するときだけやり直す条件は採らなかった。失敗の直後に解放されると、本当の取り合いをやり直せなくなるため。","CHANGELOG に書く事項は個票の対応結果にまとめた。`CHANGELOG.md` は変えていない。","作業用の `tmp/pjr-93pn/probe.mjs` と `tmp/pjr-93pn/edit.py`（どちらも未使用）は、削除が許可されず残っている。commit の対象には入らない。","変更した Markdown の markdownlint は sandbox で許可されず流せていない。親の検証（lint-md、cli:lint-md-changed）で確かめる。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts（cli、ロック・git・文の表・コマンドの形の関係 8 ファイル）","status":"passed","summary":"131 件が通った。新しいロックの持ち主のテストは直す前に 7 件とも失敗した"},{"command":"npx vitest run --config vitest.unit.config.ts（cli、翻訳の鮮度・日本語の直書き・翻訳の構造・ロックの待機の 5 ファイル）","status":"passed","summary":"126 件が通った"},{"command":"npx vitest run --config vitest.integration.config.ts（cli、stash・hook・worktree・統合・再開の関係 9 ファイル）","status":"passed","summary":"203 件が通った。新しい stash と hook のテストは直す前に 7 件失敗した"},{"command":"npx tsc -b --noEmit","status":"passed","summary":"cli の型検査が通った"},{"command":"npx eslint（cli の変更した src と、足した・変えたテストのうち 4 ファイル）","status":"passed","summary":"未使用の import 1 件を直し、そのファイルを流し直して通った。残るのは関数の行数の警告 3 件だけ"},{"command":"npm --prefix ../cli run check:src-imports","status":"passed","summary":"実行時の import はすべて依存に宣言されている"},{"command":"npx prettier --write（cli の変更ファイルと個票）","status":"passed","summary":"整形した。その後の変更は import 1 行の削除と、英語版 3 件の `source_hash` の値だけ"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

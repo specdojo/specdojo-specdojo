@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-mk71-fix-first-run
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T22:17:38Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T00:35:05Z"
+  conclusion: 対話の init が最初に言語を聞くようにし、init の後の起動・project の追加・流し直し・.gitattributes の順番の不具合を直した
   derived_from:
     - PJR-B2GB
 ---
@@ -48,15 +50,15 @@ cli の feature/v0.20.0-i18n の版を対象にする。指摘の詳しい内容
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当                          | 状態 | メモ                                                       |
-| --- | ---------------------------------------------------------- | ----------------------------- | ---- | ---------------------------------------------------------- |
-| 1   | 指摘を再現するテストを先に足す                             | DEV                           | done | 直す前は 24 件のうち 22 件が失敗し、すべての指摘を再現した |
-| 2   | F01・F02・F06・F09（起動と `init` の流し直し）を直す       | DEV                           | done | `init`・`orchestrator launch`・`orchestrator attach`       |
-| 3   | F04（`.gitattributes`）を直す                              | DEV                           | done | `*` の行を既存の行の前に置く                               |
-| 4   | F11・F12 と言語の質問に対応する                            | DEV                           | done | 画面の文を日英の表へ移し、雛形の注釈を英語にした           |
-| 5   | README・日本語の Quick Start・日英のリファレンスを合わせる | DEV                           | done | 英語版 3 件の `translated_from` を更新した                 |
-| 6   | 整形・lint・型検査・関係するテストを流す                   | DEV                           | done | 対象を絞って流し、誤りなし                                 |
-| 7   | 全件のテストと `docs:build` を流す                         | 親 runner・オーケストレーター | open | executor では流さない検査のため                            |
+| No  | 作業                                                       | 担当                          | 状態 | メモ                                                                              |
+| --- | ---------------------------------------------------------- | ----------------------------- | ---- | --------------------------------------------------------------------------------- |
+| 1   | 指摘を再現するテストを先に足す                             | DEV                           | done | 直す前は 24 件のうち 22 件が失敗し、すべての指摘を再現した                        |
+| 2   | F01・F02・F06・F09（起動と `init` の流し直し）を直す       | DEV                           | done | `init`・`orchestrator launch`・`orchestrator attach`                              |
+| 3   | F04（`.gitattributes`）を直す                              | DEV                           | done | `*` の行を既存の行の前に置く                                                      |
+| 4   | F11・F12 と言語の質問に対応する                            | DEV                           | done | 画面の文を日英の表へ移し、雛形の注釈を英語にした                                  |
+| 5   | README・日本語の Quick Start・日英のリファレンスを合わせる | DEV                           | done | 英語版 3 件の `translated_from` を更新した                                        |
+| 6   | 整形・lint・型検査・関係するテストを流す                   | DEV                           | done | 対象を絞って流し、誤りなし                                                        |
+| 7   | 全件のテストと `docs:build` を流す                         | 親 runner・オーケストレーター | done | 全件のテストは親の検証で通った。docs:build は 0.20.0 の公開前の検査でまとめて流す |
 
 ## 5. 対応結果
 

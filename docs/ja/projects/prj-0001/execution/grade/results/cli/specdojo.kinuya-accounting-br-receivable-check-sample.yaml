@@ -4,30 +4,32 @@ document: specdojo:kinuya-accounting-br-receivable-check-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-br-receivable-check-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 100
-graded_at: "2026-12-21T12:59:40.367Z"
-graded_by: sol-review-executor
-content_hash: 0c851252d6f2a21dc166c2882e45f6ec4662fa579ea3117324939d6f39323b4c
+verdict: needs-work
+score: 85
+graded_at: "2026-12-24T16:58:08.420Z"
+graded_by: sonnet-review-executor
+content_hash: 3e3a348df2d4dfefeee04d7f0f1c06f7e9d8ad551ab12293ba67826703b2aa42
+source_hashes:
+  rulebook: 31b7b1dc3afe2a529c996176403a9988fc64d41fa04a4d36dd2a9bbd8f87b39b
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 75
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,8 +53,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -60,14 +62,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -78,23 +80,23 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -103,13 +105,109 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 0
+  major: 1
+  minor: 9
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 9
+    anchor: "- 適用範囲: 2027 年 1 月以降の、一つの対象月の月末の残高。"
+    quote: 一つの対象月の月末の残高
+    message: 含める仕訳が0件でファイルの無い月は照合の対象外（橋渡しでは P-04 を起動しない）であることを、適用範囲か対象外に書く。
+    message_ja: 含める仕訳が0件でファイルの無い月は照合の対象外（橋渡しでは P-04 を起動しない）であることを、適用範囲か対象外に書く。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 26
+    anchor: "- **R-01 前提**: 最終営業日（営業日の無い月は、その前の営業日）の締めが確定し、対象月の取り込みが照合済みで、売掛金（つけ）の開始残高が入っており、両方の残高を得たときだけ判定する。"
+    quote: "**R-01 前提**: 最終営業日"
+    message: 「営業日の無い月は、その前の営業日」が入力の2行、R-01、Z-01 で繰り返されるため、「最終営業日」を一度定義して以後はその語だけを使う。
+    message_ja: 「営業日の無い月は、その前の営業日」が入力の2行、R-01、Z-01 で繰り返されるため、「最終営業日」を一度定義して以後はその語だけを使う。
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 10
+    anchor: >-
+      - 対象外: 差の原因の調べ方と直し方（店主の判断。月次の仕訳が原因なら
+      [[specdojo:kinuya-accounting-br-monthly-import-content-sample|月次の取り込みに含める仕訳の判定]] の訂正で直し、開始残高が原因なら
+      [[specdojo:kinuya-accounting-mip-index-sample|移行計画]]
+      の「移行後ハイパーケア方針」に従って開始残高を入れ直す）。顧客ごとの残高の照合（販売管理の業務）。買掛金の残高（販売管理に支払の記録が無いため照合しない）。
+    quote: 開始残高が原因なら
+    message: 対象外に原因ごとの直し方まで書かれているため、直し方は参照先の文書名に置き換えて委譲先だけを示す。
+    message_ja: 対象外に原因ごとの直し方まで書かれているため、直し方は参照先の文書名に置き換えて委譲先だけを示す。
+  - id: F004
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 17
+    anchor: >-
+      | 販売管理のつけ残高の合計   | 対象月の末日の、全顧客のつけ残高の合計（円）。最終営業日（営業日の無い月は、その前の営業日）の締め後の残高に、それより後で末日までの休業日の締めがあれば、そのつけ売上とつけの入金を含める |
+      比べる一方 | 必須。得られなければ 0 円とみなさず、判定しない（Z-04）                               |
+    quote: 対象月の末日の、全顧客のつけ残高の合計
+    message: 販売管理のつけ残高をいつの時点で読むか（照合の後に締めの訂正版ができた場合に含めるか）を定める。版により同じ月末の値が変わりうる。
+    message_ja: 販売管理のつけ残高をいつの時点で読むか（照合の後に締めの訂正版ができた場合に含めるか）を定める。版により同じ月末の値が変わりうる。
+  - id: F005
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 58
+    anchor: >-
+      | Z-02 | 対象月の取り込みが照合済みでない                                              | 判定しない |
+      店主が照合を終えてから判定する                                                                                 |
+    quote: 店主が照合を終えてから判定する
+    message: 取り込みの照合が不一致で終わった月（1〜11月分は次の月のファイルで直す）について、当月を後で判定するか次の月の判定に委ねるかを定め、Z-02 の次の手を実行できる内容にする。
+    message_ja: 取り込みの照合が不一致で終わった月（1〜11月分は次の月のファイルで直す）について、当月を後で判定するか次の月の判定に委ねるかを定め、Z-02 の次の手を実行できる内容にする。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 62
+    anchor: "## 6. メモ / 将来課題"
+    quote: "## 6. メモ / 将来課題"
+    message: template が求める承認可能となる条件がないため、判定例の期待結果が R-01〜R-03 と Z-01〜Z-04 から一意に導けることなどの条件を足す。
+    message_ja: template が求める承認可能となる条件がないため、判定例の期待結果が R-01〜R-03 と Z-01〜Z-04 から一意に導けることなどの条件を足す。
+  - id: F007
+    severity: minor
+    rule: vp-ux-readability
+    line: 10
+    anchor: >-
+      - 対象外: 差の原因の調べ方と直し方（店主の判断。月次の仕訳が原因なら
+      [[specdojo:kinuya-accounting-br-monthly-import-content-sample|月次の取り込みに含める仕訳の判定]] の訂正で直し、開始残高が原因なら
+      [[specdojo:kinuya-accounting-mip-index-sample|移行計画]]
+      の「移行後ハイパーケア方針」に従って開始残高を入れ直す）。顧客ごとの残高の照合（販売管理の業務）。買掛金の残高（販売管理に支払の記録が無いため照合しない）。
+    quote: "対象外: 差の原因の調べ方と直し方"
+    message: 対象外の一つの箇条書きに原因調査と直し方、顧客ごとの照合、買掛金が詰め込まれているため、項目を分けて短くする。
+    message_ja: 対象外の一つの箇条書きに原因調査と直し方、顧客ごとの照合、買掛金が詰め込まれているため、項目を分けて短くする。
+  - id: F008
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 57
+    anchor: >-
+      | Z-01 | 対象月の最終営業日（営業日の無い月は、その前の営業日）の締めが無い            | 判定しない |
+      店主が販売管理で締めを確定する                                                                                 |
+    quote: その前の営業日）の締めが無い
+    message: Z-01 の「締めが無い」を、入力の表と R-01 に合わせて「確定した締めが無い」にそろえる。
+    message_ja: Z-01 の「締めが無い」を、入力の表と R-01 に合わせて「確定した締めが無い」にそろえる。
+  - id: F009
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 64
+    anchor: なし。
+    quote: なし。
+    message: 「なし。」だけでは ready にする前に確かめる条件が分からないため、承認可能となる条件を書き添える。
+    message_ja: 「なし。」だけでは ready にする前に確かめる条件が分からないため、承認可能となる条件を書き添える。
+  - id: F010
+    severity: minor
+    rule: vp-ops-operability
+    line: 58
+    anchor: >-
+      | Z-02 | 対象月の取り込みが照合済みでない                                              | 判定しない |
+      店主が照合を終えてから判定する                                                                                 |
+    quote: 対象月の取り込みが照合済みでない
+    message: 照合が不一致で終わっている場合に店主が何をするか（次の月の直しのファイルを待つなど）を、利用者の次の手に分けて書く。
+    message_ja: 照合が不一致で終わっている場合に店主が何をするか（次の月の直しのファイルを待つなど）を、利用者の次の手に分けて書く。
 size_metrics:
-  characters: 2165
-  previous_characters: 1722
-  growth_ratio: 1.26
+  characters: 2654
+  previous_characters: 2165
+  growth_ratio: 1.23
   operations_characters: 0
   operations_ratio: 0

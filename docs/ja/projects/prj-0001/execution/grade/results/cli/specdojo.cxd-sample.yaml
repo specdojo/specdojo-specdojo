@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:cxd-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cxd-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 93
-graded_at: "2026-12-24T15:42:49.267Z"
+graded_at: "2026-12-24T16:53:24.354Z"
 graded_by: sonnet-review-executor
 content_hash: 35d3d9e17e1587fcc9b2bbe781a76d848062468a1261d913763f97728641c52a
 source_hashes:
-  catalog-entry: b6504c61403298f44e62c745ebb8e5730ebd32bf5dbf3bf24951add7de0ada72
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 85c1dc5ec147039e50613690fd8ba046da6bf951ec50e696b6c46fd6c3890412
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,16 +20,16 @@ categories:
     score: 100
   business:
     score: 100
-  consistency:
-    score: 88
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 92
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -64,9 +58,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -85,19 +76,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-qe-kata-conformance:
     level: 4
     score: 100
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -115,18 +103,33 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 4
+  major: 0
+  minor: 3
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-cross-document-consistency
+    rule: vp-arc-conciseness
+    line: 94
+    anchor: 引数、電文、保存ファイルの構造は各操作・連携の正本へ委ねる。本図の外部 API の参照名は架空契約であり、未同梱の状態を実接続可能な保証とは扱わない。
+    quote: 引数、電文、保存ファイルの構造は各操作・連携の正本へ委ねる。
+    message: 詳細を正本へ委ねる旨は概要で、本部 API が仮定・未同梱である旨は3.3節、関係表、メモで述べています。この段落の言い直しは、削るか1か所にまとめてください。
+    message_ja: 詳細を正本へ委ねる旨は概要で、本部 API が仮定・未同梱である旨は3.3節、関係表、メモで述べています。この段落の言い直しは、削るか1か所にまとめてください。
+  - id: F002
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 115
+    anchor: >-
+      | 受付後の保存失敗   | `REL-03`・CLI の記録境界 |
+      本部受付後にローカル保存を失敗させた際、会計確定を通知せず、受付状態と保存できた範囲を識別できるか。売上の再登録で回復しないか                                 |
+    quote: 売上の再登録で回復しないか
+    message: 「売上の再登録で回復しないか」は合格条件が二通りに読めます。「回復のために売上を再登録しないこと」のように、期待する動作を肯定形で明記してください。
+    message_ja: 「売上の再登録で回復しないか」は合格条件が二通りに読めます。「回復のために売上を再登録しないこと」のように、期待する動作を肯定形で明記してください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 125
     anchor: >-
       | 架空の本部 API 契約 | `REL-03`。売上の受付照会・重複排除・保存失敗後の回復 | `ifx-api-kinuya-products.yaml`
@@ -138,63 +141,13 @@ findings:
     message_ja: >-
       specdojo:ifx-api-sample は同じ transaction_id の再送を登録せず 409
       を返す重複排除を定義済みですが、本書は「重複排除」を未確定の論点に挙げています。定義済みの重複排除と、未合意の受付照会・保存失敗後の回復を分けてください。
-    cause:
-      type: document
-  - id: F002
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 12
-    anchor: "| 家族利用者代表         | 店主不在でも同じ境界と手順で店番を続ける       | 自分が操作する範囲と、保留時に店主へ戻す判断           |"
-    quote: 自分が操作する範囲と、保留時に店主へ戻す判断
-    message: 概要の関係者表と3.2節の Person 表で利用者の確認事項が重なっています。概要表を関心事の要約に絞り、詳細な利用目的と確認責務は Person 表に集約すると、判断情報を保ったまま重複を減らせます。
-    message_ja: 概要の関係者表と3.2節の Person 表で利用者の確認事項が重なっています。概要表を関心事の要約に絞り、詳細な利用目的と確認責務は Person 表に集約すると、判断情報を保ったまま重複を減らせます。
-    cause:
-      type: document
-  - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 94
-    anchor: 引数、電文、保存ファイルの構造は各操作・連携の正本へ委ねる。本図の外部 API の参照名は架空契約であり、未同梱の状態を実接続可能な保証とは扱わない。
-    quote: 本図の外部 API の参照名は架空契約であり
-    message: 詳細を正本へ委ねる旨は概要で、本部 API が仮定・未同梱である旨は3.3節、関係表、メモで述べています。この段落の言い直しは、削るか1か所にまとめてください。
-    message_ja: 詳細を正本へ委ねる旨は概要で、本部 API が仮定・未同梱である旨は3.3節、関係表、メモで述べています。この段落の言い直しは、削るか1か所にまとめてください。
-    cause:
-      type: document
-  - id: F004
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 115
-    anchor: >-
-      | 受付後の保存失敗   | `REL-03`・CLI の記録境界 |
-      本部受付後にローカル保存を失敗させた際、会計確定を通知せず、受付状態と保存できた範囲を識別できるか。売上の再登録で回復しないか                                 |
-    quote: 売上の再登録で回復しないか
-    message: 「売上の再登録で回復しないか」は合格条件が二通りに読めます。「回復のために売上を再登録しないこと」のように、期待する動作を肯定形で明記してください。
-    message_ja: 「売上の再登録で回復しないか」は合格条件が二通りに読めます。「回復のために売上を再登録しないこと」のように、期待する動作を肯定形で明記してください。
-    cause:
-      type: document
-  - id: F005
-    severity: major
-    rule: vp-qe-config-validity
-    line: 74
-    anchor: >-
-      _ASSUMPTION_: 店舗端末1台から人が操作し、商品照会と売上登録には本部商品・売上管理基盤を使う。この外部 API（Application Programming Interface）は、学習用 CLI
-      に限った仮定とする。プロジェクト概要で初期範囲外とする複数店舗管理や本格会計連携は加えない。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 previous_findings:
-  shown: 2
-  restated: 1
+  shown: 4
+  restated: 3
   dropped: 0
-done_criteria:
-  satisfied: 4
-  total: 4
-  detail_ref: specdojo:cxd-sample-grade-criteria
 size_metrics:
   characters: 4650
-  sample: specdojo:cxd-sample
-  sample_characters: 4650
-  sample_ratio: 1
-  previous_characters: 4646
+  previous_characters: 4650
   growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

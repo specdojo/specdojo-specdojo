@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-56wx-audit-rest-setup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T22:20:55Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T02:00:32Z"
+  conclusion: 監査の指摘 F07・F08・F10・F13・F14・F15・F17・F18・F20 を直し、F19 は知らせる所までを直した。F19 の構成への対応は indie の判断を待つ（お勧めは対応せず警告）
   derived_from:
     - PJR-B2GB
 ---

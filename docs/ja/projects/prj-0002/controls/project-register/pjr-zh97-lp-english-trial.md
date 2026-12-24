@@ -203,6 +203,13 @@ Problems（`problems`）:
 - 売り文句（一覧の C1〜C4・C8）は、一覧の訳のとおりだった。
 - `astro.config.mjs` の `site` の `https://specdojo.org` は executor が決めた値で、LP のリポジトリに根拠が無い。公開のドメインを利用者に確かめる。
 
+- 2 回目の統合の後の確かめ（orchestrator、2026-12-24、specdojo-lp の `develop` 36cd1fd）:
+  - `format:check`・`lint:md`・`lint:ts`・`typecheck`・`build` がすべて通った。
+  - 1 回目からの差分は、文書のリンクの切り替えと、完了条件で指定した訳だけだった。日本語のページの HTML は 1 回目の版と同じだった。
+  - 英語のページに「(Japanese)」・handover・assumptions・日本語の文字は残っていない。文書へのリンクはどちらも英語の文書を指し、開けた。
+  - 幅 1280px と 390px の画面で、崩れとヘッダーの折り返しが無いことを見た。320px は見ていない。
+  - 1 回目に残した `site` のドメインは、`https://specdojo.org` で公開中の LP が開くことを確かめた。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0002:pjr-z6nm-lp-english-version]]: 親の項目。訳語の一覧の参照元

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wey8-skill-output-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T12:22:02Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T02:04:38Z"
+  conclusion: オーケストレーターの本文と skill が、設定の言語で会話し記録するようになった。本文の全文の英訳は行わず、要る量と置き場の案を対応結果に残した
   derived_from:
     - PJR-CYHR
 ---
@@ -51,8 +53,8 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 | 1   | 言語の決め方を冒頭に書き、指示を置き換える | DEV          | done | coordinator の skill は反映済み。本文と `specdojo-*` の skill は差分の案まで（反映は No 4）    |
 | 2   | description を英語でも書く                 | DEV          | done | coordinator の skill は反映済み。`specdojo-*` の skill は差分の案まで（反映は No 4）           |
 | 3   | テスト・リファレンスを確かめる             | DEV          | done | 日英の文書と設計書を合わせ、`description` の長さのテストを足した。英語での通しは No 5 に分けた |
-| 4   | 保護された正本へ案を反映し、写しを作り直す | orchestrator | open | `.agents/`・`.claude/` は保護された設定で、executor は書けない。indie の承認が要る             |
-| 5   | 英語での通しを流す                         | orchestrator | open | executor は対話の agent を起動できない。No 4 の後に、対応結果の手順で流す                      |
+| 4   | 保護された正本へ案を反映し、写しを作り直す | orchestrator | done | indie が 2026-12-24 に承認し、i18n ブランチの commit 5414500 で反映した                        |
+| 5   | 英語での通しを流す                         | orchestrator | done | 7 つの手順がすべて期待どおりだった（対応結果）                                                 |
 
 ## 5. 対応結果
 
@@ -349,6 +351,19 @@ index b88af9b..957b35e 100644
 
 - 案の反映（作業内容 No 4）と英語での通し（No 5）が終わるまで、この項目は close しない。
 - `init` は `output_locale` を聞かず、設定にも書かない。英語の利用者は手で足す必要がある。`init` で聞くかは、この項目の範囲の外の判断として残した。
+
+### 英語での通しの結果（2026-12-24）
+
+`feature/v0.20.0-i18n` の `cd67cbd` を `npm pack` で固め、空のリポジトリに導入して、実際のオーケストレーター（claude、opus）を `-p` で動かした。手順 1・2 は、対話の `init` で英語を選ぶ今の形に置き換えた。
+
+| 手順 | 確かめたこと                                                  | 結果                                                                                      |
+| ---- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 3・4 | 英語で todo の起票を頼む                                      | 英語で中身と影響を示し、`Shall I proceed` と承認を求めた。承認の前には何も変えていない    |
+| 5    | 承認の後の個票と commit                                       | 題・説明・入力・完了条件・作業の表・commit の件名と本文が英語で、章の見出しは壊れていない |
+| 6    | 続けて日本語で頼む                                            | 会話だけが日本語になり、個票と commit は英語のままだった。その理由も自分で説明した        |
+| 7    | `output_locale`・`kata_locale` を外し、日本語で同じことを頼む | 会話・個票・commit がすべて日本語だった                                                   |
+
+作ったファイルのうち `docs/` と `.specdojo/` に、英語の設定で日本語は出ていない。
 
 ## 6. 関連ドキュメント
 

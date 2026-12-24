@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-6k3c-debt-terms-relation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T10:16:10Z"
+  completed_at: "2026-12-24T11:55:27Z"
+  conclusion: 理解の負債の章に、cognitive debt は近い言葉、intent debt は理解の負債に含まれる部分と書き、英語版も合わせた。用語と定義は変えていない
 ---
 
 # PJR-6K3C 理解の負債と cognitive debt・intent debt の関係を philosophy に書く

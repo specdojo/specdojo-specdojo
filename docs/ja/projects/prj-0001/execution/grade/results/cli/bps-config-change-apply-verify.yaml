@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-23T18:59:55.322Z"
+graded_at: "2026-12-24T12:05:41.923Z"
 graded_by: sonnet-review-executor
 content_hash: bd57e46c990747e8c7440ee674b0302d0161bf1c795106ebef0ebc51288bd153
 source_hashes:
   catalog-entry: 69955ff44dc2c231d17267177c6f0e63d8d0a17e6a2e5781dcce104a92f926c4
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
   dependency:bps-config-change-proposal-approval: f29270818f72e6aae63c67b236131e8d779755f2d30fbb9920f113b133a8163c
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 764a94bcbe78da3cb73482bc782a543bed1744588055be2364afb519b9a9dce6
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 13
+  minor: 14
   note: 0
 findings:
   - id: F001
@@ -134,7 +135,7 @@ findings:
       反映後の検証のどれかが通らない                                                                                                                                        
       | `S-04` 以降 | 人、または対話型 Orchestrator | 止まった実行を再開させず、失敗した検証と原因を登録簿に記録する                   | 直す変更を新しい変更要求として
       [[bps-config-change-evaluation\|構成変更・変更要件評価]] へ回し、検証が通った後に `S-04` へ進む |
-    quote: 直す変更を新しい変更要求として
+    quote: 検証が通った後に `S-04` へ進む
     message: E-02 の再開条件で、直す変更を別の変更要求として評価へ回した後、本流れのどのステップ（S-03 の再検証から再開するのか）へ戻るのかを明示し、開始から代替成果までの経路を途切れさせないようにする。
     message_ja: E-02 の再開条件で、直す変更を別の変更要求として評価へ回した後、本流れのどのステップ（S-03 の再検証から再開するのか）へ戻るのかを明示し、開始から代替成果までの経路を途切れさせないようにする。
     cause:
@@ -231,7 +232,7 @@ findings:
       | `E-01`  | `S-01`、`S-02` | 差分を安全に反映できない。提案差分がない・切り詰められている・対象のパスと一致しない・保護されていない設定を含む、止まった実行が待機でない、反映先に未記録の変更がある |
       流れ全体    | 人、または対話型 Orchestrator | 何も反映せず、理由を登録簿に記録する。差分に問題があれば構成案の作り直しを求める | 前提が整った後に `S-01` から再開する。差分の問題は
       [[bps-config-change-proposal-approval\|構成案作成・承認]] の `S-01` へ戻す  |
-    quote: 差分を安全に反映できない
+    quote: 何も反映せず、理由を登録簿に記録する
     message: >-
       cdfd-project-config の E-12-04 は版の更新で依存の宣言・導入がない場合と更新コマンドが失敗した場合を扱うが、本書の E-01
       はそれらを含まず、処置を一律に「何も反映せず」としている。版の更新が開始できない場合と途中で失敗した場合の停止範囲、変更の残存、記録、再開条件を具体化する。
@@ -247,7 +248,7 @@ findings:
     anchor: >-
       経路による違いは `S-01`・`S-02` だけにある。版の更新の経路では、`S-01` で版の間の変更履歴と配布ファイルの差分を一つずつ確かめ、差し替えを選んだファイルだけを反映する。`S-04` の後、再開した実行は
       `P-07` の [[bps-task-selection-preparation|実行受入]] から進む。
-    quote: 配布ファイルの差分を一つずつ確かめ、差し替えを選んだファイルだけを反映する
+    quote: 版の間の変更履歴と配布ファイルの差分を一つずつ確かめ
     message: 版の更新の経路で差分を一つずつ確かめる説明が、概要の経路の表（本文20行目）の「反映の仕方」と二重になっているため、表の参照に置き換えるか片方を削る。
     message_ja: 版の更新の経路で差分を一つずつ確かめる説明が、概要の経路の表（本文20行目）の「反映の仕方」と二重になっているため、表の参照に置き換えるか片方を削る。
     cause:
@@ -283,11 +284,9 @@ findings:
   - id: F011
     severity: minor
     rule: vp-qe-done-criteria
-    line: 90
-    anchor: >-
-      | 検証の失敗（`E-02`）         | 反映後にリポジトリの検査が失敗した                       |
-      止まった実行が再開されず、失敗した検証と新しい変更要求が記録される                        | 登録簿、検査の記録                     |
-    quote: 止まった実行が再開されず、失敗した検証と新しい変更要求が記録される
+    line: 81
+    anchor: "## 8. 検証・受入観点"
+    quote: "## 8. 検証・受入観点"
     message: DC-004 が求めるテストシナリオ設計との対応を確認するには、止まった実行がない場合の終了と、反映先が作業場所であるため開始しない場合について、入力条件・期待成果・確認記録を受入表へ追加する必要がある。
     message_ja: DC-004 が求めるテストシナリオ設計との対応を確認するには、止まった実行がない場合の終了と、反映先が作業場所であるため開始しない場合について、入力条件・期待成果・確認記録を受入表へ追加する必要がある。
     cause:
@@ -295,11 +294,9 @@ findings:
   - id: F012
     severity: minor
     rule: vp-qe-verifiability
-    line: 90
-    anchor: >-
-      | 検証の失敗（`E-02`）         | 反映後にリポジトリの検査が失敗した                       |
-      止まった実行が再開されず、失敗した検証と新しい変更要求が記録される                        | 登録簿、検査の記録                     |
-    quote: 止まった実行が再開されず、失敗した検証と新しい変更要求が記録される
+    line: 81
+    anchor: "## 8. 検証・受入観点"
+    quote: "## 8. 検証・受入観点"
     message: 止まった実行がない場合（再開の要求を出さずに終了する条件付き終了）と、反映先が作業場所で開始しない前提条件不成立の行がないため、検証・受入観点にそれぞれの入力条件・期待成果・記録を追加する。
     message_ja: 止まった実行がない場合（再開の要求を出さずに終了する条件付き終了）と、反映先が作業場所で開始しない前提条件不成立の行がないため、検証・受入観点にそれぞれの入力条件・期待成果・記録を追加する。
     cause:
@@ -312,7 +309,7 @@ findings:
       | _UNDECIDED_:
       検証が失敗したときに反映を戻すかどうかが定まっていない。現行の仕組みは反映を記録した後に検証し、自動では戻さない（`src/exec/handoff.ts`、`src/update/run.ts`）                                              
       | `E-02`               | 反映は残し、直す変更を新しい変更要求として扱う                                 |
-    quote: 現行の仕組みは反映を記録した後に検証し
+    quote: "`src/exec/handoff.ts`、`src/update/run.ts`"
     message: >-
       未決事項の論点に実装ファイル名（src/exec/handoff.ts、src/update/run.ts）を根拠として書いており、rulebook
       の禁止事項「実装クラス…を記載しません」の趣旨に触れるため、業務上の振る舞い（反映を記録した後に検証し、自動では戻さない）だけを残し、実装の参照は復元の根拠に寄せるか削る。
@@ -321,9 +318,19 @@ findings:
       の禁止事項「実装クラス…を記載しません」の趣旨に触れるため、業務上の振る舞い（反映を記録した後に検証し、自動では戻さない）だけを残し、実装の参照は復元の根拠に寄せるか削る。
     cause:
       type: document
+  - id: F014
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 42
+    anchor: "## 4. 入力"
+    quote: "## 4. 入力"
+    message: T-01 の受領情報と S-04 の入力にある「止まった実行の位置」が入力表になく、前段の承認済み構成案の確定条件にも含まれないため、入力表に行を追加して入手元（実行記録など）、必須となる条件、正本を示す。
+    message_ja: T-01 の受領情報と S-04 の入力にある「止まった実行の位置」が入力表になく、前段の承認済み構成案の確定条件にも含まれないため、入力表に行を追加して入手元（実行記録など）、必須となる条件、正本を示す。
+    cause:
+      type: document
 previous_findings:
-  shown: 12
-  restated: 12
+  shown: 13
+  restated: 13
   dropped: 0
 done_criteria:
   satisfied: 3

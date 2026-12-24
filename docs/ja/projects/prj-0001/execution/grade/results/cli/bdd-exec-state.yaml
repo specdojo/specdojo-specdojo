@@ -5,17 +5,18 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-23T18:53:44.086Z"
+score: 91
+graded_at: "2026-12-24T11:55:26.973Z"
 graded_by: sonnet-review-executor
 content_hash: 32ef770788e704073cdf32913aebc7ce065225d84e3be0941cb27a6c6ea4de87
 source_hashes:
   catalog-entry: 1d66dc7e81c9e325695fa79abf64829b9bdd74f606a910a8967fd6113c8d3f06
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -34,7 +35,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -82,8 +83,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -117,7 +118,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -142,6 +143,20 @@ findings:
       type: document
   - id: F003
     severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 17
+    anchor: キーの `task_id` は実行状態の一覧（`StateSnapshot.tasks`）のキーであり、型の項目ではない。
+    quote: キーの `task_id` は実行状態の一覧（`StateSnapshot.tasks`）のキーであり
+    message: >-
+      `StateSnapshot.tasks` には `src/exec/events.ts` の `foldEventsToState` が Schedule
+      の全ノード（マイルストーン・ゲートを含み、基本状態は未着手）を登録するため、「task ごと」という範囲との関係（task 以外の項目を実行状態として扱うか）を明記すること。
+    message_ja: >-
+      `StateSnapshot.tasks` には `src/exec/events.ts` の `foldEventsToState` が Schedule
+      の全ノード（マイルストーン・ゲートを含み、基本状態は未着手）を登録するため、「task ごと」という範囲との関係（task 以外の項目を実行状態として扱うか）を明記すること。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-cross-document-consistency
     line: 16
     anchor: >-
@@ -156,7 +171,7 @@ findings:
       などの意味を本書（`bdd-exec-state`）参照とするが、本書は timeline を含む一式を `cdsd-sharing` で扱うとして意味を定義していないため、定義する文書を一方に揃えること。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 66
@@ -166,12 +181,22 @@ findings:
     message_ja: キー項目 `id` の意味と一意性が説明されておらず、実行状態側の `task_id` との対応も読み取れないため、モデル定義の基礎として対応関係を補うこと。
     cause:
       type: document
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 2
+    anchor: "id: bdd-exec-state"
+    quote: "id: bdd-exec-state"
+    message: 完了条件のうちキー `id` の定義、実行状態の対象範囲、timeline の定義場所に不足があり、未充足としての明示もないため、本文を補うこと。
+    message_ja: 完了条件のうちキー `id` の定義、実行状態の対象範囲、timeline の定義場所に不足があり、未充足としての明示もないため、本文を補うこと。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 62
     anchor: 日付ではなく、プロジェクト開始日を 0 とする稼働日の数で表す。計算結果の一式（`CpmResult`）と着手候補の表示（`ReadyTaskView`）はこのノードから導くため、別のエンティティにしない。
-    quote: 着手候補の表示（`ReadyTaskView`）はこのノードから導く
+    quote: （`ReadyTaskView`）はこのノードから導くため、別のエンティティにしない
     message: >-
       `CpmResult` の `project_start_date` や `ReadyTaskView` の `fifo_rank`・`approach` などは `CpmNode`
       から導けないため、「このノードから導く」という記述を、別エンティティにしない実際の理由と対象外の範囲に直すこと。
@@ -180,7 +205,7 @@ findings:
       から導けないため、「このノードから導く」という記述を、別エンティティにしない実際の理由と対象外の範囲に直すこと。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 18
@@ -193,7 +218,7 @@ findings:
     message_ja: 型にある項目の一部（`refs`・`meta`、`schedule_file`・`tags` など）を注釈しない理由が説明から判断できないため、注釈する項目の選定方針を明記すること。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 13
@@ -204,17 +229,24 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 11
-  restated: 1
+  shown: 7
+  restated: 7
   dropped: 0
 done_criteria:
-  satisfied: 5
+  satisfied: 2
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-002:
+      - PO
+    DC-005:
+      - DEV
   detail_ref: bdd-exec-state-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-23T18:53:44.086Z"
+  recorded_at: "2026-12-24T11:55:26.973Z"
   method: grade
-  run_id: regrade-1224
+  run_id: regrade-1224d-00
   by: sonnet-review-executor
   content_hash: 32ef770788e704073cdf32913aebc7ce065225d84e3be0941cb27a6c6ea4de87
   refs:

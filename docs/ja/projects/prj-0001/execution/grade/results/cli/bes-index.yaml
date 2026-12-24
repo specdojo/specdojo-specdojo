@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bes-
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-23T18:59:43.875Z"
+score: 93
+graded_at: "2026-12-24T12:04:20.167Z"
 graded_by: sonnet-review-executor
 content_hash: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
 source_hashes:
   catalog-entry: 51795db9fc31f00ab60f73bc6350ac44fc2c0aea8c4e07905c4369e6eddafdeb
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cdfd-overview: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: de4b4c6c86a57ebd02cd04aa307de35c6fc92d21a154880916800c60d4053d88
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -27,7 +28,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -89,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -118,7 +119,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -157,7 +158,7 @@ findings:
     anchor: >-
       本書は、業務プロセス仕様（BPS）が受けるトリガー、イベント処理・メッセージング設計が扱う出来事の単位、テスト設計が網羅を確かめる発生条件の入口として使う。一行で発生境界を判定できない出来事は個別の業務イベント仕様（BES）へ詳細化し、受けた後の手順は
       BPS、判定の規則は業務ルール（BR）、状態の意味・遷移は状態定義に委ねる。
-    quote: 本書は、業務プロセス仕様（BPS）が受けるトリガー
+    quote: 本書は、業務プロセス仕様（BPS）が受けるトリガー、
     message: BPS 作成者・イベント設計者・QE が発生時点や出来事の単位を共有できないことで生じる業務上の問題と、本一覧によって防ぎたい取りこぼし・重複判断などの期待効果を、導入に具体的に記載してください。
     message_ja: BPS 作成者・イベント設計者・QE が発生時点や出来事の単位を共有できないことで生じる業務上の問題と、本一覧によって防ぎたい取りこぼし・重複判断などの期待効果を、導入に具体的に記載してください。
     cause:
@@ -205,6 +206,19 @@ findings:
   - id: F007
     severity: minor
     rule: vp-arc-conciseness
+    line: 71
+    anchor: >-
+      | `bes-cycle-arrived` | `P-14`「PDCA の各サイクルが到来した」 | サイクルの時期または条件が定められていない | 計画・実行・評価・改善のサイクルごとに、時期または条件に達した時点で成立する
+      | 詳細化なし。サイクルの種別ごとに、時期の定めによる到来と条件の成立による到来を別の場合として確かめる。自動運転では定時の起動 1 回を本行の到来 1 回として数え、定期実行定義の期日の到来（0 件以上）は本行の発生に数えない
+      | 対応あり。定時の起動を発行する主体は CDFD の未決事項 |
+    quote: 定期実行定義の期日の到来（0 件以上）は本行の発生に数えない
+    message: 定期実行定義の期日の到来を `bes-cycle-arrived` の発生に数えないという判断は「個別仕様への詳細化」の箇条書きで説明済みのため、本セルの言い直しはその章への参照に置き換えてください。
+    message_ja: 定期実行定義の期日の到来を `bes-cycle-arrived` の発生に数えないという判断は「個別仕様への詳細化」の箇条書きで説明済みのため、本セルの言い直しはその章への参照に置き換えてください。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-arc-conciseness
     line: 1
     anchor: "# 業務イベント一覧: SpecDojo"
     message: >-
@@ -213,7 +227,23 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:bes-index-sample）の 2.31 倍（9,065 字、sample は 3,922 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F008
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 73
+    anchor: >-
+      [[cdfd-overview|概念データフロー図（全体概要）]] の「プロセス領域」の全起点と照合し、全 18 行が 14 領域へ対応し、起点の欠落と ID の重複は 0
+      件である。残る留保と人の確認は「未決事項」に従う。この照合は BA の文書間照合であり、PO のスコープ承認・QE のテスト設計の確認を実施済みとする証跡ではない。
+    quote: 起点の欠落と ID の重複は 0 件である
+    message: >-
+      照合結果に ID の形式違反の有無、必須列の空欄の有無、`bes-task-ready-selected` との対応範囲と相互参照の一致がまとまって残っていないため、rulebook
+      の「検証と引き渡し」に沿ってそれぞれの結果を追記してください。
+    message_ja: >-
+      照合結果に ID の形式違反の有無、必須列の空欄の有無、`bes-task-ready-selected` との対応範囲と相互参照の一致がまとまって残っていないため、rulebook
+      の「検証と引き渡し」に沿ってそれぞれの結果を追記してください。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ops-release-readiness
     line: 91
@@ -226,8 +256,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 15
-  restated: 1
+  shown: 7
+  restated: 7
   dropped: 0
 done_criteria:
   satisfied: 4
@@ -238,16 +268,16 @@ size_metrics:
   sample: specdojo:bes-index-sample
   sample_characters: 3922
   sample_ratio: 2.31
-  previous_characters: 9276
-  growth_ratio: 0.98
+  previous_characters: 9065
+  growth_ratio: 1
   operations_characters: 1722
   operations_ratio: 0.19
 evidence_baseline:
-  recorded_at: "2026-12-23T18:59:43.875Z"
+  recorded_at: "2026-12-24T12:04:20.167Z"
   method: grade
-  run_id: regrade-1224
+  run_id: regrade-1224d-00
   by: sonnet-review-executor
   content_hash: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
   refs:
     - path: cli:src/specdojo.ts
-      hash: b857639e8718568e969d52cf04a4cf6e225339e26947b9dfbc5fc5885ebc7dab
+      hash: e4c4943d733070741835d5caec62637b813fa734fc4bd4964a3856c3c608af03

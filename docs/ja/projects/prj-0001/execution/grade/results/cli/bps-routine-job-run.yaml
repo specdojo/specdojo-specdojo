@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bps-
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-12-23T19:18:49.993Z"
+score: 90
+graded_at: "2026-12-24T12:16:32.889Z"
 graded_by: sonnet-review-executor
 content_hash: ef8742eda8691bb65f82bd713f8d1d6e8d80b66a30a6b721efb5fb1328e10f9d
 source_hashes:
   catalog-entry: e49c5799232348937191a1c3ace7687dbad496670475c3347806e4efcc943623
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 764a94bcbe78da3cb73482bc782a543bed1744588055be2364afb519b9a9dce6
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -35,7 +36,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -86,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -191,12 +192,26 @@ findings:
       type: document
   - id: F005
     severity: minor
+    rule: vp-qe-done-criteria
+    line: 52
+    anchor: "## 6. 出力"
+    quote: "## 6. 出力"
+    message: >-
+      完了条件のうち、出力の正確な記述（DC-001）は `E-01` の起票と `E-03`
+      の変更要求が出力にないため、受入条件との対応（DC-004）は既存定義の変更経路と例外ごとの確認記録がないため、満たされていない。出力の行と受入観点の行を補うべきである。
+    message_ja: >-
+      完了条件のうち、出力の正確な記述（DC-001）は `E-01` の起票と `E-03`
+      の変更要求が出力にないため、受入条件との対応（DC-004）は既存定義の変更経路と例外ごとの確認記録がないため、満たされていない。出力の行と受入観点の行を補うべきである。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
     rule: vp-qe-verifiability
     line: 76
     anchor: >-
       | 差戻し                     | 手順の未整備、型への不適合、名簿にない agent | 定義を確定せず差戻し理由を返し、例外ごとの再開先から確定する。名簿は変えない          |
       差戻し理由、稼働構成の変更要求 |
-    quote: 定義を確定せず差戻し理由を返し、例外ごとの再開先から確定する
+    quote: 手順の未整備、型への不適合、名簿にない agent
     message: >-
       受入観点の「差戻し」行が `E-01`〜`E-03` を一つにまとめている。`E-01`
       の登録簿への起票と、例外ごとの再開先（`S-01`・`S-04`・`S-03`）からの確定を判定する記録がない。例外ごとに行を分け、それぞれの確認可能な記録を示すべきである。
@@ -205,7 +220,7 @@ findings:
       の登録簿への起票と、例外ごとの再開先（`S-01`・`S-04`・`S-03`）からの確定を判定する記録がない。例外ごとに行を分け、それぞれの確認可能な記録を示すべきである。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 67
@@ -215,7 +230,7 @@ findings:
     message_ja: 既存のジョブ定義を変更する条件付き経路（新しい定義を作らず入力を追加し、定期実行定義の担当と手動で実行する参加者へ変更を知らせる）を確かめる受入観点の行がなく、引き渡しと連絡が済んだかを判定できない。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 47
@@ -224,7 +239,7 @@ findings:
       条件と順序が実行前に確定し入力から結果が一意に決まる部分を手順、観測結果の解釈や次の行動の決定を判断として分け、手順は runner の直接実行、判断は agent への委譲に割り当てる。register 系・schedule
       系への要求を含む処理は、要求先と対象の指定を入力に、要求の結果を成功条件に含める | 手順と判断の区分、runner の直接実行か agent への委譲かの別、既存の定義の変更か新規作成かが決まっている |
       `E-01`         |
-    quote: 手順の要旨と成功条件、既存のジョブ定義
+    quote: "| 起案者、PM | 手順の要旨と成功条件、既存のジョブ定義"
     message: >-
       `S-01`（と本文49行目の `S-03`）の担当が「起案者、PM」の二者で、どちらが完了を判断するのかが定まらない。rulebook の記述ガイドの処理（1つのステップには1つの責任主体）に合わせ、起案と PM
       の確定をステップに分けるか、完了を判断する主体を1つにすべきである。
@@ -233,7 +248,24 @@ findings:
       の確定をステップに分けるか、完了を判断する主体を1つにすべきである。
     cause:
       type: document
-  - id: F008
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 64
+    anchor: >-
+      | `E-02`  | `S-04`         | 型の書式に合わない、識別規則が空になる、または手順が判断の記述に含まれている | 当該ジョブ定義の確定 | PM         |
+      不適合の項目を差戻し理由として起案者へ返す                                             | 不適合を直した定義で `S-04`
+      から再開する                                                     |
+    quote: 不適合を直した定義で `S-04` から再開する
+    message: >-
+      `E-02` は「手順が判断の記述に含まれている」場合も `S-04` から再開するとしているが、手順と判断の分け直しは `S-01` の活動であり、手順の入口がなければ `E-01` に当たる。この条件の再開先は `S-01`
+      にすべきである。
+    message_ja: >-
+      `E-02` は「手順が判断の記述に含まれている」場合も `S-04` から再開するとしているが、手順と判断の分け直しは `S-01` の活動であり、手順の入口がなければ `E-01` に当たる。この条件の再開先は `S-01`
+      にすべきである。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ux-user-flow
     line: 30
@@ -241,18 +273,23 @@ findings:
       -
       同じ処理を担う既存のジョブ定義があるかを確認できる。ある場合は新しい定義を作らず、条件の差を入力の追加として既存の定義の変更で扱い、その定義を参照する定期実行定義と手動実行の呼出条件を確認して、必須入力・値域・識別規則の変更が及ぶ参照の更新を
       [[bps-routine-required|定期実行定義]] の担当へ引き渡し、手動で実行する参加者へは PM が変更点を直接伝える。
-    quote: ある場合は新しい定義を作らず、条件の差を入力の追加として
+    quote: 同じ処理を担う既存のジョブ定義があるかを確認できる
     message: 前提条件の項目に、既存の定義を変更する扱い、参照の確認、定期実行定義の担当への引き渡し、参加者への連絡という処理が詰め込まれ、処理と出力の章からはたどれない。前提条件は確認できるかの判定と不成立時の扱いに絞り、変更時の作業と引き渡しは処理のステップと出力へ移すべきである。
     message_ja: 前提条件の項目に、既存の定義を変更する扱い、参照の確認、定期実行定義の担当への引き渡し、参加者への連絡という処理が詰め込まれ、処理と出力の章からはたどれない。前提条件は確認できるかの判定と不成立時の扱いに絞り、変更時の作業と引き渡しは処理のステップと出力へ移すべきである。
     cause:
       type: document
 previous_findings:
-  shown: 4
-  restated: 4
+  shown: 8
+  restated: 8
   dropped: 0
 done_criteria:
-  satisfied: 5
+  satisfied: 3
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
   detail_ref: bps-routine-job-run-grade-criteria
 size_metrics:
   characters: 4520

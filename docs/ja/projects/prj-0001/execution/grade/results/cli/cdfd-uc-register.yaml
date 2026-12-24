@@ -4,25 +4,26 @@ document: cdfd-uc-register
 path: ../specdojo-cli/docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-register.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 90
-graded_at: "2026-12-23T18:49:38.134Z"
+graded_at: "2026-12-24T11:50:34.242Z"
 graded_by: sonnet-review-executor
-content_hash: 10803107db459db6a5e12d526f811ba369be0b6891eefa9e1c3e2fb051209953
+content_hash: 71a327d84ec89fa4c3411c3f7dd51a1fcf80d944bbeede321a547fc74bcf87ff
 source_hashes:
   catalog-entry: c4cb3ae12718b6c9b753ec7430e5ae495224a3e25c9ba22bad43b0490e7cadb8
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdfd-exec-cycle: 24f5370c9af88ec0c882cce5a23bb9f2b3f337248395e11ead90019ed49b9297
+  dependency:cdfd-exec-cycle: a5e21e405c3b87ef08f1746817429c31f1be927f0279ab0516f4f853be7c8a3a
   dependency:cdfd-overview: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7ccbac43e7a4e8f3ece027fdb1ec8b1c6c89a22b966aa6821569374e65ea1408
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -34,16 +35,16 @@ categories:
   usability:
     score: 75
   implementation:
-    score: 100
-  quality:
     score: 88
+  quality:
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -78,8 +79,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -87,8 +88,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -111,8 +112,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-agent-boundary:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-document-structure:
     level: 4
     score: 100
@@ -121,11 +122,29 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 11
+  major: 0
+  minor: 17
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 36
+    anchor: >-
+      | 2〜3 | 実行サイクル（P-07・P-11。P-08 は別途要求時） | P-07 の対応内容・result・統合差分・検証結果を P-11
+      で個票の完了条件と照合し、人間が確定した完了・決定の記録を登録簿へ返す。`review` から `done`・`decided` への遷移は人間が担う。例外として、統合後の自動レビューを使う実行の todo・issue
+      では、レビューが完了可能と判定し、機械的な条件を満たすときだけ runner が `done` へ遷移させる（[[stsd-register-entry\|登録項目の STSD]]）。 |
+      [[cdfd-exec-cycle\|実行サイクル]] 第 3.1〜3.4 節・第 5〜6 章。検証失敗・差し戻しは第 5.4 節・第 8.1 節 |
+    quote: 例外として、統合後の自動レビューを使う実行の todo・issue では
+    message: >-
+      runner が todo・issue を完了にする例外を確定事項として記すが、その経路をどの人間の承認に基づかせるかは bps-register-response の U-01
+      で未決のため、未決であることと影響範囲を示す必要がある。
+    message_ja: >-
+      runner が todo・issue を完了にする例外を確定事項として記すが、その経路をどの人間の承認に基づかせるかは bps-register-response の U-01
+      で未決のため、未決であることと影響範囲を示す必要がある。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 12
@@ -146,7 +165,7 @@ findings:
       を区別し、実行記録の対象に合う正本へ参照を修正する必要がある。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 391
@@ -163,24 +182,6 @@ findings:
       本書は別途の成果物評価が不能な場合の戻り先を cdfd-exec-cycle
       第8.1節へ案内するが、docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md の E-08-01 は Schedule task
       の完了照合に必要な評価の失敗だけを対象としている。登録項目とは別途に要求した評価へ適用できる処置と参照箇所を示し、Schedule task の review 中断条件との適用範囲を区別する必要がある。
-    cause:
-      type: document
-  - id: F003
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 36
-    anchor: >-
-      | 2〜3 | 実行サイクル（P-07・P-11。P-08 は別途要求時） | P-07 の対応内容・result・統合差分・検証結果を P-11 で個票の完了条件と照合し、人間が確定した完了・決定の記録を登録簿へ返す。 |
-      [[cdfd-exec-cycle\|実行サイクル]] 第 3.1〜3.4 節・第 5〜6 章。検証失敗・差し戻しは第 5.4 節・第 8.1 節 |
-    quote: 人間が確定した完了・決定の記録を登録簿へ返す
-    message: >-
-      本書は完了・決定の記録を常に人間が確定したものとするが、docs/ja/product/010-business-specs/020-data-model/stsd-register-entry.md「5.1.
-      共通条件と審査・承認」は、統合後の review を有効にした AI Agent 実行では runner が todo・issue を T-11
-      で完了する例外を定めている。例外の適用を示すか、どちらの正本に合わせるかをそろえる必要がある。
-    message_ja: >-
-      本書は完了・決定の記録を常に人間が確定したものとするが、docs/ja/product/010-business-specs/020-data-model/stsd-register-entry.md「5.1.
-      共通条件と審査・承認」は、統合後の review を有効にした AI Agent 実行では runner が todo・issue を T-11
-      で完了する例外を定めている。例外の適用を示すか、どちらの正本に合わせるかをそろえる必要がある。
     cause:
       type: document
   - id: F004
@@ -199,6 +200,41 @@ findings:
       type: document
   - id: F005
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 36
+    anchor: >-
+      | 2〜3 | 実行サイクル（P-07・P-11。P-08 は別途要求時） | P-07 の対応内容・result・統合差分・検証結果を P-11
+      で個票の完了条件と照合し、人間が確定した完了・決定の記録を登録簿へ返す。`review` から `done`・`decided` への遷移は人間が担う。例外として、統合後の自動レビューを使う実行の todo・issue
+      では、レビューが完了可能と判定し、機械的な条件を満たすときだけ runner が `done` へ遷移させる（[[stsd-register-entry\|登録項目の STSD]]）。 |
+      [[cdfd-exec-cycle\|実行サイクル]] 第 3.1〜3.4 節・第 5〜6 章。検証失敗・差し戻しは第 5.4 節・第 8.1 節 |
+    quote: 機械的な条件を満たすときだけ runner が
+    message: >-
+      本書は runner が todo・issue を done にする例外を示すが、cdfd-exec-cycle.md の P-11-02 は完了確定を人間が判断し AI Agent
+      はこの判断を行わないと定めて例外を持たないため、どちらを正とするかをそろえるか、相違が未解消であることを示す必要がある。
+    message_ja: >-
+      本書は runner が todo・issue を done にする例外を示すが、cdfd-exec-cycle.md の P-11-02 は完了確定を人間が判断し AI Agent
+      はこの判断を行わないと定めて例外を持たないため、どちらを正とするかをそろえるか、相違が未解消であることを示す必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 30
+    anchor: >-
+      | 判断事項がある場合        | schedule 系            | P-09 進捗可視化報告       |
+      完了判断に用いる進捗報告の判断事項を渡し、対象範囲・時点の不足を補う。                                                                          |
+      [[cdfd-overview\|概念データフロー図（全体概要）]] |
+    quote: 完了判断に用いる進捗報告の判断事項を渡し
+    message: >-
+      本書は P-09 の判断事項を register 系の完了判断の材料とするが、cdfd-exec-cycle.md の 5.3 の注記は進捗報告の判断事項を Schedule task
+      の照合材料とし、登録項目の照合材料に含めていないため、登録項目に適用する条件を限定するか正本に合わせる必要がある。
+    message_ja: >-
+      本書は P-09 の判断事項を register 系の完了判断の材料とするが、cdfd-exec-cycle.md の 5.3 の注記は進捗報告の判断事項を Schedule task
+      の照合材料とし、登録項目の照合材料に含めていないため、登録項目に適用する条件を限定するか正本に合わせる必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-arc-conciseness
     line: 313
     anchor: >-
@@ -209,7 +245,7 @@ findings:
     message_ja: 保留は補完と承認を待ち、却下は理由を記録して実行せず再承認を要するという扱いを、P-02 の役割表から図の注記へそのまま言い直している。注記は共有ノードと委ねる範囲に絞り、この扱いは役割表への参照に置き換えられる。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 391
@@ -222,35 +258,49 @@ findings:
     message_ja: 登録項目の照合は grade を条件にしないという判断を、プロセス領域の導入文、データストア周辺の説明に続いて末尾の注記でも言い直しているため、1か所にまとめて他は削るか参照にできる。
     cause:
       type: document
-  - id: F007
+  - id: F009
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 16
+    anchor: >-
+      区分・領域 ID・名称・起点イベントは [[cdfd-overview|概念データフロー図（全体概要）]] の「プロセス領域」を正本とする。`C-01` の正常系は P-02 → P-07 → P-11 とし、epic
+      を計画へ展開する場合は P-04 と連携する。schedule 系は受け渡しに関係する領域だけを示し、実行サイクルは 3 系統が共用する一つの参加単位として扱い、内部の正本は [[cdfd-exec-cycle|実行サイクルの
+      CDFD]] とし、第 3.4 節で対象別の適用、第 5.1・5.3 節で通常の受け渡し、第 5.4 節・第 8.1 節で検証失敗・差し戻しの戻り先を確認する。登録項目の完了照合には
+      result・個票の対応内容・統合差分・検証結果を使い、grade の有無・鮮度を条件にしない。成果物の評価要求がある場合だけ別途 P-08 で評価する。
+    quote: 第 5.4 節・第 8.1 節で検証失敗・差し戻しの戻り先を確認する
+    message: 実行サイクルの参照節番号の案内（第3.4節、第5.4節・第8.1節など）は、実行サイクルの役割表の「参照先」欄と重複するため、導入文からは削って表の参照先にまとめられる。
+    message_ja: 実行サイクルの参照節番号の案内（第3.4節、第5.4節・第8.1節など）は、実行サイクルの役割表の「参照先」欄と重複するため、導入文からは削って表の参照先にまとめられる。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 概念データフロー図（登録簿起票から完了まで）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2 倍（9,180 字、sample は 4,600 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.03 倍（9,336 字、sample は 4,600 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2 倍（9,180 字、sample は 4,600 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.03 倍（9,336 字、sample は 4,600 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F008
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 36
+  - id: F011
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 54
     anchor: >-
-      | 2〜3 | 実行サイクル（P-07・P-11。P-08 は別途要求時） | P-07 の対応内容・result・統合差分・検証結果を P-11 で個票の完了条件と照合し、人間が確定した完了・決定の記録を登録簿へ返す。 |
-      [[cdfd-exec-cycle\|実行サイクル]] 第 3.1〜3.4 節・第 5〜6 章。検証失敗・差し戻しは第 5.4 節・第 8.1 節 |
-    quote: 人間が確定した完了・決定の記録を登録簿へ返す
-    message: 完了条件が求める review から close への遷移の担い手が本文になく、todo・issue の runner による自動完了の例外も示されないため、PO は人間が担う境界を承認できる形で確認できない。
-    message_ja: 完了条件が求める review から close への遷移の担い手が本文になく、todo・issue の runner による自動完了の例外も示されないため、PO は人間が担う境界を承認できる形で確認できない。
+      | 実行計画 / plan   | P-04・実行サイクル（P-07〜P-08・P-11）       | P-04 が対象・手順・完了条件を生成・補完し、実行サイクルへ渡す。P-02
+      に計画生成の責務を置かない。                                                                                           |
+    quote: P-04 が対象・手順・完了条件を生成・補完し、実行サイクルへ渡す
+    message: 実行計画は P-04 が生成し P-02 は生成しないとするが、P-04 は計画連携時だけの参加で 5.1 の正常系にも計画の入力がないため、epic を伴わない登録項目の実行計画をどの参加単位が用意するかを示す必要がある。
+    message_ja: 実行計画は P-04 が生成し P-02 は生成しないとするが、P-04 は計画連携時だけの参加で 5.1 の正常系にも計画の入力がないため、epic を伴わない登録項目の実行計画をどの参加単位が用意するかを示す必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 304
     anchor: 'exec_cycle -> register_def: "不足項目・保留や却下の理由" { class: flow_exec-cycle }'
-    quote: 不足項目・保留や却下の理由
+    quote: 'exec_cycle -> register_def: "不足項目・保留や却下の理由"'
     message: >-
       役割表と通常の図は保留・却下の理由を対応未開始の段階で P-02 が残すとしているのに、戻りの図は実行サイクルから P-02 へ返す情報としており、cdfd-exec-cycle.md
       の委譲事項にも該当がないため、実行後に保留・却下が生じる条件を示すか線のラベルを修正する必要がある。
@@ -259,7 +309,19 @@ findings:
       の委譲事項にも該当がないため、実行後に保留・却下が生じる条件を示すか線のラベルを修正する必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F013
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 52
+    anchor: >-
+      | 登録簿 / register | P-02・P-04・実行サイクル（P-07〜P-08・P-11） | P-02 が登録項目・承認判断・決定記録と保留・却下の理由を残し、承認済み対象を実行サイクルへ、epic と決定を
+      P-04 へ渡す。実行サイクルから対応内容と人間が確定した完了・決定の記録を受け取る。 |
+    quote: 実行サイクルから対応内容と人間が確定した完了・決定の記録を受け取る
+    message: データストアの表と 5.1 の文・図は登録簿へ返る完了・決定の記録を人間が確定したものに限るが、役割表は runner が done にする例外を認めているため、例外を含む表現にそろえる必要がある。
+    message_ja: データストアの表と 5.1 の文・図は登録簿へ返る完了・決定の記録を人間が確定したものに限るが、役割表は runner が done にする例外を認めているため、例外を含む表現にそろえる必要がある。
+    cause:
+      type: document
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 16
@@ -268,12 +330,12 @@ findings:
       を計画へ展開する場合は P-04 と連携する。schedule 系は受け渡しに関係する領域だけを示し、実行サイクルは 3 系統が共用する一つの参加単位として扱い、内部の正本は [[cdfd-exec-cycle|実行サイクルの
       CDFD]] とし、第 3.4 節で対象別の適用、第 5.1・5.3 節で通常の受け渡し、第 5.4 節・第 8.1 節で検証失敗・差し戻しの戻り先を確認する。登録項目の完了照合には
       result・個票の対応内容・統合差分・検証結果を使い、grade の有無・鮮度を条件にしない。成果物の評価要求がある場合だけ別途 P-08 で評価する。
-    quote: 第 3.4 節で対象別の適用、第 5.1・5.3 節で通常の受け渡し
+    quote: 第 5.1・5.3 節で通常の受け渡し
     message: 一つの段落に正本の参照、正常系の順序、条件付き連携、別文書の節番号の案内、照合材料、評価の条件が詰まり、「第 5.1・5.3 節」が本書の節とも読めるため、順序と委譲先の案内を分けて参照先の文書を明示する必要がある。
     message_ja: 一つの段落に正本の参照、正常系の順序、条件付き連携、別文書の節番号の案内、照合材料、評価の条件が詰まり、「第 5.1・5.3 節」が本書の節とも読めるため、順序と委譲先の案内を分けて参照先の文書を明示する必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F015
     severity: minor
     rule: vp-ux-user-flow
     line: 391
@@ -290,33 +352,55 @@ findings:
       中断に限定され、登録項目と別途に要求した評価をどこへ再提示するか判断できない。該当する要求の再発行・補完先を説明する節へ直接案内する必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F016
     severity: minor
     rule: vp-ux-language-consistency
     line: 148
     anchor: epic の計画展開が必要な場合は P-04 に決定記録を渡し、生成した track と実行計画を登録簿系と実行サイクルへ渡す。
-    quote: 実行計画を登録簿系と実行サイクルへ渡す
+    quote: 登録簿系と実行サイクルへ渡す
     message: 他の箇所で「register 系」と呼ぶ系統を「登録簿系」と表記しており、データストアの登録簿と紛れるため、「register 系」に統一する必要がある。
     message_ja: 他の箇所で「register 系」と呼ぶ系統を「登録簿系」と表記しており、データストアの登録簿と紛れるため、「register 系」に統一する必要がある。
     cause:
       type: document
+  - id: F017
+    severity: minor
+    rule: vp-ops-agent-boundary
+    line: 36
+    anchor: >-
+      | 2〜3 | 実行サイクル（P-07・P-11。P-08 は別途要求時） | P-07 の対応内容・result・統合差分・検証結果を P-11
+      で個票の完了条件と照合し、人間が確定した完了・決定の記録を登録簿へ返す。`review` から `done`・`decided` への遷移は人間が担う。例外として、統合後の自動レビューを使う実行の todo・issue
+      では、レビューが完了可能と判定し、機械的な条件を満たすときだけ runner が `done` へ遷移させる（[[stsd-register-entry\|登録項目の STSD]]）。 |
+      [[cdfd-exec-cycle\|実行サイクル]] 第 3.1〜3.4 節・第 5〜6 章。検証失敗・差し戻しは第 5.4 節・第 8.1 節 |
+    quote: レビューが完了可能と判定し
+    message: AI Agent の review 判定を条件に runner が完了にする経路を示すのに、有効化や結果の責任を担う人間が記されていないため、例外を認める人間の承認と説明責任の所在を示すか、未決であることを明記する必要がある。
+    message_ja: AI Agent の review 判定を条件に runner が完了にする経路を示すのに、有効化や結果の責任を担う人間が記されていないため、例外を認める人間の承認と説明責任の所在を示すか、未決であることを明記する必要がある。
+    cause:
+      type: document
 previous_findings:
-  shown: 4
-  restated: 3
+  shown: 11
+  restated: 9
   dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 4
   total: 4
-  unsatisfied:
-    DC-004:
-      - PO
   detail_ref: cdfd-uc-register-grade-criteria
 size_metrics:
-  characters: 9180
+  characters: 9336
   sample: specdojo:cdfd-uc-sample
   sample_characters: 4600
-  sample_ratio: 2
+  sample_ratio: 2.03
   previous_characters: 9180
-  growth_ratio: 1
+  growth_ratio: 1.02
   operations_characters: 0
   operations_ratio: 0
+evidence_baseline:
+  recorded_at: "2026-12-24T11:50:34.242Z"
+  method: grade
+  run_id: regrade-1224d-00
+  by: sonnet-review-executor
+  content_hash: 71a327d84ec89fa4c3411c3f7dd51a1fcf80d944bbeede321a547fc74bcf87ff
+  refs:
+    - path: cli:src/register/register.ts
+      hash: 796008cc63060789b04bac917138dafdc93ad5f043530b4ba89f7dfcc7e2a9b7
+    - path: cli:src/exec/run/register-mode.ts
+      hash: bc49969d1f4b1b24ab8c6a0dfe3cd497c30fa40fb3502ba9523f0909cbf0177f

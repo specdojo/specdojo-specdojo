@@ -2,12 +2,12 @@
 id: bdd-worktree-branch-grade-criteria
 document: bdd-worktree-branch
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-worktree-branch.yaml
-graded_at: "2026-12-23T18:56:11.462Z"
+graded_at: "2026-12-24T11:57:16.494Z"
 graded_by: sonnet-review-executor
-content_hash: 19b498480dcb7d236ccf4fb7b2e5055d206c1e4912da26bb94288ab2faa4284b
+content_hash: 6a642b07b8c9e109461a1184778b6265565c5c1cd0107aa7b7085fe8c1496262
 summary:
-  satisfied: 0
-  unsatisfied: 5
+  satisfied: 1
+  unsatisfied: 4
   total: 5
 criteria:
   - id: DC-001
@@ -16,32 +16,31 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 同期ブランチの routine が抜け、廃止済みの旧同期ブランチと実装より狭い push 範囲が定義されている。
+    reason: "`branch_kind` に `hotfix` と公開用ブランチの値がなく、`exec` ブランチを残す `branch-only` の例外も定義されていない。"
   - id: DC-002
     text: データスコープとエンティティ境界を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: unsatisfied
-    reason: 運用ブランチの範囲に廃止済みの種類を含み、routine と product 側のブランチを含むかの境界が定まらない。
+    status: satisfied
   - id: DC-003
     text: DB設計・システム設計の入力として参照できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: unsatisfied
-    reason: ブランチの種類とキーが実装と食い違い、設計の入力として参照できない。
+    reason: 運用ブランチのキーにリポジトリの識別がなく、設計の入力にすると別リポジトリの同名ブランチを区別できない。
   - id: DC-004
     text: データ検証ルール・制約が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: "`branch_name` の一意制約と `project_id` の条件が、複数リポジトリの構成で成り立たない。"
+    reason: "`branch_name` の `unique: true` がリポジトリをまたぐと成り立たず、分類できないブランチも残る。"
   - id: DC-005
     text: 実装（テーブル設計・モデル定義）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
     status: unsatisfied
-    reason: 運用ブランチのキーと種類の許容値を直さないと、モデル定義の基礎にできない。
+    reason: テーブル設計とモデル定義に必要な一意キーと `branch_kind` の許容値が確定していない。

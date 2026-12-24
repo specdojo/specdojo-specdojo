@@ -5,17 +5,18 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/010-data-flow/cdfd-over
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-21T23:55:57.787Z"
-graded_by: opus-review-executor
+score: 93
+graded_at: "2026-12-24T11:48:03.941Z"
+graded_by: sonnet-review-executor
 content_hash: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
 source_hashes:
   catalog-entry: 9980a72c6697855a479e22c08513a9796b08d40a428326047ce2d08d141a3142
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 68742f3d0a14fe8d66b95f6b8a7a22d2c02d0cf6b7e921530d2902cbe5b1ec31
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -34,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -82,8 +83,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -117,7 +118,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 13
   note: 1
 findings:
   - id: F001
@@ -169,7 +170,7 @@ findings:
     anchor: >-
       業務は 14 のプロセス領域を、プロジェクト構成の構築・管理、3 系統（register・schedule・routine）、3 系統が共用してタスクを実行・評価・完了する実行サイクル、文書の廃棄、および
       Orchestrator の 7 区分に整理し、主な担当は [[prj-0001:pm-roles|ロール一覧]] の Role code に統一する。
-    quote: 業務は 14 のプロセス領域を
+    quote: 業務は 14 のプロセス領域を、プロジェクト構成の構築・管理
     message: >-
       本書は14領域を定義していますが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-acceptance-criteria.yaml
       の冒頭コメントは「cdfd-overview.md の10プロセス領域を1受入対象とする」のままです。本書の誤りではないため note とし、カタログ側の記述を現行の領域構成に合わせることを勧めます。
@@ -179,6 +180,50 @@ findings:
     cause:
       type: document
   - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 636
+    anchor: 'orchestrator <- config: "運転設定" { class: read_flow }'
+    quote: 'orchestrator <- config: "運転設定"'
+    message: >-
+      cdfd-orchestrator.md 第4.1節と第5章は、Orchestrator が要求の決定で Kata / kata の agent 向け skill を直接読むと定めていますが、本書の 5.3
+      の図には稼働構成・登録簿・実行記録の線しかありません。Kata から Orchestrator への読む線を加えてください。
+    message_ja: >-
+      cdfd-orchestrator.md 第4.1節と第5章は、Orchestrator が要求の決定で Kata / kata の agent 向け skill を直接読むと定めていますが、本書の 5.3
+      の図には稼働構成・登録簿・実行記録の線しかありません。Kata から Orchestrator への読む線を加えてください。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 476
+    anchor: 'schedule_sys <- kata: "Kata・作成要件" { class: read_flow }'
+    quote: 'schedule_sys <- kata: "Kata・作成要件"'
+    message: >-
+      cdfd-schedule.md 第4.1節は P-09-02 が定期実行定義を読んで定期実行の予定を報告に載せると定めていますが、本書の図には定期実行定義から schedule 系への線がありません。5.2
+      の図に読む線を加えてください。
+    message_ja: >-
+      cdfd-schedule.md 第4.1節は P-09-02 が定期実行定義を読んで定期実行の予定を報告に載せると定めていますが、本書の図には定期実行定義から schedule 系への線がありません。5.2
+      の図に読む線を加えてください。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 279
+    anchor: 'register_sys <- exec_cycle: "Job 実行要求" { class: flow_exec-cycle }'
+    quote: 'register_sys <- exec_cycle: "Job 実行要求"'
+    message: >-
+      本書は実行サイクルから register 系と schedule 系へ Job の実行要求が渡ると描いていますが、cdfd-register.md と cdfd-schedule.md には Job
+      の記述がなく、cdfd-exec-cycle.md 第8.2節の両系への委譲にも Job の要求はありません。cdfd-routine.md 第8.2節の「Job
+      の実行要求（実行サイクル経由）」との関係を確かめ、線の意味を本書か詳細 CDFD でそろえてください。
+    message_ja: >-
+      本書は実行サイクルから register 系と schedule 系へ Job の実行要求が渡ると描いていますが、cdfd-register.md と cdfd-schedule.md には Job
+      の記述がなく、cdfd-exec-cycle.md 第8.2節の両系への委譲にも Job の要求はありません。cdfd-routine.md 第8.2節の「Job
+      の実行要求（実行サイクル経由）」との関係を確かめ、線の意味を本書か詳細 CDFD でそろえてください。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 651
@@ -194,7 +239,7 @@ findings:
       の代行）」を再掲しています。25行に承認条件を残し、この第2文は削除または同定義への短い参照にまとめることで、判断情報を失わず重複を減らしてください。
     cause:
       type: document
-  - id: F006
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 809
@@ -208,7 +253,7 @@ findings:
       は凡例の行を実際に使う種類だけに限っているため、この4行と、凡例の図の物理保管・物の流れの見本および class を削除してください。
     cause:
       type: document
-  - id: F007
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
     line: 818
@@ -220,7 +265,7 @@ findings:
     message_ja: D2 記法ルールに従うという記述は、同じ章の冒頭（681行）と重複しています。シーケンス図記法ルールへの参照だけを冒頭へ移し、この段落を削除してください。
     cause:
       type: document
-  - id: F008
+  - id: F011
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -231,7 +276,17 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.55 倍（20,504 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
       2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F009
+  - id: F012
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 463
+    anchor: 'project_config -> config: "稼働構成" { class: flow_project-config }'
+    quote: 'project_config -> config: "稼働構成"'
+    message: DC-001 が求めるデータストアの流れのうち、P-01・P-12 の登録簿と成果物カタログへの書き込み、P-13 の成果物カタログの更新が図で確認できないため、これらの線を追加してください。
+    message_ja: DC-001 が求めるデータストアの流れのうち、P-01・P-12 の登録簿と成果物カタログへの書き込み、P-13 の成果物カタログの更新が図で確認できないため、これらの線を追加してください。
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 111
@@ -245,7 +300,7 @@ findings:
       も持つため、「系統の関係を描く方式」を採ることと、グループ別 CDFD を併用する理由を一文で示してください。
     cause:
       type: document
-  - id: F010
+  - id: F014
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 791
@@ -260,28 +315,31 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 3
-  restated: 1
+  shown: 9
+  restated: 9
   dropped: 0
 done_criteria:
-  satisfied: 4
+  satisfied: 3
   total: 4
+  unsatisfied:
+    DC-001:
+      - BA
   detail_ref: cdfd-overview-grade-criteria
 size_metrics:
   characters: 20504
   sample: specdojo:cdfd-overview-sample
   sample_characters: 13227
   sample_ratio: 1.55
-  previous_characters: 20512
+  previous_characters: 20504
   growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0
 evidence_baseline:
-  recorded_at: "2026-12-21T23:55:57.787Z"
+  recorded_at: "2026-12-24T11:48:03.941Z"
   method: grade
-  run_id: deliv-r6-1222
-  by: opus-review-executor
+  run_id: regrade-1224d-00
+  by: sonnet-review-executor
   content_hash: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
   refs:
     - path: cli:src/specdojo.ts
-      hash: b857639e8718568e969d52cf04a4cf6e225339e26947b9dfbc5fc5885ebc7dab
+      hash: e4c4943d733070741835d5caec62637b813fa734fc4bd4964a3856c3c608af03

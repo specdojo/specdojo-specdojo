@@ -5,17 +5,18 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-21T22:18:46.694Z"
-graded_by: sol-review-executor
+score: 90
+graded_at: "2026-12-24T11:55:43.635Z"
+graded_by: sonnet-review-executor
 content_hash: 99a948ee91273b6e68ffb9145ec96ab39056bafa9dd863f2b961cca3e0e8dd3f
 source_hashes:
   catalog-entry: c9e1d2c8d9990781ebf57724e3fb3c4c93a1364820e343fd563869eee601964f
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -34,7 +35,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -85,8 +86,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -117,7 +118,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 11
   note: 0
 findings:
   - id: F001
@@ -210,6 +211,20 @@ findings:
       type: document
   - id: F007
     severity: minor
+    rule: vp-qe-verifiability
+    line: 100
+    anchor: "label: 終わっていない試行を、同じ task の新しい run が置き換えた"
+    quote: 終わっていない試行を、同じ task の新しい run が置き換えた
+    message: >-
+      `superseded` を「終わっていない試行」の置き換えと説明しているが、実装は `in_progress` に加えて中断記録済みの `blocked` の試行も置き換えるため、対象となる元の状態を
+      `in_progress`・`blocked` と明記する必要がある。
+    message_ja: >-
+      `superseded` を「終わっていない試行」の置き換えと説明しているが、実装は `in_progress` に加えて中断記録済みの `blocked` の試行も置き換えるため、対象となる元の状態を
+      `in_progress`・`blocked` と明記する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 74
     anchor: run の結果の記録。plan の Frontmatter から雛形を作り、executor の終了後に reporter と runner が実施根拠記録を根拠に記入する。executor は記入しない。
@@ -222,7 +237,35 @@ findings:
       `agentTask.agent` が認める reporter なしの単独実行を説明できないため、適用条件と例外を追記する必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 13
+    anchor: run（task を 1 回実行した単位）の指示の正本。成果物カタログの完了条件、登録簿の個票、grade の指摘から run の開始時に生成し、開始後は書き換えない。
+    quote: 成果物カタログの完了条件、登録簿の個票、grade の指摘から
+    message: >-
+      plan の生成元を成果物カタログの完了条件・個票・grade の指摘に限っているが、`origin: job` の plan は Job Definition から作る job run のものなので、生成元に Job
+      Definition を加える必要がある。
+    message_ja: >-
+      plan の生成元を成果物カタログの完了条件・個票・grade の指摘に限っているが、`origin: job` の plan は Job Definition から作る job run のものなので、生成元に Job
+      Definition を加える必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 66
+    anchor: 変更の許可範囲と、対象を漏れなく変更したか（target coverage）の確認の基準になる。
+    quote: 変更の許可範囲と、対象を漏れなく変更したか
+    message: >-
+      `targets` を「先頭が対象成果物、以降は参考資料」で変更の許可範囲の基準とする説明は、複数の成果物を対象にする cross-deliverable の作業と、commit
+      の範囲を作業ツリーの差分で決める登録簿起点の作業に当てはまらないため、適用する起点と例外を示す必要がある。
+    message_ja: >-
+      `targets` を「先頭が対象成果物、以降は参考資料」で変更の許可範囲の基準とする説明は、複数の成果物を対象にする cross-deliverable の作業と、commit
+      の範囲を作業ツリーの差分で決める登録簿起点の作業に当てはまらないため、適用する起点と例外を示す必要がある。
+    cause:
+      type: document
+  - id: F011
     severity: minor
     rule: vp-ops-operability
     line: 74
@@ -237,8 +280,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 16
-  restated: 0
+  shown: 8
+  restated: 8
   dropped: 0
 done_criteria:
   satisfied: 4
@@ -248,11 +291,11 @@ done_criteria:
       - BA
   detail_ref: bdd-exec-plan-result-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-21T22:18:46.694Z"
+  recorded_at: "2026-12-24T11:55:43.635Z"
   method: grade
-  run_id: deliv-r5-1222
-  by: sol-review-executor
+  run_id: regrade-1224d-00
+  by: sonnet-review-executor
   content_hash: 99a948ee91273b6e68ffb9145ec96ab39056bafa9dd863f2b961cca3e0e8dd3f
   refs:
     - path: cli:src/exec/plans-generation.ts
-      hash: 01e80cea2a97ac8cd5f63bc42f16fdb77bae9c4b6159d8ec2470a4b3ab5a5b97
+      hash: 077aa352cba0abf26dd10a46aafcb248cd5e4a09aaea9f0e697190277b0d5fb3

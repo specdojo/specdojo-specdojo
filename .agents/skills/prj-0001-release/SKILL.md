@@ -24,11 +24,21 @@ PJR-EPQ3 以降は、各項目が `CHANGELOG.md` を書かず、個票の対応�
 3. 各対象の個票の対応結果から、見出しの文言「CHANGELOG に書く事項」（連番付きで `### <n>.<m>. CHANGELOG に書く事項` のように書かれている）を探して集め、区分（追加・変更・不具合修正など）と行の文案を、CHANGELOG の `## [<版>] - <日付>` の節へまとめる。『なし』の項目は外す。`## [Unreleased]` に書かれていた行（旧方）もここへ取り込み、取り込んだ分は `## [Unreleased]` から消す。移行が要る版では、リリースノートと CHANGELOG の版の節の冒頭に上げ方を書く（0.18.x から上げるときは `npx @specdojo/update` を流す、など）。
 4. 漏れを確かめる。手順 2 の範囲について、register event の `close` 件数と集めた個票の件数を照合し、未確認の項目が残っていないかを確かめる。『なし』以外の文案がすべて手順 3 の節に取り込まれたことを確かめてから手順 5 へ進む。
 5. feature ブランチ（`feature/prj-0001/release-v<版>`）で `npm version <版> --no-git-tag-version --ignore-scripts` と、手順 3 の節を commit する。docs-lint・docs-site・update に変更があれば、その版も上げる（版を上げないと公開の対象に入らない）。
-6. そのブランチで `npm ci`（`packages/*` も）をしてから `npm run check:release` を流す。`npm run check` と同じ検査を、静的な検査は並べて（11 段で、docs-site の型検査 `docs-site:typecheck` を含む）、`npm test` は並列 4 で流す（PJR-5RAY）。`npm test` が unit と integration の両方を流すため、`npm run test:integration` は重ねて流さない。`npm audit --omit=dev --audit-level=high` も流し、公開の workflow の関門で止まらないことを先に確かめる（運用メモの「依存とコードのセキュリティ検査」）。文書の公開前の確認が要る場合は `npm run docs:build` を流す。
+6. そのブランチで `npm ci`（`packages/*` も）をしてから `npm run check:release` を流す。`npm run check` と同じ検査を、静的な検査は並べて（11 段で、docs-site の型検査 `docs-site:typecheck` を含む）、`npm test` は並列 4 で流す（PJR-5RAY）。`npm test` が unit と integration の両方を流すため、`npm run test:integration` は重ねて流さない。`npm audit --omit=dev --audit-level=high` も流し、公開の workflow の関門で止まらないことを先に確かめる（運用メモの「依存とコードのセキュリティ検査」）。文書の公開前の確認が要る場合は `npm run docs:build` を流す。push の前に、隣のリポジトリも自分の設定も無い複製で、`.github/workflows/ci.yml` と同じ段を流す（下の「GitHub と同じ条件での検査」）。手元の作業ツリーだけで通るテストがあるためである。
 7. `npm pack` した tarball を空のリポジトリに入れ、`init` と、その版で変えた機能（lefthook、名簿の雛形など）、`register add` と `exec run --register` を確かめる。WSL では「WSL の導入確認」に従う。
-8. feature ブランチを develop へ `--no-ff` で取り込み、PR の本文ファイル（例: `tmp/release-v<版>-pr.md`）を作って、`develop` の push（`npx specdojo guarded-push --project prj-0001 --dry-run` で範囲を示して承認後に送る）と、利用者向けの公開スクリプト実行コマンド（`node tools/release/publish.mjs --version <版> --body <PR本文ファイル>`、先に `--dry-run` で確認可）を利用者に渡す。
-9. 利用者が `develop` で、端末から `node tools/release/publish.mjs --version <版> --body <PR本文ファイル>` を流す（段ごとの確認は `--yes` で省略でき、途中で止まっても同じコマンドで再開できる）。スクリプトは PR 作成・必須 CI 待機（CodeQL 等の止めない扱いの確認を除く）・merge commit でのマージ・版を上げた package（`@specdojo/update` を含む）の軽量タグ作成と push・公開 workflow の完了待機・npm の承認の起動までを進める。利用者は npm の login（していないときだけ）と 2FA の操作だけを行う。`@specdojo/update` が対象のときは先に承認し、`latest` に反映されてからほかの package の承認へ進むため、別にタグを打ったり待ったりしない。承認を起動できないときはスクリプトがコマンドを表示して反映を待つので、別の端末か npmjs.com で 2FA を通して承認する（2FA を迂回する token では 401 になる）。
+8. feature ブランチを develop へ `--no-ff` で取り込み、PR の本文ファイル（例: `tmp/release-v<版>-pr.md`）を作って、`develop` の push（`npx specdojo guarded-push --project prj-0001 --dry-run` で範囲を示して承認後に送る）と、利用者向けの公開スクリプト実行コマンド（`node tools/release/publish.mjs --version <版> --phase merge --body <PR本文ファイル>` と、その後の `node tools/release/publish.mjs --version <版> --phase publish`。どちらも先に `--dry-run` で確認可）を利用者に渡す。
+9. 利用者が `develop` で、端末から次の 2 回に分けて流す。段ごとの確認は `--yes` で省略でき、途中で止まっても同じコマンドで再開できる。
+   - 前半 `node tools/release/publish.mjs --version <版> --phase merge --body <PR本文ファイル>`: PR 作成・必須 CI 待機（CodeQL 等の止めない扱いの確認を除く）・merge commit でのマージ・取り込んだ commit の `main` の検査の確認まで進む。タグは打たずに終わり、後半のコマンドを表示する。
+   - 後半 `node tools/release/publish.mjs --version <版> --phase publish`: 版を上げた package（`@specdojo/update` を含む）の軽量タグ作成と push・公開 workflow の完了待機・npm の承認の起動まで進む。
+   - `--phase` を省くと続けて最後まで進む。どの流し方でも、`main` の検査が失敗・取り消しのとき、または見つからないときは、タグを打たずに止まる。
+
+   利用者は npm の login（していないときだけ）と 2FA の操作だけを行う。`@specdojo/update` が対象のときは先に承認し、`latest` に反映されてからほかの package の承認へ進むため、別にタグを打ったり待ったりしない。承認を起動できないときはスクリプトがコマンドを表示して反映を待つので、別の端末か npmjs.com で 2FA を通して承認する（2FA を迂回する token では 401 になる）。
+
 10. スクリプトは npm の `latest` 反映・`provenance`・GitHub Pages の deploy 完了までを確かめて終了する。続いて npm から入れた版での導入を確かめ、リリースの todo を `register close` で close する。あわせて、`specdojo-specdojo` の依存（`devDependencies` の `specdojo`）を新しい版に上げる todo を `register add` で起票する。
+
+## GitHub と同じ条件での検査
+
+手順 6 で、`specdojo-cli` の公開の候補を、隣に `specdojo-specdojo` などが無い一時の場所へ `git clone` し、`env -i` で `PATH`・空の `HOME`・`CI=true`・Git の名前とメールだけを渡して流す。段は `.github/workflows/ci.yml` を読んで合わせる（`npm ci`、`packages/docs-lint` と `packages/docs-site` の `npm ci`、`build`、`typecheck`、`lint:ts`、`test:unit`、`test:integration`、`test:docs`、`validate:schema`）。
 
 ## WSL の導入確認
 

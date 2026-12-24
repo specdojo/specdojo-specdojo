@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:11:14Z"
   due_on: "2027-01-05"
+  block_reason: "executor reported incomplete: 試行を始める前に止めた。executor が PJR-PXTA の個票と同時に、突き合わせの段が済むまで読まないと定められた PJR-9NRN の個票を読み、1 回目の漏れと食い違いの具体例を知ったため、続けても比較が成り立たない。台帳・9 件・比較は未作成で、変更は PJR-PXTA の個票の対応結果（中断の記録）だけ。"
   depends_on:
     - PJR-THS2
 ---
@@ -25,6 +26,7 @@ specdojo:
 
 ## 2. 入力
 
+- **最初に守ること（着手の前に読む）**: 台帳と 9 件を書き終え、突き合わせて読む段まで済むまで、次のものを開かない・検索しない・表示しない。個票 PJR-9NRN・PJR-F5YD・PJR-K7E8・PJR-XDH9、ブランチ `feature/prj-0001/doc-trial-specdojo-itself`、`cli:docs/ja/product/`。登録簿のフォルダと `cli:docs/ja/` の全体を対象にした検索も、これらが混ざるため行わない。先に読むと 1 回目との比較が成り立たない（2026-12-24 の 1 回目の実行は、これで始める前に止めた）。
 - 2026-12-23 に indie が、年末年始に Claude の利用枠が増える間にまとめて進める作業として起票と実行を承認した。期限は 1/5。見つかった不具合の修正は、内容を indie に見せてから進める
 
 ## 3. 完了条件

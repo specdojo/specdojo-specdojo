@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-jqya-audit-rest-after-0200
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T22:20:07Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T02:11:42Z"
+  conclusion: 監査の指摘 No 11〜15・18・19 と、ロックの生存確認が 1 回の失敗で止まる件を直した。No 10 と No 11 の残りは 0.20.0 の後の候補、No 17 は文書に書き、No 20 は起きる条件が無い
   derived_from:
     - PJR-EWG0
 ---

@@ -17,14 +17,14 @@ specdojo:
   derived_from:
     - PJR-10A1
   commit_type: fix
-  commit_scope: grade
+  commit_scope: trace
 ---
 
-# PJR-FB0G trace touched の末尾の / と、採点の大きさの指標の章の数え違いを直す
+# PJR-FB0G trace touched が、末尾の / 付きの根拠の配下の変更を見落とすのを直す
 
 ## 1. 概要
 
-根拠を末尾の / 付きで書くと変更を見落とすことと、template の無い型で本体の章を運用の章に数えることを直す
+根拠を lib/ や ./lib と書くと、trace touched が配下の変更を警告しないことを直す。採点の大きさの指標は PJR-P0GT の決定に従い、変えない
 
 ## 2. 入力
 
@@ -34,8 +34,7 @@ specdojo:
 ## 3. 完了条件
 
 - 根拠（`evidence_refs`）のパスを `lib/` のように末尾の `/` 付きで書いても、`trace touched` がその配下の変更を警告する。末尾の `/` の有無で、根拠のハッシュと `trace stale` の結果は変わらない。
-- 採点の大きさの指標（`cli:src/grade/size-metrics.ts` の `resolveBodyHeadings`）で、template の無い型の必須の章（非機能要件の「測定・検証方法」など）を、文書の運用・検証の章として数えない。どこから本体の章を引くか（rulebook の本文の要件など）を決め、理由と、判断できないときの扱いを対応結果に書く。
-- 指標の直しで、今ある文書の判定がどう変わるかを、代表の 5 文書以上で前後を比べて対応結果に書く。本当に運用の章が大きい文書の指摘は残る。
+- 採点の大きさの指標（`cli:src/grade/size-metrics.ts`）は変えない。[[prj-0001:pjr-p0gt-size-metric-nfr-measurement]] で、数え方を変えないと決まっているため、この項目の範囲から外した。
 - 直す範囲の外で見つけたものは直さず、対応結果に挙げる。
 - 動きを変える所には再現するテストを先に足し、直す前に落ちて直した後に通ることを、対応結果に書く。
 - 動きの説明がある日本語の文書を直したら、対応する英語版も同じ箇所を訳し直し、`translated_from` を更新する。`index stale-translations` で古い翻訳が 0 件になる。

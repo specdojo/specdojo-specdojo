@@ -4,11 +4,11 @@ document: specdojo:command-reference-setup
 path: ../specdojo-cli/docs/ja/specdojo/references/command-reference-setup.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 87
-graded_at: "2026-12-24T23:00:31.478Z"
+verdict: pass
+score: 92
+graded_at: "2026-12-24T23:06:43.388Z"
 graded_by: sonnet-review-executor
-content_hash: 716ebaa86346bdf41fb83263a77f85adc7ad23db80d3fe3e8afb20d18b66baf2
+content_hash: 2ffc844bb77d6a875d8dcab987ab90fe57a3725fee460c26aa69e211f9e6b1f5
 source_hashes:
   authoring-standard: 5f4e949c95a96830c1cf3baf4ccfbfe8f8574851dfd35b6d7a7c1730ae9fa15a
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
@@ -21,13 +21,13 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 50
+    score: 88
   architecture:
     score: 100
   usability:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -89,11 +89,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -120,36 +120,16 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
+  major: 0
   minor: 11
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 442
-    anchor: >-
-      | `legacy-agent-settings-0-19` | 0.19.0 〜 | `.specdojo/exec-agent.yaml`
-      がある                                                                                                                                                                                                            
-      | 値を `.specdojo/exec-defaults.yaml` へ移して古いファイルを消す。`exec-strategy-*.yaml` の `rate_limit_policy` は `doctor` の `agent
-      settings`
-      の行に従う                                                                                                                                       
-      |
-    quote: "`legacy-agent-settings-0-19`"
-    message: >-
-      お知らせの一覧に `templates/notices/yaml-modeline-schema-url-0-19.yaml`（0.19.0 〜、相対の schema modeline が残る場合に公開 URL
-      へ移す。`CHANGELOG.md` でも案内）がなく、配布している定義と一致しないため、当てはまる条件とすることの行を追加してください。
-    message_ja: >-
-      お知らせの一覧に `templates/notices/yaml-modeline-schema-url-0-19.yaml`（0.19.0 〜、相対の schema modeline が残る場合に公開 URL
-      へ移す。`CHANGELOG.md` でも案内）がなく、配布している定義と一致しないため、当てはまる条件とすることの行を追加してください。
-    cause:
-      type: document
-  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 257
     anchor: scaffold は `--force` でもこの移行を自動実行しません。`init` が作ったままの `.markdownlint.yaml` だけは、
-    quote: scaffold は `--force` でもこの移行を自動実行しません。
+    quote: "`init` が作ったままの `.markdownlint.yaml` だけは、"
     message: >-
       作ったままの `.markdownlint.yaml` を `.markdownlintrc` へ置き換える扱いを、`config init`、`.prettierrc` の保持の説明、生成設定の説明、移行手順の後の 4
       か所で言い直しているため、1 か所にまとめて他は参照にしてください。
@@ -158,7 +138,7 @@ findings:
       か所で言い直しているため、1 か所にまとめて他は参照にしてください。
     cause:
       type: document
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 50
@@ -172,29 +152,29 @@ findings:
     message_ja: 「provider を復元しました」は変更履歴の記述で、リファレンスの利用には要らないため、現在の指定方法と利用条件の参照先だけに縮めてください。
     cause:
       type: document
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 505
+    line: 506
     anchor: >-
       また、ベースイメージ `mcr.microsoft.com/devcontainers/typescript-node:22` にはシステムの bubblewrap が含まれています。Codex は PATH 上の
       `bwrap` を同梱版より優先しますが、システム版では Docker が保護する `/proc` の mount に失敗したときに Codex の回避処理が働かず、sandbox を開始できません（`bwrap: Can't
       mount proc on /proc: Operation not permitted` で止まります。システム版のエラー文が Codex の想定する `/newroot/proc` と異なるためです）。このため
       `codex` provider の post-create 処理は、`bubblewrap` package が導入済みの場合に限って削除し、Codex 同梱の bwrap
       を使わせます。削除に失敗した場合は警告を表示して残りの post-create 処理を続けます。
-    quote: ベースイメージ `mcr.microsoft.com/devcontainers/typescript-node:22` にはシステムの
+    quote: システム版のエラー文が Codex の想定する `/newroot/proc` と異なるためです
     message: bubblewrap の失敗の仕組みとエラー文の差異まで説明しているため、削除する条件と利用者への影響だけを残し、背景は常時稼働ホスト運用ガイドへの参照にしてください。
     message_ja: bubblewrap の失敗の仕組みとエラー文の差異まで説明しているため、削除する条件と利用者への影響だけを残し、背景は常時稼働ホスト運用ガイドへの参照にしてください。
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 28
     anchor: >-
       | `config scaffold` | provider、レビュー観点の差分、VS Code ワークスペース、Git hook、GitHub Actions の workflow、Slidev を個別に配置する |
       `specdojo config scaffold --slidev`         |
-    quote: provider、レビュー観点の差分、VS Code ワークスペース
+    quote: レビュー観点の差分、VS Code ワークスペース
     message: >-
       「レビュー観点の差分」を配置する指定の `—viewpoints`（対象は `—project` か `current_project`）がどこにも書かれていないため、`config scaffold`
       の節にオプションと出力先を追記してください。
@@ -203,35 +183,35 @@ findings:
       の節にオプションと出力先を追記してください。
     cause:
       type: document
-  - id: F006
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 442
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 71
     anchor: >-
-      | `legacy-agent-settings-0-19` | 0.19.0 〜 | `.specdojo/exec-agent.yaml`
-      がある                                                                                                                                                                                                            
-      | 値を `.specdojo/exec-defaults.yaml` へ移して古いファイルを消す。`exec-strategy-*.yaml` の `rate_limit_policy` は `doctor` の `agent
-      settings`
-      の行に従う                                                                                                                                       
-      |
-    quote: "`legacy-agent-settings-0-19`"
-    message: 移行のお知らせの一覧から `yaml-modeline-schema-url-0-19` が漏れており、利用者が必要な移行を見落とすため、行を追加してください。
-    message_ja: 移行のお知らせの一覧から `yaml-modeline-schema-url-0-19` が漏れており、利用者が必要な移行を見落とすため、行を追加してください。
+      | `--slidev`                     | Slidev 本体と kata 用の整形・検査設定を追加する                                                 
+      | `full` の場合だけ追加                             |
+    quote: "`full` の場合だけ追加"
+    message: >-
+      `—slidev` の既定値の `full` が `—catalog full` と `—devcontainer-preset full` のどちらか判定できないため、`—devcontainer-preset full`
+      の場合と明記し、次の行の `—no-slidev` の説明も合わせてください。
+    message_ja: >-
+      `—slidev` の既定値の `full` が `—catalog full` と `—devcontainer-preset full` のどちらか判定できないため、`—devcontainer-preset full`
+      の場合と明記し、次の行の `—no-slidev` の説明も合わせてください。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 28
     anchor: >-
       | `config scaffold` | provider、レビュー観点の差分、VS Code ワークスペース、Git hook、GitHub Actions の workflow、Slidev を個別に配置する |
       `specdojo config scaffold --slidev`         |
-    quote: provider、レビュー観点の差分、VS Code ワークスペース
+    quote: レビュー観点の差分、VS Code ワークスペース
     message: "`config scaffold` の `—viewpoints` が名前も使い方も記載されていないため、追記してください。"
     message_ja: "`config scaffold` の `—viewpoints` が名前も使い方も記載されていないため、追記してください。"
     cause:
       type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-ux-readability
     line: 271
@@ -250,12 +230,12 @@ findings:
       も）を示します。無いファイルは通常数えませんが、残す判断の後で原本や手元が変わったものは理由と見直し方を添えて知らせます（本書の「意図して残す差分」）。終了コードは変えません。各 project
       の受信箱（`generated/pjr-inbox.md` と同じ判定）に未仕分けの項目があるときは、`[!!] inbox <project-id>` の 1 行で件数と読み方を示します。0 件の project
       は出さず、終了コードも変えません。
-    quote: "`doctor` は、Node.js（`engines` の版）"
+    quote: agent の CLI は、`package.json` の script が
     message: "`doctor` の説明が、確認対象、合否、お知らせ、配った写し、受信箱を 1 段落に詰め込んで判定を読み取りにくいため、確認項目と必須・警告の区別を表か箇条書きに分けてください。"
     message_ja: "`doctor` の説明が、確認対象、合否、お知らせ、配った写し、受信箱を 1 段落に詰め込んで判定を読み取りにくいため、確認項目と必須・警告の区別を表か箇条書きに分けてください。"
     cause:
       type: document
-  - id: F009
+  - id: F008
     severity: minor
     rule: vp-ux-user-flow
     line: 20
@@ -265,7 +245,7 @@ findings:
     message_ja: 章名が「init / config / project」なのに `doctor` と `kata` も同じ章の配下にあるため、章名に含めるか章を分けてください。
     cause:
       type: document
-  - id: F010
+  - id: F009
     severity: minor
     rule: vp-ux-user-flow
     line: 109
@@ -277,17 +257,17 @@ findings:
     message_ja: "`config scaffold —provider` の指定と配る skill の説明が `config init` の節にあるため、`config scaffold` の節へ移してください。"
     cause:
       type: document
-  - id: F011
+  - id: F010
     severity: minor
     rule: vp-ux-user-flow
-    line: 563
+    line: 564
     anchor: "| エージェント設定    | [exec設定ガイド](../guides/exec-config-guide.md) |"
-    quote: "[exec設定ガイド](../guides/exec-config-guide.md)"
+    quote: "| エージェント設定"
     message: 導入では運用の判断と手順を「関連ガイド」から引くと案内していますが、本文で参照する型の活用ガイド、オーケストレーター運用ガイド、常時稼働ホスト運用ガイドが表にないため、追加してください。
     message_ja: 導入では運用の判断と手順を「関連ガイド」から引くと案内していますが、本文で参照する型の活用ガイド、オーケストレーター運用ガイド、常時稼働ホスト運用ガイドが表にないため、追加してください。
     cause:
       type: document
-  - id: F012
+  - id: F011
     severity: minor
     rule: vp-ux-language-consistency
     line: 297
@@ -300,23 +280,13 @@ findings:
     message_ja: 同じ対象を「型（Kata）」「型」「kata」と混ぜて呼んでいるため、コマンド名を除く呼び方を 1 つに統一してください。
     cause:
       type: document
-  - id: F013
-    severity: minor
-    rule: vp-ops-operability
-    line: 442
-    anchor: >-
-      | `legacy-agent-settings-0-19` | 0.19.0 〜 | `.specdojo/exec-agent.yaml`
-      がある                                                                                                                                                                                                            
-      | 値を `.specdojo/exec-defaults.yaml` へ移して古いファイルを消す。`exec-strategy-*.yaml` の `rate_limit_policy` は `doctor` の `agent
-      settings`
-      の行に従う                                                                                                                                       
-      |
-    quote: "`legacy-agent-settings-0-19`"
-    message: 版上げ後の運用で参照するお知らせの一覧に schema modeline の移行がなく、人が行う作業だと分からないため、`migrate-schema-modelines.js` を使う手順の行を追加してください。
-    message_ja: 版上げ後の運用で参照するお知らせの一覧に schema modeline の移行がなく、人が行う作業だと分からないため、`migrate-schema-modelines.js` を使う手順の行を追加してください。
-    cause:
-      type: document
+previous_findings:
+  shown: 13
+  restated: 10
+  dropped: 0
 size_metrics:
-  characters: 35875
+  characters: 36153
+  previous_characters: 35875
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -46,16 +46,44 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                   |
+| --- | -------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 控えを使う統合は 3 か所（プロジェクト・プロダクト・grade の worktree） |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 再現するテストを先に足した                                             |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 許可されなかった検査は「申し送り」に書いた                             |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 置き場: 控えを `<Git の共通ディレクトリ>/specdojo/merge-staged/<作業ツリーごとの名前>/<ID>/staged.patch` に置く。戻し終えたら消す。何も stage していないときは何も作らない。
+- 止まる所: `exec worktree merge` と runner の統合、プロダクトの統合、grade の worktree の統合は、ほかの検査より先に控えの残りを見る。残っていれば、index もブランチも変えずに止まる。複数リポジトリの事前検査でも同じ案内を出し、どのリポジトリも統合しない。
+- 取り違えの防止: 控えのフォルダーは既存のロックと同じ形で、持ち主と heartbeat を持つ。持ち主が動いている控えと、別の作業ツリーの控えでは止まらない。別のホストやコンテナの控えは heartbeat だけで判断する。
+- 案内: 途中の merge の見分け方（`MERGE_HEAD`）、merge の終え方（`git merge --continue`）、控えの確かめ方と戻し方を日英で示す。変更を捨てるコマンドは示さない。`git merge --abort` も、落ちた後の変更を失うことがあるため示さない。
+- 記録: register の `block_reason` は通常 200 字で切られるため、この案内は切らずに残す。途中の merge が残ると wait の commit が失敗しうるため、案内は先に標準エラーにも出す。
+- 統合の後に控えを戻せなかったときも、同じ案内を出す。
+- 控えは Git に直接書かせる形に変えた。以前は UTF-8 として読み書きしており、ほかの文字コードの内容が壊れうるためである。
+
+主な変更は `cli:src/exec/merge-staged-changes.ts` にあり、呼び出し側は `cli:src/exec/worktree-ops-merge.ts`・`cli:src/exec/repo-integration.ts`・`cli:src/exec/grade-worktree.ts`・`cli:src/exec/run/register-finalize.ts`、文は `cli:src/exec/messages/` の日英の表である。文書は [[specdojo:exec-worktree-guide|exec worktree運用ガイド]] に「stage の控えが残って止まった場合」を足し、[[specdojo:exec-operation-guide|exec運用ガイド]] から参照した。英語版も訳し、`translated_from` を更新した。
+
+### 5.2. テスト
+
+- 子プロセスで統合を始め、途中で SIGKILL する再現テストを、呼び出し側に 4 件先に足した。直す前は 4 件とも落ちた。merge の前に落ちた場合は、控えに気づかずに統合が進んだ。merge の途中で落ちた場合は、途中の merge があることだけを示し、控えの場所は出なかった。直した後は 4 件とも通った。
+- 案内の手順どおりに戻すと元の index に戻り、統合を続けられることも、同じテストで確かめた。
+- `cli:tests/src/exec/merge-staged-changes.integration.test.ts` で、動いている run、別のホスト、linked worktree、控えの作りかけ、戻せない場合を確かめた。register の実行を通すテストで、案内の全文が残ることも確かめた。
+- `tests/src/exec` と `tests/src/grade` は、3,438 件が通り、3 件が skip だった。
+
+### 5.3. CHANGELOG に書く事項
+
+- 修正: 統合の途中で runner が落ちると、利用者が stage していた内容の控えの場所が分からなくなる問題。控えを Git の共通ディレクトリの下に置き、残っているときは次の統合を始める前に止まって、控えの場所と戻し方を示す。
+
+### 5.4. 申し送り
+
+- `index stale-translations` は sandbox で許可されず、流していない。変えた 2 文書は、`source_hash` が今の日本語版の SHA-256 と一致することを確かめた。全体が 0 件であることは、オーケストレーターが確かめる。
+- 以前の版が OS の一時ディレクトリに残した控え（`specdojo-merge-index-*`）は、見つける対象にしていない。
+- git が merge の結果を index に書いてから `MERGE_HEAD` を作るまでの間に落ちると、途中の merge は残っていないと案内される。この場合は手順の `git diff --cached` に見覚えのない変更が出る。コードからの推定で、再現はしていない。
+- 作業用の `tmp/pjr-sqkv/edit.py`（未使用）は、削除が許可されず残っている。commit の対象には入らない。
 
 ## 6. 関連ドキュメント
 
-- 元の指摘と案: [[prj-0001:pjr-jqya-audit-rest-guard]] の No 10 の案 1
+- 元の指摘と案: [[prj-0001:pjr-jqya-audit-rest-after-0200]] の No 10 の案 1

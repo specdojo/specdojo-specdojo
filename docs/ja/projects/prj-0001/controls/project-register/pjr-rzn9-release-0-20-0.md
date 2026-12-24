@@ -62,6 +62,14 @@ specdojo:
 - `specdojo` と、0.19.2 の後に変わった `packages/docs-lint`・`packages/docs-site`・`packages/update` の版を上げる（保護された設定）。
 - Windows の実機での確かめは流していない（PJR-GPHK）。
 
+### 版を上げた後の確かめ（2026-12-24）
+
+indie の承認を得て、版（specdojo 0.20.0、docs-lint 0.9.0、docs-site 0.13.0、update 0.1.2）、`validate:history-links` の `--allow-empty`、オーケストレーターの本文と `specdojo-onboarding` の「3 問」への直し、変更履歴の「Windows の実機では未確認」を反映した（cli `b774bb8`）。cli の `develop` へ取り込んだ（`2d49cc8`）。
+
+- 版を上げた後の `npm run check:release`・`docs:build`・`npm audit` は成功。その後に直した導入の skill は、関係するテスト 168 件で確かめた。
+- `develop` から固めた版を空のリポジトリに入れ、英語と日本語で `init`・`register add`・`exec run --register`（本物の agent）が通った。
+- PR の本文は `cli:tmp/release-v0.20.0-pr.md`。変更履歴の日付は 2026-12-24 とし、公開日が変われば直す。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

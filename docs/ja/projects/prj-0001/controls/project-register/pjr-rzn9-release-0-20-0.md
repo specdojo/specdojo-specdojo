@@ -40,7 +40,7 @@ specdojo:
 | 2   | 公開前の検査と、固めた版での導入を確かめる        | orchestrator | done | 対応結果に書いた。版を上げた後に流し直す                                            |
 | 3   | 版を上げ、英語版のブランチを `develop` へ取り込む | orchestrator | done | indie が 2026-12-24 に承認。cli develop の 2d49cc8                                  |
 | 4   | push・PR・公開                                    | indie        | done | PR #9。2026-12-24 に npm へ公開                                                     |
-| 5   | 公開した版を確かめ、依存を上げる todo を起票する  | orchestrator | open | -                                                                                   |
+| 5   | 公開した版を確かめ、依存を上げる todo を起票する  | orchestrator | done | 公開した版を確かめ、PJR-5T5A を起票した                                             |
 
 ## 5. 対応結果
 

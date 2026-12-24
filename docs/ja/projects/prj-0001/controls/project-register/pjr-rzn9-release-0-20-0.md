@@ -39,7 +39,7 @@ specdojo:
 | 1   | 変更履歴を集めて 0.20.0 の節を書く                | orchestrator | done | cli の feature/prj-0001/release-v0.20.0 の commit 1fedd23。見出しは未リリースのまま |
 | 2   | 公開前の検査と、固めた版での導入を確かめる        | orchestrator | done | 対応結果に書いた。版を上げた後に流し直す                                            |
 | 3   | 版を上げ、英語版のブランチを `develop` へ取り込む | orchestrator | done | indie が 2026-12-24 に承認。cli develop の 2d49cc8                                  |
-| 4   | push・PR・公開                                    | indie        | open | -                                                                                   |
+| 4   | push・PR・公開                                    | indie        | done | PR #9。2026-12-24 に npm へ公開                                                     |
 | 5   | 公開した版を確かめ、依存を上げる todo を起票する  | orchestrator | open | -                                                                                   |
 
 ## 5. 対応結果

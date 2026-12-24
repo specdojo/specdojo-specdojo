@@ -4,11 +4,11 @@ document: bps-task-selection-preparation
 path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 88
-graded_at: "2026-12-24T12:22:36.043Z"
+verdict: pass
+score: 89
+graded_at: "2026-12-24T23:48:39.389Z"
 graded_by: sonnet-review-executor
-content_hash: 145557da68321ed83ecabc0b44ab1b6d5270479ddc33fe83c02838e1193b3778
+content_hash: a38da4dfd591ffd7de3691469a590f8e6a2ca6c88d23b50543aaab8966dfd6d7
 source_hashes:
   catalog-entry: 9d2413bdf85b02e2c655874561c72c16608d06d78658798804a3380778160701
   deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
@@ -29,13 +29,13 @@ categories:
   business:
     score: 83
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
     score: 88
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 88
 viewpoints:
@@ -67,8 +67,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -79,8 +79,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -122,8 +122,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 11
+  major: 0
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -132,10 +132,10 @@ findings:
     line: 49
     anchor: >-
       | `S-01`      | `P-07-01`     | PM（自動実行は runner） | 実行指示、タスク・担当・依存、タスクの現在状態、登録項目 |
-      明示された対象はそのまま特定する。範囲の指示では、着手可能な候補を schedule 系は担当・実行区分・mode で、register 系は filter
-      で絞り込み、[[br-task-selection-strategy\|タスク選択戦略]] の順位で指示された件数だけ対象を確定する | 対象が 1
+      明示された対象はそのまま特定する。範囲の指示では、schedule 系は着手可能な候補を担当・実行区分・mode で絞り込み、[[br-task-selection-strategy\|タスク選択戦略]]
+      の順位で選ぶ。register 系は filter で絞り込み、登録項目の ID の昇順で選ぶ。どちらも指示された件数だけ対象を確定する | 対象が 1
       件ずつ特定されている。範囲の指示では選んだ対象が実行記録に残っている              | `E-03`         |
-    quote: 指示された件数だけ対象を確定する
+    quote: 範囲の指示では選んだ対象が実行記録に残っている
     message: 候補がない場合や job 系の処理の対象なし・記録済みの非起動を、どのステップで判定してどこで終えるかが処理表にありません。`S-01` などに分岐条件と終了先（非起動の記録）を示してください。
     message_ja: 候補がない場合や job 系の処理の対象なし・記録済みの非起動を、どのステップで判定してどこで終えるかが処理表にありません。`S-01` などに分岐条件と終了先（非起動の記録）を示してください。
     cause:
@@ -158,7 +158,7 @@ findings:
     line: 54
     anchor: >-
       | `S-06`      | `P-07-01`     | runner                  | 受入済みタスク                                           |
-      状態を追跡する実行では、着手を記録する。状態を追跡しない単発の実行では記録しない                                                                                                                                                 
+      状態を追跡する実行では、着手を記録する。状態を追跡しない単発の実行では記録しない                                                                                                                                                                                                  
       | 状態を追跡する実行では、着手の記録と実行主体を確認できる。受入済みタスクが遂行へ渡っている | -              |
     quote: 状態を追跡しない単発の実行では記録しない
     message: >-
@@ -170,26 +170,6 @@ findings:
     cause:
       type: document
   - id: F004
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 49
-    anchor: >-
-      | `S-01`      | `P-07-01`     | PM（自動実行は runner） | 実行指示、タスク・担当・依存、タスクの現在状態、登録項目 |
-      明示された対象はそのまま特定する。範囲の指示では、着手可能な候補を schedule 系は担当・実行区分・mode で、register 系は filter
-      で絞り込み、[[br-task-selection-strategy\|タスク選択戦略]] の順位で指示された件数だけ対象を確定する | 対象が 1
-      件ずつ特定されている。範囲の指示では選んだ対象が実行記録に残っている              | `E-03`         |
-    quote: register 系は filter で絞り込み
-    message: >-
-      `S-01` は register 系の候補にも [[br-task-selection-strategy|タスク選択戦略]] の順位を適用しますが、br-task-selection-strategy は適用範囲を
-      Schedule のタスクに限り「登録簿（register）の個票や定期実行定義（routine）の選択」を対象外としています。register
-      系の順位の根拠を分けて示すか未決事項に置き、検証観点の「範囲指示の選択」もそろえてください。
-    message_ja: >-
-      `S-01` は register 系の候補にも [[br-task-selection-strategy|タスク選択戦略]] の順位を適用しますが、br-task-selection-strategy は適用範囲を
-      Schedule のタスクに限り「登録簿（register）の個票や定期実行定義（routine）の選択」を対象外としています。register
-      系の順位の根拠を分けて示すか未決事項に置き、検証観点の「範囲指示の選択」もそろえてください。
-    cause:
-      type: document
-  - id: F005
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 21
@@ -197,7 +177,7 @@ findings:
       | `T-01`      | 実行指示された（`bes-task-execution-requested`）       | 人（PM、owner ロール）、Orchestrator、または計画を持つ系統 |
       指示の対象（タスク、登録項目、ジョブと入力、または実行計画）、起点の系統、mode、実行方式、状態追跡の有無、busy 時の扱い | 対象を一つ以上特定できる                           |
       開始しない。指示者へ対象の特定を求める |
-    quote: 指示の対象（タスク、登録項目、ジョブと入力、または実行計画）
+    quote: 状態追跡の有無、busy 時の扱い
     message: >-
       bes-index は `bes-task-execution-requested` の受領情報を「指示の対象または範囲、起点の系統、指示者、指示時点」と定めていますが、T-01
       の受領情報には「指示者」と「指示時点」がありません。E-02・E-03 と不受理の記録の返却先は指示者なので、T-01 の受領情報に「指示者」と「指示時点」を加えてください。
@@ -206,21 +186,34 @@ findings:
       の受領情報には「指示者」と「指示時点」がありません。E-02・E-03 と不受理の記録の返却先は指示者なので、T-01 の受領情報に「指示者」と「指示時点」を加えてください。
     cause:
       type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 53
     anchor: >-
       | `S-05`      | `P-07-01`     | PM（自動実行は runner） | 実行計画、実行既定値、指示の実行方式                     |
-      作業場所を、現在の作業ツリーか、対象ごとに隔離した作業ツリーかに決める。指示に方式がなければ実行既定値に従う                                                                                                                     
+      作業場所を、現在の作業ツリーか、対象ごとに隔離した作業ツリーかに決める。指示に方式がなければ実行既定値に従う                                                                                                                                                                      
       | 隔離方法が確定し、隔離する場合は作業場所を用意できる                                       | `E-04`         |
-    quote: 隔離する場合は作業場所を用意できる
+    quote: 隔離方法が確定し、隔離する場合は作業場所を用意できる
     message: >-
       bps-parallel-isolation-work は作業場所の用意の正本を同書とし（`T-02` で実行受入から受け取る。失敗の停止範囲は当該タスク）、本書は用意を定めないとしていますが、本書は `S-05` の完了条件と
       `E-04`（停止範囲は指示全体）で用意とその失敗を定めています。用意を同書へ委ねて対象外と後続処理に示すか、境界と停止範囲を両書でそろえてください。
     message_ja: >-
       bps-parallel-isolation-work は作業場所の用意の正本を同書とし（`T-02` で実行受入から受け取る。失敗の停止範囲は当該タスク）、本書は用意を定めないとしていますが、本書は `S-05` の完了条件と
       `E-04`（停止範囲は指示全体）で用意とその失敗を定めています。用意を同書へ委ねて対象外と後続処理に示すか、境界と停止範囲を両書でそろえてください。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 22
+    anchor: >-
+      | `T-02`      | 対象を選ぶ範囲を示して実行指示された（同上の範囲指定） | 人（PM）、Orchestrator、定期実行                           | 範囲（Schedule
+      全体・track、または登録簿の filter の種類・優先度・状態）と件数                                          | 範囲が Schedule（track）または登録簿として存在する
+      | 開始しない。指示者へ範囲の訂正を求める |
+    quote: 範囲（Schedule 全体・track、または登録簿の filter の種類・優先度・状態）と件数
+    message: T-02 の受領情報は範囲と件数だけで、`S-01` が範囲の指示で使う mode と、タスク選択戦略が入力とする明示指定の選択戦略がありません。T-02 の受領情報に mode と選択戦略（任意）を加えてください。
+    message_ja: T-02 の受領情報は範囲と件数だけで、`S-01` が範囲の指示で使う mode と、タスク選択戦略が入力とする明示指定の選択戦略がありません。T-02 の受領情報に mode と選択戦略（任意）を加えてください。
     cause:
       type: document
   - id: F007
@@ -228,8 +221,8 @@ findings:
     rule: vp-qe-done-criteria
     line: 87
     anchor: >-
-      | 例外（`E-01`〜`E-04`） | 各例外の検出条件を 1 つずつ満たす                        | 着手を記録せず、例外の表の処置と再開条件のとおりになる        | 不受理の記録、実行記録
-      |
+      | 例外（`E-01`〜`E-04`） | 各例外の検出条件を 1 つずつ満たす                        |
+      着手を記録せず、例外の表の処置と再開条件のとおりになる                             | 不受理の記録、実行記録 |
     quote: 各例外の検出条件を 1 つずつ満たす
     message: 完了条件の「テストシナリオ設計・受入条件との対応が確認できること」に対し、例外 E-01〜E-04 が受入観点の1行にまとめられ、例外ごとの対応を確認できません。例外ごとの行に分けて充足させてください。
     message_ja: 完了条件の「テストシナリオ設計・受入条件との対応が確認できること」に対し、例外 E-01〜E-04 が受入観点の1行にまとめられ、例外ごとの対応を確認できません。例外ごとの行に分けて充足させてください。
@@ -240,8 +233,8 @@ findings:
     rule: vp-qe-verifiability
     line: 87
     anchor: >-
-      | 例外（`E-01`〜`E-04`） | 各例外の検出条件を 1 つずつ満たす                        | 着手を記録せず、例外の表の処置と再開条件のとおりになる        | 不受理の記録、実行記録
-      |
+      | 例外（`E-01`〜`E-04`） | 各例外の検出条件を 1 つずつ満たす                        |
+      着手を記録せず、例外の表の処置と再開条件のとおりになる                             | 不受理の記録、実行記録 |
     quote: 着手を記録せず、例外の表の処置と再開条件のとおりになる
     message: >-
       検証・受入観点の例外の行は E-01〜E-04 を1行にまとめ、期待する成果を「例外の表の処置と再開条件のとおり」としているため、E-04 の三つの扱いや E-01 で独立した対象の受入を続けることを pass / fail
@@ -258,7 +251,7 @@ findings:
     anchor: >-
       | 非起動の記録           | 指示者、Orchestrator         | 範囲の指示で候補がない、または job 系の処理の対象なし・記録済みの結果を返したことを確認できる |
       実行記録                    | なし（次の指示を待つ）               |
-    quote: 範囲の指示で候補がない、または job 系の処理の対象なし
+    quote: job 系の処理の対象なし・記録済みの結果を返したことを確認できる
     message: >-
       E-04 で「着手せずに終える」とき（job 系の busy によるスキップを含み、cdfd-exec-cycle の E-07-07
       は要求元へ返すとしています）に要求元へ返す成果が出力の表にありません。非起動の記録の確定条件に busy でのスキップを含めるか、出力の行を加えてください。
@@ -300,7 +293,7 @@ findings:
       | _UNDECIDED_: register 系の実行計画を作るプロセス。CDFD は schedule 系を `P-04-03`、Job 計画を `P-07-01` に置くが、register 系は定めていない。runner
       は開始時に生成する（`docs/ja/specdojo/guides/exec-operation-guide.md` の「plan生成」） | 概要、`S-02`         | 生成は対象外とし、`S-02`
       は生成済みの計画を特定する |
-    quote: "`docs/ja/specdojo/guides/exec-operation-guide.md`"
+    quote: "`docs/ja/specdojo/guides/exec-operation-guide.md` の「plan生成」"
     message: >-
       未決事項では exec 運用ガイドを `docs/ja/specdojo/guides/exec-operation-guide.md` のパスで参照していますが、15行目では
       `[[specdojo:exec-operation-guide|exec運用ガイド]]` の wikilink で参照しています。同じ文書の参照を wikilink に揃えてください。
@@ -310,8 +303,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 9
-  restated: 9
+  shown: 12
+  restated: 11
   dropped: 0
 done_criteria:
   satisfied: 3
@@ -323,11 +316,11 @@ done_criteria:
       - QE
   detail_ref: bps-task-selection-preparation-grade-criteria
 size_metrics:
-  characters: 5648
+  characters: 5700
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.48
+  sample_ratio: 1.49
   previous_characters: 5648
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 448
   operations_ratio: 0.08

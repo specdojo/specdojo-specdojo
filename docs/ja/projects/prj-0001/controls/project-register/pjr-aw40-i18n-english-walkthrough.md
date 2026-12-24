@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-aw40-i18n-english-walkthrough
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:04:08Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T03:15:12Z"
+  conclusion: 英語の設定で README と Quick Start の手順を最後まで流せ、画面と生成物に日本語が出ない。英訳 466 件はすべて最新で、日本語の混入を見つける検査を足した
   derived_from:
     - PJR-CYHR
   depends_on:
@@ -158,6 +160,23 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 3. `npm run lint:fm` と `lint:md` が利用者のリポジトリに無い件を、別の項目として起票するかを決める。日英の rulebook を同じ形で直す必要がある。
 4. 消す許可が無く、一時ファイルが残っている。`cli:tmp/walk/`、`cli:dist/`、`/tmp/aw40-ws/` を消す（どれも git の管理外）。
 5. `schedule strategy generate` が `unknown format "date" ignored` を 6 行出す（日本語の設定でも同じ）。読み手を迷わせるので、別の項目で扱うかを決める。
+
+### オーケストレーターが流した英語の通し（2026-12-24、cli `d5f5b4c`）
+
+`npm pack` で固めた版を空のリポジトリに入れ、`LANG=en_US.UTF-8` で流した。コマンドは続けて流したので、読む時間と考える時間は含まない。
+
+| 段                                                               | 始めてからの時間 | 結果                                                                        |
+| ---------------------------------------------------------------- | ---------------: | --------------------------------------------------------------------------- |
+| `npm install --save-dev`                                         |             3 秒 | 成功                                                                        |
+| `init --yes --kata-locale en --exec --provider claude`           |             4 秒 | 成功。画面と作ったファイルに日本語なし（agent と skill の本文を除く）       |
+| `register add`（完了条件つき、`--commit`）                       |             5 秒 | 成功。個票は英語                                                            |
+| `exec plan`                                                      |             5 秒 | 成功。計画書の最後の 1 行に「共通規約」が残る                               |
+| `exec run --worktree`（claude-executor と claude-reporter）      |            40 秒 | 成功。成果物・result・commit は英語                                         |
+| `register close`・`build`・`exec validate`・`orchestrator brief` |                - | 成功。`exec plan` だけを流したときの run のフォルダに、欠落の `WARN` が出る |
+
+`exec plan` の最後の行の「共通規約」は、統合した版（`e393f2a`）で英語になった。同じ版で `prj-overview` を実物の agent（sonnet-review-executor）に採点させた。`catalog_path` を設定してカタログを作った後に成功し、画面・判定・指摘 24 件・完了条件の理由に日本語は無かった。
+
+- `catalog_path` が無いと、採点は `catalog_path is required for deliverable grading` で止まる。何を書けばよいかの例は示さない。
 
 ## 6. 関連ドキュメント
 

@@ -1,0 +1,67 @@
+---
+specdojo:
+  id: prj-0001:pjr-rzn9-release-0-20-0
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: high
+  owner: DEV
+  registered_at: "2026-12-24T03:16:20Z"
+---
+
+# PJR-RZN9 0.20.0 をリリースする
+
+## 1. 概要
+
+英語でも使えるようにした 0.20.0 を公開する。英語版のブランチの確かめ、変更履歴、公開前の検査、公開後の確かめまでを扱う
+
+## 2. 入力
+
+- 0.19.3 は出さず、0.20.0 を英語版のリリースとする（indie、2026-12-24）
+- 公開の期限は決まっていない。push・版の更新・公開は indie の承認の後に行う
+
+## 3. 完了条件
+
+- `CHANGELOG.md` に 0.20.0 の節があり、0.19.2 の後に close した項目の「CHANGELOG に書く事項」がすべて入っている。
+- 公開の候補で `npm run check:release` と `npm run docs:build` が通り、`npm audit --omit=dev --audit-level=high` の指摘が無い。
+- `npm pack` した版を空のリポジトリに入れ、英語と日本語のそれぞれで、`init`・`register add`・`exec run --register` が通る。
+- 版の更新（`specdojo` と、変更のあった `packages/*`）と push・PR・公開は、indie の承認を得てから行う。
+- 公開の後に npm から入れた版で導入を確かめ、`specdojo-specdojo` の依存を上げる todo を起票する。
+
+## 4. 作業内容
+
+| No  | 作業                                              | 担当         | 状態 | メモ                                                                                |
+| --- | ------------------------------------------------- | ------------ | ---- | ----------------------------------------------------------------------------------- |
+| 1   | 変更履歴を集めて 0.20.0 の節を書く                | orchestrator | done | cli の feature/prj-0001/release-v0.20.0 の commit 1fedd23。見出しは未リリースのまま |
+| 2   | 公開前の検査と、固めた版での導入を確かめる        | orchestrator | done | 対応結果に書いた。版を上げた後に流し直す                                            |
+| 3   | 版を上げ、英語版のブランチを `develop` へ取り込む | orchestrator | open | 保護された設定のため indie の承認が要る                                             |
+| 4   | push・PR・公開                                    | indie        | open | -                                                                                   |
+| 5   | 公開した版を確かめ、依存を上げる todo を起票する  | orchestrator | open | -                                                                                   |
+
+## 5. 対応結果
+
+### 公開前の確かめ（2026-12-24）
+
+対象は cli の `feature/v0.20.0-i18n` の `e393f2a` に変更履歴を足した `feature/prj-0001/release-v0.20.0`（`1fedd23`）。版の番号は 0.19.2 のままで、上げた後に検査を流し直す。
+
+| 確かめ                                      | 結果                                                           |
+| ------------------------------------------- | -------------------------------------------------------------- |
+| `npm run check:release`                     | 成功。静的な検査 10 件、テスト 8,791 件が通った（5 件は skip） |
+| `npm run docs:build`                        | 成功                                                           |
+| `npm audit --omit=dev --audit-level=high`   | 指摘 0 件。開発用の依存に moderate が 1 件ある                 |
+| 英語の設定での導入から実行・close・採点まで | 成功。結果は PJR-AW40                                          |
+| 日本語（既定）の設定での導入から実行まで    | 成功                                                           |
+| 変更履歴の漏れ                              | close した項目と照合し、PJR-AW40 の分を足した                  |
+
+### 公開の前に残ること
+
+- `specdojo` と、0.19.2 の後に変わった `packages/docs-lint`・`packages/docs-site`・`packages/update` の版を上げる（保護された設定）。
+- Windows の実機での確かめは流していない（PJR-GPHK）。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

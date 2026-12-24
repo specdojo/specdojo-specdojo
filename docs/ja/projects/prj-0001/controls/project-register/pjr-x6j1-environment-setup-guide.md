@@ -51,15 +51,43 @@ Git・Node.js・agent の CLI・Dev Container CLI などの入れ方がクイッ
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                                            |
+| --- | -------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 公式の手順、`doctor` の検査、クイックスタートを参照する文書を確かめ、移すものと残すものを分けた |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 新しいガイドとクイックスタート、参照元、サイドバー、README を日英で直した。テストの変更は無い   |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 整形と markdownlint は通過。ほかの lint と単体テストは親の検証で確かめる                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:docs/ja/specdojo/guides/environment-setup-guide.md` と英語版を作った。環境の選び方、macOS・Linux・WSL・Windows（Git Bash）・Dev Container の章、共通の設定と確かめ（Git の名前とメール、agent の CLI とログイン、`doctor`）からなる。
+- クイックスタートガイドの「前提」を、最低要件の要約と新しいガイドへの参照に縮めた。
+- クイックスタートから移したもの: OS ごとの導入の表、Git の名前とメール、agent の CLI の導入とログイン、長いパス（Git と Windows の設定）と `core.autocrlf` の設定、WSL で `/mnt/c` を避ける理由。
+- クイックスタートに残したもの: `init` のオプションとコンテナ・tmux への入り方、`.gitattributes`、`cmd.exe` と `bash.exe` での起動、sandbox の確かめ、clone 先を浅くする案内と実行記録のパスの目安。
+- 参照を合わせたもの: plan/result ライフサイクルガイド、常時稼働ホスト運用ガイド、CLI コマンドリファレンス（導入と設定）の関連ガイド。全体概要ガイド・型の入口・日英の文書の入口・文書サイトのサイドバー・`README.md`・`README.ja.md` に新しいガイドを載せた。
+- 公式の手順は、Claude Code・WSL・Dev Container CLI のページを 2026-12-25 に読み直し、入力のコマンドと合うことを確かめた。npm 12 で Claude Code の導入が途中で終わる件も公式のページにあったため、直し方へのリンクを足した。
+
+### 5.2. 確かめたこと
+
+- 変えた文書とサイドバーに Prettier を流した。変えた Markdown の全件で markdownlint の違反は無かった。
+- `index stale-translations` は、467 件のうち古いもの 0 件だった。
+- 新しいガイドの手順は、どの環境でも上から通して実機で確かめていない。ガイドにもそう書いた。`doctor` は、Linux のコンテナの中で specdojo 0.20.0 で流し、最後の行が書いたとおりになることを確かめた。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: 変更
+- 文案: 環境ごとの前準備（Git・Node.js・agent の CLI・tmux・Docker・Dev Container CLI の導入と確かめ）を、新しい「環境の準備ガイド」に分けました。macOS・Linux・WSL・Windows（Git Bash）・Dev Container の章を上から順に進めると、`npx specdojo init` を流せる状態になります。Quick Start ガイドの「前提」は、最低要件の要約とこのガイドへの参照に縮めました（PJR-X6J1）。
+
+### 5.4. 申し送り
+
+- `doctor` と `init` の案内から新しいガイドを指すとよい所（変えていない）: `src/doctor/doctor.ts` の `installHint` と Node.js・agent の CLI・Dev Container CLI の不足の案内、`src/shared/messages/` の `agentCli.install`・`doctor.install.*`、`src/init/messages/` の `environment.doctor`。`[NG]` があるときに、`docsSiteUrl("guides/environment-setup-guide", locale)` を最後に 1 行出す形がよい。
+- `init` は tmux 込みの Dev Container で `npx specdojo doctor --devcontainer --tmux` を案内するが、この検査はホストの tmux が無いと `[NG]` になる。配布するスクリプトは tmux をコンテナの中で動かすため、ホストの tmux は要らない。`src/init/environment.ts` の `doctorFlags` か `doctor` の判定を直すとよい。
+- `README.md` のリンク先（`docs.specdojo.org` の新しいガイド）は、文書サイトを公開するまで開けない。README を npm で出す前に、サイトを公開する。
+- サイドバーは `packages/docs-site` にあるため、利用リポジトリの文書サイトに載せるには `@specdojo/docs-site` の公開が要る。
+- クイックスタートガイド（日本語）の `status` は `ready` のまま変えていない。本文を変えたため、見直しと採点が要る。
+- 保護された設定の変更は無い。
+- `docs:build` と採点は、統合の後にオーケストレーターが確かめる。
 
 ## 6. 関連ドキュメント
 

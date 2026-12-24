@@ -48,15 +48,75 @@ docs/en に置いた project が、履歴の検査・文書サイト・grade の
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                          |
+| --- | -------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 3 か所の決め打ちと、ほかの固定箇所を調べた                                    |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 3 か所、テスト 3 ファイル、文書 3 組を直した                                  |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 全件のテストは親の検証、`docs:build` は統合の後にオーケストレーターが確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 直した動き
+
+| 箇所                                                                                                                                                    | 直した後の動き                                                                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 履歴ファイルのリンクの検査（`cli:packages/docs-lint/src/validate-history-links.ts`）                                                                    | glob を省略すると、`docs/ja/projects/` の下に加えて、設定の各 `base_path` の下を検査する。リポジトリの最上位や外を指す `base_path` は対象にしない                                                |
+| 文書サイトの採点結果（`cli:packages/docs-site/.vitepress/grade-records.ts`）                                                                            | `docs/ja/projects/` の下に加えて、各 `base_path` の下の `execution_path` から探す                                                                                                                |
+| `grade` の対象の選び方（`cli:src/grade/target-discovery.ts`、`cli:src/grade/targets.ts`、`cli:src/grade/run.ts`、新しい `cli:src/grade/kata-paths.ts`） | `base_path` が `docs/<locale>/projects/` の下なら、型と `--rulebook-changed` の rulebook を `docs/<locale>/specdojo/` から先に探し、無ければ `docs/ja/specdojo/` から探す。同じ型は 1 つだけ選ぶ |
+
+- `docs/ja/projects/` の下は、設定に無い project も今までどおり対象にする。設定が無い・読めないとき、glob を明示したときの動きも変えていない。
+- `grade` の成果物は、もともとカタログ（`base_path` の下の `catalog_path`）から選んでいたため、変更は要らなかった。テストだけを足した。
+- `grade run --kata` は `target-discovery.ts` と別に名前を解決するため、選ぶ文書がずれないよう `run.ts` にも project を渡した。
+- 型は project の下ではなく `docs/<locale>/specdojo/` にあるため、`base_path` の言語の階層から置き場を決めた。`kata_locale` は使わない。
+
+### 5.2. テスト
+
+直す前に、足したテストのうち 9 件が落ちた（履歴の検査 2 件、文書サイト 2 件、`grade` 5 件）。直した後はすべて通った。今までの動きを守る確かめは、直す前から通っている。
+
+- `cli:tests/packages/docs-lint/history-links-targets.test.ts`（新規）
+- `cli:tests/packages/docs-site/grade-records.test.ts`
+- `cli:tests/src/grade/discovery-base-path.test.ts`（新規）
+
+どれも、`docs/ja` と `docs/en` の project が 1 つの設定に並ぶ場合を含む。
+
+### 5.3. 文書
+
+次の 3 組を日英とも直し、英語版の `translated_from` を更新した。
+
+- `orchestrator-operation-guide.md`: 使う言語の違う人が 1 つの project で働くときの進め方を足した。
+- `specdojo-config-reference.md`: `base_path` から project を見つける処理と、探す順を足した。
+- `command-reference-grade.md`: 型と rulebook を探す順を足した。
+
+### 5.4. ほかに置き場を固定している箇所
+
+`src/` と `packages/` を調べた。完了条件に従い、どれも直していない。
+
+| 箇所                                                                                                                 | 固定している内容                                                                                 | 直す必要                                                                           |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `cli:src/grade/targets.ts` の `loadKataReferences`・`authoringStandardPath`・`gradeReferenceExampleFamily`           | 採点者に渡す参考の型、書き方の標準（`--standard-changed`）、型の種別を `docs/ja/specdojo` で見る | あり。`docs/en` にだけある rulebook は、変更は見つかるが採点者の参考資料に入らない |
+| `cli:src/exec/reporter-validation-applicability.ts`                                                                  | `catalog validate` と `validate:history-links` を適用する範囲を `docs/ja/projects/` の変更に限る | あり。`docs/en` の project で、検査が適用外と判定されうる                          |
+| `cli:src/exec/run/agent.ts`                                                                                          | executor への指示の文が `docs/ja/projects/` を示す                                               | あり。上の行と合わせて直す                                                         |
+| `cli:src/deliverable/trash.ts`、`cli:src/deliverable/deliverable.ts`                                                 | 移せるのは `docs/ja/product/` と `docs/ja/projects/<project-id>/` の文書だけ                     | あり。`docs/en` の文書はエラーになる                                               |
+| `cli:src/register/core.ts` の `findMarkdownReferenceFiles`、`cli:src/register/renumber.ts`                           | 個票の ID や topic を変えるとき、参照を書き換える範囲が `docs/ja`                                | あり。`docs/en` の参照が古いまま残る                                               |
+| `cli:packages/docs-site/.vitepress/config.mts` の `projectNavItem`、`project-nav.ts`                                 | 上のメニューの project を `docs/ja/projects/` から探す                                           | あり。`docs/en` の project がメニューに出ない                                      |
+| `cli:src/init/init.ts`                                                                                               | 新しい project の `base_path` を `docs/ja/projects/<project-id>` にする                          | 判断が要る。設定を後から書き換えれば置ける                                         |
+| `cli:packages/docs-site/.vitepress/default-index-pages.ts`、`grade-records.ts` の外部の project                      | `base_path` が無いときだけ `docs/ja/projects/` とみなす                                          | なし。既定の配置である                                                             |
+| `cli:packages/docs-site/.vitepress/product-repos.ts`、`cli:packages/docs-lint/src/validate-translation-structure.ts` | `docs/ja/product/` を見る                                                                        | なし。product の文書で、project の置き場ではない                                   |
+| 型の解決（`cli:src/shared/template-resolution.ts`、`cli:src/kata/` など）                                            | `docs/ja/specdojo` を正本とする                                                                  | なし。言語は `kata_locale` で選ぶ                                                  |
+| `cli:src/shared/specdojo-config-commands.ts`                                                                         | 設定の例の文                                                                                     | なし                                                                               |
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `docs/ja/projects/` の外（`docs/en/projects/<project-id>` など）に置いた project が、`history-links` の検査、文書サイトの採点結果、`grade` の型と `--rulebook-changed` の対象から漏れていたのを直しました。設定の `base_path` から探します。
+
+### 5.6. 残課題
+
+- `index stale-translations` の全体の件数は、再開した executor の権限では流せず、確かめていない。直した 3 組は、英語版の `source_hash` が今の日本語版の SHA-256 と一致することを確かめた。オーケストレーターが cli の worktree で流し、0 件を確かめる。
+- 上の「テスト」の件数は、上限で止まった 1 回目の executor が書いたもので、実行の記録は残っていない。再開した executor は流し直しておらず、直した後の結果は親の検証で確かめる。
+- 「ほかに置き場を固定している箇所」の「あり」の行を起票するかは、indie が決める。採点者の参考資料（`loadKataReferences`）を先に直すとよい。
+- 保護された設定の案: `cli:lefthook.yml` の `register-branch-guard`・`catalog-build`・`catalog-validate` の glob は `docs/ja/projects/` に限っている。`docs/en` の project を置くリポジトリでは `docs/*/projects/` に広げる。`cli:templates/claude/settings.review.json` と `cli:templates/opencode/agents/opencode-executor.md` の、result への書き込みの規則も同じである。今回は変えていない。
+- `docs/ja/projects/` の下で `execution_path` を既定から変えた project の採点結果は、今までどおり文書サイトに出ない。`docs/ja` の利用者の結果を変えない条件に従い、直していない。
 
 ## 6. 関連ドキュメント
 

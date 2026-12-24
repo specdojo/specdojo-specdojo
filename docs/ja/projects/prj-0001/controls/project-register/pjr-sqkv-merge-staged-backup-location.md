@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sqkv-merge-staged-backup-location
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T13:19:36Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T20:59:03Z"
+  conclusion: stage の控えを Git の共通ディレクトリの下に置き、残っていれば統合を始める前に止まって場所と戻し方を示す
   derived_from:
     - PJR-JQYA
   commit_type: fix

@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T23:18:19Z"
   due_on: "2026-12-31"
-  block_reason: executor rate limit reached
   derived_from:
     - prj-0002:PJR-BQAT
 ---
@@ -49,16 +48,51 @@ PO が担当の question・decision を、PO のロールを持たない人の -
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                                                         |
+| --- | -------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------ |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | `decided` にする入口は `register close`・`register add --status decided`・`coordinator plan approve` の 3 つ |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 判定は `src/register/owner-mismatch.ts` にまとめた                                                           |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 全件のテストは親の検証、`docs:build` は統合の後にオーケストレーターが確かめる                                |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `question`・`decision` を `decided` にする記帳で、担当がロールで、`--by` の主体が名簿でそのロールを持たないとき、標準エラー出力に `WARN:` を出すようにした。記帳は止めず、終了コードも変えない。`--dry-run` でも同じ警告を出す。
+- 警告には、項目の ID、担当のロール、主体が持つロール、警告を消す指定が入る。文は `output_locale` に従い日本語と英語で出す。
+- 警告を消す指定 `--allow-owner-mismatch` を `register add`・`register close`・`coordinator plan approve` に足した。
+- 名簿は記帳先の作業場所と project から読む。別の project への起票と、同期を有効にした project での記帳をテストで確かめた。
+- 別のリポジトリの project への起票では、相手の版が `--allow-owner-mismatch` を知らなければ、その旨を警告し、指定を外して起票を続ける。
+- コマンドリファレンス（register・orchestrator）の日本語版と英語版に、警告の条件、消し方、権限を担保する仕組みではないことを書いた。
+
+### 5.2. 決めたことと理由
+
+| 決めること                         | 決めた内容                               | 理由                                                                                      |
+| ---------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 指定の名前                         | `--allow-owner-mismatch`                 | `exec` の claim に、担当の食い違いを許す同じ名前のオプションがある                        |
+| 指定したことの記録                 | event の理由の末尾に残す                 | 委任などの意図した記帳を後から見分けられる。食い違いが無いのに付けたときは残さない        |
+| `--by` が agent のとき             | 対象にする                               | 人の決定を agent の名前で記帳するうっかりも防ぐ。ロールを持つ agent には警告しない        |
+| `--by` が予約名のとき              | 対象にし、ロールを持たない主体として扱う | 決定は本人の nickname で記帳する決まりのため。`coordinator-orchestrator` の拒否は変えない |
+| `rejected`・`deferred` への遷移    | 対象にしない                             | 決定の内容を確定する記帳ではなく、担当でない人が整理で行うことがある                      |
+| ほかの種類の項目                   | 対象にしない                             | 作業の完了は担当以外も記帳するため、警告が増えて見落とされる                              |
+| agent だけが持つロールが担当のとき | 名簿に無いロールと同じ扱いで、照合しない | 決められる人が名簿におらず、どの人の記帳でも警告になる                                    |
+
+### 5.3. 検証
+
+- 判定を無効にした状態で追加したテストを流し、警告と記録を確かめる 13 件が落ち、判定を戻すと通ることを確かめた（単体 10 件、結合 3 件）。警告しない場合のテストは、判定が無くても通る。別のリポジトリへ指定を渡すテストは、この直す前の確かめに含めていない。
+- 関係するテスト 5 ファイル（単体 2、結合 3）の 96 件が通った。
+- `index stale-translations` は古い翻訳 0 件。
+
+### 5.4. CHANGELOG に書く事項
+
+- 追加: `register close`・`register add --status decided`・`coordinator plan approve` は、`question`・`decision` を `decided` にする `--by` の主体が担当のロールを名簿で持たないとき、警告を出します。記帳は止めません。意図した記帳では `--allow-owner-mismatch` を付けると、警告を出さず、event の理由に残します（PJR-S3ZM）。
+
+### 5.5. 残課題
+
+- なし。保護された設定の変更は要らない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]]
+- [[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（オーケストレーター）]]
+- [[prj-0001:pjr-3k1x-register-actor-roster-validation]]: `--by` を名簿と予約名に限った項目

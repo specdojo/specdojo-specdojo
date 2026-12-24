@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -62,8 +62,106 @@ related: true の親の検証は import でつながるテストだけを流す�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+`related: true` の選択が、ディレクトリを走査して規則を確かめるテストをコードから見分け、走査する範囲のファイルが変わったときに選ぶようにした。PJR-3WFM と同じ変更（`src/shared/git.ts` と `tests/src/shared/git.test.ts`）で `git-environment-isolation.test.ts` が選ばれる。
+
+### 5.1. 変更したファイル
+
+| ファイル                                                                        | 内容                                                                 |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `cli:src/exec/source-scans.ts`（新規）                                          | テストのコードから、走査するディレクトリを見分ける                   |
+| `cli:src/exec/related-tests.ts`                                                 | 走査するテストを選択に加え、`reason` にテスト名とディレクトリを書く  |
+| `cli:tests/src/exec/source-scans.test.ts`（新規）                               | 見分け方の単体テスト（一時ディレクトリだけのテストを選ばない例も）   |
+| `cli:tests/src/exec/related-tests.test.ts`                                      | PJR-3WFM と同じ形の再現、範囲外の変更、全件へ戻る場合、補助の走査    |
+| `cli:tests/repo/related-tests-selection.test.ts`（新規）                        | このリポジトリの実物のテストで、選ばれることと件数の増え方を確かめる |
+| `cli:docs/ja/specdojo/guides/exec-config-guide.md` と `docs/en/` の対応する文書 | 「変更に応じた検証の選び方」に、見分け方と見分けられない走査を書く   |
+
+### 5.2. 見分け方と選んだ理由
+
+自動の判定にした。テストでの宣言と設定での指定は、書き忘れた検査が今回と同じく黙って漏れるため選ばなかった。
+
+- テストと、それが読み込む `tests/` 配下の補助に、ディレクトリを列挙する呼び出しがあり、実リポジトリを起点にしているものを走査とみなす。実リポジトリを渡して（または既定の起点のまま）呼ぶ関数が、読み込んだモジュールの中で列挙する場合も含める。
+- 範囲は、コードに書かれた実在のディレクトリとする。読み取れなければリポジトリの全体とみなし、選びすぎる側に倒す。
+- 走査するテストだけが当たった変更は、今までどおり全件に戻す。走査が当たったことで、全件だった変更が絞られることはない。
+- `related` を書かない検証は、この処理を通らない。
+
+見逃しうる場合は次のとおり。残りは夜間とリリースの前の全件のテストで見つける。
+
+- 子プロセスのコマンドやツールの中だけで行う走査。
+- 読み込んだ関数が、さらに別のモジュールに任せて行う走査。
+- `require` や別名を通して呼ぶ関数の走査。
+- 範囲の一部だけがコードに書かれ、残りが実行時に決まる走査。
+
+### 5.3. 走査する検査の洗い出し
+
+`tests/` を、列挙の呼び出し・実リポジトリの起点・読み込む関数の 3 点で調べた。「固定」は、`related-tests-selection.test.ts` で選ばれることを確かめているもの。「一覧」は、同じ判定の出力で範囲を確かめたもの。
+
+| 検査                                                                  | 走査する範囲                                | 直した後                                                                                    |
+| --------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `tests/src/shared/git-environment-isolation.test.ts`                  | `src`・`tests`・`tools`                     | 選ばれる（固定）                                                                            |
+| `tests/src/shared/message-catalogs.test.ts`                           | `src`                                       | 選ばれる（固定）                                                                            |
+| `tests/tools/check-japanese-literals.test.ts`                         | `src`                                       | 選ばれる（固定）                                                                            |
+| `tests/repo/project-docs-boundary.test.ts`                            | `tests`                                     | 選ばれる（固定）                                                                            |
+| `tests/repo/related-tests-selection.test.ts`                          | `tests` と、そこから辿るコード              | 選ばれる（固定）                                                                            |
+| `tests/docs/specdojo/english-docs-japanese.test.ts`                   | `docs/en`                                   | 選ばれる（固定）                                                                            |
+| `tests/docs/specdojo/translations.test.ts`                            | `docs/en`・`docs/ja/product`                | 選ばれる（固定）                                                                            |
+| `tests/docs/specdojo/shipped-doc-links.test.ts`                       | `docs`                                      | 選ばれる（固定）                                                                            |
+| `tests/packages/docs-site/sidebar-config.test.ts`                     | `docs`                                      | 選ばれる（固定）                                                                            |
+| `tests/packages/docs-site/sidebar-kata.test.ts`                       | `docs`                                      | 選ばれる（固定）                                                                            |
+| `tests/src/catalog/catalog-sizes.test.ts`                             | `docs/ja/specdojo/templates`                | 選ばれる（固定）                                                                            |
+| `tests/src/catalog/english-templates.test.ts`                         | `docs`                                      | 選ばれる（固定）                                                                            |
+| `tests/src/catalog/scaffold.test.ts`                                  | `docs/ja/specdojo/templates`                | 選ばれる（固定）                                                                            |
+| `tests/src/catalog/template-catalog-viewpoints.test.ts`               | `docs/ja/specdojo/templates`                | 選ばれる（固定）                                                                            |
+| `tests/src/register/register.test.ts`                                 | `docs/ja/specdojo/templates`                | 選ばれる（固定）                                                                            |
+| `tests/src/shared/document-headings.test.ts`                          | `docs`                                      | 選ばれる（固定）                                                                            |
+| `tests/src/exec/review-template-table.test.ts`                        | `docs/ja/specdojo/exec-templates`           | 選ばれる（固定）                                                                            |
+| `tests/src/exec/shared.test.ts`                                       | `docs`                                      | 選ばれる（固定）                                                                            |
+| `tests/src/docs/yaml-pages.test.ts`                                   | `docs/ja/specdojo/samples`                  | 選ばれる（固定）                                                                            |
+| `tests/src/test-docs/cbt/samples.test.ts`                             | `docs/ja/specdojo/samples`                  | 選ばれる（固定）                                                                            |
+| `tests/templates/skill-descriptions.test.ts`                          | `templates` の skill                        | 選ばれる（固定）                                                                            |
+| `tests/tools/validate-orchestrator-sync.test.ts`                      | `.agents/skills`・`templates` の skill など | 選ばれる（固定）                                                                            |
+| `tests/repo/package-distribution.integration.test.ts`                 | `docs`・`src`                               | 選ばれる（固定）                                                                            |
+| `tests/packages/update/notices.test.ts`                               | `templates`                                 | 選ばれる（一覧）                                                                            |
+| `tests/src/notice/notice.test.ts`                                     | `templates`                                 | 選ばれる（一覧）                                                                            |
+| `tests/src/docs/viewpoint-document-kinds-check.test.ts`               | `docs/ja/specdojo/rulebooks`                | 選ばれる（一覧）                                                                            |
+| `tests/docs/specdojo/schemas/` の `dct`・`pm-members`・`sch-strategy` | `docs/specdojo/schemas`                     | `docs/specdojo/**` の変更は従来から全件                                                     |
+| `tests/src/docs/yaml-tables.test.ts`                                  | `tests/fixtures/yaml-pages`                 | `tests/fixtures/**` の変更は従来から全件                                                    |
+| `tests/packages/docs-lint/yaml-deliverable-type.test.ts`              | `docs/ja/specdojo/rulebooks`                | 選ばれない（`require` した関数の走査）。`docs/ja/specdojo/**` の変更では `test-docs` が流す |
+
+`tests/tools/check-src-imports-in-dependencies.test.ts` など、走査するツールを一時ディレクトリだけで試すテストは、規則の検査ではないため表に入れていない。
+
+### 5.4. 選ばれる件数の前後
+
+| 変更                                                    | 単体（全 447 件） | 統合（全 138 件） |
+| ------------------------------------------------------- | ----------------- | ----------------- |
+| `src/shared/git.ts` とそのテスト（PJR-3WFM と同じ変更） | 318 → 322         | 126 → 127         |
+| `src/exec/related-tests.ts`                             | 106 → 111         | 84 → 88           |
+| `src/docs/yaml-pages.ts`                                | 76 → 81           | 67 → 74           |
+| `src/notice/notice.ts`                                  | 27 → 32           | 43 → 49           |
+| `tools/lint-changed.mjs`                                | 1 → 6             | 1 → 5             |
+| `src/catalog/scaffold.ts` と日本語のテンプレート        | 180 → 193         | 103 → 109         |
+| `src/notice/notice.ts` と英語のガイド                   | 27 → 47           | 43 → 51           |
+
+増えるのは全件の 6% 以下で、`related-tests-selection.test.ts` が 10% 未満であることを確かめ続ける。判定を広い側に倒しているため、走査しないのに選ばれるテストが少数ある（`tests/src/exec/parent-validation-output.integration.test.ts` など）。
+
+### 5.5. 確認結果
+
+- 再現のテスト: 組み込む前は `related-tests.test.ts` の「selects a scan of src/ for a change it does not import, as in PJR-3WFM」と「attributes a scan in a test helper to the tests that import it」の 2 件が落ち、組み込んだ後は通った。
+- 関係する単体テスト 17 ファイル 305 件、整形、変えた範囲の型検査と lint（エラー 0 件）が通った。
+- `index stale-translations` は古い翻訳 0 件。英語版は同じ箇所を訳し直し、`translated_from` を更新した。
+- 全件のテストは親の検証、`docs:build` は統合の後にオーケストレーターが確かめる。
+
+### 5.6. CHANGELOG に書く事項
+
+- 区分: 修正
+- 行の文案: 親の検証の `related: true` が、`src/` や文書のディレクトリを走査して規則を確かめるテストを選ばず、違反を見逃すことがあった問題を直した。走査する範囲のファイルを変えると選ばれ、選んだ理由は evidence の `test_selection` に残る（PJR-XBPW）。
+
+### 5.7. 残課題
+
+- 保護された設定の変更の案（反映は利用者の判断）: `.specdojo/exec-defaults.yaml` の `cli` の `test-docs` は `paths` に `docs/en/specdojo/**` が無く、英語の文書だけを変えた run では `translations.test.ts` が流れない。`paths` に `docs/en/specdojo/**` を足す。`english-docs-japanese.test.ts` は `vitest.docs.config.ts` の一覧にも無いため、流すなら一覧にも足す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:exec-config-guide|exec設定ガイド]]
+- [[specdojo:exec-operation-guide|exec運用ガイド]]
+- [[prj-0001:pjr-3wfm-git-transient-failure-locale]]
+- [[prj-0001:pjr-9x52-parent-validation-related-integration-tests]]

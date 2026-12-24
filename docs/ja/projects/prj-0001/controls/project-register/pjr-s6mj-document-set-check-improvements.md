@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-s6mj-document-set-check-improvements
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T13:20:27Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T21:15:59Z"
+  conclusion: 突き合わせの前半に条件の表を作る手順、台帳の値の数え方、別の agent に任せる決まりと台帳をその場で直せる条件を足した
   derived_from:
     - PJR-PXTA
   commit_type: docs

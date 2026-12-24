@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-aptb-sync-fetch-noninteractive-auth
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T13:20:01Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T20:59:22Z"
+  conclusion: 専用ブランチの取り込みは、端末の無い実行で認証の入力を待たずに失敗し、時間の上限（既定 600 秒）でも止まる
   derived_from:
     - PJR-JQYA
   commit_type: fix

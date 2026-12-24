@@ -1,0 +1,22 @@
+コマンドリファレンス（exec）の採点の指摘 F005・F006・F007 を、日英の文書で直しました。整形と古い翻訳の確認は通っています。lint と `test:docs` は、親の検証で確かめます。
+
+- **`--register` の段落（F005）**: 項目の選択、対象の種類、実行場所、merge と commit、統合後の review、並列の指定に分け、箇条書きにしました。
+- **`exec validate` の長い文（F006）**: モードごとの扱いは表に、エラーにも警告にもしないものは箇条書きにしました。
+- **別のコマンドだけのオプション（F007）**: 4 件を `exec run` の表から移しました。
+  - `--reset-worktree` と `--all-blocked` は「exec release」
+  - `--due` は「exec resume」
+  - `--take-over` は新しく作った節「exec unblock」
+
+**事実の確認**: 日本語版の元の文を 40 件の事実に分けて目で照合し、すべて残っていました。
+
+**実装に合わせた追記**: `exec validate` が報告しないものとして、元の文に抜けていた 2 つを足しました。試行を別の run に分けていた旧い Job の run と、人が行った作業の run です。
+
+**見出しと分類の表**: 既存の見出しの番号と名前は変えていないので、ほかの文書からの参照は切れません。`command-reference` の分類の表には `exec unblock` を足しました。
+
+作業用の `tmp/nk0h.py` と `tmp/nk0h-hash.py` は、削除が許可されず残っています。どちらも実行しておらず、commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"command-reference-exec の日英で、`exec run --register` の段落と `exec validate` の長い文を箇条書きと表に分け、別コマンド専用のオプション 4 件を exec release・exec resume・exec unblock（新設）の節へ移した。元の事実 40 件が日本語版に残っていることを目で照合した。変更ファイル: cli:docs/ja/specdojo/references/command-reference-exec.md, cli:docs/ja/specdojo/references/command-reference.md, cli:docs/en/specdojo/references/command-reference-exec.md, cli:docs/en/specdojo/references/command-reference.md, docs/ja/projects/prj-0001/controls/project-register/pjr-nk0h-command-reference-exec-readability.md","handoff":["事実の確認: 日本語版の元の文を条件・既定値・終了コードなどの単位に分け、変更後の文と 1 件ずつ目で照合した。`--register` の段落 19 件、`exec validate` の段落 17 件、移したオプションの説明 4 件の合計 40 件がすべて残っている。英語版は同じ構成で書き直した。","実装に合わせて直した所: `exec validate` の対象外の一覧に、`cli:src/exec/validate-records.ts` の `missingRunRecords` が報告しない 2 つ（試行を別の run に分けていた旧い Job の run、result が `execution: human` で result だけがある run）を足した。","CHANGELOG に書く事項: コマンドリファレンス（exec）で、`exec run --register` の動きと `exec validate` の対象外の条件を箇条書きと表に分け、`exec release`・`exec unblock`・`exec resume` だけのオプションを各コマンドの節へ移した。","統合の後に、オーケストレーターが `docs:build` と採点を確かめる。","作業用の `tmp/nk0h.py` と `tmp/nk0h-hash.py` は、削除が許可されず worktree に残っている。どちらも実行しておらず、commit の対象外。worktree の撤去で消える。"],"validations":[{"command":"npx prettier --check ../cli/docs/ja/specdojo/references/command-reference-exec.md ../cli/docs/ja/specdojo/references/command-reference.md ../cli/docs/en/specdojo/references/command-reference-exec.md ../cli/docs/en/specdojo/references/command-reference.md","status":"passed","summary":"変更した cli の 4 文書はすべて整形済み"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-nk0h-command-reference-exec-readability.md","status":"passed","summary":"個票を整形した"},{"command":"npm --prefix ../cli run dev -- index stale-translations --strict","status":"passed","summary":"467 件のうち古い翻訳は 0 件"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。WARN は今回変更していない文書についてのもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project のリポジトリでは実行できない","reason":"個票のある project リポジトリの package.json に validate:history-links script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

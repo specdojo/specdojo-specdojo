@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-24T13:18:47Z"
   due_on: "2027-01-05"
-  block_reason: executor rate limit reached
+  block_reason: "parent validation failed: cli:test-integration"
   derived_from:
     - PJR-FJVR
   commit_type: fix

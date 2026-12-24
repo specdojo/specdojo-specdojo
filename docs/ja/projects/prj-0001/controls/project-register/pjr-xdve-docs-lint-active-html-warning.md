@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xdve-docs-lint-active-html-warning
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-24T13:18:22Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T15:16:19Z"
+  conclusion: docs-lint に active-content を足し、サイトで動く HTML・script・Vue の式を警告する。終了コードは変えない
   derived_from:
     - PJR-FJVR
   commit_type: feat

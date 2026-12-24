@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ceg0-fix-exec-work-loss
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T22:18:03Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T01:12:16Z"
+  conclusion: 監査の指摘 No 1・2・3・5・8・16 を直した。作り直しの前に変更を exec-backup/ のブランチへ退避し、統合先は run の開始時に記録する
   derived_from:
     - PJR-EWG0
 ---

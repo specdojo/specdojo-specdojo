@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-gphk-windows-git-bash
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T22:22:53Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T01:26:52Z"
+  conclusion: Windows で agent のコマンドを Git Bash で動かし、オーケストレーターの起動と @specdojo/update の引数を直した。Windows の実機では確かめていない。CI の案と実機の手順は対応結果にある
   derived_from:
     - PJR-B2GB
 ---

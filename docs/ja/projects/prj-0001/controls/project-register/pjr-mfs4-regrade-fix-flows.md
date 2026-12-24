@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-mfs4-regrade-fix-flows
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T22:09:27Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T23:35:02Z"
+  conclusion: 業務の流れ・状態・受入条件の 24 件を直し、設計の未決 9 件に追跡先を付けた
   derived_from:
     - PJR-TZA8
   commit_type: docs

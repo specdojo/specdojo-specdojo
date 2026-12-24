@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-aw40-i18n-english-walkthrough
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:04:08Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T03:15:12Z"
+  conclusion: 英語の設定で README と Quick Start の手順を最後まで流せ、画面と生成物に日本語が出ない。英訳 466 件はすべて最新で、日本語の混入を見つける検査を足した
   derived_from:
     - PJR-CYHR
   depends_on:

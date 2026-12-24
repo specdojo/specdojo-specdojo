@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-58bc-lp-english-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: fable-executor
   registered_at: "2026-12-24T13:47:49Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T15:30:00Z"
+  conclusion: 英語のページの 406 文を原文と照合して 20 か所を直し、本文の文字を一段大きくし、init の例に英語の指定を足した
   derived_from:
     - PJR-Z6NM
   depends_on:

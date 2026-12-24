@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wdh0-regrade-fix-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T22:08:42Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T22:28:54Z"
+  conclusion: rulebook・recipe・カタログのひな形の 25 件を、照合で決めた案どおりに直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

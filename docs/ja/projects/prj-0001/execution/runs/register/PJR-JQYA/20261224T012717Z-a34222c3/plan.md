@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-24T02:02:25.984Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `cli:lint-ts` だけが失敗した。`tests/src/exec/product-branch-records.integration.test.ts` の 15 行目、`tests/src/exec/queue-cancel-race.test.ts` の 19 行目、`tests/src/register/fetch-sync-branch.integration.test.ts` の 11 行目と 22 行目の `import()` の型注釈を、`import type` の文に直し、`npm run lint:ts` のエラーが 0 件になることを確かめる。あわせて、申し送りに書いた `tests/src/exec/scheduler-lock-async.test.ts` の「reports the owner periodically」が、実時間の heartbeat の影響で落ちないように、テストの側だけを直す。直したら、このファイルを 5 回続けて流して通ることを確かめ、対応結果と申し送りを合わせる。統合先を取り込んだ英語版の `source_hash` が今の日本語版と違えば、計算し直す。ほかの変更はそのまま残す。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

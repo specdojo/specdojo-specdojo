@@ -2,22 +2,15 @@
 version: 1
 document: specdojo:otp-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/otp-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 89
-graded_at: "2026-12-24T16:11:55.406Z"
+score: 85
+graded_at: "2026-12-24T20:41:16.263Z"
 graded_by: sonnet-review-executor
 content_hash: 40963a43679e90e3dbd77f9fc6143b380e918835e4c4f069102616f8ec14edcc
 source_hashes:
-  catalog-entry: 2f6e49fe816b58eea390591670b8fee02cd69081413a0bba937ea061e328f8d2
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:otp-index-sample: 513d025c5fb5d0895b5c0c27f96446c6d063586e52ee6d0b9e7e68bd7de930f3
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: efdb2e5f974cfc22fddd7a58ed6e83902f0566fa4b643712a27f80ac06d61126
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,16 +19,16 @@ categories:
   planning:
     score: 100
   business:
-    score: 92
-  consistency:
-    score: 75
+    score: 83
   architecture:
-    score: 100
+    score: 83
   usability:
-    score: 94
+    score: 92
   implementation:
     score: 100
   quality:
+    score: 75
+  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -63,14 +56,11 @@ viewpoints:
     level: 3
     score: 75
   vp-ba-stakeholder-clarity:
-    level: 4
-    score: 100
-  vp-arc-cross-document-consistency:
     level: 3
     score: 75
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-conciseness:
     level: 4
     score: 100
@@ -86,19 +76,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
     level: 2
     score: 50
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -116,13 +103,10 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
   major: 2
-  minor: 8
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -132,14 +116,72 @@ findings:
     anchor: >-
       - 一次対応の範囲: 店番は、問合せ記録の「よくある問合せ」欄に回答が書いてある操作の質問だけに答える。それ以外は受付だけして、閉店後は開発担当、営業時間中は店主代表へ渡す。`otp-index`
       では営業時間中の一次対応を店主代表に置くが、店主代表が不在の時間も操作の質問で客を待たせないため、店番が答える範囲を足す。
-    quote: 問合せ記録の「よくある問合せ」欄に回答が書いてある
+    quote: 「よくある問合せ」欄に回答が書いてある操作の質問
     message: 店番が回答の根拠にする「よくある問合せ」欄が問合せ記録の記録項目にないため、欄の置き場所と、誰がいつ回答を書き足すかを示してください。
     message_ja: 店番が回答の根拠にする「よくある問合せ」欄が問合せ記録の記録項目にないため、欄の置き場所と、誰がいつ回答を書き足すかを示してください。
-    cause:
-      type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
+    rule: vp-ba-stakeholder-clarity
+    line: 5
+    anchor: >-
+      本書は、ハイパーケアの期間（`otp-index`
+      に従う）の日ごとの当番表と問合せ記録の付け方を定める（`otp-hypercare`）。目的は、店主代表が店にいない時間も、家族利用者代表が販売・在庫・つけを記録し続けられるようにすることである。対象は単一店舗の店頭タブレット
+      1 台を使う店番・日次締め・問合せ対応で、店主代表・家族利用者代表・開発担当・店舗運営アドバイザーが関わる。切替日の午前の手順は `cop-cutover-day` に、期間・SLA・優先度分類・クローズ条件の共通方針は
+      `otp-index` に委ね、本書には当番と問合せ記録に固有の追加と差分だけを書く。
+    quote: 開発担当・店舗運営アドバイザーが関わる
+    message: 監視の初動と障害のエスカレーション先に技術メンターが登場するが、概要の関わる役割の列挙にないため、関係者に加えて関わる場面が分かるようにしてください。
+    message_ja: 監視の初動と障害のエスカレーション先に技術メンターが登場するが、概要の関わる役割の列挙にないため、関係者に加えて関わる場面が分かるようにしてください。
+  - id: F003
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 24
+    anchor: "- RTO/RPO: _ASSUMPTION_: 前日の日次締めの時点まで戻し（RPO）、翌営業日の開店前までに販売を記録できる状態にする（RTO）。当日の販売は店番メモから補記する。"
+    quote: 当日の販売は店番メモから補記する
+    message: 正本切替の後は販売をシステムにだけ記録し、店番メモは障害時とバッテリー切れの間にしか使わないため、前日の状態へ戻すと障害前の当日の販売は店番メモから補記できないので、当日分の補記元を定めるか、失われる範囲と扱いを明記してください。
+    message_ja: 正本切替の後は販売をシステムにだけ記録し、店番メモは障害時とバッテリー切れの間にしか使わないため、前日の状態へ戻すと障害前の当日の販売は店番メモから補記できないので、当日分の補記元を定めるか、失われる範囲と扱いを明記してください。
+  - id: F004
+    severity: major
+    rule: vp-qe-verifiability
+    line: 23
+    anchor: >-
+      - リストアの完了基準: `otp-index` の件数・残高の一致を前提とする。加えて、戻した日以降に問合せ記録へ書いた P1・P2
+      の件数と、補記済みの店番メモの行数がシステムの記録と一致したら完了とする。一致しない行は問合せ記録に P2 として残し、店主代表が翌営業日の開店前に確かめる。
+    quote: 問合せ記録へ書いた P1・P2 の件数と
+    message: リストアの完了基準が問合せ記録の P1・P2 の件数をシステムの記録と一致させるとしているが、問合せはシステムに記録されず突き合わせる相手がないため合否を判定できないので、比べる対象と件数の数え方を書き直してください。
+    message_ja: リストアの完了基準が問合せ記録の P1・P2 の件数をシステムの記録と一致させるとしているが、問合せはシステムに記録されず突き合わせる相手がないため合否を判定できないので、比べる対象と件数の数え方を書き直してください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 118
+    anchor: >-
+      | 店主代表なしで店番できる（本書で追加） | 直近 1 週間に家族利用者代表が 1 名で店番した営業日が 2 日以上あり、その日の P1・P2 が 0 件 |
+      当番表と、同じ日の問合せ記録を突き合わせる                   |
+    quote: 家族利用者代表が 1 名で店番した営業日が 2 日以上
+    message: 16時以降は開発担当が加わる当番があるため、「1名で店番した営業日」が終日1名なのか一部の時間帯だけでもよいのかを定めてください。
+    message_ja: 16時以降は開発担当が加わる当番があるため、「1名で店番した営業日」が終日1名なのか一部の時間帯だけでもよいのかを定めてください。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 117
+    anchor: >-
+      | 未解決の問合せがない（本書で追加）     | 解決日が空いた行が 0 件。残す場合は引継ぎ先が決まっている                                  |
+      問合せ記録の解決日の欄を判定日の閉店後に見る                 |
+    quote: 残す場合は引継ぎ先が決まっている
+    message: 未解決問合せを引継ぎ先が決まっていることだけで残せるため、引継ぎ後の回答期限または再確認時点を定め、クローズ後も追跡可能にしてください。
+    message_ja: 未解決問合せを引継ぎ先が決まっていることだけで残せるため、引継ぎ後の回答期限または再確認時点を定め、クローズ後も追跡可能にしてください。
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 38
+    anchor: >-
+      - 検証方法: 正本切替の翌営業日の開店前に、家族利用者代表が問合せ記録に試しの 1 行を書いて優先度を付け、店主代表が読んで線を引いて消す。店主代表と家族利用者代表がそれぞれシステムで現金販売を 1
+      件記録して取り消せたら合格とし、1 つでも失敗すれば開店前に開発担当へ連絡する。
+    quote: 家族利用者代表が問合せ記録に試しの 1 行を書いて優先度を付け
+    message: 権限の表は家族利用者代表が優先度欄を書けるのを1名で店番する日に限るが、検証では当番表の例で店主代表も店番する翌営業日に家族利用者代表が優先度を付けるため、検証時の扱いをそろえてください。
+    message_ja: 権限の表は家族利用者代表が優先度欄を書けるのを1名で店番する日に限るが、検証では当番表の例で店主代表も店番する翌営業日に家族利用者代表が優先度を付けるため、検証時の扱いをそろえてください。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
     line: 17
     anchor: >-
       | 店番メモの補記漏れ | 日次締めの時点で補記済みの印がない店番メモが 1 行以上  | 日次締めを行う店番                         |
@@ -151,74 +193,22 @@ findings:
     message_ja: >-
       `specdojo:otp-index-sample` は P1 の障害の間はノートへ記録するとしているが、本書は「店番メモは障害時とバッテリー切れの間に使う」とし、RPO の補記元も店番メモだけなので、P1
       の間にノートと店番メモのどちらへ書くかをそろえてください。
-    cause:
-      type: document
-  - id: F003
+  - id: F009
     severity: minor
-    rule: vp-arc-cross-document-consistency
+    rule: vp-qe-kata-conformance
     line: 16
     anchor: >-
       | 未解決の問合せ     | 受付から 2 営業日を過ぎても回答欄が空いた問合せが 1 件 | 日次締めで問合せ記録を見た店番から開発担当 |
       開発担当が翌営業日の開店前までに回答欄を書く。書けなければ技術メンターへ相談し、相談したことと回答の見込み日を回答欄に書く                     | 優先度ごとの期限は `otp-index` に従う     
       |
-    quote: 受付から 2 営業日を過ぎても回答欄が空いた問合せが 1 件
+    quote: 受付から 2 営業日を過ぎても回答欄が空いた問合せ
     message: >-
       `specdojo:otp-index-sample` は P1・P2 を当日の日次締めまでに対応するとしているが、本書の未解決の問合せは2営業日を過ぎて初めて検知するため、期限超過の P1・P2
       を当日に拾う条件を足すか、この閾値の対象と理由を示してください。
     message_ja: >-
       `specdojo:otp-index-sample` は P1・P2 を当日の日次締めまでに対応するとしているが、本書の未解決の問合せは2営業日を過ぎて初めて検知するため、期限超過の P1・P2
       を当日に拾う条件を足すか、この閾値の対象と理由を示してください。
-    cause:
-      type: document
-  - id: F004
-    severity: major
-    rule: vp-qe-verifiability
-    line: 23
-    anchor: >-
-      - リストアの完了基準: `otp-index` の件数・残高の一致を前提とする。加えて、戻した日以降に問合せ記録へ書いた P1・P2
-      の件数と、補記済みの店番メモの行数がシステムの記録と一致したら完了とする。一致しない行は問合せ記録に P2 として残し、店主代表が翌営業日の開店前に確かめる。
-    quote: 問合せ記録へ書いた P1・P2 の件数と
-    message: リストアの完了基準が問合せ記録の P1・P2 の件数をシステムの記録と一致させるとしているが、問合せはシステムに記録されず突き合わせる相手がないため合否を判定できないので、比べる対象と件数の数え方を書き直してください。
-    message_ja: リストアの完了基準が問合せ記録の P1・P2 の件数をシステムの記録と一致させるとしているが、問合せはシステムに記録されず突き合わせる相手がないため合否を判定できないので、比べる対象と件数の数え方を書き直してください。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 118
-    anchor: >-
-      | 店主代表なしで店番できる（本書で追加） | 直近 1 週間に家族利用者代表が 1 名で店番した営業日が 2 日以上あり、その日の P1・P2 が 0 件 |
-      当番表と、同じ日の問合せ記録を突き合わせる                   |
-    quote: 家族利用者代表が 1 名で店番した営業日が 2 日以上あり
-    message: 16時以降は開発担当が加わる当番があるため、「1名で店番した営業日」が終日1名なのか一部の時間帯だけでもよいのかを定めてください。
-    message_ja: 16時以降は開発担当が加わる当番があるため、「1名で店番した営業日」が終日1名なのか一部の時間帯だけでもよいのかを定めてください。
-    cause:
-      type: document
-  - id: F006
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 117
-    anchor: >-
-      | 未解決の問合せがない（本書で追加）     | 解決日が空いた行が 0 件。残す場合は引継ぎ先が決まっている                                  |
-      問合せ記録の解決日の欄を判定日の閉店後に見る                 |
-    quote: 残す場合は引継ぎ先が決まっている
-    message: 未解決問合せを引継ぎ先が決まっていることだけで残せるため、引継ぎ後の回答期限または再確認時点を定め、クローズ後も追跡可能にしてください。
-    message_ja: 未解決問合せを引継ぎ先が決まっていることだけで残せるため、引継ぎ後の回答期限または再確認時点を定め、クローズ後も追跡可能にしてください。
-    cause:
-      type: document
-  - id: F007
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 38
-    anchor: >-
-      - 検証方法: 正本切替の翌営業日の開店前に、家族利用者代表が問合せ記録に試しの 1 行を書いて優先度を付け、店主代表が読んで線を引いて消す。店主代表と家族利用者代表がそれぞれシステムで現金販売を 1
-      件記録して取り消せたら合格とし、1 つでも失敗すれば開店前に開発担当へ連絡する。
-    quote: 試しの 1 行を書いて優先度を付け
-    message: 権限の表は家族利用者代表が優先度欄を書けるのを1名で店番する日に限るが、検証では当番表の例で店主代表も店番する翌営業日に家族利用者代表が優先度を付けるため、検証時の扱いをそろえてください。
-    message_ja: 権限の表は家族利用者代表が優先度欄を書けるのを1名で店番する日に限るが、検証では当番表の例で店主代表も店番する翌営業日に家族利用者代表が優先度を付けるため、検証時の扱いをそろえてください。
-    cause:
-      type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
     line: 83
@@ -226,9 +216,7 @@ findings:
     quote: 店主代表が読んで解決日を書く
     message: 解決日を相手への回答伝達日とする一方、記入者は店主代表とだけ記されており、誰が相手への伝達を確認するか統一して明記してください。
     message_ja: 解決日を相手への回答伝達日とする一方、記入者は店主代表とだけ記されており、誰が相手への伝達を確認するか統一して明記してください。
-    cause:
-      type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-ops-operability
     line: 107
@@ -236,29 +224,23 @@ findings:
     quote: 店番が受けて問合せ記録に書き
     message: 問合せ記録の原本はハイパーケア終了時に引き出しへしまうのに、停止後の問合せも問合せ記録に書くとしているため、終了後の記録先と回答の流れを `opr-support` への参照などで示してください。
     message_ja: 問合せ記録の原本はハイパーケア終了時に引き出しへしまうのに、停止後の問合せも問合せ記録に書くとしているため、終了後の記録先と回答の流れを `opr-support` への参照などで示してください。
-    cause:
-      type: document
-  - id: F010
-    severity: major
-    rule: vp-qe-config-validity
-    line: 7
-    anchor: "_ASSUMPTION_: 開発担当が店に来られるのは平日の 16 時以降と休日とする。平日の日中の問合せは店番だけで受け、開発担当へはグループチャットで連絡する。"
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+  - id: F012
+    severity: minor
+    rule: vp-ops-operability
+    line: 54
+    anchor: >-
+      - 一次対応の範囲: 店番は、問合せ記録の「よくある問合せ」欄に回答が書いてある操作の質問だけに答える。それ以外は受付だけして、閉店後は開発担当、営業時間中は店主代表へ渡す。`otp-index`
+      では営業時間中の一次対応を店主代表に置くが、店主代表が不在の時間も操作の質問で客を待たせないため、店番が答える範囲を足す。
+    quote: 営業時間中は店主代表へ渡す
+    message: 本書は店主代表が不在の時間の店番を想定しているのに、営業時間中に操作の質問以外を店主代表へ渡す手段が示されていないため、不在時の連絡手段と、戻るまでの客への対応を定めてください。
+    message_ja: 本書は店主代表が不在の時間の店番を想定しているのに、営業時間中に操作の質問以外を店主代表へ渡す手段が示されていないため、不在時の連絡手段と、戻るまでの客への対応を定めてください。
 previous_findings:
-  shown: 6
-  restated: 2
+  shown: 9
+  restated: 9
   dropped: 0
-done_criteria:
-  satisfied: 4
-  total: 4
-  detail_ref: specdojo:otp-sample-grade-criteria
 size_metrics:
   characters: 5761
-  sample: specdojo:otp-sample
-  sample_characters: 5761
-  sample_ratio: 1
-  previous_characters: 5746
+  previous_characters: 5761
   growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

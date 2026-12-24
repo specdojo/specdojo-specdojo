@@ -4,11 +4,13 @@ document: specdojo:dct-architecture-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/dct-architecture-template.yaml
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 96
-graded_at: "2026-12-19T15:25:06.037Z"
+verdict: needs-work
+score: 82
+graded_at: "2026-12-24T20:46:54.348Z"
 graded_by: sonnet-review-executor
-content_hash: 604fcae2d9b6ba99147db8b62379bfc142a66ddd06cf7a8a99cf6766e5bccaa6
+content_hash: da2031ca0b6a61aa9f0f295ae818f2ec973632bb6748339b74940f06236ef87c
+source_hashes:
+  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
 categories:
   purpose:
     score: 100
@@ -21,13 +23,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 88
   quality:
-    score: 92
+    score: 67
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -72,20 +74,20 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
-  vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-qe-kata-conformance:
+    level: 1
+    score: 25
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -100,16 +102,16 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 3
+  minor: 7
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-plan-feasibility
-    line: 42
-    anchor: "depends_on: []"
-    quote: "depends_on: []"
+    line: 39
+    anchor: "- local_id: cnd-_CONTAINER_"
+    quote: "local_id: cnd-_CONTAINER_"
     message: "cnd が cxd に依存するなど、C4 の階層の順序が `depends_on: []` で表されておらず、スケジュール展開で順序付けに使えない。"
     message_ja: "cnd が cxd に依存するなど、C4 の階層の順序が `depends_on: []` で表されておらず、スケジュール展開で順序付けに使えない。"
   - id: F002
@@ -123,12 +125,66 @@ findings:
   - id: F003
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 16
-    anchor: "deliverables:"
-    quote: "deliverables:"
+    line: 39
+    anchor: "- local_id: cnd-_CONTAINER_"
+    quote: "local_id: cnd-_CONTAINER_"
     message: 技術前提を渡す `brief` がテンプレートにない。C4 や技術スタックのように前提の共有が要る成果物に、`brief` の書き方を示すとよい。
     message_ja: 技術前提を渡す `brief` がテンプレートにない。C4 や技術スタックのように前提の共有が要る成果物に、`brief` の書き方を示すとよい。
   - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 32
+    anchor: "- text: アーキテクチャ全体構造の共通理解として参照できること"
+    quote: アーキテクチャ全体構造の共通理解として参照できること
+    message: 「共通理解として参照できること」など「参照できること」「使えること」で終わる完了条件（ARC・DEV ほか複数）は合否を判定しにくいため、図や表から識別できる要素（境界、配備先、通信経路など）を条件に書く。
+    message_ja: 「共通理解として参照できること」など「参照できること」「使えること」で終わる完了条件（ARC・DEV ほか複数）は合否を判定しにくいため、図や表から識別できる要素（境界、配備先、通信経路など）を条件に書く。
+  - id: F005
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 113
+    anchor: "name: 技術スタック一覧"
+    quote: "name: 技術スタック一覧"
+    message: >-
+      `tsd-_TERM_` を「技術スタック一覧」としているが、`tsd-rulebook` の `tsd-＜term＞` は個別技術の構成・設定・手順の定義で、一覧は
+      `tsd-index`（`tsd-index-rulebook`）が担うため、`tsd-index` の項目を追加し、`tsd-_TERM_` の name・overview・done_criteria
+      を詳細定義に合わせる必要がある。
+    message_ja: >-
+      `tsd-_TERM_` を「技術スタック一覧」としているが、`tsd-rulebook` の `tsd-＜term＞` は個別技術の構成・設定・手順の定義で、一覧は
+      `tsd-index`（`tsd-index-rulebook`）が担うため、`tsd-index` の項目を追加し、`tsd-_TERM_` の name・overview・done_criteria
+      を詳細定義に合わせる必要がある。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 46
+    anchor: 'note: "_CONTAINER_ は対象コンテナ群・サービス名の略称（kebab-case）"'
+    quote: 対象コンテナ群・サービス名の略称
+    message: >-
+      cnd の note は `_CONTAINER_` を「対象コンテナ群・サービス名」とするが、`cnd-rulebook` の `cnd-＜context＞`
+      は一つの対象システム全体を扱うため、対象システム・文脈名を入れる説明とプレースホルダ名にそろえる。
+    message_ja: >-
+      cnd の note は `_CONTAINER_` を「対象コンテナ群・サービス名」とするが、`cnd-rulebook` の `cnd-＜context＞`
+      は一つの対象システム全体を扱うため、対象システム・文脈名を入れる説明とプレースホルダ名にそろえる。
+  - id: F007
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 67
+    anchor: "depends_on: []"
+    quote: "depends_on: []"
+    message: >-
+      cpd（および cnd）の `depends_on: []` のままでは、`cpd-rulebook`・`cnd-rulebook` が求める上位の C4 図への `based_on` を接続できないため（`based_on`
+      はカタログの `depends_on` の推移閉包に限る）、cnd→cxd、cpd→cnd の依存を宣言する必要がある。
+    message_ja: >-
+      cpd（および cnd）の `depends_on: []` のままでは、`cpd-rulebook`・`cnd-rulebook` が求める上位の C4 図への `based_on` を接続できないため（`based_on`
+      はカタログの `depends_on` の推移閉包に限る）、cnd→cxd、cpd→cnd の依存を宣言する必要がある。
+  - id: F008
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 118
+    anchor: "rulebook: specdojo:tsd-rulebook"
+    quote: "rulebook: specdojo:tsd-rulebook"
+    message: 「一覧」の成果物に詳細定義用の `specdojo:tsd-rulebook` を割り当てており、一覧用の `tsd-index-rulebook` を適用する項目がないため、型の種別ごとの責務と適用先が食い違う。
+    message_ja: 「一覧」の成果物に詳細定義用の `specdojo:tsd-rulebook` を割り当てており、一覧用の `tsd-index-rulebook` を適用する項目がないため、型の種別ごとの責務と適用先が食い違う。
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
     line: 17
@@ -140,3 +196,19 @@ findings:
     message_ja: >-
       `_CONTEXT_` は `_CONTEXT_:` として成果物への指示を表す目印でもあり、プレースホルダと取り違えやすい。rulebook は `_TERM_` を既定とするため、`_TERM_`
       へ寄せるか、使う理由を明記するとよい。
+  - id: F010
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 71
+    anchor: 'note: "_COMPONENT_ は対象コンテナ名の略称（kebab-case）"'
+    quote: _COMPONENT_ は対象コンテナ名の略称
+    message: プレースホルダ名が `_COMPONENT_` なのに note は「対象コンテナ名」を入れるとしており、コンポーネント名と取り違えるため、`_CONTAINER_` など入れる値を表す名前にする。
+    message_ja: プレースホルダ名が `_COMPONENT_` なのに note は「対象コンテナ名」を入れるとしており、コンポーネント名と取り違えるため、`_CONTAINER_` など入れる値を表す名前にする。
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0
+level_corrections:
+  - viewpoint: vp-qe-kata-conformance
+    original_level: 2
+    corrected_level: 1

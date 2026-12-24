@@ -4,11 +4,13 @@ document: specdojo:dct-data-model-cdsd-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/dct-data-model-cdsd-template.yaml
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 98
-graded_at: "2026-12-19T15:26:20.365Z"
+verdict: needs-work
+score: 88
+graded_at: "2026-12-24T20:47:43.532Z"
 graded_by: sonnet-review-executor
-content_hash: 2c7fa70533792dd0d2102571fc073ce2a5e604d81b75db668f0fac81af23c8ed
+content_hash: ac8bc8d677b07cb7ce25ce68f279524efff237ff12c154011e29f6cf89b2aa6b
+source_hashes:
+  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
 categories:
   purpose:
     score: 100
@@ -17,17 +19,17 @@ categories:
   planning:
     score: 92
   business:
-    score: 100
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 75
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -48,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -75,17 +77,17 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -100,23 +102,63 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 1
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-dependency-risk
-    line: 27
+    line: 26
     anchor: "depends_on: []"
     quote: "depends_on: []"
     message: 概念データストア定義は上流のデータフロー等に基づくのが通常ですが、`depends_on` が空で、依存を追加するか空である理由を示す必要があります。
     message_ja: 概念データストア定義は上流のデータフロー等に基づくのが通常ですが、`depends_on` が空で、依存を追加するか空である理由を示す必要があります。
   - id: F002
     severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 32
+    anchor: "- text: データストアの業務的役割・内容・粒度が記述されていること"
+    quote: データストアの業務的役割・内容・粒度が記述されていること
+    message: BA の完了条件が役割・内容・粒度だけで、`cdsd-rulebook` が定める用途と更新責務（正本・生成元・担当）を確認できないため、完了条件に加える必要があります。
+    message_ja: BA の完了条件が役割・内容・粒度だけで、`cdsd-rulebook` が定める用途と更新責務（正本・生成元・担当）を確認できないため、完了条件に加える必要があります。
+  - id: F003
+    severity: minor
     rule: vp-qe-verifiability
-    line: 36
+    line: 35
     anchor: "- text: データストア構成を設計の基礎として参照できること"
     quote: データストア構成を設計の基礎として参照できること
     message: "「設計の基礎として参照できること」は判定基準が曖昧で、参照できる状態を具体化（例: 各データストアの識別子・保持項目が特定できること）すると pass/fail を判定しやすくなります。"
     message_ja: "「設計の基礎として参照できること」は判定基準が曖昧で、参照できる状態を具体化（例: 各データストアの識別子・保持項目が特定できること）すると pass/fail を判定しやすくなります。"
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 31
+    anchor: "done_criteria:"
+    quote: "done_criteria:"
+    message: "`done_criteria` に、`cdsd-rulebook` の必須章「正本区分と更新責務」に対応する条件がなく、正本・派生の区別や更新担当が欠けた成果物でも完了条件を満たせます。"
+    message_ja: "`done_criteria` に、`cdsd-rulebook` の必須章「正本区分と更新責務」に対応する条件がなく、正本・派生の区別や更新担当が欠けた成果物でも完了条件を満たせます。"
+  - id: F005
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 27
+    anchor: "overview: 概念データストア（情報の保管場所）を一覧で定義する"
+    quote: 概念データストア（情報の保管場所）を一覧で定義する
+    message: >-
+      `overview` が概念データストアを「情報の保管場所」としており、`cdsd-rulebook`
+      の定義（業務上保持・参照する情報の集合で、物理的な保管場所とは区別する）と矛盾して保管場所一覧と混同されるため、管理単位・用途・更新責務を定義する旨に改める必要があります。
+    message_ja: >-
+      `overview` が概念データストアを「情報の保管場所」としており、`cdsd-rulebook`
+      の定義（業務上保持・参照する情報の集合で、物理的な保管場所とは区別する）と矛盾して保管場所一覧と混同されるため、管理単位・用途・更新責務を定義する旨に改める必要があります。
+  - id: F006
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 27
+    anchor: "overview: 概念データストア（情報の保管場所）を一覧で定義する"
+    quote: 概念データストア（情報の保管場所）
+    message: 「保管場所」は同じ data-model ドメインの保管場所定義（`sld`、物理的な保管場所）の用語と重なり、読み手が2つの成果物を混同するため、「情報の集合」など rulebook の用語にそろえる必要があります。
+    message_ja: 「保管場所」は同じ data-model ドメインの保管場所定義（`sld`、物理的な保管場所）の用語と重なり、読み手が2つの成果物を混同するため、「情報の集合」など rulebook の用語にそろえる必要があります。
+previous_findings:
+  shown: 2
+  restated: 2
+  dropped: 0

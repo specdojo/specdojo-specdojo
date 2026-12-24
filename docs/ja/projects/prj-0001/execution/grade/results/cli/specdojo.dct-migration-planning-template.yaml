@@ -4,20 +4,22 @@ document: specdojo:dct-migration-planning-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/dct-migration-planning-template.yaml
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 94
-graded_at: "2026-12-19T15:27:45.126Z"
+verdict: needs-work
+score: 82
+graded_at: "2026-12-24T20:49:39.353Z"
 graded_by: sonnet-review-executor
-content_hash: 89c0aa84e87d3e02b226ea25f2c9326da7322b6a3ae458c63feccd5b15309b9b
+content_hash: 535b0316186dcf7be26e0f4798a66b7c9e6de60473914875d5a33e61ef5bd068
+source_hashes:
+  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 83
   business:
-    score: 100
+    score: 88
   architecture:
     score: 100
   usability:
@@ -25,9 +27,9 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 83
+    score: 67
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -42,14 +44,14 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-pm-control-reporting:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -75,11 +77,11 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
-    level: 3
-    score: 75
+    level: 1
+    score: 25
   vp-ux-readability:
     level: 4
     score: 100
@@ -100,31 +102,99 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 3
-  note: 0
+  major: 4
+  minor: 5
+  note: 1
 findings:
   - id: F001
+    severity: major
+    rule: vp-pm-dependency-risk
+    line: 74
+    anchor: "- local_id: mtp-index"
+    quote: "- local_id: mtp-index"
+    message: >-
+      `mtp-index` の `depends_on` に `dmd-index` がなく、`mtp-rulebook` が入力とするデータ移行設計より先に移行テスト計画を作る順序になりえます。`dmd-index`
+      を依存に追加してください。
+    message_ja: >-
+      `mtp-index` の `depends_on` に `dmd-index` がなく、`mtp-rulebook` が入力とするデータ移行設計より先に移行テスト計画を作る順序になりえます。`dmd-index`
+      を依存に追加してください。
+  - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 105
+    anchor: "- text: 切替手順・業務停止範囲・判定ポイントが業務観点で確認できること"
+    quote: 切替手順・業務停止範囲・判定ポイントが業務観点で確認できること
+    message: "`cop-index` の完了条件に周知（通知対象・時期・停止時間・問い合わせ先）の確認がありません。`cop-index-rulebook` の必須章に合わせて、利用者視点の条件を追加してください。"
+    message_ja: "`cop-index` の完了条件に周知（通知対象・時期・停止時間・問い合わせ先）の確認がありません。`cop-index-rulebook` の必須章に合わせて、利用者視点の条件を追加してください。"
+  - id: F003
+    severity: note
+    rule: vp-arc-conciseness
+    line: 4
+    anchor: "# min_size: deliverable is included only when scaffold --size >= this value."
+    quote: "# min_size: deliverable is included only when"
+    message: どの項目にも `min_size` がないため、この2行の一般説明は「全項目が `full` だけに入る」という1行にまとめられます。
+    message_ja: どの項目にも `min_size` がないため、この2行の一般説明は「全項目が `full` だけに入る」という1行にまとめられます。
+  - id: F004
     severity: minor
     rule: vp-qe-verifiability
     line: 32
     anchor: "- text: 移行計画全体を承認できること"
-    quote: "text: 移行計画全体を承認できること"
+    quote: 移行計画全体を承認できること
     message: 「承認できること」は判定基準が抽象的です。承認に必要な情報が含まれていることなど、確認できる状態の表現にすると判定しやすくなります。
     message_ja: 「承認できること」は判定基準が抽象的です。承認に必要な情報が含まれていることなど、確認できる状態の表現にすると判定しやすくなります。
-  - id: F002
+  - id: F005
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 19
+    anchor: "deliverables:"
+    quote: "deliverables:"
+    message: データ移行の対象別設計 `dmd-_TERM_` の項目がなく、`dmd-index` が詳細を委譲する成果物がカタログに載りません。`specdojo:dmd-rulebook` を宣言した反復項目を追加してください。
+    message_ja: データ移行の対象別設計 `dmd-_TERM_` の項目がなく、`dmd-index` が詳細を委譲する成果物がカタログに載りません。`specdojo:dmd-rulebook` を宣言した反復項目を追加してください。
+  - id: F006
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 74
+    anchor: "- local_id: mtp-index"
+    quote: "- local_id: mtp-index"
+    message: "`specdojo:mtp-rulebook` は実在するため、`mtp-index` の `rulebook` には `undecided` や `not-needed` ではなくこの ID を宣言してください。"
+    message_ja: "`specdojo:mtp-rulebook` は実在するため、`mtp-index` の `rulebook` には `undecided` や `not-needed` ではなくこの ID を宣言してください。"
+  - id: F007
+    severity: major
     rule: vp-qe-kata-conformance
-    line: 82
-    anchor: "path: mtp-index.md"
-    quote: "path: mtp-index.md"
+    line: 74
+    anchor: "- local_id: mtp-index"
+    quote: "- local_id: mtp-index"
     message: mtp-index のみ rulebook が未宣言です。未整備なら `undecided`、不要なら `not-needed` と明示し、他の項目との差を意図として示してください。
     message_ja: mtp-index のみ rulebook が未宣言です。未整備なら `undecided`、不要なら `not-needed` と明示し、他の項目との差を意図として示してください。
-  - id: F003
+  - id: F008
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 58
+    anchor: "- text: 移行対象データ・変換方針・マッピングが業務観点で確認できること"
+    quote: 移行対象データ・変換方針・マッピングが業務観点で確認できること
+    message: >-
+      `dmd-index` の完了条件がマッピングの記載を求めていますが、`dmd-index-rulebook` は対象別の変換仕様を `dmd-＜term＞`
+      に委譲し、重複記載を禁じています。共通の変換方針と対象一覧を確かめる条件にしてください。
+    message_ja: >-
+      `dmd-index` の完了条件がマッピングの記載を求めていますが、`dmd-index-rulebook` は対象別の変換仕様を `dmd-＜term＞`
+      に委譲し、重複記載を禁じています。共通の変換方針と対象一覧を確かめる条件にしてください。
+  - id: F009
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 67
+    anchor: "- text: データ検証・ロールバック方針が確認できること"
+    quote: データ検証・ロールバック方針が確認できること
+    message: "`dmd-index-rulebook` の本文要件にロールバック方針の章はなく、その正本は `mip-index` です。検証の共通方針（基準・証跡・保管）を確かめる条件に合わせてください。"
+    message_ja: "`dmd-index-rulebook` の本文要件にロールバック方針の章はなく、その正本は `mip-index` です。検証の共通方針（基準・証跡・保管）を確かめる条件に合わせてください。"
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
-    line: 49
-    anchor: "min_size: large"
-    quote: "min_size: large"
-    message: min_size の位置が項目ごとに違います。sample の並びに合わせてください。
-    message_ja: min_size の位置が項目ごとに違います。sample の並びに合わせてください。
+    line: 111
+    anchor: "- text: 技術的切替手順・切戻し方式が識別できること"
+    quote: 技術的切替手順・切戻し方式が識別できること
+    message: 「切戻し」と「ロールバック」が混在しています。`mip-index-rulebook` と `cop-index-rulebook` の用語「ロールバック」にそろえてください（114行目も同様です）。
+    message_ja: 「切戻し」と「ロールバック」が混在しています。`mip-index-rulebook` と `cop-index-rulebook` の用語「ロールバック」にそろえてください（114行目も同様です）。
+previous_findings:
+  shown: 3
+  restated: 2
+  dropped: 0

@@ -6,9 +6,11 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 92
-graded_at: "2026-12-21T22:03:32.990Z"
-graded_by: sol-review-executor
-content_hash: b848fad785b844822c89ae5d0880ea8cb8ad11d68034148010c6921f270bbe00
+graded_at: "2026-12-24T20:51:50.086Z"
+graded_by: sonnet-review-executor
+content_hash: 76fc1553a91d777c719920a379f4a6aefc1fd3130a159f58c9f4d56fae35e265
+source_hashes:
+  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
 categories:
   purpose:
     score: 100
@@ -101,27 +103,27 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 12
+  minor: 15
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-plan-feasibility
-    line: 305
-    anchor: "- local_id: sch-milestones # small+"
-    quote: "local_id: sch-milestones # small+"
+    line: 120
+    anchor: "- text: pm-roles.yaml と pm-members.yaml との構造整合が取れていること"
+    quote: pm-roles.yaml と pm-members.yaml との構造整合が取れていること
     message: >-
-      `sch-milestones` は small でも出力されるが、依存先で生成元の `sch-strategy-launch` は `min_size: medium` のため small
-      では除外され、依存先のない生成物が残る。両者の最小規模をそろえる必要がある。
+      `pm-organization` の完了条件が `pm-roles.yaml` と `pm-members.yaml` との構造整合を求めるが、両者は `depends_on` で `pm-organization`
+      の後に作るため、その時点では満たせず完了の順序が決まらない。整合の確認は後続側の完了条件に移すか、未作成時の扱いを示す必要がある。
     message_ja: >-
-      `sch-milestones` は small でも出力されるが、依存先で生成元の `sch-strategy-launch` は `min_size: medium` のため small
-      では除外され、依存先のない生成物が残る。両者の最小規模をそろえる必要がある。
+      `pm-organization` の完了条件が `pm-roles.yaml` と `pm-members.yaml` との構造整合を求めるが、両者は `depends_on` で `pm-organization`
+      の後に作るため、その時点では満たせず完了の順序が決まらない。整合の確認は後続側の完了条件に移すか、未作成時の扱いを示す必要がある。
   - id: F002
     severity: minor
     rule: vp-pm-dependency-risk
     line: 350
-    anchor: "depends_on: []"
-    quote: "depends_on: []"
+    anchor: "- local_id: sch-strategy-launch"
+    quote: "- local_id: sch-strategy-launch"
     message: >-
       `sch-strategy-launch` は完了条件で `owner_rules` とプロジェクト体制の整合を求めるのに `depends_on` が空で、照合元の `pm-roles`
       などの体制定義が先に完成する必要があることと、体制変更の影響を依存関係から追えない。照合元を `depends_on` に加える必要がある。
@@ -131,7 +133,7 @@ findings:
   - id: F003
     severity: minor
     rule: vp-qe-verifiability
-    line: 140
+    line: 139
     anchor: "- text: PM ロールが定義されていること"
     quote: PM ロールが定義されていること
     message: 「PM ロールが定義されていること」は存在だけを確認する条件で、`pm-roles.yaml` のどの項目がそろえば合格かが判定できない。
@@ -139,17 +141,17 @@ findings:
   - id: F004
     severity: minor
     rule: vp-qe-verifiability
-    line: 332
+    line: 337
     anchor: "- text: 設定値の妥当性が確認できること"
-    quote: 設定値の妥当性が確認できること
+    quote: "- text: 設定値の妥当性が確認できること"
     message: 「設定値の妥当性が確認できること」は対象の設定項目も妥当とする基準も示さず、確認者によって合否が変わる。開始日やカレンダーなどの対象と照合先を示す必要がある。
     message_ja: 「設定値の妥当性が確認できること」は対象の設定項目も妥当とする基準も示さず、確認者によって合否が変わる。開始日やカレンダーなどの対象と照合先を示す必要がある。
   - id: F005
     severity: minor
     rule: vp-qe-verifiability
-    line: 364
+    line: 367
     anchor: "- text: phases・owner_rules・initial_state の各設定値の妥当性が確認できること"
-    quote: phases・owner_rules・initial_state の各設定値の妥当性が確認できること
+    quote: phases・owner_rules・initial_state の各設定値
     message: >-
       phases・owner_rules・initial_state は確認対象を列挙しているが、「妥当性」の合格基準がない。sch-rulebook が求める scope 内の全 work に対する owner_rules
       の過不足なしなど、照合する条件または該当節への参照を示す必要がある。
@@ -158,28 +160,52 @@ findings:
       の過不足なしなど、照合する条件または該当節への参照を示す必要がある。
   - id: F006
     severity: minor
+    rule: vp-qe-verifiability
+    line: 199
+    anchor: "- text: 業務観点での責任分担が確認できること"
+    quote: 業務観点での責任分担が確認できること
+    message: >-
+      `pm-raci` の「業務観点での責任分担が確認できること」などの条件は合否の基準がなく、確認者によって判定が変わる。各行の `A` が一つで `R` が一つ以上あることなど、pm-raci-rulebook
+      の必須条件に沿った判定条件を示す必要がある。
+    message_ja: >-
+      `pm-raci` の「業務観点での責任分担が確認できること」などの条件は合否の基準がなく、確認者によって判定が変わる。各行の `A` が一つで `R` が一つ以上あることなど、pm-raci-rulebook
+      の必須条件に沿った判定条件を示す必要がある。
+  - id: F007
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 171
-    anchor: "done_criteria:"
-    quote: "done_criteria:"
+    anchor: "- text: 人間のメンバーと担当ロールリスト（roles）を承認できること"
+    quote: 人間のメンバーと担当ロールリスト（roles）を承認できること
     message: >-
       `pm-members` の完了条件は PM・BA・ARC・QE の担い手を確認する一方、人間の PO が登録されていることを確認しない。任意の人間名簿でも PO の条件を通過できるため、最終判断を担う人間 member の
       roles に PO が含まれることを確認する条件が必要である。
     message_ja: >-
       `pm-members` の完了条件は PM・BA・ARC・QE の担い手を確認する一方、人間の PO が登録されていることを確認しない。任意の人間名簿でも PO の条件を通過できるため、最終判断を担う人間 member の
       roles に PO が含まれることを確認する条件が必要である。
-  - id: F007
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 20
+    anchor: "- name: 管理計画"
+    quote: "- name: 管理計画"
+    message: >-
+      専用の rulebook・template を持ち `030-project-management/` に置く `pm-orchestrator-playbook`
+      がカタログに登録されておらず、すべての成果物をいずれかのドメインカタログに記載するという dct-rulebook の方針から漏れる。成果物を追加するか、対象外とする理由をコメントで示す必要がある。
+    message_ja: >-
+      専用の rulebook・template を持ち `030-project-management/` に置く `pm-orchestrator-playbook`
+      がカタログに登録されておらず、すべての成果物をいずれかのドメインカタログに記載するという dct-rulebook の方針から漏れる。成果物を追加するか、対象外とする理由をコメントで示す必要がある。
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 140
+    line: 139
     anchor: "- text: PM ロールが定義されていること"
     quote: PM ロールが定義されていること
     message: 「PM ロールが定義されていること」は存在だけを確認する条件で、`pm-roles.yaml` のどの項目がそろえば合格かが判定できない。
     message_ja: 「PM ロールが定義されていること」は存在だけを確認する条件で、`pm-roles.yaml` のどの項目がそろえば合格かが判定できない。
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 155
+    line: 154
     anchor: "- text: UX ロールが定義されていること"
     quote: UX ロールが定義されていること
     message: >-
@@ -188,10 +214,10 @@ findings:
     message_ja: >-
       pm-roles-rulebook は組織定義で採用したコードとの一致を求めるが、本テンプレートは UX を含む 8
       ロールの定義を固定で求めるため、一部を採用しないプロジェクトでは完了条件を満たせない。採用集合との一致を条件にする必要がある。
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 178
+    line: 177
     anchor: "- text: BA ロールを担う member が定義されていること"
     quote: BA ロールを担う member が定義されていること
     message: >-
@@ -200,39 +226,51 @@ findings:
     message_ja: >-
       `pm-members` は BA・ARC・QE の人間 member を固定で要求するが、人と組織の定義標準は小規模でこれらを任意とし、人間名簿と agent
       名簿の分担も認める。組織定義で採用したロールと人間への割当方針に応じて確認する条件へ改める必要がある。
-  - id: F010
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 230
-    anchor: "note: sequence は4桁連番、term は件名の略称（kebab-case）"
-    quote: sequence は4桁連番、term は件名の略称
-    message: >-
-      `sequence` を「4桁連番」と説明しているが、pjr-rulebook の ID は数字と英字（I・L・O・U を除く）の 4 文字で連番ではない（例: `PJR-AB12`）。説明を rulebook
-      の規則に合わせる必要がある。
-    message_ja: >-
-      `sequence` を「4桁連番」と説明しているが、pjr-rulebook の ID は数字と英字（I・L・O・U を除く）の 4 文字で連番ではない（例: `PJR-AB12`）。説明を rulebook
-      の規則に合わせる必要がある。
-  - id: F011
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 376
-    anchor: "instance_id_pattern: pr-{yyyy}-{mm}-{dd}"
-    quote: "instance_id_pattern: pr-{yyyy}-{mm}-{dd}"
-    message: >-
-      pr-rulebook のファイル名は `pr-＜yyyy-mm-dd＞-＜nn＞.md` で同日内の連番を必要とするが、`instance_id_pattern` に連番がない。`note` の「報告日」も、rulebook
-      が定める報告期間の終了日と異なる。
-    message_ja: >-
-      pr-rulebook のファイル名は `pr-＜yyyy-mm-dd＞-＜nn＞.md` で同日内の連番を必要とするが、`instance_id_pattern` に連番がない。`note` の「報告日」も、rulebook
-      が定める報告期間の終了日と異なる。
   - id: F012
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 388
+    line: 228
+    anchor: "note: sequence は4桁連番、term は件名の略称（kebab-case）"
+    quote: sequence は4桁連番
+    message: >-
+      `sequence` を「4桁連番」と説明しているが、pjr-rulebook の ID は数字と英字（I・L・O・U を除く）の 4 文字で連番ではない（例: `PJR-AB12`）。説明を rulebook
+      の規則に合わせる必要がある。
+    message_ja: >-
+      `sequence` を「4桁連番」と説明しているが、pjr-rulebook の ID は数字と英字（I・L・O・U を除く）の 4 文字で連番ではない（例: `PJR-AB12`）。説明を rulebook
+      の規則に合わせる必要がある。
+  - id: F013
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 378
+    anchor: "instance_id_pattern: pr-{yyyy}-{mm}-{dd}"
+    quote: pr-{yyyy}-{mm}-{dd}
+    message: >-
+      pr-rulebook のファイル名は `pr-＜yyyy-mm-dd＞-＜nn＞.md` で同日内の連番を必要とするが、`instance_id_pattern` に連番がない。`note` の「報告日」も、rulebook
+      が定める報告期間の終了日と異なる。
+    message_ja: >-
+      pr-rulebook のファイル名は `pr-＜yyyy-mm-dd＞-＜nn＞.md` で同日内の連番を必要とするが、`instance_id_pattern` に連番がない。`note` の「報告日」も、rulebook
+      が定める報告期間の終了日と異なる。
+  - id: F014
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 390
     anchor: "instance_id_pattern: mm-{yyyy}-{mm}-{dd}"
-    quote: "instance_id_pattern: mm-{yyyy}-{mm}-{dd}"
+    quote: mm-{yyyy}-{mm}-{dd}
     message: mm-rulebook は `mm-＜yyyy-mm-dd＞-＜nn＞.md` を必須とするが、`instance_id_pattern` に同日内の連番がなく、同じ日の複数の会議を区別できない。
     message_ja: mm-rulebook は `mm-＜yyyy-mm-dd＞-＜nn＞.md` を必須とするが、`instance_id_pattern` に同日内の連番がなく、同じ日の複数の会議を区別できない。
+  - id: F015
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 331
+    anchor: "- text: 業務稼働日・休日設定が確認できること"
+    quote: 業務稼働日・休日設定が確認できること
+    message: >-
+      `sch-defaults` の完了条件は `vp-ba-business-value` を指定するが、共通レビュー観点はこの観点の適用対象から `sch-rulebook`
+      の文書を除外している。適用できる観点へ差し替える必要がある。
+    message_ja: >-
+      `sch-defaults` の完了条件は `vp-ba-business-value` を指定するが、共通レビュー観点はこの観点の適用対象から `sch-rulebook`
+      の文書を除外している。適用できる観点へ差し替える必要がある。
 previous_findings:
-  shown: 11
-  restated: 9
+  shown: 12
+  restated: 11
   dropped: 0

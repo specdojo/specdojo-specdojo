@@ -4,30 +4,32 @@ document: specdojo:dct-data-model-cdt-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/dct-data-model-cdt-template.yaml
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 97
-graded_at: "2026-12-19T15:26:28.462Z"
+verdict: needs-work
+score: 84
+graded_at: "2026-12-24T20:48:08.020Z"
 graded_by: sonnet-review-executor
-content_hash: fa67e9048586a2fcd883d84df91867cfec45aab503a96bad069c6dc0dc25b31d
+content_hash: 5bed440c85152a27cdf9652ae0afd57cebbf401045eec111ac2c713d0abcdfc2
+source_hashes:
+  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 88
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 75
   implementation:
     score: 88
   quality:
-    score: 92
+    score: 75
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -42,8 +44,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -57,8 +59,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -75,17 +77,17 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -100,31 +102,99 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 3
+  major: 1
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-pm-dependency-risk
+    line: 28
+    anchor: "depends_on: []"
+    quote: "depends_on: []"
+    message: >-
+      分類一覧は対象エンティティ・属性を業務データ辞書（BDD）に合わせるのに `depends_on` が空で、展開後に BDD を先に確定する順序や依存を記入する手がかりがないため、`depends_on` か `note` で
+      BDD との関係を示す必要がある。
+    message_ja: >-
+      分類一覧は対象エンティティ・属性を業務データ辞書（BDD）に合わせるのに `depends_on` が空で、展開後に BDD を先に確定する順序や依存を記入する手がかりがないため、`depends_on` か `note` で
+      BDD との関係を示す必要がある。
+  - id: F002
+    severity: minor
     rule: vp-ba-requirements-completeness
-    line: 35
+    line: 34
     anchor: "- text: 分類名・説明が業務観点で正確に定義されていること"
     quote: 分類名・説明が業務観点で正確に定義されていること
     message: 完了条件が「正確に定義されていること」と抽象的で、分類の網羅性・コード値の一意性・利用場面の識別といった検証可能な条件になっていない。
     message_ja: 完了条件が「正確に定義されていること」と抽象的で、分類の網羅性・コード値の一意性・利用場面の識別といった検証可能な条件になっていない。
-  - id: F002
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 38
-    anchor: "- text: 分類実装（マスタデータ・コード値）の基礎として参照できること"
-    quote: 分類実装（マスタデータ・コード値）の基礎として参照できること
-    message: DEV 向けの完了条件が「参照できること」と曖昧で、コード値の型・キー・有効期間など実装に要る項目が揃っていることを確認する条件になっていない。
-    message_ja: DEV 向けの完了条件が「参照できること」と曖昧で、コード値の型・キー・有効期間など実装に要る項目が揃っていることを確認する条件になっていない。
   - id: F003
     severity: minor
+    rule: vp-arc-conciseness
+    line: 5
+    anchor: "# base_path is fixed to the product document directory."
+    quote: base_path is fixed to the product document directory.
+    message: コメントの「base_path は固定」は `base_path` キーの言い直しで、直前の行の使わない `_PROJECT_ID_` の説明とともに、削っても判断情報が失われない。
+    message_ja: コメントの「base_path は固定」は `base_path` キーの言い直しで、直前の行の使わない `_PROJECT_ID_` の説明とともに、削っても判断情報が失われない。
+  - id: F004
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 37
+    anchor: "- text: 分類実装（マスタデータ・コード値）の基礎として参照できること"
+    quote: 分類実装（マスタデータ・コード値）の基礎として参照できること
+    message: DEV 向けの完了条件が「基礎として参照できること」と曖昧なため、分類ごとに正本参照（スキーマ・型の位置、動的分類の管理元、またはスタンドアロン定義）が特定でき、各値と対応付けられることを確認する条件にする必要がある。
+    message_ja: DEV 向けの完了条件が「基礎として参照できること」と曖昧なため、分類ごとに正本参照（スキーマ・型の位置、動的分類の管理元、またはスタンドアロン定義）が特定でき、各値と対応付けられることを確認する条件にする必要がある。
+  - id: F005
+    severity: minor
     rule: vp-qe-verifiability
-    line: 35
+    line: 34
     anchor: "- text: 分類名・説明が業務観点で正確に定義されていること"
     quote: 分類名・説明が業務観点で正確に定義されていること
     message: 「業務観点で正確」は判定基準がなく、pass/fail を一意に判定しにくい。
     message_ja: 「業務観点で正確」は判定基準がなく、pass/fail を一意に判定しにくい。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 33
+    anchor: "done_criteria:"
+    quote: "done_criteria:"
+    message: 完了条件に、分類を使う属性・画面・業務ルールなどの利用先との整合を確認する条件がなく、cdt-rulebook の完成条件の一部が抜けている。
+    message_ja: 完了条件に、分類を使う属性・画面・業務ルールなどの利用先との整合を確認する条件がなく、cdt-rulebook の完成条件の一部が抜けている。
+  - id: F007
+    severity: major
+    rule: vp-qe-kata-conformance
+    line: 34
+    anchor: "- text: 分類名・説明が業務観点で正確に定義されていること"
+    quote: 分類名・説明が業務観点で正確に定義されていること
+    message: 完了条件が cdt-rulebook の中核である値の選定条件・隣接値との判断境界と正本との対応を求めておらず、禁止されている「名称の言い換えだけ」の分類一覧でも合格し得るため、これらを確認する条件に改める必要がある。
+    message_ja: 完了条件が cdt-rulebook の中核である値の選定条件・隣接値との判断境界と正本との対応を求めておらず、禁止されている「名称の言い換えだけ」の分類一覧でも合格し得るため、これらを確認する条件に改める必要がある。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 10
+    anchor: "# local_id の _TERM_ 反復方針（複数業務領域への複製 / 単一領域を複数項目に分割）は"
+    quote: 複数業務領域への複製 / 単一領域を複数項目に分割
+    message: 反復方針のコメントは業務領域単位の複製・分割を案内しているが、この型の `_TERM_` は分類の主題単位のため、何を単位に項目を複製するかを読み違える。
+    message_ja: 反復方針のコメントは業務領域単位の複製・分割を案内しているが、この型の `_TERM_` は分類の主題単位のため、何を単位に項目を複製するかを読み違える。
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 29
+    anchor: "overview: 業務上の分類（カテゴリ・種別・区分など）を一覧で定義する"
+    quote: 業務上の分類（カテゴリ・種別・区分など）を一覧で定義する
+    message: overview が「一覧で定義する」という手段だけで、値を選び分ける判断のために作るという目的と利用先が読み取れない。
+    message_ja: overview が「一覧で定義する」という手段だけで、値を選び分ける判断のために作るという目的と利用先が読み取れない。
+  - id: F010
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 32
+    anchor: 'note: "_TERM_ は対象分類体系の略称（kebab-case）"'
+    quote: _TERM_ は対象分類体系の略称
+    message: >-
+      `_TERM_` を「対象分類体系の略称」と説明しているが、cdt-rulebook は `＜term＞` を「分類の主題」を表す語としており、例の `register-type`
+      のように略称とは限らないため表現を合わせる必要がある。
+    message_ja: >-
+      `_TERM_` を「対象分類体系の略称」と説明しているが、cdt-rulebook は `＜term＞` を「分類の主題」を表す語としており、例の `register-type`
+      のように略称とは限らないため表現を合わせる必要がある。
+previous_findings:
+  shown: 3
+  restated: 2
+  dropped: 0

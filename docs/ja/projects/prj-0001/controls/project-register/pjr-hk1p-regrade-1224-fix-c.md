@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-hk1p-regrade-1224-fix-c
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T22:51:16Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T00:22:35Z"
+  conclusion: 12 文書の major を仕分け、当たっているものを 11 文書で直した。採点し直しで 8 件が合格し、残る 3 件は indie の判断待ち（J-02・J-04・J-05）である
   derived_from:
     - PJR-TZA8
 ---
@@ -56,13 +58,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                     | 担当               | 状態 | メモ                                                          |
-| --- | -------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------- |
-| 1   | 12 文書の major の指摘を本文・関係文書と照らして仕分ける | executor           | done | 結果は対応結果の表                                            |
-| 2   | 当たっている指摘を直す                                   | executor           | done | 11 文書を直した。`dct-data-model-ccd.yaml` は直さず一覧にした |
-| 3   | planning の track と milestone を作り直す                | executor           | done | `schedule build --track planning --force`                     |
-| 4   | 整形・`exec validate`・`catalog validate`                | executor           | done | lint は親の検証が流す                                         |
-| 5   | 直した文書を採点し直す                                   | オーケストレーター | open | 採点はオーケストレーターが流すと完了条件で決まっているため    |
+| No  | 作業                                                     | 担当               | 状態 | メモ                                                               |
+| --- | -------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------ |
+| 1   | 12 文書の major の指摘を本文・関係文書と照らして仕分ける | executor           | done | 結果は対応結果の表                                                 |
+| 2   | 当たっている指摘を直す                                   | executor           | done | 11 文書を直した。`dct-data-model-ccd.yaml` は直さず一覧にした      |
+| 3   | planning の track と milestone を作り直す                | executor           | done | `schedule build --track planning --force`                          |
+| 4   | 整形・`exec validate`・`catalog validate`                | executor           | done | lint は親の検証が流す                                              |
+| 5   | 直した文書を採点し直す                                   | オーケストレーター | done | 11 件中 8 件が合格。残る 3 件は判断待ちの論点だけ（regrade-1224c） |
 
 ## 5. 対応結果
 
@@ -115,6 +117,16 @@ specdojo:
 - 確定済みの文書を直したので、`PO` に差分の確認をお願いしたい。とくに `prj-scope` の公開後の期間は、確定済みの成功基準に合わせた結果、終わりが SC-06 の公開後24か月とはっきりした。
 - `exec validate` に、`sch-strategy-launch.yaml` が track より新しいという警告が出る。コメントだけの変更なので、launch の track は作り直していない。
 - 直した 11 文書の採点のし直しは、オーケストレーターが流す。
+
+### 採点し直しの結果（2026-12-24）
+
+直した 11 文書を採点し直し、8 件が合格、3 件が要修正だった。残る major 6 件は、どれも「判断が要る事項」に当たる。
+
+| 文書                                           | 残る指摘         | 対応する判断                                                                                             |
+| ---------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------- |
+| `prj-charter`                                  | F003             | J-02                                                                                                     |
+| `prj-success-criteria-and-acceptance-criteria` | F010・F011       | J-04。「代表試行に合格」は、品質管理計画の側の定義が SC-01〜SC-03・AC-01 に戻るため、合わせて決める      |
+| `pm-organization`                              | F006・F007・F008 | J-05。「計画・調整」の費用と時間の上限も、最終判断が `PM`（組織定義）と `PO`（RACI）で違うため、合わせる |
 
 ## 6. 関連ドキュメント
 

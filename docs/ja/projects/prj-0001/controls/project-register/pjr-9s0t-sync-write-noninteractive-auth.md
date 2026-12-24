@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9s0t-sync-write-noninteractive-auth
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T22:15:12Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T22:59:19Z"
+  conclusion: 専用ブランチへ送る側の通信も、端末の無い実行では認証の入力を待たず、時間の上限で止まるようにした
   derived_from:
     - PJR-APTB
   commit_type: fix

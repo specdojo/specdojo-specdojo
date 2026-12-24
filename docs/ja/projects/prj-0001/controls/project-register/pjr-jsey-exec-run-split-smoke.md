@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  conclusion: PJR-SQKV と PJR-APTB の統合の後の smoke が start → review まで通った
+  completed_at: "2026-12-24T22:59:40Z"
+  conclusion: PJR-9S0T の後の runner で、起動から統合まで通ることを確かめた
   autopilot: approved
 ---
 

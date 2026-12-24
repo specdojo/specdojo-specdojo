@@ -2,39 +2,47 @@
 version: 1
 document: specdojo:tsp-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/tsp-index-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 96
-graded_at: "2026-12-20T00:02:29.575Z"
+verdict: needs-work
+score: 89
+graded_at: "2026-12-24T16:27:41.843Z"
 graded_by: sonnet-review-executor
 content_hash: b62b512494b15ff1b74e4da057b2dfbef49731c71f4fb48624876dc77108fb9d
+source_hashes:
+  catalog-entry: bf042f783a5c79604deb7c6275f23f79be4c622d5d977ca66a8ac3561d61733d
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: d9aba2e4c59309ecddea939d303b9eaf4f8c1e2aecd51f92f456559180ce9c1e
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
     score: 92
   business:
     score: 100
+  consistency:
+    score: 88
   architecture:
-    score: 100
+    score: 88
   usability:
-    score: 92
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 100
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -56,12 +64,15 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -71,16 +82,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -98,13 +112,32 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 3
+  major: 1
+  minor: 8
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 128
+    anchor: >-
+      | _UNDECIDED_: 通信不能時の販売継続        | スコープ、テスト環境・テストデータ |
+      対象外として扱い、総合テストの合格をもって当該経路の受入とみなさない                                                        | `kinuya:pjr-i003` |
+    quote: 対象外として扱い、総合テストの合格をもって当該経路の受入とみなさない
+    message: >-
+      通信不能時の販売継続などの未決論点に判断者と判断時点がなく、成功基準と受入条件の sample
+      が「運用開始前に店主代表（PO）が決め、追加した受入条件を運用開始の必須とする」扱いにしていることも追えないため、判断者と判断期限を追記する必要がある。
+    message_ja: >-
+      通信不能時の販売継続などの未決論点に判断者と判断時点がなく、成功基準と受入条件の sample
+      が「運用開始前に店主代表（PO）が決め、追加した受入条件を運用開始の必須とする」扱いにしていることも追えないため、判断者と判断期限を追記する必要がある。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-pm-dependency-risk
     line: 46
@@ -116,9 +149,52 @@ findings:
     message_ja: >-
       スコープに「記録の保全・復元」を含めているが、ifd-sample が `kinuya:pjr-i004` で未決とする保全・復元の成立条件（独立性・保管期間・復元先）への依存が「メモ /
       将来課題」に書かれておらず、決定前に復元の結合・総合テストの合格基準が変わりうることを追えないため、影響する章と決まるまでの扱いを `kinuya:pjr-i004` への引き継ぎとして追記する必要がある。
-  - id: F002
+    cause:
+      type: document
+  - id: F003
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-arc-technical-constraints
+    line: 68
+    anchor: >-
+      | 検証環境 | 外部結合テスト、総合テスト | 店舗プリンタの検証機と保管サービスの検証用領域を実接続する。本番 DB
+      へは接続しない                                                                                                                                            
+      |
+    quote: 店舗プリンタの検証機と保管サービスの検証用領域を実接続する
+    message: >-
+      テストレベル一覧は総合テストを「本番相当環境」とするが、環境区分の表の検証環境には本番相当の構成かどうかの記述がなく、性能判定に使える環境か分からないため、SAC
+      の前提（本番と同じホスティングプラン）を検証環境の条件として示す必要がある。
+    message_ja: >-
+      テストレベル一覧は総合テストを「本番相当環境」とするが、環境区分の表の検証環境には本番相当の構成かどうかの記述がなく、性能判定に使える環境か分からないため、SAC
+      の前提（本番と同じホスティングプラン）を検証環境の条件として示す必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 130
+    anchor: 会計確定の仮置き基準では、単一端末で1分1取引を扱う負荷を仮定している。記録を後回しにしないため、応答待ちの許容時間を2秒と仮定する。この基準は、試用開始後の販売記録と店番担当の待ち時間の評価で見直す。
+    quote: 単一端末で1分1取引を扱う負荷を仮定している
+    message: >-
+      表の直後の段落の「単一端末で1分1取引を扱う負荷」は表の「1時間60取引」の言い換えで、仮置き基準の正本は SAC の `SAC-PERF-01` にもあるため、負荷と閾値の再説明を削り、2秒とする理由と見直し時期だけを表か
+      SAC への参照にまとめられる。
+    message_ja: >-
+      表の直後の段落の「単一端末で1分1取引を扱う負荷」は表の「1時間60取引」の言い換えで、仮置き基準の正本は SAC の `SAC-PERF-01` にもあるため、負荷と閾値の再説明を削り、2秒とする理由と見直し時期だけを表か
+      SAC への参照にまとめられる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 119
+    anchor: 収束基準は、総合テストの最後の5営業日に Critical 以上の新規検出が 0 件であることとする。既知の不具合を残して次レベルへ進む場合は、「入口／出口条件（品質ゲート）」の例外承認に従う。
+    quote: 収束基準は、総合テストの最後の5営業日に
+    message: 収束基準「最後の5営業日に Critical 以上の新規検出が 0 件」が総合テストの出口条件の表になく、合否に使う基準か判定できないため、出口条件に含めるか位置づけを明記する必要がある。
+    message_ja: 収束基準「最後の5営業日に Critical 以上の新規検出が 0 件」が総合テストの出口条件の表になく、合否に使う基準か判定できないため、出口条件に含めるか位置づけを明記する必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 36
     anchor: >-
       | 分類     | 正常・境界・例外・状態に加え、店番交代時の引継ぎを「引継ぎ」として追加する。引継ぎは総合テストと受入テストで担保する                                     | 境界:
@@ -130,7 +206,22 @@ findings:
     message_ja: >-
       追加分類「引継ぎ」について分類名と担保するレベル（総合・受入）は書かれているが、rulebook
       の観点/条件設計の共通原則が求める採用理由（例：店主不在の店番で未確定の購入を引き継げないと記録が欠けるため）がないため、採用理由を1文で追記する必要がある。
-  - id: F003
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 93
+    anchor: >-
+      | 外部結合テスト | 内部結合テストの出口条件を満たし、検証機と検証用領域を使える                                 | 印刷・保管の契約観点（失敗・タイムアウトを含む）の合格率
+      100%、Blocker・Critical 0 件                                                      | 外部結合テスト結果、`receipt-print`
+      の結果記録                            | QE                                        |
+    quote: 印刷・保管の契約観点（失敗・タイムアウトを含む）の合格率 100%
+    message: 外部結合テストの出口条件は Blocker・Critical の件数だけで Major の許容件数がなく、rulebook が求める重大度別の許容件数を満たさないため、Major の上限を追記する必要がある。
+    message_ja: 外部結合テストの出口条件は Blocker・Critical の件数だけで Major の許容件数がなく、rulebook が求める重大度別の許容件数を満たさないため、Major の上限を追記する必要がある。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 36
@@ -144,9 +235,31 @@ findings:
     message_ja: >-
       「引継ぎ」「引継ぎメモ」（本文 line 34・41・104）と「引き継ぎ先」（本文 line 123）で送り仮名が揺れ、関連する prj-success sample
       の「引き継ぎメモ」とも異なるため、どちらか一方に表記を統一する必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-config-validity
+    line: 127
+    anchor: >-
+      | _ASSUMPTION_: 会計確定の応答時間と処理量 | 入口／出口条件（総合テスト）       | NFR の会計確定の応答時間の閾値が未確定のため、放課後ピーク1時間60取引の負荷で会計確定の応答 95%
+      が2秒以内を仮置き基準とする | `kinuya:pjr-i006` |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 3
+  restated: 3
+  dropped: 0
+done_criteria:
+  satisfied: 6
+  total: 6
+  detail_ref: specdojo:tsp-index-sample-grade-criteria
 size_metrics:
   characters: 6170
-  previous_characters: 6032
-  growth_ratio: 1.02
+  sample: specdojo:tsp-index-sample
+  sample_characters: 6170
+  sample_ratio: 1
+  previous_characters: 6170
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

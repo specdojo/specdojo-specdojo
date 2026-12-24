@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:stc-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/stc-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-20T00:02:02.305Z"
-graded_by: luna-review-executor
+score: 96
+graded_at: "2026-12-24T16:23:18.950Z"
+graded_by: sonnet-review-executor
 content_hash: f1a716b69b1d991cb58721bd7d544a5aac39241fcc4f15881d5342c4e490d7ce
+source_hashes:
+  catalog-entry: 35f46d03cbd0010f1a4e27db4cc59bcdcce2c1551a65e1680273564cb0f1abb7
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:stc-index-sample: 5ee598bbcfbb9220813adbc7ecc2b9ea859cd731ae91dd8dcad0b69afae0ea97
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 18594ffe56fa736846333a9d66e78c22d0dbcf9aff9cac2e4f9ee0bf0e3ad2bb
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,6 +27,8 @@ categories:
     score: 100
   business:
     score: 92
+  consistency:
+    score: 88
   architecture:
     score: 100
   usability:
@@ -25,9 +36,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 75
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,10 +116,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -115,9 +133,11 @@ findings:
       | 販売確定成立 | 在庫5個で商品Aを2個・60円で確定すると、販売記録が1件でき在庫が3個になる                                        | `bac-sample
       BAC-01`、`prj-success-criteria-and-acceptance-criteria-sample AC-01` | `@p0`  |
       有効                                        | `passed`  | `tests/system/cash-sale/commit.spec.ts` |
-    quote: 在庫5個で商品Aを2個・60円で確定すると、販売記録が1件でき在庫が3個になる
+    quote: 在庫5個で商品Aを2個・60円で確定すると
     message: BAC-01とAC-01に対応する販売テストは記録件数と在庫数を示す一方、保存明細の商品・数量・販売額を確認する期待値がなく、正常経路でレシート印刷が成功するテストも一覧にありません。記録明細と印刷成功の期待値をテストに含めるか、未確認事項としてサマリに記載してください。
     message_ja: BAC-01とAC-01に対応する販売テストは記録件数と在庫数を示す一方、保存明細の商品・数量・販売額を確認する期待値がなく、正常経路でレシート印刷が成功するテストも一覧にありません。記録明細と印刷成功の期待値をテストに含めるか、未確認事項としてサマリに記載してください。
+    cause:
+      type: document
   - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
@@ -128,7 +148,23 @@ findings:
     quote: 明細登録→会計確定→販売記録・在庫減算→レシート印刷
     message: 業務シナリオはレシート印刷までを完了点としているのに、正常系のテストに印刷成功の期待結果がありません。正常販売後の印刷成功を確認するテストを示すか、未確認の完了条件としてサマリに記載してください。
     message_ja: 業務シナリオはレシート印刷までを完了点としているのに、正常系のテストに印刷成功の期待結果がありません。正常販売後の印刷成功を確認するテストを示すか、未確認の完了条件としてサマリに記載してください。
+    cause:
+      type: document
   - id: F003
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 15
+    anchor: "## 2. 生成の前提"
+    quote: "## 2. 生成の前提"
+    message: >-
+      Sample
+      記述標準の「記述ガイド」は表の前に何を示す表かを1文で書くと定めていますが、「生成の前提」以降の各表（テストの一覧・実行結果のサマリ・自動化しないテストのケースを含む）は見出しの直後に表が始まっているため、各表の前に説明の1文を加える必要があります。
+    message_ja: >-
+      Sample
+      記述標準の「記述ガイド」は表の前に何を示す表かを1文で書くと定めていますが、「生成の前提」以降の各表（テストの一覧・実行結果のサマリ・自動化しないテストのケースを含む）は見出しの直後に表が始まっているため、各表の前に説明の1文を加える必要があります。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 30
@@ -136,24 +172,15 @@ findings:
       | 販売確定成立 | 会計を確定する前に取り消すと、取消済みと表示され販売記録0件・在庫5個のまま印刷しない                           | `bac-sample
       BAC-09`                                                              | `@p1`  |
       有効                                        | `passed`  | `tests/system/cash-sale/commit.spec.ts` |
-    quote: 会計を確定する前に取り消すと、取消済みと表示され販売記録0件・在庫5個のまま印刷しない
+    quote: 会計を確定する前に取り消すと、取消済みと表示され
     message: >-
       確定前に取り消して販売記録0件・在庫5個のままになるテストが観点「販売確定成立」の下にあり、確定して記録が残るテストと合否命題が異なるため、`stc-index-sample`
       の「各観点は1つの合否命題」に合わせて取消を別の観点（describe）へ分けるか、観点の命題を両方を含む形に改める必要がある。
     message_ja: >-
       確定前に取り消して販売記録0件・在庫5個のままになるテストが観点「販売確定成立」の下にあり、確定して記録が残るテストと合否命題が異なるため、`stc-index-sample`
       の「各観点は1つの合否命題」に合わせて取消を別の観点（describe）へ分けるか、観点の命題を両方を含む形に改める必要がある。
-  - id: F004
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 33
-    anchor: >-
-      | 会計確定応答 | 1時間に60取引を流すと、会計確定の応答の95%が2秒以内で販売記録が60件でき在庫が100個から40個になる               | `sac-sample
-      SAC-PERF-01`                                                         | `@p0`  |
-      有効                                        | `passed`  | `tests/system/cash-sale/peak.spec.ts`   |
-    quote: 1時間に60取引を流すと、会計確定の応答の95%が2秒以内で販売記録が60件でき在庫が100個から40個になる
-    message: 商品検索の応答時間測定が一覧にもサマリにも示されておらず、共通合格基準で担当とされる測定を確認できません。測定テストを加えるか、未確認事項としてサマリに記載してください。
-    message_ja: 商品検索の応答時間測定が一覧にもサマリにも示されておらず、共通合格基準で担当とされる測定を確認できません。測定テストを加えるか、未確認事項としてサマリに記載してください。
+    cause:
+      type: document
   - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
@@ -162,12 +189,27 @@ findings:
       | 会計確定応答 | 1時間に60取引を流すと、会計確定の応答の95%が2秒以内で販売記録が60件でき在庫が100個から40個になる               | `sac-sample
       SAC-PERF-01`                                                         | `@p0`  |
       有効                                        | `passed`  | `tests/system/cash-sale/peak.spec.ts`   |
-    quote: 1時間に60取引を流すと、会計確定の応答の95%が2秒以内で販売記録が60件でき在庫が100個から40個になる
-    message: SAC-PERF-01 が要求する同じ性能試行の P99 記録確認がテスト名にもサマリにも示されていません。P99 がレポートに記録される期待値をテストコードに明示して再生成するか、未確認事項としてサマリに記載してください。
-    message_ja: SAC-PERF-01 が要求する同じ性能試行の P99 記録確認がテスト名にもサマリにも示されていません。P99 がレポートに記録される期待値をテストコードに明示して再生成するか、未確認事項としてサマリに記載してください。
+    quote: 1時間に60取引を流すと
+    message: 商品検索の応答時間測定が一覧にもサマリにも示されておらず、共通合格基準で担当とされる測定を確認できません。測定テストを加えるか、未確認事項としてサマリに記載してください。
+    message_ja: 商品検索の応答時間測定が一覧にもサマリにも示されておらず、共通合格基準で担当とされる測定を確認できません。測定テストを加えるか、未確認事項としてサマリに記載してください。
+    cause:
+      type: document
   - id: F006
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
+    line: 33
+    anchor: >-
+      | 会計確定応答 | 1時間に60取引を流すと、会計確定の応答の95%が2秒以内で販売記録が60件でき在庫が100個から40個になる               | `sac-sample
+      SAC-PERF-01`                                                         | `@p0`  |
+      有効                                        | `passed`  | `tests/system/cash-sale/peak.spec.ts`   |
+    quote: 会計確定の応答の95%が2秒以内
+    message: SAC-PERF-01 が要求する同じ性能試行の P99 記録確認がテスト名にもサマリにも示されていません。P99 がレポートに記録される期待値をテストコードに明示して再生成するか、未確認事項としてサマリに記載してください。
+    message_ja: SAC-PERF-01 が要求する同じ性能試行の P99 記録確認がテスト名にもサマリにも示されていません。P99 がレポートに記録される期待値をテストコードに明示して再生成するか、未確認事項としてサマリに記載してください。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 32
     anchor: >-
       | 二重確定防止 | 同じ取引番号で会計確定を二度送ると、販売記録1件・在庫3個のままで二度目は処理済みを返す                         | `bac-sample
@@ -180,29 +222,49 @@ findings:
     message_ja: >-
       二重確定防止の行（`commit.spec.ts`）が `print.spec.ts` の「会計維持」の行の後に置かれ、`commit.spec.ts` の行が途中で分断されており、rulebook
       の「テストコードの場所の中の記載順に並べ、同じ観点の行を続けて並べる」に沿った並び順になっていないため、ファイルの記載順に並べ替える必要がある。
-  - id: F007
+    cause:
+      type: document
+  - id: F008
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 22
     anchor: "| 生成の手段   | rulebook の「生成の手順」による手作業（生成のコマンドは未実装） |"
-    quote: rulebook の「生成の手順」による手作業（生成のコマンドは未実装）
+    quote: による手作業（生成のコマンドは未実装）
     message: >-
       生成の手段が「手作業（生成のコマンドは未実装）」となっているが、現行 `stc-rulebook` の5.3節は設定YAMLを使う `npx specdojo test-docs generate —config
       ＜設定のパス＞` による生成を定めているため、sampleの生成方法と生成の前提を現行手順に合わせる必要がある。
     message_ja: >-
       生成の手段が「手作業（生成のコマンドは未実装）」となっているが、現行 `stc-rulebook` の5.3節は設定YAMLを使う `npx specdojo test-docs generate —config
       ＜設定のパス＞` による生成を定めているため、sampleの生成方法と生成の前提を現行手順に合わせる必要がある。
-  - id: F008
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-ops-operability
     line: 22
     anchor: "| 生成の手段   | rulebook の「生成の手順」による手作業（生成のコマンドは未実装） |"
-    quote: rulebook の「生成の手順」による手作業（生成のコマンドは未実装）
+    quote: による手作業（生成のコマンドは未実装）
     message: 継続更新の入口となる生成手段を「手作業」「生成のコマンドは未実装」と案内しているため、更新担当が現行の再生成とCI差分検査を採用できることを読み取れない。設定YAMLを用いる生成と`—check`の手順へ案内を更新し、生成章を直接編集せず更新できるようにする必要がある。
     message_ja: 継続更新の入口となる生成手段を「手作業」「生成のコマンドは未実装」と案内しているため、更新担当が現行の再生成とCI差分検査を採用できることを読み取れない。設定YAMLを用いる生成と`—check`の手順へ案内を更新し、生成章を直接編集せず更新できるようにする必要がある。
+    cause:
+      type: document
+previous_findings:
+  shown: 8
+  restated: 8
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 6
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:stc-sample-grade-criteria
 size_metrics:
   characters: 2482
-  previous_characters: 2301
-  growth_ratio: 1.08
+  sample: specdojo:stc-sample
+  sample_characters: 2482
+  sample_ratio: 1
+  previous_characters: 2482
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

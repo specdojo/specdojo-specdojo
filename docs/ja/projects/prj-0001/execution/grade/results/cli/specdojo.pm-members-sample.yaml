@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:pm-members-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/pm-members-sample.yaml
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-21T15:21:05.742Z"
-graded_by: opus-review-executor
-content_hash: 7665f079618a8f3b5ac042cd072c3674495062bfadd592f7409a7ae36c87d8e5
+score: 94
+graded_at: "2026-12-24T16:11:35.579Z"
+graded_by: sonnet-review-executor
+content_hash: 88a4443deb2a5fb8c2c8e5a4b62a5b927e7ebaf86ffa85d8eceb83bb9a0d4a88
+source_hashes:
+  catalog-entry: 8c2c1ed2eaaaf042dd07946f34ca73b5f9872bb59ac755410014f448f7193c92
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 54b7fb042fa34e63718c652671f18f60f8d6bc4bf3b5e80c1fae53d78589698e
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +26,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 75
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -53,6 +61,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -71,21 +82,24 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
   vp-ux-readability:
     level: 4
     score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -98,13 +112,30 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 5
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 25
+    anchor: "note: 店舗の当事者として最終判断する。OPS としての支援は PM が導入準備へ取り込むため、初期は OPS を独立した owner にしない。判断の場は営業後の週1回で、急ぎの判断は店頭で受ける。"
+    quote: 判断の場は営業後の週1回で
+    message: >-
+      店主代表の「判断の場は営業後の週1回」は、`specdojo:pm-communication-plan-sample`
+      の「定例会議は置かない」および判断ゲート前や重大変更の起案時に判断を依頼する定めと食い違うため、コミュニケーション計画の判断依頼の時期に合わせた稼働条件に直す必要がある。
+    message_ja: >-
+      店主代表の「判断の場は営業後の週1回」は、`specdojo:pm-communication-plan-sample`
+      の「定例会議は置かない」および判断ゲート前や重大変更の起案時に判断を依頼する定めと食い違うため、コミュニケーション計画の判断依頼の時期に合わせた稼働条件に直す必要がある。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 25
@@ -118,41 +149,54 @@ findings:
       「OPS としての支援は PM が導入準備へ取り込むため、初期は OPS を独立した owner にしない」は、組織定義の「ロール・owner方針」にある判断の再掲である。51行目の「初期は独立した Schedule
       タスクの主責任を持たない」と57行目の「内部 Role の承認責任は持たない」も同様である。recipe は組織定義を写さないよう求めており、`based_on`
       から組織定義へたどれるため、これらを削って判断の場や参加頻度など名簿固有の稼働条件だけを残すとよい。
-  - id: F002
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 51
+    anchor: "note: DEV が主導する構成・設計に助言する。初期は独立した Schedule タスクの主責任を持たない。相談は月2回の定例に限り、間の質問は次の定例でまとめて答える。"
+    quote: 相談は月2回の定例に限り
+    message: Sample 記述標準は同じ仮定を複数文書で使う場合に値と意味をそろえるよう求めるが、技術メンターへの相談頻度がコミュニケーション計画の sample と一致せず、完了条件を満たしていないため、そろえる必要がある。
+    message_ja: Sample 記述標準は同じ仮定を複数文書で使う場合に値と意味をそろえるよう求めるが、技術メンターへの相談頻度がコミュニケーション計画の sample と一致せず、完了条件を満たしていないため、そろえる必要がある。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 51
     anchor: "note: DEV が主導する構成・設計に助言する。初期は独立した Schedule タスクの主責任を持たない。相談は月2回の定例に限り、間の質問は次の定例でまとめて答える。"
-    quote: 相談は月2回の定例に限り、間の質問は次の定例でまとめて答える
+    quote: 相談は月2回の定例に限り
     message: >-
       技術メンターへの相談を「月2回の定例に限り、間の質問は次の定例でまとめて答える」としているが、同じ案件の `pm-communication-plan-sample`
       は設計方針の確定まで週1回チャットで相談し、定例会議は置かないと定めている。どちらに従って相談時期を計画すべきか決まらないため、実際に対応できる頻度を一つに定め、両文書をそろえる必要がある。
     message_ja: >-
       技術メンターへの相談を「月2回の定例に限り、間の質問は次の定例でまとめて答える」としているが、同じ案件の `pm-communication-plan-sample`
       は設計方針の確定まで週1回チャットで相談し、定例会議は置かないと定めている。どちらに従って相談時期を計画すべきか決まらないため、実際に対応できる頻度を一つに定め、両文書をそろえる必要がある。
-  - id: F003
+    cause:
+      type: document
+  - id: F005
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 22
     anchor: "- 範囲、費用・参加時間上限、受入、公開・継続の最終判断"
-    quote: 範囲、費用・参加時間上限、受入、公開・継続の最終判断
+    quote: 受入、公開・継続の最終判断
     message: >-
       最終判断の範囲を `focus` に列挙し、`note` には「最終判断する」としか書いていない。rulebook は `note` を最終判断範囲などの補足、`focus` を重視する観点と定義し、recipe も範囲を
       `note` に1文で書くよう案内しているため、完成例を見た利用者が書く場所を迷う。範囲は `note` の1文へ移し、`focus` には店主代表が判断時に重視する観点を書くとよい。
     message_ja: >-
       最終判断の範囲を `focus` に列挙し、`note` には「最終判断する」としか書いていない。rulebook は `note` を最終判断範囲などの補足、`focus` を重視する観点と定義し、recipe も範囲を
       `note` に1文で書くよう案内しているため、完成例を見た利用者が書く場所を迷う。範囲は `note` の1文へ移し、`focus` には店主代表が判断時に重視する観点を書くとよい。
-  - id: F004
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 38
-    anchor: "display_name: 第三者レビュー担当"
-    quote: "display_name: 第三者レビュー担当"
-    message: >-
-      `peer-reviewer` の表示名が「第三者レビュー担当」だが、本名簿を参照する `cdsd-sample` と `sld-sample` は QE
-      の担い手を「同行レビュー担当」と書き、`bac-sample`・`cop-index-sample`・`ifd-sample`
-      なども同じ名称を使う。名簿を引いても該当者が見つからず別人と読まれるため、表示名を一つに決め、参照側の sample と61行目の表記をそろえる必要がある。
-    message_ja: >-
-      `peer-reviewer` の表示名が「第三者レビュー担当」だが、本名簿を参照する `cdsd-sample` と `sld-sample` は QE
-      の担い手を「同行レビュー担当」と書き、`bac-sample`・`cop-index-sample`・`ifd-sample`
-      なども同じ名称を使う。名簿を引いても該当者が見つからず別人と読まれるため、表示名を一つに決め、参照側の sample と61行目の表記をそろえる必要がある。
+    cause:
+      type: document
+previous_findings:
+  shown: 4
+  restated: 3
+  dropped: 0
+done_criteria:
+  satisfied: 3
+  total: 4
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:pm-members-sample-grade-criteria

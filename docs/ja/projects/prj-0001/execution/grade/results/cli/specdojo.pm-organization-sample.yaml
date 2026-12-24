@@ -2,22 +2,32 @@
 version: 1
 document: specdojo:pm-organization-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/pm-organization-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-12-19T23:58:55.854Z"
-graded_by: luna-review-executor
+score: 96
+graded_at: "2026-12-24T16:13:13.366Z"
+graded_by: sonnet-review-executor
 content_hash: 34b090d90c86a3dedd0b8cbf079a749611ab0ad3b7ca84e084c77d4685e6aaea
+source_hashes:
+  catalog-entry: f4383f60b26b6e3af5a7baf477dc68a37162bb989e57f22dd3cc6f3983417738
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: ad57ec3821d8f24e70b97f92653ecac88e42fe7966a1b5f86bcccd5a43088af1
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
@@ -25,8 +35,6 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
     score: 100
 viewpoints:
   vp-po-purpose-alignment:
@@ -42,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -56,6 +64,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +85,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,13 +115,36 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 3
   note: 1
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 53
+    anchor: "## 4. 見直し条件"
+    quote: "## 4. 見直し条件"
+    message: 費用・参加時間の上限超過（見込みを含む）が見直し条件のトリガーにないため、「費用・参加負荷」の責任領域で体制を見直す契機と追従先を判定できない。
+    message_ja: 費用・参加時間の上限超過（見込みを含む）が見直し条件のトリガーにないため、「費用・参加負荷」の責任領域で体制を見直す契機と追従先を判定できない。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 13
+    anchor: "| 費用・参加負荷   | 費用と参加時間の上限を決め、超過する計画を見直す         | `PO`     | `PM`                                         |"
+    quote: 費用と参加時間の上限を決め、超過する計画を見直す
+    message: specdojo:pm-plan-sample は費用・参加負荷の正本を組織定義とするが、本書は「上限を決め」と述べるだけで、上限値・未決の扱い・管理計画の U-01／U-02 への参照がなく、正本の所在が食い違う。
+    message_ja: specdojo:pm-plan-sample は費用・参加負荷の正本を組織定義とするが、本書は「上限を決め」と述べるだけで、上限値・未決の扱い・管理計画の U-01／U-02 への参照がなく、正本の所在が食い違う。
+    cause:
+      type: document
+  - id: F003
     severity: note
     rule: vp-arc-conciseness
     line: 1
@@ -118,7 +155,26 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 29%（673 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 65
+    anchor: ロールの採用や `owner` の使用可否を変えたら、`QE` が使用不可ロールの `owner`、採用外の RACI 列、引き継ぎ先のないタスクが残っていないことを確かめ、`PM` が見直しを閉じる。
+    quote: ロールの採用や `owner` の使用可否を変えたら
+    message: 追従確認がロールの採否と owner の使用可否を変えた場合に限られ、交代や agent 変更でメンバー定義・RACI だけを更新した場合の確認と完了の担当がない。
+    message_ja: 追従確認がロールの採否と owner の使用可否を変えた場合に限られ、交代や agent 変更でメンバー定義・RACI だけを更新した場合の確認と完了の担当がない。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 3
+  total: 3
+  detail_ref: specdojo:pm-organization-sample-grade-criteria
 size_metrics:
   characters: 2316
+  sample: specdojo:pm-organization-sample
+  sample_characters: 2316
+  sample_ratio: 1
+  previous_characters: 2316
+  growth_ratio: 1
   operations_characters: 673
   operations_ratio: 0.29

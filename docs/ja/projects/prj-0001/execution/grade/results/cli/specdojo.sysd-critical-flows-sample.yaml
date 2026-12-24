@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:sysd-critical-flows-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/sysd-critical-flows-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 97
-graded_at: "2026-12-20T00:01:32.628Z"
+verdict: needs-work
+score: 86
+graded_at: "2026-12-24T16:23:53.754Z"
 graded_by: sonnet-review-executor
-content_hash: 8166c04d18f9a522419b2b10f4448ad016b4f3565c3a59ad65461a6f9b4d1477
+content_hash: 4d82c048cf64c258651f0e0af1bf9ba9b19b5a8b92b78b3669199d1ac8294180
+source_hashes:
+  catalog-entry: c5e5f88cee877c8bbf9aad72c8b6aba4a42d5edc26f814a24e747764ff6e5f99
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 53ee9bfdb080e29ab5142b5fe8863bc5020f5b2dd034c7b98d8f42f3b1b978f5
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +26,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 81
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 92
-  consistency:
-    score: 100
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,34 +64,40 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
+    level: 2
+    score: 50
+  vp-ux-readability:
     level: 3
     score: 75
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,46 +115,166 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
-  note: 1
+  major: 2
+  minor: 9
+  note: 0
 findings:
   - id: F001
-    severity: note
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 5
+    anchor: >-
+      _ASSUMPTION_: [[specdojo:clis-sample|販売管理 CLI 仕様]] と同じ学習用の現金販売 CLI を扱い、本部売上サービスへの送信、端末への販売控え・レシート保存、USB
+      直結プリンタへの同期印字を前提とする。通常のタブレット画面、つけ販売、キャッシュレス決済、オフライン販売の継続は本例の対象外。CLI は、本部の受付照会・重複排除契約が整うまで自動再送しない。
+    quote: 本部の受付照会・重複排除契約が整うまで自動再送しない
+    message: >-
+      重複排除契約を未整備としていますが、specdojo:ifx-api-sample は `transaction_id` の再送に 409 で既存の `sale_id`
+      を返す重複排除を定義し、specdojo:clis-sample も未決は受付照会と保存失敗後の回復としています。定義済み（未合意）の範囲と未定義の範囲を分けて記述してください。
+    message_ja: >-
+      重複排除契約を未整備としていますが、specdojo:ifx-api-sample は `transaction_id` の再送に 409 で既存の `sale_id`
+      を返す重複排除を定義し、specdojo:clis-sample も未決は受付照会と保存失敗後の回復としています。定義済み（未合意）の範囲と未定義の範囲を分けて記述してください。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 119
+    anchor: 上表の検知条件は本例のイベント条件で、営業時間外の通知先や応答期限は未決である。SU-03を解消するまで常駐監視や無人復旧があるとは扱わない。
+    quote: SU-03を解消するまで常駐監視や無人復旧があるとは扱わない
+    message: 「常駐監視や無人復旧があるとは扱わない」は未決事項の SU-03 の当面の扱いと同じ判断の言い直しです。ここは SU-03 への参照にまとめてください。
+    message_ja: 「常駐監視や無人復旧があるとは扱わない」は未決事項の SU-03 の当面の扱いと同じ判断の言い直しです。ここは SU-03 への参照にまとめてください。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 126
+    anchor: >-
+      | 本部契約・復旧手順・通知条件の未整備（SU-01〜03） | risk           | PM が受入への影響を記録し、OPS／ARC が補完案を提示 | PO が運用保留または代替手順の採否を判断         
+      |
+    quote: 本部契約・復旧手順・通知条件の未整備（SU-01〜03）
+    message: SU-01〜03 の risk 記録と PO の採否判断は、未決事項と後続作業の表の「登録先」欄にも書かれています。どちらか一方にまとめてください。
+    message_ja: SU-01〜03 の risk 記録と PO の採否判断は、未決事項と後続作業の表の「登録先」欄にも書かれています。どちらか一方にまとめてください。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理システム重要フロー"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 38%（2,665 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 22%（1,535 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 38%（2,665 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 22%（1,535 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F002
+  - id: F005
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-dev-implementation-readiness
+    line: 63
+    anchor: >-
+      - **失敗・保持・補償・再開**: 入力不正は送信前に訂正する。応答欠落・保存失敗では CLI が明細と受付情報を保持し、店主代表 PO と開発担当 DEV
+      が照合する。受付済み売上を取引ファイルの削除や確定前取消で戻さない。返品・確定後訂正は別の業務判断へ渡す。
+    quote: 入力不正は送信前に訂正する。
+    message: 本部が 400・401・403・429 で明確に拒否した場合の取引状態と明細固定の扱いがなく、実装する動作を決められません。拒否応答の分岐を追加するか、正本への参照を示してください。
+    message_ja: 本部が 400・401・403・429 で明確に拒否した場合の取引状態と明細固定の扱いがなく、実装する動作を決められません。拒否応答の分岐を追加するか、正本への参照を示してください。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 12
+    anchor: "## 2. 重要フロー一覧"
+    quote: "## 2. 重要フロー一覧"
+    message: Sample 記述標準が求める表の前の説明文がありません。重要フロー一覧・管理記録への引渡し・正本と変更影響・未決事項の各表の前に、何と何の対応を示すかを1文で書いてください。
+    message_ja: Sample 記述標準が求める表の前の説明文がありません。重要フロー一覧・管理記録への引渡し・正本と変更影響・未決事項の各表の前に、何と何の対応を示すかを1文で書いてください。
+    cause:
+      type: kata
+      kind: template
+      location: 「## 2. 重要フロー一覧」「### 4.2. 管理記録への引渡し」の見出し直下に表の説明文の記入欄がなく、表が直接置かれている
+  - id: F007
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 63
+    anchor: >-
+      - **失敗・保持・補償・再開**: 入力不正は送信前に訂正する。応答欠落・保存失敗では CLI が明細と受付情報を保持し、店主代表 PO と開発担当 DEV
+      が照合する。受付済み売上を取引ファイルの削除や確定前取消で戻さない。返品・確定後訂正は別の業務判断へ渡す。
+    quote: 入力不正は送信前に訂正する。
+    message: >-
+      scf-001 に本部が受付を拒否した場合（400・401・403・429）の保持状態と次の手がありません。明細を固定する方針のままでは、specdojo:ifx-api-sample の
+      400（項目を直して送り直す）を扱えないため、拒否時の状態・訂正・再送の条件を追加してください。
+    message_ja: >-
+      scf-001 に本部が受付を拒否した場合（400・401・403・429）の保持状態と次の手がありません。明細を固定する方針のままでは、specdojo:ifx-api-sample の
+      400（項目を直して送り直す）を扱えないため、拒否時の状態・訂正・再送の条件を追加してください。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 143
     anchor: >-
       次の表の検証 ID は本例内で定義する手動シナリオであり、実行済みの証跡ではない。QE が DEV
       と試験用受付・印刷先を用意し、架空の取引だけで実施する。内部の保存・表示境界と、外部本部・印刷契約との境界は、契約一覧の区分で分ける。自動テストファイル・コマンド・schema 検査の確定は SU-02 へ渡し、未同梱の CLI
       を実行可能とは扱わない。
-    quote: 内部の保存・表示境界と、外部本部・印刷契約との境界は、契約一覧の区分で分ける。
+    quote: 境界は、契約一覧の区分で分ける。
     message: 5.2 は契約一覧の区分（内部／外部）で分けると述べていますが、表に区分の列も記載もありません。各シナリオの区分を明記するか、記述を改めてください。
     message_ja: 5.2 は契約一覧の区分（内部／外部）で分けると述べていますが、表に区分の列も記載もありません。各シナリオの区分を明記するか、記述を改めてください。
-  - id: F003
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 55
+    anchor: Q -->|受付状況の照会| A
+    quote: Q -->|受付状況の照会| A
+    message: 凡例では中断後の照合を破線としていますが、受付照合から出入りする照会・照会結果・控え回復・再開が実線で、通常の同期処理と読み違えます。線種を凡例に合わせるか、凡例を直してください。
+    message_ja: 凡例では中断後の照合を破線としていますが、受付照合から出入りする照会・照会結果・控え回復・再開が実線で、通常の同期処理と読み違えます。線種を凡例に合わせるか、凡例を直してください。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
     line: 160
     anchor: >-
       | SU-02 / scf-001・scf-002 | 本部契約と自動テスト・検査コマンドは未整備。会計・印字の受入が契約と検証の整備を待つ | 会計受入を保留し、印字も実機未検証のまま受入へ進めない         |
-      自動再送を行わず、受付不明の取引は照合待ちで保持する                         | SU-01 → ARC／DEV が受付・照会・重複排除と相関契約を定義 → QE が「検証への引渡し」の ITC／ETC
-      全件を実施      | 会計・印字の受入前に KA-01／02 の結果と検査コマンドを追跡可能にし、PO が採否判断。PM が risk、検証不足を issue へ |
-    quote: QE が「検証への引渡し」の ITC／ETC 全件を実施
-    message: SU-02 の「ITC／ETC 全件」は本文に定義がなく、5.2 の検証 ID（`kinuya-cf-01`〜`05`）と一致しません。5.2 の検証 ID に合わせて書き直してください。
-    message_ja: SU-02 の「ITC／ETC 全件」は本文に定義がなく、5.2 の検証 ID（`kinuya-cf-01`〜`05`）と一致しません。5.2 の検証 ID に合わせて書き直してください。
+      自動再送を行わず、受付不明の取引は照合待ちで保持する                         | SU-01 → ARC／DEV が受付・照会・重複排除と相関契約を定義 → QE
+      が「検証への引渡し」の内部・外部結合テスト全件を実施 | 会計・印字の受入前に KA-01／02 の結果と検査コマンドを追跡可能にし、PO が採否判断。PM が risk、検証不足を issue へ |
+    quote: 内部・外部結合テスト全件を実施
+    message: SU-02 の「内部・外部結合テスト全件」は本文に定義がなく、5.2 の手動シナリオ（`kinuya-cf-01`〜`05`）のどれを指すか分かりません。5.2 の検証 ID に合わせて書き直してください。
+    message_ja: SU-02 の「内部・外部結合テスト全件」は本文に定義がなく、5.2 の手動シナリオ（`kinuya-cf-01`〜`05`）のどれを指すか分かりません。5.2 の検証 ID に合わせて書き直してください。
+    cause:
+      type: document
+  - id: F011
+    severity: major
+    rule: vp-qe-config-validity
+    line: 5
+    anchor: >-
+      _ASSUMPTION_: [[specdojo:clis-sample|販売管理 CLI 仕様]] と同じ学習用の現金販売 CLI を扱い、本部売上サービスへの送信、端末への販売控え・レシート保存、USB
+      直結プリンタへの同期印字を前提とする。通常のタブレット画面、つけ販売、キャッシュレス決済、オフライン販売の継続は本例の対象外。CLI は、本部の受付照会・重複排除契約が整うまで自動再送しない。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 2
+  restated: 1
+  dropped: 0
+done_criteria:
+  satisfied: 2
+  total: 3
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:sysd-critical-flows-sample-grade-criteria
 size_metrics:
-  characters: 6959
-  operations_characters: 2665
-  operations_ratio: 0.38
+  characters: 7035
+  sample: specdojo:sysd-critical-flows-sample
+  sample_characters: 7035
+  sample_ratio: 1
+  previous_characters: 6959
+  growth_ratio: 1.01
+  operations_characters: 1535
+  operations_ratio: 0.22

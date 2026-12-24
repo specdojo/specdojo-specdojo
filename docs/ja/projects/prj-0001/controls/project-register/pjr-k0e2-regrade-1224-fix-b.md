@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-k0e2-regrade-1224-fix-b
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T22:50:50Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T00:11:34Z"
+  conclusion: 16 文書の major 65 件を仕分け、当たっているものを 14 文書で直した。採点のし直しは PJR-TZA8 で流す。判断が要る 9 件は選択肢を付けて残した
   derived_from:
     - PJR-TZA8
 ---

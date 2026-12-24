@@ -1,0 +1,23 @@
+設定 `projects.<project-id>.evidence.exclude` を足し、ディレクトリを指す根拠のハッシュと `trace touched` の対象から、`dist` などの置き場を除けるようにしました。関係するテスト（grade・根拠・trace）は 539 件すべて通っています。cli の全件テスト・lint・型検査は親の検証に委ねます。
+
+- **既存への影響**: 設定を書かなければハッシュは変わりません。直す前のコードで取ったハッシュをテストに固定して確かめました。`node_modules`・`.git`・`generated` を常に除く扱いもそのままです。
+- **書き方**: `evidence_refs[].path` と同じパスで書き（例: `dist`、`cli:packages/ui/dist`）、glob は使えません。根拠が除く置き場やその中を直接指すときは除きません。
+- **設定の検証**: `evidence` の中の知らないキーや型の誤りなどは、設定の読み込みでエラーになります。schema もそろえました。`evidence` というキー名自体の書き誤りは、ほかの project のキーと同じくエラーになりません。
+- **文書**: 設定リファレンスと trace の説明（日英）に、設定の仕方と baseline の取り直し方を足しました。古い翻訳は 0 件です。
+- **再現テスト**: 先に書いた新しいテストが直す前に落ち、直した後に 24 件通ることを確かめました。
+- **個票**: 作業内容と対応結果を埋め、CHANGELOG の文案も書きました。
+
+変更した主なファイルは次のとおりです。
+
+- `cli:src/shared/evidence-exclude.ts`（新規）
+- `cli:src/shared/` の `evidence-hash.ts`・`evidence-baseline.ts`・`repo-resolver.ts`・`specdojo-config.ts`
+- `cli:src/trace/touched.ts`
+- `cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`
+- 日英の `specdojo-config-reference.md` と `command-reference-deliverables.md`
+- テスト 2 件と、個票 PJR-10A1
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"設定 `projects.<project-id>.evidence.exclude` を足し、ディレクトリの根拠のハッシュと `trace touched` の対象から、利用者が決めた生成物の置き場を除けるようにした。設定しなければハッシュは変わらない（直す前のコードで取ったハッシュをテストに固定）。設定の検証・schema・日英のリファレンス・テスト・個票をそろえた。","handoff":["CHANGELOG の文案（区分: 追加）: 設定 `projects.<project-id>.evidence.exclude` で、ディレクトリを指す根拠（`evidence_refs`）のハッシュと `trace touched` の対象から、`dist` などの生成物の置き場を除けるようにしました。設定しなければ、記録済みの baseline のハッシュは変わりません。設定を足す・変えると、除く範囲が変わった根拠の文書は `trace stale` に出るため、`trace confirm` で baseline を取り直してください。","設定の形の理由: `evidence_refs` のカタログと baseline が project の単位のため project の下に置き、`sync`・`coordinator` と同じオブジェクトにして中の知らないキーをエラーにした。値は `evidence_refs[].path` と同じパスで、glob はエラーにする。`evidence` というキー自体の書き誤りは、ほかの project のキーと同じくエラーにならない。","`.specdojo/` の設定の変更は不要。prj-0001 のカタログでディレクトリを指す根拠（`cli:src/register`・`cli:packages/docs-site/.vitepress/theme`）は、除くべき生成物の置き場を含まない。","範囲外で見つけた既存の問題: プロジェクトリポジトリ側の根拠を `lib/` のように末尾の `/` 付きで書くと、`trace touched` がその配下の変更を警告しない（`trace stale` は正しく比べる）。直すなら別の項目に起票する。","`docs:build` は個票の完了条件のとおり、統合の後にオーケストレーターが確かめる。"],"validations":[{"command":"npm --prefix ../cli test -- tests/src/grade tests/src/shared/evidence tests/src/trace","status":"passed","summary":"37 ファイル・539 件が通った。新しい `evidence-exclude.test.ts` は、直す前に除外・`trace touched`・設定の検証のテストが落ち、直した後に 24 件通った。"},{"command":"npm --prefix ../cli exec -- vitest run --root ../cli --config ../cli/vitest.config.ts tests/src/shared/repo-resolver tests/src/shared/specdojo-config tests/docs/specdojo/schemas/specdojo-config-schema.test.ts","status":"passed","summary":"設定・リポジトリの解決・設定の schema のテストが通った（ほかの対象と合わせて流した回の結果）。"},{"command":"npm --prefix ../cli run dev -- index stale-translations","status":"passed","summary":"翻訳 466 件のうち stale 0、other 0。"},{"command":"npx prettier --write <変更したファイル>","status":"passed","summary":"変更した TypeScript・YAML・Markdown を整形した。"},{"command":"npm --prefix ../cli run check:src-imports","status":"passed","summary":"src の実行時の import はすべて dependencies に宣言済み。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。未作成の文書などの既存の警告だけが出た。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票に Markdown リンクは書いていない。","reason":"プロジェクトリポジトリの `package.json` に `validate:history-links` script がない。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

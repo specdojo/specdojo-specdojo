@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-6j3d-audit-rest-grade
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T22:21:20Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T01:12:56Z"
+  conclusion: 監査の指摘 No 4・5・7・14・15・22 を直し、No 12・20・21 は一部を直した。No 18 と No 20 の残りは 0.20.0 の後に回す
   derived_from:
     - PJR-FJVR
 ---

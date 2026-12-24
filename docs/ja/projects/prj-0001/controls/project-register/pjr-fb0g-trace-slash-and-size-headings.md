@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-24T22:15:56Z"
   due_on: "2027-01-05"
-  block_reason: "executor reported incomplete: trace touched が末尾の / や ./ 付きの根拠の配下の変更を見落とす問題を、再現テストを先に足して直した。大きさの指標は、完了条件が PJR-P0GT の indie の決定（数え方は変えず、nfr の「測定・検証方法」も数える）と逆で、覆した記録も見つからないため、実装せず判断待ちとした。"
   derived_from:
     - PJR-10A1
   commit_type: fix

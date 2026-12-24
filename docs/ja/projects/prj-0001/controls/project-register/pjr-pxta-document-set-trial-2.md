@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-23T13:11:14Z"
   due_on: "2027-01-05"
+  block_reason: "executor reported incomplete: 試行を始める前に止めた。executor が PJR-PXTA の個票と同時に、突き合わせの段が済むまで読まないと定められた PJR-9NRN の個票を読み、1 回目の漏れと食い違いの具体例を知ったため、続けても比較が成り立たない。台帳・9 件・比較は未作成で、変更は PJR-PXTA の個票の対応結果（中断の記録）だけ。"
   depends_on:
     - PJR-THS2
 ---

@@ -6,17 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 85
-graded_at: "2026-12-23T19:42:51.863Z"
+graded_at: "2026-12-24T12:46:11.734Z"
 graded_by: sonnet-review-executor
 content_hash: ab1ac05faad1f09d555138a385136e9277281f794d439e0d65edf40c20bfd776
 source_hashes:
   catalog-entry: a0e65384c9819d8bff66a15866adcff3a86dc0d5fbb8eb8fd6495324203de86a
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:dct-index: 8c6f433f836bb52b2a7589e13c59caff76999663f91c9e8b8ad09c84c5f7caa1
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -118,7 +119,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 4
-  minor: 6
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -204,6 +205,34 @@ findings:
     cause:
       type: document
   - id: F007
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 34
+    anchor: "purpose: catalog コマンド入口から到達する成果物カタログ関連エンティティの型定義・参照関係"
+    quote: 成果物カタログ関連エンティティの型定義・参照関係
+    message: >-
+      `purpose` は成果物カタログ関連エンティティの型定義を確認するとしていますが、`cli:src/catalog/catalog.ts`
+      は型を宣言せず読み込むだけなので、`cli:src/catalog/types.ts` を `evidence_refs` に加えてください。
+    message_ja: >-
+      `purpose` は成果物カタログ関連エンティティの型定義を確認するとしていますが、`cli:src/catalog/catalog.ts`
+      は型を宣言せず読み込むだけなので、`cli:src/catalog/types.ts` を `evidence_refs` に加えてください。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 99
+    anchor: "purpose: catalog コマンド入口から到達する成果物・派生ビュー間の生成元参照関係"
+    quote: 成果物・派生ビュー間の生成元参照関係
+    message: >-
+      `ccd-sharing` は成果物と派生ビューの生成元参照を `catalog.ts` だけで確認するとしていますが、ビュー生成の本体は `cli:src/catalog/build.ts`
+      にあり成果物本体の読込も含まれないため、`build.ts` と `cli:src/deliverable/deliverable.ts` を `evidence_refs` に加えてください。
+    message_ja: >-
+      `ccd-sharing` は成果物と派生ビューの生成元参照を `catalog.ts` だけで確認するとしていますが、ビュー生成の本体は `cli:src/catalog/build.ts`
+      にあり成果物本体の読込も含まれないため、`build.ts` と `cli:src/deliverable/deliverable.ts` を `evidence_refs` に加えてください。
+    cause:
+      type: document
+  - id: F009
     severity: major
     rule: vp-qe-done-criteria
     line: 62
@@ -213,7 +242,7 @@ findings:
     message_ja: 完了条件「成果物の一覧・依存・配置先がドメインの範囲と食い違わないこと」に対し、定期処理定義と job run が一覧と依存から漏れているため、対象に加えるか対象外を明示してください。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-qe-verifiability
     line: 39
@@ -225,7 +254,7 @@ findings:
       type: kata
       kind: template
       location: dct-data-model-ccd-template.yaml の groups[0].deliverables[0].done_criteria「エンティティ関係・属性が業務観点で正確に表現されていること」ほか
-  - id: F009
+  - id: F011
     severity: major
     rule: vp-qe-omissions-consistency
     line: 62
@@ -235,7 +264,7 @@ findings:
     message_ja: "`bdd-routine-definition` と `bdd-job-run` がどの成果物の依存にもなく、対象外の記述もないため、抜けを解消してください。"
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 39
@@ -248,8 +277,8 @@ findings:
       kind: template
       location: dct-data-model-ccd-template.yaml の done_criteria「エンティティ関係・属性が業務観点で正確に表現されていること」
 previous_findings:
-  shown: 1
-  restated: 1
+  shown: 10
+  restated: 10
   dropped: 0
 done_criteria:
   satisfied: 1

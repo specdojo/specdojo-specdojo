@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-23T19:41:10.157Z"
+graded_at: "2026-12-24T12:42:08.171Z"
 graded_by: sonnet-review-executor
 content_hash: 2a5137aab148b73134fd88ca651a0c89f436f9886baffa9e066b81260ef01b40
 source_hashes:
   catalog-entry: 53117b17a1bbff28dcd3b0cfc25028b54f66afbb7a829736d2a243c01c1ca8b1
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
   dependency:tsd-ollama-opencode: 345ac52b2f6c40d66e6a00609b63bacb76fd72e4de42be9ccbe0fd5831d92838
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 17
+  minor: 18
   note: 0
 findings:
   - id: F001
@@ -150,7 +151,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 145
     anchor: member は全員 `stage_role`（`executor` / `reporter`）を持つ pipeline 構成とし、単体で edit/review を完結する legacy 構成は使わない。
-    quote: member は全員 `stage_role`（`executor` / `reporter`）を持つ
+    quote: member は全員 `stage_role`（`executor` / `reporter`）を持つ pipeline 構成とし
     message: >-
       「member は全員 `stage_role` を持つ」とあるが、`.specdojo/agent-members.yaml` の `gemma26-translator` は `stage_role` も `mode`
       も持たない。翻訳用 member を例外として示す必要がある。
@@ -166,7 +167,7 @@ findings:
     anchor: >-
       - bash は deny を基点とする許可リストとし、`git reset --hard`・`git clean` など未列挙のコマンドを拒む。`git push`、`rm -rf`、全 `gh` は明示して deny
       する。差分に残る削除のため、`docs/`・`src/`・`tests/` 配下の `git rm` だけを許可する。
-    quote: "`git push`、`rm -rf`、全 `gh` は明示して deny する"
+    quote: bash は deny を基点とする許可リストとし
     message: >-
       3つの executor 定義に共通の境界として `git rm` の許可と `git push`・`rm -rf`・全 `gh` の明示 deny
       を記すが、`.opencode/agents/opencode-grade-executor.md` にはどれもなく、既定の deny で拒む構成である。定義ごとの違いを示すか、共通部分だけの記述に直す必要がある。
@@ -198,7 +199,7 @@ findings:
     anchor: >-
       | `ollama-local` | `qwen3.8:27b-mlx-work-64k` | ○    | 汎用作業・コード寄りタスク |
       `qwen-*`                                                                                               |
-    quote: 汎用作業・コード寄りタスク
+    quote: 汎用作業・コード寄りタスク | `qwen-*`
     message: >-
       「使用モデル」の表は `qwen-*` を汎用・コード寄りの実体として示すが、`.specdojo/agent-members.yaml` では `qwen-*` の全 member が `disabled: true`
       で自動選択に入らない。`omlx` の行と同じく無効であることと、使う場合の指名方法を示す必要がある。
@@ -226,6 +227,20 @@ findings:
       type: document
   - id: F008
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 193
+    anchor: "| `opencode-grade-executor.md`         | CLI         | -    | grade 用 executor              |"
+    quote: "| `opencode-grade-executor.md`"
+    message: >-
+      `opencode-grade-executor.md` を「grade 用 executor」として載せているが、`.specdojo/exec-defaults.yaml` の
+      `command_params`（`by_mode`・`by_nickname`）にこの定義を選ぶ割当がない。どの member や指定で使われるのか、現在は自動では使われないのかを示す必要がある。
+    message_ja: >-
+      `opencode-grade-executor.md` を「grade 用 executor」として載せているが、`.specdojo/exec-defaults.yaml` の
+      `command_params`（`by_mode`・`by_nickname`）にこの定義を選ぶ割当がない。どの member や指定で使われるのか、現在は自動では使われないのかを示す必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
     rule: vp-arc-technical-constraints
     line: 21
     anchor: >-
@@ -240,7 +255,7 @@ findings:
       の「メモリ安定化設定」を参照させる必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
     line: 257
@@ -253,7 +268,7 @@ findings:
     message_ja: クラウド型の利用枠を前提とせずローカル資源を主因とする判断が、1章、8.3節の冒頭、この段落、表の後の段落で繰り返されている。1章の方針と8.3節の表に集約し、ほかは固有の例外だけ残せば判断情報を失わずに短くできる。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-arc-conciseness
     line: 115
@@ -269,7 +284,7 @@ findings:
       を正本とすることが、1章、5.4節、6章で重複している。6章に集約し、ほかは削るか参照に置き換えられる。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 315
@@ -283,12 +298,12 @@ findings:
       `templates/opencode/README.md` の手順への参照を加える必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-dev-testability
     line: 331
     anchor: "## 14. 検証観点・関連文書"
-    quote: 検証観点・関連文書
+    quote: "## 14. 検証観点・関連文書"
     message: >-
       テストファイルと期待結果は示されたが、実行コマンドと、`exec-defaults.yaml`・`agent-members.yaml` を変えた後の schema 検証方法がない。前回の major
       のうちテスト対象と期待結果は解消し、残りは補足で足りるため minor とする。親設計の `npm run test:unit` への参照と schema 検証の行を加える必要がある。
@@ -297,7 +312,7 @@ findings:
       のうちテスト対象と期待結果は解消し、残りは補足で足りるため minor とする。親設計の `npm run test:unit` への参照と schema 検証の行を加える必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-qe-verifiability
     line: 23
@@ -310,12 +325,12 @@ findings:
     message_ja: 64k の文脈長と空きメモリを前提として確認するとしながら、確認方法と合否条件がない。派生モデルの設定値の確認方法と、メモリの判断目安または参照先を示す必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 3
     anchor: SpecDojo CLI と OpenCode を組み合わせ、Ollama のローカルLLMでマルチエージェント実行を行うための設定・構成を定義する。
-    quote: マルチエージェント実行を行うための設定・構成を定義する
+    quote: SpecDojo CLI と OpenCode を組み合わせ
     message: >-
       rulebook が求める目的・適用範囲のうち、利用者と対象外（Ollama 本体の導入、派生モデルの作成など）が明示されていない。前回の major のうち、共通事項と CLI
       更新の委譲先は1章と14章で示されたため、残る欠落を minor とする。
@@ -324,17 +339,17 @@ findings:
       更新の委譲先は1章と14章で示されたため、残る欠落を minor とする。
     cause:
       type: document
-  - id: F015
+  - id: F016
     severity: minor
     rule: vp-ux-user-flow
     line: 321
     anchor: "| 3   | 単一タスクの実行                               | executor・親検証・reporter の証跡が残り、保護違反がない      |"
-    quote: executor・親検証・reporter の証跡が残り
+    quote: 単一タスクの実行
     message: 単一タスクと複数タスクの確認には実行コマンドも参照先もなく、4段とも失敗時に見る文書が示されていない。親設計の実行コマンドと、失敗要因の表または exec運用ガイドへの導線を加える必要がある。
     message_ja: 単一タスクと複数タスクの確認には実行コマンドも参照先もなく、4段とも失敗時に見る文書が示されていない。親設計の実行コマンドと、失敗要因の表または exec運用ガイドへの導線を加える必要がある。
     cause:
       type: document
-  - id: F016
+  - id: F017
     severity: minor
     rule: vp-ops-operability
     line: 264
@@ -350,7 +365,7 @@ findings:
       の疎通確認への参照を示す必要がある。
     cause:
       type: document
-  - id: F017
+  - id: F018
     severity: minor
     rule: vp-ops-operability
     line: 255
@@ -370,8 +385,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 15
-  restated: 15
+  shown: 17
+  restated: 17
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -384,9 +399,9 @@ size_metrics:
   operations_characters: 835
   operations_ratio: 0.06
 evidence_baseline:
-  recorded_at: "2026-12-23T19:41:10.157Z"
+  recorded_at: "2026-12-24T12:42:08.171Z"
   method: grade
-  run_id: regrade-1224
+  run_id: regrade-1224d-01
   by: sonnet-review-executor
   content_hash: 2a5137aab148b73134fd88ca651a0c89f436f9886baffa9e066b81260ef01b40
   refs:

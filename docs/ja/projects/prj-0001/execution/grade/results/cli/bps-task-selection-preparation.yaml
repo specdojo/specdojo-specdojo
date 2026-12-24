@@ -4,20 +4,21 @@ document: bps-task-selection-preparation
 path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 91
-graded_at: "2026-12-23T19:22:38.290Z"
+verdict: needs-work
+score: 88
+graded_at: "2026-12-24T12:22:36.043Z"
 graded_by: sonnet-review-executor
 content_hash: 145557da68321ed83ecabc0b44ab1b6d5270479ddc33fe83c02838e1193b3778
 source_hashes:
   catalog-entry: 9d2413bdf85b02e2c655874561c72c16608d06d78658798804a3380778160701
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
   dependency:bps-planning-schedule-event-update: 8fb9471f01ca179e3ca78def4e97ccd40b059feabcff23e363a20f7554a551d0
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 764a94bcbe78da3cb73482bc782a543bed1744588055be2364afb519b9a9dce6
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -28,11 +29,11 @@ categories:
   business:
     score: 83
   consistency:
-    score: 75
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 88
   implementation:
     score: 100
   quality:
@@ -66,8 +67,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -99,8 +100,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-user-flow:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -121,8 +122,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 9
+  major: 1
+  minor: 11
   note: 0
 findings:
   - id: F001
@@ -134,7 +135,7 @@ findings:
       明示された対象はそのまま特定する。範囲の指示では、着手可能な候補を schedule 系は担当・実行区分・mode で、register 系は filter
       で絞り込み、[[br-task-selection-strategy\|タスク選択戦略]] の順位で指示された件数だけ対象を確定する | 対象が 1
       件ずつ特定されている。範囲の指示では選んだ対象が実行記録に残っている              | `E-03`         |
-    quote: 明示された対象はそのまま特定する。
+    quote: 指示された件数だけ対象を確定する
     message: 候補がない場合や job 系の処理の対象なし・記録済みの非起動を、どのステップで判定してどこで終えるかが処理表にありません。`S-01` などに分岐条件と終了先（非起動の記録）を示してください。
     message_ja: 候補がない場合や job 系の処理の対象なし・記録済みの非起動を、どのステップで判定してどこで終えるかが処理表にありません。`S-01` などに分岐条件と終了先（非起動の記録）を示してください。
     cause:
@@ -159,7 +160,7 @@ findings:
       | `S-06`      | `P-07-01`     | runner                  | 受入済みタスク                                           |
       状態を追跡する実行では、着手を記録する。状態を追跡しない単発の実行では記録しない                                                                                                                                                 
       | 状態を追跡する実行では、着手の記録と実行主体を確認できる。受入済みタスクが遂行へ渡っている | -              |
-    quote: 状態を追跡する実行では、着手を記録する。
+    quote: 状態を追跡しない単発の実行では記録しない
     message: >-
       S-06 の担当が「runner」だけになっており、実行区分が人の対象を状態追跡するときに誰が着手を記録するかが読み取れません（stsd-task-execution の T-05
       は「記録者が担当アクターになる」と定めています）。担当を「PM（自動実行は runner）」にするか、人の担当の場合は着手する人が記録することを明記してください。
@@ -169,6 +170,26 @@ findings:
     cause:
       type: document
   - id: F004
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 49
+    anchor: >-
+      | `S-01`      | `P-07-01`     | PM（自動実行は runner） | 実行指示、タスク・担当・依存、タスクの現在状態、登録項目 |
+      明示された対象はそのまま特定する。範囲の指示では、着手可能な候補を schedule 系は担当・実行区分・mode で、register 系は filter
+      で絞り込み、[[br-task-selection-strategy\|タスク選択戦略]] の順位で指示された件数だけ対象を確定する | 対象が 1
+      件ずつ特定されている。範囲の指示では選んだ対象が実行記録に残っている              | `E-03`         |
+    quote: register 系は filter で絞り込み
+    message: >-
+      `S-01` は register 系の候補にも [[br-task-selection-strategy|タスク選択戦略]] の順位を適用しますが、br-task-selection-strategy は適用範囲を
+      Schedule のタスクに限り「登録簿（register）の個票や定期実行定義（routine）の選択」を対象外としています。register
+      系の順位の根拠を分けて示すか未決事項に置き、検証観点の「範囲指示の選択」もそろえてください。
+    message_ja: >-
+      `S-01` は register 系の候補にも [[br-task-selection-strategy|タスク選択戦略]] の順位を適用しますが、br-task-selection-strategy は適用範囲を
+      Schedule のタスクに限り「登録簿（register）の個票や定期実行定義（routine）の選択」を対象外としています。register
+      系の順位の根拠を分けて示すか未決事項に置き、検証観点の「範囲指示の選択」もそろえてください。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 21
@@ -185,7 +206,7 @@ findings:
       の受領情報には「指示者」と「指示時点」がありません。E-02・E-03 と不受理の記録の返却先は指示者なので、T-01 の受領情報に「指示者」と「指示時点」を加えてください。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 53
@@ -202,7 +223,7 @@ findings:
       `E-04`（停止範囲は指示全体）で用意とその失敗を定めています。用意を同書へ委ねて対象外と後続処理に示すか、境界と停止範囲を両書でそろえてください。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-done-criteria
     line: 87
@@ -214,7 +235,7 @@ findings:
     message_ja: 完了条件の「テストシナリオ設計・受入条件との対応が確認できること」に対し、例外 E-01〜E-04 が受入観点の1行にまとめられ、例外ごとの対応を確認できません。例外ごとの行に分けて充足させてください。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 87
@@ -230,7 +251,7 @@ findings:
       で判定できません。例外ごとに入力条件・期待する業務成果・確認可能な記録を持つ行に分けてください。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 66
@@ -246,7 +267,32 @@ findings:
       は要求元へ返すとしています）に要求元へ返す成果が出力の表にありません。非起動の記録の確定条件に busy でのスキップを含めるか、出力の行を加えてください。
     cause:
       type: document
-  - id: F009
+  - id: F010
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 13
+    anchor: >-
+      - 対象外: 計画の生成（schedule 系は `P-04`。register
+      系は未決事項）、候補の順位付けの規則（[[br-task-selection-strategy|タスク選択戦略]]）、担当の解決規則（`br-actor-assignment`）、作業そのもの（[[bps-task-edit|タスク遂行]]）、複数タスクを並行させるときの変更範囲の予約と順番待ち（`bps-parallel-required`）、実行主体・権限の定義の変更（`P-12`）
+    quote: 変更範囲の予約と順番待ち（`bps-parallel-required`）
+    message: 対象外の委譲先 `bps-parallel-required` は作成済みの文書ですがインラインコードのため辿れません。wikilink に替えてください。
+    message_ja: 対象外の委譲先 `bps-parallel-required` は作成済みの文書ですがインラインコードのため辿れません。wikilink に替えてください。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 94
+    anchor: >-
+      | _UNDECIDED_: register 系の範囲選択（`exec run --register-filter`、[[specdojo:job-definition-standard\|Job 定義標準]] の登録簿
+      filter）を扱う業務イベント。`bes-task-ready-selected` は適用を schedule 系に限る（同書の 1.1）               | トリガー、`S-01`     | `T-02`
+      で受け、業務イベントは対応付けない           |
+    quote: 適用を schedule 系に限る（同書の 1.1）
+    message: 未決事項が bes-task-ready-selected の章を「同書の 1.1」と番号だけで参照しており、章番号の変更で辿れなくなります。章タイトルでの参照に改めてください。
+    message_ja: 未決事項が bes-task-ready-selected の章を「同書の 1.1」と番号だけで参照しており、章番号の変更で辿れなくなります。章タイトルでの参照に改めてください。
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
     line: 93
@@ -254,7 +300,7 @@ findings:
       | _UNDECIDED_: register 系の実行計画を作るプロセス。CDFD は schedule 系を `P-04-03`、Job 計画を `P-07-01` に置くが、register 系は定めていない。runner
       は開始時に生成する（`docs/ja/specdojo/guides/exec-operation-guide.md` の「plan生成」） | 概要、`S-02`         | 生成は対象外とし、`S-02`
       は生成済みの計画を特定する |
-    quote: "`docs/ja/specdojo/guides/exec-operation-guide.md` の「plan生成」"
+    quote: "`docs/ja/specdojo/guides/exec-operation-guide.md`"
     message: >-
       未決事項では exec 運用ガイドを `docs/ja/specdojo/guides/exec-operation-guide.md` のパスで参照していますが、15行目では
       `[[specdojo:exec-operation-guide|exec運用ガイド]]` の wikilink で参照しています。同じ文書の参照を wikilink に揃えてください。
@@ -264,8 +310,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 5
-  restated: 5
+  shown: 9
+  restated: 9
   dropped: 0
 done_criteria:
   satisfied: 3

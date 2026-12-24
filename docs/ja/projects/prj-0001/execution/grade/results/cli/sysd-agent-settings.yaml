@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-agent-settings.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 90
-graded_at: "2026-12-22T00:13:37.747Z"
-graded_by: opus-review-executor
+score: 88
+graded_at: "2026-12-24T12:37:30.495Z"
+graded_by: sonnet-review-executor
 content_hash: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
 source_hashes:
   catalog-entry: baff953c167b44e6f5a328c5337c83f1a0954ac92020784ffb8c3cef2fecd498
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-cross-cutting-policy: 7fb0c3c529d2dcab4d665a3ebdec8aa433c94cc7e23370775431e79e6d3305ad
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -27,7 +28,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 92
   usability:
@@ -65,8 +66,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -121,8 +122,8 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 13
-  note: 0
+  minor: 14
+  note: 1
 findings:
   - id: F001
     severity: minor
@@ -133,7 +134,7 @@ findings:
       `scp-CFG-001`〜`scp-CFG-003`、利用制限 `scp-RET-001`〜`scp-RET-003`、イベント `scp-STA-001`・`scp-STA-002`、worktree
       `scp-GIT-001`〜`scp-GIT-004`、保護 `scp-SEC-001`・`scp-SEC-002`。事故予防が必要な順序と失敗経路は [[sysd-critical-flows|システム設計重要フロー]]
       を参照する。
-    quote: 設定解決 `scp-CFG-001`〜`scp-CFG-003`、利用制限 `scp-RET-001`〜`scp-RET-003`
+    quote: 利用制限 `scp-RET-001`〜`scp-RET-003`
     message: >-
       規範として挙げる `scp-RET-002`・`scp-CFG-003` は、正本 `sysd-cross-cutting-policy` で実装状況が「一部」とされ、Q1・Q4
       の判断待ちが残っています。本書はこれを示さず確定した規範として列挙しており、後続の子設計や実装が留保に気づけないため、未決事項への参照を1文添えてください。
@@ -149,12 +150,28 @@ findings:
     anchor: >-
       対象は`specdojo exec
       run`による非対話実行と、対話型オーケストレーターからSpecDojoを操作する構成である。provider固有の認証・モデル・権限・agent定義は子設計、CLI更新操作は`opr-agent-cli-update`へ委ねる。
-    quote: 対象は`specdojo exec run`による非対話実行と
+    quote: 対象は`specdojo exec run`による非対話実行
     message: 対象と委譲先は示されていますが、rulebook が「目的・適用範囲」に求める利用者がありません。provider 追加、実行基盤の変更、障害調査など、誰がどの場面で本書を使うかを1文で示してください。
     message_ja: 対象と委譲先は示されていますが、rulebook が「目的・適用範囲」に求める利用者がありません。provider 追加、実行基盤の変更、障害調査など、誰がどの場面で本書を使うかを1文で示してください。
     cause:
       type: document
   - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 86
+    anchor: >-
+      制約ごとの検証先は次のとおりとし、`npm run test:unit` / `npm run test:integration` で該当ケースが成功することを合格とする。パスは `tests/src/exec/`
+      からの相対で示す。
+    quote: 制約ごとの検証先は次のとおりとし
+    message: >-
+      `ifx-cmd-ai-provider-cli`
+      は時間の上限の検証（`run/agent-timeout.test.ts`・`agent-timeout.integration.test.ts`）のテスト配置の入口を本書の「検証観点・関連文書」としていますが、本書の制約別の表に時間の上限の行がありません。行を追加するか、参照元と対応をそろえてください。
+    message_ja: >-
+      `ifx-cmd-ai-provider-cli`
+      は時間の上限の検証（`run/agent-timeout.test.ts`・`agent-timeout.integration.test.ts`）のテスト配置の入口を本書の「検証観点・関連文書」としていますが、本書の制約別の表に時間の上限の行がありません。行を追加するか、参照元と対応をそろえてください。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 36
@@ -162,7 +179,7 @@ findings:
       register pipeline は、個票の `difficulty` と `.specdojo/exec-defaults.yaml` の `routing` がそろう場合、難易度別に
       executor・reporter・rate limit 対応を解決する。CLI の段別指定を最優先し、難易度または表がない場合は `stage_role` と `priority` による従来の自動選択へ戻す。夜間
       orchestrator も独自選択を持たず、同じ `exec run --register` の解決を使用する。
-    quote: CLI の段別指定を最優先し、難易度または表がない場合は
+    quote: CLI の段別指定を最優先し
     message: >-
       難易度別の解決、CLI 指定の優先、表がない場合の自動選択は、exec設定ガイドの「register の難易度別振り分け」と同じ内容です。夜間 orchestrator
       も同じ解決を使うという設計判断だけを残し、ほかは参照に縮約してください。
@@ -171,7 +188,7 @@ findings:
       も同じ解決を使うという設計判断だけを残し、ほかは参照に縮約してください。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 55
@@ -183,7 +200,7 @@ findings:
     message_ja: reporter を使わない条件は直前の表の reporter 行と重複し、続く箇条書きの2項目は「従来から runner が作る」と変更のない内容を説明しています。変わる項目と actor の記録規則だけに絞ってください。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 53
@@ -192,7 +209,7 @@ findings:
       が書く記録が入らないため、内容が変わらないことを厳密に確かめる。runner は親の検証を始める前に、worktree の内容（`HEAD` の tree と未 commit のファイル）の指紋を、プロダクトの検証の
       `content_fingerprint` として evidence に記録し、commit の直前に計算し直して一致したときだけ hook を外す。統合の段の再試行で統合先を取り込んだ場合や、指紋の無い古い evidence
       では外さない。
-    quote: "`covered_by` のラベルのリポジトリと commit 先が一致する要素だけを効かせる"
+    quote: プロダクトリポジトリの commit でも同じ設定を使い
     message: >-
       `covered_by` のラベルと commit 先の一致、内容が同じときだけ hook を外すこと、統合先の取り込み後は外さないことは、exec設定ガイドの「統合と result
       の作成の設定」の箇条書きと同じ内容です。同じ節で省く条件の正本をガイドと定めているため、指紋を evidence に記録して照合する仕組みとその理由だけを残し、条件は参照に置き換えてください。
@@ -201,7 +218,7 @@ findings:
       の作成の設定」の箇条書きと同じ内容です。同じ節で省く条件の正本をガイドと定めているため、指紋を evidence に記録して照合する仕組みとその理由だけを残し、条件は参照に置き換えてください。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -212,7 +229,7 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 20%（1,056 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-arc-single-responsibility
     line: 40
@@ -226,7 +243,7 @@ findings:
       構成と異なるため、pipeline 実行の子設計を境界候補として切り出し、カタログと子設計一覧へ登録して、hub には要点と参照を残してください。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 51
@@ -245,7 +262,7 @@ findings:
       名を書いても拒否せず、`covered_by` が合格すれば外します。設定する人が守る制約であることを明記し、runner が判定する「evidence を読めない場合」と分けて書いてください。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-dev-testability
     line: 94
@@ -253,7 +270,7 @@ findings:
       | 段の処理の省略    |
       `commit-hook-skips.test.ts`、`parent-validation.test.ts`、`mechanical-result.test.ts`                     |
       条件を満たさなければ省かない                                     |
-    quote: "`commit-hook-skips.test.ts`、`parent-validation.test.ts`"
+    quote: 段の処理の省略
     message: >-
       プロダクトリポジトリの内容の指紋が一致したときだけ hook を外す制約は、`product-commit-hooks.integration.test.ts`
       が再試行・内容変更・未記録の各場合を検証していますが、対応表にありません。変更後に流すべき統合テストを見落とすため、検証先へ追加してください。
@@ -262,7 +279,7 @@ findings:
       が再試行・内容変更・未記録の各場合を検証していますが、対応表にありません。変更後に流すべき統合テストを見落とすため、検証先へ追加してください。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-verifiability
     line: 91
@@ -279,17 +296,29 @@ findings:
       を保持することを求めていますが、期待結果は変更の検知だけです。検知後に処理が進んでも合格と読めるため、停止と保持を期待結果に加え、それを確かめるテストを対応付けてください。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 11
     anchor: "| 層                  | 責務                                                    | 責務外                         |"
-    quote: 責務外                         |
+    quote: "| 責務外"
     message: rulebook の「設計方針・責務境界」は、責務表に参照する SSOT の列を求めていますが、この表は層・責務・責務外の3列だけです。各層の実装または設計の正本を示す列を追加してください。
     message_ja: rulebook の「設計方針・責務境界」は、責務表に参照する SSOT の列を求めていますが、この表は層・責務・責務外の3列だけです。各層の実装または設計の正本を示す列を追加してください。
     cause:
       type: document
-  - id: F012
+  - id: F013
+    severity: note
+    rule: vp-qe-omissions-consistency
+    line: 64
+    anchor: >-
+      | 子設計                                                                    | 対象               |
+      固有責務                                | 選択条件                   |
+    quote: 固有責務
+    message: rulebook の「hub と子設計」は子設計一覧の列に子設計 ID を求めていますが、この表は表示名のリンクだけで ID の列がありません。
+    message_ja: rulebook の「hub と子設計」は子設計一覧の列に子設計 ID を求めていますが、この表は表示名のリンクだけで ID の列がありません。
+    cause:
+      type: document
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 42
@@ -297,7 +326,7 @@ findings:
       pipeline の 1 段（worktree
       の準備、executor、親の検証、reporter、統合）のうち、結果を変えずに省ける処理を次のように省く（PJR-T01P）。設定で選ぶ処理は、設定が無ければ従来どおり動く。省く・省かない条件は
       [[specdojo:exec-config-guide|exec設定ガイド]] の「変更に応じた検証の選び方」と「統合と result の作成の設定」を正本とする。
-    quote: pipeline の 1 段（worktree の準備、executor、親の検証、reporter、統合）
+    quote: executor、親の検証、reporter、統合
     message: >-
       executor・親の検証・reporter の段がここで初めて並びますが、責務表と共通実行モデルの図には agent しかなく、reporter の役割や executor
       との分担が説明されていません。初見の読者が省略の意味を理解できるよう、共通実行モデルで2種の agent と親の検証の位置を示してください。
@@ -306,7 +335,7 @@ findings:
       との分担が説明されていません。初見の読者が省略の意味を理解できるよう、共通実行モデルで2種の agent と親の検証の位置を示してください。
     cause:
       type: document
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-ux-language-consistency
     line: 18
@@ -314,7 +343,7 @@ findings:
       非対話の runner と対話の orchestrator を併用するのは、範囲が plan
       で決まる作業は無人で進め、対象の選定や承認が要る操作には人の判断を残すためである。どちらも内容の判断と排他・統合の制御を分け、provider を差し替えても task
       の状態を一貫させる（`scp-EXE-001`）。プロジェクトの価値との対応は [[sysd-cross-cutting-policy|システム設計横断ルール]] の「概要（適用範囲・優先順位）」を参照する。
-    quote: 非対話の runner と対話の orchestrator を併用するのは
+    quote: 非対話の runner と対話の orchestrator
     message: >-
       責務表では実行制御の層を `specdojo exec run` と呼びますが、ここでは runner、以降では「親」とも呼び、同じ主体であることを示していません。責務表の層名に runner
       を併記し、以降の呼称を揃えてください。
@@ -325,7 +354,7 @@ findings:
       type: document
 previous_findings:
   shown: 12
-  restated: 10
+  restated: 12
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -333,18 +362,18 @@ done_criteria:
   detail_ref: sysd-agent-settings-grade-criteria
 size_metrics:
   characters: 5368
-  previous_characters: 5278
-  growth_ratio: 1.02
+  previous_characters: 5368
+  growth_ratio: 1
   operations_characters: 1056
   operations_ratio: 0.2
 evidence_baseline:
-  recorded_at: "2026-12-22T00:13:37.747Z"
+  recorded_at: "2026-12-24T12:37:30.495Z"
   method: grade
-  run_id: deliv-r6-1222
-  by: opus-review-executor
+  run_id: regrade-1224d-01
+  by: sonnet-review-executor
   content_hash: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
   refs:
     - path: cli:src/shared/specdojo-config.ts
-      hash: c47e5e6308ade47c0ad4e6cc7366ad56e76f3c507635fc6b39a2065729c7e32b
+      hash: 7e11a692fa0ed9733a3fe566ecdd0b4dd8e3a6e9b09249a978efe6fc425a100d
     - path: cli:src/exec/agent-config.ts
       hash: 4a75ad030be1ddadd6ea7e9f8b03653b43c55dc7640c21f98fbefe2363efe8a1

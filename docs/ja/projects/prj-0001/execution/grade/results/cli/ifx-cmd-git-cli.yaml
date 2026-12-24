@@ -6,17 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 84
-graded_at: "2026-12-22T00:02:56.062Z"
-graded_by: opus-review-executor
-content_hash: ef1a00a97eabf3e2e906d5deec7e122c8ae3398b5d808a6f798feb51152b1c13
+graded_at: "2026-12-24T12:29:47.660Z"
+graded_by: sonnet-review-executor
+content_hash: 3c20df98bb9f0a452e58fc5fd18376f3886230f80429e2bd5cec1c1fbe741e0f
 source_hashes:
   catalog-entry: 973b8d5e224b14f62540836b91486f15267e9c41b50427302efbac8d926eb10b
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:ifx-index: b6fd99f137d2cdd9180a46992ae6f7c4a3b20f03f1cf3b1e9bf8c14d59f9d7a0
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 3e71658cfb24ef32b54ef2cd903abbabc0e5b91c5ddde97a2be0ef5420456c31
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -118,13 +119,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 16
+  minor: 17
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-po-decision-readiness
-    line: 161
+    line: 162
     anchor: "timeout_seconds: _UNDECIDED_"
     quote: "timeout_seconds: _UNDECIDED_"
     message: >-
@@ -162,7 +163,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-ba-stakeholder-clarity
-    line: 137
+    line: 138
     anchor: 権限不足と競合を分ける専用の識別はなく、この汎用失敗として利用者が診断を確認する
     quote: この汎用失敗として利用者が診断を確認する
     message: 汎用失敗で診断を確認する「利用者」がどの役割か不明で、対応の担当が特定できない。サンプルは店番担当や開発担当を明示している。
@@ -198,7 +199,7 @@ findings:
   - id: F007
     severity: minor
     rule: vp-arc-conciseness
-    line: 187
+    line: 188
     anchor: "backoff: 共通の起動だけ。index.lock は固定間隔（1.5 秒を 10 回、その後 5 秒）、所有権などの一時失敗は 2・5・10 秒の段階"
     quote: "backoff: 共通の起動だけ。index.lock は固定間隔"
     message: >-
@@ -226,7 +227,7 @@ findings:
   - id: F009
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 164
+    line: 165
     anchor: "max_parallel: _UNDECIDED_"
     quote: "max_parallel: _UNDECIDED_"
     message: max_parallel が未決で、同一リポジトリへの並列実行時の扱いが決まっていない。index.lock の待機は並列性の前提となっている。
@@ -275,6 +276,20 @@ findings:
       type: document
   - id: F013
     severity: minor
+    rule: vp-qe-verifiability
+    line: 192
+    anchor: 超過すると待機を止めて失敗を返す。残ったロックのファイルは削除せず、古いロックと判断した場合も
+    quote: 古いロックと判断した場合も
+    message: >-
+      「古いロックと判断した場合」の判断条件と、その場合は待機の上限を待たずに失敗を返すことが書かれておらず、20 分の上限だけを読むと待機打ち切りの期待結果を誤る。実装は 10 回の再試行後に git
+      のプロセスが無ければ打ち切るため、この条件を記すか exec 設定ガイドの該当箇所を参照する必要がある。
+    message_ja: >-
+      「古いロックと判断した場合」の判断条件と、その場合は待機の上限を待たずに失敗を返すことが書かれておらず、20 分の上限だけを読むと待機打ち切りの期待結果を誤る。実装は 10 回の再試行後に git
+      のプロセスが無ければ打ち切るため、この条件を記すか exec 設定ガイドの該当箇所を参照する必要がある。
+    cause:
+      type: document
+  - id: F014
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 50
     anchor: 共通の起動と attach の fetch では使わない（stdio は ignore）。guarded-push の照合は、commit の一覧を
@@ -289,7 +304,7 @@ findings:
       も個別に起動されるが、冒頭の分類は「一部の読み取り」としている。これらの stdin・出力上限・失敗時の扱いを補う必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-ux-readability
     line: 30
@@ -299,7 +314,7 @@ findings:
     message_ja: executable に `git -C ＜作業ディレクトリ＞ ＜サブコマンド＞ ...` の呼び出し形まで連結されており、実行ファイルの識別に絞られていない。
     cause:
       type: document
-  - id: F015
+  - id: F016
     severity: minor
     rule: vp-ops-release-readiness
     line: 4
@@ -309,10 +324,10 @@ findings:
     message_ja: status が draft のまま、ready にするための条件（未決 3 件の解消など）が示されていない。
     cause:
       type: document
-  - id: F016
+  - id: F017
     severity: minor
     rule: vp-ops-operability
-    line: 195
+    line: 196
     anchor: stdout の解析失敗は呼び出し側のサブコマンドごとの扱いに従い、本契約では共通の処置を定めない
     quote: stdout の解析失敗は呼び出し側のサブコマンドごとの扱いに従い
     message: stdout 解析失敗の処置を呼び出し側へ委ねているが、該当する処理・手順の参照先、既存変更の保持、再試行を止める条件、確認担当が示されていない。サブコマンド別の回復手順へ到達できる参照を加える必要がある。
@@ -320,21 +335,21 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 21
-  restated: 11
+  shown: 16
+  restated: 16
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: ifx-cmd-git-cli-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-22T00:02:56.062Z"
+  recorded_at: "2026-12-24T12:29:47.660Z"
   method: grade
-  run_id: deliv-r6-1222
-  by: opus-review-executor
-  content_hash: ef1a00a97eabf3e2e906d5deec7e122c8ae3398b5d808a6f798feb51152b1c13
+  run_id: regrade-1224d-01
+  by: sonnet-review-executor
+  content_hash: 3c20df98bb9f0a452e58fc5fd18376f3886230f80429e2bd5cec1c1fbe741e0f
   refs:
     - path: cli:src/shared/git.ts
-      hash: 8be5f1d9fba5b57032be2f807f06517f88a5b8fec5a5d67fdce926a97cbb6c7b
+      hash: 2868baf6f29151aecdeb113de5a2a82b9517bb74299071108765717ec5d52aa9
     - path: cli:src/shared/git-environment.ts
       hash: 8d9ee94ab25cfb46693e67c4f068a5c9af1bb87814b889c847b2d19e8215b213

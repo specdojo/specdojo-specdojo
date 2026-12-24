@@ -5,25 +5,26 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-orchestrator-agent-
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 90
-graded_at: "2026-12-22T02:43:03.543Z"
-graded_by: sol-review-executor
-content_hash: c8a8e345025610e5d01cfd5f7b2ca95461c77ab9d97e9f4bc92d0dd5cfcdcb75
+score: 88
+graded_at: "2026-12-24T12:43:31.756Z"
+graded_by: sonnet-review-executor
+content_hash: bbed8ddc07903672721beecbe7b29194f68b96079c918eacfb2e85d1daa842a0
 source_hashes:
   catalog-entry: 0b2bb9de403e71d839ae0c4e92022d0dd078dc8bb24e52518333df0d5ce3da1c
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
     score: 94
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   consistency:
@@ -31,7 +32,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 88
+    score: 81
   implementation:
     score: 75
   quality:
@@ -50,8 +51,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -95,8 +96,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 3
     score: 75
@@ -121,13 +122,28 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 12
+  minor: 15
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-pm-dependency-risk
+    line: 81
+    anchor: >-
+      - **OpenCode**: `permission.bash` を許可リスト方式とし、読み取り系 `specdojo`（`--help` / `project list` / `exec status` / `where
+      exec` / `exec validate` / `* --help` / `* --dry-run`）は `allow`、その他の `specdojo *` は `ask` とする。`.env` / `secrets/`
+      の読み取りは `deny` する。規則はコマンドの文字列で照合するため、SSOT が提示する `npx specdojo` の形は `guarded-push` を除いてどの規則にも合わず、既定の `deny`
+      で止まる（未充足の制約）。定義に `npx specdojo` の規則を足すまでは、`npm run orch:opencode` など `node_modules/.bin` が `PATH` に入る起動で
+      `specdojo` の形を使う。また OpenCode は最後に合った規則を使うため、今の並び（`specdojo *` の `ask` が読み取り系の `allow` より後）では、読み取り系にも確認が出うる。
+    quote: （未充足の制約）。定義に `npx specdojo` の規則を足すまでは
+    message: OpenCode の `npx specdojo` の規則の不足を「未充足の制約」と記すが、対応を追う登録簿項目への参照がなく、後続の作業や解消の時期を追えない。
+    message_ja: OpenCode の `npx specdojo` の規則の不足を「未充足の制約」と記すが、対応を追う登録簿項目への参照がなく、後続の作業や解消の時期を追えない。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 68
+    line: 69
     anchor: >-
       | OpenCode / Qwen    | `.opencode/agents/qwen-orchestrator.md`    | frontmatter に `mode: primary` と
       `permission`、本文は SSOT と同一    |
@@ -142,88 +158,98 @@ findings:
       を指定しており、配布される定義が構成表から抜けている。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 83
+    line: 84
     anchor: 共通の禁止事項は次のとおりとする。
     quote: 共通の禁止事項は次のとおりとする。
     message: 共通の禁止事項の 4 項目は、設計方針の「提案 → 承認 → 実行」と「安全既定」、責務分担表の責務外とほぼ同じ内容の言い直しであり、設計方針への参照に置き換えても判断情報を失わない。
     message_ja: 共通の禁止事項の 4 項目は、設計方針の「提案 → 承認 → 実行」と「安全既定」、責務分担表の責務外とほぼ同じ内容の言い直しであり、設計方針への参照に置き換えても判断情報を失わない。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 72
+    line: 73
     anchor: 各ラッパーの本文は SSOT とバイト単位で一致させる。個別 CLI の認証・provider・モデル選択・非対話起動の詳細は共通設定の各子設計に従う。
-    quote: 個別 CLI の認証・provider・モデル選択・非対話起動の詳細
+    quote: 個別 CLI の認証・provider・モデル選択・非対話起動の詳細は
     message: 個別 CLI の認証・provider・非対話起動の詳細を子設計に従うとする文が、設計方針・設定ファイル構成・起動方法で繰り返されており、1 か所にまとめられる。
     message_ja: 個別 CLI の認証・provider・非対話起動の詳細を子設計に従うとする文が、設計方針・設定ファイル構成・起動方法で繰り返されており、1 か所にまとめられる。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 135
+    line: 136
     anchor: >-
       Antigravity は `orchestrator launch --provider antigravity` が宣言済みルートの権限をセッション内に生成する。`references`
       は読み取り専用とし、user-level 設定は変更しない。詳細は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] に従う。
-    quote: 宣言済みルートの権限をセッション内に生成する。
+    quote: が宣言済みルートの権限をセッション内に生成する
     message: >-
       「保守」末尾の Antigravity の段落は、宣言済みルートの権限を起動時に生成すること、`references` を読み取り専用とすること、永続設定を変えないことを述べるが、「起動方法」の入口と agy
       の段落に同じ内容がある。子設計へのリンクだけを「起動方法」へ移せば、段落を削っても判断情報を失わない。
     message_ja: >-
       「保守」末尾の Antigravity の段落は、宣言済みルートの権限を起動時に生成すること、`references` を読み取り専用とすること、永続設定を変えないことを述べるが、「起動方法」の入口と agy
       の段落に同じ内容がある。子設計へのリンクだけを「起動方法」へ移せば、段落を削っても判断情報を失わない。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 118
-    anchor: "- `orch:opus:attach` だけは `specdojo orchestrator attach` を、ほかは `specdojo orchestrator launch` を入口とする。"
-    quote: "`orch:opus:attach` だけは `specdojo orchestrator attach` を"
-    message: "`orch:opus:attach` の入口が `orchestrator attach` であることしか示されず、`launch` と異なる動作（利用上限の後の再開の合図、登録簿の通知）と、その仕様の参照先がない。"
-    message_ja: "`orch:opus:attach` の入口が `orchestrator attach` であることしか示されず、`launch` と異なる動作（利用上限の後の再開の合図、登録簿の通知）と、その仕様の参照先がない。"
     cause:
       type: document
   - id: F006
     severity: minor
-    rule: vp-dev-change-impact
-    line: 133
-    anchor: "- モデル・権限・provider の変更は本文ではなく各ラッパーの frontmatter / TOML 側で行い、共通設定の各子設計と整合させる。"
-    quote: モデル・権限・provider の変更は本文ではなく各ラッパーの frontmatter / TOML 側で行い
-    message: >-
-      権限の変更先を各ラッパーの frontmatter / TOML とするが、120行では対話起動する Codex の承認・sandbox は Codex
-      の設定に従うとしており、`sysd-codex-agent-settings` の第6章も共有設定を `.codex/config.toml` と定めている。Codex
-      の権限変更では有効な設定と起動時の上書きを確認するよう例外を示さないと、起動に反映されない agent 定義だけを変更しうる。
-    message_ja: >-
-      権限の変更先を各ラッパーの frontmatter / TOML とするが、120行では対話起動する Codex の承認・sandbox は Codex
-      の設定に従うとしており、`sysd-codex-agent-settings` の第6章も共有設定を `.codex/config.toml` と定めている。Codex
-      の権限変更では有効な設定と起動時の上書きを確認するよう例外を示さないと、起動に反映されない agent 定義だけを変更しうる。
+    rule: vp-arc-conciseness
+    line: 13
+    anchor: "- 利用者が方針を任せた範囲の操作（起票、`exec run` と再開、完了条件を確かめた項目の close、手元での取り込み、小さな直しの feature ブランチでの commit）。続けて行い、まとめて報告する。"
+    quote: 利用者が方針を任せた範囲の操作（起票、
+    message: 承認を省く操作の範囲を「正本は SSOT の指示本文」としながら、続く箇条書きで SSOT の「承認の聞き方」の内容を再掲している。承認判断に要る要点と SSOT への参照に縮めても判断情報を失わない。
+    message_ja: 承認を省く操作の範囲を「正本は SSOT の指示本文」としながら、続く箇条書きで SSOT の「承認の聞き方」の内容を再掲している。承認判断に要る要点と SSOT への参照に縮めても判断情報を失わない。
     cause:
       type: document
   - id: F007
     severity: minor
-    rule: vp-dev-testability
-    line: 142
-    anchor: "| 起動と権限        | `tests/src/orchestrator/launch.test.ts`。宣言済みルートだけを書き込み可能にし、`references` は読み取り専用にする            |"
-    quote: "`tests/src/orchestrator/launch.test.ts`"
-    message: >-
-      検証先として `tests/` の各ファイルと期待結果は示されているが、それを流すコマンド（`npm run test:unit` / `npm run
-      test:integration`）と、どのファイルがどちらに属するかが示されていない。OpenCode の権限規則の確認先は手動手順で補われたため、残る不足はこの点に限る。
-    message_ja: >-
-      検証先として `tests/` の各ファイルと期待結果は示されているが、それを流すコマンド（`npm run test:unit` / `npm run
-      test:integration`）と、どのファイルがどちらに属するかが示されていない。OpenCode の権限規則の確認先は手動手順で補われたため、残る不足はこの点に限る。
+    rule: vp-dev-implementation-readiness
+    line: 119
+    anchor: "- `orch:opus:attach` だけは `specdojo orchestrator attach` を、ほかは `specdojo orchestrator launch` を入口とする。"
+    quote: だけは `specdojo orchestrator attach` を
+    message: "`orch:opus:attach` の入口が `orchestrator attach` であることしか示されず、`launch` と異なる動作（利用上限の後の再開の合図、登録簿の通知）と、その仕様の参照先がない。"
+    message_ja: "`orch:opus:attach` の入口が `orchestrator attach` であることしか示されず、`launch` と異なる動作（利用上限の後の再開の合図、登録簿の通知）と、その仕様の参照先がない。"
     cause:
       type: document
   - id: F008
     severity: minor
+    rule: vp-dev-change-impact
+    line: 134
+    anchor: "- モデル・権限・provider の変更は本文ではなく各ラッパーの frontmatter / TOML 側で行い、共通設定の各子設計と整合させる。"
+    quote: モデル・権限・provider の変更は本文ではなく
+    message: >-
+      権限の変更先を各ラッパーの frontmatter / TOML とするが、120行では対話起動する Codex の承認・sandbox は Codex
+      の設定に従うとしており、`sysd-codex-agent-settings` の第6章も共有設定を `.codex/config.toml` と定めている。Codex
+      の権限変更では有効な設定と起動時の上書きを確認するよう例外を示さないと、起動に反映されない agent 定義だけを変更しうる。
+    message_ja: >-
+      権限の変更先を各ラッパーの frontmatter / TOML とするが、120行では対話起動する Codex の承認・sandbox は Codex
+      の設定に従うとしており、`sysd-codex-agent-settings` の第6章も共有設定を `.codex/config.toml` と定めている。Codex
+      の権限変更では有効な設定と起動時の上書きを確認するよう例外を示さないと、起動に反映されない agent 定義だけを変更しうる。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-dev-testability
+    line: 143
+    anchor: "| 起動と権限        | `tests/src/orchestrator/launch.test.ts`。宣言済みルートだけを書き込み可能にし、`references` は読み取り専用にする            |"
+    quote: "`tests/src/orchestrator/launch.test.ts`。"
+    message: >-
+      検証先として `tests/` の各ファイルと期待結果は示されているが、それを流すコマンド（`npm run test:unit` / `npm run
+      test:integration`）と、どのファイルがどちらに属するかが示されていない。OpenCode の権限規則の確認先は手動手順で補われたため、残る不足はこの点に限る。
+    message_ja: >-
+      検証先として `tests/` の各ファイルと期待結果は示されているが、それを流すコマンド（`npm run test:unit` / `npm run
+      test:integration`）と、どのファイルがどちらに属するかが示されていない。OpenCode の権限規則の確認先は手動手順で補われたため、残る不足はこの点に限る。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
     rule: vp-qe-verifiability
-    line: 152
+    line: 153
     anchor: "- Codex: 定義の `approval_policy` が `on-request`、`sandbox_mode` が `workspace-write` で、sandbox の外への操作で確認が出る。"
-    quote: 定義の `approval_policy` が `on-request`
+    quote: "Codex: 定義の `approval_policy` が `on-request`"
     message: >-
       Codex の合格条件は「定義の `approval_policy`」と `sandbox_mode` の値を見るが、本書の起動方法では Codex は agent
       の定義を選ばずに指示本文を初期プロンプトで渡し、承認・sandbox は Codex の設定（本体では
@@ -234,24 +260,24 @@ findings:
       `.codex/config.toml`）に従うとしている。定義の値が正しくても実際の起動に効くとは限らないため、確認対象を起動時に有効な設定とする必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 39
+    line: 40
     anchor: "## 3. 実行フロー"
     quote: "## 3. 実行フロー"
     message: 失敗の確認と再開は運用ガイドへの参照で補われたため重大度を下げるが、実行フローにコマンド失敗・権限拒否・承認の取消しで止まる分岐がなく、設計としての失敗境界を読み取れない。
     message_ja: 失敗の確認と再開は運用ガイドへの参照で補われたため重大度を下げるが、実行フローにコマンド失敗・権限拒否・承認の取消しで止まる分岐がなく、設計としての失敗境界を読み取れない。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 155
+    line: 156
     anchor: >-
       承認の取り方、失敗した操作の確認、再開は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] と
       [[specdojo:exec-operation-guide|exec運用ガイド]]、全体の所在は [[sysd-index|システム設計索引]] を参照する。
-    quote: 全体の所在は [[sysd-index|システム設計索引]] を参照する。
+    quote: 承認の取り方、失敗した操作の確認、再開は
     message: >-
       関連文書に `sysd-cross-cutting-policy` への参照がなく、秘密情報や agent の権限の禁止を Rule ID（`scp-SEC-001`、`scp-CFG-002`
       など）で参照していないため、rulebook の記述ガイドを満たさない。
@@ -260,10 +286,25 @@ findings:
       など）で参照していないため、rulebook の記述ガイドを満たさない。
     cause:
       type: document
-  - id: F011
+  - id: F013
+    severity: minor
+    rule: vp-ux-readability
+    line: 81
+    anchor: >-
+      - **OpenCode**: `permission.bash` を許可リスト方式とし、読み取り系 `specdojo`（`--help` / `project list` / `exec status` / `where
+      exec` / `exec validate` / `* --help` / `* --dry-run`）は `allow`、その他の `specdojo *` は `ask` とする。`.env` / `secrets/`
+      の読み取りは `deny` する。規則はコマンドの文字列で照合するため、SSOT が提示する `npx specdojo` の形は `guarded-push` を除いてどの規則にも合わず、既定の `deny`
+      で止まる（未充足の制約）。定義に `npx specdojo` の規則を足すまでは、`npm run orch:opencode` など `node_modules/.bin` が `PATH` に入る起動で
+      `specdojo` の形を使う。また OpenCode は最後に合った規則を使うため、今の並び（`specdojo *` の `ask` が読み取り系の `allow` より後）では、読み取り系にも確認が出うる。
+    quote: "**OpenCode**: `permission.bash` を許可リスト方式とし"
+    message: OpenCode の箇条書き 1 項目に、許可の規則、秘密の読み取り拒否、`npx specdojo` が拒否される制約、回避策、規則の並びの問題が詰め込まれ、設計の内容と現状の制約を区別して読み取りにくい。
+    message_ja: OpenCode の箇条書き 1 項目に、許可の規則、秘密の読み取り拒否、`npx specdojo` が拒否される制約、回避策、規則の並びの問題が詰め込まれ、設計の内容と現状の制約を区別して読み取りにくい。
+    cause:
+      type: document
+  - id: F014
     severity: minor
     rule: vp-ux-user-flow
-    line: 92
+    line: 93
     anchor: >-
       `specdojo-orchestrator` は各 CLI の agent 選択機構で起動する。設定ファイルの配置は `設定ファイル構成` のとおりで、非対話起動の具体的なフラグは共通設定の各子設計（[Claude Code
       エージェント設定](sysd-claude-agent-settings.md) / [Codex エージェント設定](sysd-codex-agent-settings.md) / [GitHub Copilot
@@ -274,10 +315,10 @@ findings:
     message_ja: 起動方法の子設計の一覧に Antigravity がなく、その権限と子設計へのリンクは「保守」の末尾に置かれているため、agy の利用者が起動の章から必要な設計へ直接進めない。
     cause:
       type: document
-  - id: F012
+  - id: F015
     severity: minor
     rule: vp-ops-operability
-    line: 124
+    line: 125
     anchor: >-
       - `open-agent-worktree.sh` はブランチ `worktree/<name>` と配置 `../worktrees/<name>` を対応させ、未作成なら `git worktree add`
       で作成し、既存の場合は実際のブランチとの一致を検証してから、その worktree 内で agent を起動する。
@@ -288,26 +329,26 @@ findings:
       type: document
 previous_findings:
   shown: 12
-  restated: 11
+  restated: 12
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: sysd-orchestrator-agent-settings-grade-criteria
 size_metrics:
-  characters: 9154
-  previous_characters: 8990
-  growth_ratio: 1.02
+  characters: 9286
+  previous_characters: 9154
+  growth_ratio: 1.01
   operations_characters: 992
   operations_ratio: 0.11
 evidence_baseline:
-  recorded_at: "2026-12-22T02:43:03.543Z"
+  recorded_at: "2026-12-24T12:43:31.756Z"
   method: grade
-  run_id: deliv-r7-1222
-  by: sol-review-executor
-  content_hash: c8a8e345025610e5d01cfd5f7b2ca95461c77ab9d97e9f4bc92d0dd5cfcdcb75
+  run_id: regrade-1224d-01
+  by: sonnet-review-executor
+  content_hash: bbed8ddc07903672721beecbe7b29194f68b96079c918eacfb2e85d1daa842a0
   refs:
     - path: .claude/agents/specdojo-orchestrator.md
-      hash: 79c2d9916f293c16f94d6b25cddab54a28d598200b5364e81e21669ac4b807c0
+      hash: 8f80d76cf2683d01f101d5d9ab327beee7f7c9bbeb334d7b9f0e7ee00efa8677
     - path: .codex/agents/specdojo-orchestrator.toml
-      hash: 1062949296c445fff5305cfbf94d5d6a6af889129920a285baa7b85b45145338
+      hash: 116378cc6cd24e5ede7c8a85d1b2be2003d118c1008fa5b14f5d24512c486791

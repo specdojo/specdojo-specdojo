@@ -6,25 +6,26 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-23T22:28:03.882Z"
+graded_at: "2026-12-24T12:50:04.859Z"
 graded_by: sonnet-review-executor
 content_hash: fa1416689c451ab71f7c2b79f794568f3fed10e4994066def4bdfc80c5d1ca3a
 source_hashes:
   catalog-entry: 020c63fec8d1e0433158731d0348fa03fad4730dafe0998e435cdbfec4311c1e
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:pm-plan: e260af762e401c50f009dba6629220aba1eb742df249e35cd2a6ed1691dab5aa
-  dependency:prj-success-criteria-and-acceptance-criteria: 1f13815822bf1c827afc860617ef794e1c2a8cb4f76108a489582419a2393daf
+  dependency:pm-plan: 7f2288c09fb716456a361c8dd228c3de440ccaae13de61a78587c40c183e8b58
+  dependency:prj-success-criteria-and-acceptance-criteria: a4d5d81d6bff4f5a5d14949e1bbd998417869d1a6d0cb83e79775eb129404d57
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: a1e94aa2ee48cac1fac03c0553c4f2d9f404e865d7e2b8beac1ebe08c1a4c858
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   consistency:
@@ -48,8 +49,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 4
     score: 100
@@ -122,10 +123,22 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 8
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 13
+    anchor: >-
+      本計画は、[[prj-0001:pm-plan|管理計画]] の代表試行開始ゲートの判断から、公開後価値ゲートで `PO`
+      が公開後の継続を判断し、その決定記録を残すまで適用する。公開後価値ゲートの判断で改善継続とした場合、以後の品質管理は改訂版または後続計画へ引き継ぎ、本計画の適用を終える。
+    quote: 公開後価値ゲートの判断で改善継続とした場合
+    message: 公開後価値ゲートで改善継続とした場合は本計画の適用を終えるとする一方、再観測の手順は未達の SC を後の時期に本計画で照合し PO が継続を判断するため、再観測を本計画と後続計画のどちらで扱い、いつ適用を終えるのかを明記する。
+    message_ja: 公開後価値ゲートで改善継続とした場合は本計画の適用を終えるとする一方、再観測の手順は未達の SC を後の時期に本計画で照合し PO が継続を判断するため、再観測を本計画と後続計画のどちらで扱い、いつ適用を終えるのかを明記する。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 46
@@ -141,7 +154,7 @@ findings:
       判断の説明は46行目から削除され、順序の記述へ整理されているため、その問題は解消済みである。残る軽微な重複として、46行目末尾の生成元修正・再生成の指示は57行目の技術不適合の対応と再判定条件で確認できるため、価値確認の順序から削除して技術不適合の行へ集約する。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-dev-testability
     line: 28
@@ -159,31 +172,31 @@ findings:
       にある。検査表を参照するリポジトリと到達可能なパスを明記し、各変更に適用する検査を選択できるようにする。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-done-criteria
     line: 28
     anchor: >-
       - 正本・技術ゲートで適用する検査は、変更ファイルの種別と適用条件から検査コマンドを決める `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`
       の検査表と、コマンドの正本である `lefthook.yml`・`package.json` に従う。成功は終了コード 0 で、失敗した検査は修正して同じ検査を再実行するまで合格としない。
-    quote: docs/ja/specdojo/exec-templates/xp-common-conventions-template.md
+    quote: 正本・技術ゲートで適用する検査は、変更ファイルの種別と適用条件から
     message: DC-003 が要求する検証手順の判定可能性について、検査表の参照先が現在の配置で到達できず、検査契機の「主要変更時」にも定義がない。この未充足を明示し、参照先と実施契機を確定してから DC-003 を充足として扱う。
     message_ja: DC-003 が要求する検証手順の判定可能性について、検査表の参照先が現在の配置で到達できず、検査契機の「主要変更時」にも定義がない。この未充足を明示し、参照先と実施契機を確定してから DC-003 を充足として扱う。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 24
     anchor: >-
       | 正本・技術 | 正本を追跡・検証・再現できる         | AC-02 を満たし、変更ファイルに適用される検査がすべて成功する    | 検査の実行結果（コマンド、対象版、成否）、差分、費用・作業・判断記録 |
       主要変更時、初期公開前                      | `ARC`, `QE` / `PO`（初期公開）      |
-    quote: 主要変更時、初期公開前
+    quote: 正本を追跡・検証・再現できる
     message: 正本・技術ゲートの時期「主要変更時」の基準（どの種別・範囲の変更が該当するか、管理計画の「重大変更」との関係）が定義されておらず、ゲート実施の要否を判定できないため、判定基準を示すか参照先を明記する。
     message_ja: 正本・技術ゲートの時期「主要変更時」の基準（どの種別・範囲の変更が該当するか、管理計画の「重大変更」との関係）が定義されておらず、ゲート実施の要否を判定できないため、判定基準を示すか参照先を明記する。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 94
@@ -200,14 +213,14 @@ findings:
       の列構成に合わせ、必要なら決定に必要な証跡は保留の列か本文で補う。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-ux-user-flow
     line: 28
     anchor: >-
       - 正本・技術ゲートで適用する検査は、変更ファイルの種別と適用条件から検査コマンドを決める `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`
       の検査表と、コマンドの正本である `lefthook.yml`・`package.json` に従う。成功は終了コード 0 で、失敗した検査は修正して同じ検査を再実行するまで合格としない。
-    quote: docs/ja/specdojo/exec-templates/xp-common-conventions-template.md
+    quote: の検査表と、コマンドの正本である
     message: >-
       正本・技術ゲートから検査の適用条件を調べる際、記載された docs/ja/specdojo/exec-templates/xp-common-conventions-template.md
       が本リポジトリに存在しないため導線が途切れる。参照先が CLI リポジトリにあることと、その保存先を示す。
@@ -216,7 +229,7 @@ findings:
       が本リポジトリに存在しないため導線が途切れる。参照先が CLI リポジトリにあることと、その保存先を示す。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 21
@@ -234,7 +247,7 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 9
+  shown: 7
   restated: 7
   dropped: 0
 done_criteria:
@@ -247,8 +260,8 @@ done_criteria:
 size_metrics:
   characters: 5609
   sample: specdojo:pm-quality-management-plan-sample
-  sample_characters: 3827
-  sample_ratio: 1.47
+  sample_characters: 3834
+  sample_ratio: 1.46
   previous_characters: 5609
   growth_ratio: 1
   operations_characters: 922

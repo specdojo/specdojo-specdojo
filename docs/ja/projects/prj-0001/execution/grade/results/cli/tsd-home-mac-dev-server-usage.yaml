@@ -6,15 +6,15 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 97
-graded_at: "2026-12-22T00:06:01.732Z"
-graded_by: opus-review-executor
+graded_at: "2026-12-24T12:34:14.895Z"
+graded_by: sonnet-review-executor
 content_hash: 92041f3bc30f320a853ea51d3147ca0ec565045cb3972d822891d571b10f5954
 source_hashes:
   catalog-entry: 7a7276acd5fe566ed20b44a4e60412b59f89092d1373198db88a54e6c5c2fd23
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
-  dependency:sysd-antigravity-agent-settings: e1b084e491468f2c35e9825774e6457703b42ddac79bbf3de239929117c6c3d8
+  dependency:sysd-antigravity-agent-settings: 3d2ee9de930a78566a9388d4b7e51dcdeea8697ea362e7b4ecd262c512e8e00b
   dependency:sysd-claude-agent-settings: c808dcaa582f30a38ba7c8fcf032ddc3d8c3628854a7bcc4ffdb421ca7affbc2
   dependency:sysd-codex-agent-settings: 22ff19b72a5ed1d71210445d6f8eedb5d8b2729d25ab504845db9f466873b8f4
   dependency:sysd-github-copilot-agent-settings: 7629d8728f5527a4bcff37af8cccdb10e10fe5b2642c535c619d4a0de39caa25
@@ -22,7 +22,8 @@ source_hashes:
   dependency:tsd-home-mac-dev-server: 5fe651e37c6258086e3eff48e93b31d98e76f294b2240fccf4236fe855f8bc7b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 28246d0a3d73c1fa2c970dd3628d56696aef571b1bfdf653eae4a3e62b007aea
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -128,7 +129,7 @@ finding_counts:
   blocker: 0
   major: 0
   minor: 4
-  note: 0
+  note: 1
 findings:
   - id: F001
     severity: minor
@@ -153,7 +154,7 @@ findings:
       `danger-full-access` は通常運用で使わない。agent の `git push`、破壊的削除、秘密情報読み取りは、個別設定の deny 方針と実行 plan
       の両方で禁止する。ネットワーク公開、SSH、Host Mac の基盤設定に関するセキュリティ方針は、[[tsd-home-mac-dev-server|自宅 MacBook Pro 開発サーバ技術スタック定義]]
       の「セキュリティ方針」を正本とする。
-    quote: Copilot CLI の `--allow-all-tools`
+    quote: Copilot CLI の `--allow-all-tools`、Claude Code の bypass 系権限
     message: >-
       agent CLI ごとの使わない権限オプションの列挙は、「SpecDojo agent
       実行」で権限の正本とした各エージェント設定の記述の再掲であり更新時に食い違うため、通常運用で権限の迂回を使わない方針と正本への参照だけにまとめるとよい。
@@ -170,7 +171,7 @@ findings:
       | SpecDojo の実行準備 | session で `specdojo exec run --project <project-id> --auto
       --dry-run`                                                       | エラーなく終わり、動かせるタスクがあれば対象が表示される（実行はしない） |
       [[sysd-agent-settings]] の割り当てと起動コマンド |
-    quote: --auto --dry-run
+    quote: エラーなく終わり、動かせるタスクがあれば対象が表示される
     message: >-
       `ready.json` が未生成の環境では dry-run が `ready.json not found` を表示して終了コード 1
       で終わり、期待結果の「エラーなく終わり」を満たせないうえ、確認先の割り当てと起動コマンドでは直らないため、先に `specdojo exec refresh` を実行する前提を操作か確認先に加えるとよい。
@@ -180,6 +181,16 @@ findings:
     cause:
       type: document
   - id: F004
+    severity: note
+    rule: vp-ux-language-consistency
+    line: 64
+    anchor: 外出先などのリモート端末から長時間の build、test、`specdojo exec run` を開始し、ネットワーク切断や端末の移動後に同じ作業へ戻るケースである。
+    quote: 外出先などのリモート端末から長時間の build
+    message: 「前提と責務」で手元の端末を「接続元端末」と定義しているため、ユースケース内の「リモート端末」も「接続元端末」にそろえるとよい。
+    message_ja: 「前提と責務」で手元の端末を「接続元端末」と定義しているため、ユースケース内の「リモート端末」も「接続元端末」にそろえるとよい。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-ops-operability
     line: 28
@@ -187,14 +198,14 @@ findings:
       Claude Code、Codex、GitHub Copilot CLI の会話履歴はそれぞれの CLI が保存する。進行中の応答が切断された場合は、再接続後に必要に応じて Claude Code は `claude
       --continue` または `claude --resume`、Codex は `codex resume --last`、Copilot CLI は VS Code の Copilot Chat の Sessions
       view から `Resume in Terminal` を使って明示的に再開する。VS Code 拡張のチャット履歴の復元は拡張ごとに異なり、進行中の応答の自動再開は前提にしない。
-    quote: Claude Code、Codex、GitHub Copilot CLI の会話履歴
+    quote: 進行中の応答が切断された場合は
     message: 切断後の再開方法が Claude Code・Codex・Copilot CLI だけで、本書が対象とする OpenCode と Antigravity CLI の再開方法または参照先がないため、追記するとよい。
     message_ja: 切断後の再開方法が Claude Code・Codex・Copilot CLI だけで、本書が対象とする OpenCode と Antigravity CLI の再開方法または参照先がないため、追記するとよい。
     cause:
       type: document
 previous_findings:
-  shown: 19
-  restated: 1
+  shown: 4
+  restated: 4
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -203,9 +214,9 @@ done_criteria:
 size_metrics:
   characters: 8877
   sample: specdojo:tsd-sample
-  sample_characters: 12674
+  sample_characters: 12687
   sample_ratio: 0.7
-  previous_characters: 8570
-  growth_ratio: 1.04
+  previous_characters: 8877
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

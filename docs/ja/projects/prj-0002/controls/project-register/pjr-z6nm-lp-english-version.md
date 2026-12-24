@@ -61,7 +61,7 @@ landing page の全ページの英語版を、prj-0001 の用語集・翻訳標�
 | 2   | LP の語の訳語の一覧を作り、売り文句は案を付けて利用者に確かめる           | BA             | done | 訳語の一覧を対応結果に記録した。売り文句 12 文は collab-a が確かめた |
 | 3   | Hero と Problems を試しに訳し、利用者に見てもらう                         | opus-executor  | done | PJR-ZH97。利用者が試訳を確かめた                                     |
 | 4   | 残りの節を訳す                                                            | opus-executor  | done | PJR-ZJKM。init の言語の指定は No.5 で直す                            |
-| 5   | 原文と 1 文ずつ照合してレビューする                                       | fable-executor | open | 訳とは別の子の todo、`--on-rate-limit stop`                          |
+| 5   | 原文と 1 文ずつ照合してレビューする                                       | fable-executor | done | PJR-58BC                                                             |
 | 6   | 全ページを機械的に調べ、close の前に実物で確かめる                        | BA             | open | -                                                                    |
 | 7   | LP だけの語の訳語を、用語集に足す案として prj-0001 へ返す                 | BA             | open | -                                                                    |
 

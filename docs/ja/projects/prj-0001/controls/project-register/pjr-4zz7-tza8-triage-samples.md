@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4zz7-tza8-triage-samples
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T21:17:20Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T21:53:47Z"
+  conclusion: 完成例 41 文書の重い指摘 81 件を原文と照らし、直し 43 件と判断が要る問い 12 件にまとめた
   derived_from:
     - PJR-TZA8
   commit_type: docs

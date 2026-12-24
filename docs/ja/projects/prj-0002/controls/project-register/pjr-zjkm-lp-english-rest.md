@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-zjkm-lp-english-rest
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: opus-executor
   registered_at: "2026-12-24T13:21:14Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T13:40:42Z"
+  conclusion: LP の残りの節をすべて英訳し、英語のページを日本語のページと同じ構成にした。init の言語の指定はレビューの項目で直す
   derived_from:
     - PJR-Z6NM
   depends_on:

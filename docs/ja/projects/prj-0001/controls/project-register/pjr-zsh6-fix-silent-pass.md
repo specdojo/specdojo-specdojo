@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-zsh6-fix-silent-pass
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T22:18:53Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T00:06:44Z"
+  conclusion: 監査の指摘 No 1・2・3・8・10・11 を直した。package.json の validate:history-links に --allow-empty を足す案だけは、保護された設定のため indie の承認を待つ
   derived_from:
     - PJR-FJVR
 ---
@@ -58,7 +60,7 @@ cli の feature/v0.20.0-i18n の版を対象にする。指摘の詳しい内容
 | 8   | 日英のリファレンスとガイドを合わせる                                     | DEV                | done | 8 組。英語版の `translated_from` も更新した                                                                               |
 | 9   | `cli:package.json` の `validate:history-links` に `--allow-empty` を足す | オーケストレーター | done | 保護された設定のため PJR-AW40 と合わせて indie の承認を待つ一覧に載せた。CI と check:fast・check:release は影響を受けない |
 | 10  | lint・型検査・全件のテスト・文書の検査を確かめる                         | オーケストレーター | done | 親の検証がすべて通った。空のリポジトリで 0 件の失敗と --allow-empty の合格を実行して確かめた                              |
-| 11  | 残った空ファイル `cli:tmp-edit-none` を消す                              | オーケストレーター | open | executor の権限では消せなかった。commit の前に消す                                                                        |
+| 11  | 残った空ファイル `cli:tmp-edit-none` を消す                              | オーケストレーター | done | i18n ブランチの commit 0d76cdf で消した                                                                                   |
 
 ## 5. 対応結果
 

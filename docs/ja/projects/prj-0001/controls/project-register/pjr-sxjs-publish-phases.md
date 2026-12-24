@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-sxjs-publish-phases
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T11:18:27Z"
+  completed_at: "2026-12-24T12:24:45Z"
+  conclusion: 公開スクリプトを --phase merge と --phase publish に区切れるようにし、main の検査が通るまでタグを打たないようにした。手順の skill も合わせた
 ---
 
 # PJR-SXJS publish.mjs を main への取り込みまでと公開に区切れるようにする

@@ -4,11 +4,11 @@ document: specdojo:prj-fact-ledger-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/prj-fact-ledger-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-24T16:50:19.334Z"
+verdict: pass
+score: 94
+graded_at: "2026-12-24T22:34:10.592Z"
 graded_by: sonnet-review-executor
-content_hash: 70aaf7b6ee5273cc4638d04cc777765d16258dedb2302d950da4c7b3205f3eb6
+content_hash: eba1313351c96b6d60d2b18ad4acb2cb5fa6e23ed5f50be5859c91500111ac9f
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
-  implementation:
-    score: 63
-  quality:
     score: 83
+  implementation:
+    score: 88
+  quality:
+    score: 92
   consistency:
-    score: 50
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -57,8 +57,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -66,8 +66,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 4
     score: 100
@@ -75,11 +75,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -100,75 +100,63 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 4
+  major: 0
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-arc-conciseness
+    line: 101
+    anchor: >-
+      | `question`（待つ）   | 作る文書の組み合わせ、範囲、業務の流れが変わる。または、上のどれにも当たらない | 登録簿の `question`
+      に上げ、答えが出るまで、左右される文書・章・値を書かない。ほかの部分は進めてよい |
+    quote: 作る文書の組み合わせ、範囲、業務の流れが変わる。または
+    message: 「作る文書の組み合わせ、範囲、業務の流れが変わる」場合に待つことが表の直前の文と重複しているため、先に判定する行を表の先頭に置くなどして1か所にまとめる必要がある。
+    message_ja: 「作る文書の組み合わせ、範囲、業務の流れが変わる」場合に待つことが表の直前の文と重複しているため、先に判定する行を表の先頭に置くなどして1か所にまとめる必要がある。
+  - id: F002
+    severity: minor
     rule: vp-dev-implementation-readiness
-    line: 111
+    line: 112
     anchor: "- 登録簿に起票する権限の無い agent は、起票せず、同じ内容を `question` の候補として報告に残す。起票した人が、追跡先に項目の ID を書く。"
-    quote: 起票した人が、追跡先に項目の ID を書く。
+    quote: 起票せず、同じ内容を `question` の候補として報告に残す
     message: 起票せず `question` の候補に留めた行の追跡先に何を書くかが定まっていない（recipe は「候補」と書くことを確認項目にしている）ため、起票前の記入値を本書に明記する必要がある。
     message_ja: 起票せず `question` の候補に留めた行の追跡先に何を書くかが定まっていない（recipe は「候補」と書くことを確認項目にしている）ため、起票前の記入値を本書に明記する必要がある。
-  - id: F002
-    severity: major
-    rule: vp-dev-change-impact
-    line: 68
-    anchor: "## 6. 記述ガイド"
-    quote: "## 6. 記述ガイド"
-    message: 事実の行を改訂・削除した場合に追従させる文書の特定方法と担当が定義されておらず、台帳を入力にした文書に古い値が残るため、記述ガイドに改訂時の追従ルールを足す必要がある。
-    message_ja: 事実の行を改訂・削除した場合に追従させる文書の特定方法と担当が定義されておらず、台帳を入力にした文書に古い値が残るため、記述ガイドに改訂時の追従ルールを足す必要がある。
   - id: F003
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 99
-    anchor: >-
-      | `question`（仮置き） | 文書の中身を左右するが、仮の値で書いても、違ったときに直す所を ID で言い切れる             | 登録簿の `question`
-      に上げ、答えを待たずに仮の値で進める                                             |
-    quote: 違ったときに直す所を ID で言い切れる
-    message: 直す所を ID で言い切れれば範囲や業務の流れが変わる場合でもこの行が先に当たり、下の行の「必ず待つ」と矛盾するため、この行の条件から該当する場合を除くか、待つ条件を先に判定する順にする必要がある。
-    message_ja: 直す所を ID で言い切れれば範囲や業務の流れが変わる場合でもこの行が先に当たり、下の行の「必ず待つ」と矛盾するため、この行の条件から該当する場合を除くか、待つ条件を先に判定する順にする必要がある。
-  - id: F004
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 99
-    anchor: >-
-      | `question`（仮置き） | 文書の中身を左右するが、仮の値で書いても、違ったときに直す所を ID で言い切れる             | 登録簿の `question`
-      に上げ、答えを待たずに仮の値で進める                                             |
-    quote: 違ったときに直す所を ID で言い切れる
-    message: 扱いの判定順が「必ず待つ」の条件と衝突し、recipe の分け方に従う作成者と最下段の必須指定に従う作成者で扱いが分かれるため、rulebook と recipe で優先順位をそろえる必要がある。
-    message_ja: 扱いの判定順が「必ず待つ」の条件と衝突し、recipe の分け方に従う作成者と最下段の必須指定に従う作成者で扱いが分かれるため、rulebook と recipe で優先順位をそろえる必要がある。
-  - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 93
-    anchor: 足りない事実は推測で埋めず、すべて「足りない事実」の章に残す。扱いは上から順に当てはめ、最初に当たったものにする。
-    quote: 扱いは上から順に当てはめ、最初に当たったものにする。
+    line: 94
+    anchor: 足りない事実は推測で埋めず、すべて「足りない事実」の章に残す。作る文書の組み合わせ、範囲、業務の流れが変わる場合は、先に `question`（待つ）と決める。それ以外は、次の扱いを上から順に当てはめ、最初に当たったものにする。
+    quote: それ以外は、次の扱いを上から順に当てはめ、最初に当たったものにする。
     message: >-
       sample の M-07 は日付欄だけに影響するのに `question`（待つ）で、「最初に当たったものにする」という規則と合わないため、人が未決定の値を待つ扱いにできる条件を本書に書くか、sample
       を規則に合わせる必要がある。
     message_ja: >-
       sample の M-07 は日付欄だけに影響するのに `question`（待つ）で、「最初に当たったものにする」という規則と合わないため、人が未決定の値を待つ扱いにできる条件を本書に書くか、sample
       を規則に合わせる必要がある。
-  - id: F006
+  - id: F004
     severity: minor
     rule: vp-ux-language-consistency
-    line: 111
+    line: 112
     anchor: "- 登録簿に起票する権限の無い agent は、起票せず、同じ内容を `question` の候補として報告に残す。起票した人が、追跡先に項目の ID を書く。"
     quote: 起票した人が、追跡先に項目の ID を書く。
     message: 「項目の ID」が、ファイル命名・ID規則で定義した台帳の「項目 ID」と紛れるため、「登録簿の項目の ID」などと書き分ける必要がある。
     message_ja: 「項目の ID」が、ファイル命名・ID規則で定義した台帳の「項目 ID」と紛れるため、「登録簿の項目の ID」などと書き分ける必要がある。
-  - id: F007
+  - id: F005
     severity: minor
     rule: vp-ops-operability
-    line: 68
-    anchor: "## 6. 記述ガイド"
-    quote: "## 6. 記述ガイド"
+    line: 80
+    anchor: "### 6.2. 出どころ"
+    quote: "### 6.2. 出どころ"
     message: 実装や実物が変わった場合に事実を確かめ直す契機と、出どころの「確かめた日か版」の更新方法がないため、台帳の継続更新の手順を足す必要がある。
     message_ja: 実装や実物が変わった場合に事実を確かめ直す契機と、出どころの「確かめた日か版」の更新方法がないため、台帳の継続更新の手順を足す必要がある。
+previous_findings:
+  shown: 7
+  restated: 4
+  dropped: 0
 size_metrics:
-  characters: 4048
+  characters: 4154
+  previous_characters: 4048
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

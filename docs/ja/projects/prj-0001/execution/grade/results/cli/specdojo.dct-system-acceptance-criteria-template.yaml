@@ -4,32 +4,32 @@ document: specdojo:dct-system-acceptance-criteria-template
 path: ../specdojo-cli/docs/ja/specdojo/templates/dct-system-acceptance-criteria-template.yaml
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 91
-graded_at: "2026-12-24T20:51:03.535Z"
+verdict: pass
+score: 89
+graded_at: "2026-12-24T22:37:05.539Z"
 graded_by: sonnet-review-executor
-content_hash: 8ef0d14edcf6ecbfb7a5246156acd7df13ee30471881e673d5608cfc1b91df71
+content_hash: 0985b3da4c51cf1783999994e632ce850c0cbf0e89180bdaf6f41321bb6753e0
 source_hashes:
-  rulebook: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
+  rulebook: 3ed3b46d50416a3db51b371406eac88e17cfcebbff99ce121c85694cd12ca507
 categories:
   purpose:
     score: 88
   operations:
     score: 100
   planning:
-    score: 75
+    score: 83
   business:
     score: 88
   architecture:
-    score: 100
+    score: 92
   usability:
     score: 100
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -44,8 +44,8 @@ viewpoints:
     level: 3
     score: 75
   vp-pm-dependency-risk:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -56,8 +56,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 4
     score: 100
@@ -77,11 +77,11 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -102,14 +102,14 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 4
+  major: 0
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-po-decision-readiness
-    line: 26
+    line: 28
     anchor: "- text: システム受入条件を承認できること"
     quote: システム受入条件を承認できること
     message: 「承認できること」だけでは、承認に要る情報（合格の閾値・対象範囲・未決事項）が分かりません。sample の「承認できる情報が含まれていること」と同様に、含める情報を具体化してください。
@@ -117,48 +117,82 @@ findings:
   - id: F002
     severity: minor
     rule: vp-pm-plan-feasibility
-    line: 22
+    line: 24
     anchor: "done_criteria:"
     quote: "done_criteria:"
     message: 受入基準の対象範囲・実施時期が計画に使えることを確認する PM ロールの完了条件がありません。
     message_ja: 受入基準の対象範囲・実施時期が計画に使えることを確認する PM ロールの完了条件がありません。
   - id: F003
-    severity: major
+    severity: minor
     rule: vp-pm-dependency-risk
     line: 17
-    anchor: "depends_on: []"
-    quote: "depends_on: []"
-    message: "システム受入条件は要件・成功基準などに依存しますが `depends_on: []` になっています。典型的な上流の `local_id` を示すか、依存がない理由を `note` に残してください。"
-    message_ja: "システム受入条件は要件・成功基準などに依存しますが `depends_on: []` になっています。典型的な上流の `local_id` を示すか、依存がない理由を `note` に残してください。"
+    anchor: "depends_on:"
+    quote: "depends_on:"
+    message: >-
+      `sac-rulebook` は根拠に非機能要件とプロジェクトの受入条件を挙げていますが、`depends_on`
+      にプロジェクトの受入条件（`prj-success-criteria-and-acceptance-criteria`）がありません。`based_on` は `depends_on`
+      の範囲内に限るため、追加するか、含めない理由を `note` に残してください。
+    message_ja: >-
+      `sac-rulebook` は根拠に非機能要件とプロジェクトの受入条件を挙げていますが、`depends_on`
+      にプロジェクトの受入条件（`prj-success-criteria-and-acceptance-criteria`）がありません。`based_on` は `depends_on`
+      の範囲内に限るため、追加するか、含めない理由を `note` に残してください。
   - id: F004
     severity: minor
     rule: vp-ba-requirements-completeness
-    line: 23
+    line: 25
     anchor: "- text: 業務機能・非機能の受入条件が業務観点で記述されていること"
     quote: 業務機能・非機能の受入条件が業務観点で記述されていること
     message: 受入条件が業務観点で記述されていることだけでなく、対象範囲・除外範囲が識別できることも条件に含めてください。
     message_ja: 受入条件が業務観点で記述されていることだけでなく、対象範囲・除外範囲が識別できることも条件に含めてください。
   - id: F005
     severity: minor
+    rule: vp-arc-technical-constraints
+    line: 31
+    anchor: "- text: 技術的受入条件が実装と整合していること"
+    quote: 技術的受入条件が実装と整合していること
+    message: SAC は実装の前に合格基準を定める文書のため、「実装と整合していること」は作成時点で照合する対象がありません。技術的な前提・制約・構成方針と矛盾しないことなど、照合先を示す条件にしてください。
+    message_ja: SAC は実装の前に合格基準を定める文書のため、「実装と整合していること」は作成時点で照合する対象がありません。技術的な前提・制約・構成方針と矛盾しないことなど、照合先を示す条件にしてください。
+  - id: F006
+    severity: minor
     rule: vp-qe-verifiability
-    line: 35
+    line: 37
     anchor: "- text: 実装完了の判定基準として参照できること"
     quote: 実装完了の判定基準として参照できること
     message: "「参照できること」は pass / fail を判定できません。完了条件には、判定基準の識別の仕方（例: 各受入条件に判定方法と合格閾値が記載されていること）のように検証可能な形を書いてください。"
     message_ja: "「参照できること」は pass / fail を判定できません。完了条件には、判定基準の識別の仕方（例: 各受入条件に判定方法と合格閾値が記載されていること）のように検証可能な形を書いてください。"
-  - id: F006
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 17
-    anchor: "depends_on: []"
-    quote: "depends_on: []"
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 34
+    anchor: "- text: 受入テスト設計・合格判定の基礎として活用できること"
+    quote: 受入テスト設計・合格判定の基礎として活用できること
+    message: 「活用できること」は合否を判定できません。`sac-rulebook` の本文要件に合わせ、各受入条件に ID・前提・操作・期待結果・判定方法がそろっていることなど、確認できる状態を書いてください。
+    message_ja: 「活用できること」は合否を判定できません。`sac-rulebook` の本文要件に合わせ、各受入条件に ID・前提・操作・期待結果・判定方法がそろっていることなど、確認できる状態を書いてください。
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 25
+    anchor: "- text: 業務機能・非機能の受入条件が業務観点で記述されていること"
+    quote: 業務機能・非機能の受入条件
     message: >-
-      `sac-rulebook` は `based_on`（NFR・BAC 等）を必須とし `depends_on` の範囲内に限るため、`depends_on: []` では適合する成果物を作れません。根拠となる成果物の
-      `local_id` を `depends_on` に示してください。
+      overview と `sac-rulebook`
+      は障害・移行の合格基準も対象にしていますが、完了条件は「業務機能・非機能」しか挙げておらず、障害・移行の漏れを確認できません。対象区分をそろえ、該当しない区分は対象外と示すことを条件にしてください。
     message_ja: >-
-      `sac-rulebook` は `based_on`（NFR・BAC 等）を必須とし `depends_on` の範囲内に限るため、`depends_on: []` では適合する成果物を作れません。根拠となる成果物の
-      `local_id` を `depends_on` に示してください。
+      overview と `sac-rulebook`
+      は障害・移行の合格基準も対象にしていますが、完了条件は「業務機能・非機能」しか挙げておらず、障害・移行の漏れを確認できません。対象区分をそろえ、該当しない区分は対象外と示すことを条件にしてください。
+  - id: F009
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 18
+    anchor: "- bac-_TERM_"
+    quote: "- bac-_TERM_"
+    message: >-
+      `bac-_TERM_` の `_TERM_` は SAC の受入対象の略称と同じ値に置き換わり、実在しない BAC を指すおそれがあります。根拠にする BAC の `local_id` へ替えること、該当がなければ外すことを
+      `note` に示してください。
+    message_ja: >-
+      `bac-_TERM_` の `_TERM_` は SAC の受入対象の略称と同じ値に置き換わり、実在しない BAC を指すおそれがあります。根拠にする BAC の `local_id` へ替えること、該当がなければ外すことを
+      `note` に示してください。
 previous_findings:
-  shown: 7
-  restated: 5
+  shown: 6
+  restated: 4
   dropped: 0

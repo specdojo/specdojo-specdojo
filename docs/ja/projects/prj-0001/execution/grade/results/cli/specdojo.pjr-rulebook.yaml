@@ -4,11 +4,11 @@ document: specdojo:pjr-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/pjr-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 83
-graded_at: "2026-12-24T16:50:17.024Z"
+verdict: pass
+score: 87
+graded_at: "2026-12-24T22:33:20.541Z"
 graded_by: sonnet-review-executor
-content_hash: 96152edb40c74b0962f30a6e06cde5e07459f22b6bde484cd9bbbe7f8cbc0817
+content_hash: 631e2ec73e0218802aae41724d6a2935f51caf25958684f71a29ab8a9876c7d9
 categories:
   purpose:
     score: 100
@@ -23,11 +23,11 @@ categories:
   usability:
     score: 83
   implementation:
-    score: 88
+    score: 100
   quality:
     score: 75
   consistency:
-    score: 50
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -103,8 +103,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 10
+  major: 0
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -121,38 +121,22 @@ findings:
       の 2 行で繰り返されているため、`全体方針` と `禁止事項` に残し、この箇条と「編集可否」列は削る必要がある（判断情報は失われない）。
   - id: F002
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 154
-    anchor: >-
-      - `approach` を宣言する場合、`targets` は 1 件だけ必須とする。成果物の対象はカタログを優先して解決し、カタログにない新規文書は `target_path` と `target_rulebook`
-      を両方記録する。`*-maintenance` の対象は名前に対応する種別の kata の doc id とする。解決できない ID や、`approach` と種別が合わない対象は使用しない。approach
-      ごとのカタログなしでの解決と拒否の条件は [[specdojo:ryu-guide|流（進め方）ガイド]] の `成果物カタログなしで進める` と
-      [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]] に従う。
-    quote: "`approach` を宣言する場合、`targets` は 1 件だけ必須とする"
-    message: >-
-      `targets` を 1 件だけ必須としているが、schema は kata の authoring 系 4 approach で複数の対象を許し、`cross-deliverable-check` では 2
-      件以上を必須とするため、この記述どおりに入力値を組み立てられるよう approach ごとの件数を示す必要がある。
-    message_ja: >-
-      `targets` を 1 件だけ必須としているが、schema は kata の authoring 系 4 approach で複数の対象を許し、`cross-deliverable-check` では 2
-      件以上を必須とするため、この記述どおりに入力値を組み立てられるよう approach ごとの件数を示す必要がある。
-  - id: F003
-    severity: minor
     rule: vp-dev-testability
     line: 13
     anchor: "- `generated/pjr-index.md` とすべての派生ビューは個票から `register build` で生成し、直接編集しない。"
-    quote: すべての派生ビューは個票から `register build` で生成し
+    quote: とすべての派生ビューは個票から `register build` で生成し
     message: >-
       再生成・検証のコマンドとして `register build` と `index build` だけを案内しているが、CLIコマンドリファレンスは両者をヘルプに表示しない内部入口とし、利用者は `build —only
       register` / `build —only index` を使うと定めており、登録簿運用ガイドも後者で案内しているため、本書のコマンド表記を利用者向けの入口へそろえる必要がある。
     message_ja: >-
       再生成・検証のコマンドとして `register build` と `index build` だけを案内しているが、CLIコマンドリファレンスは両者をヘルプに表示しない内部入口とし、利用者は `build —only
       register` / `build —only index` を使うと定めており、登録簿運用ガイドも後者で案内しているため、本書のコマンド表記を利用者向けの入口へそろえる必要がある。
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-qe-verifiability
-    line: 206
-    anchor: "### 5.4. 個票 status の遷移基準"
-    quote: 個票 status の遷移基準
+    line: 211
+    anchor: "| `ready`      | 必須節が固まり `_TODO_` が残っていない | `register close` 時に必須節を満たすと判定した時点 |"
+    quote: "`register close` 時に必須節を満たすと判定した時点"
     message: >-
       個票 status の遷移基準の表は `register close` 時に必須節を満たす場合と `register reject` だけを定め、`_TODO_` が残ったまま close
       した場合（運用ガイドは「昇格せず警告して据え置く」とする）や `register defer`・`register reopen` 後の `status` を定めていないため、各遷移で `status`
@@ -161,32 +145,12 @@ findings:
       個票 status の遷移基準の表は `register close` 時に必須節を満たす場合と `register reject` だけを定め、`_TODO_` が残ったまま close
       した場合（運用ガイドは「昇格せず警告して据え置く」とする）や `register defer`・`register reopen` 後の `status` を定めていないため、各遷移で `status`
       を維持・変更する条件を表に追加して pass / fail を判定できるようにする必要がある。
-  - id: F005
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 154
-    anchor: >-
-      - `approach` を宣言する場合、`targets` は 1 件だけ必須とする。成果物の対象はカタログを優先して解決し、カタログにない新規文書は `target_path` と `target_rulebook`
-      を両方記録する。`*-maintenance` の対象は名前に対応する種別の kata の doc id とする。解決できない ID や、`approach` と種別が合わない対象は使用しない。approach
-      ごとのカタログなしでの解決と拒否の条件は [[specdojo:ryu-guide|流（進め方）ガイド]] の `成果物カタログなしで進める` と
-      [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]] に従う。
-    quote: "`approach` を宣言する場合、`targets` は 1 件だけ必須とする"
-    message: >-
-      `approach` を宣言する場合は `targets` を 1 件だけ必須とする規則が schema
-      と矛盾し（`rulebook-authoring`・`recipe-authoring`・`sample-authoring`・`template-authoring`
-      は複数可、`cross-deliverable-check` は 2 件以上が必須）、正しい個票を誤りと判断させ、1 件だけの `cross-deliverable-check` を作らせるため、approach
-      ごとの件数に直す必要がある。
-    message_ja: >-
-      `approach` を宣言する場合は `targets` を 1 件だけ必須とする規則が schema
-      と矛盾し（`rulebook-authoring`・`recipe-authoring`・`sample-authoring`・`template-authoring`
-      は複数可、`cross-deliverable-check` は 2 件以上が必須）、正しい個票を誤りと判断させ、1 件だけの `cross-deliverable-check` を作らせるため、approach
-      ごとの件数に直す必要がある。
-  - id: F006
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 41
     anchor: "## 3. 推奨 Frontmatter 項目"
-    quote: "## 3. 推奨 Frontmatter 項目"
+    quote: 推奨 Frontmatter 項目
     message: >-
       本書は個票に「表に示す、schema が定義する項目」を置くとするが、schema が定義しコマンドでも設定できる `sources`（kata authoring
       の手本）、`autopilot`（夜間実行の承認）、`commit_type`、`commit_scope` が表になく、個票に置いてよい項目か判断できないため、表へ追加するか、schema
@@ -195,7 +159,7 @@ findings:
       本書は個票に「表に示す、schema が定義する項目」を置くとするが、schema が定義しコマンドでも設定できる `sources`（kata authoring
       の手本）、`autopilot`（夜間実行の承認）、`commit_type`、`commit_scope` が表になく、個票に置いてよい項目か判断できないため、表へ追加するか、schema
       を参照する項目として明示する必要がある。
-  - id: F007
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 68
@@ -209,7 +173,7 @@ findings:
     message_ja: >-
       `targets` を doc id のリストとだけ定義しているが、schema と CLIコマンドリファレンスでは `catalog-planning` は `domain:＜id＞`、`strategy-planning`
       は `track:＜id＞` を対象に指定するため、この 2 つの approach で使う作業単位の書式を値と説明に加える必要がある。
-  - id: F008
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 124
@@ -223,12 +187,12 @@ findings:
     message_ja: >-
       別 project の存在確認はローカル統合ブランチを正とするとだけ書いているが、CLIコマンドリファレンス（register）と登録簿運用ガイドは、同期を有効にした project
       では登録簿の専用ブランチも読むと定めているため、取り込み前の項目を存在しないと誤判断しないよう確認先に専用ブランチを加える必要がある。
-  - id: F009
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
     line: 100
     anchor: "| 生成物                               | 内容                                 | 編集可否 |"
-    quote: "| 生成物                               | 内容"
+    quote: 生成物                               | 内容
     message: >-
       前回指摘の個票 template の対応は `本文構成（標準テンプレ）` の表で解消したが、`specdojo:pjr-rulebook` を参照する生成物用
       template（`pjr-index-template`、`pjr-views-by-status-template`、`pjr-views-by-priority-template`、`pjr-views-by-owner-template`、`pjr-derived-items-template`、`pjr-epic-items-template`、`pjr-dependent-items-template`）が生成一覧と派生ビューの表に対応づけられておらず、生成物と
@@ -237,7 +201,7 @@ findings:
       前回指摘の個票 template の対応は `本文構成（標準テンプレ）` の表で解消したが、`specdojo:pjr-rulebook` を参照する生成物用
       template（`pjr-index-template`、`pjr-views-by-status-template`、`pjr-views-by-priority-template`、`pjr-views-by-owner-template`、`pjr-derived-items-template`、`pjr-epic-items-template`、`pjr-dependent-items-template`）が生成一覧と派生ビューの表に対応づけられておらず、生成物と
       template の対応を rulebook から辿れないため、表に template 列を追加する必要がある。
-  - id: F010
+  - id: F008
     severity: minor
     rule: vp-qe-kata-conformance
     line: 238
@@ -251,7 +215,7 @@ findings:
     message_ja: >-
       rulebook 記述標準は禁止事項の表に「1 行に 1 つの禁止事項と、その理由」を書くと定めているが、この行を含む 4 行（分離基準、`＜topic＞` の省略、空欄のままの終端、実行していない主体の actor
       記録）は理由が `-` のままなので、各行に禁止の理由を記入する必要がある。
-  - id: F011
+  - id: F009
     severity: minor
     rule: vp-ux-readability
     line: 121
@@ -266,12 +230,12 @@ findings:
       epic の責務、`track` の書式・重複禁止・削除禁止、`domains` の省略時と空配列の意味という独立した 6 論点が 1 つの箇条に詰め込まれ、初見の読者が epic 固有の判断点を拾いにくいため、`track`
       と `domains` の規則を別の箇条へ分ける必要がある。
 previous_findings:
-  shown: 10
-  restated: 8
+  shown: 11
+  restated: 9
   dropped: 0
 size_metrics:
-  characters: 11989
-  previous_characters: 11926
+  characters: 12071
+  previous_characters: 11989
   growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

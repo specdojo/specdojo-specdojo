@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-x6j1-environment-setup-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T22:25:24Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T23:52:12Z"
+  conclusion: 環境ごとの前準備を、上から順に進める「環境の準備ガイド」（日英）に分けた
   commit_type: docs
   commit_scope: guides
 ---

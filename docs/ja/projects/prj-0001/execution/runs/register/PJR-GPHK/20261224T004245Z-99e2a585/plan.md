@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-24T01:17:13.993Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `cli:test-unit` で 2 件が失敗した。1 つ目は `tests/src/shared/git-environment-isolation.test.ts` で、`src/shared/git-bash.ts` の `git --exec-path` の起動が共通の `gitEnvironment()` を使っていない。使う形に直す。2 つ目は `tests/src/shared/command-shape.test.ts` の記録との食い違いである。この項目がコマンドの形を意図して変えたのなら、互換の決まり（安定コマンドを壊さない）に反しないことを確かめて記録を更新し、対応結果に理由を書く。意図していない変更なら戻す。直した後に、この 2 つのテストを流して通ることを確かめる。また、統合先を取り込んだので、変えた英語版の文書の `source_hash` を今の日本語版から計算し直す。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

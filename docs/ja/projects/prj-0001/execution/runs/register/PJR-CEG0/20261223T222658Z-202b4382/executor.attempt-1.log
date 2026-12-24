@@ -1,0 +1,20 @@
+監査 PJR-EWG0 の No 1・2・3・5・8・16 は 6 件とも再現し、すべて直しました。追加したテストは、直す前に 36 件中 14 件が指摘どおりに失敗しました。直した後は、関係するテスト 102 ファイル・1461 件がすべて通っています。型検査・eslint・全件のテストは流しておらず、親の検証に任せます。
+
+**動きが変わる点**
+- **No 1**: プロダクトの統合先を run の開始時に記録し、途中や再開までに主 checkout のブランチや設定が変わっても、そこへ統合します。
+- **No 2**: 人のタスクの worktree に対象外の未 commit の変更があれば、消さずに一覧を示して止まります。
+- **No 3**: 失敗で残った作業は、捨てる前に `exec-backup/` のブランチへ退避します。`--force-restart` は明示の破棄なので退避しません。
+- **No 5**: 追跡ブランチの作成・削除と remote の追加では止まりません。hook・別名・利用者名・URL の書き換えなどでは、今までどおり止まります。
+- **No 8**: `repos` を持つ project で git が 2.38 より古いと、`exec run` は開始前に止まり、`doctor` も不足として示します。
+- **No 16**: `exec trial adopt` は、merge が進行中なら何も変えずに止まります。
+
+**変更したファイル**
+- **cli**: `src/exec`、`src/doctor`、`src/shared/git-version.ts` と、それぞれのテスト
+- **文書**: ガイド 3 件とリファレンス 3 件の日英の対（英語版の `translated_from` も更新）
+- **個票**: `pjr-ceg0-fix-exec-work-loss.md`（CHANGELOG に書く事項も記載）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"監査 PJR-EWG0 の No 1・2・3・5・8・16 を再現テストで確かめたうえで直し、日英の画面の文・ガイド・リファレンス・個票をそろえた。関係するテスト 1461 件が通過した。","handoff":["型検査・eslint・文書の lint・全件のテストは executor では流していない。親の検証とオーケストレーターに任せる。","一時ファイル project の tmp/ceg0-patch.py は削除のコマンドが許可されず残った。人かオーケストレーターが消す。","No 8 は版の応答を差し替えた偽の git で確かめた。実際の 2.38 未満の git では動かしていない。","退避のブランチ exec-backup/ は自動では消えず、一覧・掃除のコマンドも無い。要るかどうかは利用の様子を見て判断する。","CHANGELOG.md は変えていない。書く事項は個票の対応結果に書いた。"],"validations":[{"command":"npm --prefix <repo:cli> run test -- <関係するテストのファイル>","status":"passed","summary":"102 ファイル・1461 件が通過。再現テスト、統合、worktree、再開、trial、doctor、文の表を含む"},{"command":"npx prettier --write <変更した TypeScript と Markdown>","status":"passed","summary":"変更ファイルを整形した"},{"command":"npx markdownlint <個票と変更した日英の文書 12 件>","status":"passed","summary":"違反なし"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

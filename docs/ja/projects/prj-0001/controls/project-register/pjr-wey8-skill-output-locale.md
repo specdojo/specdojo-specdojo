@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wey8-skill-output-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T12:22:02Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T02:04:38Z"
+  conclusion: オーケストレーターの本文と skill が、設定の言語で会話し記録するようになった。本文の全文の英訳は行わず、要る量と置き場の案を対応結果に残した
   derived_from:
     - PJR-CYHR
 ---

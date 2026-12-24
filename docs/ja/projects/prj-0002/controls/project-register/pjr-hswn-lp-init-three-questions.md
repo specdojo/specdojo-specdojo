@@ -37,16 +37,18 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当                  | 状態 | メモ |
-| --- | ---------------------------------------- | --------------------- | ---- | ---- |
-| 1   | init の説明を 3 問に直す                 | DEV                   | open | -    |
-| 2   | 差分と検査を確かめる                     | specdojo-orchestrator | open | -    |
-| 3   | 利用者の承認を得て公開し、表示を確かめる | specdojo-orchestrator | open | -    |
-| 4   | 公開した変更を develop へ取り込む        | specdojo-orchestrator | open | -    |
+| No  | 作業                                     | 担当                  | 状態 | メモ                                                      |
+| --- | ---------------------------------------- | --------------------- | ---- | --------------------------------------------------------- |
+| 1   | init の説明を 3 問に直す                 | DEV                   | done | LP の説明と変更履歴を更新した。                           |
+| 2   | 差分と検査を確かめる                     | specdojo-orchestrator | open | 親 runner の検証結果と hotfix への取り込みを確認する。    |
+| 3   | 利用者の承認を得て公開し、表示を確かめる | specdojo-orchestrator | open | push と公開は各々承認が必要。公開後に実サイトを確認する。 |
+| 4   | 公開した変更を develop へ取り込む        | specdojo-orchestrator | open | 公開後に実施する。                                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+LP の対話式 init を言語・provider・ニックネームの 3 問に直し、選択した言語の用途と 0.20.0 対応を記載した。対象は `specdojo-lp:src/components/sections/GetStarted.astro` と `specdojo-lp:CHANGELOG.md`。LP の検査は親 runner が実行する。
+
+作業用ブランチには `main` との差分が既にあるため、オーケストレーターは今回の変更だけを `main` 起点の `hotfix/init-three-questions` へ統合する。push と公開はそれぞれ利用者の承認を得て行い、公開後の表示確認と `develop` への取り込みを行う。
 
 ## 6. 関連ドキュメント
 

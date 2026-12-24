@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-zsh6-fix-silent-pass
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T22:18:53Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T00:06:44Z"
+  conclusion: 監査の指摘 No 1・2・3・8・10・11 を直した。package.json の validate:history-links に --allow-empty を足す案だけは、保護された設定のため indie の承認を待つ
   derived_from:
     - PJR-FJVR
 ---

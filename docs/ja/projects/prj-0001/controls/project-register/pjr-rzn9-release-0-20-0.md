@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-24T03:16:20Z"
+  completed_at: "2026-12-24T11:35:41Z"
+  conclusion: specdojo 0.20.0（英語版のリリース）、docs-lint 0.9.0、docs-site 0.13.0、update 0.1.2 を npm に公開した
 ---
 
 # PJR-RZN9 0.20.0 をリリースする

@@ -4,11 +4,11 @@ document: specdojo:schema-versioning-standard
 path: ../specdojo-cli/docs/ja/specdojo/standards/schema-versioning-standard.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 83
-graded_at: "2026-12-24T13:52:22.688Z"
+verdict: pass
+score: 89
+graded_at: "2026-12-24T23:01:53.742Z"
 graded_by: sonnet-review-executor
-content_hash: 46e663008d394883d81de0cd695b09709e5d32b3c8e568013269696e9331a154
+content_hash: 6f82a84f1497320f5e83d9a358fd903b9d05af5f469a8afedf91a69fe4f96cbf
 source_hashes:
   authoring-standard: 75fb19bf668786ce6c569d5f5807ca760aebbd785a70ea3300a3c7b629070a9c
   catalog-entry: 34a000c20e352facd8a2d2999eb0327d563dec84fb18f2b56381657782671c1c
@@ -28,15 +28,15 @@ categories:
   business:
     score: 100
   consistency:
-    score: 50
+    score: 75
   architecture:
     score: 92
   usability:
     score: 88
   implementation:
-    score: 75
+    score: 88
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -87,14 +87,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
@@ -121,34 +121,18 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 13
+  major: 0
+  minor: 14
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 49
-    anchor: "- YAML データファイル: 先頭の modeline（`# yaml-language-server: $schema=<相対パス>`）。modeline も検査を省く宣言もない YAML は、エラーにする。"
-    quote: "先頭の modeline（`# yaml-language-server: $schema=<相対パス>`）"
-    message: >-
-      modeline を `$schema=＜相対パス＞` とだけ書いているが、`docs/ja/specdojo/references/command-reference.md`（安定度の区分）と
-      `src/shared/schema-modeline.ts` では利用者のリポジトリは公開 URL `https://docs.specdojo.org/schemas/v1/...` を使うため、URL の形を加え、`v2`
-      への書き替えと検査の対象に含める必要がある。
-    message_ja: >-
-      modeline を `$schema=＜相対パス＞` とだけ書いているが、`docs/ja/specdojo/references/command-reference.md`（安定度の区分）と
-      `src/shared/schema-modeline.ts` では利用者のリポジトリは公開 URL `https://docs.specdojo.org/schemas/v1/...` を使うため、URL の形を加え、`v2`
-      への書き替えと検査の対象に含める必要がある。
-    cause:
-      type: document
-  - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 66
     anchor: >-
       - `applies_when` には、`v1` を参照しうるファイルがあることを、置き場や名前の条件（`dir_has_files`・`files_match` など）で書く。内容の条件を使わない場合は、`v1`
       の参照が実際に残っているかは `steps` で確かめさせる。
-    quote: "`v1` を参照しうるファイルがあることを、置き場や名前の条件"
+    quote: "`applies_when` には、`v1` を参照しうるファイルがあることを"
     message: >-
       `applies_when` を `v1` を参照しうる置き場や名前で書くとしているが、`record-event-versioning-guide.md`
       の「移行のお知らせ」は内容の正規表現（`files_contain`）も使って「移し終えた project には当てはまらない形にします」と定めているため、条件の方針を揃える必要がある。
@@ -157,14 +141,14 @@ findings:
       の「移行のお知らせ」は内容の正規表現（`files_contain`）も使って「移し終えた project には当てはまらない形にします」と定めているため、条件の方針を揃える必要がある。
     cause:
       type: document
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-arc-technical-constraints
     line: 56
     anchor: >-
       - Markdown は、`.remarkrc.yaml` の `schemaRules`（frontmatter）と `remark-md-content` の `schemas`（本文構成）で、移行する文書の glob を
       `v2` の schema へ付け替える。`schemaRules` は最初に一致した規則だけを使うため、旧文書が残る間は、限定的な `v2` の glob を先に置く。
-    quote: 最初に一致した規則だけを使うため、旧文書が残る間は
+    quote: "`schemaRules` は最初に一致した規則だけを使うため"
     message: >-
       併存期間の対処を `schemaRules` の先勝ち（限定的な `v2` の glob を先に置く）だけで説明しているが、`remark-md-content` の `schemas` は一致した glob の schema
       をすべて適用するため、`v1` の広い glob を残して `v2` の glob を足すと、同じ文書が両方の版で検査される。本文構成の側では、`v1` と `v2` の glob が重ならないように分けることを書く必要がある。
@@ -173,7 +157,7 @@ findings:
       をすべて適用するため、`v1` の広い glob を残して `v2` の glob を足すと、同じ文書が両方の版で検査される。本文構成の側では、`v1` と `v2` の glob が重ならないように分けることを書く必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-arc-technical-constraints
     line: 46
@@ -183,7 +167,7 @@ findings:
     message_ja: "`v1` を残す期間が npm の同梱だけを定めていて、利用者の modeline が参照する公開 URL の扱いがないため、`v2` の公開と `v1` の URL を配信し続ける期間を定める必要がある。"
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 71
@@ -195,19 +179,19 @@ findings:
     message_ja: 更新の道具の呼び方と `notice list`・`notice apply`・`doctor` の役割はコマンドリファレンス（導入と設定）の再掲で、版を上げる判断に使わないため、参照へ置き換える。
     cause:
       type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 70
     anchor: >-
       - `@specdojo/update` は計画を示して確認後に段を流す。`--dry-run` は表示だけ、`--yes` は確認を省くが人が行う段では止まる。文字列の段は手作業として扱い、`before_update:
       true` がある場合は導入前、それ以外は導入後に示す。
-    quote: "`@specdojo/update` は計画を示して確認後に段を流す"
+    quote: "`--dry-run` は表示だけ、`--yes` は確認を省くが"
     message: "`—dry-run`・`—yes` と文字列の段の扱いは `notice.schema.yaml` とコマンドリファレンスの再掲のため、参照へ置き換える。"
     message_ja: "`—dry-run`・`—yes` と文字列の段の扱いは `notice.schema.yaml` とコマンドリファレンスの再掲のため、参照へ置き換える。"
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 59
@@ -219,55 +203,41 @@ findings:
     message_ja: 段を `run`・`edit_config`・`manual` に書き分ける説明が、「移行のお知らせと更新の道具」の章の段の指定と重複しているため、1 か所にまとめる。
     cause:
       type: document
+  - id: F007
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 58
+    anchor: >-
+      - SpecDojo 本体では、`src/`・`packages/docs-lint/src/`・`templates/` にある schema のパスと公開 URL の直書き（読み込む schema と、生成する YAML の
+      modeline）と、`package.json` の `validate:schema:*` も対象にする。`"schemas", "v1"` のようにパスを分けて組み立てる箇所も探す。
+    quote: SpecDojo 本体では、`src/`・`packages/docs-lint/src/`
+    message: >-
+      SpecDojo 本体の書き替え対象に、`schemas/v1/` のパスを本文で参照する Markdown（`docs/ja/specdojo/rulebooks/` の多数の
+      rulebook、`standards/`・`guides/`・`references/`、`docs/en/`、`.github/instructions/`）と、同じパスを持つ `tests/`
+      が挙がっていない。このままでは正本への参照が `v1` に残り、`v1` を削除した版でリンクとテストが壊れるため、対象に加える必要がある。
+    message_ja: >-
+      SpecDojo 本体の書き替え対象に、`schemas/v1/` のパスを本文で参照する Markdown（`docs/ja/specdojo/rulebooks/` の多数の
+      rulebook、`standards/`・`guides/`・`references/`、`docs/en/`、`.github/instructions/`）と、同じパスを持つ `tests/`
+      が挙がっていない。このままでは正本への参照が `v1` に残り、`v1` を削除した版でリンクとテストが壊れるため、対象に加える必要がある。
+    cause:
+      type: document
   - id: F008
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 55
-    anchor: "- YAML データファイルは、modeline のパスを `v1` から `v2` へ書き替える。"
-    quote: modeline のパスを `v1` から `v2` へ書き替える
+    rule: vp-dev-change-impact
+    line: 58
+    anchor: >-
+      - SpecDojo 本体では、`src/`・`packages/docs-lint/src/`・`templates/` にある schema のパスと公開 URL の直書き（読み込む schema と、生成する YAML の
+      modeline）と、`package.json` の `validate:schema:*` も対象にする。`"schemas", "v1"` のようにパスを分けて組み立てる箇所も探す。
+    quote: "`packages/docs-lint/src/`・`templates/` にある"
     message: >-
-      書き替えを「modeline のパス」としか示していないため、公開 URL の modeline を `v2` の URL へ書き替えることと、CLI が URL を導入済みの schema
-      へ対応付ける処理（`schema-modeline.ts`・`validate-yaml-schema.ts`）の `v2` 対応が必要だと読み取れるようにする。
+      対象の package が `packages/docs-lint/src/` だけで、公開 URL に schema を配る
+      `packages/docs-site/.vitepress/schema-assets.ts`（`v1` だけをコピーする）が漏れているため、対象に加える必要がある。
     message_ja: >-
-      書き替えを「modeline のパス」としか示していないため、公開 URL の modeline を `v2` の URL へ書き替えることと、CLI が URL を導入済みの schema
-      へ対応付ける処理（`schema-modeline.ts`・`validate-yaml-schema.ts`）の `v2` 対応が必要だと読み取れるようにする。
+      対象の package が `packages/docs-lint/src/` だけで、公開 URL に schema を配る
+      `packages/docs-site/.vitepress/schema-assets.ts`（`v1` だけをコピーする）が漏れているため、対象に加える必要がある。
     cause:
       type: document
   - id: F009
-    severity: minor
-    rule: vp-dev-change-impact
-    line: 58
-    anchor: >-
-      - SpecDojo 本体では、`src/`・`packages/docs-lint/src/`・`templates/` にある schema のパスの直書き（読み込む schema と、生成する YAML の
-      modeline）と、`package.json` の `validate:schema:*` も対象にする。`"schemas", "v1"` のようにパスを分けて組み立てる箇所も探す。
-    quote: SpecDojo 本体では、`src/`・`packages/docs-lint/src/`・`templates/`
-    message: >-
-      SpecDojo 本体の書き替え対象に、`schemas/v1/` のパスを本文で参照する Markdown（`docs/ja/specdojo/rulebooks/` の多数の
-      rulebook、`standards/`・`guides/`・`references/`、`docs/en/`、`.github/instructions/`）と、同じパスを持つ `tests/`
-      が挙がっていない。このままでは正本への参照が `v1` に残り、`v1` を削除した版でリンクとテストが壊れるため、対象に加える必要がある。
-    message_ja: >-
-      SpecDojo 本体の書き替え対象に、`schemas/v1/` のパスを本文で参照する Markdown（`docs/ja/specdojo/rulebooks/` の多数の
-      rulebook、`standards/`・`guides/`・`references/`、`docs/en/`、`.github/instructions/`）と、同じパスを持つ `tests/`
-      が挙がっていない。このままでは正本への参照が `v1` に残り、`v1` を削除した版でリンクとテストが壊れるため、対象に加える必要がある。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-dev-change-impact
-    line: 58
-    anchor: >-
-      - SpecDojo 本体では、`src/`・`packages/docs-lint/src/`・`templates/` にある schema のパスの直書き（読み込む schema と、生成する YAML の
-      modeline）と、`package.json` の `validate:schema:*` も対象にする。`"schemas", "v1"` のようにパスを分けて組み立てる箇所も探す。
-    quote: "`packages/docs-lint/src/`・`templates/` にある schema のパスの直書き"
-    message: >-
-      対象の package が `packages/docs-lint/src/` だけで、公開 URL に schema を配る
-      `packages/docs-site/.vitepress/schema-assets.ts`（`v1` だけをコピーする）が漏れているため、対象に加える必要がある。
-    message_ja: >-
-      対象の package が `packages/docs-lint/src/` だけで、公開 URL に schema を配る
-      `packages/docs-site/.vitepress/schema-assets.ts`（`v1` だけをコピーする）が漏れているため、対象に加える必要がある。
-    cause:
-      type: document
-  - id: F011
     severity: minor
     rule: vp-dev-testability
     line: 35
@@ -285,64 +255,72 @@ findings:
       は実データと照合されずに合格する。プロジェクト記録を持つリポジトリでの確認と、exec のイベントを検査する `specdojo exec validate —records-only` も条件に加える必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F010
     severity: minor
     rule: vp-qe-done-criteria
     line: 56
     anchor: >-
       - Markdown は、`.remarkrc.yaml` の `schemaRules`（frontmatter）と `remark-md-content` の `schemas`（本文構成）で、移行する文書の glob を
       `v2` の schema へ付け替える。`schemaRules` は最初に一致した規則だけを使うため、旧文書が残る間は、限定的な `v2` の glob を先に置く。
-    quote: "`remark-md-content` の `schemas`（本文構成）で"
+    quote: 旧文書が残る間は、限定的な `v2` の glob を先に置く
     message: >-
       完了条件 DC-002 が未充足である。`remark-md-content` の `schemas` は一致した glob をすべて適用する実装（`remark-md-content.ts` 452〜453
       行目）なのに、本文は先勝ちの `schemaRules` の対処だけを書いており、併存期間の記述が実装と食い違う。
     message_ja: >-
       完了条件 DC-002 が未充足である。`remark-md-content` の `schemas` は一致した glob をすべて適用する実装（`remark-md-content.ts` 452〜453
       行目）なのに、本文は先勝ちの `schemaRules` の対処だけを書いており、併存期間の記述が実装と食い違う。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 69
+    anchor: >-
+      - 新しい版を入れると古い版でしかできない手順が残るときは、`run` に `when: before_install` と `version: installed` を指定する。設定の書き換えは
+      `edit_config`、新しい版で流す段は `when: after_install` と `version: target`、人が行う作業は `manual` として、実行順を明示する。
+    quote: 設定の書き換えは `edit_config`、新しい版で流す段は
+    message: >-
+      完了条件 DC-001 が未充足である。`when` と `version` の組み合わせは `notice.schema.yaml` が機械検証する制約で、Standard 記述標準の禁止事項（schema
+      の制約を本文に二重定義しない）に当たるため、schema への参照に置き換える。
+    message_ja: >-
+      完了条件 DC-001 が未充足である。`when` と `version` の組み合わせは `notice.schema.yaml` が機械検証する制約で、Standard 記述標準の禁止事項（schema
+      の制約を本文に二重定義しない）に当たるため、schema への参照に置き換える。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 56
+    anchor: >-
+      - Markdown は、`.remarkrc.yaml` の `schemaRules`（frontmatter）と `remark-md-content` の `schemas`（本文構成）で、移行する文書の glob を
+      `v2` の schema へ付け替える。`schemaRules` は最初に一致した規則だけを使うため、旧文書が残る間は、限定的な `v2` の glob を先に置く。
+    quote: "`remark-md-content` の `schemas`（本文構成）で"
+    message: >-
+      `remark-md-content` の `schemas` で `v1` と `v2` の glob が重なる場合の規則がなく、先勝ちの説明が `schemaRules` だけに当てはまるため、本文構成の側は glob
+      を重ねないことを明記する必要がある。
+    message_ja: >-
+      `remark-md-content` の `schemas` で `v1` と `v2` の glob が重なる場合の規則がなく、先勝ちの説明が `schemaRules` だけに当てはまるため、本文構成の側は glob
+      を重ねないことを明記する必要がある。
     cause:
       type: document
   - id: F013
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 49
-    anchor: "- YAML データファイル: 先頭の modeline（`# yaml-language-server: $schema=<相対パス>`）。modeline も検査を省く宣言もない YAML は、エラーにする。"
-    quote: "YAML データファイル: 先頭の modeline"
-    message: 完了条件 DC-002・DC-003 が未充足である。利用者の modeline が公開 URL である現行の実装と正本に本文が合っておらず、読み手は利用者側の書き替えと検査の対象を本文と参照先だけでは正しく決められない。
-    message_ja: 完了条件 DC-002・DC-003 が未充足である。利用者の modeline が公開 URL である現行の実装と正本に本文が合っておらず、読み手は利用者側の書き替えと検査の対象を本文と参照先だけでは正しく決められない。
-    cause:
-      type: document
-  - id: F014
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 49
-    anchor: "- YAML データファイル: 先頭の modeline（`# yaml-language-server: $schema=<相対パス>`）。modeline も検査を省く宣言もない YAML は、エラーにする。"
-    quote: $schema=<相対パス>
-    message: >-
-      版で検査する対応付けの説明から公開 URL の modeline が抜けており、相対パスだけを前提にした記述が現行の実装（`schema-modeline.ts`、`validate-yaml-schema.ts` の URL
-      の読み替え）と食い違う。
-    message_ja: >-
-      版で検査する対応付けの説明から公開 URL の modeline が抜けており、相対パスだけを前提にした記述が現行の実装（`schema-modeline.ts`、`validate-yaml-schema.ts` の URL
-      の読み替え）と食い違う。
-    cause:
-      type: document
-  - id: F015
     severity: minor
     rule: vp-ux-readability
     line: 12
     anchor: "- 手順は扱わない。移行の進め方は移行のお知らせ（`templates/notices/`）と `CHANGELOG.md` に書く。"
-    quote: 手順は扱わない。移行の進め方は移行のお知らせ
+    quote: 手順は扱わない。移行の進め方は
     message: 「手順は扱わない」と宣言しているのに、「移行のお知らせと更新の道具」の章で道具の呼び方やオプションまで説明しているため、規範だけを残して手順は参照に置き換える。
     message_ja: 「手順は扱わない」と宣言しているのに、「移行のお知らせと更新の道具」の章で道具の呼び方やオプションまで説明しているため、規範だけを残して手順は参照に置き換える。
     cause:
       type: document
-  - id: F016
+  - id: F014
     severity: minor
     rule: vp-ops-operability
     line: 66
     anchor: >-
       - `applies_when` には、`v1` を参照しうるファイルがあることを、置き場や名前の条件（`dir_has_files`・`files_match` など）で書く。内容の条件を使わない場合は、`v1`
       の参照が実際に残っているかは `steps` で確かめさせる。
-    quote: "`applies_when` には、`v1` を参照しうるファイルがあることを"
+    quote: 置き場や名前の条件（`dir_has_files`・`files_match` など）で書く
     message: >-
       `applies_when` を「`v1` を参照しうるファイルがある」という置き場や名前の条件で書くと、`v2` へ移し終えた project や初めから `v2` で作った project
       にも当てはまり続け、起票済みの印が付くまで `doctor` と `update` がお知らせを出し続ける。移行が不要な project の扱い（起票して対象 0 件を確かめて閉じるなど）を書く必要がある。
@@ -352,23 +330,23 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 5
-  restated: 5
+  shown: 16
+  restated: 12
   dropped: 0
 done_criteria:
   satisfied: 1
   total: 4
   unsatisfied:
+    DC-001:
+      - ARC
     DC-002:
       - QE
-    DC-003:
-      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:schema-versioning-standard-grade-criteria
 size_metrics:
-  characters: 4217
-  previous_characters: 3881
-  growth_ratio: 1.09
+  characters: 4448
+  previous_characters: 4217
+  growth_ratio: 1.05
   operations_characters: 283
-  operations_ratio: 0.07
+  operations_ratio: 0.06

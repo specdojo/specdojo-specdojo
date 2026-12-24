@@ -1,0 +1,20 @@
+文書サイトで動く `script`・イベントの属性・`javascript:` のリンク・Vue の式を警告する `specdojo-docs-lint active-content` を足しました。単独でも、`changed md` の中でも流れます。どちらも、警告が出ても終了コードは失敗になりません。
+
+- **今の文書:** cli の `docs/ja/` 641 件と `docs/en/` 419 件は、どちらも警告 0 件でした。
+- **テスト:** 関係する 20 ファイル・295 件が通りました。lint・型検査・全件のテストは親の検証に任せ、私は流していません。
+- **文書:** 文書編集ガイドの日英に、信頼する文書だけを描画する決まりと使い方を足しました。古い翻訳は 0 件です。
+
+変更ファイル:
+
+- `cli:packages/docs-lint/src/active-content.ts`、`validate-active-content.ts`（新規）
+- `cli:packages/docs-lint/src/` の `messages.ts`、`lint-changed.mjs`、`markdownlint-rule-no-unbalanced-html-tags.cjs`
+- `cli:packages/docs-lint/bin/specdojo-docs-lint.js`、`cli:packages/docs-lint/README.md`
+- `cli:docs/ja/specdojo/guides/docs-editing-guide.md` と英語版
+- `cli:tests/packages/docs-lint/active-content.test.ts`（新規）、`cli:tests/helpers/docs-site-template.ts`、`cli:vitest.unit.config.ts`
+- PJR-XDVE の個票
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"docs-lint に警告だけのサブコマンド `active-content` を足し、`changed md` からも流すようにした。cli の docs/ja 641 件・docs/en 419 件とも警告 0 件。ガイドの日英、README、テスト、個票を更新した。","handoff":["判断が要る点: 字下げのコードブロックの中の `{{ }}` は、文書サイトで実際に計算されることを確かめた。完了条件が「コードブロックの中は警告しない」のため警告せず、ガイドと README に制限として書いた。警告に変えるかは indie が決める。","流し方: 単独の `specdojo-docs-lint active-content` と `changed md` の両方にした。`changed md` の終了コードは markdownlint のものを保つ。markdownlint の独自の規則は既定で error になり、警告にとどめるには利用者ごとの設定が要るため採らなかった。","件数: cli の `docs/ja/` 641 件・`docs/en/` 419 件・この project の `docs/ja/` 9667 件で警告 0 件。コマンドと同じ検出関数を一時的なテストから呼んで数えた。最初の版は project の result 1 件の `{@code ...}` を 4 件誤検出したため、規則を直した（文書は変えていない）。","テストの順: 実装前は検出のモジュールが無いため失敗し、コマンドと `changed` をつなぐ前は 6 件が失敗し、つないだ後に全件通った。検出の各ケースは、関数ができた後に初めて動いて通った。","保護された設定の案: cli の commit の hook でも流すなら、`lefthook.yml` の `markdown` の `run` の末尾に `&& node packages/docs-lint/bin/specdojo-docs-lint.js active-content {staged_files}` を足す。`config scaffold --lefthook` の雛形も変えていない。","見ないもの: `:href` などの Vue の属性の式と、`<!--@include: -->` で取り込む先。","CHANGELOG の文案（追加）: `specdojo-docs-lint active-content` を足しました。文書サイトで動く `script`・イベントの属性・`javascript:` のリンク・Vue の式（`{{ }}`）を警告します。`changed md` でも `docs/` の下の変えた文書に流れます。警告だけで、終了コードは変わりません（PJR-XDVE）。","一時ファイル `cli:tmp/measure.test.ts` を権限の都合で消せなかった。`tmp/` は git の対象外で、消してよい。","`docs:build` は、統合の後にオーケストレーターが確かめる。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/packages/docs-lint tests/tools/lint-changed.test.ts tests/src/exec/result-markdownlint.test.ts","status":"passed","summary":"cli で実行。20 ファイル・295 件が合格"},{"command":"npm --prefix <repo:cli> run dev -- index stale-translations","status":"passed","summary":"466 件のうち古い翻訳 0 件"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-xdve-docs-lint-active-html-warning.md","status":"passed","summary":"個票を整形した。cli の変更ファイルも cli 側の prettier で整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-xdve-docs-lint-active-html-warning.md","status":"passed","summary":"個票に違反なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。WARN は未作成の成果物などについてのもので、今回変えたファイルを指すものはない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリでは対象外","reason":"個票を変えた project リポジトリの package.json に `validate:history-links` の script がない。cli では履歴ファイルを変えていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -1,0 +1,20 @@
+PJR-CAKZ の監査の指摘 6 件を仕分け、4 件を直しました。関係するテスト 870 件と docs-site の型検査は通っています。サイトの実際の描画はまだ確かめていません。
+
+| No | 結果 |
+| --- | --- |
+| 6 | 直した。同じテストの結果が複数のレポートにあれば、失敗を優先する |
+| 9 | 直さず、選択肢 3 つとお勧めを個票に書いた |
+| 13 | 直さない。ルールブックが「合否は扱わず、テストの有無と有効かどうかで判定する」と定めている |
+| 16 | 直した。旧形式は、知らない `status` と読めない JUnit の要素をエラーにする |
+| 17 | 直した。`constructor` などの組み込みの名前で、表やリンクが壊れない |
+| 19 | 直した。生成物の並び順が、環境の言語で変わらない |
+
+- **再現:** No 6・16・17・19 は、直す前にテスト 17 件が落ちることを確かめました。`site-scope.ts` のテスト 1 件だけは、直した後に足しました。
+- **文書:** リファレンスの日本語版と英語版を合わせ、`translated_from` も更新しました。
+- **一時ファイル:** `tmp/cakz-tests.py` を消せずに残しました。削除のコマンドが許可されていないためで、commit には入りません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"監査の指摘 6 件を仕分け、No 6・16・17・19 を再現テスト付きで直した。No 13 は設計どおりのため直さず、No 9 は選択肢とお勧めを個票に書いた。変更ファイルは、cli の `src/test-docs/`（`reports.ts`・`xml.ts`・`generate.ts`・`analyze.ts`・`tags.ts`・`messages/ja.ts`・`messages/en.ts`）、`src/trace/`（`specs-analyze.ts`・`specs-generate.ts`・`specs-render.ts`）、`src/shared/text.ts`、`src/schedule/strategy-generate-document.ts`、`packages/docs-lint/src/glob-files.ts`、`packages/docs-site/.vitepress/`（`own-value.ts`・`external-links.ts`・`exec-record-links.ts`・`site-scope.ts`・`config.mts`・`theme/FrontmatterTable.vue`）、日本語と英語の `command-reference-deliverables.md`、対応するテストと `tests/helpers/default-locale.ts`、および project の個票。","handoff":["No 9（信頼する文書の範囲）は方針の決定が要る。案 A は描画する文書をすべて信頼すると決めてガイドに書く。案 B は A に加え、docs-lint に `script` の要素・イベントの属性・`javascript:` のリンク・コードの外の Vue の式を見つける規則を足す。案 C は `repos` の文書だけ、許した HTML の要素のほかを文字として描画する。お勧めは B（最初の版は警告にとどめる）で、0.20.0 の後に回す候補。決めるのは indie。","No 13 は直さない。`trc-requirements-to-tests-rulebook` が、テストの合否を扱わず、対応テストの有無と有効かどうかで充足を判定すると定めているため。","オーケストレーターへ: サイトの組み立て（`docs:build`）で、Frontmatter の値と wikilink に `constructor` を書いたページが描画できることを確かめる。`FrontmatterTable.vue` と `config.mts` の描画は、テストで直接は動かしていない。","`site-scope.ts` のテスト 1 件は、直した後に足したため、直す前に落ちることは確かめていない。No 6・16・17・19 のほかのテスト 17 件は、直す前に落ちることを確かめた。","個票にない問題（直していない。コードを読んだだけ）: CBT の経路（`src/test-docs/cbt/run-report.ts`）は `testcase` の数だけを照らすため、読めない `failure` の要素があると、そのテストを合格と読む。旧形式に足した `findUnreadableTag` を使えば止められる。","個票にない問題（直していない。コードを読んだだけ）: ロケールを指定しない `localeCompare` が `src/dashboard/`・`src/catalog/`・`src/exec/`・`src/build/` などにも残る。commit する生成物を作る所から `compareInFixedLocale` に替えるのがよい。","個票にない問題（直していない。コードを読んだだけ）: docs-site の `product-repos.ts` と `site-scope.ts` は、文書そのものの id が `constructor` のとき、重複と見なして索引に入れない。","CHANGELOG に書く事項は、個票の対応結果の「CHANGELOG に書く事項」にある（`CHANGELOG.md` は変えていない）。docs-lint と docs-site の package も変わった。","一時ファイル `tmp/cakz-tests.py` を project の worktree に消せずに残した（削除のコマンドが許可されていない）。`tmp/` 配下のため commit には入らない。"],"validations":[{"command":"npm --prefix ../cli test -- tests/src/test-docs tests/src/trace tests/src/shared/text-order.test.ts tests/src/shared/text.test.ts tests/src/shared/message-catalogs.test.ts tests/src/schedule tests/packages/docs-lint/glob-files.test.ts tests/packages/docs-site tests/docs/specdojo/translations.test.ts","status":"passed","summary":"関係するテスト 59 ファイル 870 件が通った"},{"command":"npm --prefix ../cli/packages/docs-site run typecheck","status":"passed","summary":"docs-site の型検査が通った"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-cakz-audit-rest-docs.md","status":"passed","summary":"個票を整形した。cli の変更した Markdown と TypeScript も、同じ prettier で整形した（`FrontmatterTable.vue` は対象外）"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-cakz-audit-rest-docs.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"カタログはすべて OK。未作成の文書などの警告が出たが、カタログは変えていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

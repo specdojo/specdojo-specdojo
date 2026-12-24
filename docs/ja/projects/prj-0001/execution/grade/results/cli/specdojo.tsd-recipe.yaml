@@ -5,10 +5,12 @@ path: ../specdojo-cli/docs/ja/specdojo/recipes/tsd-recipe.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-21T14:03:19.866Z"
-graded_by: opus-review-executor
-content_hash: 5ad9c57774bae8714e8565c53a1e4349be3701a8e20a264d99a0c0d715557f8d
+score: 93
+graded_at: "2026-12-24T16:37:07.294Z"
+graded_by: sonnet-review-executor
+content_hash: f2e1609c828e9f4cd916d675587e577a15bf6d3b751c59aa16eff39be3a44932
+source_hashes:
+  rulebook: 28246d0a3d73c1fa2c970dd3628d56696aef571b1bfdf653eae4a3e62b007aea
 categories:
   purpose:
     score: 100
@@ -21,11 +23,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +62,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -81,8 +83,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,27 +106,61 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-arc-conciseness
+    line: 195
+    anchor: "| 実行場所         | ホストで起動し、接続元コンテナから疎通を確認する                 | 「端末で実行する」だけで場所を特定しない            |"
+    quote: ホストで起動し、接続元コンテナから疎通を確認する
+    message: 「良い例 / 悪い例」の実行場所・既存設定との統合・継続利用・秘密情報の4行は rulebook の記述ガイドの例の再掲なので、この4行を削るか rulebook への参照に置き換え、recipe 固有の作り方の例だけを残す。
+    message_ja: 「良い例 / 悪い例」の実行場所・既存設定との統合・継続利用・秘密情報の4行は rulebook の記述ガイドの例の再掲なので、この4行を削るか rulebook への参照に置き換え、recipe 固有の作り方の例だけを残す。
+  - id: F002
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 37
     anchor: 5. 「採用技術・設定」で採用値を決め、推奨候補・任意の選択肢・未決と分ける。
-    quote: 「採用技術・設定」で採用値を決め、推奨候補・任意の選択肢・未決と分ける。
+    quote: 推奨候補・任意の選択肢・未決と分ける
     message: >-
       rulebook は未決事項に「論点と影響(当面の扱い)」を記すことを求めるが、recipe は未決を採用値と分けることと判断条件を付けることしか示していない。recipe
       だけを読む書き手が抜かしやすいため、この手順か「採用技術・設定」のコツに、未決ごとに影響と決まるまでの当面の扱いを書く指示を足す。
     message_ja: >-
       rulebook は未決事項に「論点と影響(当面の扱い)」を記すことを求めるが、recipe は未決を採用値と分けることと判断条件を付けることしか示していない。recipe
       だけを読む書き手が抜かしやすいため、この手順か「採用技術・設定」のコツに、未決ごとに影響と決まるまでの当面の扱いを書く指示を足す。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 143
+    anchor: "- 組織の監視体制やバックアップ方針は書き始めず、運用設計の担当へ渡す。"
+    quote: 組織の監視体制やバックアップ方針は書き始めず
+    message: >-
+      rulebook は運用設計の方針を反映した設定値・取得や復元のコマンド・確認方法を運用設計を根拠に TSD へ書くと定めるが、ここは方針を書かず担当へ渡すことしか示さず、書き手がコマンドや反映値まで省くおそれがあるため、TSD
+      に残す内容を足す。
+    message_ja: >-
+      rulebook は運用設計の方針を反映した設定値・取得や復元のコマンド・確認方法を運用設計を根拠に TSD へ書くと定めるが、ここは方針を書かず担当へ渡すことしか示さず、書き手がコマンドや反映値まで省くおそれがあるため、TSD
+      に残す内容を足す。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 29
+    anchor: >-
+      agent に技術の調査や選定を任せる場合は、任せる範囲を起票時の入力に書き、特定の章への指示は雛形のその章に書く（例: 「採用技術・設定」に `_CONTEXT_:
+      主流のフレームワークを比較し、選定理由と採用値を提案してください`）。
+    quote: 特定の章への指示は雛形のその章に書く
+    message: >-
+      TSD は `template: not-needed` で、scaffold の最小雛形には「採用技術・設定」などの章がないため、「雛形のその章に書く」は実行できない。章の見出しを自分で足してから `_CONTEXT_`
+      を書くなど、雛形に章がない前提の指示に直す。
+    message_ja: >-
+      TSD は `template: not-needed` で、scaffold の最小雛形には「採用技術・設定」などの章がないため、「雛形のその章に書く」は実行できない。章の見出しを自分で足してから `_CONTEXT_`
+      を書くなど、雛形に章がない前提の指示に直す。
 previous_findings:
   shown: 1
-  restated: 0
+  restated: 1
   dropped: 0
 size_metrics:
-  characters: 4421
+  characters: 4416
   previous_characters: 4421
   growth_ratio: 1
   operations_characters: 0

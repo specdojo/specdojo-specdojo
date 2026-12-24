@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/ifx-index-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-19T23:42:26.291Z"
+score: 90
+graded_at: "2026-12-24T16:44:46.347Z"
 graded_by: sonnet-review-executor
-content_hash: 6811d90c3ca83866385c164c1e2d49a7adb3ca65dd55fdf644ec166ebfe1dfb4
+content_hash: c0e7b1f8aab46cf12da24d365a62285924f0541d6089068308694f1f456916f4
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 75
   implementation:
     score: 100
   quality:
@@ -81,8 +81,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -98,7 +98,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -106,10 +106,20 @@ findings:
     rule: vp-arc-conciseness
     line: 93
     anchor: 共通条件は一覧冒頭、契約固有条件は詳細仕様を正本とする。詳細仕様が存在しても未決事項があれば `spec_ref` だけで解決済みとせず、残る論点と影響を一覧に残す。
-    quote: 詳細仕様が存在しても未決事項があれば `spec_ref` だけで解決済みとせず
+    quote: 共通条件は一覧冒頭、契約固有条件は詳細仕様を正本とする。
     message: 6.6 末尾の「共通条件は…」の段落は、同じ節の判断基準と良い例に既にある「`spec_ref` だけで解決済みとしない」を言い直しています。統合してよい箇所です。
     message_ja: 6.6 末尾の「共通条件は…」の段落は、同じ節の判断基準と良い例に既にある「`spec_ref` だけで解決済みとしない」を言い直しています。統合してよい箇所です。
   - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 127
+    anchor: >-
+      | 連携の目的・失敗影響が異なる操作を、相手が同じという理由だけでまとめる                            | 目的、相手、タイミング、失敗の影響が異なる契約は別要素にするため              
+      |
+    quote: 目的、相手、タイミング、失敗の影響が異なる契約は別要素にするため
+    message: 禁止事項の理由欄「目的、相手、タイミング、失敗の影響が異なる契約は別要素にするため」は1章の文の再掲で、6.2の判断基準とも重なります。まとめる理由（どの操作が失敗したか追えないなど）に絞るか、行を簡潔にしてください。
+    message_ja: 禁止事項の理由欄「目的、相手、タイミング、失敗の影響が異なる契約は別要素にするため」は1章の文の再掲で、6.2の判断基準とも重なります。まとめる理由（どの操作が失敗したか追えないなど）に絞るか、行を簡潔にしてください。
+  - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 32
@@ -123,7 +133,7 @@ findings:
     message_ja: >-
       4章の表は `id` の値を `ifx-index` とします。一方で 3章は修飾 ID を求め、sample は `specdojo:ifx-index-sample` です。表の値を修飾 ID
       の例か説明に改め、矛盾を除いてください。
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 34
@@ -133,27 +143,63 @@ findings:
     quote: "| `title`    | 表示名"
     message: sample と template が持つ `supersedes` が 4章の表にありません。`id` と `title` の説明も同文の重複です。
     message_ja: sample と template が持つ `supersedes` が 4章の表にありません。`id` と `title` の説明も同文の重複です。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
     line: 130
     anchor: >-
       | schema にない担当・期限・進捗・リスクのキーを追加する、Schedule・管理簿・決定記録を一覧へ複製する |
       -                                                                              |
-    quote: schema にない担当・期限・進捗・リスクのキーを追加する、Schedule・管理簿・決定記録を一覧へ複製する
+    quote: schema にない担当・期限・進捗・リスクのキーを追加する
     message: 禁止事項の最終行は、理由の欄が「-」のままです。ほかの行と同様に、なぜ禁止かを書いてください。
     message_ja: 禁止事項の最終行は、理由の欄が「-」のままです。ほかの行と同様に、なぜ禁止かを書いてください。
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 22
+    anchor: >-
+      - `id` は修飾 ID とし、ローカル ID は `ifx-index` を基準に対象範囲内で一意にする。許容形式は `docs/specdojo/schemas/v1/ifx-index.schema.yaml`
+      を正本とし、独自の正規表現で制限しない。
+    quote: "`id` は修飾 ID とし、ローカル ID は `ifx-index` を基準に"
+    message: >-
+      3章は `id` を修飾 ID としますが、template は `id: _LOCAL_ID_` で、ドキュメントメタ情報標準は product の文書をローカル ID としています。修飾が必要な条件を示すか、template
+      と標準にそろえてください。
+    message_ja: >-
+      3章は `id` を修飾 ID としますが、template は `id: _LOCAL_ID_` で、ドキュメントメタ情報標準は product の文書をローカル ID としています。修飾が必要な条件を示すか、template
+      と標準にそろえてください。
+  - id: F007
     severity: minor
     rule: vp-ux-readability
     line: 17
     anchor: >-
       連携境界は、対象システムと別システム・外部プロセス・外部管理データの間の受け渡しを指す。一覧は上位の要求を受けて詳細 I/F
       仕様へ接続し、連携名と詳細仕様から正常・失敗時の結合テスト対象を選ぶ入口とする。内部の関数・全依存パッケージやテスト手順の一覧にはしない。
-    quote: 内部の関数・全依存パッケージやテスト手順の一覧にはしない
+    quote: 内部の関数・全依存パッケージやテスト手順の一覧にはしない。
     message: 「内部の関数・全依存パッケージ」は意味が取りにくい表現です。何を除外するのかが分かる語に直してください。
     message_ja: 「内部の関数・全依存パッケージ」は意味が取りにくい表現です。何を除外するのかが分かる語に直してください。
+  - id: F008
+    severity: minor
+    rule: vp-ux-readability
+    line: 120
+    anchor: "- `spec_ref` は詳細仕様への wikilink にし、プロジェクトの修飾がなければ一覧の `id` の修飾を補う。`TBD` は「未整備（TBD）」と表示する。"
+    quote: "`spec_ref` は詳細仕様への wikilink にし"
+    message: 「`spec_ref` は詳細仕様への wikilink にし」は、YAML に wikilink を書く指示とも読め、その書き方は schema の形式に合いません。表示ページの生成時の変換であることを主語で明示してください。
+    message_ja: 「`spec_ref` は詳細仕様への wikilink にし」は、YAML に wikilink を書く指示とも読め、その書き方は schema の形式に合いません。表示ページの生成時の変換であることを主語で明示してください。
+  - id: F009
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 51
+    anchor: "| 合意・管理への導線        | 必須   | IF ごとの確認者・合意対象をコメントで対応づける。未決事項がある場合は、影響する連携と後続作業、当面の保留範囲を示す           |"
+    quote: IF ごとの確認者・合意対象をコメントで対応づける。
+    message: 「IF ごとの確認者」などの「IF」が、ほかの箇所の「I/F」や「連携」と表記ゆれしています。6.7と6.8の「IF」も含めて統一してください。
+    message_ja: 「IF ごとの確認者」などの「IF」が、ほかの箇所の「I/F」や「連携」と表記ゆれしています。6.7と6.8の「IF」も含めて統一してください。
+previous_findings:
+  shown: 5
+  restated: 5
+  dropped: 0
 size_metrics:
-  characters: 5149
+  characters: 5206
+  previous_characters: 5149
+  growth_ratio: 1.01
   operations_characters: 637
   operations_ratio: 0.12

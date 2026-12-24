@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/cdfd-d2-sequence-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-21T21:59:12.842Z"
-graded_by: sol-review-executor
-content_hash: 87db68498067a3582977beac96f4962c98a1da6f63d2c586466cf106d6cf42c4
+score: 92
+graded_at: "2026-12-24T16:40:00.181Z"
+graded_by: sonnet-review-executor
+content_hash: dcdfb1f257e671668174a88ac2a289d88d0e175ef810a5aa1e5b8f20173b8602
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 100
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -78,14 +78,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -104,36 +104,84 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
-  note: 0
+  minor: 4
+  note: 2
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
     line: 51
     anchor: "| 8    | 図直後の注記   | ○        | 共通凡例の参照（ない場合は既定凡例に従う旨）、使用線種、省略事項、共有する縦の線。プロセスグループ別で経路が分かれる場合は経路ごとの番号の範囲 |"
-    quote: 共通凡例の参照（ない場合は既定凡例に従う旨）、使用線種、省略事項、共有する縦の線。
+    quote: 使用線種、省略事項、共有する縦の線。
     message: 「図直後の注記」の共通凡例の参照、使用線種、省略事項、共有する縦の線という列挙は、共通正本の「凡例と可読性」と重複し、本書の同名節からも参照されています。この行は共通正本への参照と、シーケンス図固有の経路ごとの番号の範囲に絞ると、共通要件の更新箇所を増やさずに済みます。
     message_ja: 「図直後の注記」の共通凡例の参照、使用線種、省略事項、共有する縦の線という列挙は、共通正本の「凡例と可読性」と重複し、本書の同名節からも参照されています。この行は共通正本への参照と、シーケンス図固有の経路ごとの番号の範囲に絞ると、共通要件の更新箇所を増やさずに済みます。
   - id: F002
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 20
-    anchor: "| プロセスグループ別 | プロセス（見出しに担当を書き添える）、外部主体、委譲先のグループ、データストア・物理保管 |"
-    quote: プロセス（見出しに担当を書き添える）、外部主体、委譲先のグループ
+    rule: vp-qe-omissions-consistency
+    line: 172
+    anchor: "| プロセスグループ別・ユースケース別 CDFD を `sequence_diagram` 以外で描く | 図の間で時系列の読み方がそろわなくなるため             |"
+    quote: ユースケース別 CDFD を `sequence_diagram` 以外で描く
     message: >-
-      「位置づけと用語定義」に、表示ラベルと class の指定や内部を描かないという作図規則が置かれています。参照する Rulebook
-      記述標準の「章の名前」は2章に規則を置かないと定めているため、2章には用語の意味と文書の関係を残し、比較表を含む作図規則を「本文要件」または「記述ガイド」へ移してください。
+      この禁止は D2 を採用した場合の決まりであることが書かれておらず、記法の宣言がなければ Mermaid の `sequenceDiagram` で描くという包含元の定めと矛盾して読めるため、「D2
+      を採用した場合に」と適用条件を限定してください。
     message_ja: >-
-      「位置づけと用語定義」に、表示ラベルと class の指定や内部を描かないという作図規則が置かれています。参照する Rulebook
-      記述標準の「章の名前」は2章に規則を置かないと定めているため、2章には用語の意味と文書の関係を残し、比較表を含む作図規則を「本文要件」または「記述ガイド」へ移してください。
+      この禁止は D2 を採用した場合の決まりであることが書かれておらず、記法の宣言がなければ Mermaid の `sequenceDiagram` で描くという包含元の定めと矛盾して読めるため、「D2
+      を採用した場合に」と適用条件を限定してください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 21
+    anchor: "| ユースケース別     | 参加単位（プロセスグループの代表など）、データストア・物理保管、開始・終了の出来事       |"
+    quote: 参加単位（プロセスグループの代表など）、データストア・物理保管、開始・終了の出来事
+    message: >-
+      ユースケース別の縦の線に外部主体がなく、「本文要件」の表にも宣言位置がない一方、`cdfd-uc-template`
+      は参加単位の後に外部主体を置くと定めているため、ユースケース別で外部主体を描くかどうかと宣言位置を、本書とテンプレートでそろえてください。
+    message_ja: >-
+      ユースケース別の縦の線に外部主体がなく、「本文要件」の表にも宣言位置がない一方、`cdfd-uc-template`
+      は参加単位の後に外部主体を置くと定めているため、ユースケース別で外部主体を描くかどうかと宣言位置を、本書とテンプレートでそろえてください。
+  - id: F004
+    severity: note
+    rule: vp-qe-kata-conformance
+    line: 26
+    anchor: "- ノード ID と表示ラベルの付け方は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] の「ノード ID と表示ラベルの付け方」に従います。"
+    quote: ノード ID と表示ラベルの付け方は
+    message: >-
+      前回指摘した 2 章の作図規則は大部分が「記述ガイド」へ移っており、残るのはノード ID と表示ラベルの付け方への参照だけなので、severity を下げます。Rulebook 記述標準の「章の名前」に合わせるなら、この 1
+      文も「記述ガイド」へ移せます。
+    message_ja: >-
+      前回指摘した 2 章の作図規則は大部分が「記述ガイド」へ移っており、残るのはノード ID と表示ラベルの付け方への参照だけなので、severity を下げます。Rulebook 記述標準の「章の名前」に合わせるなら、この 1
+      文も「記述ガイド」へ移せます。
+  - id: F005
+    severity: minor
+    rule: vp-ux-readability
+    line: 9
+    anchor: >-
+      - 先頭に `shape: sequence_diagram` を書き、`direction`
+      は書きません。「縦の線にする要素」の要素を縦の線にし、受け渡しを起こる順に上から矢印で書きます。業務の順序は矢印の上下の並びが示します。
+    quote: 「縦の線にする要素」の要素を縦の線にし
+    message: >-
+      「「縦の線にする要素」の要素を縦の線にし」は、参照先が 2
+      章の表の列見出しであることが分からず、言葉も重複して意味を取りにくいため、「「位置づけと用語定義」の表に示す要素を縦の線にし」のように参照先の章名を示して書き直してください。
+    message_ja: >-
+      「「縦の線にする要素」の要素を縦の線にし」は、参照先が 2
+      章の表の列見出しであることが分からず、言葉も重複して意味を取りにくいため、「「位置づけと用語定義」の表に示す要素を縦の線にし」のように参照先の章名を示して書き直してください。
+  - id: F006
+    severity: note
+    rule: vp-ux-language-consistency
+    line: 59
+    anchor: >-
+      - プロセスの縦の線の見出しは、プロセス名・プロセス ID と、括弧書きの主な担当にし、共通凡例が絵文字を採用している場合だけ先頭に絵文字を付けます（例: `"🧮 発注内容確定\nP-01-01（店主代表）"`）。D2
+      のシーケンス図は span（活性区間）の名前を表示しないため、プロセスは span ではなく縦の線の見出しで表します。
+    quote: プロセスの縦の線の見出しは
+    message: 縦の線に表示する文字を「見出し」と呼んでいますが、ほかの箇所と D2 記法ルールでは「表示ラベル」なので、「表示ラベル」にそろえると読み手が別物と取りません。
+    message_ja: 縦の線に表示する文字を「見出し」と呼んでいますが、ほかの箇所と D2 記法ルールでは「表示ラベル」なので、「表示ラベル」にそろえると読み手が別物と取りません。
 previous_findings:
-  shown: 6
+  shown: 2
   restated: 1
   dropped: 0
 size_metrics:
-  characters: 5837
-  previous_characters: 6085
-  growth_ratio: 0.96
+  characters: 5851
+  previous_characters: 5837
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

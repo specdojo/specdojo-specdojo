@@ -4,11 +4,11 @@ document: specdojo:dct-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/dct-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 99
-graded_at: "2026-12-20T02:34:23.659Z"
+verdict: needs-work
+score: 86
+graded_at: "2026-12-24T16:43:44.521Z"
 graded_by: sonnet-review-executor
-content_hash: b76d65ed6bc5943385f169e7067f775b7749ab2adb5fbc923fc05e547347bc6f
+content_hash: 2aaf87df89892792e5df92648b7905ebf770923bbeaf9b332a0ef79a7bcd5318
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 92
   usability:
-    score: 100
+    score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 100
+    score: 83
   consistency:
-    score: 100
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -57,8 +57,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 3
     score: 75
@@ -66,20 +66,20 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -100,25 +100,110 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
+  major: 1
+  minor: 7
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-arc-conciseness
+    line: 232
+    anchor: "| `type: project` に `min_size` を書く                                     | scaffold 後の項目であり、規模による取捨選択の結果と食い違うため |"
+    quote: "| `type: project` に `min_size` を書く"
+    message: >-
+      `min_size` の禁止は 6.9 と「編集後の検査」で述べた判断の3度目の言い直しで、`groups` と `deliverables` の排他、`rulebook: none`、`—var`
+      併用禁止も本文と重複しているため、禁止事項の表か本文側の一方にまとめてください。
+    message_ja: >-
+      `min_size` の禁止は 6.9 と「編集後の検査」で述べた判断の3度目の言い直しで、`groups` と `deliverables` の排他、`rulebook: none`、`—var`
+      併用禁止も本文と重複しているため、禁止事項の表か本文側の一方にまとめてください。
+  - id: F002
+    severity: minor
     rule: vp-arc-single-responsibility
     line: 196
     anchor: "### 6.12. 成果物カタログ判定計画（`dct-plan-<domain>.yaml`）"
-    quote: "### 6.12. 成果物カタログ判定計画（`dct-plan-<domain>.yaml`）"
+    quote: 6.12. 成果物カタログ判定計画（`dct-plan-<domain>.yaml`）
     message: >-
       判定計画 `dct-plan-＜domain＞.yaml` の規則（6.12 と、6.12 に対応する禁止事項）は、固有の schema・配置先・作成者・利用時点を持つ別の `work` 成果物のものです。`dct-plan`
       用の rulebook へ分離し、カタログから `rulebook` で対応づけることを検討してください。本書には参照だけを残します。
     message_ja: >-
       判定計画 `dct-plan-＜domain＞.yaml` の規則（6.12 と、6.12 に対応する禁止事項）は、固有の schema・配置先・作成者・利用時点を持つ別の `work` 成果物のものです。`dct-plan`
       用の rulebook へ分離し、カタログから `rulebook` で対応づけることを検討してください。本書には参照だけを残します。
+  - id: F003
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 215
+    anchor: >-
+      カタログを編集したら次の検査をすべて通し、失敗時は該当箇所を直して再実行する。コマンドの構文は [[specdojo:command-reference-deliverables|CLIコマンドリファレンス（成果物と計画）]]
+      の「catalog / deliverable」を参照する。
+    quote: カタログを編集したら次の検査をすべて通し
+    message: >-
+      カタログの成果物の追加・削除や `local_id` の改名が、strategy の参照と生成済みの `sch-track-＜track＞.yaml`
+      に及ぼす影響と、再生成の要否がないため、編集後に確認する対象として追記してください。
+    message_ja: >-
+      カタログの成果物の追加・削除や `local_id` の改名が、strategy の参照と生成済みの `sch-track-＜track＞.yaml`
+      に及ぼす影響と、再生成の要否がないため、編集後に確認する対象として追記してください。
+  - id: F004
+    severity: minor
+    rule: vp-dev-testability
+    line: 219
+    anchor: >-
+      | schema 検査            | `dct.schema.yaml` に対する必須キー・型・列挙値                                                       |
+      エラー 0 件                            |
+    quote: "| schema 検査"
+    message: schema 検査は実行するコマンドが本書にも参照先の指定にもなく、何を流せば「エラー 0 件」を確かめられるか分からないため、実行方法を示すか、`catalog validate` などに含まれるならその行へまとめてください。
+    message_ja: schema 検査は実行するコマンドが本書にも参照先の指定にもなく、何を流せば「エラー 0 件」を確かめられるか分からないため、実行方法を示すか、`catalog validate` などに含まれるならその行へまとめてください。
+  - id: F005
+    severity: minor
+    rule: vp-dev-testability
+    line: 220
+    anchor: >-
+      | `catalog validate`     | `rulebook` の完全 ID と `evidence_refs.path`・`symbol` の実在、re-export だけのファイル              |
+      エラー 0 件、警告は理由を確認済み      |
+    quote: "| `catalog validate`     |"
+    message: "`catalog validate` の確認内容に `done_criteria[].viewpoint` の実在と `grade_targets` の検査がなく、このエラーを予期できないため、確認内容に追加してください。"
+    message_ja: "`catalog validate` の確認内容に `done_criteria[].viewpoint` の実在と `grade_targets` の検査がなく、このエラーを予期できないため、確認内容に追加してください。"
+  - id: F006
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 164
+    anchor: "- ドメインの `base_path` は絶対パス（先頭 `/`）で記載する。schema が先頭 `/` を必須とする。"
+    quote: schema が先頭 `/` を必須とする。
+    message: >-
+      schema は `base_path` に先頭 `/` のほか `＜repo＞:` も許可しており「先頭 `/` を必須とする」は誤りで、複数リポジトリの構成で誤用を招くため、4章の表とパス解決の規則を含めて
+      `＜repo＞:` 形式（`path`・`evidence_refs.path` を含む）を反映してください。
+    message_ja: >-
+      schema は `base_path` に先頭 `/` のほか `＜repo＞:` も許可しており「先頭 `/` を必須とする」は誤りで、複数リポジトリの構成で誤用を招くため、4章の表とパス解決の規則を含めて
+      `＜repo＞:` 形式（`path`・`evidence_refs.path` を含む）を反映してください。
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 76
+    anchor: "| `note`         | 任意 | グループへの補足（例: `WBSへの落とし込み対象外`） |"
+    quote: "グループへの補足（例: `WBSへの落とし込み対象外`）"
+    message: "`groups[]` のフィールド表に、schema が定義し project-management テンプレートが使うグループの `min_size`（テンプレート専用）がないため、行を追加してください。"
+    message_ja: "`groups[]` のフィールド表に、schema が定義し project-management テンプレートが使うグループの `min_size`（テンプレート専用）がないため、行を追加してください。"
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 180
+    anchor: >-
+      - `min_size`（`small` / `medium` / `large`）は規模に応じた取捨選択のための項目で、`type: template` だけに書く。書かない成果物は `full`
+      だけに入る。規模ごとの型の組は [[specdojo:dct-index-rulebook|成果物カタログ（インデックス）作成ルール]] の「メタ情報と規模の決め方」を正本とする。scaffold 時に除去される（`type:
+      project` への記載は schema で検出できないため「編集後の検査」でレビューする）。
+    quote: 書かない成果物は `full` だけに入る。
+    message: >-
+      「書かない成果物は `full` だけに入る」は、グループの `min_size` を継承する project-management テンプレートの `pjr-index`・`pjr-entry`
+      と食い違うため、成果物にもグループにも指定がない場合に限ると書き、グループ指定の効き方を示してください。
+    message_ja: >-
+      「書かない成果物は `full` だけに入る」は、グループの `min_size` を継承する project-management テンプレートの `pjr-index`・`pjr-entry`
+      と食い違うため、成果物にもグループにも指定がない場合に限ると書き、グループ指定の効き方を示してください。
+previous_findings:
+  shown: 1
+  restated: 1
+  dropped: 0
 size_metrics:
-  characters: 11115
-  previous_characters: 11043
-  growth_ratio: 1.01
+  characters: 11342
+  previous_characters: 11115
+  growth_ratio: 1.02
   operations_characters: 0
   operations_ratio: 0

@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/bdd-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-20T01:10:22.844Z"
+score: 92
+graded_at: "2026-12-24T16:37:56.294Z"
 graded_by: sonnet-review-executor
-content_hash: a77fe18b19aa205b0a19bd2ce12529e689d72dbbc70b479691d46f9a18df0f6c
+content_hash: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 75
   implementation:
     score: 100
   quality:
     score: 100
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 4
     score: 100
@@ -84,8 +84,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,7 +101,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -109,7 +109,7 @@ findings:
     rule: vp-arc-conciseness
     line: 128
     anchor: "- データ型（`type`）、必須（`required`）、最小/最大（`min` / `max`）、パターン（`pattern`）など、スキーマに定義済みの制約は絶対に繰り返さない。"
-    quote: スキーマに定義済みの制約は絶対に繰り返さない。
+    quote: スキーマに定義済みの制約は絶対に繰り返さない
     message: スキーマ定義済みの制約を再掲しない規則が 6.2.1、5.2 の注記、6.5.2 の二重管理の防止、禁止事項で言い直されている。6.2.1 を正本にして、ほかは参照にまとめられる。
     message_ja: スキーマ定義済みの制約を再掲しない規則が 6.2.1、5.2 の注記、6.5.2 の二重管理の防止、禁止事項で言い直されている。6.2.1 を正本にして、ほかは参照にまとめられる。
   - id: F002
@@ -125,15 +125,40 @@ findings:
     message_ja: 禁止事項の二重管理の項目は、6.2.1 と 6.5.2 の再掲である。参照だけで足りる。
   - id: F003
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 158
+    anchor: >-
+      - **参照元で削除済みのフィールド**: `fields` から外し、エンティティの `description` または注釈ノートへ非推奨理由・代替・削除時期・旧注釈を退避する。移行中に維持する必要があれば
+      `schema_ref` / `type_ref` を削除前の互換バージョン（タグ・コミット・安定版パス）に固定し、移行終了時に最新版へ切り替えて退避する。
+    quote: "`description` または注釈ノートへ非推奨理由"
+    message: 退避先の「注釈ノート」が本書にも `bdd.schema.yaml` にも定義されておらず、追加キーは schema で拒否される。退避先を `description` に限るか、注釈ノートの置き場と形式を定義する必要がある。
+    message_ja: 退避先の「注釈ノート」が本書にも `bdd.schema.yaml` にも定義されておらず、追加キーは schema で拒否される。退避先を `description` に限るか、注釈ノートの置き場と形式を定義する必要がある。
+  - id: F004
+    severity: minor
     rule: vp-ux-readability
     line: 17
     anchor: "- **成果物の種別**: 本ルールは `type: data` の成果物に適用する（成果物メタデータとしての `type` は `data` 固定であり、各フィールドのデータ型を表す `type` と区別する）。"
-    quote: 成果物メタデータとしての `type` は `data` 固定
+    quote: 各フィールドのデータ型を表す `type` と区別する
     message: 成果物メタデータの `type` が `data` 固定という説明が位置づけと Frontmatter 項目表の 2 か所に分かれている。1 か所にまとめれば読みやすくなる。
     message_ja: 成果物メタデータの `type` が `data` 固定という説明が位置づけと Frontmatter 項目表の 2 か所に分かれている。1 か所にまとめれば読みやすくなる。
+  - id: F005
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 192
+    anchor: >-
+      | フィールドとキー   | スタンドアロンでは `key_fields` の全要素が `fields`
+      に存在する。参照型では参照先のファイルと対象定義が存在し、注釈する全フィールドとキーが正本の実在項目に対応する（アップストリーム削除済みのフィールドは、レガシーアノテーション退避または互換バージョンへの固定が行われていること）。いずれも単独・複合キーとしての識別意味が一致する
+      | 対象定義・キーとフィールドの対応、および退避・バージョン固定の証跡 |
+    quote: アップストリーム削除済みのフィールドは、レガシーアノテーション退避
+    message: 手動照合の表の「アップストリーム」「レガシーアノテーション退避」は、6.3 の「参照元」「旧注釈の退避」と同じものを指す別表記である。6.3 の用語にそろえる必要がある。
+    message_ja: 手動照合の表の「アップストリーム」「レガシーアノテーション退避」は、6.3 の「参照元」「旧注釈の退避」と同じものを指す別表記である。6.3 の用語にそろえる必要がある。
+previous_findings:
+  shown: 3
+  restated: 3
+  dropped: 0
 size_metrics:
-  characters: 8568
-  previous_characters: 8657
-  growth_ratio: 0.99
+  characters: 8632
+  previous_characters: 8568
+  growth_ratio: 1.01
   operations_characters: 359
   operations_ratio: 0.04

@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/opr-index-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-19T23:43:51.237Z"
+score: 93
+graded_at: "2026-12-24T16:46:30.730Z"
 graded_by: sonnet-review-executor
-content_hash: f96821a7375264f3d4973002bd91fa91aa9138a04a4510895f1aa814d722c9d8
+content_hash: b625b84b7e12e7f96e1fd6437f71fc04aabb41c475bcc07a14918efc42c96b03
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -101,18 +101,64 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: "`opd`（Operations Policy and Design）は運用の方針・統制、`opr`（Operations Procedure Runbook）は方針に基づく実行手順と証跡を担う。"
+    quote: （Operations Policy and Design）は運用の方針・統制
+    message: "`opd` と `opr` の役割を述べる段落は直後の表の `opd-*`・`opr-index` の行と同じ内容の二重の説明なので、略称の展開を表に移して段落を削れる。"
+    message_ja: "`opd` と `opr` の役割を述べる段落は直後の表の `opd-*`・`opr-index` の行と同じ内容の二重の説明なので、略称の展開を表に移して段落を削れる。"
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 42
+    anchor: 全章必須。該当作業がなければ章を残して「対象外」と理由を示し、分冊した手順は `opr-<term>` への参照で満たす。
+    quote: 全章必須。該当作業がなければ章を残して
+    message: 「全章必須」と宣言したうえで本文要件の表の必須列が全行 ○ になっており同じ情報が重複するため、必須列を削れる。
+    message_ja: 「全章必須」と宣言したうえで本文要件の表の必須列が全行 ○ になっており同じ情報が重複するため、必須列を削れる。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 49
+    anchor: "| 4   | 障害対応手順（P1/P2…、切り分け、一次対応、復旧） | ○    | 優先度別の初動 SLA・段階別操作・連絡条件と連絡先の窓口        |"
+    quote: 優先度別の初動 SLA・段階別操作・連絡条件
+    message: 位置づけの表では SLA と承認者を `opd-*` が担うのに、本文要件の4章は初動 SLA、8章は承認者を求めており、`opd-*` の値を転記するのか参照で満たすのかを明記する必要がある。
+    message_ja: 位置づけの表では SLA と承認者を `opd-*` が担うのに、本文要件の4章は初動 SLA、8章は承認者を求めており、`opd-*` の値を転記するのか参照で満たすのかを明記する必要がある。
+  - id: F004
+    severity: minor
     rule: vp-qe-kata-conformance
-    line: 53
-    anchor: "| 8   | 運用変更作業（設定変更・デプロイ・ロールバック） | ○    | 承認者・実施条件・切戻し条件と操作                            |"
-    quote: 承認者・実施条件・切戻し条件と操作
+    line: 62
+    anchor: "- 手順表の標準列は「実施者・入力条件・操作・完了条件・証跡」とする。良い例:「当番・再実行済み・実行 ID で結果照合・成功かつ重複なし・実行ログ」。悪い例:「適宜再実行」。"
+    quote: 手順表の標準列は「実施者・入力条件・操作・完了条件・証跡」とする。
     message: 手順表の標準列を実施者・入力条件・操作・完了条件・証跡と定めているが、サンプル7章のバッチ再実行表が項目・手順の2列で標準列と合っていないため、サンプルを標準列に合わせるか、標準列の適用範囲を例外として明記する必要がある。
     message_ja: 手順表の標準列を実施者・入力条件・操作・完了条件・証跡と定めているが、サンプル7章のバッチ再実行表が項目・手順の2列で標準列と合っていないため、サンプルを標準列に合わせるか、標準列の適用範囲を例外として明記する必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 20
+    anchor: "| `opr-index`  | 手順群の入口と共通規約（手順表の列、証跡、優先度の扱い）、および分冊しない章の手順 |"
+    quote: および分冊しない章の手順
+    message: "`opr-index` が担うのは分冊しない章の手順とされるが、サンプルは分冊した章にも要点の手順表を置いているため、分冊した章で index に残してよい内容を定める必要がある。"
+    message_ja: "`opr-index` が担うのは分冊しない章の手順とされるが、サンプルは分冊した章にも要点の手順表を置いているため、分冊した章で index に残してよい内容を定める必要がある。"
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 61
+    anchor: "- 方針と適用範囲を確認し、手順、証跡、関連導線の順に具体化する。未決の条件は該当章に論点と運用への影響を残す。"
+    quote: 未決の条件は該当章に論点と運用への影響を残す
+    message: 未決の条件は該当章に残すと定めているが、サンプルは概要の表に集約し、8章などの該当章に論点を書いていないため、集約を認めるかサンプルを合わせる必要がある。
+    message_ja: 未決の条件は該当章に残すと定めているが、サンプルは概要の表に集約し、8章などの該当章に論点を書いていないため、集約を認めるかサンプルを合わせる必要がある。
+previous_findings:
+  shown: 1
+  restated: 1
+  dropped: 0
 size_metrics:
   characters: 2582
+  previous_characters: 2582
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/otp-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-19T23:44:31.934Z"
-graded_by: luna-review-executor
-content_hash: f1b0ea6ac6c187201b355d8b37cdfb6b99e9544d2dfd3f027f8827100e370942
+score: 93
+graded_at: "2026-12-24T16:47:27.717Z"
+graded_by: sonnet-review-executor
+content_hash: efdb2e5f974cfc22fddd7a58ed6e83902f0566fa4b643712a27f80ac06d61126
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -72,17 +72,17 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,20 +104,52 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
-  note: 0
+  minor: 3
+  note: 1
 findings:
   - id: F001
+    severity: note
+    rule: vp-pm-dependency-risk
+    line: 13
+    anchor: "## 2. 位置づけ"
+    quote: "## 2. 位置づけ"
+    message: 「位置づけ」に、詳細手順の参照先とクローズ後の引継ぎ先になる `opr-*` との関係を1行足すと、後続成果物への依存が分かりやすくなる。
+    message_ja: 「位置づけ」に、詳細手順の参照先とクローズ後の引継ぎ先になる `opr-*` との関係を1行足すと、後続成果物への依存が分かりやすくなる。
+  - id: F002
     severity: minor
-    rule: vp-dev-testability
-    line: 40
+    rule: vp-arc-conciseness
+    line: 92
+    anchor: "| `otp-index` の共通方針を再掲する、または理由なく矛盾させる         | 正本が割れ、改訂時に片方が取り残されるため                                   |"
+    quote: "`otp-index` の共通方針を再掲する、または理由なく矛盾させる"
+    message: 共通方針を再掲しないという判断が全体方針・本文要件の前置き・記述ガイド・禁止事項で言い直されているため、禁止事項の行など重複する記述をまとめて1か所を正にする。
+    message_ja: 共通方針を再掲しないという判断が全体方針・本文要件の前置き・記述ガイド・禁止事項で言い直されているため、禁止事項の行など重複する記述をまとめて1か所を正にする。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 54
     anchor: >-
-      本文は次の 11 章をこの順序で `## <番号>. <見出し>` として置き、すべて必須とする。`otp-index` の共通方針に従う項目は、値を再掲せず「`otp-index`
-      に従う」と書き、上書きする場合だけ値と理由を書く。
-    quote: 本文は次の 11 章をこの順序で
-    message: Frontmatter lint の対象外である11章の順序・見出し書式・必須要件を確認する検証手順を追記してください。前回の指摘と異なり、ここでは本文に検証方法を示すことを求めています。
-    message_ja: Frontmatter lint の対象外である11章の順序・見出し書式・必須要件を確認する検証手順を追記してください。前回の指摘と異なり、ここでは本文に検証方法を示すことを求めています。
+      | 関連ドキュメント                | `otp-index` への導線と、本書で使う前後の文書。分冊が無い場合も `（本書のみ）`
+      と書き空欄にしない                                                |
+    quote: 分冊が無い場合も `（本書のみ）` と書き空欄にしない
+    message: "`otp-＜term＞` はそれ自体が分冊なので「分冊が無い場合も `（本書のみ）` と書く」は適用条件が成り立たない。この条件を削るか、何が無い場合に書くのかをこの型に合わせて明記する。"
+    message_ja: "`otp-＜term＞` はそれ自体が分冊なので「分冊が無い場合も `（本書のみ）` と書く」は適用条件が成り立たない。この条件を削るか、何が無い場合に書くのかをこの型に合わせて明記する。"
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 44
+    anchor: >-
+      | 概要（`<term>`）                | 運用安定化の目的、対象範囲（運用領域・チーム・サービス）、対象外（当日手順の `cop-*`、共通方針の `otp-index` などへ委ねる範囲）を 1〜3
+      行で示す |
+    quote: などへ委ねる範囲）を 1〜3 行で示す
+    message: 概要の「1〜3 行」は数え方が定まらず、sample の概要（4文の長い段落）とも合わないため、文の数などの判定できる条件に直すか、sample と一致する書き方に改める。
+    message_ja: 概要の「1〜3 行」は数え方が定まらず、sample の概要（4文の長い段落）とも合わないため、文の数などの判定できる条件に直すか、sample と一致する書き方に改める。
+previous_findings:
+  shown: 1
+  restated: 0
+  dropped: 0
 size_metrics:
-  characters: 3341
+  characters: 3406
+  previous_characters: 3341
+  growth_ratio: 1.02
   operations_characters: 0
   operations_ratio: 0

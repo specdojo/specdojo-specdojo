@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/dct-index-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-12-21T14:05:01.389Z"
-graded_by: opus-review-executor
-content_hash: 58b028af841ad6311dbe2f2a5aa57567df61fa6e99000cc25ef8bd2ed9952ea1
+score: 89
+graded_at: "2026-12-24T16:42:55.793Z"
+graded_by: sonnet-review-executor
+content_hash: 634c5e63441afc63151ea7c011722bc75ec556429a35b764e384b42a5dc0bb0f
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   quality:
     score: 83
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -98,15 +98,15 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
-  note: 1
+  minor: 7
+  note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
     line: 47
     anchor: "| `id`     | ○    | 対象プロジェクトを識別し、他プロジェクトの索引との取り違えを防ぐ |"
-    quote: "| `id`     | ○    | 対象プロジェクトを識別し、他プロジェクトの索引との取り違えを防ぐ |"
+    quote: "| ○    | 対象プロジェクトを識別し、他プロジェクトの索引との取り違えを防ぐ |"
     message: >-
       `id` の説明が「推奨 Frontmatter 項目」の `project_id` の説明と同文で、`id` 固有の情報がない。重複文を削り、値の形
       `＜project-id＞:dct-index`(「ファイル命名・ID規則」を参照)だけを示す。
@@ -116,7 +116,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 124
+    line: 136
     anchor: "| 実在しないドメインを宣言する                         | 生成リンクの参照先を作れないため                   |"
     quote: 実在しないドメインを宣言する
     message: >-
@@ -128,9 +128,9 @@ findings:
   - id: F003
     severity: minor
     rule: vp-dev-testability
-    line: 108
+    line: 120
     anchor: "- ドメインの追加・削除・改名時は、索引とドメイン正本を同じ変更で整合させ、schema 検証・`catalog validate`・`catalog build` 後の「生成ビューの確認要件」で確かめる。"
-    quote: ドメインの追加・削除・改名時は、索引とドメイン正本を同じ変更で整合させ
+    quote: "`catalog validate`・`catalog build` 後の"
     message: >-
       確認手順の `catalog build` は CLI のヘルプに出ない内部入口で、参照先のコマンドリファレンス「catalog / deliverable」の表には `build —only catalog`
       だけが載り、利用者にはこちらを使うと定めている。読み手が構文を引けないため、`build —only catalog` に直す(「全体方針」の `catalog build` も同様)。
@@ -139,36 +139,48 @@ findings:
       だけが載り、利用者にはこちらを使うと定めている。読み手が構文を引けないため、`build —only catalog` に直す(「全体方針」の `catalog build` も同様)。
   - id: F004
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 137
+    anchor: "| `domains[]` の要素で `name` を `domain` より前に書く | サイドバーが表示名を解決できなくなるため           |"
+    quote: "`name` を `domain` より前に書く"
+    message: >-
+      サイドバーは `- domain:` の行を起点に表示名を読むため、`name` に限らず `overview` を要素の先頭に書いても解決できないが、禁止事項は `name` の順序しか挙げていない。「`domains[]`
+      の要素で `domain` を先頭キー以外にする」へ改める。
+    message_ja: >-
+      サイドバーは `- domain:` の行を起点に表示名を読むため、`name` に限らず `overview` を要素の先頭に書いても解決できないが、禁止事項は `name` の順序しか挙げていない。「`domains[]`
+      の要素で `domain` を先頭キー以外にする」へ改める。
+  - id: F005
+    severity: minor
     rule: vp-qe-kata-conformance
-    line: 84
+    line: 96
     anchor: >-
       - 分類の正本は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]
       の文書構成図とする。ルートグループはプロジェクト成果物とプロダクト成果物のような文書分類、サブグループは構成図が示す論理的なまとまり（要件〜設計、品質保証、運用など）に対応させる。
-    quote: ドキュメント構成ガイド]] の文書構成図とする
+    quote: の文書構成図とする。
     message: >-
       分類の正本を構成ガイドの「文書構成図」に限っているが、図には sample が宣言する `current-state`・`glossary` や、template のある `impact-analysis`
       に当たる枠がなく、図だけでは所属を決められない。構成ガイドの「ドキュメントの分類」とディレクトリ構成も根拠に含めるか、図に枠がないドメインの決め方を足す。
     message_ja: >-
       分類の正本を構成ガイドの「文書構成図」に限っているが、図には sample が宣言する `current-state`・`glossary` や、template のある `impact-analysis`
       に当たる枠がなく、図だけでは所属を決められない。構成ガイドの「ドキュメントの分類」とディレクトリ構成も根拠に含めるか、図に枠がないドメインの決め方を足す。
-  - id: F005
-    severity: note
-    rule: vp-qe-kata-conformance
-    line: 1
-    anchor: "# 成果物カタログ（インデックス）作成ルール"
-    quote: 成果物カタログ（インデックス）作成ルール
-    message: >-
-      `specdojo:dct-rulebook` は共通事項の SSOT を `dct-index` の「共通ルール」としているが、本書・sample・template にその章がなく、参照先が見つからない。直す場所は
-      `dct-rulebook` 側で、参照を本書の「全体方針」やドキュメントメタ情報標準へ改めるのがよい。
-    message_ja: >-
-      `specdojo:dct-rulebook` は共通事項の SSOT を `dct-index` の「共通ルール」としているが、本書・sample・template にその章がなく、参照先が見つからない。直す場所は
-      `dct-rulebook` 側で、参照を本書の「全体方針」やドキュメントメタ情報標準へ改めるのがよい。
   - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 33
+    anchor: "| `title`      | 文書名                                | ○    | 読み手が参照起点と認識できる生成ビューの文書名                         |"
+    quote: 読み手が参照起点と認識できる生成ビューの文書名
+    message: >-
+      `title` を「生成ビューの文書名」と説明しているが、生成ビューの H1 は `dct-index-template.md` の固定の「成果物カタログ」で、`title` の値は反映されない。`title`
+      を変えれば表示が変わると誤解するため、索引宣言自体の文書名であることを示す説明に改める。
+    message_ja: >-
+      `title` を「生成ビューの文書名」と説明しているが、生成ビューの H1 は `dct-index-template.md` の固定の「成果物カタログ」で、`title` の値は反映されない。`title`
+      を変えれば表示が変わると誤解するため、索引宣言自体の文書名であることを示す説明に改める。
+  - id: F007
     severity: minor
     rule: vp-ux-readability
     line: 11
     anchor: "- 各ドメインの成果物定義は `dct-<domain>.yaml` に置き、索引には表示名・概要・順序・グループだけを置く。"
-    quote: 索引には表示名・概要・順序・グループだけを置く
+    quote: 各ドメインの成果物定義は `dct-<domain>.yaml` に置き
     message: >-
       各ドメインの成果物定義は `dct-＜domain＞.yaml` に置くと書くだけで、その書き方を定める `specdojo:dct-rulebook`
       への参照が本文のどこにもない。索引とドメイン正本を同時に直す読者が次に読む文書へ進めるよう、この行に wikilink を足す。
@@ -176,12 +188,12 @@ findings:
       各ドメインの成果物定義は `dct-＜domain＞.yaml` に置くと書くだけで、その書き方を定める `specdojo:dct-rulebook`
       への参照が本文のどこにもない。索引とドメイン正本を同時に直す読者が次に読む文書へ進めるよう、この行に wikilink を足す。
 previous_findings:
-  shown: 5
+  shown: 6
   restated: 5
   dropped: 0
 size_metrics:
-  characters: 4149
-  previous_characters: 4125
-  growth_ratio: 1.01
+  characters: 5312
+  previous_characters: 4149
+  growth_ratio: 1.28
   operations_characters: 0
   operations_ratio: 0

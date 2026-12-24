@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8b9e-project-base-path-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T13:18:47Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T16:26:27Z"
+  conclusion: 履歴の検査・文書サイトの採点結果・grade が、project の置き場を base_path から引く。言語の違う人の進め方をガイドに足した
   derived_from:
     - PJR-FJVR
   commit_type: fix

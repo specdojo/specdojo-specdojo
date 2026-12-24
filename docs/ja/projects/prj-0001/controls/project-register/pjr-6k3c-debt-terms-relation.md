@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T10:16:10Z"
 ---
@@ -22,8 +23,10 @@ specdojo:
 ## 2. 入力
 
 - 用語は comprehension debt のままとする（indie、2026-12-24）
-- 0.20.0 の公開の後に着手する
-- 出典の候補: <https://addyosmani.com/blog/comprehension-debt/>、<https://arxiv.org/abs/2603.22106>。検索結果の要約で確かめただけで、原文は未読
+- 0.20.0 は 2026-12-24 に公開したので、着手してよい（indie、2026-12-24）
+- オーケストレーターが原文のページを取得して確かめた引用を使う。executor は web を読まなくてよい
+- Addy Osmani「Comprehension Debt - the hidden cost of AI generated code」（2026-03-14、<https://addyosmani.com/blog/comprehension-debt/>）: "It's called comprehension debt or cognitive debt."、"Comprehension debt is the growing gap between how much code exists in your system and how much of it any human being genuinely understands."
+- Margaret-Anne Storey「From Technical Debt to Cognitive and Intent Debt: Rethinking Software Health in the Age of AI」（2026-03-23 投稿、<https://arxiv.org/abs/2603.22106>）の要旨: cognitive debt は "the erosion of shared understanding across a team"、intent debt は "the absence of externalized rationale that developers and AI agents need to work safely with code"。本文の PDF は読めていないので、要旨の範囲だけを書く
 
 ## 3. 完了条件
 

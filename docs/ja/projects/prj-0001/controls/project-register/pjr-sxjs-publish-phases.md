@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T11:18:27Z"
 ---

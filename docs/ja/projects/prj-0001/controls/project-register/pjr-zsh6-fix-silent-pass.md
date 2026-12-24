@@ -57,7 +57,7 @@ cli の feature/v0.20.0-i18n の版を対象にする。指摘の詳しい内容
 | 7   | No 4: PJR-V6AS で直った範囲を確かめる                                    | DEV                | done | 残りを対応結果に書いた。直していない                                                                                      |
 | 8   | 日英のリファレンスとガイドを合わせる                                     | DEV                | done | 8 組。英語版の `translated_from` も更新した                                                                               |
 | 9   | `cli:package.json` の `validate:history-links` に `--allow-empty` を足す | オーケストレーター | done | 保護された設定のため PJR-AW40 と合わせて indie の承認を待つ一覧に載せた。CI と check:fast・check:release は影響を受けない |
-| 10  | lint・型検査・全件のテスト・文書の検査を確かめる                         | オーケストレーター | open | 親の検証で流す                                                                                                            |
+| 10  | lint・型検査・全件のテスト・文書の検査を確かめる                         | オーケストレーター | done | 親の検証がすべて通った。空のリポジトリで 0 件の失敗と --allow-empty の合格を実行して確かめた                              |
 | 11  | 残った空ファイル `cli:tmp-edit-none` を消す                              | オーケストレーター | open | executor の権限では消せなかった。commit の前に消す                                                                        |
 
 ## 5. 対応結果

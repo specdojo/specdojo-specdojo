@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
@@ -32,7 +32,7 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 
 | No  | 作業                        | 担当 | 状態 | メモ                                                      |
 | --- | --------------------------- | ---- | ---- | --------------------------------------------------------- |
-| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-APTB の統合後の実行（2026-12-25 05:56 JST）を記録した |
+| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-9S0T の統合後の実行（2026-12-25 07:55 JST）を記録した |
 
 ## 4. 対応結果
 
@@ -156,8 +156,9 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-12-09 20:25 | PJR-J6YD | sonnet-executor        |
 | 2026-12-09 21:05 | PJR-4FZY | sonnet-executor        |
 | 2026-12-25 05:56 | PJR-APTB | sonnet-executor        |
+| 2026-12-25 07:55 | PJR-9S0T | opus-executor          |
 
-今回の確認対象は、対象一覧のうち最も新しく統合された PJR-APTB とした（exec commit `8e1e8e1dd`、2026-12-25 05:49 JST、項目の状態は `review`）。この worktree の HEAD に含まれることを `git merge-base --is-ancestor` で確認した。executor の nickname は `sonnet-executor`（`pipeline-state.json` の executor の `actor`）とした。
+今回の確認対象は、対象一覧のうち最も新しく統合された PJR-9S0T とした（exec commit `1f345b9bd`、2026-12-25 07:38 JST、項目の状態は `review`）。この worktree の HEAD に含まれることを `git merge-base --is-ancestor` で確認した。executor の nickname は `opus-executor`（`pipeline-state.json` の executor の `actor`）とした。
 
 申し送り: executor が変更した成果物は本個票のみ。親 runner の検証、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。
 

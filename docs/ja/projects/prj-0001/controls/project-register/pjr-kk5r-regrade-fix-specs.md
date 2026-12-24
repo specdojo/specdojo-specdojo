@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kk5r-regrade-fix-specs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T22:09:53Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T23:55:15Z"
+  conclusion: データ・連携・構成・技術・運用の仕様の 20 件を、照合で決めた案どおりに直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

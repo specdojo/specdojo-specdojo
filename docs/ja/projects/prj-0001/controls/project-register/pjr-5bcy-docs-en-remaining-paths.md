@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5bcy-docs-en-remaining-paths
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T22:15:34Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T23:10:10Z"
+  conclusion: docs/en に置いた project で、docs/ja に固定されていた残りの箇所を base_path から引くようにした
   derived_from:
     - PJR-8B9E
   commit_type: fix

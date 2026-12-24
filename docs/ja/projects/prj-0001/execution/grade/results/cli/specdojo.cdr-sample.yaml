@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:cdr-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cdr-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 98
-graded_at: "2026-12-19T23:52:11.014Z"
+verdict: needs-work
+score: 92
+graded_at: "2026-12-24T15:38:31.896Z"
 graded_by: sonnet-review-executor
 content_hash: 7975fc84fb51552d8019db13902beffa07d0c0694d2dd733f21cb51911e6e97c
+source_hashes:
+  catalog-entry: 5bd13a1e3c9ec03a61b6bce7de4a945c89a34365d22896ba7ce4ead3286734ae
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:tsd-index-sample: 5f8073b62e36617e1ce829cbcf1e958390ba173f1ae560583e6575b14566439e
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 8bb75ba6837df804bef9ca8c5979cee7d5e642ee873a8e1dc2b0673f339ceaff
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +27,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -53,12 +62,15 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -71,16 +83,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -98,36 +113,106 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
-  note: 1
+  major: 1
+  minor: 5
+  note: 0
 findings:
   - id: F001
-    severity: note
+    severity: minor
     rule: vp-arc-conciseness
-    line: 1
-    anchor: "# TypeScript 実装ルール"
+    line: 39
+    anchor: >-
+      - 想定外の失敗（DB 接続の失敗など）は例外として投げる。API ルートでは共通のエラー応答処理を通す。Sentry（通知先を設定した環境だけ。送信先は
+      `kinuya-web-sysd-cross-cutting-policy` が定める）への記録と汎用のエラー応答への変換は、共通のエラー応答処理に任せる。API ルートごとに `try`/`catch` で応答を組み立てない。
+    quote: API ルートでは共通のエラー応答処理を通す。
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 26%（1,011 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      「共通のエラー応答処理を通す」「記録と応答への変換は共通のエラー応答処理に任せる」「API ルートごとに try/catch で応答を組み立てない」が同じ判断の言い直しになっているため、Sentry
+      への記録と汎用応答への変換を共通処理に任せる1文と、禁止の短い補足にまとめる。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 26%（1,011 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      「共通のエラー応答処理を通す」「記録と応答への変換は共通のエラー応答処理に任せる」「API ルートごとに try/catch で応答を組み立てない」が同じ判断の言い直しになっているため、Sentry
+      への記録と汎用応答への変換を共通処理に任せる1文と、禁止の短い補足にまとめる。
+    cause:
+      type: document
   - id: F002
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 93
-    anchor: "- DB 接続とつけ残高の更新を行うファイルは、先頭で `server-only` を import する。"
-    quote: DB 接続とつけ残高の更新を行うファイルは、先頭で `server-only` を import する。
-    message: >-
-      禁止事項の表にある「クライアントコンポーネントから DB 接続を import する」の禁止を、本章が肯定形で言い直している。rulebook
-      の本文要件（禁止事項の表に書いた内容を本文の章で言い換えて繰り返さない）に沿って、本項目を削除するか、表の理由に統合する。
-    message_ja: >-
-      禁止事項の表にある「クライアントコンポーネントから DB 接続を import する」の禁止を、本章が肯定形で言い直している。rulebook
-      の本文要件（禁止事項の表に書いた内容を本文の章で言い換えて繰り返さない）に沿って、本項目を削除するか、表の理由に統合する。
+    rule: vp-qe-done-criteria
+    line: 81
+    anchor: "## 7. 禁止事項"
+    quote: "## 7. 禁止事項"
+    message: Sample 記述標準は表の前に何を対応させる表かを1文で書くよう求めているが、禁止事項の表は見出しの直後に始まるため、説明の1文を足す。
+    message_ja: Sample 記述標準は表の前に何を対応させる表かを1文で書くよう求めているが、禁止事項の表は見出しの直後に始まるため、説明の1文を足す。
+    cause:
+      type: kata
+      kind: template
+      location: cdr-template の「## 7. 禁止事項」（見出しの直後が表で、前置きの1文の記入欄がない）
+  - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 74
+    anchor: "- 残高 0 円で、つけ販売を受け付ける。"
+    quote: 残高 0 円で、つけ販売を受け付ける。
+    message: 「残高 0 円で受け付ける」はつけ上限と販売額の前提がなく期待結果が一意に決まらないため、「販売後の残高がつけ上限以下」などの前提を加える。
+    message_ja: 「残高 0 円で受け付ける」はつけ上限と販売額の前提がなく期待結果が一意に決まらないため、「販売後の残高がつけ上限以下」などの前提を加える。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 3
+    anchor: >-
+      駄菓子屋きぬや販売管理システム（Next.js・TypeScript）の `app/`・`src/`・`tests/` 配下の TypeScript を実装・更新するときの規則です。言語・ライブラリ・版は
+      [[specdojo:tsd-index-sample|技術スタック一覧]]、モジュールの配置・境界は `kinuya-web-cpd`、エラーの通知・ログの方針は
+      `kinuya-web-sysd-cross-cutting-policy` に従います。本書は、これら 3 つの文書に沿った書き方と検証だけを定めます。
+    quote: 本書は、これら 3 つの文書に沿った書き方と検証だけを定めます。
+    message: rulebook は導入文を対象の言語・枠組みと適用範囲の1〜2文と定めているが3文あるため、参照先と本書の範囲の説明をまとめて2文以内にする。
+    message_ja: rulebook は導入文を対象の言語・枠組みと適用範囲の1〜2文と定めているが3文あるため、参照先と本書の範囲の説明をまとめて2文以内にする。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 68
+    anchor: >-
+      | `npm run lint`             | ESLint（import の向き・型の import）               | TypeScript を変更したとき（毎回）       | `npm
+      run lint -- --fix` で直し、残りを手で直す                                                                     |
+    quote: ESLint（import の向き・型の import）
+    message: lint の対象に「型の import」を挙げているが、本文に型の import の規則も検査する規則名もないため、「モジュールと import」の章に規則と ESLint の規則名を書く。
+    message_ja: lint の対象に「型の import」を挙げているが、本文に型の import の規則も検査する規則名もないため、「モジュールと import」の章に規則と ESLint の規則名を書く。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-config-validity
+    line: 5
+    anchor: >-
+      _ASSUMPTION_: `kinuya-web-cpd`・`kinuya-web-sysd-cross-cutting-policy` は店頭タブレット向け Web
+      アプリの設計の正本として扱う架空の文書で、本リポジトリには同梱しない。[[specdojo:cpd-sample|販売処理サービス C4コンポーネント図]]
+      は現金販売だけを扱う論理分割案、[[specdojo:clis-sample|販売管理 CLI 仕様]] と [[specdojo:sysd-cross-cutting-policy-sample|販売処理の横断ルール]] は
+      CLI と本部 API を使う別構成の例であり、いずれも本書の根拠にしない。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 1
+  restated: 0
+  dropped: 0
+done_criteria:
+  satisfied: 2
+  total: 3
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:cdr-sample-grade-criteria
 size_metrics:
   characters: 3890
-  operations_characters: 1011
-  operations_ratio: 0.26
+  sample: specdojo:cdr-sample
+  sample_characters: 3890
+  sample_ratio: 1
+  previous_characters: 3890
+  growth_ratio: 1
+  operations_characters: 0
+  operations_ratio: 0

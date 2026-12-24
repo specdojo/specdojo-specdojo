@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:cdt-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cdt-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-12-03T16:55:27.260Z"
-graded_by: sol-review-executor
+score: 97
+graded_at: "2026-12-24T15:39:48.597Z"
+graded_by: sonnet-review-executor
 content_hash: d66e10197ebea7ddc130b9d67db3edd29ec0988a5fe2606ae1fe208f56454840
+source_hashes:
+  catalog-entry: 9fdcdd258f46bc9462b71b18c166442b5832e5f2df706e7a8e742ac197bc7b8b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: b4d53aa3ff6036060cdb6adb4d5806dcd26e5b112f44de1be0ae4c1c451e567e
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +26,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 100
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,12 +64,15 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -74,21 +85,24 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 4
     score: 100
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
   vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-language-consistency:
+  vp-ux-user-flow:
     level: 4
     score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,13 +115,68 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 4
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: 商品区分・取扱区分・棚札タグの三つの属性名は商品台帳の分類軸を識別するための呼称であり、データ構造は定義しない。商品区分・取扱区分には実装やスキーマによる許容値の定義がなく、本書が業務上の正本を担う。棚札タグの現行値は商品台帳で管理し、本書には固定の値一覧を置かない。
+    quote: データ構造は定義しない。商品区分・取扱区分には
+    message: 分類定義の導入段落は、データ構造を定義しないことと本書が正本であることを、概要の「責務の境界」、各定義表の「正本参照」、関連仕様の表と重ねて述べているため、固有の内容（棚札タグの固定値一覧を置かない点）だけに絞れます。
+    message_ja: 分類定義の導入段落は、データ構造を定義しないことと本書が正本であることを、概要の「責務の境界」、各定義表の「正本参照」、関連仕様の表と重ねて述べているため、固有の内容（棚札タグの固定値一覧を置かない点）だけに絞れます。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 17
+    anchor: "### 2.1. 商品区分"
+    quote: "### 2.1. 商品区分"
+    message: 定義表、値の表、具体例、タグ管理、関連仕様の各表の直前に、何と何の対応を示すか、または何を確かめるかを述べる1文がなく、Sample 記述標準を満たしていません。
+    message_ja: 定義表、値の表、具体例、タグ管理、関連仕様の各表の直前に、何と何の対応を示すか、または何を確かめるかを述べる1文がなく、Sample 記述標準を満たしていません。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 1
+    anchor: "# 商品区分"
+    quote: "# 商品区分"
+    message: 文書名の「商品区分」は三つの分類軸の一つと同じ名称で、取扱区分と棚札タグも扱う文書全体を指すのか一軸を指すのかが紛れるため、三軸を含む主題を示す名称にする必要があります。
+    message_ja: 文書名の「商品区分」は三つの分類軸の一つと同じ名称で、取扱区分と棚札タグも扱う文書全体を指すのか一軸を指すのかが紛れるため、三軸を含む主題を示す名称にする必要があります。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 44
+    anchor: "| 正本参照（SSOT） | 店主代表が保管する紙の商品台帳の「棚札タグ管理欄」。追加・変更・廃止は本書の「棚札タグの管理」に従う         |"
+    quote: 追加・変更・廃止は本書の「棚札タグの管理」に従う
+    message: 棚札タグの操作を、ここでは「追加・変更・廃止」、管理の表では「追加・改名・アーカイブ」と呼んでおり、「廃止」がアーカイブと削除のどちらかが分からないため、語を揃える必要があります。
+    message_ja: 棚札タグの操作を、ここでは「追加・変更・廃止」、管理の表では「追加・改名・アーカイブ」と呼んでおり、「廃止」がアーカイブと削除のどちらかが分からないため、語を揃える必要があります。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 2
+  total: 3
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:cdt-sample-grade-criteria
 size_metrics:
   characters: 3640
+  sample: specdojo:cdt-sample
+  sample_characters: 3640
+  sample_ratio: 1
+  previous_characters: 3640
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

@@ -2,13 +2,23 @@
 version: 1
 document: specdojo:opd-incident-management-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opd-incident-management-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 96
-graded_at: "2026-12-19T23:56:51.630Z"
+verdict: needs-work
+score: 92
+graded_at: "2026-12-24T16:00:10.018Z"
 graded_by: sonnet-review-executor
-content_hash: 046f18d488e86a6b47bbd88c8d1ccde591d057ade701294506f98aa174a07db2
+content_hash: d13e9dda624ae76636bff29ea3b93b8000dfa151c9bcd22267e5c09c6f794429
+source_hashes:
+  catalog-entry: d59c535da6573c2d18de5abddfdae6642d414582ee74bb49db1b3fa741d39929
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:opd-access-control-sample: 186181be1e7fef2dee3c353aea7252dd2ea539f88cfe84b59385b242630cdc8a
+  dependency:opd-index-sample: 399f53ad3113917665480456f82c5bd1807fb037250f672d6c52beb21bbb9d8b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 3434e9c2194c63a71fc09206f95793446b060044d1867539a8dddade2a585f81
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -17,7 +27,9 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
@@ -25,9 +37,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 75
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,11 +61,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +87,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,10 +117,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
@@ -112,9 +131,9 @@ findings:
     rule: vp-po-decision-readiness
     line: 40
     anchor: >-
-      | P1     | 販売の記録を紙の販売控えへ切り替える                                               | 営業、現金での販売                     |
-      `PO`     | `opd-index` の切替の期限を過ぎても `OPS`（Operations / Release Manager）が再開を確かめられない時点 |
-    quote: "`opd-index` の切替の期限を過ぎても"
+      | P1     | 販売の記録を紙の販売控えへ切り替える                                               | 営業、現金での販売                 | `PO`    
+      | `opd-index` の切替の期限を過ぎても `OPS`（Operations / Release Manager）が再開を確かめられない時点 |
+    quote: 販売の記録を紙の販売控えへ切り替える
     message: >-
       停止・切替の表の P1「販売の記録を紙の販売控えへ切り替える」は判断者が `PO`
       で、時機が「切替の期限を過ぎても再開を確かめられない」です。一方、周知の表では「紙の販売控えへ切り替えた時点」に来店客へ周知します。初動で誰がいつ切り替えるか（店番担当の即時切替か、`PO`
@@ -123,7 +142,37 @@ findings:
       停止・切替の表の P1「販売の記録を紙の販売控えへ切り替える」は判断者が `PO`
       で、時機が「切替の期限を過ぎても再開を確かめられない」です。一方、周知の表では「紙の販売控えへ切り替えた時点」に来店客へ周知します。初動で誰がいつ切り替えるか（店番担当の即時切替か、`PO`
       の承認待ちか）が読み取れません。初動の切替と再開の判断を分けて明記する必要があります。
+    cause:
+      type: document
   - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 58
+    anchor: >-
+      | P1     | 来店客                               | 会計に時間がかかること、つけの新規記録を受けていないこと         | 店頭で口頭、レジ横の掲示               |
+      紙の販売控えへ切り替えた時点                       |
+    quote: 会計に時間がかかること、つけの新規記録を受けていないこと
+    message: 来店客への周知の時機が「紙の販売控えへ切り替えた時点」だけのため、切替前やつけだけが使えない障害でつけの新規記録を止めたときに、いつ伝えるかが決まりません。つけの受付を止めた時点も周知の時機に加える必要があります。
+    message_ja: 来店客への周知の時機が「紙の販売控えへ切り替えた時点」だけのため、切替前やつけだけが使えない障害でつけの新規記録を止めたときに、いつ伝えるかが決まりません。つけの受付を止めた時点も周知の時機に加える必要があります。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 42
+    anchor: >-
+      | P2     | 在庫の調整の入力を保留し、入荷の数量を連絡帳に控える                               | 販売とつけの記録                   | `OPS`    |
+      障害の連絡を受けた時点                                                                             |
+    quote: 在庫の調整の入力を保留し、入荷の数量を連絡帳に控える
+    message: >-
+      `specdojo:opd-index-sample` の体制・責任分界の表は「業務の停止・再開の判断」の説明責任を `PO` としていますが、本書は P2 の保留の判断者を `OPS`
+      とし、差分の種類と理由を示していないため、`PO` から委ねる例外であることと理由を明記するか、判断者を揃える必要があります。
+    message_ja: >-
+      `specdojo:opd-index-sample` の体制・責任分界の表は「業務の停止・再開の判断」の説明責任を `PO` としていますが、本書は P2 の保留の判断者を `OPS`
+      とし、差分の種類と理由を示していないため、`PO` から委ねる例外であることと理由を明記するか、判断者を揃える必要があります。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 21
@@ -137,7 +186,29 @@ findings:
     message_ja: >-
       `opd-monitoring` は夜間バックアップの失敗を P2
       として扱うと定めています。優先度の判定の表には対応する行がなく、停止・切替の表と周知の表も同様です。監視の入口として示した優先度判定とずれるため、バックアップ失敗の行を追加する（または扱いを明記する）必要があります。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-qe-config-validity
+    line: 32
+    anchor: "- _ASSUMPTION_: 予備のタブレットは置かない。タブレットが故障した場合は P1 として扱い、交換できるまで紙の販売控えで営業を続ける。"
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 2
+  restated: 2
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: specdojo:opd-incident-management-sample-grade-criteria
 size_metrics:
-  characters: 3413
+  characters: 3411
+  sample: specdojo:opd-access-control-sample
+  sample_characters: 3791
+  sample_ratio: 0.9
+  previous_characters: 3413
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:dss-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/dss-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 99
-graded_at: "2026-12-19T23:53:59.003Z"
+verdict: needs-work
+score: 87
+graded_at: "2026-12-24T15:45:01.695Z"
 graded_by: sonnet-review-executor
 content_hash: 5c1bffea77b11c278d982b71d36fed286f6d01fae4238984c5ed8bac0b9b0cb1
+source_hashes:
+  catalog-entry: 9e82aedc9361fa7a5a15f9785b79818f36bc08db0f17661807e2cc725e136f28
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:uis-sample: 3d72258468ae9fd9218bbc21e90a08c53a56c2862354c76aa4315cf19f0be047
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 2464883e56f344f8af3e8c4e9e6198012f77a2559cc7a0408364094c9f86337d
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -17,17 +26,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
-  architecture:
-    score: 100
-  usability:
     score: 92
+  consistency:
+    score: 63
+  architecture:
+    score: 92
+  usability:
+    score: 81
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,14 +60,17 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -74,21 +86,24 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,23 +116,80 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 1
+  minor: 10
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 9
+    anchor: >-
+      | 対象           | 販売登録、商品検索、取引確認・完了に共通する GUI。販売登録の業務仕様は [[specdojo:uis-sample\|販売登録画面の完成例]]
+      を参照                                        |
+    quote: 販売登録、商品検索、取引確認・完了に共通する GUI
+    message: 在庫管理とつけ管理の画面に本書を適用するかが対象にも対象外にもなく、販売管理 GUI 全体の共通規則か判断できないため、適用有無と理由を示す必要がある。
+    message_ja: 在庫管理とつけ管理の画面に本書を適用するかが対象にも対象外にもなく、販売管理 GUI 全体の共通規則か判断できないため、適用有無と理由を示す必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 73
+    anchor: >-
+      | `dss-comp-04` ダイアログ | UIS が確認や検索を求める場合に使う。見出しと説明を持ち、確定・中止を動詞で区別する。角丸は
+      radius-panel                                              | 多重表示と「はい」「いいえ」だけのボタンを禁止。破壊的操作は中止側を初期フォーカスにする      |
+    quote: 破壊的操作は中止側を初期フォーカスにする
+    message: >-
+      specdojo:uis-sample
+      の中止確認では「中止する」が入力を破棄する確定操作で取りやめ側は「戻る」のため、「中止側を初期フォーカス」は破壊的操作への初期フォーカスと誤読されるので「操作を実行せず戻る側」などに改める必要がある。
+    message_ja: >-
+      specdojo:uis-sample
+      の中止確認では「中止する」が入力を破棄する確定操作で取りやめ側は「戻る」のため、「中止側を初期フォーカス」は破壊的操作への初期フォーカスと誤読されるので「操作を実行せず戻る側」などに改める必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 11
+    anchor: >-
+      | 入力・確認環境 | キーボード、マウス、タッチ、キーボード入力型バーコードスキャナ。読み上げ確認は Windows の NVDA と Firefox
+      の組合せで行い、検証時の版を記録                         |
+    quote: 読み上げ確認は Windows の NVDA と Firefox の組合せで行い
+    message: 主な利用端末の店頭タブレットの OS・ブラウザがなく、読み上げ確認が Windows の NVDA と Firefox だけなので、実機で何を確認するか、または未確定であることを示す必要がある。
+    message_ja: 主な利用端末の店頭タブレットの OS・ブラウザがなく、読み上げ確認が Windows の NVDA と Firefox だけなので、実機で何を確認するか、または未確定であることを示す必要がある。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 161
     anchor: >-
       `sysd-index` から本書と実装の正本へ案内する。通信・認可・再送等の共通実装は `sysd-cross-cutting-policy`、画面固有の仕様は
       [[specdojo:uis-sample|販売登録画面の完成例]] の責務とする。要求と受入・試験への対応は「検証」の表を入口とする。
-    quote: 通信・認可・再送等の共通実装は `sysd-cross-cutting-policy`
+    quote: 画面固有の仕様は [[specdojo:uis-sample
     message: 8.4 の責務分担（画面固有の仕様は UIS、共通実装は横断ルール）は目的・適用範囲の対象外の行と重複しており、導線の列挙に絞るか統合できる。
     message_ja: 8.4 の責務分担（画面固有の仕様は UIS、共通実装は横断ルール）は目的・適用範囲の対象外の行と重複しており、導線の列挙に絞るか統合できる。
-  - id: F002
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 120
+    anchor: 合否は、各規則の「禁止・制約」「配置と幅変化の決まり」「確認条件」と `stc-store-gui` の合否基準で判定する。次の表には、これらの合否基準を再掲しない。
+    quote: 次の表には、これらの合否基準を再掲しない。
+    message: 「次の表には、これらの合否基準を再掲しない」は表の作り方の説明で読者の判断に寄与しないため、削除できる。
+    message_ja: 「次の表には、これらの合否基準を再掲しない」は表の作り方の説明で読者の判断に寄与しないため、削除できる。
+    cause:
+      type: kata
+      kind: rulebook
+      location: 6.8. 検証・変更管理と関連文書の「合格条件は各章の規則の確認条件または試験仕様の合否基準を参照し、検証の表に再掲しません」
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -128,7 +200,81 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 20%（1,360 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F007
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 32
+    anchor: "### 3.1. 色"
+    quote: "### 3.1. 色"
+    message: Sample 記述標準が求める表の前の1文が 3.1・3.2・8.2・8.3 などの表になく、完了条件の一部を満たさないため追加が必要である。
+    message_ja: Sample 記述標準が求める表の前の1文が 3.1・3.2・8.2・8.3 などの表になく、完了条件の一部を満たさないため追加が必要である。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 120
+    anchor: 合否は、各規則の「禁止・制約」「配置と幅変化の決まり」「確認条件」と `stc-store-gui` の合否基準で判定する。次の表には、これらの合否基準を再掲しない。
+    quote: 合否は、各規則の「禁止・制約」
+    message: 合否の判定元に状態の表の列が含まれず dss-state-* の合否を本書から決められないため、「通知・フォーカスと注意」も判定元に含めることを示す必要がある。
+    message_ja: 合否の判定元に状態の表の列が含まれず dss-state-* の合否を本書から決められないため、「通知・フォーカスと注意」も判定元に含めることを示す必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 45
+    anchor: "| `color-disabled-surface` | `#E5E7EB` | 無効な部品の面。文字は muted とし、透明度で薄めない    |"
+    quote: 無効な部品の面。文字は muted とし
+    message: >-
+      color-muted の背景は surface か canvas と定めているのに disabled-surface 上の文字を muted としており、許可する色の組合せが矛盾するため color-muted の背景に
+      disabled-surface を加える必要がある。
+    message_ja: >-
+      color-muted の背景は surface か canvas と定めているのに disabled-surface 上の文字を muted としており、許可する色の組合せが矛盾するため color-muted の背景に
+      disabled-surface を加える必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ux-readability
+    line: 32
+    anchor: "### 3.1. 色"
+    quote: "### 3.1. 色"
+    message: 節の見出しの直後に表が始まり、表が何を示すかの説明がないため、初見の読者向けに1文を足す必要がある。
+    message_ja: 節の見出しの直後に表が始まり、表が何を示すかの説明がないため、初見の読者向けに1文を足す必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 108
+    anchor: >-
+      | `dss-a11y-02` | ダイアログを開くと内部へ移動し、Tab は内部を循環。Escape は中止として閉じ、閉じたら起点へ戻す    |
+      起点がなくなった場合は次の操作群の先頭へ移す。背景を操作・読み上げの対象から外す                         |
+    quote: Escape は中止として閉じ
+    message: 「Escape は中止として閉じ」の「中止」は UIS の取引を破棄する「中止」と同じ語で意味が異なるため、「取りやめ（UIS の『戻る』相当）」などに区別する必要がある。
+    message_ja: 「Escape は中止として閉じ」の「中止」は UIS の取引を破棄する「中止」と同じ語で意味が異なるため、「取りやめ（UIS の『戻る』相当）」などに区別する必要がある。
+    cause:
+      type: kata
+      kind: rulebook
+      location: 6.7. アクセシビリティの良い例「Escape で中止して起点へ戻す」
+previous_findings:
+  shown: 1
+  restated: 1
+  dropped: 0
+done_criteria:
+  satisfied: 2
+  total: 3
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:dss-sample-grade-criteria
 size_metrics:
   characters: 6735
+  sample: specdojo:dss-sample
+  sample_characters: 6735
+  sample_ratio: 1
+  previous_characters: 6735
+  growth_ratio: 1
   operations_characters: 1360
   operations_ratio: 0.2

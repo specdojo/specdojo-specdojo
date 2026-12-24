@@ -2,32 +2,41 @@
 version: 1
 document: specdojo:dmd-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/dmd-index-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 99
-graded_at: "2026-12-19T23:53:34.611Z"
+score: 94
+graded_at: "2026-12-24T15:44:08.650Z"
 graded_by: sonnet-review-executor
-content_hash: 4a2c25b920b4efa14b12f2ce58e86dc28289c471b2465c11248d9a8ce62d64f5
+content_hash: f690862baa9b7656982d00cca249c2c290dc67f3b0341b0e3e1b2d28f7983a69
+source_hashes:
+  catalog-entry: 0dac8777e87384a2fc9d6b748c40651846235a4494f6afd5dc217baff221da89
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:mip-index-sample: 4e400df1e20a19e2858c20dedc103c0f8cbb110c0b83e671731fee4970ea3c80
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: b7fa70879af5a7e15ec60ae183b7c9b2b008dcba529fb2b2a718425fd5e26e4a
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
+  consistency:
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -39,8 +48,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 4
     score: 100
@@ -56,12 +65,15 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -71,16 +83,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-verifiability:
+  vp-qe-done-criteria:
     level: 4
     score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -98,14 +113,65 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 7
   note: 1
 findings:
   - id: F001
-    severity: note
+    severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 12
+    anchor: >-
+      - 冪等性:
+      取り込みのたびに対象の台帳を空にしてから、転記用の表の全行を投入する（洗い替え）。同じ転記用の表からは常に同じ台帳ができ、前回の取り込みの記録は残らない。取り込み直しは切替日の正午の開店前に限り、開店後は台帳を空にしない。
+    quote: 取り込みのたびに対象の台帳を空にしてから
+    message: 対象間の取り込み順序（商品台帳の後に現在庫など）と、商品台帳を取り込み直すときに在庫も取り込み直すかが共通方針になく、取り込み作業の順序付けができないため、順序と取り込み直しの範囲を1文で足すこと。
+    message_ja: 対象間の取り込み順序（商品台帳の後に現在庫など）と、商品台帳を取り込み直すときに在庫も取り込み直すかが共通方針になく、取り込み作業の順序付けができないため、順序と取り込み直しの範囲を1文で足すこと。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 42
+    anchor: "- _UNDECIDED_: 移行作業フォルダの控えをタブレットの外へ残すか。顧客の氏名・連絡先を含むため、店主代表が控えの要否と置き場所を決める。"
+    quote: 移行作業フォルダの控えをタブレットの外へ残すか
+    message: >-
+      移行作業フォルダの控えをタブレットの外へ残すかを未決としているが、`specdojo:dmd-sample` の移行手順3は `migration/＜run_id＞/`
+      の取り込み用ファイルを「店頭タブレットの外へ持ち出さない」と確定しているため、未決の範囲を照合表・ログに限るか、双方の扱いをそろえること。
+    message_ja: >-
+      移行作業フォルダの控えをタブレットの外へ残すかを未決としているが、`specdojo:dmd-sample` の移行手順3は `migration/＜run_id＞/`
+      の取り込み用ファイルを「店頭タブレットの外へ持ち出さない」と確定しているため、未決の範囲を照合表・ログに限るか、双方の扱いをそろえること。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 37
+    anchor: "| サンプル照合 | 元ノートの各ページから 1 行ずつ選んだ記録と、システムの画面に出る同じ記録のすべての項目            | 差分 0。ただし商品名と氏名の表記ゆれは許容差として差分に数えない |"
+    quote: ただし商品名と氏名の表記ゆれは許容差として差分に数えない
+    message: サンプル照合の合格基準が、直前の段落で述べた商品名・氏名の表記ゆれの許容を言い直しているため、表は「差分0（許容差は上記）」に縮めること。
+    message_ja: サンプル照合の合格基準が、直前の段落で述べた商品名・氏名の表記ゆれの許容を言い直しているため、表は「差分0（許容差は上記）」に縮めること。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 51
+    anchor: >-
+      | データ | 商品台帳           | 商品ノート → 商品台帳                     | フル              | DEV  | `dmd-item-data`   |
+      データ「商品台帳」を受ける                                     |
+    quote: データ「商品台帳」を受ける
+    message: 対象3行の「`mip-index` との対応」欄の「データ「…」を受ける」は、表の前の文と対象（論理名）列の言い直しであるため削り、「入出庫の履歴は移さない」などの固有の補足だけを残すこと。
+    message_ja: 対象3行の「`mip-index` との対応」欄の「データ「…」を受ける」は、表の前の文と対象（論理名）列の言い直しであるため削り、「入出庫の履歴は移さない」などの固有の補足だけを残すこと。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# データ移行設計（全体構成）: 駄菓子屋きぬや 販売管理システム"
@@ -115,17 +181,52 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 29%（820 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F002
+  - id: F006
+    severity: note
+    rule: vp-qe-done-criteria
+    line: 47
+    anchor: 対象と非対象は `mip-index` の移行対象一覧の「データ」「非対象」の行を受けたものである。
+    quote: 対象と非対象は `mip-index` の移行対象一覧の
+    message: DC-004 の「ノートの販売記録・在庫・つけ台帳を移す」に対し、本文は過去の販売ノートを非対象としているため、完了条件側の文言を移行対象一覧に合わせることを検討する。
+    message_ja: DC-004 の「ノートの販売記録・在庫・つけ台帳を移す」に対し、本文は過去の販売ノートを非対象としているため、完了条件側の文言を移行対象一覧に合わせることを検討する。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 32
+    anchor: 照合は取り込みのたびに次の 3 種別をすべて行い、どれか 1 つでも基準を満たさなければその回の取り込みを不合格とする。
+    quote: 照合は取り込みのたびに次の 3 種別をすべて行い
+    message: 取り込みは対象ごとなのに毎回3種別すべてを求めており、現在庫の件数照合・サンプル照合（件数照合は商品・顧客のみ、サンプル照合は元ノートのページ基準）と商品台帳の重要値照合で比べるものがなく合否を判定できないため、対象ごとに行う種別と比べるものを示すこと。
+    message_ja: 取り込みは対象ごとなのに毎回3種別すべてを求めており、現在庫の件数照合・サンプル照合（件数照合は商品・顧客のみ、サンプル照合は元ノートのページ基準）と商品台帳の重要値照合で比べるものがなく合否を判定できないため、対象ごとに行う種別と比べるものを示すこと。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 41
     anchor: >-
       - 証跡: 照合表は `<run_id>-check-<種別>`（種別は `count`・`sample`・`value`）の名前で `migration/<run_id>/`
       に保管する。同行レビュー担当が読み合わせた紙の照合表は、店頭台帳保管棚の鍵付きの引き出しに `run_id` 順にしまう。
-    quote: 同行レビュー担当が読み合わせた紙の照合表
+    quote: 同行レビュー担当が読み合わせた紙の照合表は
     message: 「同行レビュー担当」だけ Role code の併記がなく、DEV・PO の書き方と不統一なため、該当する Role code を併記すること。
     message_ja: 「同行レビュー担当」だけ Role code の併記がなく、DEV・PO の書き方と不統一なため、該当する Role code を併記すること。
+    cause:
+      type: document
+previous_findings:
+  shown: 1
+  restated: 1
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: specdojo:dmd-index-sample-grade-criteria
 size_metrics:
-  characters: 2781
+  characters: 2789
+  sample: specdojo:dmd-index-sample
+  sample_characters: 2789
+  sample_ratio: 1
+  previous_characters: 2781
+  growth_ratio: 1
   operations_characters: 820
   operations_ratio: 0.29

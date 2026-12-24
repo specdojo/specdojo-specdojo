@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:etc-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/etc-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-19T23:54:25.341Z"
+score: 96
+graded_at: "2026-12-24T15:45:51.733Z"
 graded_by: sonnet-review-executor
 content_hash: 1bd8d9755eef18190f6dc58098791c8b2368d214fd772b691be098a5c4e59243
+source_hashes:
+  catalog-entry: 39ca0d4bc64fd238be85fff8c3d4747f96d85d03022c48d5a60d5388b1cb2a0b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:etc-index-sample: 6e73dc0b2273fd290b93fefbbd47d6037f6a7f8fff184dabdb9b690fb34fc7d6
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 3496b1664ff909bce0793f74aa35d1eef4f05bb744031322cfd77afac18d0c4a
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +27,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,35 +116,62 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
-  note: 0
+  minor: 5
+  note: 1
 findings:
   - id: F001
+    severity: note
+    rule: vp-arc-conciseness
+    line: 68
+    anchor: "- 失敗時の再実行: 検証機の失敗は、プリンタの電源と USB 接続を確かめてから1回だけ再実行する。再実行でも失敗したら QE が不具合として起票し、同じ日に2回以上は繰り返さない。"
+    quote: 同じ日に2回以上は繰り返さない
+    message: 「1回だけ再実行する」と「同じ日に2回以上は繰り返さない」が近い内容を言い直しているため、1つの条件にまとめると読みやすくなります。
+    message_ja: 「1回だけ再実行する」と「同じ日に2回以上は繰り返さない」が近い内容を言い直しているため、1つの条件にまとめると読みやすくなります。
+    cause:
+      type: document
+  - id: F002
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-done-criteria
+    line: 35
+    anchor: >-
+      | 印刷失敗時の会計維持   | 印刷コマンドが無応答なら10秒で打ち切り、印字状態 `unknown` で販売記録を1件のまま保つ          | 有効 | `passed` | `TX-1088-0005` |
+      `tests/et/receipt-print/failure-handling.test.ts`     |
+    quote: 印刷コマンドが無応答なら10秒で打ち切り
+    message: 応答待ち10秒の期待値が連携仕様の30秒と揃っておらず、DC-002 が求める共通サンプル文脈の値の統一を満たしていません。
+    message_ja: 応答待ち10秒の期待値が連携仕様の30秒と揃っておらず、DC-002 が求める共通サンプル文脈の値の統一を満たしていません。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 36
     anchor: >-
       | 印刷失敗時の会計維持   | 送信前ビジーで終了コード `1` なら、印刷要求1回で止め印字状態を `failed` にする                | 有効 | `passed` | `TX-1088-0006` |
       `tests/et/receipt-print/failure-handling.test.ts`     |
-    quote: 送信前ビジーで終了コード `1` なら、印刷要求1回で止め印字状態を `failed` にする
+    quote: 印刷要求1回で止め印字状態を `failed` にする
     message: >-
       突き合わせ先 `docs/ja/specdojo/samples/ifx-cmd-sample.yaml` の `timeout_seconds: 30`・`retry.max_attempts: 3` と、本書と
       etc-index-sample の「応答待ち10秒・自動再送なし」が相反したままである。`_UNDECIDED_` で明示はされているが、サンプル間の値の不整合は未解消である。
     message_ja: >-
       突き合わせ先 `docs/ja/specdojo/samples/ifx-cmd-sample.yaml` の `timeout_seconds: 30`・`retry.max_attempts: 3` と、本書と
       etc-index-sample の「応答待ち10秒・自動再送なし」が相反したままである。`_UNDECIDED_` で明示はされているが、サンプル間の値の不整合は未解消である。
-  - id: F002
+    cause:
+      type: document
+  - id: F004
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 60
     anchor: >-
       | `et-receipt-print-manual-010` | 紙面の最終行の目視が要る | 入力: 明細30件の会計確定 状態: 用紙あり 環境: 検証機 | 会計を確定し、印刷の終了を待つ |
       最終明細まで印字され、印字状態が `printed`                                             | 2026-07-01 `passed` | 検証記録
       `kinuya-et-0701` の紙面の写真、取引番号 |
-    quote: "`et-receipt-print-manual-010`"
+    quote: "`et-receipt-print-manual-010` | 紙面の最終行の目視が要る"
     message: >-
       rulebook の良い例は `et-receipt-print-manual-010` を「用紙を抜く物理操作が要る」ケース、レポートを `reports/et/receipt-print.json` としているが、本書では
       manual-010 は紙面の目視・用紙を抜くのは manual-020、レポートは `reports/et/receipt-print-junit.xml` であり、rulebook とサンプルの `case_id`
@@ -138,19 +180,28 @@ findings:
       rulebook の良い例は `et-receipt-print-manual-010` を「用紙を抜く物理操作が要る」ケース、レポートを `reports/et/receipt-print.json` としているが、本書では
       manual-010 は紙面の目視・用紙を抜くのは manual-020、レポートは `reports/et/receipt-print-junit.xml` であり、rulebook とサンプルの `case_id`
       とレポートのパスが食い違う。
-  - id: F003
+    cause:
+      type: kata
+      kind: rulebook
+      location: >-
+        etc-rulebook
+        の「生成したビューの確認」の良い例（`reports/et/receipt-print.json`）と「自動化しないテストのケース」の良い例（`et-receipt-print-manual-010`
+        を用紙を抜くケースとする記述）
+  - id: F005
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 25
     anchor: "| 生成の手段   | rulebook の「生成の手順」による手作業（生成のコマンドは未実装） |"
-    quote: 生成のコマンドは未実装
+    quote: （生成のコマンドは未実装）
     message: >-
       生成手段を「生成のコマンドは未実装」としているが、現行 rulebook の5.3節は `npx specdojo test-docs generate` による生成を定め、暫定手作業を外部 ID
       の転記と実行運用メモの復元としている。生成条件の完成例として読者が正しい手順を選べるよう、実際に用いた生成手段と暫定対応の範囲を現行 rulebook に整合させる。
     message_ja: >-
       生成手段を「生成のコマンドは未実装」としているが、現行 rulebook の5.3節は `npx specdojo test-docs generate` による生成を定め、暫定手作業を外部 ID
       の転記と実行運用メモの復元としている。生成条件の完成例として読者が正しい手順を選べるよう、実際に用いた生成手段と暫定対応の範囲を現行 rulebook に整合させる。
-  - id: F004
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-ux-language-consistency
     line: 39
@@ -160,9 +211,25 @@ findings:
     quote: 無応答の警告に取引番号と控えのパスを出し
     message: 無応答で印字状態 `unknown` になったときの警告を「無応答の警告」と呼んでおり、30 行目の「結果不明の警告」と同じ警告の呼び方が揺れている。結果不明の警告に呼び方を揃える。
     message_ja: 無応答で印字状態 `unknown` になったときの警告を「無応答の警告」と呼んでおり、30 行目の「結果不明の警告」と同じ警告の呼び方が揺れている。結果不明の警告に呼び方を揃える。
+    cause:
+      type: document
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 6
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:etc-sample-grade-criteria
 size_metrics:
   characters: 3370
-  previous_characters: 3180
-  growth_ratio: 1.06
+  sample: specdojo:etc-sample
+  sample_characters: 3370
+  sample_ratio: 1
+  previous_characters: 3370
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

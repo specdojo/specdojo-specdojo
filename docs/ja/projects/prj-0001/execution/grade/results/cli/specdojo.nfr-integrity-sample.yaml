@@ -2,32 +2,40 @@
 version: 1
 document: specdojo:nfr-integrity-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-integrity-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 89
-graded_at: "2026-12-15T15:58:45.657Z"
-graded_by: sol-review-executor
-content_hash: 1cdb606a3c91053678c37e5c6967b93cba86eecba2ea1a245516da74eb7c163f
+verdict: needs-work
+score: 87
+graded_at: "2026-12-24T15:55:28.755Z"
+graded_by: sonnet-review-executor
+content_hash: 6fc66a7cecb8a961d48b01aa25058e13977cbdb306e98003da0ae1f58b577af4
+source_hashes:
+  catalog-entry: 24156f86281a8c8eede5dc70f799000c84e7f213a3d3c30ba220931b1367a22a
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 667adb2ebcb0e54f4898bf2aa9a4baecdb7ce490432c7f7a1f6f060beed640f9
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 88
   quality:
-    score: 75
-  consistency:
-    score: 75
+    score: 69
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,11 +59,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,24 +85,27 @@ viewpoints:
   vp-dev-testability:
     level: 3
     score: 75
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
   vp-ux-readability:
     level: 4
     score: 100
+  vp-ux-user-flow:
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -101,13 +115,69 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 6
+  major: 1
+  minor: 11
   note: 1
 findings:
   - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 30
+    anchor: "| 販売記録 ↔ 在庫数   | 会計確定した明細の数量合計と、同じ取引による在庫の減算数量が商品ごとに一致する |"
+    quote: 会計確定した明細の数量合計と
+    message: 在庫数は入荷と在庫調整でも増減するが、整合性境界は販売による減算数量の一致だけで、入荷・在庫調整の記録と在庫数の一致を確かめる境界も除外の理由もない。在庫数を増減の記録の累計と照合する境界を加えるか、対象外とする理由を書く。
+    message_ja: 在庫数は入荷と在庫調整でも増減するが、整合性境界は販売による減算数量の一致だけで、入荷・在庫調整の記録と在庫数の一致を確かめる境界も除外の理由もない。在庫数を増減の記録の累計と照合する境界を加えるか、対象外とする理由を書く。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 39
+    anchor: >-
+      - 誰が記録を参照・操作できるか、操作者の認証とアクセスの監査は `nfr-security-safety`
+      に定める。本書は記録の変更が漏れなく履歴に残り、履歴を経ない変更を検知できることだけを定める。本書の監査証跡（記録の変更履歴、7 年保持）は、`nfr-security-safety`
+      の監査ログ（ログインや権限の操作の記録。保管期間は同書に従う）とは別の記録とする。
+    quote: ログインや権限の操作の記録。保管期間は同書に従う
+    message: >-
+      `nfr-security-safety` の監査ログを「ログインや権限の操作の記録」と説明しているが、`specdojo:nfr-security-safety-sample` の `nfr-sec-009`
+      はつけ残高の訂正と価格の変更も監査ログの対象にしている。同書の対象に合わせ、つけ残高の訂正が両方の記録に残るのか、どう分けるのかを書く。
+    message_ja: >-
+      `nfr-security-safety` の監査ログを「ログインや権限の操作の記録」と説明しているが、`specdojo:nfr-security-safety-sample` の `nfr-sec-009`
+      はつけ残高の訂正と価格の変更も監査ログの対象にしている。同書の対象に合わせ、つけ残高の訂正が両方の記録に残るのか、どう分けるのかを書く。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 47
+    anchor: "## 3. 完全性要件一覧"
+    quote: 3. 完全性要件一覧
+    message: "`specdojo:nfr-index-sample` は完全性の代表指標に「日次締めの現金と販売記録の差額」を挙げているが、本書の完全性要件一覧にはこの指標がない。要件を足すか、インデックス側の代表指標を本書の指標に合わせる。"
+    message_ja: "`specdojo:nfr-index-sample` は完全性の代表指標に「日次締めの現金と販売記録の差額」を挙げているが、本書の完全性要件一覧にはこの指標がない。要件を足すか、インデックス側の代表指標を本書の指標に合わせる。"
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 90
+    anchor: >-
+      | `sac-store-sales`                             | `nfr-int-002`〜`nfr-int-004`・`nfr-int-006`
+      の受入条件。試験の置き場は上の契約とテストの行を参照                                                                    | 必須       |
+    quote: の受入条件。試験の置き場は上の契約とテストの行を参照
+    message: >-
+      本書は完全性の受入条件を `sac-store-sales` としているが、`specdojo:nfr-index-sample` の完全性の行は `sac-integrity`
+      を指しており、受入条件を書く文書が一意に決まらない。どちらかの文書名に揃える。
+    message_ja: >-
+      本書は完全性の受入条件を `sac-store-sales` としているが、`specdojo:nfr-index-sample` の完全性の行は `sac-integrity`
+      を指しており、受入条件を書く文書が一意に決まらない。どちらかの文書名に揃える。
+    cause:
+      type: document
+  - id: F005
     severity: note
     rule: vp-arc-conciseness
     line: 1
@@ -118,66 +188,132 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 31%（1,289 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F002
+  - id: F006
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 41
     anchor: 監査証跡には、販売記録・在庫調整・つけの入金と訂正のすべての変更について、操作者の nickname・操作日時・対象記録・変更前の値・変更後の値・変更理由を残す。保持期間は記録の発生日から 7 年とする。
+    quote: 販売記録・在庫調整・つけの入金と訂正のすべての変更について
     message: 在庫数の対象には入荷による増減を含めているが、監査証跡を残す操作の列挙には入荷がなく、入荷時の在庫変更を履歴に残す実装かどうかが分かれる。入荷を含む在庫数の全変更を監査対象として明記する。
     message_ja: 在庫数の対象には入荷による増減を含めているが、監査証跡を残す操作の列挙には入荷がなく、入荷時の在庫変更を履歴に残す実装かどうかが分かれる。入荷を含む在庫数の全変更を監査対象として明記する。
-  - id: F003
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-dev-testability
     line: 62
     anchor: >-
       整合性チェックは、閉店後に整合性境界と監査証跡を照合し、違反の件数と対象の記録を一覧にする確認とする。照合の対象期間は、営業日ごとに判定する要件（`nfr-int-001`・`nfr-int-002`・`nfr-int-004`）では当日分、月次で判定する要件（`nfr-int-003`・`nfr-int-005`）では当月
       1 日から月末までの全取引・全変更とする。ただし `nfr-int-003` の重複は、当月の取引番号を過去の月の全販売記録の取引番号とも照合して調べる。
+    quote: 営業日ごとに判定する要件（
     message: >-
       前回指摘の月をまたぐ重複は、過去月との照合手順と試験の追加により解消している。一方、`nfr-int-004`
       の照合対象を「当日分」とする記述では、32行の累計残高の一致を確認する際に前日までの残高・取引をどう参照するかが明確でない。前日繰越残高と当日の増減、または全期間の累計を使う手順を明記し、前日以前の未払残高がある試験ケースを追加する。
     message_ja: >-
       前回指摘の月をまたぐ重複は、過去月との照合手順と試験の追加により解消している。一方、`nfr-int-004`
       の照合対象を「当日分」とする記述では、32行の累計残高の一致を確認する際に前日までの残高・取引をどう参照するかが明確でない。前日繰越残高と当日の増減、または全期間の累計を使う手順を明記し、前日以前の未払残高がある試験ケースを追加する。
-  - id: F004
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 64
+    anchor: >-
+      | id          |
+      測定手段                                                                                                                                                                                                                                  
+      | 判定のタイミング                                     | 合否条件                                           | 判定する Role code |
+    quote: 判定する Role code
+    message: >-
+      Sample 記述標準は表の前に何の対応を示す表かを1文で書くことを求めるが、測定・検証方法の表の直前は整合性チェックと照合期間の説明だけで、表が何を示すかを述べていない。要件 ID
+      ごとの測定手段・判定時期・合否条件・判定者を示す表である旨の1文を足す。
+    message_ja: >-
+      Sample 記述標準は表の前に何の対応を示す表かを1文で書くことを求めるが、測定・検証方法の表の直前は整合性チェックと照合期間の説明だけで、表が何を示すかを述べていない。要件 ID
+      ごとの測定手段・判定時期・合否条件・判定者を示す表である旨の1文を足す。
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-qe-verifiability
     line: 57
     anchor: >-
       | nfr-int-005 | 重要記録のすべての変更に監査証跡が残る                       | 監査証跡欠落率     | 0%（月次）             |
       分子は監査証跡の必須項目が欠けた変更件数、分母は販売記録・在庫調整・つけの入金と訂正の全変更件数 |
+    quote: 分子は監査証跡の必須項目が欠けた変更件数
     message: 監査証跡欠落率の分母となる変更件数が0件の月について、0%と扱うか対象外とするかが未定義で、合否を一意に判定できない。分母が0件の場合の判定規則を追加する。
     message_ja: 監査証跡欠落率の分母となる変更件数が0件の月について、0%と扱うか対象外とするかが未定義で、合否を一意に判定できない。分母が0件の場合の判定規則を追加する。
-  - id: F005
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 57
     anchor: >-
       | nfr-int-005 | 重要記録のすべての変更に監査証跡が残る                       | 監査証跡欠落率     | 0%（月次）             |
       分子は監査証跡の必須項目が欠けた変更件数、分母は販売記録・在庫調整・つけの入金と訂正の全変更件数 |
+    quote: 分母は販売記録・在庫調整・つけの入金と訂正の全変更件数
     message: "`nfr-int-005` は重要記録のすべての変更を対象とするが、分母の列挙には、対象データに含まれる入荷による在庫変更が明示されていない。監査証跡の対象操作と分母を、入荷を含む在庫数の全変更に揃える。"
     message_ja: "`nfr-int-005` は重要記録のすべての変更を対象とするが、分母の列挙には、対象データに含まれる入荷による在庫変更が明示されていない。監査証跡の対象操作と分母を、入荷を含む在庫数の全変更に揃える。"
-  - id: F006
+    cause:
+      type: document
+  - id: F011
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 87
+    rule: vp-qe-omissions-consistency
+    line: 90
     anchor: >-
-      | 契約とテスト                                  |
-      `cbt-contracts`（未作成）                                                                        | 「サービスの品質」の
-      `nfr-int-001`〜`nfr-int-006` の各行。自動化する検証の置き場の例は `tests/quality/integrity/`、人による確認は「測定・検証方法」の記録先 |
-    message: "`cbt-contracts` の行では「必須・任意」欄に検証先の説明が入り、rulebook が必須とする導線の区分が示されていない。検証先の説明を「確かめる内容」欄へ移し、「必須・任意」欄に必須と記載する。"
-    message_ja: "`cbt-contracts` の行では「必須・任意」欄に検証先の説明が入り、rulebook が必須とする導線の区分が示されていない。検証先の説明を「確かめる内容」欄へ移し、「必須・任意」欄に必須と記載する。"
-  - id: F007
+      | `sac-store-sales`                             | `nfr-int-002`〜`nfr-int-004`・`nfr-int-006`
+      の受入条件。試験の置き場は上の契約とテストの行を参照                                                                    | 必須       |
+    quote: の受入条件。試験の置き場は上の契約とテストの行を参照
+    message: >-
+      導線表は `sac-store-sales` を `nfr-int-002`〜`nfr-int-004`・`nfr-int-006` の受入条件とするが、測定・検証方法の表で `sac-store-sales` を挙げるのは
+      `nfr-int-002` と `nfr-int-004` だけである。`nfr-int-003` と `nfr-int-006` を受入条件で判定するかを両方の表で揃える。
+    message_ja: >-
+      導線表は `sac-store-sales` を `nfr-int-002`〜`nfr-int-004`・`nfr-int-006` の受入条件とするが、測定・検証方法の表で `sac-store-sales` を挙げるのは
+      `nfr-int-002` と `nfr-int-004` だけである。`nfr-int-003` と `nfr-int-006` を受入条件で判定するかを両方の表で揃える。
+    cause:
+      type: document
+  - id: F012
     severity: minor
-    rule: vp-ops-release-readiness
-    line: 45
+    rule: vp-ux-user-flow
+    line: 88
     anchor: >-
-      _UNDECIDED_: 通信や端末の障害で店頭のタブレットが使えない間に紙の販売控えへ記録した販売を、復旧後にどう入力し、どの時点から整合性境界の対象とするかは未決定である。オフライン時の運用方針（前提条件
-      ACD-D03、判断記録 `dec-offline-recording`）と合わせて決める。紙の控えの転記漏れは `nfr-avl-004` が扱い、本書は転記した記録を整合性境界に含める時点だけを決める。
-    message: ready 化に必要な条件（オフライン時の入力方針と整合性チェックの実行方式の決定、保持期間の根拠の確定）が明示されていない。
-    message_ja: ready 化に必要な条件（オフライン時の入力方針と整合性チェックの実行方式の決定、保持期間の根拠の確定）が明示されていない。
+      | `nfr-index`                                   |
+      非機能要件全体の中での本書の位置づけ                                                                                                                               
+      | 必須       |
+    quote: 非機能要件全体の中での本書の位置づけ
+    message: >-
+      `nfr-index` と `nfr-security-safety` は対応する sample が存在するのにバッククォートの仮置きで、読者が参照先へ移動できない。Sample 記述標準に従い
+      `specdojo:nfr-index-sample` と `specdojo:nfr-security-safety-sample` への wikilink にする。
+    message_ja: >-
+      `nfr-index` と `nfr-security-safety` は対応する sample が存在するのにバッククォートの仮置きで、読者が参照先へ移動できない。Sample 記述標準に従い
+      `specdojo:nfr-index-sample` と `specdojo:nfr-security-safety-sample` への wikilink にする。
+    cause:
+      type: document
+  - id: F013
+    severity: major
+    rule: vp-qe-config-validity
+    line: 43
+    anchor: >-
+      _ASSUMPTION_: 保持期間の根拠は、個人事業の帳簿書類の保存期間（青色申告で 7 年）とする。根拠とする規程文書は未作成のため、`based_on` は空にし、根拠の判断は「関連ドキュメント導線」の `dec-*`
+      に記録する。規程文書を作成したら `based_on` に設定する。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 6
+  restated: 4
+  dropped: 0
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:nfr-integrity-sample-grade-criteria
 size_metrics:
-  characters: 4208
-  previous_characters: 4224
+  characters: 4215
+  sample: specdojo:nfr-integrity-sample
+  sample_characters: 4215
+  sample_ratio: 1
+  previous_characters: 4208
   growth_ratio: 1
   operations_characters: 1289
   operations_ratio: 0.31

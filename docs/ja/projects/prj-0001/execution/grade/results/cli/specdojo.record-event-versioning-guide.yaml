@@ -5,19 +5,19 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/record-event-versioning-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 87
-graded_at: "2026-12-18T04:28:55.905Z"
-graded_by: opus-review-executor
-content_hash: 735bb97b280331f5694116133b65ddb017ed9c7ed756ab2df2b3e46c845bccd3
+score: 86
+graded_at: "2026-12-24T13:27:54.378Z"
+graded_by: sonnet-review-executor
+content_hash: 2347f36dd08ec13bdb776ad7a5c8d467603c4a19abfaf98a4923a7b231324aec
 source_hashes:
-  authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
+  authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 218d74943756d1a96fb4a6e6e4e92967292495da210d74401b6ad90911422a48
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:guide-authoring-standard: 9127c4e5a4ef9d39190ce382b7fb843e7d420986c82ea3f9ddd91016b22951be
-  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
-  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: b20a05ed21ca4d8e0b0ca1be25c344a8cffe95277f71893afd7abf5a59a37471
+  dependency:guide-authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -36,7 +36,7 @@ categories:
   implementation:
     score: 75
   quality:
-    score: 88
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -90,8 +90,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 12
+  minor: 15
   note: 1
 findings:
   - id: F001
@@ -172,7 +172,7 @@ findings:
       は統合ブランチで流しても専用ブランチの worktree で移して stage し、worktree が無ければ何も移さずに作るコマンド（`register branch-push --sync
       exec-events`）を示して止まります。その worktree で commit して `register branch-push --sync exec-events` で送り、統合ブランチへ `register
       branch-merge` で取り込みます（手順は plan・result ライフサイクルガイドの「専用ブランチを有効にした project」）。取り込むまでは昔の置き場を読み続けます。
-    quote: 入口は統合ブランチでは `events` 段を移さず `deferred` に手順を示し
+    quote: 統合ブランチで event を移すと `register-branch-guard` が commit を止めます
     message: >-
       専用ブランチを有効にした project での `deferred`、worktree での移動、`branch-push`、`branch-merge` の流れは、直後に参照している plan・result
       ライフサイクルガイドの「専用ブランチを有効にした project」とほぼ同じ内容の再掲である。統合ブランチでは commit が止まることだけを残し、手順は参照に置き換えられる。
@@ -204,7 +204,7 @@ findings:
     anchor: >-
       - 新しい移行は、`--project <project-id>` と `--dry-run` を持つ段の道具（例: `dist/migrations/migrate-exec-events-v2.js`）として作り、入口の
       `MIGRATION_STAGES`（`src/migrations/migrate-records.ts`）の、前の段の結果を前提にできる位置へ足します。
-    quote: 入口の `MIGRATION_STAGES`（`src/migrations/migrate-records.ts`）
+    quote: 入口の `MIGRATION_STAGES`（`src/migrations/migrate-records.ts`）の
     message: >-
       新しい段を `MIGRATION_STAGES` へ足すとだけ書いているが、`migrate-records.ts` の `deferral` は段の名前が `events`
       のときだけ専用ブランチへ回す。`exec/events/` の中身を書き換える段を足すだけでは、専用ブランチを有効にした project の統合ブランチで書き換えが走り、`register-branch-guard` が
@@ -240,19 +240,35 @@ findings:
     anchor: >-
       v1 の読み手は次の昔の形を今の意味へ読み替えます。件数は prj-0001 の 4,001
       件（2026-12-06）での値で、テスト（`tests/src/exec/event-records.test.ts`）が読み替えの対象を列挙して固定しています。今の CLI はこれらを新たに書かないため、件数は増えません。
-    quote: 今の CLI はこれらを新たに書かないため、件数は増えません。
+    quote: 今の CLI はこれらを新たに書かないため、件数は増えません
     message: 完了条件の「今の実装・schema・ほかの正本と食い違わないこと」に対し、読み替えを固定するテストと「今の CLI はこれらを新たに書かない」の記述が今の実装の状態と合っていない。該当の記述を実装に合わせて直す。
     message_ja: 完了条件の「今の実装・schema・ほかの正本と食い違わないこと」に対し、読み替えを固定するテストと「今の CLI はこれらを新たに書かない」の記述が今の実装の状態と合っていない。該当の記述を実装に合わせて直す。
     cause:
       type: document
   - id: F008
     severity: minor
+    rule: vp-qe-verifiability
+    line: 88
+    anchor: >-
+      3. `versions.below` の版で `v: n` の読み取りと schema の分岐を外し、その版の CHANGELOG の「移行の注意」に書きます。外した後の CLI は `v: n` を
+      `[invalid-event]` として止めます。
+    quote: "外した後の CLI は `v: n` を `[invalid-event]` として止めます"
+    message: >-
+      版を上げる手順は exec のイベントと登録簿の event の共通としているのに、外した後の CLI は `v: n` を `[invalid-event]` として止めるとしか書いていない。`[invalid-event]`
+      は exec のイベントの検査の表示で、登録簿の event の検査はこの表示を出さないため、記録の種類ごとに期待する検査コマンドと失敗の表示を分けて書く。
+    message_ja: >-
+      版を上げる手順は exec のイベントと登録簿の event の共通としているのに、外した後の CLI は `v: n` を `[invalid-event]` として止めるとしか書いていない。`[invalid-event]`
+      は exec のイベントの検査の表示で、登録簿の event の検査はこの表示を出さないため、記録の種類ごとに期待する検査コマンドと失敗の表示を分けて書く。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 62
     anchor: >-
       v1 の読み手は次の昔の形を今の意味へ読み替えます。件数は prj-0001 の 4,001
       件（2026-12-06）での値で、テスト（`tests/src/exec/event-records.test.ts`）が読み替えの対象を列挙して固定しています。今の CLI はこれらを新たに書かないため、件数は増えません。
-    quote: 今の CLI はこれらを新たに書かないため、件数は増えません。
+    quote: 今の CLI はこれらを新たに書かないため、件数は増えません
     message: >-
       「今の CLI はこれらを新たに書かないため、件数は増えません」とあるが、表にある「同じ秒の複数イベント」は `ts` が秒の精度である今の CLI でも生じ、文字列の `take_over` も `—meta
       take_over=true` の指定を受け付ける限り書かれうる。断定の対象を昔の `cancel`・4 桁の乱数・直下の置き場に限り、残る 2 つは今後も続く読み方として分ける。
@@ -261,7 +277,33 @@ findings:
       take_over=true` の指定を受け付ける限り書かれうる。断定の対象を昔の `cancel`・4 桁の乱数・直下の置き場に限り、残る 2 つは今後も続く読み方として分ける。
     cause:
       type: document
-  - id: F009
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 80
+    anchor: "- 既存のキーの意味・型・必須を変える、キーを消す・改名する場合は `v` を上げます。"
+    quote: キーを消す・改名する場合は `v` を上げます
+    message: >-
+      版を上げる条件や読み替えを残す範囲という規範を guide で定義しており、`specdojo:guide-authoring-standard` の「規範を guide
+      で新規に定義しない」に反する（`specdojo:schema-versioning-standard` も本書を `v` の上げ方の正本として参照している）。規範は standard
+      へ移して本書は参照と手順にするか、本書を正本とする例外を標準側に明記する。
+    message_ja: >-
+      版を上げる条件や読み替えを残す範囲という規範を guide で定義しており、`specdojo:guide-authoring-standard` の「規範を guide
+      で新規に定義しない」に反する（`specdojo:schema-versioning-standard` も本書を `v` の上げ方の正本として参照している）。規範は standard
+      へ移して本書は参照と手順にするか、本書を正本とする例外を標準側に明記する。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 107
+    anchor: 記録を別のリポジトリへ移す（PJR-S3PZ など）ときは、版を上げる移行と同じ commit にせず、内容を変えずに移します。移す前後で次の 2 つが一致すれば、件数と内容が揃っています。
+    quote: 記録を別のリポジトリへ移す（PJR-S3PZ など）ときは
+    message: "`specdojo:guide-authoring-standard` は手順を番号付きリストで示すとするが、移す前後の照合の手順は地の文とコードのコメントだけで書かれている。実行する順に番号付きリストにする。"
+    message_ja: "`specdojo:guide-authoring-standard` は手順を番号付きリストで示すとするが、移す前後の照合の手順は地の文とコードのコメントだけで書かれている。実行する順に番号付きリストにする。"
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-ux-readability
     line: 54
@@ -271,7 +313,7 @@ findings:
       は統合ブランチで流しても専用ブランチの worktree で移して stage し、worktree が無ければ何も移さずに作るコマンド（`register branch-push --sync
       exec-events`）を示して止まります。その worktree で commit して `register branch-push --sync exec-events` で送り、統合ブランチへ `register
       branch-merge` で取り込みます（手順は plan・result ライフサイクルガイドの「専用ブランチを有効にした project」）。取り込むまでは昔の置き場を読み続けます。
-    quote: exec-events の専用ブランチ（`sync`）を有効にした project では
+    quote: 入口は統合ブランチでは `events` 段を移さず `deferred` に手順を示し
     message: >-
       1 つの箇条書きに、commit が止まる理由、入口の動き、`exec move-events` の動き、worktree が無い場合、commit
       から取り込みまでの手順、取り込む前の読み方が続いている。統合ブランチと専用ブランチのどちらで何をするかを追いにくいため、動きの違いと手順を分ける。
@@ -280,12 +322,12 @@ findings:
       から取り込みまでの手順、取り込む前の読み方が続いている。統合ブランチと専用ブランチのどちらで何をするかを追いにくいため、動きの違いと手順を分ける。
     cause:
       type: document
-  - id: F010
+  - id: F013
     severity: minor
     rule: vp-ux-user-flow
-    line: 105
-    anchor: "## 4. 別のリポジトリへ移す前後の照合"
-    quote: "## 4. 別のリポジトリへ移す前後の照合"
+    line: 118
+    anchor: diff tmp/exec-events-before.txt tmp/exec-events-after.txt
+    quote: diff tmp/exec-events-before.txt tmp/exec-events-after.txt
     message: >-
       照合のコマンド例は `*-before.txt` だけを作り、続く `diff` が使う `*-after.txt` を作る操作がない。注記にも移した後は出力先の名前を変えることや、2
       つのリポジトリの出力を同じ場所へ置くことが書かれておらず、そのまま流すと `diff` が失敗する。移す前・移した後・比較の 3 段を番号付きの手順で示す。
@@ -294,7 +336,7 @@ findings:
       つのリポジトリの出力を同じ場所へ置くことが書かれておらず、そのまま流すと `diff` が失敗する。移す前・移した後・比較の 3 段を番号付きの手順で示す。
     cause:
       type: document
-  - id: F011
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
     line: 54
@@ -304,7 +346,7 @@ findings:
       は統合ブランチで流しても専用ブランチの worktree で移して stage し、worktree が無ければ何も移さずに作るコマンド（`register branch-push --sync
       exec-events`）を示して止まります。その worktree で commit して `register branch-push --sync exec-events` で送り、統合ブランチへ `register
       branch-merge` で取り込みます（手順は plan・result ライフサイクルガイドの「専用ブランチを有効にした project」）。取り込むまでは昔の置き場を読み続けます。
-    quote: 統合ブランチで event を移すと `register-branch-guard` が commit を止めます
+    quote: 統合ブランチで event を移すと
     message: >-
       冒頭では「exec のイベント」と「登録簿の event」を書き分けているのに、この箇所では exec のイベントを「event を移す」と書いており、登録簿の event と取り違えやすい。exec 側は「exec
       のイベント」にそろえる。
@@ -313,24 +355,24 @@ findings:
       のイベント」にそろえる。
     cause:
       type: document
-  - id: F012
+  - id: F015
     severity: note
     rule: vp-ux-language-consistency
     line: 27
     anchor: "- `schemas/v1/` の `v1` は schema 群の版で、イベントの `v` とは別に数えます。イベントの版を上げても、同じ schema ファイルの中で版ごとの形を分けます（移行の道を参照）。"
-    quote: （移行の道を参照）
+    quote: 版ごとの形を分けます（移行の道を参照）
     message: 「移行の道を参照」は章タイトル「版を上げるときの移行の道」と一致しない。参照は章タイトルのとおりに書く。
     message_ja: 「移行の道を参照」は章タイトル「版を上げるときの移行の道」と一致しない。参照は章タイトルのとおりに書く。
     cause:
       type: document
-  - id: F013
+  - id: F016
     severity: minor
     rule: vp-ops-operability
     line: 103
     anchor: >-
       - `steps` に入口の `--dry-run` と本実行と、同じ project を扱う全員の CLI の版をそろえる注意を、`verification` に「もう一度 `--dry-run`
       を流すと、どの段も書き換える件数が 0」と「`npx specdojo exec validate --project {project_id} --records-only` が通る」を書きます。
-    quote: "`steps` に入口の `--dry-run` と本実行と、同じ project を扱う全員の CLI の版をそろえる注意を"
+    quote: "`steps` に入口の `--dry-run` と本実行と"
     message: >-
       お知らせの `steps` に書く内容が `—dry-run`・本実行・CLI の版の統一だけで、対象 project の `exec run`・`exec queue` を止めて exec worktree
       を片付ける手順がない。前例の `records-migration-0-15.yaml` とライフサイクルガイドはこれを必須の前段としており、抜けると移行中に旧い形のイベントが書き足されるため、`steps` の項目に加える。
@@ -339,10 +381,16 @@ findings:
       を片付ける手順がない。前例の `records-migration-0-15.yaml` とライフサイクルガイドはこれを必須の前段としており、抜けると移行中に旧い形のイベントが書き足されるため、`steps` の項目に加える。
     cause:
       type: document
+previous_findings:
+  shown: 13
+  restated: 13
+  dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 0
   total: 4
   unsatisfied:
+    DC-001:
+      - ARC
     DC-002:
       - QE
     DC-003:
@@ -351,8 +399,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:record-event-versioning-guide-grade-criteria
 size_metrics:
-  characters: 6849
+  characters: 6927
   previous_characters: 6849
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

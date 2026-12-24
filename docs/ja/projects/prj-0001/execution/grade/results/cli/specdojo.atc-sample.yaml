@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:atc-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/atc-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 94
-graded_at: "2026-12-19T23:50:24.068Z"
+verdict: needs-work
+score: 89
+graded_at: "2026-12-24T13:39:33.719Z"
 graded_by: sonnet-review-executor
 content_hash: 809a439a3fb07db99ef244bd4078bf0e83c60a6365355d23e80332d9059f1540
+source_hashes:
+  catalog-entry: 4638ef70c8b4e336be0101aad027831a34e596d3d3e5f8a62e06e86a5bbf3248
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:atc-index-sample: e870b3f767cec1998e140dca93597ed2d1e569634c175d31fe2044777b45d11e
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 483e582a97b6d46708be45476a81d728a843f651718d824a6cb9a8e6f1e10587
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +27,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 63
   architecture:
-    score: 100
+    score: 92
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 75
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,9 +65,12 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 4
     score: 100
@@ -72,18 +84,21 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 3
     score: 75
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,13 +116,76 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 1
+  minor: 9
   note: 0
 findings:
   - id: F001
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 31
+    anchor: >-
+      | 取引照合の保証 | 店番がレシートの取引番号で販売一覧を検索すると、同じ取引が1件見つかり商品A・2個・60円がレシートと一致する                  |
+      `prj-success-criteria-and-acceptance-criteria-sample AC-04`                      | `@p1`  | 有効 | `passed` |
+      `tests/acceptance/cash-sale/lookup.spec.ts` |
+    quote: 店番がレシートの取引番号で販売一覧を検索すると
+    message: >-
+      `prj-success-criteria-and-acceptance-criteria-sample` の AC-04 は文書照合と確認記録の追跡（開発担当が確認）を合格基準とするが、取引番号の検索テストに AC-04
+      を割り当てており、AC-04 が確かめ済みと誤読されるため、tag を内容の合う要求に直し、AC-04 は文書照合を行う手段で示す必要がある。
+    message_ja: >-
+      `prj-success-criteria-and-acceptance-criteria-sample` の AC-04 は文書照合と確認記録の追跡（開発担当が確認）を合格基準とするが、取引番号の検索テストに AC-04
+      を割り当てており、AC-04 が確かめ済みと誤読されるため、tag を内容の合う要求に直し、AC-04 は文書照合を行う手段で示す必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 31
+    anchor: >-
+      | 取引照合の保証 | 店番がレシートの取引番号で販売一覧を検索すると、同じ取引が1件見つかり商品A・2個・60円がレシートと一致する                  |
+      `prj-success-criteria-and-acceptance-criteria-sample AC-04`                      | `@p1`  | 有効 | `passed` |
+      `tests/acceptance/cash-sale/lookup.spec.ts` |
+    quote: 同じ取引が1件見つかり商品A・2個・60円がレシートと一致する
+    message: "`atc-index-sample` の「合格基準」は AC-01〜AC-05 に対応するケースを P0 とするが、AC-04 を付けたこのテストは `@p1` になっているため、要求の割り当てと優先度をそろえる必要がある。"
+    message_ja: "`atc-index-sample` の「合格基準」は AC-01〜AC-05 に対応するケースを P0 とするが、AC-04 を付けたこのテストは `@p1` になっているため、要求の割り当てと優先度をそろえる必要がある。"
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 23
+    anchor: "| 生成の手段     | rulebook の「生成の手順」による手作業（生成のコマンドは未実装）        |"
+    quote: 手作業（生成のコマンドは未実装）
+    message: 生成のコマンドは未実装という技術的な前提が、rulebook の「生成の手順」が定める `specdojo test-docs generate` による生成と食い違うため、現行の前提に直す必要がある。
+    message_ja: 生成のコマンドは未実装という技術的な前提が、rulebook の「生成の手順」が定める `specdojo test-docs generate` による生成と食い違うため、現行の前提に直す必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-dev-testability
+    line: 23
+    anchor: "| 生成の手段     | rulebook の「生成の手順」による手作業（生成のコマンドは未実装）        |"
+    quote: rulebook の「生成の手順」による手作業
+    message: 再生成と一致の確認に使うコマンド（`test-docs generate` と `—check`）が分からず手作業とされているため、検証に使うコマンドか手順への参照を示す必要がある。
+    message_ja: 再生成と一致の確認に使うコマンド（`test-docs generate` と `—check`）が分からず手作業とされているため、検証に使うコマンドか手順への参照を示す必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 25
+    anchor: "## 3. テストの一覧"
+    quote: "## 3. テストの一覧"
+    message: Sample 記述標準の「記述ガイド」は表の前に何を示す表かを1文で書くよう求めるが、テストの一覧などの表の前に説明がなく、完了条件を満たさないため、1文を追記する必要がある。
+    message_ja: Sample 記述標準の「記述ガイド」は表の前に何を示す表かを1文で書くよう求めるが、テストの一覧などの表の前に説明がなく、完了条件を満たさないため、1文を追記する必要がある。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 20
@@ -115,45 +193,77 @@ findings:
     quote: 2026-07-06〜2026-07-08、店舗端末
     message: rulebook の本文要件は「生成の前提」に「実施期間と CI run」を書くよう求めているが、実施期間の行に CI run（実行の識別子）がないため、追記するか、手作業で CI run がない場合はその旨を書く必要がある。
     message_ja: rulebook の本文要件は「生成の前提」に「実施期間と CI run」を書くよう求めているが、実施期間の行に CI run（実行の識別子）がないため、追記するか、手作業で CI run がない場合はその旨を書く必要がある。
-  - id: F002
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 46
     anchor: "- `failed`・`flaky`・`未実行`・`skip`・`fixme`・観点のないテスト・優先度の `未設定`・存在しない要求の ID・`判定保留`: なし。"
-    quote: "`判定保留`: なし"
+    quote: "存在しない要求の ID・`判定保留`: なし。"
     message: >-
       rulebook の生成の手順の検査項目「`atc-index` で本 term に割り当てていない要求を指す
       tag」が「なし」の列挙に含まれておらず、検査した項目をすべて名指しする判断基準を満たすには、この項目も明記する必要がある。
     message_ja: >-
       rulebook の生成の手順の検査項目「`atc-index` で本 term に割り当てていない要求を指す
       tag」が「なし」の列挙に含まれておらず、検査した項目をすべて名指しする判断基準を満たすには、この項目も明記する必要がある。
-  - id: F003
+    cause:
+      type: document
+  - id: F008
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 23
     anchor: "| 生成の手段     | rulebook の「生成の手順」による手作業（生成のコマンドは未実装）        |"
-    quote: 生成のコマンドは未実装
+    quote: 手作業（生成のコマンドは未実装）
     message: >-
       「生成のコマンドは未実装」として手作業を示しているが、現行 rulebook の5.3節は `specdojo test-docs generate` による生成を定めている。完成例として現行手順を示せるよう、生成手段を
       rulebook に合わせて更新する必要がある。
     message_ja: >-
       「生成のコマンドは未実装」として手作業を示しているが、現行 rulebook の5.3節は `specdojo test-docs generate` による生成を定めている。完成例として現行手順を示せるよう、生成手段を
       rulebook に合わせて更新する必要がある。
-  - id: F004
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 33
+    anchor: "## 4. 実行結果のサマリ"
+    quote: "## 4. 実行結果のサマリ"
+    message: 実行結果のサマリの表の前に、何を集計し何の判定に使う表かの説明がなく、初見の読者が合格基準との関係を表の後の文まで読まないと分からないため、1文を足す必要がある。
+    message_ja: 実行結果のサマリの表の前に、何を集計し何の判定に使う表かの説明がなく、初見の読者が合格基準との関係を表の後の文まで読まないと分からないため、1文を足す必要がある。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ops-operability
     line: 23
     anchor: "| 生成の手段     | rulebook の「生成の手順」による手作業（生成のコマンドは未実装）        |"
-    quote: 生成のコマンドは未実装
+    quote: 手作業（生成のコマンドは未実装）
     message: >-
       再生成時に参照する「生成の手段」が「手作業（生成のコマンドは未実装）」のままであり、現行 rulebook
       が指定するコマンド実行へ進めない案内になっている。再生成を継続できるよう、現行の生成方式と手順への参照に更新する必要がある。
     message_ja: >-
       再生成時に参照する「生成の手段」が「手作業（生成のコマンドは未実装）」のままであり、現行 rulebook
       が指定するコマンド実行へ進めない案内になっている。再生成を継続できるよう、現行の生成方式と手順への参照に更新する必要がある。
+    cause:
+      type: document
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:atc-sample-grade-criteria
 size_metrics:
   characters: 2573
-  previous_characters: 2392
-  growth_ratio: 1.08
+  sample: specdojo:atc-sample
+  sample_characters: 2573
+  sample_ratio: 1
+  previous_characters: 2573
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:bps-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/bps-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 96
-graded_at: "2026-12-19T23:51:41.822Z"
+verdict: needs-work
+score: 91
+graded_at: "2026-12-24T13:43:02.580Z"
 graded_by: sonnet-review-executor
 content_hash: 80b0f8c901b1bf848a71bfdb56c3f4d8a5ab9108f37bed1a26a4043a71d8a38a
+source_hashes:
+  catalog-entry: 6dfb23401dce0c8bb4c7c53e3eb28189bf4cf3d8b2b34547fad6d92a7f3bd90c
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 764a94bcbe78da3cb73482bc782a543bed1744588055be2364afb519b9a9dce6
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -17,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 92
+    score: 83
+  consistency:
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,9 +59,12 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
+    level: 3
+    score: 75
+  vp-arc-cross-document-consistency:
     level: 3
     score: 75
   vp-arc-technical-constraints:
@@ -74,16 +85,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
-  vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,13 +115,28 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 1
+  minor: 7
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 94
+    anchor: >-
+      | 仕入から戻された依頼 | `T-02`、補充要、店主代表が反映を選ぶ                        | 新規依頼がなく、戻された補充依頼が再承認され仕入グループへ渡り直す     |
+      補充依頼               |
+    quote: "`T-02`、補充要、店主代表が反映を選ぶ"
+    message: "`T-02` の受入観点が反映を選ぶ場合だけで、戻された依頼が補充不要になる場合や反映しない場合の期待結果を利用者視点で確認できない。"
+    message_ja: "`T-02` の受入観点が反映を選ぶ場合だけで、戻された依頼が補充不要になる場合や反映しない場合の期待結果を利用者視点で確認できない。"
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-ba-stakeholder-clarity
     line: 9
@@ -115,34 +144,89 @@ findings:
     quote: "対象者: 店主代表（判断・承認）、開発担当と同行レビュー担当"
     message: 対象者に成果の利用者である仕入グループが含まれておらず、概要だけでは利用者を把握できない。
     message_ja: 対象者に成果の利用者である仕入グループが含まれておらず、概要だけでは利用者を把握できない。
-  - id: F002
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 38
+    anchor: "| 未完了依頼   | 補充依頼           | 重複の確認と、数量を変えられるかの判断 | ○    | 補充依頼           |"
+    quote: 重複の確認と、数量を変えられるかの判断
+    message: "`specdojo:cdfd-overview-sample` の「データストア」には「補充依頼」がないのに、本書は「補充依頼」を入力・出力の正本としており、正本の所在が突き合わせ先と一致しない。"
+    message_ja: "`specdojo:cdfd-overview-sample` の「データストア」には「補充依頼」がないのに、本書は「補充依頼」を入力・出力の正本としており、正本の所在が突き合わせ先と一致しない。"
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 24
     anchor: "`T-02` で戻された補充依頼は未完了依頼として `S-01` から判定し、補充要なら `E-03` で数量を反映して渡し直す。"
-    quote: "`T-02` で戻された補充依頼は未完了依頼として `S-01` から判定し"
+    quote: 補充要なら `E-03` で数量を反映して渡し直す
     message: "`T-02` の再判定と `E-03` による反映は、例外・代替経路の `E-03` と受入観点の行でも述べており、重複している。参照への置き換えで短くできる。"
     message_ja: "`T-02` の再判定と `E-03` による反映は、例外・代替経路の `E-03` と受入観点の行でも述べており、重複している。参照への置き換えで短くできる。"
-  - id: F003
+    cause:
+      type: document
+  - id: F005
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 補充依頼確定"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 20%（777 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 20%（777 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F004
+    rule: vp-qe-verifiability
+    line: 79
+    anchor: >-
+      | `E-01`  | `S-01`       | 「入力」の必須項目が不明                                       | `S-01` 以降    | 店主代表 |
+      不足項目、対象商品、確認依頼先を保留記録に残す                                                                    | 補完後に `S-01`
+      から再開し、判定に応じて補充依頼・補充不要記録・重複不要記録のいずれかを確定       |
+    quote: 「入力」の必須項目が不明
+    message: "`E-01` の検出条件「入力の必須項目が不明」は必須の未完了依頼も含むため `E-02` と重なり、取得できないときにどちらの例外として記録し、どこから再開するかを一意に判定できない。"
+    message_ja: "`E-01` の検出条件「入力の必須項目が不明」は必須の未完了依頼も含むため `E-02` と重なり、取得できないときにどちらの例外として記録し、どこから再開するかを一意に判定できない。"
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 81
+    anchor: >-
+      | `E-03`  | `S-02`       | 補充要で、同じ商品に未完了依頼がある                           | 新規依頼の確定 | 店主代表 | 既存依頼が `P-01-01`
+      確定前なら、今回の依頼数量を既存依頼へ反映するか決める。確定後なら反映せず重複不要記録とする | 反映する場合は反映後の数量で `S-03` から再承認し `S-04` で渡し直す。しない場合は重複不要記録で終了 |
+    quote: しない場合は重複不要記録で終了
+    message: "`T-02` で戻された依頼を反映しない場合や補充不要の場合、重複不要記録などで終了して渡し直しも取消もされず、後続の「既存依頼の処理を続ける」主体がないまま戻された依頼が滞留する。"
+    message_ja: "`T-02` で戻された依頼を反映しない場合や補充不要の場合、重複不要記録などで終了して渡し直しも取消もされず、後続の「既存依頼の処理を続ける」主体がないまま戻された依頼が滞留する。"
+    cause:
+      type: document
+  - id: F007
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 7
     anchor: "- 業務目的: 人気商品の欠品を減らすため、補充基準を下回った商品を店主代表の記憶に頼らず補充依頼へ変え、仕入グループへ漏れなく渡す。"
     quote: "業務目的: 人気商品の欠品を減らすため"
     message: recipe は業務目的を CDFD の参照に置き換えるよう求めているが、sample は目的を文章で記述しており、recipe と整合していない。
     message_ja: recipe は業務目的を CDFD の参照に置き換えるよう求めているが、sample は目的を文章で記述しており、recipe と整合していない。
+    cause:
+      type: kata
+      kind: recipe
+      location: 4.1. 導入文と概要のコツ「業務目的は CDFD を正本とし、写さず参照に置き換える。」（template の「業務目的」欄は文章での記述を求めている）
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 106
+    anchor: "| _UNDECIDED_: 販売停止・終売となった商品の未完了依頼をどの流れで取り消すか | 「概要」、`S-01`     | 本書では取り消さず、補充不要記録に既存依頼の有無を残す。決定後に対象外を見直す |"
+    quote: 販売停止・終売となった商品の未完了依頼をどの流れで取り消すか
+    message: 未決事項の `_UNDECIDED_` に対応する目印が本文の該当箇所（対象外、`S-01` の分岐）になく、rulebook が求める本文の未確定ラベルと論点の対応をたどれない。
+    message_ja: 未決事項の `_UNDECIDED_` に対応する目印が本文の該当箇所（対象外、`S-01` の分岐）になく、rulebook が求める本文の未確定ラベルと論点の対応をたどれない。
+    cause:
+      type: document
+previous_findings:
+  shown: 3
+  restated: 3
+  dropped: 0
+done_criteria:
+  satisfied: 3
+  total: 3
+  detail_ref: specdojo:bps-sample-grade-criteria
 size_metrics:
   characters: 3819
-  operations_characters: 777
-  operations_ratio: 0.2
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1
+  previous_characters: 3819
+  growth_ratio: 1
+  operations_characters: 153
+  operations_ratio: 0.04

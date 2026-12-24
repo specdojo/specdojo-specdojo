@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-24T11:34:54Z"
+  completed_at: "2026-12-24T11:53:51Z"
+  conclusion: specdojo 0.20.0・docs-lint 0.9.0・docs-site 0.13.0 と配布の写しを取り込んだ
   derived_from:
     - PJR-RZN9
 ---
@@ -38,8 +40,8 @@ specdojo:
 
 | No  | 作業                                   | 担当         | 状態 | メモ                                         |
 | --- | -------------------------------------- | ------------ | ---- | -------------------------------------------- |
-| 1   | 版を上げ、配布の写しの差分をまとめる   | orchestrator | open | feature ブランチの worktree で行う           |
-| 2   | 検査を流し、indie の承認を得て取り込む | orchestrator | open | 取り込んだ後にオーケストレーターを起動し直す |
+| 1   | 版を上げ、配布の写しの差分をまとめる   | orchestrator | done | feature ブランチの worktree で行う           |
+| 2   | 検査を流し、indie の承認を得て取り込む | orchestrator | done | 取り込んだ後にオーケストレーターを起動し直す |
 
 ## 5. 対応結果
 

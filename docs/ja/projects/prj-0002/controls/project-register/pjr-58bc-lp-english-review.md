@@ -46,17 +46,111 @@ LP の英語のページを公開できる状態にする。訳した agent と�
 
 ## 4. 作業内容
 
-| No  | 作業                                                 | 担当                  | 状態 | メモ |
-| --- | ---------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 原文と 1 文ずつ照合し、訳を直して記録する            | fable-executor        | open | -    |
-| 2   | 始め方のコマンドに言語の指定を足す                   | fable-executor        | open | -    |
-| 3   | 英語のページの本文の文字を大きくする                 | fable-executor        | open | -    |
-| 4   | 統合の後に、表示・日本語のページ・コマンドを確かめる | specdojo-orchestrator | open | -    |
+| No  | 作業                                                 | 担当                  | 状態 | メモ                                                      |
+| --- | ---------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------- |
+| 1   | 原文と 1 文ずつ照合し、訳を直して記録する            | fable-executor        | done | 対応結果の「照合の結果」から「迷って決めた点」まで        |
+| 2   | 始め方のコマンドに言語の指定を足す                   | fable-executor        | done | 対応結果の「実施内容」                                    |
+| 3   | 英語のページの本文の文字を大きくする                 | fable-executor        | done | 対応結果の「実施内容」                                    |
+| 4   | 統合の後に、表示・日本語のページ・コマンドを確かめる | specdojo-orchestrator | open | 統合の後の作業のため、executor は行わない。「残課題」参照 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+| specdojo-lp のファイル                     | 内容                                                                                                                                                                                   |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/i18n/en.ts`                           | 照合で見つけた 20 か所の訳を直し、`getStarted.command.init.body` に言語の指定の説明を 1 文足した                                                                                       |
+| `src/components/sections/GetStarted.astro` | 英語のページのときだけ、`npx specdojo init --yes` の例の末尾に `--kata-locale en` を付ける。日本語のページのコマンドは変わらない                                                       |
+| `src/styles/global.css`                    | `html[lang="en"]` で、body-large・body-medium・body-small・label-medium の大きさと行の高さの変数を完了条件の値に上書きした。字間・太さ・ほかの段階と、日本語のページの値は変えていない |
+
+- `src/i18n/ja.ts`・`package.json`・`CHANGELOG.md` は変えていない。
+- 足した文は「Adding --kata-locale en makes the screens and the kata English.」で、`--yes` の説明の文の直後に置いた。日本語の原文に無い文は、この 1 文だけである。
+
+### 5.2. 照合の結果
+
+`ja.ts` と `en.ts` を同じキーで並べ、1 文ずつ照合した。その後に英語だけを通して読み、直した文を原文ともう一度照合した。数は、訳の項目（[[prj-0002:pjr-zh97-lp-english-trial]] と [[prj-0002:pjr-zjkm-lp-english-rest]]）の「原文と訳」の表の行（1 文または 1 つの見出し・ラベル）で数えた。
+
+| 節                         | 照合した文 | 意味の直し | 言い回しの直し |
+| -------------------------- | ---------- | ---------- | -------------- |
+| ページ・ヘッダー・フッター | 6          | 0          | 1              |
+| Hero                       | 16         | 0          | 1              |
+| Problems                   | 32         | 1          | 1              |
+| RegisterTypes              | 38         | 0          | 3              |
+| Faq                        | 18         | 0          | 1              |
+| Collaboration              | 13         | 0          | 2              |
+| GetStarted と Tabs         | 144        | 1          | 1              |
+| NextSteps                  | 12         | 1          | 0              |
+| Roadmap                    | 50         | 2          | 1              |
+| Closing                    | 10         | 0          | 0              |
+| Supplement                 | 26         | 1          | 0              |
+| ToolFit                    | 41         | 0          | 3              |
+| 合計                       | 406        | 6          | 14             |
+
+- GetStarted の会話の確認と承認（「May I proceed?」「Yes, please.」）は、表では 1 行ずつだが、7 か所ずつすべてを見た。
+- 約束の強さ・条件・数値（9 つの種類、5 つと 4 つの手順、3 問、Node.js 22.17 以上、10 分、2026 年 10 月など）と、「できる」「しない」の範囲に、原文との違いは無かった。抜けと足しすぎも無かった。
+- 売り文句（C1〜C12）は、一覧と「0.20.0 の公開に合わせた訳語の見直し」のとおりで、変えていない。変えたほうがよいものは無かった。
+- 訳語は一覧のとおりだった。同じ日本語の訳がそろっていなかったのは「人が確かめる」の 1 か所だけで、言い回しの直しに含めた。
+
+### 5.3. 意味の直し
+
+| 節         | 辞書のキー                    | 原文                                                                       | 直す前                                                            | 直した訳                                                                      | 理由                                                                                                             |
+| ---------- | ----------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Problems   | `debt.symptoms` 2 body        | 文書、実装、運用が少しずつ食い違っている。                                 | are gradually drifting apart.                                     | are slightly out of sync with one another.                                    | 原文は今の状態（少しずつずれている）で、離れていく途中という動きは言っていない                                   |
+| GetStarted | `conversation.init.body` 3    | …と、空の projects が作られます。                                          | along with an empty set of projects.                              | along with an empty projects entry.                                           | 直す前は「プロジェクトの集まり」と読め、次の文の「プロジェクトは会話で作る」と紛れる。読みは「原文の読みの結論」 |
+| NextSteps  | `links.commandReference.body` | register をはじめ、すべてのコマンドとオプションを調べられます。            | Look up all the commands and options, including register.         | You can look up all the commands and options, starting with register.         | 原文は「できる」で、指示ではない                                                                                 |
+| Roadmap    | `introduction` 2              | そこから、…型による成果物の品質の管理へ広げていきます。                    | From there, it extends to planning and execution with schedule, … | From there, it goes on to expand into planning and execution with schedule, … | 原文はこれから広げていく動きで、直す前は今すでに及んでいるという状態に読めた                                     |
+| Roadmap    | `craft.items` 3 body 2        | 型をどこまで手がかりにして成果物を作るかを決めます。                       | It decides how far to rely on kata …                              | You decide how far to rely on kata …                                          | 前の文（進め方を選びます）と同じ主体である。直す前は流が決めると読めた                                           |
+| Supplement | `planMode.introduction` 1     | …判断と作業を検証できる形で残し、複数の agent に安全に実行させる台帳です。 | has multiple agents execute them safely.                          | has multiple agents execute the work safely.                                  | 実行させるのは作業で、them では判断も実行の対象に入る                                                            |
+
+### 5.4. 言い回しの直し
+
+| 節                         | 辞書のキー                 | 直す前                                                                             | 直した訳                                                                         | 理由                                                      |
+| -------------------------- | -------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| ページ・ヘッダー・フッター | `meta.description` 2       | continuing to sharpen them as things change                                        | continuing to sharpen them in step with changes                                  | 「変更に合わせて」の訳を Roadmap の CSpE の定義とそろえた |
+| Hero                       | `metaphorNote` 2           | of the amounts of debts or the like                                                | of debt amounts or the like                                                      | 不自然な複数形                                            |
+| Problems                   | `answer.steps` 3 body 1    | to the next work                                                                   | to the next piece of work                                                        | work は数えない                                           |
+| RegisterTypes              | `heading`                  | You can start from a small record                                                  | You can start with a small record                                                | 自然な前置詞。C12 の with one small record とも合う       |
+| RegisterTypes              | `types.risk.body`          | concerns that have not occurred yet                                                | concerns that have not materialized yet                                          | concern は occur しない                                   |
+| RegisterTypes              | `ticketNotes` 2-2          | todos that have an order …, and the later items are kept from being executed until | todos that have to go in order …, and execution of the later items is held until | 不自然な言い方                                            |
+| Faq                        | `items.planMode.answer` 2  | …, and it and plan mode complement each other.                                     | …; the two complement each other.                                                | it and … が読みにくい                                     |
+| Collaboration              | `steps` 4 title            | A person checks                                                                    | A person checks it                                                               | Roadmap の同じ原文「人が確かめる」の訳とそろえた          |
+| Collaboration              | `steps` 4 body             | make improvements the next register items                                          | turn the improvements into the next register items                               | 「改善を行う」と読み違える                                |
+| GetStarted                 | `command.fileTodo.body` 2  | of the PJR-XXXX displayed                                                          | for the PJR-XXXX that is displayed                                               | 不自然な言い方                                            |
+| Roadmap                    | `introduction` 1           | the entrance for handling                                                          | the entry point for handling                                                     | entrance は建物の入口の語                                 |
+| ToolFit                    | `rows` 2 tool              | Plans of agents                                                                    | Agent plans                                                                      | 不自然な言い方                                            |
+| ToolFit                    | `rows` 4 relationship      | The register is on the side of keeping decisions                                   | The register's part is keeping decisions                                         | on the side of は「味方する」と読める                     |
+| ToolFit                    | `githubIssues.strengths` 2 | bring what was discussed there to a granularity                                    | break what was discussed there down to a granularity                             | 粒度を細かくする動きが伝わる言い方にした                  |
+
+### 5.5. 原文の読みの結論
+
+- 「判断の経緯と成果物のつながり」: 「判断の経緯」と「成果物」の間のつながりと読む。今の訳のままでよい。「A と B のつながり」は 2 つの間のつながりを言う形で、同じページの「意図を、成果物につなぐ」「判断と成果を、次につなぐ」とも合う。「成果物のつながり」という別のものは、この文までに出てこない。
+- 「空の projects」: 設定（`.specdojo/specdojo.config.json`）の `projects` の項目が空で作られることと読む。同じ節のコメントが `projects.prj-0001` を設定の項目として書いていること、次の文が人の作るものを片仮名の「プロジェクト」と書き分けていることが根拠である。訳は an empty projects entry に直した。0.20.0 の init の実際の出力は、手元の版が 0.19.1 のため確かめていない。
+- 「規模と依存関係の管理」: 「規模」と「依存関係の管理」の 2 つか、「規模と依存関係」の管理かは、原文だけでは決まらない。今の訳 managing scale and dependencies は、どちらの読みでも主張の中身（数の多さと依存関係の扱いは相手が強い）が変わらないため、そのままにした。
+
+### 5.6. 迷って決めた点
+
+- 言語の指定は、`GetStarted.astro` で表示する言語を見て付けることにし、`ja.ts` にキーを足さなかった。コマンドとオプションは辞書に置かず部品に置く、という今の分け方に合わせた。位置はコマンドの末尾にした。
+- 足した 1 文は、`--yes` を説明する文の直後に置いた。何のための指定かを、コマンドを読む前に分かるようにするためである。
+- 文字の大きさは、Tailwind のテーマの変数を `html[lang="en"]` で上書きする形にした。部品の class を変えずに済み、日本語のページの CSS の値は変わらない。上書きは `@layer base` に置いたため、テーマの層より後に効く。字間と太さは完了条件に無いため変えていない。
+- `hero.background` の「引き継ぐ」は hand over のままにした。「引き継ぎ」（名詞）は handoff と決まっているが、動詞は訳の項目で hand over と決め、利用者が試訳を確かめているためである。
+- `roadmap.craft.closing` の「目的に合った流れで」は、原文が「流」ではなく「流れ」である。訳は the Ryu that suits the purpose で、型・技と並ぶ文のため「流」の意味と読んだ訳のままにした。原文が「流」の書き誤りかどうかは、原文だけでは決まらない。利用者に確かめ、「流れ」が正しければ訳を the flow that suits the purpose に直す。
+- an empty projects entry の entry は、英語の文として成り立たせるために補った語である。
+
+### 5.7. CHANGELOG の文案
+
+区分は「追加」とする。[[prj-0002:pjr-zjkm-lp-english-rest]] の文案（英語のページを加えた 1 行）に、次の 1 行を足す。
+
+- 英語のページは、本文の文字を一段大きくし、コマンドだけで始める手順の `init --yes` の例に `--kata-locale en` を付けて、画面と型が英語になるようにしました。
+
+### 5.8. 残課題
+
+- format-check・lint-md・lint-ts・typecheck・build は、完了条件のとおり executor では流していない。親の検証で確かめる。
+- 作業 No.4（統合の後の確かめ）は orchestrator が行う。文字が大きくなったため、幅 320px と 390px のタブのボタン・provider の表・PDCA の表・会話の吹き出しを特に見る。コマンドは 1 行が長くなったが、コードの枠は横にスクロールする。
+- 「流れ」の読みを利用者に確かめる（「迷って決めた点」）。
+- 作業用のファイル `tmp/pjr58bc-edit.py` が project の worktree に残っている。使っておらず、削除の操作が許可されなかった。`tmp/` は commit の対象外である。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0002:pjr-z6nm-lp-english-version]]: 親の項目。訳語の一覧の参照元
+- [[prj-0002:pjr-zh97-lp-english-trial]]: Hero・Problems の訳と「原文と訳」の表
+- [[prj-0002:pjr-zjkm-lp-english-rest]]: 残りの節の訳と「原文と訳」の表

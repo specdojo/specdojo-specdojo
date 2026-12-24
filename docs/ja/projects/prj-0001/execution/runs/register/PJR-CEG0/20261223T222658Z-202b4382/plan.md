@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-24T00:13:02.676Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `cli:typecheck` だけが失敗した。`tests/src/exec/work-loss.integration.test.ts` の 410 行目で `null` を `string | undefined` の項目に渡している。型に合う形へ直し、`npm run typecheck` が通ることを確かめる。また、統合先を取り込んだので、変えた英語版の文書の `source_hash` を今の日本語版から計算し直す。ほかの変更はそのまま残す。
+
 `共通規約 sha256:b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb` `docs/ja/projects/prj-0001/execution/conventions/b36f504ac76cfe48bed51bc66f04581399ca76f84c93600086057987c3420bbb.txt`

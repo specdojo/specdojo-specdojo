@@ -70,6 +70,14 @@ indie の承認を得て、版（specdojo 0.20.0、docs-lint 0.9.0、docs-site 0
 - `develop` から固めた版を空のリポジトリに入れ、英語と日本語で `init`・`register add`・`exec run --register`（本物の agent）が通った。
 - PR の本文は `cli:tmp/release-v0.20.0-pr.md`。変更履歴の日付は 2026-12-24 とし、公開日が変われば直す。
 
+### 公開と、公開した版の確かめ（2026-12-24）
+
+- 最初の push（`2d49cc8`）では、GitHub の ci と Windows の検査が落ちた。テストの側の問題と、Windows で予約の列のファイルを置き換えられずに止まる不具合 1 件を直した（cli `2c89d78`）。macOS の 2 件は機械が割り当てられず取り消しになり、流し直して通った。
+- PR #9 を `main` へ取り込み（`d516f20`）、indie が npm の公開を承認した。`main` の ci も成功した。
+- npm の最新は specdojo 0.20.0、docs-lint 0.9.0、docs-site 0.13.0、update 0.1.2。4 つとも provenance が付いている。
+- npm から入れた 0.20.0 で、英語と日本語の `init`・`register add`・`exec run --register`（本物の agent）が通った。0.19.2 からの `@specdojo/update` による更新も通った。
+- 文書サイトの英語版・日本語版のトップ、英語の Quick Start とコマンドリファレンスが開ける。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

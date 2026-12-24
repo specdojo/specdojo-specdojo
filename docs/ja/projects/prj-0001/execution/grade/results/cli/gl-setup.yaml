@@ -6,20 +6,21 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-23T19:33:27.430Z"
+graded_at: "2026-12-24T12:29:11.351Z"
 graded_by: sonnet-review-executor
-content_hash: bda2a9a74fa830859ea009c02e756aa628348f3150410a08e4705ed585979594
+content_hash: 93164aaa1b9e11739b41c426c5181b2c9a53b9cd892c83cd7ea02b3cfc96dabd
 source_hashes:
   catalog-entry: 699855dcb3961da9a79f1495c1c572063246f4c7824d677a3a5e283491c0080f
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:gl-common: d78ae776e658c7c076cd5b13b67b31827dbdd5df541598d079593f83da47c744
+  dependency:gl-common: 194d7033dfa8e8532e0d66f0b6e5c1994718d161b1aadb4b08534acf2bdebfd8
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 4ed5dffcbb6a438915ac5a1939382714a1226ca54cb63d9b246c734f7ac685ea
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 94
   planning:
@@ -38,8 +39,8 @@ categories:
     score: 88
 viewpoints:
   vp-po-purpose-alignment:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -118,69 +119,99 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 13
+  minor: 16
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 264
-    anchor: >-
-      notes: "利用枠制限時の方針の `on_critical.retry` に対応し、次候補での再試行を選ぶ場合に使う。`max_attempts` は初回を含めて数える。適用条件と項目の正本は schema の
-      `RateLimitPolicy`・`RetryPolicy` とする。"
-    quote: "`max_attempts` は初回を含めて数える。"
-    message: >-
-      The previous critical/non-critical behavior mismatch is resolved; specify that max_attempts counts candidate-list
-      passes rather than individual agent launches so the retry definition has an unambiguous counting unit.
-    message_ja: >-
-      The previous critical/non-critical behavior mismatch is resolved; specify that max_attempts counts candidate-list
-      passes rather than individual agent launches so the retry definition has an unambiguous counting unit.
+    rule: vp-po-purpose-alignment
+    line: 304
+    anchor: "term: 文書サイト"
+    quote: "term: 文書サイト"
+    message: 「文書サイト」は冒頭コメントが示す対象範囲（初期導入・設定の単位・人と agent・共通実行設定）のどれにも当たらないため、設定との関係を `notes` で示すか、扱う用語集を見直してください。
+    message_ja: 「文書サイト」は冒頭コメントが示す対象範囲（初期導入・設定の単位・人と agent・共通実行設定）のどれにも当たらないため、設定との関係を `notes` で示すか、扱う用語集を見直してください。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
-    line: 255
+    line: 264
     anchor: >-
-      notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
-      `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
-      の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
-    quote: 全候補が制限に当たった場合だけ `on_critical.retry` に従って待機と再試行を行い
+      notes: "利用枠制限時の方針の `on_critical.retry` に対応し、次候補での再試行を選ぶ場合に使う。`max_attempts` は初回を含めて数える。適用条件と項目の正本は schema の
+      `RateLimitPolicy`・`RetryPolicy` とする。"
+    quote: "`max_attempts` は初回を含めて数える。"
     message: >-
-      Qualify the automatic wait/retry description for session_limit and quota_exhausted: src/exec/run/agent.ts:807–810
-      returns after candidate exhaustion for those signals without entering the short backoff loop.
+      The previous critical/non-critical behavior mismatch is resolved; specify that max_attempts counts candidate-list
+      passes rather than individual agent launches so the retry definition has an unambiguous counting unit.
     message_ja: >-
-      Qualify the automatic wait/retry description for session_limit and quota_exhausted: src/exec/run/agent.ts:807–810
-      returns after candidate exhaustion for those signals without entering the short backoff loop.
+      The previous critical/non-critical behavior mismatch is resolved; specify that max_attempts counts candidate-list
+      passes rather than individual agent launches so the retry definition has an unambiguous counting unit.
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 264
+    rule: vp-ba-requirements-completeness
+    line: 255
     anchor: >-
-      notes: "利用枠制限時の方針の `on_critical.retry` に対応し、次候補での再試行を選ぶ場合に使う。`max_attempts` は初回を含めて数える。適用条件と項目の正本は schema の
-      `RateLimitPolicy`・`RetryPolicy` とする。"
-    quote: "`max_attempts` は初回を含めて数える。"
+      notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
+      `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
+      の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
+    quote: 全候補が制限に当たった場合だけ `on_critical.retry`
     message: >-
-      Specify that max_attempts counts candidate passes, including the initial pass:
-      docs/ja/specdojo/guides/exec-config-guide.md:168 and src/exec/run/agent.ts:596–624,821–829 allow multiple agent
-      invocations within each pass, which the current generic attempt wording does not distinguish.
+      Qualify the automatic wait/retry description for session_limit and quota_exhausted: src/exec/run/agent.ts:807–810
+      returns after candidate exhaustion for those signals without entering the short backoff loop.
     message_ja: >-
-      Specify that max_attempts counts candidate passes, including the initial pass:
-      docs/ja/specdojo/guides/exec-config-guide.md:168 and src/exec/run/agent.ts:596–624,821–829 allow multiple agent
-      invocations within each pass, which the current generic attempt wording does not distinguish.
+      Qualify the automatic wait/retry description for session_limit and quota_exhausted: src/exec/run/agent.ts:807–810
+      returns after candidate exhaustion for those signals without entering the short backoff loop.
     cause:
       type: document
   - id: F004
     severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 299
+    anchor: "term: 設定差分"
+    quote: "term: 設定差分"
+    message: "「設定差分」は設定ファイルの行の変化で、リポジトリ共通設定の一種ではないため、`category: tm-repository-settings` を外すか適切な分類にしてください（304行の「文書サイト」も同様です）。"
+    message_ja: "「設定差分」は設定ファイルの行の変化で、リポジトリ共通設定の一種ではないため、`category: tm-repository-settings` を外すか適切な分類にしてください（304行の「文書サイト」も同様です）。"
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 278
+    anchor: "term: プロジェクトリポジトリ"
+    quote: "term: プロジェクトリポジトリ"
+    message: 「プロジェクトリポジトリ」はリポジトリであり、稼働構成の単位である「プロジェクト設定」の一種ではないため、分類を見直してください（285行の「別リポジトリ構成」も同様です）。
+    message_ja: 「プロジェクトリポジトリ」はリポジトリであり、稼働構成の単位である「プロジェクト設定」の一種ではないため、分類を見直してください（285行の「別リポジトリ構成」も同様です）。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 264
+    anchor: >-
+      notes: "利用枠制限時の方針の `on_critical.retry` に対応し、次候補での再試行を選ぶ場合に使う。`max_attempts` は初回を含めて数える。適用条件と項目の正本は schema の
+      `RateLimitPolicy`・`RetryPolicy` とする。"
+    quote: "`max_attempts` は初回を含めて数える。"
+    message: >-
+      Specify that max_attempts counts candidate passes, including the initial pass:
+      docs/ja/specdojo/guides/exec-config-guide.md:168 and src/exec/run/agent.ts:596–624,821–829 allow multiple agent
+      invocations within each pass, which the current generic attempt wording does not distinguish.
+    message_ja: >-
+      Specify that max_attempts counts candidate passes, including the initial pass:
+      docs/ja/specdojo/guides/exec-config-guide.md:168 and src/exec/run/agent.ts:596–624,821–829 allow multiple agent
+      invocations within each pass, which the current generic attempt wording does not distinguish.
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-arc-cross-document-consistency
     line: 255
     anchor: >-
       notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
       `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
       の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
-    quote: 全候補が制限に当たった場合だけ `on_critical.retry` に従って待機と再試行を行い
+    quote: 全候補が制限に当たった場合だけ `on_critical.retry`
     message: >-
       The former critical/non-critical inconsistency is resolved, but gl-setup still describes waiting and retrying
       after all candidates are limited without the session_limit and quota_exhausted exception in
@@ -193,7 +224,7 @@ findings:
       docs/ja/specdojo/guides/exec-operation-guide.md section 2.5.
     cause:
       type: document
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 79
@@ -211,7 +242,7 @@ findings:
       to reporters, while this entry lists only editing and review.
     cause:
       type: document
-  - id: F006
+  - id: F009
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 255
@@ -219,7 +250,7 @@ findings:
       notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
       `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
       の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
-    quote: 全候補が制限に当たった場合だけ `on_critical.retry` に従って待機と再試行を行い
+    quote: 全候補が制限に当たった場合だけ `on_critical.retry`
     message: >-
       The previous critical-path implementation mismatch is resolved; add the session_limit and quota_exhausted
       early-return exception from src/exec/run/agent.ts:807–810 so an implementation based on this entry does not
@@ -230,7 +261,7 @@ findings:
       introduce backoff retries for those signals.
     cause:
       type: document
-  - id: F007
+  - id: F010
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 264
@@ -246,7 +277,7 @@ findings:
       mistakenly cap individual agent invocations.
     cause:
       type: document
-  - id: F008
+  - id: F011
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 79
@@ -264,7 +295,7 @@ findings:
       reporting permission profile.
     cause:
       type: document
-  - id: F009
+  - id: F012
     severity: minor
     rule: vp-qe-done-criteria
     line: 264
@@ -282,7 +313,7 @@ findings:
       wait/backoff retries.
     cause:
       type: document
-  - id: F010
+  - id: F013
     severity: minor
     rule: vp-qe-verifiability
     line: 264
@@ -300,7 +331,7 @@ findings:
       candidates are available.
     cause:
       type: document
-  - id: F011
+  - id: F014
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 79
@@ -312,7 +343,7 @@ findings:
     message_ja: メンバー属性の `mode` は `report` を含む3値なので、`report` を追記し、用語集（実行）の「作業モード」（タスクの `edit`・`review`）とは別の属性であることを示してください。
     cause:
       type: document
-  - id: F012
+  - id: F015
     severity: minor
     rule: vp-ux-language-consistency
     line: 79
@@ -324,7 +355,7 @@ findings:
     message_ja: 「作業モード」は用語集（実行）でタスクの区分として定義されているため、agent メンバーの属性は「メンバーの `mode`」などと呼び分けてください。
     cause:
       type: document
-  - id: F013
+  - id: F016
     severity: minor
     rule: vp-ops-operability
     line: 255
@@ -332,7 +363,7 @@ findings:
       notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
       `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
       の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
-    quote: 全候補が制限に当たった場合だけ `on_critical.retry` に従って待機と再試行を行い
+    quote: 全候補が制限に当たった場合だけ `on_critical.retry`
     message: >-
       The previous non-critical skipping error is resolved; state that session_limit and quota_exhausted bypass the
       short wait/backoff loop after candidate exhaustion, as implemented in src/exec/run/agent.ts:807–810, so operators
@@ -344,8 +375,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 11
+  shown: 13
+  restated: 13
   dropped: 0
 done_criteria:
   satisfied: 1
@@ -361,14 +392,14 @@ done_criteria:
       - QE
   detail_ref: gl-setup-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-23T19:33:27.430Z"
+  recorded_at: "2026-12-24T12:29:11.351Z"
   method: grade
-  run_id: regrade-1224
+  run_id: regrade-1224d-01
   by: sonnet-review-executor
-  content_hash: bda2a9a74fa830859ea009c02e756aa628348f3150410a08e4705ed585979594
+  content_hash: 93164aaa1b9e11739b41c426c5181b2c9a53b9cd892c83cd7ea02b3cfc96dabd
   refs:
     - path: cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml
-      hash: da69b77d7f15fb6504cbebc5d2cbf2c0d8324bb0c0eb1edda0a54946719de51a
+      hash: 678f0c4d52444a1f43dc9a0c8b42b336bb50128e66fd9061d5801f7fbd631be9
     - path: cli:docs/specdojo/schemas/v1/agent-members.schema.yaml
       hash: 14e66233029a57d058ad5eb5e5600c448bf541d004a317921977e34589f6b046
     - path: cli:docs/specdojo/schemas/v1/pm-members.schema.yaml

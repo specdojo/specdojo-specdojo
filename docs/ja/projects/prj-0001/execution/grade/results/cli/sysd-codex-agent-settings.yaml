@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-codex-agent-setting
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 89
-graded_at: "2026-12-22T00:14:01.234Z"
-graded_by: opus-review-executor
+score: 88
+graded_at: "2026-12-24T12:38:40.956Z"
+graded_by: sonnet-review-executor
 content_hash: 22ff19b72a5ed1d71210445d6f8eedb5d8b2729d25ab504845db9f466873b8f4
 source_hashes:
   catalog-entry: d987112c55c4b3acdf80b4facbe4fdf0a8f1e14ce0def08804bf9b812c036d92
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -35,7 +36,7 @@ categories:
   implementation:
     score: 75
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -86,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 16
+  minor: 17
   note: 0
 findings:
   - id: F001
@@ -131,7 +132,7 @@ findings:
     anchor: >-
       `codex exec` は進捗を stderr、最終メッセージを stdout に出力する。`--json` を指定すると JSONL イベントを stdout に出力できる。SpecDojo
       の判定を構造化出力へ拡張する場合は、`--output-schema` と `--output-last-message` の利用を検討する。
-    quote: SpecDojo の判定を構造化出力へ拡張する場合は
+    quote: "`--output-schema` と `--output-last-message` の利用を検討する"
     message: "`—output-schema` と `—output-last-message` を「検討する」とだけ記し、未決事項の共通ラベル、採否の条件、影響がないため、現行設計に含むのか将来構想なのかを承認者が判断できない。"
     message_ja: "`—output-schema` と `—output-last-message` を「検討する」とだけ記し、未決事項の共通ラベル、採否の条件、影響がないため、現行設計に含むのか将来構想なのかを承認者が判断できない。"
     cause:
@@ -181,7 +182,7 @@ findings:
     anchor: >-
       | 5時間枠（session）  | ChatGPT プランのローリング5時間枠。ローカルメッセージとクラウドタスクで共有 | 時間       | `session_limit`   | run 内で待たない。別候補が無ければ
       block し、読み取った reset 時刻で再開 |
-    quote: ChatGPT プランのローリング5時間枠
+    quote: "| 5時間枠（session）"
     message: >-
       5時間枠の kind を `session_limit` としているが、`tests/src/exec/limit.test.ts` は Codex の実際の通知「You’ve hit your usage limit …
       try again at 11:17 PM」を `quota_exhausted`(`auto_resume: true`)と期待し、`src/exec/limit.ts` も `usage limit` を
@@ -255,9 +256,9 @@ findings:
   - id: F010
     severity: minor
     rule: vp-arc-conciseness
-    line: 72
-    anchor: "| 標準 edit / review / reporter | `gpt-6-luna`  | `medium`         | 高速・低コストな通常作業           |"
-    quote: 標準 edit / review / reporter
+    line: 73
+    anchor: "| expert edit / review          | `gpt-6.1-sol` | `high`           | 複雑な分析・設計判断・重要レビュー |"
+    quote: "| expert edit / review"
     message: 同じモデル・役割対応を複数の表とコマンド例で再掲せず、正本設定への参照と固有の設計判断だけに集約して更新箇所を一意にする必要がある。
     message_ja: 同じモデル・役割対応を複数の表とコマンド例で再掲せず、正本設定への参照と固有の設計判断だけに集約して更新箇所を一意にする必要がある。
     cause:
@@ -314,6 +315,18 @@ findings:
       type: document
   - id: F014
     severity: minor
+    rule: vp-qe-done-criteria
+    line: 213
+    anchor: >-
+      | 5時間枠（session）  | ChatGPT プランのローリング5時間枠。ローカルメッセージとクラウドタスクで共有 | 時間       | `session_limit`   | run 内で待たない。別候補が無ければ
+      block し、読み取った reset 時刻で再開 |
+    quote: "| 5時間枠（session）"
+    message: DC-004 が未充足で、5時間枠の期待 kind が既存テストと合わないため、制限の検出の検証参照としてそのまま使えない。
+    message_ja: DC-004 が未充足で、5時間枠の期待 kind が既存テストと合わないため、制限の検出の検証参照としてそのまま使えない。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
     rule: vp-qe-verifiability
     line: 213
     anchor: >-
@@ -328,7 +341,7 @@ findings:
       と合わず合否を誤る。通知の文言と期待 kind の対応を示す必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F016
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 111
@@ -344,7 +357,7 @@ findings:
       も配布するが、ディレクトリ構成、custom agent の表、権限の説明のどこにもない。対象外とするなら参照先を示し、権限境界である rules は構成に加える必要がある。
     cause:
       type: document
-  - id: F016
+  - id: F017
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 138
@@ -356,23 +369,26 @@ findings:
       type: document
 previous_findings:
   shown: 16
-  restated: 12
+  restated: 16
   dropped: 0
 done_criteria:
-  satisfied: 5
+  satisfied: 4
   total: 5
+  unsatisfied:
+    DC-004:
+      - QE
   detail_ref: sysd-codex-agent-settings-grade-criteria
 size_metrics:
   characters: 11461
-  previous_characters: 11668
-  growth_ratio: 0.98
+  previous_characters: 11461
+  growth_ratio: 1
   operations_characters: 594
   operations_ratio: 0.05
 evidence_baseline:
-  recorded_at: "2026-12-22T00:14:01.234Z"
+  recorded_at: "2026-12-24T12:38:40.956Z"
   method: grade
-  run_id: deliv-r6-1222
-  by: opus-review-executor
+  run_id: regrade-1224d-01
+  by: sonnet-review-executor
   content_hash: 22ff19b72a5ed1d71210445d6f8eedb5d8b2729d25ab504845db9f466873b8f4
   refs:
     - path: cli:src/exec/agent-config.ts

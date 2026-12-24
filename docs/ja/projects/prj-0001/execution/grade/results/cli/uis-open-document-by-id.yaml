@@ -4,18 +4,19 @@ document: uis-open-document-by-id
 path: ../specdojo-cli/docs/ja/product/010-business-specs/040-user-interface-model/uis-open-document-by-id.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 83
-graded_at: "2026-12-23T19:26:43.683Z"
+verdict: pass
+score: 95
+graded_at: "2026-12-24T12:24:56.540Z"
 graded_by: sonnet-review-executor
-content_hash: a1b23e9ee708f21484ca73195317bf762108dfe4b8dbac5751d61e84c5fda33b
+content_hash: 1068e98f44f7af097be980eaa91e8521b23e0fc267fb2e233e6fb1e946d01860
 source_hashes:
   catalog-entry: 19f2e84078e6030142aa3b37f7ed24aaf101e1028bc8c2e6966f2e67b192b3a4
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7ff47fc9c5cd035df65c5ff2d1444331ce50ec6bc6024e3fd03a8de048fa8a3a
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -24,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 83
+    score: 100
   consistency:
-    score: 63
+    score: 88
   architecture:
-    score: 83
+    score: 92
   usability:
-    score: 94
+    score: 88
   implementation:
-    score: 75
+    score: 100
   quality:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -58,17 +59,17 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
     level: 3
     score: 75
-  vp-arc-technical-constraints:
-    level: 2
-    score: 50
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -76,8 +77,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -85,17 +86,17 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
-  vp-qe-verifiability:
-    level: 2
-    score: 50
-  vp-qe-omissions-consistency:
-    level: 2
-    score: 50
-  vp-ux-readability:
     level: 4
     score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -119,193 +120,99 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 6
-  minor: 7
+  major: 0
+  minor: 6
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-ba-requirements-completeness
-    line: 61
-    anchor: "## 7. エラー表示と利用者の次の手"
-    quote: "## 7. エラー表示と利用者の次の手"
-    message: >-
-      索引の値が `＜repo＞:＜path＞` 形式の ID
-      で、リポジトリが未宣言・パス未設定・リポジトリ外を指す・ローカルにない場合は、拡張が理由を示す警告を出して文書を開かないが、その発生条件・表示要点・利用者の次の手（`repos[]` の宣言や `path`
-      の修正、clone）の行がない。
-    message_ja: >-
-      索引の値が `＜repo＞:＜path＞` 形式の ID
-      で、リポジトリが未宣言・パス未設定・リポジトリ外を指す・ローカルにない場合は、拡張が理由を示す警告を出して文書を開かないが、その発生条件・表示要点・利用者の次の手（`repos[]` の宣言や `path`
-      の修正、clone）の行がない。
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 8
+    anchor: >-
+      - プロダクトリポジトリの場所は、`.specdojo/specdojo.config.json` と `.specdojo/specdojo.local.config.json` の
+      `projects.<project-id>.repos[]` から決める。場所（`path`）は両方にあればローカル設定の値を使う。同じ名前を複数のプロジェクトが宣言していれば、`current_project`
+      の宣言を優先する。複数リポジトリのタスクの `project` worktree を開いているときは、`path` ではなく隣のディレクトリ `../<repo>` を使う。設定のファイルが変わったときも読み直す。
+    quote: 場所（`path`）は両方にあればローカル設定の値を使う
+    message: 相対指定の `path` の起点（主作業ツリーのルート）と、linked worktree では主作業ツリーのローカル設定も読むことが書かれておらず、「手元にない」場合の判定条件や `path` の直し方を本文から確定できない。
+    message_ja: 相対指定の `path` の起点（主作業ツリーのルート）と、linked worktree では主作業ツリーのローカル設定も読むことが書かれておらず、「手元にない」場合の判定条件や `path` の直し方を本文から確定できない。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 65
-    anchor: >-
-      | 索引なし     | ワークスペースを開いていない、索引のファイルがない・JSON として読めない、または項目が 0 件 | 警告「SpecDojo index not found. Run: specdojo index
-      build」                     | 入力を破棄し、文書は開かない | リポジトリをワークスペースとして開き、リポジトリのルートで `specdojo index build`
-      を実行してから、コマンドを実行し直す |
-    quote: 索引のファイルがない・JSON として読めない
-    message: >-
-      「索引のファイルがない」を無条件に「索引なし」警告の発生条件としているが、packages/vscode-specdojo/src/extension.ts の loadIndex
-      はファイル不在時に読み込み済み索引を消さず、specdojo.openById はその索引が非空なら文書を開く。本文71行の例外をこの条件にも反映し、起動時の索引不在と読み込み後の削除を区別する必要がある。
-    message_ja: >-
-      「索引のファイルがない」を無条件に「索引なし」警告の発生条件としているが、packages/vscode-specdojo/src/extension.ts の loadIndex
-      はファイル不在時に読み込み済み索引を消さず、specdojo.openById はその索引が非空なら文書を開く。本文71行の例外をこの条件にも反映し、起動時の索引不在と読み込み後の削除を区別する必要がある。
-    cause:
-      type: document
-  - id: F003
-    severity: major
-    rule: vp-arc-technical-constraints
-    line: 7
-    anchor: >-
-      - 対象はワークスペースとして開いたリポジトリの 1 つ目のフォルダと、その
-      `.specdojo/doc-index.json`（文書索引）である。索引は拡張の起動時に読み、索引のファイルが作られたとき・変わったときに読み直す。
-    quote: 1 つ目のフォルダと、その `.specdojo/doc-index.json`
-    message: >-
-      文書を開くには索引に加えて `.specdojo/specdojo.config.json`・`specdojo.local.config.json` の `repos[]`
-      によるリポジトリ解決が前提になる場合があるが、対象・外部依存がフォルダと文書索引だけになっており、実装の解決失敗の分岐と食い違う。
-    message_ja: >-
-      文書を開くには索引に加えて `.specdojo/specdojo.config.json`・`specdojo.local.config.json` の `repos[]`
-      によるリポジトリ解決が前提になる場合があるが、対象・外部依存がフォルダと文書索引だけになっており、実装の解決失敗の分岐と食い違う。
-    cause:
-      type: document
-  - id: F004
-    severity: minor
-    rule: vp-arc-technical-constraints
-    line: 71
-    anchor: >-
-      - _UNDECIDED_:
-      索引のファイルを消しても、拡張は読み込み済みの索引を使い続ける（読み直すのは作成と変更のときだけ）。消した後も「索引なし」にならず古い対応で開く点を、仕様として許すか、削除でも読み直すかは決まっていない。
-    quote: 読み直すのは作成と変更のときだけ
-    message: 実装は索引の削除時にも再読み込みを呼び（`onDidDelete`）、ファイルがないため読み込み済みの索引が残るので、「読み直すのは作成と変更のときだけ」という説明と「削除でも読み直すか」という論点は実装と合わない。
-    message_ja: 実装は索引の削除時にも再読み込みを呼び（`onDidDelete`）、ファイルがないため読み込み済みの索引が残るので、「読み直すのは作成と変更のときだけ」という説明と「削除でも読み直すか」という論点は実装と合わない。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
     rule: vp-arc-conciseness
-    line: 73
+    line: 77
     anchor: "- 複数フォルダのワークスペースでは 1 つ目のフォルダだけを対象にする。2 つ目以降のフォルダの文書を開く手段は本画面の対象外とする。"
     quote: 複数フォルダのワークスペースでは 1 つ目のフォルダだけを対象にする
     message: 1つ目のフォルダだけを対象とする制約は本文7行ですでに定義されている。2つ目以降が対象外である旨を概要の同じ箇条にまとめ、末尾の再掲を削除すると、判断情報を保ったまま範囲定義を一元化できる。
     message_ja: 1つ目のフォルダだけを対象とする制約は本文7行ですでに定義されている。2つ目以降が対象外である旨を概要の同じ箇条にまとめ、末尾の再掲を削除すると、判断情報を保ったまま範囲定義を一元化できる。
     cause:
       type: document
-  - id: F006
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 39
+    line: 41
     anchor: "- 入力欄は確定の時点で閉じ、警告の後に入力は残らない。入力し直すにはコマンドを実行し直す。"
     quote: 入力欄は確定の時点で閉じ、警告の後に入力は残らない
     message: 確定時に入力欄が閉じて入力が残らないことは「遷移」と「エラー表示と利用者の次の手」の表にもあり、この箇条は削っても判断情報を失わない。
     message_ja: 確定時に入力欄が閉じて入力が残らないことは「遷移」と「エラー表示と利用者の次の手」の表にもあり、この箇条は削っても判断情報を失わない。
     cause:
       type: document
-  - id: F007
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 38
-    anchor: "- 索引の値が `<path>:<line>` の形の ID は、その行にカーソルを置いて開く。値がパスだけの ID は 1 行目で開く。"
-    quote: 索引の値が `<path>:<line>` の形の ID は
-    message: 索引の値の形を `＜path＞:＜line＞` とパスのみとして説明しており、`＜repo＞:＜path＞[:＜line＞]` 形式の入力、解決に使う設定、解決できない場合の結果が読み取れないため、実装や改修の条件が不足する。
-    message_ja: 索引の値の形を `＜path＞:＜line＞` とパスのみとして説明しており、`＜repo＞:＜path＞[:＜line＞]` 形式の入力、解決に使う設定、解決できない場合の結果が読み取れないため、実装や改修の条件が不足する。
-    cause:
-      type: document
-  - id: F008
+  - id: F004
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 65
-    anchor: >-
-      | 索引なし     | ワークスペースを開いていない、索引のファイルがない・JSON として読めない、または項目が 0 件 | 警告「SpecDojo index not found. Run: specdojo index
-      build」                     | 入力を破棄し、文書は開かない | リポジトリをワークスペースとして開き、リポジトリのルートで `specdojo index build`
-      を実行してから、コマンドを実行し直す |
-    quote: 索引のファイルがない・JSON として読めない
-    message: 索引ファイル不在を警告条件とする7章と、読み込み済みなら削除後も文書を開くとする8章の対応が明示されていない。DC-002の実装一致とDC-003の受入テスト設計を確認できるよう、読み込み済み索引の有無ごとに期待結果を区別する必要がある。
-    message_ja: 索引ファイル不在を警告条件とする7章と、読み込み済みなら削除後も文書を開くとする8章の対応が明示されていない。DC-002の実装一致とDC-003の受入テスト設計を確認できるよう、読み込み済み索引の有無ごとに期待結果を区別する必要がある。
+    rule: vp-arc-conciseness
+    line: 76
+    anchor: "- _UNDECIDED_: 「ファイルなし」のときに、拡張が独自の警告と次の手（索引の作り直し）を出すかは決まっていない。"
+    quote: 「ファイルなし」のときに、拡張が独自の警告と次の手
+    message: 「ファイルなし」で独自の警告を持たない点が未決であることは、エラー表の「ファイルなし」の行にも書かれているため、どちらか一方にまとめられる。
+    message_ja: 「ファイルなし」で独自の警告を持たない点が未決であることは、エラー表の「ファイルなし」の行にも書かれているため、どちらか一方にまとめられる。
     cause:
       type: document
-  - id: F009
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 26
-    anchor: >-
-      | 警告       | 状態 | 索引がないとき、または ID が見つからないときの文言（「エラー表示と利用者の次の手」の表） | 不可     |
-      確定した入力で文書を開けないとき                        |
-    quote: 索引がないとき、または ID が見つからないときの文言
-    message: 警告の表示内容を索引なしと ID 未登録の2種に限定しているが、実装はリポジトリを解決できない場合にも警告を出すため、DC-001 の警告と次の手、DC-002 の実装との一致を満たさない。
-    message_ja: 警告の表示内容を索引なしと ID 未登録の2種に限定しているが、実装はリポジトリを解決できない場合にも警告を出すため、DC-001 の警告と次の手、DC-002 の実装との一致を満たさない。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 71
-    anchor: >-
-      - _UNDECIDED_:
-      索引のファイルを消しても、拡張は読み込み済みの索引を使い続ける（読み直すのは作成と変更のときだけ）。消した後も「索引なし」にならず古い対応で開く点を、仕様として許すか、削除でも読み直すかは決まっていない。
-    quote: 索引のファイルを消しても、拡張は読み込み済みの索引を使い続ける
-    message: 読み込み済み索引の削除後は文書を開くと明記している一方、本文65行では索引ファイル不在を警告条件としている。同じ操作系列のpass／failを一意に判定できるよう、削除後の現行動作を7章の警告条件の例外として対応づける必要がある。
-    message_ja: 読み込み済み索引の削除後は文書を開くと明記している一方、本文65行では索引ファイル不在を警告条件としている。同じ操作系列のpass／failを一意に判定できるよう、削除後の現行動作を7章の警告条件の例外として対応づける必要がある。
-    cause:
-      type: document
-  - id: F011
-    severity: major
-    rule: vp-qe-verifiability
-    line: 47
-    anchor: "| 警告で終了 | 入力の確定          | 入力欄           | 元の画面と警告 | 索引がない、または ID がない | なし。入力した ID は保持しない     |"
-    quote: 索引がない、または ID がない
-    message: 遷移の条件では索引があり ID もあれば文書を開くことになるが、実装はリポジトリを解決できない場合に警告で終了するため、この条件で受入テストを作ると合否を誤る。
-    message_ja: 遷移の条件では索引があり ID もあれば文書を開くことになるが、実装はリポジトリを解決できない場合に警告で終了するため、この条件で受入テストを作ると合否を誤る。
-    cause:
-      type: document
-  - id: F012
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 34
-    anchor: >-
-      | 入力の確定     | 入力欄で Enter                                      | 文書 ID を入力済み | 索引を確かめ、ID
-      に対応するファイルを開く。開けない場合は警告を出して終わる |
-    quote: 開けない場合は警告を出して終わる
-    message: >-
-      「開けない場合は警告を出して終わる」は、本文67行の「ファイルなし」では拡張独自の表示を持たずVS
-      Codeのコマンド失敗表示に任せるという説明と一致しない。拡張の警告は索引なし・ID未登録に限定し、ファイルを開く処理の失敗とは区別して記述する必要がある。
-    message_ja: >-
-      「開けない場合は警告を出して終わる」は、本文67行の「ファイルなし」では拡張独自の表示を持たずVS
-      Codeのコマンド失敗表示に任せるという説明と一致しない。拡張の警告は索引なし・ID未登録に限定し、ファイルを開く処理の失敗とは区別して記述する必要がある。
+    line: 48
+    anchor: "| 文書を開く | 入力の確定          | 入力欄           | エディタの文書 | 索引があり、ID が索引にあり、リポジトリの場所が決まる     | 索引のリポジトリ・パス・行番号。入力欄は閉じる |"
+    quote: 索引があり、ID が索引にあり、リポジトリの場所が決まる
+    message: 「文書を開く」の条件にファイルの存在が含まれず、条件をすべて満たしてもファイルがない場合は開かないという「ファイルなし」の行と対応していないため、遷移の条件か別の遷移行でこの分岐を示す必要がある。
+    message_ja: 「文書を開く」の条件にファイルの存在が含まれず、条件をすべて満たしてもファイルがない場合は開かないという「ファイルなし」の行と対応していないため、遷移の条件か別の遷移行でこの分岐を示す必要がある。
     cause:
       type: document
-  - id: F013
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 61
-    anchor: "## 7. エラー表示と利用者の次の手"
-    quote: "## 7. エラー表示と利用者の次の手"
-    message: リポジトリ指定の索引値を解決できない場合の警告が、表示項目・遷移・エラー表のいずれにもなく、必要な分岐が欠けている。
-    message_ja: リポジトリ指定の索引値を解決できない場合の警告が、表示項目・遷移・エラー表のいずれにもなく、必要な分岐が欠けている。
+  - id: F006
+    severity: minor
+    rule: vp-ux-readability
+    line: 8
+    anchor: >-
+      - プロダクトリポジトリの場所は、`.specdojo/specdojo.config.json` と `.specdojo/specdojo.local.config.json` の
+      `projects.<project-id>.repos[]` から決める。場所（`path`）は両方にあればローカル設定の値を使う。同じ名前を複数のプロジェクトが宣言していれば、`current_project`
+      の宣言を優先する。複数リポジトリのタスクの `project` worktree を開いているときは、`path` ではなく隣のディレクトリ `../<repo>` を使う。設定のファイルが変わったときも読み直す。
+    quote: プロダクトリポジトリの場所は、`.specdojo/specdojo.config.json`
+    message: 概要の1つの箇条に、宣言の場所、ローカル設定の優先、複数プロジェクトの優先順、worktree の例外、再読み込みが詰め込まれており、利用者に要る規則を拾いにくいため、条件ごとに分けて示すのがよい。
+    message_ja: 概要の1つの箇条に、宣言の場所、ローカル設定の優先、複数プロジェクトの優先順、worktree の例外、再読み込みが詰め込まれており、利用者に要る規則を拾いにくいため、条件ごとに分けて示すのがよい。
     cause:
       type: document
 previous_findings:
-  shown: 5
-  restated: 5
+  shown: 13
+  restated: 2
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 4
   total: 4
-  unsatisfied:
-    DC-001:
-      - BA
-    DC-002:
-      - ARC
-    DC-003:
-      - QE
   detail_ref: uis-open-document-by-id-grade-criteria
 size_metrics:
-  characters: 2582
+  characters: 3525
   sample: specdojo:uis-sample
   sample_characters: 6208
-  sample_ratio: 0.42
+  sample_ratio: 0.57
+  previous_characters: 2582
+  growth_ratio: 1.37
   operations_characters: 0
   operations_ratio: 0
+evidence_baseline:
+  recorded_at: "2026-12-24T12:24:56.540Z"
+  method: grade
+  run_id: regrade-1224d-01
+  by: sonnet-review-executor
+  content_hash: 1068e98f44f7af097be980eaa91e8521b23e0fc267fb2e233e6fb1e946d01860
+  refs:
+    - path: vscode:src/extension.ts
+      hash: 6dfb963b86657c8703765d6f6afd5c1e0b8cfdfd1fb19ebca63629cca5d03ee7

@@ -6,16 +6,17 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 94
-graded_at: "2026-12-22T00:04:32.473Z"
-graded_by: opus-review-executor
+graded_at: "2026-12-24T12:32:55.450Z"
+graded_by: sonnet-review-executor
 content_hash: d66f179597b970ad2d81c60e4ae99cb2ff971e45c405a5e4c8769872f34755d1
 source_hashes:
   catalog-entry: 4a28a57e80457f1386b72c5e91003e04ecc9cfa6f7748fd5dad5407a714a66ce
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 85c1dc5ec147039e50613690fd8ba046da6bf951ec50e696b6c46fd6c3890412
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -126,19 +127,22 @@ findings:
   - id: F001
     severity: minor
     rule: vp-pm-plan-feasibility
-    line: 112
+    line: 113
     anchor: >-
-      | Git のリモート操作の認証          | `REL-05`。push・fetch の認証方式と権限範囲の標準 | 操作・相手・条件と失敗時の保持範囲は [[ifx-cmd-git-cli]]
-      を正とする。認証の標準は未決で、決めたときに同仕様へ反映する                                                                               |
-    quote: 認証の標準は未決で、決めたときに同仕様へ反映する
+      | AI 実行の結果不明・情報の持ち出し | `REL-04`。途中変更、認証管理、外部へ渡す情報     | [[ifx-cmd-ai-provider-cli]]
+      で期待結果と扱う情報を照合し、境界テストの期待値を定める。根拠が不足する保証は追加しない                                                                               
+      |
+    quote: 境界テストの期待値を定める
     message: >-
-      The open-items table gives owners and resolution conditions but no decision timing or ordering relative to the
-      downstream documents, which limits scheduling and progress tracking.
+      「メモ / 将来課題」の表に担当ロールと判断時点（下流の検証設計や結合検証の着手前など）がなく、未決事項を順序付けて進捗を追えません。同じ論点を扱う `cnd-specdojo`
+      の表にある担当ロールと判断時点にそろえるか、参照先を示す必要があります。
     message_ja: >-
-      The open-items table gives owners and resolution conditions but no decision timing or ordering relative to the
-      downstream documents, which limits scheduling and progress tracking.
+      「メモ / 将来課題」の表に担当ロールと判断時点（下流の検証設計や結合検証の着手前など）がなく、未決事項を順序付けて進捗を追えません。同じ論点を扱う `cnd-specdojo`
+      の表にある担当ロールと判断時点にそろえるか、参照先を示す必要があります。
     cause:
-      type: document
+      type: kata
+      kind: template
+      location: 「## 5. メモ / 将来課題」の表の列「対象・論点 / 影響範囲 / 解消条件・引き継ぎ先」に、担当と判断時点の欄がない
   - id: F002
     severity: minor
     rule: vp-pm-control-reporting
@@ -154,7 +158,9 @@ findings:
       The open items are not mapped to PJR register candidates or a reporting destination, so it is unclear which items
       should be tracked as issues, risks or change requests.
     cause:
-      type: document
+      type: kata
+      kind: template
+      location: 「## 5. メモ / 将来課題」の表の列「対象・論点 / 影響範囲 / 解消条件・引き継ぎ先」に、区分と追跡先の欄がない
   - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
@@ -174,7 +180,7 @@ findings:
     rule: vp-arc-conciseness
     line: 94
     anchor: "- AI provider CLI の実行と成果物の承認を分離する。`draft` の作成・更新結果から `ready` への昇格を自動的に導かない。"
-    quote: AI provider CLI の実行と成果物の承認を分離する
+    quote: AI provider CLI の実行と成果物の承認を分離する。
     message: >-
       「AI の実行と承認を分離する」という判断は、概要の「CLI の実行成功だけで承認済みとは扱わない」、境界外の範囲、Person 表の確認責務で既に述べている。`draft` から `ready`
       への昇格の扱いも共通のメタ情報標準の範囲である。境界条件として残す箇所を一つに絞り、ほかは削っても判断情報は失われない。
@@ -204,7 +210,7 @@ findings:
     rule: vp-ux-user-flow
     line: 13
     anchor: 内部のコンテナ・コンポーネント分割、CLI 構文、ファイル構造は扱わない。図中の利用者区分は製品の利用目的による分類であり、プロジェクトの RACI や操作権限を定めるものではない。
-    quote: 内部のコンテナ・コンポーネント分割、CLI 構文、ファイル構造は扱わない
+    quote: 内部のコンテナ・コンポーネント分割、CLI 構文、ファイル構造は扱わない。
     message: >-
       対象外とした内部構成の委譲先がここに示されず、確定済みの正本である `cnd-specdojo`・`cpd-specdojo-cli`・`ifd-specdojo` への案内は末尾の「メモ /
       将来課題」にだけある。読み手は内部構成を未作成の課題と受け取り、次に読む文書を見失いやすい。この文の近くで参照先を示す必要がある。
@@ -214,8 +220,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 4
-  restated: 2
+  shown: 6
+  restated: 5
   dropped: 0
 done_criteria:
   satisfied: 4
@@ -224,18 +230,20 @@ done_criteria:
 size_metrics:
   characters: 4092
   sample: specdojo:cxd-sample
-  sample_characters: 4646
+  sample_characters: 4650
   sample_ratio: 0.88
+  previous_characters: 4092
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0
 evidence_baseline:
-  recorded_at: "2026-12-22T00:04:32.473Z"
+  recorded_at: "2026-12-24T12:32:55.450Z"
   method: grade
-  run_id: deliv-r6-1222
-  by: opus-review-executor
+  run_id: regrade-1224d-01
+  by: sonnet-review-executor
   content_hash: d66f179597b970ad2d81c60e4ae99cb2ff971e45c405a5e4c8769872f34755d1
   refs:
     - path: cli:src/specdojo.ts
-      hash: b857639e8718568e969d52cf04a4cf6e225339e26947b9dfbc5fc5885ebc7dab
+      hash: e4c4943d733070741835d5caec62637b813fa734fc4bd4964a3856c3c608af03
     - path: package.json
-      hash: a991dbfc3cfc691d51e731f3b3bd233abada5d0c6271740fbb96f297a1afe6d0
+      hash: 4000ed3d0e3f06fea3df7298e687ad2f850387ddda8c9dfba7d3bdbd3cb4ce5a

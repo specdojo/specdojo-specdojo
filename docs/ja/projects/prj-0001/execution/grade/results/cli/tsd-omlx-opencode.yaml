@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/030-architecture/020-infrastructure/tsd-om
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 86
-graded_at: "2026-12-22T02:54:39.566Z"
-graded_by: sol-review-executor
+score: 85
+graded_at: "2026-12-24T12:37:07.608Z"
+graded_by: sonnet-review-executor
 content_hash: 75346d46ac16e30615447385b805f35e6e024af1af204c2624094f386bd49467
 source_hashes:
   catalog-entry: 98fc4fcd2881655ea7e9929cec248e9a79cbe9d6ac71955a800d3a503fe279e9
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:tsd-omlx: f72b38dc8ca75f93f06c7f88db00554e08fc7fef82552c6236e8ccdf2732f4cb
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 28246d0a3d73c1fa2c970dd3628d56696aef571b1bfdf653eae4a3e62b007aea
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -31,7 +32,7 @@ categories:
   architecture:
     score: 92
   usability:
-    score: 94
+    score: 88
   implementation:
     score: 75
   quality:
@@ -101,8 +102,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 11
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -178,7 +179,7 @@ findings:
       役割の `temperature` が効くのは、モデルの `options` に `temperature` を書いていない Ornith である。Qwen3.6 は両方に値があり、`options` の 0.6
       が使われる見込みとする。`@ai-sdk/openai-compatible` が、リクエストの本文で標準の `temperature` の後に `options` の値を重ねるためである（2026-12-22
       に公開元のソースで確認）。導入済みの opencode が実際に送る値は確かめていないため、Qwen3.6 を再び評価するときは oMLX に届いた値を先に確かめる。
-    quote: "`options` の 0.6 が使われる見込みとする。"
+    quote: "`@ai-sdk/openai-compatible` が、リクエストの本文で"
     message: >-
       oMLX の版の方針は `tsd-omlx`、利用条件の確認先は `tsd-index` にあるため前回の major から引き下げるが、`temperature` の優先順位の根拠とした
       `@ai-sdk/openai-compatible` の版と、前提とする opencode の版が書かれておらず、更新後も同じ挙動か判断できないため、確認した版か「記録なし」であることを示す必要がある。
@@ -195,7 +196,7 @@ findings:
       Qwen3.6 は thinking を有効にし、Thinking Budget を設定しない。同じ Qwen 系の Ornith では、grade の計測で thinking
       を有効にすると約3倍遅くなり、判定の質と出力形式の安定性も上がらなかった（[[prj-0001:pjr-vqb5-agent-grade-comparison]]）。agentic coding の比較では thinking
       の量と総時間を必ず記録する。
-    quote: 同じ Qwen 系の Ornith では、grade の計測で thinking を有効にすると約3倍遅くなり、
+    quote: 同じ Qwen 系の Ornith では、grade の計測で
     message: >-
       Ornith の thinking ON が約3倍遅く判定の質も上がらなかったという計測結果は「サンプリングと thinking」の表で説明済みで、比較の章で同じ内容と個票への参照を言い直しているため、比較で thinking
       の量と総時間を記録する指示だけを残し、理由は表への参照に置き換える必要がある。
@@ -225,7 +226,7 @@ findings:
     anchor: >-
       `opencode.json` の `models` のキーは、oMLX の Model Alias（`ornith-1.5-35b`、`qwen3.6-35b-a3b`）と一致させる。一致しない場合、Chat
       Completions のリクエストがエラーになる。alias を変えた場合は、`opencode.json` と `.specdojo/agent-members.yaml` の `model` も合わせて更新する。
-    quote: alias を変えた場合は、`opencode.json`
+    quote: alias を変えた場合は、`opencode.json` と
     message: >-
       alias を変えたときの更新先が `opencode.json` と名簿だけだが、`sysd-opencode-agent-settings` の「使用モデル」の表と `tsd-omlx` の Model Alias
       も同じ値を持ち、対になる `tsd-ollama-opencode` は前者を更新先に挙げているため、両文書も更新先に加える必要がある。
@@ -263,7 +264,7 @@ findings:
     rule: vp-qe-verifiability
     line: 180
     anchor: ファイルの読み取り、shell の実行、tool call、reasoning、最終回答が正しく分かれていればよい。
-    quote: tool call、reasoning、最終回答が正しく分かれていればよい。
+    quote: tool call、reasoning、最終回答が正しく分かれていればよい
     message: >-
       比較の閾値と回数は未決で開始時に決めると明記されたため前回の major から引き下げるが、接続確認の合格条件「正しく分かれていればよい」は、thinking を無効にした Ornith で reasoning
       が出ないことが合格か不合格か判定できないため、モデルごとの期待結果に分ける必要がある。
@@ -302,6 +303,22 @@ findings:
       の該当章への参照とともに加える必要がある。
     cause:
       type: document
+  - id: F013
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 198
+    anchor: >-
+      両方で同じモデル（`omlx/ornith-1.5-35b` または `omlx/qwen3.6-35b-a3b`）を選び、oMLX の Admin UI で Concurrent Requests が 2
+      になっていることを確認する。
+    quote: Admin UI で Concurrent Requests が 2 になっていること
+    message: >-
+      並列数の確認対象を「Concurrent Requests」と書いているが、`tsd-omlx` の設定項目名は「Max Concurrent Requests」で、「Concurrent
+      requests」は実行中の件数を見る監視項目を指すため、設定値を確認する項目名を「Max Concurrent Requests」にそろえる必要がある。
+    message_ja: >-
+      並列数の確認対象を「Concurrent Requests」と書いているが、`tsd-omlx` の設定項目名は「Max Concurrent Requests」で、「Concurrent
+      requests」は実行中の件数を見る監視項目を指すため、設定値を確認する項目名を「Max Concurrent Requests」にそろえる必要がある。
+    cause:
+      type: document
 previous_findings:
   shown: 12
   restated: 12
@@ -318,9 +335,9 @@ done_criteria:
 size_metrics:
   characters: 8327
   sample: specdojo:tsd-sample
-  sample_characters: 12674
+  sample_characters: 12687
   sample_ratio: 0.66
-  previous_characters: 8272
-  growth_ratio: 1.01
+  previous_characters: 8327
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

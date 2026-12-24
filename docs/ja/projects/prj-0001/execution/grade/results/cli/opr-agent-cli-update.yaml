@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/090-operations/opr-agent-cli-update.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 86
-graded_at: "2026-12-22T01:56:58.723Z"
-graded_by: opus-review-executor
+score: 84
+graded_at: "2026-12-24T12:44:20.919Z"
+graded_by: sonnet-review-executor
 content_hash: 78b19588fef0f1cedc966c8bd58b6e47254cdea24bc517814990ed7488bb6c09
 source_hashes:
   catalog-entry: 20c2609414ad1cc2c28e8bab03b14b466f4e493d1c78ba069f2f810386e64e55
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 8fbefdde623084124ea0d10c02a3fab9b9b3de065f5cb5a758e6aad82f6cc23a
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -33,9 +34,9 @@ categories:
   usability:
     score: 88
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -80,14 +81,14 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 18
+  minor: 22
   note: 0
 findings:
   - id: F001
@@ -129,7 +130,7 @@ findings:
     rule: vp-po-decision-readiness
     line: 18
     anchor: "| 連絡先   | 共通の連絡先・承認者・障害の優先度は`opr-index`（未作成）の整備時に定める |"
-    quote: 共通の連絡先・承認者・障害の優先度は`opr-index`（未作成）の整備時に定める
+    quote: 共通の連絡先・承認者・障害の優先度は
     message: 承認者と障害の優先度を`opr-index`の整備時に定めるとしているが、決まるまで誰の判断で更新・再作成を行うかの暫定の扱いと影響がなく、実施可否を判断しにくい。暫定の扱いを1行で補う必要がある。
     message_ja: 承認者と障害の優先度を`opr-index`の整備時に定めるとしているが、決まるまで誰の判断で更新・再作成を行うかの暫定の扱いと影響がなく、実施可否を判断しにくい。暫定の扱いを1行で補う必要がある。
     cause:
@@ -197,7 +198,7 @@ findings:
     rule: vp-arc-technical-constraints
     line: 77
     anchor: 合格条件は、終了コードが0で`FAILED`がなく、表の「版の確認」が使用する全CLIで成功することである。`not installed`は未導入を示すので、使用するCLIなら導入元の手段で入れる。
-    quote: "`not installed`は未導入を示す"
+    quote: "`not installed`は未導入を示すので"
     message: >-
       `not installed`を未導入と断定しているが、`tools/update-agent-clis.mjs`の`readVersion`は`—version`が異常終了した場合も`not
       installed`を返す。導入済みで起動できないCLIを未導入と誤認するため、起動失敗も含むと説明する必要がある。
@@ -211,7 +212,7 @@ findings:
     rule: vp-arc-technical-constraints
     line: 66
     anchor: "| OpenCode           | npm global install（自動更新は環境変数で無効化） | `opencode upgrade` | `opencode --version` |"
-    quote: npm global install（自動更新は環境変数で無効化）
+    quote: 自動更新は環境変数で無効化
     message: >-
       OpenCodeの自動更新は環境変数で無効化済みとするが、`devcontainer.json`の変数名は`OPENCODE_DISABLE_AUTO_UPDATE`で、OpenCode
       v1.0.0のソースが読む`OPENCODE_DISABLE_AUTOUPDATE`と異なる。無効化が効いていないおそれがあるため、使用中の版で確かめ、変数名と記述を合わせる必要がある。
@@ -238,15 +239,35 @@ findings:
       type: document
   - id: F010
     severity: minor
+    rule: vp-dev-change-impact
+    line: 77
+    anchor: 合格条件は、終了コードが0で`FAILED`がなく、表の「版の確認」が使用する全CLIで成功することである。`not installed`は未導入を示すので、使用するCLIなら導入元の手段で入れる。
+    quote: 合格条件は、終了コードが0で`FAILED`がなく
+    message: CLIの更新で起動引数や権限設定の解釈が変わると`specdojo exec run`が失敗しうるが、影響の記載がなく、合格条件は版の確認の成功だけである。更新後に非対話起動を確かめる操作と、影響を受ける設定を示す必要がある。
+    message_ja: CLIの更新で起動引数や権限設定の解釈が変わると`specdojo exec run`が失敗しうるが、影響の記載がなく、合格条件は版の確認の成功だけである。更新後に非対話起動を確かめる操作と、影響を受ける設定を示す必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 66
+    anchor: "| OpenCode           | npm global install（自動更新は環境変数で無効化） | `opencode upgrade` | `opencode --version` |"
+    quote: npm global install（自動更新は環境変数で無効化）
+    message: 完了条件「手順の技術的正確性が確認できること」に対し、OpenCodeの自動更新を無効化済みとする記述を実設定の変数名から確認できず、未充足の明示もない。
+    message_ja: 完了条件「手順の技術的正確性が確認できること」に対し、OpenCodeの自動更新を無効化済みとする記述を実設定の変数名から確認できず、未充足の明示もない。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
     rule: vp-qe-verifiability
     line: 104
     anchor: 5. tmux sessionへ入り直し、8.1の「版の確認」を全CLIで行う。全CLIが起動し、再認証を求められなければ合格とする。
-    quote: 再認証を求められなければ合格とする
+    quote: 全CLIが起動し、再認証を求められなければ合格とする
     message: 「再認証を求められなければ合格」とするが、指定された操作は`—version`による版の確認だけで、認証状態は確かめられない。認証を使う確認操作をCLI別に示す必要がある。
     message_ja: 「再認証を求められなければ合格」とするが、指定された操作は`—version`による版の確認だけで、認証状態は確かめられない。認証を使う確認操作をCLI別に示す必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-qe-verifiability
     line: 16
@@ -256,7 +277,7 @@ findings:
     message_ja: 実行中のagent・build・testが停止していることを事前条件とするが、確認するコマンドや見る場所がなく、満たしたかを実施者ごとに違う基準で判定するおそれがある。
     cause:
       type: document
-  - id: F012
+  - id: F014
     severity: major
     rule: vp-qe-omissions-consistency
     line: 24
@@ -266,39 +287,59 @@ findings:
     message_ja: 障害対応に優先度、エスカレーション条件、復旧を判断する人がなく、未作成の`opr-index`に委ねたまま暫定の扱いもない。rulebookは優先度別手順の省略と承認の未記載を禁じているため、整備までの暫定の優先度と判断者を示す必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 5
     anchor: >-
       devcontainer内のClaude Code、Codex、GitHub Copilot CLI、Antigravity
       CLI、OpenCodeを更新し、更新後の版と起動を確かめる手順である。実行中のコンテナだけの更新と、コンテナ再作成をともなう更新を分け、agentの実行中に版が変わることを防ぐ。
-    quote: devcontainer内のClaude Code、Codex、GitHub Copilot CLI
+    quote: devcontainer内のClaude Code、Codex
     message: rulebookは`opr-＜term＞`の概要に`opr-index`の差分・具体化であることを1行で示すよう求めるが、概要にその記載がなく、共通規約との関係を読み取れない。
     message_ja: rulebookは`opr-＜term＞`の概要に`opr-index`の差分・具体化であることを1行で示すよう求めるが、概要にその記載がなく、共通規約との関係を読み取れない。
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 46
     anchor: 自動アラートは設けない。CLIの起動失敗、認証失敗、version不一致を検知した場合は、provider別システム設計と公式リリース情報を確認し、設定変更が必要なら別の変更としてレビューする。
-    quote: 自動アラートは設けない。CLIの起動失敗、認証失敗
+    quote: 自動アラートは設けない。
     message: アラート対応に、rulebookが求める誤検知時のクローズ条件がなく、一時的な起動失敗や認証失敗をどの状態で終えてよいか判断できない。
     message_ja: アラート対応に、rulebookが求める誤検知時のクローズ条件がなく、一時的な起動失敗や認証失敗をどの状態で終えてよいか判断できない。
     cause:
       type: document
-  - id: F015
+  - id: F017
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 50
     anchor: 認証、設定、会話履歴はnamed volumeに保持する。更新時も復旧時もvolumeを削除しない。保存先は[[tsd-home-mac-dev-server]]の「設定と認証情報の保存先」を参照する。
-    quote: 更新時も復旧時もvolumeを削除しない
+    quote: 認証、設定、会話履歴はnamed volumeに保持する
     message: named volumeを削除しないことは示すが、リストアと演習を行わない理由または`範囲外`の記載がなく、volumeを失った場合の扱いも参照先を読まないと分からない。
     message_ja: named volumeを削除しないことは示すが、リストアと演習を行わない理由または`範囲外`の記載がなく、volumeを失った場合の扱いも参照先を読まないと分からない。
     cause:
       type: document
-  - id: F016
+  - id: F018
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 56
+    anchor: "## 8. 運用変更作業（設定変更・デプロイ・ロールバック）"
+    quote: 運用変更作業（設定変更・デプロイ・ロールバック）
+    message: 運用変更作業に、rulebookが求める承認者がなく、lockfileの差分レビューを誰がどの基準で承認して再作成へ進むかが分からない。
+    message_ja: 運用変更作業に、rulebookが求める承認者がなく、lockfileの差分レビューを誰がどの基準で承認して再作成へ進むかが分からない。
+    cause:
+      type: document
+  - id: F019
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 114
+    anchor: "## 11. 証跡（ログ、チケット、チェックリスト、実施記録）"
+    quote: 証跡（ログ、チケット、チェックリスト、実施記録）
+    message: rulebookの「運用作業の受入確認」が証跡の章に残すよう求める確認日・確認環境・識別子・合否がなく、手順を模擬または実行して確かめたかが分からない。
+    message_ja: rulebookの「運用作業の受入確認」が証跡の章に残すよう求める確認日・確認環境・識別子・合否がなく、手順を模擬または実行して確かめたかが分からない。
+    cause:
+      type: document
+  - id: F020
     severity: minor
     rule: vp-ux-user-flow
     line: 130
@@ -312,17 +353,17 @@ findings:
       Codeの公式仕様の参照先として`sysd-claude-agent-settings`を示すが、同文書には公式仕様の章も外部リンクもなく、更新失敗時の切り分けで必要な情報に到達できない。公式の参照先を直接示すか、同文書に補う必要がある。
     cause:
       type: document
-  - id: F017
+  - id: F021
     severity: minor
     rule: vp-ux-language-consistency
     line: 112
     anchor: 更新失敗時は、対象CLI、更新前後version、更新方式（8.1または8.2）、エラー概要を記録し、provider別システム設計の公式仕様参照から切り分ける。
-    quote: 更新前後version
+    quote: 対象CLI、更新前後version、更新方式
     message: 同じ対象を手順と証跡では「版」、問い合わせとアラートの章では「version」と呼び、記録項目の対応が読み取りにくい。「版」に統一する必要がある。
     message_ja: 同じ対象を手順と証跡では「版」、問い合わせとアラートの章では「version」と呼び、記録項目の対応が読み取りにくい。「版」に統一する必要がある。
     cause:
       type: document
-  - id: F018
+  - id: F022
     severity: minor
     rule: vp-ux-language-consistency
     line: 81
@@ -335,7 +376,7 @@ findings:
     message_ja: 障害対応では章名で参照する一方、ここでは「8.1」と番号だけで参照しており、同じ章の呼び方が統一されていない。章番号が変わると参照がずれるため、「実行中devcontainerの更新」のように章名で書く必要がある。
     cause:
       type: document
-  - id: F019
+  - id: F023
     severity: minor
     rule: vp-ops-operability
     line: 42
@@ -354,19 +395,22 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 17
-  restated: 15
+  shown: 19
+  restated: 19
   dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 2
   total: 3
+  unsatisfied:
+    DC-002:
+      - ARC
   detail_ref: opr-agent-cli-update-grade-criteria
 size_metrics:
   characters: 4158
   sample: specdojo:opr-access-control-sample
   sample_characters: 5929
   sample_ratio: 0.7
-  previous_characters: 3537
-  growth_ratio: 1.18
+  previous_characters: 4158
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

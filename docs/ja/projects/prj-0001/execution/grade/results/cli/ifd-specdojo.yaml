@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/030-architecture/020-infrastructure/ifd-sp
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 85
-graded_at: "2026-12-22T00:06:25.891Z"
-graded_by: opus-review-executor
+score: 83
+graded_at: "2026-12-24T12:33:23.247Z"
+graded_by: sonnet-review-executor
 content_hash: 831b7491e9fd35bfe26f92106aa57889f7c80d3b174208633e828876860a1011
 source_hashes:
   catalog-entry: 4a3995ba7a13ce066bf1e9c0580b5544e8463ddcb87be5519c16e3f9840ef052
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cnd-specdojo: 9e233909835c4636ad95dee0542915f83032e765ac4579d6a1f71f32d5a8a0a2
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 49813d1f23e2c40f76a7ab97228d3df17e589fcf51aa2cb90682e30a08080954
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -35,7 +36,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 88
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -86,8 +87,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 19
+  minor: 21
   note: 0
 findings:
   - id: F001
@@ -199,7 +200,7 @@ findings:
     anchor: >-
       - ローカル推論サービスは SpecDojo の外部依存である。ローカル LLM の選択から無償・常時稼働・情報非保持を導かず、費用と管理者の継続負荷を確認して利用を判断する。接続障害時の別 provider
       への切替えも、送信先変更の確認なしに保証しない。
-    quote: 費用と管理者の継続負荷を確認して利用を判断する
+    quote: ローカル推論サービスは SpecDojo の外部依存である
     message: >-
       Record the business constraints checked against the proposed environments and paths, or state the specific
       validation still required before declaring the placement aligned.
@@ -216,7 +217,7 @@ findings:
       | 文書配信ゾーン / 2 つのサイト                           | 生成ドキュメントサイトの配信先            | GitHub Pages（origin）と
       Cloudflare（DNS・公開の入口）。設定は利用者 | 静的生成物だけを置く。2 つのサイトの違いは下の表、基盤の設定は
       [[tsd-docs-site-hosting\|公開基盤の技術スタック定義]]                                                         |
-    quote: GitHub Pages（origin）と Cloudflare（DNS・公開の入口）
+    quote: Cloudflare（DNS・公開の入口）
     message: >-
       本書は Cloudflare を「DNS・公開の入口」とするが、設定の正とする `tsd-docs-site-hosting` は「Cloudflare は名前の解決だけを受け持ち（DNS only）」、HTTPS
       の証明書と配信は GitHub Pages が受け持つとする。閲覧の通信が Cloudflare を通ると誤読されるため、Cloudflare の役割を DNS だけに直す。
@@ -258,6 +259,23 @@ findings:
       type: document
   - id: F009
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 104
+    anchor: >-
+      | 作業ホストと同じ Mac | devcontainer から `host.docker.internal` で Mac 上の Ollama へ接続する。端末の外へは出ず、Tailscale は通らない |
+      今の構成。設定と疎通の確認は [[tsd-ollama\|Ollama の技術スタック定義]] に従う。Tailscale は、外部端末から作業ホストへの SSH
+      だけに使う（[[tsd-home-mac-dev-server\|自宅 MacBook Pro 開発サーバ技術スタック定義]]） |
+    quote: 端末の外へは出ず、Tailscale は通らない
+    message: >-
+      成果物カタログ `dct-architecture.yaml` の `ifd-specdojo` の overview は「Tailscale経由のホームMacローカルLLMゾーン」とするが、本書は今の構成では
+      Tailscale を通らず、別の Mac を経由する構成は未検証の案とする。カタログの overview を本書の構成に合わせて直す。
+    message_ja: >-
+      成果物カタログ `dct-architecture.yaml` の `ifd-specdojo` の overview は「Tailscale経由のホームMacローカルLLMゾーン」とするが、本書は今の構成では
+      Tailscale を通らず、別の Mac を経由する構成は未検証の案とする。カタログの overview を本書の構成に合わせて直す。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
     rule: vp-arc-conciseness
     line: 11
     anchor: >-
@@ -265,7 +283,7 @@ findings:
       で実行し、作業リポジトリを同じ作業環境から利用する。ホスト直接実行は代替配置とし、図中の二重稼働を意味しない。ローカル推論（`PATH-06`）は、devcontainer を動かす Mac
       自身で推論サービスを動かす構成を今の構成とし、別の Mac で動かす構成は未検証の案とする。文書の構築と公開は、GitHub へ共有した履歴から GitHub Actions で行い、製品の文書と project の文書を別の
       2 つのサイトとして GitHub Pages で公開する。
-    quote: 別の Mac で動かす構成は未検証の案とする
+    quote: ローカル推論（`PATH-06`）は、devcontainer を動かす Mac 自身で
     message: >-
       `PATH-06` の 2 つの構成（同じ Mac が今の構成、別の Mac は未検証の案）を図の前の段落で説明し、「通信経路と情報の境界」の構成別の表でも同じ判断を言い直している。段落の 1
       文を表への参照に置き換えれば、判断情報を失わずに短くできる。
@@ -274,7 +292,7 @@ findings:
       文を表への参照に置き換えれば、判断情報を失わずに短くできる。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-arc-single-responsibility
     line: 80
@@ -282,7 +300,7 @@ findings:
       | wikilink の向き先 | project の文書と上のメニューの「プロジェクト」の入口は projects.specdojo.org。そこに載らない plan と result の実行記録は
       `external_projects` の `source_url`（GitHub の表示） | SpecDojo の文書と specdojo-cli の製品の文書へは docs.specdojo.org、ほかの public
       のプロダクトの文書と実行記録へは各リポジトリの GitHub の表示。private のリポジトリへはリンクを作らない |
-    quote: project の文書と上のメニューの「プロジェクト」の入口は projects.specdojo.org
+    quote: "| wikilink の向き先 | project の文書と上のメニューの"
     message: >-
       wikilink の向き先、メニューの入口、`external_projects` の `source_url`
       によるリンク解決は、配置・通信境界ではなく文書サイトの内容の仕様で、読者も更新の時点も異なる。サイドバーの区画分けと合わせて `opr-docs-site-publishing`
@@ -295,7 +313,7 @@ findings:
       の参照も直す。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-dev-change-impact
     line: 82
@@ -311,7 +329,7 @@ findings:
       record that will maintain those references.
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-dev-testability
     line: 121
@@ -328,7 +346,17 @@ findings:
       table defines observations but not how a tester executes or reports the checks.
     cause:
       type: document
-  - id: F013
+  - id: F014
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 117
+    anchor: 未実施の検証設計入力である。観測対象から監視項目を具体化し、閾値・通知先・復旧手順は運用文書で定める。
+    quote: 観測対象から監視項目を具体化し
+    message: 完了条件の「運用構成・監視設定の参照として使えること」に対し、監視項目は「観測対象から具体化」とするだけで、監視対象の一覧も引き継ぎ先の文書も特定できない。監視対象と引き継ぎ先を明記する。
+    message_ja: 完了条件の「運用構成・監視設定の参照として使えること」に対し、監視項目は「観測対象から具体化」とするだけで、監視対象の一覧も引き継ぎ先の文書も特定できない。監視対象と引き継ぎ先を明記する。
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-qe-verifiability
     line: 121
@@ -345,7 +373,7 @@ findings:
       reviewers can reproduce the boundary checks.
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 63
@@ -358,7 +386,7 @@ findings:
     message_ja: 図の前の段落は devcontainer での実行と作業リポジトリの利用を「今の構成」とするが、配置表は同じ配置を「仮定」、作業リポジトリの保持を「案」としている。採用中の配置は事実として書き、未確認の範囲だけを仮定に残す。
     cause:
       type: document
-  - id: F015
+  - id: F017
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 129
@@ -367,7 +395,7 @@ findings:
       影響                                                                                                            |
       解消条件・引き継ぎ先                                                                                                                                                  
       |
-    quote: 対象・論点
+    quote: "| 対象・論点                                     | 影響"
     message: >-
       `ifd-template` の「メモ / 将来課題」にある「担当」列がなく、論点に共通ラベル（`_ASSUMPTION_` / `_UNDECIDED_`）も付いていない。担当の Role code
       とラベルを補い、仮定と未決を区別できるようにする。
@@ -376,12 +404,12 @@ findings:
       とラベルを補い、仮定と未決を区別できるようにする。
     cause:
       type: document
-  - id: F016
+  - id: F018
     severity: minor
     rule: vp-ux-readability
     line: 26
     anchor: subgraph home["ホーム Mac：今の構成では作業ホストと同じ Mac"]
-    quote: ホーム Mac：今の構成では作業ホストと同じ Mac
+    quote: subgraph home["ホーム Mac：今の構成では作業ホストと同じ Mac"]
     message: >-
       今の構成では推論サービスは作業ホストと同じ Mac で動くが、図は「ホーム Mac」を「作業ホスト」の外の独立した枠に描いている。`PATH-06`
       が別の端末へ出る経路に見えるため、推論サービスを作業ホストの枠内（devcontainer の外）へ移し、別の Mac の案は注記か別図にする。
@@ -390,7 +418,7 @@ findings:
       が別の端末へ出る経路に見えるため、推論サービスを作業ホストの枠内（devcontainer の外）へ移し、別の Mac の案は注記か別図にする。
     cause:
       type: document
-  - id: F017
+  - id: F019
     severity: minor
     rule: vp-ux-user-flow
     line: 90
@@ -403,12 +431,12 @@ findings:
     message_ja: "`PATH-01` の呼出し契約は「上位図が参照する外部コマンド連携仕様」とだけ書かれ、読者は上位図を開いて探す必要がある。将来課題の表と同じく `ifx-cmd-ai-provider-cli` へ直接リンクする。"
     cause:
       type: document
-  - id: F018
+  - id: F020
     severity: minor
     rule: vp-ux-language-consistency
     line: 111
     anchor: "- ローカルの正本操作、クラウド AI、ホーム Mac の推論、GitHub 共有を依存の単位として分ける。外部サービスを選択していない操作まで、その接続を必須にはしない。"
-    quote: ローカルの正本操作、クラウド AI、ホーム Mac の推論、GitHub 共有
+    quote: クラウド AI、ホーム Mac の推論、GitHub 共有を依存の単位として分ける
     message: >-
       「ホーム Mac」が、今の構成の作業ホストと同じ Mac を指すのか、別の Mac を指すのかが箇所によって分かりにくい。ここでは「ローカル推論サービス」とし、Mac を指す場合は「作業ホストと同じ Mac」「別の
       Mac」に統一する。
@@ -417,7 +445,7 @@ findings:
       Mac」に統一する。
     cause:
       type: document
-  - id: F019
+  - id: F021
     severity: minor
     rule: vp-ops-operability
     line: 117
@@ -432,27 +460,32 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 20
-  restated: 10
+  shown: 19
+  restated: 19
   dropped: 0
 done_criteria:
-  satisfied: 5
+  satisfied: 3
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-005:
+      - OPS
   detail_ref: ifd-specdojo-grade-criteria
 size_metrics:
   characters: 7438
   sample: specdojo:ifd-sample
   sample_characters: 5108
   sample_ratio: 1.46
-  previous_characters: 6954
-  growth_ratio: 1.07
+  previous_characters: 7438
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0
 evidence_baseline:
-  recorded_at: "2026-12-22T00:06:25.891Z"
+  recorded_at: "2026-12-24T12:33:23.247Z"
   method: grade
-  run_id: deliv-r6-1222
-  by: opus-review-executor
+  run_id: regrade-1224d-01
+  by: sonnet-review-executor
   content_hash: 831b7491e9fd35bfe26f92106aa57889f7c80d3b174208633e828876860a1011
   refs:
     - path: .devcontainer/devcontainer.json

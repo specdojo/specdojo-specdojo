@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-antigravity-agent-s
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 80
-graded_at: "2026-12-23T19:37:42.175Z"
+score: 79
+graded_at: "2026-12-24T12:38:26.159Z"
 graded_by: sonnet-review-executor
-content_hash: e1b084e491468f2c35e9825774e6457703b42ddac79bbf3de239929117c6c3d8
+content_hash: 3d2ee9de930a78566a9388d4b7e51dcdeea8697ea362e7b4ecd262c512e8e00b
 source_hashes:
   catalog-entry: ab1e3138b20b10b09d0518fafae7d0ff5c08ae8ce8116320d454859b20315903
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 75
@@ -31,7 +32,7 @@ categories:
   architecture:
     score: 92
   usability:
-    score: 81
+    score: 75
   implementation:
     score: 88
   quality:
@@ -98,8 +99,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-user-flow:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 21
+  minor: 22
   note: 0
 findings:
   - id: F001
@@ -133,7 +134,7 @@ findings:
       FAQ](https://antigravity.google/docs/faq)（2026-12-04 確認）は、利用者自身のログインで改変していない公式 CLI の `agy -p` を使い、別の harness から
       tool・subagent として呼ぶことを認めています。資格情報・利用権の第三者ソフト内での直接利用、runtime の改変・迂回、外部 agent loop 向けの生のモデル proxy
       化、利用権の共有・プール・転売は禁止されています。
-    quote: 利用者自身のログインで改変していない公式 CLI を起動する方式で復元する
+    quote: 改変していない公式 CLI を起動する方式で復元する
     message: Antigravity を第3の frontier 経路として採用する業務課題・期待効果と、その根拠である PJR-2T2S への参照がないため, provider 固有設計の必要性を追跡できない。
     message_ja: Antigravity を第3の frontier 経路として採用する業務課題・期待効果と、その根拠である PJR-2T2S への参照がないため, provider 固有設計の必要性を追跡できない。
     cause:
@@ -153,7 +154,7 @@ findings:
     rule: vp-pm-dependency-risk
     line: 12
     anchor: "- 自動選択の評価が完了するまでは codex / claude より低い `priority` を設定し、主に by-name と `--executor-by` / `--reporter-by` で使う。"
-    quote: 自動選択の評価が完了するまでは
+    quote: codex / claude より低い `priority` を設定し
     message: 「自動選択の評価が完了するまで」とあるが、評価の追跡先(PJR-ME20)も再評価の条件も示されず、低い `priority` を暫定で保つのか恒久の判断なのかを管理できない。
     message_ja: 「自動選択の評価が完了するまで」とあるが、評価の追跡先(PJR-ME20)も再評価の条件も示されず、低い `priority` を暫定で保つのか恒久の判断なのかを管理できない。
     cause:
@@ -180,7 +181,7 @@ findings:
       FAQ](https://antigravity.google/docs/faq)（2026-12-04 確認）は、利用者自身のログインで改変していない公式 CLI の `agy -p` を使い、別の harness から
       tool・subagent として呼ぶことを認めています。資格情報・利用権の第三者ソフト内での直接利用、runtime の改変・迂回、外部 agent loop 向けの生のモデル proxy
       化、利用権の共有・プール・転売は禁止されています。
-    quote: 利用者自身のログインで改変していない公式 CLI を起動する方式で復元する
+    quote: 0.10.0 で外した Antigravity provider を
     message: codex / claude の利用制限時に代替経路を確保するという業務課題、対象利用者、期待効果を記載または上位文書から参照する必要がある。
     message_ja: codex / claude の利用制限時に代替経路を確保するという業務課題、対象利用者、期待効果を記載または上位文書から参照する必要がある。
     cause:
@@ -192,7 +193,7 @@ findings:
     anchor: >-
       共通の責務分担、worktree、member 選択、保護ガードは [[sysd-agent-settings|エージェント実行・共通設計]] に従う。本書では `provider: antigravity`
       固有の起動方法、モデル選択、指示読込、認証、制限検出だけを定義する。
-    quote: 認証、制限検出だけを定義する
+    quote: 認証、制限検出だけを定義する。
     message: 対象範囲を起動方法・モデル選択・指示読込・認証・制限検出「だけ」と限定しているが、本文の中心である権限と保護境界、sandbox の fallback、既存利用者の移行が含まれず、対象範囲を正しく確認できない。
     message_ja: 対象範囲を起動方法・モデル選択・指示読込・認証・制限検出「だけ」と限定しているが、本文の中心である権限と保護境界、sandbox の fallback、既存利用者の移行が含まれず、対象範囲を正しく確認できない。
     cause:
@@ -204,7 +205,7 @@ findings:
     anchor: >-
       共通の責務分担、worktree、member 選択、保護ガードは [[sysd-agent-settings|エージェント実行・共通設計]] に従う。本書では `provider: antigravity`
       固有の起動方法、モデル選択、指示読込、認証、制限検出だけを定義する。
-    quote: "本書では `provider: antigravity` 固有の"
+    quote: "本書では `provider: antigravity` 固有の起動方法"
     message: 導入部に想定利用者(provider を設定する利用者、実装・検証する開発者、運用者)と利用場面がなく、設定・移行・実機確認の各章を誰が使うのか読み取れない。
     message_ja: 導入部に想定利用者(provider を設定する利用者、実装・検証する開発者、運用者)と利用場面がなく、設定・移行・実機確認の各章を誰が使うのか読み取れない。
     cause:
@@ -214,7 +215,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 12
     anchor: "- 自動選択の評価が完了するまでは codex / claude より低い `priority` を設定し、主に by-name と `--executor-by` / `--reporter-by` で使う。"
-    quote: 自動選択の評価が完了するまでは
+    quote: 主に by-name と `--executor-by`
     message: >-
       本書は自動選択の評価が未完了と読めるが、`prj-0001:pjr-me20-antigravity-codex-trial` は 2026-10-10 に done となり「priority・proficiency
       は据え置き、自動選択の対象に加えない」と結論しているため、評価済みの判断に合わせて記述を改める必要がある。
@@ -230,7 +231,7 @@ findings:
     anchor: >-
       認証は利用者が `agy` で行い、機械ローカルの `~/.gemini/` に保持する。repository の provider 設定、member、plan、evidence へ
       token、cookie、認証ファイルの内容を記録しない。devcontainer では `~/.gemini` の永続化ボリュームを利用するが、その内容は成果物・保護設定の対象外とする。
-    quote: 機械ローカルの `~/.gemini/` に保持する
+    quote: devcontainer では `~/.gemini` の永続化ボリュームを利用する
     message: >-
       本書は認証を `~/.gemini/` に保持し devcontainer でもその永続化ボリュームを使うとするが、`tsd-home-mac-dev-server` は Antigravity CLI の設定・認証を
       `/home/node/.config/antigravity`(`specdojo-antigravity`)、`~/.gemini` を Gemini CLI 用としており、保存先の記述をそろえる必要がある。
@@ -248,7 +249,7 @@ findings:
       で確認）。通常の scaffold は
       `settings.edit.json`、`settings.review.json`、`settings.report.json`、`settings.orchestrator.json` を
       `.specdojo/antigravity/` へ配置し、ユーザーのグローバル設定を書き換えない。
-    quote: agy 1.4.12 の `--settings` は JSON
+    quote: agy 1.4.12 の `--settings` は JSON またはファイルパスを取り
     message: >-
       1.4.12・1.5.24・1.5.25 の確認結果が各所に分かれ、対応する agy の最低版と動作保証の対象版が示されていない。配布 README の「agy 1.4.12
       以上」との関係も含め、互換条件を一か所に明記する必要がある。
@@ -263,9 +264,10 @@ findings:
     line: 58
     anchor: >-
       対話型オーケストレーターはファイル定義 agent ではなく、`npm run orch:agy` が `gemini-pro-orchestrator`、`npm run orch:agy-neon` が
-      `gemini-pro-orchestrator-neon` を指定し、指示本文を `-i` で渡して起動する。渡す本文は、`config scaffold` が追加する両スクリプトでは
-      `.specdojo/antigravity/orchestrator.md`、SpecDojo 本体のプロジェクトリポジトリ（specdojo-specdojo）に手で書いた `orch:agy` では正本の
-      `.agents/specdojo-orchestrator.agent.md` とする。本体のプロジェクトリポジトリに `orch:agy-neon` はない。
+      `gemini-pro-orchestrator-neon` を指定し、指示を `-i` で渡して起動する。`config scaffold` が追加するスクリプトは `orchestrator launch
+      --prompt-file` を使い、Linux・macOS では本文を、改行を引数で渡せない Windows ではファイルを読むよう求める 1 行を渡す。渡す本文は、`config scaffold`
+      が追加する両スクリプトでは `.specdojo/antigravity/orchestrator.md`、SpecDojo 本体のプロジェクトリポジトリ（specdojo-specdojo）に手で書いた `orch:agy`
+      では正本の `.agents/specdojo-orchestrator.agent.md` とする。本体のプロジェクトリポジトリに `orch:agy-neon` はない。
     quote: 対話型オーケストレーターはファイル定義 agent ではなく
     message: 対話型の npm script、モデル、指示本文の渡し方、本体リポジトリとの差は `sysd-orchestrator-agent-settings` に同じ内容があるため、同書への参照に置き換えられる。
     message_ja: 対話型の npm script、モデル、指示本文の渡し方、本体リポジトリとの差は `sysd-orchestrator-agent-settings` に同じ内容があるため、同書への参照に置き換えられる。
@@ -291,7 +293,7 @@ findings:
     rule: vp-dev-implementation-readiness
     line: 12
     anchor: "- 自動選択の評価が完了するまでは codex / claude より低い `priority` を設定し、主に by-name と `--executor-by` / `--reporter-by` で使う。"
-    quote: codex / claude より低い `priority` を設定し
+    quote: より低い `priority` を設定し
     message: >-
       「低い `priority`」が数値の大小のどちらを指すか不明で、member 表にも値がない。配布 template では codex 1・claude 2 に対し Antigravity は 4〜5
       であり、数値を小さく設定する誤りを防ぐため、値の向きと設定値を示す必要がある。
@@ -305,7 +307,7 @@ findings:
     rule: vp-dev-testability
     line: 106
     anchor: 1. schema と catalog の検証が成功する。
-    quote: schema と catalog の検証が成功する
+    quote: schema と catalog の検証が成功する。
     message: schema・catalog の検証と、後続の dry-run の確認に実行コマンドが示されず、設定変更後に何を流せばよいか本文から分からない。コマンドまたは hub の検証手順への参照を加える必要がある。
     message_ja: schema・catalog の検証と、後続の dry-run の確認に実行コマンドが示されず、設定変更後に何を流せばよいか本文から分からない。コマンドまたは hub の検証手順への参照を加える必要がある。
     cause:
@@ -319,7 +321,7 @@ findings:
       FAQ](https://antigravity.google/docs/faq)（2026-12-04 確認）は、利用者自身のログインで改変していない公式 CLI の `agy -p` を使い、別の harness から
       tool・subagent として呼ぶことを認めています。資格情報・利用権の第三者ソフト内での直接利用、runtime の改変・迂回、外部 agent loop 向けの生のモデル proxy
       化、利用権の共有・プール・転売は禁止されています。
-    quote: 利用者自身のログインで改変していない公式 CLI を起動する方式で復元する
+    quote: 利用者自身のログインで改変していない公式 CLI を起動する
     message: 非対話 pipeline という目的は示されているが、Antigravity を採用する業務要件、その出典、設計方針との対応が記載されていない。
     message_ja: 非対話 pipeline という目的は示されているが、Antigravity を採用する業務要件、その出典、設計方針との対応が記載されていない。
     cause:
@@ -329,7 +331,7 @@ findings:
     rule: vp-qe-verifiability
     line: 110
     anchor: 5. 実タスクでは executor evidence、親 runner 検証、reporter、統合までを確認する。
-    quote: 実タスクでは executor evidence
+    quote: reporter、統合までを確認する。
     message: 「統合までを確認する」だけでは期待する状態や必要証跡が定まらないため、各 stage の成功状態、evidence、統合結果の判定条件を明示する必要がある。
     message_ja: 「統合までを確認する」だけでは期待する状態や必要証跡が定まらないため、各 stage の成功状態、evidence、統合結果の判定条件を明示する必要がある。
     cause:
@@ -357,7 +359,7 @@ findings:
     anchor: >-
       CLI の更新は [[opr-agent-cli-update|外部エージェントCLI更新]]、block 後の再開は [[specdojo:exec-operation-guide|exec運用ガイド]]、設計全体の所在は
       [[sysd-index|システム設計索引]] を参照する。
-    quote: CLI の更新は [[opr-agent-cli-update
+    quote: 設計全体の所在は [[sysd-index|システム設計索引]] を参照する
     message: >-
       関連文書に横断ルール `sysd-cross-cutting-policy` と重要フロー `sysd-critical-flows` への導線がなく、保護・利用制限の設計が従う Rule ID
       も示されていないため、rulebook の「検証観点・関連文書」の要件を満たしていない。
@@ -382,7 +384,7 @@ findings:
       local config の変更を block する。それ以外の Git metadata への command での書き込みと agy の `--sandbox` で書ける範囲は、実機確認の申し送りに含める。独自の `ask`
       に一致するコマンドは headless で引き続き拒否されるため、止まる場合は利用者が独自ルールとグローバル設定を確認する。この形の動作は agy 1.5.24 を対象とする（1.5.24 では `git branch` が
       allow に無いだけで作業全体が打ち切られた）。
-    quote: command の経路は `write_file` の deny を通らない
+    quote: command の経路は `write_file` の deny を通らない。
     message: >-
       一つの段落に deny の対象、前方一致の限界、runner を境界とする判断、実機の結果、申し送り、`ask` の扱い、対象版が連続し、最も重要な「境界は runner
       の検査」という判断が埋もれている。論点ごとに段落か箇条書きへ分ける必要がある。
@@ -393,19 +395,30 @@ findings:
       type: document
   - id: F020
     severity: minor
+    rule: vp-ux-user-flow
+    line: 92
+    anchor: "### 6.1. 既存利用者の移行"
+    quote: 既存利用者の移行
+    message: 既存利用者の移行は起動コマンド、member の mode、npm script にも及ぶのに「権限と保護境界」の小節に置かれ、目次から移行手順を探しにくいため、独立した章にする必要がある。
+    message_ja: 既存利用者の移行は起動コマンド、member の mode、npm script にも及ぶのに「権限と保護境界」の小節に置かれ、目次から移行手順を探しにくいため、独立した章にする必要がある。
+    cause:
+      type: document
+  - id: F021
+    severity: minor
     rule: vp-ux-language-consistency
     line: 58
     anchor: >-
       対話型オーケストレーターはファイル定義 agent ではなく、`npm run orch:agy` が `gemini-pro-orchestrator`、`npm run orch:agy-neon` が
-      `gemini-pro-orchestrator-neon` を指定し、指示本文を `-i` で渡して起動する。渡す本文は、`config scaffold` が追加する両スクリプトでは
-      `.specdojo/antigravity/orchestrator.md`、SpecDojo 本体のプロジェクトリポジトリ（specdojo-specdojo）に手で書いた `orch:agy` では正本の
-      `.agents/specdojo-orchestrator.agent.md` とする。本体のプロジェクトリポジトリに `orch:agy-neon` はない。
-    quote: 対話型オーケストレーターはファイル定義 agent ではなく
+      `gemini-pro-orchestrator-neon` を指定し、指示を `-i` で渡して起動する。`config scaffold` が追加するスクリプトは `orchestrator launch
+      --prompt-file` を使い、Linux・macOS では本文を、改行を引数で渡せない Windows ではファイルを読むよう求める 1 行を渡す。渡す本文は、`config scaffold`
+      が追加する両スクリプトでは `.specdojo/antigravity/orchestrator.md`、SpecDojo 本体のプロジェクトリポジトリ（specdojo-specdojo）に手で書いた `orch:agy`
+      では正本の `.agents/specdojo-orchestrator.agent.md` とする。本体のプロジェクトリポジトリに `orch:agy-neon` はない。
+    quote: ファイル定義 agent ではなく
     message: 「ファイル定義 agent」を公式用語の custom agent に改め、SpecDojo member、primary agent、subagent の違いと対応関係を定義する必要がある。
     message_ja: 「ファイル定義 agent」を公式用語の custom agent に改め、SpecDojo member、primary agent、subagent の違いと対応関係を定義する必要がある。
     cause:
       type: document
-  - id: F021
+  - id: F022
     severity: minor
     rule: vp-ops-release-readiness
     line: 118
@@ -415,7 +428,7 @@ findings:
     message_ja: 実機確認の項目に実施済み・未実施の区別と記録先の個票がなく、本文中の agy 1.5.24 で確認済みの内容との関係も分からないため、運用適用の前に何が残るか判断できない。
     cause:
       type: document
-  - id: F022
+  - id: F023
     severity: major
     rule: vp-qe-config-validity
     line: 88
@@ -426,19 +439,21 @@ findings:
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 previous_findings:
-  shown: 20
-  restated: 20
+  shown: 21
+  restated: 21
   dropped: 0
 done_criteria:
-  satisfied: 4
+  satisfied: 3
   total: 5
   unsatisfied:
     DC-001:
       - BA
+    DC-002:
+      - PO
   detail_ref: sysd-antigravity-agent-settings-grade-criteria
 size_metrics:
-  characters: 10635
+  characters: 10760
   previous_characters: 10635
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 871
   operations_ratio: 0.08

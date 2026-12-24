@@ -6,16 +6,17 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-22T00:15:44.616Z"
-graded_by: opus-review-executor
+graded_at: "2026-12-24T12:41:44.576Z"
+graded_by: sonnet-review-executor
 content_hash: a4da92574f995fc5d3db6cff9246bd8927189c923a1d8bbe2030409c875db50b
 source_hashes:
   catalog-entry: c9f6d568edf6e8af0cb4c797da6d3e68b9c0110e77b8d591221a1fa24d4b917d
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -120,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 14
+  minor: 15
   note: 0
 findings:
   - id: F001
@@ -159,7 +160,7 @@ findings:
     anchor: >-
       Job 自体は `task.review` を宣言し、個別項目の統合に加えて朝報告と派生 issue を外側の Job review でも確認してから統合する。routine は時刻だけを担当し、保護された `enabled`
       の変更は人が行う。
-    quote: 個別項目の統合に加えて朝報告と派生 issue を外側の Job review でも確認してから統合する
+    quote: 朝報告と派生 issue を外側の Job review でも確認してから統合する
     message: >-
       本書は夜間実行の朝報告を外側の Job review で確認してから「統合する」とするが、`specdojo:routine-operation-guide` は `night-orchestrator` の報告を
       `.gitignore` で外して手元に残すとし、`src/shared/specdojo-gitignore.ts` も `reports/night-orchestrator/` を除外しているため、統合の対象は派生
@@ -215,7 +216,7 @@ findings:
       見張りは Job を通さず、routine `rtn-exec-watch-scan` の `action.kind: specdojo` から `orchestrator watch-scan` を直接呼ぶ。Job
       はプロジェクト実行ロックを待つため、夜間の run の間に止まったものを見つけられない。見張りそのものは読み取りと、見張りの記録・朝報告の書き込みだけを行い、登録簿・worktree
       を変えない。この境界により実行ロックを取らずに並行して動ける。
-    quote: 見張りは Job を通さず、routine `rtn-exec-watch-scan` の
+    quote: 見張りは Job を通さず、routine `rtn-exec-watch-scan`
     message: >-
       見張りは Job を通さないと明記しながら Job のユースケースとして検知・手当て・共存・診断まで設計しているため、`sysd-exec-watch` のような別の設計へ分ける候補とし、分ける場合は `sysd-index`
       と `dct-system-design.yaml` への登録、本書からの参照への置き換えが必要になる。
@@ -247,7 +248,7 @@ findings:
     rule: vp-dev-testability
     line: 371
     anchor: Job DefinitionとRunは`job validate`とschemaで検証する。設計制約ごとの検証先は次のとおりとし、該当ケースの成功を合格とする。
-    quote: Job DefinitionとRunは`job validate`とschemaで検証する
+    quote: Job DefinitionとRunは`job validate`とschemaで検証する。
     message: "`job validate` とテストファイルは示されているが、単体テストと統合テストを実行するコマンドがないため、実行コマンドか、それを示す `sysd-index` の該当箇所への参照を添える必要がある。"
     message_ja: "`job validate` とテストファイルは示されているが、単体テストと統合テストを実行するコマンドがないため、実行コマンドか、それを示す `sysd-index` の該当箇所への参照を添える必要がある。"
     cause:
@@ -324,7 +325,7 @@ findings:
     rule: vp-ux-language-consistency
     line: 220
     anchor: 現行routineの`interval`は「前回実行からの経過時間」であり、毎週金曜日などの暦上の予定を表せない。Job連携時には`cron`と`timezone`を追加し、既存`interval`を後方互換として維持する。
-    quote: Job連携時には`cron`と`timezone`を追加し
+    quote: 現行routineの`interval`は「前回実行からの経過時間」であり
     message: >-
       ファイル名の「案を基本とする」などは解消したが、「現行routineの`interval`は…表せない」「Job連携時には…追加し」と cron が未対応に読め、cron
       を実装済みとする「現在の実装境界」と時制が合わないため、現行仕様の表現へ直す必要がある。
@@ -333,9 +334,27 @@ findings:
       を実装済みとする「現在の実装境界」と時制が合わないため、現行仕様の表現へ直す必要がある。
     cause:
       type: document
+  - id: F015
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 218
+    anchor: >-
+      出力に LLM の判断を含み統合前レビューが必要な場合は、Job の `task.review` で宣言する。routine action の `commit` は互換のために残すもので、新たには使わず、Job に宣言があれば
+      `commit` の値によらず宣言を優先する。precondition が skip した場合は空の exec branch を残さず撤去する。routine の `last_result` は、統合まで完了した
+      `succeeded` Run を `success`、統合まで完了した `partial` Run を `partial`、waiting になった Run を `failure` として記録し、`last_reason` と
+      `routine-runs.jsonl` の `reason` に待機理由を残す。
+    quote: waiting になった Run を `failure` として記録し
+    message: >-
+      「waiting になった Run」の `waiting` は、「job run」に列挙した Run の状態にも手順13にも定義がなく、Run の状態と読み違えるため、review の結果で統合せず worktree
+      を保持した場合を指すと分かる表現へ直すか、手順13で定義する必要がある。
+    message_ja: >-
+      「waiting になった Run」の `waiting` は、「job run」に列挙した Run の状態にも手順13にも定義がなく、Run の状態と読み違えるため、review の結果で統合せず worktree
+      を保持した場合を指すと分かる表現へ直すか、手順13で定義する必要がある。
+    cause:
+      type: document
 previous_findings:
-  shown: 13
-  restated: 10
+  shown: 14
+  restated: 14
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -343,18 +362,18 @@ done_criteria:
   detail_ref: sysd-job-execution-grade-criteria
 size_metrics:
   characters: 18113
-  previous_characters: 18195
+  previous_characters: 18113
   growth_ratio: 1
   operations_characters: 1573
   operations_ratio: 0.09
 evidence_baseline:
-  recorded_at: "2026-12-22T00:15:44.616Z"
+  recorded_at: "2026-12-24T12:41:44.576Z"
   method: grade
-  run_id: deliv-r6-1222
-  by: opus-review-executor
+  run_id: regrade-1224d-01
+  by: sonnet-review-executor
   content_hash: a4da92574f995fc5d3db6cff9246bd8927189c923a1d8bbe2030409c875db50b
   refs:
     - path: cli:src/job/job.ts
-      hash: 3850c72a831ad47888491c5b5a607c15420542e482b82d500c818e1489f01f81
+      hash: a9af67d4c60b4a8c15d46b6b32c94e2caacfae35c7bbb8d305835b779a1b6daf
     - path: cli:src/routine/routine.ts
-      hash: 7c94eb8709977b3b756f69bd8c147baa0401b5ba67091941883b206d517017fd
+      hash: 4bfdde4541269853fef117b3c556c32e7c6c38ad4eacbb192efaa49510f17aae

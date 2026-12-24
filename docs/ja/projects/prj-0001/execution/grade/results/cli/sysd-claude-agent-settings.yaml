@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-claude-agent-settin
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 90
-graded_at: "2026-12-23T19:39:10.953Z"
+score: 88
+graded_at: "2026-12-24T12:38:52.378Z"
 graded_by: sonnet-review-executor
 content_hash: c808dcaa582f30a38ba7c8fcf032ddc3d8c3628854a7bcc4ffdb421ca7affbc2
 source_hashes:
   catalog-entry: 22480bf5f7f04e6ffb7cd6b5f572e1c3e560402d90a380ecd33a0d2234947162
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -35,7 +36,7 @@ categories:
   implementation:
     score: 75
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -83,8 +84,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-done-criteria:
     level: 4
     score: 100
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 12
+  minor: 15
   note: 0
 findings:
   - id: F001
@@ -169,22 +170,40 @@ findings:
       type: document
   - id: F004
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 236
+    anchor: >-
+      worktree のライフサイクル、配置、ブランチ名、イベントファイル名は親設計に従う。edit executor の並列実行では worktree を使用し、成果物を変更しない review executor /
+      reporter では不要とする。
+    quote: 配置、ブランチ名、イベントファイル名は親設計に従う
+    message: >-
+      本書は worktree の「配置、ブランチ名、イベントファイル名」と、失敗処理の「グローバル既定 / provider
+      別上書きの2層構造」（「`.specdojo/exec-defaults.yaml`」節）を親設計に従うとするが、`sysd-agent-settings`
+      にはこれらの定めがない。実際に定めている横断ルールやガイドへ参照先を直す必要がある。
+    message_ja: >-
+      本書は worktree の「配置、ブランチ名、イベントファイル名」と、失敗処理の「グローバル既定 / provider
+      別上書きの2層構造」（「`.specdojo/exec-defaults.yaml`」節）を親設計に従うとするが、`sysd-agent-settings`
+      にはこれらの定めがない。実際に定めている横断ルールやガイドへ参照先を直す必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 143
     anchor: "### 8.5. エージェント一覧"
-    quote: 8.5. エージェント一覧
+    quote: "### 8.5. エージェント一覧"
     message: 「エージェント一覧」の表は、直前の3節が述べる tools、stage_role、用途と Edit/Write の有無を再掲している。表へ集約して各節は設定ファイルと例外だけにするか、表を削っても判断情報は失われない。
     message_ja: 「エージェント一覧」の表は、直前の3節が述べる tools、stage_role、用途と Edit/Write の有無を再掲している。表へ集約して各節は設定ファイルと例外だけにするか、表を削っても判断情報は失われない。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 96
     anchor: >-
       - **エージェント固有の指示**: 役割ごとのツールと最小実行契約は `.claude/agents/*.md` に置く。モデルは agent member に置き、対象成果物、owner 観点、検証、終了条件は edit /
       review plan に置いて重複記載しない。
-    quote: モデルは agent member に置き、対象成果物
+    quote: モデルは agent member に置き
     message: >-
       「モデルは agent 定義でなく member に置く」という同じ判断を、「設計方針」「モデル選択」「`CLAUDE.md` 設計」「frontmatter
       フィールド一覧」などで言い直している。「モデル選択」を正とし、ほかは削るか参照にまとめても判断情報は失われない。
@@ -193,7 +212,23 @@ findings:
       フィールド一覧」などで言い直している。「モデル選択」を正とし、ほかは削るか参照にまとめても判断情報は失われない。
     cause:
       type: document
-  - id: F006
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 220
+    anchor: >-
+      `claude auth status` で認証状態は JSON で取得できるが、provider quota の残量、session limit、reset 時刻を返す共通 CLI は前提にしない。残量や reset 時刻は
+      `claude /usage` / `/status` で人が確認する補助情報とし、自動制御は error message と exit code に基づく正規化で行う。
+    quote: provider quota の残量、session limit、reset 時刻を返す共通 CLI は前提にしない
+    message: >-
+      provider quota の残量や reset
+      時刻を取得する手段を前提にしないという判断を、「設計方針」、制限の表の後、「バックグラウンドセッションによる並列実行」で言い直している。制限の表の後にまとめ、ほかは削っても判断情報は失われない。
+    message_ja: >-
+      provider quota の残量や reset
+      時刻を取得する手段を前提にしないという判断を、「設計方針」、制限の表の後、「バックグラウンドセッションによる並列実行」で言い直している。制限の表の後にまとめ、ほかは削っても判断情報は失われない。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 218
@@ -209,14 +244,14 @@ findings:
       limit」がない。既存の語句を含まない週次上限の通知は制限と検出されず、通常の失敗になる。検出パターンを足すか、未対応と明記する必要がある。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 217
     anchor: >-
       | 5時間枠（session）  | 最初のメッセージからのローリング枠。stderr に reset 時刻を含む | 時間       | `session_limit`   | run 内で待たない。別候補が無ければ
       block し、読み取った reset 時刻で再開 |
-    quote: run 内で待たない。別候補が無ければ block し
+    quote: 最初のメッセージからのローリング枠
     message: >-
       `session_limit` は「run 内で待たない」と言い切るが、agent を指名した実行で rate limit の扱いを `wait` にすると、`src/exec/run/agent.ts` は
       `max_wait_seconds` を上限に reset まで run 内で待つ。自動選択の場合の扱いであることと、指名時の例外を示す必要がある。
@@ -225,17 +260,31 @@ findings:
       `max_wait_seconds` を上限に reset まで run 内で待つ。自動選択の場合の扱いであることと、指名時の例外を示す必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-dev-change-impact
     line: 82
     anchor: エイリアスの解決先は Claude Code 側で決まるため、モデル更新時も名簿と agent 定義を変えなくてよい。版を固定する場合だけフルモデル ID を書く。
-    quote: モデル更新時も名簿と agent 定義を変えなくてよい
+    quote: エイリアスの解決先は Claude Code 側で決まる
     message: エイリアスの解決先が変わっても名簿を変えなくてよいという利点だけを述べ、出力品質や料金が予告なく変わる影響と、フルモデル ID で版を固定すべき条件を示していない。
     message_ja: エイリアスの解決先が変わっても名簿を変えなくてよいという利点だけを述べ、出力品質や料金が予告なく変わる影響と、フルモデル ID で版を固定すべき条件を示していない。
     cause:
       type: document
-  - id: F009
+  - id: F011
+    severity: minor
+    rule: vp-dev-testability
+    line: 245
+    anchor: "| 制限の検出         | `tests/src/exec/limit.test.ts`。通常の失敗を制限と扱わず、kind と reset 時刻を読み取る                      |"
+    quote: 通常の失敗を制限と扱わず、kind と reset 時刻を読み取る
+    message: >-
+      「制限の検出」は `limit.test.ts` で「通常の失敗を制限と扱わず」を確認するとしているが、制限かどうかを判定する `isRateLimitError` のテストは
+      `tests/src/exec/run/run.test.ts` にある。`limit.test.ts` だけでは期待結果を確認できないため、検証先に追加する必要がある。
+    message_ja: >-
+      「制限の検出」は `limit.test.ts` で「通常の失敗を制限と扱わず」を確認するとしているが、制限かどうかを判定する `isRateLimitError` のテストは
+      `tests/src/exec/run/run.test.ts` にある。`limit.test.ts` だけでは期待結果を確認できないため、検証先に追加する必要がある。
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-qe-verifiability
     line: 244
@@ -249,7 +298,7 @@ findings:
       の読み取り限定といった権限境界の合否条件がない。同テストには該当ケースがあるため、期待結果に加える必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 3
@@ -259,12 +308,12 @@ findings:
     message_ja: "`sysd-rulebook` の本文要件は子設計にも「目的・適用範囲」として対象、対象外、利用者を求めるが、本書は対象の一文だけで、対象外と利用者の記載が欠けている。"
     cause:
       type: document
-  - id: F011
+  - id: F014
     severity: minor
     rule: vp-ux-user-flow
     line: 209
     anchor: "実際のファイル: [exec-defaults.yaml](../../../../.specdojo/exec-defaults.yaml)"
-    quote: "[exec-defaults.yaml](../../../../.specdojo/exec-defaults.yaml)"
+    quote: "実際のファイル: [exec-defaults.yaml]"
     message: >-
       `exec-defaults.yaml` への相対リンクは本書のあるリポジトリの `.specdojo/` を指すが、そこに該当ファイルはなく、読者は実物へ到達できない。配布元の
       `templates/init-exec-defaults.yaml` を参照するか、利用先リポジトリのパスとしてインラインコードで示す必要がある。
@@ -273,7 +322,7 @@ findings:
       `templates/init-exec-defaults.yaml` を参照するか、利用先リポジトリのパスとしてインラインコードで示す必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F015
     severity: minor
     rule: vp-ux-user-flow
     line: 121
@@ -288,8 +337,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 10
-  restated: 10
+  shown: 12
+  restated: 12
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -302,9 +351,9 @@ size_metrics:
   operations_characters: 575
   operations_ratio: 0.05
 evidence_baseline:
-  recorded_at: "2026-12-23T19:39:10.953Z"
+  recorded_at: "2026-12-24T12:38:52.378Z"
   method: grade
-  run_id: regrade-1224
+  run_id: regrade-1224d-01
   by: sonnet-review-executor
   content_hash: c808dcaa582f30a38ba7c8fcf032ddc3d8c3628854a7bcc4ffdb421ca7affbc2
   refs:

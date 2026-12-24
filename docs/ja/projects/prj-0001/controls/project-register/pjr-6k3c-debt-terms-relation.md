@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -40,16 +40,22 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 出典の原文を読み、言葉の違いを確かめる | DEV  | open | -    |
-| 2   | 日本語版に追記する                     | DEV  | open | -    |
-| 3   | 英語版を合わせる                       | DEV  | open | -    |
+| No  | 作業                                   | 担当 | 状態 | メモ                                                                                    |
+| --- | -------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------- |
+| 1   | 出典の原文を読み、言葉の違いを確かめる | DEV  | done | 「入力」にある、オーケストレーターが原文から取得した引用で確かめた。Storey は要旨の範囲 |
+| 2   | 日本語版に追記する                     | DEV  | done | `近い言葉との関係` の節を追加                                                           |
+| 3   | 英語版を合わせる                       | DEV  | done | 同じ節を追加し、`translated_from` を更新                                                |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli:docs/ja/specdojo/philosophy/specdojo-philosophy.md` の理解の負債の章に `近い言葉との関係` の節を足した。`cognitive debt` はほぼ同じ問題を指す近い言葉、`intent debt` は理解の負債に含まれる部分として書き、出典 2 件の URL を添えた。後ろの `典型的な誤り` は節番号だけを繰り下げた。
+- 既存の `近い概念との関係` は CSpE と分野・手法を比べる節なので、負債の言葉は理解の負債の章に置いた。
+- `cli:docs/en/specdojo/philosophy/specdojo-philosophy.md` に同じ節を足し、`translated_from` の `source_hash` を今の日本語版に合わせた。`date` は更新日と同じ 2026-12-24 のため値は変わらない。
+- 理解の負債の定義の文、`comprehension debt` の訳語、README は変えていない。
+- 出典の説明は「入力」の引用の範囲だけで書いた。executor は web の原文を読んでいない。Storey の説明が論文の要旨によることは、両言語版に明記した。
+- 残課題: なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-philosophy|SpecDojo の考え方]]
+- [[specdojo:translation-standard|翻訳標準]]

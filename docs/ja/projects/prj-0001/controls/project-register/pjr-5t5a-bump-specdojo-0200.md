@@ -43,7 +43,16 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容（2026-12-24）
+
+- 版を specdojo 0.20.0、docs-lint 0.9.0、docs-site 0.13.0 に上げ、未編集の配布の写し 23 件と `.specdojo/host/devcontainer-tmux.sh`（違いはコメントだけ）を取り込んだ。
+- indie の承認を得て、`905a350af` を `project/prj-0001/develop` へ取り込んだ（`3ab3baaa3`）。
+- `.devcontainer/devcontainer.json` は、独自の構成のため残すという 2026-12-23 の indie の決定に従い、変えていない。`doctor` は配布元が変わったことを知らせ続けるため、次に `update --files-only` を端末で流すときに、残す理由を記録し直す。
+
+### 検証結果
+
+- `lint:md`・`lint:fm`・`exec validate`・文書サイトの組み立て（projects の範囲）が通った。`doctor` で足りない前提は無い。
+- `npm audit` の指摘は 18 件（critical 1 件は vitepress の `vite`）で、上げる前と同じである。
 
 ## 6. 関連ドキュメント
 

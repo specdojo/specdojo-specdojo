@@ -5,20 +5,21 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/sld-spec
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-22T02:40:46.219Z"
-graded_by: sol-review-executor
+score: 95
+graded_at: "2026-12-24T12:00:48.456Z"
+graded_by: sonnet-review-executor
 content_hash: f10f20b2e48fe7a5cce599469afff6eab8300604f10a5608b6013565f06e6aff
 source_hashes:
   catalog-entry: 24d5d3d22886ef0051bbbe870f9b9921764a91e5591271573c6daa1866c984ca
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cdsd-execution: 5c9beb765e4e6b67e1d5517b9f0eb9be363b0d9812924b49027f955f6759d0c5
   dependency:cdsd-planning: 9bc6977fb7e0e2cd0020c744f1ecb56aeefe6f823b8c1185706ecb77dc6f7846
   dependency:cdsd-sharing: 10d0bf83dfbebde349502c02d5cef6786b9ba18799cd93cf20b569e2b00bea76
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: a36c02e16d8d5ca4e7fedf8d7cd1c538978f18043fe8c65ff5edd52f718a38eb
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -27,7 +28,7 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   consistency:
     score: 88
   architecture:
@@ -37,7 +38,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -61,8 +62,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -91,8 +92,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -123,10 +124,22 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
-  note: 0
+  minor: 9
+  note: 1
 findings:
   - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 52
+    anchor: >-
+      - job run の旧配置（`execution/jobs/runs/<run-id>.json`）: ここに記録がある Run は、続きの試行も同じファイルへ書くため `削除不可`。新規の Run は
+      `execution/runs/job/` に置く。
+    quote: ここに記録がある Run は、続きの試行も同じファイルへ書くため
+    message: 旧配置の補足3件は削除可否だけで、Git で共有するか・寿命が書かれていない。一覧の行にするか、共有と寿命は現行の対応する行に従うと明記する。
+    message_ja: 旧配置の補足3件は削除可否だけで、Git で共有するか・寿命が書かれていない。一覧の行にするか、共有と寿命は現行の対応する行に従うと明記する。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 73
@@ -136,7 +149,7 @@ findings:
       で削除する                                                                                                                                       
       | 実行中タスク、再開予定（`incomplete` / `failed`）のタスクの worktree を無断で `rm -rf` してはならない。worktree の削除と同時に未統合の `branch-only` の
       exec branch を削除してはならない（プロダクト側の PR 作業を終えてから退避・削除する）。判断不能時は PM・PO へ確認する |
-    quote: "`<worktree_base>` 配下にタスクの worktree が残存している"
+    quote: "`--resume` で再開予定の失敗・中断タスクでなければ"
     message: >-
       実行中・再開予定の worktree を消さないことと、`branch-only` の exec branch を消さないことは、一覧の worktree の行の削除条件と重なる。rulebook
       も削除前の条件を一覧以外で言い直すことを禁じているため、一覧への参照に置き換え、確認コマンドと連絡先だけを残す。
@@ -145,7 +158,29 @@ findings:
       も削除前の条件を一覧以外で言い直すことを禁じているため、一覧への参照に置き換え、確認コマンドと連絡先だけを残す。
     cause:
       type: document
-  - id: F002
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 64
+    anchor: "| `条件付き削除可` | 一覧に記載した前提条件（プロセス非稼働、統合済みまたは破棄合意済み、再開予定なし）をすべて確認できた場合に限り削除する。確認できない場合は残す |"
+    quote: 一覧に記載した前提条件（プロセス非稼働、統合済みまたは破棄合意済み
+    message: 区分の判断規則の表が、前提条件（プロセス非稼働、統合済みまたは破棄合意済み、再開予定なし）を一覧から言い直している。「一覧の条件をすべて確認できた場合に限り削除し、確認できなければ残す」に縮める。
+    message_ja: 区分の判断規則の表が、前提条件（プロセス非稼働、統合済みまたは破棄合意済み、再開予定なし）を一覧から言い直している。「一覧の条件をすべて確認できた場合に限り削除し、確認できなければ残す」に縮める。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 7
+    anchor: >-
+      保管場所の区分と共有制御（Git 追跡・`.gitignore`・端末ローカル分離・worktree
+      分離）が実装の配置と一致しているか、概念データストア定義（CDSD）で定義された管理単位の保管先が漏れなく網羅されているかを確認する。運用・保守・障害対応時に「消してよい場所」と「残すべき場所」を判断する基準としても利用する。
+    quote: 実装の配置と一致しているか、概念データストア定義
+    message: 概要の「実装の配置と一致しているか、網羅されているかを確認する」は、「検証手順と受入条件」の表と同じ内容である。削って、誰がどの判断に使うかの文だけを残す。
+    message_ja: 概要の「実装の配置と一致しているか、網羅されているかを確認する」は、「検証手順と受入条件」の表と同じ内容である。削って、誰がどの判断に使うかの文だけを残す。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -156,22 +191,61 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:sld-sample）の 2.34 倍（15,088 字、sample は 6,435 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F003
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 53
+    anchor: "- 定期処理状態の旧配置（`routines/generated/`）: 端末状態ディレクトリへの移行完了後に整理（削除）可。"
+    quote: 端末状態ディレクトリへの移行完了後に整理（削除）可
+    message: >-
+      旧配置 `routines/generated/` を消せる「移行完了」の判定方法がない。端末状態ディレクトリに `routine-state.json` と `routine-runs.jsonl`
+      があることの確認など、判定条件を書く。
+    message_ja: >-
+      旧配置 `routines/generated/` を消せる「移行完了」の判定方法がない。端末状態ディレクトリに `routine-state.json` と `routine-runs.jsonl`
+      があることの確認など、判定条件を書く。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 101
+    anchor: >-
+      | 削除可否と復旧判断の実効性        |
+      「保管場所一覧」と「削除・退避・復旧の判断基準」を用い、日常運用で遭遇する領域（正本・履歴・派生ビュー・ロック・端末状態・worktree・`tmp/`）の扱いを判定する                                              
+      |
+      運用者が消してよい場所と残すべき場所、削除前の確認条件、削除後の再生成・復旧手段を迷わず判断できること                                                                                                
+      |
+    quote: 削除後の再生成・復旧手段を迷わず判断できること
+    message: 合格条件の「迷わず判断できること」は判定者によって結果が変わる。確かめる場面（残ったロック、`generated/` の清掃、worktree の残存など）と、期待する答えを示す。
+    message_ja: 合格条件の「迷わず判断できること」は判定者によって結果が変わる。確かめる場面（残ったロック、`generated/` の清掃、worktree の残存など）と、期待する答えを示す。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 67
     anchor: "### 3.2. 場面別の対処と禁止操作"
-    quote: "### 3.2. 場面別の対処と禁止操作"
+    quote: 3.2. 場面別の対処と禁止操作
     message: rulebook が場面別の対処に挙げる誤削除、消失・破損、容量逼迫の場面がない。Git から復元できない定期処理状態・job run・見張りの記録を失ったときの確認、対処、連絡先を足す。
     message_ja: rulebook が場面別の対処に挙げる誤削除、消失・破損、容量逼迫の場面がない。Git から復元できない定期処理状態・job run・見張りの記録を失ったときの確認、対処、連絡先を足す。
     cause:
       type: document
-  - id: F004
+  - id: F009
+    severity: note
+    rule: vp-qe-omissions-consistency
+    line: 80
+    anchor: "`depends_on` の各概念データストア定義（CDSD）の管理単位と、実装モジュール・設定ファイルの対応は次のとおりである。"
+    quote: の各概念データストア定義（CDSD）の管理単位と
+    message: 対応表は CDSD の管理単位との対応だけで、rulebook が求める隣接仕様との分担（意味や更新責務は CDSD、置き場所は本書）が読み取れない。表の前の文に分担を一文で足すとよい。
+    message_ja: 対応表は CDSD の管理単位との対応だけで、rulebook が求める隣接仕様との分担（意味や更新責務は CDSD、置き場所は本書）が読み取れない。表の前の文に分担を一文で足すとよい。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ops-operability
     line: 67
     anchor: "### 3.2. 場面別の対処と禁止操作"
-    quote: "### 3.2. 場面別の対処と禁止操作"
+    quote: 3.2. 場面別の対処と禁止操作
     message: >-
       定期処理状態・job
       run・見張りの記録はGitから復元できないと一覧にあるが、消失・破損後に実行を継続してよいか、何を照合し、誰が再開を判断するかが場面別の表にない。重複実行や見張りの意図しない再開を防ぐため、停止・確認・連絡と、復旧できない場合の保留方針を追記する。
@@ -181,8 +255,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 2
+  shown: 3
+  restated: 3
   dropped: 0
 done_criteria:
   satisfied: 3
@@ -193,15 +267,15 @@ size_metrics:
   sample: specdojo:sld-sample
   sample_characters: 6435
   sample_ratio: 2.34
-  previous_characters: 14716
-  growth_ratio: 1.03
+  previous_characters: 15088
+  growth_ratio: 1
   operations_characters: 1105
   operations_ratio: 0.07
 evidence_baseline:
-  recorded_at: "2026-12-22T02:40:46.219Z"
+  recorded_at: "2026-12-24T12:00:48.456Z"
   method: grade
-  run_id: deliv-r7-1222
-  by: sol-review-executor
+  run_id: regrade-1224d-00
+  by: sonnet-review-executor
   content_hash: f10f20b2e48fe7a5cce599469afff6eab8300604f10a5608b6013565f06e6aff
   refs:
     - path: cli:src/shared/run-records.ts

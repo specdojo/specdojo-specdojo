@@ -5,25 +5,26 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-r
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 87
-graded_at: "2026-12-23T18:51:08.546Z"
+score: 85
+graded_at: "2026-12-24T11:51:11.861Z"
 graded_by: sonnet-review-executor
 content_hash: 40bec914234190dff769c9d371e967c94d27b11f89c3faea79ffa42a9898f031
 source_hashes:
   catalog-entry: 0e1f4a3177c11b70bfec98b5d51e331c24ec038951b4b0f712de8e60efb4a995
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cdfd-overview: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 7ccbac43e7a4e8f3ece027fdb1ec8b1c6c89a22b966aa6821569374e65ea1408
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
-    score: 100
+    score: 83
   business:
     score: 92
   consistency:
@@ -41,8 +42,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -50,11 +51,11 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-business-value:
     level: 4
     score: 100
@@ -121,43 +122,82 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 19
+  minor: 24
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 129
-    anchor: 'routine_def -> routine: "周期・条件・対象 Job・取りこぼしの扱い" { class: flow_routine }'
-    quote: 周期・条件・対象 Job・取りこぼしの扱い
+    rule: vp-po-decision-readiness
+    line: 368
+    anchor: >-
+      register 系・schedule 系は要求先の境界だけを描き、その内部は [[cdfd-uc-register|register 系の CDFD]]・[[cdfd-uc-schedule|schedule 系の
+      CDFD]] に委ねる。評価・完了は要求がある場合だけ実行サイクルの中で行い、内部は [[cdfd-exec-cycle|実行サイクル]] 第 3.4 節・第 5〜6 章・第 8.1 節を参照する。直接操作の段は job run
+      を作らず、操作結果をその段の結果とする。routine 系は返された結果から busy の流し直し待ちを判定する（[[cdfd-routine|routine 系のプロセスグループ別 CDFD]] の `E-05-05`）。
+    quote: 結果から busy の流し直し待ちを判定する
     message: >-
-      前回の停止・再開時の外部動作と権限境界の欠落は第5.4節で解消しています。現在残る別の軽微な不足は、23・41行では段の対象を「Job または操作」とする一方、第5.1節の説明と定義の書き込みが対象 Job
-      だけになっている点です。Job を使わず操作を直接要求する定期実行も定義できることを、定義の流れに示してください。
+      lease を取る定義では busy でスキップした回を流し直さない現行動作が STSD の M-04 として未決ですが、本書は流し直し待ちを判定するとだけ述べ第6章も M-01〜M-03 しか挙げないため、M-04
+      が未決であることを参照で示してください。
     message_ja: >-
-      前回の停止・再開時の外部動作と権限境界の欠落は第5.4節で解消しています。現在残る別の軽微な不足は、23・41行では段の対象を「Job または操作」とする一方、第5.1節の説明と定義の書き込みが対象 Job
-      だけになっている点です。Job を使わず操作を直接要求する定期実行も定義できることを、定義の流れに示してください。
+      lease を取る定義では busy でスキップした回を流し直さない現行動作が STSD の M-04 として未決ですが、本書は流し直し待ちを判定するとだけ述べ第6章も M-01〜M-03 しか挙げないため、M-04
+      が未決であることを参照で示してください。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 210
-    anchor: "cycle_start: \"⚡ PDCA の各サイクルが\\n到来した\" { class: event }"
-    quote: "cycle_start: \"⚡ PDCA の各サイクルが\\n到来した\""
-    message: >-
-      起点イベントが「PDCA の各サイクルが到来した」になっていますが、cdfd-overview の P-05
-      の起点は「定時の起動が発行された、または人間が即時実行を指示した」です。全体概要の文言をノードに分けて使い、即時実行の入口も図に示してください。
-    message_ja: >-
-      起点イベントが「PDCA の各サイクルが到来した」になっていますが、cdfd-overview の P-05
-      の起点は「定時の起動が発行された、または人間が即時実行を指示した」です。全体概要の文言をノードに分けて使い、即時実行の入口も図に示してください。
+    rule: vp-pm-dependency-risk
+    line: 430
+    anchor: >-
+      復旧・重複起動・判定不能な旧記録は [[stsd-routine-run|定期処理の実行結果のステータス定義]] 第 6 章の決定 `M-01`〜`M-03`、停止期間の補完範囲は [[cdfd-routine|routine
+      系]] の `E-05-03` に従う。状態・履歴の端末ローカル保存も当面の正式な方針とし、端末をまたぐ引き継ぎや欠損を確認できない場合は `M-03` として人の確認へ回す。
+    quote: の決定 `M-01`〜`M-03`
+    message: 本章は決定済みの M-01〜M-03 だけを挙げ、busy の回の再実行に影響する STSD の未決事項 M-04 を依存として示していないため、参照を1文加えてください。
+    message_ja: 本章は決定済みの M-01〜M-03 だけを挙げ、busy の回の再実行に影響する STSD の未決事項 M-04 を依存として示していないため、参照を1文加えてください。
     cause:
       type: document
   - id: F003
     severity: minor
+    rule: vp-pm-control-reporting
+    line: 432
+    anchor: 復旧の自動化や、無効化時に開始済みの起動の未発行要求を遮断する仕組みが必要になった場合は、別の登録項目で扱う（[[prj-0001:pjr-5g05-routine-recovery-decision|PJR-5G05]]）。
+    quote: 別の登録項目で扱う（[[prj-0001:pjr-5g05
+    message: 「別の登録項目で扱う」の直後に決定そのものの PJR-5G05 を括弧で置いているため、PJR-5G05 が追加の仕組みを扱う別項目のように読めるので、決定の根拠の文へ参照を移してください。
+    message_ja: 「別の登録項目で扱う」の直後に決定そのものの PJR-5G05 を括弧で置いているため、PJR-5G05 が追加の仕組みを扱う別項目のように読めるので、決定の根拠の文へ参照を移してください。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 129
+    anchor: 'routine_def -> routine: "周期・条件・対象 Job・取りこぼしの扱い" { class: flow_routine }'
+    quote: 'routine_def -> routine: "周期・条件・対象 Job・取りこぼしの扱い"'
+    message: >-
+      前回の停止・再開時の外部動作と権限境界の欠落は第5.4節で解消しています。現在残る別の軽微な不足は、23・41行では段の対象を「Job または操作」とする一方、第5.1節の説明と定義の書き込みが対象 Job
+      だけになっている点です。Job を使わず操作を直接要求する定期実行も定義できることを、定義の流れに示してください。
+    message_ja: >-
+      前回の停止・再開時の外部動作と権限境界の欠落は第5.4節で解消しています。現在残る別の軽微な不足は、23・41行では段の対象を「Job または操作」とする一方、第5.1節の説明と定義の書き込みが対象 Job
+      だけになっている点です。Job を使わず操作を直接要求する定期実行も定義できることを、定義の流れに示してください。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 210
+    anchor: "cycle_start: \"⚡ PDCA の各サイクルが\\n到来した\" { class: event }"
+    quote: 'cycle_start: "⚡ PDCA の各サイクルが'
+    message: >-
+      起点イベントが「PDCA の各サイクルが到来した」になっていますが、cdfd-overview の P-05
+      の起点は「定時の起動が発行された、または人間が即時実行を指示した」です。全体概要の文言をノードに分けて使い、即時実行の入口も図に示してください。
+    message_ja: >-
+      起点イベントが「PDCA の各サイクルが到来した」になっていますが、cdfd-overview の P-05
+      の起点は「定時の起動が発行された、または人間が即時実行を指示した」です。全体概要の文言をノードに分けて使い、即時実行の入口も図に示してください。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
     rule: vp-arc-cross-document-consistency
     line: 122
     anchor: 'job_start -> job_def: "起動条件" { class: event_flow }'
-    quote: 'job_start -> job_def: "起動条件"'
+    quote: 'job_start -> job_def: "起動条件" { class: event_flow }'
     message: >-
       cdfd-overview の凡例は起点イベントの線を太さ 2 の点線、読む線を太さ 1、受け渡しを太さ 2 と定めていますが、本書の各図の線の class には stroke-width と stroke-dash
       がなく、起点の線と読み取りの線を凡例どおりに見分けられません。凡例のスタイルを class に指定してください。
@@ -166,14 +206,44 @@ findings:
       がなく、起点の線と読み取りの線を凡例どおりに見分けられません。凡例のスタイルを class に指定してください。
     cause:
       type: document
-  - id: F004
+  - id: F007
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 39
+    anchor: "| 稼働構成               | P-06・実行サイクル       | 実行主体・権限と実行既定値を参照する。運転中に自動で変更しない。         |"
+    quote: "| 稼働構成               | P-06・実行サイクル"
+    message: >-
+      cdfd-routine 第4.1節と第5.2節は P-05 も稼働構成（定義の置き場所と agent の名簿）を参照するとしていますが、本書の表は関連する参加単位を P-06 と実行サイクルに限り図にも P-05
+      への線がないため、P-05 の参照を加えてください。
+    message_ja: >-
+      cdfd-routine 第4.1節と第5.2節は P-05 も稼働構成（定義の置き場所と agent の名簿）を参照するとしていますが、本書の表は関連する参加単位を P-06 と実行サイクルに限り図にも P-05
+      への線がないため、P-05 の参照を加えてください。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 40
+    anchor: >-
+      | Kata / kata            | P-06                     | Job
+      の定義の型を参照する。                                               |
+    quote: Job の定義の型を参照する。
+    message: >-
+      cdfd-overview 第5.2節と cdfd-routine 第4.1節は定期実行定義の型として P-05 も Kata を参照するとしていますが、本書は P-06 だけとしているため、表と第5.1節の図に P-05
+      の参照を加えてください。
+    message_ja: >-
+      cdfd-overview 第5.2節と cdfd-routine 第4.1節は定期実行定義の型として P-05 も Kata を参照するとしていますが、本書は P-06 だけとしているため、表と第5.1節の図に P-05
+      の参照を加えてください。
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-arc-technical-constraints
     line: 52
     anchor: >-
       | 実行記録             | P-05・実行サイクル | 実行サイクルは job run・試行結果・evidence・前回成功情報、スキップ・利用制限の理由、完了記録を残す。P-05 は段別の結果を集約して
       routine の実行履歴・失敗記録を残す。 |
-    quote: P-05 は段別の結果を集約して routine の実行履歴・失敗記録を残す
+    quote: P-05 は段別の結果を集約して routine の実行履歴・失敗記録を残す。
     message: >-
       実行記録の用途は P-05 による履歴・失敗記録の書き込みだけで、対応する job run の読み取りが表と図にありません。cdfd-routine 第4.2節・第5.2節が定める照合入力を加え、Job の結果通知と永続化された
       job run の照合を区別できるようにしてください。
@@ -182,7 +252,7 @@ findings:
       job run の照合を区別できるようにしてください。
     cause:
       type: document
-  - id: F005
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
     line: 23
@@ -190,22 +260,22 @@ findings:
       | 2    | routine 系             | P-05 定期実行定義 | Plan | 継続的に確認・実行する事項を、周期・条件、段ごとの対象（Job
       または操作）、取りこぼしの扱いを持つ定義にまとめる。起動ごとに実行機会を判定し、Job は実行サイクルへ、操作は register 系・schedule 系などへ直接要求する。各要求先から受けた結果を集約し、busy
       を含む結果を次回判定へ反映する。推測で定義を補正しない。 | [[cdfd-routine\|routine 系のプロセスグループ別 CDFD]] |
-    quote: busy を含む結果を次回判定へ反映する。推測で定義を補正しない。
+    quote: 推測で定義を補正しない。
     message: 役割表末尾の「推測で定義を補正しない」は420行の「定義の不備は推測で補正せず定義の担当へ返す」と同じ判断です。例外時の戻りを扱う第5.4節へ集約し、役割表からこの一文を削っても責務・制約の情報は失われません。
     message_ja: 役割表末尾の「推測で定義を補正しない」は420行の「定義の不備は推測で補正せず定義の担当へ返す」と同じ判断です。例外時の戻りを扱う第5.4節へ集約し、役割表からこの一文を削っても責務・制約の情報は失われません。
     cause:
       type: document
-  - id: F006
+  - id: F011
     severity: minor
     rule: vp-arc-conciseness
     line: 33
     anchor: 全体概要から、このケースで参照・更新する正本だけを同じ名称・区分で示す。job run・試行履歴・前回成功情報は「実行記録」に含める。実行サイクルは 1 つの参加単位として示し、その内部だけで参照する正本は含めない。
-    quote: 実行サイクルは 1 つの参加単位として示し、その内部だけで参照する正本は含めない
+    quote: 実行サイクルは 1 つの参加単位として示し
     message: 実行サイクルを1つの参加単位とし内部を扱わないことは、第3章冒頭ですでに述べています。この2文目は削り、「実行記録」に含める内容の説明だけを残してください。
     message_ja: 実行サイクルを1つの参加単位とし内部を扱わないことは、第3章冒頭ですでに述べています。この2文目は削り、「実行記録」に含める内容の説明だけを残してください。
     cause:
       type: document
-  - id: F007
+  - id: F012
     severity: minor
     rule: vp-arc-conciseness
     line: 426
@@ -219,7 +289,7 @@ findings:
     message_ja: 「無効化は即時停止を保証しない」は、直前の段落の「無効化だけでは進行中の処理や成果は取り消されない」の言い直しです。一方にまとめ、結果が不明な場合の確認手順は STSD 第6.1節への参照と PM への判断依頼に絞ってください。
     cause:
       type: document
-  - id: F008
+  - id: F013
     severity: minor
     rule: vp-arc-conciseness
     line: 430
@@ -231,7 +301,20 @@ findings:
     message_ja: 端末ローカル保存の方針と M-03 の扱いは、cdfd-routine 第4.2節・第9章にある正本の再掲です。第6章は正本への参照と、別の登録項目で扱う条件だけに縮められます。
     cause:
       type: document
-  - id: F009
+  - id: F014
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 368
+    anchor: >-
+      register 系・schedule 系は要求先の境界だけを描き、その内部は [[cdfd-uc-register|register 系の CDFD]]・[[cdfd-uc-schedule|schedule 系の
+      CDFD]] に委ねる。評価・完了は要求がある場合だけ実行サイクルの中で行い、内部は [[cdfd-exec-cycle|実行サイクル]] 第 3.4 節・第 5〜6 章・第 8.1 節を参照する。直接操作の段は job run
+      を作らず、操作結果をその段の結果とする。routine 系は返された結果から busy の流し直し待ちを判定する（[[cdfd-routine|routine 系のプロセスグループ別 CDFD]] の `E-05-05`）。
+    quote: 評価・完了は要求がある場合だけ実行サイクルの中で行い
+    message: 「評価・完了は要求がある場合だけ実行サイクルの中で行い」と内部の参照先は、第3章冒頭の適用規則と役割表の参照先の言い直しなので、この文は削って役割表の参照に任せてください。
+    message_ja: 「評価・完了は要求がある場合だけ実行サイクルの中で行い」と内部の参照先は、第3章冒頭の適用規則と役割表の参照先の言い直しなので、この文は削って役割表の参照に任せてください。
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -242,12 +325,12 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.41 倍（11,077 字、sample は 4,600 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F010
+  - id: F016
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 365
     anchor: 'routine_sys -> exec_log: "routine の実行履歴・失敗記録" { class: flow_routine }'
-    quote: '"routine の実行履歴・失敗記録"'
+    quote: 'routine_sys -> exec_log: "routine の実行履歴・失敗記録"'
     message: >-
       P-05 は実行記録へ routine の実行履歴・失敗記録を書くだけになっていますが、cdfd-routine の 4.2 節と 5.2 節では P-05 が今回の機会に対応する job run
       を実行記録から照合して結果を集約します。51行の実行記録の利用と 5.3 節の図に、P-05 が対応する job run を参照する線を加えてください。
@@ -256,14 +339,14 @@ findings:
       を実行記録から照合して結果を集約します。51行の実行記録の利用と 5.3 節の図に、P-05 が対応する job run を参照する線を加えてください。
     cause:
       type: document
-  - id: F011
+  - id: F017
     severity: minor
     rule: vp-qe-done-criteria
     line: 52
     anchor: >-
       | 実行記録             | P-05・実行サイクル | 実行サイクルは job run・試行結果・evidence・前回成功情報、スキップ・利用制限の理由、完了記録を残す。P-05 は段別の結果を集約して
       routine の実行履歴・失敗記録を残す。 |
-    quote: P-05 は段別の結果を集約して routine の実行履歴・失敗記録を残す
+    quote: P-05 は段別の結果を集約して routine の実行履歴・失敗記録を残す。
     message: >-
       直接操作の経路が追加されたため、前回の DC-002 に関する major の問題は解消しています。現在残る不足は、P-05 が実行記録から対応する job run を照合する読み取りの欠落であり、この読み書きを補って
       DC-002 を確認できるようにしてください。
@@ -272,12 +355,12 @@ findings:
       DC-002 を確認できるようにしてください。
     cause:
       type: document
-  - id: F012
+  - id: F018
     severity: minor
     rule: vp-qe-done-criteria
     line: 235
     anchor: 実行機会がない場合は要求せず、時期・取りこぼしの選択規則は [[cdfd-routine|routine 系のプロセスグループ別 CDFD]] に委ねる。routine 系・実行サイクル・実行記録・登録簿は次の図と共有する。
-    quote: 実行機会がない場合は要求せず、時期・取りこぼしの選択規則は
+    quote: 実行機会がない場合は要求せず
     message: >-
       取りこぼしの選択規則は参照に委ねられていますが、本文には取りこぼし検知による分岐と、既存の job run
       がある場合の重複実行防止の判断が示されていません。状態遷移の詳細を複製せず、それぞれ要求する場合・要求しない場合と次回判定への接続を簡潔に示し、DC-003 を本文で確認できるようにしてください。
@@ -286,28 +369,12 @@ findings:
       がある場合の重複実行防止の判断が示されていません。状態遷移の詳細を複製せず、それぞれ要求する場合・要求しない場合と次回判定への接続を簡潔に示し、DC-003 を本文で確認できるようにしてください。
     cause:
       type: document
-  - id: F013
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 29
-    anchor: >-
-      | 3    | 実行サイクル           | `P-07`〜`P-08`・`P-11` | Do・Check・Action | Job の実行要求を受けて job run の結果と理由を返す。Job
-      の成功と委譲先タスクの完成を区別する。評価・レビューの適用は対象ごとに決める。 | [[cdfd-exec-cycle\|実行サイクル]] 第 3.4 節・第 5〜6 章・第 8.1 節 |
-    quote: Job の実行要求を受けて job run の結果と理由を返す
-    message: >-
-      前回の DC-004 に関する境界情報の欠落は422〜434行の現行動作と受入前の未決事項の明示で解消しています。別の軽微な不足として、DC-001 が求める job run
-      生成は、役割表では結果返却、図では実行計画と結果記録だけが示され、生成を担う参加単位と生成の受け渡しを確認できません。実行サイクルの内部を展開せず、役割表と実行記録への線で生成の責務を明示してください。
-    message_ja: >-
-      前回の DC-004 に関する境界情報の欠落は422〜434行の現行動作と受入前の未決事項の明示で解消しています。別の軽微な不足として、DC-001 が求める job run
-      生成は、役割表では結果返却、図では実行計画と結果記録だけが示され、生成を担う参加単位と生成の受け渡しを確認できません。実行サイクルの内部を展開せず、役割表と実行記録への線で生成の責務を明示してください。
-    cause:
-      type: document
-  - id: F014
+  - id: F019
     severity: minor
     rule: vp-qe-verifiability
     line: 229
     anchor: 'exec_log -> exec_cycle: "既存の job run・前回成功情報" { class: read_flow }'
-    quote: '"既存の job run・前回成功情報"'
+    quote: 'exec_log -> exec_cycle: "既存の job run・前回成功情報"'
     message: >-
       「既存の job
       run・前回成功情報」を読む線だけでは、同じ機会のどの記録なら要求を抑止し、どの場合に試行を継続するかを判定できません。取りこぼしについても検知後の要求の採否が本文にないため、正本の該当規則へ対応付けた短い分岐説明を加え、期待動作を確認できるようにしてください。
@@ -316,14 +383,14 @@ findings:
       run・前回成功情報」を読む線だけでは、同じ機会のどの記録なら要求を抑止し、どの場合に試行を継続するかを判定できません。取りこぼしについても検知後の要求の採否が本文にないため、正本の該当規則へ対応付けた短い分岐説明を加え、期待動作を確認できるようにしてください。
     cause:
       type: document
-  - id: F015
+  - id: F020
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 29
     anchor: >-
       | 3    | 実行サイクル           | `P-07`〜`P-08`・`P-11` | Do・Check・Action | Job の実行要求を受けて job run の結果と理由を返す。Job
       の成功と委譲先タスクの完成を区別する。評価・レビューの適用は対象ごとに決める。 | [[cdfd-exec-cycle\|実行サイクル]] 第 3.4 節・第 5〜6 章・第 8.1 節 |
-    quote: Job の実行要求を受けて job run の結果と理由を返す
+    quote: Job の実行要求を受けて job run の結果と理由を返す。
     message: >-
       第5.3節には register 系（P-02）と schedule 系（P-03〜P-04・P-09〜P-10）がプロセスノードとして登場しますが、第3章の役割表には対応する行がありません。直接操作または Job
       経由の要求を受ける条件付きの参加場面、横断上の役割、内部の正本への参照を追加し、表と図の参加単位を対応させてください。
@@ -332,12 +399,12 @@ findings:
       経由の要求を受ける条件付きの参加場面、横断上の役割、内部の正本への参照を追加し、表と図の参加単位を対応させてください。
     cause:
       type: document
-  - id: F016
+  - id: F021
     severity: minor
     rule: vp-ux-readability
     line: 237
     anchor: "### 5.3. 系統への要求から結果の記録まで"
-    quote: 5.3. 系統への要求から結果の記録まで
+    quote: "### 5.3. 系統への要求から結果の記録まで"
     message: >-
       第5.3節の図は受け渡しの線が17本、実行サイクルの入出力が10本あり、rulebook
       の分割の目安（15本超または10本以上）に達しています。要求と結果の往復と、成果・記録の書き込みなど、連続する業務の段で図を分けてください。
@@ -346,12 +413,12 @@ findings:
       の分割の目安（15本超または10本以上）に達しています。要求と結果の往復と、成果・記録の書き込みなど、連続する業務の段で図を分けてください。
     cause:
       type: document
-  - id: F017
+  - id: F022
     severity: minor
     rule: vp-ux-user-flow
     line: 362
     anchor: 'exec_cycle -> run_recorded: "今回の job run の結果・完了可否" { class: flow_exec-cycle }'
-    quote: exec_cycle -> run_recorded
+    quote: 'exec_cycle -> run_recorded: "今回の job run の結果・完了可否"'
     message: >-
       終了イベント「job run の結果が記録された」への線の後に、P-05 への結果返却と routine の状態・履歴更新が続いています。また、直接操作だけの経路はこの終了イベントへ到達しません。job run
       の記録を中間成果として扱い、両経路が P-05 で集約・記録された後の到達点を示して、ケース全体の終了まで追えるようにしてください。
@@ -360,7 +427,7 @@ findings:
       の記録を中間成果として扱い、両経路が P-05 で集約・記録された後の到達点を示して、ケース全体の終了まで追えるようにしてください。
     cause:
       type: document
-  - id: F018
+  - id: F023
     severity: minor
     rule: vp-ux-user-flow
     line: 424
@@ -373,26 +440,24 @@ findings:
     message_ja: 無効化・再開・停止の人の介入の境界が「例外時の戻り」の節の後半に置かれ、定義不足の戻りとは別の主題なのに見出しから見つけられません。「停止・再開の介入境界」などの独立した節に分け、適用範囲の参照先もその節にしてください。
     cause:
       type: document
-  - id: F019
+  - id: F024
     severity: minor
     rule: vp-ux-language-consistency
     line: 1
     anchor: "# 概念データフロー図（定期処理・自動運転）"
-    quote: 概念データフロー図（定期処理・自動運転）
+    quote: "# 概念データフロー図（定期処理・自動運転）"
     message: 表題の「定期処理・自動運転」は、cdfd-overview の C-03 の名称「routine 系（定期実行と Job）」と異なり、本文の「定期実行」とも揺れています。ケース名にそろえた表題にしてください。
     message_ja: 表題の「定期処理・自動運転」は、cdfd-overview の C-03 の名称「routine 系（定期実行と Job）」と異なり、本文の「定期実行」とも揺れています。ケース名にそろえた表題にしてください。
     cause:
       type: document
 previous_findings:
-  shown: 10
-  restated: 10
+  shown: 18
+  restated: 17
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 2
   total: 4
   unsatisfied:
-    DC-001:
-      - BA
     DC-002:
       - ARC
     DC-003:
@@ -408,15 +473,15 @@ size_metrics:
   operations_characters: 0
   operations_ratio: 0
 evidence_baseline:
-  recorded_at: "2026-12-23T18:51:08.546Z"
+  recorded_at: "2026-12-24T11:51:11.861Z"
   method: grade
-  run_id: regrade-1224
+  run_id: regrade-1224d-00
   by: sonnet-review-executor
   content_hash: 40bec914234190dff769c9d371e967c94d27b11f89c3faea79ffa42a9898f031
   refs:
     - path: cli:src/routine/routine.ts
-      hash: 7c94eb8709977b3b756f69bd8c147baa0401b5ba67091941883b206d517017fd
+      hash: 4bfdde4541269853fef117b3c556c32e7c6c38ad4eacbb192efaa49510f17aae
     - path: cli:src/job/job.ts
-      hash: 3850c72a831ad47888491c5b5a607c15420542e482b82d500c818e1489f01f81
+      hash: a9af67d4c60b4a8c15d46b6b32c94e2caacfae35c7bbb8d305835b779a1b6daf
     - path: cli:src/exec/queue.ts
-      hash: 7e44f7e36411ae0034c010ab7b0cb703dc4e0976314e7bc78fcb4f51d7949e66
+      hash: de56adbec95c269cdf9d55884c7d234214795202833aec824f4df755cfdab5e9

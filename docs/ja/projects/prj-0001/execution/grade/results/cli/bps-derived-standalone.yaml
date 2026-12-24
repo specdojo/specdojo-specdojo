@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bps-
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-12-23T19:06:47.654Z"
+score: 90
+graded_at: "2026-12-24T12:09:23.648Z"
 graded_by: sonnet-review-executor
 content_hash: 8e4b9df889cd58b4d10b4388efea806e5682eb4244f5932547ff5c35127d07be
 source_hashes:
   catalog-entry: e0e16c81aef5e3e36b5f12ed5aed39eaa44290195cf4848702a843dd2cf4a8f5
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 764a94bcbe78da3cb73482bc782a543bed1744588055be2364afb519b9a9dce6
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -35,7 +36,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -89,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -121,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -132,7 +133,7 @@ findings:
       | _UNDECIDED_: サイト生成（`S-04`）と変更監視の通知集約（`S-02`）は、CDFD の `P-10-01`・`P-10-02`
       の主要入出力にない。全体概要はサイトビルド出力をデータストア「派生ビュー・索引」に含める | `S-02`、`S-04`           | `S-02` を `P-10-01`、`S-04` を `P-10-02`
       に対応付ける。CDFD の `P-10-02` の主要出力にサイトを足すかを ARC が決める |
-    quote: の主要出力にサイトを足すかを ARC が決める
+    quote: 主要出力にサイトを足すかを ARC が決める
     message: >-
       サイト生成を P-10-02 に含めるかという判断と影響する S-04 は識別されているが、決定後に何を更新するかが示されていない。CDFD
       にサイト出力を追加する場合と追加しない場合について、本書のプロセス対応・対象範囲・出力を見直す条件を当面の扱いに記す。
@@ -166,7 +167,7 @@ findings:
       - プロセス領域: schedule 系の派生生成閲覧提供（`P-10`）の生成対象確定（`P-10-01`）と派生ビュー・索引生成（`P-10-02`）。境界と主要入出力は [[cdfd-overview|CDFD
       全体概要]]・[[cdfd-uc-schedule|スケジュール計画から完了まで]]、個別プロセスは [[cdfd-schedule|概念データフロー図（プロセスグループ別）: schedule 系]]
       の「派生生成閲覧提供（P-10）」に従う。
-    quote: 派生ビュー・索引生成（`P-10-02`）。境界と主要入出力は
+    quote: "プロセス領域: schedule 系の派生生成閲覧提供"
     message: >-
       本書は P-10-01・P-10-02 を対象とする一方、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の
       bps-derived-standalone の overview は「P-10-01〜03」を対象としている。本書で解消した未定義 P-10-03 がカタログ側に残っているため、カタログの対応範囲も現行 CDFD に合わせる。
@@ -177,13 +178,29 @@ findings:
       type: document
   - id: F004
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 48
+    anchor: >-
+      | `S-03`      | `P-10-02`     | runner                   | 確定した対象             | カタログ・登録簿または表示ページ・索引の生成を対応する BPS
+      へ委譲する。進捗・実行情報が対象なら担当領域へ要求を渡す | 対象生成の成功・失敗を受け取る                                 | `E-02`         |
+    quote: カタログ・登録簿または表示ページ・索引の生成を対応する BPS へ委譲する
+    message: >-
+      S-03 は登録簿の生成まで P-10-02 に対応付けているが、cdfd-schedule と bps-derived-project-scoped の S-02R は登録簿のビューを P-09-01
+      の委譲（正本は進捗報告）としている。登録簿区分は P-09-01 への委譲であることを CDFD プロセス列と出力の正本に反映する。
+    message_ja: >-
+      S-03 は登録簿の生成まで P-10-02 に対応付けているが、cdfd-schedule と bps-derived-project-scoped の S-02R は登録簿のビューを P-09-01
+      の委譲（正本は進捗報告）としている。登録簿区分は P-09-01 への委譲であることを CDFD プロセス列と出力の正本に反映する。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 93
     anchor: >-
       復元根拠: [[specdojo:command-reference-deliverables|CLIコマンドリファレンス（成果物と計画）]] の「watch /
       build」、`src/commands/watch.ts`、`src/commands/build.ts`、`packages/docs-site/bin/specdojo-docs-site.js`、`packages/docs-site/README.md`。サイト生成と
       SpecDojo の一括生成は別の入口である。`package.json` の `docs:dev`・`docs:build` は両者を順に呼ぶが、それをすべての個別起動の前提にはしない。
-    quote: それをすべての個別起動の前提にはしない
+    quote: サイト生成と SpecDojo の一括生成は別の入口である
     message: >-
       「サイト生成と SpecDojo の一括生成は別の入口である」と「それをすべての個別起動の前提にはしない」は30・52行で示した生成範囲と前提補完方針に重なるため、説明を前提条件または処理節へ集約し、末尾には復元根拠の参照と
       docs:dev・docs:build 固有の呼び出し関係を残す。
@@ -192,7 +209,17 @@ findings:
       docs:dev・docs:build 固有の呼び出し関係を残す。
     cause:
       type: document
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 73
+    anchor: "## 8. 検証・受入観点"
+    quote: "## 8. 検証・受入観点"
+    message: 条件付き経路である「予定確認だけの要求は生成しない」と「全段の生成を先に必要とする要求は一括生成の後にサイト提供へ進む」に対応する受入行がない。それぞれの入力条件・期待する業務成果・確認可能な記録を追加する。
+    message_ja: 条件付き経路である「予定確認だけの要求は生成しない」と「全段の生成を先に必要とする要求は一括生成の後にサイト提供へ進む」に対応する受入行がない。それぞれの入力条件・期待する業務成果・確認可能な記録を追加する。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 54
@@ -200,7 +227,7 @@ findings:
       現行の `watch` の起動対象は、実行情報、カタログ、登録簿、索引である。実行情報は Schedule と実行イベント、カタログは計画判定用を除くカタログ定義、登録簿は `pjr-index.md`、索引は文書群の
       Markdown・YAML の変更で起動する。個票だけの変更で登録簿の再生成が必ず動くとは扱わない。YAML 表示ページ・ダッシュボード・サイト生成は `watch`
       の起動区分に含まれない。区分間の実行順や待ち合わせは保証されず、一括生成と同じ順序にはならない。
-    quote: 登録簿は `pjr-index.md`、索引は文書群の
+    quote: 現行の `watch` の起動対象は
     message: >-
       「現行の `watch` の起動対象」と `pjr-index.md` の記述は CLI コマンド名やファイル名に依存する。rulebook の禁止事項（CLI
       コマンド列・実装の記載）に沿って、業務上の監視区分と起動条件の表現に置き換える。
@@ -209,7 +236,7 @@ findings:
       コマンド列・実装の記載）に沿って、業務上の監視区分と起動条件の表現に置き換える。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-ux-readability
     line: 52
@@ -225,7 +252,7 @@ findings:
       S-01→S-04→S-05）を明記する。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-ux-user-flow
     line: 91
@@ -238,20 +265,20 @@ findings:
     message_ja: 当面の扱いの「同文書第 9 章」は、本書第9章への自己参照とも読め、要求の重なりと閲覧証跡の具体的な扱いに到達できない。共通留保を記載する bps-derived-project-scoped への文書リンクと第9章を明記する。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
     line: 40
     anchor: >-
       | 既存の派生表示・索引     | 先行する生成            | 参照・サイト表示に利用する             | 条件付き。選択した生成が必要とするとき必須、欠落は委譲先の例外または `E-03` |
       派生ビュー・索引。内容の正本は各領域                                           |
-    quote: 既存の派生表示・索引
+    quote: "| 既存の派生表示・索引"
     message: 「表示・索引」「既存の派生表示」と、データストア名の「派生ビュー・索引」が混在している。CDFD のデータストア名に用語をそろえる。
     message_ja: 「表示・索引」「既存の派生表示」と、データストア名の「派生ビュー・索引」が混在している。CDFD のデータストア名に用語をそろえる。
     cause:
       type: document
 previous_findings:
-  shown: 10
+  shown: 8
   restated: 8
   dropped: 0
 done_criteria:
@@ -263,7 +290,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.23
-  previous_characters: 4667
+  previous_characters: 4688
   growth_ratio: 1
   operations_characters: 627
   operations_ratio: 0.13

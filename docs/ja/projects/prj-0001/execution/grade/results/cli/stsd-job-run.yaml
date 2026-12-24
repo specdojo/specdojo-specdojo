@@ -6,17 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 87
-graded_at: "2026-12-21T22:23:11.956Z"
-graded_by: opus-review-executor
+graded_at: "2026-12-24T12:01:49.626Z"
+graded_by: sonnet-review-executor
 content_hash: 67707418338d070acc79b98f3ae598351e000535d9f52a07adc8e88a8201b32d
 source_hashes:
   catalog-entry: 79467c2c1a7b324d823c4346005006fb131149f8a59b4056fe9fe5d0ad8f076d
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bdd-job-run: b52a63bf2c738fb704cfa81c56304555f7a2427cf4a7d49564e7aad2dababbe3
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: fe42ec8176bd896dc67f3daa06f20dedd905f8f1fe72918bb33adcf9b4c3c8d2
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -132,7 +133,7 @@ findings:
       | _UNDECIDED_:
       実行中の再実行で前の試行が実行中のまま残る。同時の実行は、実行中に取る排他ロック（`src/exec/run/lock.ts`・`job-lock.ts`）で防ぐが、異常終了した試行の結果は確定しない。残った試行の確定方法と再試行の判断方法を合意する。決まるまでは、人が前の処理の終了を確かめてから再実行する
       | 実行中、`T-07`                                 | 再試行・復旧方針の合意時 |
-    quote: 残った試行の確定方法と再試行の判断方法を合意する
+    quote: 再試行・復旧方針の合意時
     message: 決定時期が「再試行・復旧方針の合意時」で、合意すべき論点自体の言い換えになっており、いつまでに決めるかを判断できない。結果訂正の行も同様である。本書の確定前、残留試行の復旧機能の着手前など、外から確かめられる契機に置き換える必要がある。
     message_ja: 決定時期が「再試行・復旧方針の合意時」で、合意すべき論点自体の言い換えになっており、いつまでに決めるかを判断できない。結果訂正の行も同様である。本書の確定前、残留試行の復旧機能の着手前など、外から確かめられる契機に置き換える必要がある。
     cause:
@@ -144,7 +145,7 @@ findings:
     anchor: >-
       | `partial`   | 部分成功 | -    | 部分成功として結果が記録された Run。同じ Run の自動的な再試行対象にはならない    | Run の `state` が `partial`   | job
       run 記録 |
-    quote: 部分成功として結果が記録された Run
+    quote: 部分成功として結果が記録された Run。
     message: >-
       部分成功の意味が「部分成功として結果が記録された Run」、成立条件が state
       の値だけで循環しており、状態一覧だけでは成功・失敗との業務上の違いが分からない。部分成功はコマンドの作業が宣言した終了コードと一致した場合だけ生じることなどを意味に書くか、選択規則への参照を添える必要がある。成功・失敗・処理不要の行も同様である。
@@ -223,7 +224,7 @@ findings:
       | _UNDECIDED_:
       結果の保存処理は試行の存在を確認するが、遷移元が実行中かは確認せず、記録済み結果を再更新できる。現行で使うのは成功から処理不要への記録し直しだけであり、本図は一つの試行の結果記録（`T-05`）として扱う。結果訂正を許すか、遷移元を制限するかを決める                             
       | 成功・部分成功・失敗・処理不要、`T-02`〜`T-05` | 結果訂正方針の合意時     |
-    quote: 結果訂正を許すか、遷移元を制限するかを決める
+    quote: 遷移元が実行中かは確認せず、記録済み結果を再更新できる
     message: >-
       遷移元を実行中に制限すると決めた場合、成功を保存した後に `completeJobRun` を再度呼ぶ現行の処理不要の経路が成り立たなくなるが、その影響が書かれていない。影響を受ける `src/exec/run/job.ts`
       の `runJobMode` と `src/job/noop.ts` をこの論点に結び付ける必要がある。
@@ -237,7 +238,7 @@ findings:
     rule: vp-dev-testability
     line: 100
     anchor: 遷移の変更時は `tests/src/job/job.test.ts` と `tests/src/job/noop.test.ts` で確かめる。
-    quote: 遷移の変更時は `tests/src/job/job.test.ts`
+    quote: "`tests/src/job/noop.test.ts` で確かめる"
     message: >-
       挙げた2ファイルは記録関数と差分判定を直接試すもので、終了コード・`partial_exit_code`・result の記入有無から結果を選ぶ規則は確かめられない。規則を通しで扱う
       `tests/src/exec/run/inplace.test.ts` なども加え、全件成功を期待結果として示す必要がある。
@@ -253,7 +254,7 @@ findings:
     anchor: >-
       | `T-05`  | 実行中 | 処理不要 | 結果記録 | 処理不要の結果通知を受けた  |
       -                                                                                         |
-    quote: "| `T-05`  | 実行中 | 処理不要 | 結果記録 | 処理不要の結果通知を受けた"
+    quote: "`T-05`  | 実行中 | 処理不要 | 結果記録"
     message: >-
       `T-05` は遷移元を実行中とするが、選択規則と未決事項では成功を保存した後に処理不要へ記録し直すとしており、保存される `state`
       は成功から処理不要へ変わる。図表から作るテストは成功に出力遷移がないと期待して実際と食い違うため、補足にこの経路と成功が一時的に保存されることを明記する必要がある。
@@ -270,7 +271,7 @@ findings:
       | _UNDECIDED_:
       結果の保存処理は試行の存在を確認するが、遷移元が実行中かは確認せず、記録済み結果を再更新できる。現行で使うのは成功から処理不要への記録し直しだけであり、本図は一つの試行の結果記録（`T-05`）として扱う。結果訂正を許すか、遷移元を制限するかを決める                             
       | 成功・部分成功・失敗・処理不要、`T-02`〜`T-05` | 結果訂正方針の合意時     |
-    quote: 遷移元が実行中かは確認せず、記録済み結果を再更新できる
+    quote: 結果訂正を許すか、遷移元を制限するかを決める
     message: >-
       rulebook
       は未決事項に「決まるまでの扱い」を求めるが、表にはその列がなく、結果訂正の行は現行の動きを述べるだけで、決まるまで手動の訂正や再更新を認めるかが分からない。列を設け、当面は成功から処理不要への記録し直し以外を行わないなどの扱いを示す必要がある。
@@ -284,7 +285,7 @@ findings:
     rule: vp-ux-user-flow
     line: 100
     anchor: 遷移の変更時は `tests/src/job/job.test.ts` と `tests/src/job/noop.test.ts` で確かめる。
-    quote: "`tests/src/job/noop.test.ts` で確かめる"
+    quote: 遷移の変更時は `tests/src/job/job.test.ts`
     message: 遷移を変更するときのテスト案内が未決事項の章の末尾にあり、目次から探す実装者は到達しにくい。未決の論点でもないため、「状態遷移」の章の実装参照の近くへ移す必要がある。
     message_ja: 遷移を変更するときのテスト案内が未決事項の章の末尾にあり、目次から探す実装者は到達しにくい。未決の論点でもないため、「状態遷移」の章の実装参照の近くへ移す必要がある。
     cause:
@@ -296,7 +297,7 @@ findings:
     anchor: >-
       | `T-07`  | 実行中 | 実行中 | 試行開始 | 同一 Run の再実行要求を受けた |
       新しい試行を追加するための自己遷移。前の試行を失敗扱いにはせず、実行中のまま保持する。新規作成時の事前判定は再実施しない                 |
-    quote: 新しい試行を追加するための自己遷移
+    quote: 新しい試行を追加するための自己遷移。前の試行を失敗扱いにはせず
     message: >-
       `T-07`
       の条件と補足には、人が前の処理の終了を確かめるまで再実行しないという当面の制限への参照がなく、ロックや実行プロセスなど何を見て終了と判断するかも示されていない。補足から未決事項の扱いを参照し、確認する対象か運用ガイドへの参照を加える必要がある。
@@ -306,8 +307,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 6
-  restated: 0
+  shown: 12
+  restated: 12
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -318,16 +319,18 @@ size_metrics:
   sample: specdojo:stsd-sample
   sample_characters: 3184
   sample_ratio: 1.27
+  previous_characters: 4047
+  growth_ratio: 1
   operations_characters: 468
   operations_ratio: 0.12
 evidence_baseline:
-  recorded_at: "2026-12-21T22:23:11.956Z"
+  recorded_at: "2026-12-24T12:01:49.626Z"
   method: grade
-  run_id: deliv-r5-1222
-  by: opus-review-executor
+  run_id: regrade-1224d-00
+  by: sonnet-review-executor
   content_hash: 67707418338d070acc79b98f3ae598351e000535d9f52a07adc8e88a8201b32d
   refs:
     - path: cli:src/job/job.ts
-      hash: 3850c72a831ad47888491c5b5a607c15420542e482b82d500c818e1489f01f81
+      hash: a9af67d4c60b4a8c15d46b6b32c94e2caacfae35c7bbb8d305835b779a1b6daf
     - path: cli:src/job/definition.ts
-      hash: 750d36ac2c4411c56df007e635abd42416d49885011598013577d32bf807020d
+      hash: 7f63e5c9595d82c49ae564e8c90a12a525fe463abca83230e3f1dd1446fb473d

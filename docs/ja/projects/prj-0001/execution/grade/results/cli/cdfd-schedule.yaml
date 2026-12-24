@@ -4,19 +4,20 @@ document: cdfd-schedule
 path: ../specdojo-cli/docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 88
-graded_at: "2026-12-23T18:50:12.373Z"
+verdict: pass
+score: 91
+graded_at: "2026-12-24T11:50:03.692Z"
 graded_by: sonnet-review-executor
-content_hash: acf694f973aaa8843d7f1d056221bf07df23f27354105a113a77bc4231196fd6
+content_hash: db8a5a75cb9e89d3d5ed721894ddb06e8cf3ad4bf9e0c5637bfff61091cae9f9
 source_hashes:
   catalog-entry: 62a88c8e2af90883ee9c2fadd961ec9ea787ce93f2b6722c81951ea6b4395831
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cdfd-overview: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 910433d9bbe6191060b63c3134f8fa09c308048ae330b7ab9c4c390b05a799f4
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -27,7 +28,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
@@ -35,7 +36,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -89,11 +90,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
@@ -120,8 +121,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 11
+  major: 0
+  minor: 14
   note: 0
 findings:
   - id: F001
@@ -131,7 +132,7 @@ findings:
     anchor: >-
       | 派生ビュー・索引     | 更新       | `P-10-02` がカタログのビュー・YAML
       の閲覧ページ・文書索引を書く                                                                                   |
-    quote: カタログのビュー・YAML の閲覧ページ・文書索引を書く
+    quote: "`P-10-02` がカタログのビュー・YAML の閲覧ページ・文書索引を書く"
     message: >-
       全体概要は「派生ビュー・索引」にサイトビルド出力を含めて P-10 を「生成および閲覧を提供する」としているが、本書の P-10 は3種類の生成物しか扱わないため、サイトビルド出力を P-10
       に含めるか、対象外と委譲先を適用範囲に示す必要がある。
@@ -180,6 +181,24 @@ findings:
       type: document
   - id: F004
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 31
+    anchor: >-
+      | `P-04-03`   | 実行計画作成         | タスクごとに対象文書・手順・完了条件を示し、担当が計画どおりに作業できるようにする。             | PM       |
+      展開済みのタスクの実行準備が要求された                                                       |
+      対象タスクに、対象文書・手順・完了条件を持つ実行計画が保存されている。                                                                               
+      | 必須                                                                        |
+    quote: 対象タスクに、対象文書・手順・完了条件を持つ実行計画が保存されている
+    message: >-
+      P-04-03 は必須で、完了条件が対象タスクの実行計画の保存だが、実装（src/exec/plans-generation.ts）と bps-planning-schedule-event-update の S-06 は
+      human タスクの実行計画を生成しないため、対象を agent タスクに限り、human タスクの扱いを示す必要がある。
+    message_ja: >-
+      P-04-03 は必須で、完了条件が対象タスクの実行計画の保存だが、実装（src/exec/plans-generation.ts）と bps-planning-schedule-event-update の S-06 は
+      human タスクの実行計画を生成しないため、対象を agent タスクに限り、human タスクの扱いを示す必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 415
     anchor: >-
@@ -187,19 +206,20 @@ findings:
       の後、`P-10-01` が選んだ段へだけ 4〜6 を通し、選ばれた段は自分の入出力（集約は 8〜11、報告は 13〜19、ビュー・閲覧ページ・索引は
       20〜23）だけを通る。選ばれない段は起動せず、後の段は前回保存された進捗報告を 13・20 で読む。作り直す段が 1 つもなければ 4〜6 のどれも通らずに終える。前回成功時の入力と出力の記録（`P-10-01` が
       `E-10-02` を判断する根拠）は、全体概要のデータストアに含まれない開発環境側の記録のため省略した。
-    quote: 選ばれない段は起動せず、後の段は前回保存された進捗報告を
+    quote: 選ばれない段は起動せず、後の段は前回保存された進捗報告を 13・20 で読む
     message: 5.3節の図直後の注記が5文で、「選ばれない段は起動しない」「作り直す段がなければ何も通らずに終える」「後の段は保存済みの進捗報告を読む」を本文37〜38・44〜45行のプロセス表と重複して述べているため、経路ごとの番号範囲と省略した入出力だけを残し、条件はプロセス表への参照に置き換える必要がある。現在の注記は省略理由が加わって6文になっているが、指摘した条件の重複は残っている。
     message_ja: 5.3節の図直後の注記が5文で、「選ばれない段は起動しない」「作り直す段がなければ何も通らずに終える」「後の段は保存済みの進捗報告を読む」を本文37〜38・44〜45行のプロセス表と重複して述べているため、経路ごとの番号範囲と省略した入出力だけを残し、条件はプロセス表への参照に置き換える必要がある。現在の注記は省略理由が加わって6文になっているが、指摘した条件の重複は残っている。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 468
     anchor: >-
       | `E-10-02` | `P-10-01`                       | 古い・欠けた生成物（入力を判定できない、前回の記録がない・読めない、入力が前回成功時から変わった、前回記録した出力がない・1
-      つでも欠けている、依存する前段を作り直す） | なし（どれにも当たらない段だけを省く）                 |
-      その段を作り直しの対象にし、理由を示す。欠落などで作り直した段に依存する後続の段も作り直す                                                                                 
+      つでも欠けている、依存する前段を作り直す）                                                                                         |
+      なし（どれにも当たらない段だけを省く）                                      |
+      その段を作り直しの対象にし、理由を示す。欠落などで作り直した段に依存する後続の段も作り直す                                                                                                 
       | 作り直しが成功した段は入力と出力を記録する。次回は入力が同じで、記録した出力がすべてあり、依存する前段を作り直さないときだけ省く |
     quote: 次回は入力が同じで、記録した出力がすべてあり
     message: >-
@@ -210,18 +230,18 @@ findings:
       の「継続・再開条件」は、同じ行の検出条件を裏返して言い直し、「本グループでの扱い」の後続段の作り直しも検出条件の「依存する前段を作り直す」と重複するため、成功時に入力と出力を記録することだけを残してまとめる必要がある。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 概念データフロー図（プロセスグループ別）: schedule 系"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.88 倍（16,777 字、sample は 8,915 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.89 倍（16,844 字、sample は 8,915 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.88 倍（16,777 字、sample は 8,915 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.89 倍（16,844 字、sample は 8,915 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 31
@@ -235,32 +255,32 @@ findings:
     message_ja: P-04-03 の起動条件は「実行準備が要求された」だが、要求の出し手が図・入出力表・委譲表のどこにもないため、要求元と起動の受け渡しを示す必要がある。
     cause:
       type: document
-  - id: F008
-    severity: major
-    rule: vp-qe-verifiability
-    line: 461
+  - id: F009
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 44
     anchor: >-
-      | `E-04-01` | `P-04-01`                       | strategy と Kata grade の不整合（戦略が使う Kata に grade
-      がない＝未評価。人が文脈を記入してから下書きする意図では、必要な Kata のいずれかが合格でない場合も含む）     | 該当する成果物の進め方の確定と、その成果物の `P-04-02` |
-      進め方を未決として理由を示す。成果物を作る意図では、評価済みで不合格の Kata があっても止めず、recipe が合格なら recipe に沿う進め方、合格でなければ自由記述の進め方に決める | 実行サイクルで Kata の
-      grade が記録された、または型を直した後に `P-04-01` から再実施する                                         |
-    quote: 戦略が使う Kata に grade がない＝未評価
+      | `P-10-01`   | 生成対象確定         | プロジェクトの設定に応じて作る生成物を選び、古い・欠けたものだけを作り直す。    | ARC      |
+      派生成果物の生成が要求された                                                                                     |
+      実行する段とその順序が決まり、入力の変化で選ぶ場合は段ごとに作り直すかどうかと理由（`E-10-02`）が決まっている。作り直す段が 1 つもなければ、何も生成せずに正常に終える。 | 必須   |
+    quote: 入力の変化で選ぶ場合は段ごとに作り直すかどうかと理由
     message: >-
-      E-04-01 は grade がない Kata をすべて未評価として止めると読めるが、実装（src/schedule/approach.ts）は grade の記録がない配布物の Kata を usable
-      とみなして警告だけで進むため、検出条件にこの除外を明記する必要がある。
+      P-10-01
+      の完了条件は「入力の変化で選ぶ場合」に段ごとの作り直しを判定するとするが、この選び方を誰がどこで指定するかが起動条件にも主要入力にもなく、業務目的は常に古い・欠けたものだけを作り直すと読めるため、全段を作る場合との選択を生成要求の入力として示す必要がある。
     message_ja: >-
-      E-04-01 は grade がない Kata をすべて未評価として止めると読めるが、実装（src/schedule/approach.ts）は grade の記録がない配布物の Kata を usable
-      とみなして警告だけで進むため、検出条件にこの除外を明記する必要がある。
+      P-10-01
+      の完了条件は「入力の変化で選ぶ場合」に段ごとの作り直しを判定するとするが、この選び方を誰がどこで指定するかが起動条件にも主要入力にもなく、業務目的は常に古い・欠けたものだけを作り直すと読めるため、全段を作る場合との選択を生成要求の入力として示す必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-verifiability
     line: 468
     anchor: >-
       | `E-10-02` | `P-10-01`                       | 古い・欠けた生成物（入力を判定できない、前回の記録がない・読めない、入力が前回成功時から変わった、前回記録した出力がない・1
-      つでも欠けている、依存する前段を作り直す） | なし（どれにも当たらない段だけを省く）                 |
-      その段を作り直しの対象にし、理由を示す。欠落などで作り直した段に依存する後続の段も作り直す                                                                                 
+      つでも欠けている、依存する前段を作り直す）                                                                                         |
+      なし（どれにも当たらない段だけを省く）                                      |
+      その段を作り直しの対象にし、理由を示す。欠落などで作り直した段に依存する後続の段も作り直す                                                                                                 
       | 作り直しが成功した段は入力と出力を記録する。次回は入力が同じで、記録した出力がすべてあり、依存する前段を作り直さないときだけ省く |
     quote: 入力が前回成功時から変わった、前回記録した出力がない
     message: >-
@@ -269,24 +289,6 @@ findings:
     message_ja: >-
       E-10-02
       の作り直し条件に日付の変化がなく「入力が同じなら省く」と判定されるが、実装（src/build/freshness.ts）は実行状況の集約・登録簿・ダッシュボードの段を日付が変わると作り直すため、条件に加える必要がある。
-    cause:
-      type: document
-  - id: F010
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 461
-    anchor: >-
-      | `E-04-01` | `P-04-01`                       | strategy と Kata grade の不整合（戦略が使う Kata に grade
-      がない＝未評価。人が文脈を記入してから下書きする意図では、必要な Kata のいずれかが合格でない場合も含む）     | 該当する成果物の進め方の確定と、その成果物の `P-04-02` |
-      進め方を未決として理由を示す。成果物を作る意図では、評価済みで不合格の Kata があっても止めず、recipe が合格なら recipe に沿う進め方、合格でなければ自由記述の進め方に決める | 実行サイクルで Kata の
-      grade が記録された、または型を直した後に `P-04-01` から再実施する                                         |
-    quote: 該当する成果物の進め方の確定と、その成果物の
-    message: >-
-      E-04-01 の停止範囲は該当する成果物だけと読めるが、P-04-01 は未決のない戦略の保存を完了条件とし、E-04-02
-      は担当や進め方の過不足で全出力を止め、実装も未決が1件あれば戦略を書き出さないため、停止範囲を戦略の確定全体に改める必要がある。
-    message_ja: >-
-      E-04-01 の停止範囲は該当する成果物だけと読めるが、P-04-01 は未決のない戦略の保存を完了条件とし、E-04-02
-      は担当や進め方の過不足で全出力を止め、実装も未決が1件あれば戦略を書き出さないため、停止範囲を戦略の確定全体に改める必要がある。
     cause:
       type: document
   - id: F011
@@ -310,39 +312,65 @@ findings:
     anchor: >-
       | 論点                                                                          | 影響する領域・プロセス・例外・委譲 | 決定者 |
       決定時期                       |
-    quote: 影響する領域・プロセス・例外・委譲 | 決定者
+    quote: 影響する領域・プロセス・例外・委譲 | 決定者 | 決定時期
     message: 未決事項の表に「決定者」「決定時期」の列があるが、rulebook は「論点」と影響先の2列とし、決定者・決定時期は登録簿の個票で追うと定めているため、列を削る必要がある。
     message_ja: 未決事項の表に「決定者」「決定時期」の列があるが、rulebook は「論点」と影響先の2列とし、決定者・決定時期は登録簿の個票で追うと定めているため、列を削る必要がある。
     cause:
       type: document
   - id: F013
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 396
+    anchor: 'pm -> status_collect: "7. ⚡ 定期的な報告時期が到来した" { class: event_flow }'
+    quote: 'pm -> status_collect: "7. ⚡ 定期的な報告時期が到来した"'
+    message: 「定期的な報告時期が到来した」は日付の到来で起こした側がないのに PM から点線を引いているため、D2 シーケンス図記法ルールに従い、P-09-01 から自分自身への event_flow にする必要がある。
+    message_ja: 「定期的な報告時期が到来した」は日付の到来で起こした側がないのに PM から点線を引いているため、D2 シーケンス図記法ルールに従い、P-09-01 から自分自身への event_flow にする必要がある。
+    cause:
+      type: document
+  - id: F014
+    severity: minor
     rule: vp-ux-readability
     line: 461
     anchor: >-
       | `E-04-01` | `P-04-01`                       | strategy と Kata grade の不整合（戦略が使う Kata に grade
-      がない＝未評価。人が文脈を記入してから下書きする意図では、必要な Kata のいずれかが合格でない場合も含む）     | 該当する成果物の進め方の確定と、その成果物の `P-04-02` |
-      進め方を未決として理由を示す。成果物を作る意図では、評価済みで不合格の Kata があっても止めず、recipe が合格なら recipe に沿う進め方、合格でなければ自由記述の進め方に決める | 実行サイクルで Kata の
-      grade が記録された、または型を直した後に `P-04-01` から再実施する                                         |
+      がない＝未評価。人が文脈を記入してから下書きする意図では、必要な Kata のいずれかが合格でない場合も含む）。配布物のまま使う Kata は、grade の記録がなくても使えるとみなし、警告を示して進めるため除く |
+      戦略全体の確定と `P-04-02`（未決の成果物が 1 件でもあれば戦略を保存しない） | 該当する成果物の進め方を未決として理由を示す。成果物を作る意図では、評価済みで不合格の Kata があっても止めず、recipe
+      が合格なら recipe に沿う進め方、合格でなければ自由記述の進め方に決める | 実行サイクルで Kata の grade が記録された、または型を直した後に `P-04-01`
+      から再実施する                                         |
     quote: 人が文脈を記入してから下書きする意図では
     message: E-04-01 の「人が文脈を記入してから下書きする意図」「成果物を作る意図」は本書に定義も参照もなく、どこで指定する区分か分からないため、戦略の意図の指定であることと参照先を示し、条件を区分ごとに分けて書く必要がある。
     message_ja: E-04-01 の「人が文脈を記入してから下書きする意図」「成果物を作る意図」は本書に定義も参照もなく、どこで指定する区分か分からないため、戦略の意図の指定であることと参照先を示し、条件を区分ごとに分けて書く必要がある。
     cause:
       type: document
 previous_findings:
-  shown: 3
-  restated: 3
+  shown: 12
+  restated: 10
   dropped: 0
 done_criteria:
   satisfied: 3
   total: 3
   detail_ref: cdfd-schedule-grade-criteria
 size_metrics:
-  characters: 16777
+  characters: 16844
   sample: specdojo:cdfd-sample
   sample_characters: 8915
-  sample_ratio: 1.88
+  sample_ratio: 1.89
   previous_characters: 16777
   growth_ratio: 1
   operations_characters: 217
   operations_ratio: 0.01
+evidence_baseline:
+  recorded_at: "2026-12-24T11:50:03.692Z"
+  method: grade
+  run_id: regrade-1224d-00
+  by: sonnet-review-executor
+  content_hash: db8a5a75cb9e89d3d5ed721894ddb06e8cf3ad4bf9e0c5637bfff61091cae9f9
+  refs:
+    - path: cli:src/catalog/catalog.ts
+      hash: 8084b0f740c0fe04ba21a18fbb21672a336e3b53a8e2fa9f2cb9cbd1bb125b26
+    - path: cli:src/schedule/build.ts
+      hash: 34761d3cc8ae49266b425749bee559653fd7a4faa322d4354883c7a64e0a4e7c
+    - path: cli:src/dashboard/dashboard.ts
+      hash: 8403641ac7b8e408c5bf184e90ae0cb5c9b0db352fb9b14c254142eb01ac5d54
+    - path: cli:src/commands/build.ts
+      hash: 1594cd4619294d10cb2a1b1cd586db5b786393bb688a96365a3505b8f6a4c5f5

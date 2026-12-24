@@ -4,37 +4,38 @@ document: bdd-job-run
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-job-run.yaml
 target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 95
-graded_at: "2026-12-21T22:18:20.753Z"
-graded_by: sol-review-executor
+verdict: needs-work
+score: 84
+graded_at: "2026-12-24T11:55:12.533Z"
+graded_by: sonnet-review-executor
 content_hash: b52a63bf2c738fb704cfa81c56304555f7a2427cf4a7d49564e7aad2dababbe3
 source_hashes:
   catalog-entry: 8cb4c238c781b2da464a85131c297e9c29917c2825b8d9d015a5514baae7ea3b
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
-    score: 100
+    score: 88
   consistency:
-    score: 88
+    score: 63
   architecture:
-    score: 100
+    score: 92
   usability:
-    score: 94
-  implementation:
-    score: 100
-  quality:
     score: 88
+  implementation:
+    score: 75
+  quality:
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -55,8 +56,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -64,17 +65,17 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -82,14 +83,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,8 +104,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -116,11 +117,21 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 3
+  minor: 8
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 29
+    anchor: "fields:"
+    quote: "fields:"
+    message: 注釈を付けるフィールドの選定理由が説明から判断できず、`repo` などを省いた理由も分からないため、rulebook の本文要件に沿って各エンティティの説明に何を基準に項目を選んだかを記してください。
+    message_ja: 注釈を付けるフィールドの選定理由が説明から判断できず、`repo` などを省いた理由も分からないため、rulebook の本文要件に沿って各エンティティの説明に何を基準に項目を選んだかを記してください。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 54
@@ -134,7 +145,43 @@ findings:
       recordJobRunReview が review・updated_at を更新する処理と整合しません。重複要求で実行結果を作り直さない制約と、完了後にも許すレビュー記録の更新を区別してください。
     cause:
       type: document
-  - id: F002
+  - id: F003
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 47
+    anchor: "physical_name: checkpoint"
+    quote: "physical_name: checkpoint"
+    message: checkpoint は記録したときの対象リポジトリ（`repo`）に結び付き、別のリポジトリを対象にした Job では使用を拒否するという構成制約がないため、この制約を checkpoint の説明に追記してください。
+    message_ja: checkpoint は記録したときの対象リポジトリ（`repo`）に結び付き、別のリポジトリを対象にした Job では使用を拒否するという構成制約がないため、この制約を checkpoint の説明に追記してください。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 58
+    anchor: 前提条件で見送った場合は Run を作らない。Run の状態の意味・遷移は [[stsd-job-run|ステータス定義（job run）]] を正本とする。
+    quote: 前提条件で見送った場合は Run を作らない。
+    message: 前提条件で見送ると Run を作らないことは生成タスクの説明に、状態の意味・遷移の参照先は Job 定義の説明に既にあるため、この行は削るか一方にまとめてください。
+    message_ja: 前提条件で見送ると Run を作らないことは生成タスクの説明に、状態の意味・遷移の参照先は Job 定義の説明に既にあるため、この行は削るか一方にまとめてください。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 119
+    anchor: checkpoint を進めた Run の記録から作り直せる派生情報であり、Run の記録と食い違えば Run の記録を正とする。
+    quote: checkpoint を進めた Run の記録から作り直せる派生情報
+    message: >-
+      引き継ぎ状態は Run の記録に加えて checkpoint seed（`job checkpoint seed` の記録）からも作られるのに、Run の記録だけから作り直せて Run
+      を正とすると読めるため、この説明どおりに実装すると seed が失われます。seed を生成元に含め、Run と seed の優先順位（時刻の新しい方を採る）と `last_run_id` に seed の ID
+      が入る場合を記してください。
+    message_ja: >-
+      引き継ぎ状態は Run の記録に加えて checkpoint seed（`job checkpoint seed` の記録）からも作られるのに、Run の記録だけから作り直せて Run
+      を正とすると読めるため、この説明どおりに実装すると seed が失われます。seed を生成元に含め、Run と seed の優先順位（時刻の新しい方を採る）と `last_run_id` に seed の ID
+      が入る場合を記してください。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-qe-done-criteria
     line: 54
@@ -148,7 +195,21 @@ findings:
       を一律に変更禁止とする説明では、完了後にも更新するレビュー記録を含むエンティティの扱いを正確に表せません。実行結果の再作成禁止と、レビュー記録の更新可能範囲を明記してください。
     cause:
       type: document
-  - id: F003
+  - id: F007
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 129
+    anchor: "description: Job 識別子ごとの、直近の checkpoint・それを作った Run・更新日時。成功または処理不要で終わり checkpoint を持つ Run のうち、最も新しいものを採る。"
+    quote: 最も新しいものを採る。
+    message: >-
+      DC-001 が求める正確性を満たしておらず、直近の checkpoint を Run からだけ採ると定義していますが、実装は checkpoint seed の方が新しければ seed を採ります。seed
+      を含む定義に直してください。
+    message_ja: >-
+      DC-001 が求める正確性を満たしておらず、直近の checkpoint を Run からだけ採ると定義していますが、実装は checkpoint seed の方が新しければ seed を採ります。seed
+      を含む定義に直してください。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 113
@@ -162,12 +223,26 @@ findings:
       値のうちどれが受け入れに当たるか（例：`complete`・`complete-with-findings`）を明記するか正本参照先を示し、辞書とスキーマから統合可否を判定できるようにしてください。
     cause:
       type: document
-  - id: F004
+  - id: F009
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 119
+    anchor: checkpoint を進めた Run の記録から作り直せる派生情報であり、Run の記録と食い違えば Run の記録を正とする。
+    quote: Run の記録と食い違えば Run の記録を正とする。
+    message: >-
+      引き継ぎ状態の生成元から checkpoint seed が抜けており、「Run の記録と食い違えば Run の記録を正とする」が、seed を Run より新しければ優先する src/job/job.ts の
+      deriveJobState と矛盾します。seed の扱いを追記してください。
+    message_ja: >-
+      引き継ぎ状態の生成元から checkpoint seed が抜けており、「Run の記録と食い違えば Run の記録を正とする」が、seed を Run より新しければ優先する src/job/job.ts の
+      deriveJobState と矛盾します。seed の扱いを追記してください。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
     line: 41
     anchor: コマンドの作業は、対象がなければ Run を作らずに見送る前提条件（precondition）を持てる。
-    quote: 前提条件（precondition）を持てる。
+    quote: 見送る前提条件（precondition）を持てる。
     message: >-
       用語集 `gl-execution.yaml`（`tm-job-precondition`: 「ジョブ事前判定」、`tm-job-idempotency-key`: 「ジョブ冪等キー」）および
       `stsd-job-run.md`（「事前判定」「冪等キー」）と比べ、本書では「前提条件」（41・56 行目）と「冪等性キー」（13・42・45・55・66・67
@@ -178,16 +253,32 @@ findings:
       行目）を用いているため、用語集の表記へ揃えるか対応関係を明示してください。
     cause:
       type: document
+  - id: F011
+    severity: minor
+    rule: vp-ops-operability
+    line: 119
+    anchor: checkpoint を進めた Run の記録から作り直せる派生情報であり、Run の記録と食い違えば Run の記録を正とする。
+    quote: 作り直せる派生情報
+    message: 引き継ぎ状態を復旧・再生成するときに必要な入力として checkpoint seed の記録が示されていないため、運用担当が Run の記録だけで復旧できると誤解しないように追記してください。
+    message_ja: 引き継ぎ状態を復旧・再生成するときに必要な入力として checkpoint seed の記録が示されていないため、運用担当が Run の記録だけで復旧できると誤解しないように追記してください。
+    cause:
+      type: document
 previous_findings:
-  shown: 2
-  restated: 2
+  shown: 4
+  restated: 4
   dropped: 0
 done_criteria:
-  satisfied: 4
+  satisfied: 1
   total: 5
   unsatisfied:
     DC-001:
       - BA
+    DC-003:
+      - ARC
+    DC-004:
+      - QE
+    DC-005:
+      - DEV
   detail_ref: bdd-job-run-grade-criteria
 evidence_baseline:
   recorded_at: "2026-12-21T22:18:20.753Z"

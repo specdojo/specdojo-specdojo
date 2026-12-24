@@ -5,17 +5,18 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-regi
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-23T18:54:48.049Z"
+score: 93
+graded_at: "2026-12-24T11:57:04.521Z"
 graded_by: sonnet-review-executor
 content_hash: 51528107427bba6c7657871e88a19b1f4a648eec46305af0ad36ac8f0887f228
 source_hashes:
   catalog-entry: 4d7fd206c088a2860fff2e09fbda49e07a51caa837b644aad91f57ff54c1c199
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -30,7 +31,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 88
   implementation:
     score: 88
   quality:
@@ -97,8 +98,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -117,7 +118,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -128,7 +129,7 @@ findings:
       構造化された現在値は個票 Frontmatter の `specdojo`
       配下を正本とし、下記フィールドはその物理名に対応する業務上の意味を注釈する。タイトル・概要・入力（前提や委任範囲）・完了条件・対応結果・承認の証跡は本文に保持し、本文構成は
       [[specdojo:pjr-rulebook|プロジェクト登録簿 作成ルール]] に従う。
-    quote: 下記フィールドはその物理名に対応する業務上の意味を注釈する。
+    quote: 下記フィールドはその物理名に対応する業務上の意味を注釈する
     message: 注釈するフィールドの選定理由が説明されておらず、参照スキーマの `type`・`rulebook` などを対象外とした基準が判断できないため、選定基準を一文で示す必要がある。
     message_ja: 注釈するフィールドの選定理由が説明されておらず、参照スキーマの `type`・`rulebook` などを対象外とした基準が判断できないため、選定基準を一文で示す必要がある。
     cause:
@@ -141,7 +142,7 @@ findings:
       構造化された現在値は個票 Frontmatter の `specdojo`
       配下を正本とし、下記フィールドはその物理名に対応する業務上の意味を注釈する。タイトル・概要・入力（前提や委任範囲）・完了条件・対応結果・承認の証跡は本文に保持し、本文構成は
       [[specdojo:pjr-rulebook|プロジェクト登録簿 作成ルール]] に従う。
-    quote: タイトル・概要・入力（前提や委任範囲）・完了条件・対応結果・承認の証跡は本文に保持し
+    quote: 本文構成は [[specdojo:pjr-rulebook
     message: エンティティ description の本文構成・導出値・event の説明が長く、pjr-rulebook など正本への参照やフィールド説明と重なるため、短く絞れる。
     message_ja: エンティティ description の本文構成・導出値・event の説明が長く、pjr-rulebook など正本への参照やフィールド説明と重なるため、短く絞れる。
     cause:
@@ -171,7 +172,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 167
     anchor: "- logical_name: 進め方"
-    quote: "- logical_name: 進め方"
+    quote: "logical_name: 進め方"
     message: >-
       `approach` は参照スキーマで列挙型だが `allowed_values` も `allowed_values_detailed` もないため、rulebook
       の許容値明示の要求に沿って値と業務上の意味を対応付ける必要がある。
@@ -185,14 +186,34 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 187
     anchor: "- logical_name: コミット区分"
-    quote: "- logical_name: コミット区分"
+    quote: "logical_name: コミット区分"
     message: "`commit_type` は参照スキーマで列挙型だが許容値が明示されていないため、`allowed_values` などで値を示す必要がある。"
     message_ja: "`commit_type` は参照スキーマで列挙型だが許容値が明示されていないため、`allowed_values` などで値を示す必要がある。"
     cause:
       type: document
+  - id: F007
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 123
+    anchor: "- logical_name: 起票日時"
+    quote: "logical_name: 起票日時"
+    message: "`registered_at` の論理名「起票日時」が用語集 gl-register の tm-register-registered-at「登録日時」と異なるため、名称をそろえるか用語集側の別名として対応付ける必要がある。"
+    message_ja: "`registered_at` の論理名「起票日時」が用語集 gl-register の tm-register-registered-at「登録日時」と異なるため、名称をそろえるか用語集側の別名として対応付ける必要がある。"
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 159
+    anchor: "- logical_name: 実行承認"
+    quote: "logical_name: 実行承認"
+    message: "`autopilot` の論理名「実行承認」が用語集 gl-register の tm-register-autopilot「夜間実行承認」と異なり、承認の適用範囲を読み違えうるため、名称をそろえる必要がある。"
+    message_ja: "`autopilot` の論理名「実行承認」が用語集 gl-register の tm-register-autopilot「夜間実行承認」と異なり、承認の適用範囲を読み違えうるため、名称をそろえる必要がある。"
+    cause:
+      type: document
 previous_findings:
-  shown: 1
-  restated: 1
+  shown: 6
+  restated: 6
   dropped: 0
 done_criteria:
   satisfied: 4
@@ -202,9 +223,9 @@ done_criteria:
       - QE
   detail_ref: bdd-register-entry-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-23T18:54:48.049Z"
+  recorded_at: "2026-12-24T11:57:04.521Z"
   method: grade
-  run_id: regrade-1224
+  run_id: regrade-1224d-00
   by: sonnet-review-executor
   content_hash: 51528107427bba6c7657871e88a19b1f4a648eec46305af0ad36ac8f0887f228
   refs:

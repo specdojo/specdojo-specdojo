@@ -5,19 +5,20 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bps-
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 89
-graded_at: "2026-12-23T19:04:55.010Z"
+score: 88
+graded_at: "2026-12-24T12:08:08.217Z"
 graded_by: sonnet-review-executor
 content_hash: eb38a1ceb21cd9b5807f871a357d9799d85efd83b13e33e1182b9cb8cd92a7d1
 source_hashes:
   catalog-entry: 4e33a7c3875dbe86eea1549df22a4069d2b6be1a03dd998191a1567a78ac6606
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
   dependency:bps-deprecation-process: 3d134f04b3fee001017d8066c59e3ef2c313c0fa61338f537524c364134ea813
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 764a94bcbe78da3cb73482bc782a543bed1744588055be2364afb519b9a9dce6
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -32,7 +33,7 @@ categories:
   architecture:
     score: 92
   usability:
-    score: 94
+    score: 88
   implementation:
     score: 88
   quality:
@@ -102,8 +103,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 13
+  minor: 15
   note: 0
 findings:
   - id: F001
@@ -140,7 +141,7 @@ findings:
     rule: vp-pm-dependency-risk
     line: 83
     anchor: "## 9. 未決事項"
-    quote: 9. 未決事項
+    quote: "## 9. 未決事項"
     message: >-
       cdfd-deprecation の未決事項「移動後のカタログ更新の失敗時に文書を自動で戻すか path の補完を担当に任せるか」は E-07
       の処置と再開条件を左右するが、本書の未決事項にないため、影響ステップと当面の扱いを添えて追加する。
@@ -166,7 +167,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 8
     anchor: "- プロセス領域: Action グループの非推奨化保管（`P-13`）のうち、保管庫への移動（`P-13-02`）"
-    quote: 保管庫への移動（`P-13-02`）
+    quote: のうち、保管庫への移動（`P-13-02`）
     message: >-
       本書は保管を P-13-02 に限定し処理表も同 ID
       に統一しているが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の bps-deprecation-storage
@@ -196,13 +197,30 @@ findings:
       type: document
   - id: F006
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 64
+    anchor: >-
+      | `E-02`  | `S-02`       | カタログから解決した場所に対象文書がない                                                        |
+      流れ全体                | ARC     | 文書を移さず、カタログを書き換えない                                                                
+      | 文書の所在と `path` の食い違いを解消した後、`S-02` から再開する                               |
+    quote: 文書の所在と `path` の食い違いを解消した後
+    message: >-
+      cdfd-deprecation の E-13-03 は移動済みでカタログだけが旧位置を指す場合を E-13-08 に従わせるが、本書の E-02 はこの場合を分けず S-02 から再開するため、path
+      を保管先へ補完した後に保管先の同名検査（E-05）に当たる。移動済みの場合は E-07 の扱いへ回すと明記する。
+    message_ja: >-
+      cdfd-deprecation の E-13-03 は移動済みでカタログだけが旧位置を指す場合を E-13-08 に従わせるが、本書の E-02 はこの場合を分けず S-02 から再開するため、path
+      を保管先へ補完した後に保管先の同名検査（E-05）に当たる。移動済みの場合は E-07 の扱いへ回すと明記する。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-arc-technical-constraints
     line: 47
     anchor: >-
       | `S-02`      | `P-13-02`     | ARC  | 対象の `local_id`、カタログエントリ、対象文書、保管庫の現在の内容 | カタログから対象文書の所在を解決し、プロダクト文書なら
       `docs/ja/product/trash/`、プロジェクト文書ならそのプロジェクトの `trash/` を保管先に決め、同じ名前の文書がないことを確かめる |
       対象カタログ、旧所在、保管先、現在の状態を対応付けた保管計画を、移動の前に確認できる                   | `E-01`、`E-02`、`E-04`、`E-05` |
-    quote: プロダクト文書なら `docs/ja/product/trash/`
+    quote: プロジェクト文書ならそのプロジェクトの `trash/` を保管先に決め
     message: >-
       カタログの path が ＜repo＞: 形式の別リポジトリのプロダクト文書は、id-and-file-naming-standard の「trash
       ディレクトリへの移動」では移動コマンドがエラーになり対象リポジトリ側で移すと定めるが、S-02 の保管先はどのリポジトリの docs/ja/product/trash/ かを示していないため、この場合の保管先と path
@@ -213,7 +231,7 @@ findings:
       の形（＜repo＞: を保つ）を制約として加える。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 23
@@ -223,12 +241,12 @@ findings:
     message_ja: 保管の要求に当たる業務イベントがなく CDFD の「廃棄要求」を起点とする判断を、トリガー章の本文と未決事項の表の両方で説明しているため、どちらか一方にまとめて他方は参照にする。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 29
     anchor: "- 対象文書の `specdojo.status` が `deprecated` である。そうでない場合は `E-03` とする。"
-    quote: "`deprecated` である。そうでない場合は `E-03`"
+    quote: 対象文書の `specdojo.status` が `deprecated` である。
     message: >-
       非推奨化の承認と `specdojo.status` が `deprecated` であることの確認を、トリガーの開始条件・前提条件・S-01・E-03 の 4 か所で言い直しているため、前提条件は例外 ID
       への対応付けだけに絞り、確認内容は S-01 に集約する。
@@ -237,7 +255,7 @@ findings:
       への対応付けだけに絞り、確認内容は S-01 に集約する。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 69
@@ -254,7 +272,7 @@ findings:
       S-04、元の場所への復旧なら移動をやり直す経路、と再開先を分ける。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-done-criteria
     line: 57
@@ -266,7 +284,7 @@ findings:
     message_ja: 出力「保管の記録」を確定するステップがないため、受入観点「プロダクト文書の保管」で確認する登録簿の保管の記録をどのステップの完了で判定するかを処理表に示す。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-verifiability
     line: 77
@@ -282,7 +300,7 @@ findings:
       の対象）と確認内容を具体化する。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 49
@@ -291,12 +309,26 @@ findings:
       保管先の文書が現行文書の探索と評価の対象から外れ、旧 ID からカタログで所在をたどれることを確かめ、索引と表示の再生成を `P-10`
       へ依頼する                                            | 保管後の所在が旧 ID
       から解決でき、再生成の依頼が記録されている                                         | -                              |
-    quote: 再生成の依頼が記録されている
+    quote: 索引と表示の再生成を `P-10` へ依頼する
     message: S-04 は探索・評価からの除外、旧 ID の所在解決、再生成依頼の記録を確認するが、確認できない場合の扱いが例外「-」のままなので、保管完了の扱い、停止する後続処理、担当への引き渡しと再開条件を示す。
     message_ja: S-04 は探索・評価からの除外、旧 ID の所在解決、再生成依頼の記録を確認するが、確認できない場合の扱いが例外「-」のままなので、保管完了の扱い、停止する後続処理、担当への引き渡しと再開条件を示す。
     cause:
       type: document
-  - id: F013
+  - id: F014
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 8
+    anchor: "- プロセス領域: Action グループの非推奨化保管（`P-13`）のうち、保管庫への移動（`P-13-02`）"
+    quote: Action グループの非推奨化保管
+    message: >-
+      P-13 の所属を「Action グループ」と書いているが、cdfd-overview と cdfd-deprecation のグループ名は「文書の廃棄（非推奨化・保管）」で Action は PDCA
+      の区分のため、グループ名を CDFD にそろえる。
+    message_ja: >-
+      P-13 の所属を「Action グループ」と書いているが、cdfd-overview と cdfd-deprecation のグループ名は「文書の廃棄（非推奨化・保管）」で Action は PDCA
+      の区分のため、グループ名を CDFD にそろえる。
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-ops-operability
     line: 69
@@ -304,30 +336,28 @@ findings:
       | `E-07`  | `S-03`       | 文書を移した後にカタログの更新が失敗し、文書の所在と `path` が一致しない                        | 後続の `S-04` と `P-10` |
       PM、ARC | 保管完了とせず、移した文書と未更新のカタログを識別して人間の判断へ渡す。自動の取り消しは前提にしない | 正本とする所在を人間が決め、文書の所在と `path` が一致した後、`S-04`
       から再開する             |
-    quote: 文書の所在と `path` が一致した後
+    quote: 正本とする所在を人間が決め
     message: E-07 は所在と path の一致だけを再開条件としているため、移動先へカタログを補完した場合と、文書を元の所在へ戻した場合を区別できず、復旧担当が次の操作を一意に選べない。復旧結果ごとの保管完了可否と再開先を明示する。
     message_ja: E-07 は所在と path の一致だけを再開条件としているため、移動先へカタログを補完した場合と、文書を元の所在へ戻した場合を区別できず、復旧担当が次の操作を一意に選べない。復旧結果ごとの保管完了可否と再開先を明示する。
     cause:
       type: document
 previous_findings:
-  shown: 10
-  restated: 9
+  shown: 13
+  restated: 13
   dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 4
   total: 5
   unsatisfied:
     DC-001:
       - BA
-    DC-004:
-      - QE
   detail_ref: bps-deprecation-storage-grade-criteria
 size_metrics:
   characters: 5018
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.31
-  previous_characters: 5313
-  growth_ratio: 0.94
+  previous_characters: 5018
+  growth_ratio: 1
   operations_characters: 510
   operations_ratio: 0.1

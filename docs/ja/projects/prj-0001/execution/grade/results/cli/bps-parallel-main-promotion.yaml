@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-23T19:10:01.868Z"
+graded_at: "2026-12-24T12:11:06.896Z"
 graded_by: sonnet-review-executor
 content_hash: 9a7e3482516b009107284d710c548b5ef829e66a62ceb136439870516c3c02da
 source_hashes:
   catalog-entry: bbf3c4af03d471bc678253bb52ddb3d84ffdee69c9057736abc41b7a284f6546
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
   dependency:bps-parallel-sync-integration: e3f28af506cc214bb18a6219befb10b9da79e70c5ad1ca042cf3f9f89b04d0d9
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 764a94bcbe78da3cb73482bc782a543bed1744588055be2364afb519b9a9dce6
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 11
   note: 0
 findings:
   - id: F001
@@ -142,7 +143,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 8
     anchor: "- プロセス領域: 実行サイクルのタスク実行（`P-07`）のうち、統合・作業完了記録（`P-07-04`）の作業完了の記録と、並行した実行の後片付け"
-    quote: 統合・作業完了記録（`P-07-04`）の作業完了の記録
+    quote: 統合・作業完了記録（`P-07-04`）の作業完了の記録と
     message: >-
       本文8行と処理表は対象をP-07-04に対応付けているが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の
       bps-parallel-main-promotion の overview はP-07-05としている。cdfd-exec-cycle の「3.1.
@@ -161,12 +162,41 @@ findings:
       - 終了点: トリガーごとに次の時点で終わる。`T-01` は、当該タスクの実行状態が記録され、統合済みなら作業場所と枝が片付き（枝を消せなければ `E-01`
       の警告が残り）、未統合なら作業場所・枝・予約が対で残った時点。`T-02` は、実行全体の記録が確定するか、確定できなかった記録と次の操作が示され（`E-02`・`E-04`）、実行の枠が解放された時点。`T-03`
       は、確かめるだけの要求では枝と統合状態の一覧が示された時点、削除の要求では統合済みの枝が削除されて未統合の枝が残った時点
-    quote: "終了点: トリガーごとに次の時点で終わる。"
+    quote: "終了点: トリガーごとに次の時点で終わる"
     message: 12行の終了点は、T-01〜T-03ごとの終了時点を、S-03・S-04・S-06の完了条件、E-01・E-02・E-04の扱い、出力表の確定条件とほぼ同じ文で言い直している。「各トリガーが担うステップの完了条件、または例外の代替成果を満たした時点」といった参照にまとめれば、判断情報を失わずに重複を減らせる。
     message_ja: 12行の終了点は、T-01〜T-03ごとの終了時点を、S-03・S-04・S-06の完了条件、E-01・E-02・E-04の扱い、出力表の確定条件とほぼ同じ文で言い直している。「各トリガーが担うステップの完了条件、または例外の代替成果を満たした時点」といった参照にまとめれば、判断情報を失わずに重複を減らせる。
     cause:
       type: document
   - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 9
+    anchor: "- 対象者: PM は結果の記録に責任を持つ。runner は状態の記録、実行全体の記録のまとめ、作業場所と枝の片付け、枠と予約の解放を行う。PM と Orchestrator は記録を使って再開と次の指示を判断する。"
+    quote: runner は状態の記録、実行全体の記録のまとめ
+    message: 対象者の「runner は状態の記録、実行全体の記録のまとめ、作業場所と枝の片付け、枠と予約の解放を行う」は、処理表の担当列と活動列の言い直しである。runner の作業の列挙は削り、結果の責任と記録の利用者だけを残せる。
+    message_ja: 対象者の「runner は状態の記録、実行全体の記録のまとめ、作業場所と枝の片付け、枠と予約の解放を行う」は、処理表の担当列と活動列の言い直しである。runner の作業の列挙は削り、結果の責任と記録の利用者だけを残せる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 94
+    anchor: >-
+      | _UNDECIDED_: 文書 ID の `main-promotion`（プロジェクトの統合先から `main`
+      への昇格を示す語）と、成果物カタログの名称・`overview`（記録と後片付け）が食い違う。本書はカタログの名称・`overview`
+      に従い、昇格を扱わない。昇格の手順は人が行う（`docs/ja/specdojo/guides/branch-workflow-guide.md` の「project developをmainへ統合する」） |
+      概要の対象外         | 昇格はどの BPS にも置かない。PJR-AK5V の照合では、CDFD の `P-07` にも昇格のプロセスがなく、範囲を記録と後片付けとする本書が CDFD と合うことを確かめた。ID
+      と名称の食い違いを残すかを PO が決める |
+    quote: PJR-AK5V の照合では、CDFD の `P-07` にも昇格のプロセスがなく
+    message: >-
+      未決事項の当面の扱いにある PJR-AK5V の照合の経緯（CDFD に昇格のプロセスがなく本書が CDFD と合うことを確かめた）は、決まるまでの扱いの判断に使わない。「昇格はどの BPS
+      にも置かない」と決める論点だけに縮められる。
+    message_ja: >-
+      未決事項の当面の扱いにある PJR-AK5V の照合の経緯（CDFD に昇格のプロセスがなく本書が CDFD と合うことを確かめた）は、決まるまでの扱いの判断に使わない。「昇格はどの BPS
+      にも置かない」と決める論点だけに縮められる。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -177,7 +207,7 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.79 倍（6,842 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F005
+  - id: F007
     severity: minor
     rule: vp-arc-single-responsibility
     line: 23
@@ -189,7 +219,7 @@ findings:
     message_ja: T-03（作業場所のない枝を確かめる要求）は人の要求で起動し、確かめるだけの要求では枝の一覧を示すことが成果になるため、T-01・T-02の実行の記録と枠の解放とは成果が異なる。rulebookの「トリガーと前提条件」に従い、同じ成果へ収束する理由を示すか、別のBPSへ分ける境界（T-03・S-06とE-01の該当部分）を検討する必要がある。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-dev-testability
     line: 55
@@ -201,7 +231,7 @@ findings:
     message_ja: register系では、状態の遷移・実行計画・結果を、統合のまとまりまたは待機の記録に同梱してS-02を満たすとしているが、この条件付きの経路を確かめる受入行がない。81行の「実行全体の記録のまとまり」行はschedule系を前提としている。register系の実行が終わったとき、別のまとまりを作らずに同梱されて作業ツリーに記録が残らないことを確かめる行を、検証・受入観点へ追加する必要がある。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-done-criteria
     line: 63
@@ -210,12 +240,12 @@ findings:
       成果物 / deliverable        |
       なし                                                                                                                           
       |
-    quote: 片付けた作業場所と枝
+    quote: 統合が成功したタスクの作業場所と作業用の枝が残っていない
     message: 完了条件の「出力の正確な記述」と「受入条件との対応」が一部未充足である。T-03の一覧の出力が出力表になく、register系でS-02を満たす経路の受入行もないため、両方を補う必要がある。
     message_ja: 完了条件の「出力の正確な記述」と「受入条件との対応」が一部未充足である。T-03の一覧の出力が出力表になく、register系でS-02を満たす経路の受入行もないため、両方を補う必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 63
@@ -229,7 +259,7 @@ findings:
     message_ja: S-06の完了条件と12行のT-03の終了点は、確かめるだけの要求の成果を「作業場所のない枝と統合状態の一覧」としているが、出力表には削除の結果（片付けた作業場所と枝）しかない。一覧の出力について、受け手（人・Orchestrator）、確定条件、正本、後続処理を出力表へ追加して、処理と出力をそろえる必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 73
@@ -241,14 +271,14 @@ findings:
       | 実行中のまま残ったタスクを再開し、`S-01`
       から記録をやり直す                                                                                                                               
       |
-    quote: 実行が異常終了し、状態の記録・記録のまとまり
+    quote: 実行が異常終了し、状態の記録・記録のまとまり・枠の解放が済んでいない
     message: E-03は状態の記録と記録のまとまりが済んでいない場合も検出し、S-01から記録をやり直すとしているが、対象ステップはS-05だけで、S-01の例外欄は「-」、S-02の例外欄にもE-03がない。対象ステップと処理表の例外欄を、検出条件の範囲にそろえる必要がある。
     message_ja: E-03は状態の記録と記録のまとまりが済んでいない場合も検出し、S-01から記録をやり直すとしているが、対象ステップはS-05だけで、S-01の例外欄は「-」、S-02の例外欄にもE-03がない。対象ステップと処理表の例外欄を、検出条件の範囲にそろえる必要がある。
     cause:
       type: document
 previous_findings:
-  shown: 5
-  restated: 5
+  shown: 8
+  restated: 8
   dropped: 0
 done_criteria:
   satisfied: 3

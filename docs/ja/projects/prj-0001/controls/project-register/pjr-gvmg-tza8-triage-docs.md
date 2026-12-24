@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gvmg-tza8-triage-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T21:16:54Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T21:53:28Z"
+  conclusion: 仕様・ガイドなど 56 文書の重い指摘 133 件を原文と照らし、直し 40 件と判断が要る問い 17 件にまとめた
   derived_from:
     - PJR-TZA8
   commit_type: docs

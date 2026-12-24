@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: fable-executor
   registered_at: "2026-12-24T13:47:49Z"
   due_on: "2026-12-31"
+  block_reason: executor rate limit reached
   derived_from:
     - PJR-Z6NM
   depends_on:

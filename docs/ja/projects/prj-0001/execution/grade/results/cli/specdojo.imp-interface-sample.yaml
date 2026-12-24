@@ -2,31 +2,39 @@
 version: 1
 document: specdojo:imp-interface-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/imp-interface-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 93
-graded_at: "2026-12-17T20:50:10.790Z"
-graded_by: opus-review-executor
+verdict: needs-work
+score: 90
+graded_at: "2026-12-24T15:50:38.120Z"
+graded_by: sonnet-review-executor
 content_hash: 46ccecf2811afd255c13d85ae61e09c2a6898a869d1cd22353e71eb0d36d1257
+source_hashes:
+  catalog-entry: ad73c8b4bf1fbbbecafc862924961fee88edbdcce0459ada412da34d0ade8fba
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 0daeac61a31bc83827bfd08472e361fc73519d05205d603ecfd86641cf0d9f08
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
     score: 100
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 83
-  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -42,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -56,6 +64,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -69,21 +80,24 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,27 +115,92 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 6
+  major: 1
+  minor: 8
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 65
+    anchor: >-
+      | 高     | 本部商品マスタの照会にバーコード値の照会を追加 | 2026-05-20 | `DEV` | 本部（商品マスタ API の管理元）   | 上位 30
+      品目のバーコード値が商品マスタに登録済み（2026-05-15）               | 外部結合テストで上位 30 品目の照会が全件一致し、未登録のバーコード値では明細が増えない                    
+      |
+    quote: 上位 30 品目のバーコード値が商品マスタに登録済み（2026-05-15）
+    message: >-
+      商品照会の行は「影響詳細一覧」で本部の照会条件の改修を切替の前提とし、`PJR-I6R1`
+      もバーコード値の照会の受付時期を未定としているのに、前提条件が品目の登録だけで本部の改修可能時期の回答（`PJR-I6R1`）がないため、期限 2026-05-20 の依存を見落とす。前提条件に加えるべきである。
+    message_ja: >-
+      商品照会の行は「影響詳細一覧」で本部の照会条件の改修を切替の前提とし、`PJR-I6R1`
+      もバーコード値の照会の受付時期を未定としているのに、前提条件が品目の登録だけで本部の改修可能時期の回答（`PJR-I6R1`）がないため、期限 2026-05-20 の依存を見落とす。前提条件に加えるべきである。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 12
+    anchor: "_ASSUMPTION_: 新しい I/F で連携を始める日（切替日）を、影響調査（データ）・影響調査（テスト）と同じリリース予定日 2026-06-01 とする。"
+    quote: 影響調査（データ）・影響調査（テスト）と同じリリース予定日
+    message: >-
+      切替日の整合先に「影響調査（テスト）」が残り、第1章と rulebook がテストへの波及先として示す `cbt-contracts` との対応が不明である。2026-06-01
+      の整合を確認する対象を、現在の契約一覧またはリリース予定日の正本への参照に揃えるべきである。
+    message_ja: >-
+      切替日の整合先に「影響調査（テスト）」が残り、第1章と rulebook がテストへの波及先として示す `cbt-contracts` との対応が不明である。2026-06-01
+      の整合を確認する対象を、現在の契約一覧またはリリース予定日の正本への参照に揃えるべきである。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 53
+    anchor: >-
+      | 本部への売上登録       | 要       | 高     | 実施     | 値引きの内訳を渡さないと、本部の売上と店舗の日次締めに値引き分の差額が出る。契約互換性:
+      中（値引き額・値引き理由は任意項目として追加し、切替前の店舗端末からの登録も受け付ける）。障害波及: 高（差額が出たまま締めが続く）。連携先調整:
+      高（本部の受付の改修が切替の前提）。                                                                                  |
+      結果不明時の受付照会は未解決事項 `PJR-I6Q3` で決める。値引き理由の区分は影響調査（データ）の `PJR-D4Q1` に従う。波及先:
+      `ifx-api-kinuya-sales`                         |
+    quote: 値引き理由の区分は影響調査（データ）の `PJR-D4Q1` に従う
+    message: >-
+      第1章はテストへの波及を `cbt-contracts`
+      の相手の契約の行の見直しとして扱い、その結論を「影響詳細一覧」の備考に示すとしているが、各行の備考にはテストの見直し要否や反映先が記載されていない。影響する契約の行と見直しの結論、または見直し不要の理由を備考に示すべきである。
+    message_ja: >-
+      第1章はテストへの波及を `cbt-contracts`
+      の相手の契約の行の見直しとして扱い、その結論を「影響詳細一覧」の備考に示すとしているが、各行の備考にはテストの見直し要否や反映先が記載されていない。影響する契約の行と見直しの結論、または見直し不要の理由を備考に示すべきである。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 49
+    anchor: "## 4. 影響詳細一覧"
+    quote: "## 4. 影響詳細一覧"
+    message: 「影響詳細一覧」は見出しの直後に表が始まり、Sample 記述標準が求める表の前の 1 文がないため、何と何の対応を示す表かを説明する 1 文を追加すべきである。
+    message_ja: 「影響詳細一覧」は見出しの直後に表が始まり、Sample 記述標準が求める表の前の 1 文がないため、何と何の対応を示す表かを説明する 1 文を追加すべきである。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 27
     anchor: >-
       | 切替後 1 週間、新しい項目・照会条件に起因する連携の拒否がない | 本部商品照会・売上登録の拒否の記録 | 2026-06-01〜2026-06-07 の拒否のうち、バーコード値または値引き項目を原因とするものが 0
       件であること |
-    quote: バーコード値または値引き項目を原因とするものが 0 件であること
+    quote: 新しい項目・照会条件に起因する連携の拒否がない
     message: >-
       成功条件「連携の拒否がない」の判定で、未登録のバーコード値による照会結果を「拒否」に数えるかが定義されていない。初期に登録するのは上位 30 品目だけで、それ以外の商品の読取では未登録の応答が想定されるため、数え方によって 0
       件の合否が変わる。未登録の応答を除くか、拒否に数える応答の範囲を判定方法に明記すべきである。
     message_ja: >-
       成功条件「連携の拒否がない」の判定で、未登録のバーコード値による照会結果を「拒否」に数えるかが定義されていない。初期に登録するのは上位 30 品目だけで、それ以外の商品の読取では未登録の応答が想定されるため、数え方によって 0
       件の合否が変わる。未登録の応答を除くか、拒否に数える応答の範囲を判定方法に明記すべきである。
-  - id: F002
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 54
@@ -131,14 +210,16 @@ findings:
       が止まると、一覧の扱いどおり明細を追加できず会計が止まる。バーコード値が未登録・読み取れない場合は商品コードの手入力で会計を続けられる）。連携先調整: 高（本部の照会条件の改修が切替の前提）。 | 上位 30
       品目のバーコード値の登録は影響調査（データ）の対応に従う。波及先:
       `ifx-api-kinuya-products`、`ifx-index`                                                       |
-    quote: 上位 30 品目のバーコード値の登録は影響調査（データ）の対応に従う。
+    quote: 上位 30 品目のバーコード値の登録は影響調査（データ）の対応に従う
     message: >-
       第1章は運用への波及の結論を「影響詳細一覧」の備考に示すとしているが、4 行の備考のどこにも運用の結論や `imp-operations-pjr-c4a1` への参照がない。特に照会 API
       の停止で会計が止まると判定した本行では、停止時の運用を見直すかどうかの結論と参照先を備考に示すべきである。
     message_ja: >-
       第1章は運用への波及の結論を「影響詳細一覧」の備考に示すとしているが、4 行の備考のどこにも運用の結論や `imp-operations-pjr-c4a1` への参照がない。特に照会 API
       の停止で会計が止まると判定した本行では、停止時の運用を見直すかどうかの結論と参照先を備考に示すべきである。
-  - id: F003
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 47
@@ -154,7 +235,9 @@ findings:
       売上登録の調整を先に始める理由として本部の受付時期が未定（`PJR-I6R1`）であることを挙げているが、「未解決事項」の `PJR-I6R1`
       はバーコード値の照会の受付時期も未定としており、商品照会にも同じ理由が当てはまる。期限も商品照会（2026-05-20）のほうが売上登録（2026-05-22）より早い。売上登録を優先する固有の理由を書くか、2
       件の調整を並行して始めると改めるべきである。
-  - id: F004
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 64
@@ -168,38 +251,32 @@ findings:
     message_ja: >-
       未解決事項 `PJR-I6Q3` は、決まらないと「再送で値引きが二重に計上されないことを完了条件で確かめられない」としているが、本行の完了条件に二重計上の確認はなく、前提条件にも `PJR-I6Q3`
       がない。このままでは結果不明時の扱いが未決でも完了と判定できるため、再送時に値引きが二重計上されないことを完了条件に加え、`PJR-I6Q3` の決定を前提条件に示すべきである。
-  - id: F005
-    severity: minor
-    rule: vp-qe-kata-conformance
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-config-validity
     line: 12
     anchor: "_ASSUMPTION_: 新しい I/F で連携を始める日（切替日）を、影響調査（データ）・影響調査（テスト）と同じリリース予定日 2026-06-01 とする。"
-    quote: 影響調査（データ）・影響調査（テスト）と同じリリース予定日 2026-06-01
-    message: >-
-      切替日の整合先に「影響調査（テスト）」が残り、第1章と rulebook がテストへの波及先として示す `cbt-contracts` との対応が不明である。2026-06-01
-      の整合を確認する対象を、現在の契約一覧またはリリース予定日の正本への参照に揃えるべきである。
-    message_ja: >-
-      切替日の整合先に「影響調査（テスト）」が残り、第1章と rulebook がテストへの波及先として示す `cbt-contracts` との対応が不明である。2026-06-01
-      の整合を確認する対象を、現在の契約一覧またはリリース予定日の正本への参照に揃えるべきである。
-  - id: F006
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 53
-    anchor: >-
-      | 本部への売上登録       | 要       | 高     | 実施     | 値引きの内訳を渡さないと、本部の売上と店舗の日次締めに値引き分の差額が出る。契約互換性:
-      中（値引き額・値引き理由は任意項目として追加し、切替前の店舗端末からの登録も受け付ける）。障害波及: 高（差額が出たまま締めが続く）。連携先調整:
-      高（本部の受付の改修が切替の前提）。                                                                                  |
-      結果不明時の受付照会は未解決事項 `PJR-I6Q3` で決める。値引き理由の区分は影響調査（データ）の `PJR-D4Q1` に従う。波及先:
-      `ifx-api-kinuya-sales`                         |
-    quote: 結果不明時の受付照会は未解決事項 `PJR-I6Q3` で決める。
-    message: >-
-      第1章はテストへの波及を `cbt-contracts`
-      の相手の契約の行の見直しとして扱い、その結論を「影響詳細一覧」の備考に示すとしているが、各行の備考にはテストの見直し要否や反映先が記載されていない。影響する契約の行と見直しの結論、または見直し不要の理由を備考に示すべきである。
-    message_ja: >-
-      第1章はテストへの波及を `cbt-contracts`
-      の相手の契約の行の見直しとして扱い、その結論を「影響詳細一覧」の備考に示すとしているが、各行の備考にはテストの見直し要否や反映先が記載されていない。影響する契約の行と見直しの結論、または見直し不要の理由を備考に示すべきである。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 6
+  restated: 6
+  dropped: 0
+done_criteria:
+  satisfied: 3
+  total: 4
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:imp-interface-sample-grade-criteria
 size_metrics:
   characters: 5210
-  previous_characters: 4949
-  growth_ratio: 1.05
+  sample: specdojo:imp-interface-sample
+  sample_characters: 5210
+  sample_ratio: 1
+  previous_characters: 5210
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

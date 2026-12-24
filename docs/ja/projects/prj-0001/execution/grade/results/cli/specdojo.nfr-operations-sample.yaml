@@ -2,31 +2,39 @@
 version: 1
 document: specdojo:nfr-operations-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-operations-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 90
-graded_at: "2026-12-15T10:05:40.819Z"
-graded_by: sol-review-executor
-content_hash: 368b4fc7d1f0695039147ca976f9208b9d115f0838c807c0fa24ebae4b26ca45
+verdict: needs-work
+score: 87
+graded_at: "2026-12-24T15:57:07.424Z"
+graded_by: sonnet-review-executor
+content_hash: e2fa92b1fd63d17e6139150e86ddd315fa7dd679e96f35fd5930ac183eb81465
+source_hashes:
+  catalog-entry: 7dfef659765773901bf2b60b331eeabdb822db2e3a5bf8f0b2b044a852a99009
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: cbe090591d58c5eb1bb79d16f6f7173a875c14e4564995ebcc77b4c4e2323ade
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 83
-  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -54,8 +62,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-stakeholder-clarity:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,24 +85,27 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 3
     score: 75
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -101,10 +115,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 7
+  major: 1
+  minor: 11
   note: 0
 findings:
   - id: F001
@@ -114,9 +131,58 @@ findings:
     anchor: >-
       | 時間外     | 休業日と閉店後の異常は記録だけ残し、翌営業日の 9:30 の確認で扱う。_UNDECIDED_:
       営業時間外の緊急連絡手段                                                                               |
+    quote: "_UNDECIDED_: 営業時間外の緊急連絡手段"
     message: 未決事項（営業時間外の緊急連絡手段、バックアップ成功率の基準値）の決定者と決定時期、および未決のままの影響範囲が示されていません。PO が保留か承認かを判断するために、未決事項を一覧にして書く必要があります。
     message_ja: 未決事項（営業時間外の緊急連絡手段、バックアップ成功率の基準値）の決定者と決定時期、および未決のままの影響範囲が示されていません。PO が保留か承認かを判断するために、未決事項を一覧にして書く必要があります。
+    cause:
+      type: document
   - id: F002
+    severity: minor
+    rule: vp-ba-stakeholder-clarity
+    line: 24
+    anchor: >-
+      | 体制       | 一次対応は `OPS`（_ASSUMPTION_: 1 名）、紙の販売控えへの切替と記録の再開の判断は `PO`、切り分けと復旧は
+      `DEV`。店番担当は店主代表または家族利用者代表で、交代しても同じ手順で記録する |
+    quote: "一次対応は `OPS`（_ASSUMPTION_: 1 名）"
+    message: "`PO`・`OPS`・`DEV` が本文で一度も説明されておらず、`PO` が店主代表を指すことも読み取れないため、体制の行で初出の Role code に役割名を併記する必要があります。"
+    message_ja: "`PO`・`OPS`・`DEV` が本文で一度も説明されておらず、`PO` が店主代表を指すことも読み取れないため、体制の行で初出の Role code に役割名を併記する必要があります。"
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 57
+    anchor: >-
+      | `nfr-ops-001` |
+      障害記録の停止の開始時刻と、通知の受信時刻の差を計る。受入前は検証用の環境を止めて計る                                                                                                              
+      | 受入前の監視試験、運用後は月次点検 | `OPS`  | 通知の閾値か測定の間隔を `opd-monitoring` で見直す                     |
+    quote: 通知の閾値か測定の間隔を `opd-monitoring` で見直す
+    message: >-
+      `nfr-ops-001` の未達時は閾値を `opd-monitoring` で見直すとしていますが、`specdojo:opd-monitoring-sample` の「閾値の見直し」は、閾値は `opd-index`
+      が統制し、変更要求で `PO` の承認を得て `opd-index` を改訂すると定めているため、同じ扱いに揃える必要があります。
+    message_ja: >-
+      `nfr-ops-001` の未達時は閾値を `opd-monitoring` で見直すとしていますが、`specdojo:opd-monitoring-sample` の「閾値の見直し」は、閾値は `opd-index`
+      が統制し、変更要求で `PO` の承認を得て `opd-index` を改訂すると定めているため、同じ扱いに揃える必要があります。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 61
+    anchor: >-
+      | `nfr-ops-005` |
+      復元演習で前日分を検証用の環境へ戻し、バックアップの取得完了時刻までの本番の記録と比べる。照合項目は、販売件数・販売金額の合計・商品ごとの在庫数・顧客ごとのつけ残高とし、すべて一致すれば合格とする |
+      受入前の復元試験、運用後は月次点検 | `OPS`  | 復元できなかった演習は P2 として扱い、翌週に演習をやり直す             |
+    quote: 翌週に演習をやり直す
+    message: >-
+      復元できなかった演習を「翌週に」やり直すとしていますが、`specdojo:opr-backup-restore-sample`
+      の演習の不合格時の表は、照合が一致しない場合に「同じ週の休業日に演習をやり直す」と定めているため、期限を揃える必要があります。
+    message_ja: >-
+      復元できなかった演習を「翌週に」やり直すとしていますが、`specdojo:opr-backup-restore-sample`
+      の演習の不合格時の表は、照合が一致しない場合に「同じ週の休業日に演習をやり直す」と定めているため、期限を揃える必要があります。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 42
@@ -125,9 +191,25 @@ findings:
       死活の誤検知の件数                                             | 月次で 3
       件未満                                                            | 3
       件以上なら閾値を見直す                                                                       |
+    quote: 3 件以上なら閾値を見直す
     message: nfr-ops-002 の備考「3 件以上なら閾値を見直す」は、同じ行の合否基準と本文58行の未達時対応から読み取れる内容の重複です。備考の記述を削り、閾値変更案と変更管理の扱いを第4章に集約しても判断情報は失われません。
     message_ja: nfr-ops-002 の備考「3 件以上なら閾値を見直す」は、同じ行の合否基準と本文58行の未達時対応から読み取れる内容の重複です。備考の記述を削り、閾値変更案と変更管理の扱いを第4章に集約しても判断情報は失われません。
-  - id: F003
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 43
+    anchor: >-
+      | `nfr-ops-003` | バックアップ | 夜間バックアップを毎日取る                           |
+      バックアップ成功率                                             | _UNDECIDED_: 月次で ○○% 以上。暫定は _ASSUMPTION_: 月次で 95%
+      以上         | 算出は「測定・検証方法」の測定方法に従う                                                       |
+    quote: 算出は「測定・検証方法」の測定方法に従う
+    message: "`nfr-ops-003` の備考は第4章を参照するだけで、同章の冒頭から要件 ID ごとの測定方法を辿れるため、削っても判断情報は失われません（`nfr-ops-005` の備考の「照合項目は…に定める」も同様です）。"
+    message_ja: "`nfr-ops-003` の備考は第4章を参照するだけで、同章の冒頭から要件 ID ごとの測定方法を辿れるため、削っても判断情報は失われません（`nfr-ops-005` の備考の「照合項目は…に定める」も同様です）。"
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -138,7 +220,24 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 26%（1,318 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F004
+  - id: F008
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 46
+    anchor: >-
+      | `nfr-ops-006` | 手順         | P1・P2 の障害と監視の通知のすべてに手順を用意する    | Runbook
+      網羅率                                                 | 100%（優先度の判定の 5 種類と監視対象 3 件のすべてに `opr-*` がある）      | 対象は
+      `opd-incident-management` の判定の表と `opd-index` の監視対象                           |
+    quote: 100%（優先度の判定の 5 種類と監視対象 3 件
+    message: >-
+      `nfr-ops-006` の基準が集計期間を持たない「100%」で、rulebook の禁止事項「基準を単位・集計期間なしで書く」に当たるため、「受入時と `opd-*` の改訂ごとに
+      100%」のように判定の区切りを基準欄に書く必要があります。
+    message_ja: >-
+      `nfr-ops-006` の基準が集計期間を持たない「100%」で、rulebook の禁止事項「基準を単位・集計期間なしで書く」に当たるため、「受入時と `opd-*` の改訂ごとに
+      100%」のように判定の区切りを基準欄に書く必要があります。
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-qe-verifiability
     line: 60
@@ -146,13 +245,16 @@ findings:
       | `nfr-ops-004` |
       失敗を確認した営業日ごとに、再取得の成功記録の時刻がその営業日の閉店前かを確かめる（休業日の失敗は翌営業日に数える）                                                                                
       | 月次点検                           | `OPS`  | 再取得が続けて失敗した原因を `DEV` が調べ、障害記録に残す              |
+    quote: 失敗を確認した営業日ごとに、再取得の成功記録の時刻が
     message: >-
       nfr-ops-004 はバックアップ失敗がゼロの月に分母がゼロとなり、100%達成か対象外かを判定できません。nfr-ops-001・008・009
       も対象の停止・異常がゼロの場合の扱いを定め、判定結果と対象件数の記録方法を明示する必要があります。
     message_ja: >-
       nfr-ops-004 はバックアップ失敗がゼロの月に分母がゼロとなり、100%達成か対象外かを判定できません。nfr-ops-001・008・009
       も対象の停止・異常がゼロの場合の扱いを定め、判定結果と対象件数の記録方法を明示する必要があります。
-  - id: F005
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 44
@@ -160,35 +262,53 @@ findings:
       | `nfr-ops-004` | バックアップ | 失敗した夜間バックアップを当日のうちに取り直す       | 失敗を確認した営業日のうち、その日の閉店までに再取得できた割合 | 月次で
       100%                                                                | 失敗は 9:30
       の確認で見つける。休業日の失敗は翌営業日に確認し、その営業日の閉店までを期限とする |
+    quote: 失敗した夜間バックアップを当日のうちに取り直す
     message: >-
       前回の休業日に再取得期限を満たせない問題は、指標・備考・本文60行を確認営業日基準へ改めたことで解消しています。ただし、nfr-ops-004
       の内容欄は「失敗した夜間バックアップを当日のうちに取り直す」のままで、失敗当日とも読めます。「失敗を確認した営業日の閉店までに取り直す」に揃え、期限の解釈を統一する必要があります。
     message_ja: >-
       前回の休業日に再取得期限を満たせない問題は、指標・備考・本文60行を確認営業日基準へ改めたことで解消しています。ただし、nfr-ops-004
       の内容欄は「失敗した夜間バックアップを当日のうちに取り直す」のままで、失敗当日とも読めます。「失敗を確認した営業日の閉店までに取り直す」に揃え、期限の解釈を統一する必要があります。
-  - id: F006
+    cause:
+      type: document
+  - id: F011
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 23
+    rule: vp-ux-readability
+    line: 32
     anchor: >-
-      | 時間外     | 休業日と閉店後の異常は記録だけ残し、翌営業日の 9:30 の確認で扱う。_UNDECIDED_:
-      営業時間外の緊急連絡手段                                                                               |
-    message: >-
-      rulebook 第1章の「sample は本文要件の5章に揃っていない」という記述が、5章に揃った現在の sample と食い違っています。rulebook の前提条件の記述を更新し、sample
-      と型宣言の整合を取る必要があります。（rulebook の該当記述は本文の行番号を基準にできないため、sample 側の未決事項の章位置を参照行としました。）
-    message_ja: >-
-      rulebook 第1章の「sample は本文要件の5章に揃っていない」という記述が、5章に揃った現在の sample と食い違っています。rulebook の前提条件の記述を更新し、sample
-      と型宣言の整合を取る必要があります。（rulebook の該当記述は本文の行番号を基準にできないため、sample 側の未決事項の章位置を参照行としました。）
-  - id: F007
-    severity: minor
-    rule: vp-ops-release-readiness
-    line: 37
-    anchor: 次の表は、4 領域の要件と、pass / fail を判定する基準を示す。基準が `_UNDECIDED_` の要件は、値が決まるまで基準の欄に併記した暫定の基準で判定する。
-    message: draft から ready へ移行する条件（`_UNDECIDED_` の解消と、`_ASSUMPTION_` の基準値の確認）が示されていません。公開前確認の観点で、ready 条件を一行で示す必要があります。
-    message_ja: draft から ready へ移行する条件（`_UNDECIDED_` の解消と、`_ASSUMPTION_` の基準値の確認）が示されていません。公開前確認の観点で、ready 条件を一行で示す必要があります。
+      | 2    | 段階 1 の応答なし、または `OPS` が P1 と判定する | `PO`   | 電話                               | `PO` が紙の販売控えへの切替か再開を決めるまで 
+      |
+    quote: "`OPS` が P1 と判定する"
+    message: 優先度 P1・P2 の意味が本文になく定義元への参照も付いていないため、初出の箇所に短い条件か `opd-index` のエスカレーション表への参照を添える必要があります。
+    message_ja: 優先度 P1・P2 の意味が本文になく定義元への参照も付いていないため、初出の箇所に短い条件か `opd-index` のエスカレーション表への参照を添える必要があります。
+    cause:
+      type: document
+  - id: F012
+    severity: major
+    rule: vp-qe-config-validity
+    line: 22
+    anchor: >-
+      | 監視時間帯 | _ASSUMPTION_: 営業日の 10:00〜18:00。夜間バックアップの結果は `OPS` が開店 30 分前の 9:30
+      に確かめる                                                                                  |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 6
+  restated: 4
+  dropped: 0
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-003:
+      - QE
+  detail_ref: specdojo:nfr-operations-sample-grade-criteria
 size_metrics:
-  characters: 5127
-  previous_characters: 5050
-  growth_ratio: 1.02
+  characters: 5129
+  sample: specdojo:nfr-operations-sample
+  sample_characters: 5129
+  sample_ratio: 1
+  previous_characters: 5127
+  growth_ratio: 1
   operations_characters: 1318
   operations_ratio: 0.26

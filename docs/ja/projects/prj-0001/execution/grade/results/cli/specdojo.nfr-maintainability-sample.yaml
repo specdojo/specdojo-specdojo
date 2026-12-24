@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:nfr-maintainability-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-maintainability-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 97
-graded_at: "2026-12-15T10:02:40.476Z"
-graded_by: sol-review-executor
-content_hash: da398ffb15c118943d44918db106cbc093dff0572a134759f09beb461e3bb62f
+verdict: needs-work
+score: 85
+graded_at: "2026-12-24T15:57:18.141Z"
+graded_by: sonnet-review-executor
+content_hash: 8bca2933bb93a41443ee55d98ba5b3788479084d3e521ff8d61f711c7c472374
+source_hashes:
+  catalog-entry: e8c9a0fbf5287d48f014e13ecb6a9f8889ba3dbd4e790afe81c3c7cef5b25eda
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 24944d5ec3b1daf63d9d2d5190b84464345b7fb28012eff007ee1a0c51040a0c
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +26,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 100
+    score: 63
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +64,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +85,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,20 +115,47 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 3
+  major: 4
+  minor: 6
   note: 0
 findings:
   - id: F001
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 70
+    anchor: >-
+      | 運用手順     | [[specdojo:opr-incident-sample\|運用手順（障害対応）]]    |
+      一次切り分けの手順と所要時間の訓練の基準                                                                                                                                 
+      |
+    quote: 一次切り分けの手順と所要時間の訓練の基準
+    message: >-
+      突き合わせ先の `specdojo:opr-incident-sample`
+      には一次切り分けの所要時間の訓練の基準がなく、障害記録の項目（ticket_id・優先度・気付いた時刻・復旧した時刻）に切り分け完了時刻と原因の範囲がない（`specdojo:opr-change-sample`
+      にも切り戻し決定時刻と要求日の記録が見当たらない）ため、手順どおりに運用すると `nfr-mnt-001`・`002`・`004`・`005`
+      を測れない。手順側の記録項目と訓練基準を揃えるか、本書の導線と前提の記述を実際の手順に合わせること。
+    message_ja: >-
+      突き合わせ先の `specdojo:opr-incident-sample`
+      には一次切り分けの所要時間の訓練の基準がなく、障害記録の項目（ticket_id・優先度・気付いた時刻・復旧した時刻）に切り分け完了時刻と原因の範囲がない（`specdojo:opr-change-sample`
+      にも切り戻し決定時刻と要求日の記録が見当たらない）ため、手順どおりに運用すると `nfr-mnt-001`・`002`・`004`・`005`
+      を測れない。手順側の記録項目と訓練基準を揃えるか、本書の導線と前提の記述を実際の手順に合わせること。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 52
     anchor: "- 閾値が `_UNDECIDED_` の要件は、「保守性要件一覧」の未決事項の表の扱いに従い、未決事項として登録簿へ引き継ぐ。"
+    quote: 未決事項の表の扱いに従い、未決事項として登録簿へ引き継ぐ。
     message: 未決事項を登録簿へ引き継ぐ共通運用を再掲している。rulebookの「共通の運用」に従って正本への参照に置き換え、MTTR固有の判断者・暫定処置・影響は本文36行の表に残すことで、判断情報を失わずに削減すること。
     message_ja: 未決事項を登録簿へ引き継ぐ共通運用を再掲している。rulebookの「共通の運用」に従って正本への参照に置き換え、MTTR固有の判断者・暫定処置・影響は本文36行の表に残すことで、判断情報を失わずに削減すること。
-  - id: F002
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -125,19 +166,109 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 24%（774 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F003
+  - id: F004
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 27
+    anchor: >-
+      | `nfr-mnt-002` | 閉店後に適用した変更を、直前の正常な版へ戻す              | ロールバック時間         | 切り戻しを決めた変更のすべてで、翌営業日の 10:00
+      までに記録を再開（変更ごとに判定） | 直前の正常な版を常に 1 つ保持していることを前提とする           |
+    quote: 切り戻しを決めた変更のすべてで、翌営業日の 10:00 までに記録を再開
+    message: 完了条件 DC-004（中核の要件を判定できる基準で示す）を満たしていない。`nfr-mnt-002` の「翌営業日」の起点が定まらず、営業時間中に決めた切り戻しの合否を判定できないため、起点を明記すること。
+    message_ja: 完了条件 DC-004（中核の要件を判定できる基準で示す）を満たしていない。`nfr-mnt-002` の「翌営業日」の起点が定まらず、営業時間中に決めた切り戻しの合否を判定できないため、起点を明記すること。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-qe-verifiability
+    line: 27
+    anchor: >-
+      | `nfr-mnt-002` | 閉店後に適用した変更を、直前の正常な版へ戻す              | ロールバック時間         | 切り戻しを決めた変更のすべてで、翌営業日の 10:00
+      までに記録を再開（変更ごとに判定） | 直前の正常な版を常に 1 つ保持していることを前提とする           |
+    quote: 切り戻しを決めた変更のすべてで、翌営業日の 10:00 までに記録を再開
+    message: >-
+      `nfr-mnt-002` の「翌営業日の 10:00」が適用日と切り戻し決定日のどちらの翌営業日か不明で、営業時間中に決めた P1
+      の切り戻しは翌朝の再開でも合格と読め、概要の「紙の販売控えへ切り替える前に切り戻しを終える」とも合わない。閉店後に決めた場合と営業時間中に決めた場合の期限をそれぞれ起点つきで示すこと。
+    message_ja: >-
+      `nfr-mnt-002` の「翌営業日の 10:00」が適用日と切り戻し決定日のどちらの翌営業日か不明で、営業時間中に決めた P1
+      の切り戻しは翌朝の再開でも合格と読め、概要の「紙の販売控えへ切り替える前に切り戻しを終える」とも合わない。閉店後に決めた場合と営業時間中に決めた場合の期限をそれぞれ起点つきで示すこと。
+    cause:
+      type: document
+  - id: F006
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-verifiability
+    line: 44
+    anchor: >-
+      | `nfr-mnt-001` |
+      障害記録の検知時刻と切り分け完了時刻の差。受入前は通信断を模した訓練で計る                                                                                      
+      | 障害の収束後の事後確認、受入前の訓練 | `OPS`  |
+    quote: 障害記録の検知時刻と切り分け完了時刻の差。
+    message: "一次切り分け時間の起点の「検知時刻」が、死活監視の通知と店番担当の気付きのどちらか定義されておらず、同じ障害でも合否が変わり得るため、起点を明記すること（例: 早いほう）。"
+    message_ja: "一次切り分け時間の起点の「検知時刻」が、死活監視の通知と店番担当の気付きのどちらか定義されておらず、同じ障害でも合否が変わり得るため、起点を明記すること（例: 早いほう）。"
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 72
     anchor: >-
       | 判断記録     | 登録簿の decision                                         |
-      閾値・測定方法を決めた・見直した判断を残す                                                                                                                       
+      閾値・測定方法を決めた・見直した判断を残す                                                                                                                               
       |
+    quote: 閾値・測定方法を決めた・見直した判断を残す
     message: 判断記録の導線が「登録簿のdecision」のみで、rulebookの位置づけ・記述ガイドが指定する`dec-*`への導線がない。対応する`dec-*`の参照を置くか、登録簿のdecisionと`dec-*`の対応関係を示し、本文54行の記録先も整合させること。
     message_ja: 判断記録の導線が「登録簿のdecision」のみで、rulebookの位置づけ・記述ガイドが指定する`dec-*`への導線がない。対応する`dec-*`の参照を置くか、登録簿のdecisionと`dec-*`の対応関係を示し、本文54行の記録先も整合させること。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 7
+    anchor: "## 2. 適用範囲・前提条件"
+    quote: "## 2. 適用範囲・前提条件"
+    message: 「適用範囲・前提条件」の表の前に、何と何の対応を示す表かを述べる1文がなく、Sample 記述標準の記述ガイドに反するため、1文を足すこと。
+    message_ja: 「適用範囲・前提条件」の表の前に、何と何の対応を示す表かを述べる1文がなく、Sample 記述標準の記述ガイドに反するため、1文を足すこと。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 5
+    anchor: >-
+      店主不在の日も家族が店番を続けられるようにする。そのため、レジ代わりのタブレットで販売・つけを記録できなくなったときは、紙の販売控えへ切り替える前に `OPS` と `DEV`
+      が切り分けと切り戻しを終える。切り分けや切り戻しが長引くと、その間の販売とつけは紙に書いて後で転記することになり、記録漏れと照合の手間が増える。本書の要件は、「店主の経験と記憶だけに依存せず店舗運営を継続する」と「営業日の
+      90% 以上で記録を継続する」という目的に応える。
+    quote: という目的に応える。
+    message: 概要が引用するプロジェクトの目的の出典（`specdojo:prj-overview-sample`）への参照が本文にも関連ドキュメント導線にもなく、初見の読者が上位の目的を確かめられないため、参照を足すこと。
+    message_ja: 概要が引用するプロジェクトの目的の出典（`specdojo:prj-overview-sample`）への参照が本文にも関連ドキュメント導線にもなく、初見の読者が上位の目的を確かめられないため、参照を足すこと。
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-qe-config-validity
+    line: 18
+    anchor: "_ASSUMPTION_: 時刻の記録は `OPS` が障害記録・変更記録に手で書く。自動で時刻を集める仕組みは初期リリースでは持たず、記録が欠けた障害は判定できないものとして `nfr-mnt-005` で扱う。"
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 2
+  restated: 2
+  dropped: 0
+done_criteria:
+  satisfied: 3
+  total: 5
+  unsatisfied:
+    DC-002:
+      - QE
+    DC-004:
+      - QE
+  detail_ref: specdojo:nfr-maintainability-sample-grade-criteria
 size_metrics:
-  characters: 3237
-  previous_characters: 3176
-  growth_ratio: 1.02
+  characters: 3239
+  sample: specdojo:nfr-maintainability-sample
+  sample_characters: 3239
+  sample_ratio: 1
+  previous_characters: 3237
+  growth_ratio: 1
   operations_characters: 774
   operations_ratio: 0.24

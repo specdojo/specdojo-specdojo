@@ -2,36 +2,44 @@
 version: 1
 document: specdojo:cdfd-overview-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cdfd-overview-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 99
-graded_at: "2026-12-02T21:31:58.087Z"
-graded_by: sol-review-executor
+score: 90
+graded_at: "2026-12-24T15:36:39.053Z"
+graded_by: sonnet-review-executor
 content_hash: 67c709d44aa3f024436643ea5471ab4768c77d996ba31849e6019e4c0c7a8743
+source_hashes:
+  catalog-entry: 0c21f17eaa6b77a97dca1ed23a7f5a914bbc061ba2215876e7d7c716e5225b2a
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 68742f3d0a14fe8d66b95f6b8a7a22d2c02d0cf6b7e921530d2902cbe5b1ec31
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 81
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -51,11 +59,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -71,21 +82,24 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -98,38 +112,172 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 13
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-purpose-alignment
+    line: 35
+    anchor: "| `P-04` | つけ販売 | つけ上限と残高を確認したうえで、つけ販売を記録する。 | 店主代表 | 常連客がつけでの購入を依頼した |"
+    quote: つけ上限と残高を確認したうえで、つけ販売を記録する。
+    message: つけ販売とつけ精算の主な担当が店主代表だけで、店主不在でも家族がつけ管理を完了するというプロジェクト概要の目的と対応しないため、家族利用者代表の担当範囲と店主代表の承認範囲を分けて示す。
+    message_ja: つけ販売とつけ精算の主な担当が店主代表だけで、店主不在でも家族がつけ管理を完了するというプロジェクト概要の目的と対応しないため、家族利用者代表の担当範囲と店主代表の承認範囲を分けて示す。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 85
+    anchor: "| 月次報告 | 月ごとの売上、欠品回数、つけ残高、見直し内容 | 未作成（現行）、<br>_UNDECIDED_: システム化後の保管先 |"
+    quote: 月ごとの売上、欠品回数、つけ残高、見直し内容
+    message: 月次報告の欠品回数の元になる記録が、どのデータストアの内容にも図の受け渡しにも現れないため、欠品を記録または算出する元のストアと受け渡しを示す。
+    message_ja: 月次報告の欠品回数の元になる記録が、どのデータストアの内容にも図の受け渡しにも現れないため、欠品を記録または算出する元のストアと受け渡しを示す。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 297
+    anchor: 'supplier <- goods_flow.purchasing: "発注" { class: flow_purchasing }'
+    quote: 'supplier <- goods_flow.purchasing: "発注"'
+    message: "`specdojo:cdfd-sample` の P-02-05 は仕入先へ返品連絡と返品商品を渡すが、本書の図の仕入から仕入先への受け渡しは「発注」だけで対象範囲外との受け渡しが食い違うため、返品の受け渡しを図に加える。"
+    message_ja: "`specdojo:cdfd-sample` の P-02-05 は仕入先へ返品連絡と返品商品を渡すが、本書の図の仕入から仕入先への受け渡しは「発注」だけで対象範囲外との受け渡しが食い違うため、返品の受け渡しを図に加える。"
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 334
     anchor: >-
       本書の詳細化先は、プロセスグループ別 CDFD とユースケース別 CDFD の 2 種類である。プロセスグループ別 CDFD はグループ内部のプロセス・起点イベント・例外・復旧・データストアの読み書きを定め、ユースケース別
       CDFD はグループ間の順序と引き渡し条件だけを定める。
+    quote: 本書の詳細化先は、プロセスグループ別 CDFD とユースケース別 CDFD の 2 種類である。
     message: プロセスグループ別 CDFD とユースケース別 CDFD の役割分担の2項目は rulebook の分担定義の再掲であり、参照を添えた短い要約に圧縮できる。
     message_ja: プロセスグループ別 CDFD とユースケース別 CDFD の役割分担の2項目は rulebook の分担定義の再掲であり、参照を添えた短い要約に圧縮できる。
-  - id: F002
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 536
     anchor: データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。マスタ・構成データは、他のプロセスから参照される比較的安定した基準情報（商品台帳、顧客台帳）を指す。トランザクションデータは、業務活動に伴い都度更新される記録（販売記録、仕入記録、在庫記録、つけ台帳、日次締め記録、月次報告）を指す。物理保管は現物の保管先であり、いずれの区分にも属さない。物理保管にトランザクションデータと同じ色を使うのは、「データストア」の章で述べたとおり図に置くための例外であり、区分への所属を意味しない。
+    quote: 物理保管にトランザクションデータと同じ色を使うのは
     message: 物理保管をトランザクションデータと同じ色・同じ表に置くのは図に置くための例外だという説明が、「データストア」の章冒頭（本文65行目）と凡例の本段落で重複しているため、凡例側は「データストア」の章への参照だけに留めて重複を削る。
     message_ja: 物理保管をトランザクションデータと同じ色・同じ表に置くのは図に置くための例外だという説明が、「データストア」の章冒頭（本文65行目）と凡例の本段落で重複しているため、凡例側は「データストア」の章への参照だけに留めて重複を削る。
-  - id: F003
+    cause:
+      type: kata
+      kind: template
+      location: 凡例の章の末尾の段落「データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。…図に置くための例外であり、区分への所属を意味しない。」
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 369
     anchor: 全体概要の図では、起点イベントと担当をプロセス領域の表に置き、図から省く。店主代表と家族利用者代表は領域の担当であり、対象範囲外の顧客と仕入先だけを外部主体にする。
+    quote: 全体概要の図では、起点イベントと担当をプロセス領域の表に置き、図から省く。
     message: 店主代表と家族利用者代表は領域の担当であり図から入力を省くという説明が、図直後の注記（本文252行目）と凡例の本段落で重複しているため、どちらか一方に寄せて他方は参照に置き換える。
     message_ja: 店主代表と家族利用者代表は領域の担当であり図から入力を省くという説明が、図直後の注記（本文252行目）と凡例の本段落で重複しているため、どちらか一方に寄せて他方は参照に置き換える。
+    cause:
+      type: kata
+      kind: template
+      location: "凡例の章の「_TODO_: 外部主体と起点イベントを全体概要の図に置くか省くか、およびその理由を書く。」と、図の直後の「対象範囲内の参加者から直接受け取る主要入力を図から省いた場合は、省いた入力を図の直後に列挙する。」"
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 328
+    anchor: 仕入・販売・在庫・顧客・締めの五つのグループが、商品と支払を受け渡し、台帳や記録を読み書きして店舗運営を支える関係を示す。記号は「凡例（本プロダクト共通）」に従い、情報の線は出たグループの色、細い灰色の線はデータストアから読む線、茶色の太線は物の流れ、点線は締めからの見直しを表す。
+    quote: 情報の線は出たグループの色、細い灰色の線はデータストアから読む線
+    message: 線の色と種類の意味の説明は「凡例（本プロダクト共通）」の表の再掲であるため、凡例への参照と使用線種の名前だけに縮める。
+    message_ja: 線の色と種類の意味の説明は「凡例（本プロダクト共通）」の表の再掲であるため、凡例への参照と使用線種の名前だけに縮める。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 536
+    anchor: データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。マスタ・構成データは、他のプロセスから参照される比較的安定した基準情報（商品台帳、顧客台帳）を指す。トランザクションデータは、業務活動に伴い都度更新される記録（販売記録、仕入記録、在庫記録、つけ台帳、日次締め記録、月次報告）を指す。物理保管は現物の保管先であり、いずれの区分にも属さない。物理保管にトランザクションデータと同じ色を使うのは、「データストア」の章で述べたとおり図に置くための例外であり、区分への所属を意味しない。
+    quote: データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。
+    message: マスタ・構成データとトランザクションデータの定義と該当ストアの列挙は「データストア」の章の冒頭文と2表の再掲であるため、「データストア」の章への参照に置き換える。
+    message_ja: マスタ・構成データとトランザクションデータの定義と該当ストアの列挙は「データストア」の章の冒頭文と2表の再掲であるため、「データストア」の章への参照に置き換える。
+    cause:
+      type: kata
+      kind: template
+      location: 凡例の章の末尾の段落「データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。マスタ・構成データは…」
+  - id: F009
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 369
+    anchor: 全体概要の図では、起点イベントと担当をプロセス領域の表に置き、図から省く。店主代表と家族利用者代表は領域の担当であり、対象範囲外の顧客と仕入先だけを外部主体にする。
+    quote: 対象範囲外の顧客と仕入先だけを外部主体にする。
+    message: 完了条件 DC-005 に対し、担当を図から省く説明や物理保管の例外の説明などの二重の説明が残っているため、重複を削って一方を参照に置き換える。
+    message_ja: 完了条件 DC-005 に対し、担当を図から省く説明や物理保管の例外の説明などの二重の説明が残っているため、重複を削って一方を参照に置き換える。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 13
+    anchor: >-
+      - 状態名・意味・成立条件・遷移元・遷移先・イベント・遷移条件はステータス定義（Status Definition: STSD）を正本とし、詳細 CDFD（プロセスグループ別 CDFD とユースケース別
+      CDFD）は参照に留める。
+    quote: "遷移条件はステータス定義（Status Definition: STSD）を正本とし"
+    message: 状態定義の正本がステータス定義という一般名だけで対象の STSD を特定できないため、`stsd-purchase` や `stsd-product` などの ID をインラインコードで示す。
+    message_ja: 状態定義の正本がステータス定義という一般名だけで対象の STSD を特定できないため、`stsd-purchase` や `stsd-product` などの ID をインラインコードで示す。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 324
+    anchor: 'credit_and_closing.closing -> product_master: "売価・補充基準の見直し" { class: review_flow }'
+    quote: "credit_and_closing.closing -> product_master:"
+    message: 締めから図の上にある商品台帳への見直しの線、および販売から上の顧客への線が `-＞` で書かれ、D2 記法ルールの戻りの線は `a ＜- b` と書く決まりと食い違うため、`＜-` の向きに書き直す。
+    message_ja: 締めから図の上にある商品台帳への見直しの線、および販売から上の顧客への線が `-＞` で書かれ、D2 記法ルールの戻りの線は `a ＜- b` と書く決まりと食い違うため、`＜-` の向きに書き直す。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-readability
+    line: 11
+    anchor: "- 対象は、単一店舗での仕入計画から入荷、店頭販売、在庫確認と補充判断、常連客の登録とつけ精算、日次締めと月次見直しまでの店舗運営全体である。"
+    quote: 対象は、単一店舗での仕入計画から入荷、店頭販売
+    message: 対象が現行業務とシステム化後のどちらかが書かれておらず、システムの支援と現行の保管先が混在して読めるため、適用範囲の対象の文にどちらかを明記する。
+    message_ja: 対象が現行業務とシステム化後のどちらかが書かれておらず、システムの支援と現行の保管先が混在して読めるため、適用範囲の対象の文にどちらかを明記する。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 246
+    anchor: 'customer: "🧑 顧客" {'
+    quote: 'customer: "🧑 顧客" {'
+    message: 外部主体の「顧客」とプロセスグループの「顧客」が図で同じ名称になり取り違えやすいため、グループ名を「顧客管理」にするなど区別できる名称にする。
+    message_ja: 外部主体の「顧客」とプロセスグループの「顧客」が図で同じ名称になり取り違えやすいため、グループ名を「顧客管理」にするなど区別できる名称にする。
+    cause:
+      type: document
+previous_findings:
+  shown: 3
+  restated: 3
+  dropped: 0
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-005:
+      - ARC
+  detail_ref: specdojo:cdfd-overview-sample-grade-criteria
 size_metrics:
   characters: 13227
-  previous_characters: 10868
-  growth_ratio: 1.22
+  sample: specdojo:cdfd-overview-sample
+  sample_characters: 13227
+  sample_ratio: 1
+  previous_characters: 13227
+  growth_ratio: 1
   operations_characters: 127
   operations_ratio: 0.01

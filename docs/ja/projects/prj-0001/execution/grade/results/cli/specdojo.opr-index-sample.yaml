@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:opr-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-index-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 96
-graded_at: "2026-12-15T22:58:09.589Z"
-graded_by: sol-review-executor
-content_hash: 7b2b0adb5da6b0de1b74f9e319ee696745ca54330e96987c89121560aa358f23
+verdict: needs-work
+score: 92
+graded_at: "2026-12-24T16:05:56.197Z"
+graded_by: sonnet-review-executor
+content_hash: 875013e5e773adfdbbdd6ef1523b92b721fa7df754047f0d4eecb0ef44932d41
+source_hashes:
+  catalog-entry: 8e048bcec8ed4f50ee92fed8612e109e576c224358d79b155940bfcd630ecec1
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:opd-index-sample: 399f53ad3113917665480456f82c5bd1807fb037250f672d6c52beb21bbb9d8b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: b625b84b7e12e7f96e1fd6437f71fc04aabb41c475bcc07a14918efc42c96b03
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,6 +27,8 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
@@ -25,9 +36,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 75
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -71,16 +83,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-verifiability:
+  vp-qe-done-criteria:
     level: 4
     score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -98,41 +113,113 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 1
+  minor: 5
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 37
+    anchor: >-
+      | 権限   | 販売管理システムでは、店番担当は店番、`OPS` は運用、`DEV` は保守の権限区分を使う。区分ごとにできる操作は
+      [[specdojo:opd-access-control-sample\|運用方針・設計（権限・アカウント）]] の権限区分の表に従う。共有のアカウントは使わない |
+    quote: "`OPS` は運用、`DEV` は保守の権限区分を使う"
+    message: >-
+      権限の行は店番・運用・保守の3区分だけを挙げるが、specdojo:opd-access-control-sample の権限区分の表と specdojo:opr-access-control-sample
+      の適用範囲は店主代表（PO）の管理区分を含む4区分としているため、管理区分の扱いを補う必要がある。
+    message_ja: >-
+      権限の行は店番・運用・保守の3区分だけを挙げるが、specdojo:opd-access-control-sample の権限区分の表と specdojo:opr-access-control-sample
+      の適用範囲は店主代表（PO）の管理区分を含む4区分としているため、管理区分の扱いを補う必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 142
+    anchor: >-
+      窓口は `OPS` の 1 つで、店番担当は口頭または店内の連絡帳で問い合わせる。次の表は、分類ごとの回答例と引継ぎ先を示す。受付から完了までの流れと、操作メモへの追記の条件は
+      [[specdojo:opr-support-sample|運用手順（問い合わせ一次対応）]] に従う。
+    quote: 次の表は、分類ごとの回答例と引継ぎ先を示す
+    message: >-
+      本書の問い合わせ分類は4つだが、分冊 specdojo:opr-support-sample
+      の「分類と応答の目標」は「権限・設定の依頼」を加えた5分類のため、本書から引くとアカウント追加や価格変更の依頼を分類できず、分類をそろえる必要がある。
+    message_ja: >-
+      本書の問い合わせ分類は4つだが、分冊 specdojo:opr-support-sample
+      の「分類と応答の目標」は「権限・設定の依頼」を加えた5分類のため、本書から引くとアカウント追加や価格変更の依頼を分類できず、分類をそろえる必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 50
+    anchor: >-
+      | 月次             | `OPS`        | 毎月の最初の休業日（所要 1 時間）                      | KPI（重要業績評価指標）と
+      SLO（サービスレベル目標）を集計し、顧客の検索からつけ残高の表示までの時間を 3 回計る | 全行に当月の値があり、目標を下回った指標と 1 分を超えた回を課題として登録し、`PO`
+      へ報告した                                                                       | 月次点検の記録 |
+    quote: 全行に当月の値があり、目標を下回った指標
+    message: 完了条件の「全行」がどの表の行かを本書で示していないため、集計対象の指標（opd-index の SLO・SLA・KPI の表など）と、目標が未決の指標を判定から外す扱いを明記する必要がある。
+    message_ja: 完了条件の「全行」がどの表の行かを本書で示していないため、集計対象の指標（opd-index の SLO・SLA・KPI の表など）と、目標が未決の指標を判定から外す扱いを明記する必要がある。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 57
     anchor: >-
       店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する。次の表は、優先度ごとの連絡の期限と、切り分けから復旧までの要点を示す。紙の販売控えへの切替と転記・照合の操作は
       [[specdojo:opr-incident-sample|運用手順（障害対応）]] に従う。
+    quote: 優先度を障害記録に書いてから連絡する
     message: >-
       店番担当に連絡前の障害記録への記入を求めているが、162行の保存先は課題管理で、参照権限に店番担当が含まれていない。店番担当が記入する一次受付用紙と OPS
       による課題管理への転記を明示するなど、記録の手順と証跡の権限を整合させる必要がある。
     message_ja: >-
       店番担当に連絡前の障害記録への記入を求めているが、162行の保存先は課題管理で、参照権限に店番担当が含まれていない。店番担当が記入する一次受付用紙と OPS
       による課題管理への転記を明示するなど、記録の手順と証跡の権限を整合させる必要がある。
-  - id: F002
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-ops-operability
     line: 57
     anchor: >-
       店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する。次の表は、優先度ごとの連絡の期限と、切り分けから復旧までの要点を示す。紙の販売控えへの切替と転記・照合の操作は
       [[specdojo:opr-incident-sample|運用手順（障害対応）]] に従う。
+    quote: 優先度を障害記録に書いてから連絡する
     message: >-
       店番担当は障害記録を書いてから連絡する手順だが、162行の課題管理には店番担当の参照権限がなく、分冊で使う障害記録の用紙の入手先や OPS
       への受渡しも本書から分からない。記録不能時にも初動を進められるよう、一次記録の媒体・置き場所・転記担当を示す必要がある。
     message_ja: >-
       店番担当は障害記録を書いてから連絡する手順だが、162行の課題管理には店番担当の参照権限がなく、分冊で使う障害記録の用紙の入手先や OPS
       への受渡しも本書から分からない。記録不能時にも初動を進められるよう、一次記録の媒体・置き場所・転記担当を示す必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-config-validity
+    line: 26
+    anchor: "_ASSUMPTION_: 未決事項は、どれもプロジェクト責任者（`PO`: Project Owner）が決める。運用方針が `PO` と定めているのは上の 3 行で、残りの 2 行も同じ扱いとする。"
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 2
+  restated: 2
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: specdojo:opr-index-sample-grade-criteria
 size_metrics:
-  characters: 9324
-  previous_characters: 9280
+  characters: 9329
+  sample: specdojo:opr-index-sample
+  sample_characters: 9329
+  sample_ratio: 1
+  previous_characters: 9324
   growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

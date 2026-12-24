@@ -2,22 +2,33 @@
 version: 1
 document: specdojo:opr-change-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-change-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-15T22:18:52.625Z"
-graded_by: sol-review-executor
+score: 93
+graded_at: "2026-12-24T16:04:16.346Z"
+graded_by: sonnet-review-executor
 content_hash: 2eece50f69a11c7e38524baf7fdf84314a0ca339d1a6c23d7845f22c1c5aa18e
+source_hashes:
+  catalog-entry: 0412f7b19a15452536790f96a75016868876f2df3956a3b7dafb46d71915d086
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:opd-index-sample: 399f53ad3113917665480456f82c5bd1807fb037250f672d6c52beb21bbb9d8b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 8fbefdde623084124ea0d10c02a3fab9b9b3de065f5cb5a758e6aad82f6cc23a
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
@@ -25,9 +36,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 92
-  consistency:
-    score: 75
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -39,8 +48,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 4
     score: 100
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,45 +116,134 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 9
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 80
+    anchor: "4. 事前周知: 前日の閉店時に店内で掲示する。操作が変わる版は更新した店内の操作メモを、価格の一括変更は値札の差し替え一覧を掲示する。"
+    quote: "4. 事前周知: 前日の閉店時に店内で掲示する"
+    message: 事前周知の手順に実施者がなく、掲示物と店内の操作メモの更新を誰が用意して掲示するかを割り当てられないため、担当の役割を明記すること。
+    message_ja: 事前周知の手順に実施者がなく、掲示物と店内の操作メモの更新を誰が用意して掲示するかを割り当てられないため、担当の役割を明記すること。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 21
+    anchor: >-
+      | 対象     | 本番のアプリの版の更新、商品マスタ・価格の一括変更、記録に影響しない表示の修正、P1
+      の復旧に要る緊急の変更                                                                                                                                           
+      |
+    quote: 本番のアプリの版の更新、商品マスタ・価格の一括変更
+    message: >-
+      `specdojo:opr-backup-restore-sample`
+      の「運用変更作業」は取得の頻度や保管の設定の変更を本書の「アプリの版の更新」として扱い夜間バックアップの成功表示を完了条件に加えるとするが、本書の対象と変更種別の表にはこの扱いも追加の完了条件もないため、両文書をそろえること。
+    message_ja: >-
+      `specdojo:opr-backup-restore-sample`
+      の「運用変更作業」は取得の頻度や保管の設定の変更を本書の「アプリの版の更新」として扱い夜間バックアップの成功表示を完了条件に加えるとするが、本書の対象と変更種別の表にはこの扱いも追加の完了条件もないため、両文書をそろえること。
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-dev-change-impact
     line: 87
     anchor: >-
       ロールバック条件に当たったら、`DEV` は原因を調べる前に直前の版または変更前の価格へ戻す。戻した後、適用の手順の「確認」と同じ操作を同じ分担で行う。変更前と同じく記録できれば戻しの完了とし、`DEV`
       が戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、適用前の手動バックアップから復元する。
+    quote: 適用前の手動バックアップから復元する
     message: 手動バックアップから復元する手順の参照先（`opr-index` のバックアップ・リストア手順または `opr-backup-restore`）を明記し、導線表にも追加すると、変更が復元手順へ与える影響を追えるようになる。
     message_ja: 手動バックアップから復元する手順の参照先（`opr-index` のバックアップ・リストア手順または `opr-backup-restore`）を明記し、導線表にも追加すると、変更が復元手順へ与える影響を追えるようになる。
-  - id: F002
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-qe-verifiability
     line: 72
     anchor: "| 日次締めの金額や件数の計算が変わるか           | 締めの合計や差の出し方が変わる               | 翌朝の確認に日次締めの照合を加える |"
+    quote: 翌朝の確認に日次締めの照合を加える
     message: 日次締めの照合について、比較する期待値、確認する担当、一致しない場合の扱いを定め、翌朝の照合が終わるまで変更記録を完了にしないことを適用手順へ反映する必要がある。
     message_ja: 日次締めの照合について、比較する期待値、確認する担当、一致しない場合の扱いを定め、翌朝の照合が終わるまで変更記録を完了にしないことを適用手順へ反映する必要がある。
-  - id: F003
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 87
     anchor: >-
       ロールバック条件に当たったら、`DEV` は原因を調べる前に直前の版または変更前の価格へ戻す。戻した後、適用の手順の「確認」と同じ操作を同じ分担で行う。変更前と同じく記録できれば戻しの完了とし、`DEV`
       が戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、適用前の手動バックアップから復元する。
+    quote: 変更前と同じく記録できれば戻しの完了とし
     message: 価格のロールバック後は、変更前の価格と一致することを完了条件にする必要がある。「確認」と同じ操作では変更後の変更記録との照合になり、「記録できれば」だけでは価格が戻ったことを判定できないため、比較元と合格条件を明記すること。
     message_ja: 価格のロールバック後は、変更前の価格と一致することを完了条件にする必要がある。「確認」と同じ操作では変更後の変更記録との照合になり、「記録できれば」だけでは価格が戻ったことを判定できないため、比較元と合格条件を明記すること。
-  - id: F004
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 81
     anchor: "5. 適用: `DEV` が閉店後に適用し、開始・終了の時刻と版を変更記録に書く。データの形が変わる版は、適用の前に手動のバックアップを取る。"
+    quote: "5. 適用: `DEV` が閉店後に適用し"
     message: 適用の手順 step 5 が「閉店後」としており、変更種別の表の緊急変更（営業時間中も可、電話承認）と矛盾する。緊急変更の例外（事前周知を省略、検証と承認の扱い）を明記すること。
     message_ja: 適用の手順 step 5 が「閉店後」としており、変更種別の表の緊急変更（営業時間中も可、電話承認）と矛盾する。緊急変更の例外（事前周知を省略、検証と承認の扱い）を明記すること。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 12
+    anchor: "| _UNDECIDED_: ロールバック完了の目標時間     | 翌営業日の開店前の確認（9:45 から）までに戻せれば合格とする | 運用変更作業       |"
+    quote: 翌営業日の開店前の確認（9:45 から）までに戻せれば合格とする
+    message: >-
+      戻しの合格を「開店前の確認（9:45 から）までに戻せる」としているが、価格の戻し条件はその開店前の確認で誤りが見つかることなので期限内に戻せないため、価格の一括変更の戻しの期限（例: 開店の 10:00
+      まで）を分けて定めること。
+    message_ja: >-
+      戻しの合格を「開店前の確認（9:45 から）までに戻せる」としているが、価格の戻し条件はその開店前の確認で誤りが見つかることなので期限内に戻せないため、価格の一括変更の戻しの期限（例: 開店の 10:00
+      まで）を分けて定めること。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 73
+    anchor: "| 商品の価格・名前が店頭の値札と変わるか         | 1 商品でも価格・名前が変わる                 | 商品マスタ・価格の一括変更         |"
+    quote: 1 商品でも価格・名前が変わる
+    message: 判定表は 1 商品でも価格・名前が変われば「商品マスタ・価格の一括変更」とするが、手順適用範囲は 1 商品ずつの店頭での価格の修正を対象外としているため、両者を分ける条件と対象外の修正の扱い先を明記すること。
+    message_ja: 判定表は 1 商品でも価格・名前が変われば「商品マスタ・価格の一括変更」とするが、手順適用範囲は 1 商品ずつの店頭での価格の修正を対象外としているため、両者を分ける条件と対象外の修正の扱い先を明記すること。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 31
+    anchor: "## 3. 日次・週次・月次点検手順"
+    quote: "## 3. 日次・週次・月次点検手順"
+    message: rulebook は該当する作業がない章や参照にする章に理由を書くことを求めるが、この章は「`opr-index` 参照」だけで理由がないため、運用変更に固有の定期点検を置かないことなどの理由を足すこと。
+    message_ja: rulebook は該当する作業がない章や参照にする章に理由を書くことを求めるが、この章は「`opr-index` 参照」だけで理由がないため、運用変更に固有の定期点検を置かないことなどの理由を足すこと。
+    cause:
+      type: document
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: specdojo:opr-change-sample-grade-criteria
 size_metrics:
   characters: 4463
+  sample: specdojo:opr-access-control-sample
+  sample_characters: 5929
+  sample_ratio: 0.75
+  previous_characters: 4463
+  growth_ratio: 1
   operations_characters: 483
   operations_ratio: 0.11

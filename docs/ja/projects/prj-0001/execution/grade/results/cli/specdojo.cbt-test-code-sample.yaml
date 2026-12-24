@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:cbt-test-code-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-test-code-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 92
-graded_at: "2026-12-17T19:57:58.967Z"
-graded_by: opus-review-executor
+verdict: needs-work
+score: 91
+graded_at: "2026-12-24T15:36:05.045Z"
+graded_by: sonnet-review-executor
 content_hash: d325f78d547e441fb7f3b978b751f245cf9ff09e42f28e7c21a99b7b15c843cc
+source_hashes:
+  catalog-entry: 7e9798de65b5ef61777a125fec12dc41b1302f52ee149db8af7da4088f1e0889
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:cbt-policy-sample: 1313d03c1647e7e7b6a982e546a087240395317978009b719c3a0c94e5d4012f
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 2123d39a6227fabe118b5faf36cc6b8e0743abf1981ca102157127c391d3633b
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,6 +27,8 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
@@ -25,9 +36,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 83
-  consistency:
-    score: 75
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 3
     score: 75
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,59 +116,141 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 1
+  minor: 7
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 7
+    anchor: >-
+      リポジトリの `tests/` に置く販売管理 CLI のすべてのテストコード（導通テストは `tests/smoke/`、固有の環境とデータは導通テストの文書に従う）と、`records/manual-tests/`
+      に置く人が行うテストの記録の書き方を決める。道具はすべての段で vitest とし、版は `package.json` の `devDependencies` と lockfile で固定する。段と関門は
+      [[specdojo:cbt-policy-sample|販売管理 CLI テスト方針]]、契約とテストの置き場は [[specdojo:cbt-contracts-sample|販売管理 CLI 契約一覧]] に従う。
+    quote: 道具はすべての段で vitest とし
+    message: >-
+      「道具はすべての段で vitest」とあるが、`specdojo:cbt-policy-sample` の「段と関門」は契約の整合の段の道具を型検査・schema 検証・OpenAPI
+      の差分検査・突き合わせ・店主代表の確認としているため、vitest はテストコードの道具に限ると直すか、テスト方針への参照に置き換える。
+    message_ja: >-
+      「道具はすべての段で vitest」とあるが、`specdojo:cbt-policy-sample` の「段と関門」は契約の整合の段の道具を型検査・schema 検証・OpenAPI
+      の差分検査・突き合わせ・店主代表の確認としているため、vitest はテストコードの道具に限ると直すか、テスト方針への参照に置き換える。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 53
+    anchor: >-
+      | 本部 API                                                | stub。再送の回数の契約は mock | 本部へ送る部品を差し替え、`fetch` を直接差し替えない。429
+      で自動の再送を止める契約だけ、呼び出し 1 回を確かめる。認証値の秘匿では、模擬の認証値を設定して流す |
+    quote: 429 で自動の再送を止める契約だけ、呼び出し 1 回を確かめる
+    message: >-
+      mock を使うのは「429 で自動の再送を止める契約だけ」とあるが、`specdojo:cbt-contracts-sample` の「結果不明の再送」（500
+      の会計を自動で送り直さない）も呼び出し回数が契約なので、この契約も mock の対象に加える。
+    message_ja: >-
+      mock を使うのは「429 で自動の再送を止める契約だけ」とあるが、`specdojo:cbt-contracts-sample` の「結果不明の再送」（500
+      の会計を自動で送り直さない）も呼び出し回数が契約なので、この契約も mock の対象に加える。
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 19
     anchor: >-
       | 要求の ID の tag                          | 契約一覧「正本」（シナリオの契約の行だけ、要求の項目） | BAC-02 のテストに
       `@req:bac-sample:BAC-02`、認証値の秘匿のテストに `@req:nfr-security-safety-sample:nfr-sec-007` を付け、ほかの段のテストに付けない |
-    quote: BAC-02 のテストに `@req:bac-sample:BAC-02`
+    quote: 認証値の秘匿のテストに `@req:nfr-security-safety-sample:nfr-sec-007` を付け
     message: >-
       要求IDを「tagとして付ける」とあるが、vitestでの付け先とJUnit
       XMLへの出力方法が定まっていない。テスト名への埋め込み、またはtestcaseのpropertyへの出力など、採用する方法を1例示して要求との対応を実装できるようにする。
     message_ja: >-
       要求IDを「tagとして付ける」とあるが、vitestでの付け先とJUnit
       XMLへの出力方法が定まっていない。テスト名への埋め込み、またはtestcaseのpropertyへの出力など、採用する方法を1例示して要求との対応を実装できるようにする。
-  - id: F002
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-dev-testability
     line: 74
     anchor: >-
       - レポートは vitest の JUnit XML とし、CI の run ごとに成果物として保存する。本部の応答の確認では、取引 ID（`transaction_id`）と `sale_id` を annotation
       でレポートに残す。
-    quote: レポートは vitest の JUnit XML とし、CI の run ごとに成果物として保存する。
+    quote: 本部の応答の確認では、取引 ID（`transaction_id`）と `sale_id` を annotation でレポートに残す
     message: >-
       JUnit
       XMLへannotationを残す方針だけで、要求ID・transaction_id・sale_idの出力を確かめる手順と期待結果がない。代表テストを1件実行し、出力XMLのどの項目に各値が残ることを確認するかを示す。
     message_ja: >-
       JUnit
       XMLへannotationを残す方針だけで、要求ID・transaction_id・sale_idの出力を確かめる手順と期待結果がない。代表テストを1件実行し、出力XMLのどの項目に各値が残ることを確認するかを示す。
-  - id: F003
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理 CLI テストの実装の決まり"
+    quote: 販売管理 CLI テストの実装の決まり
+    message: DC-009 が求める決まりごとの良い例・悪い例のテストコード断片がなく、悪い例は1件もないため、代役・相手の契約の記録・止め方などの決まりに短い良い例と悪い例の断片を足す。
+    message_ja: DC-009 が求める決まりごとの良い例・悪い例のテストコード断片がなく、悪い例は1件もないため、代役・相手の契約の記録・止め方などの決まりに短い良い例と悪い例の断片を足す。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理 CLI テストの実装の決まり"
+    quote: 販売管理 CLI テストの実装の決まり
+    message: 本文が grade の数え方で 5,097 字あり、DC-007 の 5,000 字以内を超えているため、判断情報を保ったまま 97 字以上を削る。
+    message_ja: 本文が grade の数え方で 5,097 字あり、DC-007 の 5,000 字以内を超えているため、判断情報を保ったまま 97 字以上を削る。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 27
     anchor: "- 要求の ID は、存在しない文書や項目を指す tag を失敗にする。契約一覧の検査の母集団から外した `@req:sac-sample:SAC-PERF-03` のような tag は、母集団の外の参照として別に示す。"
-    quote: 要求の ID は、存在しない文書や項目を指す tag を失敗にする。
+    quote: 要求の ID は、存在しない文書や項目を指す tag を失敗にする
     message: 要求IDの検査が「存在しない要求を指すtag」と「母集団の外の参照」の2種類だけで、rulebookが定める3つ目の「テストの無い要求」（母集団にあるのにシナリオの契約のテストも人の記録もない要求）の扱いがない。tagの付け忘れを見落とさないよう、この要求を別の件数で示すことと、3種類を出す検査のコマンドを補う。
     message_ja: 要求IDの検査が「存在しない要求を指すtag」と「母集団の外の参照」の2種類だけで、rulebookが定める3つ目の「テストの無い要求」（母集団にあるのにシナリオの契約のテストも人の記録もない要求）の扱いがない。tagの付け忘れを見落とさないよう、この要求を別の件数で示すことと、3種類を出す検査のコマンドを補う。
-  - id: F004
+    cause:
+      type: document
+  - id: F008
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 98
-    anchor: "| 論点                                 | 影響する章           | 決定までの扱い                                                 |"
-    quote: "| 論点                                 | 影響する章"
+    rule: vp-qe-omissions-consistency
+    line: 100
+    anchor: "| _UNDECIDED_: CI のレポートの保存期間 | 状態の指定とレポート | CI の既定の保存期間のまま運用し、関門の判定は run の中で終える |"
+    quote: "_UNDECIDED_: CI のレポートの保存期間"
     message: 「メモ / 将来課題」の表の前に、何の対応を示す表かを説明する文がない。Sample記述標準に合わせ、未決事項・影響する章・決定までの扱いを示す表であることを1文で補う。
     message_ja: 「メモ / 将来課題」の表の前に、何の対応を示す表かを説明する文がない。Sample記述標準に合わせ、未決事項・影響する章・決定までの扱いを示す表であることを1文で補う。
+    cause:
+      type: document
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0
+done_criteria:
+  satisfied: 6
+  total: 9
+  unsatisfied:
+    DC-002:
+      - QE
+    DC-007:
+      - ARC
+    DC-009:
+      - DEV
+  detail_ref: specdojo:cbt-test-code-sample-grade-criteria
 size_metrics:
   characters: 5097
-  previous_characters: 4443
-  growth_ratio: 1.15
+  sample: specdojo:cbt-test-code-sample
+  sample_characters: 5097
+  sample_ratio: 1
+  previous_characters: 5097
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

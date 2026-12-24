@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:itc-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/itc-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-19T23:55:42.911Z"
+score: 96
+graded_at: "2026-12-24T15:52:15.336Z"
 graded_by: sonnet-review-executor
 content_hash: dd046c20be54c65cdb6448909f52223f905bf37b31bdf1d99528cd79a236da0f
+source_hashes:
+  catalog-entry: a0729f992caae2e18acc852cc41915f170c667a84c260267f30f8f3981965ad9
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:itc-index-sample: 120c874ce658b1e2b8fdada05eab8f96a7a4d74988a2a89a2a3bfc8b042c88d0
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 7aecd271dd0a04618f71b608df5a95eb536b3a33c468f0be794bef243fbefc7d
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +27,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 75
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 3
     score: 75
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,13 +116,26 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 6
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 39
+    anchor: "## 4. 実行結果のサマリ"
+    quote: "## 4. 実行結果のサマリ"
+    message: DC-002 が求める Sample 記述標準の「表の前に、何と何の対応を示す表かを1文で書く」が「実行結果のサマリ」などの章で満たされていないため、各表の前に説明の1文を足す必要がある。
+    message_ja: DC-002 が求める Sample 記述標準の「表の前に、何と何の対応を示す表かを1文で書く」が「実行結果のサマリ」などの章で満たされていないため、各表の前に説明の1文を足す必要がある。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 35
@@ -123,14 +151,16 @@ findings:
       itc-index-sample の「観点の立て方（共通）」は `itc-sales-checkout`
       の状態遷移の整合性を「未確定から確定への遷移」としているが、テストの一覧には未確定の購入を保留したままにするテストしかなく、商品・数量を補完した後に確定して販売記録が保存され在庫が減ることを確かめるテストがない。テストコードに遷移のテストを足して再生成するか、index
       の割り当てを保留の維持に改めて、両者を揃える必要がある。
-  - id: F002
+    cause:
+      type: document
+  - id: F003
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 33
     anchor: >-
       | 確定できない会計のロールバック | 在庫5個で商品Aを6個確定すると、`out-of-stock` を応答し販売記録0件・在庫5個で差分がない                           | 有効 |
       `passed` | `tests/it/sales-checkout/rollback.it.test.ts`       |
-    quote: 在庫5個で商品Aを6個確定すると、`out-of-stock` を応答し販売記録0件
+    quote: "| 確定できない会計のロールバック | 在庫5個で商品Aを6個確定すると"
     message: >-
       itc-index-sample の「テストコードの共通規則」は最上位の `describe`
       に「観点の立て方（共通）」の観点名を付けると定めているが、テストの一覧の観点「確定できない会計のロールバック」「未確定の購入の保留」は index
@@ -139,28 +169,34 @@ findings:
       itc-index-sample の「テストコードの共通規則」は最上位の `describe`
       に「観点の立て方（共通）」の観点名を付けると定めているが、テストの一覧の観点「確定できない会計のロールバック」「未確定の購入の保留」は index
       の観点名「確定失敗時のロールバック」「未確定から確定への遷移」と一致しない。sample のテストコードの観点名を index に合わせるか、index の観点名を改めて、両者を揃える必要がある。
-  - id: F003
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 24
-    anchor: "| 生成の手段   | rulebook の「生成の手順」による手作業（生成のコマンドは未実装） |"
-    quote: rulebook の「生成の手順」による手作業（生成のコマンドは未実装）
-    message: >-
-      生成の手段を「rulebook の『生成の手順』による手作業（生成のコマンドは未実装）」としているが、現行 itc-rulebook の「生成の手順」は `npx specdojo test-docs generate
-      —config ＜設定のパス＞` と CI での `—check` を定めており、sample
-      が現在の生成方法の完成例になっていない。コマンドで生成する例へ更新するか、旧手順による過去の生成記録であることと現行手順への移行を明示して、参照先と揃える必要がある。
-    message_ja: >-
-      生成の手段を「rulebook の『生成の手順』による手作業（生成のコマンドは未実装）」としているが、現行 itc-rulebook の「生成の手順」は `npx specdojo test-docs generate
-      —config ＜設定のパス＞` と CI での `—check` を定めており、sample
-      が現在の生成方法の完成例になっていない。コマンドで生成する例へ更新するか、旧手順による過去の生成記録であることと現行手順への移行を明示して、参照先と揃える必要がある。
+    cause:
+      type: document
   - id: F004
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
+    line: 24
+    anchor: "| 生成の手段   | rulebook の「生成の手順」による手作業（生成のコマンドは未実装） |"
+    quote: 手作業（生成のコマンドは未実装）
+    message: >-
+      生成の手段を「rulebook の『生成の手順』による手作業（生成のコマンドは未実装）」としているが、現行 itc-rulebook の「生成の手順」は `npx specdojo test-docs generate
+      —config ＜設定のパス＞` と CI での `—check` を定めており、sample
+      が現在の生成方法の完成例になっていない。コマンドで生成する例へ更新するか、旧手順による過去の生成記録であることと現行手順への移行を明示して、参照先と揃える必要がある。
+    message_ja: >-
+      生成の手段を「rulebook の『生成の手順』による手作業（生成のコマンドは未実装）」としているが、現行 itc-rulebook の「生成の手順」は `npx specdojo test-docs generate
+      —config ＜設定のパス＞` と CI での `—check` を定めており、sample
+      が現在の生成方法の完成例になっていない。コマンドで生成する例へ更新するか、旧手順による過去の生成記録であることと現行手順への移行を明示して、参照先と揃える必要がある。
+    cause:
+      type: kata
+      kind: sample
+      location: "itc-index-sample「メモ / 将来課題」の「生成のコマンドの導入」の行: PJR-32BZ の実装までは生成の前提に手作業と書く"
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 37
     anchor: >-
       | 応答欠落時の照合待ちの識別     | 保存後の応答を破棄すると、要求元が `awaiting-reconciliation` を識別して再送せず、DB に販売記録1件・在庫3個が残る | 有効 | `passed` |
       `tests/it/sales-checkout/reconciliation.it.test.ts` |
-    quote: 保存後の応答を破棄すると、要求元が `awaiting-reconciliation` を識別して再送せず
+    quote: 保存後の応答を破棄すると、要求元が
     message: >-
       itc-index-sample の「対象外・除外理由（共通）」は例外を適用するテスト名に置き換えた Stub
       と応答の種類を出すと定めているが、このテスト名には応答の破棄だけがあり、「内部結合テスト共通の境界/依存の扱い」で例外として認めた要求元と記録サービスの間の Stub が示されていない。テストコードの名前に応答破棄用 Stub
@@ -169,9 +205,35 @@ findings:
       itc-index-sample の「対象外・除外理由（共通）」は例外を適用するテスト名に置き換えた Stub
       と応答の種類を出すと定めているが、このテスト名には応答の破棄だけがあり、「内部結合テスト共通の境界/依存の扱い」で例外として認めた要求元と記録サービスの間の Stub が示されていない。テストコードの名前に応答破棄用 Stub
       を明記して再生成し、例外の適用方法を一覧から確認できるようにする必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-ux-readability
+    line: 17
+    anchor: "## 2. 生成の前提"
+    quote: "## 2. 生成の前提"
+    message: 「生成の前提」「テストの一覧」「実行結果のサマリ」「自動化しないテストのケース」は見出しの直後に表が始まり、何と何の対応を示す表か、何を確かめる表かが読み取りにくいため、各表の前に1文を足す必要がある。
+    message_ja: 「生成の前提」「テストの一覧」「実行結果のサマリ」「自動化しないテストのケース」は見出しの直後に表が始まり、何と何の対応を示す表か、何を確かめる表かが読み取りにくいため、各表の前に1文を足す必要がある。
+    cause:
+      type: document
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 6
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:itc-sample-grade-criteria
 size_metrics:
   characters: 2282
-  previous_characters: 2092
-  growth_ratio: 1.09
+  sample: specdojo:itc-sample
+  sample_characters: 2282
+  sample_ratio: 1
+  previous_characters: 2282
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

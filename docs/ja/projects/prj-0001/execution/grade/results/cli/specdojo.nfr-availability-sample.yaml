@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:nfr-availability-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/nfr-availability-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 94
-graded_at: "2026-12-17T21:05:40.867Z"
-graded_by: opus-review-executor
-content_hash: cb72260267af6cc94d4d454fee8e2f6e25ebeda07d82b13a81ff586376fa3b3d
+verdict: needs-work
+score: 92
+graded_at: "2026-12-24T15:55:05.708Z"
+graded_by: sonnet-review-executor
+content_hash: ef1340b6b1587cd9efaa7d29c38644cac12d4df0e2a3e711a94c7e9ca3ee917e
+source_hashes:
+  catalog-entry: 0dd5dfd8715e9481c48ba872a1739c762658ca054e49345f84d808381821bce4
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: cab566c561c2ceecf41b493cc42e8aac49d63179dd76cc14cfb7074dbdb18e20
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +26,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 100
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 83
-  consistency:
-    score: 100
+    score: 69
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,12 +64,15 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -74,16 +85,19 @@ viewpoints:
   vp-dev-testability:
     level: 3
     score: 75
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,14 +115,45 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 3
-  note: 1
+  major: 1
+  minor: 9
+  note: 0
 findings:
   - id: F001
-    severity: note
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: >-
+      _ASSUMPTION_:
+      店番担当は、記録できないと気付いた直後から全販売を紙の販売控えに書き、復旧後の転記と照合はその控えの全件を対象とする。紙を正式な記録にしてシステムへの記録を止める切替の条件と判断者は、[[specdojo:opr-incident-sample|運用手順（障害対応）]]
+      の「停止・切替とロールバックの判断」に従う。`OPS` は障害の度合いを判定し、復旧を確かめる。データを復元するかは `PO` が決める。
+    quote: 紙を正式な記録にしてシステムへの記録を止める切替の条件と判断者は
+    message: 紙の控えの書き始め、転記と照合の対象、`OPS` と `PO` の分担は運用手順（障害対応）の規定の再掲なので、要件の前提となる「停止中も紙の控えで販売を続け、全件を転記・照合する」と参照先に縮める。
+    message_ja: 紙の控えの書き始め、転記と照合の対象、`OPS` と `PO` の分担は運用手順（障害対応）の規定の再掲なので、要件の前提となる「停止中も紙の控えで販売を続け、全件を転記・照合する」と参照先に縮める。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 39
+    anchor: >-
+      | `nfr-avl-004` | 記録できないと気付いた直後から、記録を再開するまでの店頭販売 | 停止中の取引の転記漏れ | _ASSUMPTION_: 0
+      件                                                                                                                                      
+      | 停止中も販売は止めないため、紙の控えが唯一の記録になる                                     |
+      紙の販売控えを店頭に常備する。復旧後に控えの件数・金額と登録した記録を照合する（運用手順の障害対応）                                                                           
+      |
+    quote: 復旧後に控えの件数・金額と登録した記録を照合する
+    message: "`nfr-avl-004` の技術前提にある控えと記録の照合は「測定・検証方法」の同じ要件の行と二重の説明なので、技術前提は紙の販売控えの常備と運用手順への参照に縮める。"
+    message_ja: "`nfr-avl-004` の技術前提にある控えと記録の照合は「測定・検証方法」の同じ要件の行と二重の説明なので、技術前提は紙の販売控えの常備と運用手順への参照に縮める。"
+    cause:
+      type: document
+  - id: F003
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理システム 可用性要件"
@@ -118,7 +163,7 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 29%（1,186 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F002
+  - id: F004
     severity: minor
     rule: vp-dev-testability
     line: 48
@@ -126,7 +171,7 @@ findings:
       | `nfr-avl-004` | 紙の控えの全件の通し番号と登録された記録を一対一に突き合わせ、未転記と重複が 0
       件で、件数・金額も一致すれば合格とする                                                      | 停止ごと           |
       復旧後の最初の日次締め。受入前は手順の模擬だけを見る | 障害記録、[[specdojo:cbt-contracts-sample\|契約一覧]] の行の記録 |
-    quote: 復旧後の最初の日次締め。受入前は手順の模擬だけを見る
+    quote: 受入前は手順の模擬だけを見る
     message: >-
       `nfr-avl-004`
       は受入前に手順の模擬を見るとしながら、記録先は実際の停止で使う障害記録と契約一覧の行の記録だけである。運用手順（障害対応）は模擬の結果を月次点検の記録に残すため、受入前の証跡を探せない。模擬の記録先として月次点検の記録を足し、記録先が障害記録だけの
@@ -135,7 +180,29 @@ findings:
       `nfr-avl-004`
       は受入前に手順の模擬を見るとしながら、記録先は実際の停止で使う障害記録と契約一覧の行の記録だけである。運用手順（障害対応）は模擬の結果を月次点検の記録に残すため、受入前の証跡を探せない。模擬の記録先として月次点検の記録を足し、記録先が障害記録だけの
       `nfr-avl-002` の受入前の復旧試験にも記録先を書く。
-  - id: F003
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 41
+    anchor: "## 4. 測定・検証方法"
+    quote: "## 4. 測定・検証方法"
+    message: Sample 記述標準は表の前に何の対応や確認を示す表かを1文で書くよう求めるが、「測定・検証方法」は見出しの直後が表なので、要件ごとの測り方と判定時期を示す表であることを1文足す。
+    message_ja: Sample 記述標準は表の前に何の対応や確認を示す表かを1文で書くよう求めるが、「測定・検証方法」は見出しの直後が表なので、要件ごとの測り方と判定時期を示す表であることを1文足す。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 71
+    anchor: "## 6. 未決事項"
+    quote: "## 6. 未決事項"
+    message: Sample 記述標準は表の前に1文を求めるが、「未決事項」は見出しの直後が表なので、未決の論点と当面の扱い、直す要件ID の対応を示す表であることを1文足す。
+    message_ja: Sample 記述標準は表の前に1文を求めるが、「未決事項」は見出しの直後が表なので、未決の論点と当面の扱い、直す要件ID の対応を示す表であることを1文足す。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 45
@@ -143,10 +210,12 @@ findings:
       | `nfr-avl-001` | 稼働率 =（対象時間 − 停止時間）÷ 対象時間。対象時間は「適用範囲・除外条件」に従う。停止時間は、監視の無応答と店番担当が記録できなかった時間を合わせ、重なりは 1 回と数える |
       暦月               | 月次の運用レビュー                                   |
       障害記録                                                         |
-    quote: 監視の無応答と店番担当が記録できなかった時間を合わせ
+    quote: 停止時間は、監視の無応答と店番担当が記録できなかった時間を合わせ
     message: 停止時間を「記録できなかった」時間とするだけで、販売・在庫・つけの一部だけが記録できない場合や、概要で対象業務とした在庫確認・残高確認だけができない場合に停止と数えるかが決まっていない。集計者によって稼働率が変わるため、どの機能が使えないときを停止とするかを明記する。
     message_ja: 停止時間を「記録できなかった」時間とするだけで、販売・在庫・つけの一部だけが記録できない場合や、概要で対象業務とした在庫確認・残高確認だけができない場合に停止と数えるかが決まっていない。集計者によって稼働率が変わるため、どの機能が使えないときを停止とするかを明記する。
-  - id: F004
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 45
@@ -161,9 +230,48 @@ findings:
     message_ja: >-
       判定時期を、`nfr-avl-001` は「月次の運用レビュー」、`nfr-avl-003`
       は「月次点検」と書き分けている。運用方針ではSLOの集計も復元の確認も同じ「月次点検」で行うため、別の会議があるように読める。「月次点検」にそろえるか、別の場であればその違いを書く。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 61
+    anchor: >-
+      | 契約とテスト   | `cbt-contracts`（未作成）                                                          | 契約一覧にまだない
+      `nfr-avl-001`〜`nfr-avl-003` の「サービスの品質」の行（`nfr-avl-001` は基準が決まってから足す）。自動化する検証の置き場の例は
+      `tests/quality/availability/`、人による確認は「測定・検証方法」の記録先 |
+    quote: 契約一覧にまだない `nfr-avl-001`〜`nfr-avl-003`
+    message: 作成済みの文書を単に「契約一覧」と呼びながら `cbt-contracts` を未作成としているため、同じ文書が作成済みかつ未作成に読めるので、前者を「販売管理 CLI 契約一覧」と呼んで区別する。
+    message_ja: 作成済みの文書を単に「契約一覧」と呼びながら `cbt-contracts` を未作成としているため、同じ文書が作成済みかつ未作成に読めるので、前者を「販売管理 CLI 契約一覧」と呼んで区別する。
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-qe-config-validity
+    line: 15
+    anchor: >-
+      _ASSUMPTION_:
+      店番担当は、記録できないと気付いた直後から全販売を紙の販売控えに書き、復旧後の転記と照合はその控えの全件を対象とする。紙を正式な記録にしてシステムへの記録を止める切替の条件と判断者は、[[specdojo:opr-incident-sample|運用手順（障害対応）]]
+      の「停止・切替とロールバックの判断」に従う。`OPS` は障害の度合いを判定し、復旧を確かめる。データを復元するかは `PO` が決める。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 3
+  restated: 3
+  dropped: 0
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:nfr-availability-sample-grade-criteria
 size_metrics:
-  characters: 4150
-  previous_characters: 4812
-  growth_ratio: 0.86
+  characters: 4152
+  sample: specdojo:nfr-availability-sample
+  sample_characters: 4152
+  sample_ratio: 1
+  previous_characters: 4150
+  growth_ratio: 1
   operations_characters: 1186
   operations_ratio: 0.29

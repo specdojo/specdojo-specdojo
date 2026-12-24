@@ -2,13 +2,23 @@
 version: 1
 document: specdojo:opd-monitoring-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opd-monitoring-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 97
-graded_at: "2026-12-19T23:56:55.423Z"
+verdict: needs-work
+score: 89
+graded_at: "2026-12-24T16:01:58.803Z"
 graded_by: sonnet-review-executor
-content_hash: 233f9b3fff8f6d5a78a87b4926ba4d9e9f0ca74e95daaee146964cd3dc68120d
+content_hash: 5cc92fb47ade6ed33765bdb5c743a574b1a628017f8ba5b8f0fff7efdc955e1f
+source_hashes:
+  catalog-entry: 2418412b0ec65fc6cfae0b420e00f4957f14cc027e820208b55db0905bfbc46c
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:opd-access-control-sample: 186181be1e7fef2dee3c353aea7252dd2ea539f88cfe84b59385b242630cdc8a
+  dependency:opd-index-sample: 399f53ad3113917665480456f82c5bd1807fb037250f672d6c52beb21bbb9d8b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 3434e9c2194c63a71fc09206f95793446b060044d1867539a8dddade2a585f81
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,15 +28,15 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -56,12 +66,15 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -74,16 +87,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
   vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,13 +117,82 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
+  major: 1
+  minor: 8
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 21
+    anchor: >-
+      `opd-index` は監視対象と閾値だけを定める。次の表は、監視対象ごとに守る業務と検知しなかった場合の影響を示す（補足）。最後の列は、`opd-index` の
+      KPI（重要業績評価指標）・SLO（サービスレベル目標）・RPO（目標復旧時点）のうち対応する目標を示す。
+    quote: "`opd-index` は監視対象と閾値だけを定める。"
+    message: "`opd-index` の監視・アラート方針の表は通知先と初動も定めているのに、「監視対象と閾値だけを定める」と書いているので、実際に定める項目に合わせて直すべきである。"
+    message_ja: "`opd-index` の監視・アラート方針の表は通知先と初動も定めているのに、「監視対象と閾値だけを定める」と書いているので、実際に定める項目に合わせて直すべきである。"
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 31
+    anchor: "`opd-index` は閾値と通知先だけを定める。次の表で、何から測り、いつ判定し、どの手段で届けるかを具体化する。"
+    quote: "`opd-index` は閾値と通知先だけを定める。"
+    message: "`opd-index` は監視対象と初動も定めているのに、「閾値と通知先だけを定める」と書いており、差分の範囲を誤読させるので直すべきである。"
+    message_ja: "`opd-index` は監視対象と初動も定めているのに、「閾値と通知先だけを定める」と書いており、差分の範囲を誤読させるので直すべきである。"
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 49
+    anchor: >-
+      | 夜間バックアップ       | `OPS` が実行結果の記録を見て、失敗か未実行かを確かめる | 開店（10:00）まで        | `DEV` へ再取得を依頼し、依頼の記録が残っている          | P2
+      として扱い、当日の閉店までに再取得の成功を確かめる           |
+    quote: P2 として扱い、当日の閉店までに再取得の成功を確かめる
+    message: "`opd-index` は成功記録がない時点で P2 として `DEV` に再取得を依頼するのに、本書は時限までに解決しない場合に初めて P2 とするように読めるので、P2 とする時点をそろえるべきである。"
+    message_ja: "`opd-index` は成功記録がない時点で P2 として `DEV` に再取得を依頼するのに、本書は時限までに解決しない場合に初めて P2 とするように読めるので、P2 とする時点をそろえるべきである。"
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 17
+    anchor: "`opd-index` のとおり、自動の監視はホスティング環境の死活と夜間バックアップに限り、日次締めの差異は店番担当が日次締めで見つける。"
+    quote: 自動の監視はホスティング環境の死活と夜間バックアップに限り
+    message: "`opd-index` の監視の範囲をそのまま言い直す文で、本書の差分を足していないので、削るか参照に置き換えるべきである。"
+    message_ja: "`opd-index` の監視の範囲をそのまま言い直す文で、本書の差分を足していないので、削るか参照に置き換えるべきである。"
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 17
+    anchor: "`opd-index` のとおり、自動の監視はホスティング環境の死活と夜間バックアップに限り、日次締めの差異は店番担当が日次締めで見つける。"
+    quote: "`opd-index` のとおり、自動の監視は"
+    message: 完了条件は `opd-index` の方針を言い直さないことを求めるが、この文は差分を示さずに監視の方針を再掲しているので、解消すべきである。
+    message_ja: 完了条件は `opd-index` の方針を言い直さないことを求めるが、この文は差分を示さずに監視の方針を再掲しているので、解消すべきである。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 48
+    anchor: >-
+      | ホスティング環境の死活 | `OPS` が店番担当に、販売・つけを記録できるかを確かめる | 通知から 10 分以内       | 記録できることを確かめ、応答の回復通知が届いている      | 記録できなければ P1
+      とし、開発担当（`DEV`）へ切り分けを依頼する |
+    quote: 記録できることを確かめ、応答の回復通知が届いている
+    message: 死活の完了条件は回復通知の到着も求めるのに、時限までに解決しない場合の欄は記録できない場合しか定めていないので、記録できるが回復通知が届かない場合の扱いを足すべきである。
+    message_ja: 死活の完了条件は回復通知の到着も求めるのに、時限までに解決しない場合の欄は記録できない場合しか定めていないので、記録できるが回復通知が届かない場合の扱いを足すべきである。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 54
@@ -115,7 +200,46 @@ findings:
     quote: 営業時間外の死活の通知を受けても
     message: 死活の判定は営業時間内に限ると表にあるのに、本文は営業時間外の死活通知と閉店後の応答なしの記録を前提にしているので、時間外にも判定または記録を行うかをそろえて明記すべきである。
     message_ja: 死活の判定は営業時間内に限ると表にあるのに、本文は営業時間外の死活通知と閉店後の応答なしの記録を前提にしているので、時間外にも判定または記録を行うかをそろえて明記すべきである。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-readability
+    line: 52
+    anchor: "`OPS` が死活の通知から 15 分以内に店番担当へ連絡できない場合は、`opd-index` の P1 の連絡の期限を超える。このとき店番担当は、異常に気付いた時点で `opd-index` のエスカレーション表に従う。"
+    quote: このとき店番担当は、異常に気付いた時点で
+    message: 「このとき」は15分を超えた場合を指すのに「異常に気付いた時点で」従うと続き、店番担当がいつ何をするのかが読み取れないので、条件と行動を分けて書くべきである。
+    message_ja: 「このとき」は15分を超えた場合を指すのに「異常に気付いた時点で」従うと続き、店番担当がいつ何をするのかが読み取れないので、条件と行動を分けて書くべきである。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-config-validity
+    line: 12
+    anchor: >-
+      | _UNDECIDED_: 死活の監視に外部の監視サービスを使うか、費用額 | `PO`   | _ASSUMPTION_: 無料の範囲で使える外部の死活監視サービスを使う                   |
+      測定元と通知の手段                       |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 1
+  restated: 1
+  dropped: 0
+done_criteria:
+  satisfied: 3
+  total: 5
+  unsatisfied:
+    DC-003:
+      - QE
+    DC-005:
+      - ARC
+  detail_ref: specdojo:opd-monitoring-sample-grade-criteria
 size_metrics:
-  characters: 3141
+  characters: 3131
+  sample: specdojo:opd-access-control-sample
+  sample_characters: 3791
+  sample_ratio: 0.83
+  previous_characters: 3141
+  growth_ratio: 1
   operations_characters: 324
   operations_ratio: 0.1

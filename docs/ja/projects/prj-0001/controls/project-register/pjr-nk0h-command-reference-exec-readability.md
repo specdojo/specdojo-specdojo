@@ -43,15 +43,57 @@ exec run の --register の説明と exec validate の除外の条件が長い�
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                            |
+| --- | -------------------------------------------- | ---- | ---- | ----------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | `--help`、`cli:src/exec/`、見出しへの参照を確認 |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 日英 4 文書を変更。テストの変更は不要           |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | lint と `test:docs` は親の検証で実行            |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- F005: `exec run` の `--register` の段落を、項目の選択、対象の種類、実行場所の決まり方、merge と commit、統合後の review、並列の指定の箇条書きに分けた。
+- F006: `exec validate` の長い文を、モードごとの扱いの表と、エラーにも警告にもしないものの箇条書きに分けた。
+- F007: `exec run` の表から、`exec run` に無いオプション 4 件を移した。`--reset-worktree` と `--all-blocked` は「exec release」、`--due` は「exec resume」、`--take-over` は新しい節「exec unblock」に置いた。`resume` と共通のものは `exec run` の表に残し、「exec resume」から参照する。
+- 「exec unblock」は章の末尾に足し、既存の見出しの番号と名前は変えていない。そのため、ほかの文書からの見出しへの参照は直していない。
+- `command-reference` の分類の表に `exec unblock` を足した。
+- 英語版の同じ箇所を直し、2 文書の `source_hash` を更新した。
+
+変更した文書は、`cli:docs/ja/specdojo/references/` と `cli:docs/en/specdojo/references/` の `command-reference-exec.md`・`command-reference.md` の 4 件。
+
+### 5.2. 事実が残っていることの確認
+
+元の文を条件・既定値・終了コードなどの単位に分け、日本語版の変更後の文と 1 件ずつ目で照合した。合計 40 件がすべて残っている。英語版は同じ構成で書き直した。
+
+| 対象                   | 件数 |
+| ---------------------- | ---- |
+| `--register` の段落    | 19   |
+| `exec validate` の段落 | 17   |
+| 移したオプションの説明 | 4    |
+
+### 5.3. 実装に合わせて直した所
+
+`exec validate` の元の文は、挙げたもの以外の欠落をすべて報告するように読めた。`cli:src/exec/validate-records.ts` の `missingRunRecords` は次の 2 つも報告しないため、対象外の一覧に足した。
+
+- 試行を別の run に分けていた旧い Job の run
+- 人が行った作業の run（result が `execution: human` で、result だけがある）
+
+### 5.4. 検証
+
+- `index stale-translations --strict`: 467 件のうち古い翻訳は 0 件
+- `prettier --write`: 変更した 4 文書を整形済み
+- `catalog validate`: エラーなし
+- lint と `test:docs`: 親の検証で実行する
+- `docs:build` と採点: 統合の後にオーケストレーターが確かめる
+
+### 5.5. CHANGELOG に書く事項
+
+- コマンドリファレンス（exec）で、`exec run --register` の動きと `exec validate` の対象外の条件を箇条書きと表に分け、`exec release`・`exec unblock`・`exec resume` だけのオプションを各コマンドの節へ移した。
+
+### 5.6. 残課題
+
+- 実装・運用の残課題はない。
 
 ## 6. 関連ドキュメント
 

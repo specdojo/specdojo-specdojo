@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-p9vd-orchestrator-handoff-20261224-1246
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   owner: PO
   registered_at: "2026-12-24T12:46:15Z"
   due_on: null
+  completed_at: "2026-12-24T12:57:57Z"
+  conclusion: 0.20.0 の本文で起動したセッションのオーケストレーターが受け取った。PJR-TZA8 の採点を regrade-1224d-01 の残りから続ける
 ---
 
 # PJR-P9VD オーケストレーターの引き継ぎ（2026-12-24 12:46 UTC）

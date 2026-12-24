@@ -1,0 +1,22 @@
+端末の無い実行で専用ブランチを取り込むとき、認証の入力を待って止まらないようにしました。時間の上限も設定で変えられます。対象に絞ったテスト・型検査・lint は通り、全件のテストは親の検証に任せます。
+
+- **認証の入力:** cron・CI・バックグラウンドでは `GIT_TERMINAL_PROMPT=0` と ssh の `BatchMode` を付け、認証が要ることを示して失敗します。`ssh` でないコマンドには `BatchMode` を付けません。環境を作る処理は attach と共有し、中身は変えていません。
+- **端末の判定:** `/dev/tty` を開けて、プロセスが端末の前面にあるときだけ、今までどおり入力できます。環境変数 `CI` があるときは、端末があっても入力を求めません。
+- **時間の上限:** `sync.fetch_timeout_seconds` で指定し、既定は 600 秒です。上限に当たると子孫のプロセスまで止め、秒数と設定のキーを示します。
+- **対象の追加:** 同じ理由で止まりうる routine ブランチの `ls-remote` も含めました。
+- **再現テスト:** 直す前は 2 件とも失敗し（1 件は 20 秒待ち続けました）、直した後は通りました。
+
+`--commit` の記帳や `register branch-push` など、専用ブランチへ書く側の通信は変えていないため、無人の実行では同じ理由で止まりえます。macOS と Windows の実機では確かめていません。
+
+変更ファイル:
+
+- `cli` の実装（`src/`）: `shared/git-network.ts`（新規）、`shared/git.ts`、`shared/register-merge.ts`、`shared/register-branch.ts`、`shared/specdojo-config.ts`、`orchestrator/attach-fetch.ts`
+- `cli` のテスト: 新規 2 件（`fetch-sync-unattended`・`git-network`）と既存 4 件
+- `cli` の文書: 設定の schema、設定リファレンス（日英）、`ifx-cmd-git-cli.yaml`
+- project: 個票 `pjr-aptb-sync-fetch-noninteractive-auth.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"端末の無い実行での専用ブランチの取り込み（fetch と ls-remote）は、認証の入力を求めず、認証が要ることを示して失敗するようにした。時間の上限 `sync.fetch_timeout_seconds`（既定 600 秒）を足し、上限では子孫のプロセスごと止める。再現テスト 2 件は直す前に失敗し、直した後に成功した。schema・検証・設定リファレンス（日英）・個票も更新した。","handoff":["残課題: 専用ブランチへ書く側（`--commit` の記帳、`register branch-push`・`branch-refresh`、`cli:src/routine/sync.ts`）の通信には、認証の入力を止める扱いと時間の上限が当たらない。無人の実行でも同じ理由で止まりうるため、`FETCH_HEAD` の件と合わせて別の項目で直すかを決める。","端末の有無の判定: `/dev/tty` を開けて、自分のプロセスグループが端末の前面にあるときだけ端末ありとする。環境変数 `CI` があれば端末なし、Windows は標準入力で決める。Git と ssh は標準入力でなく `/dev/tty` から読み、バックグラウンドで読むと止まるため。","CHANGELOG の文案（追加）: `sync.fetch_timeout_seconds`（既定 600 秒）。専用ブランチの取り込みで、リモートと通信する Git の時間の上限を設定できる。上限に達すると、子のプロセスごと止めて失敗する。","CHANGELOG の文案（修正）: cron・CI・バックグラウンドなど端末の無い実行で、専用ブランチの取り込みが認証の入力を待って止まることがある問題。入力を求めず、認証が要ることを示して失敗する。","macOS と Windows の実機では確かめていない。保護された設定の変更は要らない。","統合の後に、オーケストレーターが `docs:build` を確かめる。"],"validations":[{"command":"npx vitest run tests/src/register/fetch-sync-unattended.integration.test.ts tests/src/register/fetch-sync-branch.integration.test.ts tests/src/shared/git-network.integration.test.ts tests/src/shared/register-sync-config.test.ts tests/src/orchestrator/attach-fetch.integration.test.ts tests/docs/specdojo/schemas/specdojo-config-schema.test.ts","status":"passed","summary":"cli の 6 ファイル 119 件が成功。再現テスト 2 件は直す前に失敗することを確認済み"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/shared/git-network.integration.test.ts","status":"passed","summary":"疑似端末の前面とバックグラウンドの確認を足した後に 7 件が成功"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/run/sync-intake.integration.test.ts tests/src/register/sync-branches.integration.test.ts tests/src/register/multi-developer.integration.test.ts","status":"passed","summary":"取り込みに関係する既存の 77 件が成功"},{"command":"npx tsc -p tsconfig.test.json --noEmit","status":"passed","summary":"cli の型検査でエラーなし"},{"command":"npx eslint <変更した ts ファイル>","status":"passed","summary":"変更した実装とテストの 10 ファイルでエラーなし"},{"command":"npx prettier --write <変更ファイル>","status":"passed","summary":"変更した TypeScript・YAML・Markdown を整形済み"},{"command":"npx markdownlint <変更した Markdown>","status":"passed","summary":"設定リファレンス（日英）と個票でエラーなし"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/ifx-cmd.schema.yaml --data docs/ja/product/020-external-interface-specs/ifx-cmd-git-cli.yaml","status":"passed","summary":"cli の ifx-cmd-git-cli.yaml は valid"},{"command":"npm --prefix ../cli run dev -- index stale-translations","status":"passed","summary":"466 件のうち古い翻訳は 0 件"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。警告は今回変えていない文書とカタログについてのもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの package.json に validate:history-links script が無い"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -52,7 +52,11 @@ cli の feature/v0.20.0-i18n の版を対象にする。
   - YAML の英語版は、原文が変わっても古くなったことが分からない。
   - 作った plan の最後の、共通規約を指す行の「共通規約」。
   - 英語の指示書の雛形 43 件も、原文が変わっても古くなったことが分からない（`index stale-translations` が 43 件を `missing-translated-from` と出す）。
-  - 英語の Quick Start が原文より古い。対話の `init` の質問は、いまは provider とニックネームの 2 問である。日本語版に合わせ直し、英語にするには `--kata-locale en` を付けることを README とあわせて書く。
+  - 英語の Quick Start が原文より古い。日本語版に合わせ直す。対話の `init` は最初に言語を聞く（PJR-MK71）ので、README と Quick Start の手順をその動きに合わせる。
+  - 計画書の「do not elaborate the content of each role」など、`cli:src/shared/messages/en.ts` に残る日本語のままの語や、直訳で意味の取りにくい文。
+- README の冒頭のメッセージ（理解の負債を中心に置く書き出し）は、日本語版も英語版も変えない。直すのは、手順と事実の食い違いだけである。
+- 新しいリポジトリで始めてから、最初の成果（起票した項目の計画書ができるまで、と実行の結果が出るまで）に着くまでの手順の数と、手元で流した時間を対応結果に書く。
+- `cli:docs/en/` の `index stale-translations` で、古い英訳（`stale`）が 0 件になる。
 
 ## 4. 作業内容
 

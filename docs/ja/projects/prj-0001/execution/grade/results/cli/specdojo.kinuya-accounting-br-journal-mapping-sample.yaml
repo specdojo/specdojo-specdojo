@@ -5,27 +5,29 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-br-journal-mapp
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-12-21T12:57:33.245Z"
-graded_by: sol-review-executor
-content_hash: dda85a87b14b05ceb127e0ed0a6aed3830fa1af8e0a64880717b35ba370369fc
+score: 96
+graded_at: "2026-12-24T16:57:22.686Z"
+graded_by: sonnet-review-executor
+content_hash: b727094cf6e6d5ffc6067884caeb7a803d287142666db928fc4e75449a96154e
+source_hashes:
+  rulebook: 31b7b1dc3afe2a529c996176403a9988fc64d41fa04a4d36dd2a9bbd8f87b39b
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
-    score: 100
+    score: 92
   architecture:
     score: 100
   usability:
     score: 100
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 100
+    score: 92
   consistency:
     score: 100
 viewpoints:
@@ -42,8 +44,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -51,8 +53,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -66,8 +68,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -75,8 +77,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
@@ -104,12 +106,71 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
-  note: 0
-findings: []
+  minor: 4
+  note: 2
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 18
+    anchor: >-
+      | 日次の締めの結果 | 現金過不足（過剰・不足・なしの別と金額。円。過剰・不足は 1 以上の整数、なしは 0） | 現金過不足の仕訳に使う     | 必須。欠ければ X-01、範囲を外れれば X-03、1,000
+      円を超えれば X-04。_ASSUMPTION_: 販売管理は締めで現金の有高を数え、過不足を確定している    |
+    quote: 販売管理は締めで現金の有高を数え、過不足を確定している
+    message: >-
+      「販売管理は締めで現金の有高を数え、過不足を確定している」という仮定がメモ / 将来課題の表になく、確認する人・時点・崩れた場合の影響（過不足の入力と M-07
+      が使えるか）が分からないため、表に追加するか確認済みの事実として扱う根拠を示す。
+    message_ja: >-
+      「販売管理は締めで現金の有高を数え、過不足を確定している」という仮定がメモ / 将来課題の表になく、確認する人・時点・崩れた場合の影響（過不足の入力と M-07
+      が使えるか）が分からないため、表に追加するか確認済みの事実として扱う根拠を示す。
+  - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 84
+    anchor: >-
+      | X-03 | 区分の合計か過不足の金額が負か整数でない。または過不足の別と金額が合わない（過剰・不足で 0 円、なしで 1 円以上） | その締めを判定不能とし、不正な項目と外れた条件を返す |
+      店主が販売管理で返された項目を直し、新しい版で再判定する                                                   |
+    quote: 区分の合計か過不足の金額が負か整数でない
+    message: 版が 1 以上の整数でない場合と、締め日が適用範囲（2027 年 1 月 1 日以降）の外の場合の扱いがどの例外にもなく、結果が定まらないため、X-03 の条件に含めるか呼出元が保証する前提として明記する。
+    message_ja: 版が 1 以上の整数でない場合と、締め日が適用範囲（2027 年 1 月 1 日以降）の外の場合の扱いがどの例外にもなく、結果が定まらないため、X-03 の条件に含めるか呼出元が保証する前提として明記する。
+  - id: F003
+    severity: note
+    rule: vp-arc-conciseness
+    line: 39
+    anchor: 仕入は、現金で払った分も月末に払う分も同じ仕訳にする。締めの結果に支払の別が無く、買掛金を通せば、店主が入力する支払の仕訳と二重にならないためである。
+    quote: 仕入は、現金で払った分も月末に払う分も同じ仕訳にする
+    message: 仕入を支払の別なく扱うことは入力表の仕入の行にもあるため、この段落は理由の説明だけに絞れる。
+    message_ja: 仕入を支払の別なく扱うことは入力表の仕入の行にもあるため、この段落は理由の説明だけに絞れる。
+  - id: F004
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 44
+    anchor: "- **M-04 取引 No**: ファイルごとに 1 から始まる連番を、仕訳一つに一つ付ける。仕訳は締め日の順、同じ日なら版の順、同じ版なら M-02 の表の上からの順に並べる。複合仕訳は作らない。"
+    quote: ファイルごとに 1 から始まる連番を、仕訳一つに一つ付ける
+    message: 取引 No はファイルごとの連番だが、同じファイルに含める打ち消しの仕訳に番号を振り直すか、並び順のどこに置くかが本書にも月次の取り込みの判定にもないため、M-04 の対象範囲を明記する。
+    message_ja: 取引 No はファイルごとの連番だが、同じファイルに含める打ち消しの仕訳に番号を振り直すか、並び順のどこに置くかが本書にも月次の取り込みの判定にもないため、M-04 の対象範囲を明記する。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 51
+    anchor: "### 3.2. 判定例"
+    quote: 3.2. 判定例
+    message: 判定例がすべて一つの締めを前提としており、M-04 の締め日・版の順の並びと、出力の「仕訳なし」（全区分 0 円で過不足なし）を確かめる例がないため、該当する判定例を足す。
+    message_ja: 判定例がすべて一つの締めを前提としており、M-04 の締め日・版の順の並びと、出力の「仕訳なし」（全区分 0 円で過不足なし）を確かめる例がないため、該当する判定例を足す。
+  - id: F006
+    severity: note
+    rule: vp-ux-readability
+    line: 10
+    anchor: >-
+      - 対象外:
+      どの締めをファイルに含めるか、打ち消しの仕訳を作るか（[[specdojo:kinuya-accounting-br-monthly-import-content-sample|月次の取り込みに含める仕訳の判定]]）。問屋への支払と経費の仕訳（販売管理に記録が無いため、店主がクラウド会計サービスへ入力する。支払は「買掛金
+      / 現金または普通預金」とする）。現金の預け入れと家計への引き出しの仕訳（締めの区分に無いため、同じく店主が入力する）。
+    quote: "対象外: どの締めをファイルに含めるか"
+    message: 対象外の 1 項目に、含める締めの判定、支払と経費、現金の預け入れと引き出しが詰め込まれているため、分けて並べると読みやすい。
+    message_ja: 対象外の 1 項目に、含める締めの判定、支払と経費、現金の預け入れと引き出しが詰め込まれているため、分けて並べると読みやすい。
 size_metrics:
-  characters: 4197
-  previous_characters: 3943
-  growth_ratio: 1.06
+  characters: 4240
+  previous_characters: 4197
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

@@ -5,10 +5,12 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-bac-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-21T13:59:03.449Z"
-graded_by: sol-review-executor
-content_hash: 77e0a8746726f89086f8dc68f8928127888e40ce69810413c1265273b2f7fe4d
+score: 91
+graded_at: "2026-12-24T16:55:36.542Z"
+graded_by: sonnet-review-executor
+content_hash: e47980ff23e808f1285c35e99c624f8698bca75dd35f59d52b5c76d5b97b730d
+source_hashes:
+  rulebook: 0e20456d7e1610bcda118fbe5ac20187318038e6e3c86dabe311b6d12b003b6b
 categories:
   purpose:
     score: 100
@@ -25,7 +27,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 75
   consistency:
     score: 75
 viewpoints:
@@ -75,14 +77,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,7 +106,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 7
   note: 0
 findings:
   - id: F001
@@ -112,10 +114,20 @@ findings:
     rule: vp-dev-testability
     line: 174
     anchor: "- 停止時に確定しないもの: 釣り合わなければ元入金は確定しない。"
-    quote: 釣り合わなければ元入金は確定しない。
+    quote: 釣り合わなければ元入金は確定しない
     message: BAC-06に、入力後の資産と負債・元入金が釣り合わない開始状態または入力差分を追加してください。現行の入力は期待値どおりに釣り合うため、「釣り合わなければ元入金は確定しない」という停止動作を再現して確認できません。
     message_ja: BAC-06に、入力後の資産と負債・元入金が釣り合わない開始状態または入力差分を追加してください。現行の入力は期待値どおりに釣り合うため、「釣り合わなければ元入金は確定しない」という停止動作を再現して確認できません。
   - id: F002
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 53
+    anchor: >-
+      | 摘要から締めへのたどり      | 後継の税理士 | 照合の後、2 月 10 日まで | 受入確認記録                               | 仕入を 1 件以上含む任意の 5
+      件の摘要の締め日・区分・金額と販売管理の締め |
+    quote: 摘要から締めへのたどり
+    message: BAC-01の期待結果と判定方法に、選んだ5件すべてで摘要の締め日・区分・金額が販売管理の締めと一致することを合格条件として追加してください。現行は照合する対象を挙げるだけで、何件の一致で合格かを判定できません。
+    message_ja: BAC-01の期待結果と判定方法に、選んだ5件すべてで摘要の締め日・区分・金額が販売管理の締めと一致することを合格条件として追加してください。現行は照合する対象を挙げるだけで、何件の一致で合格かを判定できません。
+  - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 204
@@ -123,7 +135,7 @@ findings:
     quote: "#### 2.7.4. 判定方法"
     message: BAC-07の判定方法に、2028年1月の新規仕訳がファイルに含まれることと、2027/12/28の版2が照合済みになっていないことの確認を追加してください。現行の判定表は年度外の仕訳の除外と連絡記録だけを扱い、新年度分まで欠落した場合や旧年度の版2を誤って照合済みにした場合を検出できません。
     message_ja: BAC-07の判定方法に、2028年1月の新規仕訳がファイルに含まれることと、2027/12/28の版2が照合済みになっていないことの確認を追加してください。現行の判定表は年度外の仕訳の除外と連絡記録だけを扱い、新年度分まで欠落した場合や旧年度の版2を誤って照合済みにした場合を検出できません。
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 123
@@ -131,13 +143,43 @@ findings:
     quote: "#### 2.4.4. 判定方法"
     message: BAC-04の判定方法に、1月分の50件と借方・貸方を逆にした打ち消し50件、および1月の訂正後の仕訳が0件であることの照合を追加してください。現行の判定表は二重登録の記録と売上高・仕入高の戻りだけを確認するため、期待結果にある打ち消しの件数・内容や訂正後の仕訳の混入を直接検出できません。
     message_ja: BAC-04の判定方法に、1月分の50件と借方・貸方を逆にした打ち消し50件、および1月の訂正後の仕訳が0件であることの照合を追加してください。現行の判定表は二重登録の記録と売上高・仕入高の戻りだけを確認するため、期待結果にある打ち消しの件数・内容や訂正後の仕訳の混入を直接検出できません。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 77
+    anchor: "| 対象なし・件数              | 店主   | 操作の直後 | 判定の結果、クラウド会計サービスの件数 | ファイル無し、50 件 |"
+    quote: 対象なし・件数
+    message: BAC-02の判定方法に、確認資料が作られていないことの確認を追加してください。期待結果は「確認資料も作らず」に終わるとしていますが、判定表はファイルの有無と件数だけを照合しています。
+    message_ja: BAC-02の判定方法に、確認資料が作られていないことの確認を追加してください。期待結果は「確認資料も作らず」に終わるとしていますが、判定表はファイルの有無と件数だけを照合しています。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 154
+    anchor: "| 登録なしと引き継ぎ          | 店主   | やめた直後           | クラウド会計サービスの件数と科目、受入確認記録 | 0 件、科目の増加なし、渡した科目が「雑収入」 |"
+    quote: 0 件、科目の増加なし
+    message: BAC-05の判定方法の「やめた直後」に、照合済みの締めが取り込み記録に無いことの確認を追加してください。停止時に確定しないものとして挙げた「照合済みの締め」が、観測先にも照合対象にも含まれていません。
+    message_ja: BAC-05の判定方法の「やめた直後」に、照合済みの締めが取り込み記録に無いことの確認を追加してください。停止時に確定しないものとして挙げた「照合済みの締め」が、観測先にも照合対象にも含まれていません。
+  - id: F007
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 132
+    anchor: >-
+      根拠（業務仕様の文書・項目 ID）: [[specdojo:kinuya-accounting-bps-import-reconciliation-sample|取り込みの照合]] の
+      S-01・E-02、[[specdojo:kinuya-accounting-cdfd-bridge-sample|橋渡しの CDFD]] の P-05-01・E-02-01。
+    quote: 橋渡しの CDFD]] の P-05-01・E-02-01
+    message: >-
+      BAC-05の根拠に挙げた `specdojo:kinuya-accounting-cdfd-bridge-sample` をFrontmatterの `based_on` に追加するか、根拠を `based_on`
+      にある取り込みの照合などへ絞ってください。現状は根拠の文書と `based_on` が対応せず、CDFDの変更による影響を依存関係からたどれません。
+    message_ja: >-
+      BAC-05の根拠に挙げた `specdojo:kinuya-accounting-cdfd-bridge-sample` をFrontmatterの `based_on` に追加するか、根拠を `based_on`
+      にある取り込みの照合などへ絞ってください。現状は根拠の文書と `based_on` が対応せず、CDFDの変更による影響を依存関係からたどれません。
 previous_findings:
-  shown: 2
-  restated: 2
+  shown: 3
+  restated: 3
   dropped: 0
 size_metrics:
-  characters: 9583
-  previous_characters: 9544
-  growth_ratio: 1
-  operations_characters: 349
-  operations_ratio: 0.04
+  characters: 9663
+  previous_characters: 9583
+  growth_ratio: 1.01
+  operations_characters: 0
+  operations_ratio: 0

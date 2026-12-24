@@ -5,29 +5,31 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-dmd-opening-bal
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-12-21T13:05:25.309Z"
-graded_by: sol-review-executor
-content_hash: 490e7b07187d162d447df5a66824baf271954d4c16fd79b7010fc61399e54bea
+score: 91
+graded_at: "2026-12-24T16:59:12.859Z"
+graded_by: sonnet-review-executor
+content_hash: 971dc7f6ee399ac23b8751b7f106cf43b1281e44aa3b8f959dd860ae8ca187f5
+source_hashes:
+  rulebook: 76f7d7e062f015cd045251bbd7c916dac2e3524dcd58330209f1e9400e49f249
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
-    score: 88
+    score: 75
   quality:
     score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -39,8 +41,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 4
     score: 100
@@ -66,8 +68,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -78,14 +80,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -93,8 +95,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -104,30 +106,106 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
-  note: 0
+  minor: 7
+  note: 2
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 62
+    anchor: >-
+      _ASSUMPTION_: クラウド会計サービスには開始残高を入力する機能があり、入れ直すと前の値が置き換わる。取り込みと違い、新しい仕訳として増えない。2026 年 12
+      月の勘定科目のそろえのときに、店主が値を二度入れて後の値だけが残ることを確かめ、移行の記録に残す。置き換わらなければ手順 3 を始めず、入れ方を後継の税理士と決め直す。
+    quote: 店主が値を二度入れて後の値だけが残ることを確かめ
+    message: 開始残高の置き換わりの確認は手順3の開始条件なのに、移行手順の表と所要時間見積に作業として現れず、タスク化と進捗確認から漏れます。手順1の内容か独立の手順に含め、見積を足してください。
+    message_ja: 開始残高の置き換わりの確認は手順3の開始条件なのに、移行手順の表と所要時間見積に作業として現れず、タスク化と進捗確認から漏れます。手順1の内容か独立の手順に含め、見積を足してください。
+  - id: F002
+    severity: note
+    rule: vp-ba-requirements-completeness
+    line: 49
+    anchor: >-
+      | 店主の家計の現金・預金 | 事業の帳簿に含めない                                                              | 影響なし。2027
+      年からの、店の現金の家計への引き出しは、店主がクラウド会計サービスへ直接入力する |
+    quote: 店の現金の家計への引き出しは
+    message: 家計への引き出しは直接入力するとありますが、その科目は対象の10件にありません。そろえる時期の参照があると分かりやすくなります。
+    message_ja: 家計への引き出しは直接入力するとありますが、その科目は対象の10件にありません。そろえる時期の参照があると分かりやすくなります。
+  - id: F003
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 62
+    anchor: >-
+      _ASSUMPTION_: クラウド会計サービスには開始残高を入力する機能があり、入れ直すと前の値が置き換わる。取り込みと違い、新しい仕訳として増えない。2026 年 12
+      月の勘定科目のそろえのときに、店主が値を二度入れて後の値だけが残ることを確かめ、移行の記録に残す。置き換わらなければ手順 3 を始めず、入れ方を後継の税理士と決め直す。
+    quote: 店主が値を二度入れて後の値だけが残ることを確かめ
+    message: 置き換わりの確認で入れた試しの値をどう戻すか、どの会計年度で試すかが書かれていません。本番の帳簿に試しの値が残らないよう、確認の条件と後始末を示してください。
+    message_ja: 置き換わりの確認で入れた試しの値をどう戻すか、どの会計年度で試すかが書かれていません。本番の帳簿に試しの値が残らないよう、確認の条件と後始末を示してください。
+  - id: F004
     severity: minor
     rule: vp-dev-change-impact
     line: 36
     anchor: >-
       - **C-01 勘定科目**: 締めの区分を [[specdojo:kinuya-accounting-br-journal-mapping-sample|締めの結果から仕訳への変換]] の M-02
       の業務上の科目に対応させ、クラウド会計サービスに同じ名前の勘定科目が無ければ、後継の税理士の確認を経て店主が追加する。取り込み時の追加・変換は使わない。
-    quote: 後継の税理士の確認を経て店主が追加する。取り込み時の追加・変換は使わない。
+    quote: クラウド会計サービスに同じ名前の勘定科目が無ければ
     message: 科目追加と開始残高設定が後続の会計運用や関連成果物へ及ぼす影響・確認対象が示されていません。
     message_ja: 科目追加と開始残高設定が後続の会計運用や関連成果物へ及ぼす影響・確認対象が示されていません。
-  - id: F002
+  - id: F005
+    severity: note
+    rule: vp-qe-verifiability
+    line: 96
+    anchor: >-
+      | サンプル照合 | つけ残高の合計                       |
+      販売管理の年末のつけ残高の顧客ごとの値を合計し直し、売掛金（つけ）と比べる                                     | 差分 0 円。合計の写し間違いを防ぐため                  
+      | 移行の記録（顧客名は写さない） |
+    quote: 販売管理の年末のつけ残高の顧客ごとの値を合計し直し
+    message: つけ残高の合計の照合は全顧客の値を合計し直すもので、抜き取りではありません。検証種別の「サンプル照合」は名称と中身がずれています。
+    message_ja: つけ残高の合計の照合は全顧客の値を合計し直すもので、抜き取りではありません。検証種別の「サンプル照合」は名称と中身がずれています。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 100
+    anchor: "- `dmd-index`: データ移行の入口（未作成）。作成したら、識別キーと検証の共通方針を本書と照らす。"
+    quote: データ移行の入口（未作成）
+    message: "`dmd-index` が「未作成」とだけ書かれ、作らないのか後で作るのかが分かりません。作らない場合は理由と、共通方針を本書で決めることを書いてください。"
+    message_ja: "`dmd-index` が「未作成」とだけ書かれ、作らないのか後で作るのかが分かりません。作らない場合は理由と、共通方針を本書で決めることを書いてください。"
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 102
-    anchor: "- `mtp-opening-balance`: 作らない。照合が少なく、本書の「検証方法（件数照合/サンプル照合/重要値）」で手順と証跡まで決まるため。"
-    quote: "`mtp-opening-balance`: 作らない。照合が少なく、"
-    message: dmd-rulebookの6.9・6.10は照合手順と証跡の取り方をmtp側で定め、その文書への導線を要求しています。本書だけで検証を完結させる判断について、適用可能な省略条件をKata側に定義するか、検証計画へ委譲して参照してください。
-    message_ja: dmd-rulebookの6.9・6.10は照合手順と証跡の取り方をmtp側で定め、その文書への導線を要求しています。本書だけで検証を完結させる判断について、適用可能な省略条件をKata側に定義するか、検証計画へ委譲して参照してください。
+    line: 58
+    anchor: >-
+      | 2    | 年末の残高の移行元の値の記録 | 販売管理の年末の締め、通帳、手書きの経費帳と請求書 | 移行の記録（移行元の値）                       | 手動（店主）。2027 年 1
+      月上旬        | 2026 年 12 月 31
+      日の締めの確定後                                                                                                                     
+      |
+    quote: 年末の残高の移行元の値の記録
+    message: rulebookの「移行手順」は手順ごとに進めないときの扱いを求めていますが、通帳や請求書がそろわず移行元の値が定まらない場合の直し方と再開の条件がありません。手順2の備考に追記してください。
+    message_ja: rulebookの「移行手順」は手順ごとに進めないときの扱いを求めていますが、通帳や請求書がそろわず移行元の値が定まらない場合の直し方と再開の条件がありません。手順2の備考に追記してください。
+  - id: F008
+    severity: minor
+    rule: vp-ux-readability
+    line: 13
+    anchor: >-
+      | 勘定科目（締めの区分と開始残高の科目） | 2026 年 12
+      月時点で使う区分と科目                                                                            | フル              |
+      なし（紙の帳面と区分の一覧から作る） | 10 件（仕訳の科目 7 と開始残高の科目 6 の計 13 から、重なる現金・売掛金・買掛金の 3 を除く） | 仕訳の科目は M-02 から、開始残高の科目は手書きの帳面から数えた |
+    quote: 仕訳の科目は M-02 から
+    message: 「M-02」が参照先の説明なしに出て、初見では何を指すか分かりません。「締めの結果から仕訳への変換」のM-02であることを、この初出の箇所で示してください。
+    message_ja: 「M-02」が参照先の説明なしに出て、初見では何を指すか分かりません。「締めの結果から仕訳への変換」のM-02であることを、この初出の箇所で示してください。
+  - id: F009
+    severity: minor
+    rule: vp-ops-operability
+    line: 79
+    anchor: "| 識別キー     | 手順の回（例: `opening-2027-01`、`opening-2027-03`）を移行の記録に付ける                                   |"
+    quote: "手順の回（例: `opening-2027-01`"
+    message: 識別キーの例が年月だけで、同じ月に入れ直すと回が重複し、「無効」でない最後の回を特定できません。連番か日付を含む付け方を定めてください。
+    message_ja: 識別キーの例が年月だけで、同じ月に入れ直すと回が重複し、「無効」でない最後の回を特定できません。連番か日付を含む付け方を定めてください。
+previous_findings:
+  shown: 2
+  restated: 1
+  dropped: 0
 size_metrics:
-  characters: 4323
-  previous_characters: 4238
+  characters: 4417
+  previous_characters: 4323
   growth_ratio: 1.02
-  operations_characters: 610
-  operations_ratio: 0.14
+  operations_characters: 0
+  operations_ratio: 0

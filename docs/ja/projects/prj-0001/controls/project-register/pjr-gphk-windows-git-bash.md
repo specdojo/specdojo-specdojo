@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   owner: DEV
   registered_at: "2026-12-23T22:22:53Z"
   due_on: "2026-12-31"
-  block_reason: "parent validation failed: cli:test-unit"
   derived_from:
     - PJR-B2GB
 ---

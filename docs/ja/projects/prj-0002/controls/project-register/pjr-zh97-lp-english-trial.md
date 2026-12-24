@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-zh97-lp-english-trial
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: opus-executor
   registered_at: "2026-12-23T12:55:07Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T13:20:13Z"
+  conclusion: LP の英語版の土台（言語ごとの辞書・英語のページ・言語の切り替え）と、Hero・Problems の英訳を作り、0.20.0 の英語の文書に合わせた。利用者が試訳を確かめた
   derived_from:
     - PJR-Z6NM
 ---

@@ -2,32 +2,40 @@
 version: 1
 document: specdojo:sysd-cross-cutting-policy-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/sysd-cross-cutting-policy-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 95
-graded_at: "2026-12-20T00:01:41.633Z"
+verdict: needs-work
+score: 89
+graded_at: "2026-12-24T16:25:11.327Z"
 graded_by: sonnet-review-executor
-content_hash: 8a269f1a4b0fad6e36bf2672205a39f21c48f1ffa94f76a2caeede08f8c606bb
+content_hash: bff1f73212f1612c8c761c3e78a1061e322806df5221ef8cf490e238c3c46dba
+source_hashes:
+  catalog-entry: 584fb9051d593cecf5d923f6c4108caa7ce321751ee4b6e78403256c9d5a245a
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 9394b4bda643fe76379042e72e0dd5de75b846cbcb3e49cdf19170caa52e7dcd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
-  business:
-    score: 100
-  architecture:
-    score: 100
-  usability:
     score: 92
-  implementation:
-    score: 100
-  quality:
+  business:
     score: 100
   consistency:
     score: 75
+  architecture:
+    score: 92
+  usability:
+    score: 94
+  implementation:
+    score: 88
+  quality:
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -39,8 +47,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 4
     score: 100
@@ -56,9 +64,12 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -69,21 +80,24 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
+  vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,34 +115,145 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
-  note: 0
+  major: 1
+  minor: 7
+  note: 1
 findings:
   - id: F001
     severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 55
+    anchor: "| K2 受付・回復 | ERR-001、IDM-001、TIM-001、RET-001 | 規定済み・実装未確認 | K1 後、通信連携の受入前          |"
+    quote: ERR-001、IDM-001、TIM-001、RET-001
+    message: scp-MOD-001 は Enforcement で K2 の印刷失敗注入も求めていますが、適合確認の表の K2 に MOD-001 がなく、確認作業の割り付けが食い違っています。
+    message_ja: scp-MOD-001 は Enforcement で K2 の印刷失敗注入も求めていますが、適合確認の表の K2 に MOD-001 がなく、確認作業の割り付けが食い違っています。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 78
+    anchor: >-
+      - **References（参照）**: [[specdojo:ifx-api-sample|本部売上登録API]]、架空正本
+      `kinuya-sales-record-schema`、`kinuya-opr-recovery`。
+    quote: "`kinuya-sales-record-schema`、`kinuya-opr-recovery`"
+    message: >-
+      回復手順の参照名 `kinuya-opr-recovery` が、specdojo:sysd-index-sample と specdojo:sysd-critical-flows-sample の
+      `kinuya-opr-sale-reconciliation`・`kinuya-opr-reprint` と一致せず、手順の正本を特定できません（5.1の表も同様）。
+    message_ja: >-
+      回復手順の参照名 `kinuya-opr-recovery` が、specdojo:sysd-index-sample と specdojo:sysd-critical-flows-sample の
+      `kinuya-opr-sale-reconciliation`・`kinuya-opr-reprint` と一致せず、手順の正本を特定できません（5.1の表も同様）。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 73
+    anchor: >-
+      - **Rule（MUST）**:
+      売上登録の再送前に、元の取引番号で本部受付とローカル記録を照合する。受付済みは記録を回復し、未受付を確認できた場合だけ同じ取引で再開する。照合不能なら保留する。受付済み・結果不明の取引をファイル削除や新しい取引番号で初期化しない。
+    quote: 売上登録の再送前に、元の取引番号で本部受付とローカル記録を照合する。
+    message: 本部へ送る前に取引番号・明細・送信開始を保存し、保存できなければ送信しないという制約がなく、送信直後の停止を照合待ちとして扱える前提が読み取れません。
+    message_ja: 本部へ送る前に取引番号・明細・送信開始を保存し、保存できなければ送信しないという制約がなく、送信直後の停止を照合待ちとして扱える前提が読み取れません。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
-    line: 127
+    line: 136
     anchor: >-
       - **Rule（MUST）**: CLI は操作と表示、販売処理は受付と保存、印刷 adapter は保存済み控えの印字を担当する。印刷 adapter
       は印刷コマンドに控えの読取だけを許し、売上登録を呼び出さず、印刷の失敗で確定済み会計を巻き戻さない。OS 権限拒否時に adapter が権限を自動拡大しない。
-    quote: OS 権限拒否時に adapter が権限を自動拡大しない
+    quote: OS 権限拒否時に adapter が権限を自動拡大しない。
     message: 印刷 adapter が OS 権限拒否時に権限を自動拡大しない旨が scp-SEC-001 の Enforcement と重複しています。どちらかに寄せ、他方は参照に置き換えられます。
     message_ja: 印刷 adapter が OS 権限拒否時に権限を自動拡大しない旨が scp-SEC-001 の Enforcement と重複しています。どちらかに寄せ、他方は参照に置き換えられます。
-  - id: F002
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 182
+    anchor: >-
+      | K2     | 開発担当が連携契約・保存 schema・回復手順を同期。既存控えの読込互換性を維持                              | 設計索引の `npm run
+      test:integration -- tests/infra/head-office.test.ts tests/infra/printer.test.ts`、`npm run test:unit --
+      tests/storage/recovery.test.ts`。受付後応答欠落・時間と回数の上限・保存失敗後の再起動・送信前ビジーと汎用印刷失敗を注入し、各規則の期待結果を確認 |
+    quote: 既存控えの読込互換性を維持
+    message: >-
+      保存 schema の同期と既存控えの読込互換を挙げていますが、設計索引の `validate:records` や `tests/storage/migration.test.ts`
+      などの互換・移行の回帰が検証対象にありません。
+    message_ja: >-
+      保存 schema の同期と既存控えの読込互換を挙げていますが、設計索引の `validate:records` や `tests/storage/migration.test.ts`
+      などの互換・移行の回帰が検証対象にありません。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 34
+    anchor: "## 2. ルール一覧（ID/カテゴリ/要約/必須度）"
+    quote: "## 2. ルール一覧（ID/カテゴリ/要約/必須度）"
+    message: ルール一覧（ほかに 4.2 と 5.1）の表の前に、表が何の対応を示すかの1文がなく、Sample 記述標準に沿っていません。
+    message_ja: ルール一覧（ほかに 4.2 と 5.1）の表の前に、表が何の対応を示すかの1文がなく、Sample 記述標準に沿っていません。
+    cause:
+      type: kata
+      kind: template
+      location: "「## 2. ルール一覧」「### 4.2. 報告と追跡」「### 5.1. 正本と運用への入口」: 見出しの直下に表があり、表の前の説明文の欄がない"
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 184
+    line: 194
     anchor: >-
-      | Q-K2: 監視・保持・回復手順       | OPS が案、PO が判断       | K3 着手前                                         | _UNDECIDED_:
-      scp-LOG-001 / scp-TRC-001 / scp-SEC-001 の定期確認間隔、保存期間、閲覧権限、窓口の具体的な連絡手段が未確定。引継ぎの受入を保留 | PM が依存 risk と整備作業を登録。OPS
-      が運用設計・回復手順を整え、QE と検知・照合・引継ぎを実演。PO が運用負荷と留保範囲を判断                   |
+      | Q-K2: 監視・保持・回復手順       | K3 着手前                                         | _UNDECIDED_: scp-LOG-001 / scp-TRC-001
+      / scp-SEC-001 の定期確認間隔、保存期間、閲覧権限、窓口の具体的な連絡手段が未確定。引継ぎの受入を保留 | PM が依存 risk と整備作業を登録。OPS が運用設計・回復手順を整え、QE
+      と検知・照合・引継ぎを実演。PO が運用負荷と留保範囲を判断                                      |
     quote: scp-LOG-001 / scp-TRC-001 / scp-SEC-001 の定期確認間隔
     message: Q-K2 の影響対象に scp-SEC-001 が含まれていますが、SEC-001 は K1 で確認する規則で、保持・閲覧・連絡手段の未決に依存しません。2.1 と整合するよう対象を見直してください。
     message_ja: Q-K2 の影響対象に scp-SEC-001 が含まれていますが、SEC-001 は K1 で確認する規則で、保持・閲覧・連絡手段の未決に依存しません。2.1 と整合するよう対象を見直してください。
+    cause:
+      type: document
+  - id: F008
+    severity: note
+    rule: vp-ux-readability
+    line: 100
+    anchor: >-
+      - **Rule（MUST）**: 接続・プロセス失敗の診断と、取引の開始・受付・保存・回復判断の監査を区別する。認証値・顧客氏名・生の通信本文を診断ログへ保存しない。CLI
+      は保留会計・未印字・記録保存不能は起動元の店番担当へ通知し、未解消の取引を店番交代時の確認対象に残す。
+    quote: CLI は保留会計・未印字・記録保存不能は
+    message: 「CLI は…は」と主題の助詞が重なっています。「保留会計・未印字・記録保存不能を」とすると読みやすくなります。
+    message_ja: 「CLI は…は」と主題の助詞が重なっています。「保留会計・未印字・記録保存不能を」とすると読みやすくなります。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-config-validity
+    line: 18
+    anchor: >-
+      _ASSUMPTION_: 本書は、タブレット1台で店番担当が操作する学習用 CLI
+      の設計例であり、通常利用のタブレット画面とは別の操作例である。本文でコード表記する契約・設定・計画の参照名は未同梱の架空正本とし、実運用の承認や実装済みを示さない。値・構文・構造はそれらの正本と既存の連携仕様へ委ね、本書は停止・保持・照合の判断を定める。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 2
+  restated: 2
+  dropped: 0
+done_criteria:
+  satisfied: 2
+  total: 3
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:sysd-cross-cutting-policy-sample-grade-criteria
 size_metrics:
-  characters: 9808
+  characters: 10074
+  sample: specdojo:sysd-cross-cutting-policy-sample
+  sample_characters: 10074
+  sample_ratio: 1
+  previous_characters: 9808
+  growth_ratio: 1.03
   operations_characters: 919
   operations_ratio: 0.09

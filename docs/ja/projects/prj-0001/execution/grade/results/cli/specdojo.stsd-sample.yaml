@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:stsd-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/stsd-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 99
-graded_at: "2026-12-13T09:02:42.800Z"
-graded_by: sol-review-executor
+verdict: needs-work
+score: 92
+graded_at: "2026-12-24T16:23:30.227Z"
+graded_by: sonnet-review-executor
 content_hash: 76e4789795d48739b85453a2b62982543af07e5f8f76c986d48dd12bd204d351
+source_hashes:
+  catalog-entry: 0ce5051cdae2f7a8bcc3cfbe991be9cf1d3c372873014733a0f3623a5759905a
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: fe42ec8176bd896dc67f3daa06f20dedd905f8f1fe72918bb33adcf9b4c3c8d2
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -17,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
+  consistency:
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 100
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 100
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,17 +59,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -74,16 +85,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,21 +115,71 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
+  major: 1
+  minor: 3
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-conciseness
-    line: 26
-    anchor: 各状態の値・名称と、意味・成立条件・管理場所の対応を示す。
-    message: 「各状態の値・名称と、意味・成立条件・管理場所の対応を示す。」は直下の表の列見出しだけで分かる内容を繰り返しており、判断情報を追加していないため、この一文を削除する。
-    message_ja: 「各状態の値・名称と、意味・成立条件・管理場所の対応を示す。」は直下の表の列見出しだけで分かる内容を繰り返しており、判断情報を追加していないため、この一文を削除する。
+    rule: vp-ba-requirements-completeness
+    line: 12
+    anchor: "- 業務範囲: 商品の受領を起点とする入荷受入、検品、売場補充、販売、仕入先への返品。納品前の発注業務、顧客への引渡し後の対応、現物が届かなかった納品不足分は対象外とする"
+    quote: 検品、売場補充、販売、仕入先への返品。
+    message: 業務範囲の「販売」がつけ販売を含むかが示されておらず、つけで引き渡した商品を T-04 の「会計」完了として販売済みにできるか判断できないため、対象か対象外かと扱いを明記する。
+    message_ja: 業務範囲の「販売」がつけ販売を含むかが示されておらず、つけで引き渡した商品を T-04 の「会計」完了として販売済みにできるか判断できないため、対象か対象外かと扱いを明記する。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 79
+    anchor: >-
+      | `T-07`  | 返品待ち | 返品済み | 返品処理完了 | 仕入先へ引き渡し返品日と数量を仕入記録へ記録した                   |
+      引渡しだけで記録がなければ返品待ちに留め、返品した店番担当が補記する。商品を再度送らない                                                                          
+      |
+    quote: 返品した店番担当が補記する
+    message: T-07 の「返品した店番担当」は家族利用者代表も返品を実施できると読めるが、cdfd-sample の P-02-05 返品引渡しは主な担当を店主代表としているため、返品の実施者と補記者をそろえる。
+    message_ja: T-07 の「返品した店番担当」は家族利用者代表も返品を実施できると読めるが、cdfd-sample の P-02-05 返品引渡しは主な担当を店主代表としているため、返品の実施者と補記者をそろえる。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 17
+    anchor: "- 状態の正本: 仕入記録、在庫記録、販売記録。記録では同じ納品明細で同じ状態の個品を数量でまとめる。現物の配置は売場棚または返品保管箱で補助確認する"
+    quote: 記録では同じ納品明細で同じ状態の個品を数量でまとめる
+    message: 状態を納品明細ごとの数量で管理するのに、販売した個品をどの納品明細から減らすかの規則がなく、同じ商品の複数納品で明細別の状態数量を一意に判定できないため、対応付けの規則を示す。
+    message_ja: 状態を納品明細ごとの数量で管理するのに、販売した個品をどの納品明細から減らすかの規則がなく、同じ商品の複数納品で明細別の状態数量を一意に判定できないため、対応付けの規則を示す。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 12
+    anchor: "- 業務範囲: 商品の受領を起点とする入荷受入、検品、売場補充、販売、仕入先への返品。納品前の発注業務、顧客への引渡し後の対応、現物が届かなかった納品不足分は対象外とする"
+    quote: 現物が届かなかった納品不足分は対象外とする
+    message: 販売可能な商品が期限切れや破損で撤去・廃棄される場合の遷移も対象外の宣言もなく、廃棄した個品が販売可能と判定され続けるため、状態と遷移を追加するか、対象外とその後の扱いを明記する。
+    message_ja: 販売可能な商品が期限切れや破損で撤去・廃棄される場合の遷移も対象外の宣言もなく、廃棄した個品が販売可能と判定され続けるため、状態と遷移を追加するか、対象外とその後の扱いを明記する。
+    cause:
+      type: document
+previous_findings:
+  shown: 1
+  restated: 0
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: specdojo:stsd-sample-grade-criteria
 size_metrics:
   characters: 3184
+  sample: specdojo:stsd-sample
+  sample_characters: 3184
+  sample_ratio: 1
   previous_characters: 3184
   growth_ratio: 1
   operations_characters: 0

@@ -2,32 +2,40 @@
 version: 1
 document: specdojo:uis-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/uis-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 100
-graded_at: "2026-12-20T00:02:48.065Z"
+verdict: needs-work
+score: 87
+graded_at: "2026-12-24T16:28:47.082Z"
 graded_by: sonnet-review-executor
 content_hash: 3d72258468ae9fd9218bbc21e90a08c53a56c2862354c76aa4315cf19f0be047
+source_hashes:
+  catalog-entry: cf79ea626c45e30d30d5e2d9c50e41df67be010204ab49c5b3e57802f688e247
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 7ff47fc9c5cd035df65c5ff2d1444331ce50ec6bc6024e3fd03a8de048fa8a3a
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
-    score: 100
+    score: 92
+  consistency:
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 100
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -42,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -51,17 +59,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -74,21 +85,24 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-language-consistency:
+  vp-ux-user-flow:
     level: 4
     score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,13 +115,167 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 0
+  major: 2
+  minor: 10
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 45
+    anchor: >-
+      集計は明細の更新ごとに計算し直す。商品台帳は税込単価と税率区分（8% または 10%）を持つ。税率別に税込明細小計を合算し、合算額 × 税率 ÷（100 ＋ 税率）の 1
+      円未満を切り捨てて内税額とする。合計請求金額に内税額を加算しない。
+    quote: 商品台帳は税込単価と税率区分（8% または 10%）を持つ
+    message: 税計算が未確定の上位規則（`sf-sample` の `br-tax-calculation`・`Q-01`）に依存することが示されず、確定時に本画面へ影響することを追えないため、参照か仮定の明示を加える。
+    message_ja: 税計算が未確定の上位規則（`sf-sample` の `br-tax-calculation`・`Q-01`）に依存することが示されず、確定時に本画面へ影響することを追えないため、参照か仮定の明示を加える。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 93
+    anchor: >-
+      | 新規取引開始     | 「新規販売」                                 | `店舗待機画面（uis-store-home）` |
+      販売登録画面                               | 販売登録権限があり、未完了取引がない | 新規取引番号と担当者。空の明細と未入力の預かり金で開始             |
+    quote: 販売登録権限があり、未完了取引がない
+    message: 未完了取引（結果確認待ちを含む）を残して画面を閉じた場合に、店舗待機画面からその取引へ戻る遷移がないため、再開の契機・条件・引き渡し情報を追加する。
+    message_ja: 未完了取引（結果確認待ちを含む）を残して画面を閉じた場合に、店舗待機画面からその取引へ戻る遷移がないため、再開の契機・条件・引き渡し情報を追加する。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 114
+    anchor: >-
+      | 商品コード             | 商品追加時に必須 | 半角数字 8 桁。先頭の 0 を保持し、前後空白や記号を許さない                    | 商品追加時、スキャン確定時             |
+      商品コード形式不正                                               |
+    quote: 半角数字 8 桁。先頭の 0 を保持し
+    message: >-
+      商品コードを 8 桁固定にすると `specdojo:ifx-api-sample` の「商品コード（4〜13 桁の数字。JAN コードまたは店舗の独自コード）」と相反し、13 桁の JAN
+      をスキャンしても拒否されるため、桁の条件をそろえる。
+    message_ja: >-
+      商品コードを 8 桁固定にすると `specdojo:ifx-api-sample` の「商品コード（4〜13 桁の数字。JAN コードまたは店舗の独自コード）」と相反し、13 桁の JAN
+      をスキャンしても拒否されるため、桁の条件をそろえる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 79
+    anchor: >-
+      | 会計確定     | 「会計確定」                                 | 登録中。確定時の条件を満たす           |
+      販売記録と在庫引落をまとめて確定し、販売完了画面へ                          |
+    quote: 販売記録と在庫引落をまとめて確定し、販売完了画面へ
+    message: "`specdojo:sf-sample` の「入出力」と `FR-03` は現金の受領確認を確定の条件にしているが、本画面の会計確定には受領確認の入力も、確定操作が受領確認を兼ねる旨もないため、どちらかを明記する。"
+    message_ja: "`specdojo:sf-sample` の「入出力」と `FR-03` は現金の受領確認を確定の条件にしているが、本画面の会計確定には受領確認の入力も、確定操作が受領確認を兼ねる旨もないため、どちらかを明記する。"
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 151
+    anchor: >-
+      - _ASSUMPTION_:
+      店舗サービスとの接続が営業中に復旧しない場合は、店主が取引番号と状況を控えて開発担当へ連絡し、紙の販売記録で続けるかを判断する。採用前に、復旧後に同じ取引を照会できることと、結果不明の取引を紙と二重に記録しないことを確かめる。
+    quote: 店主が取引番号と状況を控えて開発担当へ連絡し
+    message: "`specdojo:sf-sample` の「操作手順・コマンド参照」は結果不明の取引を OPS へ引き渡すとするが、本画面は開発担当への連絡としているため、引き渡し先をそろえる。"
+    message_ja: "`specdojo:sf-sample` の「操作手順・コマンド参照」は結果不明の取引を OPS へ引き渡すとするが、本画面は開発担当への連絡としているため、引き渡し先をそろえる。"
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 66
+    anchor: 登録中の取得・変更操作は 1 件ずつ処理し、その処理中は他の登録操作を無効化する。認証失効・権限不足時は「再ログイン」だけを許す。
+    quote: 認証失効・権限不足時は「再ログイン」だけを許す
+    message: 認証失効・権限不足時の扱いは「エラー表示と利用者の次の手」の認証失効・権限不足の行と重複するため、章の参照に置き換える。
+    message_ja: 認証失効・権限不足時の扱いは「エラー表示と利用者の次の手」の認証失効・権限不足の行と重複するため、章の参照に置き換える。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 35
+    anchor: >-
+      | 現在庫数                 | 一覧 | 販売可能な数量、個単位                           | 不可     |
+      商品追加・数量変更・会計確定の在庫確認の成功時に最新値へ更新。通信失敗時は前の値を保持 |
+    quote: 通信失敗時は前の値を保持
+    message: 通信失敗時の値の保持はエラーの章が正なので、表示項目では更新の契機だけを書き、失敗時の扱いは参照にする。
+    message_ja: 通信失敗時の値の保持はエラーの章が正なので、表示項目では更新の契機だけを書き、失敗時の扱いは参照にする。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 14
+    anchor: "## 2. 対象ユーザー/利用目的"
+    quote: 対象ユーザー/利用目的
+    message: 表の前に、何と何の対応を示すかを述べる 1 文がない（対象ユーザー、表示項目、状態、遷移、エラーなどの表）ため、Sample 記述標準の「記述ガイド」に沿って追加する。
+    message_ja: 表の前に、何と何の対応を示すかを述べる 1 文がない（対象ユーザー、表示項目、状態、遷移、エラーなどの表）ため、Sample 記述標準の「記述ガイド」に沿って追加する。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 66
+    anchor: 登録中の取得・変更操作は 1 件ずつ処理し、その処理中は他の登録操作を無効化する。認証失効・権限不足時は「再ログイン」だけを許す。
+    quote: 登録中の取得・変更操作は 1 件ずつ処理し
+    message: rulebook の禁止事項は回復の手順を正とする章以外で言い直すことを禁じているため、再ログインの扱いはエラーの章の参照にする。
+    message_ja: rulebook の禁止事項は回復の手順を正とする章以外で言い直すことを禁じているため、再ログインの扱いはエラーの章の参照にする。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 62
+    anchor: >-
+      | 登録中       | 結果確認・再ログイン以外の操作                     |
+      会計確定の受付で「会計処理中」。中止に同意すると店舗待機画面へ                                                       |
+    quote: 結果確認・再ログイン以外の操作
+    message: 登録中の可能な操作から再ログインを除いているが、認証失効・権限不足時には登録中でも「再ログイン」を使うため、例外を状態表に反映する。
+    message_ja: 登録中の可能な操作から再ログインを除いているが、認証失効・権限不足時には登録中でも「再ログイン」を使うため、例外を状態表に反映する。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 18
+    anchor: "| 店番の家族   | 接客中に商品を登録し、合計請求金額と預かり金額を照合して釣銭を渡す | 「操作」の全操作 |"
+    quote: 接客中に商品を登録し、合計請求金額と預かり金額を照合して
+    message: 役割名が共通サンプル文脈と関連 sample の表記と異なるため、「店主代表」「家族利用者代表」にそろえる。
+    message_ja: 役割名が共通サンプル文脈と関連 sample の表記と異なるため、「店主代表」「家族利用者代表」にそろえる。
+    cause:
+      type: kata
+      kind: rulebook
+      location: uis-rulebook「6.2. 対象ユーザー/利用目的」の良い例「店員・店主が接客中に購入明細と釣銭を確認する」
+  - id: F012
+    severity: major
+    rule: vp-qe-config-validity
+    line: 12
+    anchor: "- _ASSUMPTION_: 本画面は店舗サービスに接続して商品情報の取得と会計確定を行う。接続が復旧しない場合の扱いは「メモ / 将来課題」に置く。"
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 1
+  total: 3
+  unsatisfied:
+    DC-002:
+      - QE
+    DC-003:
+      - QE
+  detail_ref: specdojo:uis-sample-grade-criteria
 size_metrics:
   characters: 6208
+  sample: specdojo:uis-sample
+  sample_characters: 6208
+  sample_ratio: 1
+  previous_characters: 6208
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

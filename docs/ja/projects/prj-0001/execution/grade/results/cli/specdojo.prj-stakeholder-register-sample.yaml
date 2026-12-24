@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:prj-stakeholder-register-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/prj-stakeholder-register-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 98
-graded_at: "2026-12-20T00:00:39.780Z"
+verdict: needs-work
+score: 91
+graded_at: "2026-12-24T16:19:23.951Z"
 graded_by: sonnet-review-executor
 content_hash: 859ec9887eb7293e4beaa1242f88e0e4e567d9044cec21f8fdccd1c4ce506b33
+source_hashes:
+  catalog-entry: ee7fcd974521d11adf9d132916173aac58d46bb055e2bba020048a27efb0721a
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:prj-overview-sample: 422a26c9a7766e087f77809ea24aeb08f69e5c9aae321fb6e4825e100bbc3ff1
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 29a3cc19431929a9128701bddb6dcb4de80d2b2e9efd8f84096937fe397b99bd
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -17,7 +26,9 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
+  consistency:
+    score: 50
   architecture:
     score: 100
   usability:
@@ -25,8 +36,6 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
     score: 100
 viewpoints:
   vp-po-purpose-alignment:
@@ -54,8 +63,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-stakeholder-clarity:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
     level: 4
     score: 100
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
-  vp-ux-readability:
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,23 +116,77 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
+  major: 2
+  minor: 2
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-ba-stakeholder-clarity
+    line: 7
+    anchor: "## 1. 関係者一覧"
+    quote: "## 1. 関係者一覧"
+    message: 受入条件の照合と判断材料の提供を担う同行レビュー担当（`QE`）が関係者一覧になく、受入結果を誰と確認するかが読み取れないため、行を追加する必要がある。
+    message_ja: 受入条件の照合と判断材料の提供を担う同行レビュー担当（`QE`）が関係者一覧になく、受入結果を誰と確認するかが読み取れないため、行を追加する必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 9
+    anchor: 対応 Role code には、採用済みの Role のうち関係者が担う `PO` と `DEV` だけを記載する。次の表は、調整先となる役割・集団と、それぞれのプロジェクトへの関わり方を示す。
+    quote: 関係者が担う `PO` と `DEV` だけを記載する
+    message: >-
+      対応 Role code が `specdojo:pm-members-sample` と矛盾している（本書は関係者が担う Role を `PO` と `DEV` だけとするが、メンバー定義は開発担当に
+      `PM`・`BA`、店主代表に `OPS`、技術メンターに `ARC`、家族利用者代表に `UX` を割り当てている）ため、説明文と一覧の列をメンバー定義に合わせる必要がある。
+    message_ja: >-
+      対応 Role code が `specdojo:pm-members-sample` と矛盾している（本書は関係者が担う Role を `PO` と `DEV` だけとするが、メンバー定義は開発担当に
+      `PM`・`BA`、店主代表に `OPS`、技術メンターに `ARC`、家族利用者代表に `UX` を割り当てている）ため、説明文と一覧の列をメンバー定義に合わせる必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 7
+    anchor: "## 1. 関係者一覧"
+    quote: "## 1. 関係者一覧"
+    message: 実行に関わる同行レビュー担当（`QE`、受入条件と検証結果を照合する第三者）が関係者一覧と後続の章から抜けており、コミュニケーション要件や必要な合意が漏れるため、各章に追加する必要がある。
+    message_ja: 実行に関わる同行レビュー担当（`QE`、受入条件と検証結果を照合する第三者）が関係者一覧と後続の章から抜けており、コミュニケーション要件や必要な合意が漏れるため、各章に追加する必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 57
     anchor: >-
       どの見直しでも、見直し責任者は変更した関係者 ID の行を全章でそろえて更新する。コミュニケーション計画へ渡す内容が変わる場合は、同じ Pull Request で計画にも反映する。運用開始後の定期見直しの周期は
       _UNDECIDED_: 短期指標の判定時に決める。次の表は、関係者・期待・合意対象を変える出来事と、その見直しの内容・責任者・承認者を示す。
-    quote: 運用開始後の定期見直しの周期は _UNDECIDED_
+    quote: "定期見直しの周期は _UNDECIDED_: 短期指標の判定時に決める"
     message: recipe の「周期が決まっていなければ _TODO_ を付ける」と、sample の未決マーカー _UNDECIDED_ が食い違っているため、どちらかにそろえる必要がある。
     message_ja: recipe の「周期が決まっていなければ _TODO_ を付ける」と、sample の未決マーカー _UNDECIDED_ が食い違っているため、どちらかにそろえる必要がある。
+    cause:
+      type: kata
+      kind: recipe
+      location: 見直し条件のコツ「周期が決まっていなければ、_TODO_ を付けて決める時期を残す。」
+previous_findings:
+  shown: 1
+  restated: 1
+  dropped: 0
+done_criteria:
+  satisfied: 4
+  total: 4
+  detail_ref: specdojo:prj-stakeholder-register-sample-grade-criteria
 size_metrics:
   characters: 4273
+  sample: specdojo:prj-stakeholder-register-sample
+  sample_characters: 4273
+  sample_ratio: 1
+  previous_characters: 4273
+  growth_ratio: 1
   operations_characters: 762
   operations_ratio: 0.18

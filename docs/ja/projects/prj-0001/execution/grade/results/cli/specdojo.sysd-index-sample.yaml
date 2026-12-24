@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:sysd-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/sysd-index-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 96
-graded_at: "2026-12-20T00:02:00.950Z"
+verdict: needs-work
+score: 90
+graded_at: "2026-12-24T16:24:59.304Z"
 graded_by: sonnet-review-executor
-content_hash: 311e59a90efea60f3133f4f8959657348f2369eebab47980c4439e0fa5310911
+content_hash: b7b0e99643d43ec2e039b7282f7b8fc98f25b570820ba4fad82a9b631e406672
+source_hashes:
+  catalog-entry: 46332a92317c636531dc598704d975e32f735941bbf4681b7313d852afa5fff0
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 6768aca1e13749c00ff3ba7da53642492a1356f1819e1638843e5e5116db1cec
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -18,16 +26,16 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 81
   implementation:
     score: 100
   quality:
-    score: 100
-  consistency:
-    score: 100
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +64,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -71,16 +82,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
     level: 3
     score: 75
   vp-ux-language-consistency:
@@ -98,10 +112,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 3
+  major: 1
+  minor: 6
   note: 0
 findings:
   - id: F001
@@ -112,9 +129,11 @@ findings:
       | API の結果照合・回復 | _UNDECIDED_: 受付照会・重複排除・保存失敗後の回復契約が未合意。結果不明の取引を自動再送できず、売上 API
       の正本と生成型を確定できない。当面は保持記録を照合待ちにして手動で照合する | 回復契約の合意後、受付済み・未受付・応答欠落の期待結果をテストで確かめる。更新先は
       `contracts/sales.openapi.yaml`、API クライアント型、変更の入口の本部 API 契約の行 |
-    quote: API の結果照合・回復
+    quote: 回復契約の合意後、受付済み・未受付・応答欠落の期待結果
     message: 未決事項の表に判断者（PO か DEV か）と判断時機の列・記述がなく、承認・保留を判断する際に誰がいつ決めるかが読み取れない。
     message_ja: 未決事項の表に判断者（PO か DEV か）と判断時機の列・記述がなく、承認・保留を判断する際に誰がいつ決めるかが読み取れない。
+    cause:
+      type: document
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
@@ -123,7 +142,35 @@ findings:
     quote: 通信結果不明、保存失敗、印字警告の引継ぎで同じ取引を追跡でき
     message: 公開前確認の2項目目が変更の入口の表の期待結果を言い直しており、表への参照だけで足りる。
     message_ja: 公開前確認の2項目目が変更の入口の表の期待結果を言い直しており、表への参照だけで足りる。
+    cause:
+      type: document
   - id: F003
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 21
+    anchor: "## 2. SSOT 一覧（表形式）"
+    quote: "## 2. SSOT 一覧（表形式）"
+    message: SSOT 一覧・関連ドキュメント導線・未決事項と後続作業への影響の各表の前に、何と何の対応を示す表かの1文がなく、Sample 記述標準を満たしていない。
+    message_ja: SSOT 一覧・関連ドキュメント導線・未決事項と後続作業への影響の各表の前に、何と何の対応を示す表かの1文がなく、Sample 記述標準を満たしていない。
+    cause:
+      type: kata
+      kind: template
+      location: sysd-index-template.md の「2. SSOT 一覧（表形式）」と「6.1. 未決事項と後続作業への影響」。表の前が HTML コメントだけで、表を説明する文の記入欄がない
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 25
+    anchor: >-
+      | 公開操作・内部 API | CLI 定義。内部 HTTP API は非該当（端末上の CLI のみ）                             |
+      `src/cli/kinuya-pos.ts`、`kinuya-cli-reference`、[[specdojo:clis-sample\|販売管理 CLI
+      仕様]]                                                                   | DEV / ARC | `npm run typecheck` と
+      `tests/cli/sales.test.ts`。構文・終了コード値はリファレンスを正とする                        |
+    quote: 構文・終了コード値はリファレンスを正とする
+    message: CLI 定義を正本としながら「構文・終了コード値はリファレンスを正とする」と記し、そのリファレンスは自動生成物でもあるため、構文や終了コードを変えるときに最初に編集する対象を誤読しうる。
+    message_ja: CLI 定義を正本としながら「構文・終了コード値はリファレンスを正とする」と記し、そのリファレンスは自動生成物でもあるため、構文や終了コードを変えるときに最初に編集する対象を誤読しうる。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-ux-readability
     line: 55
@@ -133,10 +180,53 @@ findings:
       保存レコード型、復旧手順                                              | `npm run records:generate`、`npm run
       validate:records`、`npm run test:unit -- tests/storage/migration.test.ts
       tests/storage/recovery.test.ts`。旧形式を読み、再移行で販売記録を重複させない。容量不足・権限拒否で保存に失敗したときは取引番号・保存済み範囲・本部受付状態を残し、売上を再登録しない |
-    quote: 容量不足・権限拒否で保存に失敗したときは取引番号
+    quote: 旧形式を読み、再移行で販売記録を重複させない
     message: 保存形式・移行の行の検証セルが、コマンド、正常系、失敗系の期待結果を1セルに詰めており、読み取りに時間がかかる。
     message_ja: 保存形式・移行の行の検証セルが、コマンド、正常系、失敗系の期待結果を1セルに詰めており、読み取りに時間がかかる。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 55
+    anchor: >-
+      | 保存形式・移行の変更         |
+      `schemas/session.schema.json`、`schemas/sales-record.schema.json`、`src/storage/migrate-records.ts` |
+      保存レコード型、復旧手順                                              | `npm run records:generate`、`npm run
+      validate:records`、`npm run test:unit -- tests/storage/migration.test.ts
+      tests/storage/recovery.test.ts`。旧形式を読み、再移行で販売記録を重複させない。容量不足・権限拒否で保存に失敗したときは取引番号・保存済み範囲・本部受付状態を残し、売上を再登録しない |
+    quote: 保存レコード型、復旧手順
+    message: 追従欄の「復旧手順」などの手順名が関連ドキュメント導線の文書と対応付けられておらず、未作成かどうかや更新する文書がどれかをたどれない。
+    message_ja: 追従欄の「復旧手順」などの手順名が関連ドキュメント導線の文書と対応付けられておらず、未作成かどうかや更新する文書がどれかをたどれない。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-config-validity
+    line: 9
+    anchor: >-
+      _ASSUMPTION_: 以下のコード・schema・script
+      のパスと検証ケースは、完成した索引の粒度を示す架空リポジトリの設定であり、本リポジトリには同梱しない。パス・コマンドの基準はそのリポジトリルートとする。実在する sample
+      へのリンクは記述例の参照であり、架空ファイルの存在や採用技術の合意を示すものではない。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 3
+  restated: 3
+  dropped: 0
+done_criteria:
+  satisfied: 2
+  total: 3
+  unsatisfied:
+    DC-002:
+      - QE
+  detail_ref: specdojo:sysd-index-sample-grade-criteria
 size_metrics:
-  characters: 7200
-  operations_characters: 926
+  characters: 7307
+  sample: specdojo:sysd-index-sample
+  sample_characters: 7307
+  sample_ratio: 1
+  previous_characters: 7200
+  growth_ratio: 1.01
+  operations_characters: 923
   operations_ratio: 0.13

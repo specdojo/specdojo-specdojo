@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:stc-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/stc-index-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 93
-graded_at: "2026-12-20T00:01:04.700Z"
+verdict: needs-work
+score: 90
+graded_at: "2026-12-24T16:22:01.582Z"
 graded_by: sonnet-review-executor
 content_hash: 5ee598bbcfbb9220813adbc7ecc2b9ea859cd731ae91dd8dcad0b69afae0ea97
+source_hashes:
+  catalog-entry: c4c7e72bc489c6e54230f40ed6d7dbf203ce2bae7a3b3ea7934bbeba47758f61
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:tsp-index-sample: b62b512494b15ff1b74e4da057b2dfbef49731c71f4fb48624876dc77108fb9d
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 55957a2be9ce444a60773e74ae7c724583ad854bcb90728fc7ef62ade756305c
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +27,16 @@ categories:
     score: 92
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 94
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 92
-  consistency:
-    score: 75
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -63,24 +75,27 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-verifiability:
+  vp-qe-done-criteria:
     level: 4
     score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -98,10 +113,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 4
+  major: 1
+  minor: 7
   note: 0
 findings:
   - id: F001
@@ -118,7 +136,25 @@ findings:
     message_ja: >-
       メモ / 将来課題の2件（会計確定の応答基準、通信不能時の販売継続）は、TSP では `kinuya:pjr-i006`・`kinuya:pjr-i003` へ引き継ぐと明記されていますが、本書には PJR
       の引継ぎ先がありません。担当列か見直し方針列に引継ぎ先の PJR を記載し、決定記録への転記先を追えるようにする必要があります。
+    cause:
+      type: document
   - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 46
+    anchor: >-
+      | 代表負荷を超える長時間運転・限界負荷の性能測定 | 放課後ピークの代表負荷を超える量は初期リリースで発生しない      | 非機能要件（NFR）の性能測定記録。Architect（ARC）が実施する | SAC
+      の代表負荷で、会計確定・つけ残高確認・日次締めを各主担当で測定する                  |
+    quote: 非機能要件（NFR）の性能測定記録。Architect（ARC）が実施する
+    message: >-
+      長時間運転・限界負荷の代替手段を「非機能要件（NFR）の性能測定記録」としていますが、`specdojo:nfr-performance-sample`
+      の「測定・検証方法」はピーク時条件（会計確定は1時間×1回）の測定だけで該当する測定がないため、代替手段なしとして扱いを明記するか、実在する確認手段に改める必要があります。
+    message_ja: >-
+      長時間運転・限界負荷の代替手段を「非機能要件（NFR）の性能測定記録」としていますが、`specdojo:nfr-performance-sample`
+      の「測定・検証方法」はピーク時条件（会計確定は1時間×1回）の測定だけで該当する測定がないため、代替手段なしとして扱いを明記するか、実在する確認手段に改める必要があります。
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 150
@@ -128,38 +164,89 @@ findings:
     quote: 画面のタップ順はテストコードに書く。
     message: 「画面のタップ順はテストコードに書く」は「境界・環境の共通方針」の画面操作の行（124行目）と重複しているため、テストコードの共通規則のテスト名の項からは削り、期待値の書き方だけを残す必要があります。
     message_ja: 「画面のタップ順はテストコードに書く」は「境界・環境の共通方針」の画面操作の行（124行目）と重複しているため、テストコードの共通規則のテスト名の項からは削り、期待値の書き方だけを残す必要があります。
-  - id: F003
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 125
+    anchor: >-
+      | 外部依存 |
+      プリンタは店舗プリンタの検証機、保管サービスは検証用領域へ実接続する。用紙切れ・保存失敗・印字結果不明（30秒タイムアウト）・応答欠落は疑似応答スタブで再現する                                                                                            
+      |
+    quote: 応答欠落は疑似応答スタブで再現する
+    message: 外部依存の行は用紙切れを「疑似応答スタブで再現する」としていますが、「テストコードの共通規則」は用紙切れを検証機の物理操作が要る自動化しない確認としているため、実装者がスタブで自動化するか手動で確認するかを判断できるように、再現手段を一方にそろえるか使い分けを明記する必要があります。
+    message_ja: 外部依存の行は用紙切れを「疑似応答スタブで再現する」としていますが、「テストコードの共通規則」は用紙切れを検証機の物理操作が要る自動化しない確認としているため、実装者がスタブで自動化するか手動で確認するかを判断できるように、再現手段を一方にそろえるか使い分けを明記する必要があります。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 131
+    anchor: 性能測定のデータ量・初期化の例外は SAC に従って対象別に記す。性能試行の記録は日次締めの測定終了まで保持してから削除する。
+    quote: 性能測定のデータ量・初期化の例外は SAC に従って対象別に記す
+    message: >-
+      性能測定のデータ量・初期化の例外を「SAC に従って対象別に記す」としていますが、`specdojo:sac-sample` は共通データ（在庫5個）からの例外となる在庫数などを定めておらず、対象別 `stc-＜term＞`
+      は生成物で手書きできるのは自動化しないケースだけなので、例外の値と記載場所（テストコードや本書の表など）を明記する必要があります。
+    message_ja: >-
+      性能測定のデータ量・初期化の例外を「SAC に従って対象別に記す」としていますが、`specdojo:sac-sample` は共通データ（在庫5個）からの例外となる在庫数などを定めておらず、対象別 `stc-＜term＞`
+      は生成物で手書きできるのは自動化しないケースだけなので、例外の値と記載場所（テストコードや本書の表など）を明記する必要があります。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 109
-    anchor: >-
-      | `日次締め完了` / 性能試行で作ったその日の全記録     | TSP 出口条件の SAC-PERF-04                          | `stc-daily-close`     |
-      なし            | SAC の暫定基準と測定回数に従う                                     |
-    quote: "`日次締め完了` / 性能試行で作ったその日の全記録"
+    line: 97
+    anchor: 採用した観点/条件ごとに、主担当と従担当を次のとおり割り当てる。
+    quote: 採用した観点/条件ごとに、主担当と従担当を次のとおり割り当てる
     message: >-
       分配表には観点の系統表で立てた `未確定停止`（主担当 `stc-sale-hold`、BAC-02・BAC-03 で P0）と `照合待ち識別`（主担当
       `stc-record-recovery`）の行がなく、「採用した観点/条件ごとに主担当を割り当てる」方針と食い違うため、両観点の代表条件を分配表に加える必要があります。
     message_ja: >-
       分配表には観点の系統表で立てた `未確定停止`（主担当 `stc-sale-hold`、BAC-02・BAC-03 で P0）と `照合待ち識別`（主担当
       `stc-record-recovery`）の行がなく、「採用した観点/条件ごとに主担当を割り当てる」方針と食い違うため、両観点の代表条件を分配表に加える必要があります。
-  - id: F004
+    cause:
+      type: document
+  - id: F007
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 143
     anchor: >-
       優先度は、テストの tag（`@p0`・`@p1`・`@p2`）と自動化しないケースの優先度の列に書き、生成した `stc-<term>` の優先度ごとの件数で判定する。性能は SAC
       の仮置き・暫定基準で出口判定に用いる。[[specdojo:nfr-performance-sample|性能要件]] の会計確定の P99 と商品検索の応答時間は値の記録のみとし、値の大小で合否を決めない。商品検索の測定は
       `stc-cash-sale` が担当する。優先度別の基準に加え、不具合の重大度と収束基準は TSP に従う。
-    quote: 商品検索の測定は `stc-cash-sale` が担当する。
+    quote: 商品検索の測定は `stc-cash-sale` が担当する
     message: >-
       「商品検索の測定は `stc-cash-sale` が担当する」としていますが、分配表・観点の系統表に商品検索の観点がなく、`stc-cash-sale` から生成した `stc-sample`
       のテスト一覧にも該当テストがないため、分配表に記録のみの観点として行を加えて `stc-sample` に対応テストを置くか、担当の記述を削る必要があります。
     message_ja: >-
       「商品検索の測定は `stc-cash-sale` が担当する」としていますが、分配表・観点の系統表に商品検索の観点がなく、`stc-cash-sale` から生成した `stc-sample`
       のテスト一覧にも該当テストがないため、分配表に記録のみの観点として行を加えて `stc-sample` に対応テストを置くか、担当の記述を削る必要があります。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-config-validity
+    line: 180
+    anchor: >-
+      | _ASSUMPTION_: 会計確定の応答基準  | 対象外の例外、共通合格基準の P0      | TSP の仮置き（60取引/時で応答の95%が2秒以内）で判定する | NFR
+      確定後に基準値を置き換え、`会計確定応答` の期待値を更新する |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 4
+  restated: 4
+  dropped: 0
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: specdojo:stc-index-sample-grade-criteria
 size_metrics:
   characters: 7966
-  previous_characters: 7743
-  growth_ratio: 1.03
+  sample: specdojo:stc-index-sample
+  sample_characters: 7966
+  sample_ratio: 1
+  previous_characters: 7966
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

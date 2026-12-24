@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:mip-index-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/mip-index-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 90
-graded_at: "2026-12-24T15:53:40.854Z"
+graded_at: "2026-12-24T21:05:28.983Z"
 graded_by: sonnet-review-executor
 content_hash: 4e400df1e20a19e2858c20dedc103c0f8cbb110c0b83e671731fee4970ea3c80
 source_hashes:
-  catalog-entry: 8bf86b73df2ca9cfa3894abcc6fec56195a10e7c6a99ee14f1423fae9c4de78b
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: d0971d4662b0cf76725562c8312d1541d25e7b7da1c931744e60b9b69488f889
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,16 +20,16 @@ categories:
     score: 100
   business:
     score: 92
-  consistency:
-    score: 75
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 83
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -64,9 +58,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -82,19 +73,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -112,13 +100,10 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 8
+  major: 0
+  minor: 12
   note: 1
 findings:
   - id: F001
@@ -128,11 +113,9 @@ findings:
     anchor: >-
       - _ASSUMPTION_:
       平日の午前は来店が少ないため、切替日の午前を臨時休業にし、取り込みと動作確認を行う。正午に開店し、本番利用を始める。業務を止めてよいのは切替日の午前だけとし、閉店時間は変えない。休業は前の週から店頭の貼り紙で知らせる。
-    quote: 平日の午前は来店が少ないため
+    quote: "_ASSUMPTION_: 平日の午前は来店が少ないため"
     message: 仮置きの前提(午前は来店が少ないので臨時休業にする)に、いつ誰が確かめるかが添えられていない。
     message_ja: 仮置きの前提(午前は来店が少ないので臨時休業にする)に、いつ誰が確かめるかが添えられていない。
-    cause:
-      type: document
   - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
@@ -141,11 +124,65 @@ findings:
     quote: 販売画面、在庫画面、つけ画面、日次締め画面
     message: 移行対象の在庫画面・日次締め画面やつけ精算は、動作確認が現金販売・つけ販売の記録と取り消しだけのため、移行後に使えることを確かめる受入基準がない。
     message_ja: 移行対象の在庫画面・日次締め画面やつけ精算は、動作確認が現金販売・つけ販売の記録と取り消しだけのため、移行後に使えることを確かめる受入基準がない。
-    cause:
-      type: document
   - id: F003
     severity: minor
-    rule: vp-arc-cross-document-consistency
+    rule: vp-arc-conciseness
+    line: 114
+    anchor: "- 各判定点の失敗時の扱いは上の表のとおりとし、延期した場合は店主代表が切替日を決め直す。"
+    quote: 各判定点の失敗時の扱いは上の表のとおりとし
+    message: 8.2 の第1項は 8.1 の表の「失敗時の扱い」の再説明であり、「延期時は店主代表が切替日を決め直す」という固有の内容だけに絞れる。
+    message_ja: 8.2 の第1項は 8.1 の表の「失敗時の扱い」の再説明であり、「延期時は店主代表が切替日を決め直す」という固有の内容だけに絞れる。
+  - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 62
+    anchor: >-
+      | 並行記録の一致 | 売上額とつけ残高合計の差異が 0 円 | 並行記録の 1 週間の各営業日の日次締め（店頭販売・つけ販売・精算） | 日次締め記録の差異欄と、差異の理由のメモ           | 店主代表 |
+      理由が分からない差異が残る日があれば並行記録を延ばし、正本切替を延期する |
+    quote: 並行記録の一致 | 売上額とつけ残高合計の差異が 0 円
+    message: 並行記録の一致の基準は「差異が 0 円」だが、並行記録の完了条件と GO4 は理由の分かる差異を許すため、理由を記録した差異がある日の合否が読み手によって分かれる。
+    message_ja: 並行記録の一致の基準は「差異が 0 円」だが、並行記録の完了条件と GO4 は理由の分かる差異を許すため、理由を記録した差異がある日の合否が読み手によって分かれる。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 69
+    anchor: "- 店主代表と家族利用者代表が、移行後の端末で現金販売とつけ販売を 1 件ずつ記録できた。"
+    quote: 現金販売とつけ販売を 1 件ずつ記録できた
+    message: >-
+      GO の最低条件は 2 人が現金販売とつけ販売を記録できることだけだが、GO3 の完了条件は取り消しまで求めて実施者を示さないため、取り消しの失敗や片方だけの実施の合否が分かれる。GO の最低条件と GO3
+      の条件をそろえる必要がある。
+    message_ja: >-
+      GO の最低条件は 2 人が現金販売とつけ販売を記録できることだけだが、GO3 の完了条件は取り消しまで求めて実施者を示さないため、取り消しの失敗や片方だけの実施の合否が分かれる。GO の最低条件と GO3
+      の条件をそろえる必要がある。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 112
+    anchor: "### 8.2. ロールバック方針"
+    quote: "### 8.2. ロールバック方針"
+    message: rulebook が求めるロールバックの発動条件のうち、開店後の並行記録の期間に何が起きたらシステムの利用をやめるかが書かれていない。
+    message_ja: rulebook が求めるロールバックの発動条件のうち、開店後の並行記録の期間に何が起きたらシステムの利用をやめるかが書かれていない。
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 127
+    anchor: "| 旧ノート     | 正本切替の後も、つけ残高の問い合わせに備えて店頭台帳保管棚に保管する。保管期間は `dmd-index` で定める |"
+    quote: 正本切替の後も、つけ残高の問い合わせに備えて
+    message: rulebook が求める旧システムの扱い(参照期間/停止/アーカイブ)のうち、旧ノートの保管期間後のアーカイブや廃棄の扱いが書かれていない。
+    message_ja: rulebook が求める旧システムの扱い(参照期間/停止/アーカイブ)のうち、旧ノートの保管期間後のアーカイブや廃棄の扱いが書かれていない。
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 92
+    anchor: >-
+      | 最終棚卸から切替までの販売の数え漏れ | 移行後の在庫数がずれ、補充の判断を誤る   | 最終棚卸は前日の閉店後に行い、切替日の午前は臨時休業にする   |
+      在庫数の照合表。並行記録の日次締めで在庫差異が続く商品があれば数え直す     |
+    quote: 並行記録の日次締めで在庫差異が続く商品があれば数え直す
+    message: リスクの検知に「日次締めの在庫差異」を使うが、並行記録の完了条件と受入基準の日次締めは売上額とつけ残高合計だけを突き合わせるため、在庫差異を何と比べて見つけるかが分からない。
+    message_ja: リスクの検知に「日次締めの在庫差異」を使うが、並行記録の完了条件と受入基準の日次締めは売上額とつけ残高合計だけを突き合わせるため、在庫差異を何と比べて見つけるかが分からない。
+  - id: F009
+    severity: minor
+    rule: vp-qe-kata-conformance
     line: 47
     anchor: "| 非対象 | 過去の販売ノート、仕入ノート、つけ販売の明細     | 紙のまま保管し、問い合わせ時に参照する。詳細の移行手順と照合方法は `dmd-index` で定める |"
     quote: 詳細の移行手順と照合方法は `dmd-index` で定める
@@ -155,61 +192,31 @@ findings:
     message_ja: >-
       非対象の行に「詳細の移行手順と照合方法は `dmd-index` で定める」とあるが、`specdojo:dmd-index-sample` の対象一覧では非対象に対応 DMD
       がなく(「-」)、移行手順も照合方法も定めていない。
-    cause:
-      type: document
-  - id: F004
+  - id: F010
     severity: minor
-    rule: vp-arc-cross-document-consistency
+    rule: vp-qe-kata-conformance
     line: 112
     anchor: "### 8.2. ロールバック方針"
-    quote: ロールバック方針
+    quote: "### 8.2. ロールバック方針"
     message: "`specdojo:cop-index-sample` は本書をロールバック方針の正本としつつ、並行記録の期間の重大度「高」の障害でもロールバックを発動すると定めるが、本書にはこの発動条件がない。"
     message_ja: "`specdojo:cop-index-sample` は本書をロールバック方針の正本としつつ、並行記録の期間の重大度「高」の障害でもロールバックを発動すると定めるが、本書にはこの発動条件がない。"
-    cause:
-      type: document
-  - id: F005
+  - id: F011
     severity: minor
-    rule: vp-arc-conciseness
-    line: 114
-    anchor: "- 各判定点の失敗時の扱いは上の表のとおりとし、延期した場合は店主代表が切替日を決め直す。"
-    quote: 各判定点の失敗時の扱いは上の表のとおりとし
-    message: 8.2 の第1項は 8.1 の表の「失敗時の扱い」の再説明であり、「延期時は店主代表が切替日を決め直す」という固有の内容だけに絞れる。
-    message_ja: 8.2 の第1項は 8.1 の表の「失敗時の扱い」の再説明であり、「延期時は店主代表が切替日を決め直す」という固有の内容だけに絞れる。
-    cause:
-      type: document
-  - id: F006
+    rule: vp-qe-kata-conformance
+    line: 23
+    anchor: 並行移行とする。切替日から 1 週間はノートとシステムの両方に販売を記録し、ノートを正本として日次締めで突き合わせる。並行記録の差異が収まった時点で、システムの記録を正本に切り替える。
+    quote: 並行移行とする。
+    message: template は方式と選んだ理由を求め、recipe は選ばなかった方式の理由を 1 文残すよう求めるが、並行移行を選んだ理由も一斉移行を選ばなかった理由も書かれておらず、完成例として不足する。
+    message_ja: template は方式と選んだ理由を求め、recipe は選ばなかった方式の理由を 1 文残すよう求めるが、並行移行を選んだ理由も一斉移行を選ばなかった理由も書かれておらず、完成例として不足する。
+  - id: F012
     severity: minor
-    rule: vp-qe-verifiability
-    line: 62
-    anchor: >-
-      | 並行記録の一致 | 売上額とつけ残高合計の差異が 0 円 | 並行記録の 1 週間の各営業日の日次締め（店頭販売・つけ販売・精算） | 日次締め記録の差異欄と、差異の理由のメモ           | 店主代表 |
-      理由が分からない差異が残る日があれば並行記録を延ばし、正本切替を延期する |
-    quote: 売上額とつけ残高合計の差異が 0 円
-    message: 並行記録の一致の基準は「差異が 0 円」だが、並行記録の完了条件と GO4 は理由の分かる差異を許すため、理由を記録した差異がある日の合否が読み手によって分かれる。
-    message_ja: 並行記録の一致の基準は「差異が 0 円」だが、並行記録の完了条件と GO4 は理由の分かる差異を許すため、理由を記録した差異がある日の合否が読み手によって分かれる。
-    cause:
-      type: document
-  - id: F007
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 112
-    anchor: "### 8.2. ロールバック方針"
-    quote: ロールバック方針
-    message: rulebook が求めるロールバックの発動条件のうち、開店後の並行記録の期間に何が起きたらシステムの利用をやめるかが書かれていない。
-    message_ja: rulebook が求めるロールバックの発動条件のうち、開店後の並行記録の期間に何が起きたらシステムの利用をやめるかが書かれていない。
-    cause:
-      type: document
-  - id: F008
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 127
-    anchor: "| 旧ノート     | 正本切替の後も、つけ残高の問い合わせに備えて店頭台帳保管棚に保管する。保管期間は `dmd-index` で定める |"
-    quote: 店頭台帳保管棚に保管する。保管期間は
-    message: rulebook が求める旧システムの扱い(参照期間/停止/アーカイブ)のうち、旧ノートの保管期間後のアーカイブや廃棄の扱いが書かれていない。
-    message_ja: rulebook が求める旧システムの扱い(参照期間/停止/アーカイブ)のうち、旧ノートの保管期間後のアーカイブや廃棄の扱いが書かれていない。
-    cause:
-      type: document
-  - id: F009
+    rule: vp-qe-kata-conformance
+    line: 11
+    anchor: "## 2. 前提・制約"
+    quote: "## 2. 前提・制約"
+    message: rulebook と template は法務・契約・外部依存の制約を求め、無い項目は「なし」と理由を書くとするが、この章には法務と契約の制約の有無が書かれていない。
+    message_ja: rulebook と template は法務・契約・外部依存の制約を求め、無い項目は「なし」と理由を書くとするが、この章には法務と契約の制約の有無が書かれていない。
+  - id: F013
     severity: minor
     rule: vp-ops-operability
     line: 123
@@ -217,31 +224,13 @@ findings:
     quote: 正本切替から 2 週間
     message: ハイパーケア（2週間）終了後の問い合わせ対応の受け手が本文で読み取れず、`otp-index` への参照に頼っている。
     message_ja: ハイパーケア（2週間）終了後の問い合わせ対応の受け手が本文で読み取れず、`otp-index` への参照に頼っている。
-    cause:
-      type: document
-  - id: F010
-    severity: major
-    rule: vp-qe-config-validity
-    line: 14
-    anchor: >-
-      - _ASSUMPTION_:
-      平日の午前は来店が少ないため、切替日の午前を臨時休業にし、取り込みと動作確認を行う。正午に開店し、本番利用を始める。業務を止めてよいのは切替日の午前だけとし、閉店時間は変えない。休業は前の週から店頭の貼り紙で知らせる。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 previous_findings:
-  shown: 2
-  restated: 2
+  shown: 9
+  restated: 9
   dropped: 0
-done_criteria:
-  satisfied: 4
-  total: 4
-  detail_ref: specdojo:mip-index-sample-grade-criteria
 size_metrics:
   characters: 4713
-  sample: specdojo:mip-index-sample
-  sample_characters: 4713
-  sample_ratio: 1
-  previous_characters: 4712
+  previous_characters: 4713
   growth_ratio: 1
   operations_characters: 628
   operations_ratio: 0.13

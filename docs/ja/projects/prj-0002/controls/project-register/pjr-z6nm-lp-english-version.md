@@ -48,10 +48,10 @@ landing page の全ページの英語版を、prj-0001 の用語集・翻訳標�
 - 英語版の訳語は、prj-0001 の用語集の `englishName` にそろえる。用語集に無い LP だけの語は訳語の一覧にして対応結果に残し、prj-0001 へ用語集に足す案として返す。
 - 英語版は、機能の範囲・約束の強さ・条件・数値が日本語版と同じで、日本語版に無いことを足していない。売り文句は、約束の中身を変えない範囲で自然な英語にしてよい。これは fable-executor のレビューの記録（原文との 1 文ずつの照合の結果と、意味の誤りの「原文・直す前・直した訳」の表）で確かめる。
 - 全ページを機械的に調べ、英語版に日本語の文字が残っていないこと、訳語のばらつきとリンク切れが無いことを確かめる。
-- 英語版から文書へのリンクは、当面は日本語の文書へ向けて「Japanese」と添える（PJR-BQAT の決定）。英語の文書へ向け直すのは公開のときの別の作業とし、この項目に含めない。
+- 英語版から文書へのリンクは、英語の文書（`https://docs.specdojo.org/en/`）へ向け、「(Japanese)」は添えない。0.20.0 で英語の文書が公開され、PJR-BQAT で決めた「英語の文書の公開まで」の条件を満たしたため（2026-12-24）。
 - specdojo-lp の format-check・lint-md・lint-ts・typecheck・build が親の検証として通る。executor には流させない。
 - specdojo-lp の `CHANGELOG.md` は項目では変えず、追加する行の区分と文案を個票の対応結果に書く。
-- 公開（Cloudflare への反映）はこの項目に含めない。公開は英語の文書の公開（0.20.0 の見込み）に合わせる（PJR-BQAT の決定）。
+- 公開（Cloudflare への反映）はこの項目に含めない。PJR-BQAT で待つと決めた英語の文書の公開は 2026-12-24 に済んだ。英語版の公開は、残りの節の訳とレビューが終わった後に行う。
 
 ## 4. 作業内容
 
@@ -122,7 +122,7 @@ landing page の全ページの英語版を、prj-0001 の用語集・翻訳標�
 | C1  | 人類最大の借金、理解の負債                                          | Humanity's greatest debt: comprehension debt                               | The biggest debt we carry: comprehension debt                                  |
 | C2  | はじめよう、Spec道（仕様道）                                        | Begin your Spec-Dō (the way of specification)                              | Start on the way of specification: Spec-Dō                                     |
 | C3  | AI は、つくる速度を変えた。では、私たちは理解し続けられるだろうか。 | AI has changed how fast we build. Can we keep understanding what we build? | AI changed the speed of making. Can our understanding keep up?                 |
-| C4  | 速くつくるだけでは、未来に残らない                                  | Building fast is not enough to last                                        | Speed alone leaves nothing for the future                                      |
+| C4  | 速くつくるだけでは、未来に残らない                                  | Building fast alone leaves nothing for the future                          | Building fast is not enough to last                                            |
 | C5  | 人が理解し、AI が実行する                                           | People understand, AI executes                                             | People understand; AI does the work                                            |
 | C6  | AI がつくる。人が理解する。判断と成果を、次につなぐ。               | AI builds. People understand. Decisions and results carry forward.         | AI makes. People understand. Pass decisions and results on to what comes next. |
 | C7  | 会話は流れても、判断は残せる。                                      | Conversations move on. Decisions can stay.                                 | The chat scrolls away; the decision remains.                                   |
@@ -156,6 +156,14 @@ landing page の全ページの英語版を、prj-0001 の用語集・翻訳標�
 | 日本語の文書へのリンクの添え書き（PJR-BQAT） | (Japanese)                                                  |
 
 - この一覧は、用語集へ足すまでの作業の記録である。訳語の正本は用語集とし、5.2 と 5.3 の語は作業 No.7 で用語集に足す案として返す。
+
+### 5.5. 0.20.0 の公開に合わせた訳語の見直し（2026-12-24）
+
+利用者の承認を得て、公開された英語の文書と用語集（specdojo-cli の `v0.20.0`）にそろえた。上の一覧と違う場合はこの節に従う。
+
+- C4「速くつくるだけでは、未来に残らない」は、公開された SpecDojo Philosophy の見出しに合わせて改めた。
+- 「引き継ぎ」は handoff、「前提」は premise と訳す。
+- 用語集と翻訳標準は、`feature/v0.20.0-i18n` ではなく `v0.20.0` のタグの版を使う。
 
 ## 6. 関連ドキュメント
 

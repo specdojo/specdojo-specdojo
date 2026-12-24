@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 89
-graded_at: "2026-12-24T13:39:14.778Z"
+graded_at: "2026-12-24T21:15:04.424Z"
 graded_by: sonnet-review-executor
-content_hash: 2c095352a70f262a5d15a1f496c0cca5a1a41932aefe7985839876cb94dae781
+content_hash: be564372f8c6a5f19ed5400cc4d024fc523f20273fc8c43ba6c4850ec6c9998e
 source_hashes:
   authoring-standard: b3e5b1d5905557470dae423d26c6e576131b3d0235ac3747b06a027cd9475342
   catalog-entry: 4339432b8c04651d08a0b46fc5ffed65bce0a16c5217b3a9bf31df43ae13008b
@@ -122,13 +122,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 15
+  minor: 17
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 244
+    line: 257
     anchor: >-
       同期範囲は、register が `project_register_path`、exec-events が `execution_path/exec/events/`、routine
       の報告ブランチ（`<branches.routine.branch>-reports`）が `execution_path/reports/` です。`register
@@ -151,12 +151,12 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 324
+    line: 354
     anchor: >-
       共有検証を減らす場合は `run.parent_validations_exclude` を指定します。要素の形式は `parent_validations` と同じです。有効な一覧は「共有の
       `pipeline.parent_validations` から除外 → `run.parent_validations` を追記」の順になり、共有一覧の残りと追記分の順序を保ちます。除外を省略するか `[]` にした
       project は従来どおりです。共有 defaults のほかの設定や、別 project の検証は変わりません。
-    quote: 有効な一覧は「共有の `pipeline.parent_validations` から除外
+    quote: 共有検証を減らす場合は `run.parent_validations_exclude` を指定します。
     message: >-
       共有一覧から除外し project 分を追記する順序を、`run` の表の `parent_validations`・`parent_validations_exclude` の行、299 行、301 行、319
       行で繰り返している。有効な一覧の決まり方を 1 か所にまとめれば、判断情報を失わず削れる。
@@ -168,13 +168,13 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 248
+    line: 261
     anchor: >-
       専用 worktree は既存のものを再利用し、無ければ `<worktree_base>/.sync/` の下（ローカル設定の `sync_worktree_root`
       があればその下）へ作成します。ロックはブランチごとに持ち、元の worktree の fetch とブランチ・worktree
       の作成だけを共通ロックで直列にします。設定とパスは専用ブランチ上でも解決できる状態にしてください。schedule のイベント読み取りは exec-events
       のブランチを更新するため通信が必要です。登録簿とイベントの初期作成・復旧は [[specdojo:register-operation-guide|登録簿運用ガイド]] に従います。
-    quote: 専用 worktree は既存のものを再利用し
+    quote: 専用 worktree は既存のものを再利用し、無ければ
     message: >-
       同期ブランチの専用 worktree の既定の置き場、既存 worktree の再利用、ロックの扱いを、223 行（「`sync` のキー」）と「同期ブランチの専用 worktree の置き場」の節の両方で説明している。223
       行は節への参照に短縮できる。
@@ -188,7 +188,7 @@ findings:
     rule: vp-arc-single-responsibility
     line: 75
     anchor: "- `en` で英語になるのは、いまは次のものです。ほかの文は日本語のまま出ます。"
-    quote: "`en` で英語になるのは、いまは次のものです"
+    quote: "`en` で英語になるのは、いまは次のものです。"
     message: >-
       `output_locale`
       で英語になる出力を、コマンドごとの生成物・画面・指示文・作り直し手順まで長く列挙している。この一覧はコマンドの追加や翻訳の進み具合で更新される別の主題なので、コマンドリファレンスか言語の専用文書へ移し、本書にはキーの意味と参照を残す境界にする必要がある。
@@ -200,11 +200,11 @@ findings:
   - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 365
+    line: 395
     anchor: >-
       | `commit_body_instructions` | 任意 | なし                           | 本文の言語や書き方の決まりです。executor
       への指示に足します。`commit_body` が `true` のときだけ指定できます。                        |
-    quote: 本文の言語や書き方の決まりです。executor への指示に足します
+    quote: 本文の言語や書き方の決まりです。executor への指示に足します。
     message: >-
       `commit_body_instructions` は 4,000 文字を超えると設定の読み込みエラーになる（`COMMIT_BODY_INSTRUCTIONS_MAX_LENGTH` と schema の
       `maxLength: 4000`）が、表にも本文にも上限の記載がない。長い規則を書く利用者が事前に分かるよう上限を書く必要がある。
@@ -216,13 +216,13 @@ findings:
   - id: F006
     severity: minor
     rule: vp-qe-done-criteria
-    line: 346
+    line: 376
     anchor: >-
       `config init` は、設定した配置から生成物を除外する `.gitignore` の行も導きます。既定の行は
       `node_modules/`、`.specdojo/doc-index.json`、`docs/**/generated/*`、`!docs/**/generated/.gitkeep`、`docs/**/execution/exec/.locks/`
       です。`base_path` が `docs/` の外にある場合は `<base_path>/**/generated/*` などを追加し、`base_path`
       が無い場合は各パス設定から導いた行を追加します。リポジトリ外を指すパスは対象にしません。配置を変えた後は `config init` を再実行すると、足りない行だけが追記されます。
-    quote: 設定した配置から生成物を除外する `.gitignore` の行も導きます
+    quote: 設定した配置から生成物を除外する `.gitignore` の行も導きます。
     message: >-
       完了条件のうち、実装と食い違わないこと（`.gitignore` の既定行、旧 kata 配置の対応版）、記述標準に沿うこと（ガイドの手順の再掲）、説明を 2 か所に持たないこと（`branch-only`
       の運用など）が未充足である。該当箇所を直す必要がある。
@@ -234,7 +234,7 @@ findings:
   - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 346
+    line: 376
     anchor: >-
       `config init` は、設定した配置から生成物を除外する `.gitignore` の行も導きます。既定の行は
       `node_modules/`、`.specdojo/doc-index.json`、`docs/**/generated/*`、`!docs/**/generated/.gitkeep`、`docs/**/execution/exec/.locks/`
@@ -260,7 +260,7 @@ findings:
       でも元リポジトリの名前を使います。利用者の kata は `docs/ja/specdojo/<種類>s/<kata_authority>/` 配下に置かれ、この authority の ID
       だけを利用者リポジトリから解決します。値は英小文字から始め、英小文字・数字・ハイフンだけを使います。project ID と区別するため `prj-` で始めず、SpecDojo 本体専用の `specdojo`
       も使いません。0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます。
-    quote: 0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます
+    quote: 0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます。
     message: >-
       「0.4.4 のあいだは旧 `docs/ja/kata/` も移行元として読みます」とあるが、現行の package は 0.18.0
       で、実装は今も旧配置を読み移動を案内する。現行版では読まれないと誤読されるため、版の限定を外すか実際の終了条件に直す必要がある。
@@ -272,12 +272,12 @@ findings:
   - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 490
+    line: 520
     anchor: >-
       解決は、リポジトリの識別（プロジェクトリポジトリ・`repos`・`external_projects`）、参照する版（実行中の exec の task worktree
       か、統合先の本体の作業ツリーか）、読み書きの権限（読むだけか、exec が変えてよいか）を返します。カタログ・wikilink・`evidence_refs` の参照は読むだけで、別の checkout を変えません。exec
       が変えてよいのは、プロジェクトリポジトリと、実行中のタスクの worktree に含まれる宣言済みリポジトリ（worktree を使わない実行では本体）だけです。`external_projects` は常に読むだけです。
-    quote: "`external_projects` は常に読むだけです"
+    quote: "`external_projects` は常に読むだけです。"
     message: >-
       「`external_projects` は常に読むだけです」と言い切る一方、103 行は `orchestrator launch`
       が各外部リポジトリへ編集許可を付けると書き、実装も書き込み可能なルートとして渡す。読むだけなのは exec の参照解決に限ると明記しないと、オーケストレーターの書き込み範囲を誤解する。
@@ -289,11 +289,11 @@ findings:
   - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 513
+    line: 543
     anchor: >-
       | `claude`      | `--add-dir <path>...` と `--allowedTools 'Edit(//<path>/**)'...` | mode 別 settings の `Edit`
       許可は作業ディレクトリ相対のため、絶対パスの許可を別に渡す                          |
-    quote: mode 別 settings の `Edit` 許可は作業ディレクトリ相対のため
+    quote: "`--add-dir <path>...` と `--allowedTools"
     message: >-
       provider 別の表は claude に常に `Edit` の許可を付けるように読めるが、実装は review の段では `—add-dir` だけを渡し `Edit` の許可を付けない。表か直前の文に mode
       による違いを書く必要がある。
@@ -309,7 +309,7 @@ findings:
     anchor: >-
       | `external_projects`  | 任意 | なし                           | 別リポジトリの project をローカルの別名で宣言します。`register
       add`・`orchestrator launch`・文書サイトが使用します。 |
-    quote: 別リポジトリの project をローカルの別名で宣言します
+    quote: "`register add`・`orchestrator launch`・文書サイトが使用します。"
     message: >-
       `external_projects` の利用箇所を `register add`・`orchestrator launch`・文書サイトとしているが、本文の後の章では `coordinator collect` や
       wikilink の解決も別名を使う。利用箇所に `coordinator` を足すか、代表例だと明記する必要がある。
@@ -321,7 +321,7 @@ findings:
   - id: F012
     severity: minor
     rule: vp-ux-readability
-    line: 391
+    line: 421
     anchor: >-
       commit／merge の scope が空のときは、テンプレートに書いた `({scope})` を括弧ごと取り除きます。たとえば `{type}({scope}): {title}` は `feat: 機能追加`
       になります。commit のテンプレートは空白と改行を 1 つの空白にまとめて 1 行にします。merge のテンプレートは本文の改行を保ちます。どちらも 1 行目は従来どおり最大 100 文字（超過時は末尾を `…`
@@ -341,22 +341,36 @@ findings:
   - id: F013
     severity: minor
     rule: vp-ux-readability
-    line: 574
+    line: 604
     anchor: >-
       | `user.nickname`（ローカルだけ）         | このチェックアウトを使う人のニックネームです。人の名簿（`members_path`）が存在する設定では、その
       nickname・別名でなければエラーです（agent の名簿の nickname は受け付けません）。対話の `init` は project を作らずニックネームを先に保存するため、設定の読み込みと
       `orchestrator brief` は、名簿がまだ無い間（`projects` が空、`members_path`
       が未設定、または名簿ファイルが無い場合）は照合を省き、保存済みの名前を使います。初期保存時も照合を省きます。`sync_worktree_root` と同じく主の作業ツリーのファイル（および
       `SPECDOJO_LOCAL_CONFIG`）だけで受け付けます。`config set-user --nickname <name>` で書き、`orchestrator brief` が起動時に有無を見ます。 |
-    quote: このチェックアウトを使う人のニックネームです
+    quote: このチェックアウトを使う人のニックネームです。
     message: "`user.nickname` の表セルに、名簿との照合、照合を省く条件、受け付けるファイル、設定コマンドが詰め込まれている。セルには役割だけを書き、条件は表の外の箇条書きに分ける必要がある。"
     message_ja: "`user.nickname` の表セルに、名簿との照合、照合を省く条件、受け付けるファイル、設定コマンドが詰め込まれている。セルには役割だけを書き、条件は表の外の箇条書きに分ける必要がある。"
     cause:
       type: document
   - id: F014
     severity: minor
+    rule: vp-ux-readability
+    line: 606
+    anchor: >-
+      上書きの後の `repos`・`external_projects`・`references` は、共有の設定と同じ検証を受けます。共有の設定に無い
+      project、許可していないキー、型の誤りは、ローカル設定のファイルとキーを示してエラーにします。ローカルで足したリポジトリも `repos` で宣言したリポジトリとして扱い、`<name>:<path>` の解決、プロダクト
+      worktree の作成、commit の許可範囲の対象になります。ローカルで足した外部 project も共有一体となり、`register add --project <別名> --commit` や
+      `orchestrator launch` が引けます。
+    quote: ローカルで足した外部 project も共有一体となり
+    message: 「共有一体となり」は意味が取れないため、ローカルで足した外部 project も共有の設定の宣言と同じに扱う、という形に書き直す必要がある。
+    message_ja: 「共有一体となり」は意味が取れないため、ローカルで足した外部 project も共有の設定の宣言と同じに扱う、という形に書き直す必要がある。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
     rule: vp-ux-user-flow
-    line: 348
+    line: 378
     anchor: "## 6. `repos`のキー"
     quote: "## 6. `repos`のキー"
     message: >-
@@ -367,16 +381,16 @@ findings:
       provider の権限、読み込み時の検証を目次から探せないため、話題ごとに小見出しを置く必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F016
     severity: minor
     rule: vp-ux-language-consistency
-    line: 368
+    line: 398
     anchor: >-
       register の worktree 実行では、`exec run --integration-branch <repo>=<branch>` により `integration_branch` を run
       ごとに上書きできます。統合先の優先順位は「run の指定 → `repos[].integration_branch` → そのリポジトリの現在のブランチ」です。統合先は run の開始時に記録するため、実行中に
       `integration_branch` や現在のブランチを変えても、その run の統合先は変わりません。指定方法、ローカルブランチの検査、並列実行と再開時の扱いは
       [[specdojo:command-reference-exec]] を参照してください。
-    quote: 並列実行と再開時の扱いは [[specdojo:command-reference-exec]]
+    quote: "[[specdojo:command-reference-exec]] を参照してください。"
     message: >-
       コマンドリファレンス群への参照のうち、前の方は「CLIコマンドリファレンス（導入と設定）」「CLIコマンドリファレンス（exec）」と表示名を付けているが、`[[specdojo:command-reference-exec]]`
       と後続の `[[specdojo:command-reference-orchestrator]]` は表示名がない。同じ形式の表示名に揃える必要がある。
@@ -385,9 +399,19 @@ findings:
       と後続の `[[specdojo:command-reference-orchestrator]]` は表示名がない。同じ形式の表示名に揃える必要がある。
     cause:
       type: document
+  - id: F017
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 30
+    anchor: 設定の優先順位と hook / CLI2 の配置は [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]] を参照してください。
+    quote: 設定の優先順位と hook / CLI2 の配置は
+    message: 「CLI2」は本文のどこにも定義がなく SpecDojo の CLI と紛らわしいため、`markdownlint-cli2` と正式名で書く必要がある。
+    message_ja: 「CLI2」は本文のどこにも定義がなく SpecDojo の CLI と紛らわしいため、`markdownlint-cli2` と正式名で書く必要がある。
+    cause:
+      type: document
 previous_findings:
-  shown: 12
-  restated: 11
+  shown: 15
+  restated: 15
   dropped: 0
 done_criteria:
   satisfied: 1
@@ -401,8 +425,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:specdojo-config-reference-grade-criteria
 size_metrics:
-  characters: 43368
-  previous_characters: 38916
-  growth_ratio: 1.11
+  characters: 45420
+  previous_characters: 43368
+  growth_ratio: 1.05
   operations_characters: 479
   operations_ratio: 0.01

@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-24T13:22:27.001Z"
+graded_at: "2026-12-24T21:10:14.934Z"
 graded_by: sonnet-review-executor
-content_hash: 7eedec3c7767fa8925eedb6e04fe158e81c58b15d87509f6876241441d4b74c9
+content_hash: 1fe2e2c1f25211f59f7e37e857c424328e195a24c269c56c02b16e3b83b3e99d
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 54791c680ee68fd5c8a4456bd4cf2cf430a1cfc1315da494273015e2d36b15ca
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -180,7 +180,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 373
+    line: 406
     anchor: 分割コマンドは状態 event を更新しないため、成果物確認後に人が明示的に `complete` または `block` を実行します。
     quote: 分割コマンドは状態 event を更新しないため
     message: >-
@@ -192,6 +192,20 @@ findings:
     cause:
       type: document
   - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 5
+    anchor: >-
+      `specdojo exec worktree` による隔離実行の分割手順と安全条件を説明します。自動実行や通常の手動実行は
+      [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、project `develop`・feature・exec のブランチ全体フローは
+      [[specdojo:branch-workflow-guide|ブランチワークフローガイド]] を参照します。ブランチ命名と統合方向の規範は [[specdojo:git-branching-standard|Git
+      ブランチ運用標準]] を正本とします。
+    quote: 自動実行や通常の手動実行は [[specdojo:schedule-operation-guide
+    message: 冒頭の概要が挙げる自動実行・ブランチ全体の運用の参照先（Schedule実行運用ガイドとブランチワークフローガイド）を、直後の「次に読む文書」でもう一度同じ内容で挙げている。概要側の参照の文を削り、「次に読む文書」にまとめても判断情報は失われない。
+    message_ja: 冒頭の概要が挙げる自動実行・ブランチ全体の運用の参照先（Schedule実行運用ガイドとブランチワークフローガイド）を、直後の「次に読む文書」でもう一度同じ内容で挙げている。概要側の参照の文を削り、「次に読む文書」にまとめても判断情報は失われない。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-arc-single-responsibility
     line: 287
@@ -210,14 +224,14 @@ findings:
       へ移して参照すれば手動手順の責務が明確になる。カタログへの影響はなく、本書から移設先への参照だけが増える。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-done-criteria
     line: 138
     anchor: >-
       checkpoint は exec branch だけに置かれるため、統合先の first-parent に `prepare execution` commit は増えません。統合先の作業ツリー側の
       plan、result、claim event は未commitのまま残り、task が `doing` であることは統合先からも見えます。
-    quote: 統合先の作業ツリー側の plan、result、claim event は未commitのまま残り
+    quote: checkpoint は exec branch だけに置かれるため
     message: >-
       同期を有効にした project の claim event の扱い、human の schedule タスクと register の review の許可リストの扱いが実装と食い違うため DC-002 を、除外対象と
       merge の停止条件を言い直しているため DC-004 を満たさない。適用条件の追記と重複の削除が必要である。
@@ -226,7 +240,7 @@ findings:
       merge の停止条件を言い直しているため DC-004 を満たさない。適用条件の追記と重複の削除が必要である。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 188
@@ -240,12 +254,12 @@ findings:
       `merged-into-current: yes` と表示される。統合済みかどうかは統合先の作業ツリーで実行して判定することを明記する必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 134
     anchor: 9. plan、result、claim event を worktree へ複製し、exec branch へ checkpoint commit します。
-    quote: plan、result、claim event を worktree へ複製し
+    quote: plan、result、claim event を worktree へ複製し、exec branch へ checkpoint commit します。
     message: >-
       `prepare` が claim event を worktree へ複製して checkpoint commit すると無条件に書くが、同期を有効にした project では、実装の
       `checkpointEventPaths` が空を返し、claim event は複製も commit もされない。同期時にイベントを exec の commit
@@ -256,7 +270,7 @@ findings:
       から除く説明は自動実行の節にしかなく、その節は手動には当てはまらないと断っているため、prepare の節に適用条件を加える必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 240
@@ -272,7 +286,23 @@ findings:
       タスクを検査せず、許可リスト外の変更を警告して worktree に残すだけである。直前の段落の例外は `execution/runs/` の記録に限って読めるため、許可リストにも同じ例外があることを書く必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 140
+    anchor: これらの複製は `worktree merge` が統合の直前に解放し（HEAD の状態へ戻し）、merge が exec branch の commit 済み内容を持ち込みます。merge が失敗した場合は複製を元に戻します。
+    quote: これらの複製は `worktree merge` が統合の直前に解放し
+    message: >-
+      checkpoint の対象と解放する複製を plan・result・claim event として説明しているが、実装は統合先の未commitの grade
+      の記録（`grade/results`・`criteria`・`pipeline` 配下）も checkpoint に含めて merge 前に解放し、checkpoint の後に内容が変わると `Grade sidecar
+      changed after checkpoint` で停止する。対象と停止条件を加える必要がある。
+    message_ja: >-
+      checkpoint の対象と解放する複製を plan・result・claim event として説明しているが、実装は統合先の未commitの grade
+      の記録（`grade/results`・`criteria`・`pipeline` 配下）も checkpoint に含めて merge 前に解放し、checkpoint の後に内容が変わると `Grade sidecar
+      changed after checkpoint` で停止する。対象と停止条件を加える必要がある。
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-ux-readability
     line: 242
@@ -292,7 +322,7 @@ findings:
       されるもの、止まるもの、記録されるものを箇条書きに分けないと、自分の変更がどれに当たるかを拾いにくい。
     cause:
       type: document
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-ux-language-consistency
     line: 127
@@ -320,8 +350,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:exec-worktree-guide-grade-criteria
 size_metrics:
-  characters: 18880
-  previous_characters: 18080
-  growth_ratio: 1.04
+  characters: 19809
+  previous_characters: 18880
+  growth_ratio: 1.05
   operations_characters: 0
   operations_ratio: 0

@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=https://docs.specdojo.org/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:command-reference-orchestrator
+path: ../specdojo-cli/docs/ja/specdojo/references/command-reference-orchestrator.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 90
+graded_at: "2026-12-24T21:13:29.877Z"
+graded_by: sonnet-review-executor
+content_hash: 9b287cef607df47984008ad539591345096267ab4cf7bb99e530386e9b8ded14
+source_hashes:
+  authoring-standard: b3e5b1d5905557470dae423d26c6e576131b3d0235ac3747b06a027cd9475342
+  catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 94
+  planning:
+    score: 100
+  business:
+    score: 92
+  consistency:
+    score: 88
+  architecture:
+    score: 83
+  usability:
+    score: 75
+  implementation:
+    score: 100
+  quality:
+    score: 94
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 2
+    score: 50
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 3
+    score: 75
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
+    level: 3
+    score: 75
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 3
+    score: 75
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 1
+  minor: 12
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 141
+    anchor: "`orchestrator night` は `autopilot: approved` の付いた `open` todo・issue だけを夜間 queue として実行します。"
+    quote: "`autopilot: approved` の付いた `open` todo・issue だけを"
+    message: >-
+      `orchestrator night` のオプション説明に `—dry-run`・`—scheduled-at` がなく、`—max-items`・`—parallel`・`—max-consecutive-failures`
+      の既定値（10・2・2）も示されていないため、オプション表として補う必要があります。
+    message_ja: >-
+      `orchestrator night` のオプション説明に `—dry-run`・`—scheduled-at` がなく、`—max-items`・`—parallel`・`—max-consecutive-failures`
+      の既定値（10・2・2）も示されていないため、オプション表として補う必要があります。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 153
+    anchor: >-
+      `orchestrator integration-tests` は統合テストの全件（`npm run test:integration`）を固定の引数で流し、結果を
+      `execution/reports/nightly-integration-tests/` の朝報告 1 文書へ残します。親の検証の `test-integration`
+      は変えたファイルに関係するテストだけを流すため、その取りこぼしを毎晩 1 回の全件実行で補います。報告には成功・失敗の件数と、失敗したテストのファイル・名前・メッセージの要約を表で残します。Vitest の JSON
+      報告を読めない場合は出力の末尾を残します。全件成功は終了コード 0、失敗・異常は 1 を返します。`--repo <name>` を付けると、`projects.<id>.repos`
+      で宣言したそのリポジトリで全件を流し、朝報告に対象のリポジトリを書きます。報告の置き場所はプロジェクト側のままです。宣言していない名前は誤りにします。
+    quote: 固定の引数で流し、結果を
+    message: "`orchestrator integration-tests` の説明に、CLI にある `—scheduled-at ＜iso＞`（報告に記録する予定時刻）がありません。"
+    message_ja: "`orchestrator integration-tests` の説明に、CLI にある `—scheduled-at ＜iso＞`（報告に記録する予定時刻）がありません。"
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 137
+    anchor: >-
+      待ち受けの見分け方は、入力中でない・出力が静か・画面が待ち受けの 3 つで、画面の型があるのは `claude`・`codex`・`opencode`
+      です。型の無いプロバイダー（`antigravity`・`copilot`）は PTY で包んで起動しますが注入せず、起動のときに stderr へ 1 行出します。`node-pty`
+      を読めないときと、標準入出力が端末でないときは、stderr に理由（`node-pty` を読めないときは直し方も）を出して `orchestrator launch`
+      と同じ起動に切り替えます。端末の大きさ（`SIGWINCH`）・`SIGTERM`・`SIGHUP`・終了コードの扱いは `orchestrator launch` と同じです。監視が失敗しても TUI は止めず、stderr
+      に 1 行出して通知だけを止めます。設計は [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]] の「register の変化の通知」を参照してください。
+    quote: 画面の型があるのは `claude`・`codex`・`opencode` です
+    message: >-
+      `codex`・`opencode` の承認確認の型は実機未確認の仮のもので、承認確認の途中に通知が入らない保証がないという制約と、避ける場合は `—no-notify` を使うことが書かれておらず、`claude`
+      と同じく安全に使えると誤読されます。
+    message_ja: >-
+      `codex`・`opencode` の承認確認の型は実機未確認の仮のもので、承認確認の途中に通知が入らない保証がないという制約と、避ける場合は `—no-notify` を使うことが書かれておらず、`claude`
+      と同じく安全に使えると誤読されます。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 75
+    anchor: >-
+      Claude Code
+      には、リセットの後に自分で続ける標準の自動継続（<https://code.claude.com/docs/en/interactive-mode.md#wait-for-a-usage-limit-to-reset>）があり、そちらを優先します。合図は、24
+      時間より先のリセットや PC のスリープなどで標準の自動継続が働かなかったときの補いです。次のときは合図を入れません。
+    quote: 次のときは合図を入れません。
+    message: 合図を入れない条件の箇条書きが、後の `usage_limit.not_resumed` の `reason` 表と同じ条件を言い直しているため、片方にまとめられます。
+    message_ja: 合図を入れない条件の箇条書きが、後の `usage_limit.not_resumed` の `reason` 表と同じ条件を言い直しているため、片方にまとめられます。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 61
+    anchor: >-
+      `--interval` ごとに、監視の子プロセスで、attach 自身が読み込まれたパッケージの同じパスにある `package.json` の版とビルド時刻を前回の検知時（初回は起動時）と比較します。作業ツリーの
+      `node_modules` や `PATH` にある別の install は探しません。同じ版番号で `dist`
+      を作り直した場合も検出し、新しい版の監視を起動し直します。中継と会話は続け、既読カーソルと通知済みの記録を保持します。インストールやビルドの途中でファイルを読めない場合は次の間隔で再確認します。同じビルドの更新は重ねず、待ち受けまでに続けて更新された場合は、最初の版から最新の版までをまとめて次のような通知を
+      1 回入れます。
+    quote: 作業ツリーの `node_modules` や `PATH` にある別の install は探しません。
+    message: 版の更新検知の内部の仕組み（比較するファイル、探さない install、再確認の扱い）は設計ガイドにもあるため、利用者に見える挙動だけを残して参照に置き換えられます。
+    message_ja: 版の更新検知の内部の仕組み（比較するファイル、探さない install、再確認の扱い）は設計ガイドにもあるため、利用者に見える挙動だけを残して参照に置き換えられます。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-dev-testability
+    line: 149
+    anchor: >-
+      各 wave は worktree と post-review を必須にし、成功は close、未完了は `waiting` にします。`--max-items` は一晩の件数、`--parallel` は wave
+      の同時数、`--max-consecutive-failures` は次の wave を止める閾値です。`--on-rate-limit fallback` では fallback executor
+      の指定が必須です。失敗を含む朝報告を保存できた場合は部分成功を表す終了コード 2、コマンド自体の異常は 1 を返します。
+    quote: 各 wave は worktree と post-review を必須にし
+    message: 夜間実行は worktree 作成と自動 close を伴うのに、実行前に承認済みの列を確かめる `—dry-run` が示されていません。
+    message_ja: 夜間実行は worktree 作成と自動 close を伴うのに、実行前に承認済みの列を確かめる `—dry-run` が示されていません。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 1
+    anchor: "# CLIコマンドリファレンス（オーケストレーター）"
+    quote: CLIコマンドリファレンス（オーケストレーター）
+    message: リファレンス記述標準の導入ブロック「対象範囲」「ここで引けるもの」「詳細の参照先」が、概要文の後にありません。
+    message_ja: リファレンス記述標準の導入ブロック「対象範囲」「ここで引けるもの」「詳細の参照先」が、概要文の後にありません。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-readability
+    line: 39
+    anchor: >-
+      `orchestrator attach` は、`orchestrator launch` と同じ組み立て（対象 project の解決・宣言したリポジトリの許可・`--` の後の引数）で provider CLI
+      を起動し、起動だけを PTY（`node-pty`）へ替えます。`--interval`（既定 `30s`）ごとに `register changes` と同じ部品で register
+      の変化を数え、`--coalesce`（既定 `60s`）のあいだの変化を 1 回にまとめて、TUI が待ち受けのときだけ `[specdojo]` で始まる決まった 1
+      行を注入します。文面は件数・ラベル・確かめるコマンドだけで、項目の題・本文・主体は入れません。カーソルは進めず、進めるのは通知を受けて読む `register changes` です。`--no-notify`
+      を付けると、通知も後に述べる再開の合図も入れず、リモートからも取らずに、PTY で包むだけにします。`projects` が空のときは、監視しないことを標準エラー出力に示して起動します。最初の project
+      を作った後に起動し直すと、監視を始めます。
+    quote: 起動だけを PTY（`node-pty`）へ替えます
+    message: "`orchestrator attach` の冒頭段落に起動方式・監視間隔・注入条件・文面の制限・`—no-notify`・空の `projects` の扱いが詰め込まれ、主な判断点を拾いにくいため、分けて書く必要があります。"
+    message_ja: "`orchestrator attach` の冒頭段落に起動方式・監視間隔・注入条件・文面の制限・`—no-notify`・空の `projects` の扱いが詰め込まれ、主な判断点を拾いにくいため、分けて書く必要があります。"
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 450
+    anchor: "### 3.2. guarded-push（範囲を守る push）"
+    quote: guarded-push（範囲を守る push）
+    message: "`guarded-push` の節は用途を述べる文がなくコード例から始まるため、何を守る入口かが最初に分かりません。"
+    message_ja: "`guarded-push` の節は用途を述べる文がなくコード例から始まるため、何を守る入口かが最初に分かりません。"
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 39
+    anchor: >-
+      `orchestrator attach` は、`orchestrator launch` と同じ組み立て（対象 project の解決・宣言したリポジトリの許可・`--` の後の引数）で provider CLI
+      を起動し、起動だけを PTY（`node-pty`）へ替えます。`--interval`（既定 `30s`）ごとに `register changes` と同じ部品で register
+      の変化を数え、`--coalesce`（既定 `60s`）のあいだの変化を 1 回にまとめて、TUI が待ち受けのときだけ `[specdojo]` で始まる決まった 1
+      行を注入します。文面は件数・ラベル・確かめるコマンドだけで、項目の題・本文・主体は入れません。カーソルは進めず、進めるのは通知を受けて読む `register changes` です。`--no-notify`
+      を付けると、通知も後に述べる再開の合図も入れず、リモートからも取らずに、PTY で包むだけにします。`projects` が空のときは、監視しないことを標準エラー出力に示して起動します。最初の project
+      を作った後に起動し直すと、監視を始めます。
+    quote: と同じ組み立て（対象 project の解決
+    message: "`orchestrator attach` の節は通知の範囲・取得・版の更新・上限後の再開・状態ファイルを扱うのに小見出しがなく、目的の情報を目次から選べません（H4 の小見出しで分けられます）。"
+    message_ja: "`orchestrator attach` の節は通知の範囲・取得・版の更新・上限後の再開・状態ファイルを扱うのに小見出しがなく、目的の情報を目次から選べません（H4 の小見出しで分けられます）。"
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 423
+    anchor: "## 3. git"
+    quote: "## 3. git"
+    message: "`guarded-push` が章「git」の配下に置かれ、別コマンドであることが大分類の見出しから分からないため、章名に `guarded-push` を含める必要があります。"
+    message_ja: "`guarded-push` が章「git」の配下に置かれ、別コマンドであることが大分類の見出しから分からないため、章名に `guarded-push` を含める必要があります。"
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 137
+    anchor: >-
+      待ち受けの見分け方は、入力中でない・出力が静か・画面が待ち受けの 3 つで、画面の型があるのは `claude`・`codex`・`opencode`
+      です。型の無いプロバイダー（`antigravity`・`copilot`）は PTY で包んで起動しますが注入せず、起動のときに stderr へ 1 行出します。`node-pty`
+      を読めないときと、標準入出力が端末でないときは、stderr に理由（`node-pty` を読めないときは直し方も）を出して `orchestrator launch`
+      と同じ起動に切り替えます。端末の大きさ（`SIGWINCH`）・`SIGTERM`・`SIGHUP`・終了コードの扱いは `orchestrator launch` と同じです。監視が失敗しても TUI は止めず、stderr
+      に 1 行出して通知だけを止めます。設計は [[specdojo:coordinator-orchestrator-guide|統括オーケストレーター設計ガイド]] の「register の変化の通知」を参照してください。
+    quote: 型の無いプロバイダー（`antigravity`・`copilot`）
+    message: 同じ対象を本文の他の箇所では `provider`、この段落では「プロバイダー」と書いており、表記が揺れています。
+    message_ja: 同じ対象を本文の他の箇所では `provider`、この段落では「プロバイダー」と書いており、表記が揺れています。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 478
+    anchor: >-
+      CLI は人の承認を代行しません。オーケストレーターでは、[[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] のとおり入口だけを毎回の承認対象にし、`git
+      push` の deny を維持します。既存設定と指示の更新が承認・反映されるまでは、従来の push 禁止を維持してください。
+    quote: 既存設定と指示の更新が承認・反映されるまでは
+    message: 「既存設定と指示の更新が承認・反映されるまで」は対象の設定と完了の判定方法がない移行時点の注意のため、確認方法を示すか、削除する必要があります。
+    message_ja: 「既存設定と指示の更新が承認・反映されるまで」は対象の設定と完了の判定方法がない移行時点の注意のため、確認方法を示すか、削除する必要があります。
+    cause:
+      type: document
+size_metrics:
+  characters: 28903
+  operations_characters: 0
+  operations_ratio: 0

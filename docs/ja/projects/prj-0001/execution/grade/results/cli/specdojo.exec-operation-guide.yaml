@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 85
-graded_at: "2026-12-24T13:22:11.161Z"
+graded_at: "2026-12-24T21:10:27.125Z"
 graded_by: sonnet-review-executor
-content_hash: 81da496d26a7eb07c05cbb4e10a106ae0b18394c2f5aab7be4c0f43d5abbaa73
+content_hash: 8579ff93d090c0b494e25a48937f6765cf0c731baea635e5451a4cd3e2a0bf76
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 4445ec8a6defcd0baa6242e5539c9e92c3706203d3b0ca4d4e585e0e96404f95
@@ -128,7 +128,7 @@ findings:
   - id: F001
     severity: major
     rule: vp-arc-cross-document-consistency
-    line: 851
+    line: 853
     anchor: "`approach` を指定した個票では、`targets` は **1 件だけ必須** です（schedule のタスクと同様に 1 件の成果物または 1 件の kata を対象にします）。"
     quote: "`targets` は **1 件だけ必須** です"
     message: >-
@@ -166,7 +166,7 @@ findings:
       で実行します。片方だけ指定した場合、もう一方は `stage_role` による自動選択で決まります。reporter が scaffold 済みの result を記入するため、`--plan` では frontmatter
       に `task_id` を持つ plan が必要です。`--by` に `stage_role` を持つ pipeline 用 agent を指定すると、result 未記入の blocked
       にはせず、`--executor-by` / `--reporter-by` を使うよう案内するエラーで実行前に拒否します。
-    quote: "`exec run --plan` または `exec run --deliverable` に"
+    quote: schedule に `agent_pipeline` を持たない plan
     message: >-
       `exec run —plan` / `—deliverable` の2段階実行の条件、`task_id` の要件、`—by` に pipeline 用 agent
       を渡したときの拒否は、specdojo:command-reference の「exec」の説明とほぼ同文である。trial の `—base`
@@ -180,9 +180,9 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 784
+    line: 786
     anchor: "## 4. register の todo から approach で成果物・kata を作る・直す手順"
-    quote: register の todo から approach で成果物・kata を作る・直す手順
+    quote: "## 4. register の todo から approach で成果物・kata を作る・直す手順"
     message: >-
       「register の todo から approach で成果物・kata を作る・直す手順」は、起票、approach
       の選択、文脈の記入から確定までを扱う成果物作成者向けの手順で、実行の監視・復旧という本書の中心と独立して参照・更新できる。この章全体を境界候補として独立した guide
@@ -196,7 +196,7 @@ findings:
   - id: F005
     severity: minor
     rule: vp-dev-testability
-    line: 550
+    line: 552
     anchor: "2. リリースの前: `npm run check:release` を流し、全件が通ってからリリースの手順へ進みます。`related: true` を設定していない場合も同じです。"
     quote: "`npm run check:release` を流し"
     message: >-
@@ -228,7 +228,7 @@ findings:
   - id: F007
     severity: major
     rule: vp-qe-omissions-consistency
-    line: 851
+    line: 853
     anchor: "`approach` を指定した個票では、`targets` は **1 件だけ必須** です（schedule のタスクと同様に 1 件の成果物または 1 件の kata を対象にします）。"
     quote: "`targets` は **1 件だけ必須** です"
     message: >-
@@ -260,7 +260,7 @@ findings:
   - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 670
+    line: 672
     anchor: >-
       `agent-config-write` または `agent-git-state-write` が executor を止めた場合は、通常の実装失敗を示す `failed` と区別して executor を `blocked`
       と記録します。申し送りの設定変更を人または orchestrator が統合先へ適用し、agent 由来の保護対象差分や Git 状態変更を worktree から解消した後、`--resume` を実行します。runner
@@ -302,7 +302,7 @@ findings:
   - id: F011
     severity: minor
     rule: vp-ux-readability
-    line: 664
+    line: 666
     anchor: >-
       中断した executor を再実行するとき、runner は再開前から worktree に存在する変更パスを prompt へ添え、既存差分を完了の証拠とみなさず plan 全体と全 `targets`
       を確認するよう指示します。再開後の executor evidence は各 target について `target_coverage` を持ち、変更した target は repo 相対 `path` が累積 worktree
@@ -310,7 +310,7 @@ findings:
       executor の報告を未完了（`completion_status: incomplete`）として executor 段を `blocked` にし、reporter と統合へ進みません。register 項目は
       `waiting` に戻り、足りない対象と再開コマンドが `block_reason` に残ります。worktree と未コミット成果は保持されるため、`--force-restart` で破棄せず、`--resume
       --resume-from executor` で executor を再開できます。この検査は rate limit、crash、手動停止のいずれから executor 段を再開した場合も同じです。
-    quote: 中断した executor を再実行するとき、runner は
+    quote: 中断した executor を再実行するとき
     message: >-
       中断した executor の再開時の target の検査について、この段落と次の段落が、申告の要件、未完了時の遷移、`targets`
       がない場合の下限、下限から外す条件、記録がない場合の扱いを続けて述べており、利用者が取る対応を拾いにくい。検査の条件と、止まったときの対応を分けて示す。
@@ -335,14 +335,14 @@ findings:
   - id: F013
     severity: note
     rule: vp-ux-readability
-    line: 973
+    line: 975
     anchor: >-
       `deliverable scaffold` は `--target <doc-id>` で成果物を 1 つだけ指定して雛形を作成できます。カタログにない成果物は、`--target-path` と
       `--target-rulebook` を添えて作成します（PJR-S23T）。また、`specdojo:tsd-rulebook` のように template を持たない（`template: not-needed`
       と宣言された）rulebook であっても、最小構成の雛形（frontmatter、見出し、本文の `_TODO_`）が生成されます。その際、雛形 frontmatter の `type` は rulebook の
       `deliverable_type`（TSD の場合は `architecture`）が自動設定されるため（未宣言なら `project`）、`docs-lint` の
       `frontmatter-deliverable-type` 検証をそのまま通過できます（PJR-YKYK）。
-    quote: を添えて作成します（PJR-S23T）
+    quote: 添えて作成します（PJR-S23T）
     message: >-
       `deliverable scaffold` の説明に `PJR-S23T`・`PJR-YKYK` という登録簿の ID が説明なしで残っており、公開文書の読者は参照先をたどれない。機能の説明は本文で足りているため、ID
       は省ける（`PJR-4N8Z` の「より前の」記録の表記も、版か日付に置き換えると読み手に伝わる）。
@@ -359,7 +359,7 @@ findings:
       このため、Schedule/Registerとは別の実行対象の出どころとしてJobを使用します。Jobは再利用可能な作業定義、job
       runは入力を確定した1回限りの実行単位とし、plan生成後のagent実行は既存exec基盤を共用します。手動実行は`exec run --job <job-id> --input
       key=value`、定期起動はroutineの`action.kind: job`を使用します。詳細は[[sysd-job-execution|Job実行設計]]を参照してください。
-    quote: "[[sysd-job-execution|Job実行設計]]を参照してください"
+    quote: 詳細は[[sysd-job-execution|Job実行設計]]を参照してください
     message: >-
       公開ガイドが配布物に含まれない製品設計書（`sysd-job-execution`、保存規範の
       `sysd-cross-cutting-policy`）を詳細・正本の参照先にしており、利用者がたどれないため、配布される文書への参照に替えるか必要な内容を示す。
@@ -393,7 +393,7 @@ findings:
     anchor: >-
       週報作成や更新文書の翻訳は、完了済みの同一Schedule
       taskを再実行するのではなく、期間やrevision範囲ごとに新しい実行単位を生成する必要があります。また、定常作業の実行履歴をregisterへ起票し続けると、課題・判断の台帳という責務が曖昧になります。
-    quote: 完了済みの同一Schedule taskを再実行する
+    quote: 完了済みの同一Schedule taskを再実行するのではなく
     message: >-
       「反復可能なJob」も「Schedule task」「Schedule/Register」「agent実行」を空白なしの英語交じりで書き、直前の「実行経路の使い分け」の「schedule
       のタスク」「register」の表記と揃っていない。ほかの節に合わせて用語と空白を統一する。
@@ -403,8 +403,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 12
+  shown: 16
+  restated: 16
   dropped: 0
 done_criteria:
   satisfied: 1
@@ -418,8 +418,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:exec-operation-guide-grade-criteria
 size_metrics:
-  characters: 58408
-  previous_characters: 56800
-  growth_ratio: 1.03
+  characters: 58550
+  previous_characters: 58408
+  growth_ratio: 1
   operations_characters: 1555
   operations_ratio: 0.03

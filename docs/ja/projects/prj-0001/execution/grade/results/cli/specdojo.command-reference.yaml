@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-24T13:38:14.436Z"
+graded_at: "2026-12-24T21:14:31.611Z"
 graded_by: sonnet-review-executor
-content_hash: 82347f0a3d673880bdf2a5c59d17cff95c99aa495db6afce4ef3d064a2a95e0c
+content_hash: e5891953743b64b06f21b9bc1c2df1081cf9ffcc1130ad6d98cd966bc132260d
 source_hashes:
   authoring-standard: b3e5b1d5905557470dae423d26c6e576131b3d0235ac3747b06a027cd9475342
   catalog-entry: c35a16aebb9fa94b5d41462a0896fda524f34b4c1f1e11091f133cd9faf2f903
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 10
+  minor: 11
   note: 1
 findings:
   - id: F001
@@ -142,12 +142,12 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 136
+    line: 142
     anchor: >-
       | 成果物と計画             |
       `catalog`・`deliverable`・`schedule`・`timeline`・`index`・`watch`・`build`・`dashboard`・`yaml-pages`・`trace`・`test-docs`
       | [[specdojo:command-reference-deliverables\|CLIコマンドリファレンス（成果物と計画）]]                                       |
-    quote: "`schedule`・`timeline`・`index`・`watch`"
+    quote: "`catalog`・`deliverable`・`schedule`・`timeline`・`index`"
     message: >-
       コマンドの列に `timeline` を挙げていますが、CLI に `timeline` コマンドの登録はなく（`src/commands/cli-program.ts`。あるのは `where timeline`
       だけ）、分割先の「timeline（非推奨）」の章の内容とも合わないため、`where timeline` と書くか列から外す必要があります。
@@ -164,7 +164,7 @@ findings:
       - `specdojo` CLI の主要コマンド（init / config / project / doctor / kata / playbook / catalog / deliverable / schedule /
       register / exec / job / agent / orchestrator / coordinator / grade / index / watch / build / where / routine /
       devcontainer / git / guarded-push / update / notice / test-docs / trace）
-    quote: CLI の主要コマンド（init / config / project
+    quote: "`specdojo` CLI の主要コマンド（init / config / project / doctor"
     message: 「対象範囲」のコマンド名の列挙は「コマンドの一覧」の表と二重で、すでに `timeline`・`dashboard`・`yaml-pages` の有無が食い違っているため、列挙をやめて表への参照にする必要があります。
     message_ja: 「対象範囲」のコマンド名の列挙は「コマンドの一覧」の表と二重で、すでに `timeline`・`dashboard`・`yaml-pages` の有無が食い違っているため、列挙をやめて表への参照にする必要があります。
     cause:
@@ -172,7 +172,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 146
+    line: 152
     anchor: "## 3. 関連ガイド"
     quote: "## 3. 関連ガイド"
     message: 「関連ガイド」の章は技の全体ガイドへの 1 行だけで、冒頭の「詳細の参照先」と同じ案内を繰り返しているため、削れます。
@@ -181,8 +181,27 @@ findings:
       type: document
   - id: F005
     severity: minor
+    rule: vp-arc-conciseness
+    line: 65
+    anchor: >-
+      `schemas/v1/` では互換を保つ項目や値の追加などを行い、既存の値の削除や意味の変更など互換を壊す変更は `v2` に分けます。追加の条件と移行の規則は
+      [[specdojo:schema-versioning-standard|Schema 版管理標準]] に従います。cli のリポジトリの modeline は相対パス、利用者のリポジトリは公開 URL を使います。公開
+      URL の内容は最新の stable であり、古い CLI を使う project ではエディタの表示と CLI の検査がずれることがあります。エディタの表示は補助で、検査の正本は導入済み CLI の schema による
+      `validate:schema` などです。開発中に追加したキーはリリースまで VS Code に警告が出ることがあります。schema は next に公開せず、npm のリリースと文書サイトの stable
+      の公開を同時に行います。
+    quote: schema は next に公開せず、npm のリリースと文書サイトの stable の公開を同時に行います。
+    message: >-
+      schema を next に公開しないことと stable の公開をリリースと同時に行うことは、保守者向けの公開手順であり、運用手順書 `opr-docs-site-publishing.md` の「schema
+      の公開とリリース」の再掲になっているため、本書からは削る必要があります。
+    message_ja: >-
+      schema を next に公開しないことと stable の公開をリリースと同時に行うことは、保守者向けの公開手順であり、運用手順書 `opr-docs-site-publishing.md` の「schema
+      の公開とリリース」の再掲になっているため、本書からは削る必要があります。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
     rule: vp-arc-single-responsibility
-    line: 57
+    line: 63
     anchor: "#### 1.3.1. 約束ごとの一覧"
     quote: "#### 1.3.1. 約束ごとの一覧"
     message: >-
@@ -193,60 +212,51 @@ findings:
       `command-stability.test.ts` への影響の確認が要ります）。
     cause:
       type: document
-  - id: F006
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 59
-    anchor: >-
-      `schemas/v1/` では互換を保つ項目や値の追加などを行い、既存の値の削除や意味の変更など互換を壊す変更は `v2` に分けます。追加の条件と移行の規則は
-      [[specdojo:schema-versioning-standard|Schema 版管理標準]] に従います。cli のリポジトリの modeline は相対パス、利用者のリポジトリは公開 URL を使います。公開
-      URL の内容は最新の stable であり、古い CLI を使う project ではエディタの表示と CLI の検査がずれることがあります。エディタの表示は補助で、検査の正本は導入済み CLI の schema による
-      `validate:schema` などです。開発中に追加したキーはリリースまで VS Code に警告が出ることがあります。schema は next に公開せず、npm のリリースと文書サイトの stable
-      の公開を同時に行います。
-    quote: schema は next に公開せず
-    message: >-
-      公開 URL の内容、next に公開しないこと、リリースと stable の公開を同時に行うことは、`docs/ja/specdojo`
-      内の検索では本書にしかなく、リファレンス記述標準の「禁止事項」（リファレンスにしか存在しない規則を追加しない）に反するため、先に正本へ書いて参照にする必要があります。
-    message_ja: >-
-      公開 URL の内容、next に公開しないこと、リリースと stable の公開を同時に行うことは、`docs/ja/specdojo`
-      内の検索では本書にしかなく、リファレンス記述標準の「禁止事項」（リファレンスにしか存在しない規則を追加しない）に反するため、先に正本へ書いて参照にする必要があります。
-    cause:
-      type: document
   - id: F007
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 138
-    anchor: >-
-      | 実行する                 | `exec plan`・`exec run`・`exec
-      queue`・`job`・`routine`                                                                      |
-      [[specdojo:command-reference-exec#_1-実行する\|CLIコマンドリファレンス（exec）: 実行する]]                                 |
-    quote: "`exec plan`・`exec run`・`exec queue`"
-    message: >-
-      「コマンドの一覧」の exec の各行に、stable の `exec status` をはじめ
-      `refresh`・`claim`・`complete`・`block`・`unblock`・`reopen`・`cancel`・`cycle`・`scheduler`・`slots`
-      がなく、どのファイルにあるかを表から引けないため、行へ加える必要があります。
-    message_ja: >-
-      「コマンドの一覧」の exec の各行に、stable の `exec status` をはじめ
-      `refresh`・`claim`・`complete`・`block`・`unblock`・`reopen`・`cancel`・`cycle`・`scheduler`・`slots`
-      がなく、どのファイルにあるかを表から引けないため、行へ加える必要があります。
+    rule: vp-qe-done-criteria
+    line: 57
+    anchor: 変更をどの版で出すかは、次のとおり分けます。
+    quote: 変更をどの版で出すかは、次のとおり分けます。
+    message: 変更をどの版（パッチ・マイナー）で出すかの規則は本書にしかなく、リファレンス記述標準の「禁止事項」（リファレンスにしか存在しない規則を追加しない）に反するため、先に正本となる文書へ書いて参照にする必要があります。
+    message_ja: 変更をどの版（パッチ・マイナー）で出すかの規則は本書にしかなく、リファレンス記述標準の「禁止事項」（リファレンスにしか存在しない規則を追加しない）に反するため、先に正本となる文書へ書いて参照にする必要があります。
     cause:
       type: document
   - id: F008
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 144
+    anchor: >-
+      | 実行する                 | `exec plan`・`exec run`・`exec
+      queue`・`job`・`routine`                                                                      |
+      [[specdojo:command-reference-exec#_1-実行する\|CLIコマンドリファレンス（exec）: 実行する]]                                 |
+    quote: "`exec plan`・`exec run`・`exec queue`・`job`・`routine`"
+    message: >-
+      「コマンドの一覧」の exec の各行に、stable の `exec status` をはじめ
+      `refresh`・`claim`・`complete`・`block`・`unblock`・`reopen`・`cancel`・`cycle`・`scheduler`・`slots`
+      がなく、どのファイルにあるかを表から引けないため、行へ加える必要があります。
+    message_ja: >-
+      「コマンドの一覧」の exec の各行に、stable の `exec status` をはじめ
+      `refresh`・`claim`・`complete`・`block`・`unblock`・`reopen`・`cancel`・`cycle`・`scheduler`・`slots`
+      がなく、どのファイルにあるかを表から引けないため、行へ加える必要があります。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
     rule: vp-ux-readability
-    line: 59
+    line: 65
     anchor: >-
       `schemas/v1/` では互換を保つ項目や値の追加などを行い、既存の値の削除や意味の変更など互換を壊す変更は `v2` に分けます。追加の条件と移行の規則は
       [[specdojo:schema-versioning-standard|Schema 版管理標準]] に従います。cli のリポジトリの modeline は相対パス、利用者のリポジトリは公開 URL を使います。公開
       URL の内容は最新の stable であり、古い CLI を使う project ではエディタの表示と CLI の検査がずれることがあります。エディタの表示は補助で、検査の正本は導入済み CLI の schema による
       `validate:schema` などです。開発中に追加したキーはリリースまで VS Code に警告が出ることがあります。schema は next に公開せず、npm のリリースと文書サイトの stable
       の公開を同時に行います。
-    quote: cli のリポジトリの modeline は相対パス
-    message: 1 つの段落に版の分け方、移行の規則の参照、modeline の書き分け、エディタと CLI のずれ、公開の運用が続き、利用者が何をすればよいかを拾いにくいため、利用者に要る点を箇条書きにする必要があります。
-    message_ja: 1 つの段落に版の分け方、移行の規則の参照、modeline の書き分け、エディタと CLI のずれ、公開の運用が続き、利用者が何をすればよいかを拾いにくいため、利用者に要る点を箇条書きにする必要があります。
+    quote: 追加の条件と移行の規則は
+    message: 1 つの段落に schema の版の分け方、移行の規則の参照、modeline の書き分け、エディタと CLI のずれ、公開の運用が続き、利用者が何をすればよいかを拾いにくいため、利用者に要る点を箇条書きにする必要があります。
+    message_ja: 1 つの段落に schema の版の分け方、移行の規則の参照、modeline の書き分け、エディタと CLI のずれ、公開の運用が続き、利用者が何をすればよいかを拾いにくいため、利用者に要る点を箇条書きにする必要があります。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-ux-user-flow
     line: 32
@@ -260,7 +270,7 @@ findings:
       の個別コマンドと安定度の区分が「共通オプション」の章の下にあり、目次から探せないため、章を分けるか章の見出しを中身に合わせ、「コマンドの一覧」の参照先も合わせる必要があります。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: note
     rule: vp-ux-user-flow
     line: 27
@@ -270,39 +280,41 @@ findings:
     message_ja: 「共通オプション」の表の `—only` と `—scope` は `build` と `watch` だけのオプションで、全体で共通ではありません。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
-    line: 59
+    line: 65
     anchor: >-
       `schemas/v1/` では互換を保つ項目や値の追加などを行い、既存の値の削除や意味の変更など互換を壊す変更は `v2` に分けます。追加の条件と移行の規則は
       [[specdojo:schema-versioning-standard|Schema 版管理標準]] に従います。cli のリポジトリの modeline は相対パス、利用者のリポジトリは公開 URL を使います。公開
       URL の内容は最新の stable であり、古い CLI を使う project ではエディタの表示と CLI の検査がずれることがあります。エディタの表示は補助で、検査の正本は導入済み CLI の schema による
       `validate:schema` などです。開発中に追加したキーはリリースまで VS Code に警告が出ることがあります。schema は next に公開せず、npm のリリースと文書サイトの stable
       の公開を同時に行います。
-    quote: cli のリポジトリの modeline
+    quote: cli のリポジトリの modeline は相対パス
     message: 「cli のリポジトリ」は配布先の読者にはどのリポジトリか分からないため、「SpecDojo 本体リポジトリ」にそろえる必要があります。
     message_ja: 「cli のリポジトリ」は配布先の読者にはどのリポジトリか分からないため、「SpecDojo 本体リポジトリ」にそろえる必要があります。
     cause:
       type: document
 previous_findings:
-  shown: 21
-  restated: 0
+  shown: 11
+  restated: 9
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 0
   total: 4
   unsatisfied:
     DC-001:
       - ARC
     DC-002:
       - QE
+    DC-003:
+      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:command-reference-grade-criteria
 size_metrics:
-  characters: 8371
-  previous_characters: 195696
-  growth_ratio: 0.04
+  characters: 8534
+  previous_characters: 8371
+  growth_ratio: 1.02
   operations_characters: 0
   operations_ratio: 0

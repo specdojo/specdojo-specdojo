@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-10a1-evidence-exclude-generated
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-24T13:19:11Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T16:35:46Z"
+  conclusion: 設定 evidence.exclude で、根拠のハッシュと trace touched から生成物の置き場を除ける。設定しなければ変わらない
   derived_from:
     - PJR-FJVR
   commit_type: feat

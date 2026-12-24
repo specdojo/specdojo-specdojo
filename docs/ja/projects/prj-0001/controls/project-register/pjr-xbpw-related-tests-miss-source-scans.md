@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xbpw-related-tests-miss-source-scans
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-22T14:20:39Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T16:52:17Z"
+  conclusion: 親の検証の関係するテストの選択が、ディレクトリを走査して規則を確かめるテストをコードから見分けて選ぶ
   derived_from:
     - PJR-3WFM
 ---

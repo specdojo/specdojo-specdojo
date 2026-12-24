@@ -52,7 +52,7 @@ cli の feature/v0.20.0-i18n の版を対象にする。
 | 2   | description を英語でも書く                 | DEV          | done | coordinator の skill は反映済み。`specdojo-*` の skill は差分の案まで（反映は No 4）           |
 | 3   | テスト・リファレンスを確かめる             | DEV          | done | 日英の文書と設計書を合わせ、`description` の長さのテストを足した。英語での通しは No 5 に分けた |
 | 4   | 保護された正本へ案を反映し、写しを作り直す | orchestrator | done | indie が 2026-12-24 に承認し、i18n ブランチの commit 5414500 で反映した                        |
-| 5   | 英語での通しを流す                         | orchestrator | open | executor は対話の agent を起動できない。No 4 の後に、対応結果の手順で流す                      |
+| 5   | 英語での通しを流す                         | orchestrator | done | 7 つの手順がすべて期待どおりだった（対応結果）                                                 |
 
 ## 5. 対応結果
 

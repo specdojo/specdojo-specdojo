@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-93pn-fix-exec-locks
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T22:18:29Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T01:12:35Z"
+  conclusion: 監査の指摘 No 4・6・7 を直した。統合のロックに生存確認を付け、自分の stash だけを扱い、hook の失敗を取り合いと取り違えない。生存確認が 1 回の失敗で止まる件は PJR-JQYA で直す
   derived_from:
     - PJR-EWG0
 ---

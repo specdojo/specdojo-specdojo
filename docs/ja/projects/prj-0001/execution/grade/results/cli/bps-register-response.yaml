@@ -4,11 +4,11 @@ document: bps-register-response
 path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bps-register-response.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 90
-graded_at: "2026-12-24T12:13:53.953Z"
+verdict: needs-work
+score: 87
+graded_at: "2026-12-24T23:44:56.229Z"
 graded_by: sonnet-review-executor
-content_hash: 7920c72bc9b226b403c0a2e695019dd8477ba9974017a589fc1bb048668dd0d9
+content_hash: bb6f8a69e962402efd88c9d8335ed57909b3637eb3d712bf46989f566c4931f7
 source_hashes:
   catalog-entry: 600c502881ac412128aab61e1e3879f3a3ade36f27a6dccf8bff581e7e26b032
   deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
@@ -28,15 +28,15 @@ categories:
   business:
     score: 100
   consistency:
-    score: 75
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 75
+    score: 81
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -102,8 +102,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
+  major: 2
   minor: 13
   note: 0
 findings:
@@ -130,13 +130,11 @@ findings:
     rule: vp-po-decision-readiness
     line: 85
     anchor: >-
-      - `U-01` _UNDECIDED_: [[bps-task-completion|タスク完了]] と [[cdfd-uc-register|登録簿系 CDFD]] は人間の完了判断を定める。一方、現行 runner
-      は統合後 review が完了可能と判定し、作業表の不備がなく、runner 実装の変更でない todo・issue を自動 close
-      する（`src/exec/run/register-post-review.ts`、[[specdojo:exec-operation-guide|exec運用ガイド]]
-      2.7）。どの人間の承認をこの経路の根拠とするかはこれらだけでは確定できない。[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]
-      の照合でも、[[cdfd-exec-cycle|実行サイクルの CDFD]] の完了確定（`P-11-02`）が人間の判断と定め、AI Agent に判断させないとしており、実装と食い違う。判断に要る点は、自動 close を
-      `P-11-02` の人間の判断の事前の委任とみなす条件を定めるか、自動 close をやめるかであり、PO が決める。本書は完了判断への引き渡しまでとし、決まるまで自動 close を人間の承認済みとみなす受入判断は留保する。
-    quote: "`U-01` _UNDECIDED_: [[bps-task-completion|タスク完了]]"
+      - `U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は、承認した実行対象項目の対応の実行と、着手・待機・審査提出の状態の変更を
+      [[cdfd-exec-cycle|実行サイクルの CDFD]] に委ねる。本書の `S-02`〜`S-04` はこれに当たり、`P-02` の個別プロセスがない。本書は `S-01`
+      を対応方針決定（`P-02-03`）に対応付け、`S-02`〜`S-04` は CDFD プロセスを対応付けない。`S-02`〜`S-04` を実行サイクルの BPS へ移すか、本書に残して CDFD の委譲と対応付けるかを
+      BA が決める。
+    quote: "`U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は"
     message: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
     message_ja: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
     cause:
@@ -156,7 +154,7 @@ findings:
   - id: F003
     severity: minor
     rule: vp-pm-control-reporting
-    line: 86
+    line: 85
     anchor: >-
       - `U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は、承認した実行対象項目の対応の実行と、着手・待機・審査提出の状態の変更を
       [[cdfd-exec-cycle|実行サイクルの CDFD]] に委ねる。本書の `S-02`〜`S-04` はこれに当たり、`P-02` の個別プロセスがない。本書は `S-01`
@@ -168,6 +166,38 @@ findings:
     cause:
       type: document
   - id: F004
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 13
+    anchor: >-
+      - 対象外: 実作業は `P-07`、品質評価は [[bps-deliverable-evaluation|成果物評価]]（`P-08`）、完了可否は
+      [[bps-task-completion|タスク完了]]（`P-11`）に委ねる。終了済み項目の再開と履歴・識別の復旧は [[bps-register-resume-audit|登録簿・再開・監査・ID復旧]] を参照する。
+    quote: 完了可否は [[bps-task-completion|タスク完了]]（`P-11`）に委ねる
+    message: >-
+      登録項目の完了可否を bps-task-completion に委ねているが、bps-task-completion は対象を Schedule task
+      の経路に限り登録項目の完了を対象外にしているため、cdfd-exec-cycle の「対象別の適用」（P-11-01・P-11-02）と stsd-register-entry への参照に改め、6章の後続処理もそろえる。
+    message_ja: >-
+      登録項目の完了可否を bps-task-completion に委ねているが、bps-task-completion は対象を Schedule task
+      の経路に限り登録項目の完了を対象外にしているため、cdfd-exec-cycle の「対象別の適用」（P-11-01・P-11-02）と stsd-register-entry への参照に改め、6章の後続処理もそろえる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 58
+    anchor: >-
+      | 対応・調査結果   | 人間の審査者、`P-11`   | 要求した作業と実績、検証結果、未解決事項を照合できる | 個票の対応結果、agent 実行時は実行記録も含む |
+      [[bps-task-completion\|タスク完了]] |
+    quote: 人間の審査者、`P-11`
+    message: >-
+      対応・調査結果の受け手を人間の審査者としているが、cdfd-exec-cycle の「対象別の適用」は統合後レビューを有効にした run で runner が todo・issue
+      を自動完了する例外を定めているため、この例外を参照で示す。
+    message_ja: >-
+      対応・調査結果の受け手を人間の審査者としているが、cdfd-exec-cycle の「対象別の適用」は統合後レビューを有効にした run で runner が todo・issue
+      を自動完了する例外を定めているため、この例外を参照で示す。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 52
@@ -183,7 +213,7 @@ findings:
       と照合済みとしているため、解消済みの U-01 への参照を削り、本書に残る対応付けの論点は9章の U-02 を参照する形に直す。
     cause:
       type: document
-  - id: F005
+  - id: F007
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 8
@@ -199,7 +229,7 @@ findings:
       は「（P-02-01）を定義する」としており、cdfd-register の `P-02-01` は登録項目起票なので、どちらが正しいかを確かめてカタログと本書の対応をそろえる。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 17
@@ -214,7 +244,7 @@ findings:
     message_ja: 1.1「復元の根拠」はソースファイル一覧と照合の経緯を述べる作成の記録で、流れの判断に寄与しないため、登録簿の個票（PJR-PBKP など）への参照に置き換えて削る。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 62
@@ -226,7 +256,33 @@ findings:
     message_ja: 6章末の段落の「直接対応では実行していない着手の事実を後から追加せず、個票に実施経路・検証を記録する」は、8章「直接対応」の行（78行）と同じ判断の言い直しなので、どちらか一方にまとめる。
     cause:
       type: document
-  - id: F008
+  - id: F010
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 58
+    anchor: >-
+      | 対応・調査結果   | 人間の審査者、`P-11`   | 要求した作業と実績、検証結果、未解決事項を照合できる | 個票の対応結果、agent 実行時は実行記録も含む |
+      [[bps-task-completion\|タスク完了]] |
+    quote: 要求した作業と実績、検証結果、未解決事項を照合できる
+    message: 出力の後続処理が登録項目の完了を扱わない bps-task-completion を指しており、出力を業務観点で正確に記述するという完了条件（DC-001）を満たさないため、登録項目の完了確定を定める正本への参照に直す。
+    message_ja: 出力の後続処理が登録項目の完了を扱わない bps-task-completion を指しており、出力を業務観点で正確に記述するという完了条件（DC-001）を満たさないため、登録項目の完了確定を定める正本への参照に直す。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 85
+    anchor: >-
+      - `U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は、承認した実行対象項目の対応の実行と、着手・待機・審査提出の状態の変更を
+      [[cdfd-exec-cycle|実行サイクルの CDFD]] に委ねる。本書の `S-02`〜`S-04` はこれに当たり、`P-02` の個別プロセスがない。本書は `S-01`
+      を対応方針決定（`P-02-03`）に対応付け、`S-02`〜`S-04` は CDFD プロセスを対応付けない。`S-02`〜`S-04` を実行サイクルの BPS へ移すか、本書に残して CDFD の委譲と対応付けるかを
+      BA が決める。
+    quote: "`U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は"
+    message: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
+    message_ja: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 17
@@ -241,26 +297,10 @@ findings:
     message_ja: "`src/exec/register.ts` などのソースファイル名を本文に挙げており、rulebook の禁止事項「実装クラス…を記載しません」に抵触するおそれがあるため、運用ガイドなどの文書参照にとどめる。"
     cause:
       type: document
-  - id: F009
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 85
-    anchor: >-
-      - `U-01` _UNDECIDED_: [[bps-task-completion|タスク完了]] と [[cdfd-uc-register|登録簿系 CDFD]] は人間の完了判断を定める。一方、現行 runner
-      は統合後 review が完了可能と判定し、作業表の不備がなく、runner 実装の変更でない todo・issue を自動 close
-      する（`src/exec/run/register-post-review.ts`、[[specdojo:exec-operation-guide|exec運用ガイド]]
-      2.7）。どの人間の承認をこの経路の根拠とするかはこれらだけでは確定できない。[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]
-      の照合でも、[[cdfd-exec-cycle|実行サイクルの CDFD]] の完了確定（`P-11-02`）が人間の判断と定め、AI Agent に判断させないとしており、実装と食い違う。判断に要る点は、自動 close を
-      `P-11-02` の人間の判断の事前の委任とみなす条件を定めるか、自動 close をやめるかであり、PO が決める。本書は完了判断への引き渡しまでとし、決まるまで自動 close を人間の承認済みとみなす受入判断は留保する。
-    quote: "`U-01` _UNDECIDED_: [[bps-task-completion|タスク完了]]"
-    message: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
-    message_ja: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 86
     anchor: >-
       - `U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は、承認した実行対象項目の対応の実行と、着手・待機・審査提出の状態の変更を
       [[cdfd-exec-cycle|実行サイクルの CDFD]] に委ねる。本書の `S-02`〜`S-04` はこれに当たり、`P-02` の個別プロセスがない。本書は `S-01`
@@ -271,7 +311,7 @@ findings:
     message_ja: 9章の本文に「BA が決める」（U-01 では「PO が決める」）と決定の担当を書いているが、rulebook の「未決事項」は決定の担当と期限を登録簿の個票で追い本文に書かないとしているため、担当の記述を個票へ移す。
     cause:
       type: document
-  - id: F011
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 62
@@ -283,7 +323,7 @@ findings:
     message_ja: 「executor」「reporter」「runner」を定義や参照なしで使っており、初見の読者が役割の違いを理解できないため、用語の正本（exec運用ガイドなど）への参照か短い説明を添える。
     cause:
       type: document
-  - id: F012
+  - id: F015
     severity: minor
     rule: vp-ux-user-flow
     line: 8
@@ -299,32 +339,23 @@ findings:
       U-02）」のように参照先を明記する。
     cause:
       type: document
-  - id: F013
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 48
-    anchor: >-
-      | `S-02`      | -（`U-02`）   | 対応者                           | 返却された成果・調査結果、検証記録 |
-      個票へ実施内容、作業行ごとの実績、結論案と未解決事項を反映し、根拠を対応付ける               | 完了した作業と未完了の理由を区別でき、結果の出典を追える | `E-02`         |
-    quote: 作業行ごとの実績、結論案と未解決事項を反映し
-    message: 「作業行」（48・76行）と「作業表」（85行）が同じ対象を指すのか読み取れないため、用語を統一するか関係を明記する。
-    message_ja: 「作業行」（48・76行）と「作業表」（85行）が同じ対象を指すのか読み取れないため、用語を統一するか関係を明記する。
-    cause:
-      type: document
 previous_findings:
-  shown: 12
+  shown: 13
   restated: 12
   dropped: 0
 done_criteria:
-  satisfied: 5
+  satisfied: 4
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
   detail_ref: bps-register-response-grade-criteria
 size_metrics:
-  characters: 4928
+  characters: 4367
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.29
+  sample_ratio: 1.14
   previous_characters: 4928
-  growth_ratio: 1
-  operations_characters: 854
-  operations_ratio: 0.17
+  growth_ratio: 0.89
+  operations_characters: 293
+  operations_ratio: 0.07

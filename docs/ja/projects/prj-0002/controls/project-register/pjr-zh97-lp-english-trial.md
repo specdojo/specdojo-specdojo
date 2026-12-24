@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-zh97-lp-english-trial
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: opus-executor
   registered_at: "2026-12-23T12:55:07Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T13:20:13Z"
+  conclusion: LP の英語版の土台（言語ごとの辞書・英語のページ・言語の切り替え）と、Hero・Problems の英訳を作り、0.20.0 の英語の文書に合わせた。利用者が試訳を確かめた
   derived_from:
     - PJR-Z6NM
 ---
@@ -54,15 +56,15 @@ LP の英語版の土台として、文言を日本語と英語の辞書に分�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                           | 担当                  | 状態 | メモ                                                                  |
-| --- | ---------------------------------------------------------------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------- |
-| 1   | 文言の辞書と、部品・BaseLayout が言語を受け取る仕組みを作る                                    | opus-executor         | done | 対応結果の「実施内容」                                                |
-| 2   | Hero と Problems、ヘッダーとフッター、title と description を英訳する                          | opus-executor         | done | 対応結果の「原文と訳」                                                |
-| 3   | 英語のページと言語の切り替え、alternate のリンクを作る                                         | opus-executor         | done | 対応結果の「実施内容」                                                |
-| 4   | 統合の後に、日本語のページの差分と英語のページの日本語の残りを確かめる                         | specdojo-orchestrator | done | 対応結果の「統合の後の確かめ」。site のドメインは利用者に確かめる     |
-| 5   | 試訳を利用者に見てもらう                                                                       | BA                    | open | 利用者の確認のため、executor は行わない。直す点は次の項目の入力にする |
-| 6   | （2 回目）文書へのリンクを英語の文書へ向け、訳語を直す                                         | opus-executor         | done | 対応結果の「2 回目の実施内容」                                        |
-| 7   | （2 回目）統合の後に、日本語のページの表示が変わらないことと、英語のページのリンク先を確かめる | specdojo-orchestrator | open | 統合の後の作業のため、executor は行わない                             |
+| No  | 作業                                                                                           | 担当                  | 状態 | メモ                                                              |
+| --- | ---------------------------------------------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------- |
+| 1   | 文言の辞書と、部品・BaseLayout が言語を受け取る仕組みを作る                                    | opus-executor         | done | 対応結果の「実施内容」                                            |
+| 2   | Hero と Problems、ヘッダーとフッター、title と description を英訳する                          | opus-executor         | done | 対応結果の「原文と訳」                                            |
+| 3   | 英語のページと言語の切り替え、alternate のリンクを作る                                         | opus-executor         | done | 対応結果の「実施内容」                                            |
+| 4   | 統合の後に、日本語のページの差分と英語のページの日本語の残りを確かめる                         | specdojo-orchestrator | done | 対応結果の「統合の後の確かめ」。site のドメインは利用者に確かめる |
+| 5   | 試訳を利用者に見てもらう                                                                       | BA                    | done | 2026-12-24 に利用者が見て、このままでよいと確かめた               |
+| 6   | （2 回目）文書へのリンクを英語の文書へ向け、訳語を直す                                         | opus-executor         | done | 対応結果の「2 回目の実施内容」                                    |
+| 7   | （2 回目）統合の後に、日本語のページの表示が変わらないことと、英語のページのリンク先を確かめる | specdojo-orchestrator | open | 統合の後の作業のため、executor は行わない                         |
 
 ## 5. 対応結果
 

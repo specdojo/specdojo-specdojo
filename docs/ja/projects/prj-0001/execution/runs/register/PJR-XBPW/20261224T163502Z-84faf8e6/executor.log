@@ -1,0 +1,24 @@
+`related: true` の親の検証が、`src/` や文書のディレクトリを走査して規則を確かめるテストも選ぶようになりました。PJR-3WFMと同じ変更で `git-environment-isolation.test.ts` が選ばれます。
+
+**見分け方**: テストのコードから自動で判定します。ディレクトリを列挙し、実リポジトリを起点にしているテストを「走査」とみなし、その範囲のファイルが変わったときに加えます。走査するテストしか当たらない変更は、今までどおり全件に戻します。
+
+**件数の変化**: PJR-3WFMと同じ変更で、単体は318→322（全447件）、統合は126→127（全138件）です。試した7種類の変更では、増加は全件の6%以下でした。
+
+**検証結果**
+- 再現テスト2件は、組み込む前に落ち、組み込んだ後に通りました。
+- 関係する単体テスト305件、型検査、lint（エラー0件）、整形が通りました。古い翻訳は0件です。
+- 全件のテストは、親の検証での確認待ちです。
+
+**見逃しが残る場合**: 子プロセスの中だけの走査や、`require` を通して呼ぶ関数の走査などは見分けられません。洗い出した検査では `yaml-deliverable-type.test.ts` の1件が該当します。詳細はガイドと個票に書きました。
+
+**変更ファイル**
+- `cli:src/exec/source-scans.ts`（新規）、`cli:src/exec/related-tests.ts`
+- `cli:tests/src/exec/source-scans.test.ts`（新規）、`cli:tests/src/exec/related-tests.test.ts`、`cli:tests/repo/related-tests-selection.test.ts`（新規）
+- `cli:docs/ja/specdojo/guides/exec-config-guide.md` と、その英語版
+- 個票 PJR-XBPW
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`related: true` の親の検証が、ディレクトリを走査して規則を確かめるテストをコードから自動で見分け、走査する範囲の変更で選ぶようにした。PJR-3WFM と同じ変更で `git-environment-isolation.test.ts` が選ばれる。選ばれる件数の増加は、試した 7 種類の変更で全件の 6% 以下。変更ファイルは `cli:src/exec/source-scans.ts`（新規）、`cli:src/exec/related-tests.ts`、`cli:tests/src/exec/source-scans.test.ts`（新規）、`cli:tests/src/exec/related-tests.test.ts`、`cli:tests/repo/related-tests-selection.test.ts`（新規）、`cli:docs/ja/specdojo/guides/exec-config-guide.md`、`cli:docs/en/specdojo/guides/exec-config-guide.md`、個票 PJR-XBPW。","handoff":["保護された設定の変更の案（反映は利用者の判断）: `.specdojo/exec-defaults.yaml` の `cli` の `test-docs` は `paths` に `docs/en/specdojo/**` が無く、英語の文書だけを変えた run では `translations.test.ts` が流れない。`paths` に `docs/en/specdojo/**` を足す。`english-docs-japanese.test.ts` は `vitest.docs.config.ts` の一覧にも無いため、流すなら一覧にも足す。","見逃しうる場合: 子プロセスのコマンドやツールの中だけの走査、読み込んだ関数がさらに別のモジュールに任せる走査、`require` や別名を通して呼ぶ関数の走査、範囲の一部だけがコードに書かれた走査。洗い出した検査では `tests/packages/docs-lint/yaml-deliverable-type.test.ts` が該当し選ばれないが、`docs/ja/specdojo/**` の変更では `test-docs` が流す。残りは夜間とリリース前の全件のテストで見つける。","CHANGELOG の文案（区分: 修正）: 親の検証の `related: true` が、`src/` や文書のディレクトリを走査して規則を確かめるテストを選ばず、違反を見逃すことがあった問題を直した。走査する範囲のファイルを変えると選ばれ、選んだ理由は evidence の `test_selection` に残る（PJR-XBPW）。","全件のテストは親の検証で、`docs:build` は統合の後にオーケストレーターが確かめる。","作業用の `tmp/xbpw/scan.mjs`（未使用、commit の対象外）は、削除の権限が無く project の worktree に残っている。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-xbpw-related-tests-miss-source-scans.md","status":"passed","summary":"個票の整形に差分なし。変更した cli の 7 ファイルも別に確認し、差分なし"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-xbpw-related-tests-miss-source-scans.md","status":"passed","summary":"個票に指摘なし。日英の `exec-config-guide.md` も別に確認し、指摘なし"},{"command":"npx tsc -p ../cli/tsconfig.test.json --noEmit","status":"passed","summary":"型エラーなし"},{"command":"npm --prefix ../cli run dev -- index stale-translations","status":"passed","summary":"翻訳 466 件、古い翻訳 0 件"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。警告は今回変えていないカタログと sample に対するもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリに script が無い","reason":"project の `package.json` に `validate:history-links` script が無い（実行して Missing script を確認）。個票に Markdown リンクは書いていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

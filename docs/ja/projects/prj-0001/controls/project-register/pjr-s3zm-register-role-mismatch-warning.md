@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-s3zm-register-role-mismatch-warning
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-22T23:18:19Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T20:28:01Z"
+  conclusion: question と decision を decided にする記帳で、--by の主体が担当のロールを持たないときに警告する。記帳は止めない
   derived_from:
     - prj-0002:PJR-BQAT
 ---

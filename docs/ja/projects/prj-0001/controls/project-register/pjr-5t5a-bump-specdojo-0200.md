@@ -56,6 +56,10 @@ specdojo:
 - `lint:md`・`lint:fm`・`exec validate`・文書サイトの組み立て（projects の範囲）が通った。`doctor` で足りない前提は無い。
 - `npm audit` の指摘は 18 件（critical 1 件は vitepress の `vite`）で、上げる前と同じである。
 
+### 訂正（2026-12-24）
+
+「`doctor` は配布元が変わったことを知らせ続ける」と書いたのは誤りである。取り込んだ後の本体の `develop` では、`doctor` も `update --files-only` も差分を示さない。0.19.2 から 0.20.0 の間で、`devcontainer.json` の雛形と、その中身を作るコードの違いは見つからなかった。通知は確認用の worktree だけで出たもので、フォルダの名前が違うためと考えられる（未確認）。残す理由の記録し直しは要らない。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

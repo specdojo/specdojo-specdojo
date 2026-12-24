@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-PXTA
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-PXTA/20261224T011755Z-9e979949/plan.md
   started_at: "2026-12-24T01:18:08.069Z"
-  completed_at: "2026-12-24T01:20:11.346Z"
+  completed_at: "2026-12-24T01:23:24.707Z"
   agent: opus-executor
-  block_reason: "executor reported incomplete: 試行を始める前に止めた。executor が PJR-PXTA の個票と同時に、突き合わせの段が済むまで読まないと定められた PJR-9NRN の個票を読み、1 回目の漏れと食い違いの具体例を知ったため、続けても比較が成り立たない。台帳・9 件・比較は未作成で、変更は PJR-PXTA の個票の対応結果（中断の記録）だけ。"
 ---
 
 # Edit Result

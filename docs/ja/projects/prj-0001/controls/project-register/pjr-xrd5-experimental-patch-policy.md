@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xrd5-experimental-patch-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-19T04:38:03Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T20:33:57Z"
+  conclusion: 変更をどの版で出すかの分け方を、コマンドリファレンスの安定度の区分に書いた
 ---
 
 # PJR-XRD5 experimental の変更をどの版で出すかを安定度の区分に書く

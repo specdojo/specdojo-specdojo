@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-mk71-fix-first-run
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-23T22:17:38Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T00:35:05Z"
+  conclusion: 対話の init が最初に言語を聞くようにし、init の後の起動・project の追加・流し直し・.gitattributes の順番の不具合を直した
   derived_from:
     - PJR-B2GB
 ---

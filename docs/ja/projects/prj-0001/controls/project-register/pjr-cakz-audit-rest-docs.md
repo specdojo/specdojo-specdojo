@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cakz-audit-rest-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T22:21:44Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-24T00:12:32Z"
+  conclusion: 監査の指摘 No 6・16・17・19 を直した。No 13 は設計どおりのため直さない。No 9（サイトの HTML と script の扱い）は選択肢とお勧めを書き、indie の判断を待つ
   derived_from:
     - PJR-FJVR
 ---

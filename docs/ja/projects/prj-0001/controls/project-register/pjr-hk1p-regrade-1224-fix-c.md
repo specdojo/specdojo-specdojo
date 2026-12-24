@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-hk1p-regrade-1224-fix-c
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-23T22:51:16Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-24T00:22:35Z"
+  conclusion: 12 文書の major を仕分け、当たっているものを 11 文書で直した。採点し直しで 8 件が合格し、残る 3 件は indie の判断待ち（J-02・J-04・J-05）である
   derived_from:
     - PJR-TZA8
 ---

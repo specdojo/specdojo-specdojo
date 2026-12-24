@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:cbt-contracts-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-contracts-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 93
-graded_at: "2026-12-17T19:58:28.829Z"
-graded_by: opus-review-executor
+verdict: needs-work
+score: 91
+graded_at: "2026-12-24T13:45:23.446Z"
+graded_by: sonnet-review-executor
 content_hash: 2c5705545236816c68fd9295cdf10f322caa9a61ee5d12959ee4063450278263
+source_hashes:
+  catalog-entry: b6ae22df6721c38173699f14281253a5edb789ff2fa51547a699926d94cb8548
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:cbt-policy-sample: 1313d03c1647e7e7b6a982e546a087240395317978009b719c3a0c94e5d4012f
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 4d52ee4ae22094bb7d89edda5c81d71ed38cef78412e3fd4b14cfd059f4ce0ae
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,6 +27,8 @@ categories:
     score: 100
   business:
     score: 100
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
@@ -25,8 +36,6 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 83
-  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,24 +116,76 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 18
-  note: 2
+  major: 1
+  minor: 20
+  note: 1
 findings:
   - id: F001
-    severity: note
-    rule: vp-arc-conciseness
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 59
+    anchor: >-
+      | 印刷の引数の渡し方         | 相手         | 構文     | [[specdojo:ifx-cmd-sample\|印刷仕様]]
+      `files.inputs`                               | 入力ファイルの渡し方が仕様に合う                                | 相手の契約のテスト |
+      `tests/contract/receipt-print/`                   |
+    quote: 入力ファイルの渡し方が仕様に合う
+    message: >-
+      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
+      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
+    message_ja: >-
+      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
+      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 64
+    anchor: >-
+      | 印刷の 1 回の起動の長さ    | 相手         | 同期     | [[specdojo:ifx-cmd-sample\|印刷仕様]]
+      `execution.timeout_seconds`                  | 上限の秒数以内に終了コードを返す                                | 相手の契約のテスト |
+      `tests/contract/receipt-print/`                   |
+    quote: 上限の秒数以内に終了コードを返す
+    message: >-
+      execution.timeout_seconds は呼び出しの上限時間であり、error_handling.timeout_action
+      は上限で呼び出し元が子プロセスと子孫を終了する責務を定めている。「上限の秒数以内に終了コードを返す」という相手の保証は正本にないため、強制終了時も通常の終了コードが返る前提を置かず、時間上限の契約と呼び出し元の終了処理に整合する表現へ直す。
+    message_ja: >-
+      execution.timeout_seconds は呼び出しの上限時間であり、error_handling.timeout_action
+      は上限で呼び出し元が子プロセスと子孫を終了する責務を定めている。「上限の秒数以内に終了コードを返す」という相手の保証は正本にないため、強制終了時も通常の終了コードが返る前提を置かず、時間上限の契約と呼び出し元の終了処理に整合する表現へ直す。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 71
+    anchor: >-
+      | 在庫不足の購入             | 自分         | 振る舞い | [[specdojo:bac-sample\|BAC]] `BAC-02` | 期待結果がすべて成り立つ | シナリオの契約のテスト |
+      `tests/scenario/bac-02.test.ts` |
+    quote: 在庫不足の購入
+    message: >-
+      テスト方針（specdojo:cbt-policy-sample）の「段と関門」は在庫引当を自分の契約のテスト（`tests/unit/`・`tests/integration/`）で確かめるとしているが、本一覧には在庫引当の行が自分の契約のテストの段になく、BAC-02
+      のシナリオの行だけである。行を足すか、方針側の段の記述と対応を合わせる。
+    message_ja: >-
+      テスト方針（specdojo:cbt-policy-sample）の「段と関門」は在庫引当を自分の契約のテスト（`tests/unit/`・`tests/integration/`）で確かめるとしているが、本一覧には在庫引当の行が自分の契約のテストの段になく、BAC-02
+      のシナリオの行だけである。行を足すか、方針側の段の記述と対応を合わせる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-done-criteria
     line: 1
     anchor: "# 駄菓子屋きぬや 販売管理 CLI 契約一覧"
-    message: >-
-      大きさの指標: 本文が前回の grade の時点（4,993 字）から 1.56 倍（7,797 字）に増え、上限（minor 1.3 倍・major 1.8
-      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が前回の grade の時点（4,993 字）から 1.56 倍（7,797 字）に増え、上限（minor 1.3 倍・major 1.8
-      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
-  - id: F002
+    quote: 駄菓子屋きぬや 販売管理 CLI 契約一覧
+    message: 完了条件 DC-007 は grade の数え方で 5,000 字以内を求めるが、本文は 7,797 字で超えている。判断に要る情報を残して字数を収めるか、完了条件の上限を見直す必要がある。
+    message_ja: 完了条件 DC-007 は grade の数え方で 5,000 字以内を求めるが、本文は 7,797 字で超えている。判断に要る情報を残して字数を収めるか、完了条件の上限を見直す必要がある。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 79
@@ -133,7 +200,9 @@ findings:
     message_ja: >-
       「会計確定の取りこぼし」は件数一致だけを確かめる表現だが、正本の SAC-PERF-02
       は取引番号の一致と欠落・重複がないことを合格条件としている。件数だけでは欠落と重複が相殺された結果も合格になるため、正本の判定方法に従って取引単位の欠落・重複がないことを確かめる要約に直す。
-  - id: F003
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-qe-verifiability
     line: 78
@@ -148,7 +217,9 @@ findings:
     message_ja: >-
       SAC-PERF-01 は P95 の基準達成に加えて、同じ試行の P99 が試験レポートに記録されていることも判定条件としている。この行の要約は P95 だけなので、P99 の記録がない結果も合格と読める。P99
       の記録確認を要約に含めるか、別の契約行として示す。
-  - id: F004
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 61
@@ -165,7 +236,9 @@ findings:
       印刷コマンド連携仕様の error_handling.retry と malformed_output_action にある、送信前ビジーだけを上限付きで自動再試行する契約、および結果 JSON
       の欠落・解析失敗・対象不一致などを結果不明として自動再試行しない契約に対応する保証の行がない。結果 JSON の構造や exit 0
       の前提の行では呼び出し元の処理を確認できないため、それぞれの行を足すか、載せない理由をメモに書く。
-  - id: F005
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 45
@@ -180,7 +253,9 @@ findings:
     message_ja: >-
       売上登録 API createSale の 401・403 には、店舗端末が送り直さず開発担当の確認へ引き渡す約束があるが、対応する保証の行も載せない理由もない。「売上登録の要求・応答」は schema
       の確認なので代替にならない。認証・認可失敗時の処理を確かめる行を足すか、除外理由をメモに書く。
-  - id: F006
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 41
@@ -194,21 +269,25 @@ findings:
     message_ja: >-
       売上登録 API createSale の 201・409 が定める sale_id の保存と、400 が定める details.field に従った入力訂正に対応する自分の契約の行も除外理由もない。受付の通知、応答
       schema、未登録商品の応答の行ではこれらの処理を確認できないため、保存と入力訂正の契約を行にするか、載せない理由をメモに書く。
-  - id: F007
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 35
     anchor: >-
       | 販売実績の控え   | 自分         | 構文 | [[specdojo:clis-sample\|CLI 仕様]]「出力情報」           | 会計確定で作る控えが
       `kinuya-sales-record-schema` に合う | 自分の契約のテスト | `tests/unit/sales-record/`      |
-    quote: 会計確定で作る控えが `kinuya-sales-record-schema` に合う
+    quote: 会計確定で作る控えが
     message: >-
       CLI 仕様の「出力情報」と「代表的な表示と利用者の次の手」にある、取引セッションを保存してから成功を通知する契約と、保存失敗時に成功を通知せず反映状態を保持する契約に対応する行も除外理由もない。終了コードと販売実績の
       schema の確認では状態保存や通知順序を確認できないため、該当する自分の契約を追加するか、除外理由をメモに書く。
     message_ja: >-
       CLI 仕様の「出力情報」と「代表的な表示と利用者の次の手」にある、取引セッションを保存してから成功を通知する契約と、保存失敗時に成功を通知せず反映状態を保持する契約に対応する行も除外理由もない。終了コードと販売実績の
       schema の確認では状態保存や通知順序を確認できないため、該当する自分の契約を追加するか、除外理由をメモに書く。
-  - id: F008
+    cause:
+      type: document
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 44
@@ -222,7 +301,9 @@ findings:
     message_ja: >-
       createSale の 500 は、自動再送の禁止に加え、本部受付とローカル記録を照合し、未受付と確認できた場合だけ同じ取引 ID
       で再送する条件を定めている。「結果不明の再送」は自動再送の禁止だけで、手動操作でも未確認の再送を防ぐ契約を確認できない。照合後の再送条件に対応する行を追加するか、載せない理由をメモに書く。
-  - id: F009
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 55
@@ -236,7 +317,9 @@ findings:
     message_ja: >-
       印刷仕様の execution.idempotency.condition
       は、結果不明時の紙面・プリンタ状態の確認と、保存済みレシートだけを使った手動再印刷を定めている。この行は会計維持と売上再送の禁止だけで、再印刷の前提と入力の制限を確認できない。対応する契約行を追加するか、除外理由をメモに書く。
-  - id: F010
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 61
@@ -244,14 +327,16 @@ findings:
       | 印字完了の報告             | 相手         | 振る舞い | [[specdojo:ifx-cmd-sample\|印刷仕様]] `exit_codes` の
       `0`                          | exit 0 の結果 JSON が、対象の取引の印字完了を示す               | 相手の契約のテスト |
       `tests/contract/receipt-print/`                   |
-    quote: exit 0 の結果 JSON が、対象の取引の印字完了を示す
+    quote: 印字完了の報告
     message: >-
       印刷仕様には、入力不正の exit 2、OS 権限不足の exit 5、送信前ビジーと識別できない exit
       1・未定義の非ゼロ終了について、それぞれ再試行の停止と確認先が定められている。現在の行は正常終了と用紙切れの報告に限られ、これらの失敗分類と呼び出し元の処理を確認できない。対応行を追加するか、載せない理由をメモに書く。
     message_ja: >-
       印刷仕様には、入力不正の exit 2、OS 権限不足の exit 5、送信前ビジーと識別できない exit
       1・未定義の非ゼロ終了について、それぞれ再試行の停止と確認先が定められている。現在の行は正常終了と用紙切れの報告に限られ、これらの失敗分類と呼び出し元の処理を確認できない。対応行を追加するか、載せない理由をメモに書く。
-  - id: F011
+    cause:
+      type: document
+  - id: F014
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 59
@@ -259,14 +344,16 @@ findings:
       | 印刷の引数の渡し方         | 相手         | 構文     | [[specdojo:ifx-cmd-sample\|印刷仕様]]
       `files.inputs`                               | 入力ファイルの渡し方が仕様に合う                                | 相手の契約のテスト |
       `tests/contract/receipt-print/`                   |
-    quote: 入力ファイルの渡し方が仕様に合う
+    quote: 印刷の引数の渡し方
     message: >-
       印刷仕様の command.shell、streams.stdin、execution.working_directory、files.inputs には、shell を使わない起動、stdin
       の閉鎖、入力パスの範囲、入力ファイルを変更・削除しない契約があるが、対応行も除外理由もない。「印刷の引数の渡し方」だけではこれらの実行・ファイル保護の条件を確認できないため、契約ごとに行を追加するか、載せない理由をメモに書く。
     message_ja: >-
       印刷仕様の command.shell、streams.stdin、execution.working_directory、files.inputs には、shell を使わない起動、stdin
       の閉鎖、入力パスの範囲、入力ファイルを変更・削除しない契約があるが、対応行も除外理由もない。「印刷の引数の渡し方」だけではこれらの実行・ファイル保護の条件を確認できないため、契約ごとに行を追加するか、載せない理由をメモに書く。
-  - id: F012
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 60
@@ -281,7 +368,9 @@ findings:
     message_ja: >-
       印刷仕様の authentication.log_policy は、レシート本文を実行記録へ転記せず、取引番号・終了コード・印字結果・診断を残す契約を定めているが、対応行も除外理由もない。結果 JSON
       の構造確認ではログの内容を確認できないため、実行記録の契約行を追加するか、載せない理由をメモに書く。
-  - id: F013
+    cause:
+      type: document
+  - id: F016
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 33
@@ -295,7 +384,9 @@ findings:
     message_ja: >-
       CLI
       仕様の「入力情報」と「代表的な表示と利用者の次の手」にある、商品マスタ取得失敗時の明細追加禁止、預かり金不足・不正時の再入力と本部への送信禁止、確定後の取消拒否について、対応行も除外理由もない。終了コードの確認だけでは状態変更や送信の抑止を確認できないため、それぞれの契約行を追加するか、載せない理由をメモに書く。
-  - id: F014
+    cause:
+      type: document
+  - id: F017
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 112
@@ -309,7 +400,9 @@ findings:
     message_ja: >-
       結果不明のときの受付照会が未決である影響を受ける行を「本部の受付の確認」としているが、その行は 201・409 を受けた会計の通知を確かめるもので、照会の有無では変わらない。照会の操作が決まると見直しが要るのは 500
       と応答の欠落を扱う「結果不明の保持」と「結果不明の再送」なので、影響する行をこの2行に直す。
-  - id: F015
+    cause:
+      type: document
+  - id: F018
     severity: note
     rule: vp-qe-omissions-consistency
     line: 115
@@ -323,54 +416,11 @@ findings:
     message_ja: >-
       操作性要件については対象画面と CLI の違いを仮定として書いているが、SAC-PERF-01・SAC-PERF-02 も店頭タブレットからの操作を前提としており、同じ読み替えの説明がない。SAC の試行を店舗端末の CLI
       で行う仮定も並べて書くと、母集団に入れた根拠が分かる。
-  - id: F016
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 59
-    anchor: >-
-      | 印刷の引数の渡し方         | 相手         | 構文     | [[specdojo:ifx-cmd-sample\|印刷仕様]]
-      `files.inputs`                               | 入力ファイルの渡し方が仕様に合う                                | 相手の契約のテスト |
-      `tests/contract/receipt-print/`                   |
-    quote: 入力ファイルの渡し方が仕様に合う
-    message: >-
-      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
-      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
-    message_ja: >-
-      「印刷の引数の渡し方」の正本に指定した files.inputs は入力ファイルのパス・形式・内容を説明する箇所で、入力パスの渡し方は command.reference が receipt-print-reference v1
-      の「ファイル印刷」へ委譲している。行から引数の契約へたどれるよう、正本を command.reference とその参照先に合わせる。
-  - id: F017
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 64
-    anchor: >-
-      | 印刷の 1 回の起動の長さ    | 相手         | 同期     | [[specdojo:ifx-cmd-sample\|印刷仕様]]
-      `execution.timeout_seconds`                  | 上限の秒数以内に終了コードを返す                                | 相手の契約のテスト |
-      `tests/contract/receipt-print/`                   |
-    quote: 上限の秒数以内に終了コードを返す
-    message: >-
-      execution.timeout_seconds は呼び出しの上限時間であり、error_handling.timeout_action
-      は上限で呼び出し元が子プロセスと子孫を終了する責務を定めている。「上限の秒数以内に終了コードを返す」という相手の保証は正本にないため、強制終了時も通常の終了コードが返る前提を置かず、時間上限の契約と呼び出し元の終了処理に整合する表現へ直す。
-    message_ja: >-
-      execution.timeout_seconds は呼び出しの上限時間であり、error_handling.timeout_action
-      は上限で呼び出し元が子プロセスと子孫を終了する責務を定めている。「上限の秒数以内に終了コードを返す」という相手の保証は正本にないため、強制終了時も通常の終了コードが返る前提を置かず、時間上限の契約と呼び出し元の終了処理に整合する表現へ直す。
-  - id: F018
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 46
-    anchor: >-
-      | 商品マスタの取得の要求・応答 | 相手         | 構文     | `ifx-api-kinuya-products.yaml`（箇所は _UNDECIDED_）               |
-      要求と応答が、仕様の schema に合う                                        | 相手の契約のテスト | `tests/contract/hq-products/`         
-      |
-    quote: "`tests/contract/hq-products/`"
-    message: >-
-      商品マスタ取得の正本 ifx-api-kinuya-products.yaml は本文74行で未同梱とされているが、rulebook
-      が行への掲載を認める例外は「正本の文書はあるが箇所が未確定」の場合である。正本自体が未同梱の契約行はいったん外し、仕様が用意されるまでの追加予定と扱いをメモに残す。
-    message_ja: >-
-      商品マスタ取得の正本 ifx-api-kinuya-products.yaml は本文74行で未同梱とされているが、rulebook
-      が行への掲載を認める例外は「正本の文書はあるが箇所が未確定」の場合である。正本自体が未同梱の契約行はいったん外し、仕様が用意されるまでの追加予定と扱いをメモに残す。
+    cause:
+      type: document
   - id: F019
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 63
     anchor: >-
       | 印刷の同時起動             | 相手         | 同期     | [[specdojo:ifx-cmd-sample\|印刷仕様]]
@@ -383,23 +433,67 @@ findings:
     message_ja: >-
       execution.max_parallel
       は店舗端末全体で同時起動を制限する条件だが、この行は「相手の契約のテスト」で相手が上限を守ることを確かめる形になっている。連携仕様には相手が多重起動を拒否する保証はないため、呼び出し元が起動数を制御する自分の契約として確認できるよう整理し、テスト方針側の分類との対応も合わせる。
+    cause:
+      type: document
   - id: F020
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-qe-omissions-consistency
     line: 70
     anchor: >-
       | 現金販売の確定と記録の照合 | 自分         | 振る舞い | [[specdojo:bac-sample\|BAC]] `BAC-01` | 期待結果がすべて成り立つ | シナリオの契約のテスト |
       `tests/scenario/bac-01.test.ts` |
-    quote: 現金販売の確定と記録の照合
+    quote: tests/scenario/bac-01.test.ts
     message: >-
       BAC-01・02・03 の判定方法には、家族利用者代表が店番交代時に引き継ぎ内容を説明して確認する条件があるが、一覧は全期待結果の確認先を .test.ts だけにしている。rulebook
       の「一部の条件だけを人が確かめるときは、その条件を別の契約の行に分ける」に従い、人が確認する条件を分離して記録ファイルを示し、テスト方針との対応も合わせる。
     message_ja: >-
       BAC-01・02・03 の判定方法には、家族利用者代表が店番交代時に引き継ぎ内容を説明して確認する条件があるが、一覧は全期待結果の確認先を .test.ts だけにしている。rulebook
       の「一部の条件だけを人が確かめるときは、その条件を別の契約の行に分ける」に従い、人が確認する条件を分離して記録ファイルを示し、テスト方針との対応も合わせる。
+    cause:
+      type: document
+  - id: F021
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 23
+    anchor: >-
+      | [[specdojo:nfr-usability-sample\|操作性要件]]               |
+      `nfr-usb-005`、`nfr-usb-006`                                                                                          
+      | 外す   | 対象画面のエラー表示と操作の数で測り、本 CLI は画面を持たない             |
+    quote: 本 CLI は画面を持たない
+    message: >-
+      `nfr-usb-005`・`nfr-usb-006` は対象画面がないことを理由に外しているが、同じ対象画面を前提とする `nfr-usb-001`・`nfr-usb-004` は CLI
+      の会計に読み替えて母集団に入れている。CLI にもエラー表示と `sales cancel` の取消があるため、読み替えて当てるか、当てられない理由を指標ごとに示す。
+    message_ja: >-
+      `nfr-usb-005`・`nfr-usb-006` は対象画面がないことを理由に外しているが、同じ対象画面を前提とする `nfr-usb-001`・`nfr-usb-004` は CLI
+      の会計に読み替えて母集団に入れている。CLI にもエラー表示と `sales cancel` の取消があるため、読み替えて当てるか、当てられない理由を指標ごとに示す。
+    cause:
+      type: document
+  - id: F022
+    severity: major
+    rule: vp-qe-config-validity
+    line: 114
+    anchor: >-
+      | _ASSUMPTION_: 会計確定の応答の合格基準は仮置き                      | 会計確定の応答時間                     | SAC の仮置きの基準で判定する。決まったら SAC
+      を直し、行は変えない                                                              |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 19
+  restated: 18
+  dropped: 0
+done_criteria:
+  satisfied: 8
+  total: 9
+  unsatisfied:
+    DC-007:
+      - ARC
+  detail_ref: specdojo:cbt-contracts-sample-grade-criteria
 size_metrics:
   characters: 7797
-  previous_characters: 4993
-  growth_ratio: 1.56
+  sample: specdojo:cbt-contracts-sample
+  sample_characters: 7797
+  sample_ratio: 1
+  previous_characters: 7797
+  growth_ratio: 1
   operations_characters: 391
   operations_ratio: 0.05

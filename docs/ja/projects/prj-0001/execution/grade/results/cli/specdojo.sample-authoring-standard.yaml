@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:sample-authoring-standard
 path: ../specdojo-cli/docs/ja/specdojo/standards/sample-authoring-standard.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 86
-graded_at: "2026-12-21T22:02:41.422Z"
-graded_by: sol-review-executor
+score: 89
+graded_at: "2026-12-24T13:51:50.054Z"
+graded_by: sonnet-review-executor
 content_hash: f5a778dd9f89a844d63bd738ce52bfb1ae2d9ad563021a9fa8bf4a39748cfbeb
+source_hashes:
+  authoring-standard: 75fb19bf668786ce6c569d5f5807ca760aebbd785a70ea3300a3c7b629070a9c
+  catalog-entry: 374fa16aeed737f1e268d792100f07973adcd24597f404314f83576070e752d0
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:standard-authoring-standard: 75fb19bf668786ce6c569d5f5807ca760aebbd785a70ea3300a3c7b629070a9c
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +27,16 @@ categories:
     score: 100
   business:
     score: 92
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 88
   implementation:
     score: 88
   quality:
-    score: 75
-  consistency:
-    score: 75
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 3
     score: 75
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,10 +116,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -119,7 +137,25 @@ findings:
     message_ja: >-
       適用範囲は `samples/＜authority＞/` の利用者作成 sample も含むのに、共通の業務文脈以外の題材を例外なく禁じている。kata-guide が例示する `edu-scratch`
       の授業スライドのような独自題材の sample に、駄菓子屋の文脈と人物台帳を適用するのか判断できないため、共通サンプル文脈の適用対象（同梱の sample に限るか）を明記する。
+    cause:
+      type: document
   - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 103
+    anchor: "- Markdown の場合、Frontmatter を先頭に置き、H1 はファイル内で 1 つだけとする。"
+    quote: H1 はファイル内で 1 つだけとする。
+    message: >-
+      本書は authority 配下を含むすべての Markdown sample に「H1 はファイル内で 1 つだけ」（102行）と `##` 始まりの連番見出し（108行）を求める。一方
+      `specdojo:kata-guide` の `Slidev の kata を検証する` は、`samples/**/*-slidev-sample.md` でスライドごとの H1 と見出しレベルを許し `MD025`
+      などを外すと定めており、両者が相反する。Slidev の sample を見出し規則の例外とし、同ガイドへの参照を添える。
+    message_ja: >-
+      本書は authority 配下を含むすべての Markdown sample に「H1 はファイル内で 1 つだけ」（102行）と `##` 始まりの連番見出し（108行）を求める。一方
+      `specdojo:kata-guide` の `Slidev の kata を検証する` は、`samples/**/*-slidev-sample.md` でスライドごとの H1 と見出しレベルを許し `MD025`
+      などを外すと定めており、両者が相反する。Slidev の sample を見出し規則の例外とし、同ガイドへの参照を添える。
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 101
@@ -131,19 +167,23 @@ findings:
     message_ja: >-
       「`target_format` が未記載の場合は markdown を対象とみなす。」は `specdojo:rulebook-authoring-standard` の `Frontmatter 規約`
       にある同じ文の再掲である。削って99行の `target_format` に同章への参照を添えても、判断情報は失われない。
-  - id: F003
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-dev-change-impact
     line: 147
     anchor: "- `共通サンプル文脈` が更新された場合は、関連する既存 sample、`.github/instructions/sample.instructions.md` との整合を確認する。"
-    quote: "`共通サンプル文脈` が更新された場合は、"
+    quote: 関連する既存 sample、`.github/instructions/sample.instructions.md` との整合を確認する。
     message: >-
       `共通サンプル文脈` を更新したときの確認先が既存 sample と `sample.instructions.md` だけで、人物名と物語の背景を本文に持つ
       `specdojo:needs-to-implementation-philosophy` が漏れている。89行で人物名の管理先に挙げた文書なので、人物や背景の変更が取り残されないよう確認先に加える。
     message_ja: >-
       `共通サンプル文脈` を更新したときの確認先が既存 sample と `sample.instructions.md` だけで、人物名と物語の背景を本文に持つ
       `specdojo:needs-to-implementation-philosophy` が漏れている。89行で人物名の管理先に挙げた文書なので、人物や背景の変更が取り残されないよう確認先に加える。
-  - id: F004
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-dev-testability
     line: 149
@@ -158,7 +198,23 @@ findings:
     message_ja: >-
       YAML の確認を `npm run validate:schema:yaml` の実行だけで案内しているが、`specdojo:ifx-api-rulebook` の「未決事項と検証」は OpenAPI の構造を
       SpecDojo の schema で検証せず、対応する検証器で確認するよう定めている。外部標準形式を含む sample の確認が抜けないよう、対応 rulebook が指定する検証も行うことを追記する。
-  - id: F005
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 103
+    anchor: "- Markdown の場合、Frontmatter を先頭に置き、H1 はファイル内で 1 つだけとする。"
+    quote: Frontmatter を先頭に置き、H1 はファイル内で 1 つだけとする。
+    message: >-
+      完了条件 DC-002 が未充足で、H1 を1つに限る規則が `specdojo:kata-guide` の Slidev sample の扱いと食い違ったまま、例外も未充足の記録も本文にないため、Slidev の sample
+      を例外として明記する。
+    message_ja: >-
+      完了条件 DC-002 が未充足で、H1 を1つに限る規則が `specdojo:kata-guide` の Slidev sample の扱いと食い違ったまま、例外も未充足の記録も本文にないため、Slidev の sample
+      を例外として明記する。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 110
@@ -170,38 +226,28 @@ findings:
     message_ja: >-
       任意章を含める条件の「完成例として理解を助ける場合に限り」は、書き手ごとに判断が分かれて合否を決められない。たとえば「対応 rulebook
       が任意章を置く条件を定め、題材がその条件に当てはまる場合」のように、確かめられる条件で書く。
-  - id: F006
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 103
     anchor: "- Markdown の場合、Frontmatter を先頭に置き、H1 はファイル内で 1 つだけとする。"
-    quote: H1 はファイル内で 1 つだけとする。
+    quote: Frontmatter を先頭に置き、H1 はファイル内で 1 つだけとする。
     message: >-
       前回 major とした存在しない章への参照と3章にわたる規則の重複は解消し、残りは局所的なため minor とする。DC-002 は H1 と見出しの規則が `specdojo:kata-guide` の Slidev
       sample の扱いと食い違う点、DC-004 は100行の `target_format` 未記載時の扱いが rulebook 記述標準の再掲である点を直す。
     message_ja: >-
       前回 major とした存在しない章への参照と3章にわたる規則の重複は解消し、残りは局所的なため minor とする。DC-002 は H1 と見出しの規則が `specdojo:kata-guide` の Slidev
       sample の扱いと食い違う点、DC-004 は100行の `target_format` 未記載時の扱いが rulebook 記述標準の再掲である点を直す。
-  - id: F007
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 103
-    anchor: "- Markdown の場合、Frontmatter を先頭に置き、H1 はファイル内で 1 つだけとする。"
-    quote: H1 はファイル内で 1 つだけとする。
-    message: >-
-      本書は authority 配下を含むすべての Markdown sample に「H1 はファイル内で 1 つだけ」（102行）と `##` 始まりの連番見出し（108行）を求める。一方
-      `specdojo:kata-guide` の `Slidev の kata を検証する` は、`samples/**/*-slidev-sample.md` でスライドごとの H1 と見出しレベルを許し `MD025`
-      などを外すと定めており、両者が相反する。Slidev の sample を見出し規則の例外とし、同ガイドへの参照を添える。
-    message_ja: >-
-      本書は authority 配下を含むすべての Markdown sample に「H1 はファイル内で 1 つだけ」（102行）と `##` 始まりの連番見出し（108行）を求める。一方
-      `specdojo:kata-guide` の `Slidev の kata を検証する` は、`samples/**/*-slidev-sample.md` でスライドごとの H1 と見出しレベルを許し `MD025`
-      などを外すと定めており、両者が相反する。Slidev の sample を見出し規則の例外とし、同ガイドへの参照を添える。
-  - id: F008
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 12
     anchor: "- Frontmatter 規約の正本: [document-metadata-standard.md](document-metadata-standard.md)"
-    quote: "[document-metadata-standard.md](document-metadata-standard.md)"
+    quote: "Frontmatter 規約の正本: [document-metadata-standard.md]"
     message: >-
       他文書の参照は `[[specdojo:...|表示名]]` 形式で統一しているのに、12行の Frontmatter 規約の正本と95行の人物区分の参照だけがファイル名表示の Markdown
       リンク（`document-metadata-standard.md`・`people-and-organization-definition-standard.md`）になっている。読み手が文書名で認識できるよう、`[[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]`
@@ -210,13 +256,26 @@ findings:
       他文書の参照は `[[specdojo:...|表示名]]` 形式で統一しているのに、12行の Frontmatter 規約の正本と95行の人物区分の参照だけがファイル名表示の Markdown
       リンク（`document-metadata-standard.md`・`people-and-organization-definition-standard.md`）になっている。読み手が文書名で認識できるよう、`[[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]`
       などの wikilink に揃える。
+    cause:
+      type: document
 previous_findings:
-  shown: 7
-  restated: 7
+  shown: 8
+  restated: 8
   dropped: 0
+done_criteria:
+  satisfied: 1
+  total: 4
+  unsatisfied:
+    DC-002:
+      - QE
+    DC-003:
+      - BA
+    DC-004:
+      - ARC
+  detail_ref: specdojo:sample-authoring-standard-grade-criteria
 size_metrics:
   characters: 6519
-  previous_characters: 6401
-  growth_ratio: 1.02
+  previous_characters: 6519
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

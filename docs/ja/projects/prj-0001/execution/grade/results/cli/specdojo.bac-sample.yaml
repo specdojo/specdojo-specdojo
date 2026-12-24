@@ -2,13 +2,21 @@
 version: 1
 document: specdojo:bac-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/bac-sample.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 98
-graded_at: "2026-12-19T23:50:43.061Z"
+verdict: needs-work
+score: 91
+graded_at: "2026-12-24T13:40:37.310Z"
 graded_by: sonnet-review-executor
 content_hash: 2008e8b6285d727f9aae19f2e9fbe966ecd387e0a75e922fbfb439a24e6cc3df
+source_hashes:
+  catalog-entry: b8bdbabfec828f91a9f08590f3223f0841c801571e6255ee67caf3075784b32b
+  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  rulebook: 0e20456d7e1610bcda118fbe5ac20187318038e6e3c86dabe311b6d12b003b6b
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -17,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
+  consistency:
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 92
-  consistency:
-    score: 100
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -51,17 +59,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -74,16 +85,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -101,28 +115,105 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 1
+  major: 1
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-qe-kata-conformance
+    rule: vp-ba-requirements-completeness
+    line: 61
+    anchor: "| C-01、C-02                  | 同行レビュー担当 | 販売確定直後 | 販売記録、在庫記録     | 商品・数量・金額・件数と、開始前後の在庫差分   |"
+    quote: 商品・数量・金額・件数と、開始前後の在庫差分
+    message: BAC-01 は根拠に受領金額・釣銭金額を挙げ、AC-01 は支払方法を含むのに、期待結果と照合対象にこれらがなく、受領額や支払区分が誤って記録されても合格になるため、照合対象と期待結果に加えること。
+    message_ja: BAC-01 は根拠に受領金額・釣銭金額を挙げ、AC-01 は支払方法を含むのに、期待結果と照合対象にこれらがなく、受領額や支払区分が誤って記録されても合格になるため、照合対象と期待結果に加えること。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 139
+    anchor: >-
+      | _UNDECIDED_: 通信・記録不能時の販売継続 | BAC-01〜03
+      の正常稼働前提を外れる。当該経路の受入は保留し、現行シナリオの合格で代替しない                                                   | BA
+      が影響を整理し、技術メンター（ARC）が回復案を提示、店主代表（PO）が継続可否を判断                                    | 当該経路を追加する前に未確定取引の照合と再開条件を承認し、QE
+      が停止・再開の期待結果を確認する  | PM へのリスク登録候補。実案件の PJR 個票は未同梱                        |
+    quote: 当該経路を追加する前に未確定取引の照合と再開条件を承認し
+    message: >-
+      `specdojo:prj-success-criteria-and-acceptance-criteria-sample`
+      の例外条件は、オフライン時の方針を運用開始前に決めて変更要求ログに起票し、追加条件の合格を運用開始の必須条件とするが、本書は「当該経路を追加する前」の承認とリスク登録候補にとどまるため、上流の期限・必須条件と追跡先に合わせること。
+    message_ja: >-
+      `specdojo:prj-success-criteria-and-acceptance-criteria-sample`
+      の例外条件は、オフライン時の方針を運用開始前に決めて変更要求ログに起票し、追加条件の合格を運用開始の必須条件とするが、本書は「当該経路を追加する前」の承認とリスク登録候補にとどまるため、上流の期限・必須条件と追跡先に合わせること。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 5
+    anchor: >-
+      BAC を初めて作成する BA と、承認・設計・受入テストへ引き継ぐ担当者に向けた完成例である。構成と品質判定・検査・確定条件は [[specdojo:bac-rulebook|業務受入条件 作成ルール]]
+      の「本文要件」に従う。rulebook・共通文脈が変わったときの追従は [[specdojo:sample-authoring-standard|Sample 記述標準]] の「運用ルール」に従う。
+    quote: rulebook・共通文脈が変わったときの追従は
+    message: 冒頭段落の構成・検査・確定条件と追従の説明は、rulebook と Sample 記述標準にある共通運用の再掲で受入判断に寄与しないため、削るか完成例であることの一文に縮めること。
+    message_ja: 冒頭段落の構成・検査・確定条件と追従の説明は、rulebook と Sample 記述標準にある共通運用の再掲で受入判断に寄与しないため、削るか完成例であることの一文に縮めること。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 127
+    anchor: "| C-03、C-04、停止時に確定しないもの | 同行レビュー担当 | 停止時         | 販売記録、在庫記録 | 開始前の販売記録と在庫5個                                    |"
+    quote: C-03、C-04、停止時に確定しないもの
+    message: C-03・C-04 の「確認が必要と分かる」という期待結果に対し、観測先が販売記録・在庫記録だけで判定できないため、引き継ぎメモや確認時の表示などの観測先と照合対象を対応させること。
+    message_ja: C-03・C-04 の「確認が必要と分かる」という期待結果に対し、観測先が販売記録・在庫記録だけで判定できないため、引き継ぎメモや確認時の表示などの観測先と照合対象を対応させること。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 12
     anchor: >-
       - 根拠: [[specdojo:prj-success-criteria-and-acceptance-criteria-sample|成功基準と受入条件]] の AC-01（販売記録が1件できる）と
       SC-06（未完了事項の引き継ぎメモ）を現金販売に限定して具体化する。販売確定の成立は [[specdojo:bes-sample|業務イベント: 店頭の現金会計の確定]]
       の「発生条件」に従う。在庫の反映と停止時の扱いを定める販売プロセス `bps-sales-order-flow` は未同梱のため、次の仮定で補う。
-    quote: 未同梱のため、次の仮定で補う
+    quote: 販売プロセス `bps-sales-order-flow` は未同梱のため
     message: >-
       在庫反映と停止の根拠 `bps-sales-order-flow` が未同梱で `based_on` にも無く、BAC-02・03 の根拠が本書内の仮定に留まる。最小の例示用 BPS を同梱して `based_on`
       へ接続し、各シナリオの根拠から該当判断を引いて rulebook 5.2 の上流追跡を満たすこと。実案件の適用作業は別の保留タスクとして残す。
     message_ja: >-
       在庫反映と停止の根拠 `bps-sales-order-flow` が未同梱で `based_on` にも無く、BAC-02・03 の根拠が本書内の仮定に留まる。最小の例示用 BPS を同梱して `based_on`
       へ接続し、各シナリオの根拠から該当判断を引いて rulebook 5.2 の上流追跡を満たすこと。実案件の適用作業は別の保留タスクとして残す。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-config-validity
+    line: 14
+    anchor: >-
+      _ASSUMPTION_: 確定時は販売を1件記録し、販売数だけ在庫を減らす。在庫が足りない場合と入力が不足する場合は確定せず、不足を解消してから同じ購入内容の確認へ戻る。この仮定は `bps-sales-order-flow`
+      が定まるまでの学習用の業務仮定であり、実店舗の承認済み仕様ではない。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 1
+  restated: 1
+  dropped: 0
+done_criteria:
+  satisfied: 3
+  total: 3
+  detail_ref: specdojo:bac-sample-grade-criteria
 size_metrics:
   characters: 4743
-  operations_characters: 141
-  operations_ratio: 0.03
+  sample: specdojo:bac-sample
+  sample_characters: 4743
+  sample_ratio: 1
+  previous_characters: 4743
+  growth_ratio: 1
+  operations_characters: 0
+  operations_ratio: 0

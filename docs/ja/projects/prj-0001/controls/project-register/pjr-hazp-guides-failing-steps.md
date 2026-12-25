@@ -56,15 +56,47 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                                |
+| --- | -------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 指摘 10 件を `src/`・schema・配布の原本と照らした                                   |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | ガイド 4 件の日英を直した。実装とテストは変えていない                               |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 全件のテストは親の検証、`docs:build` と採点は統合の後にオーケストレーターが確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 指摘ごとの判定と直し
+
+| 文書                         | 指摘             | 判定           | 照らしたもの                                                                                                                                           | 直し                                                                                                                            |
+| ---------------------------- | ---------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `exec-operation-guide.md`    | F009             | 一部だけ当たる | `src/exec/run/register-command.ts`。`run.register_execution: worktree` の project では `--worktree` が無くても動き、既定の `in-place` ではエラーになる | 抜けていた 2 か所に `--worktree` を足した                                                                                       |
+| `exec-operation-guide.md`    | F010             | 当たる         | `src/exec/register-resume.ts`・`src/exec/run/agent-pipeline.ts`・`src/exec/run/lifecycle-commands.ts`                                                  | 対応の列を schedule と register に分け、段ごとのコマンドを書いた。executor の `failed` は `--resume` で再開できないことも書いた |
+| `exec-config-guide.md`       | F001             | 一部だけ当たる | `templates/init-agent-members.yaml` は `disabled` なし、`templates/copilot/agent-members-snippet.yaml` は `disabled: true`                             | 作り方ごとの初期の状態と、起動させないときの書き方に直した                                                                      |
+| `exec-config-guide.md`       | F006             | 当たる         | `agent-members.schema.yaml` は `version` が必須。`resolveMemberCommand` は埋まらない変数があると止まる                                                 | 例に `version`・`model`・`mode` を足し、どの `command_template` で起動できるかを書いた。次の例にも `version` を足した           |
+| `exec-config-guide.md`       | F009             | 当たる         | `src/exec/agent-config.ts` の変数の組み立ては member の `effort` を読まない                                                                            | 例から `effort` を外し、`command_params` に書くことと、member の値は起動に使わないことを書いた                                  |
+| `quick-start-guide.md`       | F005             | 当たる         | `src/register/register.ts` の `assertCommitTargetsClean`                                                                                               | decision の close の前に、個票を commit する手順を足した                                                                        |
+| `quick-start-guide.md`       | F007・F008・F017 | 一部だけ当たる | `src/init/init.ts`。`init --exec` の説明は 1.1 にあるが、使う章の前提には無く、4 章は「初期化で作られた設定」と書いていた                              | 4 章の前提に作るコマンドと commit を書き、5.2 と 5.5 の前提からそこを参照した                                                   |
+| `specdojo-overview-guide.md` | F001・F007       | 当たる         | `resolveRegisterWorktree`・`templates/init-exec-defaults.yaml`                                                                                         | 流れの説明・表・表の後の説明に、commit と統合は worktree の実行だけであることと、実行場所の選び方を書いた                       |
+
+`docs/en` の 4 件も同じ内容に直し、`translated_from` の `source_hash` を更新した。
+
+### 5.2. 検証
+
+- `index stale-translations`: 古い翻訳は 0 件（467 件すべて最新）。
+- 名簿の例 2 つを書いたとおりのファイルにし、`agent-members.schema.yaml` の検査で `valid` を確かめた。
+- 変えた 8 件の Prettier と markdownlint が通った。
+- `init --exec` と `register close --commit` は、一時のリポジトリの作成が executor の権限で許されず、実際には流していない。実装を読んで確かめた。
+
+### 5.3. 判断が要るもの
+
+- `agent-members.schema.yaml` の `effort` の説明は「provider が対応していれば渡す」と書くが、実装は渡さない。用語集 `gl-setup.yaml` の `tm-agent-effort` もこの項目を出典にしている。schema か実装の変更が要るため直していない。
+  - 案 A（お勧め）: schema の説明を「起動には使わない。`command_params` に書く」と改め、用語集の出典を `command_params` に替える。設定の場所が 1 つのまま保てる。
+  - 案 B: member の `effort` を `{effort}` に展開する。`by_proficiency`・`by_nickname` との優先の順を決める必要がある。
+  - 案 C: schema から `effort` を外す。既に書いている名簿が検証で落ちる。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 変更
+- 文案: exec 運用・exec 設定・Quick Start・全体概要の各ガイドで、案内どおりに操作すると失敗する説明を直しました。登録簿の項目の再開のコマンド、agent の名簿の例、agent の設定を作る手順、commit と統合を行う実行場所の条件が対象です（PJR-HAZP）。
 
 ## 6. 関連ドキュメント
 

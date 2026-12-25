@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-24T23:20:09Z"
+  completed_at: "2026-12-25T22:14:20Z"
+  conclusion: 案 A。V-13・V-14 の受入値は「その時の設定値」とし、設定した上限のとおりに止まる・待つことを合格の条件にする。ゲートの範囲は今の設定ガイドのとおりとする。
   derived_from:
     - PJR-MFS4
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-r5g2-dashboard-exclude-deprecated-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T03:26:34Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T04:06:25Z"
+  conclusion: ダッシュボードの採点の集計から、非推奨の型の結果を外し、外した件数を 1 行で示すようにした
   derived_from:
     - PJR-0S6X
   commit_type: feat

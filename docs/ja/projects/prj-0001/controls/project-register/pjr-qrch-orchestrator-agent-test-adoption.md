@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qrch-orchestrator-agent-test-adoption
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:05:19Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T22:29:02Z"
+  conclusion: 今の版で 5 回流し、4 回合格した。流す時期・合格の線・次のシナリオの案と、直す候補 2 件を書いた
   derived_from:
     - PJR-3R8F
   commit_type: test

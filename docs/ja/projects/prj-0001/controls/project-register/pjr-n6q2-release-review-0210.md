@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-n6q2-release-review-0210
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:35:05Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-25T16:19:01Z"
+  conclusion: 0.21.0 のリリースレビューを Fable が書いた。保守の版としては良いが成熟度は動かず、リリースの手順の関門に穴が 2 つあるという評価
   derived_from:
     - PJR-NGHM
   commit_type: docs
@@ -244,6 +246,20 @@ specdojo:
 | 12  | `exec plan` だけの run に、`exec validate` が WARN を出さないようにする           | 低     | 初めての人が、手順どおりに流して警告を見る                                                                |
 
 Windows のパスの比較の残り（`realpathSync` の 30 か所）は PJR-3XEB が進行中のため、候補に入れていない。
+
+### 5.13. オーケストレーターの補足（2026-12-26）
+
+レビューが確かめられなかった点を、`gh`・npm・Git で確かめた。
+
+| 点                             | 結果                                                                                                                                                |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| commit の総数とタグ            | `v0.20.0` から `v0.21.0` まで 126。タグ `v0.21.0` は `main` の `21ecc73` を指す                                                                     |
+| 翻訳の鮮度                     | cli の `develop` で `index stale-translations --strict` は古い翻訳 0 件、終了コード 0                                                               |
+| Onboarding の失敗 6 回         | 6 回とも `windows-git-bash` の失敗を含む。macOS の取り消しだけの回は無い                                                                            |
+| 文書サイトの公開が終わった時刻 | 15:08:42（UTC）。npm の `specdojo` より 4 分 25 秒遅い                                                                                              |
+| `missing-nickname` の注意      | npm の 0.21.0 の `init --yes --nickname` の後に再現した。手元の設定に書かれない                                                                     |
+| 外部の利用の数字               | npm の月間のダウンロードは 3,886（11/25〜12/24）。CI や自分たちの導入を含むため、利用者の数ではない。`specdojo-cli` の star・fork・issue はどれも 0 |
+| Windows のパスの残り           | PJR-3XEB で直した。cli の `feature/night-1226-code` にあり、0.21.0 には入っていない                                                                 |
 
 ## 6. 関連ドキュメント
 

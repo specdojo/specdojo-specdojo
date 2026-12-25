@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9t1p-task-completion-acceptance-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: QE
   registered_at: "2026-12-24T23:20:24Z"
+  completed_at: "2026-12-25T22:10:39Z"
+  conclusion: 確認待ちの 8 条件を照合し、満たすのは BAC-04 だけと分かった。不足は 7 件（PJR-S7X7・XFPZ・VJP2・HA7H と、判断の PJR-715Z・FC8T・Q6GK）で扱う
   derived_from:
     - PJR-MFS4
 ---

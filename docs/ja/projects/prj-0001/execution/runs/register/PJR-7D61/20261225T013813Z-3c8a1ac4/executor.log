@@ -1,0 +1,27 @@
+7 件の指摘は、いずれも実装と参照先の文書で確かめると当たっていたので、すべて直しました。ただし `sysd-index` に新しく書いたコマンド 2 行は、書いたとおりの形では流せていません。
+
+**変更ファイル**
+- `cli`（6 文書、7 ファイル）
+  - `bac-task-completion`、`bps-register-response`、`cdfd-deprecation`、`sf-task-execution`、`sysd-index`
+  - `cop-index-sample`（日英）
+- `project`（1 ファイル）
+  - 個票 `pjr-7d61-regrade-fix-round2.md` の作業内容と対応結果
+
+**GO1 の時刻**
+- `cop-index-sample` を `T-13:50`（閉店の 70 分後）に改め、棚卸を作業ごとに見積もっている `cop-sample` に合わせました。
+
+**検証**
+- 整形と lint は通りました。
+- 古い翻訳は 0 件です。
+- プロジェクトの catalog・exec・job・routine の検証はエラー 0 件です。
+
+**残っていること**
+- **コマンドの確認**: `npx specdojo-docs-lint yaml-schema` の 2 行は、この環境では許可されませんでした。代わりに `cli` の `npm run validate:schema:file` で同じ schema と対象ファイルを検査し、両方とも通っています。個票の作業 No 4 に未完了として残しました。
+- **判断待ち**: `cdfd-overview` が `timeline/` を Schedule の保管先に含めている点は、PO・ARC の判断が要ります。保管先から外す案を推奨として個票に書きました。
+- **作業用ファイル**: `project` の `tmp/broken-exec-defaults.yaml` は、削除が許可されず残っています。git の管理外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"7 件の指摘を実装と参照先で確かめ、すべて直した。cli の 6 文書（7 ファイル）と個票を更新し、整形・lint・古い翻訳 0 件・プロジェクトの定義の検証を確かめた。sysd-index に書いた npx specdojo-docs-lint の 2 行は、書いたとおりの形では executor の権限で流せず、同じ schema と対象ファイルの検査を cli の validate:schema:file で確かめた。","handoff":["プロジェクトのルートで、sysd-index に書いた npx specdojo-docs-lint yaml-schema の 2 行（exec-defaults、agent-members）をそのまま流して確かめる。個票の作業 No 4 に open で残した。","PO・ARC の判断: cdfd-overview の Schedule（track）の保管先に、互換用の timeline/ が残る。外す案（推奨）と注記する案を個票に書いた。","bps-register-response の U-01（自動の完了の承認の根拠）は PO の判断待ち。","Schedule のタスクの review が incomplete でも完了は止まらない。登録項目の統合後の review とは動きが違う。BAC-05・06 の確認待ちとあわせて PJR-9T1P で扱う候補。","sysd-critical-flows の CF-U01 も、CDFD との照合の追跡先を PJR-Y2X4 にしている。対象外のため未変更。","project の tmp/broken-exec-defaults.yaml（検査が落ちることを確かめる写し。git の管理外）は、削除が許可されず残っている。削除してよい。","統合の後に docs:build と採点を行う。"],"validations":[{"command":"npx prettier --write（変更した cli の Markdown 7 ファイルと個票）","status":"passed","summary":"8 ファイルを整形した"},{"command":"npx markdownlint（変更した cli の Markdown 7 ファイルと個票）","status":"passed","summary":"指摘なし"},{"command":"npm --prefix ../cli run dev -- index stale-translations","status":"passed","summary":"466 件のうち stale 0、fresh 466"},{"command":"npx specdojo catalog validate","status":"passed","summary":"全カタログ OK。未作成の文書と、rulebook の宣言がない sample の警告だけ"},{"command":"npx specdojo exec validate","status":"passed","summary":"validation passed。track の差・過去の event・本 run の evidence 未作成の警告あり"},{"command":"npx specdojo job validate","status":"passed","summary":"10 件、エラー 0"},{"command":"npx specdojo routine validate","status":"passed","summary":"14 件、エラー 0"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/exec-defaults.schema.yaml --data ../project/.specdojo/exec-defaults.yaml","status":"passed","summary":"valid。わざと壊した写しでは期待どおり invalid・終了コード 1"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/agent-members.schema.yaml --data ../project/.specdojo/agent-members.yaml","status":"passed","summary":"valid"},{"command":"npx specdojo-docs-lint yaml-schema --schema docs/specdojo/schemas/v1/exec-defaults.schema.yaml --data .specdojo/exec-defaults.yaml","status":"requires_human","summary":"executor の権限では許可されず流せない。プロジェクトのルートで流し、valid と終了コード 0 を確かめる"},{"command":"npx specdojo-docs-lint yaml-schema --schema docs/specdojo/schemas/v1/agent-members.schema.yaml --data .specdojo/agent-members.yaml","status":"requires_human","summary":"同じ理由で流せない。プロジェクトのルートで流し、valid と終了コード 0 を確かめる"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"流していない。個票の参照は wikilink で書いた","reason":"project の package.json に validate:history-links の script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

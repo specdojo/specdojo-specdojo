@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-66sz-upgrade-specdojo-0-20-0
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-24T13:04:33Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-25T15:07:54Z"
+  conclusion: specdojo を 0.20.0、docs-lint を 0.9.0 に上げ、承認を得た配布の写し 24 件を取り込んだ。devcontainer.json は prj-0001 とそろえるため残した
 ---
 
 # PJR-66SZ prj-0002 の specdojo を 0.20.0 に上げる

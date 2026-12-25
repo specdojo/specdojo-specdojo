@@ -4,11 +4,11 @@ document: specdojo:sysd-cross-cutting-policy-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/sysd-cross-cutting-policy-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-25T04:14:02.563Z"
+verdict: pass
+score: 89
+graded_at: "2026-12-25T12:35:14.900Z"
 graded_by: sonnet-review-executor
-content_hash: e1cedd526fc2e473ba74b3ff8afedc40f2b69859a79402d4656313e47f32424a
+content_hash: 8982a804e1d8f50c4059d9166a90c62a665e2bfcf58d08c4aa19442d8ce34df4
 source_hashes:
   rulebook: 6898965fac5af73556b7c5279ad7ba61ef2c4e1a2dd4a403937a8cf60de596df
 categories:
@@ -25,11 +25,11 @@ categories:
   usability:
     score: 83
   implementation:
-    score: 88
+    score: 100
   quality:
     score: 83
   consistency:
-    score: 50
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -68,8 +68,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -80,8 +80,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -105,7 +105,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
+  major: 0
   minor: 8
   note: 1
 findings:
@@ -143,44 +143,22 @@ findings:
     rule: vp-arc-conciseness
     line: 50
     anchor: 本例は設計済み・実装未確認の完成例であり、次表は検証計画への入力である。実施済みの証拠ではない。作業の実 ID は、PM（開発担当）が架空の計画 `kinuya-sales-schedule` の整備時に接続する。
-    quote: 次表は検証計画への入力である。実施済みの証拠ではない。
+    quote: 本例は設計済み・実装未確認の完成例であり
     message: 実装未確認であることが直後の表の現状列の全行にも書かれているため、導入文か列のどちらかにまとめる。
     message_ja: 実装未確認であることが直後の表の現状列の全行にも書かれているため、導入文か列のどちらかにまとめる。
   - id: F005
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 64
-    anchor: >-
-      - **Rule（MUST）**: 会計要求前の失敗は未実施、要求後に本部が 400・401・403・429
-      で明示的に拒否した応答は未受付、要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける。未受付は照合待ちにせず、応答ごとの次の手は本部売上登録API に従う。CLI
-      は、本部受付とローカル販売実績の保存を確認してから会計確定を通知する。どの分類でも、CLI は対象取引・保持記録・次の確認先を表示する。
-    quote: 要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける
-    message: 本部の 500 応答など「応答はあるが受付の有無が分からない」場合の分類が Rule になく、実装時の分岐を本書だけで決められない。
-    message_ja: 本部の 500 応答など「応答はあるが受付の有無が分からない」場合の分類が Rule になく、実装時の分岐を本書だけで決められない。
-  - id: F006
     severity: minor
     rule: vp-dev-testability
     line: 181
     anchor: >-
       | K1     | 開発担当が設定 schema、公開 CLI 案内、adapter 依存を同期。設定変更の既定値・移行案内を更新               | 設計索引の `npm run
       validate:config`、`npm run lint`、`npm run test:unit --
-      tests/cli/sales.test.ts`。欠落・破損・上書き・反映時点、秘密非記録・権限・売上呼出し禁止を各規則の期待結果と照合                                                                                 
+      tests/cli/sales.test.ts`。欠落・破損・上書き・反映時点、秘密非記録・権限・売上呼出し禁止を各規則の期待結果と照合                                                                                             
       |
     quote: 設計索引の `npm run validate:config`、`npm run lint`
     message: 設計索引が全変更に求める `npm run typecheck` と `npm run build` が検証表にも参照にもないため、共通検査として参照を足す。
     message_ja: 設計索引が全変更に求める `npm run typecheck` と `npm run build` が検証表にも参照にもないため、共通検査として参照を足す。
-  - id: F007
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 64
-    anchor: >-
-      - **Rule（MUST）**: 会計要求前の失敗は未実施、要求後に本部が 400・401・403・429
-      で明示的に拒否した応答は未受付、要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける。未受付は照合待ちにせず、応答ごとの次の手は本部売上登録API に従う。CLI
-      は、本部受付とローカル販売実績の保存を確認してから会計確定を通知する。どの分類でも、CLI は対象取引・保持記録・次の確認先を表示する。
-    quote: 要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける
-    message: 本部売上登録API が結果不明とする 500（受付の有無が分からない応答）が失敗分類にも K2 の注入ケースにもないため、照合待ちに含めることを Rule と Enforcement に明記する。
-    message_ja: 本部売上登録API が結果不明とする 500（受付の有無が分からない応答）が失敗分類にも K2 の注入ケースにもないため、照合待ちに含めることを Rule と Enforcement に明記する。
-  - id: F008
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 194
@@ -191,7 +169,7 @@ findings:
     quote: scp-LOG-001 / scp-TRC-001 / scp-SEC-001 の定期確認間隔
     message: Q-K2 は scp-SEC-001 を影響先に含めて期限を K3 着手前とするが、SEC-001 は先行する K1 で確認するため、K1 で保留する範囲を示すか整合させる。
     message_ja: Q-K2 は scp-SEC-001 を影響先に含めて期限を K3 着手前とするが、SEC-001 は先行する K1 で確認するため、K1 で保留する範囲を示すか整合させる。
-  - id: F009
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
     line: 44
@@ -199,23 +177,37 @@ findings:
     quote: 認証値の出力・永続化
     message: scp-SEC-001 の要約に、Rule が禁じる「印刷コマンドへの引き渡し」がなく、一覧と詳細の禁止範囲が一致しない。
     message_ja: scp-SEC-001 の要約に、Rule が禁じる「印刷コマンドへの引き渡し」がなく、一覧と詳細の禁止範囲が一致しない。
-  - id: F010
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 171
+    anchor: >-
+      | 運用設計・手順           | `kinuya-opd-monitoring`、`kinuya-opr-recovery`                              |
+      未同梱。保持・監視・回復の正本                                        |
+    quote: "`kinuya-opd-monitoring`、`kinuya-opr-recovery`"
+    message: >-
+      回復の正本名 `kinuya-opr-recovery` が設計索引と重要フローの `kinuya-opr-sale-reconciliation`・`kinuya-opr-reprint`
+      と一致せず、参照先を特定できないため、索引の名称にそろえる（scp-IDM-001 の References も同様）。
+    message_ja: >-
+      回復の正本名 `kinuya-opr-recovery` が設計索引と重要フローの `kinuya-opr-sale-reconciliation`・`kinuya-opr-reprint`
+      と一致せず、参照先を特定できないため、索引の名称にそろえる（scp-IDM-001 の References も同様）。
+  - id: F009
     severity: minor
     rule: vp-ux-readability
     line: 100
     anchor: >-
       - **Rule（MUST）**: 接続・プロセス失敗の診断と、取引の開始・受付・保存・回復判断の監査を区別する。認証値・顧客氏名・生の通信本文を診断ログへ保存しない。CLI
       は保留会計・未印字・記録保存不能は起動元の店番担当へ通知し、未解消の取引を店番交代時の確認対象に残す。
-    quote: 記録保存不能は起動元の店番担当へ通知し
+    quote: CLI は保留会計・未印字・記録保存不能は起動元の店番担当へ通知し
     message: 「CLI は…記録保存不能は起動元の店番担当へ通知し」は「は」が重なり、通知の対象と相手が読み取りにくいため、「CLI は…を起動元の店番担当へ通知し」に直す。
     message_ja: 「CLI は…記録保存不能は起動元の店番担当へ通知し」は「は」が重なり、通知の対象と相手が読み取りにくいため、「CLI は…を起動元の店番担当へ通知し」に直す。
 previous_findings:
-  shown: 0
-  restated: 0
+  shown: 10
+  restated: 8
   dropped: 0
 size_metrics:
-  characters: 10249
-  previous_characters: 10079
-  growth_ratio: 1.02
-  operations_characters: 919
+  characters: 10282
+  previous_characters: 10249
+  growth_ratio: 1
+  operations_characters: 926
   operations_ratio: 0.09

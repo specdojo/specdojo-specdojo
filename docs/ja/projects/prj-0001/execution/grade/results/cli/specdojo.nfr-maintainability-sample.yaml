@@ -6,11 +6,11 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 87
-graded_at: "2026-12-25T01:49:51.676Z"
+graded_at: "2026-12-25T12:31:58.469Z"
 graded_by: sonnet-review-executor
 content_hash: 42f72a693ad8904ecc1b1f17ba66287eb857b6c3137f9c57ceca99059e2f344d
 source_hashes:
-  rulebook: 24944d5ec3b1daf63d9d2d5190b84464345b7fb28012eff007ee1a0c51040a0c
+  rulebook: b0efb993112584d8aea65c95961c379768c26fb9a5a50036c4363f28514c5640
 categories:
   purpose:
     score: 88
@@ -106,7 +106,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 16
+  minor: 15
   note: 0
 findings:
   - id: F001
@@ -141,6 +141,21 @@ findings:
       分すべてを切り分けに使え、営業時間中の切り戻しの期限を定める要件もないため、要件で担保できる成果に概要を直すか、切り戻しを含む期限を要件にすること。
   - id: F003
     severity: minor
+    rule: vp-ba-business-value
+    line: 5
+    anchor: >-
+      店主不在の日も家族が店番を続けられるようにする。そのため、レジ代わりのタブレットで販売・つけを記録できなくなったときは、紙の販売控えへ切り替える前に `OPS` と `DEV`
+      が切り分けと切り戻しを終える。切り分けや切り戻しが長引くと、その間の販売とつけは紙に書いて後で転記することになり、記録漏れと照合の手間が増える。本書の要件は、「店主の経験と記憶だけに依存せず店舗運営を継続する」と「営業日の
+      90% 以上で記録を継続する」という目的に応える。
+    quote: 切り分けや切り戻しが長引くと
+    message: >-
+      概要は障害対応の業務影響だけを述べ、`nfr-mnt-004` の商品マスタ・価格の変更が遅れると何が困るかを示していないため、rulebook
+      の概要の判断基準に沿って変更待ちの業務影響を加え、期限の根拠をたどれるようにすること。
+    message_ja: >-
+      概要は障害対応の業務影響だけを述べ、`nfr-mnt-004` の商品マスタ・価格の変更が遅れると何が困るかを示していないため、rulebook
+      の概要の判断基準に沿って変更待ちの業務影響を加え、期限の根拠をたどれるようにすること。
+  - id: F004
+    severity: minor
     rule: vp-ba-requirements-completeness
     line: 27
     anchor: >-
@@ -153,7 +168,7 @@ findings:
     message_ja: >-
       「適用範囲・前提条件」は P1 の復旧に要る営業時間中の変更と切り戻しも対象にするが、`nfr-mnt-002`
       は閉店後に適用した変更に限られ、営業時間中に適用した緊急の変更の切り戻しを判定する基準がないため、対象に含めるか除外の理由を示すこと。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-ba-requirements-completeness
     line: 29
@@ -161,14 +176,14 @@ findings:
       | `nfr-mnt-004` | 商品マスタ・価格の変更を反映する                          | 変更リードタイム         | 全件で、要求日の翌々営業日の 10:00
       までに反映（変更ごとに判定し、月次で集計）                   | 反映は閉店後に限る。期限には、適用の前日の閉店時に掲示する時間（`opr-change`）を含む                        
       |
-    quote: 全件で、要求日の翌々営業日の 10:00 までに反映
+    quote: 商品マスタ・価格の変更を反映する
     message: >-
       `nfr-mnt-004` は商品マスタ・価格の全変更を対象に閉店後以外の反映を fail とするが、`specdojo:opr-change-sample`
       が対象外とする1商品ずつの店頭での価格の修正を含むかが分からないため、対象か対象外かを明記すること。
     message_ja: >-
       `nfr-mnt-004` は商品マスタ・価格の全変更を対象に閉店後以外の反映を fail とするが、`specdojo:opr-change-sample`
       が対象外とする1商品ずつの店頭での価格の修正を含むかが分からないため、対象か対象外かを明記すること。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 52
@@ -176,7 +191,7 @@ findings:
     quote: 未決事項として登録簿へ引き継ぐ
     message: 未決事項を登録簿へ引き継ぐ共通運用を再掲している。rulebookの「共通の運用」に従って正本への参照に置き換え、MTTR固有の判断者・暫定処置・影響は本文36行の表に残すことで、判断情報を失わずに削減すること。
     message_ja: 未決事項を登録簿へ引き継ぐ共通運用を再掲している。rulebookの「共通の運用」に従って正本への参照に置き換え、MTTR固有の判断者・暫定処置・影響は本文36行の表に残すことで、判断情報を失わずに削減すること。
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 47
@@ -185,12 +200,12 @@ findings:
       | 月次点検                             | `PO`   |
     quote: 要求日の翌々営業日の 10:00 を期限とし
     message: >-
-      `nfr-mnt-004` の期限（要求日の翌営業日の 10:00）と閉店後に限る条件を、要件一覧の基準・備考と測定方法の両方で言い直しているため、測定方法は比べる記録項目と月内 1 件超過で fail
+      `nfr-mnt-004` の期限（要求日の翌々営業日の 10:00）と閉店後に限る条件を、要件一覧の基準・備考と測定方法の両方で言い直しているため、測定方法は比べる記録項目と月内 1 件超過で fail
       とする集計だけに縮めること。
     message_ja: >-
-      `nfr-mnt-004` の期限（要求日の翌営業日の 10:00）と閉店後に限る条件を、要件一覧の基準・備考と測定方法の両方で言い直しているため、測定方法は比べる記録項目と月内 1 件超過で fail
+      `nfr-mnt-004` の期限（要求日の翌々営業日の 10:00）と閉店後に限る条件を、要件一覧の基準・備考と測定方法の両方で言い直しているため、測定方法は比べる記録項目と月内 1 件超過で fail
       とする集計だけに縮めること。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 45
@@ -200,17 +215,6 @@ findings:
     quote: 営業時間中に行う P1 の切り戻しは含めない
     message: "`nfr-mnt-002` の測定方法が、要件一覧の期限（適用した日の翌営業日の 10:00）と P1 の切り戻しの除外を言い直しているため、測定方法は比べる記録項目だけに縮め、期限と除外は要件一覧に任せること。"
     message_ja: "`nfr-mnt-002` の測定方法が、要件一覧の期限（適用した日の翌営業日の 10:00）と P1 の切り戻しの除外を言い直しているため、測定方法は比べる記録項目だけに縮め、期限と除外は要件一覧に任せること。"
-  - id: F008
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 駄菓子屋きぬや 販売管理システム 非機能要件 / 保守性"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（827 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（827 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F009
     severity: minor
     rule: vp-dev-change-impact
@@ -218,7 +222,7 @@ findings:
     anchor: >-
       | `nfr-mnt-002` | 閉店後に適用した変更を、直前の正常な版へ戻す              | ロールバック時間         | 切り戻しを決めた変更のすべてで、適用した日の翌営業日の 10:00
       までに記録を再開（変更ごとに判定） | 直前の正常な版を常に 1 つ保持していることを前提とする。営業時間中に行う P1 の切り戻しは `nfr-mnt-003` で扱う |
-    quote: 翌営業日の 10:00 までに記録を再開
+    quote: 適用した日の翌営業日の 10:00 までに記録を再開
     message: >-
       `specdojo:opr-change-sample` はロールバック完了の目標時間を未決とし「開店前の確認（9:45 から）まで」を暫定の合格条件にしているが、本書は翌営業日の 10:00
       を確定の基準にしているため、手順側の期限と未決の扱いを揃えること。
@@ -243,7 +247,7 @@ findings:
     anchor: >-
       | `nfr-mnt-002` | 閉店後に適用した変更を、直前の正常な版へ戻す              | ロールバック時間         | 切り戻しを決めた変更のすべてで、適用した日の翌営業日の 10:00
       までに記録を再開（変更ごとに判定） | 直前の正常な版を常に 1 つ保持していることを前提とする。営業時間中に行う P1 の切り戻しは `nfr-mnt-003` で扱う |
-    quote: 適用した日の翌営業日の 10:00 までに記録を再開
+    quote: 切り戻しを決めた変更のすべてで
     message: >-
       `nfr-mnt-002` は期限が適用日だけで決まるため、適用日の翌営業日の 10:00 より後に不具合が分かって切り戻しを決めた変更は必ず fail
       になる。その場合の期限を決定時刻起点で定めるか、対象から除くことを示すこと。
@@ -253,31 +257,26 @@ findings:
   - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 72
-    anchor: >-
-      | 判断記録     | 登録簿の decision                                         |
-      閾値・測定方法を決めた・見直した判断を残す                                                                                                                               
-      |
-    quote: "| 判断記録     | 登録簿の decision"
-    message: 判断記録の導線が「登録簿のdecision」のみで、rulebookの位置づけ・記述ガイドが指定する`dec-*`への導線がない。対応する`dec-*`の参照を置くか、登録簿のdecisionと`dec-*`の対応関係を示し、本文54行の記録先も整合させること。
-    message_ja: 判断記録の導線が「登録簿のdecision」のみで、rulebookの位置づけ・記述ガイドが指定する`dec-*`への導線がない。対応する`dec-*`の参照を置くか、登録簿のdecisionと`dec-*`の対応関係を示し、本文54行の記録先も整合させること。
-  - id: F013
-    severity: minor
-    rule: vp-qe-omissions-consistency
     line: 7
     anchor: "## 2. 適用範囲・前提条件"
     quote: "## 2. 適用範囲・前提条件"
     message: 「適用範囲・前提条件」の表の前に、何と何の対応を示す表かを述べる1文がなく、Sample 記述標準の記述ガイドに反するため、1文を足すこと。
     message_ja: 「適用範囲・前提条件」の表の前に、何と何の対応を示す表かを述べる1文がなく、Sample 記述標準の記述ガイドに反するため、1文を足すこと。
-  - id: F014
+  - id: F013
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 54
-    anchor: "- 閾値や測定方法を変えたときは判断を登録簿の decision に残し、可用性要件・受入判定・契約一覧の該当行と検証方法・運用手順の該当箇所を同じ時期に直す。"
-    quote: 判断を登録簿の decision に残し
-    message: rulebook の「位置づけ」と記述ガイドは閾値・測定方法の変更の判断を `dec-*` に残すと定めるが、完成例は記録先を「登録簿の decision」としており型の中で食い違うため、どちらかの表現に揃えること。
-    message_ja: rulebook の「位置づけ」と記述ガイドは閾値・測定方法の変更の判断を `dec-*` に残すと定めるが、完成例は記録先を「登録簿の decision」としており型の中で食い違うため、どちらかの表現に揃えること。
-  - id: F015
+    rule: vp-qe-omissions-consistency
+    line: 45
+    anchor: >-
+      | `nfr-mnt-002` | 変更記録の切り戻し決定時刻と、店番担当が記録の再開を確かめた時刻を見て、再開が、適用した日の翌営業日の 10:00 以前かを比べる。営業時間中に行う P1 の切り戻しは含めない |
+      切り戻しのたび、受入前の切り戻し訓練 | `OPS`  |
+    quote: 店番担当が記録の再開を確かめた時刻を見て
+    message: >-
+      `nfr-mnt-002` の測定方法は「店番担当が記録の再開を確かめた時刻」を使うが、`specdojo:opr-change-sample` は `DEV`
+      が記録の再開を確かめた時刻を変更記録に書くと定めるため、どの役割が確かめた時刻で判定するかを揃えること。
+    message_ja: >-
+      `nfr-mnt-002` の測定方法は「店番担当が記録の再開を確かめた時刻」を使うが、`specdojo:opr-change-sample` は `DEV`
+      が記録の再開を確かめた時刻を変更記録に書くと定めるため、どの役割が確かめた時刻で判定するかを揃えること。
+  - id: F014
     severity: minor
     rule: vp-qe-kata-conformance
     line: 27
@@ -291,7 +290,7 @@ findings:
     message_ja: >-
       rulebook の用語定義ではロールバック時間は切り戻しを決めてから再開するまでの時間だが、`nfr-mnt-002`
       は指標を「ロールバック時間」としながら適用日起点の期限で判定するため、決定時刻からの所要時間の基準にするか、指標名を改めること。
-  - id: F016
+  - id: F015
     severity: minor
     rule: vp-ux-readability
     line: 5
@@ -303,12 +302,12 @@ findings:
     message: 概要が引用するプロジェクトの目的の出典（`specdojo:prj-overview-sample`）への参照が本文にも関連ドキュメント導線にもなく、初見の読者が上位の目的を確かめられないため、参照を足すこと。
     message_ja: 概要が引用するプロジェクトの目的の出典（`specdojo:prj-overview-sample`）への参照が本文にも関連ドキュメント導線にもなく、初見の読者が上位の目的を確かめられないため、参照を足すこと。
 previous_findings:
-  shown: 14
-  restated: 10
+  shown: 15
+  restated: 12
   dropped: 0
 size_metrics:
   characters: 3371
-  previous_characters: 3239
-  growth_ratio: 1.04
-  operations_characters: 827
-  operations_ratio: 0.25
+  previous_characters: 3371
+  growth_ratio: 1
+  operations_characters: 0
+  operations_ratio: 0

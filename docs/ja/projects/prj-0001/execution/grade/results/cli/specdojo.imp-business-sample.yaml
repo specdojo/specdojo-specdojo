@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:imp-business-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/imp-business-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 95
-graded_at: "2026-12-24T15:49:34.073Z"
+verdict: pass
+score: 96
+graded_at: "2026-12-25T19:57:04.540Z"
 graded_by: sonnet-review-executor
 content_hash: 72a63c11039b7357ec8f4de8913018c84a535986cfaa6e7ef303c62408f3e818
 source_hashes:
-  catalog-entry: 2bcc0d26698306101d58f7da24b35c08ed545fd15dafd6d83965160a2b0d1c32
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 55642ad686b97aa0ea769ba0b94bd96e151cb087c75be9c09863c6f68931ae2f
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -25,9 +19,7 @@ categories:
   planning:
     score: 92
   business:
-    score: 92
-  consistency:
-    score: 88
+    score: 83
   architecture:
     score: 100
   usability:
@@ -35,7 +27,9 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 100
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,12 +53,9 @@ viewpoints:
     level: 3
     score: 75
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
-    level: 4
-    score: 100
-  vp-arc-cross-document-consistency:
     level: 4
     score: 100
   vp-arc-technical-constraints:
@@ -85,19 +76,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-ux-readability:
+  vp-qe-kata-conformance:
     level: 4
     score: 100
-  vp-ux-user-flow:
+  vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -115,16 +103,21 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 4
-  note: 1
+  major: 0
+  minor: 5
+  note: 4
 findings:
   - id: F001
+    severity: note
+    rule: vp-pm-plan-feasibility
+    line: 68
+    anchor: "- 在庫補充の代替は、未登録商品の手入力が 1 営業日に 10 件を超えた週があれば、2026-06-30 までに登録品目の追加を再評価する。"
+    quote: 2026-06-30 までに登録品目の追加を再評価する
+    message: 在庫補充の代替の再評価は条件と期限だけで担当がなく、「対応方針」の表にも行がないため、担当の Role code を添えると進捗を追いやすくなります。
+    message_ja: 在庫補充の代替の再評価は条件と期限だけで担当がなく、「対応方針」の表にも行がないため、担当の Role code を添えると進捗を追いやすくなります。
+  - id: F002
     severity: minor
     rule: vp-pm-dependency-risk
     line: 62
@@ -140,9 +133,7 @@ findings:
       店頭販売の訓練は「読取・値引き確認を含む会計を 1 回ずつ通す」ことが完了条件ですが、前提条件には値引き対象外商品の確定と訓練日の確保しかありません。波及先 `imp-data-pjr-c4a1` の上位 30
       品目のバーコード値の登録（2026-05-15）と売上明細への値引き項目の追加（2026-05-22）、スキャナの準備が遅れると 2026-05-27
       に間に合わないため、これらの完了を前提条件に加える必要があります。日次締めの試行（値引き項目）と在庫補充（バーコード値の登録）の行も同様です。
-    cause:
-      type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-ba-business-value
     line: 51
@@ -157,9 +148,29 @@ findings:
     message_ja: >-
       店頭販売の判断根拠は「読取と値引き確認の手順がないと成功条件の 90 秒を満たせない」と断定していますが、会計時間の現状値は `_UNDECIDED_` で、計測は 2026-05-13 までの未解決事項です。現行の手入力で
       90 秒を超えている事実がまだ示されていないため、変更要否の根拠を確認済みの事実（下校時間帯に会計待ちの列ができている、値引きが暗算である）に置き換えるか、計測後に見直す仮の判断であると明記する必要があります。
-    cause:
-      type: document
-  - id: F003
+  - id: F004
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 51
+    anchor: >-
+      | 店頭販売     | 要       | 高     | 実施     | 読取と値引き確認の手順がないと成功条件の 90 秒を満たせない。業務継続性: 中（手入力で会計は続けられる）、利用者影響:
+      高（会計待ちと請求額が変わる）、手戻りリスク: 中（値引きの記録漏れを後で直す）。           | 値引き対象の判定は、未解決事項「値引き対象外商品の確定」を前提とする。波及先:
+      契約一覧（`cbt-contracts`）のシナリオの契約の行（BAC のシナリオに読取と値引き確認を追加）。                                         |
+    quote: 値引き対象の判定は、未解決事項「値引き対象外商品の確定」を前提とする
+    message: 日次締めの備考と波及先の影響調査（データ）は売上明細に値引き理由を記録するとしていますが、店頭販売の対応内容は読取と値引き確認だけで、店番が会計時に値引き理由を記録・選択する手順を足すかが読み取れないため、判断根拠か備考に理由の記録の要否と扱いを示す必要があります。
+    message_ja: 日次締めの備考と波及先の影響調査（データ）は売上明細に値引き理由を記録するとしていますが、店頭販売の対応内容は読取と値引き確認だけで、店番が会計時に値引き理由を記録・選択する手順を足すかが読み取れないため、判断根拠か備考に理由の記録の要否と扱いを示す必要があります。
+  - id: F005
+    severity: note
+    rule: vp-ba-stakeholder-clarity
+    line: 77
+    anchor: >-
+      | 値引き対象外商品の確定         | キャンペーンの対象外とする商品の一覧と適用基準                        |
+      確定しないと店頭販売の値引き確認手順を決められず、訓練と日次締めの確認項目が遅れる                          | 店主代表がその場で判断し、値引きの有無を手書きで併記する               |
+      2026-05-08 | `PO` | `PJR-B4Q1`（`question`） |
+    quote: 店主代表がその場で判断し、値引きの有無を手書きで併記する
+    message: 店主代表が不在の時間は家族利用者代表が店番をするため、値引き対象の当面の判断を不在時に誰が行うかを添えると迷いがなくなります。
+    message_ja: 店主代表が不在の時間は家族利用者代表が店番をするため、値引き対象の当面の判断を不在時に誰が行うかを添えると迷いがなくなります。
+  - id: F006
     severity: note
     rule: vp-qe-verifiability
     line: 68
@@ -167,9 +178,7 @@ findings:
     quote: 未登録商品の手入力が 1 営業日に 10 件を超えた週があれば
     message: 再評価条件の「未登録商品の手入力が 1 営業日に 10 件を超えた週」は、手入力の件数を何の記録で数えるかが示されていないため、記録元を添えると判定しやすくなります。
     message_ja: 再評価条件の「未登録商品の手入力が 1 営業日に 10 件を超えた週」は、手入力の件数を何の記録で数えるかが示されていないため、記録元を添えると判定しやすくなります。
-    cause:
-      type: document
-  - id: F004
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 52
@@ -184,9 +193,7 @@ findings:
     message_ja: >-
       日次締めの「利用者影響:
       低」が本書の尺度と矛盾しています。尺度では「低」は来店客にも店番にも操作の変化がない場合ですが、対応方針では日次締めの確認表に値引き内訳の項目を追加し、店番の締め作業が変わります。「店番の作業手順だけが変わり、来店客からは見えない」に当たる「中」へ直す必要があります（集約後の影響度「高」は変わりません）。
-    cause:
-      type: document
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 51
@@ -203,28 +210,23 @@ findings:
       導入文は備考に「波及先の影響調査の ID
       と波及の概要だけを示す」と定めていますが、店頭販売の備考の波及先は影響調査ではなく契約一覧（`cbt-contracts`）です。導入文を影響調査以外の成果物も波及先に含む表現へ直すか、波及先を影響調査の ID
       に揃える必要があります。
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-qe-config-validity
-    line: 9
-    anchor: "_ASSUMPTION_: リリース予定日は 2026-06-01 とし、新手順はリリース日から店頭で適用する。"
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+  - id: F009
+    severity: note
+    rule: vp-ux-readability
+    line: 51
+    anchor: >-
+      | 店頭販売     | 要       | 高     | 実施     | 読取と値引き確認の手順がないと成功条件の 90 秒を満たせない。業務継続性: 中（手入力で会計は続けられる）、利用者影響:
+      高（会計待ちと請求額が変わる）、手戻りリスク: 中（値引きの記録漏れを後で直す）。           | 値引き対象の判定は、未解決事項「値引き対象外商品の確定」を前提とする。波及先:
+      契約一覧（`cbt-contracts`）のシナリオの契約の行（BAC のシナリオに読取と値引き確認を追加）。                                         |
+    quote: BAC のシナリオに読取と値引き確認を追加
+    message: 「BAC」は本書で説明されていない略語のため、業務側の読者向けに日本語の呼び名を添えると読みやすくなります。
+    message_ja: 「BAC」は本書で説明されていない略語のため、業務側の読者向けに日本語の呼び名を添えると読みやすくなります。
 previous_findings:
-  shown: 3
-  restated: 3
+  shown: 5
+  restated: 5
   dropped: 0
-done_criteria:
-  satisfied: 4
-  total: 4
-  detail_ref: specdojo:imp-business-sample-grade-criteria
 size_metrics:
   characters: 4040
-  sample: specdojo:imp-business-sample
-  sample_characters: 4040
-  sample_ratio: 1
   previous_characters: 4040
   growth_ratio: 1
   operations_characters: 0

@@ -2,22 +2,15 @@
 version: 1
 document: specdojo:cdr-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cdr-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 92
-graded_at: "2026-12-24T15:38:31.896Z"
+verdict: pass
+score: 88
+graded_at: "2026-12-25T19:53:32.902Z"
 graded_by: sonnet-review-executor
 content_hash: 7975fc84fb51552d8019db13902beffa07d0c0694d2dd733f21cb51911e6e97c
 source_hashes:
-  catalog-entry: 5bd13a1e3c9ec03a61b6bce7de4a945c89a34365d22896ba7ce4ead3286734ae
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:tsd-index-sample: 5f8073b62e36617e1ce829cbcf1e958390ba173f1ae560583e6575b14566439e
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 8bb75ba6837df804bef9ca8c5979cee7d5e642ee873a8e1dc2b0673f339ceaff
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -27,15 +20,15 @@ categories:
     score: 100
   business:
     score: 100
-  consistency:
-    score: 88
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
+    score: 75
+  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -62,9 +55,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -78,12 +68,9 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
-    level: 4
-    score: 100
-  vp-qe-done-criteria:
     level: 3
     score: 75
   vp-qe-verifiability:
@@ -92,10 +79,10 @@ viewpoints:
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -113,13 +100,10 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 5
+  major: 0
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -136,21 +120,37 @@ findings:
     message_ja: >-
       「共通のエラー応答処理を通す」「記録と応答への変換は共通のエラー応答処理に任せる」「API ルートごとに try/catch で応答を組み立てない」が同じ判断の言い直しになっているため、Sentry
       への記録と汎用応答への変換を共通処理に任せる1文と、禁止の短い補足にまとめる。
-    cause:
-      type: document
   - id: F002
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 81
-    anchor: "## 7. 禁止事項"
-    quote: "## 7. 禁止事項"
-    message: Sample 記述標準は表の前に何を対応させる表かを1文で書くよう求めているが、禁止事項の表は見出しの直後に始まるため、説明の1文を足す。
-    message_ja: Sample 記述標準は表の前に何を対応させる表かを1文で書くよう求めているが、禁止事項の表は見出しの直後に始まるため、説明の1文を足す。
-    cause:
-      type: kata
-      kind: template
-      location: cdr-template の「## 7. 禁止事項」（見出しの直後が表で、前置きの1文の記入欄がない）
+    rule: vp-dev-change-impact
+    line: 79
+    anchor: >-
+      - 本書を変更した場合は `specdojo catalog validate` で `based_on` が解決することを確かめ、`applyTo`・`specdojo.id`・`specdojo.rulebook`
+      を成果物カタログの登録と照合する。
+    quote: 本書を変更した場合は `specdojo catalog validate` で
+    message: 本書の変更時の確認がカタログとの照合だけなので、`applyTo` を変えた場合は各環境のラッパーの `paths` や `AGENTS.md` の参照節も同じ範囲にそろえることを加える。
+    message_ja: 本書の変更時の確認がカタログとの照合だけなので、`applyTo` を変えた場合は各環境のラッパーの `paths` や `AGENTS.md` の参照節も同じ範囲にそろえることを加える。
   - id: F003
+    severity: minor
+    rule: vp-dev-testability
+    line: 69
+    anchor: >-
+      | `npm run test:unit`        | Vitest の単体テスト（売上・つけ残高）              | `src/` を変更したとき                   |
+      実装を直す。仕様変更で期待値が変わる場合だけ、根拠を確かめて期待値を直す                                           |
+    quote: Vitest の単体テスト（売上・つけ残高）
+    message: 単体テストの実行条件が `src/` の変更だけで、適用範囲の `tests/` だけを変えた場合にテストが実行されないため、実行条件に `tests/` の変更を加える。
+    message_ja: 単体テストの実行条件が `src/` の変更だけで、適用範囲の `tests/` だけを変えた場合にテストが実行されないため、実行条件に `tests/` の変更を加える。
+  - id: F004
+    severity: minor
+    rule: vp-dev-testability
+    line: 71
+    anchor: >-
+      | `npm run build`            | Next.js のビルド（サーバーとクライアントの分離）   | `app/` を変更したとき                   | ビルドエラーに出たファイルの
+      import を直す                                                                         |
+    quote: Next.js のビルド（サーバーとクライアントの分離）
+    message: サーバーとクライアントの分離を確かめる build の実行条件が `app/` の変更だけで、`src/` の DB 接続やコンポーネントの変更で分離が崩れても検出できないため、実行条件にそれらの変更を加える。
+    message_ja: サーバーとクライアントの分離を確かめる build の実行条件が `app/` の変更だけで、`src/` の DB 接続やコンポーネントの変更で分離が崩れても検出できないため、実行条件にそれらの変更を加える。
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 74
@@ -158,9 +158,7 @@ findings:
     quote: 残高 0 円で、つけ販売を受け付ける。
     message: 「残高 0 円で受け付ける」はつけ上限と販売額の前提がなく期待結果が一意に決まらないため、「販売後の残高がつけ上限以下」などの前提を加える。
     message_ja: 「残高 0 円で受け付ける」はつけ上限と販売額の前提がなく期待結果が一意に決まらないため、「販売後の残高がつけ上限以下」などの前提を加える。
-    cause:
-      type: document
-  - id: F004
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 3
@@ -171,9 +169,7 @@ findings:
     quote: 本書は、これら 3 つの文書に沿った書き方と検証だけを定めます。
     message: rulebook は導入文を対象の言語・枠組みと適用範囲の1〜2文と定めているが3文あるため、参照先と本書の範囲の説明をまとめて2文以内にする。
     message_ja: rulebook は導入文を対象の言語・枠組みと適用範囲の1〜2文と定めているが3文あるため、参照先と本書の範囲の説明をまとめて2文以内にする。
-    cause:
-      type: document
-  - id: F005
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 68
@@ -183,35 +179,20 @@ findings:
     quote: ESLint（import の向き・型の import）
     message: lint の対象に「型の import」を挙げているが、本文に型の import の規則も検査する規則名もないため、「モジュールと import」の章に規則と ESLint の規則名を書く。
     message_ja: lint の対象に「型の import」を挙げているが、本文に型の import の規則も検査する規則名もないため、「モジュールと import」の章に規則と ESLint の規則名を書く。
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-qe-config-validity
-    line: 5
-    anchor: >-
-      _ASSUMPTION_: `kinuya-web-cpd`・`kinuya-web-sysd-cross-cutting-policy` は店頭タブレット向け Web
-      アプリの設計の正本として扱う架空の文書で、本リポジトリには同梱しない。[[specdojo:cpd-sample|販売処理サービス C4コンポーネント図]]
-      は現金販売だけを扱う論理分割案、[[specdojo:clis-sample|販売管理 CLI 仕様]] と [[specdojo:sysd-cross-cutting-policy-sample|販売処理の横断ルール]] は
-      CLI と本部 API を使う別構成の例であり、いずれも本書の根拠にしない。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 81
+    anchor: "## 7. 禁止事項"
+    quote: "## 7. 禁止事項"
+    message: Sample 記述標準は表の前に何を対応させる表かを1文で書くよう求めているが、禁止事項の表は見出しの直後に始まるため、説明の1文を足す。
+    message_ja: Sample 記述標準は表の前に何を対応させる表かを1文で書くよう求めているが、禁止事項の表は見出しの直後に始まるため、説明の1文を足す。
 previous_findings:
-  shown: 1
-  restated: 0
+  shown: 5
+  restated: 5
   dropped: 0
-done_criteria:
-  satisfied: 2
-  total: 3
-  unsatisfied:
-    DC-002:
-      - QE
-  detail_ref: specdojo:cdr-sample-grade-criteria
 size_metrics:
   characters: 3890
-  sample: specdojo:cdr-sample
-  sample_characters: 3890
-  sample_ratio: 1
   previous_characters: 3890
   growth_ratio: 1
   operations_characters: 0

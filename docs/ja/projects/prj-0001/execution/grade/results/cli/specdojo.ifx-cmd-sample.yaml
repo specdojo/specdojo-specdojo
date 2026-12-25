@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:ifx-cmd-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/ifx-cmd-sample.yaml
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 94
-graded_at: "2026-12-24T15:48:07.216Z"
+verdict: pass
+score: 95
+graded_at: "2026-12-25T19:56:21.427Z"
 graded_by: sonnet-review-executor
 content_hash: 83976db109c1d79bef9780ae9800e1108d599b11144f1a5877babbc5390c17a4
 source_hashes:
-  catalog-entry: 80c91cbad966d1eae6b1fde28aceeeb3893cfea71858dd55603faa0380249545
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 3e71658cfb24ef32b54ef2cd903abbabc0e5b91c5ddde97a2be0ef5420456c31
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,8 +20,6 @@ categories:
     score: 100
   business:
     score: 100
-  consistency:
-    score: 100
   architecture:
     score: 100
   usability:
@@ -35,7 +27,9 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 75
+    score: 83
+  consistency:
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -61,9 +55,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -82,19 +73,16 @@ viewpoints:
   vp-dev-testability:
     level: 3
     score: 75
-  vp-qe-done-criteria:
-    level: 3
-    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 4
     score: 100
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -112,16 +100,21 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
+  major: 0
   minor: 3
-  note: 0
+  note: 1
 findings:
   - id: F001
+    severity: note
+    rule: vp-arc-conciseness
+    line: 104
+    anchor: OS のデバイス権限は開発担当が管理し、認可失敗は exit 5 として扱う。
+    quote: 認可失敗は exit 5 として扱う
+    message: 認可失敗を exit 5 とする扱いは `exit_codes` と `authentication_failure_action` にもあるため、ここはデバイス権限の管理主体だけに絞れる。
+    message_ja: 認可失敗を exit 5 とする扱いは `exit_codes` と `authentication_failure_action` にもあるため、ここはデバイス権限の管理主体だけに絞れる。
+  - id: F002
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 114
@@ -129,21 +122,17 @@ findings:
     quote: "max_parallel: 1"
     message: 同時起動1件の制限を呼び出し元と CLI のどちらが保証するか、また競合時の動作（待機・拒否・終了コード）がないため、排他制御の要否を実装者が判断できない。保証する主体と競合時の扱いを記載する。
     message_ja: 同時起動1件の制限を呼び出し元と CLI のどちらが保証するか、また競合時の動作（待機・拒否・終了コード）がないため、排他制御の要否を実装者が判断できない。保証する主体と競合時の扱いを記載する。
-    cause:
-      type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-dev-testability
     line: 23
     anchor: "`receipt-print-reference` v1 の「ファイル印刷」を起動方法の正本とする。"
-    quote: 「ファイル印刷」を起動方法の正本とする
+    quote: 「ファイル印刷」を起動方法の正本とする。
     message: 起動方法の正本は示されているが、起動・入出力・結果 JSON の解析を確かめる検証入口（テストや検証記録の参照先）がないため、契約を変えたときに何で確認するかが分からない。コメントなどに検証入口の参照を足す。
     message_ja: 起動方法の正本は示されているが、起動・入出力・結果 JSON の解析を確かめる検証入口（テストや検証記録の参照先）がないため、契約を変えたときに何で確認するかが分からない。コメントなどに検証入口の参照を足す。
-    cause:
-      type: document
-  - id: F003
+  - id: F004
     severity: minor
-    rule: vp-qe-done-criteria
+    rule: vp-qe-kata-conformance
     line: 112
     anchor: "timeout_seconds: 30"
     quote: "timeout_seconds: 30"
@@ -153,23 +142,7 @@ findings:
     message_ja: >-
       印刷の上限30秒と送信前ビジー時の最大3回の自動再試行が、`etc-index-sample`・`etc-sample`
       の応答待ち10秒・自動再送なしと食い違い、テストの期待値が定まらないため、本契約を正本として両者の値をそろえる（本書の値を変える場合は `stc`・`cbt` 系の sample も合わせる）。
-    cause:
-      type: document
-  - id: F004
-    severity: major
-    rule: vp-qe-config-validity
-    line: 11
-    anchor: "# _ASSUMPTION_: receipt-print は学習用の架空 CLI。本例では USB 直結・同期印字とし、"
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 previous_findings:
-  shown: 1
-  restated: 0
+  shown: 3
+  restated: 3
   dropped: 0
-done_criteria:
-  satisfied: 2
-  total: 3
-  unsatisfied:
-    DC-002:
-      - QE
-  detail_ref: specdojo:ifx-cmd-sample-grade-criteria

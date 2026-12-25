@@ -2,22 +2,15 @@
 version: 1
 document: specdojo:cbt-smoke-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-smoke-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-24T13:45:53.073Z"
+score: 96
+graded_at: "2026-12-25T19:52:30.999Z"
 graded_by: sonnet-review-executor
 content_hash: c68a9295bcfa970a4efbf52fb0151b0d5f96e17ea8078117194aec2650b37190
 source_hashes:
-  catalog-entry: b2f920e785d33384fa2b1a5a25fb66374ed615b3aee37ad648e82640eeac3d4a
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cbt-policy-sample: 1313d03c1647e7e7b6a982e546a087240395317978009b719c3a0c94e5d4012f
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 4cf289120ec51b4dfeea17559ada90a8cbe2e735ce33575b2b301b84f36ec744
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -27,16 +20,16 @@ categories:
     score: 100
   business:
     score: 100
-  consistency:
-    score: 100
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 94
+    score: 92
+  consistency:
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,9 +58,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -78,15 +68,12 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
-  vp-qe-done-criteria:
     level: 4
     score: 100
   vp-qe-verifiability:
@@ -95,10 +82,10 @@ viewpoints:
   vp-qe-omissions-consistency:
     level: 4
     score: 100
-  vp-ux-readability:
+  vp-qe-kata-conformance:
     level: 4
     score: 100
-  vp-ux-user-flow:
+  vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -116,13 +103,10 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 4
-    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 3
   note: 0
 findings:
   - id: F001
@@ -141,9 +125,23 @@ findings:
       「印字は、終了コード 0 だけでは合格にせず、結果 JSON
       が対象の取引の印字完了を示すことを必須とする」は、13行の観測点にある終了コード・取引番号一致・印字完了の条件と重複している。この部分を道筋の観測点への参照にまとめ、未完了・結果不明・結果 JSON
       欠落を失敗にする条件は残すことで、判定情報を失わず重複を減らせる。
-    cause:
-      type: document
   - id: F002
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 13
+    anchor: >-
+      | 取引の開始 → 商品の明細の追加 → 会計の確定と本部の受付 → レシートの印字 → 控えと受付の照合 | 店舗端末の販売管理 CLI、本部の商品マスタの取得と売上の登録（検証用の店舗）、店舗プリンタの
+      `receipt-print`（すべて実物） | 各コマンドの終了コード 0、販売記録の控えが 1 件、本部の受付の `sale_id` が控えと一致、`receipt-print` の終了コード 0、印字の結果 JSON
+      の取引番号が控えと一致し、完了状態が印字完了 | [[specdojo:bac-sample\|BAC]] の BAC-01 の C-01 | `tests/smoke/cash-sale.test.ts` の
+      `現金販売を確定して記録を照合する` |
+    quote: "`receipt-print` の終了コード 0、印字の結果 JSON の取引番号が控えと一致"
+    message: >-
+      観測点の `receipt-print` の終了コードと印字の結果 JSON は、販売管理 CLI の内部で起動するコマンドの結果で、CLI の終了コードへ伝播しないのに、`cash-sale.test.ts`
+      がどこから読むかが示されていない。呼び出し元の実行記録など、取得元を観測点に1つ示す必要がある。
+    message_ja: >-
+      観測点の `receipt-print` の終了コードと印字の結果 JSON は、販売管理 CLI の内部で起動するコマンドの結果で、CLI の終了コードへ伝播しないのに、`cash-sale.test.ts`
+      がどこから読むかが示されていない。呼び出し元の実行記録など、取得元を観測点に1つ示す必要がある。
+  - id: F003
     severity: minor
     rule: vp-qe-verifiability
     line: 13
@@ -159,21 +157,12 @@ findings:
     message_ja: >-
       観測点の「本部の受付の `sale_id` が控えと一致」は、本部側の値の取得元（本部の検証用の店舗の記録、同じ取引 ID の再送の 409
       応答など）が示されておらず、受付照会の操作も未決のため、何と照合すれば合格かが決まらない。取得元を1つ示すか、CLI の出力や記録から読める観測に言い直す必要がある。
-    cause:
-      type: document
 previous_findings:
-  shown: 1
-  restated: 1
+  shown: 2
+  restated: 2
   dropped: 0
-done_criteria:
-  satisfied: 9
-  total: 9
-  detail_ref: specdojo:cbt-smoke-sample-grade-criteria
 size_metrics:
   characters: 1370
-  sample: specdojo:cbt-smoke-sample
-  sample_characters: 1370
-  sample_ratio: 1
   previous_characters: 1370
   growth_ratio: 1
   operations_characters: 0

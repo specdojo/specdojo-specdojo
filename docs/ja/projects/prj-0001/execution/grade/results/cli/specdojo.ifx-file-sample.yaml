@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:ifx-file-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/ifx-file-sample.yaml
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 88
-graded_at: "2026-12-24T15:48:23.204Z"
+verdict: pass
+score: 87
+graded_at: "2026-12-25T19:56:41.751Z"
 graded_by: sonnet-review-executor
 content_hash: c9e8b46a94b3e3382da914acea8bb0ee0fe32fccd8e095f2150186e4e004d996
 source_hashes:
-  catalog-entry: 5cfc2dd042125880441aeb98c41a2ae48873484c9773933fcf50044fe7eec639
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 7e3b03171227259748af54a38b1bf73bee57b758553754965ff2c98a408bda48
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,15 +20,15 @@ categories:
     score: 100
   business:
     score: 100
-  consistency:
-    score: 75
   architecture:
     score: 100
   usability:
-    score: 88
+    score: 83
   implementation:
     score: 88
   quality:
+    score: 75
+  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -64,9 +58,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -85,19 +76,16 @@ viewpoints:
   vp-dev-testability:
     level: 3
     score: 75
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -115,44 +103,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 11
+  major: 0
+  minor: 13
   note: 1
 findings:
   - id: F001
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 31
-    anchor: "# - open / pending: 送信前に停止（未送信が確定）。sales complete は控えを作り直して続ける。sales add / cancel は先に控えを削除してから進める。"
-    quote: sales add / cancel は先に控えを削除してから進める
-    message: >-
-      clis-sample の出力情報の表（83行）は `data/sales/TX-YYYYMMDD-NNNN.json` を作る・変えるのを `sales complete` だけとしているが、本書は `sales add` /
-      `sales cancel` が控えを削除するとしているため、双方の記述をそろえる。
-    message_ja: >-
-      clis-sample の出力情報の表（83行）は `data/sales/TX-YYYYMMDD-NNNN.json` を作る・変えるのを `sales complete` だけとしているが、本書は `sales add` /
-      `sales cancel` が控えを削除するとしているため、双方の記述をそろえる。
-    cause:
-      type: document
-  - id: F002
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 91
-    anchor: 会計確定要求時の販売実績明細（商品・単価・数量）と金額集計、預かり金・釣銭、本部売上登録 API の受付結果、
-    quote: 本部売上登録 API の受付結果
-    message: >-
-      ifx-api-sample の 201 と 409 の応答は店舗端末が `sale_id` をローカル記録へ保存すると定めているが、本書の控えの説明・必須項目・更新契機に `sale_id` がないため、accepted
-      のときに保存する項目として追記する。
-    message_ja: >-
-      ifx-api-sample の 201 と 409 の応答は店舗端末が `sale_id` をローカル記録へ保存すると定めているが、本書の控えの説明・必須項目・更新契機に `sale_id` がないため、accepted
-      のときに保存する項目として追記する。
-    cause:
-      type: document
-  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 50
@@ -164,23 +121,7 @@ findings:
     message_ja: >-
       冒頭コメント「異常時の利用者の次の手」の 51・52 行は error_handling.missing.current_tx_json（152〜157
       行）と同じ停止条件・終了コードを言い直しているため、error_handling 側に利用者の次の手を寄せ、コメントは error_handling にない取引の二重開始（53 行）の扱いだけに絞る。
-    cause:
-      type: document
-  - id: F004
-    severity: note
-    rule: vp-dev-implementation-readiness
-    line: 131
-    anchor: (3) 本部売上登録 API へ送り、応答で TX-*.json の api_sync_status を accepted / rejected / unknown にする。
-    quote: 応答で TX-*.json の api_sync_status を accepted / rejected / unknown にする
-    message: >-
-      参照する ifx-api-sample は同じ取引 ID の再送に 409 で既存の sale_id を返すが、この応答を accepted / rejected / unknown
-      のどれに写すかが書かれていないため、登録済みとして accepted に写すことを補うと、再送時の実装が一意になる。
-    message_ja: >-
-      参照する ifx-api-sample は同じ取引 ID の再送に 409 で既存の sale_id を返すが、この応答を accepted / rejected / unknown
-      のどれに写すかが書かれていないため、登録済みとして accepted に写すことを補うと、再送時の実装が一意になる。
-    cause:
-      type: document
-  - id: F005
+  - id: F002
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 88
@@ -188,23 +129,43 @@ findings:
     quote: "naming_rule: TX-<YYYYMMDD>-<NNNN>.json"
     message: "`NNNN` の採番規則（連番の起点、日次リセットの有無、控えが残らない取消済み番号を再利用するか）が書かれておらず、実装者が `tx_id` の発番を決められないため、採番の根拠と規則を追記する。"
     message_ja: "`NNNN` の採番規則（連番の起点、日次リセットの有無、控えが残らない取消済み番号を再利用するか）が書かれておらず、実装者が `tx_id` の発番を決められないため、採番の根拠と規則を追記する。"
-    cause:
-      type: document
-  - id: F006
+  - id: F003
+    severity: note
+    rule: vp-dev-implementation-readiness
+    line: 131
+    anchor: (3) 本部売上登録 API へ送り、応答で TX-*.json の api_sync_status を accepted / rejected / unknown にする。
+    quote: 応答で TX-*.json の api_sync_status を
+    message: >-
+      参照する ifx-api-sample は同じ取引 ID の再送に 409 で既存の sale_id を返すが、この応答を accepted / rejected / unknown
+      のどれに写すかが書かれていないため、登録済みとして accepted に写すことを補うと、再送時の実装が一意になる。
+    message_ja: >-
+      参照する ifx-api-sample は同じ取引 ID の再送に 409 で既存の sale_id を返すが、この応答を accepted / rejected / unknown
+      のどれに写すかが書かれていないため、登録済みとして accepted に写すことを補うと、再送時の実装が一意になる。
+  - id: F004
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 34
+    anchor: "# - payment_requested / rejected: 未受付が確定。原因を直した後だけ同じ tx_id で再送する。"
+    quote: 原因を直した後だけ同じ tx_id で再送する
+    message: >-
+      payment_requested / rejected で同じ tx_id を再送する操作（どのサブコマンドで起動するか）と、再送時に控えの api_sync_status
+      をどう書き換えるかが書かれていないため、再送の起動操作と書き込み順序を追記する。
+    message_ja: >-
+      payment_requested / rejected で同じ tx_id を再送する操作（どのサブコマンドで起動するか）と、再送時に控えの api_sync_status
+      をどう書き換えるかが書かれていないため、再送の起動操作と書き込み順序を追記する。
+  - id: F005
     severity: minor
     rule: vp-dev-testability
     line: 16
     anchor: "# 検証は JSON Schema 2020-12 対応のバリデータ（format 検査を有効）で、current-tx.json を kinuya-session-schema、"
-    quote: 検証は JSON Schema 2020-12 対応のバリデータ（format 検査を有効）で
+    quote: 検証は JSON Schema 2020-12 対応のバリデータ
     message: >-
       検証に使う kinuya-session-schema と kinuya-sales-record-schema（76・98・145・146 行の参照先）はリポジトリに存在せず、clis-sample
       は未同梱の架空参照名と断っているのに本書にはその断りがないため、未同梱の架空参照であることと、実際の適用時には実在する正本に置き換えて検証することを冒頭コメントに明記する。
     message_ja: >-
       検証に使う kinuya-session-schema と kinuya-sales-record-schema（76・98・145・146 行の参照先）はリポジトリに存在せず、clis-sample
       は未同梱の架空参照名と断っているのに本書にはその断りがないため、未同梱の架空参照であることと、実際の適用時には実在する正本に置き換えて検証することを冒頭コメントに明記する。
-    cause:
-      type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-qe-verifiability
     line: 172
@@ -218,9 +179,7 @@ findings:
       malformed.sales_record_json の action（受入ケース 44・47
       行も同様）は退避と引き継ぎだけを定め、コマンドを停止するか継続するか、その際の終了コードを示していないため、current_tx_json の malformed（exit code
       2）と同様に停止か継続かと終了コードを明記して期待結果を一意にする。
-    cause:
-      type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 53
@@ -234,23 +193,19 @@ findings:
     message_ja: >-
       取引の二重開始は店番担当の次の手だけを示し、sales start が既存の current-tx.json を変更せず停止することと終了コード（clis-sample では 2）が本書のどこにもないため、51・52
       行と同じ粒度で停止と exit code 2 を明記する。
-    cause:
-      type: document
-  - id: F009
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 154
     anchor: 「売上登録失敗（exit code 3、受付結果不明）」で停止して店主代表（PO）と開発担当（DEV）の本部受付照合へ引き継ぐ。
-    quote: 「売上登録失敗（exit code 3、受付結果不明）」で停止して店主代表（PO）
+    quote: 「売上登録失敗（exit code 3、受付結果不明）」で停止して
     message: >-
       sales start で rejected の控えを検出した場合にも「受付結果不明」の表示で停止するとしており、24 行の rejected の定義（未受付と確認済み）と矛盾するため、rejected
       の場合は受付結果不明を付けない表示に分けるか、表示を状態に依存しない文言にする。
     message_ja: >-
       sales start で rejected の控えを検出した場合にも「受付結果不明」の表示で停止するとしており、24 行の rejected の定義（未受付と確認済み）と矛盾するため、rejected
       の場合は受付結果不明を付けない表示に分けるか、表示を状態に依存しない文言にする。
-    cause:
-      type: document
-  - id: F010
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 94
@@ -262,9 +217,7 @@ findings:
     message_ja: >-
       31 行の再開判定で sales add / cancel が open / pending の控えを削除するとしているが、TX-*.json の writer
       には新規生成と更新しか書かれておらず削除の主体と契機が抜けているため、writer に会計要求前の控えの削除を追記する。
-    cause:
-      type: document
-  - id: F011
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 167
@@ -276,9 +229,45 @@ findings:
     message_ja: >-
       current_tx_json の malformed の検知条件が JSON 構文不正と required_fields 欠落だけで、受入ケース 46 行が malformed とする status の enum
       違反や、12・13 行の未定義項目・payment_requested での明細なしを含まないため、sales_record_json と同じく「スキーマ不整合」まで検知条件を広げる。
-    cause:
-      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 31
+    anchor: "# - open / pending: 送信前に停止（未送信が確定）。sales complete は控えを作り直して続ける。sales add / cancel は先に控えを削除してから進める。"
+    quote: sales add / cancel は先に控えを削除してから進める
+    message: >-
+      clis-sample の出力情報の表（83行）は `data/sales/TX-YYYYMMDD-NNNN.json` を作る・変えるのを `sales complete` だけとしているが、本書は `sales add` /
+      `sales cancel` が控えを削除するとしているため、双方の記述をそろえる。
+    message_ja: >-
+      clis-sample の出力情報の表（83行）は `data/sales/TX-YYYYMMDD-NNNN.json` を作る・変えるのを `sales complete` だけとしているが、本書は `sales add` /
+      `sales cancel` が控えを削除するとしているため、双方の記述をそろえる。
   - id: F012
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 91
+    anchor: 会計確定要求時の販売実績明細（商品・単価・数量）と金額集計、預かり金・釣銭、本部売上登録 API の受付結果、
+    quote: 本部売上登録 API の受付結果
+    message: >-
+      ifx-api-sample の 201 と 409 の応答は店舗端末が `sale_id` をローカル記録へ保存すると定めているが、本書の控えの説明・必須項目・更新契機に `sale_id` がないため、accepted
+      のときに保存する項目として追記する。
+    message_ja: >-
+      ifx-api-sample の 201 と 409 の応答は店舗端末が `sale_id` をローカル記録へ保存すると定めているが、本書の控えの説明・必須項目・更新契機に `sale_id` がないため、accepted
+      のときに保存する項目として追記する。
+  - id: F013
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 76
+    anchor: "schema_ref: schemas/kinuya-session.schema.json"
+    quote: "schema_ref: schemas/kinuya-session.schema.json"
+    message: >-
+      正本スキーマのパスが本書では `schemas/kinuya-session.schema.json` と `schemas/kinuya-sales-record.schema.json`（98・145・146
+      行も同様）だが、sysd-index-sample は同じ正本を `schemas/session.schema.json` と `schemas/sales-record.schema.json`
+      としているため、どちらかにそろえる。
+    message_ja: >-
+      正本スキーマのパスが本書では `schemas/kinuya-session.schema.json` と `schemas/kinuya-sales-record.schema.json`（98・145・146
+      行も同様）だが、sysd-index-sample は同じ正本を `schemas/session.schema.json` と `schemas/sales-record.schema.json`
+      としているため、どちらかにそろえる。
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
     line: 73
@@ -286,20 +275,7 @@ findings:
     quote: 店主代表・開発担当（障害時の状態照合）
     message: reader の「店主代表・開発担当」は Role code を付けておらず、95・154・162 行の「店主代表（PO）と開発担当（DEV）」と表記がそろっていないため、同じ形式に統一する。
     message_ja: reader の「店主代表・開発担当」は Role code を付けておらず、95・154・162 行の「店主代表（PO）と開発担当（DEV）」と表記がそろっていないため、同じ形式に統一する。
-    cause:
-      type: document
-  - id: F013
-    severity: major
-    rule: vp-qe-config-validity
-    line: 4
-    anchor: "# _ASSUMPTION_: 販売管理 CLI 仕様（clis-sample）の各サブコマンド実行時に、進行中の取引状態と確定後の販売実績控えをローカルで授受・照合する契約例。"
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 previous_findings:
-  shown: 9
-  restated: 9
+  shown: 12
+  restated: 12
   dropped: 0
-done_criteria:
-  satisfied: 3
-  total: 3
-  detail_ref: specdojo:ifx-file-sample-grade-criteria

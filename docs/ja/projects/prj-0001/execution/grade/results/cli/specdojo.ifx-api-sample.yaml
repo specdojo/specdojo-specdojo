@@ -2,39 +2,33 @@
 version: 1
 document: specdojo:ifx-api-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/ifx-api-sample.yaml
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 88
-graded_at: "2026-12-24T15:47:25.668Z"
+verdict: pass
+score: 89
+graded_at: "2026-12-25T19:56:01.608Z"
 graded_by: sonnet-review-executor
 content_hash: bee28103f3d41fc84013c0110d713b94d8e13281428afe0f7c03e57191b333d5
 source_hashes:
-  catalog-entry: 5f88853040accd12b337b9875ce076f5f0fe659d0986bfa2b6d95df6a294a1b3
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 792449e95a3fbf2c32e3ef17ae482eb38fd4b3e79a1cfb1217d97a6d098d1c7f
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
     score: 88
-  consistency:
-    score: 75
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
-    score: 88
+    score: 75
   quality:
+    score: 83
+  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -61,9 +55,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -77,26 +68,23 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 3
-    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
-  vp-ux-user-flow:
-    level: 4
-    score: 100
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -104,21 +92,18 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 8
+  major: 0
+  minor: 10
   note: 2
 findings:
   - id: F001
@@ -126,60 +111,18 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 19
     anchor: "未決事項: 結果不明のときの受付照会の操作は本部と合意していない。"
-    quote: "未決事項: 結果不明のときの受付照会の操作は"
+    quote: "未決事項: 結果不明のときの受付照会の操作は本部と合意していない。"
     message: 時間切れ・接続不能で応答が返らない場合の店舗端末の扱いがない(結果不明として保持し自動で送り直さないのは 500 の説明だけ)ため、応答なしも同じ扱いであることを明記する。
     message_ja: 時間切れ・接続不能で応答が返らない場合の店舗端末の扱いがない(結果不明として保持し自動で送り直さないのは 500 の説明だけ)ため、応答なしも同じ扱いであることを明記する。
-    cause:
-      type: document
   - id: F002
     severity: note
     rule: vp-ba-requirements-completeness
     line: 15
     anchor: "冪等性: 同じ `transaction_id` の再送は登録せず、409 で既存の `sale_id` を返す。"
-    quote: "冪等性: 同じ `transaction_id` の再送は登録せず"
+    quote: 同じ `transaction_id` の再送は登録せず
     message: 同じ `transaction_id` で内容の異なる要求を送った場合も 409 で受付済みとするのかが読み取れないため、本部との合意事項に加えるとよい。
     message_ja: 同じ `transaction_id` で内容の異なる要求を送った場合も 409 で受付済みとするのかが読み取れないため、本部との合意事項に加えるとよい。
-    cause:
-      type: document
   - id: F003
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 54
-    anchor: "description: 入力不正（商品コードの未登録を含む）。店舗端末は `details` の `field` が指す項目を直して送り直す。"
-    quote: 店舗端末は `details` の `field` が指す項目を直して送り直す
-    message: >-
-      400 では店舗端末が項目を直して送り直すとするが、`specdojo:sysd-critical-flows-sample`
-      は「会計要求後は明細を固定し」「入力不正は送信前に訂正する」、`specdojo:ifx-file-sample` は会計要求後の取消を不可とするため、誰がどの操作で明細を直すのかをそろえる。
-    message_ja: >-
-      400 では店舗端末が項目を直して送り直すとするが、`specdojo:sysd-critical-flows-sample`
-      は「会計要求後は明細を固定し」「入力不正は送信前に訂正する」、`specdojo:ifx-file-sample` は会計要求後の取消を不可とするため、誰がどの操作で明細を直すのかをそろえる。
-    cause:
-      type: document
-  - id: F004
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 78
-    anchor: "description: 利用制限（未受付）。店舗端末は自動では送り直さず、`Retry-After` の秒数の経過後に店番担当の操作で同じ取引 ID を送り直す。"
-    quote: 秒数の経過後に店番担当の操作で同じ取引 ID を送り直す
-    message: >-
-      429 では店番担当の操作で送り直すとするが、`specdojo:ifx-index-sample` の「本部への売上登録」は、拒否時に店主代表と開発担当が照合し「店番担当は会計・取消を繰り返さない」とするため、未受付が確定する
-      429 の再送を例外とするかを双方でそろえる。
-    message_ja: >-
-      429 では店番担当の操作で送り直すとするが、`specdojo:ifx-index-sample` の「本部への売上登録」は、拒否時に店主代表と開発担当が照合し「店番担当は会計・取消を繰り返さない」とするため、未受付が確定する
-      429 の再送を例外とするかを双方でそろえる。
-    cause:
-      type: document
-  - id: F005
-    severity: note
-    rule: vp-arc-conciseness
-    line: 121
-    anchor: 販売の明細。税区分・税額・合計は送らず、本部が商品マスタから計算する。預かり金・釣銭は送らない。
-    quote: 販売の明細。税区分・税額・合計は送らず
-    message: 税区分・税額・合計を送らない旨は冒頭の仮置きと `info.description` にもあるため、ここは送らない項目の要点だけに縮められる。
-    message_ja: 税区分・税額・合計を送らない旨は冒頭の仮置きと `info.description` にもあるため、ここは送らない項目の要点だけに縮められる。
-    cause:
-      type: document
-  - id: F006
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 163
@@ -187,19 +130,27 @@ findings:
     quote: "ErrorResponse:"
     message: "`ErrorResponse` の `code` に取り得る値も例もなく(409 の `DUPLICATE_TRANSACTION` だけ定義)、実装と契約の確認で期待値を決められないため、応答コードごとの値を定義する。"
     message_ja: "`ErrorResponse` の `code` に取り得る値も例もなく(409 の `DUPLICATE_TRANSACTION` だけ定義)、実装と契約の確認で期待値を決められないため、応答コードごとの値を定義する。"
-    cause:
-      type: document
-  - id: F007
+  - id: F004
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 5
-    anchor: "# _TODO_: OpenAPI の検証器での構造の確認と、店舗端末からの接続確認を、DEV が ready の前に行う。"
-    quote: 店舗端末からの接続確認を、DEV が ready の前に行う
-    message: 本仕様の確認を誰が行うかの割り当て(DEV)を書いており、Sample 記述標準の「文書を作る・確かめる・承認する役割の割り当てを書かない」に反するため、ready の前に解消する確認事項だけを書く。
-    message_ja: 本仕様の確認を誰が行うかの割り当て(DEV)を書いており、Sample 記述標準の「文書を作る・確かめる・承認する役割の割り当てを書かない」に反するため、ready の前に解消する確認事項だけを書く。
-    cause:
-      type: document
-  - id: F008
+    rule: vp-dev-implementation-readiness
+    line: 80
+    anchor: "Retry-After:"
+    quote: "Retry-After:"
+    message: "429 の扱いは `Retry-After` の秒数に依存するが、ヘッダーに `required: true` がなく省略された応答も契約に適合するため、必須にするか省略時の扱いを書く。"
+    message_ja: "429 の扱いは `Retry-After` の秒数に依存するが、ヘッダーに `required: true` がなく省略された応答も契約に適合するため、必須にするか省略時の扱いを書く。"
+  - id: F005
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 16
+    anchor: "互換: 任意の項目の追加は MINOR を上げ、受信側は知らない応答の項目を無視する。"
+    quote: 受信側は知らない応答の項目を無視する。
+    message: >-
+      応答の知らない項目は無視するとする一方、`CreateSaleResponse`・`DuplicateSaleResponse`・`ErrorResponse` は `additionalProperties: false`
+      で、スキーマ検証やコード生成をする受信側は項目の追加を拒否し得るため、応答スキーマではこの指定を外す。
+    message_ja: >-
+      応答の知らない項目は無視するとする一方、`CreateSaleResponse`・`DuplicateSaleResponse`・`ErrorResponse` は `additionalProperties: false`
+      で、スキーマ検証やコード生成をする受信側は項目の追加を拒否し得るため、応答スキーマではこの指定を外す。
+  - id: F006
     severity: minor
     rule: vp-qe-verifiability
     line: 166
@@ -207,9 +158,7 @@ findings:
     quote: "required: [code, message]"
     message: 400 の扱いは `details` の `field` に依存するが、`details` が必須でないため `details` のない 400 も契約に適合する。400 用の応答スキーマを分けるなどして必須にする。
     message_ja: 400 の扱いは `details` の `field` に依存するが、`details` が必須でないため `details` のない 400 も契約に適合する。400 用の応答スキーマを分けるなどして必須にする。
-    cause:
-      type: document
-  - id: F009
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 143
@@ -221,29 +170,51 @@ findings:
     message_ja: >-
       識別子の `sale_id` に `pattern` も `maxLength` もなく、rulebook の「識別子・コードの項目には `pattern` か `maxLength`
       で形式を書く」を満たさないため、形式を追加する(`DuplicateSaleResponse` の `sale_id` も同じ)。
-    cause:
-      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 78
+    anchor: "description: 利用制限（未受付）。店舗端末は自動では送り直さず、`Retry-After` の秒数の経過後に店番担当の操作で同じ取引 ID を送り直す。"
+    quote: 秒数の経過後に店番担当の操作で同じ取引 ID を送り直す
+    message: >-
+      429 では店番担当の操作で送り直すとするが、`specdojo:ifx-index-sample` の「本部への売上登録」は、拒否時に店主代表と開発担当が照合し「店番担当は会計・取消を繰り返さない」とするため、未受付が確定する
+      429 の再送を例外とするかを双方でそろえる。
+    message_ja: >-
+      429 では店番担当の操作で送り直すとするが、`specdojo:ifx-index-sample` の「本部への売上登録」は、拒否時に店主代表と開発担当が照合し「店番担当は会計・取消を繰り返さない」とするため、未受付が確定する
+      429 の再送を例外とするかを双方でそろえる。
+  - id: F009
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 5
+    anchor: "# _TODO_: OpenAPI の検証器での構造の確認と、店舗端末からの接続確認を、DEV が ready の前に行う。"
+    quote: DEV が ready の前に行う
+    message: 本仕様の確認を誰が行うかの割り当て(DEV)を書いており、Sample 記述標準の「文書を作る・確かめる・承認する役割の割り当てを書かない」に反するため、ready の前に解消する確認事項だけを書く。
+    message_ja: 本仕様の確認を誰が行うかの割り当て(DEV)を書いており、Sample 記述標準の「文書を作る・確かめる・承認する役割の割り当てを書かない」に反するため、ready の前に解消する確認事項だけを書く。
   - id: F010
     severity: minor
     rule: vp-ux-readability
     line: 13
     anchor: "連携の前提: 単一店舗・店舗端末 1 台。通貨は日本円（整数の円）、税と合計は本部が商品マスタの税区分で計算する（いずれも仮置きで、本部の確認待ち）。"
-    quote: "連携の前提: 単一店舗・店舗端末 1 台"
+    quote: "連携の前提: 単一店舗・店舗端末 1 台。"
     message: "`＞-` の折り畳みにより、前提・合意対象・冪等性・互換・404・未決事項が表示上 1 段落につながり主要な判断点を拾いにくいため、空行で段落を分けるか `|-` の箇条書きにする。"
     message_ja: "`＞-` の折り畳みにより、前提・合意対象・冪等性・互換・404・未決事項が表示上 1 段落につながり主要な判断点を拾いにくいため、空行で段落を分けるか `|-` の箇条書きにする。"
-    cause:
-      type: document
   - id: F011
-    severity: major
-    rule: vp-qe-config-validity
-    line: 2
-    anchor: "# _TODO_: 本部側の問い合わせ窓口は未特定。BA が契約レビューの前に特定する。"
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-done_criteria:
-  satisfied: 2
-  total: 3
-  unsatisfied:
-    DC-002:
-      - QE
-  detail_ref: specdojo:ifx-api-sample-grade-criteria
+    severity: note
+    rule: vp-ux-language-consistency
+    line: 106
+    anchor: "description: 取引ID（店舗端末が採番。例 TX-20261123-0001。重複登録の判定に使う）"
+    quote: "description: 取引ID（店舗端末が採番"
+    message: 「取引ID」と他の箇所の「取引 ID」で空白の有無がゆれているため、どちらかにそろえるとよい。
+    message_ja: 「取引ID」と他の箇所の「取引 ID」で空白の有無がゆれているため、どちらかにそろえるとよい。
+  - id: F012
+    severity: minor
+    rule: vp-ops-operability
+    line: 60
+    anchor: "description: 認証失敗。店舗端末は送り直さず、DEV（開発担当）が API キーを確認する。"
+    quote: DEV（開発担当）が API キーを確認する
+    message: 401・403 は送り直さず DEV が確認するとだけ書き、API キーや権限を直した後に未受付の取引を誰がどの操作で登録するかが決められないため、同じ取引 ID で送り直す条件と操作を書く。
+    message_ja: 401・403 は送り直さず DEV が確認するとだけ書き、API キーや権限を直した後に未受付の取引を誰がどの操作で登録するかが決められないため、同じ取引 ID で送り直す条件と操作を書く。
+previous_findings:
+  shown: 10
+  restated: 8
+  dropped: 0

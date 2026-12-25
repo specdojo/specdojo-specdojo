@@ -4,11 +4,11 @@ document: specdojo:kinuya-accounting-prj-fact-ledger-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-prj-fact-ledger-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 87
-graded_at: "2026-12-25T12:30:18.565Z"
+verdict: pass
+score: 89
+graded_at: "2026-12-25T19:58:10.421Z"
 graded_by: sonnet-review-executor
-content_hash: d8e1ef797d9646b270e6370227542db7686f4b743d5fcf4bf20ab882d260d5ae
+content_hash: bd4a1ee626b5d95ba42853b218cc3b454c11274add65854848434fd2271cda68
 source_hashes:
   rulebook: eba1313351c96b6d60d2b18ad4acb2cb5fa6e23ed5f50be5859c91500111ac9f
 categories:
@@ -27,7 +27,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 83
+    score: 92
   consistency:
     score: 75
 viewpoints:
@@ -80,8 +80,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
@@ -102,8 +102,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 14
+  major: 0
+  minor: 17
   note: 0
 findings:
   - id: F001
@@ -113,10 +113,22 @@ findings:
     anchor: >-
       | F-31 | 販売管理と帳簿のつけ残高が一致する               | 締めの結果がすべて一度ずつ帳簿に入り、開始残高が正しい | 差がある場合: 月次の仕訳の誤りと開始残高の誤りの 2
       つの原因があり、直し方が違う             | 差 0 円                            | S-02       |
-    quote: 2 つの原因があり、直し方が違う
+    quote: "差がある場合: 月次の仕訳の誤りと開始残高の誤りの 2 つの原因があり"
     message: F-31 の差がある場合は「直し方が違う」とするだけで、月次の仕訳の誤りと開始残高の誤りをそれぞれどう直すかがないため、扱いか、扱いを示す事実の ID を書いてください。
     message_ja: F-31 の差がある場合は「直し方が違う」とするだけで、月次の仕訳の誤りと開始残高の誤りをそれぞれどう直すかがないため、扱いか、扱いを示す事実の ID を書いてください。
   - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 53
+    anchor: >-
+      | F-22 | 渡した結果を確かめ、誤りを直す       | くり返し | 帳簿へ渡した後、毎月                                     |
+      店主                         |
+      前の会計年度の誤りは取り込みで直せない（F-14）                                                                                           
+      | S-01、S-05 |
+    quote: 前の会計年度の誤りは取り込みで直せない（F-14）
+    message: F-22 は前の会計年度の誤りを取り込みで直せないとするだけで、F-36 の直し方もファイルで渡すため使えるか分からないので、前の会計年度の誤りの扱いか、足りない事実の ID を書いてください。
+    message_ja: F-22 は前の会計年度の誤りを取り込みで直せないとするだけで、F-36 の直し方もファイルで渡すため使えるか分からないので、前の会計年度の誤りの扱いか、足りない事実の ID を書いてください。
+  - id: F003
     severity: minor
     rule: vp-arc-technical-constraints
     line: 33
@@ -126,7 +138,7 @@ findings:
     quote: 仕訳を CSV で取り込める
     message: 仕訳を CSV で取り込むときに必須となる項目や形式の制約がなく、渡すデータが締めの結果から作れるかを判断できません。
     message_ja: 仕訳を CSV で取り込むときに必須となる項目や形式の制約がなく、渡すデータが締めの結果から作れるかを判断できません。
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 73
@@ -136,17 +148,17 @@ findings:
     quote: M-10〜M-12 は、後の文書が使っているのに台帳に出どころが無かった事項である
     message: 「足りない事実」の前置きが、回答済み・未起票という表の列の内容と、M-10〜M-12 を足した経緯を述べているため、表にない情報(question のまとめ方)だけに削れます。
     message_ja: 「足りない事実」の前置きが、回答済み・未起票という表の列の内容と、M-10〜M-12 を足した経緯を述べているため、表にない情報(question のまとめ方)だけに削れます。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 64
     anchor: >-
       | F-28 | 確定した締めが変わらない                         | 確定の後に、店主が販売管理で締めを直していない         | 直した場合: 締めの版が 1
       つ増え、前の版も残る。帳簿へ渡した後にも起きる                     | 年に数回                           | S-01、S-04 |
-    quote: 前の版も残る。帳簿へ渡した後にも起きる
+    quote: 締めの版が 1 つ増え、前の版も残る。帳簿へ渡した後にも起きる
     message: 帳簿へ渡した後に締めが直された場合に、何を誰がどう渡し直すかが「当たらない場合と扱い」になく、実装の入力として不足しています。
     message_ja: 帳簿へ渡した後に締めが直された場合に、何を誰がどう渡し直すかが「当たらない場合と扱い」になく、実装の入力として不足しています。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 52
@@ -156,7 +168,7 @@ findings:
     quote: 12 月分は、会計年度を切り替える前に渡し終える
     message: 12 月分の期限になる会計年度の切り替えを誰がいつ行うかがなく、F-27 の「翌月 10 日まで」と両立するか判断できません。
     message_ja: 12 月分の期限になる会計年度の切り替えを誰がいつ行うかがなく、F-27 の「翌月 10 日まで」と両立するか判断できません。
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 77
@@ -165,10 +177,10 @@ findings:
       ステータス定義の状態の一覧、業務フローの記録、照合の業務ルール                                                               | `question`（仮置き）。3
       つの別で書く                                                                                                                                   
       | `_ASSUMPTION_` | 店主。2027 年 1 月分を渡す前まで        | `PJR-KA02`       |
-    quote: ステータス定義の状態の一覧
+    quote: ステータス定義の状態の一覧、業務フローの記録
     message: 影響先に挙げるステータス定義が、冒頭で示した一式の文書の一覧に含まれておらず、対象の文書が食い違っています。
     message_ja: 影響先に挙げるステータス定義が、冒頭で示した一式の文書の一覧に含まれておらず、対象の文書が食い違っています。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 88
@@ -177,25 +189,9 @@ findings:
       データ移行設計の問屋への未払の移行元と、移行計画の年末の残高の照合                                                           |
       `question`（仮置き）。手書きの経費帳と問屋の請求書から、年末に未払の分を合計する、とする。支払の記録が販売管理に無いこと（F-13）と、問屋が 2 社であること（F-07）による | `_ASSUMPTION_` |
       店主。2026 年 12 月 31 日の締めの前まで | 未起票           |
-    quote: データ移行設計の問屋への未払の移行元
+    quote: データ移行設計の問屋への未払の移行元と
     message: M-12 の影響先に挙げるデータ移行設計が、冒頭で示した一式の文書の一覧に含まれていないため、一覧に足すか影響先を一覧内の文書に直してください。
     message_ja: M-12 の影響先に挙げるデータ移行設計が、冒頭で示した一式の文書の一覧に含まれていないため、一覧に足すか影響先を一覧内の文書に直してください。
-  - id: F008
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 87
-    anchor: >-
-      | M-11 | 確定した締めの結果を、販売管理からどう取り出すか。S-04 で見たのは画面の項目だけである                                                       |
-      スコープの販売管理との接続と、業務フローの入力                                                                               |
-      `question`（仮置き）。答えは仮の値のとおりで、締めの一覧から、締め日・版・金額の区分ごとの合計を読み取りだけで取り出せる                                                |
-      -              | 店主。回答済み                          | `PJR-KA05`、F-35 |
-    quote: 締めの一覧から、締め日・版・金額の区分ごとの合計を読み取りだけで取り出せる
-    message: >-
-      M-11 は取り出せるかどうかで業務の流れと販売管理との接続が変わるのに `question`（仮置き）で進めており、rulebook の「流れが変わる場合は
-      `question`（待つ）」に反するため、待つ扱いに改めるか、流れが変わらないと言える根拠と直す所を示してください。
-    message_ja: >-
-      M-11 は取り出せるかどうかで業務の流れと販売管理との接続が変わるのに `question`（仮置き）で進めており、rulebook の「流れが変わる場合は
-      `question`（待つ）」に反するため、待つ扱いに改めるか、流れが変わらないと言える根拠と直す所を示してください。
   - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
@@ -231,7 +227,7 @@ findings:
       ステータス定義の状態の一覧、業務フローの記録、照合の業務ルール                                                               | `question`（仮置き）。3
       つの別で書く                                                                                                                                   
       | `_ASSUMPTION_` | 店主。2027 年 1 月分を渡す前まで        | `PJR-KA02`       |
-    quote: 二重に渡したを加えた 3 つ
+    quote: "選べる答え: 渡した・渡していないの 2 つ"
     message: 選べる状態に、F-28 が示す「帳簿へ渡した後に締めが直された」場合がなく、問いの選択肢が事実の章と対応していません。
     message_ja: 選べる状態に、F-28 が示す「帳簿へ渡した後に締めが直された」場合がなく、問いの選択肢が事実の章と対応していません。
   - id: F012
@@ -243,7 +239,7 @@ findings:
       データ移行設計の問屋への未払の移行元と、移行計画の年末の残高の照合                                                           |
       `question`（仮置き）。手書きの経費帳と問屋の請求書から、年末に未払の分を合計する、とする。支払の記録が販売管理に無いこと（F-13）と、問屋が 2 社であること（F-07）による | `_ASSUMPTION_` |
       店主。2026 年 12 月 31 日の締めの前まで | 未起票           |
-    quote: "| 未起票"
+    quote: 店主。2026 年 12 月 31 日の締めの前まで | 未起票
     message: M-12 の追跡先が「未起票」で、recipe の仕上げチェックが求める項目の ID か「候補」になっていないため、「候補」に改めてください。
     message_ja: M-12 の追跡先が「未起票」で、recipe の仕上げチェックが求める項目の ID か「候補」になっていないため、「候補」に改めてください。
   - id: F013
@@ -269,10 +265,37 @@ findings:
       | F-35 | 販売管理（締めの一覧）                       | 確定した締めの締め日・版・金額の区分（F-17）ごとの合計を、読み取りだけで取り出せる           |
       -                                                                                                                                          
       | S-08     |
-    quote: 金額の区分（F-17）ごとの合計を、読み取りだけで取り出せる
+    quote: 版・金額の区分（F-17）ごとの合計を、読み取りだけで取り出せる
     message: F-35 の「持たない事実・できないこと」が「-」だけで、ないと確かめたのか書いていないのかを区別できないため、確かめた結果を書くか、足りない事実の ID を示してください。
     message_ja: F-35 の「持たない事実・できないこと」が「-」だけで、ないと確かめたのか書いていないのかを区別できないため、確かめた結果を書くか、足りない事実の ID を示してください。
   - id: F015
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 45
+    anchor: >-
+      | F-19 | 帳簿へ渡した締め     | 種類の別は無い                                                 | 足りない事実 M-01               |
+      -                                                                                            |
+      まだ仕組みが無く、数えられない                           | S-01       |
+    quote: まだ仕組みが無く、数えられない
+    message: F-19 の「扱いの違い」が「-」だけで、状態が M-01 で未定のため埋められないのか、違いがないのかを区別できないので、recipe の仕上げチェックに沿って M-01 を書いてください。
+    message_ja: F-19 の「扱いの違い」が「-」だけで、状態が M-01 で未定のため埋められないのか、違いがないのかを区別できないので、recipe の仕上げチェックに沿って M-01 を書いてください。
+  - id: F016
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 86
+    anchor: >-
+      | M-10 | 登録済みの仕訳を、クラウド会計サービスの画面で直せるか。直せるなら、どう直すか。F-14 は取り込みの場合だけを確かめている                     |
+      業務フローと業務ルールの訂正の仕方。違ったときに直す所は、訂正の仕訳を作る箇所と、前の会計年度の誤りの扱い（F-22）に限られる |
+      `question`（待つ）。答えは次のとおり。画面では直さず、打ち消しの仕訳と正しい仕訳をファイルで渡して直す                                                                 
+      | -              | 店主。回答済み                          | `PJR-KA05`、F-36 |
+    quote: 違ったときに直す所は、訂正の仕訳を作る箇所と
+    message: >-
+      M-10 は違ったときに直す所が限られると述べながら扱いを `question`（待つ）にしていて、rulebook の適用順では
+      `question`（仮置き）に当たるように読めるため、待つ理由（流れが変わることなど）を示すか、説明を扱いに合わせてください。
+    message_ja: >-
+      M-10 は違ったときに直す所が限られると述べながら扱いを `question`（待つ）にしていて、rulebook の適用順では
+      `question`（仮置き）に当たるように読めるため、待つ理由（流れが変わることなど）を示すか、説明を扱いに合わせてください。
+  - id: F017
     severity: minor
     rule: vp-ux-readability
     line: 78
@@ -282,16 +305,16 @@ findings:
       `question`（待つ）。答えは毎月の初め。毎月の仕事を業務フロー（P-01）に足し、2027 年 1
       月分だけを移行計画の準備に入れる                                                  | -              |
       店主。回答済み                          | `PJR-KA01`、F-26 |
-    quote: 業務フロー（P-01）に足し
+    quote: 毎月の仕事を業務フロー（P-01）に足し
     message: 「P-01」はこの台帳で定義も参照先の説明もない ID で、読者が何を指すか分かりません。
     message_ja: 「P-01」はこの台帳で定義も参照先の説明もない ID で、読者が何を指すか分かりません。
 previous_findings:
-  shown: 11
-  restated: 10
+  shown: 15
+  restated: 14
   dropped: 0
 size_metrics:
-  characters: 6031
-  previous_characters: 5855
-  growth_ratio: 1.03
+  characters: 6023
+  previous_characters: 6031
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

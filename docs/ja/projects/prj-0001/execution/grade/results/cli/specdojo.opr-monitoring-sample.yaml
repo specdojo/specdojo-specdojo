@@ -2,22 +2,15 @@
 version: 1
 document: specdojo:opr-monitoring-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-monitoring-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 89
-graded_at: "2026-12-24T16:06:07.615Z"
+verdict: pass
+score: 88
+graded_at: "2026-12-25T19:59:15.298Z"
 graded_by: sonnet-review-executor
 content_hash: ee74ea664896b429d72a5690863a968f786c382dd629b94fc262718154f6e01b
 source_hashes:
-  catalog-entry: ea141ab021cb6c67c914f2cfd8b4157dd1a75159a8b850e91ad2f1ccb5286e9e
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:opr-index-sample: 875013e5e773adfdbbdd6ef1523b92b721fa7df754047f0d4eecb0ef44932d41
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 8fbefdde623084124ea0d10c02a3fab9b9b3de065f5cb5a758e6aad82f6cc23a
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -27,16 +20,16 @@ categories:
     score: 92
   business:
     score: 100
-  consistency:
-    score: 88
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
     score: 88
   quality:
-    score: 69
+    score: 75
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,9 +58,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -86,19 +76,16 @@ viewpoints:
   vp-dev-testability:
     level: 3
     score: 75
-  vp-qe-done-criteria:
-    level: 3
-    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -116,14 +103,11 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 11
-  note: 0
+  major: 0
+  minor: 13
+  note: 1
 findings:
   - id: F001
     severity: minor
@@ -134,11 +118,9 @@ findings:
       原因を直し、運用変更作業の手順で本番へ適用する                                                                                                                                                
       | `DEV`  | 次の月次点検まで                                        |
       適用の翌営業日に、同じ監視で同じ原因の通知が出ていない                                     | 変更記録 |
-    quote: 適用の翌営業日に、同じ監視で同じ原因の通知が出ていない
+    quote: 原因を直し、運用変更作業の手順で本番へ適用する
     message: 恒久対応と誤検知の結果を `PO` へ報告するタイミングや報告先が示されておらず、`opr-index` の月次報告との接続が読み取れない。
     message_ja: 恒久対応と誤検知の結果を `PO` へ報告するタイミングや報告先が示されておらず、`opr-index` の月次報告との接続が読み取れない。
-    cause:
-      type: document
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
@@ -149,8 +131,6 @@ findings:
     quote: 測定元・通知の手段・初動の時限を確かめる
     message: 監視方針の用途は概要、障害対応の用途は第4章、バッチ再実行の用途は第7章ですでに説明しているため、関連文書表の該当行は各章への参照に置き換える。rulebook 第6.12節に従い、同じリンクと目的の再掲を減らせる。
     message_ja: 監視方針の用途は概要、障害対応の用途は第4章、バッチ再実行の用途は第7章ですでに説明しているため、関連文書表の該当行は各章への参照に置き換える。rulebook 第6.12節に従い、同じリンクと目的の再掲を減らせる。
-    cause:
-      type: document
   - id: F003
     severity: minor
     rule: vp-dev-implementation-readiness
@@ -165,8 +145,6 @@ findings:
     message_ja: >-
       抑止は `DEV` が監視サービスの通知を止めるとしているが、第2章の必要権限にも第9章にも `DEV` の監視サービスの設定権限がなく、第9章では `OPS` が扱うとしているため、`DEV`
       が操作できる権限を示すか実施者をそろえる。
-    cause:
-      type: document
   - id: F004
     severity: minor
     rule: vp-dev-testability
@@ -177,21 +155,7 @@ findings:
     quote: 検証用の環境で死活の応答を止めて通知が届くこと
     message: 第2章では検証用環境の停止を「通知しない」としているが、第8章と本行では同環境からの通知到達を確認する。模擬時に通知を有効にする試験用監視設定と通知先を示し、通常の検証環境の扱いとの違いを明確にする。
     message_ja: 第2章では検証用環境の停止を「通知しない」としているが、第8章と本行では同環境からの通知到達を確認する。模擬時に通知を有効にする試験用監視設定と通知先を示し、通常の検証環境の扱いとの違いを明確にする。
-    cause:
-      type: document
   - id: F005
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 64
-    anchor: >-
-      | タブレットでの記録全体 | 死活の通知から 30 分たっても記録を再開できない | `PO`         | 紙の販売控えへ切り替え、復旧後に転記する（障害対応手順） | 販売・在庫・つけを各 1
-      件記録でき、転記を照合した |
-    quote: 死活の通知から 30 分たっても記録を再開できない
-    message: rulebook の禁止事項「OPD と矛盾する運用手順を独自定義する」に対し、切替の起点と再開の判断者が `opd-index`・`opd-incident-management` と合っておらず、完了条件を満たさない。
-    message_ja: rulebook の禁止事項「OPD と矛盾する運用手順を独自定義する」に対し、切替の起点と再開の判断者が `opd-index`・`opd-incident-management` と合っておらず、完了条件を満たさない。
-    cause:
-      type: document
-  - id: F006
     severity: minor
     rule: vp-qe-verifiability
     line: 55
@@ -202,9 +166,7 @@ findings:
     quote: 確認を終えたらすぐ
     message: 暫定対応の時限「確認を終えたらすぐ」は pass/fail を判定できないため、「確認完了から 5 分以内」のように数値で示す。
     message_ja: 暫定対応の時限「確認を終えたらすぐ」は pass/fail を判定できないため、「確認完了から 5 分以内」のように数値で示す。
-    cause:
-      type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 54
@@ -213,12 +175,10 @@ findings:
       件ずつ記録できるかを確かめる。夜間バックアップは実行結果の記録で失敗か未実行かを見る                                                                    |
       `OPS`  | 死活は通知から 10 分以内、夜間バックアップは 10:00 まで | 障害か誤検知かを決め、障害なら優先度を障害記録に書いた                                     |
       障害記録 |
-    quote: 死活は店番担当に電話し、販売・つけを 1 件ずつ記録できるかを確かめる
+    quote: 夜間バックアップは実行結果の記録で失敗か未実行かを見る
     message: 日次締めの差異は監視対象（障害対応手順の表で P2 として引き継がれる）だが、アラート対応手順の確認段階に手順と時限がなく、他の 2 対象と扱いが揃っていない。
     message_ja: 日次締めの差異は監視対象（障害対応手順の表で P2 として引き継がれる）だが、アラート対応手順の確認段階に手順と時限がなく、他の 2 対象と扱いが揃っていない。
-    cause:
-      type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 34
@@ -232,9 +192,7 @@ findings:
     message_ja: >-
       夜間バックアップの完了条件を「当日分の成功記録」としているが、現行の `opr-index-sample`
       と監視方針は「前日の閉店後」の取得を確認する。成功記録の対象を前日の営業日・取得日で指定し、当日分の記録を要求する誤読を防ぐ。
-    cause:
-      type: document
-  - id: F009
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 64
@@ -244,9 +202,7 @@ findings:
     quote: 死活の通知から 30 分たっても記録を再開できない
     message: 紙への切替を「死活の通知から30分」とし、再開条件には `PO` の判断を含めていないが、参照先の障害対応方針・手順は気付いた時刻を起点とし、正式な切替後に戻す判断を `PO` が行う。起点と再開の判断条件を参照先に合わせる。
     message_ja: 紙への切替を「死活の通知から30分」とし、再開条件には `PO` の判断を含めていないが、参照先の障害対応方針・手順は気付いた時刻を起点とし、正式な切替後に戻す判断を `PO` が行う。起点と再開の判断条件を参照先に合わせる。
-    cause:
-      type: document
-  - id: F010
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 46
@@ -258,9 +214,40 @@ findings:
     message_ja: >-
       日次締めの差異が残る場合を P2 としているが、本書が従うとする `opr-index` の P2 の条件は「在庫の確認や日次締めができない」で、差異は `PO` へ伝えて翌朝に確かめる扱いのため、優先度を付けないか、P2
       とする根拠と条件をそろえる。
-    cause:
-      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 55
+    anchor: >-
+      | 暫定対応 | 死活で記録できなければ P1 として障害対応手順へ、夜間バックアップは P2 として `DEV`
+      へ再取得を依頼する                                                                                          | `OPS`  |
+      確認を終えたらすぐ                                      | 引継ぎ先の手順へ進んだ記録が障害記録にある。機能を止める場合は機能を止める判断の表に従った | 障害記録 |
+    quote: 夜間バックアップは P2 として `DEV` へ再取得を依頼する
+    message: >-
+      夜間バックアップの失敗を一律に P2 として再取得を依頼しているが、`opr-index` と `opr-batch` は 1 つ前の取得日が上限到達または見送りの場合に P1
+      とするため、この例外への分岐か参照を暫定対応に足す。
+    message_ja: >-
+      夜間バックアップの失敗を一律に P2 として再取得を依頼しているが、`opr-index` と `opr-batch` は 1 つ前の取得日が上限到達または見送りの場合に P1
+      とするため、この例外への分岐か参照を暫定対応に足す。
   - id: F011
+    severity: note
+    rule: vp-qe-omissions-consistency
+    line: 108
+    anchor: "| 障害記録       | プロジェクトの課題管理       | _UNDECIDED_ | `OPS`、`DEV`、`PO` | `ticket_id`、監視対象、通知の時刻、優先度     |"
+    quote: "`ticket_id`、監視対象、通知の時刻、優先度"
+    message: 第7章は再取得の `run_id` を障害記録に残すとしているため、障害記録の「最低限残す識別子」にも `run_id` を足すと照合しやすい。
+    message_ja: 第7章は再取得の `run_id` を障害記録に残すとしているため、障害記録の「最低限残す識別子」にも `run_id` を足すと照合しやすい。
+  - id: F012
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 64
+    anchor: >-
+      | タブレットでの記録全体 | 死活の通知から 30 分たっても記録を再開できない | `PO`         | 紙の販売控えへ切り替え、復旧後に転記する（障害対応手順） | 販売・在庫・つけを各 1
+      件記録でき、転記を照合した |
+    quote: 死活の通知から 30 分たっても記録を再開できない
+    message: rulebook の禁止事項「OPD と矛盾する運用手順を独自定義する」に対し、切替の起点と再開の判断者が `opd-index`・`opd-incident-management` と合っておらず、完了条件を満たさない。
+    message_ja: rulebook の禁止事項「OPD と矛盾する運用手順を独自定義する」に対し、切替の起点と再開の判断者が `opd-index`・`opd-incident-management` と合っておらず、完了条件を満たさない。
+  - id: F013
     severity: minor
     rule: vp-ops-operability
     line: 57
@@ -268,36 +255,25 @@ findings:
       | 誤検知   | 死活は、店番担当が 1 件記録でき、5 分後の再確認でも応答があれば、障害記録に「誤検知」と、考えられる原因を書いて終える。夜間バックアップの誤検知は `opr-index` のアラート対応手順の条件で終える
       | `OPS`  | 確認の時限と同じ                                        |
       障害記録に「誤検知」と原因があり、回復の通知が届いている                                   | 障害記録 |
-    quote: 障害記録に「誤検知」と原因があり、回復の通知が届いている
+    quote: 回復の通知が届いている
     message: 夜間バックアップの誤検知にも共通の完了条件「回復の通知が届いている」が適用されるが、その通知を確認する手順がない。死活とバックアップの完了条件を分け、バックアップは実行成功と対象取得日の一致を確認して閉じられるようにする。
     message_ja: 夜間バックアップの誤検知にも共通の完了条件「回復の通知が届いている」が適用されるが、その通知を確認する手順がない。死活とバックアップの完了条件を分け、バックアップは実行成功と対象取得日の一致を確認して閉じられるようにする。
-    cause:
-      type: document
-  - id: F012
-    severity: major
-    rule: vp-qe-config-validity
-    line: 12
+  - id: F014
+    severity: minor
+    rule: vp-ops-operability
+    line: 90
     anchor: >-
-      | _UNDECIDED_: 死活の監視に外部の監視サービスを使うか、費用額 | _ASSUMPTION_: 無料の範囲で使える外部の死活監視サービスが 1 分ごとに応答を確かめる |
-      手順適用範囲・前提                   |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+      | 通知の抑止                   | `OPS`  | 閉店後の変更作業の間だけ                   | 作業の終了後に通知を再開し、応答の通知が届くことを確かめた |
+      抑止を解除できない場合は抑止の設定を作業前へ戻す | 変更記録（差分、実施）       |
+    quote: 抑止を解除できない場合は抑止の設定を作業前へ戻す
+    message: 通知の抑止のロールバックが「解除できない場合は作業前の設定へ戻す」となっており、解除に失敗した場合の代わりの手段にならないため、監視の再作成や店番担当による確認への切替、連絡先などの具体的な対応を示す。
+    message_ja: 通知の抑止のロールバックが「解除できない場合は作業前の設定へ戻す」となっており、解除に失敗した場合の代わりの手段にならないため、監視の再作成や店番担当による確認への切替、連絡先などの具体的な対応を示す。
 previous_findings:
-  shown: 9
-  restated: 8
+  shown: 11
+  restated: 11
   dropped: 0
-done_criteria:
-  satisfied: 4
-  total: 5
-  unsatisfied:
-    DC-003:
-      - QE
-  detail_ref: specdojo:opr-monitoring-sample-grade-criteria
 size_metrics:
   characters: 5365
-  sample: specdojo:opr-access-control-sample
-  sample_characters: 5929
-  sample_ratio: 0.9
   previous_characters: 5365
   growth_ratio: 1
   operations_characters: 0

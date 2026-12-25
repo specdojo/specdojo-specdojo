@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:br-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/br-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-24T13:43:13.150Z"
+score: 93
+graded_at: "2026-12-25T19:50:17.836Z"
 graded_by: sonnet-review-executor
 content_hash: 46849c878f4c88a073cf412721d395e7de28b419d64dab888456f9db04061299
 source_hashes:
-  catalog-entry: 1ae0694b4487e34a19d4ba56fba725dc22fedce02e5d1180e684bdce8191ab87
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 31b7b1dc3afe2a529c996176403a9988fc64d41fa04a4d36dd2a9bbd8f87b39b
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,16 +20,16 @@ categories:
     score: 100
   business:
     score: 92
-  consistency:
-    score: 100
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -64,9 +58,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -85,19 +76,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -115,13 +103,10 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 4
-    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -134,8 +119,6 @@ findings:
     quote: 呼出元は、入力を取得できない場合に値を推測で補って
     message: 入力を取得できない参照失敗について、呼び出さないことしか定めていないため、判定不能であることを誰に伝え、誰が何をして回復するかを追記する。
     message_ja: 入力を取得できない参照失敗について、呼び出さないことしか定めていないため、判定不能であることを誰に伝え、誰が何をして回復するかを追記する。
-    cause:
-      type: document
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
@@ -144,21 +127,38 @@ findings:
     quote: 入力不備のときは例外 ID と項目名だけを返し
     message: 「例外 ID と項目名だけを返し」は直前の出力表の「入力不備」の行と重複するため、「判定不能を不足なしと扱わない」という固有の判断だけに絞る。
     message_ja: 「例外 ID と項目名だけを返し」は直前の出力表の「入力不備」の行と重複するため、「判定不能を不足なしと扱わない」という固有の判断だけに絞る。
-    cause:
-      type: document
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 8
+    anchor: "- 利用者・適用場面: 店主代表または家族利用者代表が在庫を確認するとき、商品ごとの在庫数・予約数・発注点がそろった時点で使う。"
+    quote: 商品ごとの在庫数・予約数・発注点がそろった時点で使う
+    message: 適用場面が「在庫数・予約数・発注点がそろった時点で使う」となっており、未設定を `E-01` として扱う規則や判定例 5・8 と食い違うため、在庫確認の時点で呼び出し、欠損は `R-01` で確認すると分かる表現に直す。
+    message_ja: 適用場面が「在庫数・予約数・発注点がそろった時点で使う」となっており、未設定を `E-01` として扱う規則や判定例 5・8 と食い違うため、在庫確認の時点で呼び出し、欠損は `R-01` で確認すると分かる表現に直す。
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 66
+    anchor: 入力不備のときは例外 ID と項目名だけを返し、判定不能を「不足なし」と扱わない。
+    quote: 例外 ID と項目名だけを返し
+    message: 入力不備では「例外 ID と項目名だけ」を返すと対象商品が常に返らず、商品識別が未設定の場合だけ商品へ関連付けられないとする判定例 9 と整合しないため、不備時に商品識別があれば返すかを出力で定める。
+    message_ja: 入力不備では「例外 ID と項目名だけ」を返すと対象商品が常に返らず、商品識別が未設定の場合だけ商品へ関連付けられないとする判定例 9 と整合しないため、不備時に商品識別があれば返すかを出力で定める。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 78
+    anchor: >-
+      いずれの例外でも判定せず、入力した担当者が直して再判定する。不備が複数の種類にわたる場合は `E-01` → `E-02` → `E-03`
+      の順で最初の種類を返し、その種類の項目はすべて示す。呼出元は、入力を取得できない場合に値を推測で補って本ルールを呼び出すことはしない。
+    quote: 入力を取得できない場合に値を推測で補って本ルールを呼び出す
+    message: 参照失敗が例外表の外の一文だけで、rulebook が求める判定の継続可否、結果の有無、回復の担い手と行動を示していないため、完成例としてこれらを例外表の行などで示す。
+    message_ja: 参照失敗が例外表の外の一文だけで、rulebook が求める判定の継続可否、結果の有無、回復の担い手と行動を示していないため、完成例としてこれらを例外表の行などで示す。
 previous_findings:
   shown: 2
-  restated: 0
+  restated: 2
   dropped: 0
-done_criteria:
-  satisfied: 3
-  total: 3
-  detail_ref: specdojo:br-sample-grade-criteria
 size_metrics:
   characters: 1786
-  sample: specdojo:br-sample
-  sample_characters: 1786
-  sample_ratio: 1
   previous_characters: 1786
   growth_ratio: 1
   operations_characters: 0

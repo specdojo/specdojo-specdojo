@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-733j-weekly-report-unreadable-records
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: QE
   registered_at: "2026-12-24T23:19:55Z"
+  completed_at: "2026-12-25T19:30:05Z"
+  conclusion: 週次進捗報告は、記録が読めずに止まっても、agent が正常終了すると「変更なし」として終わり、直した後も作り直せないと分かった。Job の定義の直し方の案を個票に書き、5 通りの止まり方の結合テストを足した
   derived_from:
     - PJR-MFS4
 ---

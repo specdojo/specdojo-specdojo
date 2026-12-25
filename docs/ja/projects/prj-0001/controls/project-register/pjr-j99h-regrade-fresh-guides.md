@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j99h-regrade-fresh-guides
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T03:14:16Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T03:46:47Z"
+  conclusion: ガイドとリファレンス 8 文書の、実装と合わない説明と、そのままでは使えない設定の例を直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

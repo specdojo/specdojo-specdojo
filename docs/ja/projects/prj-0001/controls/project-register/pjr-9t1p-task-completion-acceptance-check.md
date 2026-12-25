@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: QE
   registered_at: "2026-12-24T23:20:24Z"
-  block_reason: executor rate limit reached
   derived_from:
     - PJR-MFS4
 ---

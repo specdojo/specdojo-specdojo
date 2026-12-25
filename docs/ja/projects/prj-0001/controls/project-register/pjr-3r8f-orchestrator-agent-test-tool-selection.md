@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-3r8f-orchestrator-agent-test-tool-selection
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: BA
   registered_at: "2026-11-02T12:06:35Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-25T22:07:37Z"
+  conclusion: オーケストレーターの検証は、今の Vitest の `test:agent`（案 D）を採用する。Promptfoo（案 A）は、対話の出来を採点するときに足す。
   derived_from:
     - PJR-V5AZ
 ---

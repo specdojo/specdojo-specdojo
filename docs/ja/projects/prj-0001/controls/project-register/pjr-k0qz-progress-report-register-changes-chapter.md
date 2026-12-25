@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-24T23:20:00Z"
+  completed_at: "2026-12-25T22:12:08Z"
+  conclusion: 案 B。章は足さず、登録簿の状態変化は件数と主な項目だけを今の 5 章に書く。
   derived_from:
     - PJR-MFS4
 ---

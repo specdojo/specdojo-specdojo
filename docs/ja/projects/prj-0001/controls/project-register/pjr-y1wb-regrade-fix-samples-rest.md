@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-y1wb-regrade-fix-samples-rest
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T01:38:20Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T02:05:39Z"
+  conclusion: 型と完成例の記録先をプロジェクト登録簿の項目にそろえ、補充の例を販売可能数に改めた
   derived_from:
     - PJR-H46Y
   commit_type: docs

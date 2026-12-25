@@ -1,0 +1,22 @@
+「残す」と記録した `.devcontainer/` のファイルが、フォルダ名や場所の違う clone・worktree でも有効なままになるように直しました。追加したテストは executor の環境では実行しておらず、動作は未確認です。合否は親 runner の `cli:test-unit` と `cli:typecheck` で決まります。
+
+**直し方**
+- `source_sha256` を、実際の作業フォルダ名ではなく固定の名前で描画し直した中身から計算します。
+- 文字の置き換えは使っていないので、フォルダ名が `node` や `worktrees` のように雛形の語と重なっても影響しません。
+- 書き出す `devcontainer.json` の中身は変わりません。
+- 前の版で付けた記録も、記録したときと同じ名前のフォルダでは有効なままです。
+
+**変更ファイル**
+- 実装: `cli:src/update/generated-drift.ts`、`cli:src/update/run.ts`、`cli:src/update/scaffold-drift.ts`、`cli:src/shared/distributed-files.ts`、`cli:src/devcontainer/scaffold.ts`
+- テスト: `cli:tests/src/update/generated-drift.test.ts`、`cli:tests/src/update/run.test.ts`
+- 文書: `command-reference-setup.md`（日本語と英語。英語版は翻訳元のハッシュも更新）
+- 個票: 対応結果と関連ドキュメント
+
+**残ったもの**
+- 使い捨ての `tmp/edit-b8m4.mjs` は、削除に承認が必要で残っています。`tmp/` の下なので commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"「残す」記録の `source_sha256` を、作業フォルダに依らない固定の名前で描画した中身から計算するように直した。前の版の記録は、記録したときと同じ名前のフォルダで有効なまま。テストを追加し、コマンドリファレンス（日本語・英語）と個票を更新した。追加したテストは executor では未実行で、合否は親 runner の検証で確かめる。","handoff":["`CHANGELOG.md` の `[Unreleased]` の「修正」への文案: 「`update --files-only` で「残す」と記録した `.devcontainer/` のファイルが、フォルダ名の違う clone や worktree で「source changed」と扱われ、見直しの注意が出る問題を直しました。前の版の記録は、記録したときと同じ名前のフォルダでそのまま有効です。ほかの名前のフォルダでも有効にするには、`npx specdojo update --files-only` で記録し直してください（PJR-B8M4）。」","前の版の計算で付けた記録は、名前の違うフォルダでは今までどおり注意が出る。一度記録し直せば、以後はどのフォルダでも有効になる。","新しい計算の記録を 0.21.0 以前の版で読むと「source changed」の注意が出る。同じリポジトリを使う環境の版をそろえる。","手を加えていない `devcontainer.json`（`files` の記録）も、名前の違うフォルダでは描画の結果と違うため差分の候補に出る。本項目の範囲外なので変えていない。直すかは別に決める。","追加したテストは executor の環境では実行していない。親 runner の `cli:test-unit` と `cli:typecheck` の結果で完了条件 1〜4 を確かめる。","使い捨ての `tmp/edit-b8m4.mjs` は、削除に承認が必要で消せなかった。commit の対象外だが、worktree を片付けるときに消す。"],"validations":[{"command":"npx prettier --write <変更した cli の ts と md、個票>","status":"passed","summary":"変更した TypeScript・Markdown を整形した。英語版の `translated_from` は整形の後に 2 行だけ更新し、個票は最後に --check で確認した"},{"command":"npx markdownlint <個票と command-reference-setup.md の日本語・英語>","status":"passed","summary":"エラーなし。個票はこの後にリンクの表示名だけを直した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。WARN は今回変えていない文書に対するもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリに script がない","reason":"project の package.json に `validate:history-links` script がない。個票の参照は wikilink とインラインコードだけで書いた"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

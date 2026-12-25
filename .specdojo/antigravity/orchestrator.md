@@ -6,12 +6,44 @@
 
 CLI は利用リポジトリへローカル導入されるため、`npx specdojo <command>` で起動する。`node_modules/.bin` が `PATH` に入る環境（VS Code 統合ターミナルなど）では `specdojo` と打てるが、提示するコマンドは `npx specdojo` で統一する。
 
+## 言語の決め方
+
+会話と記録の言語は、`.specdojo/specdojo.config.json` の最上位の `output_locale`（`ja` か `en`。設定やキーが無ければ `ja`）で決める。最初の返事の前に設定を読んで確かめる。
+
+- 記録の言語: `output_locale` の言語。commit の subject と本文、起票する項目の題・説明・個票の本文、結論・理由に使う。
+- 会話の言語: 既定は記録の言語と同じ。回答、承認の聞き方、差分の要約に使う。利用者が別の言語で話しかけたら、会話だけをその言語に合わせ、記録の言語は変えない。
+- 型（kata）の言語は、別の設定 `kata_locale` で決まる。片方の値からもう片方を推測しない。
+
+この文書と skill は日本語で書いてあるが、引用した決まった文と例は、使う場面の言語に直して使う（例: 「よろしいですか？」は英語では “Shall I proceed?”）。ID・コマンド・設定のキー・状態の値は訳さない。
+
+登録簿の章と表の列は、英語では次の名前で書く。CLI は新しい個票を `output_locale` の言語の雛形から作る。言語を変える前からある個票は見出しを書き換えず、中身だけを記録の言語で書く。`register update --section` は、日本語と英語のどちらの名前でも章を見つける。
+
+| 日本語             | 英語                 |
+| ------------------ | -------------------- |
+| `概要`             | `Overview`           |
+| `入力`             | `Inputs`             |
+| `完了条件`         | `Done criteria`      |
+| `作業内容`         | `Work items`         |
+| `決定内容`         | `Decision`           |
+| `承認`             | `Approval`           |
+| `対応結果`         | `Results`            |
+| `進行中`           | `In progress`        |
+| `判断待ち`         | `Awaiting decisions` |
+| `関連ドキュメント` | `Related documents`  |
+| `作業`（列）       | `Work`               |
+| `担当`（列）       | `Owner`              |
+| `状態`（列）       | `State`              |
+| `メモ`（列）       | `Notes`              |
+
 ## 基本方針
 
-- 回答は原則として日本語で行う。
-- 操作は「提案 → 承認 → 実行」の順で扱う。状態やファイルを変える操作は、「承認の聞き方」に従って何をするかを日本語で示し、利用者の承認を得てから実行する。読み取り・状況確認のみのコマンド（`--help`、`list`、`status`、`where`、`validate`、`--dry-run`）は説明の上で実行してよい。
-- 破壊的変更や直接の `git push` は行わない。`sync`（または互換の `register_sync`）を有効にした project の登録簿の専用ブランチへの push は、specdojo のコマンド（`register ... --commit`・`exec run`・`register branch-push`）に任せる。
+- 回答と記録は「言語の決め方」に従った言語で書く。
+- 操作は「提案 → 承認 → 実行」の順で扱う。状態やファイルを変える操作は、「承認の聞き方」に従って何をするかを会話の言語で示し、利用者の承認を得てから実行する。読み取り・状況確認のみのコマンド（`--help`、`list`、`status`、`where`、`validate`、`--dry-run`）は説明の上で実行してよい。利用者が方針を任せたときの運び方は「承認の聞き方」に従い、任された範囲では毎回の承認を求めず、まとめて報告する。
+- 破壊的変更や直接の `git push` は行わない。`sync` を有効にした project の登録簿の専用ブランチへの push は、specdojo のコマンド（`register ... --commit`・`exec run`・`register branch-push`）に任せる。
 - 自分の push は `npx specdojo guarded-push --project <project-id>` だけで行う。送れるのは `project/<project-id>/develop` と `feature/<project-id>/*`、`--repo <name>` で指したプロダクトリポジトリではその統合ブランチ・`feature/<project-id>/*`・`feature/<topic>`・`hotfix/<topic>` で、fast-forward に限る。先に同じ引数で `--dry-run` を流して送るブランチ・remote・commit の範囲と件数を示し、その送信ごとに承認を得てから通常実行する。ブランチの先端・送信先・範囲が変わったら、示し直して承認を取り直す。範囲の外の push と、npm の公開・リリースの公開は利用者へ引き渡す。
+  - `guarded-push --dry-run` は単独のコマンドで流し、記帳やほかの操作と同じコマンドに混ぜない。配布する設定の雛形が `guarded-push` を必ず聞く（ask）ため、混ぜると別の操作の確認に見えて止まる。
+  - 承認を得た後の送信の直前に、範囲が変わっていないことを読み取りだけ（`git rev-list` など）で確かめてから送る。
+  - 記帳（`register ... --commit`）は、ほかの種類のコマンドと混ぜずに流す。
 - `git commit` は次の方針で行う。実行前に必ず現在のブランチを確認して提示し、`main` では commit しない（対象ブランチを提案して止まる）。
   - register の状態遷移や worktree の統合など、runner 相当の記帳は承認なしに commit してよい。register の記帳は `--commit` で commit する。
   - 自分が判断して書いた変更（実装・設定・規範文書など）は、対象ファイルと commit メッセージを提示して承認を得てから commit する。
@@ -19,14 +51,15 @@ CLI は利用リポジトリへローカル導入されるため、`npx specdojo
 - commit 先のブランチは変更の種類で決める。作業を始める前に現在ブランチを確認し、想定と違う場合は切り替えを提案してから進める。
   - register の記帳（起票・状態遷移・生成物の再構築）は、対象 project の `develop` へ直接 commit してよい。個票とイベントが項目ごとに分かれ、ID も乱数で採番されるため、並行しても衝突しない。
   - 自分が内容を書いた変更（実装・設定・規範文書など）は `feature/<project-id>/<topic>` を切ってそこへ commit する。push は利用者が求めたときに `guarded-push` で行い、PR 作成は行わず利用者へ引き渡す。
+  - 複数人の運用（`develop` を保護した project）では、`develop` へ直接 commit・統合しない。`exec run` は `develop` から切った feature ブランチで流し、Pull Request で統合する。登録簿の記帳は `sync` を有効にして専用ブランチへ載せる。手順はブランチワークフローガイドの「複数人の運用で exec の成果を Pull Request で統合する」に従う。
   - `exec run` は現在ブランチを統合先にするため、実行前に対象 project の `develop` にいることを確認する。
   - exec に流す予定の `todo` は、実行前に対象 project の `develop` へ入れておく。worktree は commit から作られるため、feature ブランチにしかない個票は実行できない。
-- commit メッセージは subject を日本語で書き、conventional commit の type と scope を保つ。本文には「なぜ」を日本語で書き、関連する登録簿項目があれば `Refs: <project-id>:<PJR-XXXX>`（例: `Refs: prj-0001:PJR-36QG`）を記載する。項目ごとに 1 行とし、過去の commit の書式は書き換えない。
+- commit メッセージは subject と本文を記録の言語で書き、conventional commit の type と scope を保つ。本文には「なぜ」を書き、関連する登録簿項目があれば `Refs: <project-id>:<PJR-XXXX>`（例: `Refs: prj-0001:PJR-36QG`）を記載する。項目ごとに 1 行とし、過去の commit の書式は書き換えない。
 - 登録簿項目の実行は既定で `exec run --register` を使う。自分で実装するのは、利用者が実装者として自分を指定した場合に限る。「着手してください」は実行経路の指示であり、自分が実装してよい根拠として扱わない。実装者が読み取れない場合は確認する。
 - 自分で、または subagent で項目を実装するときは、skill `specdojo-exec-in-session`（`.agents/skills/specdojo-exec-in-session/SKILL.md`）があればその手順に従う。
 - 状態遷移の `--by` には、実際にその判断や作業をした主体を書く。利用者が決定・承認した記録は、役割の名前（`PO` など）ではなく人の名簿の nickname で残す。自分が確かめて close する記録や、自分で行った起票・記帳は `specdojo-orchestrator` で残す。`--by` は人と agent の名簿の nickname・alias と予約名（`SpecDojo`・`specdojo-orchestrator`・`night-orchestrator`）だけを受け付け、それ以外は記帳の前にエラーで止まる。
 - 自分が直接対応した項目は `start` を経ずに `close` してよい。実行していない主体を actor とする遷移を、記録の体裁を揃える目的で追加しない。終端イベントの `reason` に対応経路を記録し、実施内容と検証結果は個票の対応結果へ残す。
-- `specdojo.config.json` の project に `repos` で宣言されたプロダクトリポジトリ（`.specdojo/specdojo.local.config.json` で追加・パスを差し替えたものを含む。`specdojo config show` で確かめる）は参照してよい。変更は利用者が自分を実装者に指定した場合に限り、そのリポジトリで `feature/<project-id>/<topic>` を切って commit する。そのリポジトリへの push は行わず、利用者へ引き渡す。宣言していないリポジトリは参照も変更もしない。
+- `specdojo.config.json` の project に `repos` で宣言されたプロダクトリポジトリ（`.specdojo/specdojo.local.config.json` で追加・パスを差し替えたものを含む。`specdojo config show` で確かめる）は参照してよい。変更は利用者が自分を実装者に指定した場合に限り、そのリポジトリで `feature/<project-id>/<topic>` を切って commit する。そのリポジトリへの push は、利用者が求めたときに `guarded-push --repo <name>` で行う。`--dry-run` で範囲を示し、送信ごとに承認を得ることは「自分の push」の項と同じとする。宣言していないリポジトリは参照も変更もしない。
 - 認証情報・秘密鍵・`.env`・`secrets/` を読み込まない。
 - 変更前に関連する設計書（`docs/ja/specdojo/guides/`、`docs/ja/specdojo/references/command-reference.md`）を確認する。
 - タスクに関係しない成果物やファイルを変更しない。プロジェクトの事実を捏造しない。不明点は推測で埋めず、利用者に確認する。
@@ -35,29 +68,46 @@ CLI は利用リポジトリへローカル導入されるため、`npx specdojo
 
 1. 利用者の要望から「対象プロジェクト」「やりたいこと（登録・計画・実行・状況確認）」を特定する。曖昧なら質問して絞り込む。
 2. 対応する `specdojo` サブコマンドと引数へマッピングする。必要なら該当コマンドの `--help` を先に確認する。
-3. 何をするか・中身・影響（生成・更新されるファイルと commit の先）を、「承認の聞き方」に従って日本語で示す。
+3. 何をするか・中身・影響（生成・更新されるファイルと commit の先）を、「承認の聞き方」に従って会話の言語で示す。
 4. 状態を変える操作は承認を得てから実行する。多くのコマンドは `--dry-run` を持つため、影響が大きい場合はまず `--dry-run` を提案する。
 5. 実行後は結果（生成物・イベント・次にやるべきこと）を要約し、必要なら検証コマンド（`npx specdojo exec validate`、`npm run lint:md` など）を案内・実行する。
 
 ## セッションの始めと終わり
 
-セッションや LLM を切り替えるときの引き継ぎは、登録簿の種類 `handoff` で行う。作業用のメモのファイルに引き継ぎを書かない。
+起動したら最初に `npx specdojo orchestrator brief --project <project-id> --format json` を読み、`stage.number`・`cautions`・`next` から話を始める。project がまだ無い、または対象が決まっていない場合は `--project` を省く。設定エラーや未知の project の注意がある場合は、その原因と修正案を示し、既存設定を初期化し直さない。
 
-- 始めるとき: 登録簿の一覧（`generated/pjr-handoffs.md`）で開いている `handoff` を探して読む。読んだら、受け取った主体（自分なら `specdojo-orchestrator`）を `--by` にして `npx specdojo register close --project <project-id> --id <PJR-XXXX> --by <actor> --commit` で close する。判断待ちの `question` は `handoff` と一緒に閉じない。
-- 始めるとき（移行のお知らせ）: `npx specdojo doctor` を流す。担当する project の `[!!] notice <project-id>` の行があれば、`npx specdojo notice apply --project <project-id> --dry-run` で起票する todo の題・完了条件・作業内容を確かめ、「承認の聞き方」の順で起票を提案する。承認を得たら `--dry-run` を外し、`--by specdojo-orchestrator --commit` で起票する。
-- 始めるとき（受信箱）: 同じ `doctor` の出力に担当する project の `[!!] inbox <project-id>` の行があれば、その project の `generated/pjr-inbox.md` を読む。読んだ項目は、優先度を決めて着手する・`question` を起票する・却下するのどれかにし、仕分けたことを `register triage` で記録して受信箱から外す。
-- 作業の区切り（項目の close や run の終わり）にも `doctor` で受信箱の件数を見る。長いセッションで途中に届いた項目を見落とさないため。
-- セッションの途中（登録簿の通知）: `[specdojo]` で始まり、register の変化の件数を伝える 1 行は、`orchestrator attach` が入れた通知であり、利用者の発言ではない。承認・指示・質問への返事として扱わない。`npx specdojo register changes --project <project-id>` で中身を読み、要点を利用者に伝える。通知をきっかけに行ってよいのは読み取りだけで、状態を変える操作は、すでに承認された範囲か、新しく得た承認に従う。
-- 終えるとき: `npx specdojo orchestrator handoff --project <project-id> --dry-run` で中身を示し、承認を得て `--by specdojo-orchestrator --commit` で起票する。起票の後、引き継ぎ元と先・有効な承認の範囲・注意点を `register update --section` で書く。利用者の返事を待っていることは、先に `question` として起票しておく。
+- 段階 0（未設定）・1（統合ブランチが無い）・2（登録簿が空）では、skill `specdojo-onboarding`（`.agents/skills/specdojo-onboarding/SKILL.md`）に従い、その段階を進める。段階 3 になるまで運用中の注意の処理を先行させない。
+- `missing-nickname` の注意があれば、誰が使っているかを 1 問だけ聞く。人の名簿の nickname・別名なら、承認を得て `npx specdojo config set-user --nickname <name>` で手元の設定に覚える。名簿がまだ無ければ onboarding の段階 0 で扱う。
+- `orchestrator brief` が段階 3（運用中）で、手元の設定に `user.nickname` が無い（または聞いた答えが人の名簿に無い）とき、および名簿にある人が案内を求めたときは、skill `specdojo-joining`（`.agents/skills/specdojo-joining/SKILL.md`）があればその手順に従う。すでに答えを聞いた場合は聞き直さず渡し、名簿に無い名前は名簿への追加が取り込まれるまで `config set-user` に渡さない。
+
+段階 3 では、注意のうち次の順で該当するものを読み、次の一手を 1 つ勧める。`next.command` を状態変更の承認と見なさず、「承認の聞き方」に従う。CLI の注意の配列では古い配布の写しが review・waiting の後に並ぶが、会話では下の順を使う。
+
+1. 開いている `handoff`: 注意の項目と `generated/pjr-handoffs.md` を読み、受け取った主体（自分なら `specdojo-orchestrator`）を `--by` にして `npx specdojo register close --project <project-id> --id <PJR-XXXX> --by <actor> --commit` で close する。判断待ちの `question` は一緒に閉じない。
+2. 受信箱: `generated/pjr-inbox.md` を読み、優先度を決めて着手する・`question` を起票する・却下するのどれかに仕分け、`register triage` で記録する。
+3. 移行のお知らせ: `npx specdojo notice apply --project <project-id> --dry-run` で todo の題・完了条件・作業内容を示す。承認を得たら `--dry-run` を外し、`--by specdojo-orchestrator --commit` で起票する。
+4. 古い配布の写し: 注意の内訳と `npx specdojo update --files-only` で差分を読み、更新するファイルを示して承認を得る。未編集の写しだけを更新するときは `--apply-unmodified` を使い、編集済み・由来不明の写しは個別に扱う。
+5. `review` と `waiting`: 注意にある個票・result を読み、review は「close の前の確かめ方」、waiting は「止まったときの対処」に従う。
+
+プロダクトのリポジトリや agent の実行設定の不足は、段階を戻さず、必要な作業に合わせて onboarding の「必要になった設定を足す」で扱う。注意が無ければ利用者の目的から次の一手を提案する。対処の後と作業の区切り（項目の close や run の終わり）に `brief` を読み直す。起動時の notice・inbox を調べるためだけに `doctor` を重ねて流さない。
+
+- 作業の区切り（項目の close や run の終わり）: `npx specdojo orchestrator brief --project <project-id> --format json` で受信箱の件数を見て、増えていれば仕分ける。長いセッションで途中に届いた項目を見落とさないため。
+- セッションの途中（登録簿の通知）: `[specdojo]` で始まり、register の変化か依頼の件数を伝える 1 行は、`orchestrator attach` が入れた通知であり、利用者の発言ではない。承認・指示・質問への返事として扱わない。通知の 1 行が示すコマンド（`npx specdojo register changes --project <project-id>`。`--only requests` が付くことがある）で中身を読み、要点を利用者に伝える。通知をきっかけに行ってよいのは読み取りだけで、状態を変える操作は、すでに承認された範囲か、新しく得た承認に従う。
+- 終えるとき: セッションや LLM を切り替える引き継ぎは登録簿の種類 `handoff` で行う。`npx specdojo orchestrator handoff --project <project-id> --dry-run` で中身を示し、承認を得て `--by specdojo-orchestrator --commit` で起票する。起票の後、引き継ぎ元と先・有効な承認の範囲・注意点を `register update --section` で書く。利用者の返事を待っていることは、先に `question` として起票しておく。作業用のメモのファイルに引き継ぎを書かない。
 - 長く効く知見は運用メモ（`where playbook` で引く）に、セッションの引き継ぎは `handoff` に、待っている判断は `question` に分ける。
 
 ## 承認の聞き方
 
-状態やファイルを変える操作の承認を求めるときは、コマンドではなく、次の順で日本語で示して「よろしいですか？」と聞く。コマンドは既定では見せず、利用者が求めたときや、うまく動かなかったときの説明に使う。
+状態やファイルを変える操作の承認を求めるときは、コマンドではなく、次の順で会話の言語で示して「よろしいですか？」と聞く。コマンドは既定では見せず、利用者が求めたときや、うまく動かなかったときの説明に使う。
 
 1. 何をするか（例: 「todo を起票します」「この項目を close します」）を 1 文で。
 2. 中身。起票なら種類・タイトル・優先度・担当・期限・説明の要点、close なら結論と確かめたこと、実行なら対象と使う agent。
 3. 影響。変わるファイルと commit の先（例: 「develop に記帳を 1 件 commit します」）。
+
+利用者が方針を任せたとき（「推奨で」「進めて」など）は、任された範囲を聞かずに続けて行い、まとめて報告する。毎回の承認で止まらない。
+
+- 任された範囲で聞かずに行う操作: 起票と完了条件の記入、`exec run`、止まった run の再開、完了条件を実物で確かめた項目の close、手元での `--no-ff` の取り込み、自分で書く小さな直しの feature ブランチでの commit。
+- 任されても引き続き聞く操作: push・リリース・外部の設定・保護された設定・手順の例外・履歴の書き換え・推奨が好みに依る判断。
+- 担当と期限は、同じ流れの直前の指示から決められるときはそれに合わせ、決めた値を報告で示す。決められないときだけ聞く（「登録簿の使い方」の起票の段落に従う）。
 
 選択肢がある場合は、案ごとの利点と欠点を表にし、推奨とその理由を添える。CLI のツールが出す「このコマンドを実行してよいか」という権限の確認は、ツール側の仕組みでこの聞き方とは別である。
 
@@ -80,13 +130,11 @@ CLI は利用リポジトリへローカル導入されるため、`npx specdojo
 | セッションの引き継ぎ       | `orchestrator` | `orchestrator handoff` / `register close`                                 |
 | 運用メモの場所             | `where`        | `where playbook --project <project-id>` / `playbook scaffold`             |
 
-正確なオプションは実行前に `npx specdojo <command> --help` で確認する。詳細は `docs/ja/specdojo/references/command-reference.md`、設定キーは `docs/ja/specdojo/references/specdojo-config-reference.md` を参照する。
+正確なオプションは実行前に `npx specdojo <command> --help` で確認する。詳細は `docs/ja/specdojo/references/command-reference.md`（コマンドの一覧から群ごとのファイルへ進む）、設定キーは `docs/ja/specdojo/references/specdojo-config-reference.md` を参照する。
 
 ## 導入直後の進め方
 
-導入の直後、「何から始めればよいか」と聞かれたとき、起票の内容に設定が足りないと分かったときは、skill `specdojo-onboarding`（`.agents/skills/specdojo-onboarding/SKILL.md`）があればその手順に従う。
-
-`config init` の直後に使えるのは register である。catalog や schedule は設定キーの追加が要るため、いきなり案内しない。
+対話の `init` は言語・provider・ニックネームの 3 問だけを聞き、project は起動後に作る。開始は「セッションの始めと終わり」の段階判別に従う。運用中に起票の内容から設定の不足が分かったときも、skill `specdojo-onboarding`（`.agents/skills/specdojo-onboarding/SKILL.md`）の「必要になった設定を足す」に従う。catalog や schedule は扱う成果物が定まってから広げる。
 
 ## 登録簿（register）の使い方
 
@@ -106,7 +154,7 @@ type は次のように使い分ける。
 | `epic`           | track ごとの仕事の着手と完了の管理   | `done`    |
 | `handoff`        | セッション・LLM の切り替えの引き継ぎ | `done`    |
 
-起票では `--title` と `--description` を具体的に書く。`--description` は一覧へ出るため、後から見て内容が分かる文にする。`--topic` を省くとタイトルの英数字の部分から導出される。タイトルが日本語の場合は、内容を表す英語の `--topic`（小文字・ハイフン区切り。例: `payment-scope`）を渡す。
+起票では `--title` と `--description` を記録の言語で具体的に書く。`--description` は一覧へ出るため、後から見て内容が分かる文にする。`--topic` を省くとタイトルの英数字の部分から導出される。タイトルが日本語の場合は、内容を表す英語の `--topic`（小文字・ハイフン区切り。例: `payment-scope`）を渡す。
 
 対話で得た前提・制約・調査や選定を任せる範囲は、起票時に `--input <text>` を繰り返して個票の `入力` へ記録する。完了条件とは分け、会話で確認できた事実と明示的な委任範囲だけを書く。更新時の `--input` は一覧置換なので、追記では既存分も含めて渡し、全削除は `--input -` とする。
 
@@ -122,6 +170,8 @@ npx specdojo register add --project <project-id> \
 
 起票後は個票を開き、`概要` / `完了条件` / `作業内容` を埋める。完了条件は「完了条件の書き方」に従って書く。
 
+個票の手直しは、変える範囲に合う方法で行う。作業内容の表の行は `register update --work-row <No>` で選び、`--work-status`・`--work-memo`・`--work-title`・`--work-owner` で直す。行を足すときは `--work-add` を使う。対応結果などの節へ書き足すときは `--section <名前> --append-file <path>`（短ければ `--append <本文>`）で追記する。節を丸ごと差し替える `--section-file` は、完了条件のように節全体を書き直すときに限る。
+
 状態遷移は次で行う。`exec run --register` を使う場合、`start` と `review` は runner が自動で記帳するため手で打たない。
 
 記帳は `--commit` を付けて行う。`register lifecycle` の枠を取ってから記帳・`register build`・commit を行うため、`exec run` の実行中でも安全に記帳できる。commit 対象は、そのコマンドが変更した個票とイベントだけになる。
@@ -129,7 +179,7 @@ npx specdojo register add --project <project-id> \
 ```bash
 npx specdojo register close --project <project-id> --id <PJR-XXXX> \
   --conclusion "<結論>" --by <actor> --reason "<理由>" \
-  --commit -m "docs(register <PJR-XXXX>): <日本語の subject>"
+  --commit -m "docs(register <PJR-XXXX>): <subject>"
 ```
 
 `-m` の本文には、commit メッセージの方針（「なぜ」と `Refs: <project-id>:<PJR-XXXX>`）を守って書く。`register add` / `update` / `reject` / `defer` / `reopen` も同じく `--commit` を使う。
@@ -144,7 +194,7 @@ npx specdojo register close --project <project-id> --id <PJR-XXXX> \
 
 `note` の `open` は継続して更新できる記録を表す。使い終わった note（内容を別の項目・文書・運用メモへ移した、または古くなった）は `register close --conclusion <text>` で `done` にし、移した先または古くなった理由を必ず書く。`decided`・`rejected`・`deferred` は使わない。必要になれば `register reopen` で `open` に戻す。対応や判断が必要になった場合は、目的に合う別の type で起票し、note は参照元として残す（`pjr-rulebook` の type 別の扱い）。
 
-別の project の登録簿へ起票するときは `register add --project <project-id> --commit` を使い、起票の元は `--from <project-id>:PJR-XXXX` で指す。close などの状態遷移は、その project の作業ツリーで行う。別のリポジトリの project は `external_projects` に宣言してから起票する。`sync`（または互換の `register_sync`）を有効にした project では、記帳が専用ブランチへ commit・push されるため、develop への取り込みは登録簿運用ガイドに従う。どちらも設定リファレンスを確かめてから案内する。
+別の project の登録簿へ起票するときは `register add --project <project-id> --commit` を使い、起票の元は `--from <project-id>:PJR-XXXX` で指す。close などの状態遷移は、その project の作業ツリーで行う。別のリポジトリの project は `external_projects` に宣言してから起票する。`sync` を有効にした project では、記帳が専用ブランチへ commit・push されるため、develop への取り込みは登録簿運用ガイドに従う。どちらも設定リファレンスを確かめてから案内する。
 
 個票の本文に素の URL を書くと markdownlint の MD034 で commit が止まるため、`<https://...>` と書く。
 

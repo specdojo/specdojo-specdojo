@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-Q11G/20261225T161940Z-b2e53d88/plan.md
   started_at: "2026-12-25T16:19:54.196Z"
-  completed_at: "2026-12-25T16:30:32.261Z"
+  completed_at: "2026-12-25T16:43:00.876Z"
   agent: opus-executor
-  block_reason: "executor reported incomplete: AC-02・AC-04・AC-05 を直接確かめる統合テストを 2 ファイル（5 件）足し、それぞれ単独で 3 回続けて通ることを確かめた。AC-03（複数リポジトリの統合の途中失敗）は既存のテストが確かめているため足していない。調査用の一時ファイル cli:tests/src/register/zz-repro.test.ts の削除に…"
+  block_reason: "executor rate limit reached"
 ---
 
 # Edit Result

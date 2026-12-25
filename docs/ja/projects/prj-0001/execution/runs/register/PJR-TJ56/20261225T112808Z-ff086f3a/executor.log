@@ -1,0 +1,18 @@
+統合の段で止まり、どのリポジトリも統合していない register の run を、`--resume --resume-from executor` で executor からやり直せるようにしました。型検査・lint・テストは親の検証の対象なので流しておらず、足したテストもまだ一度も実行していません。
+
+- **動き**: 統合に成功済みの run、一部のリポジトリを統合済みの run、exec branch が merge 済みの run、worktree が merge の途中の run は、理由と次の操作を示して断ります。判定は統合先の取り込みと register の遷移より前に行い、`--dry-run` でも同じ理由が出ます。
+- **決まりの共有**: schedule だけに許していた判定を register と共通にし、register だけの別の決まりは作っていません。
+- **変更ファイル（`cli`）**:
+  - 実装は `src/exec/register-resume.ts` と、`src/exec/run/` の `integration-resume.ts`（新規）・`lifecycle-commands.ts`・`register-command.ts`・`register-mode.ts`・`register-resume.ts` です。
+  - テストは `register-resume.test.ts`・`register-resume-register-sync.integration.test.ts`・`register-resume-from-integration.integration.test.ts`（新規）です。
+  - 文書は `exec-operation-guide` と `command-reference-exec` の日英です。
+- **変更ファイル（project）**: PJR-TJ56 の個票の作業内容と対応結果を埋めました。
+- **検証**: 整形、古い翻訳の確認（0 件）、`catalog validate` は通りました。
+
+作業用の `tmp/edit.py` は、削除に承認が要るため project の worktree に残っています。中身は使わなかった編集スクリプトで、commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"統合の段で止まり、どのリポジトリも統合していない register の run を、`--resume --resume-from executor` で executor からやり直せるようにした。統合済み・一部統合済み・merge 済み・merge の途中の場合は、register の遷移の前に理由と次の操作を示して断る。判定は schedule と共通にし、回帰テストと日英の文書をそろえた。型検査・lint・テストは親の検証に委ね、足したテストは executor では未実行。","handoff":["足した単体テストと統合テストは、親の検証の対象のため executor では一度も実行していない。親の検証の結果で確かめる。","実際の run での確かめ（統合の段で止まった register の run を `--resume-from executor` で戻す）と `docs:build` は、統合の後にオーケストレーターが行う。","残課題: merge で止まった run では、前の試行の成果が exec ブランチに commit 済みで、再開後の「累積の差分」（未 commit の変更）に出ない。再開した executor が変えなかった対象は、理由付きの `unchanged` と報告しないと未完了として止まる。schedule でも同じ既存の決まりのため、変えていない。","CHANGELOG に書く事項（Fixed）: `exec run --register <ID> --worktree --resume --resume-from executor` が、統合の段で止まってどのリポジトリも統合していない run を受け付けるようにした。worktree の成果を保ったまま executor からやり直す。統合済み・一部統合済みの run と、worktree が merge の途中の run は、次の操作を示して断る。","判断が要るもの: なし。保護された設定の変更: なし。","作業用の `tmp/edit.py`（使わなかった編集スクリプト）が、削除に承認が要るため project の worktree に残っている。commit の対象外で、削除してよい。"],"validations":[{"command":"npx prettier --write <変更した cli の 13 ファイルと個票>","status":"passed","summary":"変更したファイルを整形した。その後の編集は英訳 2 文書の `source_hash` の値だけ。"},{"command":"npx specdojo index stale-translations --strict","status":"passed","summary":"cli で実行し、翻訳 467 件のうち古いもの 0 件。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"カタログはすべて OK。出た警告は、今回の変更と関係しない文書の未検出と sample の宣言についてのもの。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない。","reason":"project の package.json に `validate:history-links` の script がない。"},{"command":"統合の段で止まった register の run を実際の agent で executor から再開する","status":"requires_human","summary":"実際の agent の起動が要るため、統合の後にオーケストレーターが確かめる。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

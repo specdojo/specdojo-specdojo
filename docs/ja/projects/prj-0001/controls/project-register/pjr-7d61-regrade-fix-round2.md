@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7d61-regrade-fix-round2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T00:15:12Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T01:51:17Z"
+  conclusion: 採点と確かめで残った 7 件を直し、確かめられていない受入条件は確認待ちに改めた
   derived_from:
     - PJR-TZA8
   commit_type: docs

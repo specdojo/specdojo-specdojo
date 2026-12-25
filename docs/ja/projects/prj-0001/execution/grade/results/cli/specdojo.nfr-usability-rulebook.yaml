@@ -5,8 +5,8 @@ path: ../specdojo-cli/docs/ja/specdojo/rulebooks/nfr-usability-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 89
-graded_at: "2026-12-25T02:33:14.050Z"
+score: 87
+graded_at: "2026-12-25T03:06:14.119Z"
 graded_by: sonnet-review-executor
 content_hash: bfe07c0dbcb034d771a5b8d4500471dd357eef4f0c4e9cb38c0628e24f2c313f
 categories:
@@ -17,11 +17,11 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 88
   quality:
@@ -30,11 +30,11 @@ categories:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
-    level: 4
-    score: 100
-  vp-po-decision-readiness:
     level: 3
     score: 75
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -51,8 +51,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -104,82 +104,92 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-po-decision-readiness
-    line: 41
-    anchor: "| 1    | 概要（対象・目的）   | ○    | 対象利用者と、どの業務の操作品質を守るかが分かる               |"
-    quote: 対象利用者と、どの業務の操作品質を守るかが分かる
-    message: >-
-      概要の受入条件が対象利用者と業務だけで、基準値の根拠（業務影響・上位目標など）と、仮置きの基準値を `_ASSUMPTION_` で確定値と区別することを求めていません。PO が目標値の妥当性を判断できるよう、sample
-      の「基準の厳しさの根拠」に当たる記載を本文要件か記述ガイドに加えてください。
-    message_ja: >-
-      概要の受入条件が対象利用者と業務だけで、基準値の根拠（業務影響・上位目標など）と、仮置きの基準値を `_ASSUMPTION_` で確定値と区別することを求めていません。PO が目標値の妥当性を判断できるよう、sample
-      の「基準の厳しさの根拠」に当たる記載を本文要件か記述ガイドに加えてください。
+    rule: vp-po-purpose-alignment
+    line: 55
+    anchor: "- **判断基準**: 誰がどの業務タスクで、何を防ぎたいか（迷い・誤操作・習熟の遅れ）が 2〜3 文で分かること。"
+    quote: 誰がどの業務タスクで、何を防ぎたいか
+    message: 概要の判断基準に、基準値の根拠となる上位文書の目的・目標への参照を加える（現状では根拠のない基準値でも条件を満たし、必要性を説明できない成果物ができる）。
+    message_ja: 概要の判断基準に、基準値の根拠となる上位文書の目的・目標への参照を加える（現状では根拠のない基準値でも条件を満たし、必要性を説明できない成果物ができる）。
   - id: F002
     severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 42
+    anchor: "| 2    | 適用範囲・利用者前提 | ○    | 対象画面・対象業務・利用者属性（熟練度・利用環境）が揃っている |"
+    quote: 対象画面・対象業務・利用者属性（熟練度・利用環境）が揃っている
+    message: 「適用範囲・利用者前提」の受入条件に、基準値を当てない対象外の業務・画面とその扱いを加える（現状では対象外を書かなくても合格し、要件の漏れか除外かを利用者が区別できない）。
+    message_ja: 「適用範囲・利用者前提」の受入条件に、基準値を当てない対象外の業務・画面とその扱いを加える（現状では対象外を書かなくても合格し、要件の漏れか除外かを利用者が区別できない）。
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 65
+    anchor: >-
+      - **判断基準**: 1 行 1 指標とし、指標・基準値・`備考`
+      の対象から合否を出せること。指標は完了率・完了時間・誤操作率・習熟時間・エラーメッセージの対処方法含有率・破壊的操作の確認網羅率などから選ぶ。率の指標は分母が分かり、測定値を比べられること。
+    quote: 率の指標は分母が分かり、測定値を比べられること。
+    message: 率の指標の分母に関する規則が「本文要件」の説明文と重複しているため、どちらか一方にまとめる（分母と数え方を書くという判断は一方に残せば失われない）。
+    message_ja: 率の指標の分母に関する規則が「本文要件」の説明文と重複しているため、どちらか一方にまとめる（分母と数え方を書くという判断は一方に残せば失われない）。
+  - id: F004
+    severity: minor
     rule: vp-dev-change-impact
+    line: 13
+    anchor: "## 2. 位置づけ"
+    quote: "## 2. 位置づけ"
+    message: 「位置づけ」に、基準値を変えたときは `sac-*`・`cbt-contracts` の該当行とテストを、画面の操作やエラー表示を変えたときは関係する要件の測定を見直すことを加える（現状では変更の波及先が漏れる）。
+    message_ja: 「位置づけ」に、基準値を変えたときは `sac-*`・`cbt-contracts` の該当行とテストを、画面の操作やエラー表示を変えたときは関係する要件の測定を見直すことを加える（現状では変更の波及先が漏れる）。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 66
+    anchor: "- **良い例**: 「`nfr-usb-002` ／ 会計の誤操作を基準以下に抑える ／ 誤操作率（取消・修正した会計数 ÷ 全会計数） ／ 2% 以下 ／ 新任利用者の会計操作」"
+    quote: 誤操作率（取消・修正した会計数 ÷ 全会計数）
+    message: 誤操作率の良い例の分子を、誤操作が原因の取消・修正に限ると分かる定義にする（現状の例では来店客の都合による取消も数え、合否が変わる）。
+    message_ja: 誤操作率の良い例の分子を、誤操作が原因の取消・修正に限ると分かる定義にする（現状の例では来店客の都合による取消も数え、合否が変わる）。
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 77
     anchor: >-
       - **判断基準**: 受入条件（`sac-*`）、サービスの品質の契約とテスト（`cbt-contracts` の該当行）、画面仕様（`uis-*`）、設計判断（プロジェクト登録簿の `decision`
       の項目、任意）の参照先と目的が表で分かること。
-    quote: 画面仕様（`uis-*`）、設計判断
-    message: >-
-      関連ドキュメント導線の判断基準が参照先と目的だけで、基準値を変えたときに見直す文書（`sac-*`・`cbt-contracts`
-      の該当行とテスト）と、画面の操作やエラー表示を変えたときに測り直す要件を示すことを求めていません。sample の末尾にある変更時の扱いを、型の要件として加えてください。
-    message_ja: >-
-      関連ドキュメント導線の判断基準が参照先と目的だけで、基準値を変えたときに見直す文書（`sac-*`・`cbt-contracts`
-      の該当行とテスト）と、画面の操作やエラー表示を変えたときに測り直す要件を示すことを求めていません。sample の末尾にある変更時の扱いを、型の要件として加えてください。
-  - id: F003
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 47
-    anchor: >-
-      「操作性要件一覧」の標準 5 列は `id` / `内容` / `指標` / `基準` / `備考` の順とする。`基準` は数値と単位、または網羅条件（`100%`）で書き、`備考`
-      に対象利用者・対象操作を絞り込む。率の指標は、分母（操作回数・タスク数・利用者数のどれか）と数え方を `指標` または `備考` に書く。
-    quote: "`基準` は数値と単位、または網羅条件"
-    message: >-
-      `基準`
-      が「数値と単位」だけの規定で、比較方向（以上・以内）と、完了時間・習熟時間を複数の被験者・試行からどう集計するか（全試行・平均・中央値など）を求めていません。同じ測定結果でも集計の仕方で合否が変わるため、両方の明記を規定に加えてください。
-    message_ja: >-
-      `基準`
-      が「数値と単位」だけの規定で、比較方向（以上・以内）と、完了時間・習熟時間を複数の被験者・試行からどう集計するか（全試行・平均・中央値など）を求めていません。同じ測定結果でも集計の仕方で合否が変わるため、両方の明記を規定に加えてください。
-  - id: F004
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 47
-    anchor: >-
-      「操作性要件一覧」の標準 5 列は `id` / `内容` / `指標` / `基準` / `備考` の順とする。`基準` は数値と単位、または網羅条件（`100%`）で書き、`備考`
-      に対象利用者・対象操作を絞り込む。率の指標は、分母（操作回数・タスク数・利用者数のどれか）と数え方を `指標` または `備考` に書く。
-    quote: 分母（操作回数・タスク数・利用者数のどれか）
-    message: 率の分母を「操作回数・タスク数・利用者数のどれか」に限定すると、65行で推奨する対処方法含有率の「エラー表示の総数」などを表せません。表示項目数や操作種類数も含め、指標に応じた母集団と数え方を記す規定にしてください。
-    message_ja: 率の分母を「操作回数・タスク数・利用者数のどれか」に限定すると、65行で推奨する対処方法含有率の「エラー表示の総数」などを表せません。表示項目数や操作種類数も含め、指標に応じた母集団と数え方を記す規定にしてください。
-  - id: F005
+    quote: 受入条件（`sac-*`）、サービスの品質の契約とテスト
+    message: 「関連ドキュメント導線」の判断基準に `nfr-index` を加え、「本文要件」の受入条件と揃える（記述ガイドだけに従うと入口への導線が漏れる）。
+    message_ja: 「関連ドキュメント導線」の判断基準に `nfr-index` を加え、「本文要件」の受入条件と揃える（記述ガイドだけに従うと入口への導線が漏れる）。
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
     line: 72
     anchor: "- **良い例**: 「`nfr-usb-001` ／ ユーザビリティテスト（新任 5 名×主要タスク） ／ リリース前受入試験 ／ UX・QA」"
     quote: リリース前受入試験 ／ UX・QA
-    message: 判定者の良い例にある `QA` は、組織定義とロール一覧作成ルールの標準 Role code に含まれていません。適用先のメンバー定義へ接続できるよう、品質確認の標準コード `QE` に修正してください。
-    message_ja: 判定者の良い例にある `QA` は、組織定義とロール一覧作成ルールの標準 Role code に含まれていません。適用先のメンバー定義へ接続できるよう、品質確認の標準コード `QE` に修正してください。
-  - id: F006
+    message: 測定・検証方法の良い例の判定者 `UX・QA` を、実在する Role code（sample に合わせるなら `BA・QE`）に直す（`QA` は定義のない Role code で、例を写した成果物の判定者が特定できない）。
+    message_ja: 測定・検証方法の良い例の判定者 `UX・QA` を、実在する Role code（sample に合わせるなら `BA・QE`）に直す（`QA` は定義のない Role code で、例を写した成果物の判定者が特定できない）。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 33
+    anchor: "| `part_of`  | `nfr-index`（プロジェクト文書は `<project-id>:nfr-index`） | 任意 | 分冊として属する入口を示す。プロジェクト文書では ID と同じく修飾する |"
+    quote: 分冊として属する入口を示す。
+    message: 推奨 Frontmatter 項目の表に、基準値の根拠文書を挙げる任意の `based_on` を加える（sample は使っているが、rulebook に項目と使い方がない）。
+    message_ja: 推奨 Frontmatter 項目の表に、基準値の根拠文書を挙げる任意の `based_on` を加える（sample は使っているが、rulebook に項目と使い方がない）。
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 72
     anchor: "- **良い例**: 「`nfr-usb-001` ／ ユーザビリティテスト（新任 5 名×主要タスク） ／ リリース前受入試験 ／ UX・QA」"
     quote: リリース前受入試験 ／ UX・QA
-    message: 良い例の `UX・QA` は、標準の品質確認ロール `QE` や対応 sample の表記と揃っていません。`QA` を `QE` に統一し、判定者を同じ Role code で読めるようにしてください。
-    message_ja: 良い例の `UX・QA` は、標準の品質確認ロール `QE` や対応 sample の表記と揃っていません。`QA` を `QE` に統一し、判定者を同じ Role code で読めるようにしてください。
+    message: Role code の表記 `QA` を `QE` に統一する。
+    message_ja: Role code の表記 `QA` を `QE` に統一する。
 previous_findings:
-  shown: 6
-  restated: 6
+  shown: 0
+  restated: 0
   dropped: 0
 size_metrics:
   characters: 2665
-  previous_characters: 2649
-  growth_ratio: 1.01
+  previous_characters: 2665
+  growth_ratio: 1
   operations_characters: 197
   operations_ratio: 0.07

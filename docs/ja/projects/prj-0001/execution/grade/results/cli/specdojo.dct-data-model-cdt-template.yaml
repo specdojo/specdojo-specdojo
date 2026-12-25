@@ -5,15 +5,15 @@ path: ../specdojo-cli/docs/ja/specdojo/templates/dct-data-model-cdt-template.yam
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 86
-graded_at: "2026-12-24T22:51:35.971Z"
+score: 90
+graded_at: "2026-12-25T03:13:08.409Z"
 graded_by: sonnet-review-executor
 content_hash: 11418ad6981d64f8ec6e0792b353ea7dcc342eced3f33ecdccc7f5729c92f764
 source_hashes:
   rulebook: 3ed3b46d50416a3db51b371406eac88e17cfcebbff99ce121c85694cd12ca507
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
@@ -23,7 +23,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 75
+    score: 100
   implementation:
     score: 88
   quality:
@@ -32,8 +32,8 @@ categories:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -50,17 +50,17 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
-  vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-ba-stakeholder-clarity:
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -83,11 +83,11 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -103,90 +103,98 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 10
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-purpose-alignment
+    line: 29
+    anchor: "overview: 業務上の分類（カテゴリ・種別・区分など）を一覧で定義する"
+    quote: 業務上の分類（カテゴリ・種別・区分など）を一覧で定義する
+    message: overview が分類を「一覧で定義する」とだけ述べていて、正本から読み取れない選定条件と判断境界を補うという cdt-rulebook の目的が分からず、値の一覧を転記する成果物と誤解されるため、目的を明記する。
+    message_ja: overview が分類を「一覧で定義する」とだけ述べていて、正本から読み取れない選定条件と判断境界を補うという cdt-rulebook の目的が分からず、値の一覧を転記する成果物と誤解されるため、目的を明記する。
+  - id: F002
     severity: minor
     rule: vp-pm-dependency-risk
     line: 28
     anchor: "depends_on: []"
     quote: "depends_on: []"
     message: >-
-      分類一覧は対象エンティティ・属性を業務データ辞書（BDD）に合わせるのに `depends_on` が空で、展開後に BDD を先に確定する順序や依存を記入する手がかりがないため、`depends_on` か `note` で
-      BDD との関係を示す必要がある。
+      対象エンティティや動的分類の管理元が業務データ辞書（bdd）にあるのに、depends_on が空のままで対応する bdd を足す案内もないため、作成順序と bdd 変更時の影響を見落としうる。note
+      などで依存の設定方法を示す。
     message_ja: >-
-      分類一覧は対象エンティティ・属性を業務データ辞書（BDD）に合わせるのに `depends_on` が空で、展開後に BDD を先に確定する順序や依存を記入する手がかりがないため、`depends_on` か `note` で
-      BDD との関係を示す必要がある。
-  - id: F002
+      対象エンティティや動的分類の管理元が業務データ辞書（bdd）にあるのに、depends_on が空のままで対応する bdd を足す案内もないため、作成順序と bdd 変更時の影響を見落としうる。note
+      などで依存の設定方法を示す。
+  - id: F003
     severity: minor
-    rule: vp-ba-requirements-completeness
+    rule: vp-ba-stakeholder-clarity
     line: 34
     anchor: "- text: 分類名・説明が業務観点で正確に定義されていること"
     quote: 分類名・説明が業務観点で正確に定義されていること
-    message: 完了条件が「正確に定義されていること」と抽象的で、分類の網羅性・コード値の一意性・利用場面の識別といった検証可能な条件になっていない。
-    message_ja: 完了条件が「正確に定義されていること」と抽象的で、分類の網羅性・コード値の一意性・利用場面の識別といった検証可能な条件になっていない。
-  - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 5
-    anchor: "# base_path is fixed to the product document directory."
-    quote: base_path is fixed to the product document directory.
-    message: コメントの「base_path は固定」は `base_path` キーの言い直しで、直前の行の使わない `_PROJECT_ID_` の説明とともに、削っても判断情報が失われない。
-    message_ja: コメントの「base_path は固定」は `base_path` キーの言い直しで、直前の行の使わない `_PROJECT_ID_` の説明とともに、削っても判断情報が失われない。
+    message: 完了条件が分類名と説明の正確さにとどまり、誰がどの場面の判断にその分類を使うかを確認できないため、利用者と利用場面が読み取れることを条件に含める。
+    message_ja: 完了条件が分類名と説明の正確さにとどまり、誰がどの場面の判断にその分類を使うかを確認できないため、利用者と利用場面が読み取れることを条件に含める。
   - id: F004
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 43
     anchor: "- text: 分類実装（マスタデータ・コード値）の基礎として参照できること"
     quote: 分類実装（マスタデータ・コード値）の基礎として参照できること
-    message: DEV 向けの完了条件が「基礎として参照できること」と曖昧なため、分類ごとに正本参照（スキーマ・型の位置、動的分類の管理元、またはスタンドアロン定義）が特定でき、各値と対応付けられることを確認する条件にする必要がある。
-    message_ja: DEV 向けの完了条件が「基礎として参照できること」と曖昧なため、分類ごとに正本参照（スキーマ・型の位置、動的分類の管理元、またはスタンドアロン定義）が特定でき、各値と対応付けられることを確認する条件にする必要がある。
+    message: 実装の基礎として参照する条件だけで、許容値の正本（スキーマ・型の定義位置、動的分類の管理元、または正本なし）を特定できることを求めていないため、開発者がどこを実装の入力にするか判断できない。
+    message_ja: 実装の基礎として参照する条件だけで、許容値の正本（スキーマ・型の定義位置、動的分類の管理元、または正本なし）を特定できることを求めていないため、開発者がどこを実装の入力にするか判断できない。
   - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 34
     anchor: "- text: 分類名・説明が業務観点で正確に定義されていること"
     quote: 分類名・説明が業務観点で正確に定義されていること
-    message: 「業務観点で正確」は判定基準がなく、pass/fail を一意に判定しにくい。
-    message_ja: 「業務観点で正確」は判定基準がなく、pass/fail を一意に判定しにくい。
+    message: 「業務観点で正確に定義されている」は何と照合すれば合格かが分からないため、照合先や確認方法が分かる条件にする。
+    message_ja: 「業務観点で正確に定義されている」は何と照合すれば合格かが分からないため、照合先や確認方法が分かる条件にする。
   - id: F006
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 33
-    anchor: "done_criteria:"
-    quote: "done_criteria:"
-    message: 完了条件に、分類を使う属性・画面・業務ルールなどの利用先との整合を確認する条件がなく、cdt-rulebook の完成条件の一部が抜けている。
-    message_ja: 完了条件に、分類を使う属性・画面・業務ルールなどの利用先との整合を確認する条件がなく、cdt-rulebook の完成条件の一部が抜けている。
+    rule: vp-qe-verifiability
+    line: 43
+    anchor: "- text: 分類実装（マスタデータ・コード値）の基礎として参照できること"
+    quote: の基礎として参照できること
+    message: 「基礎として参照できる」は合否の判定基準がないため、正本の識別子と説明が対応付けられることなど、確認できる状態で書く。
+    message_ja: 「基礎として参照できる」は合否の判定基準がないため、正本の識別子と説明が対応付けられることなど、確認できる状態で書く。
   - id: F007
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 10
-    anchor: "# local_id の _TERM_ 反復方針（複数業務領域への複製 / 単一領域を複数項目に分割）は"
-    quote: local_id の _TERM_ 反復方針（複数業務領域への複製
-    message: 反復方針のコメントは業務領域単位の複製・分割を案内しているが、この型の `_TERM_` は分類の主題単位のため、何を単位に項目を複製するかを読み違える。
-    message_ja: 反復方針のコメントは業務領域単位の複製・分割を案内しているが、この型の `_TERM_` は分類の主題単位のため、何を単位に項目を複製するかを読み違える。
+    rule: vp-qe-omissions-consistency
+    line: 46
+    anchor: "- text: 正本がある分類では、正本の値と説明が過不足なく対応していること"
+    quote: 正本がある分類では、正本の値と説明が過不足なく対応していること
+    message: cdt-rulebook では動的分類の管理元も正本参照に当たるため、「正本がある分類」で値の過不足ない対応を求めると、値を列挙しないとする動的分類の条件と矛盾して読める。対象を固定分類に限定する。
+    message_ja: cdt-rulebook では動的分類の管理元も正本参照に当たるため、「正本がある分類」で値の過不足ない対応を求めると、値を列挙しないとする動的分類の条件と矛盾して読める。対象を固定分類に限定する。
   - id: F008
     severity: minor
-    rule: vp-ux-readability
-    line: 29
-    anchor: "overview: 業務上の分類（カテゴリ・種別・区分など）を一覧で定義する"
-    quote: 業務上の分類（カテゴリ・種別・区分など）を一覧で定義する
-    message: overview が「一覧で定義する」という手段だけで、値を選び分ける判断のために作るという目的と利用先が読み取れない。
-    message_ja: overview が「一覧で定義する」という手段だけで、値を選び分ける判断のために作るという目的と利用先が読み取れない。
+    rule: vp-qe-omissions-consistency
+    line: 37
+    anchor: "- text: 固定の分類では、値ごとの選定条件と隣の値との境界から、使う値を選び分けられること"
+    quote: 固定の分類では、値ごとの選定条件と隣の値との境界から
+    message: 正本を持たないスタンドアロン定義について、cdt-rulebook が確認を求める値の重複と漏れがないことの条件が抜けている。
+    message_ja: 正本を持たないスタンドアロン定義について、cdt-rulebook が確認を求める値の重複と漏れがないことの条件が抜けている。
   - id: F009
     severity: minor
-    rule: vp-ux-language-consistency
+    rule: vp-qe-kata-conformance
     line: 32
     anchor: 'note: "_TERM_ は対象分類体系の略称（kebab-case）"'
     quote: _TERM_ は対象分類体系の略称（kebab-case）
     message: >-
-      `_TERM_` を「対象分類体系の略称」と説明しているが、cdt-rulebook は `＜term＞` を「分類の主題」を表す語としており、例の `register-type`
-      のように略称とは限らないため表現を合わせる必要がある。
+      note は _TERM_ を「対象分類体系の略称」とするが、cdt-rulebook は「分類の主題を表す英小文字の kebab-case」（例: cdt-register-type）と定めているため、表現を rulebook
+      に合わせる。
     message_ja: >-
-      `_TERM_` を「対象分類体系の略称」と説明しているが、cdt-rulebook は `＜term＞` を「分類の主題」を表す語としており、例の `register-type`
-      のように略称とは限らないため表現を合わせる必要がある。
+      note は _TERM_ を「対象分類体系の略称」とするが、cdt-rulebook は「分類の主題を表す英小文字の kebab-case」（例: cdt-register-type）と定めているため、表現を rulebook
+      に合わせる。
+  - id: F010
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 43
+    anchor: "- text: 分類実装（マスタデータ・コード値）の基礎として参照できること"
+    quote: 分類実装（マスタデータ・コード値）の基礎として参照できること
+    message: CDT を分類実装の基礎とする条件は、許容値の正本をスキーマ・実装とし CDT は判断を補うとする cdt-rulebook の責務と合わないため、正本との対応を確認する条件に改める。
+    message_ja: CDT を分類実装の基礎とする条件は、許容値の正本をスキーマ・実装とし CDT は判断を補うとする cdt-rulebook の責務と合わないため、正本との対応を確認する条件に改める。
 previous_findings:
-  shown: 10
-  restated: 9
+  shown: 0
+  restated: 0
   dropped: 0

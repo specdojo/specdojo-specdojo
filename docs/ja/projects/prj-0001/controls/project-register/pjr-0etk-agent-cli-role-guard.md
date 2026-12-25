@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0etk-agent-cli-role-guard
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T21:58:24Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-25T23:36:37Z"
+  conclusion: agent の環境では、CLI が読み取りと検査のコマンドだけを通し、commit・状態遷移・実行・設定の書き出し・push を入口で拒むようにした
   derived_from:
     - PJR-E5GJ
   commit_type: fix

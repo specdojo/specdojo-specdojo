@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v3kd-bds-sample-list-unsold-products
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T13:28:03Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T13:40:03Z"
+  conclusion: bds-sample の明細に、販売も欠品も無い販売中の商品も載せるようにした。cli の feature/after-0210 にあり、0.21.0 の公開の後に develop へ取り込む
   derived_from:
     - PJR-028X
   commit_type: docs

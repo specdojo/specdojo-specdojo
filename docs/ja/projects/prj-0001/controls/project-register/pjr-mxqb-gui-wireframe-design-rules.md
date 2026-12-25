@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: low
   registered_at: "2026-11-08T08:12:24Z"
+  completed_at: "2026-12-25T22:08:17Z"
+  conclusion: デザインのルールは `dss`（デザインシステム）の型で定める。ワイヤーフレームは文書として保守せず、試作で作る。型は PJR-JB6S で作成済みで、追加の作業は無い。
 ---
 
 # PJR-MXQB GUI のワイヤーフレームとデザインのルールをどの型で定めるか

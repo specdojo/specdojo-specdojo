@@ -4,23 +4,23 @@ document: gl-execution
 path: ../specdojo-cli/docs/ja/product/010-business-specs/060-glossary/gl-execution.yaml
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 89
-graded_at: "2026-12-25T02:54:50.995Z"
+verdict: pass
+score: 90
+graded_at: "2026-12-25T04:36:44.690Z"
 graded_by: sonnet-review-executor
-content_hash: ac7eb46391032f6ba56d9fa19c536371014b1709d6a4a4a310a3720332d43709
+content_hash: c46c43540bcf4fc7f1a1863666a8b6f64792f4fe94154d9e6497c7ad8db1a8b9
 source_hashes:
   catalog-entry: fb5b15cdaac86b8b27cb02fdcbd4a17c072e015dce3fb16aad41e5e76395f345
   deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:gl-common: 194d7033dfa8e8532e0d66f0b6e5c1994718d161b1aadb4b08534acf2bdebfd8
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 4ed5dffcbb6a438915ac5a1939382714a1226ca54cb63d9b246c734f7ac685ea
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
@@ -28,22 +28,22 @@ categories:
   business:
     score: 88
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
     score: 88
   implementation:
-    score: 100
-  quality:
     score: 88
+  quality:
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -63,8 +63,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -84,8 +84,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -118,34 +118,31 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 7
+  major: 0
+  minor: 12
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 329
+    anchor: >-
+      notes: "取りこぼした予定（`missed_run`）と、前の回がまだ動いているときの重複（`overlap`）の扱いを決める。別の実行が lock を持っているために skip した回は、続けて 24 回までは次の
+      `routine run --due` で流し直す。`missed_run: skip` の cron と、上限を超えた回は流し直さない。実行の前に lease を取る routine（project
+      の同期が有効で、`lease` が `false` でないもの）は、同じ実行機会を完了済みとして扱い、流し直さない。"
+    quote: 同じ実行機会を完了済みとして扱い、流し直さない
+    message: lease を取る routine を流し直さない扱いは `stsd-routine-run` の `M-04` で未決だが、確定事項のように書かれている。現行動作で未決であることと追跡先を示す。
+    message_ja: lease を取る routine を流し直さない扱いは `stsd-routine-run` の `M-04` で未決だが、確定事項のように書かれている。現行動作で未決であることと追跡先を示す。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
     line: 10
     anchor: "terms:"
     quote: "terms:"
-    message: 主要語の「実行の停止」（`exec stop` で区切りで止める操作）と「実行 lock」が定義されていません。CLI仕様の操作の流れと本書の注記で使う概念なので、用語を追加してください。
-    message_ja: 主要語の「実行の停止」（`exec stop` で区切りで止める操作）と「実行 lock」が定義されていません。CLI仕様の操作の流れと本書の注記で使う概念なので、用語を追加してください。
-    cause:
-      type: document
-  - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 329
-    anchor: >-
-      notes: "取りこぼした予定（`missed_run`）と、前の回がまだ動いているときの重複（`overlap`）の扱いを決める。別の実行が lock を持っているために skip した回は、続けて 24 回までは次の
-      `routine run --due` で流し直す。`missed_run: skip` の cron と、上限を超えた回は流し直さない。"
-    quote: 続けて 24 回までは次の `routine run --due` で流し直す
-    message: >-
-      stsd-routine-run（`T-17`、`M-04`）では、lease を取る定義は busy で skip した同じ実行機会を完了済みとして流し直しません。注記は lock による skip
-      を一律に24回まで流し直すと書いているため、例外を示すか、条件を写さず正本の参照に置き換えてください。
-    message_ja: >-
-      stsd-routine-run（`T-17`、`M-04`）では、lease を取る定義は busy で skip した同じ実行機会を完了済みとして流し直しません。注記は lock による skip
-      を一律に24回まで流し直すと書いているため、例外を示すか、条件を写さず正本の参照に置き換えてください。
+    message: 実行を識別する単位の run（`run_id`）と、routine の方針で使う lock・lease の定義がない。用語を足すか、定義のある正本を注記で示す。
+    message_ja: 実行を識別する単位の run（`run_id`）と、routine の方針で使う lock・lease の定義がない。用語を足すか、定義のある正本を注記で示す。
     cause:
       type: document
   - id: F003
@@ -155,13 +152,13 @@ findings:
     anchor: >-
       notes: 段状態の `stages.executor`・`stages.reporter`・`stages.integrate` に対応する。段の `status` はタスク実行状態や証跡内の executor
       のプロセス結果（`stage.status`）と区別する。
-    quote: 段状態の `stages.executor`・`stages.reporter`・`stages.integrate` に対応する
+    quote: "`stages.executor`・`stages.reporter`・`stages.integrate` に対応する"
     message: >-
-      `pipeline-state.schema.yaml` の `stages` には `prepare`（登録簿の worktree の準備）もありますが、対応先は executor・reporter・integrate
-      の3つだけです。`stages.prepare` を加えてください。
+      `pipeline-state.schema.yaml` の `stages` には `prepare` もあるが、executor・reporter・integrate の 3
+      段だけに対応すると書いている。`stages.prepare` を加える。
     message_ja: >-
-      `pipeline-state.schema.yaml` の `stages` には `prepare`（登録簿の worktree の準備）もありますが、対応先は executor・reporter・integrate
-      の3つだけです。`stages.prepare` を加えてください。
+      `pipeline-state.schema.yaml` の `stages` には `prepare` もあるが、executor・reporter・integrate の 3
+      段だけに対応すると書いている。`stages.prepare` を加える。
     cause:
       type: document
   - id: F004
@@ -171,67 +168,100 @@ findings:
     anchor: "definition: 実行中・停止中のタスクを定期的に調べ、異常や滞りに気付いて知らせる仕組み。"
     quote: 異常や滞りに気付いて知らせる仕組み
     message: >-
-      実行の見張りガイドでは、見張り（`orchestrator watch-scan`）は設定で選んだ手当ても打ちます。定義は知らせるまでにとどまり、状態の変化を待つ `exec watch`
-      との区別もないため、手当てとコマンドの対応を補ってください。
+      実行の見張りガイドでは、見張りは設定した種類の止まりに再開などの手当ても打つが、定義は知らせる仕組みに限っている。手当てを含むことと、`exec watch`（記録を読むだけ）と `orchestrator
+      watch-scan` の区別を示す。
     message_ja: >-
-      実行の見張りガイドでは、見張り（`orchestrator watch-scan`）は設定で選んだ手当ても打ちます。定義は知らせるまでにとどまり、状態の変化を待つ `exec watch`
-      との区別もないため、手当てとコマンドの対応を補ってください。
+      実行の見張りガイドでは、見張りは設定した種類の止まりに再開などの手当ても打つが、定義は知らせる仕組みに限っている。手当てを含むことと、`exec watch`（記録を読むだけ）と `orchestrator
+      watch-scan` の区別を示す。
     cause:
       type: document
   - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 227
+    anchor: "notes: Schedule では `exec resume` を使う。reporter だけの失敗では executor の編集を繰り返さず、証跡から報告を再開する。起点・停止段ごとの条件は実行仕様に従う。"
+    quote: Schedule では `exec resume` を使う
+    message: 登録簿の項目は `exec resume` を使えず `exec run —register` の `—resume` で再開するが、Schedule のコマンドしか示していない。CLI の参照として登録簿側の入口を足す。
+    message_ja: 登録簿の項目は `exec resume` を使えず `exec run —register` の `—resume` で再開するが、Schedule のコマンドしか示していない。CLI の参照として登録簿側の入口を足す。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 329
     anchor: >-
       notes: "取りこぼした予定（`missed_run`）と、前の回がまだ動いているときの重複（`overlap`）の扱いを決める。別の実行が lock を持っているために skip した回は、続けて 24 回までは次の
-      `routine run --due` で流し直す。`missed_run: skip` の cron と、上限を超えた回は流し直さない。"
-    quote: "`missed_run: skip` の cron と、上限を超えた回は流し直さない"
-    message: 流し直しの回数や例外の条件は用語の意味を超える実行の細則です。取りこぼしと重複の扱いを決めることだけを残し、細則は stsd-routine-run への参照に置き換えてください。
-    message_ja: 流し直しの回数や例外の条件は用語の意味を超える実行の細則です。取りこぼしと重複の扱いを決めることだけを残し、細則は stsd-routine-run への参照に置き換えてください。
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 2
-    anchor: "id: gl-execution"
-    quote: "id: gl-execution"
-    message: 完了条件の DC-001〜DC-003 が未充足です。実行の停止と実行 lock の定義を足し、routine の流し直しの説明と pipeline の段の列挙を正本に合わせてください。
-    message_ja: 完了条件の DC-001〜DC-003 が未充足です。実行の停止と実行 lock の定義を足し、routine の流し直しの説明と pipeline の段の列挙を正本に合わせてください。
+      `routine run --due` で流し直す。`missed_run: skip` の cron と、上限を超えた回は流し直さない。実行の前に lease を取る routine（project
+      の同期が有効で、`lease` が `false` でないもの）は、同じ実行機会を完了済みとして扱い、流し直さない。"
+    quote: 続けて 24 回までは次の `routine run --due` で流し直す
+    message: 流し直しの回数上限や lease の例外条件は `stsd-routine-run` の再掲である。`missed_run`・`overlap` の意味を残し、詳細は `source` への参照にする。
+    message_ja: 流し直しの回数上限や lease の例外条件は `stsd-routine-run` の再掲である。`missed_run`・`overlap` の意味を残し、詳細は `source` への参照にする。
     cause:
       type: document
   - id: F007
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 183
+    anchor: >-
+      notes: "成功・失敗のほか、流さなかった（`not_run`）、当てはまらない（`not_applicable`、理由を付ける）、人が確かめる（`requires_human`、sandbox
+      で流せない検査だけ）を区別する。検査の出力は記録へのリンクで残す。"
+    quote: 成功・失敗のほか、流さなかった（`not_run`）
+    message: "`validations.status` の成功と失敗の値 `passed`・`failed` が示されていない。ほかの 3 値と同じく schema の値を併記する。"
+    message_ja: "`validations.status` の成功と失敗の値 `passed`・`failed` が示されていない。ほかの 3 値と同じく schema の値を併記する。"
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 393
+    anchor: "definition: 人が離れている夜の間に、承認済みの項目を続けて実行すること。"
+    quote: 承認済みの項目を続けて実行すること
+    message: CLI の参照として使うという完了条件に対し、夜間実行に対応するコマンド（`orchestrator night`）が示されていない。注記か `source` で入口を示す。
+    message_ja: CLI の参照として使うという完了条件に対し、夜間実行に対応するコマンド（`orchestrator night`）が示されていない。注記か `source` で入口を示す。
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 344
     anchor: "definition: タスクをどの起点とコマンドから実行するかの道筋。登録簿・Schedule・定期実行の三つがある。"
     quote: 登録簿・Schedule・定期実行の三つがある
     message: >-
-      タスク起点は Schedule・登録簿・job の3つですが、実行経路は登録簿・Schedule・定期実行の3つとしています。手動の `exec run —job`
-      がどの経路に当たるかが分からないため、定期実行は起動の層であることと job との関係を補ってください。
+      「タスク起点」の区分（schedule・register・job）と実行経路の 3 つ（登録簿・Schedule・定期実行）が食い違って読める。定期実行と job 起点の関係、手動の `exec run —job`
+      の扱いを示す。
     message_ja: >-
-      タスク起点は Schedule・登録簿・job の3つですが、実行経路は登録簿・Schedule・定期実行の3つとしています。手動の `exec run —job`
-      がどの経路に当たるかが分からないため、定期実行は起動の層であることと job との関係を補ってください。
+      「タスク起点」の区分（schedule・register・job）と実行経路の 3 つ（登録簿・Schedule・定期実行）が食い違って読める。定期実行と job 起点の関係、手動の `exec run —job`
+      の扱いを示す。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 48
-    anchor: "notes: CLI は `exec claim`。状態追跡する自動実行では runner が記録する。plan の生成や worktree の準備だけではclaim にならない。"
-    quote: worktree の準備だけではclaim にならない
-    message: 「ではclaim にならない」は claim の前の空白が欠けています。66行の「またはrelease」も同じなので、表記をそろえてください。
-    message_ja: 「ではclaim にならない」は claim の前の空白が欠けています。66行の「またはrelease」も同じなので、表記をそろえてください。
+    rule: vp-qe-omissions-consistency
+    line: 278
+    anchor: 'notes: "`task.analysis` に agent と判断内容を指定する。決定論的な手順は `task.command` の側に置く。"'
+    quote: 決定論的な手順は `task.command` の側に置く
+    message: コマンドは `task.command` か `task.steps` のどちらかで書くが、決定論的な手順の置き場を `task.command` だけにしている。`task.steps` も含める。
+    message_ja: コマンドは `task.command` か `task.steps` のどちらかで書くが、決定論的な手順の置き場を `task.command` だけにしている。`task.steps` も含める。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-ux-language-consistency
     line: 283
     anchor: "term: Job の統合前 review"
     quote: "term: Job の統合前 review"
-    message: 見出し語が「Job の統合前 review」で、ほかの「ジョブ入力」「ジョブ事前判定」などの表記と異なります。用語の見出しは「ジョブ」にそろえてください。
-    message_ja: 見出し語が「Job の統合前 review」で、ほかの「ジョブ入力」「ジョブ事前判定」などの表記と異なります。用語の見出しは「ジョブ」にそろえてください。
+    message: 見出しは「Job の統合前 review」と大文字だが、ほかの見出しは「job run」や「ジョブ〜」である。表記を揃える。
+    message_ja: 見出しは「Job の統合前 review」と大文字だが、ほかの見出しは「job run」や「ジョブ〜」である。表記を揃える。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 48
+    anchor: "notes: CLI は `exec claim`。状態追跡する自動実行では runner が記録する。plan の生成や worktree の準備だけではclaim にならない。"
+    quote: 準備だけではclaim にならない
+    message: 「だけではclaim にならない」は語の前の空白が抜けている。block の注記の「再開またはrelease」も同様に直す。
+    message_ja: 「だけではclaim にならない」は語の前の空白が抜けている。block の注記の「再開またはrelease」も同様に直す。
     cause:
       type: document
 previous_findings:
@@ -239,22 +269,20 @@ previous_findings:
   restated: 0
   dropped: 0
 done_criteria:
-  satisfied: 2
+  satisfied: 3
   total: 5
   unsatisfied:
     DC-001:
       - BA
-    DC-002:
-      - PO
     DC-003:
       - ARC
   detail_ref: gl-execution-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-25T00:02:17.330Z"
+  recorded_at: "2026-12-25T04:36:44.690Z"
   method: grade
-  run_id: regrade-1225-d3
+  run_id: regrade-1225-m3
   by: sonnet-review-executor
-  content_hash: ac7eb46391032f6ba56d9fa19c536371014b1709d6a4a4a310a3720332d43709
+  content_hash: c46c43540bcf4fc7f1a1863666a8b6f64792f4fe94154d9e6497c7ad8db1a8b9
   refs:
     - path: cli:docs/specdojo/schemas/v1/exec-common.schema.yaml
       hash: 3b66e40c29a5271608139f030f63a332285a6ab3b1e53d977c012a8d25eb3d27

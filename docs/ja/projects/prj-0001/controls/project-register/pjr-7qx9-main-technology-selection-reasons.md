@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-7qx9-main-technology-selection-reasons
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-25T11:34:46Z"
   due_on: null
+  completed_at: "2026-12-25T11:35:22Z"
+  conclusion: TypeScript と Node.js・AJV・VitePress・GitHub・複数の agent CLI への対応の選定理由を記録し、今の採用を続ける
   derived_from:
     - PJR-GVMG
 ---

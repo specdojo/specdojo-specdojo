@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T11:25:29Z"
   due_on: "2027-01-05"
+  block_reason: "executor reported incomplete: template を宣言しない型では、rulebook の「本文要件」の表が必須とする章を運用・検証の章に数えないようにし、回帰テスト、grade の説明（日英）、個票をそろえた。指標の判定が変わるのは 13 件（nfr 8 件、nfr 以外 5 件）。一時ファイル cli:tests/tmp-ggn8-recount.test.ts を…"
   derived_from:
     - PJR-P0GT
   commit_type: fix

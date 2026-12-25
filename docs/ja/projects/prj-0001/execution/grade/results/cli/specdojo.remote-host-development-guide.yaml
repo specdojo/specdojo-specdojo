@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 89
-graded_at: "2026-12-24T13:29:55.286Z"
+graded_at: "2026-12-25T00:10:27.935Z"
 graded_by: sonnet-review-executor
-content_hash: fdc13ed83ea74cb37cba18bf969fa29d130d8a0fda128c4bfd493652cb983208
+content_hash: e7aee432db9217a3b5714d4f79ff804410c0607d7464a0bbc08e2fbf695819bf
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 79e6d28fbaaf3c4f021944cf4a6066a84cb04a1df4d9762f08739d178d826589
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 13
+  minor: 15
   note: 0
 findings:
   - id: F001
@@ -133,7 +133,7 @@ findings:
       `exec run --worktree` は worktree を保持するため、中断しても再開できます（コマンドは「切断された実行の扱い」を参照）。既定では再開の操作を人が行うため、夜間の `routine`
       では翌朝まで止まります。exec-defaults の `watch.remedies` で選んだ種類だけは、見張り（routine `rtn-exec-watch-scan`）が再開を自動で打ちます。詳しくは
       [[specdojo:exec-watch-guide|実行の見張りガイド]] の「止まった実行に手当てを打つ」を参照してください。
-    quote: "`watch.remedies` で選んだ種類だけは"
+    quote: "`watch.remedies` で選んだ種類だけは、見張り"
     message: >-
       端末の切断などで中断した `exec run —worktree` の説明に続けて「`watch.remedies`
       で選んだ種類だけは、見張りが再開を自動で打ちます」とあり、設定すれば中断も自動で再開すると読める。specdojo:register-operation-guide の「止まった実行に手当てを打つ」と
@@ -175,7 +175,7 @@ findings:
       server も残し、子が無い場合や tmux クライアントだけの場合は停止します。親を失った言語サーバーなど、agent 以外の拡張プロセスは停止対象です。停止候補と保護対象は `bash
       .devcontainer/kill-stale-vscode.sh --dry-run`、全体の一覧は `--list` で確認できます。ターミナル・CLI を含めて停止する場合だけ `--include-terminals`
       を付けます（`--dry-run` と併用可）。接続状態の確認ができない環境では停止を見送ります。
-    quote: 既定では ptyHost とその子孫
+    quote: 接続時には、接続中のプロセスを残して VS Code Server の残骸を整理し
     message: >-
       接続時の残骸整理の挙動（保護対象の ptyHost と agent
       CLI、停止する条件、`—dry-run`・`—list`・`—include-terminals`）は、specdojo:command-reference-setup の `devcontainer scaffold`
@@ -193,7 +193,7 @@ findings:
     anchor: >-
       設定の反映には Dev Container の再起動（VS Code で「Rebuild Container」または `devcontainer
       up`）を行ってください。なお、切断後もコンテナが停止しない実際の動作確認は、Docker daemon が稼働しているホスト環境（または Dev Container CLI が動作する実環境）で行う必要があります。
-    quote: 実際の動作確認は、Docker daemon が稼働しているホスト環境
+    quote: 切断後もコンテナが停止しない実際の動作確認は
     message: >-
       「切断後もコンテナが停止しない実際の動作確認は、Docker daemon
       が稼働しているホスト環境で行う必要があります」は確認手順も判定方法も示さず、旧版の設定を直す読者の作業に寄与しない。削るか、具体的な確認手順に置き換えられる。
@@ -207,7 +207,7 @@ findings:
     rule: vp-arc-single-responsibility
     line: 128
     anchor: "### 2.2. 生成した Dev Container をホストで実地確認する"
-    quote: "### 2.2. 生成した Dev Container"
+    quote: 生成した Dev Container をホストで実地確認する
     message: >-
       「生成した Dev Container をホストで実地確認する」は `tools/e2e/`
       を持つ本体リポジトリだけの検証手順で、読者も利用時点も常時稼働ホストの運用と異なる。境界候補はこの節全体で、本体の開発者向け文書へ移しても独立して成立する。本書には影響する参照がほぼなく、移動先への案内だけで足りる。
@@ -285,6 +285,23 @@ findings:
       type: document
   - id: F010
     severity: minor
+    rule: vp-dev-testability
+    line: 130
+    anchor: >-
+      この節は SpecDojo 本体のリポジトリの開発者向けです（利用リポジトリには `tools/e2e/` がありません）。Docker daemon と Dev Container CLI を利用できる Mac
+      のホストで、次の E2E を実行できます。ホストとコンテナで `node_modules` を共有しているため `tsx` は使えません。スクリプトは Node の標準ライブラリだけを使っており、Node 22.18
+      以上（型を外して直接動かせる版）が必要です。
+    quote: スクリプトは Node の標準ライブラリだけを使っており
+    message: >-
+      E2E の前提に「スクリプトは Node の標準ライブラリだけを使っており」と Node の版しかないが、tools/e2e/devcontainer-host-e2e.ts は最初に本体リポジトリで `npm run
+      build` を流すため、ホストの本体リポジトリに依存を導入していないと失敗する。実行前の `npm ci` を前提として示す必要がある。
+    message_ja: >-
+      E2E の前提に「スクリプトは Node の標準ライブラリだけを使っており」と Node の版しかないが、tools/e2e/devcontainer-host-e2e.ts は最初に本体リポジトリで `npm run
+      build` を流すため、ホストの本体リポジトリに依存を導入していないと失敗する。実行前の `npm ci` を前提として示す必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
     rule: vp-qe-done-criteria
     line: 87
     anchor: "- 設定: Markdown と YAML を保存時に Prettier で整形し、主要な SpecDojo YAML を `docs/specdojo/schemas/v1/` の schema へ関連付けます。"
@@ -293,7 +310,7 @@ findings:
     message_ja: 完了条件に不足が残る。実装との一致（schema の関連付け先、自動再開の対象）、敬体への統一、`SPECDOJO_NODE_BIN` を書く場所の提示、正本と重複する説明の参照化を満たす必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 87
@@ -307,7 +324,7 @@ findings:
       `https://docs.specdojo.org/schemas/v1/` の URL を関連付ける。公開 URL の schema を参照すると直す必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 75
@@ -325,12 +342,31 @@ findings:
       を流す。この分岐も示す必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 130
+    anchor: >-
+      この節は SpecDojo 本体のリポジトリの開発者向けです（利用リポジトリには `tools/e2e/` がありません）。Docker daemon と Dev Container CLI を利用できる Mac
+      のホストで、次の E2E を実行できます。ホストとコンテナで `node_modules` を共有しているため `tsx` は使えません。スクリプトは Node の標準ライブラリだけを使っており、Node 22.18
+      以上（型を外して直接動かせる版）が必要です。
+    quote: ホストとコンテナで `node_modules` を共有しているため
+    message: >-
+      「ホストとコンテナで `node_modules` を共有しているため `tsx` は使えません」とあるが、本体を開発する Dev Container の
+      `.devcontainer/devcontainer.json`（プロジェクトリポジトリ）は CLI の `node_modules` を名前付き volume に置いており、ホストとは共有しない。本書の volume
+      の説明とも食い違うため、理由を今の構成に合わせるか削る必要がある。
+    message_ja: >-
+      「ホストとコンテナで `node_modules` を共有しているため `tsx` は使えません」とあるが、本体を開発する Dev Container の
+      `.devcontainer/devcontainer.json`（プロジェクトリポジトリ）は CLI の `node_modules` を名前付き volume に置いており、ホストとは共有しない。本書の volume
+      の説明とも食い違うため、理由を今の構成に合わせるか削る必要がある。
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-ux-language-consistency
     line: 291
     anchor: 1. `SPECDOJO_DOCKER_BIN` が指定されていれば、そのディレクトリの `docker` を使用する。
-    quote: そのディレクトリの `docker` を使用する
+    quote: そのディレクトリの `docker` を使用する。
     message: >-
       本文は「です・ます」体だが、Docker
       の探索順（287〜290行）とセキュリティの箇条書き（352〜355行）は「使用する」「無効にする」などの常体で、355行は1つの項目の中で「境界は〜で作る。」と「参照してください。」が混在する。specdojo:guide-authoring-standard
@@ -342,8 +378,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 9
+  shown: 13
+  restated: 13
   dropped: 0
 done_criteria:
   satisfied: 0
@@ -359,8 +395,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:remote-host-development-guide-grade-criteria
 size_metrics:
-  characters: 14952
-  previous_characters: 14141
-  growth_ratio: 1.06
+  characters: 15049
+  previous_characters: 14952
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

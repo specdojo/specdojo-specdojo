@@ -4,16 +4,16 @@ document: tsd-omlx-opencode
 path: ../specdojo-cli/docs/ja/product/030-architecture/020-infrastructure/tsd-omlx-opencode.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-24T12:37:07.608Z"
+verdict: pass
+score: 88
+graded_at: "2026-12-25T00:06:12.379Z"
 graded_by: sonnet-review-executor
-content_hash: 75346d46ac16e30615447385b805f35e6e024af1af204c2624094f386bd49467
+content_hash: 8b93549d218fece6f45b6536b607b82163354d3fa52f9cdc9b615280e99ffe25
 source_hashes:
   catalog-entry: 98fc4fcd2881655ea7e9929cec248e9a79cbe9d6ac71955a800d3a503fe279e9
   deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:tsd-omlx: f72b38dc8ca75f93f06c7f88db00554e08fc7fef82552c6236e8ccdf2732f4cb
+  dependency:tsd-omlx: 05fb0260ef77096435eb79bbb318d751757c03870068ffbed533d02920415f7a
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 28246d0a3d73c1fa2c970dd3628d56696aef571b1bfdf653eae4a3e62b007aea
@@ -22,11 +22,11 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
-    score: 83
+    score: 92
   consistency:
     score: 75
   architecture:
@@ -36,7 +36,7 @@ categories:
   implementation:
     score: 75
   quality:
-    score: 75
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -87,8 +87,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -105,8 +105,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
     level: 4
     score: 100
@@ -121,14 +121,14 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 12
+  major: 0
+  minor: 13
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-ba-business-value
-    line: 7
+    line: 9
     anchor: >-
       oMLX は OpenAI 互換の `/v1/*` API を提供する。SpecDojo の opencode 連携では、`opencode.json` の custom provider 方式で OpenAI 互換 API
       に接続する。Ollama への接続（[[tsd-ollama-opencode]]）と同じ方式であり、両方の provider を併存させられる。
@@ -143,22 +143,8 @@ findings:
       type: document
   - id: F002
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 5
-    anchor: "## 1. 位置付け"
-    quote: "## 1. 位置付け"
-    message: >-
-      試行用の位置づけと決定への参照が加わり、選定理由は `tsd-omlx`、ライセンスは `tsd-index` が受け持つため前回の major から引き下げるが、rulebook
-      が「概要・位置づけ」に求める対象外が本文になく、oMLX の導入や Ollama の接続設定を扱わないことを一文で示す必要がある。
-    message_ja: >-
-      試行用の位置づけと決定への参照が加わり、選定理由は `tsd-omlx`、ライセンスは `tsd-index` が受け持つため前回の major から引き下げるが、rulebook
-      が「概要・位置づけ」に求める対象外が本文になく、oMLX の導入や Ollama の接続設定を扱わないことを一文で示す必要がある。
-    cause:
-      type: document
-  - id: F003
-    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 186
+    line: 188
     anchor: 2 つの opencode を、別々の worktree で起動する。同じ作業ツリーを 2 つの agent で同時に編集しない。
     quote: 2 つの opencode を、別々の worktree で起動する。
     message: >-
@@ -171,15 +157,31 @@ findings:
       経由では1件に制限されることを示す必要がある。
     cause:
       type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 153
+    anchor: >-
+      `.opencode/AGENTS.md` は日本語での回答を求めるが、agent の定義が出力の言語を指定する場合はそれを優先する。計測の経緯と結果は
+      [[prj-0001:pjr-vqb5-agent-grade-comparison]] の「ornith の executor の改善（2026-10-04）」に記録している。
+    quote: "`.opencode/AGENTS.md` は日本語での回答を求めるが"
+    message: >-
+      本書は `.opencode/AGENTS.md` が日本語での回答を求める指示として効く前提で書くが、`sysd-opencode-agent-settings` は「`.opencode/AGENTS.md`
+      は自動読込対象ではない」とし、`opencode.json` に `instructions` の指定もないため、読み込まれる条件を確かめて記述をそろえる必要がある。
+    message_ja: >-
+      本書は `.opencode/AGENTS.md` が日本語での回答を求める指示として効く前提で書くが、`sysd-opencode-agent-settings` は「`.opencode/AGENTS.md`
+      は自動読込対象ではない」とし、`opencode.json` に `instructions` の指定もないため、読み込まれる条件を確かめて記述をそろえる必要がある。
+    cause:
+      type: document
   - id: F004
     severity: minor
     rule: vp-arc-technical-constraints
-    line: 142
+    line: 144
     anchor: >-
       役割の `temperature` が効くのは、モデルの `options` に `temperature` を書いていない Ornith である。Qwen3.6 は両方に値があり、`options` の 0.6
       が使われる見込みとする。`@ai-sdk/openai-compatible` が、リクエストの本文で標準の `temperature` の後に `options` の値を重ねるためである（2026-12-22
       に公開元のソースで確認）。導入済みの opencode が実際に送る値は確かめていないため、Qwen3.6 を再び評価するときは oMLX に届いた値を先に確かめる。
-    quote: "`@ai-sdk/openai-compatible` が、リクエストの本文で"
+    quote: "`@ai-sdk/openai-compatible` が、リクエストの本文で標準の `temperature` の後に"
     message: >-
       oMLX の版の方針は `tsd-omlx`、利用条件の確認先は `tsd-index` にあるため前回の major から引き下げるが、`temperature` の優先順位の根拠とした
       `@ai-sdk/openai-compatible` の版と、前提とする opencode の版が書かれておらず、更新後も同じ挙動か判断できないため、確認した版か「記録なし」であることを示す必要がある。
@@ -191,12 +193,12 @@ findings:
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 224
+    line: 226
     anchor: >-
       Qwen3.6 は thinking を有効にし、Thinking Budget を設定しない。同じ Qwen 系の Ornith では、grade の計測で thinking
       を有効にすると約3倍遅くなり、判定の質と出力形式の安定性も上がらなかった（[[prj-0001:pjr-vqb5-agent-grade-comparison]]）。agentic coding の比較では thinking
       の量と総時間を必ず記録する。
-    quote: 同じ Qwen 系の Ornith では、grade の計測で
+    quote: 同じ Qwen 系の Ornith では、grade の計測で thinking を有効にすると
     message: >-
       Ornith の thinking ON が約3倍遅く判定の質も上がらなかったという計測結果は「サンプリングと thinking」の表で説明済みで、比較の章で同じ内容と個票への参照を言い直しているため、比較で thinking
       の量と総時間を記録する指示だけを残し、理由は表への参照に置き換える必要がある。
@@ -208,9 +210,9 @@ findings:
   - id: F006
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 102
-    anchor: "### 4.3. サンプリングと thinking"
-    quote: "### 4.3. サンプリングと thinking"
+    line: 110
+    anchor: Ornith の値は次のとおり。
+    quote: Ornith の値は次のとおり。
     message: >-
       サンプリングの値は opencode の設定で指定するとしながら、Ornith の表と設定例には `top_p` がなく、`tsd-omlx` の Admin UI の値 0.8
       に委ねるのか、設定漏れなのか判断できないため、`top_p` を指定しない理由と使われる値を示す必要がある。
@@ -222,11 +224,11 @@ findings:
   - id: F007
     severity: minor
     rule: vp-dev-change-impact
-    line: 232
+    line: 234
     anchor: >-
       `opencode.json` の `models` のキーは、oMLX の Model Alias（`ornith-1.5-35b`、`qwen3.6-35b-a3b`）と一致させる。一致しない場合、Chat
       Completions のリクエストがエラーになる。alias を変えた場合は、`opencode.json` と `.specdojo/agent-members.yaml` の `model` も合わせて更新する。
-    quote: alias を変えた場合は、`opencode.json` と
+    quote: alias を変えた場合は、`opencode.json` と `.specdojo/agent-members.yaml`
     message: >-
       alias を変えたときの更新先が `opencode.json` と名簿だけだが、`sysd-opencode-agent-settings` の「使用モデル」の表と `tsd-omlx` の Model Alias
       も同じ値を持ち、対になる `tsd-ollama-opencode` は前者を更新先に挙げているため、両文書も更新先に加える必要がある。
@@ -238,9 +240,9 @@ findings:
   - id: F008
     severity: minor
     rule: vp-dev-testability
-    line: 165
-    anchor: "## 5. 接続確認"
-    quote: "## 5. 接続確認"
+    line: 169
+    anchor: opencode で `/models` を実行し、次のように表示されれば認識できている。
+    quote: opencode で `/models` を実行し、次のように表示されれば
     message: >-
       接続確認は表示と tool call の成否だけで、Ornith の thinking 無効や `top_k` などの `options` が oMLX に届いたかを確かめる方法がないため、モデルごとの thinking
       の有無など、設定反映の確認項目と期待結果を加える必要がある。
@@ -250,21 +252,11 @@ findings:
     cause:
       type: document
   - id: F009
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 11
-    anchor: "## 2. 前提条件"
-    quote: "## 2. 前提条件"
-    message: DC-003のライセンス・バージョン方針とDC-004のテストフレームワーク・CI/CD環境への参照がなく、カタログの完了条件を確認できない。
-    message_ja: DC-003のライセンス・バージョン方針とDC-004のテストフレームワーク・CI/CD環境への参照がなく、カタログの完了条件を確認できない。
-    cause:
-      type: document
-  - id: F010
     severity: minor
     rule: vp-qe-verifiability
-    line: 180
+    line: 182
     anchor: ファイルの読み取り、shell の実行、tool call、reasoning、最終回答が正しく分かれていればよい。
-    quote: tool call、reasoning、最終回答が正しく分かれていればよい
+    quote: tool call、reasoning、最終回答が正しく分かれていればよい。
     message: >-
       比較の閾値と回数は未決で開始時に決めると明記されたため前回の major から引き下げるが、接続確認の合格条件「正しく分かれていればよい」は、thinking を無効にした Ornith で reasoning
       が出ないことが合格か不合格か判定できないため、モデルごとの期待結果に分ける必要がある。
@@ -273,10 +265,10 @@ findings:
       が出ないことが合格か不合格か判定できないため、モデルごとの期待結果に分ける必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 97
+    line: 99
     anchor: >-
       | Ornith  | 65536           | 8192           | thinking を使わないため、tool call 単位の編集にも、grade の 23
       観点の判定にも十分な出力とする          |
@@ -289,55 +281,64 @@ findings:
       も使わないとしているため、grade を根拠から外し、今の試行の用途に合わせる必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 238
-    anchor: "### 9.3. oMLX の起動確認"
-    quote: "### 9.3. oMLX の起動確認"
+    line: 242
+    anchor: Mac ホスト側で oMLX が止まっていると、devcontainer からの接続はタイムアウトになる。接続できない場合は、Mac ホスト側で次を確認する。
+    quote: devcontainer からの接続はタイムアウトになる。
     message: >-
       切り分けが接続のタイムアウトだけを対象とし、API key の不一致による認証エラーと、本書も触れている Qwen3.6 の Memory guard による拒否の症状と戻り先がないため、症状別の確認先を `tsd-omlx`
       の該当章への参照とともに加える必要がある。
     message_ja: >-
       切り分けが接続のタイムアウトだけを対象とし、API key の不一致による認証エラーと、本書も触れている Qwen3.6 の Memory guard による拒否の症状と戻り先がないため、症状別の確認先を `tsd-omlx`
       の該当章への参照とともに加える必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 200
+    anchor: >-
+      両方で同じモデル（`omlx/ornith-1.5-35b` または `omlx/qwen3.6-35b-a3b`）を選び、oMLX の Admin UI で Concurrent Requests が 2
+      になっていることを確認する。
+    quote: oMLX の Admin UI で Concurrent Requests が 2 になっていることを確認する。
+    message: >-
+      並列数の確認対象を「Concurrent Requests」と書いているが、`tsd-omlx` の設定項目名は「Max Concurrent Requests」で、「Concurrent
+      requests」は実行中の件数を見る監視項目を指すため、設定値を確認する項目名を「Max Concurrent Requests」にそろえる必要がある。
+    message_ja: >-
+      並列数の確認対象を「Concurrent Requests」と書いているが、`tsd-omlx` の設定項目名は「Max Concurrent Requests」で、「Concurrent
+      requests」は実行中の件数を見る監視項目を指すため、設定値を確認する項目名を「Max Concurrent Requests」にそろえる必要がある。
     cause:
       type: document
   - id: F013
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 198
-    anchor: >-
-      両方で同じモデル（`omlx/ornith-1.5-35b` または `omlx/qwen3.6-35b-a3b`）を選び、oMLX の Admin UI で Concurrent Requests が 2
-      になっていることを確認する。
-    quote: Admin UI で Concurrent Requests が 2 になっていること
+    rule: vp-ops-release-readiness
+    line: 167
+    anchor: "## 5. 接続確認"
+    quote: "## 5. 接続確認"
     message: >-
-      並列数の確認対象を「Concurrent Requests」と書いているが、`tsd-omlx` の設定項目名は「Max Concurrent Requests」で、「Concurrent
-      requests」は実行中の件数を見る監視項目を指すため、設定値を確認する項目名を「Max Concurrent Requests」にそろえる必要がある。
+      rulebook は確認環境と未確認条件を示すよう求めるが、本書の接続確認(`/models` の表示と tool call)を実施した環境・日付・結果、または未実施であることがなく、ready
+      にできるか判断できないため、確認状況を示す必要がある。
     message_ja: >-
-      並列数の確認対象を「Concurrent Requests」と書いているが、`tsd-omlx` の設定項目名は「Max Concurrent Requests」で、「Concurrent
-      requests」は実行中の件数を見る監視項目を指すため、設定値を確認する項目名を「Max Concurrent Requests」にそろえる必要がある。
+      rulebook は確認環境と未確認条件を示すよう求めるが、本書の接続確認(`/models` の表示と tool call)を実施した環境・日付・結果、または未実施であることがなく、ready
+      にできるか判断できないため、確認状況を示す必要がある。
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 12
+  shown: 13
+  restated: 11
   dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-003:
-      - ARC
-    DC-004:
-      - QE
   detail_ref: tsd-omlx-opencode-grade-criteria
 size_metrics:
-  characters: 8327
+  characters: 8409
   sample: specdojo:tsd-sample
   sample_characters: 12687
   sample_ratio: 0.66
   previous_characters: 8327
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

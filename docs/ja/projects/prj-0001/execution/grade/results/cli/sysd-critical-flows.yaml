@@ -5,25 +5,25 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-critical-flows.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 89
-graded_at: "2026-12-24T12:39:36.128Z"
+score: 88
+graded_at: "2026-12-25T00:06:25.321Z"
 graded_by: sonnet-review-executor
-content_hash: e804ac575e7c0da209f02b44365d34e74b70cec4a593293842813608a876b633
+content_hash: f4a1dd3b65d48289dd6a111353ab3d3dd7c3bd8ec8a5499e0316dabb8ec5f937
 source_hashes:
   catalog-entry: c1cedc24b0f25444b1993b78778ebd59f534f4b71cc2741f5b11c7424eef7f19
   deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cdfd-overview: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
   dependency:cdfd-uc-register: 71a327d84ec89fa4c3411c3f7dd51a1fcf80d944bbeede321a547fc74bcf87ff
-  dependency:cdfd-uc-schedule: a20b573aaaee61c244707ef40a1fa6b5ca7c462afbb0f95b289a11dcaccad9c1
-  dependency:sysd-index: 39089823653240a1eaf3efd90b05dccd574c5b651d896504f7bc4aa5b1f64aa3
+  dependency:cdfd-uc-schedule: 5c0c18541efa2f515ff45446c495fac6d2d40aea39d64fa200046afd5039f681
+  dependency:sysd-index: 205376809482f96a6af973e7e7dabcdaff7f1e3e2d72fe34aae0bc5278f34fe4
   members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 53ee9bfdb080e29ab5142b5fe8863bc5020f5b2dd034c7b98d8f42f3b1b978f5
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
@@ -45,8 +45,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -125,10 +125,20 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 16
+  minor: 18
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 279
+    anchor: "| scf-001  | CF-U02             | 留保事項・最新差分・職務分離・昇格条件     |"
+    quote: 留保事項・最新差分・職務分離・昇格条件
+    message: 承認対象の表は scf-001 の照合対象が CF-U02 だけで、scf-003 も CF-U05 を欠き、CF-U01・05 を全フロー対象とする未決事項の表と食い違うため、PO が照合漏れのまま承認し得ます。
+    message_ja: 承認対象の表は scf-001 の照合対象が CF-U02 だけで、scf-003 も CF-U05 を欠き、CF-U01・05 を全フロー対象とする未決事項の表と食い違うため、PO が照合漏れのまま承認し得ます。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-pm-plan-feasibility
     line: 265
@@ -143,17 +153,17 @@ findings:
     message_ja: 未決事項の表に担当 Role code と作業単位・依存順がなく、CF-U01〜05 の解消作業を順序付けて計画できません。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-pm-control-reporting
     line: 263
     anchor: CF-U は本書内の追跡 ID であり、採番済み PJR ではない。下表は引渡し条件で、Schedule の作業・期限・担当を確定するものではない。受入前に登録簿へ移し、実 ID と依存 task を本表へ戻す。
-    quote: 受入前に登録簿へ移し、実 ID と依存 task を本表へ戻す。
+    quote: 受入前に登録簿へ移し、実 ID と依存 task を本表へ戻す
     message: 前置きは受入前に登録簿へ移して実 ID を戻すとしていますが、表は CF-U01〜04 を PJR-Y2X4 で追うとしており、残る転記対象がどれかを読み取れません。
     message_ja: 前置きは受入前に登録簿へ移して実 ID を戻すとしていますが、表は CF-U01〜04 を PJR-Y2X4 で追うとしており、残る転記対象がどれかを読み取れません。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 267
@@ -170,7 +180,7 @@ findings:
       は入力に含まないと記しており、CF-U01 の追跡先が一致しません。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 159
@@ -180,19 +190,9 @@ findings:
       の予約を取り消し、再実行前の未統合予約があれば復元する。schedule では同じ run 内の待ち合わせを保ち、run 終了時に取り消す。準備完了後は agent 終了だけで解放せず、未統合の失敗では後続を停止する。未着手で
       worktree と予約 lock のない古い予約は、次の予約判定で回収する。推定・回収規則・不明範囲の選択・待機記録の正本は [[specdojo:exec-operation-guide|exec運用ガイド]]
       の「変更範囲が重なる項目の順番待ち」とする。
-    quote: "**変更範囲の排他**: register の並列・合流実行と"
+    quote: "**変更範囲の排他**: register の並列・合流実行"
     message: 変更範囲の排他の項目は、上位ディレクトリ語の除外、glob、予約の取り消しと回収など exec運用ガイドの規則を再掲しているため、重要な不変条件（作成前の原子的予約と未統合時の後続停止）と参照に縮められます。
     message_ja: 変更範囲の排他の項目は、上位ディレクトリ語の除外、glob、予約の取り消しと回収など exec運用ガイドの規則を再掲しているため、重要な不変条件（作成前の原子的予約と未統合時の後続停止）と参照に縮められます。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 277
-    anchor: "| scf-001  | AC-01、V-01 と CF-U02 の証跡。留保事項・最新差分・職務分離・昇格条件    |"
-    quote: AC-01、V-01 と CF-U02 の証跡。留保事項・最新差分
-    message: 承認対象の表は各行の AC・V・CF-U の対応が検証の表と未決事項の表の言い直しなので、CF-U の対応と固有の判断観点を一方へまとめられます。
-    message_ja: 承認対象の表は各行の AC・V・CF-U の対応が検証の表と未決事項の表の言い直しなので、CF-U の対応と固有の判断観点を一方へまとめられます。
     cause:
       type: document
   - id: F006
@@ -203,7 +203,7 @@ findings:
       | CF-U01 / 全フロー     | 依存先を廃止済みの旧 CDFD から現行の `cdfd-overview`・`cdfd-uc-register`・`cdfd-uc-schedule`
       へ付け替えた（2026-11-15）。現行 CDFD との境界・用語の照合は留保とし、CF-U02〜04 とあわせて PJR-Y2X4 で追う | 現行IDと境界・用語を照合し、差分があれば本書を改訂する。追跡先は
       PJR-Y2X4                                                                                   |
-    quote: 付け替えた（2026-11-15）
+    quote: 依存先を廃止済みの旧 CDFD から現行の
     message: CF-U01 の依存先を付け替えた日付と経緯は現在の判断に要らない改訂履歴なので、残る照合事項だけに縮められます。
     message_ja: CF-U01 の依存先を付け替えた日付と経緯は現在の判断に要らない改訂履歴なので、残る照合事項だけに縮められます。
     cause:
@@ -217,7 +217,7 @@ findings:
       の保護条件・承認の要件・証跡転記の実効性は未確認。昇格受入を保留                                                                                               
       | 最新SHA・職務分離・検査・個票証跡を確認。昇格前に issue／必要なら change-request
       を登録簿へ                                                                 |
-    quote: 留保とする（追跡先は PJR-Y2X4）。hosting の保護条件
+    quote: hosting の保護条件・承認の要件・証跡転記の実効性は未確認
     message: 未決事項の CF-U02〜04 の各行で「留保とする（追跡先は PJR-Y2X4）」を繰り返しているため、表の前置きに一度だけ記せば足ります。
     message_ja: 未決事項の CF-U02〜04 の各行で「留保とする（追跡先は PJR-Y2X4）」を繰り返しているため、表の前置きに一度だけ記せば足ります。
     cause:
@@ -225,26 +225,36 @@ findings:
   - id: F008
     severity: minor
     rule: vp-arc-conciseness
+    line: 285
+    anchor: 実装・運用への適合を未確認のまま達成済みとは扱わない。公開前に、CF-U の解消または明示した留保範囲と影響、非公開情報の除外を確認する。
+    quote: 実装・運用への適合を未確認のまま達成済みとは扱わない
+    message: 末尾の「適合を未確認のまま達成済みとは扱わない」は、概要の「実装適合や運用開始の承認済み証跡ではない」の言い直しなので、削って公開前の確認事項だけを残せます。
+    message_ja: 末尾の「適合を未確認のまま達成済みとは扱わない」は、概要の「実装適合や運用開始の承認済み証跡ではない」の言い直しなので、削って公開前の確認事項だけを残せます。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-arc-conciseness
     line: 1
     anchor: "# SpecDojo システム設計重要フロー"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-critical-flows-sample）の 1.71 倍（12,035 字、sample は 7,035 字）で、上限（minor 1.5
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-critical-flows-sample）の 1.71 倍（12,027 字、sample は 7,035 字）で、上限（minor 1.5
       倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-critical-flows-sample）の 1.71 倍（12,035 字、sample は 7,035 字）で、上限（minor 1.5
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-critical-flows-sample）の 1.71 倍（12,027 字、sample は 7,035 字）で、上限（minor 1.5
       倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F009
+  - id: F010
     severity: major
     rule: vp-arc-conciseness
     line: 1
     anchor: "# SpecDojo システム設計重要フロー"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 34%（4,078 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 34%（4,070 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 34%（4,078 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 34%（4,070 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-dev-change-impact
     line: 236
@@ -261,7 +271,7 @@ findings:
       枠（src/exec/events.ts、slot-lock.ts）がなく、排他を変えるときの影響先を辿れません。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-dev-testability
     line: 253
@@ -274,7 +284,7 @@ findings:
     message_ja: 検証の表に確認状況・不足の解消先の欄がなく、V-01〜05 の各検証が未実施か、どの CF-U で追うかを行ごとに判別できません。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-dev-testability
     line: 258
@@ -282,12 +292,30 @@ findings:
       | V-04 / scf-004 / AC-04     | `npm run test:unit -- tests/src/exec/run/worker-pool.test.ts
       tests/src/exec/run/lock.test.ts tests/src/exec/slot-lock.test.ts`     |
       同一taskへの競合claim、全体／provider枠の境界、統合失敗を投入し、重複なし・枠超過なし・直列統合・停止範囲を確認 |
-    quote: 同一taskへの競合claim、全体／provider枠の境界
+    quote: npm run test:unit -- tests/src/exec/run/worker-pool.test.ts
     message: V-04 の実行対象と期待結果に変更範囲の予約と排他の確認がなく、scf-004 の当該規則を変更した後に流すテストが分かりません。
     message_ja: V-04 の実行対象と期待結果に変更範囲の予約と排他の確認がなく、scf-004 の当該規則を変更した後に流すテストが分かりません。
     cause:
       type: document
-  - id: F013
+  - id: F014
+    severity: minor
+    rule: vp-dev-testability
+    line: 270
+    anchor: >-
+      | CF-U04 / scf-002〜005 | 留保とする（追跡先は
+      PJR-Y2X4）。V-02〜05のsuite所在のみ確認。原子的更新・grade分離を含む網羅性／実行結果は未確認。検証作業が受入に先行                                                                 
+      | AC-02〜05とgrade分離の証跡を対応付ける。受入前に issue として課題ログへ接続し PM
+      が依存を計画                                                               |
+    quote: V-02〜05のsuite所在のみ確認
+    message: >-
+      個票 PJR-Y2X4 は同一 task の競合 claim、全体枠、途中失敗の部分適用、同時 due の単一再開などのテストが見つからないと記録していますが、CF-U04
+      は「網羅性は未確認」のままで、足すべき検証が分かりません。
+    message_ja: >-
+      個票 PJR-Y2X4 は同一 task の競合 claim、全体枠、途中失敗の部分適用、同時 due の単一再開などのテストが見つからないと記録していますが、CF-U04
+      は「網羅性は未確認」のままで、足すべき検証が分かりません。
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 253
@@ -300,7 +328,7 @@ findings:
     message_ja: 検証の表は template にある「確認状況・不足の解消先」の列がなく、所在・網羅性・実行結果を検証ごとに区別できません。
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 265
@@ -315,7 +343,7 @@ findings:
     message_ja: 未決事項の表に受入や運用への影響・当面の扱いの列がなく、CF-U01 は受入や運用への影響が書かれていないため、rulebook の省略禁止を満たしません。
     cause:
       type: document
-  - id: F015
+  - id: F017
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 162
@@ -325,7 +353,7 @@ findings:
     message_ja: AC-04 は重複 claim・枠・直列統合・依存再計算だけを扱い、同じフローの変更範囲の排他（重なる項目の順番待ちと未統合時の後続停止）の受入条件がありません。
     cause:
       type: document
-  - id: F016
+  - id: F018
     severity: minor
     rule: vp-ux-readability
     line: 159
@@ -335,12 +363,12 @@ findings:
       の予約を取り消し、再実行前の未統合予約があれば復元する。schedule では同じ run 内の待ち合わせを保ち、run 終了時に取り消す。準備完了後は agent 終了だけで解放せず、未統合の失敗では後続を停止する。未着手で
       worktree と予約 lock のない古い予約は、次の予約判定で回収する。推定・回収規則・不明範囲の選択・待機記録の正本は [[specdojo:exec-operation-guide|exec運用ガイド]]
       の「変更範囲が重なる項目の順番待ち」とする。
-    quote: "**変更範囲の排他**: register の並列・合流実行と"
+    quote: "**変更範囲の排他**: register の並列・合流実行"
     message: 変更範囲の排他の1項目に予約・除外・警告・取り消し・解放・回収の条件が詰め込まれ、重要な不変条件を初見で拾いにくくなっています。
     message_ja: 変更範囲の排他の1項目に予約・除外・警告・取り消し・解放・回収の条件が詰め込まれ、重要な不変条件を初見で拾いにくくなっています。
     cause:
       type: document
-  - id: F017
+  - id: F019
     severity: minor
     rule: vp-ux-language-consistency
     line: 225
@@ -351,7 +379,7 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 14
+  shown: 15
   restated: 14
   dropped: 0
 done_criteria:
@@ -359,11 +387,11 @@ done_criteria:
   total: 5
   detail_ref: sysd-critical-flows-grade-criteria
 size_metrics:
-  characters: 12035
+  characters: 12027
   sample: specdojo:sysd-critical-flows-sample
   sample_characters: 7035
   sample_ratio: 1.71
-  previous_characters: 12163
-  growth_ratio: 0.99
-  operations_characters: 4078
+  previous_characters: 12035
+  growth_ratio: 1
+  operations_characters: 4070
   operations_ratio: 0.34

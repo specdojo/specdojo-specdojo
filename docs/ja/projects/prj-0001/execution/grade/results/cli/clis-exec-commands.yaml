@@ -4,11 +4,11 @@ document: clis-exec-commands
 path: ../specdojo-cli/docs/ja/product/010-business-specs/040-user-interface-model/clis-exec-commands.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-24T12:24:46.361Z"
+verdict: pass
+score: 87
+graded_at: "2026-12-25T00:01:42.004Z"
 graded_by: sonnet-review-executor
-content_hash: 4b0bc7ba06498532ca34bb61dba9d5a83a26fd02dc4e084b71a5c15e291fee4a
+content_hash: a7378a8e91ba692402ebf7f28adf0ab861d9d76903ea8c8d2d28f98e4991f4ae
 source_hashes:
   catalog-entry: 70f5ec488bd2c50629ef6b8400f5985e788bbb0e0d79d0473447da13bd4dd612
   deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
@@ -27,7 +27,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 92
   usability:
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -120,7 +120,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
+  major: 0
   minor: 14
   note: 1
 findings:
@@ -139,29 +139,12 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 67
     anchor: "### 5.1. 入力情報"
-    quote: "### 5.1. 入力情報"
+    quote: 5.1. 入力情報
     message: 入力情報と出力情報の表に、`exec queue` の予約ファイル（commit が必要）、`exec stop` の停止指示と停止記録、`exec watch` が読む見張りの記録と出力先を加える。
     message_ja: 入力情報と出力情報の表に、`exec queue` の予約ファイル（commit が必要）、`exec stop` の停止指示と停止記録、`exec watch` が読む見張りの記録と出力先を加える。
     cause:
       type: document
   - id: F003
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 113
-    anchor: >-
-      `unblock` は障害解消後に同じ試行を継続する操作、`release` は `doing` / `blocked` を `todo` へ戻す操作、`cancel` は未着手の task
-      を恒久中止する操作である。`release` に worktree の破棄を伴わせる場合は未 commit の成果も失われるため、先に `exec worktree status` で内容を確認する。回復の具体的な手順は
-      [[specdojo:exec-operation-guide|exec運用ガイド]] の「中断・訂正・再実行」に従う。
-    quote: 未 commit の成果も失われるため
-    message: >-
-      `release` で worktree を破棄すると未 commit の成果が失われるという記述は、`specdojo:command-reference-exec` の
-      `—reset-worktree`（退避してから破棄する）と実装に反するため、退避先のブランチに残ることと退避対象外（ignore 済みのファイル）を示す形に直す。
-    message_ja: >-
-      `release` で worktree を破棄すると未 commit の成果が失われるという記述は、`specdojo:command-reference-exec` の
-      `—reset-worktree`（退避してから破棄する）と実装に反するため、退避先のブランチに残ることと退避対象外（ignore 済みのファイル）を示す形に直す。
-    cause:
-      type: document
-  - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 34
@@ -175,7 +158,7 @@ findings:
       を中断するため、段を終えてから抜けるという説明にこの例外を加える。
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: note
     rule: vp-arc-cross-document-consistency
     line: 63
@@ -185,29 +168,29 @@ findings:
     message_ja: "`specdojo:command-reference-exec` の「exec scaffold」の節は、ファイルを生成する互換入口と記述しており本書と相反する。実装は本書と一致するため、参照先の更新が必要である。"
     cause:
       type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-arc-technical-constraints
     line: 33
     anchor: "- **見張る**: 状態の変化は `exec watch` で待つ。見張りの記録を読むだけで、実行や状態は変えない。"
-    quote: 見張りの記録を読むだけで、実行や状態は変えない。
+    quote: 状態の変化は `exec watch` で待つ。
     message: "`exec watch` は見張り（`orchestrator watch-scan`）が定期的に動いてイベントを書くことが前提であり、動いていなければ状態が変わっても検知できないことを示す。"
     message_ja: "`exec watch` は見張り（`orchestrator watch-scan`）が定期的に動いてイベントを書くことが前提であり、動いていなければ状態が変わっても検知できないことを示す。"
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 61
     anchor: >-
       実行記録は通常の run ディレクトリにそのまま残る。`exec run --archive-on-success` と `exec archive`（`--delete`
       なし）は非推奨で、受け付けるが無作用であることと、記録が残ることを標準エラー出力で警告する。`exec archive --delete` は従来どおり plan だけを削除し、この警告を出さない。記録の保管期間は変えない。
-    quote: "`exec run --archive-on-success` と `exec archive`（`--delete` なし）は非推奨で"
+    quote: は非推奨で、受け付けるが無作用であることと
     message: 非推奨の保存操作の警告の詳細は `command-reference-exec` の「exec archive」の再掲なので、記録が残るという判断情報と参照だけに縮める。
     message_ja: 非推奨の保存操作の警告の詳細は `command-reference-exec` の「exec archive」の再掲なので、記録が残るという判断情報と参照だけに縮める。
     cause:
       type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 94
@@ -220,18 +203,18 @@ findings:
     message_ja: 終了コード `76`・`124`・`75` の発生条件を直後の表でも述べているため、本文は正常・不備の区分と表への案内に縮める。
     cause:
       type: document
-  - id: F009
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# CLI仕様（exec コマンド群）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:clis-sample）の 1.71 倍（9,309 字、sample は 5,429 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:clis-sample）の 1.73 倍（9,390 字、sample は 5,429 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:clis-sample）の 1.71 倍（9,309 字、sample は 5,429 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:clis-sample）の 1.73 倍（9,390 字、sample は 5,429 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F010
+  - id: F009
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 118
@@ -245,17 +228,17 @@ findings:
       document as an implementation basis.
     cause:
       type: document
-  - id: F011
+  - id: F010
     severity: minor
     rule: vp-qe-done-criteria
     line: 67
     anchor: "### 5.1. 入力情報"
-    quote: "### 5.1. 入力情報"
+    quote: 5.1. 入力情報
     message: 完了条件が求める入力情報と出力情報の要点が予約実行・停止・監視について未記載のため、追加する。
     message_ja: 完了条件が求める入力情報と出力情報の要点が予約実行・停止・監視について未記載のため、追加する。
     cause:
       type: document
-  - id: F012
+  - id: F011
     severity: minor
     rule: vp-qe-verifiability
     line: 111
@@ -272,7 +255,7 @@ findings:
       pass or fail consistently.
     cause:
       type: document
-  - id: F013
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 104
@@ -280,19 +263,19 @@ findings:
       | 予約の列の停止、失敗した段を残した終了                   | 非 `0`                                               |
       予約の状態、止まった段と理由                                         | `exec queue status` で失敗した段を確かめて原因を直す。止まった列は `exec queue
       run <queue-id>` で続ける                                                           |
-    quote: 失敗した段を確かめて原因を直す
+    quote: 予約の列の停止、失敗した段を残した終了
     message: "`exec stop` で止まった予約の列は失敗した段がなく `exec queue run` が終了コード `1` で終わるため、失敗による停止と区別し、止めた理由の確認と同じ列の再開を次の手として示す。"
     message_ja: "`exec stop` で止まった予約の列は失敗した段がなく `exec queue run` が終了コード `1` で終わるため、失敗による停止と区別し、止めた理由の確認と同じ列の再開を次の手として示す。"
     cause:
       type: document
-  - id: F014
+  - id: F013
     severity: minor
     rule: vp-ux-readability
     line: 21
     anchor: >-
       - 登録簿項目は `exec run --register` で実行する。開始で `in-progress`、成功で `review`、失敗で `waiting` となる。項目の完了判断は登録簿で行う。統合後レビューによる自動
       close を選ぶ場合は、その判定条件も確認する。
-    quote: 開始で `in-progress`、成功で `review`、失敗で `waiting` となる
+    quote: 成功で `review`、失敗で `waiting` となる
     message: >-
       Define or link the workflow terms `review`, `waiting`, `Ready`, and `runner` at first use so new operators can
       follow the state transitions.
@@ -301,14 +284,14 @@ findings:
       follow the state transitions.
     cause:
       type: document
-  - id: F015
+  - id: F014
     severity: minor
     rule: vp-ux-user-flow
     line: 46
     anchor: >-
       | plan の準備・削除  | `exec plan` / `exec archive --delete`           |
       [[specdojo:command-reference-exec#_1-実行する\|実行する]]             |
-    quote: "`exec plan` / `exec archive --delete`"
+    quote: plan の準備・削除
     message: >-
       Link each operation to the specific command-reference subsection where available so users can quickly find the
       syntax for the command they need.
@@ -317,19 +300,19 @@ findings:
       syntax for the command they need.
     cause:
       type: document
-  - id: F016
+  - id: F015
     severity: minor
     rule: vp-ops-release-readiness
     line: 118
     anchor: "- 実装調査は exec のコマンド入口を対象とした。実行・統合・外部連携の内部経路と終了コードの全分岐は未確認であり、後続レビューで運用ガイドの期待動作と照合する。"
-    quote: 後続レビューで運用ガイドの期待動作と照合する
+    quote: 内部経路と終了コードの全分岐は未確認であり
     message: "`status: ready` のまま残る未確認の内部経路・終了コードと未作成の索引について、利用を保留する範囲と解消の確認条件を示す。"
     message_ja: "`status: ready` のまま残る未確認の内部経路・終了コードと未作成の索引について、利用を保留する範囲と解消の確認条件を示す。"
     cause:
       type: document
 previous_findings:
-  shown: 19
-  restated: 7
+  shown: 15
+  restated: 14
   dropped: 0
 done_criteria:
   satisfied: 4
@@ -339,11 +322,20 @@ done_criteria:
       - BA
   detail_ref: clis-exec-commands-grade-criteria
 size_metrics:
-  characters: 9309
+  characters: 9390
   sample: specdojo:clis-sample
   sample_characters: 5429
-  sample_ratio: 1.71
-  previous_characters: 8193
-  growth_ratio: 1.14
+  sample_ratio: 1.73
+  previous_characters: 9309
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0
+evidence_baseline:
+  recorded_at: "2026-12-25T00:01:42.004Z"
+  method: grade
+  run_id: regrade-1225-d3
+  by: sonnet-review-executor
+  content_hash: a7378a8e91ba692402ebf7f28adf0ab861d9d76903ea8c8d2d28f98e4991f4ae
+  refs:
+    - path: cli:src/exec/commands.ts
+      hash: 31b3ef48c5663343b3165d15c3fcda4652f222a2e5006ac89877a418f9584897

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a3vv-fix-exec-guides-regrade-n2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:17:27Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T16:32:36Z"
+  conclusion: exec の設定と運用のガイドの言い直しをまとめ、統合段だけの再開を 1 つの節にし、詰まった段落を表と箇条書きに分けた（cli の feature/night-1226-docs）
   derived_from:
     - PJR-GGN8
   commit_type: docs

@@ -4,11 +4,11 @@ document: specdojo:bdd-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/bdd-sample.yaml
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 86
-graded_at: "2026-12-25T01:43:45.889Z"
+verdict: pass
+score: 88
+graded_at: "2026-12-25T02:35:59.149Z"
 graded_by: sonnet-review-executor
-content_hash: ebc1ac4c115e927fcfef8897f72ab07b6d3dd126f8c86172b60b1ea4ce083d1c
+content_hash: e557f20c6821e07ead440bf61e316bbf974d7b96c4e54bd0487cf083707108c1
 source_hashes:
   rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
 categories:
@@ -19,17 +19,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 75
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 88
   quality:
     score: 83
   consistency:
-    score: 50
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -50,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -77,14 +77,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -102,52 +102,48 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 6
+  major: 0
+  minor: 9
   note: 1
 findings:
   - id: F001
-    severity: major
+    severity: minor
     rule: vp-ba-requirements-completeness
-    line: 169
-    anchor: 照合の手掛かりは、店舗端末が採番して登録要求に付ける取引ID（`transaction_id`）とし、その正本は [[specdojo:ifx-api-sample|本部売上登録API]] とする。
-    quote: 照合の手掛かりは、店舗端末が採番して登録要求に付ける取引ID
-    message: 照合の手掛かりとする取引ID（`transaction_id`）が「売上記録」の項目に定義されておらず、売上ID（`sale_id`）との関係も示されていないため、店舗の売上記録と本部の受付結果を対応付けられません。取引IDを売上記録の項目として定義するか、売上IDとの対応を示してください。
-    message_ja: 照合の手掛かりとする取引ID（`transaction_id`）が「売上記録」の項目に定義されておらず、売上ID（`sale_id`）との関係も示されていないため、店舗の売上記録と本部の受付結果を対応付けられません。取引IDを売上記録の項目として定義するか、売上IDとの対応を示してください。
+    line: 13
+    anchor: 店舗で販売対象として管理する商品の種類。一個ずつの現物や販売時の明細とは区別する。
+    quote: 店舗で販売対象として管理する商品の種類
+    message: 発注点は定番商品で使うとしていますが、商品が定番かどうかを判別する項目も、その区分や在庫数などを本辞書の対象外とする説明もなく、商品の注釈項目の選定範囲を判断できません。
+    message_ja: 発注点は定番商品で使うとしていますが、商品が定番かどうかを判別する項目も、その区分や在庫数などを本辞書の対象外とする説明もなく、商品の注釈項目の選定範囲を判断できません。
   - id: F002
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 160
+    line: 162
     anchor: 会計確定した現金販売を本部へ登録したときに本部が返す受付結果の管理単位。店舗での売上の確定とは区別し、本部へ登録できたかの確認に使う。
-    quote: 会計確定した現金販売を本部へ登録したときに本部が返す受付結果の管理単位
+    quote: 本部へ登録したときに本部が返す受付結果の管理単位
     message: 本部の受付結果を店舗側のどの記録に保持するかが示されていないため、実装者が保存先と対応付けを推測することになります。
     message_ja: 本部の受付結果を店舗側のどの記録に保持するかが示されていないため、実装者が保存先と対応付けを推測することになります。
   - id: F003
     severity: minor
     rule: vp-qe-verifiability
-    line: 82
+    line: 84
     anchor: この会計で顧客へ請求する税込金額。預かり金や釣銭、顧客の過去のつけ残高を含めない。
     quote: この会計で顧客へ請求する税込金額
     message: 合計金額と売上明細の販売単価・販売数量との関係（明細ごとの単価×数量の合計に一致するか、端数や値引きがあるか）が定義されておらず、金額の正否を判定できません。
     message_ja: 合計金額と売上明細の販売単価・販売数量との関係（明細ごとの単価×数量の合計に一致するか、端数や値引きがあるか）が定義されておらず、金額の正否を判定できません。
   - id: F004
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 173
-    anchor: 本部が売上を受け付けたかを表す。本部は拒否を応答コードで返すため、受付状態の値がないことを受付済みと扱わない。
-    quote: 受付状態の値がないことを受付済みと扱わない
-    message: >-
-      受付状態の値がないことを受付済みと扱わないとしていますが、参照する本部売上登録APIは、`status`
-      を持たない409応答（同じ取引IDが登録済み）を受付済みとして扱うと定めているため、重複送信の扱いを誤ります。409の場合を例外として示してください。
-    message_ja: >-
-      受付状態の値がないことを受付済みと扱わないとしていますが、参照する本部売上登録APIは、`status`
-      を持たない409応答（同じ取引IDが登録済み）を受付済みとして扱うと定めているため、重複送信の扱いを誤ります。409の場合を例外として示してください。
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 144
+    anchor: "description: この販売で適用した一個あたりの税込価格。販売後に商品の標準販売価格が変わっても変更しない。"
+    quote: この販売で適用した一個あたりの税込価格
+    message: 販売単価をはじめとする金額項目に下限（`min`）がなく、0円や負の値の合否を判定できません。参照する本部売上登録APIは `unit_price` の下限を0と定めているため、業務上の下限を示してください。
+    message_ja: 販売単価をはじめとする金額項目に下限（`min`）がなく、0円や負の値の合否を判定できません。参照する本部売上登録APIは `unit_price` の下限を0と定めているため、業務上の下限を示してください。
   - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 55
     anchor: "- logical_name: 売上記録"
-    quote: "logical_name: 売上記録"
+    quote: "- logical_name: 売上記録"
     message: >-
       用語集に「売上記録」（tm-sales-revenue-record）と「売上明細」（tm-sales-revenue-line）があるのに、両エンティティは `glossary_term_id` でも
       `related_terms` でも参照しておらず、用語との対応を追跡できません。
@@ -176,17 +172,25 @@ findings:
       形式で、両者の関係が定義されていません。
   - id: F008
     severity: minor
+    rule: vp-ux-readability
+    line: 14
+    anchor: 商品・売上記録・売上明細は実装前の業務モデルとして本辞書で定義し、管理単位と関連は [[specdojo:ccd-sample|概念クラス図 サンプル]] に合わせる。
+    quote: 商品・売上記録・売上明細は実装前の業務モデルとして本辞書で定義し
+    message: 商品・売上記録・売上明細の定義方針や管理単位の合わせ先という辞書全体の前提が、商品エンティティの説明に書かれているため、売上記録や売上明細だけを参照する読者が見落とします。全体の前提と分かる位置に置くか、該当する各エンティティから読めるようにしてください。
+    message_ja: 商品・売上記録・売上明細の定義方針や管理単位の合わせ先という辞書全体の前提が、商品エンティティの説明に書かれているため、売上記録や売上明細だけを参照する読者が見落とします。全体の前提と分かる位置に置くか、該当する各エンティティから読めるようにしてください。
+  - id: F009
+    severity: minor
     rule: vp-ux-language-consistency
-    line: 157
+    line: 159
     anchor: "- logical_name: 本部売上受付"
-    quote: "logical_name: 本部売上受付"
+    quote: "- logical_name: 本部売上受付"
     message: >-
       用語集は本部が売上登録を受け付けたことを「本部受付」（tm-sales-headquarters-acceptance）と定義していますが、エンティティ名は「本部売上受付」で用語 ID
       の参照もないため、同じ概念かどうかが分かりません。
     message_ja: >-
       用語集は本部が売上登録を受け付けたことを「本部受付」（tm-sales-headquarters-acceptance）と定義していますが、エンティティ名は「本部売上受付」で用語 ID
       の参照もないため、同じ概念かどうかが分かりません。
-  - id: F009
+  - id: F010
     severity: note
     rule: vp-ops-release-readiness
     line: 5
@@ -195,6 +199,6 @@ findings:
     message: 参照する本部売上登録APIは `draft` で未決事項があるため、合意の結果が出た時点で本部売上受付の注釈を照合し直すとよいです。
     message_ja: 参照する本部売上登録APIは `draft` で未決事項があるため、合意の結果が出た時点で本部売上受付の注釈を照合し直すとよいです。
 previous_findings:
-  shown: 5
-  restated: 4
+  shown: 9
+  restated: 7
   dropped: 0

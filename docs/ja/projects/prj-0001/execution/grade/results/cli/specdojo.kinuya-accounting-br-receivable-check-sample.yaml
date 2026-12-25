@@ -4,11 +4,11 @@ document: specdojo:kinuya-accounting-br-receivable-check-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-br-receivable-check-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 86
-graded_at: "2026-12-25T01:48:03.082Z"
+verdict: pass
+score: 90
+graded_at: "2026-12-25T02:38:31.945Z"
 graded_by: sonnet-review-executor
-content_hash: 822d93ddb52d9f1ad28ad2334781d46be631034a3b08f5506618d7d09e44665b
+content_hash: 6dcfc1c3694f9ef206364bb73d9163f699dff1fb5d8da224605be00afc85692b
 source_hashes:
   rulebook: 31b7b1dc3afe2a529c996176403a9988fc64d41fa04a4d36dd2a9bbd8f87b39b
 categories:
@@ -27,9 +27,9 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 92
+    score: 83
   consistency:
-    score: 50
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -77,11 +77,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
     level: 4
     score: 100
-  vp-qe-omissions-consistency:
-    level: 2
-    score: 50
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -105,8 +105,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 8
+  major: 0
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -114,15 +114,18 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 9
     anchor: "- 適用範囲: 2027 年 1 月以降の、一つの対象月の月末の残高。"
-    quote: 2027 年 1 月以降の、一つの対象月の月末の残高。
+    quote: "適用範囲: 2027 年 1 月以降の、一つの対象月の月末の残高。"
     message: 含める仕訳が0件でファイルの無い月は照合の対象外（橋渡しでは P-04 を起動しない）であることを、適用範囲か対象外に書く。
     message_ja: 含める仕訳が0件でファイルの無い月は照合の対象外（橋渡しでは P-04 を起動しない）であることを、適用範囲か対象外に書く。
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 26
-    anchor: "- **R-01 前提**: 最終営業日（営業日の無い月は、その前の営業日）の締めが確定し、対象月の取り込みが照合済みで、売掛金（つけ）の開始残高が入っており、両方の残高を得たときだけ判定する。"
-    quote: "**R-01 前提**: 最終営業日（営業日の無い月は、その前の営業日）"
+    line: 16
+    anchor: >-
+      | 最終営業日の締めの有無     |
+      対象月の最終営業日（営業日の無い月は、その前の営業日）の日次の締めが、販売管理で確定しているか                                                                                                                                                                                                                               
+      | 判定の前提 | 必須。確定していなければ判定しない（Z-01）                                                                  |
+    quote: 対象月の最終営業日（営業日の無い月は、その前の営業日）の日次の締めが
     message: 「営業日の無い月は、その前の営業日」が入力の2行、R-01、Z-01 で繰り返されるため、「最終営業日」を一度定義して以後はその語だけを使う。
     message_ja: 「営業日の無い月は、その前の営業日」が入力の2行、R-01、Z-01 で繰り返されるため、「最終営業日」を一度定義して以後はその語だけを使う。
   - id: F003
@@ -134,7 +137,7 @@ findings:
       [[specdojo:kinuya-accounting-br-monthly-import-content-sample|月次の取り込みに含める仕訳の判定]] の訂正で直し、開始残高が原因なら
       [[specdojo:kinuya-accounting-mip-index-sample|移行計画]]
       の「移行後ハイパーケア方針」に従って開始残高を入れ直す）。顧客ごとの残高の照合（販売管理の業務）。買掛金の残高（販売管理に支払の記録が無いため照合しない）。
-    quote: 月次の仕訳が原因なら
+    quote: "対象外: 差の原因の調べ方と直し方（店主の判断。"
     message: 対象外に原因ごとの直し方まで書かれているため、直し方は参照先の文書名に置き換えて委譲先だけを示す。
     message_ja: 対象外に原因ごとの直し方まで書かれているため、直し方は参照先の文書名に置き換えて委譲先だけを示す。
   - id: F004
@@ -142,26 +145,26 @@ findings:
     rule: vp-dev-implementation-readiness
     line: 17
     anchor: >-
-      | 販売管理のつけ残高の合計   | 対象月の末日の、全顧客のつけ残高の合計（円）。最終営業日（営業日の無い月は、その前の営業日）の締め後の残高に、それより後で末日までの休業日の締めがあれば、そのつけ売上とつけの入金を含める |
-      比べる一方 | 必須。得られなければ 0 円とみなさず、判定しない（Z-04）                               |
-    quote: 対象月の末日の、全顧客のつけ残高の合計（円）
+      | 販売管理のつけ残高の合計   |
+      対象月の末日の、全顧客のつけ残高の合計（円）。最終営業日（営業日の無い月は、その前の営業日）の締め後の残高に、それより後で末日までの休業日の締めがあれば、そのつけ売上とつけの入金を含める                                                                                                                                   
+      | 比べる一方 | 必須。得られなければ 0 円とみなさず、判定しない（Z-04）                                                     |
+    quote: 対象月の末日の、全顧客のつけ残高の合計（円）。
     message: 販売管理のつけ残高をいつの時点で読むか（照合の後に締めの訂正版ができた場合に含めるか）を定める。版により同じ月末の値が変わりうる。
     message_ja: 販売管理のつけ残高をいつの時点で読むか（照合の後に締めの訂正版ができた場合に含めるか）を定める。版により同じ月末の値が変わりうる。
   - id: F005
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 19
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 44
     anchor: >-
-      | 対象月の取り込みの照合結果 |
-      対象月の最後のファイル（年末の直しを含む）が照合済みか                                                                                                                                    
-      | 判定の前提 | 必須。照合済みでなければ判定しない（Z-02）                                            |
-    quote: 対象月の最後のファイル（年末の直しを含む）が照合済みか
-    message: 1〜11月分が不一致の月は対象月の最後のファイルが照合済みにならず、Z-02 の「次の月のファイルで直し、一致してから判定する」と矛盾するため、次の月のファイルの一致で当月を照合済みとみなすかと、当月の判定を始める時点を定める。
-    message_ja: 1〜11月分が不一致の月は対象月の最後のファイルが照合済みにならず、Z-02 の「次の月のファイルで直し、一致してから判定する」と矛盾するため、次の月のファイルの一致で当月を照合済みとみなすかと、当月の判定を始める時点を定める。
+      | N-09 | N-03 の後、2 月分のファイルの照合が一致した。販売管理の 1 月末のつけ残高 25,800 円、直しの後に読んだ売掛金（つけ）の 1 月末の残高 25,800
+      円                                                   | R-01〜R-03 | 1 月は一致（差 0 円）。2 月分の照合が一致した時点で、2 月と合わせて判定する |
+    quote: 2 月分の照合が一致した時点で、2 月と合わせて判定する
+    message: N-09 の「2 月と合わせて判定する」は残高の合算とも同時の別々の判定とも読めるため、期待結果を1月の結果だけにするか、2月も別の対象月として同じ時に判定すると明記する。
+    message_ja: N-09 の「2 月と合わせて判定する」は残高の合算とも同時の別々の判定とも読めるため、期待結果を1月の結果だけにするか、2月も別の対象月として同じ時に判定すると明記する。
   - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 62
+    line: 63
     anchor: "## 6. メモ / 将来課題"
     quote: "## 6. メモ / 将来課題"
     message: template が求める承認可能となる条件がないため、判定例の期待結果が R-01〜R-03 と Z-01〜Z-04 から一意に導けることなどの条件を足す。
@@ -175,35 +178,35 @@ findings:
       [[specdojo:kinuya-accounting-br-monthly-import-content-sample|月次の取り込みに含める仕訳の判定]] の訂正で直し、開始残高が原因なら
       [[specdojo:kinuya-accounting-mip-index-sample|移行計画]]
       の「移行後ハイパーケア方針」に従って開始残高を入れ直す）。顧客ごとの残高の照合（販売管理の業務）。買掛金の残高（販売管理に支払の記録が無いため照合しない）。
-    quote: "対象外: 差の原因の調べ方と直し方"
+    quote: 顧客ごとの残高の照合（販売管理の業務）。買掛金の残高
     message: 対象外の一つの箇条書きに原因調査と直し方、顧客ごとの照合、買掛金が詰め込まれているため、項目を分けて短くする。
     message_ja: 対象外の一つの箇条書きに原因調査と直し方、顧客ごとの照合、買掛金が詰め込まれているため、項目を分けて短くする。
   - id: F008
     severity: minor
     rule: vp-ux-language-consistency
-    line: 57
+    line: 58
     anchor: >-
       | Z-01 | 対象月の最終営業日（営業日の無い月は、その前の営業日）の締めが無い            | 判定しない |
-      店主が販売管理で締めを確定する                                                                                                                                                       
+      店主が販売管理で締めを確定する                                                                                                                                                  
       |
-    quote: の締めが無い
+    quote: （営業日の無い月は、その前の営業日）の締めが無い
     message: Z-01 の「締めが無い」を、入力の表と R-01 に合わせて「確定した締めが無い」にそろえる。
     message_ja: Z-01 の「締めが無い」を、入力の表と R-01 に合わせて「確定した締めが無い」にそろえる。
   - id: F009
     severity: minor
     rule: vp-ops-release-readiness
-    line: 64
+    line: 65
     anchor: なし。
     quote: なし。
     message: 「なし。」だけでは ready にする前に確かめる条件が分からないため、承認可能となる条件を書き添える。
     message_ja: 「なし。」だけでは ready にする前に確かめる条件が分からないため、承認可能となる条件を書き添える。
 previous_findings:
-  shown: 10
+  shown: 9
   restated: 8
   dropped: 0
 size_metrics:
-  characters: 2731
-  previous_characters: 2654
-  growth_ratio: 1.03
+  characters: 3025
+  previous_characters: 2731
+  growth_ratio: 1.11
   operations_characters: 0
   operations_ratio: 0

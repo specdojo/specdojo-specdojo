@@ -2,22 +2,15 @@
 version: 1
 document: specdojo:cdfd-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cdfd-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-24T15:38:07.839Z"
+score: 92
+graded_at: "2026-12-25T02:36:45.306Z"
 graded_by: sonnet-review-executor
-content_hash: 883451bf029fe13b9e2f7629737d37864ed8ebdc363ea0ec4cf8bbbc228a58a4
+content_hash: 198a5acce3e46acb9b321bbfaaebec14d7d1b215a90506294c5ff079bf7fb501
 source_hashes:
-  catalog-entry: 27f7c8a2f0afd7dc5a1ebdc93a8aaaa0e391ad94e1469007836e59bbfa2b1fab
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdfd-overview-sample: 67c709d44aa3f024436643ea5471ab4768c77d996ba31849e6019e4c0c7a8743
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 910433d9bbe6191060b63c3134f8fa09c308048ae330b7ab9c4c390b05a799f4
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -27,16 +20,16 @@ categories:
     score: 100
   business:
     score: 92
-  consistency:
-    score: 75
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 100
+    score: 92
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,9 +58,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -78,15 +68,12 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
-  vp-qe-done-criteria:
     level: 4
     score: 100
   vp-qe-verifiability:
@@ -95,10 +82,10 @@ viewpoints:
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -116,14 +103,11 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 4
-    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
-  note: 0
+  minor: 11
+  note: 1
 findings:
   - id: F001
     severity: minor
@@ -136,8 +120,6 @@ findings:
     quote: 受入品の入荷数量を在庫記録で確認できる。
     message: 必須の `P-02-03` は全件が返品対象で受入数量が0件でも起動しますが、完了条件が受入品の入荷数量の在庫記録での確認だけで、0件のときの完了を判定できません。0件の場合に何を確認すれば完了とするかを記してください。
     message_ja: 必須の `P-02-03` は全件が返品対象で受入数量が0件でも起動しますが、完了条件が受入品の入荷数量の在庫記録での確認だけで、0件のときの完了を判定できません。0件の場合に何を確認すれば完了とするかを記してください。
-    cause:
-      type: document
   - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
@@ -153,24 +135,20 @@ findings:
     message_ja: >-
       `P-02-02`
       は納品数量を確認しますが、分類先が受入品と返品対象だけで、発注より数量が少ない納品不足の扱い(記録、再発注、在庫グループへの引き渡しなど)がプロセスにも例外にもありません。不足分の扱いと戻り先を示してください。
-    cause:
-      type: document
   - id: F003
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 321
+    rule: vp-dev-implementation-readiness
+    line: 322
     anchor: >-
-      | `cdfd-inventory`        | 在庫数の算出、補充基準との比較、補充対象と必要数量の判断 | 在庫記録、発注不可となった商品・数量                               |
-      新規・修正済み補充依頼が仕入グループへ渡された           |
-    quote: 在庫記録、発注不可となった商品・数量
+      | `cdfd-sales`            | 売場棚の商品を用いた店頭販売                                       | 売場商品、`P-02-04`
+      が仕入記録から渡す確定済みの入荷数量・受入結果 | 販売グループが入荷数量・受入結果と売場商品の差異を返した |
+    quote: 販売グループが入荷数量・受入結果と売場商品の差異を返した
     message: >-
-      `specdojo:cdfd-uc-sample` の「例外時の戻り」は、仕入が補充依頼の不足を「不足項目・商品候補・現在庫・補充基準」として在庫へ返すと定めていますが、本書の `cdfd-inventory`
-      への引き渡し情報は「在庫記録、発注不可となった商品・数量」だけで、補充依頼に不足がある場合の例外もありません。双方の戻りの経路と引き渡す情報をそろえてください。
+      `cdfd-sales`
+      から「入荷数量・受入結果と売場商品の差異」が戻る条件はありますが、戻った後にどのプロセスが受け取り、どの記録を直し、どこから再開するかがプロセスにも例外にもありません。受け取るプロセスと再開位置を示してください。
     message_ja: >-
-      `specdojo:cdfd-uc-sample` の「例外時の戻り」は、仕入が補充依頼の不足を「不足項目・商品候補・現在庫・補充基準」として在庫へ返すと定めていますが、本書の `cdfd-inventory`
-      への引き渡し情報は「在庫記録、発注不可となった商品・数量」だけで、補充依頼に不足がある場合の例外もありません。双方の戻りの経路と引き渡す情報をそろえてください。
-    cause:
-      type: document
+      `cdfd-sales`
+      から「入荷数量・受入結果と売場商品の差異」が戻る条件はありますが、戻った後にどのプロセスが受け取り、どの記録を直し、どこから再開するかがプロセスにも例外にもありません。受け取るプロセスと再開位置を示してください。
   - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
@@ -186,8 +164,6 @@ findings:
     message_ja: >-
       `E-02-02` の停止範囲に「当該商品の未反映の記録更新」を含める一方、本グループでの扱いでは `P-02-03`
       の更新を再試行するとしており、同じ更新が停止対象と実行対象の両方に読めます。復旧のための更新再試行を許可する範囲と、停止を続ける後続処理を区別してください。
-    cause:
-      type: document
   - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
@@ -196,19 +172,68 @@ findings:
     quote: '"13. 確定結果"'
     message: 「13. 確定結果」は経路が分かれる前の番号(1〜13)に含まれますが、宛先は条件付きの `P-02-04` です。受入品がなく起動しない場合にも渡すように読めるため、受入品の経路の番号に含めるか、不要なら線を削ってください。
     message_ja: 「13. 確定結果」は経路が分かれる前の番号(1〜13)に含まれますが、宛先は条件付きの `P-02-04` です。受入品がなく起動しない場合にも渡すように読めるため、受入品の経路の番号に含めるか、不要なら線を削ってください。
-    cause:
-      type: document
   - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 321
+    anchor: >-
+      | `cdfd-inventory`        | 在庫数の算出、販売可能数と補充基準の比較、補充対象と必要数量の判断 | 在庫記録、発注不可となった商品・数量                               |
+      新規・修正済み補充依頼が仕入グループへ渡された           |
+    quote: 在庫記録、発注不可となった商品・数量
+    message: >-
+      `specdojo:cdfd-uc-sample` の「例外時の戻り」は、仕入が補充依頼の不足を「不足項目・商品候補・販売可能数・補充基準」として在庫へ返すと定めていますが、本書の `cdfd-inventory`
+      への引き渡し情報は「在庫記録、発注不可となった商品・数量」だけで、補充依頼に不足がある場合の例外もありません。双方の戻りの経路と引き渡す情報をそろえてください。
+    message_ja: >-
+      `specdojo:cdfd-uc-sample` の「例外時の戻り」は、仕入が補充依頼の不足を「不足項目・商品候補・販売可能数・補充基準」として在庫へ返すと定めていますが、本書の `cdfd-inventory`
+      への引き渡し情報は「在庫記録、発注不可となった商品・数量」だけで、補充依頼に不足がある場合の例外もありません。双方の戻りの経路と引き渡す情報をそろえてください。
+  - id: F007
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 148
+    anchor: 凡例は全体概要の「凡例（本プロダクト共通）」を参照する。本図は情報の線・データストアから読む線・起点イベントの点線を使い、物の流れを対象外とする。在庫グループは内部を省略した委譲先とし、仕入記録は入荷検品の図と共有する縦の線である。
+    quote: 本図は情報の線・データストアから読む線・起点イベントの点線を使い
+    message: rulebook の「概念データフロー」は図直後の注記を1〜2文と定めていますが、この注記は3文です。完成例として2文以内にまとめてください。
+    message_ja: rulebook の「概念データフロー」は図直後の注記を1〜2文と定めていますが、この注記は3文です。完成例として2文以内にまとめてください。
+  - id: F008
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 271
+    anchor: >-
+      凡例は全体概要の「凡例（本プロダクト共通）」を参照する。情報の線・データストアから読む線・起点イベントの点線に加え、`material_flow` class
+      の太線で商品の流れを描き、販売グループは内部を省略した委譲先とする。分かれる前の番号は 1〜13
+      で、仕入記録の確定後は、受入品の経路（14〜19）と返品の経路（20〜26）のうち該当するものをすべて完了すると、グループが正常完了する。
+    quote: 分かれる前の番号は 1〜13 で
+    message: rulebook の「概念データフロー」は図直後の注記を1〜2文と定めていますが、`P-02` の図の注記も3文です。番号の範囲を残したまま2文以内にまとめてください。
+    message_ja: rulebook の「概念データフロー」は図直後の注記を1〜2文と定めていますが、`P-02` の図の注記も3文です。番号の範囲を残したまま2文以内にまとめてください。
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 275
     anchor: 次の表は、各プロセスが受け取る入力と渡す出力、読み書きするデータストアを、概念データフローの線と同じ名称で示す。
-    quote: 概念データフローの線と同じ名称で示す
+    quote: 概念データフローの線と同じ名称で示す。
     message: 「概念データフローの線と同じ名称で示す」と宣言していますが、図の「確定結果」「返品情報」が入出力表では「仕入記録の確定結果」「仕入記録に記録した返品情報」となり、図の「受入品あり」「返品対象あり」は表にありません。名称と掲載範囲を図と表でそろえてください。
     message_ja: 「概念データフローの線と同じ名称で示す」と宣言していますが、図の「確定結果」「返品情報」が入出力表では「仕入記録の確定結果」「仕入記録に記録した返品情報」となり、図の「受入品あり」「返品対象あり」は表にありません。名称と掲載範囲を図と表でそろえてください。
-    cause:
-      type: document
-  - id: F007
+  - id: F010
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 321
+    anchor: >-
+      | `cdfd-inventory`        | 在庫数の算出、販売可能数と補充基準の比較、補充対象と必要数量の判断 | 在庫記録、発注不可となった商品・数量                               |
+      新規・修正済み補充依頼が仕入グループへ渡された           |
+    quote: 発注不可となった商品・数量
+    message: "`E-01-01` では仕入先の回答を「受注不可」と呼びますが、在庫グループへの引き渡し情報では「発注不可」です。同じ事象なら「受注不可」にそろえ、別の事象なら違いを示してください。"
+    message_ja: "`E-01-01` では仕入先の回答を「受注不可」と呼びますが、在庫グループへの引き渡し情報では「発注不可」です。同じ事象なら「受注不可」にそろえ、別の事象なら違いを示してください。"
+  - id: F011
+    severity: note
+    rule: vp-ux-language-consistency
+    line: 22
+    anchor: >-
+      | `P-01-01`   | 発注内容確定   | 補充依頼の数量を発注単位に合わせて確定し、仕入先を割り当てて仕入先へ提示できる発注内容にする。 | 店主代表 | 在庫グループから補充依頼を受けた |
+      仕入先、商品、数量、発注単位が承認対象の発注内容として確定している。 | 必須   |
+    quote: 在庫グループから補充依頼を受けた
+    message: 全体概要の `P-01` の起点イベントは「在庫から補充依頼を受けた」ですが、本書の起動条件と図は「在庫グループから補充依頼を受けた」です。どちらかの文言にそろえてください。
+    message_ja: 全体概要の `P-01` の起点イベントは「在庫から補充依頼を受けた」ですが、本書の起動条件と図は「在庫グループから補充依頼を受けた」です。どちらかの文言にそろえてください。
+  - id: F012
     severity: minor
     rule: vp-ops-operability
     line: 313
@@ -223,21 +248,12 @@ findings:
     message_ja: >-
       記録反映を確認できない場合の復旧操作として `P-02-03`
       の更新再試行を求めていますが、停止範囲にも未反映の記録更新が含まれています。復旧担当者が実施できる更新・読み返しと、確認完了まで禁止する売場補充・返品引渡しを分けて示してください。
-    cause:
-      type: document
 previous_findings:
-  shown: 2
-  restated: 2
+  shown: 7
+  restated: 6
   dropped: 0
-done_criteria:
-  satisfied: 4
-  total: 4
-  detail_ref: specdojo:cdfd-sample-grade-criteria
 size_metrics:
-  characters: 8915
-  sample: specdojo:cdfd-sample
-  sample_characters: 8915
-  sample_ratio: 1
+  characters: 8920
   previous_characters: 8915
   growth_ratio: 1
   operations_characters: 0

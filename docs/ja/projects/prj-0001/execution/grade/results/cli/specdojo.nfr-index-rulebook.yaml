@@ -6,14 +6,14 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 89
-graded_at: "2026-12-21T15:07:02.504Z"
-graded_by: opus-review-executor
-content_hash: 2f51db782eac9130783ac9b4f1517f8adcd57676155e1bf092a42e0a83a1c2df
+graded_at: "2026-12-25T02:31:18.215Z"
+graded_by: sonnet-review-executor
+content_hash: 177f3b97d21e59959e86f271d80438229c14d1840bd2fce4f07e5f0b718ccd4f
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
@@ -23,7 +23,7 @@ categories:
   usability:
     score: 83
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 83
   consistency:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
@@ -87,8 +87,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-release-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -101,7 +101,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -114,6 +114,32 @@ findings:
     message_ja: 禁止事項の4行は、全体方針の「責務境界」「記載レベル」と、記述ガイドの8カテゴリの固定列挙・参照先の一意性を裏返して言い直している。理由だけを元の決まりに添え、重複する行を削るか統合すれば、判断情報を失わずに短くできる。
   - id: F002
     severity: minor
+    rule: vp-arc-conciseness
+    line: 78
+    anchor: >-
+      - 測定する段と頻度は [[specdojo:cbt-policy-rulebook|テスト方針 作成ルール]]
+      に従い、負荷試験・復旧訓練・月次点検の頻度を分けます。人によるレビュー・運用記録の確認は、その方法と記録先を保ち、自動化しない理由を `cbt-policy` の「人が確かめるもの」へ示します。
+    quote: 負荷試験・復旧訓練・月次点検の頻度を分けます
+    message: >-
+      測定の頻度の分け方と人による確認の記録・自動化しない理由の示し方は `cbt-policy` 側の決まりの再掲で、`nfr-index`
+      の書き方の判断に寄与しない。[[specdojo:cbt-policy-rulebook|テスト方針 作成ルール]] への参照に置き換えれば短くできる。
+    message_ja: >-
+      測定の頻度の分け方と人による確認の記録・自動化しない理由の示し方は `cbt-policy` 側の決まりの再掲で、`nfr-index`
+      の書き方の判断に寄与しない。[[specdojo:cbt-policy-rulebook|テスト方針 作成ルール]] への参照に置き換えれば短くできる。
+  - id: F003
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 69
+    anchor: "- 追加・削除・統合・分割・改定ごとに、更新する文書（本書のカテゴリ一覧・分冊一覧、関連する `sac-*`、`cbt-contracts` の該当行とテスト）を示します。"
+    quote: 関連する `sac-*`、`cbt-contracts` の該当行とテスト）を示します
+    message: >-
+      更新する文書の列挙が本書のカテゴリ一覧・分冊一覧と `sac-*`・`cbt-contracts`
+      に限られ、関連ドキュメント導線の表が抜けている。分冊の追加・削除・統合・分割では導線の行と参照先も変わるため、更新対象に加える必要がある。
+    message_ja: >-
+      更新する文書の列挙が本書のカテゴリ一覧・分冊一覧と `sac-*`・`cbt-contracts`
+      に限られ、関連ドキュメント導線の表が抜けている。分冊の追加・削除・統合・分割では導線の行と参照先も変わるため、更新対象に加える必要がある。
+  - id: F004
+    severity: minor
     rule: vp-qe-verifiability
     line: 69
     anchor: "- 追加・削除・統合・分割・改定ごとに、更新する文書（本書のカテゴリ一覧・分冊一覧、関連する `sac-*`、`cbt-contracts` の該当行とテスト）を示します。"
@@ -124,7 +150,7 @@ findings:
     message_ja: >-
       本文要件は分冊の追加・削除にも完了条件を求めているが、記述ガイドが判定の仕方を示すのは統合・分割・改定だけである。追加（新分冊が `part_of` で属し検証導線がある）と削除（削除した分冊 ID
       を指す文書がない）の完了条件を足し、合否を判定できるようにする必要がある。
-  - id: F003
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 11
@@ -136,7 +162,7 @@ findings:
     message_ja: >-
       分冊の改定でも `nfr-index` を必ず最初に更新するとしている一方、本文71行では
       ID・参照先が変わらない改定の一覧更新を不要としている。導線などにも変更がない場合の扱いを明示し、最初に行うのが更新か更新要否の確認かを統一する必要がある。
-  - id: F004
+  - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
     line: 13
@@ -152,7 +178,7 @@ findings:
       Frontmatter は `recipe`・`template` を `not-needed`（不要）と宣言しているのに、本文は要否を未判断としている。`rulebook-authoring-standard` では未判断を
       `undecided` で表すため、要否の正本である宣言と本文が矛盾する。sample の見出しも既に本文要件と揃っているので、不要と決めたなら `_UNDECIDED_` の項目を削り、未判断なら宣言を `undecided`
       に直す必要がある。
-  - id: F005
+  - id: F007
     severity: minor
     rule: vp-qe-kata-conformance
     line: 59
@@ -164,7 +190,7 @@ findings:
     message_ja: >-
       8カテゴリを固定し、本文27行では1分冊1カテゴリを原則としているが、sample
       の変更例は独立カテゴリの追加、信頼性と完全性の統合、性能分冊の分割を示している。固定カテゴリを維持したまま許される変更と例外条件を定め、sample の変更例と整合させる必要がある。
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-qe-kata-conformance
     line: 37
@@ -176,7 +202,7 @@ findings:
     message_ja: >-
       `based_on` を業務仕様・アーキテクチャ方針・運用方針だけに限定しているが、sample は `specdojo:prj-overview-sample`
       も直接の根拠として宣言している。プロジェクト概要を根拠にできるかを明確にし、許容範囲と sample の宣言を一致させる必要がある。
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
     line: 79
@@ -188,7 +214,7 @@ findings:
     message_ja: >-
       導線がない場合は `（なし）` と理由を必須としているが、sample の関連ドキュメント導線には理由のない `（なし）` が複数ある。作成時の拠り所が必須条件と食い違うため、理由の記載規則と sample
       を整合させる必要がある。
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
     line: 17
@@ -200,23 +226,13 @@ findings:
     message_ja: >-
       「本書」が、全体方針では rulebook 自身（「本書と成果物で言い直しません」）を、ここと「変更の入口」では作成対象の `nfr-index` を指している。分冊の所属先や更新対象を rulebook
       と読み違えないよう、成果物を指す箇所は `nfr-index` と書いて統一する必要がある。
-  - id: F009
-    severity: minor
-    rule: vp-ops-release-readiness
-    line: 13
-    anchor: >-
-      - _UNDECIDED_: `recipe`・`template` の要否は未判断です。sample を「本文要件」の見出し構成に揃えた後、NFR 分冊と共通の template
-      にできるかを論点として判断します。判断までは本文要件と sample を作成の拠り所とします。
-    quote: NFR 分冊と共通の template にできるかを論点として判断します
-    message: ready 化の前提（recipe・template の要否を決めること）が明示されておらず、ready 化の判断条件を読み取れない。
-    message_ja: ready 化の前提（recipe・template の要否を決めること）が明示されておらず、ready 化の判断条件を読み取れない。
 previous_findings:
-  shown: 7
-  restated: 5
+  shown: 9
+  restated: 8
   dropped: 0
 size_metrics:
-  characters: 3012
+  characters: 3028
   previous_characters: 3012
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

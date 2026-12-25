@@ -4,11 +4,11 @@ document: specdojo:opr-change-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/opr-change-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 87
-graded_at: "2026-12-25T01:51:19.288Z"
+graded_at: "2026-12-25T02:41:15.622Z"
 graded_by: sonnet-review-executor
-content_hash: 3a11e0aa566168e6befece651f9554f3734aaf6784ab8d77417807417a5ce8ce
+content_hash: 99081100ef67656cd8376bd60172db3e11c86ff021a1b8f6dde615d60833db2c
 source_hashes:
   rulebook: 8fbefdde623084124ea0d10c02a3fab9b9b3de065f5cb5a758e6aad82f6cc23a
 categories:
@@ -21,11 +21,11 @@ categories:
   business:
     score: 92
   architecture:
-    score: 83
-  usability:
     score: 100
+  usability:
+    score: 83
   implementation:
-    score: 75
+    score: 88
   quality:
     score: 83
   consistency:
@@ -59,11 +59,11 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-technical-constraints:
-    level: 2
-    score: 50
-  vp-arc-conciseness:
     level: 4
     score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -71,8 +71,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 4
     score: 100
@@ -86,8 +86,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -105,8 +105,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 13
+  major: 0
+  minor: 17
   note: 1
 findings:
   - id: F001
@@ -114,7 +114,7 @@ findings:
     rule: vp-pm-plan-feasibility
     line: 86
     anchor: "4. 事前周知: 前日の閉店時に店内で掲示する。操作が変わる版は更新した店内の操作メモを、価格の一括変更は値札の差し替え一覧を掲示する。"
-    quote: 前日の閉店時に店内で掲示する。操作が変わる版は
+    quote: "事前周知: 前日の閉店時に店内で掲示する。"
     message: 事前周知の手順に実施者がなく、掲示物と店内の操作メモの更新を誰が用意して掲示するかを割り当てられないため、担当の役割を明記すること。
     message_ja: 事前周知の手順に実施者がなく、掲示物と店内の操作メモの更新を誰が用意して掲示するかを割り当てられないため、担当の役割を明記すること。
   - id: F002
@@ -125,7 +125,7 @@ findings:
       | 時間帯   | 閉店後（18:00 以降）に適用し、翌営業日の開店前の確認（9:45
       から）までに完了または戻しを終える                                                                                                                                                       
       |
-    quote: 閉店後（18:00 以降）に適用し
+    quote: 閉店後（18:00 以降）に適用し、翌営業日の開店前の確認
     message: >-
       保守性要件の `nfr-mnt-004` は商品マスタ・価格の変更を要求日の翌々営業日の 10:00
       までに反映することを掲示の時間込みで求めるが、本書は適用する日の期限も同要件への参照もないため、適用日を決める条件として追記すること。
@@ -135,7 +135,7 @@ findings:
   - id: F003
     severity: minor
     rule: vp-pm-control-reporting
-    line: 103
+    line: 113
     anchor: "`OPS` は `opr-index` の月次点検で、当月の変更件数、ロールバックの件数とその理由を変更記録から集計し、`PO` へ報告する。"
     quote: 当月の変更件数、ロールバックの件数とその理由を変更記録から集計し
     message: 月次の変更件数とロールバックの集計・報告を残す記録先と完了条件がなく、`opr-index` の月次点検の表にもこの項目がないため、月次点検の記録に残すことを点検の章か証跡の表に明記すること。
@@ -145,40 +145,40 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 72
     anchor: "`DEV` は変更を起票したら、次の表の「確かめること」を上から順に見て、影響の範囲と変更種別を決める。1 つでも「影響あり」なら、表示の修正として扱わず `PO` の承認を求める。"
-    quote: 1 つでも「影響あり」なら、表示の修正として扱わず
+    quote: 影響の範囲と変更種別を決める。
     message: 影響の範囲の判定表は変更種別を決めるとするが、記録の形と日次締めの計算の行は変更種別を示さず、全行が影響なしの場合の種別もないため、各場合の変更種別を明記すること。
     message_ja: 影響の範囲の判定表は変更種別を決めるとするが、記録の形と日次締めの計算の行は変更種別を示さず、全行が影響なしの場合の種別もないため、各場合の変更種別を明記すること。
   - id: F005
-    severity: major
-    rule: vp-arc-technical-constraints
-    line: 87
-    anchor: "5. 適用: `DEV` が閉店後に適用し、開始・終了の時刻と版を変更記録に書く。データの形が変わる版は、適用の前に手動のバックアップを取る。"
-    quote: データの形が変わる版は、適用の前に手動のバックアップを取る
-    message: >-
-      同じ取得日の取得は同じ世代を上書きするため、適用前の手動バックアップが適用後の夜間バックアップで上書きされて戻せなくなりうるので、夜間の取得との前後関係か別の世代に残す条件と、取得の成功と `run_id`
-      を確かめてから適用することを定めること。
-    message_ja: >-
-      同じ取得日の取得は同じ世代を上書きするため、適用前の手動バックアップが適用後の夜間バックアップで上書きされて戻せなくなりうるので、夜間の取得との前後関係か別の世代に残す条件と、取得の成功と `run_id`
-      を確かめてから適用することを定めること。
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 136
+    anchor: 戻した変更は、`DEV` が適用したときと同じ `ticket_id` の実施ログに、切り戻しの決定時刻、記録の再開を確かめた時刻、理由を残す。
+    quote: 戻した変更は、`DEV` が適用したときと同じ
+    message: 戻した変更で切り戻しの決定時刻・記録の再開を確かめた時刻・理由を残すことはロールバックの節と同じ内容なので、「同じ `ticket_id` の実施ログに残す」という差分だけにするかロールバックの節へまとめること。
+    message_ja: 戻した変更で切り戻しの決定時刻・記録の再開を確かめた時刻・理由を残すことはロールバックの節と同じ内容なので、「同じ `ticket_id` の実施ログに残す」という差分だけにするかロールバックの節へまとめること。
   - id: F006
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 88
     anchor: "6. 確認: 適用の直後に、店番担当が本番で変更種別の表の完了条件にある操作をし、`DEV` が結果を確かめて変更記録に書く。価格の一括変更だけは、翌朝の開店前に店番担当が照合する。"
-    quote: 適用の直後に、店番担当が本番で変更種別の表の完了条件にある操作をし
+    quote: "確認: 適用の直後に、店番担当が本番で"
     message: 適用後の本番の確認記録と日次締めの前後関係がなく、締めの後は店番担当が取り消せず締めの値や夜間バックアップにも影響しうるため、日次締めを終える条件か締めの後の確認記録の取り消し方を定めること。
     message_ja: 適用後の本番の確認記録と日次締めの前後関係がなく、締めの後は店番担当が取り消せず締めの値や夜間バックアップにも影響しうるため、日次締めを終える条件か締めの後の確認記録の取り消し方を定めること。
   - id: F007
     severity: minor
-    rule: vp-dev-change-impact
-    line: 93
+    rule: vp-dev-implementation-readiness
+    line: 103
     anchor: >-
       ロールバック条件に当たったら、`DEV`
       は切り戻しの決定時刻を変更記録に書き、原因を調べる前に直前の版または変更前の価格へ戻す。戻した後、適用の手順の「確認」と同じ操作を同じ分担で行う。変更前と同じく記録できれば戻しの完了とし、`DEV`
-      が記録の再開を確かめた時刻と戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、適用前の手動バックアップから復元する。
-    quote: データの形が変わる版で戻せない場合は、適用前の手動バックアップから復元する
-    message: 手動バックアップから復元する手順の参照先（`opr-index` のバックアップ・リストア手順または `opr-backup-restore`）を明記し、導線表にも追加すると、変更が復元手順へ与える影響を追えるようになる。
-    message_ja: 手動バックアップから復元する手順の参照先（`opr-index` のバックアップ・リストア手順または `opr-backup-restore`）を明記し、導線表にも追加すると、変更が復元手順へ与える影響を追えるようになる。
+      が記録の再開を確かめた時刻と戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、変更記録の `run_id` で世代を確かめ、適用前の手動バックアップから復元する。
+    quote: 適用前の手動バックアップから復元する。
+    message: >-
+      戻せない場合に手動バックアップから復元するとあるが、`opr-index` が復元の入力条件とする `PO` の決定と記録の停止に触れていないため、復元を決める役割と `opr-backup-restore`
+      の復元手順に従うことをこの箇所に明記すること。
+    message_ja: >-
+      戻せない場合に手動バックアップから復元するとあるが、`opr-index` が復元の入力条件とする `PO` の決定と記録の停止に触れていないため、復元を決める役割と `opr-backup-restore`
+      の復元手順に従うことをこの箇所に明記すること。
   - id: F008
     severity: minor
     rule: vp-qe-verifiability
@@ -190,23 +190,34 @@ findings:
   - id: F009
     severity: minor
     rule: vp-qe-verifiability
-    line: 93
+    line: 103
     anchor: >-
       ロールバック条件に当たったら、`DEV`
       は切り戻しの決定時刻を変更記録に書き、原因を調べる前に直前の版または変更前の価格へ戻す。戻した後、適用の手順の「確認」と同じ操作を同じ分担で行う。変更前と同じく記録できれば戻しの完了とし、`DEV`
-      が記録の再開を確かめた時刻と戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、適用前の手動バックアップから復元する。
+      が記録の再開を確かめた時刻と戻した理由を変更記録に書く。データの形が変わる版で戻せない場合は、変更記録の `run_id` で世代を確かめ、適用前の手動バックアップから復元する。
     quote: 変更前と同じく記録できれば戻しの完了とし
     message: 価格のロールバック後は、変更前の価格と一致することを完了条件にする必要がある。「確認」と同じ操作では変更後の変更記録との照合になり、「記録できれば」だけでは価格が戻ったことを判定できないため、比較元と合格条件を明記すること。
     message_ja: 価格のロールバック後は、変更前の価格と一致することを完了条件にする必要がある。「確認」と同じ操作では変更後の変更記録との照合になり、「記録できれば」だけでは価格が戻ったことを判定できないため、比較元と合格条件を明記すること。
   - id: F010
     severity: minor
+    rule: vp-qe-verifiability
+    line: 66
+    anchor: >-
+      | 商品マスタ・価格の一括変更 | `PO`   |
+      閉店後。前日の閉店時に店内で掲示した                                                                                       |
+      翌朝の開店前に店番担当が 3 商品の価格を変更記録と照合した | 開店前の確認で変更記録と違う価格が見つかる | 変更記録（差分、承認、実施） |
+    quote: 店番担当が 3 商品の価格を変更記録と照合した
+    message: 価格の一括変更の完了条件が「照合した」だけで、不一致でも満たせるうえ3商品の選び方もないため、「変更記録と一致した」を合格条件にし、対象の商品の選び方を定めること。
+    message_ja: 価格の一括変更の完了条件が「照合した」だけで、不一致でも満たせるうえ3商品の選び方もないため、「変更記録と一致した」を合格条件にし、対象の商品の選び方を定めること。
+  - id: F011
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 87
-    anchor: "5. 適用: `DEV` が閉店後に適用し、開始・終了の時刻と版を変更記録に書く。データの形が変わる版は、適用の前に手動のバックアップを取る。"
-    quote: "5. 適用: `DEV` が閉店後に適用し"
+    anchor: "5. 適用: `DEV` が閉店後に適用し、開始・終了の時刻と版を変更記録に書く。データの形が変わる版は、下の手動バックアップを終えてから適用する。"
+    quote: "適用: `DEV` が閉店後に適用し"
     message: 適用の手順 step 5 が「閉店後」としており、変更種別の表の緊急変更（営業時間中も可、電話承認）と矛盾する。緊急変更の例外（事前周知を省略、検証と承認の扱い）を明記すること。
     message_ja: 適用の手順 step 5 が「閉店後」としており、変更種別の表の緊急変更（営業時間中も可、電話承認）と矛盾する。緊急変更の例外（事前周知を省略、検証と承認の扱い）を明記すること。
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 12
@@ -218,7 +229,19 @@ findings:
     message_ja: >-
       戻しの合格を「開店前の確認（9:45 から）までに戻せる」としているが、価格の戻し条件はその開店前の確認で誤りが見つかることなので期限内に戻せないため、価格の一括変更の戻しの期限（例: 開店の 10:00
       まで）を分けて定めること。
-  - id: F012
+  - id: F013
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 12
+    anchor: "| _UNDECIDED_: ロールバック完了の目標時間     | 翌営業日の開店前の確認（9:45 から）までに戻せれば合格とする | 運用変更作業       |"
+    quote: ロールバック完了の目標時間
+    message: >-
+      ロールバック完了の目標時間を未決として9:45を合格にしているが、本書が切り戻し訓練で参照する保守性要件の `nfr-mnt-002`
+      は翌営業日の10:00までの記録再開を基準として定めているため、同じ戻しの合否が分かれないように基準をそろえること。
+    message_ja: >-
+      ロールバック完了の目標時間を未決として9:45を合格にしているが、本書が切り戻し訓練で参照する保守性要件の `nfr-mnt-002`
+      は翌営業日の10:00までの記録再開を基準として定めているため、同じ戻しの合否が分かれないように基準をそろえること。
+  - id: F014
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 79
@@ -226,15 +249,15 @@ findings:
     quote: 1 商品でも価格・名前が変わる
     message: 判定表は 1 商品でも価格・名前が変われば「商品マスタ・価格の一括変更」とするが、手順適用範囲は 1 商品ずつの店頭での価格の修正を対象外としているため、両者を分ける条件と対象外の修正の扱い先を明記すること。
     message_ja: 判定表は 1 商品でも価格・名前が変われば「商品マスタ・価格の一括変更」とするが、手順適用範囲は 1 商品ずつの店頭での価格の修正を対象外としているため、両者を分ける条件と対象外の修正の扱い先を明記すること。
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 37
     anchor: "## 3. 日次・週次・月次点検手順"
-    quote: 日次・週次・月次点検手順
+    quote: "## 3. 日次・週次・月次点検手順"
     message: rulebook は該当する作業がない章や参照にする章に理由を書くことを求めるが、この章は「`opr-index` 参照」だけで理由がないため、運用変更に固有の定期点検を置かないことなどの理由を足すこと。
     message_ja: rulebook は該当する作業がない章や参照にする章に理由を書くことを求めるが、この章は「`opr-index` 参照」だけで理由がないため、運用変更に固有の定期点検を置かないことなどの理由を足すこと。
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-qe-kata-conformance
     line: 21
@@ -249,7 +272,17 @@ findings:
     message_ja: >-
       `specdojo:opr-backup-restore-sample`
       の「運用変更作業」は取得の頻度や保管の設定の変更を本書の「アプリの版の更新」として扱い夜間バックアップの成功表示を完了条件に加えるとするが、本書の対象と変更種別の表にはこの扱いも追加の完了条件もないため、両文書をそろえること。
-  - id: F015
+  - id: F017
+    severity: minor
+    rule: vp-ux-readability
+    line: 29
+    anchor: >-
+      手順を新しく書いたときや改訂したときは、検証用の環境でアプリの版の更新とロールバックを 1
+      回ずつ模擬し、変更記録の項目が変更種別と承認・実施条件の表の証跡の列のとおりに残ることを確かめる。結果は証跡の章にある手順の確認の記録に残す。
+    quote: 手順を新しく書いたときや改訂したときは
+    message: 手順の模擬と受入前の切り戻し訓練は適用範囲でも前提でもないのに「手順適用範囲・前提」の章にあり、運用変更の実施手順と混ざって読めるため、rulebook の受入確認の扱いに合わせて証跡の章へ移すこと。
+    message_ja: 手順の模擬と受入前の切り戻し訓練は適用範囲でも前提でもないのに「手順適用範囲・前提」の章にあり、運用変更の実施手順と混ざって読めるため、rulebook の受入確認の扱いに合わせて証跡の章へ移すこと。
+  - id: F018
     severity: note
     rule: vp-ux-language-consistency
     line: 31
@@ -258,12 +291,12 @@ findings:
     message: 同じ操作を「戻し」「ロールバック」「切り戻し」と呼び分けているため、同義であることを一度示すか表記をそろえるとよい。
     message_ja: 同じ操作を「戻し」「ロールバック」「切り戻し」と呼び分けているため、同義であることを一度示すか表記をそろえるとよい。
 previous_findings:
-  shown: 9
-  restated: 9
+  shown: 15
+  restated: 13
   dropped: 0
 size_metrics:
-  characters: 4743
-  previous_characters: 4463
-  growth_ratio: 1.06
-  operations_characters: 483
+  characters: 5399
+  previous_characters: 4743
+  growth_ratio: 1.14
+  operations_characters: 529
   operations_ratio: 0.1

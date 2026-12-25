@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-24T20:43:51.163Z"
+graded_at: "2026-12-25T02:43:36.685Z"
 graded_by: sonnet-review-executor
-content_hash: b7b0e99643d43ec2e039b7282f7b8fc98f25b570820ba4fad82a9b631e406672
+content_hash: 6dbef0a544ace02aff00e6341fcb560cadf20b0246b414183ce1fc7da4834a41
 source_hashes:
   rulebook: 6768aca1e13749c00ff3ba7da53642492a1356f1819e1638843e5e5116db1cec
 categories:
@@ -104,7 +104,7 @@ finding_counts:
   blocker: 0
   major: 0
   minor: 7
-  note: 1
+  note: 2
 findings:
   - id: F001
     severity: minor
@@ -114,7 +114,7 @@ findings:
       | API の結果照合・回復 | _UNDECIDED_: 受付照会・重複排除・保存失敗後の回復契約が未合意。結果不明の取引を自動再送できず、売上 API
       の正本と生成型を確定できない。当面は保持記録を照合待ちにして手動で照合する | 回復契約の合意後、受付済み・未受付・応答欠落の期待結果をテストで確かめる。更新先は
       `contracts/sales.openapi.yaml`、API クライアント型、変更の入口の本部 API 契約の行 |
-    quote: 受付照会・重複排除・保存失敗後の回復契約が未合意
+    quote: "| API の結果照合・回復 |"
     message: 未決事項の表に判断者（PO か DEV か）と判断時機の列・記述がなく、承認・保留を判断する際に誰がいつ決めるかが読み取れない。
     message_ja: 未決事項の表に判断者（PO か DEV か）と判断時機の列・記述がなく、承認・保留を判断する際に誰がいつ決めるかが読み取れない。
   - id: F002
@@ -154,7 +154,7 @@ findings:
     rule: vp-qe-kata-conformance
     line: 21
     anchor: "## 2. SSOT 一覧（表形式）"
-    quote: SSOT 一覧（表形式）
+    quote: "## 2. SSOT 一覧（表形式）"
     message: SSOT 一覧・関連ドキュメント導線・未決事項と後続作業への影響の各表の前に、何と何の対応を示す表かの1文がなく、Sample 記述標準を満たしていない。
     message_ja: SSOT 一覧・関連ドキュメント導線・未決事項と後続作業への影響の各表の前に、何と何の対応を示す表かの1文がなく、Sample 記述標準を満たしていない。
   - id: F006
@@ -167,7 +167,7 @@ findings:
       保存レコード型、復旧手順                                              | `npm run records:generate`、`npm run
       validate:records`、`npm run test:unit -- tests/storage/migration.test.ts
       tests/storage/recovery.test.ts`。旧形式を読み、再移行で販売記録を重複させない。容量不足・権限拒否で保存に失敗したときは取引番号・保存済み範囲・本部受付状態を残し、売上を再登録しない |
-    quote: 旧形式を読み、再移行で販売記録を重複させない
+    quote: "`npm run records:generate`、`npm run validate:records`"
     message: 保存形式・移行の行の検証セルが、コマンド、正常系、失敗系の期待結果を1セルに詰めており、読み取りに時間がかかる。
     message_ja: 保存形式・移行の行の検証セルが、コマンド、正常系、失敗系の期待結果を1セルに詰めており、読み取りに時間がかかる。
   - id: F007
@@ -194,12 +194,26 @@ findings:
     quote: 常駐 APM・外部通知は初期例では非該当
     message: 略語「APM」が初出で展開されておらず、略語の一覧にもない。
     message_ja: 略語「APM」が初出で展開されておらず、略語の一覧にもない。
+  - id: F009
+    severity: note
+    rule: vp-ux-language-consistency
+    line: 54
+    anchor: >-
+      | 本部 API 契約の変更          | `contracts/products.openapi.yaml` または
+      `contracts/sales.openapi.yaml`、`src/infra/head-office.ts` | API
+      型、販売操作仕様、照合手順                                        | `npm run lint:api`、`npm run api:generate`、`npm run
+      test:integration --
+      tests/infra/head-office.test.ts`。商品未登録で明細を増やさず、正常受付で同じ取引を1件だけ記録し、売上応答欠落では保持記録を照合待ちにする                                                                                 
+      |
+    quote: API 型、販売操作仕様、照合手順
+    message: 本部 API の行の「販売操作仕様」が、ほかの箇所の「販売管理 CLI 仕様」「操作仕様」と違う名称で、同じ文書かどうかが分かりにくい。
+    message_ja: 本部 API の行の「販売操作仕様」が、ほかの箇所の「販売管理 CLI 仕様」「操作仕様」と違う名称で、同じ文書かどうかが分かりにくい。
 previous_findings:
-  shown: 6
-  restated: 6
+  shown: 8
+  restated: 8
   dropped: 0
 size_metrics:
-  characters: 7307
+  characters: 7309
   previous_characters: 7307
   growth_ratio: 1
   operations_characters: 923

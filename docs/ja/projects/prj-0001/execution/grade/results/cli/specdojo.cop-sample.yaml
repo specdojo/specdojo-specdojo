@@ -4,13 +4,13 @@ document: specdojo:cop-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cop-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 83
-graded_at: "2026-12-25T01:46:06.521Z"
+graded_at: "2026-12-25T02:37:34.619Z"
 graded_by: sonnet-review-executor
-content_hash: 0c8f99b4b4a8279a6ad46a33d2c187e3d823dc5e5c22298fd9d8ea06297ba202
+content_hash: c8585f5d70940b7fa797e9226666250f4ca5cd4a09249aedae7079a97454f164
 source_hashes:
-  rulebook: b9fa03317e4eec4f16e1d5a3ce4a9f4b745bd06e1de2d21452092c30e865f201
+  rulebook: 24298fd2f01edeccf19cf2afc567de28231a5adcbd1a3ce3f9e0b65b4652982a
 categories:
   purpose:
     score: 88
@@ -23,13 +23,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 75
   implementation:
     score: 75
   quality:
     score: 83
   consistency:
-    score: 50
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -62,8 +62,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -77,17 +77,17 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -105,8 +105,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 14
+  major: 0
+  minor: 21
   note: 0
 findings:
   - id: F001
@@ -150,12 +150,25 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 42
     anchor: >-
-      | 4    | 転記用の表のつけ残高を最終行の値で上書きし、読み合わせる                                          | 開発担当、同行レビュー担当 |
-      転記用の表の読み合わせ済みの印             | 手順は `dmd-credit-data` の移行手順に従う                           |
-    quote: 転記用の表のつけ残高を最終行の値で上書きし、読み合わせる
+      | 4    |
+      転記用の表のつけ残高を最終行の値で上書きし、読み合わせる                                                                                                                           
+      | 開発担当、同行レビュー担当 | 転記用の表の読み合わせ済みの印                                             | 手順は `dmd-credit-data`
+      の移行手順に従う                                                                                                                           
+      |
+    quote: つけ残高を最終行の値で上書きし、読み合わせる
     message: "`mip-index` は最終残高の記入と読み合わせに加えて店主代表の確認を完了条件としていますが、手順 4 とその証跡に店主代表の確認がないため追加してください。"
     message_ja: "`mip-index` は最終残高の記入と読み合わせに加えて店主代表の確認を完了条件としていますが、手順 4 とその証跡に店主代表の確認がないため追加してください。"
   - id: F005
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 124
+    anchor: >-
+      | 来店客           | 店頭の貼り紙             | 切替日の 1 週間前から当日正午 | 「〇日（切替日）は午前休業、正午から営業します。お問い合わせは店頭まで」       |
+      貼り紙の写真（移行作業の記録表） |
+    quote: 午前休業、正午から営業します
+    message: rulebook は周知に停止時間を求めていますが、告知内容は「午前休業」だけで休業の開始時刻がなく、来店客が来店の可否を判断できないため、停止する時間帯を示すか未決として明記してください。
+    message_ja: rulebook は周知に停止時間を求めていますが、告知内容は「午前休業」だけで休業の開始時刻がなく、来店客が来店の可否を判断できないため、停止する時間帯を示すか未決として明記してください。
+  - id: F006
     severity: minor
     rule: vp-ba-stakeholder-clarity
     line: 71
@@ -163,13 +176,26 @@ findings:
     quote: "## 5. 実施条件（事前完了条件）"
     message: 当日の作業に要る役割（店主代表・開発担当・同行レビュー担当・家族利用者代表）が店にそろうことと、欠けた場合の扱いが実施条件にないため、`cop-index` の条件に合わせて追加してください。
     message_ja: 当日の作業に要る役割（店主代表・開発担当・同行レビュー担当・家族利用者代表）が店にそろうことと、欠けた場合の扱いが実施条件にないため、`cop-index` の条件に合わせて追加してください。
-  - id: F006
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 95
+    anchor: >-
+      ロールバックは、GO3 で NO-GO となった場合と、開店後に「障害時判断・エスカレーション」の重大度「高」の事象（販売を記録できない状態が 15
+      分を超え閉店までに直る見込みがない、記録した取引で説明できないつけ残高の差がある）が起きた場合に発動する。並行記録の期間はノートが正本のため、復旧方針は「システムの利用をやめ、ノートだけで営業を続ける」とする。取り込んだデータは消さず、次の切替日の取り込みで洗い替える。
+    quote: 販売を記録できない状態が 15 分を超え閉店までに直る見込みがない
+    message: 重大度「高」の事象の条件が「障害時判断・エスカレーション」の表と二重に書かれ、片方だけ直すと発動条件が割れるため、ここは表の重大度「高」（開店後の事象）への参照にまとめてください。
+    message_ja: 重大度「高」の事象の条件が「障害時判断・エスカレーション」の表と二重に書かれ、片方だけ直すと発動条件が割れるため、ここは表の重大度「高」（開店後の事象）への参照にまとめてください。
+  - id: F008
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 46
     anchor: >-
-      | 8    | 商品台帳・現在庫を取り込み、件数と在庫数を照合する                                                | 開発担当                   |
-      取り込みログ、在庫数の照合表               | `run_id` を移行作業の記録表に書く                                   |
+      | 8    |
+      商品台帳・現在庫を取り込み、件数と在庫数を照合する                                                                                                                                 
+      | 開発担当                   | 取り込みログ、在庫数の照合表                                               | `run_id`
+      を移行作業の記録表に書く                                                                                                                                   
+      |
     quote: 商品台帳・現在庫を取り込み、件数と在庫数を照合する
     message: >-
       `dmd-credit-data` が切替日の午前の手順とする CSV の書き出し（`migration/＜run_id＞/`
@@ -177,7 +203,7 @@ findings:
     message_ja: >-
       `dmd-credit-data` が切替日の午前の手順とする CSV の書き出し（`migration/＜run_id＞/`
       への保存）がなく、商品台帳・現在庫の取り込み手順の参照先もないため、書き出しと参照先を追記してください。
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-dev-change-impact
     line: 130
@@ -185,21 +211,15 @@ findings:
     quote: "## 10. 関連ドキュメント"
     message: 本書の判定点・時刻・手順を変えたときに見直す文書と、関係先の何が変わったら本書を直すかが示されていないため、影響の対応を追記してください。
     message_ja: 本書の判定点・時刻・手順を変えたときに見直す文書と、関係先の何が変わったら本書を直すかが示されていないため、影響の対応を追記してください。
-  - id: F008
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 49
-    anchor: >-
-      | 11   | 現金販売とつけ販売を 1 件ずつ記録し、両方を取り消す                                               | 店主代表、家族利用者代表   |
-      動作確認の記録欄（取引番号と取消の結果）   | 取り消した後、つけ残高が元の値に戻ったことも確かめる                |
-    quote: 現金販売とつけ販売を 1 件ずつ記録し、両方を取り消す
-    message: >-
-      `otp-index` は動作確認で店主代表と家族利用者代表の各アカウントによる販売の記録と、家族利用者代表の売価変更が拒否されることを確かめるとしていますが、手順 11 にも GO3
-      にもこの検証がなく、権限の誤りを残したまま開店し得るため追加してください。
-    message_ja: >-
-      `otp-index` は動作確認で店主代表と家族利用者代表の各アカウントによる販売の記録と、家族利用者代表の売価変更が拒否されることを確かめるとしていますが、手順 11 にも GO3
-      にもこの検証がなく、権限の誤りを残したまま開店し得るため追加してください。
-  - id: F009
+  - id: F010
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 33
+    anchor: "## 3. 作業手順チェックリスト"
+    quote: "## 3. 作業手順チェックリスト"
+    message: 手順表に GO2・GO3 を店主代表が判定して記録する手順と証跡がなく、前の手順の証跡だけで判定を経ずに次へ進めてしまうため、判定の手順と記録欄を追加してください。
+    message_ja: 手順表に GO2・GO3 を店主代表が判定して記録する手順と証跡がなく、前の手順の証跡だけで判定を経ずに次へ進めてしまうため、判定の手順と記録欄を追加してください。
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 109
@@ -209,22 +229,20 @@ findings:
     quote: 重大度の区分は `cop-index` に従う
     message: rulebook が障害時判断に求める SLO 逸脱の基準が明示されていないため、「正午に開店する」などの目標と逸脱の判断を示すか、`cop-index` の SLO を参照してください。
     message_ja: rulebook が障害時判断に求める SLO 逸脱の基準が明示されていないため、「正午に開店する」などの目標と逸脱の判断を示すか、`cop-index` の SLO を参照してください。
-  - id: F010
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 89
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 46
     anchor: >-
-      | GO1    | 前日 C+70m までに、棚卸の記入表で全商品の数が埋まり、空欄が 0
-      件である                                                                                                       | 店主代表
-      | 延期。切替日を延ばし、ノートで営業を続ける                                         |
-    quote: 前日 C+70m までに、棚卸の記入表で全商品の数が埋まり
-    message: >-
-      `cop-index` の GO1 の期限は閉店の 2 時間後（T-13:00）ですが本書は C+70m で、70〜120 分で数え終えた場合に本書では延期、`cop-index`
-      では合格と判定が割れるため、期限をそろえてください。
-    message_ja: >-
-      `cop-index` の GO1 の期限は閉店の 2 時間後（T-13:00）ですが本書は C+70m で、70〜120 分で数え終えた場合に本書では延期、`cop-index`
-      では合格と判定が割れるため、期限をそろえてください。
-  - id: F011
+      | 8    |
+      商品台帳・現在庫を取り込み、件数と在庫数を照合する                                                                                                                                 
+      | 開発担当                   | 取り込みログ、在庫数の照合表                                               | `run_id`
+      を移行作業の記録表に書く                                                                                                                                   
+      |
+    quote: 商品台帳・現在庫を取り込み、件数と在庫数を照合する
+    message: "`cop-index` は在庫数を含む照合表を開発担当と同行レビュー担当が元ノートと読み合わせるとしていますが、手順 8 は実施者が開発担当だけで読み合わせもないため追加してください。"
+    message_ja: "`cop-index` は在庫数を含む照合表を開発担当と同行レビュー担当が元ノートと読み合わせるとしていますが、手順 8 は実施者が開発担当だけで読み合わせもないため追加してください。"
+  - id: F013
     severity: minor
     rule: vp-qe-kata-conformance
     line: 5
@@ -234,17 +252,20 @@ findings:
     quote: "`cop-index` から導く別の対象別計画"
     message: "`cop-index-sample` の関連ドキュメントは「分冊: （本書のみ）」で並行記録の対象別計画を持たないため、「`cop-index` から導く別の対象別計画」という委ね先が実在せず矛盾しています。"
     message_ja: "`cop-index-sample` の関連ドキュメントは「分冊: （本書のみ）」で並行記録の対象別計画を持たないため、「`cop-index` から導く別の対象別計画」という委ね先が実在せず矛盾しています。"
-  - id: F012
+  - id: F014
     severity: minor
     rule: vp-qe-kata-conformance
     line: 40
     anchor: >-
-      | 2    | 全商品の現在庫を数え、棚卸の記入表に書く                                                          | 店主代表、家族利用者代表   |
-      記入表（店主代表の確認印つき）             | 2 人で棚ごとに分担し、数え直しは店主代表が行う                      |
+      | 2    |
+      全商品の現在庫を数え、棚卸の記入表に書く                                                                                                                                           
+      | 店主代表、家族利用者代表   | 記入表（店主代表の確認印つき）                                             | 2
+      人で棚ごとに分担し、数え直しは店主代表が行う                                                                                                                      
+      |
     quote: 全商品の現在庫を数え、棚卸の記入表に書く
     message: 最終棚卸の実施者が `cop-index-sample` の手順 1（店主代表・開発担当）と異なり（本書は店主代表・家族利用者代表）、当日までに呼ぶ人が定まらないためそろえてください。
     message_ja: 最終棚卸の実施者が `cop-index-sample` の手順 1（店主代表・開発担当）と異なり（本書は店主代表・家族利用者代表）、当日までに呼ぶ人が定まらないためそろえてください。
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-qe-kata-conformance
     line: 5
@@ -254,7 +275,31 @@ findings:
     quote: 切替日の前日の閉店後から当日の正午の開店までに
     message: 共通サンプル文脈は未確定の日程などを `_UNDECIDED_` か `_ASSUMPTION_` で示すよう求めていますが、本書には切替日と開始時刻の未決や所要時間の仮定の表示がありません。
     message_ja: 共通サンプル文脈は未確定の日程などを `_UNDECIDED_` か `_ASSUMPTION_` で示すよう求めていますが、本書には切替日と開始時刻の未決や所要時間の仮定の表示がありません。
-  - id: F014
+  - id: F016
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 113
+    anchor: >-
+      | 高     | 開店後に販売を記録できない状態が 15 分を超え、閉店までに直る見込みがない、または記録した取引で説明できないつけ残高の差がある | どちらもロールバックする。つけ残高の差は、直る見込みにかかわらない |
+      開発担当 → 店主代表（対面）→ 技術メンター（グループチャット） |
+    quote: 記録した取引で説明できないつけ残高の差がある
+    message: >-
+      本書は重大度の区分を `cop-index` に従うとしながら、`cop-index` の「高」にないつけ残高の差をロールバック条件に加えており、`mip-index`
+      の差異時は並行記録を延ばす扱いとも割れるため、条件をそろえるか使い分けを明記してください。
+    message_ja: >-
+      本書は重大度の区分を `cop-index` に従うとしながら、`cop-index` の「高」にないつけ残高の差をロールバック条件に加えており、`mip-index`
+      の差異時は並行記録を延ばす扱いとも割れるため、条件をそろえるか使い分けを明記してください。
+  - id: F017
+    severity: minor
+    rule: vp-ux-readability
+    line: 115
+    anchor: >-
+      | 高     | 開店前の作業が予定より 15 分以上遅れ、T-50m に動作確認を始められない見込み                                                   | T-50m
+      までに追いつく見込みがなければ延期する                       | 開発担当 → 店主代表（対面）                                   |
+    quote: 開店前の作業が予定より 15 分以上遅れ
+    message: 重大度の表で「高」の行が「中」を挟んで分かれ、当日に開店前と開店後の対応を取り違えやすいため、開店前と開店後を区別できる並びか列にしてください。
+    message_ja: 重大度の表で「高」の行が「中」を挟んで分かれ、当日に開店前と開店後の対応を取り違えやすいため、開店前と開店後を区別できる並びか列にしてください。
+  - id: F018
     severity: minor
     rule: vp-ux-language-consistency
     line: 9
@@ -262,7 +307,7 @@ findings:
     quote: 当日の開店（T、正午）を基準にした
     message: 本書は T を正午の開店とする一方、入口の `cop-index` は 9:00 を T+0:00 とするため、両文書を行き来する読み手が時刻を取り違えるので、起点をそろえるか対応を明記してください。
     message_ja: 本書は T を正午の開店とする一方、入口の `cop-index` は 9:00 を T+0:00 とするため、両文書を行き来する読み手が時刻を取り違えるので、起点をそろえるか対応を明記してください。
-  - id: F015
+  - id: F019
     severity: minor
     rule: vp-ops-release-readiness
     line: 5
@@ -272,7 +317,7 @@ findings:
     quote: 切替日の前日の閉店後から当日の正午の開店までに
     message: 本書を当日の手順として確定する前に決める必要がある切替日と臨時休業の開始時刻が未解決事項として示されておらず、ready にできるかを判断できないため、未決事項と確定の条件を明記してください。
     message_ja: 本書を当日の手順として確定する前に決める必要がある切替日と臨時休業の開始時刻が未解決事項として示されておらず、ready にできるかを判断できないため、未決事項と確定の条件を明記してください。
-  - id: F016
+  - id: F020
     severity: minor
     rule: vp-ops-operability
     line: 63
@@ -280,13 +325,21 @@ findings:
     quote: 取り込みの失敗や端末の不具合を開発担当が 15 分で切り分けられないとき
     message: エスカレーション先への連絡がグループチャットだけで、不通時の代わりの手段がなく障害時に技術メンターを呼べないおそれがあるため、`cop-index` の固定電話や内部連絡網の扱いを示すか参照してください。
     message_ja: エスカレーション先への連絡がグループチャットだけで、不通時の代わりの手段がなく障害時に技術メンターを呼べないおそれがあるため、`cop-index` の固定電話や内部連絡網の扱いを示すか参照してください。
+  - id: F021
+    severity: minor
+    rule: vp-ops-operability
+    line: 93
+    anchor: "## 7. ロールバック手順"
+    quote: "## 7. ロールバック手順"
+    message: "`cop-index` のロールバックはノートで現金販売とつけ販売を試しに記録して完了としますが、本書には旧運用へ戻れたことを確かめる手順がないため追加してください。"
+    message_ja: "`cop-index` のロールバックはノートで現金販売とつけ販売を試しに記録して完了としますが、本書には旧運用へ戻れたことを確かめる手順がないため追加してください。"
 previous_findings:
-  shown: 18
-  restated: 12
+  shown: 16
+  restated: 14
   dropped: 0
 size_metrics:
-  characters: 5798
-  previous_characters: 5375
-  growth_ratio: 1.08
+  characters: 6003
+  previous_characters: 5798
+  growth_ratio: 1.04
   operations_characters: 0
   operations_ratio: 0

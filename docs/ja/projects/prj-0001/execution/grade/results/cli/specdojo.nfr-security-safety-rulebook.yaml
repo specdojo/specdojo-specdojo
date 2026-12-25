@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 93
-graded_at: "2026-12-21T15:09:14.839Z"
-graded_by: opus-review-executor
-content_hash: 20dad6b822d1b254e4a325282330b8e7f34188b1eab425c382d1b708962832ab
+graded_at: "2026-12-25T02:32:53.220Z"
+graded_by: sonnet-review-executor
+content_hash: d284eae30793b6aaf3fbd272f41980205bc2ff4d62e88acc620ff84a5ad59552
 categories:
   purpose:
     score: 100
@@ -105,41 +105,51 @@ finding_counts:
   blocker: 0
   major: 0
   minor: 6
-  note: 1
+  note: 2
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
     line: 108
     anchor: "| 権限範囲を定めずに認可要件を書く  | 「権限外」が特定できず判定できないため |"
-    quote: 権限範囲を定めずに認可要件を書く
+    quote: 「権限外」が特定できず判定できないため
     message: 前回の例外運用規則の3か所反復は解消している。一方、この禁止事項と理由は本文76・78行の権限範囲と判定不能の説明を言い直しているため、「適用範囲・脅威前提」の記述ガイドへの参照に置き換えること。
     message_ja: 前回の例外運用規則の3か所反復は解消している。一方、この禁止事項と理由は本文76・78行の権限範囲と判定不能の説明を言い直しているため、「適用範囲・脅威前提」の記述ガイドへの参照に置き換えること。
   - id: F002
+    severity: note
+    rule: vp-dev-change-impact
+    line: 11
+    anchor: >-
+      - **共通の運用**: 役割の割り当ては適用先のメンバー定義に、`status` の昇格と承認、改訂と廃止、未決事項の登録簿への引き継ぎは
+      [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従い、本書と成果物で言い直さない。文書の整形・lint はリポジトリの検証で扱い、「測定・検証方法」に含めない。
+    quote: 改訂と廃止、未決事項の登録簿への引き継ぎは
+    message: Rulebook 記述標準は自系統の追従対象の定義を求めるため、要件や基準値の改定時の追従先として `nfr-index-rulebook` の「変更の入口」への参照を足すと、影響先を辿りやすい。
+    message_ja: Rulebook 記述標準は自系統の追従対象の定義を求めるため、要件や基準値の改定時の追従先として `nfr-index-rulebook` の「変更の入口」への参照を足すと、影響先を辿りやすい。
+  - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 55
     anchor: "| 3    | 機密性・安全性要件一覧 | ○    | 全要件が標準 5 列で、指標と基準から pass / fail を判定できる                                 |"
-    quote: 全要件が標準 5 列で、指標と基準から pass / fail を判定できる
+    quote: 指標と基準から pass / fail を判定できる
     message: >-
       全要件が pass / fail を判定できることを受入条件にしているが、基準値が未決の要件の扱いを定めていない。sample の `nfr-sec-012` は基準を `_UNDECIDED_`
       とし達成・未達を判定しないため、この条件では不合格になる。未決の基準には論点と暫定の扱いを `備考` に書くことを認める、などの規則を足すこと。
     message_ja: >-
       全要件が pass / fail を判定できることを受入条件にしているが、基準値が未決の要件の扱いを定めていない。sample の `nfr-sec-012` は基準を `_UNDECIDED_`
       とし達成・未達を判定しないため、この条件では不合格になる。未決の基準には論点と暫定の扱いを `備考` に書くことを認める、などの規則を足すこと。
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 33
     anchor: "- 生成対象ドキュメント ID は `nfr-security-safety` を推奨する。"
-    quote: 生成対象ドキュメント ID は `nfr-security-safety` を推奨する。
+    quote: 生成対象ドキュメント ID は `nfr-security-safety` を推奨する
     message: >-
       Rulebook 記述標準はこの章に ID・ファイル名・命名規則を求めるが、文書IDと要件・例外のIDしかない。`nfr-index`
       の作成ルールと同様に、成果物のファイル名と配置先（または配置を定める正本への参照）を足すこと。
     message_ja: >-
       Rulebook 記述標準はこの章に ID・ファイル名・命名規則を求めるが、文書IDと要件・例外のIDしかない。`nfr-index`
       の作成ルールと同様に、成果物のファイル名と配置先（または配置を定める正本への参照）を足すこと。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
     line: 12
@@ -153,17 +163,17 @@ findings:
     message_ja: >-
       Frontmatter は `recipe: not-needed`・`template: not-needed`（不要と判断済み）と宣言しているのに、本文は要否を未判断とし、その判断を `ready`
       の前提条件にしている。Rulebook 記述標準では Frontmatter が要否の正本なので、不要が確定しているならこの `_UNDECIDED_` の項目を削り、未判断なら宣言を `undecided` に戻すこと。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
     line: 16
     anchor: >-
       NFR の検証は、[[specdojo:nfr-index-rulebook|非機能要件インデックス 作成ルール]] の「関連ドキュメント導線」に従い、`cbt-contracts`
       の「サービスの品質」の行と、その行のテストへ接続する。
-    quote: NFR の検証は、[[specdojo:nfr-index-rulebook|非機能要件インデックス 作成ルール]]
+    quote: NFR の検証は、
     message: 「位置づけと用語定義」に検証先への接続規則が置かれている。Rulebook 記述標準では位置づけ章に規則を置かないため、この規則を「測定・検証方法」または「関連ドキュメント導線」の記述ガイドへ移すこと。
     message_ja: 「位置づけと用語定義」に検証先への接続規則が置かれている。Rulebook 記述標準では位置づけ章に規則を置かないため、この規則を「測定・検証方法」または「関連ドキュメント導線」の記述ガイドへ移すこと。
-  - id: F006
+  - id: F007
     severity: note
     rule: vp-qe-kata-conformance
     line: 45
@@ -171,7 +181,7 @@ findings:
     quote: 適合が必要な規制・監査基準
     message: "`based_on` の説明は規制・監査基準の根拠文書だけを挙げているが、sample はプロジェクト概要・前提制約・運用方針・横断ルールを挙げている。どこまでを根拠文書に含めるかを説明に足すと、sample と揃う。"
     message_ja: "`based_on` の説明は規制・監査基準の根拠文書だけを挙げているが、sample はプロジェクト概要・前提制約・運用方針・横断ルールを挙げている。どこまでを根拠文書に含めるかを説明に足すと、sample と揃う。"
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-ops-release-readiness
     line: 12
@@ -186,12 +196,12 @@ findings:
       `ready` の前提条件に挙げた recipe・template の要否判断は、Frontmatter の `not-needed` では完了済みに見え、本文では未完了とされるため、ready
       化してよいかを判定できない。判断済みなら前提条件を外し、未判断なら残る論点だけを前提条件として書くこと。
 previous_findings:
-  shown: 3
-  restated: 2
+  shown: 7
+  restated: 7
   dropped: 0
 size_metrics:
-  characters: 3407
+  characters: 3426
   previous_characters: 3407
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 332
   operations_ratio: 0.1

@@ -6,11 +6,11 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-24T20:44:03.088Z"
+graded_at: "2026-12-25T02:42:56.282Z"
 graded_by: sonnet-review-executor
-content_hash: bff1f73212f1612c8c761c3e78a1061e322806df5221ef8cf490e238c3c46dba
+content_hash: c219da4d40f9f53c718b057291459c35a96dcf79908f8381b39411604accbec2
 source_hashes:
-  rulebook: 9394b4bda643fe76379042e72e0dd5de75b846cbcb3e49cdf19170caa52e7dcd
+  rulebook: 6898965fac5af73556b7c5279ad7ba61ef2c4e1a2dd4a403937a8cf60de596df
 categories:
   purpose:
     score: 100
@@ -106,7 +106,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 10
   note: 1
 findings:
   - id: F001
@@ -114,7 +114,7 @@ findings:
     rule: vp-pm-plan-feasibility
     line: 55
     anchor: "| K2 受付・回復 | ERR-001、IDM-001、TIM-001、RET-001 | 規定済み・実装未確認 | K1 後、通信連携の受入前          |"
-    quote: ERR-001、IDM-001、TIM-001、RET-001
+    quote: "| K2 受付・回復 | ERR-001、IDM-001、TIM-001、RET-001 |"
     message: scp-MOD-001 は Enforcement で K2 の印刷失敗注入も求めていますが、適合確認の表の K2 に MOD-001 がなく、確認作業の割り付けが食い違っています。
     message_ja: scp-MOD-001 は Enforcement で K2 の印刷失敗注入も求めていますが、適合確認の表の K2 に MOD-001 がなく、確認作業の割り付けが食い違っています。
   - id: F002
@@ -125,7 +125,7 @@ findings:
       | Q-K1: 本部受付契約・実行制約     | K1 着手前                                         | _UNDECIDED_: scp-IDM-001 / scp-TIM-001
       / scp-RET-001 の本部照合・時間・retry 値が未確定。K1 の前提と通信失敗経路の受入を保留                | PM が issue と作業を起票し、PO の判断を得る。DEV
       が設定キー・値・単位・待機方式と回復契約を整え、QE がテスト計画へ境界・重複防止を接続。印刷は既存の連携仕様を使用 |
-    quote: PM が issue と作業を起票し、PO の判断を得る。
+    quote: PM が issue と作業を起票し、PO の判断を得る
     message: 報告と追跡の表は未確定契約による受入遅延を risk としていますが、本部受付契約が未確定の Q-K1 は issue を起票するとしており、転記先の種別が食い違っています。
     message_ja: 報告と追跡の表は未確定契約による受入遅延を risk としていますが、本部受付契約が未確定の Q-K1 は issue を起票するとしており、転記先の種別が食い違っています。
   - id: F003
@@ -135,7 +135,7 @@ findings:
     anchor: >-
       - **Rule（MUST）**:
       売上登録の再送前に、元の取引番号で本部受付とローカル記録を照合する。受付済みは記録を回復し、未受付を確認できた場合だけ同じ取引で再開する。照合不能なら保留する。受付済み・結果不明の取引をファイル削除や新しい取引番号で初期化しない。
-    quote: 売上登録の再送前に、元の取引番号で本部受付とローカル記録を照合する。
+    quote: 売上登録の再送前に、元の取引番号で本部受付とローカル記録を照合する
     message: 本部へ送る前に取引番号・明細・送信開始を保存し、保存できなければ送信しないという制約がなく、送信直後の停止を照合待ちとして扱える前提が読み取れません。
     message_ja: 本部へ送る前に取引番号・明細・送信開始を保存し、保存できなければ送信しないという制約がなく、送信直後の停止を照合待ちとして扱える前提が読み取れません。
   - id: F004
@@ -184,19 +184,33 @@ findings:
     message_ja: Q-K2 の影響対象に scp-SEC-001 が含まれていますが、SEC-001 は K1 で確認する規則で、保持・閲覧・連絡手段の未決に依存しません。2.1 と整合するよう対象を見直してください。
   - id: F008
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 64
+    anchor: >-
+      - **Rule（MUST）**: 会計要求前の失敗は未実施、要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける。CLI は、本部受付とローカル販売実績の保存を確認してから会計確定を通知する。どの分類でも、CLI
+      は対象取引・保持記録・次の確認先を表示する。
+    quote: 会計要求前の失敗は未実施、要求後の応答欠落は結果不明
+    message: >-
+      scp-ERR-001
+      の分類は会計要求前の未実施・要求後の応答欠落・印字失敗だけで、要求後に本部が拒否を返した場合（重要フローでは400・401・403・429を未受付とし照合待ちにしない）の扱いがありません。未受付の分類と次の手を足してください。
+    message_ja: >-
+      scp-ERR-001
+      の分類は会計要求前の未実施・要求後の応答欠落・印字失敗だけで、要求後に本部が拒否を返した場合（重要フローでは400・401・403・429を未受付とし照合待ちにしない）の扱いがありません。未受付の分類と次の手を足してください。
+  - id: F009
+    severity: minor
     rule: vp-qe-kata-conformance
     line: 78
     anchor: >-
       - **References（参照）**: [[specdojo:ifx-api-sample|本部売上登録API]]、架空正本
       `kinuya-sales-record-schema`、`kinuya-opr-recovery`。
-    quote: "`kinuya-sales-record-schema`、`kinuya-opr-recovery`"
+    quote: 架空正本 `kinuya-sales-record-schema`、`kinuya-opr-recovery`。
     message: >-
       回復手順の参照名 `kinuya-opr-recovery` が、specdojo:sysd-index-sample と specdojo:sysd-critical-flows-sample の
       `kinuya-opr-sale-reconciliation`・`kinuya-opr-reprint` と一致せず、手順の正本を特定できません（5.1の表も同様）。
     message_ja: >-
       回復手順の参照名 `kinuya-opr-recovery` が、specdojo:sysd-index-sample と specdojo:sysd-critical-flows-sample の
       `kinuya-opr-sale-reconciliation`・`kinuya-opr-reprint` と一致せず、手順の正本を特定できません（5.1の表も同様）。
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-kata-conformance
     line: 34
@@ -204,7 +218,7 @@ findings:
     quote: "## 2. ルール一覧（ID/カテゴリ/要約/必須度）"
     message: ルール一覧（ほかに 4.2 と 5.1）の表の前に、表が何の対応を示すかの1文がなく、Sample 記述標準に沿っていません。
     message_ja: ルール一覧（ほかに 4.2 と 5.1）の表の前に、表が何の対応を示すかの1文がなく、Sample 記述標準に沿っていません。
-  - id: F010
+  - id: F011
     severity: note
     rule: vp-ux-readability
     line: 100
@@ -215,11 +229,11 @@ findings:
     message: 「CLI は…は」と主題の助詞が重なっています。「保留会計・未印字・記録保存不能を」とすると読みやすくなります。
     message_ja: 「CLI は…は」と主題の助詞が重なっています。「保留会計・未印字・記録保存不能を」とすると読みやすくなります。
 previous_findings:
-  shown: 8
-  restated: 8
+  shown: 10
+  restated: 10
   dropped: 0
 size_metrics:
-  characters: 10074
+  characters: 10079
   previous_characters: 10074
   growth_ratio: 1
   operations_characters: 919

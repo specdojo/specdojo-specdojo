@@ -1,0 +1,22 @@
+40 件の指摘を実装・schema・正本の文書と照らし、当たるものを 8 文書の日英 16 ファイルで直しました。判定の表、「判断が要るもの」6 件、CHANGELOG の文案は個票 PJR-J99H の「対応結果」に書きました。
+
+**判定**: 当たる 29 件、一部だけ当たる 7 件、外れる 4 件です。文書を分ける・移す提案 5 件は、選択肢とお勧めを付けて直さずに残しました。
+
+**決めてほしいこと**: `exec-operation-guide.md` に、指摘にない食い違いを 1 件見つけました。
+- **食い違い**: hook が変更を戻して統合段で止まった register の run を、本文は executor から再開するとしています。実装はこの指定を拒否します。
+- **お勧め**: PJR-6HDC の意図に合わせて、実装の側を変える案です。決まるまで本文は変えていません。
+
+**検証**:
+- 整形と lint は通りました。古い翻訳は 467 件中 0 件です。
+- 名簿の例 2 件と Job の例は、schema の検証に通りました。
+- Job を routine から流すことと、`exec queue` の例を流すことは、agent が起動するため試していません。
+
+**残り**:
+- 検証に使った `tmp/j99h` は、削除に承認が要るため残っています。Git の変更一覧には出ていません。
+- `quick-start-guide.md` に、内部の互換入口の `schedule build` が 3 か所残っています。指摘の範囲外なので変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"40件の指摘を照合し（当たる29・一部だけ当たる7・外れる4）、当たるものを8文書の日英16ファイルで直した。判定の表、判断が要るもの6件、CHANGELOGの文案は個票PJR-J99Hの対応結果に書いた。","handoff":["判断が要るもの（個票の対応結果に選択肢とお勧めを記載）: orchestrator attach の分割、exec-config-guide の判定・停止・再開の分割、approach と kata の手順の分割、plan-result-lifecycle-guide の移行の分割と章の位置。","判断が要るもの: exec-operation-guide.md の「register実行の再開」は、hook が変更を戻して統合段で止まった register の run を --resume-note で executor から再開するとしているが、実装（src/exec/register-resume.ts）は register の統合段から executor へ戻す指定を拒否する。お勧めは PJR-6HDC の意図に合わせて実装を変える案。本文は変えていない。","CHANGELOG に書く事項（Fixed・ドキュメント）の文案は個票の対応結果にある。CHANGELOG.md は変えていない。","quick-start-guide.md の schedule の章に内部の互換入口の schedule build が3か所残る。指摘の範囲外のため変えていない。","prj-0002 側の統括の設定（PJR-RVZQ）が済んだかは確かめていない。PJR-T9N4 の個票は open のまま。","検証に使った tmp/j99h は、削除に承認が要り残っている。Git の変更一覧には出ない。不要なので削除してよい。","統合の後に docs:build と採点をオーケストレーターが確かめる。"],"validations":[{"command":"npx prettier --write（変更した cli の文書16ファイルと個票）","status":"passed","summary":"整形した。ハッシュ更新の後、英語版5ファイルを --check で確かめて通った"},{"command":"npx markdownlint（変更した cli の文書16ファイルと個票）","status":"passed","summary":"違反なし。文書16ファイルは英語版の source_hash を更新する前に実行した"},{"command":"npm --prefix ../cli run dev -- index stale-translations --strict","status":"passed","summary":"467件のうち stale 0、other 0、fresh 467"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/agent-members.schema.yaml --data <exec-config-guide 6.1・6.2 の例>","status":"passed","summary":"名簿の例2件とも valid"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/job.schema.yaml --data <quick-start-guide の Job の例>","status":"passed","summary":"valid"},{"command":"npx specdojo exec run --project prj-0001 --register-filter --register-types todo --register-priorities high --register-statuses open --register-limit 3 --on-failure continue --if-busy skip --dry-run","status":"passed","summary":"条件に合う todo 2件が表示された"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード0。based_on の文書が見つからない、sample を宣言する rulebook がない、という警告が出るが、今回の変更はカタログと sample に触れていない"},{"command":"npm run validate:history-links","status":"not_run","summary":"個票に Markdown リンクがないことを grep で確かめた","reason":"project の package.json にこの script がない"},{"command":"routine からの Job の例の実行と exec queue の例の実行","status":"not_run","summary":"実装・schema・コマンドの help との照合だけにした","reason":"agent を起動するため"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

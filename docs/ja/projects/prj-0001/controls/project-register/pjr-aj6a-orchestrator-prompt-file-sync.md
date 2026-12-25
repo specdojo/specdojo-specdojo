@@ -40,12 +40,17 @@ antigravity と codex の起動（orch:agy・orch:sol）は独自のファイル
 
 | No  | 作業                                | 担当         | 状態 | メモ |
 | --- | ----------------------------------- | ------------ | ---- | ---- |
-| 1   | feature ブランチに差分を用意する    | orchestrator | open | -    |
+| 1   | feature ブランチに差分を用意する    | orchestrator | done | -    |
 | 2   | indie の承認を得て develop に入れる | orchestrator | open | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `feature/prj-0001/orch-prompt-file` に差分を用意した。まだ develop へは入れていない。
+- `orch:agy`・`orch:sol` は `--prompt-file` で `.specdojo/antigravity/orchestrator.md`・`.specdojo/codex/orchestrator.md` を読む。使うモデルは変えていない。
+- `.specdojo/antigravity/` に配布物 7 件（指示書、権限の設定 4 件、設定の見本 2 件）を足した。権限の設定は、いま使われている package の中の物と同じ内容なので、agy の動きは変わらない。
+- `.agents/specdojo-orchestrator.agent.md` を消し、運用メモの 1 か所の参照を直した。
+- 偽の `agy`・`codex` に渡る引数を見て、指示書の全文・モデル・参照するリポジトリが渡ることを確かめた。本物の agent では起動していない。`doctor` と `lint:md` は通った。
+- 案内のうち `orch:agy-neon` の script は、依頼に無いため足していない。
 
 ## 6. 関連ドキュメント
 

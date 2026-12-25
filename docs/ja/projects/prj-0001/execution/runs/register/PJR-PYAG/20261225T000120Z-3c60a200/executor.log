@@ -1,0 +1,23 @@
+`doctor` と `init` の案内を、環境の準備ガイドと tmux の実際の置き場に合わせました。先にテストを足して 4 件が落ちることを確かめ、直した後は関係する 3 ファイルの 83 件がすべて通りました。型検査・ESLint・全件のテストは親の検証に任せています。
+
+- **`doctor`**: `[NG]` があるとき、最後の行で環境の準備ガイドの URL を設定の言語（日英）で案内します。`[NG]` が無いときと `[!!]` だけのときの出力、判定、終了コードは変わりません。
+- **`init`**: Dev Container の構成では、tmux の有無によらず `npx specdojo doctor --devcontainer` を案内します。手元で tmux を使う構成は `--tmux` のままです。
+- **文書**: コマンドリファレンスの `doctor` の節を日英とも直し、古い翻訳は 0 件です。
+
+`[NG]` があるときの案内は単体テストだけで確かめ、実際のコマンドでは出していません。
+
+変更ファイル:
+
+- `cli:src/doctor/doctor.ts`
+- `cli:src/init/environment.ts`
+- `cli:src/shared/messages/en.ts`、`cli:src/shared/messages/ja.ts`
+- `cli:tests/src/doctor/doctor.test.ts`
+- `cli:tests/src/init/environment.test.ts`、`cli:tests/src/init/init.test.ts`
+- `cli:docs/ja/specdojo/references/command-reference-setup.md` と英語版
+- 個票 `pjr-pyag-doctor-init-setup-guidance.md`（CHANGELOG の文案と申し送りを含む）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"doctor は [NG] があるとき最後の行で環境の準備ガイドの URL を設定の言語で案内し、init は Dev Container の構成でホストの tmux を求めない `npx specdojo doctor --devcontainer` を案内するようにした。テストは直す前に 4 件落ち、直した後に関係する 3 ファイルの 83 件が通った。コマンドリファレンスを日英で合わせ、個票を更新した。","handoff":["CHANGELOG の文案（変更 1 件・修正 1 件）は、個票の対応結果「CHANGELOG に書く事項」にある。CHANGELOG.md は変えていない。","Dev Container CLI が無いとき、`--devcontainer --tmux` では [NG]、`--devcontainer` だけでは [!!] になる。init の案内どおりに流すと、ホストの tmux 用スクリプトに要る CLI の不足は警告で出る。警告の案内の文に、スクリプトで起動するときに要ることが書いてある。","案内する URL は、文書サイトに環境の準備ガイドを公開するまで開けない。この変更を npm で出す前に、サイトを公開する。","[NG] のある doctor の実行は単体テストだけで確かめ、実際のコマンドでは出していない。","保護された設定の変更は無い。docs:build は統合の後にオーケストレーターが確かめる。"],"validations":[{"command":"npm --prefix <repo:cli> test -- --silent=true tests/src/doctor/doctor.test.ts tests/src/init/environment.test.ts tests/src/init/init.test.ts","status":"passed","summary":"3 ファイル 83 件が通過。実装を直す前の同じ対象の実行では、足した・直したテスト 4 件が想定どおり失敗した"},{"command":"npm --prefix <repo:cli> run dev -- index stale-translations","status":"passed","summary":"467 件のうち stale 0"},{"command":"npm --prefix <repo:cli> run dev -- doctor --tmux --devcontainer","status":"passed","summary":"Linux のコンテナの中で [NG] が無いとき、ガイドの案内が出ないことを確かめた"},{"command":"npm --prefix <repo:cli> run check:src-imports","status":"passed","summary":"実行時の import は依存に宣言済み"},{"command":"npx prettier --check","status":"passed","summary":"変えた cli のファイルと個票を確認。doctor.ts は --write で整形した。個票はこの後に 1 行の語句だけを直した"},{"command":"npx markdownlint","status":"passed","summary":"変えたコマンドリファレンス（日英）と個票に違反なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。表示された警告は今回変えていない成果物に関するもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変えたが、project リポジトリに script が無い","reason":"project リポジトリの package.json に validate:history-links の script が無い（npm が Missing script を返した）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -1,0 +1,26 @@
+型をまとめて採点・一覧するとき、非推奨の文書が対象から外れるようになりました。`--path` か `--kata` で名指しすれば、これまでどおり選べます。全件のテスト・lint・型検査は親の検証に任せ、`docs:build` は統合の後に確かめます。
+
+- **選び方**: `grade list`・`grade plan`・`grade run` が共通で使う選択の処理で外すため、`--changed-only` や `--verdict` などの絞り込みでも同じになります。YAML の型も含みます。成果物の選び方は変えていません。
+- **通知**: 外した件数と名指しの方法を、標準エラー出力に 1 行で出します。標準出力のパスの一覧の形は変わりません。
+- **テスト**: 再現するテストを先に足し、直す前は 8 件が落ち、直した後はファイルの 16 件がすべて通りました。実際の sample では非推奨の 21 件が外れました。
+- **確かめていないこと**: prj-0001 の採点結果を使う `--verdict needs-work` は、直した版では流しておらず、単体テストだけで確かめています。
+- **文書**: コマンドリファレンス（grade）を日英とも直し、古い翻訳は 0 件です。CHANGELOG の文案は個票に書きました。
+
+ダッシュボードの「Grade」の集計には、非推奨の型が残ります。完了条件のとおり直さず、個票に書きました。
+
+変更したファイル:
+
+- `cli:src/grade/target-discovery.ts`
+- `cli:src/grade/command-plan.ts`
+- `cli:src/grade/messages/ja.ts`
+- `cli:src/grade/messages/en.ts`
+- `cli:tests/src/grade/discovery-kata.test.ts`
+- `cli:docs/ja/specdojo/references/command-reference-grade.md`
+- `cli:docs/en/specdojo/references/command-reference-grade.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-0s6x-grade-kata-exclude-deprecated.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"型（`--target kata`）を名指しせずに選ぶとき、`status: deprecated` の文書（YAML を含む）を対象から外し、件数と名指しの方法を標準エラー出力に 1 行で知らせるようにした。`--path`・`--kata` の名指しと成果物の選び方は変えていない。再現するテストは直す前に 8 件落ち、直した後はファイルの 16 件がすべて通った。コマンドリファレンス（grade）は日英とも更新し、個票の作業内容と対応結果を記入した。","handoff":["ダッシュボードの「Grade」（`cli:src/dashboard/dashboard.ts`）は保存済みの採点の結果をすべて集計し、文書の `status` を見ないため、非推奨の型が verdict 別件数・要再確認・最低スコアの 5 件・全件の表に残る。完了条件のとおり直していない。集計から外すかは別に判断する。","本体の開発者向けの `cli:tools/grade/run-per-document.sh` は、選択条件を付けずに型の全件を流すとき `find` で列挙するため、非推奨の型も対象に入る。選択条件を付けたときは `grade list` を使うため外れる。完了条件の外なので変えていない。","同じ選び方を使う内部用の `grade validate`・`grade apply` なども、名指ししなければ非推奨の型を対象にしなくなった。","prj-0001 の採点の結果を使う `grade list --target kata --verdict needs-work` は、直した版では流していない（単体テストと、`--kind sample` の実際の型での実行で確かめた）。統合の後に流し、`atc-index-sample`・`atc-sample`・`imp-test-sample` が出ないことを確かめるとよい。","CHANGELOG に書く事項（区分: 変更）: `grade list`・`grade run` などで型（`--target kata`）をまとめて選ぶとき、非推奨（`status: deprecated`）の文書を対象から外すようにしました。外した件数は標準エラー出力に出ます。採点するときは `--path` か `--kata` で名指ししてください（PJR-0S6X）。","`docs:build` は、完了条件のとおり統合の後にオーケストレーターが確かめる。"],"validations":[{"command":"npm --prefix ../cli exec -- vitest run --root ../cli tests/src/grade/discovery-kata.test.ts","status":"passed","summary":"直す前は 16 件中 8 件が落ち、直した後は 16 件すべてが通った（完了条件の「直す前に落ちて直した後に通る」の確かめ）"},{"command":"npm --prefix ../cli run dev -- index stale-translations","status":"passed","summary":"467 件すべて fresh（stale 0、other 0）"},{"command":"npm --prefix ../cli run dev -- grade list --target kata --kind sample","status":"passed","summary":"非推奨の 21 件を外したことを 1 行で知らせ、一覧に `atc-index-sample`・`atc-sample`・`imp-test-sample` が出ない"},{"command":"npm --prefix ../cli run dev -- grade list --target kata --path docs/ja/specdojo/samples/atc-sample.md --path docs/ja/specdojo/samples/tml-sample.yaml","status":"passed","summary":"名指しした非推奨の文書（Markdown と YAML）が選ばれ、外した旨の通知は出ない"},{"command":"npx prettier --write <変更した TypeScript と Markdown>","status":"passed","summary":"`cli` の 7 ファイルは変更なし、個票は整形済み"},{"command":"npx markdownlint <変更した Markdown>","status":"passed","summary":"コマンドリファレンスの日英と個票でエラーなし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。WARN は今回変えていないカタログと sample についてのもの"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変えたが、プロジェクトのリポジトリに script がない","reason":"プロジェクトのリポジトリの package.json に validate:history-links の script がない。個票では Markdown リンクを使っていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

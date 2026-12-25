@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zkhb-release-rule-ifx-ledger-decisions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T11:24:44Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T12:10:48Z"
+  conclusion: 版の決まり 3 点・連携仕様の公開の記述・きぬやの台帳の M-10 と M-11 を決まった内容に直し、技術一覧から選定理由（PJR-7QX9）を参照した
   derived_from:
     - PJR-XRD5
   depends_on:

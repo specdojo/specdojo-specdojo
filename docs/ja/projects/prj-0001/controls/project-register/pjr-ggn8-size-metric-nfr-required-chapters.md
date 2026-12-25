@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ggn8-size-metric-nfr-required-chapters
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T11:25:29Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T12:47:02Z"
+  conclusion: template の無い型も、rulebook の本文要件の表が必須とする章を大きさの指標に数えないようにした
   derived_from:
     - PJR-P0GT
   commit_type: fix

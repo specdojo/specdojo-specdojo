@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-nk0h-command-reference-exec-readability
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-24T23:08:04Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T00:00:17Z"
+  conclusion: exec のリファレンスの長い段落を箇条書きと表に分け、オプションを各コマンドの節へ移した
   derived_from:
     - PJR-TZA8
   commit_type: docs

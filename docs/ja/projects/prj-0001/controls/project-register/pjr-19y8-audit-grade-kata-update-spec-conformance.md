@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-19y8-audit-grade-kata-update-spec-conformance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:29:19Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T19:29:19Z"
+  conclusion: 採点・型・更新の道具の食い違い 16 件を挙げた。重いものは無く、中は A-01・A-04・B-01・B-02・B-03 の 5 件。直すかは indie が決める
   derived_from:
     - PJR-NGHM
   commit_type: docs

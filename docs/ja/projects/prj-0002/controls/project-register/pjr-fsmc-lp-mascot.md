@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: deferred
   priority: medium
   owner: UX
   registered_at: "2026-10-11T06:37:27Z"
   due_on: "2026-10-31"
+  conclusion: LP には暫定のマスコットを配置済みで、正式な原本を作る PJR-PEVV が延期中のため延期する。原本ができたら再開する
 ---
 
 # PJR-FSMC マスコットを specdojo-assets から書き出して LP に配置する

@@ -1,0 +1,38 @@
+PJR-19Y8 の監査を終え、個票の「対応結果」に食い違い 16 件をまとめました。重いもの（記録を失う・二重に動く・誤って成功とする・利用者の編集を失う）は見つかっていません。変更したのは個票だけで、コード・文書・設定・`CHANGELOG.md`・ほかの個票は触っていません。
+
+## 見つけたもの
+
+- **確かめたもの（9 件、A-01〜A-09）**: 導入済みの 0.21.0 で `npx specdojo` を流して確かめました（読むだけのコマンド）。
+  - A-01（中）: `grade validate` と `grade plan` が `--kata` を受け付けるのに無視します。`grade list --kata pjr` は 1 件、`grade validate --kata pjr` は 352 件でした。
+  - A-04（中）: `update` は stable ですが、`update --help` は道具の使い方だけを出し、`--files-only` などの本体のオプションがどの `--help` にも出ません。`update --files-only --help` は `Unknown option '--help'` で終了コード 1 です。
+  - 残り 7 件（軽）: `--help` の説明とリファレンスの食い違いが 5 件、`kata`・`index` がエラーを標準出力に書く件が 1 件、task worktree で `grade validate` が全件エラーになる件が 1 件です。
+- **読んで推測したもの（7 件、B-01〜B-07）**: コードを読んだだけで、再現は未実施です。手順と期待する結果を表に書きました。
+  - B-01（中）: `specdojo-docs-site generate` は本体のリポジトリでしか起動できません。
+  - B-02（中）: `--reference-per-kind` の比べる先が `docs/ja/specdojo/` に固定されています。
+  - B-03（中）: `--kata` を付けた `grade run` に `--limit` が効きません。
+  - 残り 4 件は軽です。
+
+## 範囲と重なり
+
+- 見ていない範囲があります。`grade apply` の変換と点の計算、前回の指摘の扱い、`catalog` 各コマンドの中身、文書サイトの `.vitepress/` の実装、`docs-lint` の `translation-structure`・`mermaid`・`d2`、英語版の文書です。個票の「調べた範囲と方法」に書きました。
+- 開いている登録簿の項目の題と照らし、同じ指摘を扱う項目はありませんでした。A-09 だけ PJR-B8M4 と原因の形が似ています。
+
+## 個票の作業内容の表
+
+行 1・3 は `done` にしました。行 2（直す）は、完了条件が「調べるだけ」のため `open` のまま理由をメモに書いています。
+
+## 検証
+
+- `npx prettier --write` と `npx markdownlint` は個票に対して通りました。
+- `npx specdojo catalog validate --project prj-0001` は全カタログ OK でした（WARN は出ますが、今回の変更とは無関係です）。
+- 履歴リンクの検査は project に `validate:history-links` の script がないため流していません。`npx specdojo-docs-lint history-links` を直接流す試みは sandbox の承認待ちで止まりました。個票に Markdown リンクは書いていません。
+
+## 後片付けの残り
+
+`tmp/audit-19y8/helps.sh`（使わなかった作業用のスクリプト）が残っています。sandbox で削除が承認されませんでした。`tmp/` は commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"リファレンス・ガイド・package の README と 0.21.0 の実装・`--help` を照らし、食い違い 16 件（確かめたもの 9 件、読んで推測したもの 7 件）を個票 PJR-19Y8 の対応結果に表でまとめた。重いものは見つからなかった。変更したのは個票だけである。","handoff":["読んで推測した B-01〜B-07 は再現が未実施である。個票の「読んで推測したもの」の表にある手順と期待する結果で、オーケストレーターが確かめる。","採る指摘の起票が要る。中の重さは A-01（`grade validate`・`grade plan` が `--kata` を無視する）、A-04（`update --help` に本体のオプションと `[stable]` の印が出ない）、B-01（`specdojo-docs-site generate` が利用リポジトリで起動できない）、B-02（`--reference-per-kind` の比べる先が `docs/ja/specdojo/` に固定）、B-03（`--kata` の run に `--limit` が効かない）の 5 件である。","見ていない範囲: `grade apply` の変換と点の計算、前回の指摘の扱い、`catalog validate`・`catalog rewrite-repo-paths`・`catalog scaffold` の中身、文書サイトの `.vitepress/` の実装、`docs-lint` の `translation-structure`・`mermaid`・`d2`、英語版の文書。別の監査の項目にする。","個票の作業内容の行 2（直して、テストと文書をそろえる）は、完了条件が「調べるだけ」のため `open` のまま理由をメモに書いた。","完了条件の仮説は立てていない。個票の完了条件をそのまま基準にした。","開いている登録簿の項目の題と照らし、同じ指摘を扱う項目はなかった。A-09（task worktree で `grade validate` が記録の `path` の違いで全件エラーになる）だけ、PJR-B8M4 と原因の形が似る。","作業用の `tmp/audit-19y8/helps.sh` が残っている。sandbox で削除が承認されなかった。`tmp/` は commit の対象外である。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-19y8-audit-grade-kata-update-spec-conformance.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-19y8-audit-grade-kata-update-spec-conformance.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全カタログ OK。WARN（`based_on` の文書が見つからない、rulebook が宣言しない sample）は今回の変更と無関係"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の `package.json` に script がない","reason":"project リポジトリの `package.json` に `validate:history-links` の script がない。個票に Markdown リンクは書いていない"},{"command":"npm run typecheck","status":"not_applicable","summary":"コードは変更していない","reason":"変更したのは個票の Markdown だけで、`src/`・`tests/`・`tools/` を変えていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

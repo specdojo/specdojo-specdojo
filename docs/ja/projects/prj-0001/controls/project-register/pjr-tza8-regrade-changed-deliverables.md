@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-tza8-regrade-changed-deliverables
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-23T13:10:50Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T08:40:50Z"
+  conclusion: 成果物 276 件と型 126 件を採点し、当たる指摘を 2 回に分けて直した。残る内容の食い違い 38 件は PJR-028X で追う
   depends_on:
     - PJR-V6AS
 ---

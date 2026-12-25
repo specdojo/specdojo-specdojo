@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0s6x-grade-kata-exclude-deprecated
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T00:16:23Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T00:28:38Z"
+  conclusion: 型をまとめて採点するとき、非推奨の文書を対象から外すようにした
   derived_from:
     - PJR-4ZZ7
   commit_type: fix

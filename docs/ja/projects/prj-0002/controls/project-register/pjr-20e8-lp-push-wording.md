@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-20e8-lp-push-wording
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-25T11:58:38Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-25T12:13:42Z"
+  conclusion: LP の push の説明を、承認を得た決まった範囲のブランチに限る内容に日英とも直して公開した
   derived_from:
     - PJR-Z6NM
 ---

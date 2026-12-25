@@ -15,6 +15,8 @@ specdojo:
   due_on: "2027-01-05"
   derived_from:
     - PJR-XRD5
+  depends_on:
+    - PJR-028X
   commit_type: docs
   commit_scope: docs
 ---

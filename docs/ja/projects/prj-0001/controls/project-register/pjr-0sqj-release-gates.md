@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0sqj-release-gates
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T21:59:37Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-25T23:37:56Z"
+  conclusion: 公開スクリプトが develop の ci と Onboarding の成功を先に確かめ、文書サイトの公開と案内先の URL を npm の承認の前に確かめる。check:release は古い翻訳で失敗する。workflow の案 3 件は indie の承認を待つ
   derived_from:
     - PJR-N6Q2
   commit_type: ci

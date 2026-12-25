@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gcw9-routine-busy-skip-lock-steal
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T21:59:12Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-25T23:37:17Z"
+  conclusion: busy で飛ばした回に完了の印を付けず次の回が流すようにし、長い実行のロックが奪われないようにした。状態はほかの実行の記録を消さずに書く
   derived_from:
     - PJR-XAW2
   commit_type: fix

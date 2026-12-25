@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:24:08Z"
   due_on: "2027-01-05"
-  block_reason: "executor reported incomplete: AC-02・AC-04・AC-05 を直接確かめる統合テストを 2 ファイル（5 件）足し、それぞれ単独で 3 回続けて通ることを確かめた。AC-03（複数リポジトリの統合の途中失敗）は既存のテストが確かめているため足していない。調査用の一時ファイル cli:tests/src/register/zz-repro.test.ts の削除に…"
   derived_from:
     - PJR-Y2X4
   commit_type: test

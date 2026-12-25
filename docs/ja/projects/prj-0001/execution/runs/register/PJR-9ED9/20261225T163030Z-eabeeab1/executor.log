@@ -1,0 +1,24 @@
+英語の公開文書と、英語の設定での表示の監査を終え、結果を個票 PJR-9ED9 の対応結果に書きました。変えたのは個票だけです。正本と意味が逆になる訳や、必須・禁止の強さの違いは見つかりませんでした。
+
+コマンドを流した再現はどれも未実施で、手順と見込む結果を個票に書いてあります。
+
+**先に直す価値がある 4 件（重さは中）**
+- **E1**: `test-docs` は要約に使う列を日本語の語だけで見分けます。英語の受入条件の表では、条件でなく種類（`User viewpoint` など）が要約になります。
+- **E2**: 採点で運用・検証の章を見分ける語が日本語だけです。英語の文書では `operations_ratio` が常に 0 になり、指摘が出ません。
+- **J2**: 移行のお知らせ 4 件の題・手順・完了条件が日本語です。設定リファレンスに書かれた仕様ですが、英語の利用者は手順を読めません。
+- **S1（推測）**: executor・reporter などの agent の定義は本文が日本語で、使う言語の指示がありません。英語の設定でも報告が日本語になる可能性があります。
+
+**重さが低いもの**
+- 存在しない章の題を指す参照が 11 か所あります。
+- 画面の文の引用違い、用語集と違う訳、日本語だけの文書へのリンクもあります。
+- 英語の設定の `init` でも、agent の定義と skill は日本語で入ります。
+
+**確かめていない範囲**
+- ガイドとコマンドリファレンスは、大半を機械で突き合わせ、差が出た行を読みました。全行は読んでいません。
+- 文書サイトの表示と、CLI の文の表の一部（grade・catalog など）は未確認です。
+
+作業用の一時ファイルは、削除に承認が要るため `tmp/audit/` に残っています。git の管理外です。
+
+<specdojo_executor_evidence>{"completion_status":"complete","final_message":"個票 PJR-9ED9 の作業内容の表と対応結果を更新した。変更したのは docs/ja/projects/prj-0001/controls/project-register/pjr-9ed9-audit-english-docs-and-output.md だけで、コード・文書・設定・CHANGELOG.md・ほかの個票は変えていない。正本と意味が逆になる訳や、必須・禁止の強さの違いは見つからなかった。確かめた所見 13 件（E1・E2・D1〜D8・J1〜J3）と推測の所見 4 件（S1〜S4）を分けて記載した。未確認の範囲: コマンドを流した再現、文書サイトの表示、grade・catalog・docs・devcontainer・test-docs の文の表の全件照合、型と標準の英訳の本文、機械の検査で拾えない意味の違い。作業用の一時ファイルは削除に承認が要るため tmp/audit/ に残した（git 管理外）。","handoff":["E1（中・コードで確認、再現は未実施）: `src/test-docs/requirements.ts` は要約に使う列を日本語の語だけで見分ける。英語の受入条件の表では `Condition` でなく `Type` の値が要約になる。案: 英語の語を加える。","E2（中・コードで確認、再現は未実施）: `pm-review-viewpoints.yaml` の `operations_headings` が日本語だけで、英語の文書では `operations_ratio` が常に 0 になり指摘が出ない。案: 英語の語を加え、`src/grade/size-metrics.ts` の `DOCUMENT_OPERATIONS_RE` と `REQUIREMENTS_TABLE` も英語に対応させる。","J2（中・雛形と設定リファレンスで確認、再現は未実施）: `templates/notices/*.yaml` 4 件の題・手順・完了条件が日本語で、英語の設定でも `notice list` と `notice apply` に出る。明示した仕様だが、英語の利用者は手順を読めない。案: 英語の文を持たせ `output_locale` で選ぶ。","S1（中・推測、再現は未実施）: executor・reporter・review-executor の定義は本文が日本語で、使う言語の指示が無い。英語の設定でも報告や result が日本語になりうる。案: `output_locale` の言語で書くと 1 文を足す。","D1（低・確認）: `docs/en/specdojo/guides/` の 6 ファイルで、章の題で示す参照 11 か所がリンク先に無い題を指す。一覧は個票の「存在しない題を指す参照の一覧」にある。","D2〜D8（低・確認）: Quick Start の画面の文の引用違い、用語集と違う訳（`deliverables catalog`・`item file`・`separate-repository layout`）、登録簿の `Status` と `State` の割れ、`Review the decision.` の訳、grade リファレンスの指摘の言語の食い違い、日本語だけの文書へのリンク。","J1・J3（低・確認）: 英語の設定の `init` でも agent の定義と skill は日本語で入る（明示した仕様だが README・Quick Start では知らせていない）。coordinator と routine の手で写す例も日本語だけ。","S2〜S4（低・推測、再現は未実施）: skill が案内するパスが `docs/ja/` に固定、日本語の見本と英語の文書の文字数の比較、設定リファレンスの `Other text is still output in Japanese` の説明。","重なり: 文書の訳は PJR-CYHR、CLI の表示の訳は PJR-C0HH と重なる。E1・E2・S3 はこの 2 つの epic の範囲には書かれていない。ほかの開いている項目は題名だけで判断した。","次のアクション: オーケストレーターが個票の「再現の手順」の E1・E2・J1・J2・S1 を流して確かめ、E1・E2・S1、J2・J1、D1〜D8 と S4、S2・S3・J3 の順で起票するかを決める。起票は行っていない。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-9ed9-audit-english-docs-and-output.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-9ed9-audit-english-docs-and-output.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0。rulebook から宣言されていない sample などの WARN が出たが、今回の変更とは関係しない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行したところ script が無くエラーになった。代わりに個票を grep し、Markdown リンクが無いことを確かめた","reason":"このリポジトリの package.json に validate:history-links が定義されていないため"},{"command":"npm run validate:schema:file","status":"not_applicable","summary":"実行していない","reason":"YAML ファイルを変更していないため"}]}</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

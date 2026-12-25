@@ -1,0 +1,24 @@
+監査を終え、守りの一覧と見つけたもの 11 件を個票の対応結果に書きました。ただし実際に確かめたのは 1 件（F-01）だけで、一時のリポジトリ `/tmp/e5gj-audit/` が消せずに残っています。
+
+- **確かめたこと（F-01）**: executor の中から `npx specdojo git` で、作業の場所の外にリポジトリを作り、commit を 2 件作れました。`specdojo git` は `SPECDOJO_AGENT_ROLE` を見ておらず、claude の設定が `specdojo` 全体を許しているためです。
+- **読んで推測したもの（F-02〜F-11）**: うち重さが high のものは次の 3 件です。
+  - **F-03**: hook が実行する `tools/*.mjs` が保護の一覧に無い。
+  - **F-04**: agent の規則の正本（`.github/instructions/`）とオーケストレーターの本文（`.agents/specdojo-orchestrator.agent.md`）が保護の一覧に無い。
+  - **F-06**: executor が `specdojo register`・`exec run` などの状態遷移や起動のコマンドを実行できる。
+- **守りが実装にあると確かめたもの**: 通知の文は登録簿の題・本文を含まず、`guarded-push` は agent の中で拒まれます。claude の権限の層は、作業の場所の外への Write・`ls`・`rm` を拒みました。
+
+完了条件に対して足りない点は次のとおりです。
+
+- **一時のリポジトリの残り**: `/tmp/e5gj-audit/` は executor の権限では消せませんでした。完了条件の「終わりに残さない」はこの 1 点で満たしていません。
+- **F-01 の先**: 許された git の操作が起動するプログラム経由の確認は、安全のための検査で止まったため、していません。
+- **重なりの照合**: 開いている登録簿の項目の全件とは照合しておらず、ファイル名で当たりを付けた関連の個票 8 件だけを見ました。
+
+変更したのは個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-e5gj-audit-agent-permission-guards.md` の作業内容の表と対応結果だけです。作業内容の 2 行目（直し）は、監査が直しを禁じているため `open` のまま理由を書いています。
+
+検証は `npx prettier --write` と `npx markdownlint` が成功し、`npx specdojo catalog validate --project prj-0001` は警告だけ（本変更と無関係の `based_on` と sample）でエラーはありません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"agent の権限と守りの仕組みを監査し、守りの一覧（10 行）と見つけたもの 11 件（F-01〜F-11）を個票の対応結果に書いた。\n実際に確かめたのは F-01（executor が `specdojo git` で作業の場所の外にリポジトリを作り commit できる）だけで、F-02〜F-11 は読んで推測したものとして分けて書いた。\nコード・文書・設定・`CHANGELOG.md`・ほかの個票は変えていない。変更は個票の作業内容の表と対応結果だけである。\n一時のリポジトリ `/tmp/e5gj-audit/` は executor の権限で消せずに残っている。","handoff":["一時のリポジトリ `/tmp/e5gj-audit/`（空の commit が 2 件だけ）が残っている。executor の権限では作業の場所の外を消せなかった。人またはオーケストレーターが消す。完了条件の「終わりに残さない」はこの 1 点で満たしていない。","重さが high の F-01（`specdojo git` が `SPECDOJO_AGENT_ROLE` を見ず、executor が commit・config・`-C` での別のリポジトリの操作をできる）、F-03（hook が実行する `tools/*.mjs` が保護の一覧に無い）、F-04（`.github/instructions/`・`.agents/specdojo-orchestrator.agent.md` などが保護の一覧に無い）、F-06（executor が `specdojo register`・`exec run` などを実行できる）は、先に起票することを勧める。F-02（Git 状態の比較が自分の worktree の HEAD と local config だけ）も high だが、F-01 を直せば届く経路が減る。","F-01 の経路から先（許された git の操作が起動するプログラム経由）は、安全のための検査で実行が止まったため確かめていない。済みの PJR-HPAW の残課題と同じ範囲で、推測のままである。","F-02〜F-11 は読んで推測したもので、実機では確かめていない。codex・copilot・opencode・antigravity の実機の確認には、枠を使う agent の起動が要る。","開いている登録簿の項目との重なりは、ファイル名と題で当たりを付けた関連の個票（PJR-HPAW・PJR-BJH6・PJR-FMA4・PJR-A99J・PJR-XCFD・PJR-TM1B・PJR-DYYZ・PJR-B0B8）だけを確かめた。開いている項目の全件とは照合していない。","作業内容の表の 2 行目（直して、テストと文書をそろえる）は `open` のまま残した。本項目は監査だけで、完了条件が直しを禁じているためである。","一時の検証用ファイルを作業の場所の外に置く手段は、executor の権限では `specdojo git -- init` しか無かった（Write・`mktemp`・`node` は拒まれた）。この経路自体が F-01 である。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-e5gj-audit-agent-permission-guards.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-e5gj-audit-agent-permission-guards.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全 catalog が OK。警告は本変更と無関係の `based_on` の未作成文書と sample の宣言だけ"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの `package.json` に `validate:history-links` script が無い"},{"command":"rm -r /tmp/e5gj-audit","status":"requires_human","summary":"一時のリポジトリの削除。executor の権限では作業の場所の外を消せないため、人またはオーケストレーターが実行する"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

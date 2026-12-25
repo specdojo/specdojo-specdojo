@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-22T22:39:30Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-25T11:58:30Z"
+  conclusion: LP の英語版（/en/）を、日本語版と同じ構成で作り、レビューを経て公開した
   derived_from:
     - prj-0001:PJR-CYHR
 ---

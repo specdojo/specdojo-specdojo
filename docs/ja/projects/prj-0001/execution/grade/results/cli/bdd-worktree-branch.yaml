@@ -4,11 +4,11 @@ document: bdd-worktree-branch
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-worktree-branch.yaml
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 82
-graded_at: "2026-12-24T11:57:16.494Z"
+verdict: pass
+score: 91
+graded_at: "2026-12-24T23:58:34.747Z"
 graded_by: sonnet-review-executor
-content_hash: 6a642b07b8c9e109461a1184778b6265565c5c1cd0107aa7b7085fe8c1496262
+content_hash: fee4110ff61ece4ac8ef9988f0ec92a42759a95d9a6676cb58775a8e60522685
 source_hashes:
   catalog-entry: 479a855e66802f01ac93875ff61207f9f7fabc0b60252ac382ffaa92cff716cf
   deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
@@ -25,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 75
+    score: 100
   consistency:
-    score: 63
+    score: 88
   architecture:
     score: 92
   usability:
     score: 81
   implementation:
-    score: 63
+    score: 88
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,8 +56,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -74,8 +74,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -83,14 +83,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 3
     score: 75
@@ -117,28 +117,14 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 4
-  minor: 7
+  major: 0
+  minor: 8
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-ba-requirements-completeness
-    line: 62
-    anchor: "allowed_values_detailed:"
-    quote: "allowed_values_detailed:"
-    message: >-
-      必須の `branch_kind` に、本文が扱う product リポジトリの `hotfix/＜topic＞`
-      と公開用ブランチ（`preview_branch`）に当たる値がなく、これらのブランチを分類できないため、値と業務上の役割を追加すること。
-    message_ja: >-
-      必須の `branch_kind` に、本文が扱う product リポジトリの `hotfix/＜topic＞`
-      と公開用ブランチ（`preview_branch`）に当たる値がなく、これらのブランチを分類できないため、値と業務上の役割を追加すること。
-    cause:
-      type: document
-  - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 68
+    line: 78
     anchor: "label: task 専用ブランチ（`exec/<task-name>`）。タスク作業ツリーと 1 対 1 で、統合後に片付ける"
     quote: タスク作業ツリーと 1 対 1 で、統合後に片付ける
     message: >-
@@ -151,14 +137,14 @@ findings:
       の統合方式で作業ツリー撤去後も `exec` ブランチを残す仕様となっているため、例外（または対象が project リポジトリ側のブランチであること）を明記して整合させること。
     cause:
       type: document
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-arc-technical-constraints
-    line: 58
+    line: 70
     anchor: >-
-      ブランチの役割。人の承認を得て push してよいのは、project リポジトリでは統合ブランチと機能ブランチ、product リポジトリではこれに `hotfix/<topic>`
-      と、設定で宣言した公開用のブランチ（`preview_branch`）を加えた範囲である。
-    quote: project リポジトリでは統合ブランチと機能ブランチ
+      label: 統合ブランチ（project リポジトリの既定 `project/<id>/develop`、product リポジトリの既定 `develop`）。task の成果を集約し、project
+      リポジトリでは登録簿の直接の記録も集約する
+    quote: 統合ブランチ（project リポジトリの既定
     message: >-
       `src/git/guarded-push.ts` は統合ブランチの名前が `develop` か `project/＜project-id＞/develop` でない場合に push
       を拒否するが、本文は「既定」の名前を示すだけで設定で別名にした統合ブランチも push できると読めるため、この名前の制約を明記すること。
@@ -167,7 +153,7 @@ findings:
       を拒否するが、本文は「既定」の名前を示すだけで設定で別名にした統合ブランチも push できると読めるため、この名前の制約を明記すること。
     cause:
       type: document
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 16
@@ -179,21 +165,7 @@ findings:
     message_ja: 「統合の段で止まった作業ツリーへ別の変更を merge せず、統合後に片付ける」は直後に参照する cdsd-execution の扱いの制約の再掲なので、参照へまとめること。
     cause:
       type: document
-  - id: F005
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 52
-    anchor: "unique: true"
-    quote: "unique: true"
-    message: >-
-      `branch_name` を単独で一意かつキーとしているが、product リポジトリを宣言すると同じ `exec/＜task-name＞` や `develop`
-      が複数のリポジトリに存在するため、リポジトリを識別する項目を加えて複合キーにするか、対象を project リポジトリに限定すること。
-    message_ja: >-
-      `branch_name` を単独で一意かつキーとしているが、product リポジトリを宣言すると同じ `exec/＜task-name＞` や `develop`
-      が複数のリポジトリに存在するため、リポジトリを識別する項目を加えて複合キーにするか、対象を project リポジトリに限定すること。
-    cause:
-      type: document
-  - id: F006
+  - id: F004
     severity: minor
     rule: vp-dev-change-impact
     line: 42
@@ -210,40 +182,30 @@ findings:
       にあるため、変更影響を追えるよう参照先を直すこと。
     cause:
       type: document
-  - id: F007
-    severity: major
+  - id: F005
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 62
-    anchor: "allowed_values_detailed:"
-    quote: "allowed_values_detailed:"
-    message: ブランチの種類と push 範囲の定義が実装と食い違い、業務定義と検証ルールを確認する完了条件（DC-001・DC-004）を満たせないため、実装に合わせて直すこと。
-    message_ja: ブランチの種類と push 範囲の定義が実装と食い違い、業務定義と検証ルールを確認する完了条件（DC-001・DC-004）を満たせないため、実装に合わせて直すこと。
+    line: 78
+    anchor: "label: task 専用ブランチ（`exec/<task-name>`）。タスク作業ツリーと 1 対 1 で、統合後に片付ける"
+    quote: タスク作業ツリーと 1 対 1 で、統合後に片付ける
+    message: "`exec` ブランチの片付けに `branch-only` の例外がなく、DC-001 の定義の正確さと DC-004 の制約の確認に残る課題があるため、例外を明記すること。"
+    message_ja: "`exec` ブランチの片付けに `branch-only` の例外がなく、DC-001 の定義の正確さと DC-004 の制約の確認に残る課題があるため、例外を明記すること。"
     cause:
       type: document
-  - id: F008
+  - id: F006
     severity: minor
     rule: vp-qe-verifiability
-    line: 78
+    line: 88
     anchor: product リポジトリの `develop`・`feature/<topic>`・`hotfix/<topic>` と公開用のブランチの名前には入らないため、そのリポジトリを宣言した project から判断する。
     quote: そのリポジトリを宣言した project から判断する
     message: 複数の project が同じ product リポジトリを宣言すると、`develop` などの必須項目 `project_id` が一つに決まらず合否を判定できないため、その場合の扱いを定めること。
     message_ja: 複数の project が同じ product リポジトリを宣言すると、`develop` などの必須項目 `project_id` が一つに決まらず合否を判定できないため、その場合の扱いを定めること。
     cause:
       type: document
-  - id: F009
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 62
-    anchor: "allowed_values_detailed:"
-    quote: "allowed_values_detailed:"
-    message: push 範囲の説明にある `hotfix/＜topic＞` と公開用ブランチが `branch_kind` の許容値から抜けており、説明と列挙が一致しないため、許容値を追加すること。
-    message_ja: push 範囲の説明にある `hotfix/＜topic＞` と公開用ブランチが `branch_kind` の許容値から抜けており、説明と列挙が一致しないため、許容値を追加すること。
-    cause:
-      type: document
-  - id: F010
+  - id: F007
     severity: minor
     rule: vp-ux-readability
-    line: 70
+    line: 80
     anchor: >-
       label: 同期ブランチ（既定 `project/<id>/sync/register`・`sync/exec-events`・`sync/routine`・`sync/routine-reports`。後の 3 つも
       `project/<id>/` の下に置く）。登録簿、実行イベント、定期処理の実行機会の印（lease）、日次報告を端末間で共有する。lease のブランチだけは統合ブランチへ統合しない
@@ -252,7 +214,7 @@ findings:
     message_ja: "`sync` のラベルに4本のブランチ名、省略表記の補足、用途、統合の例外が詰め込まれ、どの用途がどのブランチか読み取りにくいため、ブランチと用途の対応が分かる形に整理すること。"
     cause:
       type: document
-  - id: F011
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 15
@@ -270,18 +232,18 @@ findings:
       type: document
 previous_findings:
   shown: 11
-  restated: 5
+  restated: 7
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-001:
-      - BA
-    DC-003:
-      - ARC
-    DC-004:
-      - QE
-    DC-005:
-      - DEV
   detail_ref: bdd-worktree-branch-grade-criteria
+evidence_baseline:
+  recorded_at: "2026-12-24T23:58:34.747Z"
+  method: grade
+  run_id: regrade-1225-d3
+  by: sonnet-review-executor
+  content_hash: fee4110ff61ece4ac8ef9988f0ec92a42759a95d9a6676cb58775a8e60522685
+  refs:
+    - path: cli:src/exec/worktree.ts
+      hash: 95840f32184ef957e2868b86ee5f935c0b5544c97f3312540af4f5d1dec721ac

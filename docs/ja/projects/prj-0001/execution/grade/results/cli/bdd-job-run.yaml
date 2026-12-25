@@ -4,11 +4,11 @@ document: bdd-job-run
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-job-run.yaml
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 84
-graded_at: "2026-12-24T11:55:12.533Z"
+verdict: pass
+score: 91
+graded_at: "2026-12-24T23:58:50.229Z"
 graded_by: sonnet-review-executor
-content_hash: b52a63bf2c738fb704cfa81c56304555f7a2427cf4a7d49564e7aad2dababbe3
+content_hash: 8b33f491055ba14ade05260cdd670fe2297a7295252d8a111bae223aed06bac7
 source_hashes:
   catalog-entry: 8cb4c238c781b2da464a85131c297e9c29917c2825b8d9d015a5514baae7ea3b
   deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
@@ -27,15 +27,15 @@ categories:
   business:
     score: 88
   consistency:
-    score: 63
+    score: 88
   architecture:
     score: 92
   usability:
     score: 88
   implementation:
-    score: 75
+    score: 100
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -74,8 +74,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -83,14 +83,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -117,16 +117,16 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 8
+  major: 0
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-ba-requirements-completeness
-    line: 29
-    anchor: "fields:"
-    quote: "fields:"
+    line: 13
+    anchor: 入力を変えて繰り返し実行する作業の単位の定義（Job Definition）。入力の定義、生成する task、同じ作業を二重に行わないための冪等性キーの規則、反復位置を引き継ぐ checkpoint の規則を持つ。
+    quote: 入力を変えて繰り返し実行する作業の単位の定義（Job Definition）
     message: 注釈を付けるフィールドの選定理由が説明から判断できず、`repo` などを省いた理由も分からないため、rulebook の本文要件に沿って各エンティティの説明に何を基準に項目を選んだかを記してください。
     message_ja: 注釈を付けるフィールドの選定理由が説明から判断できず、`repo` などを省いた理由も分からないため、rulebook の本文要件に沿って各エンティティの説明に何を基準に項目を選んだかを記してください。
     cause:
@@ -147,15 +147,29 @@ findings:
       type: document
   - id: F003
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 57
+    anchor: Run の記録（`job-run.json`）は plan・result と同じ run のディレクトリに置く。置き場は [[sld-specdojo|保管場所一覧（SpecDojo）]] に従う。
+    quote: plan・result と同じ run のディレクトリに置く
+    message: >-
+      本書は Run の記録を plan・result と同じ run のディレクトリに置くとだけ述べていますが、stsd-job-run の「3. 状態の判定」と src/job/noop.ts
+      では処理不要の記録を端末の状態ディレクトリへ移して Git で共有しないため、この例外を追記してください。
+    message_ja: >-
+      本書は Run の記録を plan・result と同じ run のディレクトリに置くとだけ述べていますが、stsd-job-run の「3. 状態の判定」と src/job/noop.ts
+      では処理不要の記録を端末の状態ディレクトリへ移して Git で共有しないため、この例外を追記してください。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-technical-constraints
-    line: 47
-    anchor: "physical_name: checkpoint"
-    quote: "physical_name: checkpoint"
+    line: 49
+    anchor: Run が終わったときに次の Run へ引き継ぐ値と、引き継ぎを進める結果（`advance_on`。成功と処理不要から選び、既定は両方）。失敗・部分成功では進めない。
+    quote: Run が終わったときに次の Run へ引き継ぐ値と
     message: checkpoint は記録したときの対象リポジトリ（`repo`）に結び付き、別のリポジトリを対象にした Job では使用を拒否するという構成制約がないため、この制約を checkpoint の説明に追記してください。
     message_ja: checkpoint は記録したときの対象リポジトリ（`repo`）に結び付き、別のリポジトリを対象にした Job では使用を拒否するという構成制約がないため、この制約を checkpoint の説明に追記してください。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 58
@@ -165,28 +179,12 @@ findings:
     message_ja: 前提条件で見送ると Run を作らないことは生成タスクの説明に、状態の意味・遷移の参照先は Job 定義の説明に既にあるため、この行は削るか一方にまとめてください。
     cause:
       type: document
-  - id: F005
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 119
-    anchor: checkpoint を進めた Run の記録から作り直せる派生情報であり、Run の記録と食い違えば Run の記録を正とする。
-    quote: checkpoint を進めた Run の記録から作り直せる派生情報
-    message: >-
-      引き継ぎ状態は Run の記録に加えて checkpoint seed（`job checkpoint seed` の記録）からも作られるのに、Run の記録だけから作り直せて Run
-      を正とすると読めるため、この説明どおりに実装すると seed が失われます。seed を生成元に含め、Run と seed の優先順位（時刻の新しい方を採る）と `last_run_id` に seed の ID
-      が入る場合を記してください。
-    message_ja: >-
-      引き継ぎ状態は Run の記録に加えて checkpoint seed（`job checkpoint seed` の記録）からも作られるのに、Run の記録だけから作り直せて Run
-      を正とすると読めるため、この説明どおりに実装すると seed が失われます。seed を生成元に含め、Run と seed の優先順位（時刻の新しい方を採る）と `last_run_id` に seed の ID
-      が入る場合を記してください。
-    cause:
-      type: document
   - id: F006
     severity: minor
     rule: vp-qe-done-criteria
     line: 54
     anchor: Job Definition から作った 1 回の実行（Run）と、その試行の記録。重複実行の防止、反復位置の引き継ぎ、実行結果の監査に使う。完了済みの同じ Run は変更しない。
-    quote: 完了済みの同じ Run は変更しない。
+    quote: 実行結果の監査に使う。完了済みの同じ Run は変更しない。
     message: >-
       DC-001 が求める業務的定義の正確性について、完了済み Run
       を一律に変更禁止とする説明では、完了後にも更新するレビュー記録を含むエンティティの扱いを正確に表せません。実行結果の再作成禁止と、レビュー記録の更新可能範囲を明記してください。
@@ -196,20 +194,6 @@ findings:
     cause:
       type: document
   - id: F007
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 129
-    anchor: "description: Job 識別子ごとの、直近の checkpoint・それを作った Run・更新日時。成功または処理不要で終わり checkpoint を持つ Run のうち、最も新しいものを採る。"
-    quote: 最も新しいものを採る。
-    message: >-
-      DC-001 が求める正確性を満たしておらず、直近の checkpoint を Run からだけ採ると定義していますが、実装は checkpoint seed の方が新しければ seed を採ります。seed
-      を含む定義に直してください。
-    message_ja: >-
-      DC-001 が求める正確性を満たしておらず、直近の checkpoint を Run からだけ採ると定義していますが、実装は checkpoint seed の方が新しければ seed を採ります。seed
-      を含む定義に直してください。
-    cause:
-      type: document
-  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 113
@@ -223,26 +207,12 @@ findings:
       値のうちどれが受け入れに当たるか（例：`complete`・`complete-with-findings`）を明記するか正本参照先を示し、辞書とスキーマから統合可否を判定できるようにしてください。
     cause:
       type: document
-  - id: F009
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 119
-    anchor: checkpoint を進めた Run の記録から作り直せる派生情報であり、Run の記録と食い違えば Run の記録を正とする。
-    quote: Run の記録と食い違えば Run の記録を正とする。
-    message: >-
-      引き継ぎ状態の生成元から checkpoint seed が抜けており、「Run の記録と食い違えば Run の記録を正とする」が、seed を Run より新しければ優先する src/job/job.ts の
-      deriveJobState と矛盾します。seed の扱いを追記してください。
-    message_ja: >-
-      引き継ぎ状態の生成元から checkpoint seed が抜けており、「Run の記録と食い違えば Run の記録を正とする」が、seed を Run より新しければ優先する src/job/job.ts の
-      deriveJobState と矛盾します。seed の扱いを追記してください。
-    cause:
-      type: document
-  - id: F010
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 41
     anchor: コマンドの作業は、対象がなければ Run を作らずに見送る前提条件（precondition）を持てる。
-    quote: 見送る前提条件（precondition）を持てる。
+    quote: 見送る前提条件（precondition）を持てる
     message: >-
       用語集 `gl-execution.yaml`（`tm-job-precondition`: 「ジョブ事前判定」、`tm-job-idempotency-key`: 「ジョブ冪等キー」）および
       `stsd-job-run.md`（「事前判定」「冪等キー」）と比べ、本書では「前提条件」（41・56 行目）と「冪等性キー」（13・42・45・55・66・67
@@ -253,39 +223,37 @@ findings:
       行目）を用いているため、用語集の表記へ揃えるか対応関係を明示してください。
     cause:
       type: document
-  - id: F011
+  - id: F009
     severity: minor
     rule: vp-ops-operability
     line: 119
-    anchor: checkpoint を進めた Run の記録から作り直せる派生情報であり、Run の記録と食い違えば Run の記録を正とする。
-    quote: 作り直せる派生情報
-    message: 引き継ぎ状態を復旧・再生成するときに必要な入力として checkpoint seed の記録が示されていないため、運用担当が Run の記録だけで復旧できると誤解しないように追記してください。
-    message_ja: 引き継ぎ状態を復旧・再生成するときに必要な入力として checkpoint seed の記録が示されていないため、運用担当が Run の記録だけで復旧できると誤解しないように追記してください。
+    anchor: >-
+      checkpoint を進めた Run の記録と、人が `job checkpoint seed` で記録した checkpoint の
+      seed（`execution/jobs/seeds/`）から作り直せる派生情報であり、食い違えば Run と seed の記録を正とする。
+    quote: checkpoint を進めた Run の記録と、人が
+    message: 引き継ぎ状態の作り直しに使う Run の記録のうち、処理不要の記録は端末の状態ディレクトリにあって Git で共有されないため、別の端末では同じ状態を復旧できない場合があることを追記してください。
+    message_ja: 引き継ぎ状態の作り直しに使う Run の記録のうち、処理不要の記録は端末の状態ディレクトリにあって Git で共有されないため、別の端末では同じ状態を復旧できない場合があることを追記してください。
     cause:
       type: document
 previous_findings:
-  shown: 4
-  restated: 4
+  shown: 11
+  restated: 7
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 3
   total: 5
   unsatisfied:
     DC-001:
       - BA
-    DC-003:
-      - ARC
     DC-004:
       - QE
-    DC-005:
-      - DEV
   detail_ref: bdd-job-run-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-21T22:18:20.753Z"
+  recorded_at: "2026-12-24T23:58:50.229Z"
   method: grade
-  run_id: deliv-r5-1222
-  by: sol-review-executor
-  content_hash: b52a63bf2c738fb704cfa81c56304555f7a2427cf4a7d49564e7aad2dababbe3
+  run_id: regrade-1225-d3
+  by: sonnet-review-executor
+  content_hash: 8b33f491055ba14ade05260cdd670fe2297a7295252d8a111bae223aed06bac7
   refs:
     - path: cli:src/job/job.ts
-      hash: 3850c72a831ad47888491c5b5a607c15420542e482b82d500c818e1489f01f81
+      hash: a9af67d4c60b4a8c15d46b6b32c94e2caacfae35c7bbb8d305835b779a1b6daf

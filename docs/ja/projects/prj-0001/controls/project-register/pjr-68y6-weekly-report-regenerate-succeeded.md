@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-24T23:20:05Z"
+  completed_at: "2026-12-25T22:11:22Z"
+  conclusion: 案 B。作り直しの機能は作らず、誤りは同じファイルを手で訂正し、理由を書く。
   derived_from:
     - PJR-MFS4
 ---

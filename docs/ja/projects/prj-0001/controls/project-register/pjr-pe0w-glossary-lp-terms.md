@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-pe0w-glossary-lp-terms
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-12-25T11:52:56Z"
+  completed_at: "2026-12-25T21:54:55Z"
+  conclusion: 用語 4 語を用語集に足した。indie の指摘で、継続的仕様工学の定義（正本の「SpecDojo の考え方」と用語集）に要求と要件を加えた
   derived_from:
     - prj-0002:PJR-Z6NM
 ---

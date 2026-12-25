@@ -5,26 +5,250 @@
   "stage": {
     "role": "executor",
     "actor": "opus-executor",
-    "status": "rate_limited",
-    "started_at": "2026-12-25T16:41:27.061Z",
-    "completed_at": "2026-12-25T16:41:30.997Z",
-    "exit_code": 1,
+    "status": "succeeded",
+    "started_at": "2026-12-25T18:47:13.168Z",
+    "completed_at": "2026-12-25T18:51:45.110Z",
+    "exit_code": 0,
     "attempts": 1
   },
-  "changes": [],
-  "attempt_changes": [],
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-9t1p-task-completion-acceptance-check.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/product/050-business-acceptance-criteria/bac-task-completion.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-9t1p-task-completion-acceptance-check.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/product/050-business-acceptance-criteria/bac-task-completion.md",
+      "status": "M"
+    }
+  ],
   "diff_summary": {
-    "files_changed": 0,
-    "summary": ".../PJR-9T1P/20261225T163802Z-43576f81/pipeline-state.json     | 10 +++++-----\n 1 file changed, 5 insertions(+), 5 deletions(-)"
+    "files_changed": 2,
+    "summary": ".../pjr-9t1p-task-completion-acceptance-check.md   | 52 ++++++++++++++++++----\n .../20261225T163802Z-43576f81/pipeline-state.json  | 20 +++------\n 2 files changed, 50 insertions(+), 22 deletions(-)\n[cli]\n.../bac-task-completion.md                         | 36 +++++++++++-----------\n 1 file changed, 18 insertions(+), 18 deletions(-)"
   },
-  "validations": [],
-  "final_message": "You've hit your 5-hour limit · resets 3:40am (Asia/Tokyo)",
-  "block_reason": "executor rate limit reached",
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-9t1p-task-completion-acceptance-check.md ../cli/docs/ja/product/050-business-acceptance-criteria/bac-task-completion.md",
+      "status": "passed",
+      "summary": "変更した 2 ファイルを整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-9t1p-task-completion-acceptance-check.md ../cli/docs/ja/product/050-business-acceptance-criteria/bac-task-completion.md",
+      "status": "passed",
+      "summary": "指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "エラーなし。警告は未作成の成果物と、rulebook から宣言されていない sample についてで、今回の変更とは関係しない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "実行したが script がなかった",
+      "reason": "プロジェクトリポジトリの package.json に validate:history-links script がない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 1 ファイル、警告 0 件"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 1 ファイル、警告 0 件",
+      "content_fingerprint": "dc7fe3fa22d5c4bd4a66546f2c2a3a28a65900c36ade2e6031e02840f0fe90b8"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-9t1p-task-completion-acceptance-check\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: waiting\n  priority: medium\n  difficulty: medium\n  owner: QE\n  registered_at: \"2026-12-24T23:20:24Z\"\n  block_reason: executor rate limit reached\n  derived_from:\n    - PJR-MFS4\n---\n\n# PJR-9T1P タスク完了の「確認待ち」の受入条件を実装・設計と照合する\n\n## 1\n… output omitted …\n08 |\n\n### 5.3. 残ること\n\n- 登録の候補を起票したら、\\[\\[bac-task-completion]] の留保の追跡先を、起票した項目に差し替える。差し替えずに本項目を close すると、追跡先が完了した項目になる。\n- 完了条件の設計の充足（DC-003）は、候補の扱いが決まるまで満たしたと扱わない。\n\n## 6. 関連ドキュメント\n\n- 影響先: \\[\\[bac-task-completion]]\n- 根拠: \\[\\[bps-deliverable-evaluation]]、\\[\\[bps-task-completion]]、\\[\\[stsd-task-execution]]、\\[\\[stsd-register-entry]]、\\[\\[specdojo:review-guide]]\n- 後続: \\[\\[prj-0001:pjr-mjc2-task-completion-representative-trial]]、\\[\\[prj-0001:pjr-my8z-decision-material-progress-and-acceptance]]"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: bac-task-completion\n  type: requirement\n  status: ready\n  rulebook: specdojo:bac-rulebook\n  based_on:\n    - bps-deliverable-evaluation\n    - bps-task-completion\n    - prj-0001:prj-success-criteria-and-acceptance-criteria\n---\n\n# 業務受入条件（タスクの評価と完了）\n\n## 1. 概要\n\n成果物の editor から独立した品質評価を完了判断に利用し、今回のタスクの成果の完了可否を判断し、決定と完了を記録できることを確認する。判断根拠と未充足事項を残すことで、別の参加者が判断と改善作業を引き継げるようにする。\n\n- 利用場面・対象範囲: 成果物または評価コン\n… output omitted …\nり試行済みの証明ではない。業務受入実施の前に対象を固定する必要がある | 業務受入の試行の前に、代表課題、期待価値、試行成果と確認者を決める | \\[\\[prj-0001:pjr-mjc2-task-completion-representative-trial\\|PJR-MJC2]] |\n| 留保: 費用・作業時間の上限 | 完了判断の記録を、プロジェクト全体の費用・負荷の合格証跡には代用できない | 試行前に成功基準と受入条件の手順で承認する。値を本書で補わない | 同上 |\n| 留保: 設計の対応表で「一部不足」「不足」の条件（BAC-02・03・05〜09） | 業務シナリオがそろっても、不足を解消するか受け入れる判断をするまで、完了条件の設計の充足（DC-003）は満たしたと扱わない | 業務受入の試行の前に、不足ごとに実装・設計を直すか、運用で補うかを決める | \\[\\[prj-0001:pjr-9t1p-task-completion-acceptance-check\\|PJR-9T1P]] の対応結果の登録の候補。起票したら、その項目に差し替える |",
+      "content_fingerprint": "dc7fe3fa22d5c4bd4a66546f2c2a3a28a65900c36ade2e6031e02840f0fe90b8"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1063 file(s), 197 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 3 passed, 0 error, 0 未検査\n  flowchart: 155 passed, 0 error, 0 未検査\n  graph: 10 passed, 0 error, 0 未検査\n  sequenceDiagram: 4 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "content_fingerprint": "dc7fe3fa22d5c4bd4a66546f2c2a3a28a65900c36ade2e6031e02840f0fe90b8"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1063 file(s), 78 diagram(s), 78 passed, 0 error",
+      "content_fingerprint": "dc7fe3fa22d5c4bd4a66546f2c2a3a28a65900c36ade2e6031e02840f0fe90b8"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.21.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.21.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "content_fingerprint": "dc7fe3fa22d5c4bd4a66546f2c2a3a28a65900c36ade2e6031e02840f0fe90b8"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "確認待ちが残っていた BAC-02〜09 を cli の実装・テスト・設計と照合し、`cli:docs/ja/product/050-business-acceptance-criteria/bac-task-completion.md` の対応表・留保と PJR-9T1P の個票を更新した。BAC-04 は満たす、BAC-02・03・05・06・07・09 は一部不足、BAC-08 は不足。実装は直さず、登録の候補 7 件を個票の対応結果に挙げた。確認した成果物はこの 2 ファイルで、照合は記述を読んで行い、テストの実行と実際のタスクでの試行はしていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "登録の候補 1（decision、BAC-05・BAC-06）: review の verdict が `incomplete` のときも、確定用の result が差し戻しのときも、完了を記録できる。止めるか後の人の確定に任せるかと、再計画要求を Plan へ渡す方法を決める。",
+    "登録の候補 2（issue、BAC-02、BAC-07 の C-07）: review の前の鮮度の判断が `content_hash` だけを見る。依存先・Kata の変化でも評価し直し、review の手順の鮮度の確認にも Kata の変化を加える。",
+    "登録の候補 3（issue、BAC-07 の C-08）: review 中の変更の検出が review の担当の確認に頼る。完了を記録する前に runner が対象の内容を確かめ直す。",
+    "登録の候補 4（decision、BAC-08）: 評価者が editor と同じ主体かを照合する処理がない。先に「同じ主体」の範囲（同じ agent 名、同じモデル、同じ起動のどれか）を決める。",
+    "登録の候補 5（todo、BAC-03）: 評価不能の記録に停止範囲・補完担当の欄がない。完了条件の定義がない成果物を評価不能にするかも決める。",
+    "登録の候補 6（decision、BAC-09）: 完了の判断者・記録者が PO・PM の権限を持つかを照合しない。人が行うタスクを agent の名前で完了にできる。照合するかを決める。",
+    "登録の候補 7（todo、BAC-01〜04・BAC-08）: `cdsd-execution` に評価結果のデータストアがない。評価結果のデータの設計を書く。",
+    "候補を起票したら、`bac-task-completion` の留保の追跡先を起票した項目に差し替える。差し替えずに PJR-9T1P を close すると、追跡先が完了した項目になる。",
+    "作業用の `tmp/update-9t1p.mjs` は削除のコマンドが許可されず、コメント 1 行にして残した。commit の対象外で、削除してよい。"
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-9T1P/20261225T163802Z-43576f81/executor.log",
-      "bytes": 369,
+      "bytes": 5260,
       "truncated": false
     }
   ]

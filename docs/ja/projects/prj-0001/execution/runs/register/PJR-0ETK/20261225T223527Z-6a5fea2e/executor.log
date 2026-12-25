@@ -1,0 +1,30 @@
+対応を終えました。`SPECDOJO_AGENT_ROLE` がある環境では、CLI は読み取りと検査だけを通し、`specdojo git` も読み取りだけを通します。変えた範囲の単体テストは通過しましたが、型検査・lint・全件のテストは親の検証待ちです。
+
+## 変更内容
+
+- **入口のガード**: `cli:src/shared/agent-role.ts` に通すコマンドの一覧と判定を置き、`cli:src/commands/cli-program.ts` で全コマンドの action の前に確かめます。一覧に無いコマンドは終了コード 1 で拒みます。
+- **`specdojo git`**: `cli:src/git/git.ts` に `agentGitRefusal` を足しました。書き込みができるコマンド、`-C`・`-c`・`--config-env`・`--git-dir`・`--work-tree`・`--namespace`・`--bare`、`--output`、`grep -O` を、Git を起動する前に拒みます。
+- **拒む文**: agent の環境であることと、commit・状態遷移・push は runner が行うことを書きます。
+- **テスト**: `cli:tests/src/commands/agent-role-guard.test.ts` を新設し、`cli:tests/src/git/git.test.ts` に拒む場合と通す場合を足しました。目印が無いときに全コマンドが拒まれないことも確かめています。
+- **テストの setup**: `cli:tests/setup/git-environment.ts` で目印を消し、executor がテストを流しても fixture の CLI が拒まれないようにしました。
+- **文書**: `cli:docs/ja/specdojo/references/command-reference-orchestrator.md` に、agent の環境での `git` の扱いと「executor・reporter の環境で通すコマンド」の節を足しました。英語版も同じ内容に直し、翻訳元のハッシュと日付を更新しています。
+- **個票**: 作業内容の表と対応結果（洗い出しの一覧、選んだ理由、CHANGELOG に書く事項、残課題）を記入しました。
+
+## 判断した点
+
+- **既定で拒む形**にしました。新しいコマンドを一覧に足し忘れても、agent から使えないだけで穴にはなりません。
+- **通すもの**は、読み取りと検査、plan の共通規約と hook が流す生成物の作り直し（`catalog build`・`register build`・`exec refresh`・`index build`）、runner が agent を起動する `agent launch` です。
+- **拒むもの**は `--dry-run` を付けても拒みます。`exec plan` も拒む側です。
+- **`git` の `branch`・`tag`・`config`・`stash` など**は、読み取りの使い方もありますが、同じ名前で書き込めるため拒みます。
+
+## 検証
+
+- 変えた範囲の単体テストは、1 回目（guard・`tests/src/git`・command-stability・command-shape）が 229 件、文書を直した後（guard・`git.test.ts`・`tests/src/docs`）が 316 件通過しました。
+- 個票と cli の 8 ファイルに `npx prettier --write` を流しました。cli 側は変更なしで、翻訳元のハッシュは一致したままです。個票の `npx markdownlint` も通過しました。
+- 実物の CLI を目印付きで起動する確かめは、sandbox で止まり実行できませんでした。同じ経路は `createProgram()` を通すテストで確かめています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"SPECDOJO_AGENT_ROLE がある環境で、CLI の入口が通す一覧に無いコマンドを拒み、specdojo git が読み取りだけを通すようにした。拒む場合と通す場合のテスト、コマンドリファレンス（日英、翻訳元ハッシュ更新）、個票の対応結果を記入した。変えた範囲の単体テストは通過し、型検査・lint・全件のテストは親の検証で確かめる。","handoff":["CHANGELOG に書く事項（区分: Changed）: executor・reporter の環境（`SPECDOJO_AGENT_ROLE` がある環境）では、CLI は読み取りと検査のコマンドだけを通し、登録簿の起票と状態遷移、exec の実行と記帳、設定の書き出し、push などを入口で拒むようにした。`specdojo git` は同じ環境で読み取りだけを通し、書き込みのコマンドと `-C`・`-c`・`--git-dir`・`--work-tree` などの指定を拒む。人とオーケストレーターの操作は変わらない。","保護された設定の変更は要らない。executor の権限設定（`.specdojo/claude/settings.edit.json` の `Bash(specdojo *)` の許可）はそのままで、拒否は CLI が行う。","選んだ形: 新しいコマンドは既定で拒む（通す一覧 `agentAllowedCommands` は `cli:src/shared/agent-role.ts`）。足し忘れても穴にならず、害は読み取りのコマンドが agent から使えないことだけ。拒むコマンドは `--dry-run` 付きでも拒み、`exec plan` も拒む側にした。","通すコマンド: 読み取りと検査のほか、plan の共通規約と hook が流す `catalog build`・`register build`・`exec refresh`・`index build`、`build` とその子（`yaml-pages build`・`dashboard build`）、runner が agent の環境を付けて起動する `agent launch`。洗い出しの一覧は個票の対応結果「agent の環境で使われているコマンドの洗い出し」にある。","`cli:tests/setup/git-environment.ts` で `SPECDOJO_AGENT_ROLE` を消すようにした。executor がテストを流しても fixture の CLI が拒まれないようにするためで、目印を使うテストは自分で設定する。","残課題: この入口は誤った呼び出しを止めるもので認証ではない。`env -u SPECDOJO_AGENT_ROLE` で目印を消す呼び出しと、`specdojo` を通さない `git commit` は止めない（後者は runner の Git の状態の検査が検知する）。目印を消す呼び出しを権限設定で拒むかは PJR-E5GJ の残りとして判断が要る。","`cli/tmp/` に作業用のファイル（`dump-tree.ts`・`tree.txt`）が残っている。sandbox で削除を実行できなかった。commit の対象外で、消してよい。","実物の CLI を `SPECDOJO_AGENT_ROLE` 付きで起動する確かめ（例: `SPECDOJO_AGENT_ROLE=executor npx specdojo register close --id PJR-0000` が終了コード 1 で拒まれること）は sandbox で実行できなかった。同じ経路は `createProgram()` を通す単体テストで確かめている。"],"validations":[{"command":"npm --prefix <repo:cli> run test:unit -- tests/src/commands/agent-role-guard.test.ts tests/src/git tests/src/shared/command-stability.test.ts tests/src/shared/command-shape.test.ts","status":"passed","summary":"5 ファイル 229 件通過"},{"command":"npm --prefix <repo:cli> run test:unit -- tests/src/commands/agent-role-guard.test.ts tests/src/git/git.test.ts tests/src/docs","status":"passed","summary":"文書を直した後に 15 ファイル 316 件通過"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-0etk-agent-cli-role-guard.md cli:src/shared/agent-role.ts cli:src/git/git.ts cli:src/commands/cli-program.ts cli:tests/src/commands/agent-role-guard.test.ts cli:tests/src/git/git.test.ts cli:tests/setup/git-environment.ts cli:docs/ja/specdojo/references/command-reference-orchestrator.md cli:docs/en/specdojo/references/command-reference-orchestrator.md","status":"passed","summary":"個票だけ整形され、cli の 8 ファイルは変更なし。日本語版の sha256 は英語版の `source_hash` と一致"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-0etk-agent-cli-role-guard.md","status":"passed","summary":"指摘なし"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変えたが script が無い","reason":"project リポジトリの package.json に `validate:history-links` script が無い"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"成果物のカタログにかかわる変更なし","reason":"`docs/ja/projects/` 配下の変更は登録簿の個票 1 件だけで、カタログの定義と成果物を変えていない"},{"command":"SPECDOJO_AGENT_ROLE=executor npx specdojo register close --id PJR-0000","status":"requires_human","summary":"実物の CLI が agent の環境で終了コード 1 と拒む文を返すことの確かめ。sandbox では承認が要るコマンドとして止まり実行できなかった"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

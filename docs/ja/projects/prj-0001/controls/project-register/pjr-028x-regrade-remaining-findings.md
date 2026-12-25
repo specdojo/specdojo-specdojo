@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-028x-regrade-remaining-findings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T04:41:47Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T11:40:19Z"
+  conclusion: 38 件を本文・実装・正本と照らし、直せる 32 件を直した。判断が要る 4 件のうち 3 件は PJR-ZKHB で直し、bds-sample の 1 件は indie に伺う
   derived_from:
     - PJR-TZA8
   commit_type: docs

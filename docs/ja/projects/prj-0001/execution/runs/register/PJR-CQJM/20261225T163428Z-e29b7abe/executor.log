@@ -1,0 +1,32 @@
+作業は終わりました。`cli` のテスト 4 件を直し、補助と単体テストを足して、個票に原因・検証・遅いテストの案を書きました。ただし、負荷による時間切れ（統合テストを 3 本同時に流したとき）はテストの側では直しておらず、worker の上限の判断を申し送りにしています。
+
+## 直したもの
+
+- **branch-check（`sync-branches.integration.test.ts`）**: stderr への書き込みの総数を 1 回と決めていたのが原因と推定しました。git のやり直しの告知を除いた残りが、外部 project の警告 1 件だけであることを中身で比べる形に変えました。
+- **統括のテスト（`grant`・`move`・`plan` の統合テスト）**: 計画の日付を実時計の UTC の今日にしていたため、UTC の 0 時（日本時間の 9 時）をまたぐと落ちます。いまが 12 時台になるタイムゾーンを fixture に使う補助（`tests/helpers/midday-time-zone.ts`）を足し、暦日の境目を遠ざけました。記録された失敗はなく、コードの読みで見つけたものです。
+
+## 直していないもの
+
+- **`register-branch-refresh.integration.test.ts` の 1 件**: 統合テスト全件を 3 本同時に流すと、30 秒で時間切れになります（3 本同時の 6 回のうち 4 回）。単独（約 126 秒）と 2 本同時では通ります。
+- **もとの原因**: `vitest.integration.config.ts` に worker の上限がなく、1 本で CPU の数（16）の worker を使います。PJR-FSSB・PJR-8B9E の時間切れも同じ負荷によるものです。
+- **判断をお願いしたい点**: 上限を足すと単独の所要時間が延びるため、値は親の検証の所要時間と合わせて決める必要があります。上限の延長で隠すことはしていません。
+
+## 確かめたこと
+
+- 直したテストを含む統合テスト全件（143 ファイル・1202 件）を計 9 回流し、直したテストは 9 回続けて通りました。
+- 足した単体テスト（26 件）は通りました。
+- 単体・統合とも、ファイル内の順番を入れ替えて流しても全件通りました。
+- 変更したファイルは `prettier --check` を通りました。
+
+## 確かめられていないこと
+
+- branch-check の 2 回目の stderr の文は記録になく、直す前の検証のまま負荷 70 で 240 回流しても再現しませんでした。原因は推定です。
+- `lint:ts`・`typecheck` は親の検証に任せています。
+- `cli` の作業ツリーの `git status` は、executor の権限では確かめられませんでした。
+- 遅いテストを短くする案のうち、worker の上限のほかは効果を測っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli のテスト 4 件（sync-branches の branch-check、coordinator の grant・move・plan）を直し、補助 tests/helpers/midday-time-zone.ts と単体テストを足した。個票に原因・検証・遅いテストの上位と案を書いた。確かめたもの: 直したテストを含む統合テスト全件を 9 回（直したテストは 9 回続けて通過）、足した単体テスト 26 件、順番を入れ替えた単体・統合の全件、prettier。確かめていないもの: lint:ts と typecheck（親の検証に任せた）、cli の作業ツリーの git status（executor の権限では実行できない）、branch-check の原因の再現（推定のまま）。統合テストを 3 本同時に流すと register-branch-refresh の 1 件が 30 秒で時間切れになるが、テストの側では直さず、worker の上限の判断を申し送りにした。src・CHANGELOG.md・保護された設定は変えていない。","handoff":["判断の依頼: `vitest.integration.config.ts` に worker の上限がなく、`npm run test:integration` は 1 本で CPU の数（16）の worker を使う（`npm test` と単体は 2）。統合テスト全件は単独で約 126 秒、2 本同時で約 250 秒、3 本同時で約 400 秒かかり、3 本同時では `tests/src/register/register-branch-refresh.integration.test.ts` の「merges back into develop with branch-merge without changes outside the bookkeeping」が 30 秒で時間切れになる（6 回のうち 4 回）。PJR-FSSB（2026-12-16）と PJR-8B9E（2026-12-24）の時間切れも同じ負荷によるもの。上限（`VITEST_MAX_WORKERS` で変えられる既定値）を足す案を個票に書いた。単独の所要時間が延びるため値は親の検証の所要時間と合わせて決める必要があり、`tests/repo/vitest-config.test.ts` の期待も合わせる。今回は変えていない。","_ASSUMPTION_: 上の時間切れはテストの側では直していない。上限の延長は完了条件に反し、テストの側に削れる手順がないため。親の検証は `parent_validation_concurrency: 1` で 1 本ずつ流れるので、起きるのは親の検証のほかに全件のテストが流れたときと考えた。","未確認: `sync-branches.integration.test.ts` の branch-check が PJR-D78F の親の検証で落ちたときの 2 回目の stderr の文は記録にない。直す前の検証のまま負荷 70 で 240 回流しても再現しなかった。原因（git のやり直しの告知 `gitRetryNotice` が stderr に出た）は推定。再発したときは、直した検証が余分な出力の文を失敗の内容に出す。","コードの読みで見つけて直した点: coordinator の `grant`・`move`・`plan` の統合テストは、計画の日付を実時計の UTC の今日にし `register_date_timezone` も UTC だったため、起票から付与までに UTC の 0 時（日本時間の 9 時）をまたぐと落ちる。記録された失敗はない。","遅いテストを短くする案（fixture の使い回し、`tsx` の子プロセスの起動回数を減らす、`translations.test.ts` の読み込みをまとめる）は個票の対応結果に書いた。効果は測っていない。進めるときは別の項目として起票する。","`cli` の `lint:ts`・`typecheck` は executor からは流していない（作業場所から `cli` の設定で ESLint を流せなかった）。親の検証の結果を確かめてほしい。","`cli` の `tmp/cqjm/` に計測用の JSON レポートが残っている（commit の対象外）。"],"validations":[{"command":"npm --prefix <repo:cli> run test:unit -- tests/helpers/midday-time-zone.test.ts","status":"passed","summary":"足した単体テスト 1 ファイル・26 件が通った"},{"command":"npm --prefix <repo:cli> run test:integration -- tests/src/coordinator tests/src/register/sync-branches.integration.test.ts","status":"passed","summary":"直したテストを含む 5 ファイル・25 件が通った"},{"command":"npx prettier --check (changed cli test files and the ticket)","status":"passed","summary":"変更した cli のテスト 6 ファイルと個票が Prettier の書式に合っている"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"出力は OK と WARN の行だけで、エラーの行はなかった（終了コードは確かめていない）"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project リポジトリに script がない","reason":"project リポジトリの package.json に validate:history-links の script がなく、実行すると Missing script になる"},{"command":"npm run validate:schema:file","status":"not_applicable","summary":"YAML を変更していない","reason":"変更したファイルに *.yaml・*.yml がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

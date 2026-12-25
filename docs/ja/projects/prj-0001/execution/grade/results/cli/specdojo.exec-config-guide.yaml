@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/exec-config-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 86
-graded_at: "2026-12-25T12:42:43.798Z"
+score: 87
+graded_at: "2026-12-25T19:46:29.618Z"
 graded_by: sonnet-review-executor
-content_hash: 7067b0afb40b4af5059feab717d7dfdcbe0aeffe02150a69646cd939ee3e8bc9
+content_hash: f6390fb2a4ba539765eaf2fb308100259d520051abe21f9c8a8247b51392aeeb
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 7e418240148b4739ea2bdeec8262c5804336cc86e94df9bcdf18a497bd80f90f
@@ -22,7 +22,7 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 94
   planning:
     score: 100
   business:
@@ -32,9 +32,9 @@ categories:
   architecture:
     score: 83
   usability:
-    score: 69
+    score: 75
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 94
 viewpoints:
@@ -72,14 +72,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 2
     score: 50
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -105,8 +105,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-release-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
+  major: 1
   minor: 16
   note: 0
 findings:
@@ -145,7 +145,7 @@ findings:
       fallback があれば、`--on-rate-limit` の値とは独立して代替 agent へ1回だけ切り替えます。fallback が無い場合は通常の agent 失敗として停止します。接続エラーでは同じ agent の
       `wait` は行いません。切替原因は pipeline state・executor evidence・result に記録されます。文言は provider
       ごとに異なるため、`providers.<provider>.connection_error_detection` へ置くことを推奨します。
-    quote: と同じ終了コード・出力パターンの仕組みで検出します
+    quote: "`rate_limit_detection` と同じ終了コード・出力パターンの仕組みで検出します"
     message: 検出シグナルの `stderr_requires_nonzero_exit`（既定 true で、終了コードが 0 のときは `stderr_patterns` を数えない）の説明がなく、出力パターンが効く条件を判断できない。
     message_ja: 検出シグナルの `stderr_requires_nonzero_exit`（既定 true で、終了コードが 0 のときは `stderr_patterns` を数えない）の説明がなく、出力パターンが効く条件を判断できない。
     cause:
@@ -155,11 +155,10 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 922
     anchor: >-
-      `specdojo init --exec` と `config scaffold` が配布する agent の名簿と定義は、実体と別名の 2 段構成です（0.4.0 から）。実体は model
-      の系統と役割で名付け、provider・`model`・役割を持ちます。従来の名前は `aliases` で実体を指す別名として残します。claude と opencode の agent
-      の定義は役割（executor・review executor・reporter）ごとの 1 ファイルで `model` を持たず、`command_params.by_mode` で mode から定義を選び、model
-      は実体の `model` を `--model {model}` で渡します。
-    quote: 配布する agent の名簿と定義は、実体と別名の 2 段構成です
+      `specdojo init --exec` と `config scaffold` が配布する agent の名簿は、0.4.0 から「エージェントの定義」に示した実体と別名の 2
+      段構成です。従来の名前は別名として残します。claude と opencode の agent の定義は、役割（executor・review executor・reporter）ごとの 1 ファイルで `model`
+      を持ちません。定義の選び方と model の渡し方は「provider ごとの設定」を参照してください。
+    quote: agent の名簿は、0.4.0 から「エージェントの定義」に示した実体と別名の 2 段構成です
     message: >-
       `config scaffold` が配る copilot の名簿スニペット（`templates/copilot/agent-members-snippet.yaml`）は
       `copilot-edit-agent`・`copilot-review-agent` だけで、別名も reporter もないため、「配布する名簿は実体と別名の 2 段構成」という記述と食い違う。
@@ -169,39 +168,13 @@ findings:
     cause:
       type: document
   - id: F004
-    severity: major
-    rule: vp-arc-conciseness
-    line: 922
-    anchor: >-
-      `specdojo init --exec` と `config scaffold` が配布する agent の名簿と定義は、実体と別名の 2 段構成です（0.4.0 から）。実体は model
-      の系統と役割で名付け、provider・`model`・役割を持ちます。従来の名前は `aliases` で実体を指す別名として残します。claude と opencode の agent
-      の定義は役割（executor・review executor・reporter）ごとの 1 ファイルで `model` を持たず、`command_params.by_mode` で mode から定義を選び、model
-      は実体の `model` を `--model {model}` で渡します。
-    quote: 実体は model の系統と役割で名付け、provider・`model`・役割を持ちます
-    message: 実体と別名の 2 段構成と命名規則を「エージェントの定義」で説明した後、この節と移行手順で言い直しているため、差分（provider 別の実体一覧と移行手順）だけを残して参照にする。
-    message_ja: 実体と別名の 2 段構成と命名規則を「エージェントの定義」で説明した後、この節と移行手順で言い直しているため、差分（provider 別の実体一覧と移行手順）だけを残して参照にする。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 971
-    anchor: >-
-      1. member ごとに、使っている model の系統と役割から実体の名前を決め（`claude-expert-executor` が opus なら `opus-executor`）、`nickname`
-      を実体の名前へ変え、`model`（版を含む ID）を加えます。同じ系統を既定でない provider から使う場合は `copilot-opus-executor` のように provider 名を前に付けます。
-    quote: 同じ系統を既定でない provider から使う場合は
-    message: 実体の命名と provider 名を前に付ける規則は「エージェントの定義」の再掲なので、参照に置き換える。
-    message_ja: 実体の命名と provider 名を前に付ける規則は「エージェントの定義」の再掲なので、参照に置き換える。
-    cause:
-      type: document
-  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 1047
     anchor: >-
       Codex の project-local rule は役割共通であり、同じリポジトリのオーケストレーターだけを例外にできません。Codex は全 agent の `gh` 全面拒否を維持します。Claude と
       OpenCode はオーケストレーター専用設定を持てるため読み取りだけを許可し、pipeline executor・reporter は全 `gh` を拒否します。
-    quote: Codex は全 agent の `gh` 全面拒否を維持します
+    quote: Codex の project-local rule は役割共通であり
     message: >-
       Codex の `gh` 全面拒否と Claude・OpenCode のオーケストレーターの読み取り許可は、同じ節の Codex・OpenCode
       の説明の言い直しなので、「同じリポジトリのオーケストレーターだけを例外にできない」という差分だけを残す。
@@ -210,12 +183,25 @@ findings:
       の説明の言い直しなので、「同じリポジトリのオーケストレーターだけを例外にできない」という差分だけを残す。
     cause:
       type: document
-  - id: F007
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 922
+    anchor: >-
+      `specdojo init --exec` と `config scaffold` が配布する agent の名簿は、0.4.0 から「エージェントの定義」に示した実体と別名の 2
+      段構成です。従来の名前は別名として残します。claude と opencode の agent の定義は、役割（executor・review executor・reporter）ごとの 1 ファイルで `model`
+      を持ちません。定義の選び方と model の渡し方は「provider ごとの設定」を参照してください。
+    quote: claude と opencode の agent の定義は、役割（executor・review executor・reporter）
+    message: claude と opencode の agent の定義が役割ごとの 1 ファイルで `model` を持たないことは「provider ごとの設定」の再掲で、直後に同章を参照しているため、この 1 文は削れる。
+    message_ja: claude と opencode の agent の定義が役割ごとの 1 ファイルで `model` を持たないことは「provider ごとの設定」の再掲で、直後に同章を参照しているため、この 1 文は削れる。
+    cause:
+      type: document
+  - id: F006
     severity: major
     rule: vp-arc-single-responsibility
     line: 772
     anchor: "### 6.3. evidence とログの引き渡し方針"
-    quote: evidence とログの引き渡し方針
+    quote: "### 6.3. evidence とログの引き渡し方針"
     message: >-
       「evidence とログの引き渡し方針」以下は実行結果の判定・停止・再開の挙動で、設定とは独立して参照・更新されるため、exec
       運用ガイドか別の文書へ分けて参照にする（分割時は、判定表を指す本文内の参照と運用ガイドのリンクを更新する）。
@@ -224,7 +210,7 @@ findings:
       運用ガイドか別の文書へ分けて参照にする（分割時は、判定表を指す本文内の参照と運用ガイドのリンクを更新する）。
     cause:
       type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-arc-single-responsibility
     line: 1127
@@ -237,18 +223,24 @@ findings:
     message_ja: Git 環境変数の除去、Vitest の setup、AST 検査は開発者向けの内部実装で、設定の運用者の判断に寄与しないため、設計文書へ移す。
     cause:
       type: document
+  - id: F008
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 242
+    anchor: "action: try_next"
+    quote: "action: try_next"
+    message: "`rate_limit_policy.on_critical.action` は実装が実行時に参照せず `retry` だけを使うのに、その説明がないため、値を変えれば挙動が変わると誤解する。"
+    message_ja: "`rate_limit_policy.on_critical.action` は実装が実行時に参照せず `retry` だけを使うのに、その説明がないため、値を変えれば挙動が変わると誤解する。"
+    cause:
+      type: document
   - id: F009
     severity: minor
     rule: vp-qe-done-criteria
-    line: 922
-    anchor: >-
-      `specdojo init --exec` と `config scaffold` が配布する agent の名簿と定義は、実体と別名の 2 段構成です（0.4.0 から）。実体は model
-      の系統と役割で名付け、provider・`model`・役割を持ちます。従来の名前は `aliases` で実体を指す別名として残します。claude と opencode の agent
-      の定義は役割（executor・review executor・reporter）ごとの 1 ファイルで `model` を持たず、`command_params.by_mode` で mode から定義を選び、model
-      は実体の `model` を `--model {model}` で渡します。
-    quote: 従来の名前は `aliases` で実体を指す別名として残します
-    message: 名簿の構成と命名規則の言い直しが残り、「同じ説明を 2 か所に持たず、正本への参照にしていること」という完了条件を満たしていない。
-    message_ja: 名簿の構成と命名規則の言い直しが残り、「同じ説明を 2 か所に持たず、正本への参照にしていること」という完了条件を満たしていない。
+    line: 772
+    anchor: "### 6.3. evidence とログの引き渡し方針"
+    quote: "### 6.3. evidence とログの引き渡し方針"
+    message: 設定の責務を超える挙動の章、実装との食い違い、検出条件の説明不足、重複が残り、完了条件 DC-001〜DC-004 を満たしていない。
+    message_ja: 設定の責務を超える挙動の章、実装との食い違い、検出条件の説明不足、重複が残り、完了条件 DC-001〜DC-004 を満たしていない。
     cause:
       type: document
   - id: F010
@@ -258,7 +250,7 @@ findings:
     anchor: >-
       `.specdojo/exec-defaults.yaml` には、全トラック共通の実行ポリシーを定義します。executor の sandbox 外で親 runner に実行させる固定検証は
       `pipeline.parent_validations` に許可リスト ID だけを指定します。別リポジトリ構成では、ID と実行するリポジトリの組（`{ id, repo }`）も指定できます。
-    quote: に許可リスト ID だけを指定します
+    quote: "`pipeline.parent_validations` に許可リスト ID だけを指定します"
     message: 親検証に「許可リスト ID だけを指定します」とあるが、後の節では `repo`・`paths`・`parallel`・`related` を持つ要素を指定できるため、記述をそろえる。
     message_ja: 親検証に「許可リスト ID だけを指定します」とあるが、後の節では `repo`・`paths`・`parallel`・`related` を持つ要素を指定できるため、記述をそろえる。
     cause:
@@ -330,7 +322,7 @@ findings:
     rule: vp-ux-user-flow
     line: 253
     anchor: "### 5.1. project ごとの親検証の追加と除外"
-    quote: project ごとの親検証の追加と除外
+    quote: "### 5.1. project ごとの親検証の追加と除外"
     message: 親検証とは何か、どの ID があるかを説明する「親検証の設定」より前に追加と除外の節があるため、順序を入れ替える。
     message_ja: 親検証とは何か、どの ID があるかを説明する「親検証の設定」より前に追加と除外の節があるため、順序を入れ替える。
     cause:
@@ -350,22 +342,6 @@ findings:
       type: document
   - id: F017
     severity: minor
-    rule: vp-ops-release-readiness
-    line: 1214
-    anchor: >-
-      利用条件と移行は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]、権限の制約と実機確認は
-      [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] を参照してください。
-    quote: 権限の制約と実機確認は [[sysd-antigravity-agent-settings
-    message: >-
-      `sysd-antigravity-agent-settings` は `docs/ja/product/` の `status: draft` の文書で、`package.json` の `files`
-      に含まれず利用者は辿れないため、配布対象の文書への参照に置き換えるか必要な内容を本文に書く。
-    message_ja: >-
-      `sysd-antigravity-agent-settings` は `docs/ja/product/` の `status: draft` の文書で、`package.json` の `files`
-      に含まれず利用者は辿れないため、配布対象の文書への参照に置き換えるか必要な内容を本文に書く。
-    cause:
-      type: document
-  - id: F018
-    severity: minor
     rule: vp-ops-agent-boundary
     line: 1137
     anchor: >-
@@ -380,13 +356,15 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 20
-  restated: 15
+  shown: 18
+  restated: 14
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 0
   total: 4
   unsatisfied:
+    DC-001:
+      - ARC
     DC-002:
       - QE
     DC-003:
@@ -395,8 +373,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:exec-config-guide-grade-criteria
 size_metrics:
-  characters: 70179
-  previous_characters: 70077
+  characters: 70113
+  previous_characters: 70179
   growth_ratio: 1
   operations_characters: 10391
   operations_ratio: 0.15

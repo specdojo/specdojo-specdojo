@@ -4,11 +4,11 @@ document: cdfd-overview
 path: ../specdojo-cli/docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-25T12:38:46.073Z"
+verdict: pass
+score: 90
+graded_at: "2026-12-25T19:41:14.139Z"
 graded_by: sonnet-review-executor
-content_hash: a8ae07a92e5356dd8c9d91024bcaca330e044274ac842d29505fb8e4185cf406
+content_hash: fb5c843040f1cebbe19573974d25e9f46325cbcbec53176884c6bd692db28d9e
 source_hashes:
   catalog-entry: 9980a72c6697855a479e22c08513a9796b08d40a428326047ce2d08d141a3142
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -27,7 +27,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 88
   usability:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -83,8 +83,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -117,8 +117,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 12
+  major: 0
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -134,30 +134,20 @@ findings:
     cause:
       type: document
   - id: F002
-    severity: major
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 679
-    anchor: 'orchestrator <- config: "運転設定" { class: read_flow }'
-    quote: 'orchestrator <- config: "運転設定" { class: read_flow }'
+    line: 314
+    anchor: 'project_config -> register: "構成案・判断・検証結果・再開要求" { class: flow_project-config }'
+    quote: 'project_config -> register: "構成案・判断・検証結果・再開要求"'
     message: >-
-      cdfd-orchestrator の「データストア」と図は Orchestrator が Kata / kata の運転手順（agent 向けの skill）を直接読むと定めていますが、全体概要の 5.3
-      の図と説明文は稼働構成・登録簿・実行記録の読み書きしか示していないため、Kata からの読み取り線を足してください。
+      cdfd-project-config の図は検証（verify）から実行サイクルへの「再開要求」と、セットアップ記録から register
+      系への「最初の起票の案内」を定めていますが、全体概要の図には登録簿への記録線しかなくこの2つの区分間の線がないため、足してください。
     message_ja: >-
-      cdfd-orchestrator の「データストア」と図は Orchestrator が Kata / kata の運転手順（agent 向けの skill）を直接読むと定めていますが、全体概要の 5.3
-      の図と説明文は稼働構成・登録簿・実行記録の読み書きしか示していないため、Kata からの読み取り線を足してください。
+      cdfd-project-config の図は検証（verify）から実行サイクルへの「再開要求」と、セットアップ記録から register
+      系への「最初の起票の案内」を定めていますが、全体概要の図には登録簿への記録線しかなくこの2つの区分間の線がないため、足してください。
     cause:
       type: document
   - id: F003
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 505
-    anchor: 'schedule_sys <- config: "稼働構成" { class: read_flow }'
-    quote: 'schedule_sys <- config: "稼働構成" { class: read_flow }'
-    message: cdfd-schedule の「データストア」は P-09-02 が定期実行定義を読むと定めていますが、全体概要の図に定期実行定義から schedule 系への読み取り線がありません。
-    message_ja: cdfd-schedule の「データストア」は P-09-02 が定期実行定義を読むと定めていますが、全体概要の図に定期実行定義から schedule 系への読み取り線がありません。
-    cause:
-      type: document
-  - id: F004
     severity: minor
     rule: vp-arc-technical-constraints
     line: 111
@@ -167,34 +157,22 @@ findings:
     message_ja: 「系統の関係を描く方式」を採用する宣言が 5 章冒頭にも凡例にもなく、宣言がなければプロセスグループ方式とする規則では区分と詳細化先の構成方針を読み違えるため、方式を明記してください。
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 698
+    line: 700
     anchor: >-
-      各区分の内部はプロセスグループ別 CDFD で、各系統の流れはユースケース別 CDFD でプロセス領域の単位に詳細化し、入口・引き渡し・終了のイベントとデータストアの読み書きを定める。状態の定義と遷移は詳細 CDFD
-      でも再定義せず、STSD に従う状態定義を正本とする。
-    quote: 状態の定義と遷移は詳細 CDFD でも再定義せず
-    message: 状態の定義と遷移を STSD に委ねる判断は「適用範囲」の対象外にあるため、この文は削れます。
-    message_ja: 状態の定義と遷移を STSD に委ねる判断は「適用範囲」の対象外にあるため、この文は削れます。
-    cause:
-      type: document
-  - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 694
-    anchor: >-
-      Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・実行記録を直接読み書きして PDCA
+      Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿を直接読み書きし、Kata の運転の手順（agent 向けの skill）と実行記録を読んで PDCA
       を進める関係を示す。稼働構成への承認済構成の書き込みは、人の承認を条件に稼働構成管理（`P-12`）の作業を代行するものである。
     quote: 稼働構成への承認済構成の書き込みは、人の承認を条件に
     message: P-12 の代行と人の承認の条件は P-12 の業務目的と図の線のラベルで示されているため、図の下の 2 文目は削れます。
     message_ja: P-12 の代行と人の承認の条件は P-12 の業務目的と図の線のラベルで示されているため、図の下の 2 文目は削れます。
     cause:
       type: document
-  - id: F007
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 861
+    line: 867
     anchor: >-
       ノード形状・線種・スタイルの記法は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]]、詳細図は [[specdojo:cdfd-d2-sequence-rulebook|D2
       シーケンス図記法ルール]] に従う。
@@ -203,14 +181,39 @@ findings:
     message_ja: D2 記法ルールへの参照は「凡例」章の冒頭と重複するため、シーケンス図記法ルールへの参照を冒頭へまとめてこの段落を削れます。
     cause:
       type: document
-  - id: F008
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
-    line: 852
+    line: 858
     anchor: "| 物理保管 | 大角丸四角形（`style.border-radius: 20`） | `physical_store`（`#c8e6c9` / `#2e7d32`） | 🏬 |"
     quote: "| 物理保管 | 大角丸四角形"
     message: 物理保管、業務のまとまり、物の流れ、見直しは本プロダクトの CDFD の図で使われていないため、凡例の図の物理保管ノードと物の流れの線、表の該当行を削れます。
     message_ja: 物理保管、業務のまとまり、物の流れ、見直しは本プロダクトの CDFD の図で使われていないため、凡例の図の物理保管ノードと物の流れの線、表の該当行を削れます。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 531
+    anchor: >-
+      プロジェクト構成の構築・管理が整えた稼働構成と Kata、各系統が定めたカタログ・戦略・定期実行・ジョブの定義を、実行サイクルが使う流れを示す。schedule
+      系は、進捗報告に定期実行の予定を載せるために定期実行定義を読む。文書の廃棄は、保管庫へ移した文書のカタログの項目を移動先へ直す。
+    quote: schedule 系は、進捗報告に定期実行の予定を載せるために
+    message: 図の下の説明の 2・3 文目は「定期実行の予定」と「移動先の path」の線のラベルをなぞっているため、1 文目だけに絞れます。
+    message_ja: 図の下の説明の 2・3 文目は「定期実行の予定」と「移動先の path」の線のラベルをなぞっているため、1 文目だけに絞れます。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 107
+    anchor: >-
+      端末ローカル状態領域は Git の共通ディレクトリからリポジトリを識別し、同一端末の linked worktree 間で共有する。絶対パスの `XDG_STATE_HOME`、未設定時は `~/.local/state`
+      の下の `specdojo/<リポジトリ識別子>/` に置く。定義は承認された変更で、状態と履歴は実行のたびに更新する。所在の確認と復旧上の制約は [[cdfd-routine|routine 系（プロセスグループ別）]] 第
+      4 章・第 8 章を参照する。
+    quote: 定義は承認された変更で、状態と履歴は実行のたびに更新する。
+    message: 端末ローカル状態領域の段落は、定義と状態の更新契機がこの章冒頭の区分の説明と重なり、共有の仕組みは参照先の cdfd-routine が扱うため、所在の 1 文と参照に絞れます。
+    message_ja: 端末ローカル状態領域の段落は、定義と状態の更新契機がこの章冒頭の区分の説明と重なり、共有の仕組みは参照先の cdfd-routine が扱うため、所在の 1 文と参照に絞れます。
     cause:
       type: document
   - id: F009
@@ -219,42 +222,32 @@ findings:
     line: 1
     anchor: "# 概念データフロー図（全体概要）: SpecDojo"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.62 倍（21,456 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.64 倍（21,668 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
       2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.62 倍（21,456 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.64 倍（21,668 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
       2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F010
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 679
-    anchor: 'orchestrator <- config: "運転設定" { class: read_flow }'
-    quote: 'orchestrator <- config: "運転設定" { class: read_flow }'
-    message: Orchestrator による Kata の参照と schedule 系による定期実行定義の参照が図になく、完了条件の「データストアの流れが表と図で確認できる」を満たしていません。
-    message_ja: Orchestrator による Kata の参照と schedule 系による定期実行定義の参照が図になく、完了条件の「データストアの流れが表と図で確認できる」を満たしていません。
-    cause:
-      type: document
-  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 834
+    line: 840
     anchor: 'process_node -> master_store: "参照・更新" { class: flow_register }'
     quote: 'process_node -> master_store: "参照・更新"'
     message: 凡例の見本はストアへの線だけを「参照・更新」としてグループ色で描き、図で多用するデータストアから読む線（read_flow）の見本がないため、読み取り線の意味と向きを見本で確認できません。
     message_ja: 凡例の見本はストアへの線だけを「参照・更新」としてグループ色で描き、図で多用するデータストアから読む線（read_flow）の見本がないため、読み取り線の意味と向きを見本で確認できません。
     cause:
       type: document
-  - id: F012
+  - id: F011
     severity: minor
     rule: vp-ux-readability
     line: 13
     anchor: "- 承認・主要判断・公開可否は人間が責任を持ち、AI Agent は記録・提案・実行・評価を支援する（稼働構成変更の承認と非推奨化判断を含む）；参照・検証などの補助操作は独立領域にしない。"
-    quote: 承認・主要判断・公開可否は人間が責任を持ち
+    quote: （稼働構成変更の承認と非推奨化判断を含む）；参照・検証などの補助操作
     message: 1 項目に責任分担、括弧内の補足、「；」でつないだ補助操作の扱いが混在しているため、責任分担と補助操作の扱いを別の項目に分けてください。
     message_ja: 1 項目に責任分担、括弧内の補足、「；」でつないだ補助操作の扱いが混在しているため、責任分担と補助操作の扱いを別の項目に分けてください。
     cause:
       type: document
-  - id: F013
+  - id: F012
     severity: minor
     rule: vp-ux-user-flow
     line: 343
@@ -266,7 +259,7 @@ findings:
     message_ja: 3 つの図の直後に共通凡例の参照、使用する線種、担当から直接受け取る入力の省略の注記がなく、線の色と太さの意味を末尾の凡例章まで自力で探す必要があります。
     cause:
       type: document
-  - id: F014
+  - id: F013
     severity: minor
     rule: vp-ux-language-consistency
     line: 295
@@ -281,31 +274,28 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 14
-  restated: 11
+  shown: 13
+  restated: 9
   dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 4
   total: 4
-  unsatisfied:
-    DC-001:
-      - BA
   detail_ref: cdfd-overview-grade-criteria
 size_metrics:
-  characters: 21456
+  characters: 21668
   sample: specdojo:cdfd-overview-sample
   sample_characters: 13227
-  sample_ratio: 1.62
-  previous_characters: 20475
-  growth_ratio: 1.05
+  sample_ratio: 1.64
+  previous_characters: 21456
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0
 evidence_baseline:
-  recorded_at: "2026-12-24T11:48:03.941Z"
+  recorded_at: "2026-12-25T19:41:14.139Z"
   method: grade
-  run_id: regrade-1224d-00
+  run_id: regrade-1226-del
   by: sonnet-review-executor
-  content_hash: 276a54369983b930bf83f0b37d218eb02d8deaf0bbbfc6d110ee92531cc10a58
+  content_hash: fb5c843040f1cebbe19573974d25e9f46325cbcbec53176884c6bd692db28d9e
   refs:
     - path: cli:src/specdojo.ts
       hash: e4c4943d733070741835d5caec62637b813fa734fc4bd4964a3856c3c608af03

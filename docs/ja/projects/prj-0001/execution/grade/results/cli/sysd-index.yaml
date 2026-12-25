@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 89
-graded_at: "2026-12-25T12:42:32.288Z"
+graded_at: "2026-12-25T19:45:01.304Z"
 graded_by: sonnet-review-executor
-content_hash: 918903c6d5b4b58f3d59a092d3dcc5555aa32946ba6eb8bbc5979673c0d855b3
+content_hash: ed8067ed506038f0375caf12fe96a3e1b17336fb610a05a2fa57ddf44f76045d
 source_hashes:
   catalog-entry: 12db07bb179d631f46877932c02a350246df77336f73b664bf4292a40d3cc77a
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -21,9 +21,9 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
-    score: 92
+    score: 75
   business:
     score: 83
   consistency:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -47,14 +47,14 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 3
     score: 75
   vp-pm-control-reporting:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-business-value:
     level: 4
     score: 100
@@ -86,8 +86,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -101,8 +101,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-release-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -118,23 +118,50 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 16
+  minor: 15
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-pm-dependency-risk
-    line: 135
+    rule: vp-pm-plan-feasibility
+    line: 130
     anchor: >-
       | 監視・通知の採用範囲                                                                 | 常駐 APM
-      は非該当としているが、通知先・閾値・一次対応の承認済み設計は未整備。無通知で運用可能とは判断しない。現行方式（実行証跡・失敗記録・Grade・保護ガード）を留保付きで採用している（運用方針・手順の整備まで）                                                            
+      は非該当としているが、通知先・閾値・一次対応の承認済み設計は未整備。無通知で運用可能とは判断しない。現行方式（実行証跡・失敗記録・Grade・保護ガード）を留保付きで採用している（運用方針・手順の整備まで）               
       | 失敗記録と運用上の検知要件を照合し、監視・通知を追加するかを決める。決定後に設定正本と運用導線を更新する            |
-    quote: 通知先・閾値・一次対応の承認済み設計は未整備
+    quote: 失敗記録と運用上の検知要件を照合し
+    message: 監視・通知の採否は「決める」とするだけで判断の時機や契機がなく、後続作業の順序付けや進捗確認に使えないため、判断タイミング（運用開始前など）を示す必要がある。
+    message_ja: 監視・通知の採否は「決める」とするだけで判断の時機や契機がなく、後続作業の順序付けや進捗確認に使えないため、判断タイミング（運用開始前など）を示す必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 130
+    anchor: >-
+      | 監視・通知の採用範囲                                                                 | 常駐 APM
+      は非該当としているが、通知先・閾値・一次対応の承認済み設計は未整備。無通知で運用可能とは判断しない。現行方式（実行証跡・失敗記録・Grade・保護ガード）を留保付きで採用している（運用方針・手順の整備まで）               
+      | 失敗記録と運用上の検知要件を照合し、監視・通知を追加するかを決める。決定後に設定正本と運用導線を更新する            |
+    quote: 監視・通知の採用範囲
     message: 監視・通知の未整備を留保して採用しているのに、追跡先の PJR ID や関連論点（sysd-critical-flows の CF-U05 など）への参照がなく、後続作業への接続を追えない。
     message_ja: 監視・通知の未整備を留保して採用しているのに、追跡先の PJR ID や関連論点（sysd-critical-flows の CF-U05 など）への参照がなく、後続作業への接続を追えない。
     cause:
       type: document
-  - id: F002
+  - id: F003
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 129
+    anchor: >-
+      | 非機能要件一覧（`nfr-index`）                                                        |
+      未作成（[[prj-0001:dct-non-functional-requirements\|非機能要件カタログ]] 参照）。目標値（SLO 等）が未分冊のため、実装原則は
+      [[sysd-cross-cutting-policy\|横断ルール]] を参照する。非機能要件は後回しとする方針により留保とする    | `nfr-index`
+      整備後に本書からリンクし、[[sysd-critical-flows\|重要フロー]] の監視閾値・タイムアウト設定と接続する    |
+    quote: 非機能要件は後回しとする方針により留保とする
+    message: 非機能要件を後回しにする「方針」を留保の根拠にしているが、その決定記録や登録簿項目への参照がなく、決定事項と未決事項を分けて追えない。
+    message_ja: 非機能要件を後回しにする「方針」を留保の根拠にしているが、その決定記録や登録簿項目への参照がなく、決定事項と未決事項を分けて追えない。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-ba-requirements-completeness
     line: 22
@@ -142,12 +169,12 @@ findings:
       対象範囲は、SpecDojo CLI 本体（`src/`）、JSON Schema
       群（`docs/specdojo/schemas/v1/`、`docs/ja/specdojo/schemas/v1/`）、静的ドキュメントサイト生成（`packages/docs-site/`）、VS Code
       拡張（別リポジトリ）、外部 AI エージェント実行基盤、Git / worktree 統合、および反復ジョブ（Job）・定期処理（Routine）・継続品質評価（Grade）である。
-    quote: 対象範囲は、SpecDojo CLI 本体（`src/`）
+    quote: 対象範囲は、SpecDojo CLI 本体
     message: 対象範囲だけが列挙され、本索引が扱わない対象外がないため、載っていない領域が対象外なのか記載漏れなのかを判定できない。
     message_ja: 対象範囲だけが列挙され、本索引が扱わない対象外がないため、載っていない領域が対象外なのか記載漏れなのかを判定できない。
     cause:
       type: document
-  - id: F003
+  - id: F005
     severity: minor
     rule: vp-ba-stakeholder-clarity
     line: 3
@@ -160,60 +187,92 @@ findings:
     message_ja: 索引を使う人（開発担当、引継ぎを受けた担当、運用担当など）が示されず、誰のどの調査を助けるかが「担当交代時の調査」からの推測になる。
     cause:
       type: document
-  - id: F004
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 48
+    anchor: >-
+      SpecDojo はローカル CLI と Git リポジトリ上のファイル群で動作するため、常駐 HTTP API サーバー、外部メッセージブローカー、RDBMS
+      を持たない。標準的なシステム設計領域（OpenAPI、AsyncAPI、DB migration、Observability 等）における非該当理由と代替の正本を含め、全領域の SSOT
+      を以下に示す。OpenAPI・AsyncAPI・RDBMS を非該当とする範囲は 2026-11-15 に確定した。変えるときは本表・スキーマ・検証経路を更新する。「更新責任」の列は「更新・確認の責務区分」の区分の名前で書く。
+    quote: OpenAPI・AsyncAPI・RDBMS を非該当とする範囲は 2026-11-15 に確定した
+    message: 非該当の範囲と確定日の記述は各行の「非該当」の説明と重なる経緯であり、削っても利用判断は失われない。
+    message_ja: 非該当の範囲と確定日の記述は各行の「非該当」の説明と重なる経緯であり、削っても利用判断は失われない。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 63
+    anchor: >-
+      | プロジェクト計画・実行制御定義                  |
+      カタログ・スケジュール戦略・登録簿・人のメンバーとロール・レビュー観点の定義                                                                                                                                                                
+      |
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-*.yaml`、`schedule/sch-defaults.yaml`、`schedule/sch-strategy-*.yaml`、`controls/project-register/pjr-*.md`、`controls/project-register/events/pjr-*.yaml`、`030-project-management/pm-members.yaml`、`030-project-management/pm-roles.yaml`、`030-project-management/pm-review-viewpoints.yaml`
+      | 更新・計画管理                                                         | Ready 判定・CPM
+      計算（`src/exec/schedule/cpm.ts`）の入力元。カタログは `catalog validate`、スケジュールは `exec validate` で検証。計画の正本の
+      `sch-track-*.yaml`・`sch-milestones.yaml` は戦略とカタログから生成し、タスクの状態は持たない（状態は `execution/exec/events/`）。旧来の
+      `timeline/tml-index.yaml` は、残っている project
+      を読むための互換用（`src/shared/timeline-index.ts`）で、正本ではない                                                                                                                     
+      |
+    quote: 残っている project を読むための互換用
+    message: 旧来の `timeline/tml-index.yaml` の互換説明は「正本ではない」対象の背景であり、正本を選ぶ索引の行からは削るか参照に置き換えられる。
+    message_ja: 旧来の `timeline/tml-index.yaml` の互換説明は「正本ではない」対象の背景であり、正本を選ぶ索引の行からは削るか参照に置き換えられる。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 111
+    anchor: >-
+      | アーキテクチャ図（C4 等）   |
+      [[cxd-specdojo\|C4コンテキスト図]]、[[cnd-specdojo\|C4コンテナ図]]、[[cpd-specdojo-cli\|C4コンポーネント図]]、[[ifd-specdojo\|インフラ構成図]]                                                                                                                                                     
+      | システムコンテキスト図、コンテナ図、CLI コンポーネント図、インフラ構成図                            |
+      整備済み（[[prj-0001:dct-architecture\|アーキテクチャカタログ]]
+      参照）                                                                     |
+    quote: システムコンテキスト図、コンテナ図、CLI コンポーネント図、インフラ構成図
+    message: アーキテクチャ図の「役割・参照目的」は左の列の文書名を並べ直しているだけなので、削るか何を判断する図かの一文に置き換えられる。
+    message_ja: アーキテクチャ図の「役割・参照目的」は左の列の文書名を並べ直しているだけなので、削るか何を判断する図かの一文に置き換えられる。
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 128
     anchor: >-
-      | インフラ構成図（`ifd-specdojo`）                                                     |
-      解消済み（2026-11-15）。[[ifd-specdojo\|インフラ構成図]] を作成し、本書の `関連ドキュメント導線（C4 / NFR / OPD / DEC 等）` を wikilink
-      に更新した                                                                                                                            
-      |
-      -                                                                                                                  
-      |
-    quote: 解消済み（2026-11-15）。[[ifd-specdojo\|インフラ構成図]] を作成し
-    message: 「解消済み」の行（インフラ構成図、ifx-index、旧 CDFD ID、CDFD の境界、API・DB の非該当）は経緯の記録であり、索引の利用判断に寄与しないため、削るか登録簿への参照にまとめられる。
-    message_ja: 「解消済み」の行（インフラ構成図、ifx-index、旧 CDFD ID、CDFD の境界、API・DB の非該当）は経緯の記録であり、索引の利用判断に寄与しないため、削るか登録簿への参照にまとめられる。
+      | 運用方針・手順群（`opd-index` / `opd-*` / `opr-index` / `opr-incident-response` 等） | 「関連ドキュメント導線（C4 / NFR / OPD / DEC
+      等）」にリンクした運用手順以外は未作成（[[prj-0001:dct-operations\|運用カタログ]] 登録済み）。現状は `specdojo:*-operation-guide`
+      を参照する。留保とする（運用方針・手順の整備まで） | 監視・障害対応・アクセス管理の OPD/OPR 作成後、本書の運用導線を更新し、アラート・一次対応手順への直接リンクを設ける |
+    quote: にリンクした運用手順以外は未作成
+    message: 運用方針・手順の未作成は関連ドキュメント導線の行でも述べているため、片方は参照にまとめられる。
+    message_ja: 運用方針・手順の未作成は関連ドキュメント導線の行でも述べているため、片方は参照にまとめられる。
     cause:
       type: document
-  - id: F005
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
-    line: 115
+    line: 130
     anchor: >-
-      | CLI・外部連携仕様           | [[clis-exec-commands\|CLI仕様（exec
-      コマンド群）]]、[[specdojo:command-reference\|CLIコマンドリファレンス]]、[[ifx-cmd-ai-provider-cli\|外部コマンド連携仕様（AI provider
-      CLI）]]、[[ifx-index\|外部インターフェース仕様一覧]]                                                                      | 利用者向け
-      CLI 操作仕様・構文リファレンスと、外部 AI プロバイダ CLI 呼び出し契約の確認     |
-      整備済み                                                                                                                                  
-      |
-    quote: 利用者向け CLI 操作仕様・構文リファレンスと
-    message: CLI・外部連携仕様の行は、SSOT 一覧の API 定義と外部連携仕様の行に同じリンクがあり二重の導線になるため、参照に置き換えられる。
-    message_ja: CLI・外部連携仕様の行は、SSOT 一覧の API 定義と外部連携仕様の行に同じリンクがあり二重の導線になるため、参照に置き換えられる。
+      | 監視・通知の採用範囲                                                                 | 常駐 APM
+      は非該当としているが、通知先・閾値・一次対応の承認済み設計は未整備。無通知で運用可能とは判断しない。現行方式（実行証跡・失敗記録・Grade・保護ガード）を留保付きで採用している（運用方針・手順の整備まで）               
+      | 失敗記録と運用上の検知要件を照合し、監視・通知を追加するかを決める。決定後に設定正本と運用導線を更新する            |
+    quote: 常駐 APM は非該当としているが
+    message: 常駐 APM の非該当と代替の正本は SSOT 一覧の監視の行の言い直しであるため、参照にして未整備の点と判断だけを残せる。
+    message_ja: 常駐 APM の非該当と代替の正本は SSOT 一覧の監視の行の言い直しであるため、参照にして未整備の点と判断だけを残せる。
     cause:
       type: document
-  - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 28
-    anchor: "| 更新・構造整合 | 本書（`sysd-index`）、システム設計分冊（`sysd-*`）、技術スタック（`tsd-*`）、外部連携契約（`ifx-*`）、機能間依存境界の定義と整合維持   |"
-    quote: 本書（`sysd-index`）、システム設計分冊（`sysd-*`）
-    message: 責務区分の表の「対象」の列挙は SSOT 一覧の各行と変更の入口の対象を言い直しているため、区分名と確認・判断内容だけに縮めるか、SSOT 一覧にない境界の判断だけを残せる。
-    message_ja: 責務区分の表の「対象」の列挙は SSOT 一覧の各行と変更の入口の対象を言い直しているため、区分名と確認・判断内容だけに縮めるか、SSOT 一覧にない境界の判断だけを残せる。
-    cause:
-      type: document
-  - id: F007
+  - id: F011
     severity: major
     rule: vp-arc-conciseness
     line: 1
     anchor: "# SpecDojo システム設計索引（SYSD Index）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-index-sample）の 2.78 倍（20,305 字、sample は 7,309 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-index-sample）の 2.55 倍（18,653 字、sample は 7,309 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-index-sample）の 2.78 倍（20,305 字、sample は 7,309 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-index-sample）の 2.55 倍（18,653 字、sample は 7,309 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F008
+  - id: F012
     severity: minor
     rule: vp-dev-testability
     line: 95
@@ -223,79 +282,23 @@ findings:
       |
       [[specdojo:specdojo-config-reference\|設定リファレンス]]、[[specdojo:exec-config-guide\|実行設定ガイド]]                                                                                                 
       | `.specdojo/exec-defaults.yaml` の変更は、プロジェクトのリポジトリで「概要（対象範囲・更新責任）」の `npx specdojo-docs-lint yaml-schema` が `valid`
-      と表示し終了コード `0` で通過すること。実装の変更は、`npm run typecheck` が終了コード `0` で通過し、`npm run test:unit` で
+      と表示すること。実装の変更は、`npm run typecheck` と、`npm run test:unit` の
       `tests/src/shared/specdojo-config.test.ts`・`tests/src/shared/specdojo-config-env.test.ts`
-      の設定解決・不正値拒否ケースが全件成功すること                                                                                                                                                                           
+      の設定解決・不正値拒否ケース                                                                                                                                                                          
       |
-    quote: "`.specdojo/exec-defaults.yaml` の変更は、プロジェクトのリポジトリで"
+    quote: システム設定・環境変数・実行既定値の変更
     message: 設定の変更の行は `.specdojo/exec-defaults.yaml` と実装の検証だけで、`.specdojo/specdojo.config.json` の値を変えた場合の検証コマンドと期待結果がない。
     message_ja: 設定の変更の行は `.specdojo/exec-defaults.yaml` と実装の検証だけで、`.specdojo/specdojo.config.json` の値を変えた場合の検証コマンドと期待結果がない。
-    cause:
-      type: document
-  - id: F009
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 141
-    anchor: >-
-      - `SSOT 一覧（表形式）` の全パス・スキーマ・実装モジュールおよび `自動生成物（生成コマンド/生成先/閲覧先）` の全コマンドが実在し、`npm run typecheck`、`npm run
-      check:src-imports`、`npm run validate:schema`、`npm run lint:fm`、`npm run lint:md` がすべて終了コード `0` で通過していること。
-    quote: の全コマンドが実在し、`npm run typecheck`
-    message: 「全パス・全コマンドが実在」を条件にしながら、列挙した typecheck や lint はプロジェクト側のパスや表中の全コマンドの実在を検査しないため、実在の確認方法を定める必要がある。
-    message_ja: 「全パス・全コマンドが実在」を条件にしながら、列挙した typecheck や lint はプロジェクト側のパスや表中の全コマンドの実在を検査しないため、実在の確認方法を定める必要がある。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 143
-    anchor: "- `変更の入口（典型ケース）` の各検証コマンドとテスト対象ケースが実行可能であり、Job・Routine・保護ガード・機密検査の運用導線が追跡可能であること。"
-    quote: 機密検査の運用導線が追跡可能であること
-    message: 「運用導線が追跡可能であること」は、何を確認すれば pass かが定まっていない。
-    message_ja: 「運用導線が追跡可能であること」は、何を確認すれば pass かが定まっていない。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 117
-    anchor: >-
-      | 運用方針・手順（OPD / OPR） | [[opr-agent-cli-update\|運用手順:
-      外部エージェントCLI更新]]、[[specdojo:routine-operation-guide\|定期処理運用ガイド]]、[[specdojo:exec-operation-guide\|実行運用ガイド]]、`opd-index`、`opr-index`                                                                                                 
-      | 外部 CLI 更新手順、定期処理・タスク実行の運用ガイド、および運用設計・障害対応手順          | `opr-agent-cli-update` と各運用ガイドは整備済み。`opd-index` / `opd-*`
-      および `opr-index` 等は**未作成**                                   |
-    quote: "`opr-agent-cli-update` と各運用ガイドは整備済み"
-    message: 整備済みの運用手順として `opr-agent-cli-update` だけを挙げており、未決事項の表で作成済みとする `opr-docs-site-publishing` が導線から漏れている。
-    message_ja: 整備済みの運用手順として `opr-agent-cli-update` だけを挙げており、未決事項の表で作成済みとする `opr-docs-site-publishing` が導線から漏れている。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 84
-    anchor: >-
-      | CLI ビルド成果物（配布用 JS） | `src/**/*.ts`、`tsconfig.build.json`                             | CLI               | `npm
-      run build`                                                                                              |
-      `dist/`                                                                                            | npm
-      パッケージ配布・`dist/specdojo.js` 実行（リリース・pre-push 時）          |
-    quote: 実行（リリース・pre-push 時）
-    message: >-
-      CLI ビルドの更新タイミングを pre-push 時としているが、`lefthook.yml` の pre-push はビルドを実行せず、再ビルドは post-merge・post-checkout
-      で行うため、記述が実態と合わない。
-    message_ja: >-
-      CLI ビルドの更新タイミングを pre-push 時としているが、`lefthook.yml` の pre-push はビルドを実行せず、再ビルドは post-merge・post-checkout
-      で行うため、記述が実態と合わない。
     cause:
       type: document
   - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 144
-    anchor: >-
-      - `未決事項と後続作業への影響` に記載された未作成文書（`opd-*`、`opr-*`、`nfr-index`、個別 Plan・Do CDFD 等）の留保範囲または解消結果、および API・DB
-      の非該当範囲と監視・通知の扱いが記載されていること。
-    quote: "`nfr-index`、個別 Plan・Do CDFD 等"
-    message: 6.2 は「個別 Plan・Do CDFD 等」を未作成文書として挙げるが、6.1 にその項目がなく、5章ではユースケース別とプロセスグループ別の CDFD を整備済みとしているため、古い記述を直すか対象を特定する必要がある。
-    message_ja: 6.2 は「個別 Plan・Do CDFD 等」を未作成文書として挙げるが、6.1 にその項目がなく、5章ではユースケース別とプロセスグループ別の CDFD を整備済みとしているため、古い記述を直すか対象を特定する必要がある。
+    line: 86
+    anchor: "## 4. 変更の入口（典型ケース）"
+    quote: 変更の入口（典型ケース）
+    message: 変更の入口に、SSOT 一覧にある Git フック・CI（`lefthook.yml`、`.github/`）の変更と、正本の移動・廃止の行がなく、これらの追従先と検証をたどれない。
+    message_ja: 変更の入口に、SSOT 一覧にある Git フック・CI（`lefthook.yml`、`.github/`）の変更と、正本の移動・廃止の行がなく、これらの追従先と検証をたどれない。
     cause:
       type: document
   - id: F014
@@ -306,13 +309,11 @@ findings:
       | Agent 実行構成・プロバイダ設定                  | agent の定義は利用リポジトリの `.specdojo/agent-members.yaml`。Claude の役割別の権限は同じリポジトリの
       `.specdojo/claude/settings.<mode>.json`。設計は Agent 共通・プロバイダ別設計、ほかの権限と agent 定義は各プロバイダの設定ディレクトリ |
       `.specdojo/agent-members.yaml`、[[sysd-agent-settings\|エージェント実行・共通設計]]、`src/exec/agent-config*.ts`、`docs/specdojo/schemas/v1/agent-members.schema.yaml`、`.specdojo/claude/`、`.claude/`、`.codex/`、`templates/antigravity/`、`templates/copilot/`、`.opencode/`                                                                        
-      | 更新・運用管理（定義・権限）、更新・構造整合（設計）                   | `.specdojo/agent-members.yaml`
-      は「概要（対象範囲・更新責任）」のコマンドで検証。`.specdojo/claude/` の適用は `npx specdojo exec run --task <task-id> --dry-run` に出る
-      `--settings` で確かめる（共有の既定は `.claude/settings.json`）。人のメンバーは「プロジェクト計画・実行制御定義」の
-      `pm-members.yaml`。未導入のプロバイダは配布テンプレートを参照。プロバイダ別詳細は
+      | 更新・運用管理（定義・権限）、更新・構造整合（設計）                   | 検証は「変更の入口（典型ケース）」の同じ対象の行に従う。Claude の権限の共有の既定は
+      `.claude/settings.json`。人のメンバーは「プロジェクト計画・実行制御定義」の `pm-members.yaml`。未導入のプロバイダは配布テンプレートを参照。プロバイダ別詳細は
       [[sysd-claude-agent-settings\|Claude]]・[[sysd-codex-agent-settings\|Codex]]・[[sysd-antigravity-agent-settings\|Antigravity]]・[[sysd-github-copilot-agent-settings\|Copilot]]・[[sysd-opencode-agent-settings\|OpenCode]]・[[sysd-orchestrator-agent-settings\|Orchestrator]]
       |
-    quote: agent の定義は利用リポジトリの `.specdojo/agent-members.yaml`。
+    quote: agent の定義は利用リポジトリの
     message: Agent 実行構成の行は、正本、権限の適用確認、人のメンバー、配布テンプレート、プロバイダ別の導線を1行に詰めており、最初に直すファイルを選びにくい。
     message_ja: Agent 実行構成の行は、正本、権限の適用確認、人のメンバー、配布テンプレート、プロバイダ別の導線を1行に詰めており、最初に直すファイルを選びにくい。
     cause:
@@ -322,7 +323,7 @@ findings:
     rule: vp-ux-user-flow
     line: 7
     anchor: 本書のパスは、次のリポジトリのルートを基準にする。
-    quote: 本書のパスは、次のリポジトリのルートを基準にする。
+    quote: 本書のパスは、次のリポジトリのルートを基準にする
     message: 概要がパスの基準と schema 検証コマンドから始まり、何を扱う索引かを示す対象範囲が後ろにあるため、対象範囲を先に置く必要がある。
     message_ja: 概要がパスの基準と schema 検証コマンドから始まり、何を扱う索引かを示す対象範囲が後ろにあるため、対象範囲を先に置く必要がある。
     cause:
@@ -335,10 +336,8 @@ findings:
       | Agent 実行構成・プロバイダ設定                  | agent の定義は利用リポジトリの `.specdojo/agent-members.yaml`。Claude の役割別の権限は同じリポジトリの
       `.specdojo/claude/settings.<mode>.json`。設計は Agent 共通・プロバイダ別設計、ほかの権限と agent 定義は各プロバイダの設定ディレクトリ |
       `.specdojo/agent-members.yaml`、[[sysd-agent-settings\|エージェント実行・共通設計]]、`src/exec/agent-config*.ts`、`docs/specdojo/schemas/v1/agent-members.schema.yaml`、`.specdojo/claude/`、`.claude/`、`.codex/`、`templates/antigravity/`、`templates/copilot/`、`.opencode/`                                                                        
-      | 更新・運用管理（定義・権限）、更新・構造整合（設計）                   | `.specdojo/agent-members.yaml`
-      は「概要（対象範囲・更新責任）」のコマンドで検証。`.specdojo/claude/` の適用は `npx specdojo exec run --task <task-id> --dry-run` に出る
-      `--settings` で確かめる（共有の既定は `.claude/settings.json`）。人のメンバーは「プロジェクト計画・実行制御定義」の
-      `pm-members.yaml`。未導入のプロバイダは配布テンプレートを参照。プロバイダ別詳細は
+      | 更新・運用管理（定義・権限）、更新・構造整合（設計）                   | 検証は「変更の入口（典型ケース）」の同じ対象の行に従う。Claude の権限の共有の既定は
+      `.claude/settings.json`。人のメンバーは「プロジェクト計画・実行制御定義」の `pm-members.yaml`。未導入のプロバイダは配布テンプレートを参照。プロバイダ別詳細は
       [[sysd-claude-agent-settings\|Claude]]・[[sysd-codex-agent-settings\|Codex]]・[[sysd-antigravity-agent-settings\|Antigravity]]・[[sysd-github-copilot-agent-settings\|Copilot]]・[[sysd-opencode-agent-settings\|OpenCode]]・[[sysd-orchestrator-agent-settings\|Orchestrator]]
       |
     quote: Agent 実行構成・プロバイダ設定
@@ -346,34 +345,20 @@ findings:
     message_ja: 同じ対象を「Agent」「agent」「エージェント」で書き分けているため（この行の「Agent 実行構成」と「agent の定義」など）、表記を統一する必要がある。
     cause:
       type: document
-  - id: F017
-    severity: minor
-    rule: vp-ops-release-readiness
-    line: 139
-    anchor: 本書を外部公開する際は、以下の確認完了を条件とする。
-    quote: 本書を外部公開する際は、以下の確認完了を条件とする。
-    message: >-
-      見出しは「公開・`status: ready` 昇格前の確認条件」だが本文は外部公開の条件だけを述べ、すでに `ready`
-      の本書でこの条件が昇格にも適用されるのか、確認済みなのかを判断できないため、適用する場面を明記する必要がある。
-    message_ja: >-
-      見出しは「公開・`status: ready` 昇格前の確認条件」だが本文は外部公開の条件だけを述べ、すでに `ready`
-      の本書でこの条件が昇格にも適用されるのか、確認済みなのかを判断できないため、適用する場面を明記する必要がある。
-    cause:
-      type: document
 previous_findings:
   shown: 16
-  restated: 13
+  restated: 7
   dropped: 0
 done_criteria:
   satisfied: 4
   total: 4
   detail_ref: sysd-index-grade-criteria
 size_metrics:
-  characters: 20305
+  characters: 18653
   sample: specdojo:sysd-index-sample
   sample_characters: 7309
-  sample_ratio: 2.78
-  previous_characters: 19802
-  growth_ratio: 1.03
-  operations_characters: 2188
-  operations_ratio: 0.11
+  sample_ratio: 2.55
+  previous_characters: 20305
+  growth_ratio: 0.92
+  operations_characters: 1160
+  operations_ratio: 0.06

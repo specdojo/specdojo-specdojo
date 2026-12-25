@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ac7b-resume-executor-unchanged-repos
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:00:31Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-25T23:37:36Z"
+  conclusion: 何も統合していない run は、変更の無いプロダクトがあっても executor からやり直せる。取り込み済みは Git の状態で確かめて断る
   derived_from:
     - PJR-29J1
   commit_type: fix

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-80x9-cdsd-sample-product-sales-status
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-25T15:17:50Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T18:58:25Z"
+  conclusion: 商品台帳の完成例（日英）に販売状態とその 3 つの値を足した（cli の feature/night-1226-docs）。完成例どうしの言葉の違い 4 件は indie の判断に残した
   derived_from:
     - PJR-V3KD
   commit_type: docs

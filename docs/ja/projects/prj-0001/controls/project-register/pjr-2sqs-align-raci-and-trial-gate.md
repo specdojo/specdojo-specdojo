@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2sqs-align-raci-and-trial-gate
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T11:24:20Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T11:44:18Z"
+  conclusion: 決裁者と実行責任者を RACI に合わせ、代表試行の合格を SC-01〜SC-03 と定めて AC-01 との循環をなくした。判定の決まり 3 件は未決とした
   derived_from:
     - PJR-GVMG
   commit_type: docs

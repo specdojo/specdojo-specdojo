@@ -72,6 +72,8 @@ prj-0002 が使う specdojo は 0.19.1 である。0.20.0 の移行の注意を�
 
 残課題: `orch:agy`・`orch:sol` が読む `.agents/specdojo-orchestrator.agent.md` は更新の対象外で古い。prj-0001 の PJR-AJ6A で両方をそろえる。
 
+追記（2026-12-26）: `.devcontainer/devcontainer.json` の雛形には作業フォルダのパスが入るため、一時の worktree で記録した「残す」は主 checkout で一致せず、見直しの注意が残った。主 checkout で記録し直して解消した。雛形そのものは 0.19.1 から変わっておらず、このファイルが差分に出たのは worktree で調べたためだった。
+
 ## 6. 関連ドキュメント
 
 - prj-0001 の PJR-AJ6A（指示書を配布の版にそろえる）

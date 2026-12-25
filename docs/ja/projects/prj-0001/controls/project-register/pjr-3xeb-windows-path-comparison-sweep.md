@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3xeb-windows-path-comparison-sweep
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:18:13Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T16:10:44Z"
+  conclusion: Windows の短い名前で場所を取り違える所を調べ、同じ形の誤りを共通の関数で直した（cli の feature/night-1226-code）。Windows での確かめは push の後の CI で行う
   derived_from:
     - PJR-WR0Y
   commit_type: fix

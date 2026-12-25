@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:18:34Z"
   due_on: "2027-01-05"
+  block_reason: "executor reported incomplete: executor の権限では cli の Git の履歴の読み取りと一時ディレクトリの作成が承認待ちで止まり、v0.20.0 からの差分の読み取りと再現ができなかった。CHANGELOG を手がかりに必須の 4 領域の現行ソースを読み、推測の指摘 13 件（重さ中 4 件）を個票の対応結果に書いた。コード・設定は変えていない。"
   derived_from:
     - PJR-NGHM
   commit_type: docs

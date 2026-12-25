@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-hswn-lp-init-three-questions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-24T13:04:25Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-25T11:50:22Z"
+  conclusion: 公開中の LP の対話式 init の説明を、0.20.0 の 3 問に直して公開した
 ---
 
 # PJR-HSWN LP の対話式 init の説明を 0.20.0 の 3 問に直す

@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T03:15:05Z"
   due_on: "2027-01-05"
-  block_reason: "executor validation failed or not run: git の終了コードの実測（index.lock の取り合い・dubious ownership）"
   derived_from:
     - PJR-TZA8
   commit_type: docs
@@ -97,15 +96,87 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                             |
+| --- | -------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 41 件を本文・実装・正本と照らし、判定を対応結果の表に書いた                      |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 11 文書と成果物カタログ 1 行を直した。英訳のある文書はなく、テストは変えていない |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 手元の検査の結果は対応結果の「検証」にある。全件の検査は親の検証で行う           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+41 件のうち、当たる 37 件、一部だけ当たる 3 件、外れる 1 件だった。当たるもののうち、方針を新しく決めないと直せない部分は直さず「判断が要るもの」に書いた。
+
+### 5.1. 指摘ごとの判定
+
+「判断」は「判断が要るもの」の表の番号を指す。
+
+| 文書                             | 指摘       | 判定           | 対応                                                                                                                                                    |
+| -------------------------------- | ---------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bps-register-response`          | F004・F010 | 当たる         | 評価結果を、別途要求された結果がある場合だけの参考にした。評価の有無・鮮度を起動・完了の照合の条件にせず、`E-02` の「評価不足は `P-08` へ返す」を外した |
+| `bps-register-response`          | F012       | 当たる         | 存在しない `U-01` への参照を外した                                                                                                                      |
+| `bps-register-resume-audit`      | F001・F009 | 当たる         | 待機中の項目は PM が再開条件の成立を確かめ、runner が対応中への遷移（`T-06`）を記録することを、前提・入力・`S-04`・例外・検証に足した                   |
+| `bps-register-resume-audit`      | F003       | 当たる         | 存在しない `U-01` への参照を外した。CDFD との対応は本書の `U-02` が扱う                                                                                 |
+| `bps-task-selection-preparation` | F002・F009 | 当たる         | job 系の非起動の判定を `S-04` に、job run と Job 計画の記録を `S-06` に置いた。順番は `cli:src/job/job.ts` に合わせた                                   |
+| `bps-task-selection-preparation` | F005・F006 | 当たる         | 作業場所の用意と失敗時の扱いを `bps-parallel-isolation-work` に任せ、`S-05` の完了条件と `E-04` から外した                                              |
+| `bps-task-selection-preparation` | F012       | 当たる         | 出力の表に Job 計画・job run の行を足した                                                                                                               |
+| `ccd-project-planning`           | F002       | 当たる         | 計画トラックとマイルストーンの関連を図と表に足した。トラック内の節目と、プロジェクトのマイルストーン計画に集める節目を区別した                          |
+| `ccd-project-planning`           | F004       | 当たる         | `cli:src/exec/strategy.ts` ほか 2 ファイルと照合し、確かめた範囲と未照合の範囲を書き分けた                                                              |
+| `cdfd-deprecation`               | F004       | 当たる         | `P-13-01` の担当・完了条件・図に PO の承認を書いた                                                                                                      |
+| `cdfd-deprecation`               | F006       | 当たる         | `E-13-05` に別リポジトリの文書の停止、`base_path` と `docs/<locale>/product/` の扱いを足し、保管庫の範囲も合わせた                                      |
+| `cdsd-execution`                 | F015・F017 | 当たる         | 今の `job-run.json` を 1 件ずつ検査する手順と、checkpoint の照合の対象・手順・合格条件を書いた。設定の是正の追跡先に PJR-XCFD を示した                  |
+| `cdsd-execution`                 | F016・F018 | 当たる         | 照合手順の表に routine 実行状態の行を足した                                                                                                             |
+| `cdsd-sharing`                   | F011       | 当たる         | 8 つの管理単位ごとの確認手順と期待結果の表を足した                                                                                                      |
+| `gl-execution`                   | F002       | 当たる         | lease を取る routine は流し直さないことを足した。24 回までなどの条件は残した。正本 `stsd-routine-run` にある事実で、用語の意味は変えていない            |
+| `gl-execution`                   | F006       | 一部だけ当たる | routine の説明は F002 で直した。pipeline の段の列挙は `pipeline-state.schema.yaml` と一致していて外れ。用語の追加は判断 1                               |
+| `ifx-cmd-git-cli`                | F002・F005 | 当たる         | 未決 5 件の当面の扱いと解消の条件を先頭のコメントにまとめ、PJR-CJMN は完了済みと書いた。追跡する項目の起票は判断 2                                      |
+| `ifx-cmd-git-cli`                | F007       | 当たる         | 本書は実装どおりのため、成果物カタログの `overview` の側を直した                                                                                        |
+| `ifx-cmd-git-cli`                | F010       | 当たる         | 文書を分ける提案のため直していない。判断 3                                                                                                              |
+| `ifx-cmd-git-cli`                | F011       | 当たる         | 作業ディレクトリの渡し方を起動の経路ごとに書き分けた                                                                                                    |
+| `ifx-cmd-git-cli`                | F015       | 一部だけ当たる | 食い違いは F007・F011・F016・F019・F020 の直しで解いた。未充足として残るのは先頭のコメントの未決 5 件で、判断 2 で追う                                  |
+| `ifx-cmd-git-cli`                | F016       | 当たる         | `index.lock` の取り合いと dubious ownership を 128 に直し、その他の失敗は 1 と 128 の違いを書いた                                                       |
+| `ifx-cmd-git-cli`                | F019       | 当たる         | 個別の起動が stdin へ渡す入力を書いた                                                                                                                   |
+| `ifx-cmd-git-cli`                | F020       | 当たる         | `sync` の条件の例外に `specdojo git` を加え、`side_effects` に通信とローカルの変更を足した                                                              |
+| `ifx-index`                      | F002       | 当たる         | PJR-CJMN は完了済みで、未決を進める項目がまだないと書いた。起票は判断 2                                                                                 |
+| `ifx-index`                      | F005       | 当たる         | GitHub の連携元を、人・対話型オーケストレーターに直した。同じ行のコメントと `ifx-cmd-github-cli` に既にある内容である                                   |
+| `ifx-index`                      | F010       | 一部だけ当たる | AI provider CLI の連携のコメントから `ifx-file-agent-evidence` へたどれるようにした。独立の行を足すかは判断 4                                           |
+| `stsd-deliverable`               | F005・F013 | 当たる         | 許す遷移を新しく決めないと直せない。判断 5                                                                                                              |
+| `stsd-deliverable`               | F006       | 当たる         | 降格は人の判断に委ねられていることを、適用範囲と未決の表に反映した。遷移としての定義は判断 5                                                            |
+| `stsd-deliverable`               | F008       | 外れる         | 3 か所は食い違わず、操作を誤るおそれもないため直していない                                                                                              |
+| `stsd-deliverable`               | F010       | 当たる         | 初期値の正本 `cli:src/catalog/generate.ts` と、許容値の正本 `common-frontmatter.schema.yaml` を書いた                                                   |
+| `stsd-deliverable`               | F014       | 当たる         | 証跡の形を新しく決めないと直せない。判断 6                                                                                                              |
+| `stsd-deliverable`               | F015       | 当たる         | 未決の表に「決まるまでの扱い」の列を足した                                                                                                              |
+
+### 5.2. 判断が要るもの
+
+| No  | 論点                                                                                                     | 選択肢                                                                                                                                  | お勧め                                                                                                              |
+| --- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 1   | `gl-execution` に「実行の停止」「実行 lock」の用語を足すか。確定済みの用語集に新しい定義を足すことになる | A: 足す／B: 足さず、[[specdojo:exec-operation-guide\|exec運用ガイド]] の説明に任せる                                                    | A。lock と lease の違いは routine の説明を読むのに要る。人が定義を承認する                                          |
+| 2   | Git・GitHub の連携の未決を進める登録簿の項目                                                             | A: 1 件の項目を起票し、`ifx-cmd-git-cli`・`ifx-cmd-github-cli`・`ifx-index` から指す／B: 各文書の未決のまま持つ                         | A。追跡先が完了済みの項目だけになっている。起票したら 3 文書の記述を ID に直す                                      |
+| 3   | `ifx-cmd-git-cli` を経路ごとに分けるか                                                                   | A: 今の 1 文書のまま／B: ローカルの操作、専用ブランチの同期、`guarded-push` と `specdojo git` の 3 つに分ける                           | A。共通の起動の説明が重複する。未決が決まってから分割を見直す                                                       |
+| 4   | `ifx-index` に `ifx-file-agent-evidence` の行を足すか。今の対象の範囲はコマンド連携だけである            | A: 範囲をファイル連携へ広げて足す／B: 範囲を変えず、参照だけにする                                                                      | A。一覧から結合テストの対象へたどれる。確定済みの文書の範囲を変えるため人の承認が要る                               |
+| 5   | 成果物の状態で許す遷移（降格、廃止からの復帰、`draft` を後継なしで終える扱い）                           | A: 3 つとも遷移として足し、条件と承認者を決める／B: 降格だけを足し、復帰は新しい文書で行い、`draft` は人の判断で廃止する／C: 未決のまま | B。降格は標準が既に人の判断に委ねている。`cdfd-deprecation`・`bps-deprecation-process` の同じ未決も一緒に閉じられる |
+| 6   | `T-02`（`draft` から `ready`）の証跡                                                                     | A: 確定した commit と、対応する個票または finalize の result を証跡とする／B: 成果物の種類ごとに決める                                  | A。今の運用の記録だけで照合できる                                                                                   |
+
+### 5.3. CHANGELOG に書く事項
+
+なし。このプロダクト自身の仕様書の記述の直しで、コマンドの動き・配布する型・設定は変わらない。
+
+### 5.4. 検証
+
+- `npm run validate:schema:file`: `ifx-cmd-git-cli`・`ifx-index`・`gl-execution`・`dct-external-interface-specs` が、それぞれの schema で合格した。
+- `cdsd-execution` に書いた job run の検査のコマンド: 正しい形の見本で `valid`、必須の項目を欠いた見本で失敗することを確かめた。手元に実物の記録はない。
+- `specdojo catalog validate --project prj-0001`: エラーなし。警告は未作成の文書などで、今回の変更によるものはない。
+- 英訳: 直した文書に英訳はない。`cli` の `docs/en` に `product` の文書がないことを確かめた。`specdojo index stale-translations` は project で流して古い翻訳 0 件だったが、project には翻訳が 1 件もなく、`cli` の英訳は調べていない。`cli` での実行は手元の権限で止まった。
+- git の終了コードの 128: executor は `cli:src/shared/git.ts` の判定と照らした。実測はオーケストレーターが 2026-12-25 に git 2.53.0 の使い捨てのリポジトリで行い、次のどれも 128 で、文書の記述と一致した。
+  - `index.lock` があるときの `git add` と `git commit`
+  - 持ち主が違うとき（`GIT_TEST_ASSUME_DIFFERENT_OWNER=1`）の `git status`
+
+### 5.5. 残課題
+
+- `bps-deprecation-storage` の保管庫の範囲は、別リポジトリの文書と `base_path` の扱いが古いまま。11 文書の外のため直していない。
+- `bps-deprecation-process` の未決「判断の担当が一致しない」は、`cdfd-deprecation` に PO の承認を書いたため見直せる。11 文書の外のため直していない。
+- [[prj-0001:pjr-xcfd-align-protected-settings|PJR-XCFD]] で検査の設定を変えたら、`cdsd-execution` の job run の検査の説明を合わせる。
+- 全件の検査は親の検証で、`docs:build` と採点は統合の後にオーケストレーターが確かめる。
 
 ## 6. 関連ドキュメント
 

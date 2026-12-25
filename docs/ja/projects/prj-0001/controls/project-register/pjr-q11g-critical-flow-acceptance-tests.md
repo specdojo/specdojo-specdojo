@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:24:08Z"
   due_on: "2027-01-05"
+  block_reason: executor rate limit reached
   derived_from:
     - PJR-Y2X4
   commit_type: test

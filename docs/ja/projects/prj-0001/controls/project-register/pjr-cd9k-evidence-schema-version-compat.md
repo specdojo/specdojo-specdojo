@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-24T23:20:14Z"
+  completed_at: "2026-12-25T22:12:50Z"
+  conclusion: 案 A。版を上げた CLI は旧版と新版の両方を読み、終わった run の記録は変換しない。任意のキーの追加では版を上げず、意味・型・必須の変更、削除、改名では上げる。旧版の読み取りは、少なくとも次の minor 版まで残す。
   derived_from:
     - PJR-MFS4
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-94x6-agent-protected-paths-gap
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T21:58:49Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-25T23:36:58Z"
+  conclusion: hook のスクリプト・agent への指示の正本・node_modules/.bin などを保護の一覧に加えた。このリポジトリの claude の設定に足す 9 件は、保護された設定なので indie の承認を待つ
   derived_from:
     - PJR-E5GJ
   commit_type: fix

@@ -4,11 +4,11 @@ document: specdojo:multi-repository-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/multi-repository-guide.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 86
-graded_at: "2026-12-25T02:59:12.970Z"
+verdict: pass
+score: 92
+graded_at: "2026-12-25T03:56:13.904Z"
 graded_by: sonnet-review-executor
-content_hash: 33c8733fd937ec2a878a9478f560394e9893f223df8c5fc8b31cdd53a128791e
+content_hash: 6445d1aacdb473d74082521c1a648c5a529829d0ea50f1018541cdf9e69777e5
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: f2e34188091bbcbbb12aa1ed66da40ce5e22737bcf71e77d124d210ff6b1128b
@@ -22,21 +22,21 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 63
+    score: 75
   architecture:
-    score: 92
+    score: 100
   usability:
     score: 81
   implementation:
-    score: 88
+    score: 100
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -75,11 +75,11 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-single-responsibility:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -87,14 +87,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
@@ -108,8 +108,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -121,145 +121,107 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 10
+  major: 0
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 194
-    anchor: >-
-      各 exec branch は、プロジェクト側が現在の統合先から、プロダクト側が `integration_branch`（省略時はそのリポジトリの現在のブランチ）の先端から作ります。プロダクトの統合先は run
-      の開始時に記録し、途中や再開までに主 checkout のブランチや設定が変わっても、記録した統合先へ統合します。agent はプロジェクト worktree を作業ディレクトリとし、プロダクト worktree
-      の絶対パスを環境変数 `SPECDOJO_REPO_<NAME>` で受け取ります。provider ごとの書き込み許可は runner が起動引数へ付け足します。
-    quote: （省略時はそのリポジトリの現在のブランチ）の先端から作ります
+    line: 46
+    anchor: "- 宣言したリポジトリが SpecDojo 本体（型のディレクトリを持つ）なら、型と plan の資源を「利用リポジトリ → 本体の作業版 → npm 同梱」の順に解決します。"
+    quote: 型と plan の資源を「利用リポジトリ → 本体の作業版 → npm 同梱」の順に解決します
     message: >-
-      統合先の決め方から `exec run —integration-branch` による上書きが抜けており、`specdojo-config-reference.md` の「run の指定 →
-      `repos[].integration_branch` → 現在のブランチ」という優先順位と食い違います。
+      「型と plan の資源」が本体の作業版を npm 同梱より優先するとあるが、`specdojo:plan-result-lifecycle-guide` と実装では exec テンプレートと言語共通の schema
+      は作業版から読まないため、この例外を示すか対象を型に限る必要がある。
     message_ja: >-
-      統合先の決め方から `exec run —integration-branch` による上書きが抜けており、`specdojo-config-reference.md` の「run の指定 →
-      `repos[].integration_branch` → 現在のブランチ」という優先順位と食い違います。
+      「型と plan の資源」が本体の作業版を npm 同梱より優先するとあるが、`specdojo:plan-result-lifecycle-guide` と実装では exec テンプレートと言語共通の schema
+      は作業版から読まないため、この例外を示すか対象を型に限る必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 49
-    anchor: >-
-      - 書き込みの許可は、タスクのプロダクト worktree だけに追加します。provider ごとの渡し方は [[specdojo:specdojo-config-reference|specdojo.config.json
-      リファレンス]] の「`repos`のキー」を参照してください。
-    quote: 書き込みの許可は、タスクのプロダクト worktree だけに追加します
-    message: 書き込み許可の範囲と review 段の扱いは config リファレンスの「`repos`のキー」の再掲なので、直後の参照だけに置き換えられます。
-    message_ja: 書き込み許可の範囲と review 段の扱いは config リファレンスの「`repos`のキー」の再掲なので、直後の参照だけに置き換えられます。
+    line: 40
+    anchor: "- `targets`・`paths` の `<repo>:<path>`（例: `app1:src/auth/token.ts`）を、プロダクトリポジトリのパスとして解決します。接頭辞の無い値は従来どおり解決します。"
+    quote: "`targets`・`paths` の `<repo>:<path>`（例: `app1:src/auth/token.ts`）を"
+    message: "`＜repo＞:＜path＞` の解決規則は config リファレンスの「`repos`のキー」にある説明の再掲なので、参照に置き換える。"
+    message_ja: "`＜repo＞:＜path＞` の解決規則は config リファレンスの「`repos`のキー」にある説明の再掲なので、参照に置き換える。"
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 204
-    anchor: >-
-      プロダクトを先に処理することで、その処理をプロジェクト側の統合成否から切り離します。プロジェクト側の記帳（`review` への遷移と result）は、全プロダクトが merge 済み・変更なし・`branch-only`
-      の保持のいずれかになった後に統合先へ入ります。`review` は SpecDojo のタスク成果を確認する段階であり、プロダクト側の PR が merge 済みであることを意味しません。
-    quote: プロダクトを先に処理することで、その処理をプロジェクト側の統合成否から切り離します
-    message: "`branch-only` が未統合のままプロジェクト側を先に進めることは、トレーサビリティの規則や統合手順、失敗と再開の章でも述べているため、1か所にまとめて他は参照にできます。"
-    message_ja: "`branch-only` が未統合のままプロジェクト側を先に進めることは、トレーサビリティの規則や統合手順、失敗と再開の章でも述べているため、1か所にまとめて他は参照にできます。"
+    line: 155
+    anchor: この確認により、rebase や squash で hash が変わっても item ID からプロダクトの到達可能な履歴を検索
+    quote: この確認により、rebase や squash で hash が変わっても item ID から
+    message: hash が変わっても item ID で追跡できるという趣旨と、PR・hash が補助値であることは章の冒頭などで述べているため、この段落は削るかまとめる。
+    message_ja: hash が変わっても item ID で追跡できるという趣旨と、PR・hash が補助値であることは章の冒頭などで述べているため、この段落は削るかまとめる。
     cause:
       type: document
   - id: F004
     severity: minor
-    rule: vp-arc-single-responsibility
-    line: 52
-    anchor: "- 調べるリポジトリは、Job の最上位の `repo` で、宣言したリポジトリから選びます。"
-    quote: 調べるリポジトリは、Job の最上位の `repo` で
-    message: Job・routine の調査対象や定期の grade の渡し方は、この文書の中心（タスクの変更・統合・追跡）から外れるため、Job や grade の文書へ移して参照にする方が責務が明確になります。
-    message_ja: Job・routine の調査対象や定期の grade の渡し方は、この文書の中心（タスクの変更・統合・追跡）から外れるため、Job や grade の文書へ移して参照にする方が責務が明確になります。
+    rule: vp-qe-done-criteria
+    line: 1
+    anchor: "# 複数リポジトリの運用ガイド"
+    quote: "# 複数リポジトリの運用ガイド"
+    message: 完了条件のうち、記述標準への準拠（規範の定義）、実装・正本との一致、重複の排除に未充足が残る。
+    message_ja: 完了条件のうち、記述標準への準拠（規範の定義）、実装・正本との一致、重複の排除に未充足が残る。
     cause:
       type: document
   - id: F005
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 220
-    anchor: >-
-      - 失敗後も全リポジトリの worktree と exec branch を保持します。原因を解消した後、登録項目は `exec run --register <item-id> --worktree
-      --resume`、schedule のタスクは `exec resume --task <task-id>` で統合段から再開します。agent は再実行しません。
-    quote: 原因を解消した後、登録項目は
-    message: 「原因を解消した後」とだけあり、衝突や検査の失敗をどの worktree・ブランチで直すか、成果物を直す場合の `—resume-from executor` を使うかが分かりません。
-    message_ja: 「原因を解消した後」とだけあり、衝突や検査の失敗をどの worktree・ブランチで直すか、成果物を直す場合の `—resume-from executor` を使うかが分かりません。
+    rule: vp-qe-omissions-consistency
+    line: 50
+    anchor: "- review の段の claude は読み取りだけにします。"
+    quote: review の段の claude は読み取りだけにします。
+    message: review の段でプロダクトが読み取り専用なのは `claude` に限らず、ほかの provider で変更した場合も runner が検出して止めるため、その扱いを書く。
+    message_ja: review の段でプロダクトが読み取り専用なのは `claude` に限らず、ほかの provider で変更した場合も runner が検出して止めるため、その扱いを書く。
     cause:
       type: document
   - id: F006
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 114
-    anchor: "- 記録と確認はプロダクト側の統合成功後、プロジェクト側の result と成果物を統合する前に行います。プロダクト側への"
-    quote: プロジェクト側の result と成果物を統合する前に行います
-    message: 「プロジェクト側を統合する前に記録と確認を行う」という手順は、runner がプロダクトとプロジェクトを続けて統合する自動の流れでは利用者が実行できず、今の実装と食い違います。
-    message_ja: 「プロジェクト側を統合する前に記録と確認を行う」という手順は、runner がプロダクトとプロジェクトを続けて統合する自動の流れでは利用者が実行できず、今の実装と食い違います。
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 201
+    anchor: >-
+      各 exec branch は、プロジェクト側が現在の統合先から、プロダクト側が `integration_branch`（省略時はそのリポジトリの現在のブランチ）の先端から作ります。プロダクトの統合先は run
+      の開始時に記録し、途中や再開までに主 checkout のブランチや設定が変わっても、記録した統合先へ統合します。agent はプロジェクト worktree を作業ディレクトリとし、プロダクト worktree
+      の絶対パスを環境変数 `SPECDOJO_REPO_<NAME>` で受け取ります。provider ごとの書き込み許可は runner が起動引数へ付け足します。
+    quote: プロダクト側が `integration_branch`（省略時はそのリポジトリの現在のブランチ）の先端から作ります
+    message: 統合先は `exec run —integration-branch` の指定が `integration_branch` より優先されるが、この説明には上書きが抜けている。
+    message_ja: 統合先は `exec run —integration-branch` の指定が `integration_branch` より優先されるが、この説明には上書きが抜けている。
     cause:
       type: document
   - id: F007
-    severity: major
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 139
-    anchor: プロジェクト側を統合せず、プロダクト側のトレースキーを是正します。`branch-only` では
-    quote: プロジェクト側を統合せず、プロダクト側のトレースキーを是正します
-    message: 「対象 commit が表示されなければプロジェクト側を統合しない」という指示は、`merge`・`ff` を runner が自動で続けて統合する場合には実行できません。どの方式・どの操作で適用するのかが書かれていません。
-    message_ja: 「対象 commit が表示されなければプロジェクト側を統合しない」という指示は、`merge`・`ff` を runner が自動で続けて統合する場合には実行できません。どの方式・どの操作で適用するのかが書かれていません。
+    line: 170
+    anchor: 登録簿へ結び直す最小限の逆参照として、commit message の `Refs:` trailer は必須とします。プロダクトの
+    quote: commit message の `Refs:` trailer は必須とします
+    message: "`Refs:` を必須とする規範を guide で定めており、記述標準の禁止事項に当たるため、`specdojo:git-branching-standard` などの正本への参照にする。"
+    message_ja: "`Refs:` を必須とする規範を guide で定めており、記述標準の禁止事項に当たるため、`specdojo:git-branching-standard` などの正本への参照にする。"
     cause:
       type: document
   - id: F008
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 103
-    anchor: 次の規則で運用します。
-    quote: 次の規則で運用します。
-    message: guide の中でトレースキーの規則や必須条件を定めており、記述標準の「規範を guide で新規に定義・再定義しない」に反します。規範は standard に置いて参照してください。
-    message_ja: guide の中でトレースキーの規則や必須条件を定めており、記述標準の「規範を guide で新規に定義・再定義しない」に反します。規範は standard に置いて参照してください。
+    rule: vp-ux-readability
+    line: 99
+    anchor: >-
+      | `prj-0001:PJR-XXXX` | `app1`     | `main`             | `exec/prj-0001-PJR-XXXX` | merged    | #123           |
+      `0123456789abcdef0123456789abcdef01234567` | 2026-10-01T00:00:00.000Z |
+    quote: "| merged    | #123"
+    message: 例の `merged` の行に `#123` があるが、直前では runner がローカルで統合した行の PR は `not applicable` としているため、どの統合方法の行かを示す。
+    message_ja: 例の `merged` の行に `#123` があるが、直前では runner がローカルで統合した行の PR は `not applicable` としているため、どの統合方法の行かを示す。
     cause:
       type: document
   - id: F009
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 214
-    anchor: >-
-      | 事前検査                 | 全リポジトリが未統合                         | 登録項目を `waiting`、schedule のタスクを `blocked`
-      とし、原因を解消してから統合段を再開する |
-    quote: 全リポジトリが未統合
-    message: 失敗箇所の表に、事前検査より前の commit の失敗（hook の失敗など）がなく、実装が記録する失敗状態を網羅していません。
-    message_ja: 失敗箇所の表に、事前検査より前の commit の失敗（hook の失敗など）がなく、実装が記録する失敗状態を網羅していません。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-ux-readability
-    line: 62
-    anchor: "- 宣言していないリポジトリの変更。`app1/` を agent のサンドボックス外から直接更新したり、手動の Git 操作で exec の管理外の worktree を作ったりしません。"
-    quote: "`app1/` を agent のサンドボックス外から直接更新したり"
-    message: 宣言済みの例として使っている `app1/` が「宣言していないリポジトリの変更」の説明に現れ、誰が何をしないのかも分かりません。
-    message_ja: 宣言済みの例として使っている `app1/` が「宣言していないリポジトリの変更」の説明に現れ、誰が何をしないのかも分かりません。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
     rule: vp-ux-user-flow
-    line: 68
-    anchor: "## 2. result によるトレーサビリティ"
-    quote: result によるトレーサビリティ
-    message: 統合方式と統合順序を説明する前に追跡の記録を扱っているため、読者は後の章を先に読む必要があります。worktree と統合順序の章を先に置いてください。
-    message_ja: 統合方式と統合順序を説明する前に追跡の記録を扱っているため、読者は後の章を先に読む必要があります。worktree と統合順序の章を先に置いてください。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-ops-operability
-    line: 220
-    anchor: >-
-      - 失敗後も全リポジトリの worktree と exec branch を保持します。原因を解消した後、登録項目は `exec run --register <item-id> --worktree
-      --resume`、schedule のタスクは `exec resume --task <task-id>` で統合段から再開します。agent は再実行しません。
-    quote: 失敗後も全リポジトリの worktree と exec branch を保持します
-    message: 再開前の取り込みで衝突した場合の対処がなく、失敗から復旧する運用手順が完結していません。
-    message_ja: 再開前の取り込みで衝突した場合の対処がなく、失敗から復旧する運用手順が完結していません。
+    line: 116
+    anchor: "- runner が統合する場合（`merge`・`ff`）: runner がプロダクトとプロジェクトを続けて統合し、`Refs:` と commit snapshot も"
+    quote: runner が統合する場合（`merge`・`ff`）
+    message: 統合方式 `merge`・`ff`・`branch-only` の説明が後の章にしかないまま手順の分岐に使っているため、先に説明するか説明箇所への参照を置く。
+    message_ja: 統合方式 `merge`・`ff`・`branch-only` の説明が後の章にしかないまま手順の分岐に使っているため、先に説明するか説明箇所への参照を置く。
     cause:
       type: document
 previous_findings:
@@ -267,21 +229,19 @@ previous_findings:
   restated: 0
   dropped: 0
 done_criteria:
-  satisfied: 0
+  satisfied: 1
   total: 4
   unsatisfied:
     DC-001:
       - ARC
     DC-002:
       - QE
-    DC-003:
-      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:multi-repository-guide-grade-criteria
 size_metrics:
-  characters: 10272
+  characters: 10579
   previous_characters: 10272
-  growth_ratio: 1
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

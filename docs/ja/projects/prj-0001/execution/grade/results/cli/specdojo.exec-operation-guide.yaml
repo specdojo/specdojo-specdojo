@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/exec-operation-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 80
-graded_at: "2026-12-25T02:58:13.049Z"
+score: 82
+graded_at: "2026-12-25T03:56:24.553Z"
 graded_by: sonnet-review-executor
-content_hash: d999d4017a2cd7514a13d6f4af858d02be948b8175afd3af6940d46e1d40faf1
+content_hash: e252865ae94f27d8e1f0a1fd401c512c18e875a13da731ff0e3426466df2ef77
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 4445ec8a6defcd0baa6242e5539c9e92c3706203d3b0ca4d4e585e0e96404f95
@@ -28,13 +28,13 @@ categories:
   business:
     score: 100
   consistency:
-    score: 50
+    score: 63
   architecture:
-    score: 83
+    score: 75
   usability:
-    score: 56
+    score: 69
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 88
 viewpoints:
@@ -66,11 +66,11 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
-  vp-arc-technical-constraints:
     level: 4
     score: 100
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 2
     score: 50
@@ -78,8 +78,8 @@ viewpoints:
     level: 2
     score: 50
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -96,8 +96,8 @@ viewpoints:
     level: 1
     score: 25
   vp-ux-readability:
-    level: 1
-    score: 25
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 3
     score: 75
@@ -121,8 +121,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 7
-  minor: 12
+  major: 5
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -132,245 +132,177 @@ findings:
     anchor: >-
       task単位への集約は技術的には可能ですが、現在の形式とは互換でない変更です。読取側の混在形式対応、既存eventの時系列を保つ移行、移行前後のfold結果の一致検証が必要になります。この判断をした時点の計測（2026-09-01、対象project）では606ファイル、JSON本文の合計は227,784
       byteで、JSONはdoc-indexの走査対象外です。ファイル数に起因する検証時間、Git操作、ストレージなどの運用上の問題は確認されていないため、現時点では集約しません。将来、計測可能な問題が生じた場合は、ファイル数ではなく影響指標と移行時のfold結果一致を受入条件として別の変更で判断します。
-    quote: この判断をした時点の計測（2026-09-01、対象project）
-    message: 配布されるガイドに、開発プロジェクト固有の日付・件数・byte 数の計測と集約を見送った経緯が載っており、利用者向けの公開内容ではないため設計文書へ移すべきです。
-    message_ja: 配布されるガイドに、開発プロジェクト固有の日付・件数・byte 数の計測と集約を見送った経緯が載っており、利用者向けの公開内容ではないため設計文書へ移すべきです。
+    quote: 606ファイル、JSON本文の合計は227,784 byte
+    message: 配布されるガイドに、特定の対象 project の内部計測値（ファイル数・バイト数）と集約しない判断の経緯が載っているため、設計文書か登録簿へ移す必要があります。
+    message_ja: 配布されるガイドに、特定の対象 project の内部計測値（ファイル数・バイト数）と集約しない判断の経緯が載っているため、設計文書か登録簿へ移す必要があります。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 103
+    rule: vp-arc-technical-constraints
+    line: 576
     anchor: >-
-      register 実行の場所は `run.register_execution` か CLI の `--worktree` / `--in-place` で選びます。設定の既定と優先順位は
-      [[specdojo:exec-config-guide|exec設定ガイド]] の「register の難易度別振り分け」にある `run.register_execution` の説明を正本とします。
-    quote: 「register の難易度別振り分け」にある `run.register_execution` の説明を正本とします
-    message: "`run.register_execution` の正本として `exec-config-guide.md` の「register の難易度別振り分け」を指していますが、実際の説明は同書の「run 全体の設定」にあります。"
-    message_ja: "`run.register_execution` の正本として `exec-config-guide.md` の「register の難易度別振り分け」を指していますが、実際の説明は同書の「run 全体の設定」にあります。"
+      1. 夜間: 統合先の checkout で `npm run test:integration` を流します（単体テストも含めるなら `npm test`）。routine や cron
+      など定期の実行に載せ、結果を朝に確かめます。
+    quote: 統合先の checkout で `npm run test:integration`
+    message: >-
+      `npm run test:integration` や `npm run check:release` は特定のリポジトリの npm script で、利用先の project
+      にあるとは限らないため、前提を明示するか一般化する必要があります。
+    message_ja: >-
+      `npm run test:integration` や `npm run check:release` は特定のリポジトリの npm script で、利用先の project
+      にあるとは限らないため、前提を明示するか一般化する必要があります。
     cause:
       type: document
   - id: F003
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 579
-    anchor: >-
-      毎回有効にする場合は `.specdojo/exec-defaults.yaml` の `run.register_post_review` を使います。設定の既定と review executor の既定は
-      [[specdojo:exec-config-guide|exec設定ガイド]] の「register の難易度別振り分け」にある `run.register_post_review`
-      の説明を正本とします。post-review は統合後の差分を対象にするため、in-place 実行では利用できません。
-    quote: 「register の難易度別振り分け」にある `run.register_post_review` の説明を正本とします
-    message: "`run.register_post_review` の正本として「register の難易度別振り分け」を指していますが、`exec-config-guide.md` の該当説明は「run 全体の設定」にあります。"
-    message_ja: "`run.register_post_review` の正本として「register の難易度別振り分け」を指していますが、`exec-config-guide.md` の該当説明は「run 全体の設定」にあります。"
-    cause:
-      type: document
-  - id: F004
     severity: major
     rule: vp-arc-conciseness
-    line: 676
+    line: 718
     anchor: >-
       統合段の再開は、executor と reporter が成功したまま commit・merge・worktree 撤去のいずれかが失敗した run が対象です。worktree
       は統合が完了したときにだけ撤去されるため、reporter 成功済みの worktree が残っていること自体が統合の未完了を意味します。再開の動作は「executor / reporter
       pipelineの実行と復旧」の統合段の説明を参照してください。再開の開始時に項目は `in-progress` へ戻り、成功なら `review`、失敗なら `waiting`
       へ遷移するため、再試行の成否は登録簿の状態とイベントに残ります。統合段の進捗（開始と失敗）は `pipeline-state.json` の `integrate` にも記録します。
     quote: 統合段の再開は、executor と reporter が成功したまま
-    message: 統合段だけの再開の動作が「blockedタスクの復帰」「executor / reporter pipelineの実行と復旧」「register実行の再開」の3章以上で言い直されているため、1か所にまとめて他は参照にすべきです。
-    message_ja: 統合段だけの再開の動作が「blockedタスクの復帰」「executor / reporter pipelineの実行と復旧」「register実行の再開」の3章以上で言い直されているため、1か所にまとめて他は参照にすべきです。
+    message: 統合段だけの再開の挙動を複数の章で言い直しているため、1か所を正本にして他は章の参照にする必要があります。
+    message_ja: 統合段だけの再開の挙動を複数の章で言い直しているため、1か所を正本にして他は章の参照にする必要があります。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 716
+    anchor: >-
+      reporter 段の再開の入力は、`pipeline-state.json`（stage 状態と plan / result の参照）と `evidence.json`（executor
+      の変更・検証結果・最終メッセージ）です。`--reporter-by` を省略した場合は、その run で使った reporter agent を state から引き継ぎます。保存済みの親 runner
+      検証が失敗しているか不足していれば、Schedule 実行と同様に再実行して evidence を更新します。再開が成功した後は通常実行と同じ経路で、result の記入と status 更新、成果物の
+      commit、統合ブランチへの merge、`register review` までを行います。
+    quote: 保存済みの親 runner 検証が失敗しているか不足していれば
+    message: 保存済みの親 runner 検証を再実行して evidence を更新する説明が、pipeline の節や取り込みの手順と重複しています。
+    message_ja: 保存済みの親 runner 検証を再実行して evidence を更新する説明が、pipeline の節や取り込みの手順と重複しています。
     cause:
       type: document
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 87
+    line: 61
     anchor: >-
-      順番の予約は `<execution_path>/queues/<queue-id>.json` に残り、`exec queue status` と `exec status` の末尾の `queues:`
-      で中身・進み具合・止まった段と理由を確かめます。schedule のタスクの再開（`exec resume --task <task-id>`）も段に置けます。流れている列を区切りで止めて後で続けるときは `exec stop
-      --queue <queue-id>` を使います（「走っている自動実行を区切りで止める」を参照）。`exec queue status` の出力を `head` で切っても EPIPE で落ちません。段の書式と失敗時の扱いは
-      [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]] の「exec queue」を参照してください。
-    quote: "`exec queue status` の出力を `head` で切っても EPIPE で落ちません"
-    message: queue の EPIPE の挙動や予約ファイルの扱いは `command-reference-exec` の「exec queue」と重複しており、参照に置き換えられます。
-    message_ja: queue の EPIPE の挙動や予約ファイルの扱いは `command-reference-exec` の「exec queue」と重複しており、参照に置き換えられます。
+      register 実行は exec events を記録しないため、schedule の Ready・CPM・phase gate には影響しません。まとまった仕事は track ごとに `epic` を起票し、その子 todo
+      でカタログ作成（`catalog-planning`）や strategy 作成（`strategy-planning`）を進めて schedule へ展開します。途中の進み具合は schedule が持ち、トラック完了時に人が
+      `epic` の完了を判断して close します。
+    quote: まとまった仕事は track ごとに `epic` を起票し、その子 todo
+    message: track ごとに `epic` を起票して schedule へ展開する説明が、直前の判断の箇条書きと重複しています。
+    message_ja: track ごとに `epic` を起票して schedule へ展開する説明が、直前の判断の箇条書きと重複しています。
     cause:
       type: document
   - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 254
-    anchor: >-
-      task単位への集約は技術的には可能ですが、現在の形式とは互換でない変更です。読取側の混在形式対応、既存eventの時系列を保つ移行、移行前後のfold結果の一致検証が必要になります。この判断をした時点の計測（2026-09-01、対象project）では606ファイル、JSON本文の合計は227,784
-      byteで、JSONはdoc-indexの走査対象外です。ファイル数に起因する検証時間、Git操作、ストレージなどの運用上の問題は確認されていないため、現時点では集約しません。将来、計測可能な問題が生じた場合は、ファイル数ではなく影響指標と移行時のfold結果一致を受入条件として別の変更で判断します。
-    quote: task単位への集約は技術的には可能ですが
-    message: event を task 単位に集約しない判断の経緯と移行の受入条件は、運用の判断に要らない背景です。
-    message_ja: event を task 単位に集約しない判断の経緯と移行の受入条件は、運用の判断に要らない背景です。
+    severity: major
+    rule: vp-arc-single-responsibility
+    line: 828
+    anchor: "## 4. register の todo から approach で成果物・kata を作る・直す手順"
+    quote: register の todo から approach で成果物・kata を作る・直す手順
+    message: 成果物・kata の作成手順は実行経路の運用と利用時点が異なる独立した主題のため、別の guide への分割を検討し、overview とカタログの参照を更新する必要があります。
+    message_ja: 成果物・kata の作成手順は実行経路の運用と利用時点が異なる独立した主題のため、別の guide への分割を検討し、overview とカタログの参照を更新する必要があります。
     cause:
       type: document
   - id: F007
     severity: minor
-    rule: vp-arc-conciseness
-    line: 80
-    anchor: "| 登録簿の todo から approach で成果物・kata を実行する | `exec run --register <PJR-ID>`        | register の遷移 | 設定依存 |"
-    quote: 登録簿の todo から approach で成果物・kata を実行する
-    message: ユースケース表のこの行は、直前の「登録簿の項目を agent に実行させる」と同じコマンドと値の繰り返しです。
-    message_ja: ユースケース表のこの行は、直前の「登録簿の項目を agent に実行させる」と同じコマンドと値の繰り返しです。
+    rule: vp-dev-implementation-readiness
+    line: 396
+    anchor: >-
+      3. `specdojo exec resume --project <project-id> --task <task-id> --resume-from executor`（登録簿の場合は `specdojo exec
+      run --project <project-id> --register <id> --resume --resume-from executor`）を実行する。root で plan を生成し直さず、worktree
+      にある編集済み plan を executor と reporter へ渡す。既存の成果物と未コミット変更も引き継ぎ、統合時には直した plan がコミットに含まれて元の plan で上書きされずに履歴に残る。
+    quote: --register <id> --resume --resume-from executor
+    message: 登録簿向けの再開コマンドに `—worktree` がなく、`run.register_execution` 未設定（既定は in-place）では拒否されます。
+    message_ja: 登録簿向けの再開コマンドに `—worktree` がなく、`run.register_execution` 未設定（既定は in-place）では拒否されます。
     cause:
       type: document
   - id: F008
     severity: major
-    rule: vp-arc-single-responsibility
-    line: 786
-    anchor: "## 4. register の todo から approach で成果物・kata を作る・直す手順"
-    quote: register の todo から approach で成果物・kata を作る・直す手順
-    message: approach と kata を使う作成手順は、実行経路・中断復旧とは対象読者の目的と利用時点が異なる独立した主題なので、別のガイドへ分けて参照にすべきです。
-    message_ja: approach と kata を使う作成手順は、実行経路・中断復旧とは対象読者の目的と利用時点が異なる独立した主題なので、別のガイドへ分けて参照にすべきです。
+    rule: vp-qe-done-criteria
+    line: 396
+    anchor: >-
+      3. `specdojo exec resume --project <project-id> --task <task-id> --resume-from executor`（登録簿の場合は `specdojo exec
+      run --project <project-id> --register <id> --resume --resume-from executor`）を実行する。root で plan を生成し直さず、worktree
+      にある編集済み plan を executor と reporter へ渡す。既存の成果物と未コミット変更も引き継ぎ、統合時には直した plan がコミットに含まれて元の plan で上書きされずに履歴に残る。
+    quote: --register <id> --resume --resume-from executor
+    message: 既定設定で拒否される再開コマンドが残っており、実装との一致と、読み手が作業を終えられることの完了条件を満たしていません。
+    message_ja: 既定設定で拒否される再開コマンドが残っており、実装との一致と、読み手が作業を終えられることの完了条件を満たしていません。
     cause:
       type: document
   - id: F009
-    severity: minor
-    rule: vp-arc-single-responsibility
-    line: 256
-    anchor: "### 1.6. 同一planによるagent比較"
-    quote: 同一planによるagent比較
-    message: agent 比較の trial は通常の実行・復旧から独立して参照できる主題なので、分割を検討すべきです。
-    message_ja: agent 比較の trial は通常の実行・復旧から独立して参照できる主題なので、分割を検討すべきです。
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 396
+    anchor: >-
+      3. `specdojo exec resume --project <project-id> --task <task-id> --resume-from executor`（登録簿の場合は `specdojo exec
+      run --project <project-id> --register <id> --resume --resume-from executor`）を実行する。root で plan を生成し直さず、worktree
+      にある編集済み plan を executor と reporter へ渡す。既存の成果物と未コミット変更も引き継ぎ、統合時には直した plan がコミットに含まれて元の plan で上書きされずに履歴に残る。
+    quote: --register <id> --resume --resume-from executor
+    message: 登録簿向けの再開コマンドに `—worktree` がなく、実装は worktree モード以外の `—resume` をエラーにするため、既定設定では案内どおりに再開できません。
+    message_ja: 登録簿向けの再開コマンドに `—worktree` がなく、実装は worktree モード以外の `—resume` をエラーにするため、既定設定では案内どおりに再開できません。
     cause:
       type: document
   - id: F010
     severity: major
-    rule: vp-qe-done-criteria
-    line: 1030
+    rule: vp-qe-omissions-consistency
+    line: 562
     anchor: >-
-      夜間や自動でまとめて実行する場合は、`exec queue` でこれらを 1 本の列に予約して順に流します（[[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]]
-      の「exec queue」）。先行タスクが成功して統合されることで、後続タスクがその成果物を引き継いで実行されます。
-    quote: 先行タスクが成功して統合されることで
-    message: 実装との食い違い、参照先の誤り、説明の重複が残り、完了条件を満たしていません。特に queue で段階実行を続ける説明は、そのままでは作業を終えられません。
-    message_ja: 実装との食い違い、参照先の誤り、説明の重複が残り、完了条件を満たしていません。特に queue で段階実行を続ける説明は、そのままでは作業を終えられません。
+      | executor の異常終了             | executor が `failed`、reporter は `pending`            | 原因を解消し `exec resume --task
+      <task-id>` で executor から継続、または `exec release` でやり直す |
+    quote: 原因を解消し `exec resume --task <task-id>` で executor から継続
+    message: 失敗の対応表が `exec resume —task` や `exec release` だけを案内しており、exec のイベントを持たない register の項目では使えないため、経路ごとの操作を分ける必要があります。
+    message_ja: 失敗の対応表が `exec resume —task` や `exec release` だけを案内しており、exec のイベントを持たない register の項目では使えないため、経路ごとの操作を分ける必要があります。
     cause:
       type: document
   - id: F011
-    severity: major
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 1030
+    line: 546
     anchor: >-
-      夜間や自動でまとめて実行する場合は、`exec queue` でこれらを 1 本の列に予約して順に流します（[[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]]
-      の「exec queue」）。先行タスクが成功して統合されることで、後続タスクがその成果物を引き継いで実行されます。
-    quote: 先行タスクが成功して統合されることで
+      | `pipeline-state.json`                                                 | 各 stage の状態（`succeeded` / `failed` /
+      `rate_limited`）・actor・試行回数                    |
+    quote: 各 stage の状態（`succeeded` / `failed` / `rate_limited`）
     message: >-
-      `depends_on` は先行項目が `done` か `decided` になるまで後続を止めるため、統合の成功（`review` 状態）だけでは queue の後続は実行されません。close か
-      `—post-review` が必要なことと、人が行う finalize は queue に入れないことを明記すべきです。
+      `pipeline-state.json` の stage の状態が `succeeded`・`failed`・`rate_limited` だけで、実装と本文にある `pending`・`running`・`blocked`
+      が抜けています。
     message_ja: >-
-      `depends_on` は先行項目が `done` か `decided` になるまで後続を止めるため、統合の成功（`review` 状態）だけでは queue の後続は実行されません。close か
-      `—post-review` が必要なことと、人が行う finalize は queue に入れないことを明記すべきです。
+      `pipeline-state.json` の stage の状態が `succeeded`・`failed`・`rate_limited` だけで、実装と本文にある `pending`・`running`・`blocked`
+      が抜けています。
     cause:
       type: document
   - id: F012
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 337
-    anchor: 実行が途中で止まった場合、完了判定そのものを訂正する場合、利用制限で中断した場合の戻し方を扱います。これらは schedule 実行を主な対象としますが、`reopen` を除き register 実行にも共通する考え方です。
-    quote: "`reopen` を除き register 実行にも共通する考え方です"
-    message: >-
-      中断・訂正の扱いが「reopen を除き register 実行にも共通」とされていますが、register 実行は exec events を持たないため、`release`・`unblock`・`cancel` や
-      `exec resume` はそのまま使えません。
-    message_ja: >-
-      中断・訂正の扱いが「reopen を除き register 実行にも共通」とされていますが、register 実行は exec events を持たないため、`release`・`unblock`・`cancel` や
-      `exec resume` はそのまま使えません。
-    cause:
-      type: document
-  - id: F013
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 52
-    anchor: >-
-      | 終端の扱い   | 人が確認して `register close`（epic も人が判断）                            | `complete` event（human finalize で確定）
-      | -（発火の記録のみ）                      |
-    quote: 人が確認して `register close`
-    message: register の終端は「人が確認して close」とされていますが、後の章では post-review が todo / issue を自動で `done` にするため、例外を示すべきです。
-    message_ja: register の終端は「人が確認して close」とされていますが、後の章では post-review が todo / issue を自動で `done` にするため、例外を示すべきです。
-    cause:
-      type: document
-  - id: F014
-    severity: minor
-    rule: vp-qe-omissions-consistency
+    rule: vp-ux-readability
     line: 5
     anchor: >-
       `specdojo exec` が扱う3つの実行経路（schedule / register / routine）の関心事と選び方、中断・訂正・再実行、human タスクの扱いを説明します。コマンド一覧は
       [[specdojo:command-reference|CLIコマンドリファレンス]] を参照します。
     quote: 3つの実行経路（schedule / register / routine）
-    message: 冒頭は routine を含む「3つの実行経路」としていますが、「実行経路の使い分け」では routine は実行機構を持たないトリガー層で、経路は register と schedule の階層とされています。
-    message_ja: 冒頭は routine を含む「3つの実行経路」としていますが、「実行経路の使い分け」では routine は実行機構を持たないトリガー層で、経路は register と schedule の階層とされています。
+    message: 冒頭は routine を3つ目の実行経路と呼んでいますが、実行経路の使い分けの節ではトリガー層としているため、呼び方をそろえる必要があります。
+    message_ja: 冒頭は routine を3つ目の実行経路と呼んでいますが、実行経路の使い分けの節ではトリガー層としているため、呼び方をそろえる必要があります。
     cause:
       type: document
-  - id: F015
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 69
-    anchor: >-
-      このため、Schedule/Registerとは別の実行対象の出どころとしてJobを使用します。Jobは再利用可能な作業定義、job
-      runは入力を確定した1回限りの実行単位とし、plan生成後のagent実行は既存exec基盤を共用します。手動実行は`exec run --job <job-id> --input
-      key=value`、定期起動はroutineの`action.kind: job`を使用します。詳細は[[sysd-job-execution|Job実行設計]]を参照してください。
-    quote: 詳細は[[sysd-job-execution|Job実行設計]]を参照してください
-    message: >-
-      `sysd-job-execution` は `docs/ja/product/` にあり package の `files`
-      に含まれないため、配布先では参照切れになります（`sysd-cross-cutting-policy` も同様です）。
-    message_ja: >-
-      `sysd-job-execution` は `docs/ja/product/` にあり package の `files`
-      に含まれないため、配布先では参照切れになります（`sysd-cross-cutting-policy` も同様です）。
-    cause:
-      type: document
-  - id: F016
-    severity: major
-    rule: vp-ux-readability
-    line: 365
-    anchor: >-
-      成果物の不足を executor に直させる場合は `--resume-from executor` を付けます。対象は executor が `succeeded` で、reporter
-      が未完了または統合段（commit・検査・merge）で止まった pipeline と、approach の必須項目（`condense_records` など）を欠いた報告として runner が executor
-      の段で止めた pipeline に限ります。既存 run の executor 試行回数を増やし、`blocked` からの再開は `unblock` イベントを記録します。統合段から戻す場合は、executor
-      を起動する前に統合先（project は root の現在ブランチ）を exec branch と worktree へ取り込むため、統合先で直した不具合を worktree で `git merge` せずに受け取れます。未
-      commit の変更と run の記録は取り込みの前に控えて戻し、戻せない場合は取り込み前へ戻して停止します。統合段の block 理由と result には、失敗した操作のメッセージと、この再開と統合だけの再試行（`exec
-      resume --task <id>`）の 2 つの次の操作を記録します。統合が成功済みの run、一部のリポジトリを統合済みの run、exec branch が merge 済みの run、worktree が merge
-      の途中の run（中止すると stage 済みの変更を失うため）、executor 未成功、pipeline 以外、`executor` 以外の値は理由を表示して停止します。この指定には `--task`
-      が必要で、`--due` とは併用できません。
-    quote: 成果物の不足を executor に直させる場合は
-    message: "`—resume-from executor` の対象条件、取り込みの動作、記録、拒否条件が1段落に詰め込まれているため、条件を表や箇条書きに分けるべきです。"
-    message_ja: "`—resume-from executor` の対象条件、取り込みの動作、記録、拒否条件が1段落に詰め込まれているため、条件を表や箇条書きに分けるべきです。"
-    cause:
-      type: document
-  - id: F017
-    severity: major
-    rule: vp-ux-readability
-    line: 668
-    anchor: >-
-      register 由来の plan が `targets` を宣言していない場合、runner は初回 executor の開始前後を比較し、その試行で実質的に変更されたファイルを evidence の
-      `attempt_changes` へ記録します。再開時は最初に記録した `attempt_changes` を target coverage の下限として使い、各パスについて `changed` または理由付きの
-      `unchanged` を要求します。同じ run を繰り返し再開しても、退避された以前の試行の
-      evidence（`evidence.attempt-<n>.json`）から最初の集合を読み直します。下限のパスが再開の時点で作業ツリーになく、累積 worktree 差分（統合先との差分）にもない場合は、runner
-      が下限から外し、外したパスと理由を evidence の `excluded_coverage_targets` に残します。誤った出力先に作られた build
-      生成物のように、以前の試行がうっかり作ったファイルは、削除してから再開すれば申告を求められません。この集合は中断時点までに判明した対象だけを含む不完全な下限であり、作業範囲の上限ではありません。executor は下限外も含めて
-      plan 全体を読み直し、必要な成果物を確認します。plan が `targets` を宣言している場合は、その宣言を優先し、初回変更集合から対象を導出しません。プロセスの強制終了などで runner が evidence
-      を保存できず下限を記録できなかった場合は、従来どおり prompt による plan 全体の再確認を適用します。
-    quote: register 由来の plan が `targets` を宣言していない場合
-    message: target coverage の下限、除外、再読の扱いが長い1段落に混在し、利用者が何をすべきかを読み取れないため、利用者の操作と runner の内部動作を分けるべきです。
-    message_ja: target coverage の下限、除外、再読の扱いが長い1段落に混在し、利用者が何をすべきかを読み取れないため、利用者の操作と runner の内部動作を分けるべきです。
-    cause:
-      type: document
-  - id: F018
+  - id: F013
     severity: minor
     rule: vp-ux-user-flow
-    line: 339
-    anchor: "### 2.1. Git状態変更を検知した場合の復旧"
-    quote: Git状態変更を検知した場合の復旧
-    message: 特殊な事故の復旧が基本の「blockedタスクの復帰」より前に置かれているため、順序を入れ替えるか、章の冒頭に状況別の案内を置くべきです。
-    message_ja: 特殊な事故の復旧が基本の「blockedタスクの復帰」より前に置かれているため、順序を入れ替えるか、章の冒頭に状況別の案内を置くべきです。
+    line: 359
+    anchor: >-
+      | pipeline の reporter で `blocked`                                                       | `exec resume --task
+      <id>`                        | executor evidence から再開                                         |
+    quote: pipeline の reporter で `blocked`
+    message: 復帰表が、後の節で初めて説明する pipeline の段を前提にしているうえ、register の再開手順が離れた節にあるため、経路別の入口を表の前に置く必要があります。
+    message_ja: 復帰表が、後の節で初めて説明する pipeline の段を前提にしているうえ、register の再開手順が離れた節にあるため、経路別の入口を表の前に置く必要があります。
     cause:
       type: document
-  - id: F019
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
-    line: 67
-    anchor: >-
-      週報作成や更新文書の翻訳は、完了済みの同一Schedule
-      taskを再実行するのではなく、期間やrevision範囲ごとに新しい実行単位を生成する必要があります。また、定常作業の実行履歴をregisterへ起票し続けると、課題・判断の台帳という責務が曖昧になります。
-    quote: 週報作成や更新文書の翻訳は
-    message: この節は「Schedule task」「register」などの表記と和欧間の空白なしの書き方が、他の章と揃っていません。
-    message_ja: この節は「Schedule task」「register」などの表記と和欧間の空白なしの書き方が、他の章と揃っていません。
+    line: 75
+    anchor: "| 1 task をカレントで軽く実行する                       | `exec run --task`                     | なし            | なし     |"
+    quote: 1 task をカレントで軽く実行する
+    message: 「task」と「タスク」の表記が混在しているため、コマンド名や識別子以外は「タスク」にそろえる必要があります。
+    message_ja: 「task」と「タスク」の表記が混在しているため、コマンド名や識別子以外は「タスク」にそろえる必要があります。
     cause:
       type: document
 previous_findings:
@@ -379,9 +311,6 @@ previous_findings:
   dropped: 0
 level_corrections:
   - viewpoint: vp-qe-omissions-consistency
-    original_level: 2
-    corrected_level: 1
-  - viewpoint: vp-ux-readability
     original_level: 2
     corrected_level: 1
 done_criteria:
@@ -398,8 +327,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:exec-operation-guide-grade-criteria
 size_metrics:
-  characters: 58596
+  characters: 59735
   previous_characters: 58596
-  growth_ratio: 1
-  operations_characters: 1555
+  growth_ratio: 1.02
+  operations_characters: 1601
   operations_ratio: 0.03

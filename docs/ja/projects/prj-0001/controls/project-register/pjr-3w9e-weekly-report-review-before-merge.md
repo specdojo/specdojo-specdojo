@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-24T23:19:51Z"
+  completed_at: "2026-12-25T22:10:21Z"
+  conclusion: 案 A。`job-weekly-report` に統合前の review を宣言し、書く agent と報告の担当も指名する。
   derived_from:
     - PJR-MFS4
 ---

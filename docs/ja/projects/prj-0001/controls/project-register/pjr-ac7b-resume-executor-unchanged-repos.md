@@ -45,15 +45,44 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                   |
+| --- | -------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 登録簿とスケジュールの両方の経路に影響することを確かめた               |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 統合テスト 2 ファイルを追加し、ガイド 2 件を日英で更新した             |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 変えた範囲のテストが成功した。全件のテストと lint は親の検証で確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `--resume-from executor` を断る判定で統合済みに数えるのを、`merged` の記録だけにした。`unchanged` と `branch-only` は数えない。`integratedRepoNames` は変えず、`mergedRepoNames` を `cli:src/exec/pipeline-state.ts` に足した。
+- 記録が `pending` のままでも、プロダクトの exec branch が統合先に入っていれば、リポジトリ名と次の操作を示して断る（`cli:src/exec/repo-integration.ts` の `productWasIntegrated`）。登録簿とスケジュールで共通の検査から呼び、`--dry-run` でも同じ理由を示す。
+- executor へ戻すときは、`unchanged` のプロダクトにも統合先を取り込んでから始める。スケジュールの run では、前の試行の `integrate.repos` を消す。
+- 統合だけの再開と後片付けの判定は変えていない。
+- ガイド 2 件（[[specdojo:exec-operation-guide|exec運用ガイド]]、[[specdojo:multi-repository-guide|複数リポジトリの運用ガイド]]）を日英で直し、翻訳元のハッシュを更新した。
+
+### 5.2. 検証
+
+- 統合テストを追加した。登録簿は `cli:tests/src/exec/register-resume-from-integration-repos.integration.test.ts`、スケジュールは `cli:tests/src/exec/pipeline-e2e-resume-repos.integration.test.ts` にある。変更の無いプロダクト、`branch-only`、一部だけ統合済み、merge と `ff` の直後に落ちた場合を確かめる。
+- 再開・複数リポジトリに関わる統合テスト 126 件と、単体テスト 87 件が成功した。
+
+### 5.3. 判断の理由
+
+- 落ちた run を一度 `--resume` すると、取り込みで exec branch が統合先まで早送りされ、merge 済みのプロダクトが `unchanged` に見える。統合だけの再開の動きを変えない条件があるため取り込みは直さず、exec branch の reflog に残る以前の先端で見分けた。reflog を無効にしたリポジトリでは、この場合だけ見分けられない。
+- プロジェクトの `merged` の記録と、統合の段が `succeeded` の run は、これまでどおり断る。
+
+### 5.4. 残課題
+
+- merge の直後に落ちた run を `--resume` で完了すると、上の早送りのため、merge 済みのプロダクトが `unchanged` と記録される。取り込んだ内容は失われないが、記録と trace は実際と食い違う。直すには統合だけの再開の動きを変える必要があるため、この項目では扱わない。別の項目での対応を判断する。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `repos` を宣言した project で、変更の無いプロダクトや `branch-only` のプロダクトがあると、何も統合していない run でも `--resume-from executor` が断られる不具合を直した。プロダクトの merge の直後に止まった run は、記録が `pending` のままでも Git の状態で確かめて断る。
+
+### 5.6. 保護された設定の変更
+
+- なし
 
 ## 6. 関連ドキュメント
 

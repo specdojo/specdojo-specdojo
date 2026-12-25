@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fx4b-regrade-fix-samples-cutover
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T22:10:13Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T00:14:30Z"
+  conclusion: 切替・移行・運用・非機能の完成例を、直しの一覧と問い 3 件のお勧めの案どおりに直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

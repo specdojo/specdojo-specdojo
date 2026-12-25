@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/opr-index-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-24T20:40:14.814Z"
+score: 89
+graded_at: "2026-12-25T01:52:10.104Z"
 graded_by: sonnet-review-executor
-content_hash: 875013e5e773adfdbbdd6ef1523b92b721fa7df754047f0d4eecb0ef44932d41
+content_hash: b35b9b205611eb96e3173276dec1231c5e766a7cf07560709ee8a4b6756dea42
 source_hashes:
   rulebook: b625b84b7e12e7f96e1fd6437f71fc04aabb41c475bcc07a14918efc42c96b03
 categories:
@@ -23,7 +23,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
@@ -83,11 +83,11 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -103,28 +103,28 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
-  note: 1
+  minor: 10
+  note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-qe-verifiability
-    line: 50
+    line: 51
     anchor: >-
       | 月次             | `OPS`        | 毎月の最初の休業日（所要 1 時間）                      | KPI（重要業績評価指標）と
       SLO（サービスレベル目標）を集計し、顧客の検索からつけ残高の表示までの時間を 3 回計る | 全行に当月の値があり、目標を下回った指標と 1 分を超えた回を課題として登録し、`PO`
       へ報告した                                                                       | 月次点検の記録 |
-    quote: 全行に当月の値があり、目標を下回った指標と 1 分を超えた回を課題として登録し
+    quote: 全行に当月の値があり、目標を下回った指標と 1 分を超えた回を
     message: 完了条件の「全行」がどの表の行かを本書で示していないため、集計対象の指標（opd-index の SLO・SLA・KPI の表など）と、目標が未決の指標を判定から外す扱いを明記する必要がある。
     message_ja: 完了条件の「全行」がどの表の行かを本書で示していないため、集計対象の指標（opd-index の SLO・SLA・KPI の表など）と、目標が未決の指標を判定から外す扱いを明記する必要がある。
   - id: F002
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 57
+    line: 58
     anchor: >-
       店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する。次の表は、優先度ごとの連絡の期限と、切り分けから復旧までの要点を示す。紙の販売控えへの切替と転記・照合の操作は
       [[specdojo:opr-incident-sample|運用手順（障害対応）]] に従う。
-    quote: 店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する
+    quote: 店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する。
     message: >-
       店番担当に連絡前の障害記録への記入を求めているが、162行の保存先は課題管理で、参照権限に店番担当が含まれていない。店番担当が記入する一次受付用紙と OPS
       による課題管理への転記を明示するなど、記録の手順と証跡の権限を整合させる必要がある。
@@ -134,70 +134,110 @@ findings:
   - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 155
+    line: 157
     anchor: 次の表は、各手順の証跡をどこに残し、どの識別子で照合するかを示す。分冊は、作業領域で要る識別子をこの表に足して使う。未決の保管期間の扱いは、概要の未決事項の表に従う。
-    quote: 次の表は、各手順の証跡をどこに残し、どの識別子で照合するかを示す
+    quote: 次の表は、各手順の証跡をどこに残し、どの識別子で照合するかを示す。
     message: 証跡の表に紙の販売控えがなく、障害対応と復元の完了条件で照合に使う控えの保存先・保管期間・参照権限・識別子が本書から分からないため、行を足す必要がある。
     message_ja: 証跡の表に紙の販売控えがなく、障害対応と復元の完了条件で照合に使う控えの保存先・保管期間・参照権限・識別子が本書から分からないため、行を足す必要がある。
   - id: F004
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 37
+    rule: vp-qe-omissions-consistency
+    line: 50
     anchor: >-
-      | 権限   | 販売管理システムでは、店番担当は店番、`OPS` は運用、`DEV` は保守の権限区分を使う。区分ごとにできる操作は
-      [[specdojo:opd-access-control-sample\|運用方針・設計（権限・アカウント）]] の権限区分の表に従う。共有のアカウントは使わない |
-    quote: 販売管理システムでは、店番担当は店番、`OPS` は運用、`DEV` は保守の権限区分を使う
+      | 日次（閉店後）   | 店番担当     | 日次締めを終えた                                       | `PO`
+      が運用開始前に固定した人気商品の一覧の在庫数を棚と照らし、欠品した商品を記録する                          |
+      一覧の商品すべてで在庫数が一致するか、差を調整して記録した                                                                                                        
+      | 欠品記録       |
+    quote: 一覧の商品すべてで在庫数が一致するか、差を調整して記録した
     message: >-
-      権限の行は店番・運用・保守の3区分だけを挙げるが、specdojo:opd-access-control-sample の権限区分の表と specdojo:opr-access-control-sample
-      の適用範囲は店主代表（PO）の管理区分を含む4区分としているため、管理区分の扱いを補う必要がある。
+      店番担当に在庫の差の調整を求めているが、手順適用範囲・前提で従うとする specdojo:opd-access-control-sample
+      の権限区分の表では店番は在庫の確認までで調整の操作がないため、調整できる区分か、店番担当が差を引き継ぐ先を示す必要がある。
     message_ja: >-
-      権限の行は店番・運用・保守の3区分だけを挙げるが、specdojo:opd-access-control-sample の権限区分の表と specdojo:opr-access-control-sample
-      の適用範囲は店主代表（PO）の管理区分を含む4区分としているため、管理区分の扱いを補う必要がある。
+      店番担当に在庫の差の調整を求めているが、手順適用範囲・前提で従うとする specdojo:opd-access-control-sample
+      の権限区分の表では店番は在庫の確認までで調整の操作がないため、調整できる区分か、店番担当が差を引き継ぐ先を示す必要がある。
   - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 142
+    line: 38
     anchor: >-
-      窓口は `OPS` の 1 つで、店番担当は口頭または店内の連絡帳で問い合わせる。次の表は、分類ごとの回答例と引継ぎ先を示す。受付から完了までの流れと、操作メモへの追記の条件は
-      [[specdojo:opr-support-sample|運用手順（問い合わせ一次対応）]] に従う。
-    quote: 次の表は、分類ごとの回答例と引継ぎ先を示す
+      | 権限   | 販売管理システムでは、店番担当は店番、`OPS` は運用、`DEV` は保守の権限区分を使う。区分ごとにできる操作は
+      [[specdojo:opd-access-control-sample\|運用方針・設計（権限・アカウント）]] の権限区分の表に従う。共有のアカウントは使わない |
+    quote: 販売管理システムでは、店番担当は店番、`OPS` は運用、`DEV` は保守の権限区分を使う。
     message: >-
-      本書の問い合わせ分類は4つだが、分冊 specdojo:opr-support-sample
-      の「分類と応答の目標」は「権限・設定の依頼」を加えた5分類のため、本書から引くとアカウント追加や価格変更の依頼を分類できず、分類をそろえる必要がある。
+      権限の行は店番・運用・保守の3区分だけを挙げるが、specdojo:opd-access-control-sample の権限区分の表と specdojo:opr-access-control-sample
+      の適用範囲は店主代表（PO）の管理区分を含む4区分としているため、管理区分の扱いを補う必要がある。
     message_ja: >-
-      本書の問い合わせ分類は4つだが、分冊 specdojo:opr-support-sample
-      の「分類と応答の目標」は「権限・設定の依頼」を加えた5分類のため、本書から引くとアカウント追加や価格変更の依頼を分類できず、分類をそろえる必要がある。
+      権限の行は店番・運用・保守の3区分だけを挙げるが、specdojo:opd-access-control-sample の権限区分の表と specdojo:opr-access-control-sample
+      の適用範囲は店主代表（PO）の管理区分を含む4区分としているため、管理区分の扱いを補う必要がある。
   - id: F006
-    severity: note
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 63
+    anchor: >-
+      | P2     | 記録はできるが、在庫の確認や日次締めができない | `OPS` へ当日の閉店まで。翌朝も直らなければ P1 として `PO` へ |
+      該当機能の画面とデータの件数を見る                     |
+      記録を続け、できなかった確認を日次締め記録に書く                                                                      |
+      該当機能が使え、当日分の確認をやり直した                                         |
+    quote: 記録を続け、できなかった確認を日次締め記録に書く
+    message: >-
+      P2 の一次対応が日次締め記録への記入だけで、specdojo:opd-incident-management-sample と specdojo:opr-incident-sample
+      が定める「在庫の調整を保留し、入荷の数量を連絡帳に控える」がなく、本書から引くと入荷数が残らないおそれがあるため、この操作を足す必要がある。
+    message_ja: >-
+      P2 の一次対応が日次締め記録への記入だけで、specdojo:opd-incident-management-sample と specdojo:opr-incident-sample
+      が定める「在庫の調整を保留し、入荷の数量を連絡帳に控える」がなく、本書から引くと入荷数が残らないおそれがあるため、この操作を足す必要がある。
+  - id: F007
+    severity: minor
+    rule: vp-ux-readability
+    line: 62
+    anchor: >-
+      | P1     | 販売・つけのどちらかを記録できない             | `OPS` へ 15 分以内。応答がなければ `PO` へ                   |
+      店舗の通信回線、ホスティング環境、直近の変更の順に見る | つけの新規記録を止め、気付いた直後から全販売を紙の販売控えに書く。30 分で再開できなければ `PO` の判断で紙へ切り替える | 販売・在庫・つけを各 1
+      件記録でき、紙の控えの転記を `DEV` が件数と金額で照合した |
+    quote: 30 分で再開できなければ `PO` の判断で紙へ切り替える
+    message: 気付いた直後から全販売を紙に書くとした後で「紙へ切り替える」としており、切替で何が変わるかが分からないため、切替はシステムへの記録を止めて紙を正式な記録にする判断であることを短く添える必要がある。
+    message_ja: 気付いた直後から全販売を紙に書くとした後で「紙へ切り替える」としており、切替で何が変わるかが分からないため、切替はシステムへの記録を止めて紙を正式な記録にする判断であることを短く添える必要がある。
+  - id: F008
+    severity: minor
     rule: vp-ux-language-consistency
     line: 5
     anchor: >-
       本書は、駄菓子屋きぬや 販売管理システムの恒常運用で、店番担当・運用／リリース管理（`OPS`: Operations / Release Manager）・開発（`DEV`:
       Developer）がどの作業をいつ始め、どの手順書を開くかを決めるための入口である。店主代表が不在の日も、店番担当が同じ手順で販売・在庫・つけを記録し、異常時に同じ判断で連絡・切替できるようにすることを目的とする。
-    quote: 店主代表が不在の日も、店番担当が同じ手順で販売・在庫・つけを記録し
+    quote: 店主代表が不在の日も、店番担当が同じ手順で
     message: 「店主代表」と `PO`（プロジェクト責任者）が同じ人を指すかを本書で示していないため、初出に対応を添えると読み違いを防げる。
     message_ja: 「店主代表」と `PO`（プロジェクト責任者）が同じ人を指すかを本書で示していないため、初出に対応を添えると読み違いを防げる。
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-ops-operability
-    line: 57
+    line: 58
     anchor: >-
       店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する。次の表は、優先度ごとの連絡の期限と、切り分けから復旧までの要点を示す。紙の販売控えへの切替と転記・照合の操作は
       [[specdojo:opr-incident-sample|運用手順（障害対応）]] に従う。
-    quote: 店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する
+    quote: 店番担当は、気付いた時刻・画面の状態・優先度を障害記録に書いてから連絡する。
     message: >-
       店番担当は障害記録を書いてから連絡する手順だが、162行の課題管理には店番担当の参照権限がなく、分冊で使う障害記録の用紙の入手先や OPS
       への受渡しも本書から分からない。記録不能時にも初動を進められるよう、一次記録の媒体・置き場所・転記担当を示す必要がある。
     message_ja: >-
       店番担当は障害記録を書いてから連絡する手順だが、162行の課題管理には店番担当の参照権限がなく、分冊で使う障害記録の用紙の入手先や OPS
       への受渡しも本書から分からない。記録不能時にも初動を進められるよう、一次記録の媒体・置き場所・転記担当を示す必要がある。
+  - id: F010
+    severity: minor
+    rule: vp-ops-operability
+    line: 48
+    anchor: >-
+      | 日次（開店前）   | 店番担当     | 開店前（所要 5 分）                                    |
+      ログインし、前日の日次締めの成功表示と、取得日時が前日の閉店後になっている夜間バックアップの成功表示を見る     |
+      両方の成功表示がある。夜間バックアップの表示がなければアラート対応手順へ進んだ。日次締めの表示がなければ締めをやり直し、できなければ P2 として障害対応手順へ進んだ | 日次点検の記録 |
+    quote: ログインし、前日の日次締めの成功表示と
+    message: 休業日の翌日は前日の日次締めがないため、記載どおりだと締めのやり直しや P2 の障害対応に進んでしまうので、日次締めについての「前日」は直前の営業日と読むことを示す必要がある。
+    message_ja: 休業日の翌日は前日の日次締めがないため、記載どおりだと締めのやり直しや P2 の障害対応に進んでしまうので、日次締めについての「前日」は直前の営業日と読むことを示す必要がある。
 previous_findings:
-  shown: 5
-  restated: 5
+  shown: 7
+  restated: 6
   dropped: 0
 size_metrics:
-  characters: 9329
+  characters: 9599
   previous_characters: 9329
-  growth_ratio: 1
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

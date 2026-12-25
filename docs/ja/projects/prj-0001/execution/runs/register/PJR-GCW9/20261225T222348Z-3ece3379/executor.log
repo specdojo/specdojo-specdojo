@@ -1,0 +1,38 @@
+PJR-GCW9 の対応を終えました。I1・I2 を再現するテストは直す前に落ち、直した後に通っています。
+
+## 実施内容
+
+- **I1（busy の skip が流し直されない）**: 流し直しを待つ回には完了の印を出さず、取った実行中の印を消して push するようにしました。上限に達した回などは今までどおり完了の印を付けます。
+- **I2（ロックの奪い合い）**: `routine run` のロックを共有の `cross-process-lock` に替えました。実行中は heartbeat がロックを更新し続け、更新が 30 秒止まったロックだけを回収します。
+- **状態の書き込み**: 書く直前に読み直し、対象の routine の記録だけを差し替えます。ロックを取った後にも状態を読み直して回を選び直します。
+- **I3**: `rtn-*.yaml` の最上位・`trigger`・`policy` の知らないキーを検証エラーにしました。既存の 15 件に該当はありません。
+- **I7**: 実装は変えず、ガイドと schema の説明を「`policy.overlap` は予約のキーで動きは変わらない」に直しました。キーを消すと既存の 13 件が検証エラーになるためです。
+- **文書**: routine運用ガイドと exec のコマンドリファレンスを日英で直し、英語の翻訳元ハッシュと日付を更新しました。
+- **個票**: 作業内容の表と対応結果（選んだ理由、「CHANGELOG に書く事項」、残課題）を記入しました。`CHANGELOG.md`・保護された設定・文書の `status` は変えていません。
+
+## 変更ファイル
+
+- `cli:src/routine/routine.ts`
+- `cli:src/routine/sync.ts`
+- `cli:src/routine/definition.ts`
+- `cli:tests/src/routine/routine-sync.integration.test.ts`（I1・I2 の再現テスト 2 件）
+- `cli:tests/src/routine/run-lock.test.ts`（新規、7 件）
+- `cli:docs/specdojo/schemas/v1/routine.schema.yaml`
+- `cli:docs/ja/specdojo/guides/routine-operation-guide.md` と `cli:docs/en/specdojo/guides/routine-operation-guide.md`
+- `cli:docs/ja/specdojo/references/command-reference-exec.md` と `cli:docs/en/specdojo/references/command-reference-exec.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-gcw9-routine-busy-skip-lock-steal.md`
+
+## 検証
+
+- 直す前: 新しい統合テスト 2 件が落ちました。I1 はリモートの lease が `state: done`・`result: skipped` になり、I2 は 2 つ目の実行がロックを奪って Job を流しました。
+- 直した後: routine の同期の統合テスト 13 件と、routine の単体テスト 77 件が通りました。
+- 型検査は通り、eslint はエラー 0 件です（関数の行数の警告 2 件が出ます）。
+- 英語の翻訳元ハッシュは `sha256sum` で計算して書きました。`index stale-translations` と、変えた文書の markdownlint は手元では流せていません。
+- `catalog validate` は末尾の出力に `OK` が並び `ERROR` の行は見えませんでしたが、終了コードは取れていません。
+- 全件のテスト・lint・文書の検査は親の検証に委ねます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"I1（busy の skip に完了の印が付く）と I2（1 時間を超える実行の lock が奪われ、状態の記録が消える）を再現するテストを先に書き、直す前に落ち、直した後に通ることを確かめた。I3 は知らないキーを検証エラーにし、I7 は文書と schema の説明を実装に合わせた。ガイドとリファレンスの日英、個票の対応結果を更新した。","handoff":["CHANGELOG に書く事項（個票の対応結果「CHANGELOG に書く事項」と同じ）。Fixed: 同期を使う project で、busy で skip した routine の回に完了の印が付き、どの clone でも流し直されなかった不具合を直した。Fixed: 1 時間を超える `routine run` の lock が奪われ、routine が並行に流れて状態の記録が消える不具合を直した。Changed: `routine validate` と routine の読み込みが、`rtn-*.yaml` の最上位・`trigger`・`policy` にあるスキーマにないキーを検証エラーにし、該当する routine は直すまで実行されない。","保護された設定の変更は要らない。","完了条件が求める「直す前に落ち、直した後に通る」の確認のため、親の検証と同じ test script の対象限定版（`tests/src/routine` の単体と `routine-sync.integration.test.ts`）を executor が流した。全件は流していない。","I1 が起きるのは busy で skip する Job（`task.command` の command Job と agent の Job）で、`task.steps` の Job は project の lock を待つため busy の skip にならない。ガイド「due判定と実行」の「待機せず」の説明はこの違いを書いておらず、今回の範囲の外として残した。","Windows の実機と、実際に 1 時間を超える実行では確かめていない。lock の生死の判定は `exec run` の実行ロックと同じ仕組み（heartbeat のプロセスが持ち主の PID を確かめ、lock の更新時刻を進める）である。","`policy.overlap` は受け付けを残した（消すと既存の 13 件の定義が検証エラーになる）。非推奨にするか消すかは別の判断として残る。","英語の文書の `translated_from.source_hash` は日本語のファイルの `sha256sum` で計算して更新した。`specdojo index stale-translations` と、変えた文書への markdownlint の直接の実行は、sandbox の承認が得られず流していない。markdownlint は親の `lint:md:changed` で確かめる。","eslint の `max-lines-per-function` の警告が `cli:src/routine/routine.ts` に 2 件出る（`registerRoutineCommands` とその中の run の action）。直す前の状態では測っていない。エラーは 0 件。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/routine/routine-sync.integration.test.ts","status":"passed","summary":"直す前は新しい 2 件（I1・I2 の再現）が落ち、直した後は 13 件すべて通った"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/routine","status":"passed","summary":"6 ファイル 77 件が通った（新しい `run-lock.test.ts` を含む）"},{"command":"npm run typecheck","status":"passed","summary":"cli で `tsc -b --noEmit` が通った（親の検証でも流れる）"},{"command":"npx eslint src/routine tests/src/routine","status":"passed","summary":"エラー 0 件、`max-lines-per-function` の警告 2 件"},{"command":"npx prettier --write <変えたファイル>","status":"passed","summary":"cli の変えた ts・md・yaml と、project の個票を整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"末尾の出力に `OK` が並び `ERROR` の行は無かった。終了コードは取れていない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project の `package.json` に script が無い","reason":"project リポジトリの `package.json` に `validate:history-links` script が無く、`Missing script` で終わる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -40,12 +40,15 @@ specdojo:
 
 | No  | 作業                                   | 担当         | 状態 | メモ                               |
 | --- | -------------------------------------- | ------------ | ---- | ---------------------------------- |
-| 1   | 版を上げ、配布の写しの差分をまとめる   | orchestrator | open | feature ブランチの worktree で行う |
+| 1   | 版を上げ、配布の写しの差分をまとめる   | orchestrator | done | feature ブランチの worktree で行う |
 | 2   | 検査を流し、indie の承認を得て取り込む | orchestrator | open | -                                  |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 版を specdojo 0.21.0、docs-lint 0.10.0、docs-site 0.13.1 に上げ、未編集の配布の写し 3 件（`claude-executor.md`・`opencode-executor.md`・`settings.review.json`）を取り込んだ。どれも、実行結果の置き場の指定を `docs/*/` に広げる変更だけである。
+- `.devcontainer/devcontainer.json` は、独自の構成を残すという 2026-12-23 の indie の決定に従い、変えていない。
+- indie の承認（2026-12-26）を得て、`16ed5392c` を `project/prj-0001/develop` へ取り込んだ（`a25aa2ea5`）。push はしていない。
+- `doctor`・`lint:md`・`exec validate`・文書サイトの組み立て（既定の範囲）が通った。公開用の範囲（projects）の組み立ては流していない。
 
 ## 6. 関連ドキュメント
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4098-regrade-fresh-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T03:14:40Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T04:03:44Z"
+  conclusion: 型 3 件と完成例 10 件の、分冊・方針・schema と合わない記述を直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

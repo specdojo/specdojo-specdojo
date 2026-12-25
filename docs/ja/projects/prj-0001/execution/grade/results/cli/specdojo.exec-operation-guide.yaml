@@ -6,13 +6,13 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 83
-graded_at: "2026-12-25T04:39:00.985Z"
+graded_at: "2026-12-25T12:42:58.822Z"
 graded_by: sonnet-review-executor
-content_hash: 7cd85ba3394cb3227b38679193633793502633b2921dff1c7df395d609f61cff
+content_hash: 8b099dbd12833f53f8e8bf114360a982d19a2265eadddd457d579f4413694de1
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 4445ec8a6defcd0baa6242e5539c9e92c3706203d3b0ca4d4e585e0e96404f95
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:guide-authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 5
-  minor: 12
+  minor: 19
   note: 0
 findings:
   - id: F001
@@ -133,7 +133,7 @@ findings:
       このため、Schedule/Registerとは別の実行対象の出どころとしてJobを使用します。Jobは再利用可能な作業定義、job
       runは入力を確定した1回限りの実行単位とし、plan生成後のagent実行は既存exec基盤を共用します。手動実行は`exec run --job <job-id> --input
       key=value`、定期起動はroutineの`action.kind: job`を使用します。詳細は[[sysd-job-execution|Job実行設計]]を参照してください。
-    quote: 詳細は[[sysd-job-execution|Job実行設計]]を参照してください
+    quote: 詳細は[[sysd-job-execution|Job実行設計]]を参照してください。
     message: >-
       配布対象の guide が、package に含まれない `docs/ja/product/`
       の設計書（`sysd-job-execution`、`sysd-cross-cutting-policy`）を参照しており、利用者の環境では参照先に到達できないため、配布される正本への参照に置き換えるか外部から読める形にする必要があります。
@@ -143,6 +143,39 @@ findings:
     cause:
       type: document
   - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 103
+    anchor: >-
+      register 実行の場所は `run.register_execution` か CLI の `--worktree` / `--in-place` で選びます。設定の既定と優先順位は
+      [[specdojo:exec-config-guide|exec設定ガイド]] の「register の難易度別振り分け」にある `run.register_execution` の説明を正本とします。
+    quote: の「register の難易度別振り分け」にある `run.register_execution`
+    message: >-
+      `run.register_execution` の正本として exec設定ガイドの「register の難易度別振り分け」を示していますが、実際の説明は「register
+      の実行場所」の節にあるため、章タイトルを直してください。
+    message_ja: >-
+      `run.register_execution` の正本として exec設定ガイドの「register の難易度別振り分け」を示していますが、実際の説明は「register
+      の実行場所」の節にあるため、章タイトルを直してください。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 604
+    anchor: >-
+      毎回有効にする場合は `.specdojo/exec-defaults.yaml` の `run.register_post_review` を使います。設定の既定と review executor の既定は
+      [[specdojo:exec-config-guide|exec設定ガイド]] の「register の難易度別振り分け」にある `run.register_post_review`
+      の説明を正本とします。post-review は統合後の差分を対象にするため、in-place 実行では利用できません。
+    quote: の「register の難易度別振り分け」にある `run.register_post_review`
+    message: >-
+      `run.register_post_review` の正本として exec設定ガイドの「register の難易度別振り分け」を示していますが、実際の説明は「統合後の review と自動
+      close」の節にあるため、章タイトルを直してください。
+    message_ja: >-
+      `run.register_post_review` の正本として exec設定ガイドの「register の難易度別振り分け」を示していますが、実際の説明は「統合後の review と自動
+      close」の節にあるため、章タイトルを直してください。
+    cause:
+      type: document
+  - id: F004
     severity: major
     rule: vp-arc-conciseness
     line: 588
@@ -157,10 +190,10 @@ findings:
     message_ja: 統合段だけを再開する扱いを復帰の表、失敗対応の表、この段落、「register実行の再開」の表と段落で繰り返しているため、説明を1か所にまとめてほかは参照にしてください。
     cause:
       type: document
-  - id: F003
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 716
+    line: 718
     anchor: >-
       reporter 段の再開の入力は、`pipeline-state.json`（stage 状態と plan / result の参照）と `evidence.json`（executor
       の変更・検証結果・最終メッセージ）です。`--reporter-by` を省略した場合は、その run で使った reporter agent を state から引き継ぎます。保存済みの親 runner
@@ -171,7 +204,7 @@ findings:
     message_ja: reporter 段の再開の入力、agent の引き継ぎ、親検証の再実行は pipeline の復旧の節と再開の説明にすでにあるため、参照に置き換えてください。
     cause:
       type: document
-  - id: F004
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 105
@@ -186,29 +219,42 @@ findings:
     message_ja: "`—register-commit` の commit 対象の扱いを「commit・統合時の作業ツリーの扱い」と本節の2か所で説明しているため、一方にまとめてください。"
     cause:
       type: document
-  - id: F005
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 254
     anchor: >-
       task単位への集約は技術的には可能ですが、現在の形式とは互換でない変更です。読取側の混在形式対応、既存eventの時系列を保つ移行、移行前後のfold結果の一致検証が必要になります。この判断をした時点の計測（2026-09-01、対象project）では606ファイル、JSON本文の合計は227,784
       byteで、JSONはdoc-indexの走査対象外です。ファイル数に起因する検証時間、Git操作、ストレージなどの運用上の問題は確認されていないため、現時点では集約しません。将来、計測可能な問題が生じた場合は、ファイル数ではなく影響指標と移行時のfold結果一致を受入条件として別の変更で判断します。
-    quote: この判断をした時点の計測（2026-09-01、対象project）では606ファイル
+    quote: この判断をした時点の計測（2026-09-01、対象project）
     message: ファイル数や byte 数の計測と集約を見送った経緯は操作や判断に要らない背景なので、設計書への参照に置き換えてください。
     message_ja: ファイル数や byte 数の計測と集約を見送った経緯は操作や判断に要らない背景なので、設計書への参照に置き換えてください。
     cause:
       type: document
-  - id: F006
+  - id: F008
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 61
+    anchor: >-
+      register 実行は exec events を記録しないため、schedule の Ready・CPM・phase gate には影響しません。まとまった仕事は track ごとに `epic` を起票し、その子 todo
+      でカタログ作成（`catalog-planning`）や strategy 作成（`strategy-planning`）を進めて schedule へ展開します。途中の進み具合は schedule が持ち、トラック完了時に人が
+      `epic` の完了を判断して close します。
+    quote: まとまった仕事は track ごとに `epic` を起票し、その子 todo で
+    message: track ごとに `epic` を起票する扱いは直前の判断の箇条書きにあるため、この段落の繰り返しを削ってください。
+    message_ja: track ごとに `epic` を起票する扱いは直前の判断の箇条書きにあるため、この段落の繰り返しを削ってください。
+    cause:
+      type: document
+  - id: F009
     severity: major
     rule: vp-arc-single-responsibility
-    line: 828
+    line: 830
     anchor: "## 4. register の todo から approach で成果物・kata を作る・直す手順"
     quote: "## 4. register の todo から approach で成果物・kata を作る・直す手順"
     message: approach を使った成果物・kata の作成と段階的な下書きの手順は、実行の運用とは読者の目的と利用時点が異なるため、別の guide への分割を検討してください。
     message_ja: approach を使った成果物・kata の作成と段階的な下書きの手順は、実行の運用とは読者の目的と利用時点が異なるため、別の guide への分割を検討してください。
     cause:
       type: document
-  - id: F007
+  - id: F010
     severity: minor
     rule: vp-arc-single-responsibility
     line: 256
@@ -218,31 +264,47 @@ findings:
     message_ja: agent 比較の試行は通常の実行・復旧から独立した主題なので、分離して本書からは参照にしてください。
     cause:
       type: document
-  - id: F008
+  - id: F011
     severity: minor
     rule: vp-arc-single-responsibility
     line: 155
     anchor: >-
       親検証の時間切れを調べるときは、run の `evidence.json` と同じディレクトリの `parent-validation-metrics.jsonl` を確認します。trial では
       `exec/trials/<項目 ID>/<comparison-id>/<trial-id>/` に保存します。再開時も追記するため、`batch_id` と検証の `id`・`repo` で絞って読みます。
-    quote: 親検証の時間切れを調べるときは、run の `evidence.json` と同じディレクトリの
+    quote: 親検証の時間切れを調べるときは、run の `evidence.json`
     message: 親検証の計測記録の項目説明は障害解析用の reference にあたるため、reference へ移してください。
     message_ja: 親検証の計測記録の項目説明は障害解析用の reference にあたるため、reference へ移してください。
     cause:
       type: document
-  - id: F009
+  - id: F012
     severity: minor
     rule: vp-dev-testability
     line: 576
     anchor: >-
       1. 夜間: 統合先の checkout で `npm run test:integration` を流します（単体テストも含めるなら `npm test`）。routine や cron
       など定期の実行に載せ、結果を朝に確かめます。
-    quote: "1. 夜間: 統合先の checkout で `npm run test:integration` を流します"
+    quote: "夜間: 統合先の checkout で `npm run test:integration` を流します"
     message: 全件確認の手順が SpecDojo 自身の npm script を前提にしているため、利用者のリポジトリの全件テストのコマンドに読み替える旨か、SpecDojo 固有の例であることを明記してください。
     message_ja: 全件確認の手順が SpecDojo 自身の npm script を前提にしているため、利用者のリポジトリの全件テストのコマンドに読み替える旨か、SpecDojo 固有の例であることを明記してください。
     cause:
       type: document
-  - id: F010
+  - id: F013
+    severity: minor
+    rule: vp-dev-testability
+    line: 576
+    anchor: >-
+      1. 夜間: 統合先の checkout で `npm run test:integration` を流します（単体テストも含めるなら `npm test`）。routine や cron
+      など定期の実行に載せ、結果を朝に確かめます。
+    quote: routine や cron など定期の実行に載せ、結果を朝に確かめます。
+    message: >-
+      夜間の統合テストの全件実行には `orchestrator integration-tests` コマンドがあるのに手動の npm script だけを案内しているため、このコマンドか
+      CLIコマンドリファレンス（orchestrator）への参照を示してください。
+    message_ja: >-
+      夜間の統合テストの全件実行には `orchestrator integration-tests` コマンドがあるのに手動の npm script だけを案内しているため、このコマンドか
+      CLIコマンドリファレンス（orchestrator）への参照を示してください。
+    cause:
+      type: document
+  - id: F014
     severity: major
     rule: vp-qe-done-criteria
     line: 1
@@ -252,7 +314,17 @@ findings:
     message_ja: 完了条件のうち DC-001・DC-003・DC-004 が未充足のため、配布されない文書への参照の解消、長い段落の分割、重複する説明の統合が必要です。
     cause:
       type: document
-  - id: F011
+  - id: F015
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 1
+    anchor: "# exec運用ガイド"
+    quote: "# exec運用ガイド"
+    message: DC-002 も未充足のため、exec設定ガイドの参照先の章の誤りと、register の終端の扱いの本文内の食い違いを直してください。
+    message_ja: DC-002 も未充足のため、exec設定ガイドの参照先の章の誤りと、register の終端の扱いの本文内の食い違いを直してください。
+    cause:
+      type: document
+  - id: F016
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 168
@@ -265,7 +337,19 @@ findings:
     message_ja: 「このリポジトリの Vitest 設定」は配布先の読者にはどのリポジトリか分からないため、SpecDojo 自身の開発に固有の説明だと明記するか、本書から外してください。
     cause:
       type: document
-  - id: F012
+  - id: F017
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 52
+    anchor: >-
+      | 終端の扱い   | 人が確認して `register close`（epic も人が判断）                            | `complete` event（human finalize で確定）
+      | -（発火の記録のみ）                      |
+    quote: "| 終端の扱い   | 人が確認して `register close`"
+    message: 経路の比較表は register の終端を人の `register close` だけとしていますが、post-review を有効にすると todo / issue は自動で close するため、例外を表に示してください。
+    message_ja: 経路の比較表は register の終端を人の `register close` だけとしていますが、post-review を有効にすると todo / issue は自動で close するため、例外を表に示してください。
+    cause:
+      type: document
+  - id: F018
     severity: major
     rule: vp-ux-readability
     line: 97
@@ -281,7 +365,7 @@ findings:
     message_ja: worktree 統合の扱い、`grade run —commit` と `—worktree` の選び方、夜の列での指定、ロックの取り方が1段落に詰まり、利用者の判断点を読み取れないため、状況別の箇条書きや表に分けてください。
     cause:
       type: document
-  - id: F013
+  - id: F019
     severity: major
     rule: vp-ux-readability
     line: 552
@@ -291,15 +375,15 @@ findings:
       runner の検証に failed / `not_run` があれば blocked です。`not_run`・`not_applicable`・`requires_human` の判定（親 runner
       の結果で満たす場合、適用外と確定する条件、申し送りへの追記）と reporter に渡す情報は、[[specdojo:exec-config-guide|exec設定ガイド]] の「evidence
       とログの引き渡し方針」を正本とします。変更ファイルの種類による適用条件は共通規約の検査表に従います。
-    quote: agent ログは人が調査するための参照先で、reporter には渡りません
+    quote: agent ログは人が調査するための参照先で、reporter には渡りません。
     message: reporter への入力、result の機械生成、blocked の条件、判定の正本の案内が1段落に混在しているため、論点ごとに分けてください。
     message_ja: reporter への入力、result の機械生成、blocked の条件、判定の正本の案内が1段落に混在しているため、論点ごとに分けてください。
     cause:
       type: document
-  - id: F014
+  - id: F020
     severity: minor
     rule: vp-ux-readability
-    line: 739
+    line: 741
     anchor: >-
       統合の commit が成功しても、commit-targets に挙げたファイルのうち commit に入らなかったものがあれば、merge を止めて項目を `waiting` にし、worktree
       を保持します。commit の hook（正本から写しを作り直す生成など）が変更を戻した場合で、変更が全部消えて commit が空になったときも同じです。`block_reason` と `integrate.log`
@@ -311,7 +395,23 @@ findings:
     message_ja: 停止する条件、記録される内容、利用者の対処が1段落に続くため、対処を手順として分けてください。
     cause:
       type: document
-  - id: F015
+  - id: F021
+    severity: minor
+    rule: vp-ux-readability
+    line: 716
+    anchor: >-
+      `agent-config-write` または `agent-git-state-write` が executor を止めた場合は、通常の実装失敗を示す `failed` と区別して executor を `blocked`
+      と記録します。申し送りの設定変更を人または orchestrator が統合先へ適用し、agent 由来の保護対象差分や Git 状態変更を worktree から解消した後、`--resume` を実行します。runner
+      が統合先を worktree へ取り込んでから、既存成果を保持した executor を再開するため、worktree で手動 merge する必要はありません。人が統合先へ適用した保護対象の内容と worktree に残る
+      agent の変更が同じなら、同期によって agent 側の差分は解消され、その変更を理由に再び block されません。両者が異なり同じ箇所で競合する場合は、同期を巻き戻して register
+      の状態を変えずに再開を拒否し、統合先には人が適用した内容、worktree には agent の提案内容をそれぞれ保持します。申し送りを適用せず保護対象差分を残したまま再開した場合、executor
+      が完了しても統合前の保護検査で再び block し、worktree を保持します。
+    quote: "`agent-config-write` または `agent-git-state-write` が executor を止めた場合は"
+    message: 保護対象の block の記録、復旧の手順、同期の結果、未適用で再開した場合の挙動が1段落に続くため、手順と条件に分けてください。
+    message_ja: 保護対象の block の記録、復旧の手順、同期の結果、未適用で再開した場合の挙動が1段落に続くため、手順と条件に分けてください。
+    cause:
+      type: document
+  - id: F022
     severity: minor
     rule: vp-ux-user-flow
     line: 111
@@ -321,19 +421,19 @@ findings:
     message_ja: 「execの基本」に実行ロック、変更範囲の予約、保存粒度、agent 比較まで含まれて基本と発展の区別がつかないため、発展的な内容は別の章か reference へ移してください。
     cause:
       type: document
-  - id: F016
+  - id: F023
     severity: minor
     rule: vp-ux-language-consistency
     line: 527
     anchor: >-
       `agent_pipeline` を持つ phase のタスクは、executor（成果物の編集と検証）と reporter（evidence から result を構成）の 2 stage
       で実行されます。実行コマンドは従来と同じで、stage の agent を固定したい場合だけ `--executor-by` / `--reporter-by` を足します。
-    quote: （成果物の編集と検証）と reporter（evidence から result を構成）の 2 stage
+    quote: reporter（evidence から result を構成）の 2 stage で実行されます。
     message: 同じ意味の「stage」と「段」が混在しているため、どちらかに統一してください。
     message_ja: 同じ意味の「stage」と「段」が混在しているため、どちらかに統一してください。
     cause:
       type: document
-  - id: F017
+  - id: F024
     severity: minor
     rule: vp-ux-language-consistency
     line: 69
@@ -341,33 +441,35 @@ findings:
       このため、Schedule/Registerとは別の実行対象の出どころとしてJobを使用します。Jobは再利用可能な作業定義、job
       runは入力を確定した1回限りの実行単位とし、plan生成後のagent実行は既存exec基盤を共用します。手動実行は`exec run --job <job-id> --input
       key=value`、定期起動はroutineの`action.kind: job`を使用します。詳細は[[sysd-job-execution|Job実行設計]]を参照してください。
-    quote: このため、Schedule/Registerとは別の実行対象の出どころとしてJobを使用します
+    quote: このため、Schedule/Registerとは別の実行対象の出どころとしてJobを使用します。
     message: この節や保存粒度・比較の節だけ和文と英単語の間の空白がなく、「event」と「イベント」も混在しているため、表記をそろえてください。
     message_ja: この節や保存粒度・比較の節だけ和文と英単語の間の空白がなく、「event」と「イベント」も混在しているため、表記をそろえてください。
     cause:
       type: document
 previous_findings:
-  shown: 0
-  restated: 0
+  shown: 17
+  restated: 17
   dropped: 0
 level_corrections:
   - viewpoint: vp-ux-readability
     original_level: 2
     corrected_level: 1
 done_criteria:
-  satisfied: 1
+  satisfied: 0
   total: 4
   unsatisfied:
     DC-001:
       - ARC
+    DC-002:
+      - QE
     DC-003:
       - BA
     DC-004:
       - ARC
   detail_ref: specdojo:exec-operation-guide-grade-criteria
 size_metrics:
-  characters: 60385
-  previous_characters: 59735
-  growth_ratio: 1.01
+  characters: 60653
+  previous_characters: 60385
+  growth_ratio: 1
   operations_characters: 1601
   operations_ratio: 0.03

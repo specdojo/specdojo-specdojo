@@ -6,15 +6,15 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-25T02:00:14.719Z"
+graded_at: "2026-12-25T12:44:05.394Z"
 graded_by: sonnet-review-executor
-content_hash: 316f48751261445adc70b3eb7b4160984edce6d0dd4784bd4dc4581aa404307f
+content_hash: 527479a2dc80f81f636b45867675830a5d82cdd2b4479d90218d5a1140345435
 source_hashes:
   authoring-standard: 5f4e949c95a96830c1cf3baf4ccfbfe8f8574851dfd35b6d7a7c1730ae9fa15a
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 13
+  minor: 16
   note: 0
 findings:
   - id: F001
@@ -157,7 +157,7 @@ findings:
       `executor-output.rejected.txt`、理由を `apply-rejection.log` として段のディレクトリへ残し、executor
       を1回だけ再実行して変換し直します。`--stage-<n>-reporter <nickname>` で agent の nickname を指定した段だけ、従来どおり LLM reporter を起動して `--from`
       の忠実性照合を行い、拒否時は reporter を1回だけ再実行します。LLM reporter は書き写しの精度を比較する用途に限ります。
-    quote: finding の severity が許す level 上限を executor の申告が超えた場合は
+    quote: reporter の既定はすべての段で `machine` です。
     message: 本体保守用スクリプトの節が、`grade apply` の節で説明した機械変換・level の補正・拒否の扱いを再び説明しているため、差分だけを残して参照にしてください。
     message_ja: 本体保守用スクリプトの節が、`grade apply` の節で説明した機械変換・level の補正・拒否の扱いを再び説明しているため、差分だけを残して参照にしてください。
     cause:
@@ -189,7 +189,7 @@ findings:
       `grade run` は npm package から利用でき、`list` と同じ対象選択、文書ごとの plan 生成、agent 実行、marker の機械変換と `apply` を単段で実行します。成果物を
       `--target deliverable` で評価するには、対象 project に `catalog_path` を設定する必要があります。`viewpoints_path` 未設定時は同梱の
       `specdojo:pm-review-viewpoints` を使います。
-    quote: 対象 project に `catalog_path` を設定する必要があります。
+    quote: "`grade run` は npm package から利用でき"
     message: "`grade run` の前提となる `agent-members.yaml` と agent の実行設定が後の節にしか書かれていないため、`grade run` の節に示してください。"
     message_ja: "`grade run` の前提となる `agent-members.yaml` と agent の実行設定が後の節にしか書かれていないため、`grade run` の節に示してください。"
     cause:
@@ -211,7 +211,7 @@ findings:
       でも実例だけが変わることがあります。`--random-reference` も `--reference` も指定しなければリファレンスは付けません。reporter plan は対象の固定 facts と
       GradeSubmission テンプレートだけを持ち、評価資料は持ちません。既定の pipeline は reporter plan を使わず、LLM reporter
       を明示指定して書き写しの精度を比較する場合にだけ使います。
-    quote: "`--random-reference` も `--reference` も指定しなければ"
+    quote: "`--random-reference` も `--reference` も指定しなければリファレンスは付けません。"
     message: "`grade plan` の `—reference` は指定する値と効果の説明がないまま「指定しなければ」と使われているため、説明を加えてください。"
     message_ja: "`grade plan` の `—reference` は指定する値と効果の説明がないまま「指定しなければ」と使われているため、説明を加えてください。"
     cause:
@@ -231,12 +231,27 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 13
     anchor: "- サブコマンドごとの用途と実行例、対象の選択条件、終了コード、評価結果の保存先と記録する項目"
-    quote: サブコマンドごとの用途と実行例、対象の選択条件
+    quote: サブコマンドごとの用途と実行例
     message: サブコマンドごとの実行例が引けると予告していますが、`grade result`・`grade translation-plan`・`grade localize` の実行例がないため、追加するか予告の範囲を直してください。
     message_ja: サブコマンドごとの実行例が引けると予告していますが、`grade result`・`grade translation-plan`・`grade localize` の実行例がないため、追加するか予告の範囲を直してください。
     cause:
       type: document
   - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 335
+    anchor: >-
+      段の到達状況は `<execution_path>/grade/pipeline/` の文書別 JSON
+      に保存します。`stage_completed`、`stage_failed`、`stage_total`、`consecutive_failures`、`max_failures`
+      から再開段と上限到達を判定し、`content_hash` が現在本文と異なる古い state は再開に使いません。`grade state --target <target> --project <id> --path
+      <document>` は現在本文に有効な state を JSON で返し、`--exhausted` は上限到達文書のパスを返します。state の更新は文書単位の実行 script が担い、pipeline
+      完了時にファイルを削除します。
+    quote: state の更新は文書単位の実行 script が担い
+    message: "`grade state` の節は state の更新を文書単位の実行 script の担当としていますが、`grade run` も state を更新するため、更新する主体に `grade run` を含めてください。"
+    message_ja: "`grade state` の節は state の更新を文書単位の実行 script の担当としていますが、`grade run` も state を更新するため、更新する主体に `grade run` を含めてください。"
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ux-readability
     line: 228
@@ -253,12 +268,12 @@ findings:
       でも実例だけが変わることがあります。`--random-reference` も `--reference` も指定しなければリファレンスは付けません。reporter plan は対象の固定 facts と
       GradeSubmission テンプレートだけを持ち、評価資料は持ちません。既定の pipeline は reporter plan を使わず、LLM reporter
       を明示指定して書き写しの精度を比較する場合にだけ使います。
-    quote: "`grade plan` は対象ごとに executor plan と reporter plan の2ファイル"
+    quote: "`grade plan` は対象ごとに executor plan と reporter plan の2ファイルを生成し"
     message: "`grade plan` の冒頭の段落が、出力先、参考資料の選び方、比較リファレンス、reporter plan を一続きで説明していて目的の条件を探しにくいため、箇条書きか小見出しに分けてください。"
     message_ja: "`grade plan` の冒頭の段落が、出力先、参考資料の選び方、比較リファレンス、reporter plan を一続きで説明していて目的の条件を探しにくいため、箇条書きか小見出しに分けてください。"
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-ux-readability
     line: 116
@@ -271,12 +286,29 @@ findings:
       を返します。どの評価者が評価したかは、grade の結果の `graded_by` と run 記録（`run.json`）の文書ごとの `actor` に残ります。`exec-defaults.yaml`
       からの既定は引かず、明示指定のみです。`--target kata --reference-per-kind` は、各文書を同じ種別の `prj-overview-<種別>` 文書と比較します（`--reference`
       とは併用できません）。定期の job（`job-grade-kata`・`job-grade-deliverable`）はこの経路で評価します。
-    quote: 完了した文書と失敗した文書が混在すると終了コード 2、完了した文書がなく失敗した場合は 1
+    quote: 完了した文書と失敗した文書が混在すると終了コード 2
     message: "`grade run` の失敗時の終了コード、rate limit、代わりの評価者、評価者の記録、比較文書の指定が1段落に詰まっていて条件を探しにくいため、表か箇条書きに分けてください。"
     message_ja: "`grade run` の失敗時の終了コード、rate limit、代わりの評価者、評価者の記録、比較文書の指定が1段落に詰まっていて条件を探しにくいため、表か箇条書きに分けてください。"
     cause:
       type: document
-  - id: F011
+  - id: F012
+    severity: minor
+    rule: vp-ux-readability
+    line: 49
+    anchor: >-
+      `grade list`・`grade run` などの対象選択は、`--path`・`--kata` を指定せずにカタログ（`--target deliverable`）または `docs/ja/specdojo/`
+      の型（`--target kata`。`base_path` が `docs/<locale>/projects/` の下なら `docs/<locale>/specdojo/` を優先）から探した対象が 0
+      件の場合、終了コード 1 で停止します。カタログのパスが解決しない、宣言したリポジトリが手元に無いなどの設定の誤りを、評価する文書が無い成功と区別するためです。`--changed-only` などの絞り込みで 0
+      件になる場合は従来どおり成功です。カタログから探すときは、SpecDojo のメタ情報（frontmatter の `specdojo:`）を持たない文書（カタログに載せた `.github/instructions/*.md`
+      など）を `grade: skipped <path>: ...` と標準エラーに出して飛ばし、残りを選びます。絞り込みに使う grade
+      の結果が読めない文書も、同じ形で理由を出して飛ばします。飛ばした文書があれば、最後に件数を出します。`--path` で明示した場合は従来どおりエラーで止まります。読めないカタログ（YAML が壊れている、`groups`
+      が無い）があれば、件数・ファイル名・理由を出して終了コード 1 で止まります。対象や完了条件が欠けたまま評価しないためです。
+    quote: から探した対象が 0 件の場合、終了コード 1 で停止します。
+    message: 「対象の選択」の最初の段落が、0 件のときの終了、飛ばす文書、読めないカタログの扱いを一続きで説明していて条件を探しにくいため、表か箇条書きに分けてください。
+    message_ja: 「対象の選択」の最初の段落が、0 件のときの終了、飛ばす文書、読めないカタログの扱いを一続きで説明していて条件を探しにくいため、表か箇条書きに分けてください。
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-ux-user-flow
     line: 393
@@ -285,12 +317,12 @@ findings:
       finding は旧結果から再掲された英語の正本などに限られます。0件なら翻訳の段（翻訳 agent と `grade localize`）を流しません。1件以上ある場合だけ既定の
       `gemma26-translator`（`--translation-by` で変更可）へ渡します。plan は、同じ件数・同じ順序の訳文だけの JSON
       文字列配列を返し、元のインラインコードを一字一句変えず、元にないインラインコードやバッククォートを加えないよう求めます。インラインコード以外の英語の語句は、固有名詞・識別子を除いて日本語へ訳します。
-    quote: script は `grade translation-plan` で英語 finding の文だけからなる配列を作ります
+    quote: 正本の grade result を保存した後、script は `grade translation-plan`
     message: コマンド一覧にある `grade translation-plan` と `grade localize` の説明が本体保守用の節にしかなく利用者が見落とすため、コマンドの節を設けるか一覧から参照先を示してください。
     message_ja: コマンド一覧にある `grade translation-plan` と `grade localize` の説明が本体保守用の節にしかなく利用者が見落とすため、コマンドの節を設けるか一覧から参照先を示してください。
     cause:
       type: document
-  - id: F012
+  - id: F014
     severity: minor
     rule: vp-ux-user-flow
     line: 412
@@ -300,7 +332,7 @@ findings:
     message_ja: 「関連ガイド」に、grade の結果を review で使う方法や rubric の版の扱いを説明するレビューガイド（`specdojo:review-guide`）がないため、参照先に加えてください。
     cause:
       type: document
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-ux-language-consistency
     line: 22
@@ -312,13 +344,27 @@ findings:
     message_ja: 同じ対象が `kata`・`Kata`・「型」と混在するため、地の文の呼び名を1つにそろえ、対応を冒頭で示してください。
     cause:
       type: document
+  - id: F016
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 106
+    anchor: >-
+      `--parallel <n>` は同時に評価する文書数の上限です。`--by <nickname>` を繰り返すと、指定順に worker へ評価役を割り当て、空いた worker が次の未完了文書を受け取ります。同じ
+      nickname の繰り返しで枠数を指定できます。`--parallel` を省くと `--by` の指定数（指定がなければ 1）を使います。`--parallel`
+      が指定数より大きい場合は評価役の並びを繰り返して割り当て、小さい場合は開始前にエラーにします。評価役未指定時は自動選択した評価役を各 worker に割り当てます。たとえば次は claude 3・codex 1・agy 1 の
+      5 枠です（nickname は実際の名簿に合わせます）。
+    quote: 指定順に worker へ評価役を割り当て
+    message: 評価を担う agent が「評価役」「評価者」と呼び分けなく混在するため、呼び名を1つにそろえてください。
+    message_ja: 評価を担う agent が「評価役」「評価者」と呼び分けなく混在するため、呼び名を1つにそろえてください。
+    cause:
+      type: document
 previous_findings:
-  shown: 11
-  restated: 11
+  shown: 13
+  restated: 13
   dropped: 0
 size_metrics:
-  characters: 33725
-  previous_characters: 33409
+  characters: 33959
+  previous_characters: 33725
   growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

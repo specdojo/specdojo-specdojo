@@ -5,15 +5,15 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/010-data-flow/cdfd-over
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 83
-graded_at: "2026-12-25T03:54:24.985Z"
+score: 85
+graded_at: "2026-12-25T12:38:46.073Z"
 graded_by: sonnet-review-executor
-content_hash: f90ef4e7316461b7b8a5b8f95d5d9b022e454ee681da7a5fc0075bc7158f65a5
+content_hash: a8ae07a92e5356dd8c9d91024bcaca330e044274ac842d29505fb8e4185cf406
 source_hashes:
   catalog-entry: 9980a72c6697855a479e22c08513a9796b08d40a428326047ce2d08d141a3142
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 68742f3d0a14fe8d66b95f6b8a7a22d2c02d0cf6b7e921530d2902cbe5b1ec31
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
@@ -27,7 +27,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 50
+    score: 63
   architecture:
     score: 88
   usability:
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 1
-    score: 25
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -117,7 +117,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
+  major: 2
   minor: 12
   note: 0
 findings:
@@ -128,7 +128,7 @@ findings:
     anchor: >-
       | `P-05` | Plan | 定期実行定義 | 周期・条件と実行対象を定義し、起動ごとに実行機会を判定して要求し、結果を次回判定へ反映する。 | PM、OPS |
       定期的に確認・実行する事項が判明した、定時の起動が発行された、または人間が即時実行を指示した |
-    quote: 起動ごとに実行機会を判定して要求し、結果を次回判定へ反映する
+    quote: 周期・条件と実行対象を定義し、起動ごとに実行機会を判定して要求し
     message: P-05 と P-06 の業務目的が判定・要求・反映や runner と agent の定義という処理の列挙で、利用者のどの成果や維持したい状態に応えるかが読み取れないため、成果の表現に直してください。
     message_ja: P-05 と P-06 の業務目的が判定・要求・反映や runner と agent の定義という処理の列挙で、利用者のどの成果や維持したい状態に応えるかが読み取れないため、成果の表現に直してください。
     cause:
@@ -136,51 +136,41 @@ findings:
   - id: F002
     severity: major
     rule: vp-arc-cross-document-consistency
-    line: 325
-    anchor: "### 5.2. プロセスを実行する設定・構成情報の流れ"
-    quote: 5.2. プロセスを実行する設定・構成情報の流れ
+    line: 679
+    anchor: 'orchestrator <- config: "運転設定" { class: read_flow }'
+    quote: 'orchestrator <- config: "運転設定" { class: read_flow }'
     message: >-
-      cdfd-deprecation の「データストア」は稼働構成の参照と成果物カタログの参照・更新（path の移動先への更新）を定めていますが、全体概要は文書の廃棄を 5.1 の成果物と保管庫にしかつないでおらず、5.2
-      に区分自体がありません。
+      cdfd-orchestrator の「データストア」と図は Orchestrator が Kata / kata の運転手順（agent 向けの skill）を直接読むと定めていますが、全体概要の 5.3
+      の図と説明文は稼働構成・登録簿・実行記録の読み書きしか示していないため、Kata からの読み取り線を足してください。
     message_ja: >-
-      cdfd-deprecation の「データストア」は稼働構成の参照と成果物カタログの参照・更新（path の移動先への更新）を定めていますが、全体概要は文書の廃棄を 5.1 の成果物と保管庫にしかつないでおらず、5.2
-      に区分自体がありません。
+      cdfd-orchestrator の「データストア」と図は Orchestrator が Kata / kata の運転手順（agent 向けの skill）を直接読むと定めていますが、全体概要の 5.3
+      の図と説明文は稼働構成・登録簿・実行記録の読み書きしか示していないため、Kata からの読み取り線を足してください。
     cause:
       type: document
   - id: F003
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 463
-    anchor: 'project_config -> config: "稼働構成" { class: flow_project-config }'
-    quote: 'project_config -> config: "稼働構成"'
-    message: cdfd-project-config の「データストア」は成果物カタログの更新、登録簿の更新、実行記録の参照を定めていますが、全体概要の図ではプロジェクト構成の構築・管理が稼働構成と Kata にしかつながっていません。
-    message_ja: cdfd-project-config の「データストア」は成果物カタログの更新、登録簿の更新、実行記録の参照を定めていますが、全体概要の図ではプロジェクト構成の構築・管理が稼働構成と Kata にしかつながっていません。
-    cause:
-      type: document
-  - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 469
+    line: 505
     anchor: 'schedule_sys <- config: "稼働構成" { class: read_flow }'
-    quote: 'schedule_sys <- config: "稼働構成"'
+    quote: 'schedule_sys <- config: "稼働構成" { class: read_flow }'
     message: cdfd-schedule の「データストア」は P-09-02 が定期実行定義を読むと定めていますが、全体概要の図に定期実行定義から schedule 系への読み取り線がありません。
     message_ja: cdfd-schedule の「データストア」は P-09-02 が定期実行定義を読むと定めていますが、全体概要の図に定期実行定義から schedule 系への読み取り線がありません。
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-arc-technical-constraints
     line: 111
     anchor: 「プロセス領域」の区分ごとに、PDCA のプロセスとデータの関係、プロセスを実行する設定・構成情報の流れ、Orchestrator による PDCA の調整の 3 つの図で示す。
-    quote: の 3 つの図で示す。
+    quote: 「プロセス領域」の区分ごとに、PDCA のプロセスとデータの関係
     message: 「系統の関係を描く方式」を採用する宣言が 5 章冒頭にも凡例にもなく、宣言がなければプロセスグループ方式とする規則では区分と詳細化先の構成方針を読み違えるため、方式を明記してください。
     message_ja: 「系統の関係を描く方式」を採用する宣言が 5 章冒頭にも凡例にもなく、宣言がなければプロセスグループ方式とする規則では区分と詳細化先の構成方針を読み違えるため、方式を明記してください。
     cause:
       type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 655
+    line: 698
     anchor: >-
       各区分の内部はプロセスグループ別 CDFD で、各系統の流れはユースケース別 CDFD でプロセス領域の単位に詳細化し、入口・引き渡し・終了のイベントとデータストアの読み書きを定める。状態の定義と遷移は詳細 CDFD
       でも再定義せず、STSD に従う状態定義を正本とする。
@@ -189,10 +179,10 @@ findings:
     message_ja: 状態の定義と遷移を STSD に委ねる判断は「適用範囲」の対象外にあるため、この文は削れます。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
-    line: 651
+    line: 694
     anchor: >-
       Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・実行記録を直接読み書きして PDCA
       を進める関係を示す。稼働構成への承認済構成の書き込みは、人の承認を条件に稼働構成管理（`P-12`）の作業を代行するものである。
@@ -201,10 +191,10 @@ findings:
     message_ja: P-12 の代行と人の承認の条件は P-12 の業務目的と図の線のラベルで示されているため、図の下の 2 文目は削れます。
     cause:
       type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
-    line: 818
+    line: 861
     anchor: >-
       ノード形状・線種・スタイルの記法は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]]、詳細図は [[specdojo:cdfd-d2-sequence-rulebook|D2
       シーケンス図記法ルール]] に従う。
@@ -213,71 +203,73 @@ findings:
     message_ja: D2 記法ルールへの参照は「凡例」章の冒頭と重複するため、シーケンス図記法ルールへの参照を冒頭へまとめてこの段落を削れます。
     cause:
       type: document
-  - id: F009
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
-    line: 809
+    line: 852
     anchor: "| 物理保管 | 大角丸四角形（`style.border-radius: 20`） | `physical_store`（`#c8e6c9` / `#2e7d32`） | 🏬 |"
     quote: "| 物理保管 | 大角丸四角形"
     message: 物理保管、業務のまとまり、物の流れ、見直しは本プロダクトの CDFD の図で使われていないため、凡例の図の物理保管ノードと物の流れの線、表の該当行を削れます。
     message_ja: 物理保管、業務のまとまり、物の流れ、見直しは本プロダクトの CDFD の図で使われていないため、凡例の図の物理保管ノードと物の流れの線、表の該当行を削れます。
     cause:
       type: document
-  - id: F010
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 概念データフロー図（全体概要）: SpecDojo"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.55 倍（20,475 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.62 倍（21,456 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
       2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.55 倍（20,475 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-overview-sample）の 1.62 倍（21,456 字、sample は 13,227 字）で、上限（minor 1.5 倍・major
       2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F011
+  - id: F010
     severity: major
     rule: vp-qe-done-criteria
-    line: 113
-    anchor: "### 5.1. PDCA のプロセスとデータの関係"
-    quote: 5.1. PDCA のプロセスとデータの関係
-    message: 文書の廃棄とプロジェクト構成の構築・管理のデータストアの読み書きの一部が図になく、完了条件の「データストアの流れが表と図で確認できる」を満たしていません。
-    message_ja: 文書の廃棄とプロジェクト構成の構築・管理のデータストアの読み書きの一部が図になく、完了条件の「データストアの流れが表と図で確認できる」を満たしていません。
+    line: 679
+    anchor: 'orchestrator <- config: "運転設定" { class: read_flow }'
+    quote: 'orchestrator <- config: "運転設定" { class: read_flow }'
+    message: Orchestrator による Kata の参照と schedule 系による定期実行定義の参照が図になく、完了条件の「データストアの流れが表と図で確認できる」を満たしていません。
+    message_ja: Orchestrator による Kata の参照と schedule 系による定期実行定義の参照が図になく、完了条件の「データストアの流れが表と図で確認できる」を満たしていません。
     cause:
       type: document
-  - id: F012
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 791
+    line: 834
     anchor: 'process_node -> master_store: "参照・更新" { class: flow_register }'
     quote: 'process_node -> master_store: "参照・更新"'
     message: 凡例の見本はストアへの線だけを「参照・更新」としてグループ色で描き、図で多用するデータストアから読む線（read_flow）の見本がないため、読み取り線の意味と向きを見本で確認できません。
     message_ja: 凡例の見本はストアへの線だけを「参照・更新」としてグループ色で描き、図で多用するデータストアから読む線（read_flow）の見本がないため、読み取り線の意味と向きを見本で確認できません。
     cause:
       type: document
-  - id: F013
+  - id: F012
     severity: minor
     rule: vp-ux-readability
     line: 13
     anchor: "- 承認・主要判断・公開可否は人間が責任を持ち、AI Agent は記録・提案・実行・評価を支援する（稼働構成変更の承認と非推奨化判断を含む）；参照・検証などの補助操作は独立領域にしない。"
-    quote: （稼働構成変更の承認と非推奨化判断を含む）；参照・検証などの補助操作
+    quote: 承認・主要判断・公開可否は人間が責任を持ち
     message: 1 項目に責任分担、括弧内の補足、「；」でつないだ補助操作の扱いが混在しているため、責任分担と補助操作の扱いを別の項目に分けてください。
     message_ja: 1 項目に責任分担、括弧内の補足、「；」でつないだ補助操作の扱いが混在しているため、責任分担と補助操作の扱いを別の項目に分けてください。
     cause:
       type: document
-  - id: F014
+  - id: F013
     severity: minor
     rule: vp-ux-user-flow
-    line: 323
-    anchor: register・schedule・routine の 3 系統が計画を作り、実行サイクルが計画を受けて成果物と記録を残し、評価と報告が次の計画につながる関係を示す。
-    quote: 3 系統が計画を作り、実行サイクルが計画を受けて
+    line: 343
+    anchor: >-
+      register・schedule・routine の 3
+      系統が計画を作り、実行サイクルが計画を受けて成果物と記録を残し、評価と報告が次の計画につながる関係を示す。プロジェクト構成の構築・管理は、登録簿と実行記録の読み書きだけを示し、設定・構成情報は次の図に示す。
+    quote: register・schedule・routine の 3 系統が計画を作り
     message: 3 つの図の直後に共通凡例の参照、使用する線種、担当から直接受け取る入力の省略の注記がなく、線の色と太さの意味を末尾の凡例章まで自力で探す必要があります。
     message_ja: 3 つの図の直後に共通凡例の参照、使用する線種、担当から直接受け取る入力の省略の注記がなく、線の色と太さの意味を末尾の凡例章まで自力で探す必要があります。
     cause:
       type: document
-  - id: F015
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
-    line: 279
+    line: 295
     anchor: 'register_sys <- exec_cycle: "Job 実行要求" { class: flow_exec-cycle }'
     quote: 'register_sys <- exec_cycle: "Job 実行要求"'
     message: >-
@@ -289,13 +281,9 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 0
-  restated: 0
+  shown: 14
+  restated: 11
   dropped: 0
-level_corrections:
-  - viewpoint: vp-arc-cross-document-consistency
-    original_level: 2
-    corrected_level: 1
 done_criteria:
   satisfied: 3
   total: 4
@@ -304,12 +292,12 @@ done_criteria:
       - BA
   detail_ref: cdfd-overview-grade-criteria
 size_metrics:
-  characters: 20475
+  characters: 21456
   sample: specdojo:cdfd-overview-sample
   sample_characters: 13227
-  sample_ratio: 1.55
-  previous_characters: 20504
-  growth_ratio: 1
+  sample_ratio: 1.62
+  previous_characters: 20475
+  growth_ratio: 1.05
   operations_characters: 0
   operations_ratio: 0
 evidence_baseline:

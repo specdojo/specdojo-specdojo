@@ -5,14 +5,14 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/exec-config-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 83
-graded_at: "2026-12-25T04:39:12.345Z"
+score: 86
+graded_at: "2026-12-25T12:42:43.798Z"
 graded_by: sonnet-review-executor
-content_hash: 246dc16cf643150c7d53f72f1391c58c6aa9555b6421a478edbafcd0298e3007
+content_hash: 7067b0afb40b4af5059feab717d7dfdcbe0aeffe02150a69646cd939ee3e8bc9
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 7e418240148b4739ea2bdeec8262c5804336cc86e94df9bcdf18a497bd80f90f
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:guide-authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
@@ -28,7 +28,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 83
   usability:
@@ -36,7 +36,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -87,14 +87,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
@@ -121,7 +121,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 4
+  major: 2
   minor: 16
   note: 0
 findings:
@@ -159,7 +159,7 @@ findings:
       の系統と役割で名付け、provider・`model`・役割を持ちます。従来の名前は `aliases` で実体を指す別名として残します。claude と opencode の agent
       の定義は役割（executor・review executor・reporter）ごとの 1 ファイルで `model` を持たず、`command_params.by_mode` で mode から定義を選び、model
       は実体の `model` を `--model {model}` で渡します。
-    quote: agent の名簿と定義は、実体と別名の 2 段構成です
+    quote: 配布する agent の名簿と定義は、実体と別名の 2 段構成です
     message: >-
       `config scaffold` が配る copilot の名簿スニペット（`templates/copilot/agent-members-snippet.yaml`）は
       `copilot-edit-agent`・`copilot-review-agent` だけで、別名も reporter もないため、「配布する名簿は実体と別名の 2 段構成」という記述と食い違う。
@@ -177,7 +177,7 @@ findings:
       の系統と役割で名付け、provider・`model`・役割を持ちます。従来の名前は `aliases` で実体を指す別名として残します。claude と opencode の agent
       の定義は役割（executor・review executor・reporter）ごとの 1 ファイルで `model` を持たず、`command_params.by_mode` で mode から定義を選び、model
       は実体の `model` を `--model {model}` で渡します。
-    quote: agent の名簿と定義は、実体と別名の 2 段構成です
+    quote: 実体は model の系統と役割で名付け、provider・`model`・役割を持ちます
     message: 実体と別名の 2 段構成と命名規則を「エージェントの定義」で説明した後、この節と移行手順で言い直しているため、差分（provider 別の実体一覧と移行手順）だけを残して参照にする。
     message_ja: 実体と別名の 2 段構成と命名規則を「エージェントの定義」で説明した後、この節と移行手順で言い直しているため、差分（provider 別の実体一覧と移行手順）だけを残して参照にする。
     cause:
@@ -197,39 +197,20 @@ findings:
   - id: F006
     severity: minor
     rule: vp-arc-conciseness
-    line: 554
-    anchor: "- 自動選択（`exec run --auto`）: 1 つの `exec run` プロセスの中で数えます。"
-    quote: 1 つの `exec run` プロセスの中で数えます
-    message: "`max_concurrency` の適用範囲は「エージェントの定義」の自動選択の説明と二重なので、一方を正本にして参照する。"
-    message_ja: "`max_concurrency` の適用範囲は「エージェントの定義」の自動選択の説明と二重なので、一方を正本にして参照する。"
+    line: 1047
+    anchor: >-
+      Codex の project-local rule は役割共通であり、同じリポジトリのオーケストレーターだけを例外にできません。Codex は全 agent の `gh` 全面拒否を維持します。Claude と
+      OpenCode はオーケストレーター専用設定を持てるため読み取りだけを許可し、pipeline executor・reporter は全 `gh` を拒否します。
+    quote: Codex は全 agent の `gh` 全面拒否を維持します
+    message: >-
+      Codex の `gh` 全面拒否と Claude・OpenCode のオーケストレーターの読み取り許可は、同じ節の Codex・OpenCode
+      の説明の言い直しなので、「同じリポジトリのオーケストレーターだけを例外にできない」という差分だけを残す。
+    message_ja: >-
+      Codex の `gh` 全面拒否と Claude・OpenCode のオーケストレーターの読み取り許可は、同じ節の Codex・OpenCode
+      の説明の言い直しなので、「同じリポジトリのオーケストレーターだけを例外にできない」という差分だけを残す。
     cause:
       type: document
   - id: F007
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 513
-    anchor: >-
-      `frontier` member を起動する provider には、`command_params.by_proficiency.frontier` が必要です。未定義なら member
-      名と不足する設定パスを示して起動前に停止します。member の `command` 上書きでも同じ検査を行います。追加変数が不要なら `frontier: {}` と書けます。`specdojo init --exec`
-      の雛形は、Codex に `{ effort: xhigh }`、ほかの標準 provider に `{}` を用意します。既存リポジトリでは、member の追加に先立ってこの設定を加えます。
-    quote: "`frontier` member を起動する provider には"
-    message: "`frontier` の指名と自動選択の条件が、自動選択の説明、この段落、astra の追加例の 3 か所に分かれて重複しているため、1 か所にまとめる。"
-    message_ja: "`frontier` の指名と自動選択の条件が、自動選択の説明、この段落、astra の追加例の 3 か所に分かれて重複しているため、1 か所にまとめる。"
-    cause:
-      type: document
-  - id: F008
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 173
-    anchor: >-
-      phase の `agent` や CLI で agent を指名した場合は、候補がその 1 件に固定され、上の切り替えと再パスは行いません。既定（`stop`）では停止し、`wait` または `fallback`
-      を選んだ場合だけ、「エージェントの定義」に示した `--on-rate-limit` の動作に従います。
-    quote: phase の `agent` や CLI で agent を指名した場合は
-    message: 指名した agent の rate limit の扱いは「エージェントの定義」で説明済みなので、「実行フロー」では参照だけにする。
-    message_ja: 指名した agent の rate limit の扱いは「エージェントの定義」で説明済みなので、「実行フロー」では参照だけにする。
-    cause:
-      type: document
-  - id: F009
     severity: major
     rule: vp-arc-single-responsibility
     line: 772
@@ -243,7 +224,7 @@ findings:
       運用ガイドか別の文書へ分けて参照にする（分割時は、判定表を指す本文内の参照と運用ガイドのリンクを更新する）。
     cause:
       type: document
-  - id: F010
+  - id: F008
     severity: minor
     rule: vp-arc-single-responsibility
     line: 1127
@@ -256,37 +237,21 @@ findings:
     message_ja: Git 環境変数の除去、Vitest の setup、AST 検査は開発者向けの内部実装で、設定の運用者の判断に寄与しないため、設計文書へ移す。
     cause:
       type: document
-  - id: F011
-    severity: major
+  - id: F009
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 891
+    line: 922
     anchor: >-
-      `.specdojo/exec-defaults.yaml` の `providers.claude.command_template` には `--settings
-      .specdojo/claude/settings.{mode}.json` を指定します。`--permission-mode bypassPermissions` は使いません（`.claude/settings.json`
-      の `disableBypassPermissionsMode: "disable"` で起動自体を拒否します）。
-    quote: "`--permission-mode bypassPermissions` は使いません"
-    message: 配布物に無い `.claude/settings.json` の設定で `bypassPermissions` の起動が拒否されると書いており、「記述が今の実装と食い違わない」という完了条件を満たしていない。
-    message_ja: 配布物に無い `.claude/settings.json` の設定で `bypassPermissions` の起動が拒否されると書いており、「記述が今の実装と食い違わない」という完了条件を満たしていない。
+      `specdojo init --exec` と `config scaffold` が配布する agent の名簿と定義は、実体と別名の 2 段構成です（0.4.0 から）。実体は model
+      の系統と役割で名付け、provider・`model`・役割を持ちます。従来の名前は `aliases` で実体を指す別名として残します。claude と opencode の agent
+      の定義は役割（executor・review executor・reporter）ごとの 1 ファイルで `model` を持たず、`command_params.by_mode` で mode から定義を選び、model
+      は実体の `model` を `--model {model}` で渡します。
+    quote: 従来の名前は `aliases` で実体を指す別名として残します
+    message: 名簿の構成と命名規則の言い直しが残り、「同じ説明を 2 か所に持たず、正本への参照にしていること」という完了条件を満たしていない。
+    message_ja: 名簿の構成と命名規則の言い直しが残り、「同じ説明を 2 か所に持たず、正本への参照にしていること」という完了条件を満たしていない。
     cause:
       type: document
-  - id: F012
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 891
-    anchor: >-
-      `.specdojo/exec-defaults.yaml` の `providers.claude.command_template` には `--settings
-      .specdojo/claude/settings.{mode}.json` を指定します。`--permission-mode bypassPermissions` は使いません（`.claude/settings.json`
-      の `disableBypassPermissionsMode: "disable"` で起動自体を拒否します）。
-    quote: "`--permission-mode bypassPermissions` は使いません"
-    message: >-
-      scaffold も init も `.claude/settings.json` を配らないため、利用者が `disableBypassPermissionsMode`
-      を自分で設定しない限り起動は拒否されないので、前提となる設定と書く場所を明記する。
-    message_ja: >-
-      scaffold も init も `.claude/settings.json` を配らないため、利用者が `disableBypassPermissionsMode`
-      を自分で設定しない限り起動は拒否されないので、前提となる設定と書く場所を明記する。
-    cause:
-      type: document
-  - id: F013
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 203
@@ -298,7 +263,7 @@ findings:
     message_ja: 親検証に「許可リスト ID だけを指定します」とあるが、後の節では `repo`・`paths`・`parallel`・`related` を持つ要素を指定できるため、記述をそろえる。
     cause:
       type: document
-  - id: F014
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 1127
@@ -311,7 +276,20 @@ findings:
     message_ja: 「Vitestの全3設定」とあるが、共通 setup を指定する設定は unit・integration・docs・agent の 4 つなので、実装に合わせる。
     cause:
       type: document
-  - id: F015
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 171
+    anchor: >-
+      自動選択で rate limit を検知したら、まず待機なしで次の優先順 agent に切り替えて再実行します（次候補は別アカウント/プロバイダ想定）。全候補が rate limit の場合のみ
+      `rate_limit_policy.on_critical.retry` の wait+backoff で再パスを行い、`max_attempts` 回（初回パスを 1 回目として数える）まで繰り返します。この再試行は
+      critical / non-critical を問わず全タスクに適用します。
+    quote: 全候補が rate limit の場合のみ
+    message: 全候補が rate limit の場合は再パスすると書いているが、実装は最初の一巡の結果が `session_limit` か `quota_exhausted` なら待たずに終えるため、この例外を明記する。
+    message_ja: 全候補が rate limit の場合は再パスすると書いているが、実装は最初の一巡の結果が `session_limit` か `quota_exhausted` なら待たずに終えるため、この例外を明記する。
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-ux-readability
     line: 496
@@ -329,7 +307,7 @@ findings:
     message_ja: 親検証の直列化の段落が、適用経路、合流した run の枠、ログ、stale の扱い、sandbox 内の検証まで 1 段落に詰めているため、箇条書きか表に分ける。
     cause:
       type: document
-  - id: F016
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 490
@@ -342,12 +320,12 @@ findings:
       で行います。読めない環境（macOS・Windows）では、lock のファイルの更新から 1 時間を過ぎていれば古い lock とみなし、それより新しければ上限まで待ちます。runner は lock
       のファイルを消しません。git のプロセスが動いていないことを確かめてから、人が消してください。hook の失敗は取り合いとみなしません。hook の出力に `index.lock` の文字があっても、やり直さずに hook
       の失敗として返します。
-    quote: "`run.git_index_lock_wait_seconds` は、runner の統合・記帳などの git 操作が"
+    quote: 最初の 10 回は 1.5 秒間隔、その後は 5 秒間隔でやり直し
     message: "`index.lock` の待ち方の段落が、値、再試行間隔、上限超過、stale 判定、OS 差、人の対応を 1 段落に詰めているため分割する。"
     message_ja: "`index.lock` の待ち方の段落が、値、再試行間隔、上限超過、stale 判定、OS 差、人の対応を 1 段落に詰めているため分割する。"
     cause:
       type: document
-  - id: F017
+  - id: F015
     severity: minor
     rule: vp-ux-user-flow
     line: 253
@@ -357,7 +335,7 @@ findings:
     message_ja: 親検証とは何か、どの ID があるかを説明する「親検証の設定」より前に追加と除外の節があるため、順序を入れ替える。
     cause:
       type: document
-  - id: F018
+  - id: F016
     severity: minor
     rule: vp-ux-language-consistency
     line: 1127
@@ -370,7 +348,7 @@ findings:
     message_ja: この段落以降の数段落は英単語・コードと日本語の間に空白がなく、他の章と表記が違うためそろえる。
     cause:
       type: document
-  - id: F019
+  - id: F017
     severity: minor
     rule: vp-ops-release-readiness
     line: 1214
@@ -386,7 +364,7 @@ findings:
       に含まれず利用者は辿れないため、配布対象の文書への参照に置き換えるか必要な内容を本文に書く。
     cause:
       type: document
-  - id: F020
+  - id: F018
     severity: minor
     rule: vp-ops-agent-boundary
     line: 1137
@@ -402,23 +380,23 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 0
-  restated: 0
+  shown: 20
+  restated: 15
   dropped: 0
 done_criteria:
   satisfied: 1
   total: 4
   unsatisfied:
-    DC-001:
-      - ARC
     DC-002:
       - QE
+    DC-003:
+      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:exec-config-guide-grade-criteria
 size_metrics:
-  characters: 70077
-  previous_characters: 69393
-  growth_ratio: 1.01
+  characters: 70179
+  previous_characters: 70077
+  growth_ratio: 1
   operations_characters: 10391
   operations_ratio: 0.15

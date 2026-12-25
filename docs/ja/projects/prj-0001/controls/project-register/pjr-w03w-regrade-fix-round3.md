@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-w03w-regrade-fix-round3
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T02:01:05Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T02:20:30Z"
+  conclusion: 完成例の採点で残った 6 件と、重要フローの照合の追跡先を直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

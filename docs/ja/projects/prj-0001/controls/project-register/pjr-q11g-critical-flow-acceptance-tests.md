@@ -56,4 +56,4 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- 元の項目: [[prj-0001:pjr-y2x4-critical-flow-conformance]]
+- 元の項目: [[prj-0001:pjr-y2x4-sysd-critical-flows-conformance]]

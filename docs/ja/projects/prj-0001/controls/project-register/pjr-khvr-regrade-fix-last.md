@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-khvr-regrade-fix-last
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T02:45:15Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T02:56:30Z"
+  conclusion: 移行テスト計画の完成例に権限の確認を加え、システム設計索引の生成コマンドと権限の正本の場所を直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

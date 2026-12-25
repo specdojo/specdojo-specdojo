@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cqjm-fix-load-sensitive-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:30:03Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T19:51:52Z"
+  conclusion: 負荷や時刻に左右されるテスト 4 件を直した（cli の feature/night-1226-code）。統合テスト全件を 3 本同時に流すと 1 件が時間切れになる点は、worker の数の上限の判断として残した
   derived_from:
     - PJR-NGHM
   commit_type: test

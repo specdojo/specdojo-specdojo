@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-11-21T08:22:33Z"
+  completed_at: "2026-12-25T22:09:20Z"
+  conclusion: docs.specdojo.org と projects.specdojo.org は、GitHub Pages の公開のままとし、閲覧の認証は付けない。private の文書や、社外の人・取引先の情報を載せることになったら見直す。文書への反映は PJR-W11H で行う。
   derived_from:
     - PJR-Q9DF
 ---

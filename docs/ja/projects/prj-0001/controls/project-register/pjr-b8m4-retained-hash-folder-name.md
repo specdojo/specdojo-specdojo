@@ -26,6 +26,7 @@ update --files-only で「残す」と記録した .devcontainer/devcontainer.js
 - 影響: worktree で付けた記録が主 checkout で無効になり、doctor・orchestrator brief・update --files-only に注意が出る。主 checkout で記録し直すと消える
 - 原因の箇所: dist/devcontainer/scaffold.js が path.basename(repoRoot) から作業フォルダのパスを組み立てる。フォルダ名の違う clone でも起きると考えられるが、clone では未確認
 - 案（未決定）: パスの部分を固定の値に置き換えてから `source_sha256` を計算する。担当と期限は未定
+- 仕分け（2026-12-26、specdojo-orchestrator）: 優先度の案は medium（今は low）。理由: indie が 2026-12-26 に、今晩の作業に加えると決めた。原因の箇所がはっきりしているため直しまで進める
 
 ## 3. 影響範囲
 

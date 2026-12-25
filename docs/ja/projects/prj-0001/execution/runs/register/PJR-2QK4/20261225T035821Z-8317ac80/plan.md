@@ -121,4 +121,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 2026-12-25T03:46:06.284Z: `PJR-2QK4` は `PJR-4098` の統合を待った。重複: `project:docs/en <> project:docs/en`。
 
+## 再開の指示（2026-12-25T04:13:23.231Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回で直しと照合は終わっているため、成果物の内容は変えない。git の終了コードは、オーケストレーターが 2026-12-25 に git 2.53.0 の使い捨てのリポジトリで実測した。`index.lock` があるときの `git add` と `git commit`、持ち主が違うとき（`GIT_TEST_ASSUME_DIFFERENT_OWNER=1`）の `git status` は、どれも 128 だった。文書の記述と一致する。この結果を個票の対応結果に、オーケストレーターの実測として書く。`validate:history-links` はこの project に無いため、検証の一覧に載せない。報告の検証の一覧には、自分が行って結果が出た検証だけを載せる。個票の完了条件は変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

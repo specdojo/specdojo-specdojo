@@ -1,0 +1,32 @@
+`cli` の `src` で場所を比べる所を洗い出し、混ざって誤る 23 か所（表の No 2〜23）を直してテストを足しましたが、足したテストは 1 度も実行できていません。sandbox では vitest・tsc・eslint の起動が承認待ちで止まるため、型と動きは目で確かめただけで、親の検証の結果が最初の実行になります。
+
+- **直し方**: `cli:src/shared/comparable-path.ts` に `expandShortPathNames`・`comparableRealPath`・`isSamePlace` を足しました。Windows で、短い名前らしい部分（`~` と数字）を含むパスだけを長い名前へ直します。Linux・macOS では何も変えません。
+- **直した所**: 次の比較を置き換えました。安全の検査は、同じ場所を見落とさなくなる向きにだけ変わります。
+  - task worktree の取り違えを防ぐ検査 7 か所
+  - worktree の登録の照合と、置き場がリポジトリの外かの検査
+  - 一時ディレクトリの根の検査 3 か所
+  - CBT の場所 3 か所
+  - 採点の記録 2 か所
+  - 参照ディレクトリの重なりの検査
+  - 端末ごとの状態の置き場
+  - 記録の中のパスの置き換え
+  - パッケージの根、リポジトリの同一判定、同期用 worktree の照合
+- **テスト**: 短い名前を直す所を差し替えて、Windows 以外でも誤りを再現する形にしました。
+  - unit: `cli:tests/src/shared/comparable-path.test.ts`、`cli:tests/src/shared/short-path-names.test.ts`
+  - integration: `cli:tests/src/exec/short-path-names.integration.test.ts`
+  - 差し替えの共通部品: `cli:tests/helpers/short-path-names.ts`
+  - 専用のテストが無い所が 2 つあります。`stamp.ts` の `prefixOf` は同じ関数を通る `collectedFilePath` で兼ね、`recoverWorktreeAddAfterTransientFailure` は `ensureExecWorktree` の経路だけです。
+- **テストのための export**: `assertIntegrationCheckout`（`exec/handoff.ts`、元の検査を切り出し）、`requireInsideWorktree`、`isSamePath` の 3 つを足しました。
+- **個票**: 対応結果に、調べた 38 行の表・判断が要るもの 5 件・CHANGELOG の文案・残課題を書き、作業内容の 3 行を `done` にしました。文書・保護された設定・`CHANGELOG.md` は変えていません。
+- **確かめたこと**: 変えたファイルの Prettier、個票の markdownlint、`catalog validate`（エラーなし、以前からある警告だけ）です。
+
+変えずに残した所のうち、判断をお願いしたいのは次の 2 つです。
+
+1. `shared/register-branch.ts` は、同期用 worktree の置き場の名前を綴りのハッシュで決めています。短い名前で開くと名前が変わりますが、直すと置き場の名前が変わるため、Windows の実機で確かめてから入れるのがお勧めです。
+2. `shared/template-resolution.ts` の `relativeInsideRoot` と `agent/agent.ts` の `realRoot` は、利用者が同じ場所を 2 通りに書いたときだけ混ざり、拒否する側に倒れます。置き換えは 1 行ずつですが、テストの準備が重いため別の項目にするのがお勧めです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli の src で場所を比べる所を洗い出し、Windows の短い名前と長い名前が混ざって誤る 23 か所（個票の表の No 2〜23）を共通の関数（cli:src/shared/comparable-path.ts）へ置き換え、Windows 以外でも誤りを再現するテストを足した。足したテストは sandbox で実行できず（vitest・tsc・eslint の起動が承認待ちで止まる）、1 度も流していないため、親の検証の結果が最初の実行になる。個票の対応結果に、調べた 38 行の表・判断が要るもの・CHANGELOG の文案・残課題を書いた。","handoff":["足したテスト（cli:tests/src/shared/comparable-path.test.ts、cli:tests/src/shared/short-path-names.test.ts、cli:tests/src/exec/short-path-names.integration.test.ts）と変更後の型検査・lint は、executor の sandbox で実行できなかった。親の検証（cli:typecheck・cli:lint-ts・cli:test-unit・cli:test-integration）で落ちた場合は、その内容で直す。","専用のテストが無い所が 2 つある。`test-docs/cbt/stamp.ts` の `prefixOf` は同じ関数（`comparableDirectory`）を通る `collectedFilePath` のテストで兼ね、`exec/worktree.ts` の `recoverWorktreeAddAfterTransientFailure` は `ensureExecWorktree` の経路だけをテストした。","Windows の実機での確かめは未確認。CI（Onboarding の windows-git-bash）で確かめる。","判断が要るもの 1: `shared/register-branch.ts` の `branchStoragePaths`・`syncWorktreeBase` は、同期用 worktree の置き場の名前を `--git-common-dir` の綴りのハッシュで決める。主の作業ツリーを短い名前で開くと名前が変わる。案 A は今のまま、案 B はハッシュの前に `expandShortPathNames` を通す。お勧めは案 B だが、置き場の名前が変わるため Windows の実機で確かめてから入れる。今回は入れていない。","判断が要るもの 2: `shared/template-resolution.ts` の `relativeInsideRoot` と `agent/agent.ts` の `realRoot` は、利用者が同じ場所を 2 通りに書いたときだけ混ざり、誤ると拒否する側に倒れる。お勧めは `comparableRealPath` への置き換えだが、外から呼べない関数でテストの準備が重いため、別の項目にする。","判断が要るもの 3: `shared/package-paths.ts` の `isBundledPackagePath` と `grade/targets.ts` の利用者入力の検査は、書かれた綴りだけで比べシンボリックリンクも解かない。お勧めは今のまま。","判断が要るもの 4: `trace/touched.ts` の `realRoot` は全部の OS で `realpathSync.native` を使う。今回の関数にそろえると macOS で大文字・小文字の扱いが変わりうるため、お勧めは今のまま。","判断が要るもの 5: ドライブ名の大文字・小文字（`c:` と `C:`）の違いは調べていない。短い名前とは別の誤りで、今回の範囲の外にある。","CHANGELOG に書く事項: 区分は Fixed（`[Unreleased]`）。文案: Windows で、リポジトリや一時ディレクトリを短い名前（8.3 形式、`RUNNER~1` など）のパスで開いたときに、Git が返す長い名前のパスと別の場所とみなす誤りを直した。task worktree の取り違えを防ぐ検査（`exec worktree remove`・やり直しの前の片付け・`exec handoff apply`）、参照ディレクトリの重なりの検査、採点の記録の置き場、テストの収集（CBT）の場所、端末ごとの状態の置き場、一時ディレクトリの根での `init` の拒否が対象。","テストのために export を 3 つ足した: `assertIntegrationCheckout`（`exec/handoff.ts`、元の検査を関数に切り出した）、`requireInsideWorktree`（`exec/worktree-command.ts`）、`isSamePath`（`register/branch-push.ts`）。","日本語の文書は直していないため、英訳の直しは無く、`index stale-translations` は流していない。`docs:build` は統合の後にオーケストレーターが確かめる。"],"validations":[{"command":"npx prettier --write ../cli/src/shared/comparable-path.ts ../cli/tests/src/shared/comparable-path.test.ts ../cli/tests/src/shared/short-path-names.test.ts ../cli/tests/src/exec/short-path-names.integration.test.ts ../cli/tests/helpers/short-path-names.ts","status":"passed","summary":"足した 5 ファイルは整形済み（変更なし）。変えた cli:src の 21 ファイルも prettier で確かめ、差分のあった 4 ファイルを整形した。"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-3xeb-windows-path-comparison-sweep.md","status":"passed","summary":"個票を整形した。"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-3xeb-windows-path-comparison-sweep.md","status":"passed","summary":"指摘なし。"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし（`based_on` の文書が見つからない旨と sample の警告だけ）。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"プロジェクトリポジトリに script が無い。","reason":"個票を変えたが、プロジェクトリポジトリの package.json に `validate:history-links` script が無い。"},{"command":"npm run validate:schema:file","status":"not_applicable","summary":"YAML の変更が無い。","reason":"`*.yaml`・`*.yml` のファイルを変えていない。"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

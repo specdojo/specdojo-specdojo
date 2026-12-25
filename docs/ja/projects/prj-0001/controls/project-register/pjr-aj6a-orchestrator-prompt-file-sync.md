@@ -9,7 +9,9 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  owner: DEV
   registered_at: "2026-12-25T15:06:50Z"
+  due_on: "2026-12-28"
   derived_from:
     - prj-0002:PJR-66SZ
 ---
@@ -29,13 +31,17 @@ antigravity と codex の起動（orch:agy・orch:sol）は独自のファイル
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- prj-0001 の `orch:agy`・`orch:sol` が、`orchestrator launch --prompt-file` で配布の写し（`.specdojo/<provider>/orchestrator.md`）を読む。写しは `update --files-only` の対象になっている。
+- 独自のファイル `.agents/specdojo-orchestrator.agent.md` を消し、それを指す所（運用メモなど）を直す。過去の記録は書き換えない。
+- どちらの script も、指示書が見つからない・引数が渡らないことなく起動することを確かめる（会話はしない）。
+- 保護された設定なので、差分を示して indie の承認を得てから develop へ取り込む。prj-0002 側は対象外とする。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                | 担当         | 状態 | メモ |
+| --- | ----------------------------------- | ------------ | ---- | ---- |
+| 1   | feature ブランチに差分を用意する    | orchestrator | open | -    |
+| 2   | indie の承認を得て develop に入れる | orchestrator | open | -    |
 
 ## 5. 対応結果
 

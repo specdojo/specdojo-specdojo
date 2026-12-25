@@ -4,11 +4,11 @@ document: specdojo:pjr-rulebook
 path: ../specdojo-cli/docs/ja/specdojo/rulebooks/pjr-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 79
-graded_at: "2026-12-25T03:07:15.328Z"
+verdict: pass
+score: 90
+graded_at: "2026-12-25T04:09:30.643Z"
 graded_by: sonnet-review-executor
-content_hash: 631e2ec73e0218802aae41724d6a2935f51caf25958684f71a29ab8a9876c7d9
+content_hash: 6ab3aec2adce0ce1a8143e09ee34bacbb4bb8f30df6dd5ead16c69857ca2834f
 categories:
   purpose:
     score: 100
@@ -17,17 +17,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 83
+    score: 100
   architecture:
-    score: 92
+    score: 100
   usability:
-    score: 67
+    score: 75
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 92
   consistency:
-    score: 50
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -48,20 +48,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-business-value:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
     level: 3
     score: 75
-  vp-arc-conciseness:
-    level: 2
-    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,11 +78,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 3
     score: 75
@@ -103,159 +103,81 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 13
+  major: 0
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ba-business-value
-    line: 5
-    anchor: 本ドキュメントは、プロジェクト登録簿の個別登録項目（`pjr-XXXX-<topic>.md`）、項目別イベントログ、そこから生成する一覧・派生ビューの記述ルールです。
-    quote: 本ドキュメントは、プロジェクト登録簿の個別登録項目
-    message: 冒頭の目的・概要が記述対象の列挙だけで、どの利用場面で何を追跡・判断するための登録簿かが分からないため、1文で補う。
-    message_ja: 冒頭の目的・概要が記述対象の列挙だけで、どの利用場面で何を追跡・判断するための登録簿かが分からないため、1文で補う。
+    rule: vp-arc-conciseness
+    line: 161
+    anchor: "- 新しい項目は `register add` で作成し、全 `item_type` で個票を省略しない。"
+    quote: 全 `item_type` で個票を省略しない
+    message: 全項目が個票を持つことは「全体方針」の冒頭で定義済みで、ここでの「全 `item_type` で個票を省略しない」は言い直しです。`register add` で作成することだけを残すか、節内の別の項目にまとめてください。
+    message_ja: 全項目が個票を持つことは「全体方針」の冒頭で定義済みで、ここでの「全 `item_type` で個票を省略しない」は言い直しです。`register add` で作成することだけを残すか、節内の別の項目にまとめてください。
   - id: F002
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 90
-    anchor: "- `入力` 節には対話で得た前提・制約・委任範囲を箇条書きで残し、入力がない場合は `-` とする。完了条件・回答の確定条件とは分け、完了条件へ転記しない。既存個票に節がなくても読み込め、初回の入力更新時に節を追加する。"
-    quote: "`入力` 節には対話で得た前提・制約・委任範囲を箇条書きで残し"
-    message: >-
-      `入力` 節の規定に適用する `item_type` がなく、必須節に `入力` を含まない epic・decision・note・handoff
-      で節を追加できるのか、追加する位置はどこかが判定できないため、適用範囲を明記する。
-    message_ja: >-
-      `入力` 節の規定に適用する `item_type` がなく、必須節に `入力` を含まない epic・decision・note・handoff
-      で節を追加できるのか、追加する位置はどこかが判定できないため、適用範囲を明記する。
+    rule: vp-arc-conciseness
+    line: 187
+    anchor: >-
+      - `note` の `open` は未対応を意味せず、継続して更新できる記録であることを示す。対応・回答・判断が必要になった場合は目的に合う別項目を起票する。使い終わった note は `register close
+      --conclusion <text>` で `done` にし、必要になれば `register reopen` で `open` に戻す。close の `--status` を省いた場合も `done`
+      とし、`decided` など他の状態は使わない。
+    quote: 使い終わった note は `register close --conclusion <text>` で
+    message: note の close と reopen の操作は「例外的な追跡終了」の冒頭や登録簿運用ガイドと重なります。ここは `open` の意味と終端が `done` であることに絞り、コマンド操作はガイドへの参照にしてください。
+    message_ja: note の close と reopen の操作は「例外的な追跡終了」の冒頭や登録簿運用ガイドと重なります。ここは `open` の意味と終端が `done` であることに絞り、コマンド操作はガイドへの参照にしてください。
   - id: F003
     severity: minor
-    rule: vp-arc-technical-constraints
-    line: 35
-    anchor: "- 個票は `docs/ja/projects/<project-id>/controls/project-register/` 直下に置く。"
-    quote: 個票は `docs/ja/projects/<project-id>/controls/project-register/` 直下に置く。
-    message: 個票の配置先を `docs/ja/projects/` 固定で書いており、設定で置き場を変えた project や日本語以外の project と食い違うため、設定で定まるパスの既定値であることを示す。
-    message_ja: 個票の配置先を `docs/ja/projects/` 固定で書いており、設定で置き場を変えた project や日本語以外の project と食い違うため、設定で定まるパスの既定値であることを示す。
-  - id: F004
-    severity: major
-    rule: vp-arc-conciseness
-    line: 13
-    anchor: "- `generated/pjr-index.md` とすべての派生ビューは個票から `register build` で生成し、直接編集しない。"
-    quote: "`register build` で生成し、直接編集しない"
-    message: 生成物を直接編集しないという同じ判断を、全体方針・生成物の表の「編集可否」列・表の後の箇条書き・禁止事項で繰り返しているため、1か所にまとめて全行が同じ値の列を削る。
-    message_ja: 生成物を直接編集しないという同じ判断を、全体方針・生成物の表の「編集可否」列・表の後の箇条書き・禁止事項で繰り返しているため、1か所にまとめて全行が同じ値の列を削る。
-  - id: F005
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 18
-    anchor: >-
-      - **共通の運用**: 役割の割り当ては適用先のメンバー定義に、承認、改訂と廃止、未決事項の登録簿への引き継ぎは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
-      に従う。個票の `status` は register コマンドが `個票 status の遷移基準` に従って更新する。文書の整形・lint はリポジトリの検証で扱い、個票の完了条件に含めない。
-    quote: "**共通の運用**: 役割の割り当ては適用先のメンバー定義に"
-    message: 「共通の運用」が役割の割り当て・承認・改訂と廃止・lint という共通の正本の運用を再掲しているため、本書固有の `status` 更新の規定だけを残す。
-    message_ja: 「共通の運用」が役割の割り当て・承認・改訂と廃止・lint という共通の正本の運用を再掲しているため、本書固有の `status` 更新の規定だけを残す。
-  - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 50
-    anchor: >-
-      | `item_type`       | 登録項目の分類                            | ○           |
-      登録項目の分類                                              |
-    message: "`item_type` の行のように「値」と「説明」が同じ語の行が複数あり、表内で二重に説明しているため、値は型や許可値を、説明は固有の条件だけを書く。"
-    message_ja: "`item_type` の行のように「値」と「説明」が同じ語の行が複数あり、表内で二重に説明しているため、値は型や許可値を、説明は固有の条件だけを書く。"
-  - id: F007
-    severity: minor
     rule: vp-dev-testability
-    line: 14
+    line: 13
     anchor: >-
-      - `<project-id>:pjr-index` は `generated/pjr-index.md` の文書 ID とする。`controls/**/generated/`
-      はdoc-indexの限定走査対象とし、`register build` の後に `index build` を実行する。
-    quote: "`register build` の後に `index build` を実行する"
+      - `generated/pjr-index.md` とすべての派生ビュー（`controls/generated/` を含む）は個票から `register build`
+      で生成し、直接編集せず、独自の詳細情報や手作業の修正も加えない。修正は個票に行い、`register build` を再実行する。
+    quote: 個票から `register build` で生成し、直接編集せず
     message: >-
-      検証・生成に `register build` と `index build` を案内しているが、現行の案内は `build —only register` と `build —only index`
-      であるため、本文全体のコマンド表記を揃える。
+      `register build` と後続の `index build` は CLI では非表示の内部互換入口です。公開の実行方法である `build —only register` と `build —only index`
+      に本書全体の表記をそろえてください。
     message_ja: >-
-      検証・生成に `register build` と `index build` を案内しているが、現行の案内は `build —only register` と `build —only index`
-      であるため、本文全体のコマンド表記を揃える。
-  - id: F008
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 119
-    anchor: >-
-      - 個票には「推奨 Frontmatter 項目」の表に示す、schema が定義する項目を置く。未定の担当、期限、完了日時、結論はプレースホルダ（`_TODO_` など）を保存せず、該当キーを省略する（期限なしだけは
-      `due_on: null`）。
-    quote: 個票には「推奨 Frontmatter 項目」の表に示す、schema が定義する項目を置く
-    message: >-
-      個票に置く項目を表の項目に限っているが、schema が定義する `autopilot`・`commit_type`・`commit_scope`・`sources` が表にないため、表へ追加する（`sources`
-      は本文の記述ガイドでも使っている）。
-    message_ja: >-
-      個票に置く項目を表の項目に限っているが、schema が定義する `autopilot`・`commit_type`・`commit_scope`・`sources` が表にないため、表へ追加する（`sources`
-      は本文の記述ガイドでも使っている）。
-  - id: F009
+      `register build` と後続の `index build` は CLI では非表示の内部互換入口です。公開の実行方法である `build —only register` と `build —only index`
+      に本書全体の表記をそろえてください。
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 215
-    anchor: "- `reopen` は過去の結果を消さず、再開理由と新しい対応状況を個票本文へ追記する。"
-    quote: "`reopen` は過去の結果を消さず"
-    message: "`reopen` 後の個票 `status` の扱いが未定義で、却下した項目を再開すると `deprecated` のまま `open` になるため、戻し先の状態か据え置く旨を定める。"
-    message_ja: "`reopen` 後の個票 `status` の扱いが未定義で、却下した項目を再開すると `deprecated` のまま `open` になるため、戻し先の状態か据え置く旨を定める。"
-  - id: F010
+    line: 80
+    anchor: "- 必須節を満たす判定は、本文のコード（インラインコード・コードブロック）の外に `_TODO_` が残っていないことである。`register close` はこの判定で `ready` へ昇格させるかを決める。"
+    quote: "`register close` はこの判定で `ready` へ昇格させるかを決める"
+    message: "`register close` は「作業内容」の表に `done` でなく理由もない行や `_TODO_` の残る行があると close 自体を拒否しますが、この条件と状態列に書く値が本書にないため追記してください。"
+    message_ja: "`register close` は「作業内容」の表に `done` でなく理由もない行や `_TODO_` の残る行があると close 自体を拒否しますが、この条件と状態列に書く値が本書にないため追記してください。"
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 68
     anchor: >-
       | `targets`         | doc id のリスト                           | 任意        | 変更対象文書の doc id
-      リスト                                |
+      リスト                                                             |
     quote: 変更対象文書の doc id リスト
     message: >-
-      `targets` を doc id のリストに限っているが、schema は planning の `domain:＜id＞`・`track:＜id＞` と `cross-deliverable-check` の
-      `＜repo＞:＜path＞` も許すため、値の説明と `approach` の規定を揃える。
+      schema は `catalog-planning` / `strategy-planning` の `targets` に `domain:＜id＞` / `track:＜id＞` を指定させますが、本書は doc id
+      のリストとしか定義していないため、この例外を明記してください。
     message_ja: >-
-      `targets` を doc id のリストに限っているが、schema は planning の `domain:＜id＞`・`track:＜id＞` と `cross-deliverable-check` の
-      `＜repo＞:＜path＞` も許すため、値の説明と `approach` の規定を揃える。
-  - id: F011
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 238
-    anchor: >-
-      | 一覧と個票の同期、一覧から個票への書き戻し、または個票を作るかどうかの分離基準を設ける                            |
-      -                                                          |
-    quote: 一覧と個票の同期、一覧から個票への書き戻し
-    message: 禁止事項の理由が `-` で、rulebook 記述標準の「1 行に 1 つの禁止事項と、その理由を書く」を満たさないため、同期・書き戻し・分離基準を禁じる理由を書く。
-    message_ja: 禁止事項の理由が `-` で、rulebook 記述標準の「1 行に 1 つの禁止事項と、その理由を書く」を満たさないため、同期・書き戻し・分離基準を禁じる理由を書く。
-  - id: F012
+      schema は `catalog-planning` / `strategy-planning` の `targets` に `domain:＜id＞` / `track:＜id＞` を指定させますが、本書は doc id
+      のリストとしか定義していないため、この例外を明記してください。
+  - id: F006
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 242
-    anchor: >-
-      | 個票の文書 ID から `<topic>` を省略したり、ファイル名と異なるローカル ID を使用したりする                         |
-      -                                                          |
-    quote: 個票の文書 ID から `<topic>` を省略したり
-    message: 禁止事項の理由が `-` のため、文書 ID とファイル名を一致させる理由を書く。
-    message_ja: 禁止事項の理由が `-` のため、文書 ID とファイル名を一致させる理由を書く。
-  - id: F013
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 243
-    anchor: >-
-      | 必須節を、見出しだけ残した空欄のまま終端状態にする                                                                |
-      -                                                          |
-    quote: 必須節を、見出しだけ残した空欄のまま終端状態にする
-    message: 禁止事項の理由が `-` のため、空欄のまま終端状態にしてはならない理由を書く。
-    message_ja: 禁止事項の理由が `-` のため、空欄のまま終端状態にしてはならない理由を書く。
-  - id: F014
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 244
-    anchor: >-
-      | 実行していない主体を actor とする状態遷移を、記録の体裁を揃える目的で追加する                                     |
-      -                                                          |
-    quote: 実行していない主体を actor とする状態遷移
-    message: 禁止事項の理由が `-` のため、実行していない主体を actor にしてはならない理由を書く。
-    message_ja: 禁止事項の理由が `-` のため、実行していない主体を actor にしてはならない理由を書く。
-  - id: F015
+    rule: vp-qe-omissions-consistency
+    line: 218
+    anchor: "- `reopen` は過去の結果を消さず、再開理由と新しい対応状況を個票本文へ追記する。"
+    quote: "`reopen` は過去の結果を消さず"
+    message: >-
+      `reopen` は個票の `status` を変更しないため、reject した項目を reopen すると `deprecated` のままになります。reopen 後の `status`
+      の扱いを遷移基準に明記してください。
+    message_ja: >-
+      `reopen` は個票の `status` を変更しないため、reject した項目を reopen すると `deprecated` のままになります。reopen 後の `status`
+      の扱いを遷移基準に明記してください。
+  - id: F007
     severity: minor
     rule: vp-ux-readability
-    line: 154
+    line: 157
     anchor: >-
       - `approach` を宣言する場合、`targets` は通常 1 件だけ必須とする。`cross-deliverable-check` は 2 件以上を必須とする。`*-authoring` は新しい型の ID を 1
       件書き、手本は `sources` に置く。成果物の対象はカタログを優先して解決し、カタログにない新規文書は `target_path` と `target_rulebook` を両方記録する。`*-maintenance`
@@ -263,23 +185,27 @@ findings:
       [[specdojo:ryu-guide|流（進め方）ガイド]] の `成果物カタログなしで進める` と
       [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]] に従う。
     quote: "`approach` を宣言する場合、`targets` は通常 1 件だけ必須とする"
-    message: 1つの箇条書きに `approach` ごとの件数・手本・カタログの解決・拒否条件が混在して判定条件を読み取りにくいため、表か複数の項目に分けるか、正本への参照に置き換える。
-    message_ja: 1つの箇条書きに `approach` ごとの件数・手本・カタログの解決・拒否条件が混在して判定条件を読み取りにくいため、表か複数の項目に分けるか、正本への参照に置き換える。
-  - id: F016
+    message: >-
+      1 つの箇条に approach ごとの targets の件数、authoring の手本、カタログ解決、maintenance の対象、拒否条件が詰まっていて条件を拾いにくいため、approach
+      の区分ごとの表か複数の箇条に分けてください。
+    message_ja: >-
+      1 つの箇条に approach ごとの targets の件数、authoring の手本、カタログ解決、maintenance の対象、拒否条件が詰まっていて条件を拾いにくいため、approach
+      の区分ごとの表か複数の箇条に分けてください。
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
-    line: 203
-    anchor: "- 人または対話型 orchestrator が着手を記録する前に完了した項目で、`start` を遡って記録しない。`exec run` の項目は runner が `start` を記録する。"
-    quote: 人または対話型 orchestrator が着手を記録する前に
-    message: 「対話型 orchestrator」は運用ガイドや関連文書の「対話型オーケストレーター」と表記が揺れているため、識別子以外はカタカナに揃える。
-    message_ja: 「対話型 orchestrator」は運用ガイドや関連文書の「対話型オーケストレーター」と表記が揺れているため、識別子以外はカタカナに揃える。
+    line: 100
+    anchor: "- 終端前に未確定の結果・結論がある場合は、`-` または共通ラベルを用い、確定済みの記述と混在させない。"
+    quote: "`-` または共通ラベルを用い"
+    message: 「共通ラベル」がどのラベルを指すか本書では定義も参照もなく、`_TODO_` を選ぶと ready 昇格が止まるため、使うラベル名を示すか定義元を参照してください。
+    message_ja: 「共通ラベル」がどのラベルを指すか本書では定義も参照もなく、`_TODO_` を選ぶと ready 昇格が止まるため、使うラベル名を示すか定義元を参照してください。
 previous_findings:
   shown: 0
   restated: 0
   dropped: 0
 size_metrics:
-  characters: 12071
+  characters: 12377
   previous_characters: 12071
-  growth_ratio: 1
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

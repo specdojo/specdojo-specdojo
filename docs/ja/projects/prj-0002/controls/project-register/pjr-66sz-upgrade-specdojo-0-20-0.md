@@ -39,12 +39,38 @@ prj-0002 が使う specdojo は 0.19.1 である。0.20.0 の移行の注意を�
 | --- | ------------------------------------ | --------------------- | ---- | ---------------------------------- |
 | 1   | 移行の注意と配布の写しの差分を調べる | specdojo-orchestrator | done | 移行の注意 12 件と差分 25 件を確認 |
 | 2   | 版を上げ、承認を得た写しを取り込む   | specdojo-orchestrator | done | 24 件を取り込み、1 件を残した      |
-| 3   | 検査を流して確かめる                 | specdojo-orchestrator | open | -                                  |
+| 3   | 検査を流して確かめる                 | specdojo-orchestrator | done | 取り込みの後も成功                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+2026-12-26、`feature/prj-0002/specdojo-0-20-0`（321eea909）で更新し、利用者の承認を得て `project/prj-0002/develop` へ取り込んだ（e02ae3f10）。push はしていない。
+
+- 版: `specdojo` は 0.20.0、`@specdojo/docs-lint` は 0.9.0。lock で変わったのもこの 2 つだけ。
+- 配布の写し: 差分 25 件を利用者に示し、承認を得た 24 件を 0.20.0 の版にした。`.devcontainer/kill-stale-vscode.sh` は「残す」としていたが、prj-0001 が 0.20.0 の版になったため合わせた。
+- 残した写し: `.devcontainer/devcontainer.json`。prj-0001 と同じ開発環境に保つ決定のため、理由を `.specdojo/distributed-files.json` に記録した。
+- 言語の設定（`output_locale`・`kata_locale`）は足していない。
+- 検査: 更新の前と取り込みの後に `doctor`・`exec validate`・`lint:md`・`lint:fm` を流し、どれも成功した。`update --files-only` は「見直しは不要」、`notice apply --dry-run` は「起票するものは無い」を示した。
+
+移行の注意 12 件の確認結果:
+
+| 注意                                                      | 当たるか   | 理由・対応                   |
+| --------------------------------------------------------- | ---------- | ---------------------------- |
+| カタログの規模の変更                                      | 当たらない | カタログを使っていない       |
+| `schedule build` の依存のエラー                           | 当たらない | schedule を使っていない      |
+| `yaml-schema --modeline`・`history-links` の 0 件のエラー | 当たらない | script で使っていない        |
+| `trace`・`grade` の読めないカタログ                       | 当たらない | カタログを使っていない       |
+| 旧形式の `test-docs generate`                             | 当たらない | 使っていない                 |
+| 予約の列の `--if-busy skip`                               | 当たらない | 予約の列を使っていない       |
+| `doctor` の起動の CLI の確認                              | 対応不要   | 使う CLI がすべてある        |
+| `repos` の project の git 2.38 以上                       | 対応不要   | git は 2.53                  |
+| `init` の画面の言語                                       | 当たらない | 導入済みで `init` を流さない |
+| `.gitattributes` の `*` の行                              | 対応不要   | `*` の行はすでに先頭にある   |
+| Windows の codex・antigravity の script                   | 当たらない | Windows で使っていない       |
+| 配布の本文・skill・スクリプトの変更                       | 当たる     | 上の写しの取り込みで対応した |
+
+残課題: `orch:agy`・`orch:sol` が読む `.agents/specdojo-orchestrator.agent.md` は更新の対象外で古い。prj-0001 の PJR-AJ6A で両方をそろえる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- prj-0001 の PJR-AJ6A（指示書を配布の版にそろえる）
+- `package.json`、`.specdojo/distributed-files.json`

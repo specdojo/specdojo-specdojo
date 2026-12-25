@@ -1,0 +1,24 @@
+`bds-sample` の明細に、期間内に販売も欠品も無い取扱商品も載せるように日英とも直しました。`index stale-translations` は実行の許可がなく流せていないため、統合の前に確かめてください。
+
+**変更ファイル**
+- `cli:docs/ja/specdojo/samples/bds-sample.md`
+- `cli:docs/en/specdojo/samples/bds-sample.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-v3kd-bds-sample-list-unsold-products.md`(作業内容と対応結果)
+
+**決め方**
+- 取扱商品は、出力時点の商品台帳で販売状態が「販売中」の商品としました。販売状態は `bps-sample` にある台帳の項目で、`based_on` にも `bps-sample` を足しました。
+- 販売中でない商品は、期間内に販売か欠品があるときだけ載ります。
+- 元の記録、表示項目、確かめ方、前週比、翌週への連鎖、販売 0 件の週と全休の週の扱いも、これにそろえました。
+- `bds-sample` にはもともと明細の出力例がないため、件数・合計を数え直す対象はありません。
+
+**検証**
+- 整形、markdownlint、`catalog validate` は通りました。
+- 翻訳の古さは、英訳の `source_hash` が日本語の正本の SHA-256 と一致することだけを確かめました。
+
+判断が要るもの 3 件と CHANGELOG の文案は、個票の対応結果に書きました。作業用の `tmp/v3kd.py` は、削除の許可がなく残っています(commit の対象外)。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`bds-sample` の日英で、期間内に販売も欠品も無い取扱商品（出力時点の商品台帳で販売状態が販売中の商品）も明細に載せるように直し、元にする記録・表示項目・算出ルール・例外・前週比・連鎖をそろえた。個票の作業内容と対応結果も更新した。`index stale-translations` は実行の許可がなく未実行で、英訳の `source_hash` と正本の SHA-256 の一致で代わりに確かめた。","handoff":["確かめが要る: `specdojo index stale-translations --strict` を `cli` の開発版で流し、古い翻訳が 0 件であることを確かめる。executor では実行の許可がなく起動できなかった。変えた正本 1 文書のハッシュの一致は確認済み。","判断 1: 商品台帳を読めないときの扱いが `bds-sample` にない。A: 締め記録と同じく報告を保留する／B: 販売か欠品のある商品だけを載せて注記する。お勧めは A。","判断 2: 販売中のまま仕入れだけを止めた商品と、季節外で棚に置いていない商品の扱い。A: 販売状態だけで決める今の書き方のまま／B: 継続取扱や取扱区分でも絞る。お勧めは A。","判断 3: 過去の週を再出力するときの取扱商品。A: 出力時点の台帳で選び直す今の書き方のまま／B: 商品台帳に販売状態の履歴を持たせる。お勧めは A。","CHANGELOG の文案（Changed、ドキュメント）: 帳票仕様の完成例（`bds-sample`）で、期間内に販売も欠品も無い取扱商品も明細に載せるようにしました（PJR-V3KD）。店主代表が、仕入れを見送る商品を報告から判断できます。","残課題: `cdsd-sample` の商品台帳の「主な内容」に販売状態が挙がっておらず、`bps-sample` と差がある。入力の外のため直していない。","`docs:build` は統合の後にオーケストレーターが確かめる。","作業用の `tmp/v3kd.py` が project の worktree に残っている。削除の許可がなかった。未使用で、commit の対象外。"],"validations":[{"command":"npx prettier --write ../cli/docs/ja/specdojo/samples/bds-sample.md ../cli/docs/en/specdojo/samples/bds-sample.md docs/ja/projects/prj-0001/controls/project-register/pjr-v3kd-bds-sample-list-unsold-products.md","status":"passed","summary":"変更した 3 文書を、ファイルごとに分けて整形した"},{"command":"npx markdownlint ../cli/docs/ja/specdojo/samples/bds-sample.md ../cli/docs/en/specdojo/samples/bds-sample.md docs/ja/projects/prj-0001/controls/project-register/pjr-v3kd-bds-sample-list-unsold-products.md","status":"passed","summary":"変更した 3 文書でエラーなし。cli の 2 文書と個票に分けて実行した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。警告は未作成の文書と、rulebook が宣言していない sample で、今回の変更によるものはない"},{"command":"sha256sum ../cli/docs/ja/specdojo/samples/bds-sample.md","status":"passed","summary":"英訳の `source_hash` と一致した"},{"command":"specdojo index stale-translations --strict","status":"requires_human","summary":"executor では実行の許可がなく起動できなかった。cli の開発版で流し、古い翻訳が 0 件であることを確かめる"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変更したが、project に script がない","reason":"project リポジトリの package.json に `validate:history-links` script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-24T23:20:19Z"
+  completed_at: "2026-12-25T22:13:35Z"
+  conclusion: 案 B。タスク完了の受入は、prj-0001 の実タスクで先に試し、社会課題の代表試行とは分ける。代表課題・期待価値・費用と作業時間の上限は、当事者と協力者が見つかってから別に決める。
   derived_from:
     - PJR-MFS4
 ---

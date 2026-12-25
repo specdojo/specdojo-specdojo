@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-tj56-register-resume-executor-from-integration
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T11:25:06Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T11:43:43Z"
+  conclusion: 統合の段で止まった register の run を、どのリポジトリも統合していなければ executor からやり直せるようにした
   derived_from:
     - PJR-J99H
   commit_type: fix

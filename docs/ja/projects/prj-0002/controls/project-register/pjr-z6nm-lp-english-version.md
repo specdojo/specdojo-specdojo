@@ -63,7 +63,7 @@ landing page の全ページの英語版を、prj-0001 の用語集・翻訳標�
 | 4   | 残りの節を訳す                                                            | opus-executor  | done | PJR-ZJKM。init の言語の指定は No.5 で直す                            |
 | 5   | 原文と 1 文ずつ照合してレビューする                                       | fable-executor | done | PJR-58BC                                                             |
 | 6   | 全ページを機械的に調べ、close の前に実物で確かめる                        | BA             | done | 対応結果の「公開の前の確かめ」                                       |
-| 7   | LP だけの語の訳語を、用語集に足す案として prj-0001 へ返す                 | BA             | open | -                                                                    |
+| 7   | LP だけの語の訳語を、用語集に足す案として prj-0001 へ返す                 | BA             | done | prj-0001:PJR-PE0W                                                    |
 
 ## 5. 対応結果
 

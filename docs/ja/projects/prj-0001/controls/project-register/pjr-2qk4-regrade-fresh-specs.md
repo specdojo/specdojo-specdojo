@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T03:15:05Z"
   due_on: "2027-01-05"
+  block_reason: "executor validation failed or not run: git の終了コードの実測（index.lock の取り合い・dubious ownership）"
   derived_from:
     - PJR-TZA8
   commit_type: docs

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-nghm-release-0-21-0
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-25T12:02:32Z"
+  completed_at: "2026-12-25T15:10:31Z"
+  conclusion: specdojo 0.21.0・docs-site 0.13.1・docs-lint 0.10.0 を公開した。文書サイトより npm が数分先になったが、今はガイドも開ける
   commit_type: chore
   commit_scope: release
 ---
@@ -43,8 +45,8 @@ specdojo:
 | 1   | 変更履歴を照合し、版を上げて 0.21.0 の節を書く   | orchestrator | done | -                                                      |
 | 2   | 公開前の検査と、固めた版での導入を確かめる       | orchestrator | done | -                                                      |
 | 3   | `develop` へ取り込む                             | orchestrator | done | cli develop の f265280。indie の承認で origin へ送った |
-| 4   | push・PR・公開                                   | indie        | open | -                                                      |
-| 5   | 公開した版を確かめ、依存を上げる todo を起票する | orchestrator | open | -                                                      |
+| 4   | push・PR・公開                                   | indie        | done | -                                                      |
+| 5   | 公開した版を確かめ、依存を上げる todo を起票する | orchestrator | done | -                                                      |
 
 ## 5. 対応結果
 
@@ -67,6 +69,15 @@ specdojo:
 - WSL と Windows・macOS の実機では確かめていない。環境の準備ガイドの、その 3 つの章の手順も実機では未確認。
 - 変更履歴の日付は仮に 2026-12-25 とした。公開日が変われば直す。
 - 文書サイトの公開が終わり、環境の準備ガイドの URL が開けることを確かめてから、npm の承認へ進む。
+
+### 5.3. 公開の後の確かめ（2026-12-26）
+
+- indie が PR #10 を `main` に取り込み、タグと npm の公開を済ませた。npm の `latest` は specdojo 0.21.0、docs-site 0.13.1、docs-lint 0.10.0。
+- 公開の前に、Windows の検査で見つかった不具合を直した（[[prj-0001:pjr-wr0y-trace-touched-windows-short-path]]）。公開した版は cli の `aa8d77f` で、macOS・Windows・Ubuntu の検査がすべて通っている。macOS の検査は機械の空きが無く取り消されたため、1 回やり直した。
+- npm から入れた版で、日本語と英語の `init`・`register add`・`doctor` が成功した。`exec run` は固めた版で確かめ、npm の版では流していない。
+- このリポジトリの作業ツリーで 0.20.0 から上げ、`update --files-only --apply-unmodified` で配布の写しを更新できた。依存を上げる作業は [[prj-0001:pjr-x06c-bump-specdojo-0210]] で行う。
+- **守れなかった順番**: 文書サイトより先に npm が公開された（npm は 0 時 4 分、サイトは 0 時 9 分までに完了）。その間の数分は、`doctor` が案内する環境の準備ガイドが 404 だった。今は日英とも開ける。
+- WSL・Windows・macOS の実機での確かめは、公開の後も残っている。
 
 ## 6. 関連ドキュメント
 

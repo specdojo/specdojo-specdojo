@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wr0y-trace-touched-windows-short-path
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-25T12:35:36Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-25T13:41:33Z"
+  conclusion: リポジトリの場所を長い名前に直して比べ、Windows の短い名前のパスでも trace touched が警告するようにした（cli aa8d77f）
   derived_from:
     - PJR-NGHM
   commit_type: fix
@@ -37,14 +39,16 @@ Windows の CI で evidence-exclude のテスト 7 件が落ちた。リポジ�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当         | 状態 | メモ |
+| --- | -------------------------------------------- | ------------ | ---- | ---- |
+| 1   | 場所の比べ方を直し、Windows の検査で確かめる | orchestrator | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli` の `src/trace/touched.ts` の `realRoot` を `realpathSync.native` にし、短い名前を長い名前へ直してから比べるようにした（`9d077cb`、develop の `aa8d77f` に取り込み済み）。
+- 手元の全件のテストは commit の検査で通った。GitHub の Windows の検査（run 51792330910 の `windows-git-bash`）で、落ちていた 7 件を含む単体テストが通った。
+- 残課題: ほかの場所にも `realpathSync` での比較があるが、短い名前と長い名前が混ざるかは調べていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 元の項目: [[prj-0001:pjr-nghm-release-0-21-0]]

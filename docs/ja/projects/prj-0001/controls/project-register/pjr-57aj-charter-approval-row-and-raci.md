@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-57aj-charter-approval-row-and-raci
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-25T13:28:29Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T13:40:32Z"
+  conclusion: 憲章の草案作成・整合確認の決裁者を各成果物の A にし、承認の表に 2026-12-25 の PO の承認を足した
   derived_from:
     - PJR-2SQS
   commit_type: docs

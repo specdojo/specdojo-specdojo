@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xcfd-align-protected-settings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T03:30:13Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T04:30:32Z"
+  conclusion: 検査・hook・権限の設定を今の置き場と英語の置き場に合わせ、メンバー名簿の言い直しをまとめた
   derived_from:
     - PJR-GVMG
   commit_type: chore

@@ -1,0 +1,35 @@
+0.20.0 から 0.21.0 の `src`・`packages`・`tools` の差分をすべて読み、個票の対応結果を書き直しました。指摘は 22 件で、重さが中のものは 1 件、データを失う・誤って成功とする・起動できないに当たるものはありません。再現は 1 件も実施していません（executor の権限で止まるため、手順と期待する結果を表に書きました）。
+
+## 重さが中の 1 件
+
+`repos` を宣言した project では、統合の段で止まった run を `--resume-from executor` で戻せない場合がほとんどです（PJR-TJ56 の直しが効かない）。統合の事前検査が、変更の無いプロダクトを `unchanged` と記録し、それを「統合済み」に数えて断るためです。文書だけを変える task や、プロダクトが 2 つ以上の project で、事前検査より後で止まると当たります。テストのリポジトリがプロダクトを宣言していないため、テストでは見つかりません。差分と現行のコードで経路を行まで追いました。
+
+## 前回の 13 件の確かめ直し
+
+- **重さを下げたもの**: 前回「中」とした 4 件のうち 3 件を「低」に下げました（落ちる間が短い、例に挙げた ssh の `ControlPersist` は当たらない見込み、0.21.0 で入った誤りではない）。
+- **訂正したもの**: プロダクトの worktree が merge の途中の場合は、コードが判定していました。無いのはテストだけです。
+- **コードで確かめたもの**: 13 件のうち 8 件です。残りは推測のままです。
+
+## 新しく挙げた 9 件（すべて低）
+
+- **同期**: 更新の直後だけ、手元に commit が残っているのに「何も残っていない」と案内しうる。
+- **統合の控え**: dry-run が、作りかけの控えのフォルダーを消す。
+- **`active-content`**: Frontmatter の `head` に書いた script と、`srcdoc`・`data:` の URL を警告しない見込み（VitePress の動きは記憶によるもの）。
+- **関係するテストの選択**: 走査の見分けが呼び出しの名前に頼り、実物で確かめるテストは名前を手で並べたもの。
+- **型の採点**: 英語の project で、英語の型と、英語版の無い日本語の型が混ざる。
+- **ダッシュボード**: 採点の結果 1 件ごとに設定を読み直す。
+- **公開の道具**: `main` の検査で、登録の遅い workflow を待たない。
+- **`package.json`**: `validate:schema:job-run` を消した理由が記録に無い。
+
+## 読めていない範囲
+
+- 資料の差分に入っていないファイル（`lefthook.yml`・`templates/`・`.claude/agents/` など）は監査していません。完了条件の外ですが、`templates/` は配布する agent の権限の設定を含みます。
+- 既知の未決との重なりは、指摘にかかわる個票 15 件の残課題と比べました。登録簿の一覧は読んでいないため、ほかの開いている項目との重なりは確かめていません。
+
+変えたのは個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-29j1-audit-0210-code-changes.md` だけです。コード・設定・`CHANGELOG.md` は変えておらず、一時ファイルも作っていません。個票の作業内容の表は、行 1・3 を `done`、行 2（直す）を理由付きの `open` にしました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cli の v0.20.0〜v0.21.0 の src・packages・tools の差分を全行読み、前回の推測 13 件を差分と現行コードで確かめ直して、指摘 22 件（重さ中 1 件、ほかは低）を個票の対応結果の表に書いた。再現は executor の権限ではできず未実施で、手順と期待する結果を表に書いた。コード・設定・CHANGELOG は変えていない。","handoff":["重さが中の指摘は No.1 だけ: `repos` を宣言した project では、統合の事前検査が変更の無いプロダクトを `unchanged` と記録し、`integratedRepoNames` がそれを統合済みに数えるため、何も統合していない run でも `exec run --register <ID> --worktree --resume --resume-from executor` が断る（PJR-TJ56 の直しが効かない）。場所は cli の `src/exec/pipeline-state.ts` 337〜349 行、`src/exec/repo-integration.ts` 794〜826 行、`src/exec/register-resume.ts` 43〜56 行。直すかは indie が決める。","再現は 1 件も実施していない。executor の権限では、リポジトリの外の一時ディレクトリの作成と `node -e`・`python3` の実行が承認待ちで止まる。直すと決めたものは、直す項目の中で失敗するテストを先に書いて確かめる。まず No.1 を確かめるとよい。","確度の内訳: 差分と現行コードで経路を追ったもの（確認）が 12 件、読んだ範囲からの見込み（推測）が 10 件。No.16（Frontmatter の `head` の script を `active-content` が警告しない）は VitePress の動きを記憶で書いており、サイトでは確かめていない。","未監査: `changed-files.txt` にあるが資料の差分に無いファイル（`lefthook.yml`、`.remarkrc.yaml`、`vitest.docs.config.ts`、`vitest.unit.config.ts`、`templates/claude/`・`templates/opencode/`、`.claude/agents/`・`.opencode/agents/`）。完了条件の src・packages・tools の外だが、`templates/` は配布する agent の権限の設定（PJR-XCFD）を含む。現行の `templates/claude/settings.review.json` の許可が `Edit(docs/*/projects/**/exec/results/**)` であることだけ確かめた。","既知の未決との重なりは、指摘にかかわる個票 15 件の残課題と比べた（PJR-GGN8・PJR-APTB・PJR-9S0T・PJR-XDVE・PJR-SXJS と重なるものを個票に書いた）。登録簿の一覧は plan の決まりで読んでおらず、ほかの開いている項目との重なりは確かめていない。","No.22: cli の `package.json` から `validate:schema:job-run` が消え、`validate:schema` からも外れた。理由が `commits.txt` と `changelog.md` に無い。project のリポジトリの同名の script は `execution/runs/job/**/job-run.json` を見るため、古い置き場の指定を消しただけの見込みだが、意図した削除かを確かめてほしい。","個票の作業内容の表は、行 1・3 を `done`、行 2（直す）を `open` のままにして理由をメモに書いた。行 2 は本項目の完了条件で行わない作業である。","見つけた 22 件を直すか、起票するかは indie が決める。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-29j1-audit-0210-code-changes.md","status":"passed","summary":"個票を整形した。その後に 1 行の語句を直したが、表の行ではない。"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project のリポジトリの package.json に script が無い。","reason":"project のリポジトリの `package.json` に `validate:history-links` の script が無い（`npm run` が Missing script で終わった）。`npx specdojo-docs-lint history-links` は executor の権限で承認待ちになった。個票に Markdown リンクの形（`](`）が 0 件であることを grep で確かめた。"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"成果物カタログにかかわる変更が無い。","reason":"変えたのは登録簿の個票 1 件だけで、カタログと成果物の文書は変えていない。"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-29j1-audit-0210-code-changes.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-29j1-audit-0210-code-changes.md"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

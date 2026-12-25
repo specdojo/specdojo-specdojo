@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2qk4-regrade-fresh-specs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T03:15:05Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T04:26:48Z"
+  conclusion: 業務・データ・連携の仕様 11 文書とカタログの説明 1 行の、実装や正本と合わない記述を直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

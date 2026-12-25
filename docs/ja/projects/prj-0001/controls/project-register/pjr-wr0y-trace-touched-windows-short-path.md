@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wr0y-trace-touched-windows-short-path
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-25T12:35:36Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-25T13:41:33Z"
+  conclusion: リポジトリの場所を長い名前に直して比べ、Windows の短い名前のパスでも trace touched が警告するようにした（cli aa8d77f）
   derived_from:
     - PJR-NGHM
   commit_type: fix

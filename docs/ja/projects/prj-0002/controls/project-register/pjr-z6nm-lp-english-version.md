@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-22T22:39:30Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-25T11:58:30Z"
+  conclusion: LP の英語版（/en/）を、日本語版と同じ構成で作り、レビューを経て公開した
   derived_from:
     - prj-0001:PJR-CYHR
 ---
@@ -180,6 +182,11 @@ specdojo-lp の `develop`（097e78d）で確かめた。
 - 日本語のページは、利用者の承認で「目的に合った流れで」を「目的に合った流で」に直した。ほかの内容はレビューの前と同じである。
 - `CHANGELOG.md` は、公開済みの行を公開日の節（2026-12-20、2026-12-25）へ移し、英語のページの 2 行と「流」の 1 行を `Unreleased` に書いた。
 - 用語集に無い訳語は、理解の負債・継続的仕様工学（CSpE）・道場・Spec道（仕様道）の 4 語を prj-0001:PJR-PE0W として返した。売り文句と画面の部品の語は、用語ではないため対象に含めていない。
+
+### 5.8. 公開の記録（orchestrator、2026-12-25）
+
+- 利用者の承認を得て specdojo-lp の `develop` を push し、Pull Request を作って `main` へマージした（<https://github.com/specdojo/specdojo-lp/pull/9>、ef11b27）。
+- 公開の後に <https://specdojo.org/en/> と <https://specdojo.org> を開いた。どちらの HTML も、公開の前に確かめた build と同じだった。CSS と画像も読み込める。
 
 ## 6. 関連ドキュメント
 

@@ -4,11 +4,11 @@ document: specdojo:command-reference-exec
 path: ../specdojo-cli/docs/ja/specdojo/references/command-reference-exec.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 90
-graded_at: "2026-12-24T23:06:21.585Z"
+verdict: pass
+score: 93
+graded_at: "2026-12-25T00:20:29.942Z"
 graded_by: sonnet-review-executor
-content_hash: a7a7270b4068a89e3afba671a6e4e448434397f1d05943e83285f7cfca49a560
+content_hash: 0e20c8426544060e511fcfdc12b8ba997338c0d4e068ebe18331f3dcaf261002
 source_hashes:
   authoring-standard: 5f4e949c95a96830c1cf3baf4ccfbfe8f8574851dfd35b6d7a7c1730ae9fa15a
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
@@ -31,9 +31,9 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 56
+    score: 75
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 100
 viewpoints:
@@ -77,8 +77,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -95,11 +95,11 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 1
-    score: 25
+    level: 3
+    score: 75
   vp-ux-user-flow:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -120,8 +120,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 5
+  major: 0
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -129,15 +129,32 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 106
     anchor: "#### 1.2.2. 書式と主なオプション"
-    quote: 1.2.2. 書式と主なオプション
+    quote: "#### 1.2.2. 書式と主なオプション"
     message: "`exec run` の主要オプションに `—if-busy`（`skip`・`wait`・`fail` と既定値）と `—dry-run` がなく、後の章で `—if-busy` が説明なしに使われるため、表に足してください。"
     message_ja: "`exec run` の主要オプションに `—if-busy`（`skip`・`wait`・`fail` と既定値）と `—dry-run` がなく、後の章で `—if-busy` が説明なしに使われるため、表に足してください。"
     cause:
       type: document
   - id: F002
     severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 114
+    anchor: >-
+      | `--task <task-id>`                      |
+      対象タスクを指定する                                                                                                    |
+      状態遷移系 / `run` / `plan`                                                                         |
+    quote: "| `--task <task-id>`"
+    message: >-
+      `exec run` は対象に保存済みの plan・カタログの成果物・Job を指定できると述べていますが、主要オプション表に `—plan`・`—deliverable`・`—job`
+      の行がないため、指定方法を引けるように足してください。
+    message_ja: >-
+      `exec run` は対象に保存済みの plan・カタログの成果物・Job を指定できると述べていますが、主要オプション表に `—plan`・`—deliverable`・`—job`
+      の行がないため、指定方法を引けるように足してください。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
     rule: vp-arc-conciseness
-    line: 899
+    line: 956
     anchor: >-
       プロジェクト差分の upsert、無効化、独自ロールの宣言規則は [[specdojo:review-guide|レビューガイド]] を参照してください。`exec scaffold`
       は非推奨の互換入口です。`--provider <name>` 付きは `config scaffold --provider <name>`、省略時は `config scaffold --viewpoints`
@@ -152,20 +169,48 @@ findings:
       の例外だけを残して参照に置き換えてください。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 797
+    line: 854
     anchor: >-
       `exec archive`（`--delete` なし）と `exec run --archive-on-success` は、無作用であることと、指定しなくても実行記録が通常の run
       ディレクトリに残ることを標準エラー出力で警告します。引数の受け付けと既存の処理結果は維持します。`exec archive --delete` は警告なしで plan だけを削除し、result
       は残ります。記録の保管期間は変わりません。
-    quote: "`exec archive`（`--delete` なし）と `exec run --archive-on-success` は"
+    quote: は、無作用であることと、指定しなくても実行記録が
     message: "`—delete` なしと `—archive-on-success` が無作用で記録が残ることは、コマンド表・オプション表・節の冒頭で既に述べているため、警告の出力と `—delete` の結果だけに絞ってください。"
     message_ja: "`—delete` なしと `—archive-on-success` が無作用で記録が残ることは、コマンド表・オプション表・節の冒頭で既に述べているため、警告の出力と `—delete` の結果だけに絞ってください。"
     cause:
       type: document
-  - id: F004
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 832
+    anchor: worktree のない孤立した exec ブランチを監査し、統合済みのものを削除します。
+    quote: worktree のない孤立した exec ブランチを監査し
+    message: >-
+      `prune` が worktree のない統合済みブランチを削除することを、サブコマンド表・この節の「何をするか」・「詳しい動き」で繰り返しているため、「`exec worktree
+      prune`」の節をまとめて固有の安全条件だけを残してください。
+    message_ja: >-
+      `prune` が worktree のない統合済みブランチを削除することを、サブコマンド表・この節の「何をするか」・「詳しい動き」で繰り返しているため、「`exec worktree
+      prune`」の節をまとめて固有の安全条件だけを残してください。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 598
+    anchor: >-
+      他の actor の claim に対する `--force` は人に限ります。ただし `exec release --by specdojo-orchestrator --force` は、claim に記録された
+      runner PID の終了を CLI が確認できる場合にも使えます。現在の project の run lock に生存 PID がある場合は task と PID を示して拒否し、PID・lock
+      の記録不足や読み取り失敗などで判定できない場合も理由を示して拒否します。その場合は人が `--force` で解除できます。旧 claim や runner を伴わない手動 claim
+      には判定情報がないため、この例外を使えません。
+    quote: 他の actor の claim に対する `--force` は人に限ります。
+    message: "`exec release` のオプション表に `—reset-worktree` と `—all-blocked` しかなく、直後の本文が条件を述べる `—force` が引けないため、表に行を足してください。"
+    message_ja: "`exec release` のオプション表に `—reset-worktree` と `—all-blocked` しかなく、直後の本文が条件を述べる `—force` が引けないため、表に行を足してください。"
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 22
@@ -175,60 +220,88 @@ findings:
     message_ja: "`exec smoke` は専用の節があるのに冒頭の `exec` のコマンド表にないため、表に用途と例の行を足してください。"
     cause:
       type: document
-  - id: F005
-    severity: major
-    rule: vp-ux-readability
-    line: 247
-    anchor: >-
-      `--register` は指定した個票の項目を実行します。`--register-filter` は `--register-types` / `--register-priorities` /
-      `--register-statuses` のカンマ区切り条件と、正の整数の `--register-limit` で項目を選びます。条件省略時は open かつ実行可能な type が対象です。いずれも実行対象になる type
-      は `todo` / `issue` / `change-request` / `question` / `risk` で、`epic` / `decision` / `note` / `handoff`
-      は対象外です。実行場所の既定は `.specdojo/exec-defaults.yaml` の `run.register_execution`（`worktree` / `in-place`）で選び、未設定時は互換性のため
-      in-place です。`--worktree` / `--in-place` は設定を上書きし、同時指定はエラーになります。worktree モードは成果物の変更を隔離し、状態遷移（`start` / `review` /
-      `waiting`）を直列化したうえで、成功時に merge back します。merge back の直前に、exec branch の途中の commit（`start` の checkpoint・成果物・`review`
-      など）を 1 件の commit へ畳むため、成功した 1 回の実行で統合先に入る commit は畳んだ 1 件と merge commit の 2 件です。schedule のタスクの worktree
-      実行（`--auto`・`--track`・`--task`）も同じく畳みます（[[specdojo:exec-worktree-guide|exec worktree運用ガイド]] の `merge`
-      を参照）。`--post-review` または `run.register_post_review: true` を指定すると、merge back の後に完了判定を行い、todo / issue を自動 close
-      できます。`--parallel <n>` は worktree モードでのみ指定できます。
-    quote: "`--register` は指定した個票の項目を実行します。"
-    message: "`—register` の段落が項目の選択、対象 type、実行場所の解決、merge と commit の畳み込み、post-review、並列指定を続けて述べ、主要な判断点を拾えないため、小見出しか箇条書きに分けてください。"
-    message_ja: "`—register` の段落が項目の選択、対象 type、実行場所の解決、merge と commit の畳み込み、post-review、並列指定を続けて述べ、主要な判断点を拾えないため、小見出しか箇条書きに分けてください。"
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-ux-readability
-    line: 607
-    anchor: >-
-      `exec validate` は、一部だけの run 記録を通常は `WARN:` で報告し、欠落だけなら終了コード 0 を返します。`--records-only` は同じ欠落を `ERROR:` と終了コード 1
-      にします。両モードとも、plan・result がそろい state・evidence のない evidence 導入前の run、state・evidence のみがあり同じ出どころ・項目の別 run に
-      plan・result の対がある移行後の先行試行、plan・result・state がそろい evidence がなく、state のいずれかの段が `blocked` か `failed` で `running`
-      の段がない止まった run（state が読めない・形が違う場合は除外しません）、旧 `exec/plans/`・`results/`・`evidence/`
-      の記録はエラー・警告にしません。`execution/grade/generated/` と空の lock のディレクトリも配置の検査から外します。これら以外の配置違反、Git に無視されない lock、Git
-      確認失敗は通常時もエラーです。`--schedule-only` は従来どおり schedule・event だけを検査します。`--records-only --commit <rev>` は作業ツリーではなく `<rev>`
-      の tree の記録を検査し、未 commit の run や空のディレクトリを対象にしません（pre-push の検査で使います）。
-    quote: "`exec validate` は、一部だけの run 記録を通常は `WARN:` で報告し"
-    message: 欠落の扱いと多数の除外条件が長い文に連なり、何がエラー・警告・対象外になるかを読み違えやすいため、モード別の扱いと除外条件を表か箇条書きに分けてください。
-    message_ja: 欠落の扱いと多数の除外条件が長い文に連なり、何がエラー・警告・対象外になるかを読み違えやすいため、モード別の扱いと除外条件を表か箇条書きに分けてください。
-    cause:
-      type: document
-  - id: F007
-    severity: major
-    rule: vp-ux-user-flow
-    line: 127
-    anchor: >-
-      | `--reset-worktree`                      | 解除した task の exec worktree とブランチを、未
-      commit・未統合の変更を退避してから破棄する                              |
-      `release`                                                                                           |
-    quote: 解除した task の exec worktree とブランチを
-    message: "`exec release` や `exec unblock` 専用のオプションが `exec run` の主要オプション表にあり、「exec release」の節から定義へたどれないため、各コマンドの節へ移してください。"
-    message_ja: "`exec release` や `exec unblock` 専用のオプションが `exec run` の主要オプション表にあり、「exec release」の節から定義へたどれないため、各コマンドの節へ移してください。"
-    cause:
-      type: document
   - id: F008
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 27
+    anchor: >-
+      | `exec validate`         | schedule・event・実行記録の配置と lock の Git 除外を検証する（`--records-only` は配置と exec のイベントの
+      schema・ファイル名のみ、`--schedule-only` は schedule・event
+      のみ。併用不可）                                                                                                          
+      | `specdojo exec validate --project prj-0001`                                                             |
+    quote: "`--records-only` は配置と exec のイベントの schema・ファイル名のみ"
+    message: >-
+      冒頭の表は `—records-only` の検査を配置とイベントの schema・ファイル名のみとしていますが、「exec validate」の節は lock の Git
+      除外も検査すると述べているため、表の説明をそろえてください。
+    message_ja: >-
+      冒頭の表は `—records-only` の検査を配置とイベントの schema・ファイル名のみとしていますが、「exec validate」の節は lock の Git
+      除外も検査すると述べているため、表の説明をそろえてください。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 573
+    anchor: "`exec run` と共通のオプションは、「exec run」の主要オプションの表で、対象に `resume` を含む行を参照してください。"
+    quote: 対象に `resume` を含む行を参照してください
+    message: >-
+      共通オプションは対象に `resume` を含む行を参照させていますが、`exec resume` が受け付ける `—task`・`—parallel`・`—exec-defaults` の行の対象に `resume`
+      がないため、対象の列を足してください。
+    message_ja: >-
+      共通オプションは対象に `resume` を含む行を参照させていますが、`exec resume` が受け付ける `—task`・`—parallel`・`—exec-defaults` の行の対象に `resume`
+      がないため、対象の列を足してください。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ux-readability
+    line: 389
+    anchor: >-
+      `exec run --job`の`--input <key=value...>`はJob入力を指定し、`--scheduled-at`はroutineやCIが論理実行枠を渡す場合に使います。入力定義の `enum` は
+      string / integer / boolean の値、または list の各要素を制限し、integer の `minimum` / `maximum` は値域を制限します。command template では
+      `{{project_id}}` で解決済みプロジェクトIDを、`{{specdojo}}` で現在のrunnerと同じCLI entryを、`{{job_run_id}}` で確定済みjob run
+      IDを参照できます。`job_run_id`は`run.idempotency_key`では参照できません。同じidempotency keyの完了済みRunは再実行せず、失敗済みRunは同じRun
+      IDの次attemptとして実行します。job run は既定で現在の作業ツリーで実行します。`--worktree` を付けるか Job が `task.review` を宣言していれば、worktree で実行して
+      commit し、review の verdict が受理された場合だけ統合します。
+    quote: "`exec run --job`の`--input <key=value...>`はJob入力を指定し"
+    message: 入力の指定と制約、template の変数、同じ idempotency key の再実行、worktree と統合の条件が1段落に連なっているため、箇条書きか表に分けてください。
+    message_ja: 入力の指定と制約、template の変数、同じ idempotency key の再実行、worktree と統合の条件が1段落に連なっているため、箇条書きか表に分けてください。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-readability
+    line: 326
+    anchor: >-
+      runner
+      は自分が起動した子プロセスの終了を待ってから次の段を始めます。プロセス名の検索で待つことはしません。各段の状態（`pending`・`running`・`succeeded`・`failed`）・開始と終了の時刻・終了コードは段ごとに予約ファイルへ書きます。予約の状態は
+      `succeeded`・`completed_with_failures`（`--step-continue` の段だけが失敗）・`stopped`（`stopped_step` と `reason`
+      を記録）・`cancelled` のどれかで終わり、`exec queue run` は `succeeded` のときだけ終了コード 0 を返します。同じ予約は
+      `exec/.locks/queue-<queue-id>.lock` で 1 つの runner だけが流します。runner が落ちて `running` のまま残った予約は、`status` に `running
+      (runner not alive)` と出て、`exec queue run` で途中の段からやり直します。終わっていない予約は `exec status` の末尾の `queues:` にも 1 行ずつ出ます。`exec
+      queue status` と `exec status` の出力を `head` などで途中で切っても、EPIPE の例外を出さずに終了コード 0 で終わります。
+    quote: runner は自分が起動した子プロセスの終了を待ってから次の段を始めます。
+    message: 段の順次実行、予約の状態と終了コード、排他、runner の異常終了からの復帰、出力の扱いが1段落にまとまり状態値を拾いにくいため、状態の一覧と復帰の説明に分けてください。
+    message_ja: 段の順次実行、予約の状態と終了コード、排他、runner の異常終了からの復帰、出力の扱いが1段落にまとまり状態値を拾いにくいため、状態の一覧と復帰の説明に分けてください。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 241
+    anchor: >-
+      `exec scheduler` の claim 保護と選択戦略、`--auto --loop --parallel` の枠管理は
+      [Schedule実行運用ガイド](../guides/schedule-operation-guide.md)、`exec reopen` の実行条件は
+      [exec運用ガイド](../guides/exec-operation-guide.md) を参照します。
+    quote: "`exec scheduler` の claim 保護と選択戦略"
+    message: "`exec scheduler` と `exec reopen` の参照先が「exec run」の詳しい動きの途中にあり、各コマンドを調べる読者がたどれないため、コマンド表の付近か関連ガイドへ移してください。"
+    message_ja: "`exec scheduler` と `exec reopen` の参照先が「exec run」の詳しい動きの途中にあり、各コマンドを調べる読者がたどれないため、コマンド表の付近か関連ガイドへ移してください。"
+    cause:
+      type: document
+  - id: F013
+    severity: minor
     rule: vp-ux-language-consistency
-    line: 322
+    line: 336
     anchor: "`job`は再利用可能な`job-*.yaml`と、その定義からmaterializeされたjob runを扱います。実行自体は`exec run --job`を使います。"
     quote: "`job`は再利用可能な`job-*.yaml`と"
     message: "`job run`・`Run`・`Job`・`Job Definition` の表記が節ごとに揺れ、この段落は和文との空白の入れ方も他の節と異なるため、用語と書き方を統一してください。"
@@ -236,12 +309,12 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 10
-  restated: 7
+  shown: 8
+  restated: 5
   dropped: 0
 size_metrics:
-  characters: 46858
-  previous_characters: 46215
+  characters: 47447
+  previous_characters: 46858
   growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

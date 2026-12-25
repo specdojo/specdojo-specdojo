@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-Q11G",
+  "run_id": "PJR-Q11G-20261225T161940Z-b2e53d88",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-25T16:22:09.122Z",
+    "completed_at": "2026-12-25T16:30:26.044Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-q11g-critical-flow-acceptance-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:tests/src/exec/concurrent-claims.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "cli:tests/src/exec/register-resume-merge-conflict.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "cli:tests/src/register/zz-repro.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-q11g-critical-flow-acceptance-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:tests/src/exec/concurrent-claims.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "cli:tests/src/exec/register-resume-merge-conflict.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "cli:tests/src/register/zz-repro.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": ".../pjr-q11g-critical-flow-acceptance-tests.md     | 60 +++++++++++++++++++---\n .../20261225T161940Z-b2e53d88/pipeline-state.json  | 10 ++--\n 2 files changed, 59 insertions(+), 11 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm --prefix ../cli exec -- vitest run --root ../cli --config ../cli/vitest.integration.config.ts --silent=true tests/src/exec/register-resume-merge-conflict.integration.test.ts",
+      "status": "passed",
+      "summary": "単独で 3 回続けて 1 件すべて成功（完了条件が求める反復確認）。"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../cli exec -- vitest run --root ../cli --config ../cli/vitest.integration.config.ts --silent=true tests/src/exec/concurrent-claims.integration.test.ts",
+      "status": "passed",
+      "summary": "単独で 3 回続けて 4 件すべて成功。scheduler lock を一時的に無効にすると 2 件が失敗することも確かめ、`src` は元へ戻した。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-q11g-critical-flow-acceptance-tests.md ../cli/tests/src/register/zz-repro.test.ts",
+      "status": "passed",
+      "summary": "個票と一時ファイルを整形した。追加した統合テスト 2 ファイルも別に整形済み。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "エラーなし。未作成の文書と、rulebook が宣言していない sample についての警告だけが出た。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "実行していない。",
+      "reason": "プロジェクトリポジトリの package.json に validate:history-links script がない。"
+    }
+  ],
+  "final_message": "AC-02・AC-04・AC-05 を直接確かめる統合テストを 2 ファイル（5 件）足し、それぞれ単独で 3 回続けて通ることを確かめた。AC-03（複数リポジトリの統合の途中失敗）は既存のテストが確かめているため足していない。調査用の一時ファイル cli:tests/src/register/zz-repro.test.ts の削除に承認が要り、executor の環境では消せなかったため未完了とする。変更ファイル: cli:tests/src/exec/register-resume-merge-conflict.integration.test.ts、cli:tests/src/exec/concurrent-claims.integration.test.ts、cli:tests/src/register/zz-repro.test.ts（削除する一時ファイル）、PJR-Q11G の個票。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "残作業: 一時ファイル `cli:tests/src/register/zz-repro.test.ts` を task worktree から削除し、個票の作業内容 No 3 を `done` にする。中身は `it.todo` だけに差し替えてある。プロジェクト側の `tmp/renumber-repro.ts` も残っているが、`tmp/` は commit の対象外。",
+    "受入条件と実際の動きの違い: sysd-critical-flows の AC-03 / V-03 は register の再採番を対象に『途中失敗の部分適用なし』を求めるが、`renumberPjrItem` は書き込みの途中で失敗すると新旧両方の個票を残し、参照とイベントは旧 ID のままになる。原因を除いて再実行しても `Target ID already exists` で断られる。再現の手順は個票の対応結果に書いた。直すか制約として受け入れるかは ARC と PO が判断する。完了条件に従い、テストは足していない。",
+    "AC-03 の既存のテスト: `cli:tests/src/exec/register-pipeline-e2e-recovery.integration.test.ts` の releases resumed register bookkeeping when the app1 / app2 / project merge failed（3 件）が、失敗した位置ごとの `merged` / `failed` / `pending` の記録と再開を確かめている。`cli:tests/src/exec/task-repos.integration.test.ts` の does not merge an earlier product when a later repository fails preflight が、事前の検査で競合が分かったときに何も統合しないことを確かめている。",
+    "AC-04 の既存のテスト: `cli:tests/src/exec/run/worker-pool.test.ts` の fills a freed slot as soon as one task completes が 1 run の中の枠を、`cli:tests/src/register/multi-developer.integration.test.ts` の refuses the later concurrent claim through exec-events and keeps the winner remotely が別の clone からの競合する claim を確かめている。",
+    "sysd-critical-flows の『検証への引渡し』の V-02・V-04・V-05 に、追加したテストのパスを足すかを ARC が判断する。確定済みの文書のため変えていない。",
+    "schedule の task で、内容の競合の後に `exec resume` で統合を続ける経路は直接確かめていない。hook による拒否からの再開は既存のテストがある。",
+    "受入条件を満たすかの判断は ARC と PO に残した。CHANGELOG に書く事項はない。"
+  ],
+  "block_reason": "executor reported incomplete: AC-02・AC-04・AC-05 を直接確かめる統合テストを 2 ファイル（5 件）足し、それぞれ単独で 3 回続けて通ることを確かめた。AC-03（複数リポジトリの統合の途中失敗）は既存のテストが確かめているため足していない。調査用の一時ファイル cli:tests/src/register/zz-repro.test.ts の削除に承認が要り、executor の環境では消せなかったため未完了とする。変更ファイル: cli:tests/src/exec/register-resume-merge-conflict.integration.test.ts、cli:tests/src/exec/concurrent-claims.integration.test.ts、cli:tests/src/register/zz-repro.test.ts（削除する一時ファイル）、PJR-Q11G の個票。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-Q11G/20261225T161940Z-b2e53d88/executor.attempt-1.log",
+      "bytes": 6652,
+      "truncated": false
+    }
+  ]
+}

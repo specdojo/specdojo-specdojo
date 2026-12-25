@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-b8m4-retained-hash-folder-name
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-12-25T15:36:28Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-25T21:42:10Z"
+  conclusion: 「残す」と記録した .devcontainer の判定が、フォルダの名前の違う clone・worktree でも有効になるようにした（cli の手元の develop）。前の版の記録は、記録したときと同じ名前のフォルダでそのまま有効
   derived_from:
     - prj-0002:PJR-66SZ
 ---

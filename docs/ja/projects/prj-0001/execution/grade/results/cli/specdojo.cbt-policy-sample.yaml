@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:cbt-policy-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/cbt-policy-sample.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 89
-graded_at: "2026-12-24T13:44:42.364Z"
+verdict: pass
+score: 87
+graded_at: "2026-12-25T19:52:10.133Z"
 graded_by: sonnet-review-executor
 content_hash: 1313d03c1647e7e7b6a982e546a087240395317978009b719c3a0c94e5d4012f
 source_hashes:
-  catalog-entry: 6056a18f409516a8f92371f57ffea57d83e03d3bf45bf7109a5d16f417c8d2d3
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 1e4b02f8f46b35411f5d5f2ff4c4cfbffadb071b9d739d04d713130fafb8d099
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,15 +20,15 @@ categories:
     score: 92
   business:
     score: 100
-  consistency:
-    score: 75
   architecture:
-    score: 100
+    score: 92
   usability:
-    score: 94
+    score: 83
   implementation:
     score: 88
   quality:
+    score: 83
+  consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
@@ -64,12 +58,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
+  vp-arc-technical-constraints:
     level: 3
     score: 75
-  vp-arc-technical-constraints:
-    level: 4
-    score: 100
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -85,24 +76,21 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 3
-    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
-  vp-ux-user-flow:
-    level: 4
-    score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -115,12 +103,9 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 1
+  major: 0
   minor: 10
   note: 1
 findings:
@@ -132,27 +117,20 @@ findings:
     quote: 相手の版が変わっていないことの確認、期限を残す
     message: 例外を通す decision の記録項目に、実物で未検証のまま進む影響と、期限までの対応を追加してください。対象・理由・版の不変確認・期限だけでは、残存リスクと対応方針を決定記録から追えません。
     message_ja: 例外を通す decision の記録項目に、実物で未検証のまま進む影響と、期限までの対応を追加してください。対象・理由・版の不変確認・期限だけでは、残存リスクと対応方針を決定記録から追えません。
-    cause:
-      type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 24
+    rule: vp-arc-technical-constraints
+    line: 51
     anchor: >-
-      | 契約の整合             | 型・schema と I/F 仕様の一致、本部 API の版の間の後方互換、配置する `receipt-print`
-      の版、自分の契約と相手の契約の両立（呼出順序・再送条件・時間切れの扱い）、シナリオの妥当性                                                                          
-      | 型検査、schema 検証、OpenAPI の差分検査、BAC と I/F 仕様の突き合わせ、店主代表によるシナリオの確認 | 検査の失敗 0 件、`receipt-print` の版が `>=1.0.0 <2.0.0`
-      に入る、呼出順序・再送条件・時間切れの扱いの突き合わせの不整合 0 件を記録している、BAC-01〜BAC-03 を店主代表が妥当と判断した記録がある                             | commit
-      ごと（妥当性はシナリオを変えたとき）                                              |
-    quote: commit ごと（妥当性はシナリオを変えたとき）
+      - 開発環境では検証用 DB に実接続し、本部 API と印刷は代役にする。検証環境と導通テストでは、`config/store-config.yaml`
+      の検証用の設定で本部の検証用の店舗に接続する。本番の業務記録には接続しない。
+    quote: 開発環境では検証用 DB に実接続し
     message: >-
-      契約の整合の段の流す頻度「commit ごと（妥当性はシナリオを変えたとき）」が、specdojo:cbt-consistency-sample「確かめ方の一覧」の receipt-print の版の検査「配置のたび」と本部
-      API の後方互換の検査「正本の変更時」に食い違うため、検査ごとの頻度に書き分けてください。
+      検証用 DB が何を保持する依存で、販売管理 CLI がどう接続するかを示してください。CLI 仕様が示す保存先は `data/sales/` などのファイルだけで、本書の前提では DB
+      の必要性と、隔離・後始末の対象を判断できません。
     message_ja: >-
-      契約の整合の段の流す頻度「commit ごと（妥当性はシナリオを変えたとき）」が、specdojo:cbt-consistency-sample「確かめ方の一覧」の receipt-print の版の検査「配置のたび」と本部
-      API の後方互換の検査「正本の変更時」に食い違うため、検査ごとの頻度に書き分けてください。
-    cause:
-      type: document
+      検証用 DB が何を保持する依存で、販売管理 CLI がどう接続するかを示してください。CLI 仕様が示す保存先は `data/sales/` などのファイルだけで、本書の前提では DB
+      の必要性と、隔離・後始末の対象を判断できません。
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
@@ -165,10 +143,6 @@ findings:
     message_ja: >-
       「代役は本物の相手の代わりに使う偽物で、stub などがある」という一般定義は cbt-policy-rulebook
       の用語定義への参照に置き換え、本例固有の採用理由を残してください。一般定義を削っても、後続の代役の構成と検証方法は理解できます。
-    cause:
-      type: kata
-      kind: template
-      location: 「代役と環境」の章の冒頭コメント「代役（テストダブル）は、テストで本物の相手の代わりに使う偽物（stub・mock・fake など）」
   - id: F004
     severity: minor
     rule: vp-dev-change-impact
@@ -183,43 +157,7 @@ findings:
     message_ja: >-
       変更時の再実行対象に性能試験を加え、SAC-PERF-01・02 の基準・負荷条件・商品件数・ホスティングプランなどを変えた場合は、SAC
       が定める条件で再測定することを参照付きで示してください。現在の列挙では、性能試験の前提変更から再測定対象を引けません。
-    cause:
-      type: document
   - id: F005
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 1
-    anchor: "# 駄菓子屋きぬや 販売管理 CLI テスト方針"
-    quote: 駄菓子屋きぬや 販売管理 CLI テスト方針
-    message: DC-006 が未充足です。sample の本文は grade の数え方で 5,836 字あり、5,000 字以内という上限を超えているため、判断情報を保ったまま表のセルと本文の重複を削ってください。
-    message_ja: DC-006 が未充足です。sample の本文は grade の数え方で 5,836 字あり、5,000 字以内という上限を超えているため、判断情報を保ったまま表のセルと本文の重複を削ってください。
-    cause:
-      type: document
-  - id: F006
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 1
-    anchor: "# 駄菓子屋きぬや 販売管理 CLI テスト方針"
-    quote: 駄菓子屋きぬや 販売管理 CLI テスト方針
-    message: DC-004 が未充足です。cbt-policy-recipe が代役の定義と5段の内容を言い直しているため、rulebook への参照に置き換え、問いと作成手順に絞ってください。
-    message_ja: DC-004 が未充足です。cbt-policy-recipe が代役の定義と5段の内容を言い直しているため、rulebook への参照に置き換え、問いと作成手順に絞ってください。
-    cause:
-      type: kata
-      kind: recipe
-      location: 「このレシピの使い方」の代役の定義と、「全体の作成手順」の手順4の5段の列挙
-  - id: F007
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 1
-    anchor: "# 駄菓子屋きぬや 販売管理 CLI テスト方針"
-    quote: 駄菓子屋きぬや 販売管理 CLI テスト方針
-    message: DC-005 が未充足です。cbt-policy-template のコメントが代役の定義や関門の決まりという rulebook の説明を写しているため、記入に必要な指示だけに絞ってください。
-    message_ja: DC-005 が未充足です。cbt-policy-template のコメントが代役の定義や関門の決まりという rulebook の説明を写しているため、記入に必要な指示だけに絞ってください。
-    cause:
-      type: kata
-      kind: template
-      location: 「代役と環境」と「人が確かめるもの」の章の冒頭コメント
-  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 24
@@ -229,26 +167,39 @@ findings:
       | 型検査、schema 検証、OpenAPI の差分検査、BAC と I/F 仕様の突き合わせ、店主代表によるシナリオの確認 | 検査の失敗 0 件、`receipt-print` の版が `>=1.0.0 <2.0.0`
       に入る、呼出順序・再送条件・時間切れの扱いの突き合わせの不整合 0 件を記録している、BAC-01〜BAC-03 を店主代表が妥当と判断した記録がある                             | commit
       ごと（妥当性はシナリオを変えたとき）                                              |
-    quote: BAC と I/F 仕様の突き合わせ
+    quote: 呼出順序・再送条件・時間切れの扱いの突き合わせの不整合 0 件を記録している
     message: >-
       呼出順序・再送条件・時間切れの扱いの突き合わせは、BAC ではなく、自分側の扱いを定める CLI 仕様と I/F 仕様を対象にし、確かめる役割と記録の置き場を添えてください。BAC-01〜BAC-03
       には再送・時間切れの定めがなく、現状では「不整合 0 件を記録している」をどの資料とどの記録で判定するか決められません。
     message_ja: >-
       呼出順序・再送条件・時間切れの扱いの突き合わせは、BAC ではなく、自分側の扱いを定める CLI 仕様と I/F 仕様を対象にし、確かめる役割と記録の置き場を添えてください。BAC-01〜BAC-03
       には再送・時間切れの定めがなく、現状では「不整合 0 件を記録している」をどの資料とどの記録で判定するか決められません。
-    cause:
-      type: document
-  - id: F009
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 26
+    anchor: >-
+      | 相手の契約のテスト     | 本部 API の応答（201・同じ取引 ID の再送の 409・400・429 と `Retry-After`）、`receipt-print` の終了コードと結果
+      JSON、同時起動が店舗端末全体で 1 件に制限されること、用紙切れの報告（人が確かめる）                                                      |
+      vitest、契約の記録（本部 API の OpenAPI、`kinuya-receipt-print-contract`）、人が行うテストの記録   | 契約の記録に対する検証の失敗 0
+      件、用紙切れの報告は配置する版に合格の記録がある                                                                                                                                            
+      | 記録へは commit ごと、実物へは夜間、人が行うテストは `receipt-print` を変えたとき        |
+    quote: 契約の記録に対する検証の失敗 0 件、用紙切れの報告は配置する版に合格の記録がある
+    message: >-
+      相手の契約のテストの関門の条件に、対象の版に対する実物（本部の検証環境・店舗プリンタの検証機）への検証の失敗 0
+      件を加えてください。現状の条件は契約の記録に対する検証と用紙切れだけで、夜間の実物の検証が失敗または未実施でも通ると読めます。
+    message_ja: >-
+      相手の契約のテストの関門の条件に、対象の版に対する実物（本部の検証環境・店舗プリンタの検証機）への検証の失敗 0
+      件を加えてください。現状の条件は契約の記録に対する検証と用紙切れだけで、夜間の実物の検証が失敗または未実施でも通ると読めます。
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 44
     anchor: "- 記録と数え方: 登録簿の `decision` に、対象の契約、流せなかった検証、理由、相手の版が変わっていないことの確認、期限を残す。対象の契約は合格に数えず、「例外」として件数を分けて示す。"
-    quote: 登録簿の `decision` に、対象の契約、流せなかった検証
+    quote: 相手の版が変わっていないことの確認、期限を残す
     message: cbt-policy-rulebook 5.2 が例外の decision に求める「影響と対応」が記録項目から抜けています。版が変わっていないことの確認に加え、未検証の影響と対応を残す指定を補い、必須項目を満たしてください。
     message_ja: cbt-policy-rulebook 5.2 が例外の decision に求める「影響と対応」が記録項目から抜けています。版が変わっていないことの確認に加え、未検証の影響と対応を残す指定を補い、必須項目を満たしてください。
-    cause:
-      type: document
-  - id: F010
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 24
@@ -265,8 +216,40 @@ findings:
     message_ja: >-
       契約の整合の段の流す頻度を、妥当性以外すべて「commit ごと」とせず、配置する receipt-print の版は配置のたび、本部 API の版の差分検査は正本の変更時と書き分けてください。この段を具体化する
       cbt-consistency-sample はそのように定めており、現状ではどの時点で関門を判定するかが文書間で食い違います。
-    cause:
-      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 25
+    anchor: >-
+      | 自分の契約のテスト     | 在庫引当、受付の確認（201・409）と結果不明（500・応答の欠落）の保持と再送の停止、429 での自動の再送の停止と店番の操作による再送、30
+      秒の上限での子孫ごとの終了と再試行の停止、印字が失敗・時間切れ・結果不明でも確定済みの会計と販売記録を取り消さず残す | vitest、`tests/unit/`・`tests/integration/`（検証用 DB
+      に実接続）、内部の部品は `tests/internal/`  | 失敗 0 件（契約一覧との照合の外に置く `tests/internal/`
+      を含む）。印字の失敗・時間切れ・結果不明の各ケースで、確定済みの会計と販売記録が残る                                                                               
+      | commit ごと                                                                              |
+    quote: 在庫引当、受付の確認（201・409）と結果不明
+    message: >-
+      自分の契約のテストの確かめることに、契約の表の構文の行（コマンドの引数・終了コード、販売記録の schema）を加えてください。現状は振る舞いと同期だけで、自分の構文の契約がどの段にも結び付かず、契約一覧 sample
+      がこの段に置く行と対応しません。
+    message_ja: >-
+      自分の契約のテストの確かめることに、契約の表の構文の行（コマンドの引数・終了コード、販売記録の schema）を加えてください。現状は振る舞いと同期だけで、自分の構文の契約がどの段にも結び付かず、契約一覧 sample
+      がこの段に置く行と対応しません。
+  - id: F010
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 24
+    anchor: >-
+      | 契約の整合             | 型・schema と I/F 仕様の一致、本部 API の版の間の後方互換、配置する `receipt-print`
+      の版、自分の契約と相手の契約の両立（呼出順序・再送条件・時間切れの扱い）、シナリオの妥当性                                                                          
+      | 型検査、schema 検証、OpenAPI の差分検査、BAC と I/F 仕様の突き合わせ、店主代表によるシナリオの確認 | 検査の失敗 0 件、`receipt-print` の版が `>=1.0.0 <2.0.0`
+      に入る、呼出順序・再送条件・時間切れの扱いの突き合わせの不整合 0 件を記録している、BAC-01〜BAC-03 を店主代表が妥当と判断した記録がある                             | commit
+      ごと（妥当性はシナリオを変えたとき）                                              |
+    quote: 型・schema と I/F 仕様の一致、本部 API の版の間の後方互換
+    message: >-
+      契約の整合の段の確かめることと関門の条件に、詳細化の突き合わせ（受入条件・非機能要件の項目と契約一覧の行・テストのトレース）を加えてください。rulebook はこの段に詳細化を求め、cbt-consistency-sample
+      も定めていますが、本書の関門ではテストのない要求があっても通ります。
+    message_ja: >-
+      契約の整合の段の確かめることと関門の条件に、詳細化の突き合わせ（受入条件・非機能要件の項目と契約一覧の行・テストのトレース）を加えてください。rulebook はこの段に詳細化を求め、cbt-consistency-sample
+      も定めていますが、本書の関門ではテストのない要求があっても通ります。
   - id: F011
     severity: note
     rule: vp-ux-language-consistency
@@ -278,37 +261,12 @@ findings:
     quote: BA・QE（利用者代表が立ち会う）
     message: 「確かめる役割」の列は他の行が役割名なので、「BA・QE」も役割名にそろえると読みやすくなります。
     message_ja: 「確かめる役割」の列は他の行が役割名なので、「BA・QE」も役割名にそろえると読みやすくなります。
-    cause:
-      type: document
-  - id: F012
-    severity: major
-    rule: vp-qe-config-validity
-    line: 81
-    anchor: >-
-      | _ASSUMPTION_: 会計確定の応答の P95 が 2 秒以内 | 段と関門     | SAC の仮置きのまま判定する。性能要件が決まったら関門の条件を置き換える                 | QE   |
-      PJR 登録候補（未同梱） |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 previous_findings:
-  shown: 7
-  restated: 6
+  shown: 11
+  restated: 7
   dropped: 0
-done_criteria:
-  satisfied: 3
-  total: 6
-  unsatisfied:
-    DC-004:
-      - ARC
-    DC-005:
-      - QE
-    DC-006:
-      - ARC
-  detail_ref: specdojo:cbt-policy-sample-grade-criteria
 size_metrics:
   characters: 5836
-  sample: specdojo:cbt-policy-sample
-  sample_characters: 5836
-  sample_ratio: 1
   previous_characters: 5836
   growth_ratio: 1
   operations_characters: 0

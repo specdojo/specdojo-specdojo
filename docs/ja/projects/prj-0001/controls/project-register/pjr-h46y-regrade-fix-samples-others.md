@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-h46y-regrade-fix-samples-others
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-24T22:10:37Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T01:37:58Z"
+  conclusion: 計画・設計・きぬやの完成例を、直しの一覧と問い 7 件のお勧めの案どおりに直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/exec-config-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 76
-graded_at: "2026-12-25T02:58:01.907Z"
+score: 79
+graded_at: "2026-12-25T03:56:37.444Z"
 graded_by: sonnet-review-executor
-content_hash: ea2be44848d612eb696b5945e8320f0a894a195c84d7c02d2833a93c4079e5c8
+content_hash: dc2ff9d831276a4c8fcf0971a4470a73c40e2730f8529afb19d8d17e278502a2
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 7e418240148b4739ea2bdeec8262c5804336cc86e94df9bcdf18a497bd80f90f
@@ -28,15 +28,15 @@ categories:
   business:
     score: 100
   consistency:
-    score: 25
+    score: 50
   architecture:
-    score: 75
+    score: 83
   usability:
-    score: 75
+    score: 69
   implementation:
-    score: 63
+    score: 75
   quality:
-    score: 88
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -66,26 +66,26 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 1
-    score: 25
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 2
     score: 50
   vp-dev-implementation-readiness:
-    level: 1
-    score: 25
+    level: 2
+    score: 50
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-done-criteria:
     level: 2
     score: 50
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 1
-    score: 25
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 3
     score: 75
@@ -121,223 +121,146 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 8
-  minor: 12
+  major: 6
+  minor: 7
   note: 0
 findings:
   - id: F001
     severity: major
     rule: vp-arc-cross-document-consistency
-    line: 662
-    anchor: "- nickname: opencode-executor"
-    quote: "- nickname: opencode-executor"
-    message: >-
-      `docs/specdojo/schemas/v1/agent-members.schema.yaml` は `capabilities` を必須にしていますが、6.1 の member
-      例（`opencode-executor`・`opencode-reporter`）は持たないため、そのまま使うと名簿の検証に失敗します。
-    message_ja: >-
-      `docs/specdojo/schemas/v1/agent-members.schema.yaml` は `capabilities` を必須にしていますが、6.1 の member
-      例（`opencode-executor`・`opencode-reporter`）は持たないため、そのまま使うと名簿の検証に失敗します。
-    cause:
-      type: document
-  - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 863
-    anchor: >-
-      上の 5 つの provider には、オーケストレーターが場面ごとに読む skill
-      も配ります。`specdojo-exec-in-session`（会話の中で登録簿の項目を実装する）、`specdojo-exec-recover`（止まった run
-      を再開する）、`specdojo-close-check`（close
-      の前に確かめる）、`specdojo-onboarding`（導入直後に設定を整える）、`specdojo-criteria-writing`（完了条件を書く）の 5 つです。正本
-      `templates/agent-skills/<name>/SKILL.md` を `.agents/skills/<name>/SKILL.md` へ置きます。Claude Code 以外の provider
-      には、正本だけを置きます。Claude Code は `.claude/skills` だけを読むため、正本を読ませるラッパー `templates/claude/skills/<name>/SKILL.md` を
-      `.claude/skills/<name>/SKILL.md` へ併せて置きます。どちらも、既にあるファイルは `--force` なしでは上書きしません。
-    quote: "`specdojo-criteria-writing`（完了条件を書く）の 5 つです"
-    message: >-
-      配る skill を 5 つと列挙していますが、配布原本 `templates/agent-skills/` には `specdojo-joining` を含む 6
-      つがあり、`src/shared/provider-scaffold.ts` はそのすべてを配ります。
-    message_ja: >-
-      配る skill を 5 つと列挙していますが、配布原本 `templates/agent-skills/` には `specdojo-joining` を含む 6
-      つがあり、`src/shared/provider-scaffold.ts` はそのすべてを配ります。
-    cause:
-      type: document
-  - id: F003
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 1025
+    line: 1042
     anchor: >-
       **copilot**（GitHub Copilot CLI）は command のフラグで権限を制御します。deny は allow より常に優先され、`--allow-all-tools`
       すら上書きできます。`.specdojo/agent-members.yaml` には copilot member を `disabled: true` で定義し、起動コマンドは
       `providers.copilot.command_template` に定義します。有効化する際も次の構成を維持します。
-    quote: "copilot member を `disabled: true` で定義し"
+    quote: "には copilot member を `disabled: true` で定義し"
     message: >-
-      copilot member を `disabled: true` で定義すると書いていますが、`templates/init-agent-members.yaml` の `copilot-executor` などには
-      `disabled` がなく、`templates/copilot/agent-members-snippet.yaml` の記述とだけ一致します。どの経路の名簿を指すかを書いてください。
+      `templates/init-agent-members.yaml` の `copilot-executor` などは `disabled` を持たず有効な状態で生成されるのに、本文は copilot member を
+      `disabled: true` で定義すると述べていて食い違う（`disabled: true` は `templates/copilot/agent-members-snippet.yaml` の場合だけである）。
     message_ja: >-
-      copilot member を `disabled: true` で定義すると書いていますが、`templates/init-agent-members.yaml` の `copilot-executor` などには
-      `disabled` がなく、`templates/copilot/agent-members-snippet.yaml` の記述とだけ一致します。どの経路の名簿を指すかを書いてください。
+      `templates/init-agent-members.yaml` の `copilot-executor` などは `disabled` を持たず有効な状態で生成されるのに、本文は copilot member を
+      `disabled: true` で定義すると述べていて食い違う（`disabled: true` は `templates/copilot/agent-members-snippet.yaml` の場合だけである）。
     cause:
       type: document
-  - id: F004
-    severity: minor
-    rule: vp-arc-technical-constraints
-    line: 1013
-    anchor: >-
-      **opencode** は agent 定義（`.opencode/agents/*.md`）の frontmatter `permission` を正とします。claude の settings と同等以上の粒度（パス単位の
-      `edit`、コマンドパターン単位の `bash`）を持つため、両 agent とも許可リスト方式で定義します。
-    quote: パス単位の `edit`、コマンドパターン単位の `bash`
-    message: プロンプトインジェクションによる情報持ち出しを前提にしながら、配布する `opencode-executor.md` が `webfetch` と `websearch` を allow していることを説明していません。
-    message_ja: プロンプトインジェクションによる情報持ち出しを前提にしながら、配布する `opencode-executor.md` が `webfetch` と `websearch` を allow していることを説明していません。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
+  - id: F002
+    severity: major
     rule: vp-arc-conciseness
     line: 166
     anchor: >-
       phase の `agent` や CLI で agent を指名した場合は、候補がその 1 件に固定され、上の切り替えと再パスは行いません。既定（`stop`）では停止し、`wait` または `fallback`
       を選んだ場合だけ、「エージェントの定義」に示した `--on-rate-limit` の動作に従います。
-    quote: 既定（`stop`）では停止し
-    message: 指名した agent の rate limit 時の動作は「エージェントの定義」で説明済みで、ここで停止・wait・fallback を言い直しています。片方を参照にまとめてください。
-    message_ja: 指名した agent の rate limit 時の動作は「エージェントの定義」で説明済みで、ここで停止・wait・fallback を言い直しています。片方を参照にまとめてください。
+    quote: 候補がその 1 件に固定され、上の切り替えと再パスは行いません
+    message: >-
+      指名した agent の rate limit の扱いは「エージェントの定義」で説明済みで、「実行フロー」と「provider ごとの設定」でも言い直しているため、1
+      か所を正本にして他は参照にする（`max_concurrency` と `allow_commands` も同様）。
+    message_ja: >-
+      指名した agent の rate limit の扱いは「エージェントの定義」で説明済みで、「実行フロー」と「provider ごとの設定」でも言い直しているため、1
+      か所を正本にして他は参照にする（`max_concurrency` と `allow_commands` も同様）。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1048
+    anchor: copilot -p "$(cat)" --no-color --no-ask-user --model auto
+    quote: copilot -p "$(cat)" --no-color --no-ask-user --model auto
+    message: copilot の `command_template` の全文は配布する雛形の再掲で、雛形ごとの差も生じているため、権限上の要点を残して雛形への参照にする。
+    message_ja: copilot の `command_template` の全文は配布する雛形の再掲で、雛形ごとの差も生じているため、権限上の要点を残して雛形への参照にする。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1124
+    anchor: >-
+      TypeScriptのテスト・tool・本体コードが`spawnSync`、`spawn`、`execFileSync`、`execFile`でGitを直接起動する箇所は、AST検査により`gitEnvironment()`から作った`env`だけを許可します。`env:
+      process.env`や単なる`env`プロパティは隔離済みとは扱いません。shell scriptとnpm scriptのGit起動はこのAST検査の対象外ですが、現状のhook経路はVitest
+      setupを必ず通り、hookから直接Gitを起動するテスト用scriptはありません。今後その経路を追加する場合は、入口で`GIT_LOCAL_ENV_VARS`相当を除去する専用検査を追加します。
+    quote: TypeScriptのテスト・tool・本体コードが
+    message: AST 検査や Vitest の setup の説明は SpecDojo 本体の開発者向けで、設定を変える運用者の判断に要らないため、設計文書への参照にする。
+    message_ja: AST 検査や Vitest の setup の説明は SpecDojo 本体の開発者向けで、設定を変える運用者の判断に要らないため、設計文書への参照にする。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-arc-single-responsibility
+    line: 1
+    anchor: "# exec設定ガイド"
+    quote: exec設定ガイド
+    message: >-
+      設定の設計・変更のほかに、実行後の判定と復旧（evidence・検証結果の判定・未完了の条件）と権限・保護機構の仕様が独立した主題として同居しているため、実行結果の判定の reference
+      と権限・保護の文書への分割を検討し、本書は設定と参照に絞る（カタログと参照元の wikilink の更新が必要）。
+    message_ja: >-
+      設定の設計・変更のほかに、実行後の判定と復旧（evidence・検証結果の判定・未完了の条件）と権限・保護機構の仕様が独立した主題として同居しているため、実行結果の判定の reference
+      と権限・保護の文書への分割を検討し、本書は設定と参照に絞る（カタログと参照元の wikilink の更新が必要）。
     cause:
       type: document
   - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 867
-    anchor: >-
-      `.specdojo/exec-defaults.yaml` の `providers.claude.command_template` には `--settings
-      .specdojo/claude/settings.{mode}.json` を指定します。`--permission-mode bypassPermissions` は使いません（`.claude/settings.json`
-      の `disableBypassPermissionsMode: "disable"` で起動自体を拒否します）。
-    quote: "`providers.claude.command_template` には `--settings"
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 96
+    anchor: "- nickname: edit-agent"
+    quote: "- nickname: edit-agent"
     message: >-
-      claude の `command_template` の `—settings` 指定と `bypassPermissions` を使わないことは、「provider ごとの設定」の例と権限の章にも重なります。1
-      か所にまとめて参照してください。
+      この member の例は `mode` と `model` がなく、本書の opencode の `command_template`（`—agent {agent} —model
+      {model}`）では変数を解決できず起動できないため、両方と `version: 1` を加える。
     message_ja: >-
-      claude の `command_template` の `—settings` 指定と `bypassPermissions` を使わないことは、「provider ごとの設定」の例と権限の章にも重なります。1
-      か所にまとめて参照してください。
+      この member の例は `mode` と `model` がなく、本書の opencode の `command_template`（`—agent {agent} —model
+      {model}`）では変数を解決できず起動できないため、両方と `version: 1` を加える。
     cause:
       type: document
   - id: F007
     severity: minor
-    rule: vp-arc-conciseness
-    line: 939
-    anchor: 既存の利用者の 1 段の名簿（`aliases` も `model` も持たない member と、`--agent {nickname}` の `command_template`）は、変更しなくてもそのまま動きます。
-    quote: 既存の利用者の 1 段の名簿
-    message: "`aliases` と `model` のない従来の名簿がそのまま動くことは、「エージェントの定義」と「provider ごとの設定」でも述べています。移行の節は手順に絞り、参照にしてください。"
-    message_ja: "`aliases` と `model` のない従来の名簿がそのまま動くことは、「エージェントの定義」と「provider ごとの設定」でも述べています。移行の節は手順に絞り、参照にしてください。"
+    rule: vp-dev-testability
+    line: 1163
+    anchor: --schema docs/specdojo/schemas/v1/agent-members.schema.yaml
+    quote: --schema docs/specdojo/schemas/v1/agent-members.schema.yaml
+    message: "`docs/specdojo/schemas/v1/` はこのパスに schema を持たない利用リポジトリでは使えないため、導入済み package 内の schema を指す指定か、前提となる配置を併記する。"
+    message_ja: "`docs/specdojo/schemas/v1/` はこのパスに schema を持たない利用リポジトリでは使えないため、導入済み package 内の schema を指す指定か、前提となる配置を併記する。"
     cause:
       type: document
   - id: F008
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1105
-    anchor: Vitestの共通setupは、シェルから継承した`SPECDOJO_PROJECT`も除去します。これにより、オーケストレーターの対象projectがテストfixtureの設定に存在しなくても、unit・integrationのworkerとその子プロセスはfixture側の設定からprojectを解決できます。project選択を検証するテスト自身がsetupの後に設定する`SPECDOJO_PROJECT`は有効です。
-    quote: Vitestの共通setupは、シェルから継承した
-    message: Vitest の setup や AST 検査は SpecDojo 本体の開発の内部事情で、設定を行う利用者の判断に要りません。削るか開発向けの文書へ移してください。
-    message_ja: Vitest の setup や AST 検査は SpecDojo 本体の開発の内部事情で、設定を行う利用者の判断に要りません。削るか開発向けの文書へ移してください。
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 1
+    anchor: "# exec設定ガイド"
+    quote: exec設定ガイド
+    message: >-
+      実装・雛形との食い違い（member の `effort`、copilot の `disabled`）、そのままでは起動できない member の例、同じ説明の重複があり、完了条件の DC-002・DC-003・DC-004
+      を満たしていない。
+    message_ja: >-
+      実装・雛形との食い違い（member の `effort`、copilot の `disabled`）、そのままでは起動できない member の例、同じ説明の重複があり、完了条件の DC-002・DC-003・DC-004
+      を満たしていない。
     cause:
       type: document
   - id: F009
     severity: major
-    rule: vp-arc-single-responsibility
-    line: 770
-    anchor: "#### 6.3.4. 検証結果の判定"
-    quote: "#### 6.3.4. 検証結果の判定"
-    message: >-
-      検証結果の判定・未完了の停止・再開は、block の調査時に参照する実行時の規則で、設定の設計とは利用時点が異なります。`exec-operation-guide`
-      か専用の参照文書へ分け、権限とガードの仕組みも分割を検討してください（カタログと本章への参照の更新が要ります）。
-    message_ja: >-
-      検証結果の判定・未完了の停止・再開は、block の調査時に参照する実行時の規則で、設定の設計とは利用時点が異なります。`exec-operation-guide`
-      か専用の参照文書へ分け、権限とガードの仕組みも分割を検討してください（カタログと本章への参照の更新が要ります）。
+    rule: vp-qe-omissions-consistency
+    line: 92
+    anchor: >-
+      `.specdojo/agent-members.yaml` の member には `type: agent` と `provider`・`capabilities`・`proficiency`・`priority`
+      を定義します。特定のモデルを表す実体には `model` と、provider が対応する場合は `effort` も定義できます。起動コマンドは通常 member
+      には書かず、`.specdojo/exec-defaults.yaml` の `providers.<provider>.command_template` を member
+      属性（`{nickname}`・`{model}`・`{mode}`・`{proficiency}` と `command_params` の変数）で展開して解決します。member の `command`
+      はテンプレートで表現できない特殊構成向けの上書きとしてのみ使います。
+    quote: provider が対応する場合は `effort` も定義できます
+    message: "member の `effort` は起動コマンドの展開に使われず `{effort}` は `command_params` からだけ解決されるため、定義すれば効くように読める記述と例の `effort: high` を直す。"
+    message_ja: "member の `effort` は起動コマンドの展開に使われず `{effort}` は `command_params` からだけ解決されるため、定義すれば効くように読める記述と例の `effort: high` を直す。"
     cause:
       type: document
   - id: F010
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 662
-    anchor: "- nickname: opencode-executor"
-    quote: "- nickname: opencode-executor"
-    message: >-
-      6.1 の member 例には `model` がなく、`command_params.by_mode` も `agent` しか与えないため、同じ節の `—model {model}`
-      が解決できず起動前にエラーになります。`model` と `capabilities` を加えてください。
-    message_ja: >-
-      6.1 の member 例には `model` がなく、`command_params.by_mode` も `agent` しか与えないため、同じ節の `—model {model}`
-      が解決できず起動前にエラーになります。`model` と `capabilities` を加えてください。
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 1034
+    anchor: >-
+      | opencode-executor        | `docs/**`、`src/**`、`tests/**` を許可           | git 読み取り系・`npm run` 系・`specdojo`
+      などの許可リスト。他は deny |
+    quote: "`docs/**`、`src/**`、`tests/**` を許可"
+    message: 配布する `opencode-executor.md` は `docs/**` を許可したうえで `execution/exec/results/**` を deny するが、表はこの例外を書いていない。
+    message_ja: 配布する `opencode-executor.md` は `docs/**` を許可したうえで `execution/exec/results/**` を deny するが、表はこの例外を書いていない。
     cause:
       type: document
   - id: F011
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 723
-    anchor: >-
-      executor 候補は provider をまたいで `capabilities` / `proficiency` / `priority` で選ばれます。クラウド provider 側は既存の command
-      template をそのまま使い、member に `stage_role: executor` を足すだけです。
-    quote: "member に `stage_role: executor` を足すだけです"
-    message: >-
-      6.2 は member に `stage_role` を足すだけと述べますが、例の codex member には `model` がなく、ガイドと雛形の codex の `command_template` にある
-      `{model}` が解決できません。
-    message_ja: >-
-      6.2 は member に `stage_role` を足すだけと述べますが、例の codex member には `model` がなく、ガイドと雛形の codex の `command_template` にある
-      `{model}` が解決できません。
-    cause:
-      type: document
-  - id: F012
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 662
-    anchor: "- nickname: opencode-executor"
-    quote: "- nickname: opencode-executor"
-    message: 実装と schema に食い違わないという完了条件を、pipeline の構成例が満たしていません。
-    message_ja: 実装と schema に食い違わないという完了条件を、pipeline の構成例が満たしていません。
-    cause:
-      type: document
-  - id: F013
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 727
-    anchor: "- nickname: codex-expert-executor"
-    quote: "- nickname: codex-expert-executor"
-    message: >-
-      `codex-expert-executor` は「エージェントの定義」では `sol-executor` の別名ですが、ここでは `model` を持たない実体の member として定義しており、命名と 2
-      段構成の説明に矛盾します。
-    message_ja: >-
-      `codex-expert-executor` は「エージェントの定義」では `sol-executor` の別名ですが、ここでは `model` を持たない実体の member として定義しており、命名と 2
-      段構成の説明に矛盾します。
-    cause:
-      type: document
-  - id: F014
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 863
-    anchor: >-
-      上の 5 つの provider には、オーケストレーターが場面ごとに読む skill
-      も配ります。`specdojo-exec-in-session`（会話の中で登録簿の項目を実装する）、`specdojo-exec-recover`（止まった run
-      を再開する）、`specdojo-close-check`（close
-      の前に確かめる）、`specdojo-onboarding`（導入直後に設定を整える）、`specdojo-criteria-writing`（完了条件を書く）の 5 つです。正本
-      `templates/agent-skills/<name>/SKILL.md` を `.agents/skills/<name>/SKILL.md` へ置きます。Claude Code 以外の provider
-      には、正本だけを置きます。Claude Code は `.claude/skills` だけを読むため、正本を読ませるラッパー `templates/claude/skills/<name>/SKILL.md` を
-      `.claude/skills/<name>/SKILL.md` へ併せて置きます。どちらも、既にあるファイルは `--force` なしでは上書きしません。
-    quote: "`specdojo-criteria-writing`（完了条件を書く）の 5 つです"
-    message: 配る skill の列挙から `specdojo-joining` が漏れています。
-    message_ja: 配る skill の列挙から `specdojo-joining` が漏れています。
-    cause:
-      type: document
-  - id: F015
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 512
-    anchor: "- `max_concurrency`: その provider の agent を 1 ラウンドで同時に走らせる上限（正の整数）。未指定・0 以下・非整数は「上限なし」として扱います。"
-    quote: 未指定・0 以下・非整数は「上限なし」として扱います
-    message: >-
-      `max_concurrency` の 0 以下・非整数を「上限なし」と説明していますが、`exec-defaults.schema.yaml` は 1 以上の整数だけを許すため、「変更手順」の schema
-      検査では不合格になります。
-    message_ja: >-
-      `max_concurrency` の 0 以下・非整数を「上限なし」と説明していますが、`exec-defaults.schema.yaml` は 1 以上の整数だけを許すため、「変更手順」の schema
-      検査では不合格になります。
-    cause:
-      type: document
-  - id: F016
     severity: minor
     rule: vp-ux-readability
     line: 483
@@ -350,80 +273,41 @@ findings:
       で行います。読めない環境（macOS・Windows）では、lock のファイルの更新から 1 時間を過ぎていれば古い lock とみなし、それより新しければ上限まで待ちます。runner は lock
       のファイルを消しません。git のプロセスが動いていないことを確かめてから、人が消してください。hook の失敗は取り合いとみなしません。hook の出力に `index.lock` の文字があっても、やり直さずに hook
       の失敗として返します。
-    quote: 最初の 10 回は 1.5 秒間隔
-    message: "`index.lock` の待ち時間、再試行の間隔、古い lock の判定、OS 差、hook の失敗の扱いが 1 段落に詰まっています。箇条書きに分けてください。"
-    message_ja: "`index.lock` の待ち時間、再試行の間隔、古い lock の判定、OS 差、hook の失敗の扱いが 1 段落に詰まっています。箇条書きに分けてください。"
+    quote: "`run.git_index_lock_wait_seconds` は、runner の統合"
+    message: 1 段落に値の範囲、再試行の間隔、stale の判定、OS の差、人の対応が詰まっていて要点を拾いにくいため、箇条書きか表に分ける。
+    message_ja: 1 段落に値の範囲、再試行の間隔、stale の判定、OS の差、人の対応が詰まっていて要点を拾いにくいため、箇条書きか表に分ける。
     cause:
       type: document
-  - id: F017
-    severity: minor
-    rule: vp-ux-readability
-    line: 310
-    anchor: "reporter_by: gemma26-reporter"
-    quote: "reporter_by: gemma26-reporter"
-    message: 振り分けの例の `gemma26-reporter` は本文のどの名簿にも定義がなく、読み手がそのまま使える名前か判断できません。
-    message_ja: 振り分けの例の `gemma26-reporter` は本文のどの名簿にも定義がなく、読み手がそのまま使える名前か判断できません。
-    cause:
-      type: document
-  - id: F018
+  - id: F012
     severity: minor
     rule: vp-ux-user-flow
-    line: 1174
-    anchor: "## 10. Antigravity（agy）provider"
-    quote: "## 10. Antigravity（agy）provider"
-    message: provider 固有の Antigravity の章が「変更手順」の後ろに置かれています。provider の設定や権限の章の近くへ移してください。
-    message_ja: provider 固有の Antigravity の章が「変更手順」の後ろに置かれています。provider の設定や権限の章の近くへ移してください。
-    cause:
-      type: document
-  - id: F019
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 1190
+    line: 24
     anchor: >-
-      利用条件と移行は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]、権限の制約と実機確認は
-      [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] を参照してください。
-    quote: Antigravity CLI エージェント設定
-    message: >-
-      `sysd-antigravity-agent-settings` は `docs/ja/product/` の文書で、`package.json` の `files`
-      に含まれないため、パッケージの利用者は参照先へ到達できません。
-    message_ja: >-
-      `sysd-antigravity-agent-settings` は `docs/ja/product/` の文書で、`package.json` の `files`
-      に含まれないため、パッケージの利用者は参照先へ到達できません。
+      | rate limit・並列数・時間の上限を調整する | `実行フロー`、`run 全体の設定`、`provider
+      ごとの設定`                                                             |
+    quote: rate limit・並列数・時間の上限を調整する
+    message: rate limit を調整する読者向けの行に、`—on-rate-limit` の動作を説明する「エージェントの定義」が挙がっていないため、追加するか説明を「実行フロー」へ移す。
+    message_ja: rate limit を調整する読者向けの行に、`—on-rate-limit` の動作を説明する「エージェントの定義」が挙がっていないため、追加するか説明を「実行フロー」へ移す。
     cause:
       type: document
-  - id: F020
+  - id: F013
     severity: minor
     rule: vp-ux-language-consistency
-    line: 1103
-    anchor: >-
-      agentと親検証の子プロセスを起動する際は、`gitEnvironment()`で`GIT_DIR`、`GIT_WORK_TREE`、`GIT_COMMON_DIR`、index・object・replace関連のrepository固有環境変数を除去します。除去対象は`src/shared/git-environment.ts`の`GIT_LOCAL_ENV_VARS`を正本とします。Vitestの全3設定も共通setupを使ってtest
-      module読込前に同じ変数をworkerから除去するため、Git hook経由で`npm test`が起動されても、テストfixtureはcwdの一時repositoryを参照し、linked
-      worktreeのgitdirや共有configを参照しません。
-    quote: agentと親検証の子プロセスを起動する際は
-    message: この段落以降の数段落は、英単語と日本語の間に空白がなく、他の章の表記と揃っていません。
-    message_ja: この段落以降の数段落は、英単語と日本語の間に空白がなく、他の章の表記と揃っていません。
+    line: 37
+    anchor: "| `.specdojo/exec-defaults.yaml` | 難易度別の振り分け・provider 別起動コマンド・rate limit ポリシー・同時実行上限 | システム     |"
+    quote: rate limit ポリシー・同時実行上限 | システム
+    message: "`exec-defaults.yaml` の粒度「システム」は本書で定義がなく、同じリポジトリに置く agent の名簿の「リポジトリ」と違いが読み取れないため、表記をそろえる。"
+    message_ja: "`exec-defaults.yaml` の粒度「システム」は本書で定義がなく、同じリポジトリに置く agent の名簿の「リポジトリ」と違いが読み取れないため、表記をそろえる。"
     cause:
       type: document
 previous_findings:
   shown: 0
   restated: 0
   dropped: 0
-level_corrections:
-  - viewpoint: vp-arc-cross-document-consistency
-    original_level: 2
-    corrected_level: 1
-  - viewpoint: vp-dev-implementation-readiness
-    original_level: 2
-    corrected_level: 1
-  - viewpoint: vp-qe-omissions-consistency
-    original_level: 2
-    corrected_level: 1
 done_criteria:
-  satisfied: 0
+  satisfied: 1
   total: 4
   unsatisfied:
-    DC-001:
-      - ARC
     DC-002:
       - QE
     DC-003:
@@ -432,8 +316,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:exec-config-guide-grade-criteria
 size_metrics:
-  characters: 68739
+  characters: 69393
   previous_characters: 68739
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 10391
   operations_ratio: 0.15

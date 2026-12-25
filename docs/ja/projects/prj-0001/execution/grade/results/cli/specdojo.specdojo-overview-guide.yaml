@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/specdojo-overview-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 83
-graded_at: "2026-12-25T03:01:00.368Z"
+score: 89
+graded_at: "2026-12-25T03:58:32.898Z"
 graded_by: sonnet-review-executor
-content_hash: cc3a8fc6ee542824cf348425e2a95e50e9d2d0658c9e48e7b11fb9d9156b2cb2
+content_hash: 6312d2fac8e59a51a9b42256be499b05df7970299d57b1b4c8eeb036a9eebcba
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: 7e71ecf21e04f81336878f24d88445bbcdccd42e0625da47a5225a9f5655cf0a
@@ -28,11 +28,11 @@ categories:
   business:
     score: 100
   consistency:
-    score: 38
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 69
+    score: 81
   implementation:
     score: 100
   quality:
@@ -66,14 +66,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 1
-    score: 25
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -93,14 +93,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
   vp-ux-user-flow:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -121,77 +121,65 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 5
+  major: 2
   minor: 9
   note: 0
 findings:
   - id: F001
     severity: major
     rule: vp-arc-cross-document-consistency
-    line: 207
+    line: 229
     anchor: >-
-      1. track ごとに `epic` を起票します。epic は全体計画の正本で、範囲（`domains`）、epic 間の順序（`depends_on`）、予定開始日と期限を持ち、`dashboard build`
-      で全体計画として確かめられます。epic 自体は実行しません。
-    quote: "`dashboard build` で全体計画として確かめられます"
+      | register（親: 起点・承認・完了）     | 起票し、完了条件を書く。track ごとに epic を起票し子 todo でカタログ・strategy を計画する | `exec run --register` で
+      executor が実行する                                     | reporter が result を書いて review へ進め、人が確かめる  | runner が
+      commit・統合する。close するか、reopen・change-request で直す（epic は人が判断） |
+    quote: runner が commit・統合する。close するか、reopen・change-request で直す
     message: >-
-      `command-reference-deliverables.md` は `dashboard build` を内部の互換入口とし利用者には `build —only dashboard` を使うよう定めているのに、本書は
-      `dashboard build` を案内している。
+      register 行と直後の「A 列はいずれも runner が commit・統合する」は worktree 実行だけの動作で、exec-config-guide が省略時とする `in-place`
+      では変更が作業ツリーに残り統合されないため、実行場所の条件と指定方法を書く必要がある。
     message_ja: >-
-      `command-reference-deliverables.md` は `dashboard build` を内部の互換入口とし利用者には `build —only dashboard` を使うよう定めているのに、本書は
-      `dashboard build` を案内している。
+      register 行と直後の「A 列はいずれも runner が commit・統合する」は worktree 実行だけの動作で、exec-config-guide が省略時とする `in-place`
+      では変更が作業ツリーに残り統合されないため、実行場所の条件と指定方法を書く必要がある。
     cause:
       type: document
   - id: F002
-    severity: major
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 208
+    line: 231
     anchor: >-
-      2. epic の子 todo（`--from` で epic につなぐ）で、成果物カタログを作ります（`--approach catalog-planning --target domain:<id>`）。続く子 todo で
-      strategy を作り（`--approach strategy-planning --target track:<id>`）、`schedule strategy generate` と `schedule build
-      --track` で Schedule に展開します。子 todo は登録簿の項目なので、`exec run --register` で実行して close します。
-    quote: "`schedule build --track` で Schedule に展開します"
+      | routine + Job                        | Job に「何を・誰が確かめるか（`task.review`）」を、routine に「いつ」を書く               |
+      `routine run --due` が job run を作り、worktree で実行して runner が commit する | Job で指名した review agent が review し、verdict
+      を出す | verdict に従って統合し、成功したときだけ checkpoint を進める                               |
+    quote: worktree で実行して runner が commit する
     message: >-
-      `command-reference-deliverables.md` は `schedule build` を内部の互換入口とし利用者には `build —only schedule —track`
-      を使うよう定めているのに、本書は `schedule build —track` を案内している。
+      routine 行は worktree 実行・commit・review を常に行うように書くが、routine-operation-guide では `task.review` を宣言した Job（または `commit:
+      true`）の場合の流れなので、条件を添える必要がある。
     message_ja: >-
-      `command-reference-deliverables.md` は `schedule build` を内部の互換入口とし利用者には `build —only schedule —track`
-      を使うよう定めているのに、本書は `schedule build —track` を案内している。
+      routine 行は worktree 実行・commit・review を常に行うように書くが、routine-operation-guide では `task.review` を宣言した Job（または `commit:
+      true`）の場合の流れなので、条件を添える必要がある。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 155
-    anchor: 本節を、型・型の適用・技・流の語の定義の正本とします。
-    quote: 本節を、型・型の適用・技・流の語の定義の正本とします。
-    message: "`guide-authoring-standard.md` の禁止事項は概念を guide で定義せず philosophy を正本とするよう求めているが、本節は型・技・流の語の定義の正本を guide に置いている。"
-    message_ja: "`guide-authoring-standard.md` の禁止事項は概念を guide で定義せず philosophy を正本とするよう求めているが、本節は型・技・流の語の定義の正本を guide に置いている。"
-    cause:
-      type: document
-  - id: F004
-    severity: major
-    rule: vp-arc-conciseness
-    line: 77
-    anchor: >-
-      流（Ryu、`approach`）は、成果物・型・技をつなぐ属性です。タスクごとに「型をどこまで基準にして技を使うか」を表し、技の使い方の種類ではありません。schedule のタスクでは、strategy の
-      `approach_rules` が宣言する目的（intent）と型の整備状況・grade の結果から、`schedule strategy generate` が値を導き出します。register の todo では
-      `--approach` で宣言します。詳細は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
-    quote: "`schedule strategy generate` が値を導き出します。register の todo では"
-    message: 「流は型をどこまで基準にするかを表す」という説明と導出の詳細が、`型の役割` と `成果物から実行管理への展開` を含む 3 か所で言い直されているため、ここは一文と流ガイドへの参照にまとめる必要がある。
-    message_ja: 「流は型をどこまで基準にするかを表す」という説明と導出の詳細が、`型の役割` と `成果物から実行管理への展開` を含む 3 か所で言い直されているため、ここは一文と流ガイドへの参照にまとめる必要がある。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
     rule: vp-arc-conciseness
     line: 79
     anchor: 技は、横軸を PDCA、縦軸を回し方（register / schedule / routine + Job）とするマトリクスで整理できます。詳細は `成果物から実行管理への展開` を参照してください。
-    quote: とするマトリクスで整理できます。詳細は
-    message: 技の PDCA と回し方のマトリクスの説明は `成果物から実行管理への展開` の冒頭と重複しているため削れる。
-    message_ja: 技の PDCA と回し方のマトリクスの説明は `成果物から実行管理への展開` の冒頭と重複しているため削れる。
+    quote: 技は、横軸を PDCA、縦軸を回し方
+    message: 技のマトリクスの説明は「成果物から実行管理への展開」の冒頭とほぼ同じ文なので、こちらは削って章への参照だけにできる。
+    message_ja: 技のマトリクスの説明は「成果物から実行管理への展開」の冒頭とほぼ同じ文なので、こちらは削って章への参照だけにできる。
     cause:
       type: document
-  - id: F006
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 97
+    anchor: SpecDojo の文書は、説明・判断・方針を記述する Markdown と、人が管理する構造化データを記述する YAML、ツール連携・実行記録・生成物を記述する JSON を使い分けます。
+    quote: SpecDojo の文書は、説明・判断・方針を記述する Markdown と
+    message: 形式ごとのメタデータの置き方はドキュメントメタ情報標準の再掲なので、直後の正本への参照に置き換えられる。
+    message_ja: 形式ごとのメタデータの置き方はドキュメントメタ情報標準の再掲なので、直後の正本への参照に置き換えられる。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 235
@@ -199,137 +187,103 @@ findings:
       register が業務の起点・着手承認・完了判断を持ち、途中の進み具合は schedule
       のタスクの実行記録で追います。両者は親子の階層関係として連携し、成果物カタログの成果物をトラック・実行フェーズ（またはパス）・タスクへ展開し、plan の生成、実行、result の記録という流れで作業状態と結果を記録します。
     quote: register が業務の起点・着手承認・完了判断を持ち
-    message: register と schedule の分担は `プロジェクトの基本的な流れ` で説明済みのため、言い直しを削れる。
-    message_ja: register と schedule の分担は `プロジェクトの基本的な流れ` で説明済みのため、言い直しを削れる。
+    message: register と schedule の親子関係と、カタログから result までの展開は「プロジェクトの基本的な流れ」で述べた内容の言い直しなので削れる。
+    message_ja: register と schedule の親子関係と、カタログから result までの展開は「プロジェクトの基本的な流れ」で述べた内容の言い直しなので削れる。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
-    line: 324
+    line: 329
     anchor: >-
       登録簿を agent 実行と並行して記帳する場合は、記帳コマンドの `--commit` が同じ project の `register lifecycle` 枠を使います。provider 設定を配布するときは `config
       scaffold` を使います。Dev Container は必須ではなく、必要な場合だけ `devcontainer scaffold` で追加します。各操作の詳細は上表のガイドと
       [[specdojo:command-reference|CLIコマンドリファレンス]] を参照してください。
-    quote: provider 設定を配布するときは `config scaffold` を使います。
-    message: "`—commit` の lock 枠や `config scaffold` などの操作の注意は、目的別の索引に要らないため、各操作ガイドへの参照に置き換えられる。"
-    message_ja: "`—commit` の lock 枠や `config scaffold` などの操作の注意は、目的別の索引に要らないため、各操作ガイドへの参照に置き換えられる。"
+    quote: 同じ project の `register lifecycle` 枠を使います
+    message: "`register lifecycle` 枠や `config scaffold`・`devcontainer scaffold` の操作の詳細は目的別の索引に不要で、コマンドリファレンスと各 guide への参照で足りる。"
+    message_ja: "`register lifecycle` 枠や `config scaffold`・`devcontainer scaffold` の操作の詳細は目的別の索引に不要で、コマンドリファレンスと各 guide への参照で足りる。"
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 229
+    anchor: >-
+      | register（親: 起点・承認・完了）     | 起票し、完了条件を書く。track ごとに epic を起票し子 todo でカタログ・strategy を計画する | `exec run --register` で
+      executor が実行する                                     | reporter が result を書いて review へ進め、人が確かめる  | runner が
+      commit・統合する。close するか、reopen・change-request で直す（epic は人が判断） |
+    quote: runner が commit・統合する。close するか、reopen・change-request で直す
+    message: 「記述が今の実装・ほかの正本と食い違わないこと」という完了条件を、register の実行後に runner が commit・統合するという無条件の記述が満たしていない。
+    message_ja: 「記述が今の実装・ほかの正本と食い違わないこと」という完了条件を、register の実行後に runner が commit・統合するという無条件の記述が満たしていない。
     cause:
       type: document
   - id: F008
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 267
-    anchor: >-
-      本章は SpecDojo の philosophy、guide、reference
-      を目的から引くための一覧です。文書が増えたときは本章を更新し、他の文書には同じ横断一覧を置きません。シナリオ（やりたいこと）から進め方の筋道を辿る場合は
-      [[specdojo:use-case-guide|ユースケース別ガイド]] を参照してください。本章はトピックから文書を引く索引、ユースケース別ガイドは状況ごとの進め方を示す筋道として役割を分けます。
-    quote: guide、reference を目的から引くための一覧です
-    message: 完了条件のうち正本との一致、目的別一覧からの到達、同じ説明を 2 か所に持たないことが未充足である。
-    message_ja: 完了条件のうち正本との一致、目的別一覧からの到達、同じ説明を 2 か所に持たないことが未充足である。
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 155
+    anchor: 本節を、型・型の適用・技・流の語の定義の正本とします。
+    quote: 本節を、型・型の適用・技・流の語の定義の正本とします。
+    message: guide 記述標準は概念を guide で定義せず philosophy を正本とするよう定めているのに、本章を型・技・流の語の定義の正本と宣言している。
+    message_ja: guide 記述標準は概念を guide で定義せず philosophy を正本とするよう定めているのに、本章を型・技・流の語の定義の正本と宣言している。
     cause:
       type: document
   - id: F009
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 267
-    anchor: >-
-      本章は SpecDojo の philosophy、guide、reference
-      を目的から引くための一覧です。文書が増えたときは本章を更新し、他の文書には同じ横断一覧を置きません。シナリオ（やりたいこと）から進め方の筋道を辿る場合は
-      [[specdojo:use-case-guide|ユースケース別ガイド]] を参照してください。本章はトピックから文書を引く索引、ユースケース別ガイドは状況ごとの進め方を示す筋道として役割を分けます。
-    quote: guide、reference を目的から引くための一覧です
-    message: >-
-      唯一の目的別一覧とされるのに、`coordinator-orchestrator-guide`、`job-sequence-guide`、`orchestrator-skill-guide`、`skill-reference`、`specdojo-config-reference`
-      が載っておらず、読み手が到達できない。
-    message_ja: >-
-      唯一の目的別一覧とされるのに、`coordinator-orchestrator-guide`、`job-sequence-guide`、`orchestrator-skill-guide`、`skill-reference`、`specdojo-config-reference`
-      が載っておらず、読み手が到達できない。
-    cause:
-      type: document
-  - id: F010
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 201
-    anchor: 1. 気づき・問題・確認事項・判断事項・決まった作業を、`todo` / `issue` / `question` / `decision` などの項目として起票し、個票に完了条件を書きます。
-    quote: "`question` / `decision` などの項目として起票し"
-    message: >-
-      `decision` を含む項目を並べた直後に `exec run —register` を案内しているが、`register-operation-guide.md` では `decision` と `epic`
-      は実行対象外であり、その区別がない。
-    message_ja: >-
-      `decision` を含む項目を並べた直後に `exec run —register` を案内しているが、`register-operation-guide.md` では `decision` と `epic`
-      は実行対象外であり、その区別がない。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
-    rule: vp-qe-omissions-consistency
+    rule: vp-ux-readability
     line: 231
     anchor: >-
       | routine + Job                        | Job に「何を・誰が確かめるか（`task.review`）」を、routine に「いつ」を書く               |
       `routine run --due` が job run を作り、worktree で実行して runner が commit する | Job で指名した review agent が review し、verdict
       を出す | verdict に従って統合し、成功したときだけ checkpoint を進める                               |
-    quote: worktree で実行して runner が commit する
-    message: "worktree 実行・review・統合の流れは `task.review`（または互換の `commit: true`）を持つ Job に限られるのに、routine と Job の全体の流れのように書かれている。"
-    message_ja: "worktree 実行・review・統合の流れは `task.review`（または互換の `commit: true`）を持つ Job に限られるのに、routine と Job の全体の流れのように書かれている。"
+    quote: verdict に従って統合し、成功したときだけ checkpoint を進める
+    message: マトリクスの routine 行は job run・verdict・checkpoint を説明せずに長いセルへ詰めており、全体概要の読者が要点を読み取りにくいので、要点に絞って詳細は routine 運用ガイドへ委ねるとよい。
+    message_ja: マトリクスの routine 行は job run・verdict・checkpoint を説明せずに長いセルへ詰めており、全体概要の読者が要点を読み取りにくいので、要点に絞って詳細は routine 運用ガイドへ委ねるとよい。
     cause:
       type: document
-  - id: F012
-    severity: minor
-    rule: vp-ux-readability
-    line: 77
-    anchor: >-
-      流（Ryu、`approach`）は、成果物・型・技をつなぐ属性です。タスクごとに「型をどこまで基準にして技を使うか」を表し、技の使い方の種類ではありません。schedule のタスクでは、strategy の
-      `approach_rules` が宣言する目的（intent）と型の整備状況・grade の結果から、`schedule strategy generate` が値を導き出します。register の todo では
-      `--approach` で宣言します。詳細は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
-    quote: strategy の `approach_rules` が宣言する目的（intent）
-    message: 全体像を示す段階で `approach_rules`、intent、`schedule strategy generate` の導出の仕組みまで述べており、初見の読者が流の要点を取りにくい。
-    message_ja: 全体像を示す段階で `approach_rules`、intent、`schedule strategy generate` の導出の仕組みまで述べており、初見の読者が流の要点を取りにくい。
-    cause:
-      type: document
-  - id: F013
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 18
-    anchor: "- 目的から guide と reference を探す場合は、本書の `目的別の次の読み物` を参照してください。SpecDojo の guide と reference を目的別にまとめた唯一の一覧です。"
-    quote: 目的から guide と reference を探す場合は、本書の
-    message: 記述標準は「次に読む文書」に直接の後続文書を書くよう定めているが、1 項目目は本書の章への案内になっている。
-    message_ja: 記述標準は「次に読む文書」に直接の後続文書を書くよう定めているが、1 項目目は本書の章への案内になっている。
-    cause:
-      type: document
-  - id: F014
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
-    line: 75
-    anchor: "| 技（Waza） | どう回すか | register / schedule / routine + Job と CLI で、記帳・実戦・評定・講評を回し、成果物の計画、実行、状態管理、機械検証を進める |"
-    quote: 記帳・実戦・評定・講評を回し
-    message: 「記帳・実戦・評定・講評」を対応する register・exec・grade・review の説明より前に使っており、初見では意味が分からない。
-    message_ja: 「記帳・実戦・評定・講評」を対応する register・exec・grade・review の説明より前に使っており、初見では意味が分からない。
+    line: 211
+    anchor: 5. human が review result と成果物を確認して最終承認と `ready` への確定を行い、トラック全体の成果を確認して人が `epic` を close します。
+    quote: human が review result と成果物を確認して最終承認
+    message: 他の箇所の「人」に対してここだけ「human」と書いており、「agent」と「エージェント」も混在しているので統一する必要がある。
+    message_ja: 他の箇所の「人」に対してここだけ「human」と書いており、「agent」と「エージェント」も混在しているので統一する必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 95
+    anchor: >-
+      Waza（技）のうち、`register` を「記帳」、`exec` を「実戦」、`grade` を「評定」、`review` を「講評」と呼びます。これらは表示と文書で使う名前であり、CLI
+      のコマンド名は変わりません。Ryu（流）の名前と `approach` の対応は [[specdojo:approach-reference|approach リファレンス]] を参照してください。
+    quote: Waza（技）のうち、`register` を「記帳」
+    message: >-
+      「型の役割」は技を register / schedule / routine + Job と CLI の回し方と定義するが、ここでは exec・grade・review
+      を技として挙げており、回し方と個々の技の名前の関係が分からない。
+    message_ja: >-
+      「型の役割」は技を register / schedule / routine + Job と CLI の回し方と定義するが、ここでは exec・grade・review
+      を技として挙げており、回し方と個々の技の名前の関係が分からない。
     cause:
       type: document
 previous_findings:
   shown: 0
   restated: 0
   dropped: 0
-level_corrections:
-  - viewpoint: vp-arc-cross-document-consistency
-    original_level: 2
-    corrected_level: 1
 done_criteria:
-  satisfied: 0
+  satisfied: 1
   total: 4
   unsatisfied:
     DC-001:
       - ARC
     DC-002:
       - QE
-    DC-003:
-      - BA
     DC-004:
       - ARC
   detail_ref: specdojo:specdojo-overview-guide-grade-criteria
 size_metrics:
-  characters: 13471
+  characters: 13898
   previous_characters: 13471
-  growth_ratio: 1
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

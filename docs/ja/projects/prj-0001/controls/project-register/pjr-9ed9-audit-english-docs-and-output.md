@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9ed9-audit-english-docs-and-output
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:29:41Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T19:03:50Z"
+  conclusion: 英語の公開文書と英語の設定での表示を監査した。意味が逆の訳や強さの違いは見つからず、直す候補は 15 件。重さ「中」は E1・E2・J2・S1 など
   derived_from:
     - PJR-NGHM
   commit_type: docs

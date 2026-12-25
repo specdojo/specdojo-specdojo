@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5gn9-fix-specs-regrade-n2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:17:04Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T15:44:08Z"
+  conclusion: 全体概要の図に読み取りの線 2 本を足し、実行とシステム設計の仕様の再掲を参照に替え、完了済みの項目を指す追跡先を直した（cli の feature/night-1226-docs）
   derived_from:
     - PJR-GGN8
   commit_type: docs

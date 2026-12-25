@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xfpz-review-subject-recheck-before-complete
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:01:24Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T23:38:16Z"
+  conclusion: review の間に対象が変わったことを runner が内容のハッシュで見つけ、完了を記録せずに止める
   derived_from:
     - PJR-9T1P
   commit_type: fix

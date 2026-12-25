@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-x06c-bump-specdojo-0210
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-25T15:06:13Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-25T15:14:53Z"
+  conclusion: このリポジトリの依存を specdojo 0.21.0 に上げ、配布の写し 3 件を取り込んだ
   derived_from:
     - PJR-NGHM
 ---

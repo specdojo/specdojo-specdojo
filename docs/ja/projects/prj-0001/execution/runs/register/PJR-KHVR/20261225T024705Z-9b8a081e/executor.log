@@ -1,0 +1,26 @@
+3 件の指摘はどれも当たっていたので、すべて直しました。残っているのは、親 runner の検証と、統合後の `docs:build`・採点です。
+
+**直した内容**(`cli` の文書)
+- **`mtp-sample`(日英)**:
+  - 店主代表と家族利用者代表の各アカウントでの現金販売・つけ販売の記録と取り消し、家族利用者代表による売価の変更の拒否を、検証観点と合否基準に加えました。
+  - 所要時間の上限 150 分は変えず、アカウントの発行と権限の設定もその中で測る形にしました。
+  - 条件付き GO には、業務シナリオの合格も求めるようにしました。指摘には無い追加ですが、`mip-index-sample` の最低条件に合わせたものです。
+- **`pm-communication-plan-rulebook`(日英)**: ステークホルダー ID と Role code で書く決まりを「ファイル命名・ID規則」にまとめました。
+- **`sysd-index`**:
+  - 権限の正本 `.specdojo/claude/` を加えました。
+  - 生成コマンドは、プロジェクトと CLI のどちらのリポジトリで流すかを分けて書きました。
+
+個票の作業内容と対応結果も更新しました。
+
+**確かめたこと**
+- 変えたファイルの整形と lint は通りました。
+- 古い翻訳は 0 件です。
+- 生成コマンドは `--help` と dry-run で確かめ、書き込みを伴う生成は流していません。
+
+作業用の `tmp/khvr.py` は、削除に承認が要るため残っています。実行はしておらず、commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"移行テスト計画の完成例(日英)に両代表のアカウントでの記録と売価の変更の拒否を加え、コミュニケーション計画の rulebook(日英)の重複した決まりを1か所にまとめ、sysd-index に .specdojo/claude/ と実行場所ごとの生成コマンドを書いた。個票の作業内容と対応結果も更新した。変更ファイル: cli:docs/ja/specdojo/samples/mtp-sample.md, cli:docs/en/specdojo/samples/mtp-sample.md, cli:docs/ja/specdojo/rulebooks/pm-communication-plan-rulebook.md, cli:docs/en/specdojo/rulebooks/pm-communication-plan-rulebook.md, cli:docs/ja/product/040-system-design/sysd-index.md, docs/ja/projects/prj-0001/controls/project-register/pjr-khvr-regrade-fix-last.md","handoff":["統合の後に、オーケストレーターが `docs:build` と採点で確かめる。","CHANGELOG に書く事項(変更 / Changed): 移行テスト計画の完成例に、両代表のアカウントでの記録と権限の確認を加えた。コミュニケーション計画の rulebook で、ステークホルダー ID と Role code で書く決まりを 1 か所にまとめた(決まりの内容は同じ)。`sysd-index` は product 文書のため書く事項はない。","`mtp-sample` の条件付き GO に業務シナリオの合格を加えた。指摘には無い追加で、`mip-index-sample` の GO/NO-GO の最低条件に合わせたもの。採点とあわせて妥当かを確かめる。","project の worktree の `tmp/khvr.py` は、削除に承認が要るため残った。実行していない作業用のファイルで、commit の対象外。worktree の片付けで消してよい。"],"validations":[{"command":"npx prettier --write <変更した Markdown 6 ファイル>","status":"passed","summary":"cli の 5 ファイルと個票を整形した"},{"command":"npx markdownlint <変更した Markdown 6 ファイル>","status":"passed","summary":"指摘 0 件。cli の 5 ファイルは cli の .markdownlint.yaml で検査した"},{"command":"npm --prefix <repo:cli> run dev -- index stale-translations --strict","status":"passed","summary":"467 件のうち古い翻訳 0 件"},{"command":"npx specdojo build --dry-run","status":"passed","summary":"プロジェクトのリポジトリで 6 段が選ばれた。書き込みなし"},{"command":"npm --prefix <repo:cli> run docs:generate -- --dry-run","status":"passed","summary":"CLI のリポジトリでは yaml-pages と index の 2 段だけが選ばれた。書き込みなし"},{"command":"npx specdojo exec run --project prj-0001 --register PJR-KHVR --in-place --dry-run","status":"passed","summary":"起動コマンドに --settings .specdojo/claude/settings.edit.json が表示された"},{"command":"npx specdojo catalog validate","status":"passed","summary":"カタログはすべて OK。未作成の文書などの WARN だけで、今回の変更によるエラーはない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"プロジェクトのリポジトリに script がない","reason":"プロジェクトのリポジトリの package.json に validate:history-links script が無い。個票では Markdown リンクを使っていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-25T15:06:50Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-25T21:56:35Z"
+  conclusion: orch:agy と orch:sol が配布の指示書を読むようにし、独自のファイルを消した。indie の承認を得て develop に取り込んだ
   derived_from:
     - prj-0002:PJR-66SZ
 ---
@@ -38,10 +40,10 @@ antigravity と codex の起動（orch:agy・orch:sol）は独自のファイル
 
 ## 4. 作業内容
 
-| No  | 作業                                | 担当         | 状態 | メモ |
-| --- | ----------------------------------- | ------------ | ---- | ---- |
-| 1   | feature ブランチに差分を用意する    | orchestrator | done | -    |
-| 2   | indie の承認を得て develop に入れる | orchestrator | open | -    |
+| No  | 作業                                | 担当         | 状態 | メモ                              |
+| --- | ----------------------------------- | ------------ | ---- | --------------------------------- |
+| 1   | feature ブランチに差分を用意する    | orchestrator | done | -                                 |
+| 2   | indie の承認を得て develop に入れる | orchestrator | done | 2026-12-26 に承認を得て取り込んだ |
 
 ## 5. 対応結果
 

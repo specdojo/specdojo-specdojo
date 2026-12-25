@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:bdd-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/bdd-sample.yaml
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 92
-graded_at: "2026-12-24T13:40:56.703Z"
+score: 86
+graded_at: "2026-12-25T01:43:45.889Z"
 graded_by: sonnet-review-executor
-content_hash: dc53c466c04be85adea6c3f82d500779c4ec2fa16f51df4d69759d992beca639
+content_hash: ebc1ac4c115e927fcfef8897f72ab07b6d3dd126f8c86172b60b1ea4ce083d1c
 source_hashes:
-  catalog-entry: 9edc6931f2196acf89b6347686d4ba4d802730e91d2b429bd6404fe4c9cb65ec
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,16 +20,16 @@ categories:
     score: 100
   business:
     score: 75
-  consistency:
-    score: 75
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 92
   implementation:
     score: 88
   quality:
-    score: 100
+    score: 83
+  consistency:
+    score: 50
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -61,9 +55,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -82,19 +73,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-qe-kata-conformance:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -112,50 +100,49 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 4
-    score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 4
-  note: 0
+  major: 2
+  minor: 6
+  note: 1
 findings:
   - id: F001
     severity: major
     rule: vp-ba-requirements-completeness
-    line: 167
-    anchor: "description: 本部が採番した売上の識別子。本部は店舗の売上記録の売上IDとは別に採番するため、店舗側は両者を同じ値と読み替えずに照合する。"
-    quote: 店舗側は両者を同じ値と読み替えずに照合する
-    message: 店舗の売上記録と本部売上IDを照合する手掛かり（取引番号、または店舗側で保持する本部売上ID）が辞書のどこにも定義されておらず、照合を実行できないため、対応付けに使う項目かその正本への参照を追加する必要があります。
-    message_ja: 店舗の売上記録と本部売上IDを照合する手掛かり（取引番号、または店舗側で保持する本部売上ID）が辞書のどこにも定義されておらず、照合を実行できないため、対応付けに使う項目かその正本への参照を追加する必要があります。
-    cause:
-      type: document
+    line: 169
+    anchor: 照合の手掛かりは、店舗端末が採番して登録要求に付ける取引ID（`transaction_id`）とし、その正本は [[specdojo:ifx-api-sample|本部売上登録API]] とする。
+    quote: 照合の手掛かりは、店舗端末が採番して登録要求に付ける取引ID
+    message: 照合の手掛かりとする取引ID（`transaction_id`）が「売上記録」の項目に定義されておらず、売上ID（`sale_id`）との関係も示されていないため、店舗の売上記録と本部の受付結果を対応付けられません。取引IDを売上記録の項目として定義するか、売上IDとの対応を示してください。
+    message_ja: 照合の手掛かりとする取引ID（`transaction_id`）が「売上記録」の項目に定義されておらず、売上ID（`sale_id`）との関係も示されていないため、店舗の売上記録と本部の受付結果を対応付けられません。取引IDを売上記録の項目として定義するか、売上IDとの対応を示してください。
   - id: F002
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 22
-    anchor: "description: 商品名や価格を変更しても同じ商品を追跡するための識別子。商品名をキーにしない。"
-    quote: 商品名や価格を変更しても同じ商品を追跡するための識別子
-    message: >-
-      参照する本部売上登録API（`specdojo:ifx-api-sample` の `SaleLine.product_code`）は商品を4〜13桁の数字の商品コードで指定しますが、本辞書の商品識別子は `PRD-001`
-      形式で、両者の関係が定義されていません。
-    message_ja: >-
-      参照する本部売上登録API（`specdojo:ifx-api-sample` の `SaleLine.product_code`）は商品を4〜13桁の数字の商品コードで指定しますが、本辞書の商品識別子は `PRD-001`
-      形式で、両者の関係が定義されていません。
-    cause:
-      type: document
-  - id: F003
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 160
     anchor: 会計確定した現金販売を本部へ登録したときに本部が返す受付結果の管理単位。店舗での売上の確定とは区別し、本部へ登録できたかの確認に使う。
-    quote: 本部へ登録したときに本部が返す受付結果の管理単位
+    quote: 会計確定した現金販売を本部へ登録したときに本部が返す受付結果の管理単位
     message: 本部の受付結果を店舗側のどの記録に保持するかが示されていないため、実装者が保存先と対応付けを推測することになります。
     message_ja: 本部の受付結果を店舗側のどの記録に保持するかが示されていないため、実装者が保存先と対応付けを推測することになります。
-    cause:
-      type: document
+  - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 82
+    anchor: この会計で顧客へ請求する税込金額。預かり金や釣銭、顧客の過去のつけ残高を含めない。
+    quote: この会計で顧客へ請求する税込金額
+    message: 合計金額と売上明細の販売単価・販売数量との関係（明細ごとの単価×数量の合計に一致するか、端数や値引きがあるか）が定義されておらず、金額の正否を判定できません。
+    message_ja: 合計金額と売上明細の販売単価・販売数量との関係（明細ごとの単価×数量の合計に一致するか、端数や値引きがあるか）が定義されておらず、金額の正否を判定できません。
   - id: F004
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 173
+    anchor: 本部が売上を受け付けたかを表す。本部は拒否を応答コードで返すため、受付状態の値がないことを受付済みと扱わない。
+    quote: 受付状態の値がないことを受付済みと扱わない
+    message: >-
+      受付状態の値がないことを受付済みと扱わないとしていますが、参照する本部売上登録APIは、`status`
+      を持たない409応答（同じ取引IDが登録済み）を受付済みとして扱うと定めているため、重複送信の扱いを誤ります。409の場合を例外として示してください。
+    message_ja: >-
+      受付状態の値がないことを受付済みと扱わないとしていますが、参照する本部売上登録APIは、`status`
+      を持たない409応答（同じ取引IDが登録済み）を受付済みとして扱うと定めているため、重複送信の扱いを誤ります。409の場合を例外として示してください。
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 55
@@ -167,9 +154,27 @@ findings:
     message_ja: >-
       用語集に「売上記録」（tm-sales-revenue-record）と「売上明細」（tm-sales-revenue-line）があるのに、両エンティティは `glossary_term_id` でも
       `related_terms` でも参照しておらず、用語との対応を追跡できません。
-    cause:
-      type: document
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 16
+    anchor: "related_terms: [tm-standard-product]"
+    quote: "related_terms: [tm-standard-product]"
+    message: 用語集に「商品」（tm-sales-product）があるのに、商品エンティティは定番商品だけを参照しており、エンティティ自体の用語との対応を追跡できません。
+    message_ja: 用語集に「商品」（tm-sales-product）があるのに、商品エンティティは定番商品だけを参照しており、エンティティ自体の用語との対応を追跡できません。
+  - id: F007
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 22
+    anchor: "description: 商品名や価格を変更しても同じ商品を追跡するための識別子。商品名をキーにしない。"
+    quote: 商品名や価格を変更しても同じ商品を追跡するための識別子
+    message: >-
+      参照する本部売上登録API（`specdojo:ifx-api-sample` の `SaleLine.product_code`）は商品を4〜13桁の数字の商品コードで指定しますが、本辞書の商品識別子は `PRD-001`
+      形式で、両者の関係が定義されていません。
+    message_ja: >-
+      参照する本部売上登録API（`specdojo:ifx-api-sample` の `SaleLine.product_code`）は商品を4〜13桁の数字の商品コードで指定しますが、本辞書の商品識別子は `PRD-001`
+      形式で、両者の関係が定義されていません。
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 157
@@ -181,13 +186,15 @@ findings:
     message_ja: >-
       用語集は本部が売上登録を受け付けたことを「本部受付」（tm-sales-headquarters-acceptance）と定義していますが、エンティティ名は「本部売上受付」で用語 ID
       の参照もないため、同じ概念かどうかが分かりません。
-    cause:
-      type: document
+  - id: F009
+    severity: note
+    rule: vp-ops-release-readiness
+    line: 5
+    anchor: "status: ready"
+    quote: "status: ready"
+    message: 参照する本部売上登録APIは `draft` で未決事項があるため、合意の結果が出た時点で本部売上受付の注釈を照合し直すとよいです。
+    message_ja: 参照する本部売上登録APIは `draft` で未決事項があるため、合意の結果が出た時点で本部売上受付の注釈を照合し直すとよいです。
 previous_findings:
-  shown: 1
-  restated: 0
+  shown: 5
+  restated: 4
   dropped: 0
-done_criteria:
-  satisfied: 3
-  total: 3
-  detail_ref: specdojo:bdd-sample-grade-criteria

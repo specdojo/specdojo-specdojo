@@ -4,11 +4,11 @@ document: specdojo:kinuya-accounting-bes-advisor-report-sent-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/kinuya-accounting-bes-advisor-report-sent-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 85
-graded_at: "2026-12-24T16:55:42.216Z"
+graded_at: "2026-12-25T01:47:31.765Z"
 graded_by: sonnet-review-executor
-content_hash: 46f10cda720fd14adbec56aaebf7c2090a02f24dcb3b793869a89bc907c0b187
+content_hash: 116a2a0ccd703483b022e444f59a62f41dffaee4abfff465f0d3c7db5e239236
 source_hashes:
   rulebook: 82a8f1d7c3de19f88c334e3556ab2d8bf14d564237ec18ae4b7b878140842e24
 categories:
@@ -53,11 +53,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -105,8 +105,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 8
+  major: 0
+  minor: 11
   note: 0
 findings:
   - id: F001
@@ -116,7 +116,7 @@ findings:
     anchor: >-
       確認資料を作ったことと、後継の税理士が受け取れる状態になったことを混同しないため、店主が月次の確認資料を後継の税理士へ渡した事実を定義する。この定義で、成功基準の「翌月 10
       日までに渡した」をいつの事実で判定するかを決められれば利用できる。
-    quote: 成功基準の「翌月 10 日までに渡した」をいつの事実で判定するか
+    quote: 成功基準の「翌月 10 日までに渡した」
     message: 「翌月 10 日までに渡した」の根拠である成功基準と受入条件の SC-04 への参照がなく、対象となる月（1〜3 月分）と判定方法を上位根拠で確かめられないため、参照を付けてください。
     message_ja: 「翌月 10 日までに渡した」の根拠である成功基準と受入条件の SC-04 への参照がなく、対象となる月（1〜3 月分）と判定方法を上位根拠で確かめられないため、参照を付けてください。
   - id: F002
@@ -124,74 +124,105 @@ findings:
     rule: vp-po-decision-readiness
     line: 13
     anchor: 業務定義は店主が承認し、後継の税理士が渡し方に合意する。2027 年 1 月分を渡す前に、受入確認記録へ承認日と合意を残す。
-    quote: 後継の税理士が渡し方に合意する。2027 年 1 月分を渡す前に
+    quote: 後継の税理士が渡し方に合意する
     message: 後継の税理士の合意が得られない場合の扱いと、未決事項の有無・確認時期を明記すると、保留や差し戻しの判断ができます。
     message_ja: 後継の税理士の合意が得られない場合の扱いと、未決事項の有無・確認時期を明記すると、保留や差し戻しの判断ができます。
   - id: F003
-    severity: major
+    severity: minor
     rule: vp-ba-requirements-completeness
-    line: 27
-    anchor: "- 対象月の取り込みが照合済みで、つけ残高の照合が一致か不一致の結果を返した（[[specdojo:kinuya-accounting-br-receivable-check-sample|つけ残高の照合]]）。"
-    quote: 対象月の取り込みが照合済みで、つけ残高の照合が一致か不一致の結果を返した
-    message: 同じ対象月の確認資料を渡した後の再照合や知らせ直しが発生に当たらないこと（BPS の T-01 の開始条件）が発生条件にないため、二重に数えたり後の日付で期限を判定したりしないよう、不成立条件に加えてください。
-    message_ja: 同じ対象月の確認資料を渡した後の再照合や知らせ直しが発生に当たらないこと（BPS の T-01 の開始条件）が発生条件にないため、二重に数えたり後の日付で期限を判定したりしないよう、不成立条件に加えてください。
+    line: 28
+    anchor: >-
+      - 発生しない条件:
+      対象なしの月、照合が判定しなかった場合、共有フォルダに置けなかった場合、同じ対象月の確認資料を渡した後に再び照合した場合（渡した後の再照合では、[[specdojo:kinuya-accounting-bps-advisor-report-sample|税理士への月次の確認資料]]
+      の `T-01` を起動しない）。不一致の原因は店主が調べ、直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ、開始残高なら移行計画の入れ直しへ委ねる。
+    quote: 同じ対象月の確認資料を渡した後に再び照合した場合
+    message: 不成立条件は渡した後の再照合だけを扱うため、再照合を伴わずに同じ対象月の資料を置き直して知らせ直した場合も発生に数えないことを明記してください。
+    message_ja: 不成立条件は渡した後の再照合だけを扱うため、再照合を伴わずに同じ対象月の資料を置き直して知らせ直した場合も発生に数えないことを明記してください。
   - id: F004
+    severity: minor
+    rule: vp-ba-stakeholder-clarity
+    line: 23
+    anchor: "| 人       | 後継の税理士 | 店主                 | 後継の税理士が月ごとの資料を求め、店主が置いて知らせる |"
+    quote: 後継の税理士が月ごとの資料を求め
+    message: 後継の税理士の「求め」が月ごとの個別の依頼か継続的な取り決めかが分からず、依頼がなければ発生しないと誤読しうるため、毎月の依頼は不要で取り込みの照合を起点に店主が渡すことが分かる記述にしてください。
+    message_ja: 後継の税理士の「求め」が月ごとの個別の依頼か継続的な取り決めかが分からず、依頼がなければ発生しないと誤読しうるため、毎月の依頼は不要で取り込みの照合を起点に店主が渡すことが分かる記述にしてください。
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 28
-    anchor: "- 発生しない条件: 対象なしの月、照合が判定しなかった場合、共有フォルダに置けなかった場合。不一致の原因は店主が調べ、直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ、開始残高なら移行計画の入れ直しへ委ねる。"
-    quote: 不一致の原因は店主が調べ、直しは
+    anchor: >-
+      - 発生しない条件:
+      対象なしの月、照合が判定しなかった場合、共有フォルダに置けなかった場合、同じ対象月の確認資料を渡した後に再び照合した場合（渡した後の再照合では、[[specdojo:kinuya-accounting-bps-advisor-report-sample|税理士への月次の確認資料]]
+      の `T-01` を起動しない）。不一致の原因は店主が調べ、直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ、開始残高なら移行計画の入れ直しへ委ねる。
+    quote: 直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ
     message: 不一致の原因調査と直し先の振り分けは発生の判定に寄与せず、BPS の対象外と出力の記述の再掲なので、削るか BPS への参照に置き換えてください。
     message_ja: 不一致の原因調査と直し先の振り分けは発生の判定に寄与せず、BPS の対象外と出力の記述の再掲なので、削るか BPS への参照に置き換えてください。
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 28
+    anchor: >-
+      - 発生しない条件:
+      対象なしの月、照合が判定しなかった場合、共有フォルダに置けなかった場合、同じ対象月の確認資料を渡した後に再び照合した場合（渡した後の再照合では、[[specdojo:kinuya-accounting-bps-advisor-report-sample|税理士への月次の確認資料]]
+      の `T-01` を起動しない）。不一致の原因は店主が調べ、直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ、開始残高なら移行計画の入れ直しへ委ねる。
+    quote: 渡した後の再照合では、
+    message: 括弧内の「渡した後の再照合では T-01 を起動しない」は直前の不成立条件の言い直しなので、括弧内は BPS の T-01 への参照だけにしてください。
+    message_ja: 括弧内の「渡した後の再照合では T-01 を起動しない」は直前の不成立条件の言い直しなので、括弧内は BPS の T-01 への参照だけにしてください。
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 27
     anchor: "- 対象月の取り込みが照合済みで、つけ残高の照合が一致か不一致の結果を返した（[[specdojo:kinuya-accounting-br-receivable-check-sample|つけ残高の照合]]）。"
-    quote: 対象月の取り込みが照合済みで、つけ残高の照合が一致か不一致の結果を返した
+    quote: つけ残高の照合が一致か不一致の結果を返した
     message: 不一致で渡す場合、置いただけで未通知の場合、知らせ直しなど境界の場面について、発生の有無と回数を示す確認例の表を加えてください。
     message_ja: 不一致で渡す場合、置いただけで未通知の場合、知らせ直しなど境界の場面について、発生の有無と回数を示す確認例の表を加えてください。
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 9
     anchor: 店主が、一つの対象月の月次の確認資料を共有フォルダに置き、後継の税理士へ知らせた。一回の発生は、一つの対象月の資料を一度知らせたことである。
-    quote: 一回の発生は、一つの対象月の資料を一度知らせたことである
+    quote: 一つの対象月の月次の確認資料を共有フォルダに置き
     message: BPS では対象なしの月や直しのファイルが後の月の資料に載るため、資料の「対象月」がどの月を指し、他の月を含む場合に期限をどう数えるかを明記してください。
     message_ja: BPS では対象なしの月や直しのファイルが後の月の資料に載るため、資料の「対象月」がどの月を指し、他の月を含む場合に期限をどう数えるかを明記してください。
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
     line: 39
     anchor: >-
       ファイルの識別で [[specdojo:kinuya-accounting-bes-import-reconciled-sample|月次の取り込みを照合した]]
       と相関する。顧客名と顧客ごとのつけ残高は含めない。物理的な形式はデータモデル（`dm-accounting`、未作成）で定める。
-    quote: 物理的な形式はデータモデル（`dm-accounting`、未作成）で定める。
+    quote: 物理的な形式はデータモデル
     message: 未作成の一覧・データモデルについて、未照合が定義の利用へ与える影響、確定までの当面の扱い、確定時に見直す境界・条件・データを明記してください。rulebook第5章が求める未決事項の扱いを確認できません。
     message_ja: 未作成の一覧・データモデルについて、未照合が定義の利用へ与える影響、確定までの当面の扱い、確定時に見直す境界・条件・データを明記してください。rulebook第5章が求める未決事項の扱いを確認できません。
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-ux-readability
     line: 28
-    anchor: "- 発生しない条件: 対象なしの月、照合が判定しなかった場合、共有フォルダに置けなかった場合。不一致の原因は店主が調べ、直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ、開始残高なら移行計画の入れ直しへ委ねる。"
-    quote: 共有フォルダに置けなかった場合。不一致の原因は店主が調べ
+    anchor: >-
+      - 発生しない条件:
+      対象なしの月、照合が判定しなかった場合、共有フォルダに置けなかった場合、同じ対象月の確認資料を渡した後に再び照合した場合（渡した後の再照合では、[[specdojo:kinuya-accounting-bps-advisor-report-sample|税理士への月次の確認資料]]
+      の `T-01` を起動しない）。不一致の原因は店主が調べ、直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ、開始残高なら移行計画の入れ直しへ委ねる。
+    quote: 不一致の原因は店主が調べ
     message: 発生しない条件の直後に不一致の直し方が続き、不一致なら発生しないと誤読しうるため、不一致でも発生することが分かるように分けて書いてください。
     message_ja: 発生しない条件の直後に不一致の直し方が続き、不一致なら発生しないと誤読しうるため、不一致でも発生することが分かるように分けて書いてください。
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-ux-language-consistency
     line: 28
-    anchor: "- 発生しない条件: 対象なしの月、照合が判定しなかった場合、共有フォルダに置けなかった場合。不一致の原因は店主が調べ、直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ、開始残高なら移行計画の入れ直しへ委ねる。"
-    quote: 対象なしの月、照合が判定しなかった場合
+    anchor: >-
+      - 発生しない条件:
+      対象なしの月、照合が判定しなかった場合、共有フォルダに置けなかった場合、同じ対象月の確認資料を渡した後に再び照合した場合（渡した後の再照合では、[[specdojo:kinuya-accounting-bps-advisor-report-sample|税理士への月次の確認資料]]
+      の `T-01` を起動しない）。不一致の原因は店主が調べ、直しは、月次の仕訳なら月次の仕訳ファイルの作成の訂正へ、開始残高なら移行計画の入れ直しへ委ねる。
+    quote: 照合が判定しなかった場合
     message: 「照合が判定しなかった場合」は取り込みの照合とつけ残高の照合のどちらか紛れるため、「つけ残高の照合が判定しなかった場合」と明記してください。
     message_ja: 「照合が判定しなかった場合」は取り込みの照合とつけ残高の照合のどちらか紛れるため、「つけ残高の照合が判定しなかった場合」と明記してください。
 previous_findings:
-  shown: 4
-  restated: 2
+  shown: 9
+  restated: 8
   dropped: 0
 size_metrics:
-  characters: 1126
-  previous_characters: 1102
-  growth_ratio: 1.02
+  characters: 1246
+  previous_characters: 1126
+  growth_ratio: 1.11
   operations_characters: 0
   operations_ratio: 0

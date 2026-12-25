@@ -2,21 +2,15 @@
 version: 1
 document: specdojo:ifx-msg-sample
 path: ../specdojo-cli/docs/ja/specdojo/samples/ifx-msg-sample.yaml
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 88
-graded_at: "2026-12-24T15:49:19.705Z"
+verdict: pass
+score: 92
+graded_at: "2026-12-25T01:47:29.626Z"
 graded_by: sonnet-review-executor
-content_hash: f8011907072e1b8f1b89574221c0c33d742d048fa6aac18514df3f7ae9929ff9
+content_hash: 83432beba21ae4236cc0bdce97ab501e9e4e4386d40e98f74da01848e84ee00c
 source_hashes:
-  catalog-entry: 906852748f2fe311a8c1c61afd03f25fad82338a8f7c4c191f45e185e1db125a
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 63e15143581ba5a626d6bcfe6e0eec8f8963e5e91ee7cf6b64eb4261e7d61e58
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -26,16 +20,16 @@ categories:
     score: 100
   business:
     score: 100
-  consistency:
-    score: 63
   architecture:
     score: 92
   usability:
     score: 100
   implementation:
-    score: 63
+    score: 75
   quality:
-    score: 88
+    score: 92
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -61,9 +55,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -77,24 +68,21 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-dev-testability:
-    level: 4
-    score: 100
-  vp-qe-done-criteria:
     level: 4
     score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
-  vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
@@ -112,30 +100,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 2
-    score: 50
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 5
+  major: 0
+  minor: 6
   note: 0
 findings:
   - id: F001
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 103
-    anchor: "description: 商品ID（業務データ辞書の `product_id`。例 PRD-001）"
-    quote: 商品ID（業務データ辞書の `product_id`
-    message: >-
-      同じ本部向けの `specdojo:ifx-api-sample` は商品を `product_code`（4〜13桁の数字）で識別するのに本書は店舗の `product_id`（`PRD-001`
-      形式）だけを送り、本部が対応付けられるか読めないため、`product_code` を併せて送るか、本部が `product_id` と対応付ける前提を記す。
-    message_ja: >-
-      同じ本部向けの `specdojo:ifx-api-sample` は商品を `product_code`（4〜13桁の数字）で識別するのに本書は店舗の `product_id`（`PRD-001`
-      形式）だけを送り、本部が対応付けられるか読めないため、`product_code` を併せて送るか、本部が `product_id` と対応付ける前提を記す。
-    cause:
-      type: document
-  - id: F002
     severity: minor
     rule: vp-arc-technical-constraints
     line: 35
@@ -143,9 +114,7 @@ findings:
     quote: "protocol: mqtt"
     message: at-least-once を宣言しているが、MQTT でそれを成り立たせる QoS が示されていないため、サーバーまたはチャネルの bindings か `info.description` に QoS 1 などの前提を記す。
     message_ja: at-least-once を宣言しているが、MQTT でそれを成り立たせる QoS が示されていないため、サーバーまたはチャネルの bindings か `info.description` に QoS 1 などの前提を記す。
-    cause:
-      type: document
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 13
@@ -157,23 +126,7 @@ findings:
     message_ja: >-
       欠落の扱いがなく、古い `time` のイベントを無視すると `delta` の積算が合わなくなるため、購読者は `current_quantity` を在庫の正として反映し、欠落は次の通知の値で回復する（`delta`
       は積算に使わない）などの扱いを記す。
-    cause:
-      type: document
-  - id: F004
-    severity: major
-    rule: vp-dev-change-impact
-    line: 17
-    anchor: "互換: 発行者は任意の `data` 項目を足すとき `info.version` の MINOR を上げ、購読者は知らない項目を無視する。"
-    quote: 購読者は知らない項目を無視する
-    message: >-
-      任意の `data` 項目の追加を互換ありとし購読者は知らない項目を無視するとしながら、`StockChangedData`（とエンベロープ）が `additionalProperties: false`
-      のため、旧版のスキーマで検証する購読者は追加後のイベントを拒否するので、この制約を外すか `true` にする。
-    message_ja: >-
-      任意の `data` 項目の追加を互換ありとし購読者は知らない項目を無視するとしながら、`StockChangedData`（とエンベロープ）が `additionalProperties: false`
-      のため、旧版のスキーマで検証する購読者は追加後のイベントを拒否するので、この制約を外すか `true` にする。
-    cause:
-      type: document
-  - id: F005
+  - id: F003
     severity: minor
     rule: vp-dev-change-impact
     line: 18
@@ -181,23 +134,19 @@ findings:
     quote: 互換を壊す変更では、発行者が
     message: 互換を壊す変更で版を上げることしかなく、rulebook が求める旧版の併存発行の期間・廃止の通知の合意と `ifx-index` の注記への記録がないため、追記する。
     message_ja: 互換を壊す変更で版を上げることしかなく、rulebook が求める旧版の併存発行の期間・廃止の通知の合意と `ifx-index` の注記への記録がないため、追記する。
-    cause:
-      type: document
-  - id: F006
-    severity: major
+  - id: F004
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 17
-    anchor: "互換: 発行者は任意の `data` 項目を足すとき `info.version` の MINOR を上げ、購読者は知らない項目を無視する。"
-    quote: 購読者は知らない項目を無視する
+    line: 101
+    anchor: "description: 商品ID（業務データ辞書の `product_id`。例 PRD-001）"
+    quote: 商品ID（業務データ辞書の `product_id`。例 PRD-001）
     message: >-
-      「購読者は知らない項目を無視する」という互換の前提と、`data` とエンベロープの `additionalProperties:
-      false`（未知の項目を不正とする）が矛盾し、項目追加時に購読者が正しいイベントを不正と判定するため、どちらかにそろえる。
+      同じ本部向けの `specdojo:ifx-api-sample` は商品を `product_code`（4〜13桁の数字）で識別するのに本書は店舗の `product_id`（`PRD-001`
+      形式）だけを送り、本部が対応付けられるか読めないため、`product_code` を併せて送るか、本部が `product_id` と対応付ける前提を記す。
     message_ja: >-
-      「購読者は知らない項目を無視する」という互換の前提と、`data` とエンベロープの `additionalProperties:
-      false`（未知の項目を不正とする）が矛盾し、項目追加時に購読者が正しいイベントを不正と判定するため、どちらかにそろえる。
-    cause:
-      type: document
-  - id: F007
+      同じ本部向けの `specdojo:ifx-api-sample` は商品を `product_code`（4〜13桁の数字）で識別するのに本書は店舗の `product_id`（`PRD-001`
+      形式）だけを送り、本部が対応付けられるか読めないため、`product_code` を併せて送るか、本部が `product_id` と対応付ける前提を記す。
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 28
@@ -209,20 +158,15 @@ findings:
     message_ja: >-
       `based_on` の `specdojo:ifx-index-sample` にはこの連携の行がなく、rulebook の「1 連携は `ifx-index` の 1
       行に対応」と合わないため、ifx-index-sample に在庫変更通知の行を足すか、rulebook に sample の例外として未掲載を許す旨を記す。
-    cause:
-      type: document
-  - id: F008
-    severity: major
-    rule: vp-qe-config-validity
-    line: 3
-    anchor: "# _ASSUMPTION_: 駄菓子屋きぬやの店舗端末が在庫の変化を本部へ通知する学習用の例。"
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 13
+    anchor: 購読者は `source` と `id` の組で重複を捨て、同じ `data.product_id` で `time` が古いイベントは無視する。
+    quote: 購読者は `source` と `id` の組で重複を捨て
+    message: rulebook は購読者がこのファイルだけで重複・順序・欠落を判断して処理できることを最小十分としているが、完成例の本書は重複と順序の扱いしか示していないため、欠落の判断と回復の扱いを足す。
+    message_ja: rulebook は購読者がこのファイルだけで重複・順序・欠落を判断して処理できることを最小十分としているが、完成例の本書は重複と順序の扱いしか示していないため、欠落の判断と回復の扱いを足す。
 previous_findings:
-  shown: 1
-  restated: 1
+  shown: 7
+  restated: 5
   dropped: 0
-done_criteria:
-  satisfied: 3
-  total: 3
-  detail_ref: specdojo:ifx-msg-sample-grade-criteria

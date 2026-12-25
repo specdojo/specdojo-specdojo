@@ -55,26 +55,29 @@ specdojo:
 
 ### 5.1. 実施内容
 
-- `cli:src/dashboard/dashboard.ts`: 「Grade」の章で、`target` が `kata` で、いまの文書の `status` が `deprecated` の結果を、集計の前に外す。verdict 別件数・要再確認・点の低い 5 件・全体の表のどれにも入らない。
+- `cli:src/dashboard/dashboard.ts`: 「Grade」の章で、型の置き場にあり、いまの `status` が `deprecated` の文書の結果を、記録の `target` に関係なく集計の前に外す（2 回目で、`target` が `kata` のものだけを外す形から改めた）。verdict 別件数・要再確認・点の低い 5 件・全体の表のどれにも入らない。
 - 外した件数を 1 行で示し、0 件なら出さない（`cli:src/dashboard/messages/ja.ts`・`en.ts`）。残る結果が 0 件のときは、「ありません」の代わりにこの行を出す。
 - `cli:src/grade/target-discovery.ts`: 判定の `isDeprecatedDocument` を公開し、ダッシュボードから使う。文書が見つからないか、メタ情報を読めない結果は、これまでどおり集計に残る。
-- 保存済みの結果は読むだけで、成果物の集計は変えていない。
+- `cli:src/grade/targets.ts`: 型の置き場（`rulebooks`・`recipes`・`samples`・`templates`）かどうかの判定を、既存の処理から `gradeKataDirectory` として切り出し、`grade` とダッシュボードで共用する。
+- 保存済みの結果は読むだけで、型の置き場の外にある成果物（非推奨のガイド・標準を含む）の集計は変えていない。
 - コマンドリファレンス（成果物と計画）の「build --only dashboard」を日英とも合わせた。`index stale-translations` は stale 0 件（467 件すべて fresh）。
 
 ### 5.2. テスト
 
 `cli:tests/src/dashboard/dashboard-locale.test.ts` に 4 件を足した。直す前は 3 件が落ち（残る 1 件は、非推奨の成果物と文書が見つからない型の扱いが変わらないことの確かめで、直す前から通る）、直した後は 4 件とも通った。ダッシュボード・型の選び方・文の表の単体テストも通った。
 
+2 回目は、4 つの置き場にある `target` が `deliverable` の非推奨の型が外れることのテストを 1 件足し、直す前に落ちて直した後に通った。型の置き場の外の非推奨の成果物が残ることのテストには、`docs/ja/specdojo/guides/` のガイドを足した（直す前から通る）。`tests/src/dashboard` と `tests/src/grade` は 538 件すべて通った。
+
 ### 5.3. 残課題
 
-- prj-0001 の実物の採点の結果では、直した版のダッシュボードを作って確かめていない（executor の環境で、開発版の実行に承認が要ったため）。統合の後に `build --only dashboard --project prj-0001` を流し、`atc-index-sample`・`atc-sample`・`imp-test-sample` が「Grade」の章に出ないことと、外した件数の行を確かめる。
+- prj-0001 の実物の採点の結果では、直した版のダッシュボードを作って確かめていない（executor の環境で、開発版の実行に承認が要ったため）。統合の後に `build --only dashboard --project prj-0001` を流し、`atc-index-sample`・`atc-sample`・`imp-test-sample` が「Grade」の章に出ないことと、外した件数の行を確かめる。採点の結果の `path` と文書の `status` を検索で突き合わせた見込みは 43 件（`target` が `kata` と `deliverable` の合計）。
 - `docs:build` は、統合の後にオーケストレーターが確かめる。
 
 ### 5.4. CHANGELOG に書く事項
 
 区分は「変更」とする。
 
-- ダッシュボードの「Grade」の集計（verdict 別件数・要再確認・点の低い 5 件・全体の表）から、非推奨（`status: deprecated`）の型の結果を外し、外した件数だけを表示するようにしました。保存済みの採点の結果は変わりません（PJR-R5G2）。
+- ダッシュボードの「Grade」の集計（verdict 別件数・要再確認・点の低い 5 件・全体の表）から、非推奨（`status: deprecated`）の型の結果を、採点の `target` に関係なく外し、外した件数だけを表示するようにしました。保存済みの採点の結果は変わりません（PJR-R5G2）。
 
 ## 6. 関連ドキュメント
 

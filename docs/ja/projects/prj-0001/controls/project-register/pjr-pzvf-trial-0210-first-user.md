@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pzvf-trial-0210-first-user
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:18:57Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T15:57:32Z"
+  conclusion: 0.21.0 の通しで食い違い 17 件（重さ中 5 件）を挙げた。進めなくなるものは無い。直すかは indie が決める
   derived_from:
     - PJR-NGHM
   commit_type: docs

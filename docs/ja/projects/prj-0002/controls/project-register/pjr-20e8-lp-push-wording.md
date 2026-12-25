@@ -38,14 +38,23 @@ LP の始め方にある「オーケストレーターは…git push や破壊�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                    | 担当                  | 状態 | メモ                                  |
+| --- | ------------------------------------------------------- | --------------------- | ---- | ------------------------------------- |
+| 1   | 0.20.0 の動きと照らして日英の文を作り、利用者に確かめる | specdojo-orchestrator | done | 2026-12-25 に利用者が日英とも承認した |
+| 2   | LP の文と `CHANGELOG.md` を直し、検査と表示を確かめる   | specdojo-orchestrator | done | 利用者の指定で orchestrator が直した  |
+| 3   | 利用者の承認を得て公開し、表示を確かめる                | specdojo-orchestrator | open | -                                     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+利用者の指定で orchestrator が直した（2026-12-25、specdojo-lp の `feature/push-wording`）。
+
+- 日本語: 「オーケストレーターは、状態を変える操作を承認を得てから実行します。push は決まった範囲のブランチに限り、main への push や破壊的な操作は行いません。」
+- 英語: "The orchestrator executes operations that change state only after obtaining approval. It pushes only to a defined set of branches, and does not push to main or perform destructive operations."
+- 0.20.0 の公開文書（オーケストレーター運用ガイド、Git ブランチ標準、コマンドリファレンス）と照らし、矛盾がないことを確かめた。登録簿の同期の push は専用ブランチに限られ、「決まった範囲」に含まれるため、個別には書いていない。
+- `format:check`・`lint:md`・`lint:ts`・`typecheck`・`build` が通った。orchestrator が直したため、親の検証の代わりに手元で流した。
+- 公開中の HTML との違いは日英の 1 文ずつだけで、同じ説明はほかに残っていない。幅 1280px と 320px で崩れはない。
+- `CHANGELOG.md` の `Unreleased` に 1 行書き、公開済みの行を 2026-12-25 の節へ移した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0002:pjr-z6nm-lp-english-version]]: 公開の前の確かめで、このずれを見つけた項目

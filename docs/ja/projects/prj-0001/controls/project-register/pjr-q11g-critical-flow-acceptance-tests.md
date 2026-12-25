@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-q11g-critical-flow-acceptance-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:24:08Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T18:58:52Z"
+  conclusion: 重要フローの受入条件（競合の後の再開・同時の claim・同時の再開）を直接確かめる統合テスト 5 件を足した（cli の feature/night-1226-code）
   derived_from:
     - PJR-Y2X4
   commit_type: test

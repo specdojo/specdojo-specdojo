@@ -1,0 +1,22 @@
+記録が読めずに週報を作らず停止したとき、今の `job-weekly-report` では job run が失敗として残るとは限りません。壊れた記録を置いた使い捨てのリポジトリで、代役の agent を使って 5 通りの止まり方を試しました。どの場合も報告は作られませんでした。
+
+| 止まり方 | job run の状態 | 記録を直した後の同じ週の再実行 |
+| --- | --- | --- |
+| 異常終了、result の未記入、executor が `incomplete` と報告 | `failed` | できる |
+| result に理由を書いて正常終了、executor が `complete` と報告 | `noop`(終了コード 0、リポジトリに記録なし) | 作成済み扱いになり、報告は作られない |
+
+**変更したファイル**
+- `cli:tests/src/exec/job-unreadable-records.integration.test.ts`: 上の 5 通りを確かめる結合テストを追加しました(5 件成功)。
+- `cli:docs/ja/product/010-business-specs/040-user-interface-model/bds-progress-report.md`: 「記録欠落時の停止」と、それを参照する記述を結果に合わせました。
+- `cli:docs/ja/product/040-system-design/sysd-job-execution.md`: 検証先の表に、このテストを追加しました。
+- PJR-733J の個票: 試行の結果、Job の定義の変更案、残ることを書きました。
+
+**残ること**
+- **変更案の適用:** Job の定義は保護された設定なので、書き換えていません。適用には利用者の承認が必要です。
+- **実際の AI Agent での確認:** 指示どおり `incomplete` と報告するかは未確認です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"記録が読めず週報を作らずに停止したとき、job run が失敗として残るかは止まり方で分かれることを試行で確かめた。異常終了・result 未記入・`incomplete` の報告は `failed` で再実行でき、result を埋めた正常終了と `complete` の報告は `noop` になって同じ週を再実行できない。結合テスト 5 件を追加し、設計 2 件と個票を結果に合わせ、Job の定義の変更案を個票に書いた。","handoff":["保護された設定の変更案（未適用）: `docs/ja/projects/prj-0001/jobs/job-weekly-report.yaml` の `task` に `agent.executor: sonnet-executor` と `agent.reporter: gemma26-reporter` を加える。`description` には「元にする記録に読めないものがあれば週報を作らず、executor の報告の `completion_status` を `incomplete` とし、読めなかった記録のパスを `final_message` と `handoff` に書く」という指示を加える。全文は PJR-733J の個票の「Job の定義の直し方の案」にある。利用者の承認を得て、PJR-3TMC で定期起動を有効にする前に適用する。","agent の指名は exec-defaults の medium の割り当てに合わせた仮定であり、適用する人が選び直してよい。指名の無い今の定義は、dry-run で翻訳専用の `gemma26-translator` を選んだ。","変更案の適用後に、壊れた記録を置いた使い捨てのリポジトリで実際の AI Agent を 1 回流し、`incomplete` と報告して job run が `failed` になることを人が確かめる。","agent が指示に反して `complete` と報告すると、変更案の適用後も `noop` になり、同じ週を再実行できない。PJR-68Y6 の判断で `noop` の週も対象に含めて検討する。","統合前の review を宣言しても、`noop` は review の前に終わるため検出できない。PJR-3W9E の判断材料にする。"],"validations":[{"command":"npm --prefix ../cli run test:integration -- tests/src/exec/job-unreadable-records.integration.test.ts","status":"passed","summary":"完了条件の試行として、追加した結合テストだけを実行し、5 件すべて成功した"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-733j-weekly-report-unreadable-records.md ../cli/docs/ja/product/010-business-specs/040-user-interface-model/bds-progress-report.md ../cli/docs/ja/product/040-system-design/sysd-job-execution.md ../cli/tests/src/exec/job-unreadable-records.integration.test.ts","status":"passed","summary":"変更した 4 ファイルを整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-733j-weekly-report-unreadable-records.md","status":"passed","summary":"個票に指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーなし。未作成の文書とサンプルの宣言についての警告だけが出た"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"プロジェクトリポジトリの package.json に validate:history-links script が無い"},{"command":"変更案を適用した job-weekly-report を、壊れた記録を置いた使い捨てのリポジトリで実際の AI Agent で実行する","status":"requires_human","summary":"実際の agent が `incomplete` と報告し、job run が `failed` で残ることを確かめる。保護された設定への変更案の適用と、agent の利用枠が要る"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

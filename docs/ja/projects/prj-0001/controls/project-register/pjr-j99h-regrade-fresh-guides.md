@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -92,15 +92,100 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                                |
+| --- | -------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 40 件を実装・schema・配布の原本・正本の文書と照らした                               |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 8 文書の日英を直した。文書だけの変更で、テストの追加はない                          |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 全件のテストは親の検証、`docs:build` と採点は統合の後にオーケストレーターが確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+8 文書の日英 16 ファイル（`cli` の `docs/ja/specdojo/`・`docs/en/specdojo/`）を直した。文書の `status`・実装・テスト・保護された設定・`CHANGELOG.md` は変えていない。
+
+### 5.1. 指摘ごとの判定
+
+| 文書                                | 指摘 | 判定           | 対応                                                                                                                                                             |
+| ----------------------------------- | ---- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command-reference-setup.md`        | F002 | 外れる         | 直さない。4 か所の内容は一致し、食い違いも操作を誤るおそれもない                                                                                                 |
+| `command-reference-setup.md`        | F008 | 当たる         | `doctor` の説明を、確認項目・条件・判定の表と箇条書きに分けた。実装にあって漏れていた `config`・`agent settings`・`node-pty` を足した                            |
+| `coordinator-orchestrator-guide.md` | F003 | 当たる         | `prj-0000` の配置を残作業から外した                                                                                                                              |
+| `coordinator-orchestrator-guide.md` | F008 | 一部だけ当たる | 分割の提案のため直さない（「判断が要るもの」）                                                                                                                   |
+| `coordinator-orchestrator-guide.md` | F011 | 一部だけ当たる | 残作業と移行手順を直した。正本との重複は食い違いがなく直さない                                                                                                   |
+| `coordinator-orchestrator-guide.md` | F012 | 当たる         | 移行先の設定に、`manages` の全 project の別名の宣言を足した                                                                                                      |
+| `exec-config-guide.md`              | F001 | 当たる         | 例の member に `capabilities` を足した                                                                                                                           |
+| `exec-config-guide.md`              | F002 | 当たる         | 配る skill を 6 つにし、`specdojo-joining` を足した                                                                                                              |
+| `exec-config-guide.md`              | F009 | 一部だけ当たる | 分割の提案のため直さない（「判断が要るもの」）                                                                                                                   |
+| `exec-config-guide.md`              | F010 | 当たる         | 例の member に `model` を足した                                                                                                                                  |
+| `exec-config-guide.md`              | F011 | 当たる         | codex の例に `model` を足し、説明を合わせた                                                                                                                      |
+| `exec-config-guide.md`              | F012 | 当たる         | F001・F010・F011 の直しで満たした                                                                                                                                |
+| `exec-config-guide.md`              | F013 | 当たる         | 例を実体の `sol-executor` と、別名の `codex-expert-executor` にした                                                                                              |
+| `exec-config-guide.md`              | F014 | 当たる         | F002 と同じ                                                                                                                                                      |
+| `exec-operation-guide.md`           | F004 | 外れる         | 直さない。言い直しに食い違いがなく、参照もある                                                                                                                   |
+| `exec-operation-guide.md`           | F008 | 一部だけ当たる | 分割の提案のため直さない（「判断が要るもの」）                                                                                                                   |
+| `exec-operation-guide.md`           | F010 | 当たる         | F011・F012 のほか、`--target` の件数の例外（`cross-deliverable-check`）と、個票の「完了条件」の章への参照を直した。食い違いが 1 件残る（「判断が要るもの」の 6） |
+| `exec-operation-guide.md`           | F011 | 当たる         | 先行の close か `--post-review` が要ること、finalize は列に入れないことを書き、列の例を足した                                                                    |
+| `exec-operation-guide.md`           | F012 | 当たる         | schedule のタスクと register の項目で使うコマンドを分けて書いた                                                                                                  |
+| `exec-operation-guide.md`           | F016 | 当たる         | 使える条件・停止する場合・動作に分けた。未完了として止めた run も対象になることを実装に合わせた                                                                  |
+| `exec-operation-guide.md`           | F017 | 当たる         | 利用者がすることと runner の検査に分けた。条件は落としていない                                                                                                   |
+| `multi-repository-guide.md`         | F006 | 当たる         | 記録と確認の時期を、runner が統合する場合と手で統合する場合に分けた                                                                                              |
+| `multi-repository-guide.md`         | F007 | 当たる         | commit が表示されないときの扱いを、統合の方法ごとに分けた                                                                                                        |
+| `plan-result-lifecycle-guide.md`    | F003 | 当たる         | `repos` の成果物の `targets` は `<repo>:<path>` と書いた                                                                                                         |
+| `plan-result-lifecycle-guide.md`    | F004 | 外れる         | 直さない。表と小節に食い違いがなく、小節は移すときの読み替えに要る                                                                                               |
+| `plan-result-lifecycle-guide.md`    | F006 | 一部だけ当たる | 分割の提案のため直さない（「判断が要るもの」）                                                                                                                   |
+| `plan-result-lifecycle-guide.md`    | F007 | 当たる         | F003 と同じ                                                                                                                                                      |
+| `plan-result-lifecycle-guide.md`    | F008 | 当たる         | F003 と同じ                                                                                                                                                      |
+| `plan-result-lifecycle-guide.md`    | F012 | 一部だけ当たる | 章を移す提案のため直さない（「判断が要るもの」）                                                                                                                 |
+| `quick-start-guide.md`              | F007 | 当たる         | dry-run で確かめられるのは予定のコマンドと直し、抽出される todo の確かめ方を足した                                                                               |
+| `quick-start-guide.md`              | F008 | 当たる         | F007・F011・F012・F013 の直しで満たした                                                                                                                          |
+| `quick-start-guide.md`              | F011 | 当たる         | `register close` が止まる条件を「作業内容」の表に限り、ほかの章は警告だけと直した                                                                                |
+| `quick-start-guide.md`              | F012 | 当たる         | issue の個票の章名を型に合わせた                                                                                                                                 |
+| `quick-start-guide.md`              | F013 | 当たる         | 2 つのファイルを初期構成の図から外し、`init --exec` で加わると書いた                                                                                             |
+| `quick-start-guide.md`              | F019 | 当たる         | 最小の Job と検証の手順、2 つのガイドへの参照を足した                                                                                                            |
+| `specdojo-overview-guide.md`        | F001 | 当たる         | `build --only dashboard` に直した                                                                                                                                |
+| `specdojo-overview-guide.md`        | F002 | 当たる         | `build --only schedule --track <track>` に直した                                                                                                                 |
+| `specdojo-overview-guide.md`        | F004 | 外れる         | 直さない。3 か所の説明に食い違いがない                                                                                                                           |
+| `specdojo-overview-guide.md`        | F008 | 一部だけ当たる | 正本との一致と一覧からの到達は F001・F002・F009 で直した。同じ説明の重複は F004 と同じ理由で直さない                                                             |
+| `specdojo-overview-guide.md`        | F009 | 当たる         | 5 文書を目的別の一覧に足した                                                                                                                                     |
+
+### 5.2. 判断が要るもの
+
+1. `coordinator-orchestrator-guide.md` の F008（`orchestrator attach` の分割）
+   - 案 A: 別のガイドへ分け、参照と `based_on` を直す。案 B: 今のまま置く。
+   - お勧めは A。統括を置かない project の利用者も使うため。
+2. `exec-config-guide.md` の F009（検証結果の判定・未完了の停止・再開、権限とガードの分割）
+   - 案 A: 判定・停止・再開だけを専用の参照文書へ分ける。案 B: 権限とガードも分ける。案 C: 今のまま置く。
+   - お勧めは A。block の調査で参照する規則だけを先に分け、影響する参照を抑えるため。
+3. `exec-operation-guide.md` の F008（approach と kata を使う手順の分割）
+   - 案 A: 別のガイドへ分ける。案 B: 今のまま置く。
+   - お勧めは A。実行と復旧とは読む時点が違うため。
+4. `plan-result-lifecycle-guide.md` の F006（記録の移行の分割）
+   - 案 A: 移行のガイドへ分ける。案 B: 今のまま置く。
+   - お勧めは A。版を上げるときにだけ読む内容のため。
+5. `plan-result-lifecycle-guide.md` の F012（移行の手順の章の位置）
+   - 案 A: 4 の分割で合わせて解く。案 B: 同じ文書の末尾の章へ移す。
+   - お勧めは A。4 を見送るなら B。
+6. `exec-operation-guide.md` の「register実行の再開」で見つけた、指摘にない食い違い
+   - hook が変更を戻して統合段で止まった register の run を、本文は `--resume-note` で executor から再開するとしている。実装は register の統合段から executor へ戻す指定を拒否し（`src/exec/register-resume.ts`）、同じ章にもそう書いてある。この手順は PJR-6HDC で書かれた。
+   - 案 A: 実装を変え、どのリポジトリも統合していない register の run は、schedule と同じく executor へ戻せるようにする。案 B: 本文を、今の実装でできる戻し方に直す。
+   - お勧めは A。PJR-6HDC の意図に合い、schedule と動きがそろうため。決まるまで本文は変えていない。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Fixed（ドキュメント）
+- 文案: ガイドとリファレンスの、実装と合わない説明を直しました（PJR-J99H）。executor / reporter の名簿の例は、そのまま schema の検証に通ります。`exec queue` で `depends_on` のある項目を続けて流す条件、register の項目に使えるコマンド、`register close` が止まる条件、`routine run --dry-run` で確かめられる内容、`repos` の成果物の `targets` の書き方を、今の動きに合わせました。クイックスタートに最小の Job の例を、概要ガイドの一覧に 5 文書を足しました。
+
+### 5.4. 検証
+
+- `prettier` と `markdownlint`: 変えた 16 ファイルで通った。
+- `index stale-translations --strict`（開発版）: 467 件のうち古い翻訳は 0 件。
+- 例の検証: executor / reporter の名簿の 2 例は `agent-members.schema.yaml`、Job の例は `job.schema.yaml` の検証に通った。
+- 抽出の確かめ方の例（`exec run --register-filter ... --dry-run`）は、この project で動いた。
+- Job の例を routine から実際に流すことと、`exec queue` の例を流すことは、オーケストレーターが close の前に確かめる。どちらも agent を起動するため、executor は実装・schema・コマンドの help との照合だけにした。
+
+### 5.5. 申し送り
+
+- `quick-start-guide.md` の schedule の章に、内部の互換入口の `schedule build` が 3 か所残る。指摘の範囲外のため変えていない。
+- 統括の設定のうち、`prj-0002` 側の設定（PJR-RVZQ）が済んだかは確かめていない。PJR-T9N4 の個票は `open` のまま。
 
 ## 6. 関連ドキュメント
 

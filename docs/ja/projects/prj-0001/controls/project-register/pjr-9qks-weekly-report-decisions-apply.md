@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:03:50Z"
   due_on: "2027-01-05"
+  block_reason: "executor reported incomplete: 週報の 3 つの決定と、記録が読めないときの扱いを設計 3 件に反映し、Job の定義の差分案・`grade-stale` の確認結果・ファイル名をそろえる案を個票に書いた。確認用に置いた仮の週報を executor の権限では消せず、作業ツリーに残っているため incomplete とする。"
   derived_from:
     - PJR-MY8Z
   commit_type: docs

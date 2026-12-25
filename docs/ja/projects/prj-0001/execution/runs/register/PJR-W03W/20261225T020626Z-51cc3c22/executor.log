@@ -1,0 +1,21 @@
+登録簿タスク PJR-W03W の 7 件は、すべて相手の文書で確かめて直しました。見送りはありません。
+
+**直した内容**（変更は `cli` の日本語 14 ファイル・英語 9 ファイル・`docs/en/translated-from.yaml` と、`project` の個票）
+
+- `bdd-sample`: 店舗の売上 ID と `transaction_id` が同じ値だと書き、409 は `status` が無くても受付済みとして扱うと書きました。
+- `cop-sample`: 権限の検証を動作確認の手順と GO3 に加えました。20 分の枠は変えていません。`cop-index-sample` と `mip-index-sample` もそろえました。
+- `kinuya-accounting-br-receivable-check-sample`: 不一致の月は、直しを含むファイルの照合が一致した時点で判定を始めると定義しました。`kinuya-accounting-bps-advisor-report-sample` にも同じ扱いを書き足しました。既存の決まりで足りたため、`_UNDECIDED_` は置いていません。
+- `opr-change-sample`: 当日の夜間バックアップが成功した後に手動で取り、成功と `run_id` を確かめてから適用する順にしました。
+- `pm-communication-plan-sample`: 同行レビュー担当への照合の依頼の行を加えました。
+- `prj-success-criteria-and-acceptance-criteria-sample`: 日次売上一覧と在庫低下一覧を AC-02 に加えました。AC-02 を対象に書くテスト関係の完成例 4 件もそろえました。
+- `sysd-critical-flows`: `CF-U01` を CDFD と照合して照合済みに改め、PJR-Y2X4 を追跡先から外しました。
+
+**検証**: 変えたファイルの整形と lint、`bdd-sample.yaml`（日英）の schema 検査は通りました。古い翻訳は 466 件中 0 件です。全件テスト・`docs:build`・採点は流していません。
+
+**残ったもの**: 作業用の `tmp/w03w-edit.py` は、`rm` が許可されず削除できませんでした。`git status` には出ておらず、commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"採点の指摘 7 件をすべて相手の文書で確かめて直した（見送りなし）。cli の日本語 14 ファイルと英訳 9 ファイル、`docs/en/translated-from.yaml`、個票の作業内容と対応結果を更新した。古い翻訳は 0 件。実装・文書の `status`・保護された設定・`CHANGELOG.md` は変えていない。作業用の `tmp/w03w-edit.py` は `rm` が許可されず残っている。","handoff":["統合の後に、オーケストレーターが `docs:build` と採点で確かめる。","`opr-change-sample` に `_ASSUMPTION_` を 1 つ置いた。P1 の復旧に要る緊急の変更でも、データの形が変わるものは閉店後に適用する、という扱いが完成例として妥当かを採点とあわせて確かめる。","指摘の 7 件に加え、同じ条件を書く完成例もそろえた。GO 条件を持つ `cop-index-sample`・`mip-index-sample`、判定の手順を書く `kinuya-accounting-bps-advisor-report-sample`、AC-02 を対象に書く `trc-requirements-to-tests-sample`・`tsp-index-sample`・`atc-index-sample`・`stc-index-sample`。","受入条件は新しい ID を作らず AC-02 を広げた。多くの完成例が AC-01〜AC-05 を引き継いでいるため。","CHANGELOG の文案は個票の「CHANGELOG に書く事項」に書いた（区分は Changed）。","作業用の `tmp/w03w-edit.py` が project の worktree に残っている。`rm` が許可されず削除できなかった。`git status` には出ず、commit の対象外。"],"commit_bodies":[{"repo":"cli","body":"採点で残った完成例の食い違いを直した。取引 ID と売上 ID の関係と 409 の扱い、権限の動作確認、つけ残高の判定を始める時点、適用前の手動バックアップの順序、同行レビュー担当への照合の依頼、日次売上一覧と在庫低下一覧の受入条件を加え、英訳をそろえた。重要フローの CF-U01 は CDFD と照合し、対象外の追跡先を外した。"},{"repo":"project","body":"PJR-W03W の作業内容と対応結果を記入した。"}],"validations":[{"command":"npx prettier --check ../cli/docs/ja/specdojo/samples/ ../cli/docs/en/specdojo/samples/ ../cli/docs/en/translated-from.yaml ../cli/docs/ja/product/040-system-design/sysd-critical-flows.md","status":"passed","summary":"すべて整形済み"},{"command":"npx markdownlint -c ../cli/.markdownlint.yaml ../cli/docs/ja/specdojo/samples/*-sample.md ../cli/docs/en/specdojo/samples/*-sample.md ../cli/docs/ja/product/040-system-design/sysd-critical-flows.md","status":"passed","summary":"指摘なし"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-w03w-regrade-fix-round3.md","status":"passed","summary":"指摘なし。整形は `npx prettier --write` で済ませた"},{"command":"cd ../cli && npx specdojo index stale-translations","status":"passed","summary":"466 件のうち古い翻訳 0 件"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/bdd.schema.yaml --data docs/ja/specdojo/samples/bdd-sample.yaml","status":"passed","summary":"valid"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/bdd.schema.yaml --data docs/en/specdojo/samples/bdd-sample.yaml","status":"passed","summary":"valid"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"エラーの行は無く、カタログはすべて OK。未作成の文書と、型が宣言していない完成例についての警告がある"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project のリポジトリに script が無い。個票に Markdown リンクが無いことは grep で確かめた","reason":"project の package.json に `validate:history-links` の script が無い（Missing script）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

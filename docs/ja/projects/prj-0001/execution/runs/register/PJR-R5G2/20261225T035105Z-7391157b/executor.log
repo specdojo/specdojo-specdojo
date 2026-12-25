@@ -1,0 +1,22 @@
+2 回目の条件に対応しました。ダッシュボードの「Grade」の集計は、型の置き場にある非推奨の文書の結果を、記録の `target` に関係なく外します。置き場の外にある非推奨の成果物は、今までどおり集計に残ります。
+
+実物の採点の結果では、ダッシュボードを作って確かめていません。開発版の実行に承認が要ったためです。検索での突き合わせでは、外れる見込みは 43 件です。
+
+**変更したファイル**
+- `cli:src/grade/targets.ts`: 型の置き場の判定を、既存の処理から `gradeKataDirectory` として切り出しました。
+- `cli:src/dashboard/dashboard.ts`: `target` での判定をやめ、`gradeKataDirectory` と `isDeprecatedDocument` で外すようにしました。
+- `cli:tests/src/dashboard/dashboard-locale.test.ts`: `target` が `deliverable` の非推奨の型が外れるテストを足しました。直す前に落ち、直した後に通ることを確かめています。非推奨のガイドが残ることの確認も足しました。
+- `cli:docs/ja/specdojo/references/command-reference-deliverables.md` と、その英語版: 説明を新しい動きに合わせました。
+- 個票: 対応結果を更新しました。
+
+**検証結果**
+- ダッシュボードと `grade` のテストは 538 件すべて通りました。
+- 古い翻訳は 0 件です。
+
+`tmp/r5g2-check.ts` は、削除に承認が要ったため残っています。commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"ダッシュボードの「Grade」の集計から、記録の `target` に関係なく、型の置き場（rulebooks・recipes・samples・templates）にある非推奨の文書の結果を外した。置き場の外の非推奨の成果物は集計に残る。置き場の判定は `gradeKataDirectory` として切り出し、`grade` と共用した。変更ファイル: cli:src/grade/targets.ts、cli:src/dashboard/dashboard.ts、cli:tests/src/dashboard/dashboard-locale.test.ts、cli:docs/ja/specdojo/references/command-reference-deliverables.md、cli:docs/en/specdojo/references/command-reference-deliverables.md、個票 pjr-r5g2-dashboard-exclude-deprecated-kata.md。","handoff":["prj-0001 の実物の採点の結果では、直した版のダッシュボードを作って確かめていない（開発版の実行に承認が要ったため）。統合の後に `build --only dashboard --project prj-0001` を流し、`atc-index-sample`・`atc-sample`・`imp-test-sample` が「Grade」の章に出ないことと、外した件数の行を確かめる。検索での突き合わせによる見込みは 43 件（`target` が `kata` と `deliverable` の合計）。","再現するテスト: 2 回目は、`target` が `deliverable` の非推奨の型（4 つの置き場）が外れるテストを足し、直す前に落ちて直した後に通った。置き場の外の非推奨のガイドが残ることの確認も足した（直す前から通る）。","型の置き場は、`grade` が型として扱う rulebooks・recipes・samples・templates の 4 つとした。guides・standards の非推奨の文書は成果物として集計に残る。","CHANGELOG に書く事項は、個票の対応結果の「CHANGELOG に書く事項」に区分「変更」で文案を書いた。`CHANGELOG.md` は変えていない。","`docs:build` は、統合の後にオーケストレーターが確かめる。","確認用に作った `tmp/r5g2-check.ts` は、削除に承認が要ったため project の worktree に残っている（commit の対象外）。不要なので削除してよい。"],"validations":[{"command":"npx vitest run tests/src/dashboard tests/src/grade","status":"passed","summary":"cli で実行。34 ファイル・538 件すべて成功"},{"command":"npx prettier --write src/dashboard/dashboard.ts src/grade/targets.ts tests/src/dashboard/dashboard-locale.test.ts docs/ja/specdojo/references/command-reference-deliverables.md docs/en/specdojo/references/command-reference-deliverables.md","status":"passed","summary":"cli で実行。整形による差分なし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-r5g2-dashboard-exclude-deprecated-kata.md","status":"passed","summary":"整形による差分なし"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-r5g2-dashboard-exclude-deprecated-kata.md","status":"passed","summary":"指摘 0 件"},{"command":"npx specdojo index stale-translations","status":"passed","summary":"cli で実行。467 件すべて fresh、stale 0 件"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0（型の宣言に関する WARN の表示あり）"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行対象の script がない","reason":"project の package.json に `validate:history-links` script がない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

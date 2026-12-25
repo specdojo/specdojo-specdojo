@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hazp-guides-failing-steps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T04:06:03Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T04:27:08Z"
+  conclusion: 再開のコマンド・agent の名簿の例・Quick Start の前提・実行場所の条件を、実装に合わせて直した
   derived_from:
     - PJR-TZA8
   commit_type: docs

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -51,8 +51,33 @@ review 中に対象の文書が変わったことの検出が review の担当�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:src/exec/review-subject.ts`（新規）: 対象の内容のハッシュを取り、開始時と完了の記録の前で比べる。変わっていれば、変わった文書・場所と次の操作を含む理由を返し、result の verdict を `changed-during-review` に書き換える。
+- `cli:src/exec/run/schedule-prepare.ts`・`schedule-task.ts`・`in-place.ts`: 対象は grade の評価対象、タスクの `target_local_ids` のすべて、型の整備の schedule の型。隔離実行では統合先の作業ツリーと task worktree の両方を、in-place では作業ツリーを比べる。プロダクトのリポジトリの文書（`<repo>:<path>`）も同じに扱う。
+- `cli:src/exec/pipeline-state.ts` と `pipeline-state.schema.yaml`: 開始時のハッシュを任意項目 `review_subjects` に残す。reporter・統合の段からの再開でも、最初の開始時と比べる。
+- 文書: レビューガイドと exec運用ガイドの日英、[[bac-task-completion|業務受入条件（タスクの評価と完了）]] の BAC-07 の確認状況。
+- テスト: `cli:tests/src/exec/review-subject.test.ts` と `cli:tests/src/exec/run/review-subject-recheck.test.ts`（新規）、`kata-review-stage.integration.test.ts` と `pipeline-state.test.ts`（追加）。
+
+### 5.2. 判断した点
+
+- 対象が変わった block には再開の情報（`pipeline_stage`）を付けず、`exec resume` で続けられないようにした。exec branch に変更前の内容が残り、再開すると古い内容で合格しうるため。次の操作は `exec release` と最初からの実行とした。
+- 統合先の未 commit の編集も変化に数える。grade の鮮度の判定が作業ツリーの内容を見るのと合わせた。
+- ハッシュは grade の `content_hash` と同じ規則とし、改行だけの違いは変化とみなさない。
+- 登録簿の post-review は対象に含めていない。影響範囲が review のタスクで、post-review は統合した commit の差分を見るため。job run の review には、出力の変更を検出する処理がすでにある。
+
+### 5.3. 残る制約
+
+- pipeline を使わない review を、統合先が変わった後に同じ worktree で再開した場合は、最初の開始時の記録がないため、再開より前の変化は見つけられない。
+
+### 5.4. CHANGELOG に書く事項
+
+- 不具合修正: schedule の review の間に対象の文書が変わったとき、runner が内容のハッシュで見つけ、完了を記録せず `changed-during-review` として止めるようにしました。続けるには `exec release` の後に review を最初から実行します（PJR-XFPZ）。
+
+保護された設定の変更は要らない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[bac-task-completion|業務受入条件（タスクの評価と完了）]]: BAC-07 の C-08
+- [[specdojo:review-guide|レビューガイド]]: 「完了の記録の前の対象の照合」
+- [[prj-0001:pjr-9t1p-task-completion-acceptance-check|PJR-9T1P]]: 照合の結果

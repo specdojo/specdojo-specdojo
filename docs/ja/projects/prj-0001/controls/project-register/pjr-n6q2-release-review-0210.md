@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-n6q2-release-review-0210
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:35:05Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-25T16:19:01Z"
+  conclusion: 0.21.0 のリリースレビューを Fable が書いた。保守の版としては良いが成熟度は動かず、リリースの手順の関門に穴が 2 つあるという評価
   derived_from:
     - PJR-NGHM
   commit_type: docs

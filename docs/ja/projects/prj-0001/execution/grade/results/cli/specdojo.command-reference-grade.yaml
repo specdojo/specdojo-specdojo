@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-24T22:58:50.939Z"
+graded_at: "2026-12-25T02:00:14.719Z"
 graded_by: sonnet-review-executor
-content_hash: 9a92febc879c7e1d609137cb047db402ebae087fdee4f89bc906750a17996438
+content_hash: 316f48751261445adc70b3eb7b4160984edce6d0dd4784bd4dc4581aa404307f
 source_hashes:
   authoring-standard: 5f4e949c95a96830c1cf3baf4ccfbfe8f8574851dfd35b6d7a7c1730ae9fa15a
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -137,7 +137,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 264
+    line: 266
     anchor: >-
       `FINDING` の次の行には、対象の行から写した短い引用を `QUOTE: <引用>` で申告します。引用は任意で、ない応答も受理します。ただし、前回の指摘の再掲は、引用がなければ結果に入れません。`grade apply`
       は引用を本文と照合し、次のとおり記録の `line` と `anchor`（その行の文）を決めます。
@@ -149,7 +149,7 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 389
+    line: 391
     anchor: >-
       reporter の既定はすべての段で `machine` です。`machine` の段は reporter agent を起動せず、`grade apply --analysis-from <executor-output>
       --submission-out <grade-submission.json>` で executor の marker を変換して反映します。finding の severity が許す level 上限を executor
@@ -157,7 +157,7 @@ findings:
       `executor-output.rejected.txt`、理由を `apply-rejection.log` として段のディレクトリへ残し、executor
       を1回だけ再実行して変換し直します。`--stage-<n>-reporter <nickname>` で agent の nickname を指定した段だけ、従来どおり LLM reporter を起動して `--from`
       の忠実性照合を行い、拒否時は reporter を1回だけ再実行します。LLM reporter は書き写しの精度を比較する用途に限ります。
-    quote: reporter の既定はすべての段で `machine` です。
+    quote: finding の severity が許す level 上限を executor の申告が超えた場合は
     message: 本体保守用スクリプトの節が、`grade apply` の節で説明した機械変換・level の補正・拒否の扱いを再び説明しているため、差分だけを残して参照にしてください。
     message_ja: 本体保守用スクリプトの節が、`grade apply` の節で説明した機械変換・level の補正・拒否の扱いを再び説明しているため、差分だけを残して参照にしてください。
     cause:
@@ -165,7 +165,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 361
+    line: 363
     anchor: >-
       この節は npm package の利用手順ではなく、SpecDojo 本体リポジトリを保守する開発者向けです。`tools/grade/run-per-document.sh` は npm package の `files`
       に含まれないため、公開物の利用者は実行できません。本体リポジトリで文書ごとに grade pipeline を実行する場合は、リポジトリルートからこのスクリプトを実行します。既定の `--stages 1` は codex
@@ -184,12 +184,12 @@ findings:
   - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 102
+    line: 104
     anchor: >-
       `grade run` は npm package から利用でき、`list` と同じ対象選択、文書ごとの plan 生成、agent 実行、marker の機械変換と `apply` を単段で実行します。成果物を
       `--target deliverable` で評価するには、対象 project に `catalog_path` を設定する必要があります。`viewpoints_path` 未設定時は同梱の
       `specdojo:pm-review-viewpoints` を使います。
-    quote: 成果物を `--target deliverable` で評価するには
+    quote: 対象 project に `catalog_path` を設定する必要があります。
     message: "`grade run` の前提となる `agent-members.yaml` と agent の実行設定が後の節にしか書かれていないため、`grade run` の節に示してください。"
     message_ja: "`grade run` の前提となる `agent-members.yaml` と agent の実行設定が後の節にしか書かれていないため、`grade run` の節に示してください。"
     cause:
@@ -197,15 +197,15 @@ findings:
   - id: F006
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 226
+    line: 228
     anchor: >-
       `grade plan` は対象ごとに executor plan と reporter plan の2ファイルを生成し、既定では
       `<execution_path>/grade/generated/plans/<target>/` へ保存します。`generated/` 配下は再生成可能な派生生成物の置き場で、git
       管理と文書索引の対象外です。`--out <directory>` で保存先を変更できます。ファイル名は対象パスから決定され、同じ対象の再生成は同じファイルを上書きするため履歴を増やしません。executor plan
       は評価対象を1件だけリポジトリ相対パスで示し、Kata の `rulebook` / `recipe` / `sample` / `template` 参照と逆参照から解決した対応文書も参考資料のパスとして列挙します。評価対象の
-      `specdojo.type` が `guide` / `philosophy` / `standard` / `reference` の場合は、利用リポジトリの
-      `docs/ja/specdojo/standards/<type>-authoring-standard.md` を参考資料に加え、章構成・記述・Frontmatter・禁止事項の物差しとして使うよう executor
-      に指示します。標準そのものを評価する場合は自身を加えません。利用リポジトリに標準がない場合は加えません。`--random-reference` を指定した場合は、同じ種別で `status: ready`
+      `specdojo.type` が `guide` / `philosophy` / `standard` / `reference` の場合は、`--standard-changed` と同じ順に探した
+      `<type>-authoring-standard.md` を参考資料に加え、章構成・記述・Frontmatter・禁止事項の物差しとして使うよう executor
+      に指示します。標準そのものを評価する場合は自身を加えません。どこにも標準がない場合は加えません。`--random-reference` を指定した場合は、同じ種別で `status: ready`
       の別文書から良い実例を1件無作為に選び、記載水準を比較するリファレンスとして記録します。Kata は同じ rulebook / recipe / sample / template 種別、成果物は同じ
       `specdojo.type` を候補範囲とします。実例は評価対象ではなく、`ready` も品質保証ではありません。再生成のたびに候補集合から選び直すため、同じ対象の plan
       でも実例だけが変わることがあります。`--random-reference` も `--reference` も指定しなければリファレンスは付けません。reporter plan は対象の固定 facts と
@@ -219,7 +219,7 @@ findings:
   - id: F007
     severity: minor
     rule: vp-dev-testability
-    line: 325
+    line: 327
     anchor: "### 1.6. grade validate"
     quote: "### 1.6. grade validate"
     message: "`grade validate` の節に、何を検証するか、成功と失敗の終了コード、失敗したときの対応を記してください。"
@@ -231,7 +231,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 13
     anchor: "- サブコマンドごとの用途と実行例、対象の選択条件、終了コード、評価結果の保存先と記録する項目"
-    quote: サブコマンドごとの用途と実行例
+    quote: サブコマンドごとの用途と実行例、対象の選択条件
     message: サブコマンドごとの実行例が引けると予告していますが、`grade result`・`grade translation-plan`・`grade localize` の実行例がないため、追加するか予告の範囲を直してください。
     message_ja: サブコマンドごとの実行例が引けると予告していますが、`grade result`・`grade translation-plan`・`grade localize` の実行例がないため、追加するか予告の範囲を直してください。
     cause:
@@ -239,40 +239,68 @@ findings:
   - id: F009
     severity: minor
     rule: vp-ux-readability
-    line: 226
+    line: 228
     anchor: >-
       `grade plan` は対象ごとに executor plan と reporter plan の2ファイルを生成し、既定では
       `<execution_path>/grade/generated/plans/<target>/` へ保存します。`generated/` 配下は再生成可能な派生生成物の置き場で、git
       管理と文書索引の対象外です。`--out <directory>` で保存先を変更できます。ファイル名は対象パスから決定され、同じ対象の再生成は同じファイルを上書きするため履歴を増やしません。executor plan
       は評価対象を1件だけリポジトリ相対パスで示し、Kata の `rulebook` / `recipe` / `sample` / `template` 参照と逆参照から解決した対応文書も参考資料のパスとして列挙します。評価対象の
-      `specdojo.type` が `guide` / `philosophy` / `standard` / `reference` の場合は、利用リポジトリの
-      `docs/ja/specdojo/standards/<type>-authoring-standard.md` を参考資料に加え、章構成・記述・Frontmatter・禁止事項の物差しとして使うよう executor
-      に指示します。標準そのものを評価する場合は自身を加えません。利用リポジトリに標準がない場合は加えません。`--random-reference` を指定した場合は、同じ種別で `status: ready`
+      `specdojo.type` が `guide` / `philosophy` / `standard` / `reference` の場合は、`--standard-changed` と同じ順に探した
+      `<type>-authoring-standard.md` を参考資料に加え、章構成・記述・Frontmatter・禁止事項の物差しとして使うよう executor
+      に指示します。標準そのものを評価する場合は自身を加えません。どこにも標準がない場合は加えません。`--random-reference` を指定した場合は、同じ種別で `status: ready`
       の別文書から良い実例を1件無作為に選び、記載水準を比較するリファレンスとして記録します。Kata は同じ rulebook / recipe / sample / template 種別、成果物は同じ
       `specdojo.type` を候補範囲とします。実例は評価対象ではなく、`ready` も品質保証ではありません。再生成のたびに候補集合から選び直すため、同じ対象の plan
       でも実例だけが変わることがあります。`--random-reference` も `--reference` も指定しなければリファレンスは付けません。reporter plan は対象の固定 facts と
       GradeSubmission テンプレートだけを持ち、評価資料は持ちません。既定の pipeline は reporter plan を使わず、LLM reporter
       を明示指定して書き写しの精度を比較する場合にだけ使います。
-    quote: "`grade plan` は対象ごとに executor plan と reporter plan の2ファイルを生成し"
+    quote: "`grade plan` は対象ごとに executor plan と reporter plan の2ファイル"
     message: "`grade plan` の冒頭の段落が、出力先、参考資料の選び方、比較リファレンス、reporter plan を一続きで説明していて目的の条件を探しにくいため、箇条書きか小見出しに分けてください。"
     message_ja: "`grade plan` の冒頭の段落が、出力先、参考資料の選び方、比較リファレンス、reporter plan を一続きで説明していて目的の条件を探しにくいため、箇条書きか小見出しに分けてください。"
     cause:
       type: document
   - id: F010
     severity: minor
+    rule: vp-ux-readability
+    line: 116
+    anchor: >-
+      `grade run` は、完了した文書と失敗した文書が混在すると終了コード 2、完了した文書がなく失敗した場合は 1 で終わります。agent が rate limit
+      を返した場合は、新しい文書の評価を止め、評価中の他の文書の結果を取り込んでから終了コード 75 で止まり、同じ `--run-id` の再実行で再開します。`--fallback-by <nickname>`
+      を指定すると、`--by`（未指定時は自動選択）の評価者が rate limit になった時点で、同じ run ID のまま、その worker の当該文書と以後の文書を代わりの評価者で続けます。他の worker
+      の評価役は変わりません。代わりの評価者は有効な executor の member で、指定したすべての元の評価者と異なる必要があり、違反や不明な nickname はエラーです。代わりの評価者も rate limit
+      になった場合は、新しい評価を止め、評価中の他の文書の結果を取り込んで終了コード 75 で止めます。`--kata` を指定した run は従来どおり他の文書の評価を続け、最後に 75
+      を返します。どの評価者が評価したかは、grade の結果の `graded_by` と run 記録（`run.json`）の文書ごとの `actor` に残ります。`exec-defaults.yaml`
+      からの既定は引かず、明示指定のみです。`--target kata --reference-per-kind` は、各文書を同じ種別の `prj-overview-<種別>` 文書と比較します（`--reference`
+      とは併用できません）。定期の job（`job-grade-kata`・`job-grade-deliverable`）はこの経路で評価します。
+    quote: 完了した文書と失敗した文書が混在すると終了コード 2、完了した文書がなく失敗した場合は 1
+    message: "`grade run` の失敗時の終了コード、rate limit、代わりの評価者、評価者の記録、比較文書の指定が1段落に詰まっていて条件を探しにくいため、表か箇条書きに分けてください。"
+    message_ja: "`grade run` の失敗時の終了コード、rate limit、代わりの評価者、評価者の記録、比較文書の指定が1段落に詰まっていて条件を探しにくいため、表か箇条書きに分けてください。"
+    cause:
+      type: document
+  - id: F011
+    severity: minor
     rule: vp-ux-user-flow
-    line: 391
+    line: 393
     anchor: >-
       正本の grade result を保存した後、script は `grade translation-plan` で英語 finding の文だけからなる配列を作ります。finding は日本語の正本で書かれるため、英語
       finding は旧結果から再掲された英語の正本などに限られます。0件なら翻訳の段（翻訳 agent と `grade localize`）を流しません。1件以上ある場合だけ既定の
       `gemma26-translator`（`--translation-by` で変更可）へ渡します。plan は、同じ件数・同じ順序の訳文だけの JSON
       文字列配列を返し、元のインラインコードを一字一句変えず、元にないインラインコードやバッククォートを加えないよう求めます。インラインコード以外の英語の語句は、固有名詞・識別子を除いて日本語へ訳します。
-    quote: 正本の grade result を保存した後、script は `grade translation-plan`
+    quote: script は `grade translation-plan` で英語 finding の文だけからなる配列を作ります
     message: コマンド一覧にある `grade translation-plan` と `grade localize` の説明が本体保守用の節にしかなく利用者が見落とすため、コマンドの節を設けるか一覧から参照先を示してください。
     message_ja: コマンド一覧にある `grade translation-plan` と `grade localize` の説明が本体保守用の節にしかなく利用者が見落とすため、コマンドの節を設けるか一覧から参照先を示してください。
     cause:
       type: document
-  - id: F011
+  - id: F012
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 412
+    anchor: "## 2. 関連ガイド"
+    quote: "## 2. 関連ガイド"
+    message: 「関連ガイド」に、grade の結果を review で使う方法や rubric の版の扱いを説明するレビューガイド（`specdojo:review-guide`）がないため、参照先に加えてください。
+    message_ja: 「関連ガイド」に、grade の結果を review で使う方法や rubric の版の扱いを説明するレビューガイド（`specdojo:review-guide`）がないため、参照先に加えてください。
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-ux-language-consistency
     line: 22
@@ -285,12 +313,12 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 13
-  restated: 8
+  shown: 11
+  restated: 11
   dropped: 0
 size_metrics:
-  characters: 33409
-  previous_characters: 33227
+  characters: 33725
+  previous_characters: 33409
   growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

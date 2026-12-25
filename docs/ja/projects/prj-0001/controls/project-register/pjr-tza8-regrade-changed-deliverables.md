@@ -73,9 +73,41 @@ specdojo:
 | [[prj-0001:pjr-4zz7-tza8-triage-samples]] | 完成例 41 文書           | 81       | 43         | 12             |
 | [[prj-0001:pjr-f5cm-tza8-triage-kata]]    | 型 16 文書               | 33       | 22         | 2              |
 
-- 残り: indie が直す範囲と問いを決めた後に、手直しと採点のし直しを行う。
 - まだしていないこと: 繰り返しの疑いがある文書の、前回の指摘を見せない採点。手直しの後の採点で行う。
+
+### 結果のまとめ（2026-12-25 の午後）
+
+indie が 2026-12-25 の朝に、直しの一覧 105 件と、3 つを除く問いをお勧めの案で進めることを承認した。承認された直しは、すべて別の todo で直して close した。
+
+**判定ごとの件数**: 2026-12-24 の 22 時より後に採点した文書の、いちばん新しい判定を数えた。同じ文書を何度か採点しているため、上の 276 件・126 件の合計とは一致しない。評価者が毎回違う指摘を出すので、件数の差がそのまま品質の差にはならない。
+
+| 時点                                       | 合格 | 要修正 |
+| ------------------------------------------ | ---- | ------ |
+| 手直しの前（文書 276 件と型 126 件の採点） | 231  | 171    |
+| 手直しの後（323 文書のいちばん新しい判定） | 262  | 61     |
+
+**前回の指摘を見せない採点**: 繰り返しの警告が出た 47 文書をすべて採点した。合格は 15 件、要修正は 32 件だった。前回の指摘を見せる採点では出なかった事実の誤りが見つかったため、もう 1 回直した。
+
+**直した文書**: 次の項目の個票に、直した文書と指摘ごとの判定がある。
+
+- 1 回目: [[prj-0001:pjr-wdh0-regrade-fix-kata|PJR-WDH0]]・[[prj-0001:pjr-g546-regrade-fix-guides|PJR-G546]]・[[prj-0001:pjr-mfs4-regrade-fix-flows|PJR-MFS4]]・[[prj-0001:pjr-kk5r-regrade-fix-specs|PJR-KK5R]]・[[prj-0001:pjr-fx4b-regrade-fix-samples-cutover|PJR-FX4B]]・[[prj-0001:pjr-h46y-regrade-fix-samples-others|PJR-H46Y]]・[[prj-0001:pjr-7d61-regrade-fix-round2|PJR-7D61]]・[[prj-0001:pjr-y1wb-regrade-fix-samples-rest|PJR-Y1WB]]・[[prj-0001:pjr-w03w-regrade-fix-round3|PJR-W03W]]・[[prj-0001:pjr-khvr-regrade-fix-last|PJR-KHVR]]
+- 2 回目（前回の指摘を見せない採点の後）: [[prj-0001:pjr-j99h-regrade-fresh-guides|PJR-J99H]]・[[prj-0001:pjr-4098-regrade-fresh-kata|PJR-4098]]・[[prj-0001:pjr-2qk4-regrade-fresh-specs|PJR-2QK4]]・[[prj-0001:pjr-hazp-guides-failing-steps|PJR-HAZP]]
+
+**残した重い指摘と理由**: 要修正の 61 文書に 101 件ある。1 件に複数の理由が当たるときは、上の行で数えた。
+
+| 理由                                                                                         | 件数 | 対象                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------------------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 非推奨の型で、直さないと決めている                                                           | 12   | `atc-index-sample.md`（F013・F019）、`atc-sample.md`（F001）、`etc-index-sample.md`（F016）、`imp-test-sample.md`（F005・F006・F009・F012）、`itc-index-sample.md`（F016）、`stc-index-sample.md`（F008）、`tsp-index-sample.md`（F009）、`utc-index-sample.md`（F013）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 大きさの指標だけの指摘。指標の決まり（PJR-P0GT）を見直すかを決めてから扱う                   | 10   | `cdsd-execution.md`（F010）、`cdsd-planning.md`（F011）、`cdsd-sharing.md`（F007）、`sf-task-execution.md`（F012）、`nfr-integrity-sample.md`（F007）、`nfr-performance-sample.md`（F007）、`stsd-register-entry.md`（F007）、`stsd-routine-run.md`（F007）、`sysd-critical-flows.md`（F009）、`sysd-index.md`（F007）                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 印が残るだけの指摘。完成例の `_ASSUMPTION_` は残してよく、仕様の `_TODO_` は未決の答えを待つ | 24   | `cdsd-planning.md`（F020）、`cdsd-sharing.md`（F014）、`bac-sample.md`（F006）、`cbt-contracts-sample.md`（F022）、`cbt-policy-sample.md`（F012）、`ccd-sample.md`（F005）、`cdr-sample.md`（F006）、`clis-sample.md`（F004）、`cnd-sample.md`（F006）、`dct-index-sample.yaml`（F007）、`ifd-sample.md`（F009）、`ifx-api-sample.yaml`（F011）、`ifx-cmd-sample.yaml`（F004）、`ifx-file-sample.yaml`（F013）、`imp-business-sample.md`（F006）、`imp-interface-sample.md`（F009）、`imp-operations-sample.md`（F007）、`nfr-usability-sample.md`（F015）、`opr-backup-restore-sample.md`（F010）、`opr-batch-sample.md`（F007）、`opr-monitoring-sample.md`（F012）、`prj-issues-and-approach-sample.md`（F011）、`prj-scope-sample.md`（F005）、`tsd-index-sample.md`（F005） |
+| 文書の分割・言い直し・章立て。操作の誤りにはつながらず、分け方の判断が要る                   | 17   | `ifx-cmd-git-cli.yaml`（F005）、`command-reference-setup.md`（F001）、`exec-config-guide.md`（F004・F009）、`exec-operation-guide.md`（F002・F006・F010・F012・F013）、`plan-result-lifecycle-guide.md`（F004・F005・F009）、`specdojo-overview-guide.md`（F004・F005・F009・F010）、`stsd-deliverable.md`（F006）                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 内容の食い違い。直しを 2 回までとした決まりのため、本文と照らさずに別の項目へ移した          | 38   | PJR-028X の「入力」                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+**indie の判断に回すもの**
+
+- [[prj-0001:pjr-gvmg-tza8-triage-docs|PJR-GVMG]] の Q-08（担当と決裁者）・Q-09（成功基準）・Q-15（技術の選定理由）。
+- 各項目の対応結果の「判断が要るもの」。文書の分割、止まった run の再開の実装、成果物の状態の遷移、監視の通知先、agent の `effort` の扱いなど。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 残りを追う項目: [[prj-0001:pjr-028x-regrade-remaining-findings]]

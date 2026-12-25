@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1g02-decision-material-tools-and-delivery
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:28:07Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T16:31:43Z"
+  conclusion: 道具・画面の型・文書サイトの配信の未決 3 件の選択肢とお勧めをそろえた。決めるのは indie
   derived_from:
     - PJR-NGHM
   commit_type: docs

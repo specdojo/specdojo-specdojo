@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xaw2-audit-register-and-routine-spec-conformance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:28:53Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T16:32:08Z"
+  conclusion: 登録簿と定期実行の食い違い 15 件を挙げた。重いものは 2 件で、定期実行の busy の skip が流し直されないことと、1 時間を超える実行の lock が奪われること。直すかは indie が決める
   derived_from:
     - PJR-NGHM
   commit_type: docs

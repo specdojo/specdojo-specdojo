@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-29j1-audit-0210-code-changes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:18:34Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T16:11:22Z"
+  conclusion: 0.20.0 から 0.21.0 のコードの差分を読み、22 件を挙げた。データを失う・誤って成功とする・起動できないものは無い。直すかは indie が決める
   derived_from:
     - PJR-NGHM
   commit_type: docs

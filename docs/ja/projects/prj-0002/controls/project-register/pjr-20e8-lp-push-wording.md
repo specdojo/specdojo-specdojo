@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-20e8-lp-push-wording
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-25T11:58:38Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-25T12:13:42Z"
+  conclusion: LP の push の説明を、承認を得た決まった範囲のブランチに限る内容に日英とも直して公開した
   derived_from:
     - PJR-Z6NM
 ---
@@ -42,7 +44,7 @@ LP の始め方にある「オーケストレーターは…git push や破壊�
 | --- | ------------------------------------------------------- | --------------------- | ---- | ------------------------------------- |
 | 1   | 0.20.0 の動きと照らして日英の文を作り、利用者に確かめる | specdojo-orchestrator | done | 2026-12-25 に利用者が日英とも承認した |
 | 2   | LP の文と `CHANGELOG.md` を直し、検査と表示を確かめる   | specdojo-orchestrator | done | 利用者の指定で orchestrator が直した  |
-| 3   | 利用者の承認を得て公開し、表示を確かめる                | specdojo-orchestrator | open | -                                     |
+| 3   | 利用者の承認を得て公開し、表示を確かめる                | specdojo-orchestrator | done | PR 10 で公開し、表示を確かめた        |
 
 ## 5. 対応結果
 
@@ -54,6 +56,8 @@ LP の始め方にある「オーケストレーターは…git push や破壊�
 - `format:check`・`lint:md`・`lint:ts`・`typecheck`・`build` が通った。orchestrator が直したため、親の検証の代わりに手元で流した。
 - 公開中の HTML との違いは日英の 1 文ずつだけで、同じ説明はほかに残っていない。幅 1280px と 320px で崩れはない。
 - `CHANGELOG.md` の `Unreleased` に 1 行書き、公開済みの行を 2026-12-25 の節へ移した。
+
+- 公開: 利用者の承認を得て push し、Pull Request を `main` へマージした（<https://github.com/specdojo/specdojo-lp/pull/10>、74adaf6）。公開された日英のページが、確かめた build と同じであることを確かめた。
 
 ## 6. 関連ドキュメント
 

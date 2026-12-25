@@ -44,7 +44,7 @@ specdojo:
 | 2   | 公開前の検査と、固めた版での導入を確かめる       | orchestrator | done | -                                                      |
 | 3   | `develop` へ取り込む                             | orchestrator | done | cli develop の f265280。indie の承認で origin へ送った |
 | 4   | push・PR・公開                                   | indie        | done | -                                                      |
-| 5   | 公開した版を確かめ、依存を上げる todo を起票する | orchestrator | open | -                                                      |
+| 5   | 公開した版を確かめ、依存を上げる todo を起票する | orchestrator | done | -                                                      |
 
 ## 5. 対応結果
 

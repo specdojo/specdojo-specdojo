@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-jn8f-drop-timeline-from-overview
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T03:26:09Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T03:34:29Z"
+  conclusion: 全体概要の Schedule の保管先から旧来の timeline/ を外し、システム設計索引の未決を解消済みにした
   derived_from:
     - PJR-7D61
   commit_type: docs

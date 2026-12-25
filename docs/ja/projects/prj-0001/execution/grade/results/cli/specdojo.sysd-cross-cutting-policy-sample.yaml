@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/sysd-cross-cutting-policy-sample.
 target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 83
-graded_at: "2026-12-25T03:12:56.688Z"
+score: 85
+graded_at: "2026-12-25T04:14:02.563Z"
 graded_by: sonnet-review-executor
-content_hash: c219da4d40f9f53c718b057291459c35a96dcf79908f8381b39411604accbec2
+content_hash: e1cedd526fc2e473ba74b3ff8afedc40f2b69859a79402d4656313e47f32424a
 source_hashes:
   rulebook: 6898965fac5af73556b7c5279ad7ba61ef2c4e1a2dd4a403937a8cf60de596df
 categories:
@@ -17,17 +17,17 @@ categories:
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   architecture:
     score: 100
   usability:
-    score: 75
+    score: 83
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 75
+    score: 83
   consistency:
     score: 50
 viewpoints:
@@ -41,8 +41,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 4
     score: 100
@@ -68,29 +68,29 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
-  vp-qe-verifiability:
     level: 3
     score: 75
+  vp-qe-verifiability:
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
     level: 2
     score: 50
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -105,11 +105,29 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 6
-  note: 0
+  major: 1
+  minor: 8
+  note: 1
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 54
+    anchor: "| K1 設定・境界 | CFG-001、MOD-001、SEC-001          | 規定済み・実装未確認 | Q-K1 / Q-K3 整備後、起動前に確認 |"
+    quote: Q-K1 / Q-K3 整備後、起動前に確認
+    message: K1（CFG・MOD・SEC）の依存に本部受付契約の Q-K1 を置く理由がなく、設定・境界の確認を本部との合意待ちにすべきか順序を判断できないため、理由を示すか依存を K2 側へ移す。
+    message_ja: K1（CFG・MOD・SEC）の依存に本部受付契約の Q-K1 を置く理由がなく、設定・境界の確認を本部との合意待ちにすべきか順序を判断できないため、理由を示すか依存を K2 側へ移す。
+  - id: F002
+    severity: note
+    rule: vp-ba-stakeholder-clarity
+    line: 5
+    anchor: >-
+      店主代表と家族利用者代表が、通信や印字の失敗後も会計の確定状態を取り違えず店番を引き継げるよう、販売処理に共通する制約を定める。[[specdojo:prj-overview-sample|プロジェクト概要]]
+      の「まず記録する」方針に対し、二重登録の防止と保存記録からの回復で寄与する。欠品削減や仕入れ判断の規則は本書では定めない。
+    quote: 店主代表と家族利用者代表が、通信や印字の失敗後も
+    message: 家族利用者代表は冒頭にだけ現れるため、店番担当を務める人であることを添えると以降の記述とつながる。
+    message_ja: 家族利用者代表は冒頭にだけ現れるため、店番担当を務める人であることを添えると以降の記述とつながる。
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 121
@@ -117,88 +135,87 @@ findings:
       - **Enforcement（検証）**: K1 で、認証が未設定なら CLI
       が認証設定不足として本部連携を停止することを確認する。模擬認証値を設定した場合は、表示・ログ・保存先・印刷プロセスの環境に値が現れないことを確認する。印刷 adapter は控えを読取専用で渡し、OS
       権限拒否時に権限を自動拡大しないことも確認する。
-    quote: 印刷 adapter は控えを読取専用で渡し、OS 権限拒否時に権限を自動拡大しないことも確認する
-    message: SEC-001 の Enforcement の「読取専用で渡し、OS 権限拒否時に権限を自動拡大しない」は MOD-001 の Rule の言い直しです。MOD-001 への参照にまとめてください。
-    message_ja: SEC-001 の Enforcement の「読取専用で渡し、OS 権限拒否時に権限を自動拡大しない」は MOD-001 の Rule の言い直しです。MOD-001 への参照にまとめてください。
-  - id: F002
+    quote: 印刷 adapter は控えを読取専用で渡し、OS 権限拒否時に権限を自動拡大しないことも確認する。
+    message: 印刷 adapter の読取専用と権限を自動拡大しない条件が scp-MOD-001 と重複しているため、一方を Rule ID の参照に置き換える。
+    message_ja: 印刷 adapter の読取専用と権限を自動拡大しない条件が scp-MOD-001 と重複しているため、一方を Rule ID の参照に置き換える。
+  - id: F004
     severity: minor
-    rule: vp-qe-verifiability
-    line: 85
+    rule: vp-arc-conciseness
+    line: 50
+    anchor: 本例は設計済み・実装未確認の完成例であり、次表は検証計画への入力である。実施済みの証拠ではない。作業の実 ID は、PM（開発担当）が架空の計画 `kinuya-sales-schedule` の整備時に接続する。
+    quote: 次表は検証計画への入力である。実施済みの証拠ではない。
+    message: 実装未確認であることが直後の表の現状列の全行にも書かれているため、導入文か列のどちらかにまとめる。
+    message_ja: 実装未確認であることが直後の表の現状列の全行にも書かれているため、導入文か列のどちらかにまとめる。
+  - id: F005
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 64
     anchor: >-
-      - **Enforcement（検証）**: K2 で各 attempt
-      の上限直前・到達時と終了不能を注入する。上限直前の正常応答は採用する。上限到達時は、照会は明細未追加、会計は照合待ち、印字は会計維持・控え保持・印字状態不明とする。印字が遅れて完了しても自動再起動せず、紙面確認へ渡す。
-    quote: 各 attempt の上限直前・到達時と終了不能を注入する
-    message: Enforcement は「終了不能を注入する」としていますが、合格となる結果（再起動しない、保持する状態、通知先など）が書かれていないため、このケースの pass / fail を判定できません。
-    message_ja: Enforcement は「終了不能を注入する」としていますが、合格となる結果（再起動しない、保持する状態、通知先など）が書かれていないため、このケースの pass / fail を判定できません。
-  - id: F003
+      - **Rule（MUST）**: 会計要求前の失敗は未実施、要求後に本部が 400・401・403・429
+      で明示的に拒否した応答は未受付、要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける。未受付は照合待ちにせず、応答ごとの次の手は本部売上登録API に従う。CLI
+      は、本部受付とローカル販売実績の保存を確認してから会計確定を通知する。どの分類でも、CLI は対象取引・保持記録・次の確認先を表示する。
+    quote: 要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける
+    message: 本部の 500 応答など「応答はあるが受付の有無が分からない」場合の分類が Rule になく、実装時の分岐を本書だけで決められない。
+    message_ja: 本部の 500 応答など「応答はあるが受付の有無が分からない」場合の分類が Rule になく、実装時の分岐を本書だけで決められない。
+  - id: F006
+    severity: minor
+    rule: vp-dev-testability
+    line: 181
+    anchor: >-
+      | K1     | 開発担当が設定 schema、公開 CLI 案内、adapter 依存を同期。設定変更の既定値・移行案内を更新               | 設計索引の `npm run
+      validate:config`、`npm run lint`、`npm run test:unit --
+      tests/cli/sales.test.ts`。欠落・破損・上書き・反映時点、秘密非記録・権限・売上呼出し禁止を各規則の期待結果と照合                                                                                 
+      |
+    quote: 設計索引の `npm run validate:config`、`npm run lint`
+    message: 設計索引が全変更に求める `npm run typecheck` と `npm run build` が検証表にも参照にもないため、共通検査として参照を足す。
+    message_ja: 設計索引が全変更に求める `npm run typecheck` と `npm run build` が検証表にも参照にもないため、共通検査として参照を足す。
+  - id: F007
     severity: major
     rule: vp-qe-omissions-consistency
     line: 64
     anchor: >-
-      - **Rule（MUST）**: 会計要求前の失敗は未実施、要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける。CLI は、本部受付とローカル販売実績の保存を確認してから会計確定を通知する。どの分類でも、CLI
-      は対象取引・保持記録・次の確認先を表示する。
-    quote: 会計要求前の失敗は未実施、要求後の応答欠落は結果不明
-    message: 本部が明示的に拒否した応答（400・401・403・429）の分類と次の手がありません。本部売上登録API と重要フローは未受付として扱いを定めていますが、本書では分類外となり、保留扱いと誤読されます。
-    message_ja: 本部が明示的に拒否した応答（400・401・403・429）の分類と次の手がありません。本部売上登録API と重要フローは未受付として扱いを定めていますが、本書では分類外となり、保留扱いと誤読されます。
-  - id: F004
+      - **Rule（MUST）**: 会計要求前の失敗は未実施、要求後に本部が 400・401・403・429
+      で明示的に拒否した応答は未受付、要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける。未受付は照合待ちにせず、応答ごとの次の手は本部売上登録API に従う。CLI
+      は、本部受付とローカル販売実績の保存を確認してから会計確定を通知する。どの分類でも、CLI は対象取引・保持記録・次の確認先を表示する。
+    quote: 要求後の応答欠落は結果不明、確定後の印字失敗は警告として分ける
+    message: 本部売上登録API が結果不明とする 500（受付の有無が分からない応答）が失敗分類にも K2 の注入ケースにもないため、照合待ちに含めることを Rule と Enforcement に明記する。
+    message_ja: 本部売上登録API が結果不明とする 500（受付の有無が分からない応答）が失敗分類にも K2 の注入ケースにもないため、照合待ちに含めることを Rule と Enforcement に明記する。
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 171
+    line: 194
     anchor: >-
-      | 運用設計・手順           | `kinuya-opd-monitoring`、`kinuya-opr-recovery`                              |
-      未同梱。保持・監視・回復の正本                                        |
-    quote: "`kinuya-opd-monitoring`、`kinuya-opr-recovery`"
-    message: >-
-      回復手順の参照名 `kinuya-opr-recovery` が、設計索引と重要フローで使う `kinuya-opr-sale-reconciliation`・`kinuya-opr-reprint`
-      と一致せず、正本をたどれません。
-    message_ja: >-
-      回復手順の参照名 `kinuya-opr-recovery` が、設計索引と重要フローで使う `kinuya-opr-sale-reconciliation`・`kinuya-opr-reprint`
-      と一致せず、正本をたどれません。
-  - id: F005
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 86
-    anchor: "- **Exception（例外）**: 本部連携の上限値は Q-K1、印刷の実機停止確認は Q-K3 の受入保留とする。"
-    quote: 本部連携の上限値は Q-K1、印刷の実機停止確認は Q-K3 の受入保留とする
-    message: >-
-      TIM-001 の Exception 欄に未確定の上限値と実機未確認（受入保留）を書いており、rulebook
-      の「未確認を例外に読み替えない」に反します。承認済みの逸脱と誤読されるため、「なし」とし、保留は未決事項へ接続してください。
-    message_ja: >-
-      TIM-001 の Exception 欄に未確定の上限値と実機未確認（受入保留）を書いており、rulebook
-      の「未確認を例外に読み替えない」に反します。承認済みの逸脱と誤読されるため、「なし」とし、保留は未決事項へ接続してください。
-  - id: F006
+      | Q-K2: 監視・保持・回復手順       | K3 着手前                                         | _UNDECIDED_: scp-LOG-001 / scp-TRC-001
+      / scp-SEC-001 の定期確認間隔、保存期間、閲覧権限、窓口の具体的な連絡手段が未確定。引継ぎの受入を保留 | PM が依存 risk と整備作業を登録。OPS が運用設計・回復手順を整え、QE
+      と検知・照合・引継ぎを実演。PO が運用負荷と留保範囲を判断                                      |
+    quote: scp-LOG-001 / scp-TRC-001 / scp-SEC-001 の定期確認間隔
+    message: Q-K2 は scp-SEC-001 を影響先に含めて期限を K3 着手前とするが、SEC-001 は先行する K1 で確認するため、K1 で保留する範囲を示すか整合させる。
+    message_ja: Q-K2 は scp-SEC-001 を影響先に含めて期限を K3 着手前とするが、SEC-001 は先行する K1 で確認するため、K1 で保留する範囲を示すか整合させる。
+  - id: F009
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 95
-    anchor: "- **Exception（例外）**: 未登録商品は接続障害に分類しない。店番担当がコードを訂正する。"
-    quote: 未登録商品は接続障害に分類しない
-    message: RET-001 の Exception 欄の「未登録商品は接続障害に分類しない」は例外ではなく、失敗分類の条件です。Rule か Enforcement に移し、欄は「なし」か例外章への導線にしてください。
-    message_ja: RET-001 の Exception 欄の「未登録商品は接続障害に分類しない」は例外ではなく、失敗分類の条件です。Rule か Enforcement に移し、欄は「なし」か例外章への導線にしてください。
-  - id: F007
+    line: 44
+    anchor: "| scp-SEC-001 | Security      | 認証値の出力・永続化                             | MUST NOT | DEV / OPS |"
+    quote: 認証値の出力・永続化
+    message: scp-SEC-001 の要約に、Rule が禁じる「印刷コマンドへの引き渡し」がなく、一覧と詳細の禁止範囲が一致しない。
+    message_ja: scp-SEC-001 の要約に、Rule が禁じる「印刷コマンドへの引き渡し」がなく、一覧と詳細の禁止範囲が一致しない。
+  - id: F010
     severity: minor
     rule: vp-ux-readability
     line: 100
     anchor: >-
       - **Rule（MUST）**: 接続・プロセス失敗の診断と、取引の開始・受付・保存・回復判断の監査を区別する。認証値・顧客氏名・生の通信本文を診断ログへ保存しない。CLI
       は保留会計・未印字・記録保存不能は起動元の店番担当へ通知し、未解消の取引を店番交代時の確認対象に残す。
-    quote: CLI は保留会計・未印字・記録保存不能は起動元の店番担当へ通知し
-    message: 「CLI は保留会計・未印字・記録保存不能は起動元の店番担当へ通知し」は「は」が重なり、通知する対象と主体を読み取りにくいため、「CLI は…を…へ通知し」に直してください。
-    message_ja: 「CLI は保留会計・未印字・記録保存不能は起動元の店番担当へ通知し」は「は」が重なり、通知する対象と主体を読み取りにくいため、「CLI は…を…へ通知し」に直してください。
-  - id: F008
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 50
-    anchor: 本例は設計済み・実装未確認の完成例であり、次表は検証計画への入力である。実施済みの証拠ではない。作業の実 ID は、PM（開発担当）が架空の計画 `kinuya-sales-schedule` の整備時に接続する。
-    quote: PM（開発担当）が架空の計画 `kinuya-sales-schedule` の整備時に接続する
-    message: 「PM（開発担当）」という表記に対し、「本書を使う判断」の役割表に PM がなく、「報告と追跡」では開発担当と PM を別の担い手のように書いています。兼務かどうかを役割表で一度定めて、表記をそろえてください。
-    message_ja: 「PM（開発担当）」という表記に対し、「本書を使う判断」の役割表に PM がなく、「報告と追跡」では開発担当と PM を別の担い手のように書いています。兼務かどうかを役割表で一度定めて、表記をそろえてください。
+    quote: 記録保存不能は起動元の店番担当へ通知し
+    message: 「CLI は…記録保存不能は起動元の店番担当へ通知し」は「は」が重なり、通知の対象と相手が読み取りにくいため、「CLI は…を起動元の店番担当へ通知し」に直す。
+    message_ja: 「CLI は…記録保存不能は起動元の店番担当へ通知し」は「は」が重なり、通知の対象と相手が読み取りにくいため、「CLI は…を起動元の店番担当へ通知し」に直す。
 previous_findings:
   shown: 0
   restated: 0
   dropped: 0
 size_metrics:
-  characters: 10079
+  characters: 10249
   previous_characters: 10079
-  growth_ratio: 1
+  growth_ratio: 1.02
   operations_characters: 919
   operations_ratio: 0.09

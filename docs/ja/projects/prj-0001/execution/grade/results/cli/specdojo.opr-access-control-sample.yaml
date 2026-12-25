@@ -5,31 +5,31 @@ path: ../specdojo-cli/docs/ja/specdojo/samples/opr-access-control-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 76
-graded_at: "2026-12-25T03:11:05.764Z"
+score: 88
+graded_at: "2026-12-25T04:11:37.184Z"
 graded_by: sonnet-review-executor
-content_hash: 85281cd6b48b0390c4abca1a1e15d38ade850c64351984c56e08e6971dbee691
+content_hash: fa976d44c5399de3266c4cc6cda882158b2a3f6b88ba9bf63dffd2264ffb82cc
 source_hashes:
   rulebook: 8fbefdde623084124ea0d10c02a3fab9b9b3de065f5cb5a758e6aad82f6cc23a
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 88
   planning:
-    score: 92
+    score: 83
   business:
-    score: 92
+    score: 100
   architecture:
     score: 100
   usability:
-    score: 83
-  implementation:
     score: 75
+  implementation:
+    score: 88
   quality:
-    score: 67
+    score: 92
   consistency:
-    score: 25
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -44,8 +44,8 @@ viewpoints:
     level: 3
     score: 75
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -53,8 +53,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -68,26 +68,26 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
-  vp-qe-verifiability:
-    level: 2
-    score: 50
-  vp-qe-omissions-consistency:
-    level: 1
-    score: 25
-  vp-qe-kata-conformance:
-    level: 3
-    score: 75
-  vp-ux-readability:
     level: 4
     score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-qe-kata-conformance:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 3
     score: 75
@@ -95,8 +95,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -105,8 +105,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 4
-  minor: 11
+  major: 1
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -117,35 +117,25 @@ findings:
       | 承認 | 申請を見て、付与・変更・剥奪してよいかを決め、権限変更記録に承認日を書く                                                                      
       | `PO`        | 付与は最初に使う日の前日の閉店前、剥奪は当日 | 承認日と承認者が権限変更記録にある                            | 権限変更記録 |
     quote: 付与は最初に使う日の前日の閉店前、剥奪は当日
-    message: 承認の期限が付与と剥奪にしかなく、区分の変更はいつまでに承認・実施するかを判断できないため、使い始める日を基準にした期限を承認と実施の行に足す。
-    message_ja: 承認の期限が付与と剥奪にしかなく、区分の変更はいつまでに承認・実施するかを判断できないため、使い始める日を基準にした期限を承認と実施の行に足す。
+    message: 区分の変更の承認期限と実施期限がないため、使い始める日を基準にした期限を承認と実施の行に足す必要がある。
+    message_ja: 区分の変更の承認期限と実施期限がないため、使い始める日を基準にした期限を承認と実施の行に足す必要がある。
   - id: F002
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 129
-    anchor: "`opr-index` 参照。店番担当の「ログインできない」という問い合わせは、`OPS` が先に権限変更記録で剥奪・停止の対象でないかを確かめ、対象でなければ `opr-index` の障害対応手順の優先度で扱う。"
-    quote: 店番担当の「ログインできない」という問い合わせは
-    message: 「ログインできない」場合のうちパスワード忘れの再発行と、付与時の初期パスワードの受け渡しの手順がなく、剥奪・停止の対象でない利用者を復帰させる方法が分からないため、実施者と本人確認を含めて追記する。
-    message_ja: 「ログインできない」場合のうちパスワード忘れの再発行と、付与時の初期パスワードの受け渡しの手順がなく、剥奪・停止の対象でない利用者を復帰させる方法が分からないため、実施者と本人確認を含めて追記する。
+    rule: vp-pm-dependency-risk
+    line: 27
+    anchor: "| 時間帯   | 付与・区分の変更・剥奪は店番の妨げにならないよう閉店後。紛失・漏えいの疑いによる停止と緊急権限は営業時間内外を問わず随時                       |"
+    quote: 紛失・漏えいの疑いによる停止と緊急権限は営業時間内外を問わず随時
+    message: 営業時間外の停止と緊急権限を随時とする一方で時間外の連絡手段がないため、営業時間外の緊急連絡手段の未決事項と決まるまでの扱いを足す必要がある。
+    message_ja: 営業時間外の停止と緊急権限を随時とする一方で時間外の連絡手段がないため、営業時間外の緊急連絡手段の未決事項と決まるまでの扱いを足す必要がある。
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 17
     anchor: 本書で扱う作業がない章は、`なし` または `opr-index 参照` と理由を書く。
-    quote: 本書で扱う作業がない章は、`なし` または `opr-index 参照`
-    message: 作業がない章の書き方を述べた型の記述規則で、各章に「なし」や「`opr-index` 参照」と理由が書かれているため、この文は削除できる。
-    message_ja: 作業がない章の書き方を述べた型の記述規則で、各章に「なし」や「`opr-index` 参照」と理由が書かれているため、この文は削除できる。
+    quote: 本書で扱う作業がない章は、`なし` または
+    message: 該当作業がない章の書き方は rulebook と template の作成指示で手順の判断に寄与しないため、この文を削る。
+    message_ja: 該当作業がない章の書き方は rulebook と template の作成指示で手順の判断に寄与しないため、この文を削る。
   - id: F004
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 117
-    anchor: >-
-      | 延長     | 24 時間で復旧しない場合だけ、`PO` が理由を権限変更記録に書いて 1 回 24 時間延ばす          | `PO`   | 延長は 1
-      回だけで、理由と新しい期限が書いてある                                | 権限変更記録           |
-    quote: "`PO` が理由を権限変更記録に書いて 1 回 24 時間延ばす"
-    message: 延長の実施者が区分を操作できない `PO` だけで、`OPS` が画面の期限を変える操作と完了条件がないため、`PO` の承認と `OPS` の期限の再設定に分け、画面の期限の確認を完了条件に加える。
-    message_ja: 延長の実施者が区分を操作できない `PO` だけで、`OPS` が画面の期限を変える操作と完了条件がないため、`PO` の承認と `OPS` の期限の再設定に分け、画面の期限の確認を完了条件に加える。
-  - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 67
@@ -153,29 +143,9 @@ findings:
       | 権限区分ごとにできる操作の変更 | `PO`   | 閉店後   | 4 区分の確認用のアカウントで、運用方針の権限区分の表どおりの操作だけができた | 店番の区分で記録の画面に入れない、または店番の区分で価格を変更できる
       | 変更記録（差分、承認、実施） |
     quote: 4 区分の確認用のアカウントで
-    message: 「4 区分の確認用のアカウント」を本番と検証用のどちらに、誰が用意し、後でどう停止するかがなく、本番に残ると棚卸しの対象になるため、環境と扱いを明記する。
-    message_ja: 「4 区分の確認用のアカウント」を本番と検証用のどちらに、誰が用意し、後でどう停止するかがなく、本番に残ると棚卸しの対象になるため、環境と扱いを明記する。
-  - id: F006
-    severity: minor
-    rule: vp-dev-testability
-    line: 141
-    anchor: >-
-      本書を新しく書いたときや改訂したときは、検証用の環境で付与・剥奪・緊急停止・緊急権限の失効を 1 回ずつ模擬する。模擬の結果は `opr-index` の証跡のとおり月次点検の記録に、確認日・確認環境・対象手順・権限変更記録の
-      `ticket_id`・各章の完了条件の合否を残す。
-    quote: 付与・剥奪・緊急停止・緊急権限の失効を 1 回ずつ模擬する
-    message: 模擬の対象に区分の変更、緊急権限の延長、棚卸しの差異の是正がなく、改訂後にこれらの手順を確かめられないため、対象に加える。
-    message_ja: 模擬の対象に区分の変更、緊急権限の延長、棚卸しの差異の是正がなく、改訂後にこれらの手順を確かめられないため、対象に加える。
-  - id: F007
-    severity: major
-    rule: vp-qe-verifiability
-    line: 42
-    anchor: >-
-      | 月次（監査ログ） | つけ残高の訂正と価格の変更の件数を数え、管理の区分を持たないアカウントの操作を探す                            | `OPS`    | 管理の区分以外の操作が 0 件。0
-      件でなければ当日中に `PO` へ報告した       | 棚卸し記録   |
-    quote: 管理の区分以外の操作が 0 件
-    message: 運用方針は緊急権限の間の `DEV` の操作を件数から除き、当日分の取り消しを訂正に数えないが、この行には除外がなく、正当な操作を違反として `PO` へ報告しうるため、除外条件を明記する。
-    message_ja: 運用方針は緊急権限の間の `DEV` の操作を件数から除き、当日分の取り消しを訂正に数えないが、この行には除外がなく、正当な操作を違反として `PO` へ報告しうるため、除外条件を明記する。
-  - id: F008
+    message: 確認用のアカウントの作成者、使う環境、作成と停止の記録、棚卸しでの扱いが定義されていないため、足す必要がある。
+    message_ja: 確認用のアカウントの作成者、使う環境、作成と停止の記録、棚卸しでの扱いが定義されていないため、足す必要がある。
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 93
@@ -183,9 +153,9 @@ findings:
       | 検証 | 付与・変更は本人が自分のアカウントでログインし、その区分の操作ができ、できない操作の画面に入れないことを見る。剥奪はログインできないことを見る | `OPS`、本人 |
       実施の当日                                   | 店番の区分なら販売を 1 件記録でき、価格の変更の画面に入れない | 権限変更記録 |
     quote: 店番の区分なら販売を 1 件記録でき、価格の変更の画面に入れない
-    message: 検証の完了条件が店番の区分だけで、管理・運用・保守の区分と剥奪の合否を判定できないため、区分と剥奪ごとの合格条件を書く。
-    message_ja: 検証の完了条件が店番の区分だけで、管理・運用・保守の区分と剥奪の合否を判定できないため、区分と剥奪ごとの合格条件を書く。
-  - id: F009
+    message: 検証の完了条件が店番の区分だけなので、管理・運用・保守の区分と剥奪（ログインできない）の合否条件を足す必要がある。
+    message_ja: 検証の完了条件が店番の区分だけなので、管理・運用・保守の区分と剥奪（ログインできない）の合否条件を足す必要がある。
+  - id: F006
     severity: minor
     rule: vp-qe-verifiability
     line: 67
@@ -193,45 +163,35 @@ findings:
       | 権限区分ごとにできる操作の変更 | `PO`   | 閉店後   | 4 区分の確認用のアカウントで、運用方針の権限区分の表どおりの操作だけができた | 店番の区分で記録の画面に入れない、または店番の区分で価格を変更できる
       | 変更記録（差分、承認、実施） |
     quote: 店番の区分で記録の画面に入れない
-    message: 完了条件は4区分を確かめるのに、ロールバック条件は店番の区分の異常だけで、他の区分が不一致のときに戻すかを判定できないため、条件を揃える。
-    message_ja: 完了条件は4区分を確かめるのに、ロールバック条件は店番の区分の異常だけで、他の区分が不一致のときに戻すかを判定できないため、条件を揃える。
+    message: 管理・運用・保守の区分が表どおりに動かない場合にロールバックするかを判定できないため、条件を4区分に対応させる必要がある。
+    message_ja: 管理・運用・保守の区分が表どおりに動かない場合にロールバックするかを判定できないため、条件を4区分に対応させる必要がある。
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 100
+    anchor: タブレットの紛失やパスワードの漏えいの疑いでは、承認より停止を先に行う。
+    quote: 承認より停止を先に行う
+    message: 緊急停止の後に `PO` が承認を記録する段階と期限がなく、承認記録のない実施として差異扱いになるため、事後承認を足す必要がある。
+    message_ja: 緊急停止の後に `PO` が承認を記録する段階と期限がなく、承認記録のない実施として差異扱いになるため、事後承認を足す必要がある。
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 105
+    anchor: 4. 使い直すときは、新しいパスワードで「付与・区分の変更・剥奪」の手順をやり直す。
+    quote: 使い直すときは、新しいパスワードで
+    message: 緊急停止後の再開が申請の受付条件の表の契機にないため、再開を受け付ける契機と記載事項を足す必要がある。
+    message_ja: 緊急停止後の再開が申請の受付条件の表の契機にないため、再開を受け付ける契機と記載事項を足す必要がある。
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 116
+    anchor: >-
+      | 失効       | `OPS` が復旧を確かめた時点か 24 時間後の早い方で区分を元に戻す。自動で戻らなければ手で戻す  | `OPS`  | `DEV`
+      のアカウントで記録の変更の画面に入れない                                 | 監査ログ、権限変更記録 |
+    quote: 復旧を確かめた時点か 24 時間後の早い方で区分を元に戻す
+    message: 延長した場合の失効時点が失効の行に書かれていないため、「承認された期限か復旧確認の早い方」と読めるように直す必要がある。
+    message_ja: 延長した場合の失効時点が失効の行に書かれていないため、「承認された期限か復旧確認の早い方」と読めるように直す必要がある。
   - id: F010
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 79
-    anchor: >-
-      | 付与       | 新たに店番に入る人が決まる、`DEV` の保守作業が始まる        | 役割、権限区分（1 つ）、最初に使う日、保守なら作業の終了予定日 | 店主代表以外に 2 つ以上の区分を求める、共有で使う
-      |
-    quote: 店主代表以外に 2 つ以上の区分を求める
-    message: 運用方針と `opr-index` は `OPS` を兼ねる人に運用の区分を加えると定めるが、この行は店主代表以外の複数区分をすべて受け付けないため、`OPS` の兼務を例外として記載する。
-    message_ja: 運用方針と `opr-index` は `OPS` を兼ねる人に運用の区分を加えると定めるが、この行は店主代表以外の複数区分をすべて受け付けないため、`OPS` の兼務を例外として記載する。
-  - id: F011
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 42
-    anchor: >-
-      | 月次（監査ログ） | つけ残高の訂正と価格の変更の件数を数え、管理の区分を持たないアカウントの操作を探す                            | `OPS`    | 管理の区分以外の操作が 0 件。0
-      件でなければ当日中に `PO` へ報告した       | 棚卸し記録   |
-    quote: 管理の区分を持たないアカウントの操作を探す
-    message: 監査ログの確認から、緊急権限の間の `DEV` の操作と当日分の取り消しを除くという運用方針の定めが抜けているため、同じ除外を記載する。
-    message_ja: 監査ログの確認から、緊急権限の間の `DEV` の操作と当日分の取り消しを除くという運用方針の定めが抜けているため、同じ除外を記載する。
-  - id: F012
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 75
-    anchor: "`OPS` は、次の表の契機と記載事項がそろった申請だけを権限変更記録として受け付ける。記載事項が欠けた申請は差し戻し、付与・剥奪をしない。"
-    quote: 記載事項が欠けた申請は差し戻し、付与・剥奪をしない
-    message: 記載が欠けた申請は剥奪もしないとする本文と、剥奪は欠けても先に停止するとする表が食い違うため、本文に剥奪と緊急停止の例外を書く。
-    message_ja: 記載が欠けた申請は剥奪もしないとする本文と、剥奪は欠けても先に停止するとする表が食い違うため、本文に剥奪と緊急停止の例外を書く。
-  - id: F013
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 69
-    anchor: ロールバックは `DEV` が変更前の定義へ戻し、同じ確認をして戻した理由を変更記録に書く。区分の定義を変える前日の閉店時に、店内の掲示で店番担当へ周知する。
-    quote: ロールバックは `DEV` が変更前の定義へ戻し
-    message: template が求める適用前の確認と適用の操作がなく、ロールバックと周知しか書かれていないため、手順を足すか `opr-index` の運用変更作業に従うと明記する。
-    message_ja: template が求める適用前の確認と適用の操作がなく、ロールバックと周知しか書かれていないため、手順を足すか `opr-index` の運用変更作業に従うと明記する。
-  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
     line: 11
@@ -239,25 +199,25 @@ findings:
       | _UNDECIDED_: `PO` に連絡がつかないときの緊急権限                          | 緊急権限を使わず、紙の販売控えへ切り替えて `PO` の連絡を待つ                  
       | アカウント付与・剥奪手順 |
     quote: "`PO` に連絡がつかないときの緊急権限"
-    message: "`PO`、`OPS`、`DEV` が展開なしで使われ、本文の「店主代表」と `PO` の対応も分からないため、初出で日本語の役割名との対応を示す。"
-    message_ja: "`PO`、`OPS`、`DEV` が展開なしで使われ、本文の「店主代表」と `PO` の対応も分からないため、初出で日本語の役割名との対応を示す。"
-  - id: F015
-    severity: minor
+    message: "`PO`・`OPS`・`DEV` の名称が本書にないため、初出で役割名との対応を示す必要がある。"
+    message_ja: "`PO`・`OPS`・`DEV` の名称が本書にないため、初出で役割名との対応を示す必要がある。"
+  - id: F011
+    severity: major
     rule: vp-ops-operability
     line: 93
     anchor: >-
       | 検証 | 付与・変更は本人が自分のアカウントでログインし、その区分の操作ができ、できない操作の画面に入れないことを見る。剥奪はログインできないことを見る | `OPS`、本人 |
       実施の当日                                   | 店番の区分なら販売を 1 件記録でき、価格の変更の画面に入れない | 権限変更記録 |
     quote: 店番の区分なら販売を 1 件記録でき
-    message: 検証で販売を1件記録させるが、その記録の取り消しや検証用の環境の指定がなく、本番の売上と日次締めに試験の記録が混じりうるため、取り消しまでを手順と完了条件に含める。
-    message_ja: 検証で販売を1件記録させるが、その記録の取り消しや検証用の環境の指定がなく、本番の売上と日次締めに試験の記録が混じりうるため、取り消しまでを手順と完了条件に含める。
+    message: 本番で記録した確認用の販売を取り消す手順がなく売上の記録に残るため、取り消しの操作、実施できる時点（日次締めの前）、確認を足すか、検証用の環境で確かめる形にする必要がある。
+    message_ja: 本番で記録した確認用の販売を取り消す手順がなく売上の記録に残るため、取り消しの操作、実施できる時点（日次締めの前）、確認を足すか、検証用の環境で確かめる形にする必要がある。
 previous_findings:
   shown: 0
   restated: 0
   dropped: 0
 size_metrics:
-  characters: 5957
+  characters: 6153
   previous_characters: 5957
-  growth_ratio: 1
+  growth_ratio: 1.03
   operations_characters: 0
   operations_ratio: 0

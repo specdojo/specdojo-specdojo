@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pyag-doctor-init-setup-guidance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-24T23:52:32Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-25T00:13:32Z"
+  conclusion: doctor は不足があるとき環境の準備ガイドを案内し、init は Dev Container でホストの tmux を求めないようにした
   derived_from:
     - PJR-X6J1
   commit_type: fix

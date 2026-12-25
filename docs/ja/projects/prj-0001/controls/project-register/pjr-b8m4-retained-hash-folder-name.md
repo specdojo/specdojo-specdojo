@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-12-25T15:36:28Z"
@@ -51,8 +51,33 @@ update --files-only で「残す」と記録した .devcontainer/devcontainer.js
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 対応内容
+
+- `source_sha256` を、実際の作業フォルダでなく固定の置き場の名前で描画し直した中身から計算するようにした（`cli:src/update/generated-drift.ts` の `renderStableGroup`）。`devcontainer.json` のほか、`post-create.sh` など `.devcontainer/` の生成物すべてに効く。
+- 描画した後の文字の置き換えは使わない。フォルダの名前が `node` や `worktrees` のように雛形の語と重なると、雛形の部分まで変わるため。
+- 書き出す中身と、見直しで示す差分は変えていない。
+- 前の版の計算のハッシュも有効と判定するため、記録したときと同じ名前のフォルダでは記録し直しは要らない。名前の違うフォルダでは、前の版の記録に今までどおり注意が出る。記録し直せば、以後はどのフォルダでも有効になる。
+- コマンドリファレンス（日本語・英語）の「意図して残す差分」に、この扱いを足した。
+
+### 5.2. 確認結果
+
+テストは `cli:tests/src/update/generated-drift.test.ts` と `cli:tests/src/update/run.test.ts` に足した。executor の環境では実行できず、合否は親の検証（`npm run test:unit`・`npm run typecheck`）で確かめる。
+
+| 完了条件                    | 対応するテスト                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| 1. 別のフォルダでも有効     | 名前と場所の違う写し 5 件、対話の `k` で記録してから写しを `doctor` の集計で確認 |
+| 2. 雛形の変更で注意が出る   | 雛形を変えると、元のフォルダと写しの両方で `source changed` が出る               |
+| 3. 前の版の記録が有効       | 前の版の計算の記録が元のフォルダで有効で、雛形を変えると注意が出る               |
+| 4. フォルダの名前が重なる   | `workspaces/specdojo`・`node/worktrees`・`type/source` に置いた写し              |
+| 5. 変更履歴と保護設定は不変 | 変更なし。文案は次の節                                                           |
+
+### 5.3. 申し送り
+
+- `CHANGELOG.md` の `[Unreleased]` の「修正」への文案: 「`update --files-only` で「残す」と記録した `.devcontainer/` のファイルが、フォルダ名の違う clone や worktree で「source changed」と扱われ、見直しの注意が出る問題を直しました。前の版の記録は、記録したときと同じ名前のフォルダでそのまま有効です。ほかの名前のフォルダでも有効にするには、`npx specdojo update --files-only` で記録し直してください（PJR-B8M4）。」
+- 新しい計算の記録を 0.21.0 以前の版で読むと「source changed」の注意が出る。同じリポジトリを使う環境の版をそろえる。
+- 手を加えていない `devcontainer.json`（`files` の記録）も、名前の違うフォルダでは描画の結果と違うため差分の候補に出る。本項目の範囲（「残す」記録）の外なので変えていない。直すかは別に決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]
+- 発生元: `prj-0002:PJR-66SZ`

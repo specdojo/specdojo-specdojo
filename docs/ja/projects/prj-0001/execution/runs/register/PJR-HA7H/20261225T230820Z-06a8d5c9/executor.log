@@ -1,0 +1,16 @@
+実行の概念データストア定義に評価結果の設計を書き、受入条件の対応表の設計の列をその参照に直しました。整形、カタログの検証、schema の検証は通っています。全件の lint とテストは親の検証に任せました。
+
+- **`cdsd-execution`**: 「評価結果（完了条件の判定を含む）」「評価の再試行状態」「評価 run 記録」の 3 つを、`src/grade/` の実装に合わせて加えました。項目の詳細は schema への参照にし、重複していた記述を 3 か所削っています。それでも本文は前より長くなりました。
+- **`bac-task-completion`**: BAC-01〜04・BAC-08 の設計の列を埋めました。BAC-02・03 は「一部不足」、BAC-08 は「不足」のままです。BAC-01 は、評価結果の確定の範囲だけを「確認済み」としています。
+- **ほかに合わせて直したもの**: `sld-specdojo` の「CDSD に無い」という記述、成果物カタログの概要と根拠の実装、個票の作業内容と対応結果です。
+- **変えていないもの**: 文書の `status`、`CHANGELOG.md`、保護された設定は変えていません。直した文書に英語版はありません。
+
+`grade validate` をこの worktree で既存の文書 1 件に試すと、記録のパス（`../specdojo-cli/…`）が worktree の `../cli/…` と合わず、エラー 1 件になりました。worktree の置き場の違いによるもので、今回の変更が原因ではありません。
+
+作業用の `tmp/ha7h/edit.py` は、削除に承認が要るため残っています。`tmp/` は commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cdsd-execution` に評価結果・評価の再試行状態・評価 run 記録の設計を加え、`bac-task-completion` の BAC-01〜04・BAC-08 の設計の列をその参照に直した。BAC-02・03 は一部不足、BAC-08 は不足のまま。`sld-specdojo`、成果物カタログ `dct-data-model-cdsd.yaml`、個票も合わせて直した。CHANGELOG に書く事項と保護された設定の変更はない。","handoff":["評価結果の業務データ辞書はない。項目の正本は schema とした。必要なら別の項目で起票する。","`cdfd-overview` は成果物の Frontmatter の `grade` も評価結果の正本としているが、今の `grade run` は Frontmatter に書かず `execution/grade/` に保存する。範囲外のため直していない。起票の候補とする。","`cdsd-execution` は管理単位が増えて本文が前より長い。長さと、運用・検証の章の割合の指摘は次の grade でも残る可能性がある。","評価不能の停止範囲・補完担当の記録、editor との照合、review の前の評価コンテキストの確認は PJR-VJP2・PJR-FC8T・PJR-S7X7 で扱う。解消したら `cdsd-execution` の留保と `bac-task-completion` の対応表を直す。","task worktree の中では、評価結果に記録したパス（`../specdojo-cli/`）と worktree のパス（`../cli/`）が違うため `grade validate` がエラーになる。照合は統合後の作業ツリーで行う。","作業用の `tmp/ha7h/edit.py` は削除に承認が要るため残っている。commit の対象外で、worktree の片付けで消える。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-cdsd.yaml ../cli/docs/ja/product/010-business-specs/020-data-model/cdsd-execution.md ../cli/docs/ja/product/010-business-specs/020-data-model/sld-specdojo.md ../cli/docs/ja/product/050-business-acceptance-criteria/bac-task-completion.md","status":"passed","summary":"4 件とも整形済み"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-ha7h-cdsd-execution-grade-results.md","status":"passed","summary":"個票を整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"`dct-data-model-cdsd.yaml` を含む全カタログが OK。警告は未作成の文書と宣言のない sample についてで、今回の変更とは関係しない"},{"command":"npm --prefix ../cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/dct.schema.yaml --data ../project/docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-cdsd.yaml","status":"passed","summary":"valid"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"個票を変更したが、プロジェクトリポジトリに script がない","reason":"プロジェクトリポジトリの package.json に `validate:history-links` script がない。個票には Markdown リンクを書かず wikilink だけを使った"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

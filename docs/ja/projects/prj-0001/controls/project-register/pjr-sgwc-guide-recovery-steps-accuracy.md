@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sgwc-guide-recovery-steps-accuracy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T23:01:39Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-26T23:14:25Z"
+  conclusion: 止まった列の続け方と、親の検証の再開の説明を、実装に合わせた
   derived_from:
     - PJR-53BV
 ---

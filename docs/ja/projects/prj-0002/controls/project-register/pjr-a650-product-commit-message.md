@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-26T13:28:30Z"
+  completed_at: "2026-12-26T13:31:22Z"
+  conclusion: specdojo-lp と specdojo-assets の commit・merge・ブランチ名を、Conventional Commits と git flow の形になるよう設定した
   commit_type: chore
   commit_scope: config
 ---

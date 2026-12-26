@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-n7as-product-docs-condense
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T13:37:14Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T14:19:53Z"
+  conclusion: プロダクト文書 7 件の再掲と言い直しを減らし、定期実行の古い記述 2 点を今の実装に合わせた
   commit_type: docs
   commit_scope: product
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5kwb-setup-reference-markdownlint-dedup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-26T10:20:50Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T10:33:29Z"
+  conclusion: 既存の markdownlint の設定の扱いを config scaffold の節の 1 か所にまとめた
   commit_type: docs
   commit_scope: reference
 ---

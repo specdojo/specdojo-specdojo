@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:30:07Z"
   due_on: "2027-01-05"
+  block_reason: "executor reported incomplete: 接頭辞の付いた名前と `token` の代入を見つける規則を、伏せ字（`cli:src/shared/text.ts`）と配布用の検査に入れ、テストと日英のガイドを直した。同じ規則を持つ `cli:tools/check-evidence-secrets.mjs` と PJR-7FAS の個票は、権限設定で読み書きが拒否されたため未対応で…"
   derived_from:
     - PJR-E5GJ
   commit_type: fix

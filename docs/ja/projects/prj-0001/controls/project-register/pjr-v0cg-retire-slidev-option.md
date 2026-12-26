@@ -1,0 +1,67 @@
+---
+specdojo:
+  id: prj-0001:pjr-v0cg-retire-slidev-option
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: change-request
+  item_status: open
+  priority: medium
+  owner: PO
+  registered_at: "2026-12-26T08:46:24Z"
+  derived_from:
+    - PJR-84F7
+---
+
+# PJR-V0CG Slidev を devcontainer の full から外し、--slidev を非推奨にしてガイドの手順に移す
+
+## 1. 変更要求
+
+Slidev は記録用リポジトリの多くの利用者に使い道がなく、文書を作る外部の道具で専用のオプションがあるのは --slidev だけである。full から外し、--slidev を非推奨にして、入れ方を型（kata）のガイドに移す。PJR-84F7 の決定の見直し
+
+## 2. 入力
+
+- 利用者の指摘（2026-12-26）: Slidev はプロダクト側ならわかるが、記録用のリポジトリには不要ではないか。--slidev だけを付けて入れるのも例外的ではないか
+- 経緯: PJR-84F7（2026-10-25 に利用者が承認）で、coderdojo-lessons の要望に応えて --slidev を加え、full では既定で入れるようにした
+- 確認（2026-12-26、specdojo 0.21.0）: init・config scaffold・devcontainer scaffold のほかのオプションは、SpecDojo を動かす環境か SpecDojo の機能を足すもの。--slidev の整形の設定は docs/ja/specdojo の samples と templates のスライドの型だけが対象で、テーマと部品は今も利用者が用意する
+- 案 A: full から外し、--slidev は残す。今の使い方は変わらないが、例外と npm ci の修正が残る
+- 案 B（起票時の推奨）: full から外し、次の版で --slidev を非推奨と案内し、その後の版で廃止する。入れ方と、整形・検査の設定は型（kata）のガイドに書く。導入済みの設定は変えない
+- 関連: PJR-KYX0（full で npm ci が失敗する）は、--slidev が残る間は修正が要る。PJR-26KJ（道具を recommended に移す）と合わせると、full に残るのは Ollama と cron になる。PJR-2ZMY の記述も合わせる。期限は未定
+
+## 3. 影響評価
+
+<!-- 小さな変更はこの表だけで済ませる。影響調査を文書に分けたときは結論だけを書く。分ける目安と作り方は、プロジェクト登録簿 作成ルールの「変更要求と影響調査」に従う。 -->
+
+| 観点         | 影響   |
+| ------------ | ------ |
+| スコープ     | _TODO_ |
+| スケジュール | _TODO_ |
+| コスト       | _TODO_ |
+| 品質         | _TODO_ |
+| 運用         | _TODO_ |
+
+## 4. 審査・決定
+
+| 項目     | 内容                              |
+| -------- | --------------------------------- |
+| 審査結果 | 承認 / 条件付き承認 / 却下 / 保留 |
+| 決定者   | _TODO_                            |
+| 決定日   | _TODO_                            |
+| 実施条件 | _TODO_                            |
+
+## 5. 実施追跡
+
+| 項目     | 内容   |
+| -------- | ------ |
+| 実施担当 | _TODO_ |
+| 実施期限 | _TODO_ |
+| 完了条件 | _TODO_ |
+| 対応結果 | _TODO_ |
+
+## 6. 関連ドキュメント
+
+<!-- 影響調査を文書に分けたときは、作った影響調査へのリンクをここに書く。 -->
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

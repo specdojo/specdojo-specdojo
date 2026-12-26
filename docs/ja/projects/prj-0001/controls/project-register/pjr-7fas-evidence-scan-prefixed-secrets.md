@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:30:07Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T13:33:23Z"
+  conclusion: 実行記録の伏せ字と検査が、接頭辞の付いた名前と token への代入を見つけるようにした
   derived_from:
     - PJR-E5GJ
   commit_type: fix
@@ -43,15 +45,34 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ           |
+| --- | -------------------------------------------- | ---- | ---- | -------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 対応結果に記載 |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | 対応結果に記載 |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 対応結果に記載 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容
+
+- 実行記録の伏せ字と、commit のときの検査が、`DB_PASSWORD`・`client_secret`・`AWS_SECRET_ACCESS_KEY` のように接頭辞の付いた名前と、`token` への代入を見つけるようにした。規則は `cli:src/shared/text.ts`、`cli:templates/lefthook/tools/specdojo-evidence-scan.mjs`、`cli:tools/check-evidence-secrets.mjs` の 3 か所で同じである。
+- `${NAME}`・`${{ ... }}`・山括弧の仮の値・`...`・`***` だけの値は対象にしない。`token` は普通の語でもあるため、値が 8 文字以上のときだけ対象とし、関数の呼び出し・`process.env`・URL・SpecDojo のロックの照合値を除いた。
+- `auth` は `require_auth` のような設定名に当たるため、接頭辞の付いた形を対象にしない。`clientSecret` のように大文字でつなぐ接頭辞も対象外である。
+- `check-evidence-secrets.mjs` は executor の権限で読めなかったため、indie の許可（2026-12-26）を得て、オーケストレーターが規則を写した。この対応結果も、同じ理由でオーケストレーターが書いた。
+
+### 確認
+
+- 3 か所の規則（正規表現・フラグ・置き換え）が一致することを、読み込んで比べて確かめた。
+- この project の追跡中の実行記録の全件を新しい規則で検査し、誤検知は 0 件だった。
+- 親の検証（型検査・lint・単体テストなど）が通った。
+
+### CHANGELOG に書く事項
+
+- 不具合修正: 実行記録の伏せ字と commit のときの検査が、接頭辞の付いた名前と `token` への代入を見つけるようにした。hook を使っている場合は、`npx specdojo config scaffold --lefthook --force` で `tools/specdojo-evidence-scan.mjs` を更新する。
+
+### 保護された設定の変更
+
+- この project の `tools/specdojo-evidence-scan.mjs` は保護された設定のため、変えていない。`cli` の雛形の内容への置き換えは、indie の承認の後に行う。それまで、この project の commit のときの検査は古い規則で動く。
 
 ## 6. 関連ドキュメント
 

@@ -2,13 +2,22 @@
 version: 1
 document: specdojo:routine-operation-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/routine-operation-guide.md
-target: kata
+target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-26T01:29:55.151Z"
+graded_at: "2026-12-26T10:18:17.694Z"
 graded_by: sonnet-review-executor
 content_hash: 93ae88c04aac1a6abe12f4ac40bc998138f96b1d8f733309f2c67b63423983f1
+source_hashes:
+  authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
+  catalog-entry: 495fd73fdb1a3506644337c1cdd36324dcb92670e944a55682140097efd8ec1d
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:guide-authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
+  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 100
@@ -18,16 +27,16 @@ categories:
     score: 100
   business:
     score: 92
+  consistency:
+    score: 88
   architecture:
     score: 92
   usability:
-    score: 83
+    score: 81
   implementation:
     score: 88
   quality:
-    score: 100
-  consistency:
-    score: 75
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -56,6 +65,9 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -74,16 +86,19 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-kata-conformance:
-    level: 4
-    score: 100
   vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
     level: 3
     score: 75
   vp-ux-language-consistency:
@@ -101,10 +116,13 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 16
+  minor: 18
   note: 1
 findings:
   - id: F001
@@ -112,15 +130,17 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 244
     anchor: "| `job-register-sweep` | flat list 入力で登録簿を絞り込み、選択した項目を `exec run --register` 相当で実行する |"
-    quote: "| `job-register-sweep` | flat list 入力で登録簿を絞り込み"
+    quote: flat list 入力で登録簿を絞り込み
     message: >-
-      `job-register-sweep`・`job-exec-auto`・`job-exec-resume`・`job-exec-cycle` と grade の Job を既存のものとして示していますが、npm package
-      の配布物（`templates/`・`docs/`）にこれらの定義はありません。冒頭の定義例も `job-register-sweep` を参照するため、そのまま写すと Job が見つからず実行できません。定義は利用者が
-      `jobs_path` に作る必要があることと、作り方の参照先を明記する必要があります。
+      `job-register-sweep`・`job-exec-auto`・`job-exec-resume`・`job-exec-cycle` を既存の Job
+      のように示していますが、配布物にそのまま使える定義ファイルはありません。`job-register-sweep` の定義例は `quick-start-guide` にあるものの本書から参照されていないため、利用者が
+      `jobs_path` に定義を作る必要があることと作り方の参照先を明記する必要があります。
     message_ja: >-
-      `job-register-sweep`・`job-exec-auto`・`job-exec-resume`・`job-exec-cycle` と grade の Job を既存のものとして示していますが、npm package
-      の配布物（`templates/`・`docs/`）にこれらの定義はありません。冒頭の定義例も `job-register-sweep` を参照するため、そのまま写すと Job が見つからず実行できません。定義は利用者が
-      `jobs_path` に作る必要があることと、作り方の参照先を明記する必要があります。
+      `job-register-sweep`・`job-exec-auto`・`job-exec-resume`・`job-exec-cycle` を既存の Job
+      のように示していますが、配布物にそのまま使える定義ファイルはありません。`job-register-sweep` の定義例は `quick-start-guide` にあるものの本書から参照されていないため、利用者が
+      `jobs_path` に定義を作る必要があることと作り方の参照先を明記する必要があります。
+    cause:
+      type: document
   - id: F002
     severity: minor
     rule: vp-arc-technical-constraints
@@ -128,13 +148,15 @@ findings:
     anchor: >-
       `policy.lease` は既定 `true` で、複数 clone の同じ回の取り合いを防ぎます。dashboard の再生成・見張りのように重複してもよい routine だけ `false` にします。lease
       の印は統合しない専用ブランチへ送り、Job と見張りの実行記録は `.gitignore` で除外して手元へ残します。idempotency と checkpoint は clone ごとの記録から復元されます。
-    quote: 複数 clone の同じ回の取り合いを防ぎます
+    quote: "`policy.lease` は既定 `true` で、複数 clone の同じ回の取り合いを防ぎます"
     message: >-
       lease が働くのは `sync` が有効な project だけですが、本文は条件を付けずに `policy.lease` の既定 `true` が複数 clone の同じ回の取り合いを防ぐと述べています。`sync`
       を設定していない利用者が二重実行は防がれると誤解するため、`sync` の有効化が前提であることを明記する必要があります。
     message_ja: >-
       lease が働くのは `sync` が有効な project だけですが、本文は条件を付けずに `policy.lease` の既定 `true` が複数 clone の同じ回の取り合いを防ぐと述べています。`sync`
       を設定していない利用者が二重実行は防がれると誤解するため、`sync` の有効化が前提であることを明記する必要があります。
+    cause:
+      type: document
   - id: F003
     severity: minor
     rule: vp-arc-technical-constraints
@@ -150,18 +172,22 @@ findings:
     message_ja: >-
       `routine publish` は `sync.enabled: true` がないとエラーで終了しますが、本文は前提を付けずに 1 日 1 回呼ぶ手順を示しています。公開の手順に `sync`
       の有効化が必要であることを明記する必要があります。
+    cause:
+      type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 112
     anchor: routine の報告は、次の 2 つに分けて扱います。
-    quote: routine の報告は、次の 2 つに分けて扱います。
+    quote: routine の報告は、次の 2 つに分けて扱います
     message: >-
       手元の状態の報告と共有の状態の報告の区分、追跡済みの報告を index から外せないこと、UTC 日付の公開枠の説明が、`specdojo:command-reference` の `routine`
       とほぼ同じ内容です。この節は末尾で同じ章を正本と呼んでいるため、lease を `false` にする判断と 1 日 1 回の呼び出しだけを残し、ほかは参照にできます。
     message_ja: >-
       手元の状態の報告と共有の状態の報告の区分、追跡済みの報告を index から外せないこと、UTC 日付の公開枠の説明が、`specdojo:command-reference` の `routine`
       とほぼ同じ内容です。この節は末尾で同じ章を正本と呼んでいるため、lease を `false` にする判断と 1 日 1 回の呼び出しだけを残し、ほかは参照にできます。
+    cause:
+      type: document
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
@@ -170,44 +196,60 @@ findings:
       実行履歴は同じ保存先の `routine-runs.jsonl` へ1実行1行で追記します。各行は
       `routine_id`、`scheduled_for`、`started_at`、`completed_at`、`result`、`job_run_ids`
       を持ち、`docs/specdojo/schemas/v1/routine-run.schema.yaml` に従います。最新状態は due 判定、追記履歴は dashboard の日別実績表示に使います。
-    quote: 実行履歴は同じ保存先の `routine-runs.jsonl` へ1実行1行で追記します。
+    quote: 実行履歴は同じ保存先の `routine-runs.jsonl` へ1実行1行で追記します
     message: >-
       `routine-runs.jsonl` の項目、保存先の `XDG_STATE_HOME` の規則、旧 `generated/` からのコピー、job run のない失敗の保存と commit
       しないことが、`specdojo:command-reference` の `routine` と重複しています。どちらか一方を正本にして参照へ置き換えられます。
     message_ja: >-
       `routine-runs.jsonl` の項目、保存先の `XDG_STATE_HOME` の規則、旧 `generated/` からのコピー、job run のない失敗の保存と commit
       しないことが、`specdojo:command-reference` の `routine` と重複しています。どちらか一方を正本にして参照へ置き換えられます。
+    cause:
+      type: document
   - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 112
     anchor: routine の報告は、次の 2 つに分けて扱います。
-    quote: routine の報告は、次の 2 つに分けて扱います。
+    quote: routine の報告は、次の 2 つに分けて扱います
     message: 完了条件 DC-004（同じ説明を 2 か所に持たないこと）を満たしていません。報告の公開と実行履歴の保存先の説明が `specdojo:command-reference` の `routine` と重複しています。
     message_ja: 完了条件 DC-004（同じ説明を 2 か所に持たないこと）を満たしていません。報告の公開と実行履歴の保存先の説明が `specdojo:command-reference` の `routine` と重複しています。
+    cause:
+      type: document
   - id: F007
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 244
     anchor: "| `job-register-sweep` | flat list 入力で登録簿を絞り込み、選択した項目を `exec run --register` 相当で実行する |"
-    quote: "| `job-register-sweep` | flat list 入力で登録簿を絞り込み"
+    quote: flat list 入力で登録簿を絞り込み
     message: >-
-      `job-register-sweep`・`job-exec-auto`・`job-exec-resume`・`job-exec-cycle` と grade の Job を既存のものとして示していますが、npm package
-      の配布物（`templates/`・`docs/`）にこれらの定義はありません。冒頭の定義例も `job-register-sweep` を参照するため、そのまま写すと Job が見つからず実行できません。定義は利用者が
-      `jobs_path` に作る必要があることと、作り方の参照先を明記する必要があります。
+      例と表が参照する `job-exec-auto`・`job-exec-resume`・`job-exec-cycle` などの定義ファイルは配布物になく、本書にも用意の仕方がありません。写した routine は Job
+      が見つからず実行できないため、`jobs_path` に Job を作る前提と定義例の参照先を示す必要があります。
     message_ja: >-
-      `job-register-sweep`・`job-exec-auto`・`job-exec-resume`・`job-exec-cycle` と grade の Job を既存のものとして示していますが、npm package
-      の配布物（`templates/`・`docs/`）にこれらの定義はありません。冒頭の定義例も `job-register-sweep` を参照するため、そのまま写すと Job が見つからず実行できません。定義は利用者が
-      `jobs_path` に作る必要があることと、作り方の参照先を明記する必要があります。
+      例と表が参照する `job-exec-auto`・`job-exec-resume`・`job-exec-cycle` などの定義ファイルは配布物になく、本書にも用意の仕方がありません。写した routine は Job
+      が見つからず実行できないため、`jobs_path` に Job を作る前提と定義例の参照先を示す必要があります。
+    cause:
+      type: document
   - id: F008
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 244
     anchor: "| `job-register-sweep` | flat list 入力で登録簿を絞り込み、選択した項目を `exec run --register` 相当で実行する |"
-    quote: "| `job-register-sweep` | flat list 入力で登録簿を絞り込み"
-    message: 完了条件 DC-003（本文と参照先だけで作業を終えられること）を満たしていません。例と表にある Job が配布物に含まれないことと、その用意の仕方が書かれていません。
-    message_ja: 完了条件 DC-003（本文と参照先だけで作業を終えられること）を満たしていません。例と表にある Job が配布物に含まれないことと、その用意の仕方が書かれていません。
+    quote: flat list 入力で登録簿を絞り込み
+    message: 完了条件 DC-003（本文と参照先だけで作業を終えられること）を満たしていません。例と表にある Job の用意の仕方と、定義例への参照がありません。
+    message_ja: 完了条件 DC-003（本文と参照先だけで作業を終えられること）を満たしていません。例と表にある Job の用意の仕方と、定義例への参照がありません。
+    cause:
+      type: document
   - id: F009
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 168
+    anchor: "id: rtn-dashboard-refresh"
+    quote: "id: rtn-dashboard-refresh"
+    message: 完了条件 DC-002 から DC-004 が未充足です。dashboard の設定例と実際の定義の食い違い、Job の用意の仕方の欠落、コマンドリファレンスとの重複を解消する必要があります。
+    message_ja: 完了条件 DC-002 から DC-004 が未充足です。dashboard の設定例と実際の定義の食い違い、Job の用意の仕方の欠落、コマンドリファレンスとの重複を解消する必要があります。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 168
@@ -223,21 +265,25 @@ findings:
       `docs/ja/projects/prj-0001/routines/rtn-dashboard-refresh.yaml` は `lease: false` で、本書の「lease と記録の公開」も dashboard
       の再生成は `false` にすると述べています。例を写すと既定の `true` になり、同期が有効な project では毎時 lease の commit・push が起きるため、例に `lease: false`
       を加える必要があります。
-  - id: F010
+    cause:
+      type: document
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 125
     anchor: >-
       通常は `action` に1つの Job を指定します。複数の独立した委譲単位を同じ実行機会で順序保証したい場合は、`action` に1件以上の配列を指定します。各要素は `kind: job` と参照する
       Job、入力を持ちます。
-    quote: "各要素は `kind: job` と参照する Job、入力を持ちます。"
+    quote: "各要素は `kind: job` と参照する Job、入力を持ちます"
     message: >-
       配列 action の「各要素は `kind: job` と参照する Job、入力を持ちます」は、「due判定と実行」の「配列の各要素の `kind` とも `job` と `specdojo`
       を受け付けます」と食い違います。schema と実装は配列でも `specdojo` を受け付けるため、この節の説明を両方の kind に合わせる必要があります。
     message_ja: >-
       配列 action の「各要素は `kind: job` と参照する Job、入力を持ちます」は、「due判定と実行」の「配列の各要素の `kind` とも `job` と `specdojo`
       を受け付けます」と食い違います。schema と実装は配列でも `specdojo` を受け付けるため、この節の説明を両方の kind に合わせる必要があります。
-  - id: F011
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 168
@@ -249,7 +295,9 @@ findings:
     message_ja: >-
       完了条件 DC-002（今の実装・ほかの正本と食い違わないこと）を満たしていません。dashboard の設定例に、実際の定義と本書の方針にある `lease: false` がなく、配列 action の要素の説明も受け付ける
       `kind` と合いません。
-  - id: F012
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-ux-readability
     line: 285
@@ -262,14 +310,16 @@ findings:
       `reason` に上限到達を残します。`missed_run: skip` の cron、Job precondition の skip、失敗の回は従来どおり流し直しません。履歴の各行には skip の内訳を
       `skip_reason`（`busy` / `precondition` / `lease`）で、流し直し待ちを `retry_pending: true` で、`routine run --force`
       で取り合いを飛ばした回を `forced: true` で残し、`routine status` で状態と直近の履歴を確認できます。
-    quote: 別の run の lock による skip（busy）は済んだ回として扱いません。
+    quote: 別の run の lock による skip（busy）は済んだ回として扱いません
     message: >-
       busy skip の段落が、cron の `latest`・`all`、interval、24 回の上限、流し直さない場合、履歴の項目名、確認コマンドを 1
       段落に続けています。自分の設定で流し直されるかを探しにくいため、設定ごとの扱いを表か箇条書きに分ける必要があります。
     message_ja: >-
       busy skip の段落が、cron の `latest`・`all`、interval、24 回の上限、流し直さない場合、履歴の項目名、確認コマンドを 1
       段落に続けています。自分の設定で流し直されるかを探しにくいため、設定ごとの扱いを表か箇条書きに分ける必要があります。
-  - id: F013
+    cause:
+      type: document
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 268
@@ -281,7 +331,9 @@ findings:
     message_ja: >-
       基本操作の `routine run —due`・`—id`・`—dry-run` が、review の統合や grade
       の定期評価などの詳しい説明より後の「due判定と実行」の途中にあり、目次の見出しからも探せません。定義の直後に実行と確認の節を置くか、見出しで分かるようにする必要があります。
-  - id: F014
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-ux-readability
     line: 204
@@ -289,21 +341,23 @@ findings:
       Kata と成果物の定期評価は、次の routine が `grade run` を起動する Job へ委譲します。`grade run` の評価の流れ、選択条件の検出範囲、終了コード、再開の仕組みは
       [[specdojo:command-reference-grade|CLIコマンドリファレンス（grade）]] の `grade` を正本とし、ここでは定期実行に固有の設定だけを示します。成果物の grade には
       project の `catalog_path` が必要です。
-    quote: Kata と成果物の定期評価は、次の routine が
+    quote: 次の routine が `grade run` を起動する Job へ委譲します
     message: >-
       grade の定期評価の表にある `rtn-grade-*` と `job-grade-*` が prj-0001 の定義であることを示していません。配布物にこれらの定義はないため、利用者は自分の project
       にあるものと誤解します。「exec を経由しない specdojo action」の節と同様に、prj-0001 の例であることを明記する必要があります。
     message_ja: >-
       grade の定期評価の表にある `rtn-grade-*` と `job-grade-*` が prj-0001 の定義であることを示していません。配布物にこれらの定義はないため、利用者は自分の project
       にあるものと誤解します。「exec を経由しない specdojo action」の節と同様に、prj-0001 の例であることを明記する必要があります。
-  - id: F015
+    cause:
+      type: document
+  - id: F016
     severity: minor
     rule: vp-ux-readability
     line: 333
     anchor: >-
       - routine と Job の責務の切り分け基準は [[specdojo:job-definition-standard|Job定義標準]]、週報や変更文書の翻訳のように期間・revision ごとの job run
       を作る仕組みは [[sysd-job-execution|Job実行設計]] を参照してください。
-    quote: "[[sysd-job-execution|Job実行設計]] を参照してください。"
+    quote: 週報や変更文書の翻訳のように期間・revision ごとの job run を作る仕組みは
     message: >-
       `[[sysd-job-execution|Job実行設計]]` の参照先は `docs/ja/product/` の文書で、npm package の `files`
       に含まれません。配布版の利用者は参照先をたどれないため、配布される文書（`job-sequence-guide` や
@@ -312,7 +366,23 @@ findings:
       `[[sysd-job-execution|Job実行設計]]` の参照先は `docs/ja/product/` の文書で、npm package の `files`
       に含まれません。配布版の利用者は参照先をたどれないため、配布される文書（`job-sequence-guide` や
       `job-definition-standard`）への参照に置き換えるか、本体リポジトリだけの文書であることを示す必要があります。
-  - id: F016
+    cause:
+      type: document
+  - id: F017
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 230
+    anchor: "## 2. due判定と実行"
+    quote: "## 2. due判定と実行"
+    message: >-
+      実行コマンドを含む「due判定と実行」の章が、review の統合・lease・grade
+      の定期評価などの詳細をまとめた「routineの定義」の章より後にあります。定義から実行と確認へ進めるように、詳細な節を基本の実行手順より後へ移す必要があります。
+    message_ja: >-
+      実行コマンドを含む「due判定と実行」の章が、review の統合・lease・grade
+      の定期評価などの詳細をまとめた「routineの定義」の章より後にあります。定義から実行と確認へ進めるように、詳細な節を基本の実行手順より後へ移す必要があります。
+    cause:
+      type: document
+  - id: F018
     severity: note
     rule: vp-ux-language-consistency
     line: 291
@@ -323,27 +393,42 @@ findings:
     quote: プロジェクトリポジトリの`.devcontainer/specdojo-routine.cron`
     message: devcontainer の節だけ、インラインコードの前後に半角空白がなく、ほかの節と表記がそろっていません。
     message_ja: devcontainer の節だけ、インラインコードの前後に半角空白がなく、ほかの節と表記がそろっていません。
-  - id: F017
+    cause:
+      type: document
+  - id: F019
     severity: minor
     rule: vp-ops-operability
     line: 93
     anchor: >-
       人が review result と差分を確認し、統合すると決めた場合は、統合先 branch の checkout で未 commit 変更との重複がないことを確認してから `--no-ff` で統合します。統合後は
       worktree を撤去し、merge 済み branch を削除します。
-    quote: 人が review result と差分を確認し、統合すると決めた場合は
+    quote: 統合後は worktree を撤去し、merge 済み branch を削除します
     message: >-
       waiting Run を人が統合する手順は、merge の後すぐに worktree を撤去しますが、その worktree の `runs/job/` にある Run JSON・evidence・review の記録は
       commit されないため一緒に消えます。runner の自動統合は撤去前に記録を呼び出し元へ写します。手動の場合も撤去前に記録を写す手順か、失われる記録と重複実行防止・checkpoint への影響を書く必要があります。
     message_ja: >-
       waiting Run を人が統合する手順は、merge の後すぐに worktree を撤去しますが、その worktree の `runs/job/` にある Run JSON・evidence・review の記録は
       commit されないため一緒に消えます。runner の自動統合は撤去前に記録を呼び出し元へ写します。手動の場合も撤去前に記録を写す手順か、失われる記録と重複実行防止・checkpoint への影響を書く必要があります。
+    cause:
+      type: document
 previous_findings:
-  shown: 15
-  restated: 15
+  shown: 17
+  restated: 14
   dropped: 0
+done_criteria:
+  satisfied: 1
+  total: 4
+  unsatisfied:
+    DC-002:
+      - QE
+    DC-003:
+      - BA
+    DC-004:
+      - ARC
+  detail_ref: specdojo:routine-operation-guide-grade-criteria
 size_metrics:
   characters: 19130
-  previous_characters: 18699
-  growth_ratio: 1.02
+  previous_characters: 19130
+  growth_ratio: 1
   operations_characters: 1030
   operations_ratio: 0.05

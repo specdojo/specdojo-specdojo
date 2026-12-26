@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-mfvm-split-exec-guides
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T13:17:11Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T13:53:06Z"
+  conclusion: exec の運用ガイドと設定ガイドから章を分け、成果物・型の作成ガイドと exec 結果の判定・再開ガイドを日英で追加した
   commit_type: docs
   commit_scope: guide
 ---

@@ -58,8 +58,33 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- 採点の指示に載せる前回の指摘を、応答の検査が受け付ける観点（`agentViewpoints`）のものに限った。指示と検査が同じ観点の選び方を使うため、適用範囲の変更や観点の廃止の後も食い違わない（`cli:src/grade/previous-findings.ts`・`cli:src/grade/plan.ts`）。
+- 適用外の観点の指摘を除いたことは、次の 2 か所で確かめられる。
+  - 採点の結果の `previous_findings.not_applicable` に、観点ごとの件数を残す（`cli:src/grade/apply.ts`、`grade-result.schema.yaml`）。任意の項目なので、以前の結果もそのまま読める。
+  - `grade plan`・`grade apply`・`grade run` が、観点・severity・指摘の文を標準エラーに警告する。`grade run` の警告は、結果を記録するときに出る。
+- コマンドリファレンス（grade）の日本語版と英語版に同じ説明を足し、翻訳元のハッシュを更新した。
+
+### 5.2. 判断した点
+
+- 「適用外」と書いて渡す案は採らなかった。観点の名前が指示に残り、agent がまた答えるおそれがあるため。
+- 適用外の指摘と同じ文が別の観点で出たときは、新しい指摘として扱い、severity を引き継がない。採点者に示していないため。
+- CLI が機械的に検査する観点（`vp-arc-document-structure`）の指摘も示さないことにした。適用する観点だが agent が答えると同じ検査で落ち、残っていれば検査が改めて指摘する。除いた件数には数えない。
+- `--without-previous-findings` を付けた採点では、前回の指摘を何も示さないため、件数も警告も出さない。
+
+### 5.3. 確認結果
+
+- `cli:tests/src/grade/previous-findings.test.ts` に、適用外の指摘が混ざる場合のテストを 5 件足した（指示に載らない、記録と警告、同じ文の扱い、機械的な検査の観点、`grade plan` の警告）。
+- `npx vitest run tests/src/grade tests/src/review/grade.test.ts` は 501 件すべて通った。型検査・lint・全件のテストは親の検証で確かめる。
+- `command-reference-grade` の採点は未実施。統合の後にオーケストレーターが、`--without-previous-findings` を付けずに採点し、結果が確定することと、`previous_findings.not_applicable` に `vp-ux-user-flow` が残ることを確かめる。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: 再採点の指示に、今の文書に適用しない観点の前回の指摘が混ざり、採点が `unknown or non-applicable viewpoint` で確定しないことがあったのを直した。除いた指摘は標準エラーに警告し、観点ごとの件数を grade result の `previous_findings.not_applicable` に残す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-grade|CLI コマンドリファレンス（grade）]]
+- PJR-BQXF（前回の指摘の再掲を引用で確かめる仕組みと `previous_findings` を入れた項目）

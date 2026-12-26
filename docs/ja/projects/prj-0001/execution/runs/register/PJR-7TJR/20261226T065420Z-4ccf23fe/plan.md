@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-26T07:21:14.626Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 単体テスト `tests/tools/check-japanese-literals.test.ts` が落ちた。`src/exec/finalize-gate.ts` の `APPROVED` の正規表現の行に、日本語の文字を置く理由の印（`i18n-exempt`）が無い。印は直後の 1 行にだけ効くため、`SENT_BACK` と同じ形で `APPROVED` にも付ける。ほかの実装は変えない。直した後に、このテストと `finalize-gate` のテストを流す。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

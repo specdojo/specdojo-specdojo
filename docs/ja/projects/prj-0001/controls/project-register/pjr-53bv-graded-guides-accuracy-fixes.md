@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-53bv-graded-guides-accuracy-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T15:25:11Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-26T16:04:03Z"
+  conclusion: 5 文書の重い指摘 12 件のうち 10 件を直し、変えたガイド 6 件の日英に食い違いが無いことを得た
   derived_from:
     - PJR-E0ZP
 ---

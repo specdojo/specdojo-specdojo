@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-jqx9-unreleased-notes-and-readme-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T15:24:49Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-26T16:03:41Z"
+  conclusion: 移行の注意の抜けと誤りを直し、README の close の説明を実装に合わせた
   derived_from:
     - PJR-E0ZP
 ---

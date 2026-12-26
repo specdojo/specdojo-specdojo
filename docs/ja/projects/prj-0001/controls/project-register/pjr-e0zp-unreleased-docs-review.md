@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: hard
   owner: QA
   registered_at: "2026-12-26T13:50:09Z"
   due_on: "2027-01-05"
-  block_reason: "executor reported incomplete: 未公開の変更の文書と変更履歴を、導入済みの公開版 0.21.0 の package と比べて見直し、問題 6 件（高 1、中 2、低〜中 1、低 1、ごく低 1）と起票の候補を個票に記載した。問題はすべてコードと文書を読んで見つけたもので、再現の実行はしていない。README と Quick Start の実走は、一時のリポジトリを作る …"
+  completed_at: "2026-12-26T16:05:36Z"
+  conclusion: 未公開の変更の文書と変更履歴を見直し、6 件の問題を得て、直しを別の項目に分けた
   commit_type: docs
   commit_scope: release
 ---
@@ -41,9 +42,9 @@ specdojo:
 
 | No  | 作業                             | 担当 | 状態 | メモ |
 | --- | -------------------------------- | ---- | ---- | ---- |
-| 1   | 差分と根拠を集める               | QA   | open |      |
-| 2   | 確かめて、問題を重い順にまとめる | QA   | open |      |
-| 3   | 対応結果に書く                   | QA   | open |      |
+| 1   | 差分と根拠を集める               | QA   | done |      |
+| 2   | 確かめて、問題を重い順にまとめる | QA   | done |      |
+| 3   | 対応結果に書く                   | QA   | done |      |
 
 ## 5. 対応結果
 

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-qftz-product-message-defaults
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-26T13:32:59Z"
+  completed_at: "2026-12-26T23:51:57Z"
+  conclusion: 案 A。設定がないときの既定を一般的な commit・merge・ブランチ名の形に変え、元へ戻す設定を移行の注意に書く
   derived_from:
     - prj-0002:PJR-A650
 ---

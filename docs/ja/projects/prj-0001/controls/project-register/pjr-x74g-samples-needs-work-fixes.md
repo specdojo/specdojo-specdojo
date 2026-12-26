@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-x74g-samples-needs-work-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T13:36:50Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T13:53:51Z"
+  conclusion: 要修正の完成例 9 件の重い指摘 14 件を確かめ、8 件を直し、1 件を一部直し、根拠の無い印 5 件を残した
   commit_type: docs
   commit_scope: sample
 ---

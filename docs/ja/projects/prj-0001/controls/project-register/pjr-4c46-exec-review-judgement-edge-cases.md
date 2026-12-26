@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4c46-exec-review-judgement-edge-cases
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T15:24:27Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-26T16:19:31Z"
+  conclusion: schedule に無い review、確定判断の読み取り、統合済みの判定の、当てはまりすぎる 3 か所を直した
   derived_from:
     - PJR-CMAN
 ---

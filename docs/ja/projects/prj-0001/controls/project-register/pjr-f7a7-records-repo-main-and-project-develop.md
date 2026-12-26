@@ -29,6 +29,7 @@ specdojo:
 - 確認: 最初の commit の前は、brief の案内する git branch が失敗する。PJR-6JDC は、commit が無いときに先に commit するよう案内する変更を含む
 - 見直しの対象: 公開前の PJR-6JDC の「develop の上で作った project は `integration_branch` に develop を書く」変更、Git ブランチ運用標準の「別リポジトリ構成のブランチ」（develop 1 本）、README、Quick Start、オンボーディングの案内。オーケストレーターは main に commit しないため、最初の commit は利用者が行う想定
 - 期限は未定。PJR-6JDC を含む版の公開の前に決めるのが望ましい
+- 仕分け（2026-12-26、specdojo-orchestrator）: 理由: 公開前の PJR-6JDC に関わるため、次の版の前に indie の判断を求める。勧めは案 B
 
 ## 3. 検討した選択肢
 

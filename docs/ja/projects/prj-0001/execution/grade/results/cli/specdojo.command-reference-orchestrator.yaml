@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/references/command-reference-orchestrator
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-26T10:19:01.828Z"
+score: 93
+graded_at: "2026-12-26T15:13:15.693Z"
 graded_by: sonnet-review-executor
-content_hash: 2b4ecd03040d634c5cc14950d4c429ba635f2782fe8049d6c07baab4d40ff506
+content_hash: b98e3b5af605953458718f2da21e8c230ac080c5a426fb9957c4f6c3e49493bf
 source_hashes:
   authoring-standard: 5f4e949c95a96830c1cf3baf4ccfbfe8f8574851dfd35b6d7a7c1730ae9fa15a
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
@@ -29,7 +29,7 @@ categories:
   consistency:
     score: 88
   architecture:
-    score: 100
+    score: 92
   usability:
     score: 81
   implementation:
@@ -74,8 +74,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-single-responsibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 12
   note: 1
 findings:
   - id: F001
@@ -142,7 +142,7 @@ findings:
       各 wave は worktree と post-review を必須にし、成功は close、未完了は `waiting` にします。`--max-items` は一晩の件数、`--parallel` は wave
       の同時数、`--max-consecutive-failures` は次の wave を止める閾値です。`--on-rate-limit fallback` では fallback executor
       の指定が必須です。失敗を含む朝報告を保存できた場合は部分成功を表す終了コード 2、コマンド自体の異常は 1 を返します。
-    quote: "`--on-rate-limit fallback` では fallback executor の指定が必須です。"
+    quote: "`--on-rate-limit fallback` では fallback executor の指定が必須です"
     message: >-
       `orchestrator night` の節に `—dry-run` の説明と `—on-rate-limit`
       の取り得る値（`stop`・`wait`・`fallback`）がなく、実行前の確認方法と選択肢を引けないため、他の節と同じオプション表を足す。
@@ -158,7 +158,7 @@ findings:
     anchor: >-
       承認後の実行では dry-run と同じ project・branch・remote に `--expect` を付けます。不一致で止まったら dry-run で範囲を再表示し、承認を得直します。照合した SHA を push
       に渡すため、照合後にローカルのブランチが動いても後続 commit は送りません。
-    quote: 不一致で止まったら dry-run で範囲を再表示し、承認を得直します。
+    quote: 承認後の実行では dry-run と同じ project・branch・remote に
     message: 承認後に同じ条件へ `—expect` を付けて実行する手順は、コード例のコメントと直前の `—expect` の段落の言い直しなので、不一致時に承認を得直す点だけを直前の段落へまとめる。
     message_ja: 承認後に同じ条件へ `—expect` を付けて実行する手順は、コード例のコメントと直前の `—expect` の段落の言い直しなので、不一致時に承認を得直す点だけを直前の段落へまとめる。
     cause:
@@ -178,6 +178,20 @@ findings:
       type: document
   - id: F005
     severity: minor
+    rule: vp-arc-single-responsibility
+    line: 498
+    anchor: "### 3.3. executor・reporter の環境で通すコマンド"
+    quote: executor・reporter の環境で通すコマンド
+    message: >-
+      executor・reporter の環境で通すコマンドは CLI 全体の制限で本書の対象範囲外にあるため、共通事項を扱う `specdojo:command-reference`
+      へ移して本書からは参照にする（または対象範囲に明記する）。
+    message_ja: >-
+      executor・reporter の環境で通すコマンドは CLI 全体の制限で本書の対象範囲外にあるため、共通事項を扱う `specdojo:command-reference`
+      へ移して本書からは参照にする（または対象範囲に明記する）。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 315
     anchor: >-
@@ -187,7 +201,7 @@ findings:
       --commit`）だけを記帳します。autopilot・状態遷移・`priority`・成果物や `src` の変更・コマンドの実行・知らない操作を含む案は、その項目ごと拒否します。agent
       の実行中に作業ツリーのファイルが変わったときは、何も記帳せずに残りの項目も止めます。判定と記録の詳細は [[specdojo:register-operation-guide|登録簿運用ガイド]] の「よその project
       から来た項目を仕分ける（受信箱）」を参照してください。
-    quote: 優先度の案（`register triage --commit`）だけを記帳します。
+    quote: 優先度の案（`register triage --commit`）だけを記帳します
     message: >-
       「優先度の案」を記帳するとしながら `priority` を含む案は拒否するとしていて矛盾に読めるため、案は `priority_proposal` として個票の「入力」に書き、frontmatter の `priority`
       は変えないことを明記する。
@@ -196,7 +210,7 @@ findings:
       は変えないことを明記する。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 165
@@ -204,29 +218,13 @@ findings:
       各 wave は worktree と post-review を必須にし、成功は close、未完了は `waiting` にします。`--max-items` は一晩の件数、`--parallel` は wave
       の同時数、`--max-consecutive-failures` は次の wave を止める閾値です。`--on-rate-limit fallback` では fallback executor
       の指定が必須です。失敗を含む朝報告を保存できた場合は部分成功を表す終了コード 2、コマンド自体の異常は 1 を返します。
-    quote: 成功は close、未完了は `waiting` にします。
+    quote: 成功は close、未完了は `waiting` にします
     message: >-
       `orchestrator night` は承認範囲外の操作が必要になった失敗について、元項目を `derived_from` に持つ issue を起票するが、本文は close と `waiting`
       しか示していないため、この起票を追記する。
     message_ja: >-
       `orchestrator night` は承認範囲外の操作が必要になった失敗について、元項目を `derived_from` に持つ issue を起票するが、本文は close と `waiting`
       しか示していないため、この起票を追記する。
-    cause:
-      type: document
-  - id: F007
-    severity: minor
-    rule: vp-ux-readability
-    line: 52
-    anchor: >-
-      `orchestrator attach` は、`orchestrator launch` と同じ組み立て（対象 project の解決・宣言したリポジトリの許可・`--` の後の引数）で provider CLI
-      を起動し、起動だけを PTY（`node-pty`）へ替えます。`--interval`（既定 `30s`）ごとに `register changes` と同じ部品で register
-      の変化を数え、`--coalesce`（既定 `60s`）のあいだの変化を 1 回にまとめて、TUI が待ち受けのときだけ `[specdojo]` で始まる決まった 1
-      行を注入します。文面は件数・ラベル・確かめるコマンドだけで、項目の題・本文・主体は入れません。カーソルは進めず、進めるのは通知を受けて読む `register changes` です。`--no-notify`
-      を付けると、通知も後に述べる再開の合図も入れず、リモートからも取らずに、PTY で包むだけにします。`projects` が空のときは、監視しないことを標準エラー出力に示して起動します。最初の project
-      を作った後に起動し直すと、監視を始めます。
-    quote: 起動だけを PTY（`node-pty`）へ替えます。
-    message: "`attach` の冒頭段落に起動方式・監視間隔・注入条件・カーソル・`—no-notify`・空の `projects` の扱いが詰め込まれているため、論点ごとの段落か箇条書きに分ける。"
-    message_ja: "`attach` の冒頭段落に起動方式・監視間隔・注入条件・カーソル・`—no-notify`・空の `projects` の扱いが詰め込まれているため、論点ごとの段落か箇条書きに分ける。"
     cause:
       type: document
   - id: F008
@@ -240,22 +238,38 @@ findings:
       行を注入します。文面は件数・ラベル・確かめるコマンドだけで、項目の題・本文・主体は入れません。カーソルは進めず、進めるのは通知を受けて読む `register changes` です。`--no-notify`
       を付けると、通知も後に述べる再開の合図も入れず、リモートからも取らずに、PTY で包むだけにします。`projects` が空のときは、監視しないことを標準エラー出力に示して起動します。最初の project
       を作った後に起動し直すと、監視を始めます。
-    quote: "`--coalesce`（既定 `60s`）のあいだの変化を 1 回にまとめて"
-    message: "`attach` のオプションが長い節の地の文に散在し、目的の指定を引きにくいため、オプション表を節の先頭に置き、通知・更新・利用上限の再開などの小見出しで区切る。"
-    message_ja: "`attach` のオプションが長い節の地の文に散在し、目的の指定を引きにくいため、オプション表を節の先頭に置き、通知・更新・利用上限の再開などの小見出しで区切る。"
+    quote: "`--interval`（既定 `30s`）ごとに `register changes`"
+    message: "`attach` の冒頭段落に起動方式・監視間隔・注入条件・カーソル・`—no-notify`・空の `projects` の扱いが詰め込まれているため、論点ごとの段落か箇条書きに分ける。"
+    message_ja: "`attach` の冒頭段落に起動方式・監視間隔・注入条件・カーソル・`—no-notify`・空の `projects` の扱いが詰め込まれているため、論点ごとの段落か箇条書きに分ける。"
     cause:
       type: document
   - id: F009
     severity: minor
     rule: vp-ux-readability
+    line: 52
+    anchor: >-
+      `orchestrator attach` は、`orchestrator launch` と同じ組み立て（対象 project の解決・宣言したリポジトリの許可・`--` の後の引数）で provider CLI
+      を起動し、起動だけを PTY（`node-pty`）へ替えます。`--interval`（既定 `30s`）ごとに `register changes` と同じ部品で register
+      の変化を数え、`--coalesce`（既定 `60s`）のあいだの変化を 1 回にまとめて、TUI が待ち受けのときだけ `[specdojo]` で始まる決まった 1
+      行を注入します。文面は件数・ラベル・確かめるコマンドだけで、項目の題・本文・主体は入れません。カーソルは進めず、進めるのは通知を受けて読む `register changes` です。`--no-notify`
+      を付けると、通知も後に述べる再開の合図も入れず、リモートからも取らずに、PTY で包むだけにします。`projects` が空のときは、監視しないことを標準エラー出力に示して起動します。最初の project
+      を作った後に起動し直すと、監視を始めます。
+    quote: 起動だけを PTY（`node-pty`）へ替えます
+    message: "`attach` のオプションが長い節の地の文に散在し、目的の指定を引きにくいため、オプション表を節の先頭に置き、通知・更新・利用上限の再開などの小見出しで区切る。"
+    message_ja: "`attach` のオプションが長い節の地の文に散在し、目的の指定を引きにくいため、オプション表を節の先頭に置き、通知・更新・利用上限の再開などの小見出しで区切る。"
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ux-readability
     line: 527
     anchor: "| exec運用（経路の選び方） | [exec運用ガイド](../guides/exec-operation-guide.md)                           |"
-    quote: "| exec運用（経路の選び方） |"
+    quote: "[exec運用ガイド](../guides/exec-operation-guide.md)"
     message: 関連ガイドに、本文で見張りの詳細を委ねている exec-watch-guide がないため追加し、経路の選び方だけを扱う行との要否を見直す。
     message_ja: 関連ガイドに、本文で見張りの詳細を委ねている exec-watch-guide がないため追加し、経路の選び方だけを扱う行との要否を見直す。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-ux-language-consistency
     line: 153
@@ -269,7 +283,7 @@ findings:
     message_ja: 同じ対象を他の箇所では `provider` と書いているのに、ここだけ「プロバイダー」なので表記をそろえる。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-ops-release-readiness
     line: 496
@@ -281,7 +295,7 @@ findings:
     message_ja: 「既存設定と指示の更新」が何を指し、何をもって承認・反映済みとするかが分からないため、対象と確認方法を示すか、経過措置を移行のお知らせなどの正本への参照に置き換える。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-ops-operability
     line: 165
@@ -295,12 +309,12 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 11
-  restated: 11
+  shown: 12
+  restated: 12
   dropped: 0
 size_metrics:
-  characters: 31147
-  previous_characters: 30987
-  growth_ratio: 1.01
+  characters: 31242
+  previous_characters: 31147
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

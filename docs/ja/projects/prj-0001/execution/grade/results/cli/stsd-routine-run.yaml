@@ -4,17 +4,17 @@ document: stsd-routine-run
 path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-24T23:42:49.820Z"
+verdict: pass
+score: 89
+graded_at: "2026-12-26T15:00:53.739Z"
 graded_by: sonnet-review-executor
-content_hash: e2152e0a93bfbce295b225592c96a4da79845552d51c51e77e538d9fa5d4d202
+content_hash: 1f5f3f3df5f3dd11ecde819ce24a35e793276c5457583ed1145b7b3b4e17e40a
 source_hashes:
   catalog-entry: 6662c9ed57083959e28a0fc3201f3ca12b55150d84ba6161d250409df62bf6a3
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bdd-routine-definition: 70203541211002d2ce19baddf5c071efa1d44cc64e5fef82982b6a1cf0e23409
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  dependency:bdd-routine-definition: dd110cc1a90bfbb4ddb6eb7d4d11ea1bb1f20aa93f183df52f6f11f1a4de409a
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: fe42ec8176bd896dc67f3daa06f20dedd905f8f1fe72918bb33adcf9b4c3c8d2
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
@@ -28,13 +28,13 @@ categories:
   business:
     score: 92
   consistency:
-    score: 75
+    score: 88
   architecture:
     score: 83
   usability:
-    score: 75
+    score: 94
   implementation:
-    score: 88
+    score: 75
   quality:
     score: 81
 viewpoints:
@@ -66,14 +66,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 3
     score: 75
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 3
     score: 75
@@ -81,8 +81,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 3
     score: 75
@@ -99,11 +99,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-user-flow:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -121,263 +121,234 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 14
-  note: 1
+  major: 0
+  minor: 12
+  note: 2
 findings:
   - id: F001
     severity: minor
     rule: vp-ba-requirements-completeness
-    line: 29
+    line: 52
     anchor: >-
-      | 特定 ID の即時実行 | 指定 ID が存在すれば、enabled と due にかかわらず現在時刻を scheduled time
-      として一回選ぶ。                                                                                                                                             
-      | 通常実行と同じく `last_run`
-      と結果を記録する                                                                                                                               
-      |
-    quote: 通常実行と同じく `last_run` と結果を記録する
+      project の同期が有効で `policy.lease` が `false` でない定義は、実行開始の前に、複数の端末で実行機会を取り合う印（lease）を取る。取れなければ action を起動せず、履歴に内訳
+      `lease` のスキップを残す。状態の扱いは次のとおり分かれる。
+    quote: 複数の端末で実行機会を取り合う印（lease）を取る
     message: >-
-      cron 定義を明示 ID 実行すると `last_scheduled_for` も実行時刻へ進み、それ以前の未実行の予定時刻は以後選ばれない（`src/routine/routine.ts`）が、行には `last_run`
-      と結果の記録しかないため、次回判定への影響を明記する必要がある。
+      何をもって同じ実行機会とするかが定義されておらず、interval は epoch 起点の interval 区間、cron
+      は予定時刻（手動実行は直近の一致時刻）で印を照合することを示さないと、同じ区間の手動実行の完了で定時の回が `T-12`〜`T-17` のスキップになる条件を読み取れない。
     message_ja: >-
-      cron 定義を明示 ID 実行すると `last_scheduled_for` も実行時刻へ進み、それ以前の未実行の予定時刻は以後選ばれない（`src/routine/routine.ts`）が、行には `last_run`
-      と結果の記録しかないため、次回判定への影響を明記する必要がある。
+      何をもって同じ実行機会とするかが定義されておらず、interval は epoch 起点の interval 区間、cron
+      は予定時刻（手動実行は直近の一致時刻）で印を照合することを示さないと、同じ区間の手動実行の完了で定時の回が `T-12`〜`T-17` のスキップになる条件を読み取れない。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 76
+    rule: vp-arc-technical-constraints
+    line: 60
     anchor: >-
-      開始記録後に例外で処理が中断すると、試行中が残る場合があり、自動的に失敗へ補正しない。結果記録後に履歴追記が失敗しても確定結果は戻らず、履歴との不一致が残る。OPS（人間）が「人による確認と再実行」の手順で確認し、再実行を判断する（決定
-      `M-01`）。前回の試行中や履歴不一致だけでは、通常の次回判定を拒否しない。
-    quote: 結果記録後に履歴追記が失敗しても確定結果は戻らず
+      実行が終わると完了の印を付ける。busy の流し直し待ちの回だけは、完了の印を付けずに実行中の印を外し、どの端末の次の起動でも取れるようにする（決定 `M-04`）。印の更新を remote
+      へ送れなかった回と、実行した端末が止まった回は、実行中の印の期限（`policy.lease_ttl`、既定 `6h`）が過ぎると、その回を消化していない端末が取れる。
+    quote: 実行した端末が止まった回は、実行中の印の期限
     message: >-
-      `cdfd-routine.md` の `P-05-03` と `E-05-08` は job run
-      のない失敗を失敗記録にも残し、その記録失敗も確認対象とするが、本文は結果記録後の失敗を履歴追記だけとしているため、失敗記録を加えるか CDFD を参照する必要がある。
+      実行中の印は更新されないため、処理が続いていても `policy.lease_ttl`
+      を超えると別の端末が同じ回を取れて二重実行になり得るが、本文は印を送れなかった回と端末が止まった回しか挙げていないので、この制約を明記する必要がある。
     message_ja: >-
-      `cdfd-routine.md` の `P-05-03` と `E-05-08` は job run
-      のない失敗を失敗記録にも残し、その記録失敗も確認対象とするが、本文は結果記録後の失敗を履歴追記だけとしているため、失敗記録を加えるか CDFD を参照する必要がある。
+      実行中の印は更新されないため、処理が続いていても `policy.lease_ttl`
+      を超えると別の端末が同じ回を取れて二重実行になり得るが、本文は印を送れなかった回と端末が止まった回しか挙げていないので、この制約を明記する必要がある。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-arc-technical-constraints
-    line: 56
-    anchor: >-
-      | 別の端末が実行中、または remote に届かない                               | 変えない。履歴に流し直し待ち（`retry_pending`）を残す | 次の due
-      の起動で取り直す。`all` の後続の予定時刻も、その起動では実行しない                                |
-    quote: 別の端末が実行中、または remote に届かない
-    message: >-
-      別の端末が実行中の場合に取り直せるようになる時点が書かれていない。実行中の印は `policy.lease_ttl`（既定 `6h`）を過ぎると別の端末が引き継げ、先行処理の終了は保証されない。lock
-      の1時間の期限と同じように、期限と引き継ぎの制約を示すか、運用ガイドへの参照を置く必要がある。
-    message_ja: >-
-      別の端末が実行中の場合に取り直せるようになる時点が書かれていない。実行中の印は `policy.lease_ttl`（既定 `6h`）を過ぎると別の端末が引き継げ、先行処理の終了は保証されない。lock
-      の1時間の期限と同じように、期限と引き継ぎの制約を示すか、運用ガイドへの参照を置く必要がある。
+    rule: vp-arc-conciseness
+    line: 133
+    anchor: "| `T-07`  | 成功     | 試行中 | 実行開始 | 実行機会に選ばれ通常実行の準備が整った | -                                              |"
+    quote: "| `T-07`  | 成功     | 試行中 | 実行開始"
+    message: "`T-07`〜`T-10` は遷移元と短い補足以外が同一で開始条件も章冒頭で `T-02` に寄せているため、rulebook が認める共通の遷移として一行にまとめ、補足の差だけを残せる。"
+    message_ja: "`T-07`〜`T-10` は遷移元と短い補足以外が同一で開始条件も章冒頭で `T-02` に寄せているため、rulebook が認める共通の遷移として一行にまとめ、補足の差だけを残せる。"
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 148
+    line: 170
     anchor: >-
-      条件はすべて同じで、due の起動で選ばれた実行機会が、lease の印では既に完了している場合である。action を起動せず、`last_run`・`last_result: skipped`・理由・内訳 `lease`
-      を記録し、cron では `last_scheduled_for` も進める。前回の待ち回数と段別結果は消す。
-    quote: 条件はすべて同じで、due の起動で選ばれた実行機会が
-    message: "`T-12`〜`T-17` の冒頭の「action を起動せず」と記録内容は、「due 判定と実行機会の選択」の lease の表と重なるため、規則を片方に寄せて他方を参照にできる。"
-    message_ja: "`T-12`〜`T-17` の冒頭の「action を起動せず」と記録内容は、「due 判定と実行機会の選択」の lease の表と重なるため、規則を片方に寄せて他方を参照にできる。"
+      未決事項はない。`M-01`〜`M-03` は 2026-12-04
+      の利用者の決定（[[prj-0001:pjr-5g05-routine-recovery-decision|PJR-5G05]]）による当面の正式な方針である。失敗への自動補正や端末間の自動共有などの自動化は、必要になったときに別の登録項目で扱う。
+    quote: 自動化は、必要になったときに別の登録項目で扱う。
+    message: 自動化を別の登録項目で扱う方針は `cdfd-routine.md` の「方針の決定」にもあり、状態と遷移の判断に使わないため、本書では決定への参照だけに縮められる。
+    message_ja: 自動化を別の登録項目で扱う方針は `cdfd-routine.md` の「方針の決定」にもあり、状態と遷移の判断に使わないため、本書では決定への参照だけに縮められる。
     cause:
       type: document
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 67
-    anchor: 完了の印を remote へ送れなかった回は、実行中の印の期限（`policy.lease_ttl`、既定 `6h`）が過ぎてから取り直す。lease を取る定義で流し直さない現行動作を続けるかは未決である（`M-04`）。
-    quote: lease を取る定義で流し直さない現行動作を続けるかは未決である
-    message: lease を取る定義で流し直さない動作が未決であることは `M-04` の行が正本なので、ここは `M-04` への参照だけに縮められる。
-    message_ja: lease を取る定義で流し直さない動作が未決であることは `M-04` の行が正本なので、ここは `M-04` への参照だけに縮められる。
-    cause:
-      type: document
-  - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 197
-    anchor: 端末をまたぐ引き継ぎでは、OPS が元端末の処理と状態・履歴を確認し、引き継ぐ保存先を照合する。移行先の空の状態を、過去の実行がない証拠としない。引き継ぎを確認できない場合は `M-03` に従う。
-    quote: 移行先の空の状態を、過去の実行がない証拠としない
-    message: 空の状態を過去の実行がない証拠にしないという判断は「状態の判定」の互換の扱いで述べているため、ここは参照に置き換えられる。
-    message_ja: 空の状態を過去の実行がない証拠にしないという判断は「状態の判定」の互換の扱いで述べているため、ここは参照に置き換えられる。
-    cause:
-      type: document
-  - id: F007
-    severity: major
-    rule: vp-arc-conciseness
     line: 1
     anchor: "# ステータス定義（定期処理の実行結果）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 3.07 倍（9,766 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.43 倍（8,955 字、sample は 3,682 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 3.07 倍（9,766 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.43 倍（8,955 字、sample は 3,682 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F008
+  - id: F006
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 186
+    line: 179
     anchor: "### 6.1. 人による確認と再実行"
-    quote: 人による確認と再実行
+    quote: "### 6.1. 人による確認と再実行"
     message: >-
       「人による確認と再実行」は復旧時に OPS が使う操作手順で状態定義とは独立して参照・更新されるため、routine 運用ガイドへ分けて本書は判断の要点と参照にすることを検討する必要がある（`cdfd-routine.md`
       の参照先の更新を伴う）。
     message_ja: >-
       「人による確認と再実行」は復旧時に OPS が使う操作手順で状態定義とは独立して参照・更新されるため、routine 運用ガイドへ分けて本書は判断の要点と参照にすることを検討する必要がある（`cdfd-routine.md`
       の参照先の更新を伴う）。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 52
+    anchor: >-
+      project の同期が有効で `policy.lease` が `false` でない定義は、実行開始の前に、複数の端末で実行機会を取り合う印（lease）を取る。取れなければ action を起動せず、履歴に内訳
+      `lease` のスキップを残す。状態の扱いは次のとおり分かれる。
+    quote: 複数の端末で実行機会を取り合う印（lease）を取る
+    message: lease の印を照合する実行機会の算出規則（interval の区間の起点、手動の cron が使う予定時刻）がなく、完了済み判定を実装する入力が足りないため、規則か正本への参照を示す必要がある。
+    message_ja: lease の印を照合する実行機会の算出規則（interval の区間の起点、手動の cron が使う予定時刻）がなく、完了済み判定を実装する入力が足りないため、規則か正本への参照を示す必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 21
+    anchor: >-
+      実装の根拠は `src/routine/routine.ts` と `src/routine/definition.ts`、動作の確認は `tests/src/routine/` の
+      `routine.test.ts`・`busy-skip.test.ts`・`execution.test.ts`・`run-lock.test.ts`・`routine-sync.integration.test.ts`
+      による。状態値・遷移を変えるときは、`docs/specdojo/schemas/v1/routine-run.schema.yaml` と [[cdfd-routine|routine 系のプロセスグループ別 CDFD]]
+      も合わせて直す。
+    quote: "[[cdfd-routine|routine 系のプロセスグループ別 CDFD]] も合わせて直す。"
+    message: 状態値・遷移を変えるときの追従先に、`last_result` の値と意味を持つ業務データ辞書 `bdd-routine-definition` がないため、追加する必要がある。
+    message_ja: 状態値・遷移を変えるときの追従先に、`last_result` の値と意味を持つ業務データ辞書 `bdd-routine-definition` がないため、追加する必要がある。
     cause:
       type: document
   - id: F009
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 17
+    rule: vp-dev-testability
+    line: 21
     anchor: >-
-      - 状態の正本: routine 実行状態の `last_run` と `last_result`。`last_scheduled_for` は cron の処理済み予定時刻、`busy_skip_count` は busy
-      の流し直し待ち回数、配列 action の `last_action_results` は段別結果である。`last_skip_reason`
-      はスキップの内訳（`busy`・`precondition`・`lease`）で、結果がスキップのときだけ残す。実行履歴は結果確定後の記録であり、現在状態の正本とはしない
-    quote: "`last_skip_reason` はスキップの内訳"
+      実装の根拠は `src/routine/routine.ts` と `src/routine/definition.ts`、動作の確認は `tests/src/routine/` の
+      `routine.test.ts`・`busy-skip.test.ts`・`execution.test.ts`・`run-lock.test.ts`・`routine-sync.integration.test.ts`
+      による。状態値・遷移を変えるときは、`docs/specdojo/schemas/v1/routine-run.schema.yaml` と [[cdfd-routine|routine 系のプロセスグループ別 CDFD]]
+      も合わせて直す。
+    quote: "`routine-sync.integration.test.ts` による。"
     message: >-
-      スキップの内訳を結果がスキップのときだけ残すとあるが、実装の `recordRoutineStart` は開始時に `last_skip_reason`
-      を消さない。スキップの後の試行中には前回の内訳が残り、中断するとそのまま残り続ける。消すのは結果確定時であることを明記し、試行中の内訳を今回の理由とみなさないことを示す必要がある。
+      lease の確認先とする `routine-sync.integration.test.ts` の取り合いの試験は、明示 ID
+      実行（`—id`）で行われ、状態を変えない経路しか通らない。`tests/src/routine/` には、due の起動で状態をスキップへ更新する `T-12`〜`T-17`
+      の検証が見当たらない。確認できる範囲と、不足するテストを示す必要がある。
     message_ja: >-
-      スキップの内訳を結果がスキップのときだけ残すとあるが、実装の `recordRoutineStart` は開始時に `last_skip_reason`
-      を消さない。スキップの後の試行中には前回の内訳が残り、中断するとそのまま残り続ける。消すのは結果確定時であることを明記し、試行中の内訳を今回の理由とみなさないことを示す必要がある。
+      lease の確認先とする `routine-sync.integration.test.ts` の取り合いの試験は、明示 ID
+      実行（`—id`）で行われ、状態を変えない経路しか通らない。`tests/src/routine/` には、due の起動で状態をスキップへ更新する `T-12`〜`T-17`
+      の検証が見当たらない。確認できる範囲と、不足するテストを示す必要がある。
     cause:
       type: document
   - id: F010
     severity: minor
-    rule: vp-dev-testability
-    line: 21
+    rule: vp-qe-done-criteria
+    line: 57
     anchor: >-
-      判定・更新規則の実装エビデンスは `src/routine/routine.ts`、型と実行機会の選択の実装エビデンスは `src/routine/definition.ts`
-      である。定期処理定義・実行状態・実行履歴の項目の業務的な意味は [[bdd-routine-definition|業務データ辞書（定期処理定義・実行状態）]] を正とする。判定・集約・記録の動作は
-      `tests/src/routine/` の `routine.test.ts`・`busy-skip.test.ts`・`execution.test.ts`、lease の取り合いは
-      `routine-sync.integration.test.ts` で確かめる。状態値・遷移を変えるときは、これらに加えて `docs/specdojo/schemas/v1/routine-run.schema.yaml`
-      と [[cdfd-routine|routine 系のプロセスグループ別 CDFD]] を合わせて直す。
-    quote: lease の取り合いは `routine-sync.integration.test.ts` で確かめる
-    message: >-
-      lease の確認先とする `routine-sync.integration.test.ts` の取り合いの試験は、明示 ID
-      実行（`—id`）で行われ、状態を変えない経路しか通らない。`tests/src/routine/` には、due の起動で状態をスキップへ更新する `T-12`〜`T-17`
-      の検証が見当たらない。確認できる範囲と、不足するテストを示す必要がある。
-    message_ja: >-
-      lease の確認先とする `routine-sync.integration.test.ts` の取り合いの試験は、明示 ID
-      実行（`—id`）で行われ、状態を変えない経路しか通らない。`tests/src/routine/` には、due の起動で状態をスキップへ更新する `T-12`〜`T-17`
-      の検証が見当たらない。確認できる範囲と、不足するテストを示す必要がある。
+      | 別の端末が実行中、または remote に届かない                               | 変えない。履歴に流し直し待ち（`retry_pending`）を残す | 次の due
+      の起動で取り直す。`all` の後続の予定時刻も、その起動では実行しない                                |
+    quote: 次の due の起動で取り直す。`all` の後続の予定時刻も
+    message: 取れなかった回の再選択条件が定義の種類によって不正確で、実行機会の同一性も定義されていないため、DC-001・DC-003・DC-004・DC-005 を満たすにはこの二点の修正が必要である。
+    message_ja: 取れなかった回の再選択条件が定義の種類によって不正確で、実行機会の同一性も定義されていないため、DC-001・DC-003・DC-004・DC-005 を満たすにはこの二点の修正が必要である。
     cause:
       type: document
   - id: F011
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 17
+    rule: vp-qe-verifiability
+    line: 52
     anchor: >-
-      - 状態の正本: routine 実行状態の `last_run` と `last_result`。`last_scheduled_for` は cron の処理済み予定時刻、`busy_skip_count` は busy
-      の流し直し待ち回数、配列 action の `last_action_results` は段別結果である。`last_skip_reason`
-      はスキップの内訳（`busy`・`precondition`・`lease`）で、結果がスキップのときだけ残す。実行履歴は結果確定後の記録であり、現在状態の正本とはしない
-    quote: "`last_skip_reason` はスキップの内訳"
-    message: >-
-      前回の busy と lease の分岐不足は48〜56行で解消したため、前回の major は引き継がない。現在は、試行中に残る `last_skip_reason` の扱いと、`—force`
-      時の開始条件に不足があり、DC-001・DC-003・DC-005 が要求する正確な遷移定義と実装参照を満たすには、この二点を修正する必要がある。
-    message_ja: >-
-      前回の busy と lease の分岐不足は48〜56行で解消したため、前回の major は引き継がない。現在は、試行中に残る `last_skip_reason` の扱いと、`—force`
-      時の開始条件に不足があり、DC-001・DC-003・DC-005 が要求する正確な遷移定義と実装参照を満たすには、この二点を修正する必要がある。
+      project の同期が有効で `policy.lease` が `false` でない定義は、実行開始の前に、複数の端末で実行機会を取り合う印（lease）を取る。取れなければ action を起動せず、履歴に内訳
+      `lease` のスキップを残す。状態の扱いは次のとおり分かれる。
+    quote: 複数の端末で実行機会を取り合う印（lease）を取る
+    message: interval の定義でどの二つの起動が同じ実行機会になるかを判定できないため、`T-12`〜`T-17` の成立と不成立を分けるテスト条件を作れる形で区間の決め方を示す必要がある。
+    message_ja: interval の定義でどの二つの起動が同じ実行機会になるかを判定できないため、`T-12`〜`T-17` の成立と不成立を分けるテスト条件を作れる形で区間の決め方を示す必要がある。
     cause:
       type: document
   - id: F012
     severity: minor
-    rule: vp-qe-verifiability
-    line: 67
-    anchor: 完了の印を remote へ送れなかった回は、実行中の印の期限（`policy.lease_ttl`、既定 `6h`）が過ぎてから取り直す。lease を取る定義で流し直さない現行動作を続けるかは未決である（`M-04`）。
-    quote: 完了の印を remote へ送れなかった回は
-    message: 完了の印を送れなかった回を「取り直す」主体と条件が書かれておらず、状態を更新済みの端末は同じ実行機会を選ばないため、どの端末がどの場合（別の端末の起動、busy の流し直し待ちなど）に取り直すかを判定できる形で示す必要がある。
-    message_ja: 完了の印を送れなかった回を「取り直す」主体と条件が書かれておらず、状態を更新済みの端末は同じ実行機会を選ばないため、どの端末がどの場合（別の端末の起動、busy の流し直し待ちなど）に取り直すかを判定できる形で示す必要がある。
+    rule: vp-qe-omissions-consistency
+    line: 57
+    anchor: >-
+      | 別の端末が実行中、または remote に届かない                               | 変えない。履歴に流し直し待ち（`retry_pending`）を残す | 次の due
+      の起動で取り直す。`all` の後続の予定時刻も、その起動では実行しない                                |
+    quote: 次の due の起動で取り直す。`all` の後続の予定時刻も
+    message: >-
+      `missed_run: skip` の cron は次の起動で現在分しか選ばず、`latest` は新しい回があればそちらを選ぶため、取れなかった回を無条件に「次の due
+      の起動で取り直す」とする記述を定義の種類ごとの条件に直す必要がある。
+    message_ja: >-
+      `missed_run: skip` の cron は次の起動で現在分しか選ばず、`latest` は新しい回があればそちらを選ぶため、取れなかった回を無条件に「次の due
+      の起動で取り直す」とする記述を定義の種類ごとの条件に直す必要がある。
     cause:
       type: document
   - id: F013
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 116
-    anchor: >-
-      | `T-02`  | 未実行 | 試行中   | 実行開始         | 実行機会に選ばれ通常実行の準備が整った     | due または明示 ID 実行で選ばれ、dry-run ではなく、実行前の準備と lock
-      の取得、lease を取る定義ではその取得が完了した場合。委譲前に開始時刻と試行中を記録する |
-    quote: lease を取る定義ではその取得が完了した場合
-    message: >-
-      T-02 の補足は lease を取る定義では取得完了を必須とし、82行でほかの開始遷移にも適用している。一方、46行は `—force` なら lease
-      を取らず通常の実行開始へ進むと定めている。実装も取得を省略して開始記録へ進むため、共通開始条件に `—force` の例外を加える必要がある。
-    message_ja: >-
-      T-02 の補足は lease を取る定義では取得完了を必須とし、82行でほかの開始遷移にも適用している。一方、46行は `—force` なら lease
-      を取らず通常の実行開始へ進むと定めている。実装も取得を省略して開始記録へ進むため、共通開始条件に `—force` の例外を加える必要がある。
-    cause:
-      type: document
-  - id: F014
     severity: note
     rule: vp-qe-omissions-consistency
-    line: 115
+    line: 108
     anchor: >-
       | `T-01`  | 開始   | 未実行   | 定期処理定義確認 | 有効な定義があり実行記録がない             |
-      定義の読込と実行状態の参照により判定する。未実行という結果値は書き込まない                                                                                  
+      定義の読込と実行状態の参照により判定する。未実行という結果値は書き込まない                                                                                                        
       |
     quote: 有効な定義があり実行記録がない
     message: "`T-01` は有効な定義に限るが、無効な定義も明示 ID 実行でき、記録がなければ状態一覧の未実行に当たるため、条件をそろえるとよい。"
     message_ja: "`T-01` は有効な定義に限るが、無効な定義も明示 ID 実行でき、記録がなければ状態一覧の未実行に当たるため、条件をそろえるとよい。"
     cause:
       type: document
-  - id: F015
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 51
-    anchor: >-
-      project の同期が有効で `policy.lease` が `false` でない定義は、実行開始の前に、複数の端末で実行機会を取り合う印（lease）を取る。取れなければ action を起動せず、履歴に内訳
-      `lease` のスキップを残す。状態の扱いは次のとおり分かれる。
-    quote: project の同期が有効で `policy.lease` が `false` でない定義は
-    message: >-
-      lease の取得と取れない場合の扱いは `T-12`〜`T-17` の根拠となる主要な規則だが、「due
-      判定と実行機会の選択」の途中に見出しなしで置かれ目次から到達できないため、小見出しを立てて遷移の章から参照する必要がある。
-    message_ja: >-
-      lease の取得と取れない場合の扱いは `T-12`〜`T-17` の根拠となる主要な規則だが、「due
-      判定と実行機会の選択」の途中に見出しなしで置かれ目次から到達できないため、小見出しを立てて遷移の章から参照する必要がある。
-    cause:
-      type: document
-  - id: F016
-    severity: minor
+  - id: F014
+    severity: note
     rule: vp-ux-language-consistency
-    line: 11
-    anchor: "- 対象: 定期処理定義一件の実行状態（直前実行時刻、直前結果、cron の処理済み予定時刻、busy の流し直し待ち回数）"
-    quote: busy の流し直し待ち回数
-    message: >-
-      `busy` が何を指すかは、本文のどこにも定義されていない。due と lease には説明があるのに対し、`busy` は別の実行が lock を持っている場合だと読み取れず、routine 全体の lock
-      を取れない場合と混同しやすい。初出で「同じ project の別の実行が進行中」などと補う必要がある。
-    message_ja: >-
-      `busy` が何を指すかは、本文のどこにも定義されていない。due と lease には説明があるのに対し、`busy` は別の実行が lock を持っている場合だと読み取れず、routine 全体の lock
-      を取れない場合と混同しやすい。初出で「同じ project の別の実行が進行中」などと補う必要がある。
+    line: 57
+    anchor: >-
+      | 別の端末が実行中、または remote に届かない                               | 変えない。履歴に流し直し待ち（`retry_pending`）を残す | 次の due
+      の起動で取り直す。`all` の後続の予定時刻も、その起動では実行しない                                |
+    quote: 次の due の起動で取り直す
+    message: 同じ起動を「定時の起動」と「due の起動」の二通りで呼んでいるため、CDFD と業務データ辞書の「定時の起動」にそろえるとよい。
+    message_ja: 同じ起動を「定時の起動」と「due の起動」の二通りで呼んでいるため、CDFD と業務データ辞書の「定時の起動」にそろえるとよい。
     cause:
       type: document
 previous_findings:
-  shown: 9
-  restated: 8
+  shown: 15
+  restated: 3
   dropped: 0
 done_criteria:
-  satisfied: 2
+  satisfied: 1
   total: 5
   unsatisfied:
     DC-001:
       - BA
     DC-003:
       - ARC
+    DC-004:
+      - QE
     DC-005:
       - DEV
   detail_ref: stsd-routine-run-grade-criteria
 size_metrics:
-  characters: 9766
+  characters: 8955
   sample: specdojo:stsd-sample
-  sample_characters: 3184
-  sample_ratio: 3.07
-  previous_characters: 9761
-  growth_ratio: 1
-  operations_characters: 700
-  operations_ratio: 0.07
+  sample_characters: 3682
+  sample_ratio: 2.43
+  previous_characters: 9766
+  growth_ratio: 0.92
+  operations_characters: 706
+  operations_ratio: 0.08
+evidence_baseline:
+  recorded_at: "2026-12-26T15:00:53.739Z"
+  method: grade
+  run_id: gd-night-1227
+  by: sonnet-review-executor
+  content_hash: 1f5f3f3df5f3dd11ecde819ce24a35e793276c5457583ed1145b7b3b4e17e40a
+  refs:
+    - path: cli:src/routine/routine.ts
+      hash: ffb9872b0747b78aaab2a142b32273c5b930889e8da118401b6dd7a2154014fd
+    - path: cli:src/routine/definition.ts
+      hash: 7bc101ff866a9c7aface1daecea78af4e9df37f7de6cbc5cdfae370d72038ef9

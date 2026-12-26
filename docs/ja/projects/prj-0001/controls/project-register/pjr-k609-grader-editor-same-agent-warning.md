@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-k609-grader-editor-same-agent-warning
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T06:34:15Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T08:41:31Z"
+  conclusion: 採点の前に、評価する agent と書いた agent を照合し、同じなら警告して評価結果に残すようにした。設定で止められる
   derived_from:
     - PJR-FC8T
   commit_type: feat

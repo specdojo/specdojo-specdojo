@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9qks-weekly-report-decisions-apply
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:03:50Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T00:16:48Z"
+  conclusion: 週報の決定（統合前の確認・手での訂正・件数と主な項目・読めないときの扱い）を設計 3 件に反映した。Job の定義の差分の案は、保護された設定なので indie の承認を待つ
   derived_from:
     - PJR-MY8Z
   commit_type: docs

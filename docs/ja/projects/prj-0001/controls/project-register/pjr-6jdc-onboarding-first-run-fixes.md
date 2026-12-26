@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:00:03Z"
   due_on: "2026-12-28"
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/day-1226-code: docs/en/specdojo/references/command-reference-orche…"
   derived_from:
     - PJR-PZVF
   commit_type: fix

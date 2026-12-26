@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-e5gj-audit-agent-permission-guards
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-25T15:28:30Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T06:52:41Z"
+  conclusion: agent の権限の守りを一覧にし、11 件の指摘を場所・手順・重さ・直し方の案とともに残した
   derived_from:
     - PJR-NGHM
   commit_type: docs

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-715z-incomplete-verdict-completion-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-25T22:01:52Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T06:36:55Z"
+  conclusion: 案 B。後ろに人の確定のタスクが無ければ、incomplete で止める
   derived_from:
     - PJR-9T1P
 ---

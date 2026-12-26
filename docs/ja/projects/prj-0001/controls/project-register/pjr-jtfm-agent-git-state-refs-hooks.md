@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-jtfm-agent-git-state-refs-hooks
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T08:29:26Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T09:29:00Z"
+  conclusion: agent の起動前後の Git の比較に、ほかの branch と tag の移動・stash・hook・global の設定を加えた
   derived_from:
     - PJR-E5GJ
   commit_type: fix

@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-25T19:44:20.367Z"
+graded_at: "2026-12-26T01:18:46.083Z"
 graded_by: sonnet-review-executor
-content_hash: a3941dfa425c2b582005b5477983c061e12ab9c24e936a963794aaa03a15261a
+content_hash: d9e1851af433d4a836d31f371b52b48965f4a19eec2bafd8f18977490e6d29da
 source_hashes:
   catalog-entry: c9f6d568edf6e8af0cb4c797da6d3e68b9c0110e77b8d591221a1fa24d4b917d
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 15
+  minor: 16
   note: 0
 findings:
   - id: F001
@@ -142,7 +142,7 @@ findings:
       Run と review の記録（`execution/runs/job/`）は作業ツリーに保存し、Git に入れない。review 付き Run も成果物だけを commit し、統合後に呼び出し元へ実行記録を写してから
       worktree を撤去する。読み返し・idempotency・checkpoint はこの clone の記録を使う。clone 間の同じ routine の二重実行は lease
       で防ぐ。見張りの記録も手元に残し、報告だけを日次公開する。公開経路は [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]] の `routine` に従う。
-    quote: 見張りの記録も手元に残し、報告だけを日次公開する
+    quote: 見張りの記録も手元に残し、報告だけを日次公開する。
     message: >-
       本書は見張りの記録に続けて「報告だけを日次公開する」とするが、`specdojo:routine-operation-guide` の「lease と記録の公開」は見張り・`night-orchestrator`・`trace
       stale —report` の報告を手元の状態の報告として `routine publish` で公開しないと定め、`specdojo:exec-watch-guide`
@@ -156,11 +156,11 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 324
+    line: 326
     anchor: >-
       Job 自体は `task.review` を宣言し、個別項目の統合に加えて朝報告と派生 issue を外側の Job review でも確認してから統合する。routine は時刻だけを担当し、保護された `enabled`
       の変更は人が行う。
-    quote: 外側の Job review でも確認してから統合する
+    quote: 朝報告と派生 issue を外側の Job review でも確認してから統合する
     message: >-
       本書は夜間実行の朝報告を外側の Job review で確認してから「統合する」とするが、`specdojo:routine-operation-guide` は `night-orchestrator` の報告を
       `.gitignore` で外して手元に残すとし、`src/shared/specdojo-gitignore.ts` も `reports/night-orchestrator/` を除外しているため、統合の対象は派生
@@ -180,7 +180,7 @@ findings:
       `commit` の値によらず宣言を優先する。precondition が skip した場合は空の exec branch を残さず撤去する。routine の `last_result` は、統合まで完了した
       `succeeded` Run を `success`、統合まで完了した `partial` Run を `partial`、waiting になった Run を `failure` として記録し、`last_reason` と
       `routine-runs.jsonl` の `reason` に待機理由を残す。
-    quote: Job に宣言があれば `commit` の値によらず宣言を優先する
+    quote: 出力に LLM の判断を含み統合前レビューが必要な場合は
     message: >-
       冒頭と手順7は参照へ置き換わり前回の major は大部分が解消したが、`task.review` で宣言し `commit`
       は互換とする判断が「目的と適用範囲」と「定義形式」に続きこの段落でも言い直されているため、宣言と優先順位は参照に置き換え、routine 固有の `last_result` と待機理由の記録だけを残す必要がある。
@@ -192,14 +192,14 @@ findings:
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 332
+    line: 334
     anchor: >-
       手当ては exec-defaults の `watch.remedies` で種類ごとに選び、既定は手を打たない。見張りは手当てを自分で実装せず、既存の再開の経路（`exec resume`・`exec run
       --register --resume`）を固定の引数で切り離して起動する。再開の経路は実行ロックを取り、統合先の取り込み・失敗した親の検証の流し直し・agent
       の切り替えを持つため、手で再開したときと同じ動きになる。見張りが実行ロックを取らないまま起動を 1 回に 1 件に限り、別の run がロックを持つ間は起動しないことで、手で始めた run
       とぶつからない。同じ対象への手当ては期間ごとの回数で止め、止めたものは判断が要るものと同じく朝報告で人へ渡す。手当ての記録は見張りの記録の `remedy`・`remedy_stopped` 行と、schedule のタスクでは
       `watch-scan` を actor にした `note` の event に残す。動きと記録の項目は同じガイドの「止まった実行に手当てを打つ」を正本とする。
-    quote: 見張りは手当てを自分で実装せず
+    quote: 手当ては exec-defaults の `watch.remedies` で種類ごとに選び
     message: >-
       手当ての回数制限や記録の行の種類など、動きと記録の項目は `specdojo:exec-watch-guide`
       を正本とすると書きながら要約を続けているため、実行ロックを取らない理由などの設計判断だけを残し、動作の説明は参照へ置き換える必要がある。
@@ -210,13 +210,32 @@ findings:
       type: document
   - id: F006
     severity: minor
+    rule: vp-arc-conciseness
+    line: 224
+    anchor: >-
+      routine の状態・履歴・lock は `src/routine/storage.ts` で解決する端末側の保存先へ置き、CLI と dashboard が共有する。repository の識別には既存の端末用記録
+      `src/exec/product-branch-records.ts` と同じ Git 共通ディレクトリを使い、保存先自体は `$XDG_STATE_HOME/specdojo/`（既定
+      `~/.local/state/specdojo/`）以下とする。旧 `generated/` の状態・履歴はコピーして引き継ぎ、新しいファイルを上書きしない。job run のない routine の失敗だけは、手元の診断用に
+      `<execution-path>/routines/failures/<routine-id>/<UTC>-<乱数>.json` へ履歴項目と `run_id`（ファイル名と同じ）を保存し、commit しない。成功・skip
+      の routine 履歴と無変更 Job の記録は端末側だけに置く。保存先と移行手順は [[specdojo:routine-operation-guide|routine 運用ガイド]] を参照する。
+    quote: job run のない routine の失敗だけは、手元の診断用に
+    message: >-
+      job run のない routine の失敗記録の保存先・内容・commit しない扱いは `specdojo:routine-operation-guide`
+      の記述とほぼ同じ再掲であるため、端末側に置くという設計判断と理由だけを残し、ファイル名や項目は同ガイドへの参照に置き換える必要がある。
+    message_ja: >-
+      job run のない routine の失敗記録の保存先・内容・commit しない扱いは `specdojo:routine-operation-guide`
+      の記述とほぼ同じ再掲であるため、端末側に置くという設計判断と理由だけを残し、ファイル名や項目は同ガイドへの参照に置き換える必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-arc-single-responsibility
-    line: 328
+    line: 330
     anchor: >-
       見張りは Job を通さず、routine `rtn-exec-watch-scan` の `action.kind: specdojo` から `orchestrator watch-scan` を直接呼ぶ。Job
       はプロジェクト実行ロックを待つため、夜間の run の間に止まったものを見つけられない。見張りそのものは読み取りと、見張りの記録・朝報告の書き込みだけを行い、登録簿・worktree
       を変えない。この境界により実行ロックを取らずに並行して動ける。
-    quote: 見張りは Job を通さず、routine
+    quote: 見張りは Job を通さず、routine `rtn-exec-watch-scan`
     message: >-
       見張りは Job を通さないと明記しながら Job のユースケースとして検知・手当て・共存・診断まで設計しているため、`sysd-exec-watch` のような別の設計へ分ける候補とし、分ける場合は `sysd-index`
       と `dct-system-design.yaml` への登録、本書からの参照への置き換えが必要になる。
@@ -225,7 +244,7 @@ findings:
       と `dct-system-design.yaml` への登録、本書からの参照への置き換えが必要になる。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 153
@@ -234,31 +253,31 @@ findings:
       entryを表す`specdojo`、検証済み`inputs`、トリガーが渡した`scheduled_at`、読み取り専用の前回成功checkpointに限定する。job run
       IDの確定後に解決するtaskとcheckpointでは、これらに加えて`job_run_id`を参照できる。`run.idempotency_key`から`job_run_id`を参照すると循環するため許可しない。任意コード実行や環境変数の無制限な展開は許可しない。入力の`enum`はscalar値またはlistの各要素へ、integerの`minimum`
       / `maximum`は値域へ適用し、既定値と実行時入力を同じ規則で検証する。入れ子条件は検証可能なflat入力へ分解する。
-    quote: 読み取り専用の前回成功checkpointに限定する
+    quote: テンプレート式で参照できる値は、`job_id`、`project_id`
     message: >-
       参照できる値を列挙した範囲に「限定する」としているが、`repo` を宣言した Job で使える `repo` と `repo_root`（Job 定義標準と `src/job/template.ts`
       が対応）が抜けているため、追加するか一覧を標準への参照に置き換える必要がある。
     message_ja: >-
       参照できる値を列挙した範囲に「限定する」としているが、`repo` を宣言した Job で使える `repo` と `repo_root`（Job 定義標準と `src/job/template.ts`
       が対応）が抜けているため、追加するか一覧を標準への参照に置き換える必要がある。
-    cause:
-      type: document
-  - id: F008
-    severity: minor
-    rule: vp-dev-testability
-    line: 371
-    anchor: Job DefinitionとRunは`job validate`とschemaで検証する。設計制約ごとの検証先は次のとおりとし、該当ケースの成功を合格とする。
-    quote: "`job validate`とschemaで検証する"
-    message: "`job validate` とテストファイルは示されているが、単体テストと統合テストを実行するコマンドがないため、実行コマンドか、それを示す `sysd-index` の該当箇所への参照を添える必要がある。"
-    message_ja: "`job validate` とテストファイルは示されているが、単体テストと統合テストを実行するコマンドがないため、実行コマンドか、それを示す `sysd-index` の該当箇所への参照を添える必要がある。"
     cause:
       type: document
   - id: F009
     severity: minor
-    rule: vp-qe-verifiability
-    line: 371
+    rule: vp-dev-testability
+    line: 373
     anchor: Job DefinitionとRunは`job validate`とschemaで検証する。設計制約ごとの検証先は次のとおりとし、該当ケースの成功を合格とする。
-    quote: "`job validate`とschemaで検証する"
+    quote: Job DefinitionとRunは`job validate`とschemaで検証する。
+    message: "`job validate` とテストファイルは示されているが、単体テストと統合テストを実行するコマンドがないため、実行コマンドか、それを示す `sysd-index` の該当箇所への参照を添える必要がある。"
+    message_ja: "`job validate` とテストファイルは示されているが、単体テストと統合テストを実行するコマンドがないため、実行コマンドか、それを示す `sysd-index` の該当箇所への参照を添える必要がある。"
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 373
+    anchor: Job DefinitionとRunは`job validate`とschemaで検証する。設計制約ごとの検証先は次のとおりとし、該当ケースの成功を合格とする。
+    quote: 設計制約ごとの検証先は次のとおりとし
     message: >-
       冪等性・checkpoint・順次実行などの対応表が追加され主要部は解消したため minor とするが、precondition の skip、秘密情報の redact、project lock
       の継承について検証先と期待結果がないため、表へ追加する必要がある。
@@ -267,7 +286,7 @@ findings:
       の継承について検証先と期待結果がないため、表へ追加する必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 7
@@ -277,7 +296,7 @@ findings:
     message_ja: "`specdojo:sysd-rulebook` の本文要件は「目的・適用範囲」に対象・対象外・利用者を求めるが、利用者の記載が欠けているため補う必要がある。"
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 258
@@ -291,7 +310,7 @@ findings:
       から期間を導くことが分かる記述へそろえる必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 214
@@ -305,7 +324,7 @@ findings:
       も `all` であるため、例を写すと停止中の週報が欠けることになり、`all` へ直す必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 189
@@ -320,7 +339,7 @@ findings:
     message_ja: 手順11に `noop` の判定、記録の復元、適用範囲、worktree の撤去、commit の形式、Git 未初期化時の例外が集中しているため、`noop` の場合と変更がある場合に分け、例外を別項目にする必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-ux-language-consistency
     line: 220
@@ -334,7 +353,7 @@ findings:
       を実装済みとする「現在の実装境界」と時制が合わないため、現行仕様の表現へ直す必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F016
     severity: minor
     rule: vp-ux-language-consistency
     line: 218
@@ -361,19 +380,19 @@ done_criteria:
   total: 5
   detail_ref: sysd-job-execution-grade-criteria
 size_metrics:
-  characters: 18241
-  previous_characters: 18113
-  growth_ratio: 1.01
+  characters: 18549
+  previous_characters: 18241
+  growth_ratio: 1.02
   operations_characters: 1701
   operations_ratio: 0.09
 evidence_baseline:
-  recorded_at: "2026-12-25T19:44:20.367Z"
+  recorded_at: "2026-12-26T01:18:46.083Z"
   method: grade
-  run_id: regrade-1226-del
+  run_id: g1226-del
   by: sonnet-review-executor
-  content_hash: a3941dfa425c2b582005b5477983c061e12ab9c24e936a963794aaa03a15261a
+  content_hash: d9e1851af433d4a836d31f371b52b48965f4a19eec2bafd8f18977490e6d29da
   refs:
     - path: cli:src/job/job.ts
       hash: a9af67d4c60b4a8c15d46b6b32c94e2caacfae35c7bbb8d305835b779a1b6daf
     - path: cli:src/routine/routine.ts
-      hash: 4bfdde4541269853fef117b3c556c32e7c6c38ad4eacbb192efaa49510f17aae
+      hash: ffb9872b0747b78aaab2a142b32273c5b930889e8da118401b6dd7a2154014fd

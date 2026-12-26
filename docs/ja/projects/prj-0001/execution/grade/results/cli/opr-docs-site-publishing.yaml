@@ -5,17 +5,18 @@ path: ../specdojo-cli/docs/ja/product/090-operations/opr-docs-site-publishing.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 86
-graded_at: "2026-12-22T01:56:39.116Z"
-graded_by: opus-review-executor
-content_hash: ba073238f5b9722912bd98fed1f9d92e2ca4e529a79337c7635649d2d970d2be
+score: 84
+graded_at: "2026-12-26T01:19:01.057Z"
+graded_by: sonnet-review-executor
+content_hash: 293a7c274198a8368d345b895310742f52b3f367796aceca200c1d29d682ffa0
 source_hashes:
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
-  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: 2dae56d4169914e254255553c7975b962effa8f5b0277e15bb0da186f419b913
+  rulebook: 8fbefdde623084124ea0d10c02a3fab9b9b3de065f5cb5a758e6aad82f6cc23a
+  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
   purpose:
     score: 88
@@ -26,7 +27,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 75
+    score: 63
   architecture:
     score: 100
   usability:
@@ -91,8 +92,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 3
     score: 75
@@ -119,8 +120,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 17
+  major: 2
+  minor: 18
   note: 0
 findings:
   - id: F001
@@ -130,7 +131,7 @@ findings:
     anchor: >-
       基盤（onamae.com・Cloudflare・GitHub Pages）の構成、設定値、初期の準備の手順、反映の確かめは [[tsd-docs-site-hosting|文書のサイトの公開基盤 技術スタック定義]]
       を正とする。本書では、サイトを足す・ドメインを替えるときの変更の流れだけを定める。
-    quote: 基盤（onamae.com・Cloudflare・GitHub Pages）の構成、設定値、初期の準備の手順
+    quote: サイトを足す・ドメインを替えるときの変更の流れだけを定める
     message: tsd-docs-site-hosting 第10章には verified domain の未確認、Action の版方針、検証環境の未決が残るため、本手順で継続運用を認める前提と、解消まで保留する変更を示してください。
     message_ja: tsd-docs-site-hosting 第10章には verified domain の未確認、Action の版方針、検証環境の未決が残るため、本手順で継続運用を認める前提と、解消まで保留する変更を示してください。
     cause:
@@ -151,29 +152,43 @@ findings:
       type: document
   - id: F003
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 252
+    anchor: 1. 原因の文書がある統合ブランチ（prj-0001 か prj-0002）で原因の commit を `git revert` し、利用者の承認を得て push する。
+    quote: 原因の文書がある統合ブランチ（prj-0001 か prj-0002）
+    message: >-
+      本書の「オーケストレーター」は prj-0001 の対話型オーケストレーターですが、この手順は prj-0002 の統合ブランチの revert と push も担わせています。pm-orchestrator-playbook
+      は「prj-0001 のオーケストレーターは、prj-0002 の作業を代わりに流さない」としているため、prj-0002 側の担い手と依頼の方法を分けて示してください。
+    message_ja: >-
+      本書の「オーケストレーター」は prj-0001 の対話型オーケストレーターですが、この手順は prj-0002 の統合ブランチの revert と push も担わせています。pm-orchestrator-playbook
+      は「prj-0001 のオーケストレーターは、prj-0002 の作業を代わりに流さない」としているため、prj-0002 側の担い手と依頼の方法を分けて示してください。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
     line: 26
     anchor: >-
       | 載せるもの     | SpecDojo の文書（kata・guide・reference）と製品の文書（specdojo-cli・specdojo-lp）。project の文書は載せない | prj-0001 と
       prj-0002 の `docs/ja/projects/` だけ                              |
-    quote: SpecDojo の文書（kata・guide・reference）と製品の文書（specdojo-cli・specdojo-lp）
+    quote: SpecDojo の文書（kata・guide・reference）と製品の文書
     message: 掲載範囲は概要で ifd-specdojo を正本と宣言しているため、この行の範囲定義の再掲は同文書への参照へ置き換え、表には実行契機・使用版・concurrency など運用固有の差を残してください。
     message_ja: 掲載範囲は概要で ifd-specdojo を正本と宣言しているため、この行の範囲定義の再掲は同文書への参照へ置き換え、表には実行契機・使用版・concurrency など運用固有の差を残してください。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 293
     anchor: >-
       | 構成 | [[ifd-specdojo\|インフラ構成図（SpecDojo実行環境）]]               | 2 つのサイトの配置・公開の対象・wikilink の向き先       | 本書の
       `based_on`              |
-    quote: 2 つのサイトの配置・公開の対象・wikilink の向き先
+    quote: "| 構成 | [[ifd-specdojo"
     message: ifd-specdojo は概要、tsd-docs-site-hosting は8.4節にリンクと役割を記載済みです。関連文書表の構成・基盤の2行は該当章への参照に置き換えても判断情報を失いません。
     message_ja: ifd-specdojo は概要、tsd-docs-site-hosting は8.4節にリンクと役割を記載済みです。関連文書表の構成・基盤の2行は該当章への参照に置き換えても判断情報を失いません。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 137
@@ -184,7 +199,7 @@ findings:
       件ずつ並べず、「プロジェクト登録簿」の下は登録簿の一覧と集計ビューへの入口だけにする（PJR-YYHB）。サイドバーは全ページの HTML に埋め込まれ、個票を並べると個票のページの約 9 割（約 770 KB）を占めて成果物が
       200 MB になり、配置が打ち切られたためである。個票のページ自体は組み立てて公開し、一覧・集計ビュー・wikilink・検索から開ける。外す規則は docs-site の `register-item-paths.ts`
       にあり、docs.specdojo.org と `docs:dev` は変えない。
-    quote: サイドバーは全ページの HTML に埋め込まれ、個票を並べると
+    quote: "4. 組み立て: `NODE_OPTIONS=--max-old-space-size=8192`"
     message: >-
       段の中身の正本は各 workflow のファイルと宣言しながら、環境変数の列挙やサイドバーから個票を外した経緯まで再掲しています。workflow・docs-site の README・PJR-YYHB
       への参照に置き換え、障害時の判断に使うヒープと成果物の大きさの目安だけを残してください。
@@ -193,28 +208,17 @@ findings:
       への参照に置き換え、障害時の判断に使うヒープと成果物の大きさの目安だけを残してください。
     cause:
       type: document
-  - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 運用手順: 文書のサイトの公開"
-    message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:opr-access-control-sample）の 2.38 倍（14,129 字、sample は 5,929 字）で、上限（minor 1.5
-      倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:opr-access-control-sample）の 2.38 倍（14,129 字、sample は 5,929 字）で、上限（minor 1.5
-      倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 運用手順: 文書のサイトの公開"
     message: >-
-      大きさの指標: 本文が前回の grade の時点（10,815 字）から 1.31 倍（14,129 字）に増え、上限（minor 1.3 倍・major 1.8
-      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
+      大きさの指標: 本文が宣言された sample（specdojo:opr-access-control-sample）の 2.29 倍（14,262 字、sample は 6,224 字）で、上限（minor 1.5
+      倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が前回の grade の時点（10,815 字）から 1.31 倍（14,129 字）に増え、上限（minor 1.3 倍・major 1.8
-      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
+      大きさの指標: 本文が宣言された sample（specdojo:opr-access-control-sample）の 2.29 倍（14,262 字、sample は 6,224 字）で、上限（minor 1.5
+      倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F008
     severity: minor
     rule: vp-arc-conciseness
@@ -233,7 +237,7 @@ findings:
     anchor: >-
       2. 利用者: 修正版を `main` へ入れ、次のパッチ版の `v*` のタグを push する。同じタグで npm にも公開されるため、通常のリリースとして確かめる。公開済みのタグは消さず、付け替えない（npm
       の版と対応しなくなるため）。
-    quote: 修正版を `main` へ入れ、次のパッチ版の `v*` のタグを push する
+    quote: 次のパッチ版の `v*` のタグを push する
     message: >-
       stable の復旧は修正版の main への反映と次のパッチ版の v* タグの push に依存しますが、版の更新・検証・main への反映を定めるリリース手順への参照がありません。復旧時に従う手順の文書 ID
       またはパスを示してください。
@@ -254,6 +258,18 @@ findings:
       type: document
   - id: F011
     severity: minor
+    rule: vp-dev-testability
+    line: 265
+    anchor: >-
+      npm の公開と同じリリース作業で、同じタグの文書サイトの stable を公開する。ビルドの `schemas/v1/` に schema 一式（相対 `$ref` の参照先を含む）があることを確認し、公開後に
+      `https://docs.specdojo.org/schemas/v1/pm-members.schema.yaml` が取得できることを確かめる。next には schema を公開しない。公開の操作は利用者が行う。
+    quote: ビルドの `schemas/v1/` に schema 一式
+    message: schema の確認に、担い手・確かめる時点・コマンド・期待結果がそろっていません。ビルドの `schemas/v1/` をどこで見るかと、公開後の URL の取得を何の応答で合格とするかを示してください。
+    message_ja: schema の確認に、担い手・確かめる時点・コマンド・期待結果がそろっていません。ビルドの `schemas/v1/` をどこで見るかと、公開後の URL の取得を何の応答で合格とするかを示してください。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
     rule: vp-qe-done-criteria
     line: 1
     anchor: "# 運用手順: 文書のサイトの公開"
@@ -266,7 +282,7 @@ findings:
       とその充足状況を追跡できません。カタログまたは適用基準の参照先を接続し、未充足条件を識別できるようにしてください。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-qe-verifiability
     line: 36
@@ -282,14 +298,31 @@ findings:
       回がそろうことも完了条件に加えてください。
     cause:
       type: document
-  - id: F013
+  - id: F014
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 44
+    anchor: >-
+      | P1     | 気づいてから 1 時間 | 公開してはいけないもの（private のリポジトリの文書、plan と result の実行記録、秘密情報）が出ていないか、サイトが全く開けないか |
+      公開を止める（下の「公開を止める」）。止めたことを利用者へ伝える     | 原因を直した変更を統合ブランチへ入れ、手動で組み立てて「公開した後の確かめ」を行う |
+      公開を止めるかと、再開の判断は利用者が行う                            |
+    quote: サイトが全く開けないか
+    message: >-
+      P1 は「公開してはいけないものが出ている」と「サイトが全く開けない」の両方を含むのに、一次対応が一律に「公開を止める」になっています。停止は開けない状態の復旧にならず、workflow の無効化と Unpublish
+      で復旧が遅れるため、公開の停止は掲載の事故に限り、開けない場合の切り分けと一次対応（直近の実行、Pages の設定、DNS の確かめ）を分けて示してください。
+    message_ja: >-
+      P1 は「公開してはいけないものが出ている」と「サイトが全く開けない」の両方を含むのに、一次対応が一律に「公開を止める」になっています。停止は開けない状態の復旧にならず、workflow の無効化と Unpublish
+      で復旧が遅れるため、公開の停止は掲載の事故に限り、開けない場合の切り分けと一次対応（直近の実行、Pages の設定、DNS の確かめ）を分けて示してください。
+    cause:
+      type: document
+  - id: F015
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 89
     anchor: >-
       サイトの正本は各リポジトリの git の履歴と workflow であり、サイトの成果物はバックアップしない。リストアは「戻し方」に従い、組み立てる ref
       の中身を直して組み立て直す。演習は設けない。docs.specdojo.org の stable の組み立てでタグからの組み立て直しを毎回行っており、それを演習に代える。
-    quote: 演習は設けない。docs.specdojo.org の stable の組み立てで
+    quote: 演習は設けない。docs.specdojo.org の stable
     message: >-
       stable の通常の組み立てを復旧の演習に代えるとしていますが、「戻し方」では流し直すだけでは前の版に戻らないとしています。通常の組み立ては打ち消しの commit
       や修正版による復旧を試さないため、戻し方の演習の頻度と証跡を定めるか、行わない理由とリスクを示してください。
@@ -298,7 +331,7 @@ findings:
       や修正版による復旧を試さないため、戻し方の演習の頻度と証跡を定めるか、行わない理由とリスクを示してください。
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-ux-readability
     line: 137
@@ -309,39 +342,39 @@ findings:
       件ずつ並べず、「プロジェクト登録簿」の下は登録簿の一覧と集計ビューへの入口だけにする（PJR-YYHB）。サイドバーは全ページの HTML に埋め込まれ、個票を並べると個票のページの約 9 割（約 770 KB）を占めて成果物が
       200 MB になり、配置が打ち切られたためである。個票のページ自体は組み立てて公開し、一覧・集計ビュー・wikilink・検索から開ける。外す規則は docs-site の `register-item-paths.ts`
       にあり、docs.specdojo.org と `docs:dev` は変えない。
-    quote: "組み立て: `NODE_OPTIONS=--max-old-space-size=8192`（PJR-2SRR）"
+    quote: "4. 組み立て: `NODE_OPTIONS=--max-old-space-size=8192`"
     message: 1 つの番号項目に、ヒープ、公開範囲、リンク先の変数、サイドバーの規則、変更の経緯、個票の公開状態が続き、組み立てで何を確かめるべきかを拾いにくくなっています。操作・設定と、理由・制約とを別の項目に分けてください。
     message_ja: 1 つの番号項目に、ヒープ、公開範囲、リンク先の変数、サイドバーの規則、変更の経緯、個票の公開状態が続き、組み立てで何を確かめるべきかを拾いにくくなっています。操作・設定と、理由・制約とを別の項目に分けてください。
     cause:
       type: document
-  - id: F015
+  - id: F017
     severity: minor
     rule: vp-ux-language-consistency
     line: 30
     anchor: "担い手の略記: 「利用者」は利用者、「オーケストレーター」は prj-0001 の対話型オーケストレーターを指す。"
-    quote: 「利用者」は利用者、「オーケストレーター」は
+    quote: 「利用者」は利用者、
     message: 「利用者」を「利用者」と定義しており、承認・停止・タグの push を担う人が誰かを特定できません。プロジェクトのメンバー定義にある役割（Role code）と対応づけ、サイトの閲覧者とは別であることを示してください。
     message_ja: 「利用者」を「利用者」と定義しており、承認・停止・タグの push を担う人が誰かを特定できません。プロジェクトのメンバー定義にある役割（Role code）と対応づけ、サイトの閲覧者とは別であることを示してください。
     cause:
       type: document
-  - id: F016
+  - id: F018
     severity: minor
     rule: vp-ops-release-readiness
     line: 279
     anchor: "## 11. 証跡"
-    quote: 11. 証跡
+    quote: "## 11. 証跡"
     message: 証跡章には保存要件だけがあり、停止・復旧・再実行・ロールバックの手順を確認した結果、または未確認であることが示されていません。確認日・環境・run_id・合否の記録への参照と、未確認範囲を確定前の条件として示してください。
     message_ja: 証跡章には保存要件だけがあり、停止・復旧・再実行・ロールバックの手順を確認した結果、または未確認であることが示されていません。確認日・環境・run_id・合否の記録への参照と、未確認範囲を確定前の条件として示してください。
     cause:
       type: document
-  - id: F017
+  - id: F019
     severity: major
     rule: vp-ops-operability
     line: 112
     anchor: >-
       - 手動（オーケストレーター）: `--ref` に、`github-pages` の environment が配置を許す ref（[[tsd-docs-site-hosting|公開基盤の技術スタック定義]]
       の「採用設定」）を必ず付ける。省くと既定のブランチで動く。
-    quote: "手動（オーケストレーター）: `--ref` に、`github-pages` の environment が"
+    quote: "手動（オーケストレーター）: `--ref` に"
     message: >-
       手動の実行の担い手をオーケストレーターとしていますが、.specdojo/claude/settings.orchestrator.json は gh workflow run を deny
       に置いており、再実行・復旧・再開がこの段で止まります。担い手を利用者に改めるか、許可の変更を前提として明記し、実行できない場合の依頼先を示してください。
@@ -350,14 +383,14 @@ findings:
       に置いており、再実行・復旧・再開がこの段で止まります。担い手を利用者に改めるか、許可の変更を前提として明記し、実行できない場合の依頼先を示してください。
     cause:
       type: document
-  - id: F018
+  - id: F020
     severity: minor
     rule: vp-ops-agent-boundary
     line: 110
     anchor: >-
       - docs.specdojo.org（オーケストレーター）: stable は main に入った最新の `v*` のタグで組み立てる。リリースのタグの push で動く。`/next/` は `site/next` を
       develop へ fast-forward して push すると動く。
-    quote: "docs.specdojo.org（オーケストレーター）: stable は main に入った最新の"
+    quote: stable は main に入った最新の
     message: >-
       公開のきっかけとなるリリースのタグの push と site/next の push を、承認の条件なしにオーケストレーターの担当と読める書き方です。「戻し方」と「schema の公開とリリース」ではタグの push
       や公開の操作を利用者が行うため、タグは利用者、site/next は利用者の承認後にオーケストレーターが送ると書き分けてください。
@@ -367,15 +400,15 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 5
+  shown: 15
+  restated: 15
   dropped: 0
 size_metrics:
-  characters: 14129
+  characters: 14262
   sample: specdojo:opr-access-control-sample
-  sample_characters: 5929
-  sample_ratio: 2.38
-  previous_characters: 10815
-  growth_ratio: 1.31
+  sample_characters: 6224
+  sample_ratio: 2.29
+  previous_characters: 14129
+  growth_ratio: 1.01
   operations_characters: 3538
   operations_ratio: 0.25

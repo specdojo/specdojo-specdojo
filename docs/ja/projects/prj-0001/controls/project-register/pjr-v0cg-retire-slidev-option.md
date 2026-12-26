@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-v0cg-retire-slidev-option
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: change-request
-  item_status: open
+  item_status: done
   priority: medium
   owner: PO
   registered_at: "2026-12-26T08:46:24Z"
+  completed_at: "2026-12-26T23:01:19Z"
+  conclusion: full から Slidev を外し、--slidev を非推奨にし、入れ方を型の活用ガイドに移した
   derived_from:
     - PJR-84F7
 ---

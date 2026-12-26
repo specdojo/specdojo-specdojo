@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-25T23:29:34.327Z",
-    "completed_at": "2026-12-25T23:34:29.312Z",
+    "started_at": "2026-12-26T00:04:52.874Z",
+    "completed_at": "2026-12-26T00:06:03.436Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -15,10 +15,6 @@
     {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-9qks-weekly-report-decisions-apply.md",
       "status": "M"
-    },
-    {
-      "path": "docs/ja/projects/prj-0001/reporting/progress-reports/pr-2026-12-25-01.md",
-      "status": "??"
     },
     {
       "path": "cli:docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md",
@@ -37,79 +33,251 @@
     {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-9qks-weekly-report-decisions-apply.md",
       "status": "M"
-    },
-    {
-      "path": "docs/ja/projects/prj-0001/reporting/progress-reports/pr-2026-12-25-01.md",
-      "status": "??"
-    },
-    {
-      "path": "cli:docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md",
-      "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/product/010-business-specs/040-user-interface-model/bds-progress-report.md",
-      "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/product/040-system-design/sysd-job-execution.md",
-      "status": "M"
     }
   ],
   "diff_summary": {
-    "files_changed": 5,
-    "summary": ".../pjr-9qks-weekly-report-decisions-apply.md      | 113 +++++++++++++++++++--\n .../20261225T232543Z-a227c741/pipeline-state.json  |  10 +-\n 2 files changed, 112 insertions(+), 11 deletions(-)\n[cli]\n.../bps-reporting-consistency-delegation.md        |  8 +--\n .../bds-progress-report.md                         | 64 ++++++++++++----------\n .../040-system-design/sysd-job-execution.md        |  2 +\n 3 files changed, 41 insertions(+), 33 deletions(-)"
+    "files_changed": 4,
+    "summary": ".../pjr-9qks-weekly-report-decisions-apply.md      | 112 +++++++++++++++++++--\n .../20261225T232543Z-a227c741/pipeline-state.json  |  30 +++---\n .../PJR-9QKS/20261225T232543Z-a227c741/plan.md     |   6 ++\n 3 files changed, 127 insertions(+), 21 deletions(-)\n[cli]\n.../bps-reporting-consistency-delegation.md        |  8 +--\n .../bds-progress-report.md                         | 64 ++++++++++++----------\n .../040-system-design/sysd-job-execution.md        |  2 +\n 3 files changed, 41 insertions(+), 33 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx prettier --write (変更した Markdown 4 件)",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-9qks-weekly-report-decisions-apply.md",
       "status": "passed",
-      "summary": "設計 3 件と個票を整形した"
-    },
-    {
-      "source": "executor",
-      "command": "npm --prefix cli run validate:schema:file -- --schema docs/specdojo/schemas/v1/job.schema.yaml --data tmp/9qks/job-weekly-report.yaml",
-      "status": "passed",
-      "summary": "Job の定義の案の全文が schema に適合した"
+      "summary": "個票を整形した"
     },
     {
       "source": "executor",
       "command": "npx specdojo catalog validate --project prj-0001",
       "status": "passed",
-      "summary": "カタログはすべて OK。WARN は未作成の文書と、rulebook から宣言されていない sample についてのもので、今回の変更とは関係しない"
+      "summary": "エラーなし。警告は未作成の文書と sample の宣言漏れで、今回の変更とは関係しない"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "not_applicable",
-      "summary": "個票に Markdown リンクは書いていない",
-      "reason": "個票のあるプロジェクトリポジトリの package.json に validate:history-links script が無い"
+      "summary": "実行したが script が無かった",
+      "reason": "project リポジトリの package.json に `validate:history-links` script が無い"
     },
     {
-      "source": "executor",
-      "command": "実際の agent で job-weekly-report を 1 回流し、review の判定と統合を確かめる",
-      "status": "requires_human",
-      "summary": "Job の定義の案を適用した後、過ぎた週と壊れた記録で 1 回ずつ流して確かめる"
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 2 ファイル、警告 0 件"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 3 ファイル、警告 0 件",
+      "content_fingerprint": "c25c72105c8f4a7d3ba0000f71ddc328ac1121e554033329420154d8eedf0d88"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 lint:fm:changed\n> node tools/lint-changed.mjs fm",
+      "content_fingerprint": "c25c72105c8f4a7d3ba0000f71ddc328ac1121e554033329420154d8eedf0d88"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1063 file(s), 197 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 3 passed, 0 error, 0 未検査\n  flowchart: 155 passed, 0 error, 0 未検査\n  graph: 10 passed, 0 error, 0 未検査\n  sequenceDiagram: 4 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "content_fingerprint": "c25c72105c8f4a7d3ba0000f71ddc328ac1121e554033329420154d8eedf0d88"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1063 file(s), 78 diagram(s), 78 passed, 0 error",
+      "content_fingerprint": "c25c72105c8f4a7d3ba0000f71ddc328ac1121e554033329420154d8eedf0d88"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.21.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.21.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "content_fingerprint": "c25c72105c8f4a7d3ba0000f71ddc328ac1121e554033329420154d8eedf0d88"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "週報の 3 つの決定と、記録が読めないときの扱いを設計 3 件に反映し、Job の定義の差分案・`grade-stale` の確認結果・ファイル名をそろえる案を個票に書いた。確認用に置いた仮の週報を executor の権限では消せず、作業ツリーに残っているため incomplete とする。",
-  "completion_status": "incomplete",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-9qks-weekly-report-decisions-apply.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-9qks-weekly-report-decisions-apply.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md",
+      "status": "changed",
+      "path": "cli:docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/product/010-business-specs/040-user-interface-model/bds-progress-report.md",
+      "status": "changed",
+      "path": "cli:docs/ja/product/010-business-specs/040-user-interface-model/bds-progress-report.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/product/040-system-design/sysd-job-execution.md",
+      "status": "changed",
+      "path": "cli:docs/ja/product/040-system-design/sysd-job-execution.md",
+      "reason": ""
+    }
+  ],
+  "final_message": "週報の 3 つの決定と、記録が読めないときの扱いを設計 3 件に反映した。Job の定義の差分案、`grade-stale` の確認結果、ファイル名をそろえる案は個票に書いた。再開後は、仮の週報が無くなったことを確かめ、個票の「残ること」から該当の項目を消し、作業内容をすべて `done` にした。",
+  "completion_status": "complete",
   "handoff": [
-    "統合の前に人が `docs/ja/projects/prj-0001/reporting/` を消す。中身は executor が `grade list` の確認用に作った仮の報告 `progress-reports/pr-2026-12-25-01.md` だけで、2026-W52 の本物の週報と同じファイル名である。`rm` と `mv` は承認待ちで止まった。消した後、個票の作業内容 3 を `done` にして再開する。`tmp/9qks/` の 2 ファイルも不要だが、commit の対象外である。",
     "保護された設定の変更案: `docs/ja/projects/prj-0001/jobs/job-weekly-report.yaml` に、agent の指名（`sonnet-executor`・`sonnet-reporter`）、統合前の review（`opus-review-executor`・`sonnet-reporter`）、記録が読めないときに `incomplete` で終える指示、登録簿の件数と主な項目の置き場所、採点の結果が無いことを理由に `grade-stale` としない review への指示を足す。`git apply` に渡せる差分は個票 PJR-9QKS の「Job の定義の差分の案」にある。利用者の承認を得て適用する。",
     "案を適用した後、過ぎた週で 1 回流し、review の判定と統合を確かめる。壊れた記録で `incomplete` になるかも確かめる。どちらも実際の agent が要るため未確認である。",
     "review を付けた Job が失敗すると、Run は古い commit の worktree に残り、再実行もその worktree を使うため、直した記録が見えない。帳票仕様では、worktree を破棄してから再実行するとした。コードを読んだ判断で、試していない。",
     "週報のファイル名の形は、カタログを rulebook に合わせるのがお勧め。`dct-project-management.yaml` の `instance_id_pattern` を `pr-{yyyy}-{mm}-{dd}-{nn}` に、`note` を報告期間の終了日と連番の説明に変える。`cli` の `dct-project-management-template.yaml` と `dct-rulebook` の例も日英で直す。今回は案だけで変えていない。",
     "_ASSUMPTION_: 件数は「完了事項」の表の前に置き、完了は `done`・`decided`、保留は `waiting`・`deferred` とし、`rejected` は数えない。主な項目は期間内に状態が変わったものに限る。`noop` で報告が無い週は手で報告を作る。違う場合は帳票仕様を直す。",
-    "PM が週報を確認する経路は未決のまま。統合前の review は agent の判定なので、`bps-reporting-consistency-delegation` の未決事項に残した。定期起動の有効化（PJR-3TMC）の前に決める。"
+    "PM が週報を確認する経路は未決のまま。統合前の review は agent の判定なので、`bps-reporting-consistency-delegation` の未決事項に残した。定期起動の有効化（PJR-3TMC）の前に決める。",
+    "worktree の `tmp/9qks/` に確認用の 2 ファイル（`check.ts`・`job-weekly-report.yaml`）が残っている。commit の対象外で、worktree の撤去とともに消えてよい。"
   ],
-  "block_reason": "executor reported incomplete: 週報の 3 つの決定と、記録が読めないときの扱いを設計 3 件に反映し、Job の定義の差分案・`grade-stale` の確認結果・ファイル名をそろえる案を個票に書いた。確認用に置いた仮の週報を executor の権限では消せず、作業ツリーに残っているため incomplete とする。",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-9QKS/20261225T232543Z-a227c741/executor.log",
-      "bytes": 6208,
+      "bytes": 5511,
       "truncated": false
+    }
+  ],
+  "excluded_coverage_targets": [
+    {
+      "target": "docs/ja/projects/prj-0001/reporting/progress-reports/pr-2026-12-25-01.md",
+      "reason": "changed by an earlier attempt, but absent from the working tree and the cumulative diff at resume"
     }
   ]
 }

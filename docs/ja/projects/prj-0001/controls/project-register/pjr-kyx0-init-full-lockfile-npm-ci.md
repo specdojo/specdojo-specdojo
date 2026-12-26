@@ -62,8 +62,46 @@ init --devcontainer-preset full は package.json に Slidev などを足すが p
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 直した内容
+
+`init` が Slidev か lefthook の依存を `package.json` に足したとき、`package-lock.json` があれば `npm install --package-lock-only --ignore-scripts` で lock にも足す（`cli:src/init/lockfile-sync.ts`）。`node_modules` には入れない。
+
+- 流す前にコマンドを、終えた後に足した件数を表示する。
+- 既存の項目が消える、または版・取得元が変わるときは、lock を元に戻す。
+- lock を直せないとき（通信が無い、既存の項目が変わる、`lockfileVersion` 1 の旧形式）は、lock を元のまま残して理由を表示し、最後の「次の手順」の 1 番目に、コンテナを作る前にホストで `npm install` を流すことを出す。
+- 通信が戻ってから `init` を同じ指定で流し直しても、lock が合う。
+
+### 5.2. 選んだ理由
+
+- `post-create.sh` で `npm ci` の失敗を `npm install` に切り替える案は採らない。コンテナの中で lock が黙って書き換わり、既に導入した環境にも更新の差分が出るため。
+- 案内だけにする案は採らない。`init` の直後にコンテナを作ると失敗したままになるため。
+- `--ignore-scripts` を付ける。lock だけの更新でも、npm は利用者の `prepare` などを流すため。
+- `--lefthook` も対象にした。同じ原因で `npm ci` が失敗するため。
+- `config scaffold` は対象にしない。続けて `npm install` を流す手順を画面と文書で案内しているため。
+- `devcontainer scaffold` は `package.json` を変えないため、直す必要がない。
+
+### 5.3. 確認結果
+
+- 実物の npm と手元の registry で、`init` の直後の `npm ci --dry-run` が `full`・`--slidev`・`--lefthook`・`recommended`・`minimal` のすべてで成功した。registry につながらない場合は、lock が元のまま残り、最後の「次の手順」に案内が出た。
+- 公開の registry でも 1 回確かめた。`specdojo` を入れたリポジトリで `full` を流すと、lock に 679 件が足され（58 件から 737 件）、`init` 全体は約 4 秒で終わり、`npm ci --dry-run` が成功した。
+- 場合分けのテストを `cli:tests/src/init/lockfile-sync.test.ts` と `cli:tests/src/init/lockfile-sync.integration.test.ts` に足した。関連するテスト 351 件が通った。
+- 未確認: 実際のコンテナの作成と、Windows・macOS での実行。
+
+### 5.4. 既に導入した環境への影響
+
+- `post-create.sh` は変えていない。`update` で出る差分も、作り直しの必要もない。
+- 既に lock がずれている環境は、更新だけでは直らない。`node_modules` の volume が空の状態でコンテナを作ると失敗するため、ホストで `npm install` を流す。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: 修正
+- 文案: `init` で Slidev（`full` か `--slidev`）や Git hook（`--lefthook`）の依存を足したとき、`package-lock.json` にも足すようにしました。直後に Dev Container を作っても `npm ci` が失敗しません。lock を直せないときは元のまま残し、最後の「次の手順」でホストの `npm install` を案内します。既に lock がずれている場合は、ホストで `npm install` を流してください（PJR-KYX0）。
+
+### 5.6. 残っている作業
+
+- なし。保護された設定の変更も無い。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]: `init` が lock を更新する条件を追記した（英語版も同じ内容に更新）。
+- [[prj-0001:pjr-v0cg-retire-slidev-option|PJR-V0CG]]: `--slidev` の廃止の検討。

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-f7a7-records-repo-main-and-project-develop
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-26T08:27:39Z"
+  completed_at: "2026-12-26T13:18:32Z"
+  conclusion: "案 B: 記録用リポジトリは main で始め、統合ブランチ project/`<project-id>`/develop を対話で作る"
   derived_from:
     - prj-0002:PJR-66SZ
 ---

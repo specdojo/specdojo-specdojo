@@ -1,0 +1,16 @@
+初めての導入で案内どおりに進めない 3 点と、軽い指摘 9 件を直しました。変えた範囲の 182 件のテストと型検査は通っています。全件のテストと lint、英訳の構造の検査は、親の検証で確かめてください。
+
+- **ニックネーム**: 一括の `init` と `config init --project` でも、`--nickname` の名前を手元の設定に保存します。ほかの値は残ります。
+- **統合ブランチ**: 案内を `develop` にそろえました。`develop` の上で新しい project を作ったときだけ、設定に `integration_branch` を書きます。既存の project の設定と既定値は変わりません。
+- **順番**: 「次の手順」は commit が先になりました。commit が無いときの `brief` も、先に最初の commit を案内します。
+- **統合テスト**: `init --yes` から commit、`brief`、`register add` までを日英で流すテストを足しました。
+- **英語の文書**: README と Quick Start に、project の置き場が `docs/ja/` である理由を足しました。
+- **見送り**: 軽い指摘の No 7・15・16 は、動きの変更か方針の決定が要るため直していません。
+
+CHANGELOG の文案と判断の理由は、個票の対応結果に書きました。作業用の `tmp/edit1.py` と `tmp/catalog.log` が残っています。`edit1.py` は削除が許可されませんでした。どちらも commit の対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"一括の `init` でのニックネームの保存、統合ブランチの案内（`develop` に統一）、commit を先にする案内を直し、軽い指摘 9 件と日英の文書、統合テストをそろえた。","handoff":["軽い指摘の No 7（計画書だけの run の警告）・No 15（日本語の設定での画面の言語の方針）・No 16（表示のパスの形）は、文の直しでは済まないため見送った。別の項目にするかは indie が決める。","CHANGELOG に書く事項の文案（変更 2 件、修正 2 件）は、個票の対応結果の「CHANGELOG に書く事項」にある。","英訳の構造の検査（`translation-structure`）は executor の権限で流せなかった。親の検証の `npm run test:docs`（`translations.test.ts`）の結果で確かめる。","作業用の `tmp/edit1.py`（使わなかった編集スクリプト。削除が許可されなかった）と `tmp/catalog.log` が project の worktree に残っている。commit の対象外で、消してよい。","保護された設定の変更は要らない。"],"validations":[{"command":"npx vitest run tests/src/init tests/src/orchestrator/brief.test.ts tests/src/orchestrator/brief.integration.test.ts tests/src/shared/shared-locale.test.ts tests/src/shared/specdojo-config-command.test.ts tests/src/shared/config-setup-guidance.integration.test.ts","status":"passed","summary":"cli で 13 ファイル、182 件が通過"},{"command":"npx tsc -p tsconfig.test.json --noEmit","status":"passed","summary":"cli で型の誤りなし"},{"command":"npx eslint src/shared/git.ts src/init/init.ts src/init/messages/ja.ts src/init/messages/en.ts src/orchestrator/brief.ts tests/src/init/init-first-run.integration.test.ts tests/src/orchestrator/brief.test.ts","status":"passed","summary":"error 0 件。`init.ts` の行数（max-lines）の warning が 1 件"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-6jdc-onboarding-first-run-fixes.md","status":"passed","summary":"個票の整形に問題なし。cli の変更ファイルも Prettier で整形した"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0。型の sample についての WARN が出る"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"project のリポジトリに script が無い","reason":"project の package.json に `validate:history-links` の script が定義されていない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

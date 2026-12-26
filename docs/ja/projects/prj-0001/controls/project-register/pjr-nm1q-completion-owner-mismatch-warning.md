@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-nm1q-completion-owner-mismatch-warning
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T06:34:37Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T08:41:05Z"
+  conclusion: 担当と合わない完了に警告を出し、人のタスクを agent の名前で完了にするときは理由を必須にした
   derived_from:
     - PJR-Q6GK
   commit_type: feat

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7tjr-incomplete-verdict-completion-gate
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T06:33:51Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T08:40:20Z"
+  conclusion: review が未充足で後ろに人の確定が無いタスクと、差し戻しの確定のタスクは、完了を記録できないようにした
   derived_from:
     - PJR-715Z
   commit_type: feat

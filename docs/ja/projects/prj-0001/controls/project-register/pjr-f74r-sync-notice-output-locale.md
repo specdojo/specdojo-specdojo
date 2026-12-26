@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-f74r-sync-notice-output-locale
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-26T07:10:07Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T08:41:53Z"
+  conclusion: 同期の時間切れと認証の失敗の案内を、output_locale の言語で出すようにした
   derived_from:
     - PJR-N6Q2
   commit_type: fix

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-s7x7-review-grade-context-staleness
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:00:59Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T00:48:35Z"
+  conclusion: review の前に、依存先・型・標準・観点・突き合わせ先の内容の変化も確かめ、変わっていれば採点し直す
   derived_from:
     - PJR-9T1P
   commit_type: fix

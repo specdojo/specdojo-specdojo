@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T06:34:15Z"
   due_on: "2027-01-05"
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/completion-rules: docs/ja/product/050-business-acceptance-criteria…"
   derived_from:
     - PJR-FC8T
   commit_type: feat

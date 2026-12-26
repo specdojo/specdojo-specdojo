@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-q6gk-completion-authority-check-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-25T22:02:42Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T06:38:26Z"
+  conclusion: 案 B。担当と合わない完了は警告し、人のタスクを agent の名前で完了にするときは理由を必須にする
   derived_from:
     - PJR-9T1P
 ---
@@ -40,32 +42,32 @@ specdojo:
 
 ## 4. 決定内容
 
-_TODO_: 採択した内容を明確に記載する。
+案 B。担当のロールと合わない完了に警告を出す（`register close` と同じ扱い）。人が行うタスクを agent の名前で完了にするときだけ、理由の指定が無ければ止める。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 登録簿と同じ考え方でそろい、少人数の兼務も妨げない。
+- 人の判断の代行を防ぎ、認めた例外（PJR-P003）は理由付きで残せる。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
-- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。
+| 項目     | 内容                                                                                |
+| -------- | ----------------------------------------------------------------------------------- |
+| 決定者   | indie（PO）                                                                         |
+| 決定日   | 2026-12-26                                                                          |
+| 承認方式 | commit                                                                              |
+| 証跡     | 2026-12-26 の会話での承認（オーケストレーターのお勧めの案を示し、indie が承認した） |
 
 ## 7. 影響範囲とフォローアップ
 
-| 項目       | 内容   |
-| ---------- | ------ |
-| 影響範囲   | _TODO_ |
-| 必要な対応 | _TODO_ |
-| 追跡先     | _TODO_ |
+| 項目       | 内容                                                       |
+| ---------- | ---------------------------------------------------------- |
+| 影響範囲   | タスクの完了の記録、タスク完了の業務受入条件（BAC-09）     |
+| 必要な対応 | 決定のとおりに実装し、受入条件とコマンドリファレンスを直す |
+| 追跡先     | PJR-NM1Q                                                   |
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-9t1p-task-completion-acceptance-check]]
+- 影響先: [[bac-task-completion]]
+- 追跡先: [[prj-0001:pjr-nm1q-completion-owner-mismatch-warning]]

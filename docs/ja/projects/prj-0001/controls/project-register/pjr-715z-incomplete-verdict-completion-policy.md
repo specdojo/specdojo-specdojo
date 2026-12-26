@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-715z-incomplete-verdict-completion-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-25T22:01:52Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T06:36:55Z"
+  conclusion: 案 B。後ろに人の確定のタスクが無ければ、incomplete で止める
   derived_from:
     - PJR-9T1P
 ---
@@ -39,32 +41,34 @@ review の判定が incomplete のときや、確定用の result が差し戻�
 
 ## 4. 決定内容
 
-_TODO_: 採択した内容を明確に記載する。
+案 B。後ろに人の確定のタスクがあれば今のまま進め、無ければ `incomplete` で止める。確定用の result が差し戻しのときは、完了を記録できないようにする。
+
+止めた理由には、直す点と起票の案内を残す。登録簿の項目は自動では作らない。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 差し戻しを確定の段で扱う今の流れを壊さずに、未充足のままの完了を防げる。
+- 項目を自動で作らないのは、起票が勝手に増えないようにするためである。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
-- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。
+| 項目     | 内容                                                                                |
+| -------- | ----------------------------------------------------------------------------------- |
+| 決定者   | indie（PO）                                                                         |
+| 決定日   | 2026-12-26                                                                          |
+| 承認方式 | commit                                                                              |
+| 証跡     | 2026-12-26 の会話での承認（オーケストレーターのお勧めの案を示し、indie が承認した） |
 
 ## 7. 影響範囲とフォローアップ
 
-| 項目       | 内容   |
-| ---------- | ------ |
-| 影響範囲   | _TODO_ |
-| 必要な対応 | _TODO_ |
-| 追跡先     | _TODO_ |
+| 項目       | 内容                                                                                |
+| ---------- | ----------------------------------------------------------------------------------- |
+| 影響範囲   | タスクの完了の記録、review の判定の扱い、タスク完了の業務受入条件（BAC-05・BAC-06） |
+| 必要な対応 | 決定のとおりに実装し、受入条件と仕様・ガイドを直す                                  |
+| 追跡先     | PJR-7TJR                                                                            |
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-9t1p-task-completion-acceptance-check]]
+- 影響先: [[bac-task-completion]]
+- 追跡先: [[prj-0001:pjr-7tjr-incomplete-verdict-completion-gate]]

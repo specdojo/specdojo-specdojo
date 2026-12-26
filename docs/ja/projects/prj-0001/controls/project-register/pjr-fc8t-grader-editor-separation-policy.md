@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-fc8t-grader-editor-separation-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-25T22:02:18Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T06:37:38Z"
+  conclusion: 案 B。同じ agent なら警告して評価結果に残し、止めるかは設定で選ぶ
   derived_from:
     - PJR-9T1P
 ---
@@ -39,32 +41,34 @@ specdojo:
 
 ## 4. 決定内容
 
-_TODO_: 採択した内容を明確に記載する。
+案 B。同じ主体を「名簿の同じ agent」とし、一致したら警告して評価結果に残す。止めるかは設定で選ぶ。
+
+モデルの一致は条件に入れない。人が書いた文書と、書いた主体が分からない文書は、照合せずに進める。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 使える agent が 1 つだけの利用者の負担を増やさずに、独立していない評価に気づける。厳しくしたい project は止められる。
+- 同じモデルでも、役割と指示が違う別の agent なら独立とみなせる。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
-- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。
+| 項目     | 内容                                                                                |
+| -------- | ----------------------------------------------------------------------------------- |
+| 決定者   | indie（PO）                                                                         |
+| 決定日   | 2026-12-26                                                                          |
+| 承認方式 | commit                                                                              |
+| 証跡     | 2026-12-26 の会話での承認（オーケストレーターのお勧めの案を示し、indie が承認した） |
 
 ## 7. 影響範囲とフォローアップ
 
-| 項目       | 内容   |
-| ---------- | ------ |
-| 影響範囲   | _TODO_ |
-| 必要な対応 | _TODO_ |
-| 追跡先     | _TODO_ |
+| 項目       | 内容                                                                   |
+| ---------- | ---------------------------------------------------------------------- |
+| 影響範囲   | 採点の起動前の確認、評価結果、設定、タスク完了の業務受入条件（BAC-08） |
+| 必要な対応 | 決定のとおりに実装し、BAC-08 の「始めない」を警告に合わせて直す        |
+| 追跡先     | PJR-K609                                                               |
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-9t1p-task-completion-acceptance-check]]
+- 影響先: [[bac-task-completion]]
+- 追跡先: [[prj-0001:pjr-k609-grader-editor-same-agent-warning]]

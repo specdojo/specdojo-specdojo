@@ -9,10 +9,35 @@ inputs:
 task:
   mode: edit
   owner: PM
+  agent:
+    executor: sonnet-executor
+    reporter: sonnet-reporter
   description: |
     {{inputs.period}} のSchedule完了実績、registerの状態変化、課題、翌週予定を確認し、
     reporting/progress-reports配下へ期間で一意な週報を作成する。
+    期間・ファイル名・表示項目・集計は帳票仕様 bds-progress-report に、章立てと記法は
+    specdojo:pr-rulebook に従う。
+
+    登録簿の状態変化は全件を並べず、章も足さない。起票・完了・保留の件数を「完了事項」の
+    表の前に 1 文で書き、0 件も省かない。主な項目（優先度が high のものと、判断を待つもの）
+    だけを、完了は「完了事項」、未解決のリスク・課題は「リスク・課題」、判断待ちは
+    「次期予定」に、PJR の ID を付けて書く。
+
+    元にする記録（execの状態記録、Scheduleの定義、登録簿の個票と状態変化）に読めないものが
+    あれば、週報を作らず、推測で補わずに停止する。その場合は executor の報告の
+    completion_status を必ず incomplete とし、読めなかった記録のパスを final_message と
+    handoff に書く。complete として報告しない。前回の週報が無いことは停止の理由にしない。
+
+    統合前の review だけへの指示: 週報は grade の対象にしない。共通の判断手順のうち評価結果の
+    鮮度と有無の確認は行わず、評価結果が無いことを理由に grade-stale・grade-unavailable と
+    しない。評価結果の確認には「週報は grade の対象外」と書く。代わりに、期間、件数、
+    主な項目の選び方、記載した ID と状態を元の記録と照合し、合えば complete、統合を妨げない
+    指摘だけなら complete-with-findings、食い違いか欠落があれば incomplete とする。
   targets:
     - pr-progress-report
+  review:
+    agent:
+      executor: opus-review-executor
+      reporter: sonnet-reporter
 run:
   idempotency_key: "{{job_id}}:{{inputs.period}}"

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hcrh-resource-limit-acceptance-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:04:35Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T00:44:18Z"
+  conclusion: 時間の上限と同時実行数の受入条件を、その時の有効上限で判定すると定め、足りない条件のテストを足した。antigravity に上限 3600 秒を足す案は indie の承認を待つ
   derived_from:
     - PJR-PV38
   commit_type: docs

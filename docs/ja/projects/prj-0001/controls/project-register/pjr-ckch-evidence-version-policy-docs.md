@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ckch-evidence-version-policy-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-25T22:04:12Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T00:17:11Z"
+  conclusion: 証跡と段の状態の版を上げるときの決まりを、移行ガイドと機能仕様に書いた
   derived_from:
     - PJR-CD9K
   commit_type: docs

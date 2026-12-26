@@ -43,16 +43,92 @@ GIT_TERMINAL_PROMPT だけでは askpass の画面が止まらない見込みと
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きを確かめ、直し方を決める       | DEV  | open |      |
-| 2   | 直して、テストと文書（日英）をそろえる | DEV  | open |      |
-| 3   | 検証し、対応結果にまとめる             | DEV  | open |      |
+| No  | 作業                                   | 担当 | 状態 | メモ                                                       |
+| --- | -------------------------------------- | ---- | ---- | ---------------------------------------------------------- |
+| 1   | 今の動きを確かめ、直し方を決める       | DEV  | done | 偽の askpass が 3 つの設定のどれでも呼ばれることを再現した |
+| 2   | 直して、テストと文書（日英）をそろえる | DEV  | done | `src` 1 件、テスト 8 件を追加、文書は日 3 件・英 2 件      |
+| 3   | 検証し、対応結果にまとめる             | DEV  | done | Linux で確かめた。Windows と macOS は未確認                |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 再現
+
+直す前の `cli:src/shared/git-network.ts` で、401 を返す HTTP のリモートと、呼ばれたことを書き残す偽の askpass を使い、端末なしの扱い（`interactive: false`）で `ls-remote` を流した。`GIT_ASKPASS`・`core.askPass`・`SSH_ASKPASS` のどれに設定しても、偽の askpass が呼ばれた（追加したテスト 3 件が失敗）。`GIT_TERMINAL_PROMPT=0` は端末の入力だけを止め、見立てのとおりだった。
+
+SSH の通信で ssh 自身が askpass を出す場合は、再現していない。今の版も `BatchMode=yes` と `SSH_ASKPASS_REQUIRE=never` を渡しており、実際の ssh を使う確かめは行っていない。
+
+### 5.2. 直した内容
+
+`cli:src/shared/git-network.ts` の 2 か所を直した。
+
+- 端末なしの環境（`nonInteractiveGitEnvironment`）で、`GIT_ASKPASS` を空にし、`SSH_ASKPASS` を外す。Git は `GIT_ASKPASS`、`core.askPass`、`SSH_ASKPASS` の順に最初に設定のあるものを使い、空なら起動しない。そのため、空の `GIT_ASKPASS` だけで後ろの 2 つも読まれない。`SSH_ASKPASS` を外すのは、`BatchMode` を足せない SSH のコマンド（ラッパーなど）と古い ssh のため。
+- この環境は、専用ブランチの取り込み・記帳と、attach の fetch の両方が使うため、どちらにも効く。
+- 監視役が呼び出し元の終了を確かめるときに、`process.ppid` の変化に加え、親のプロセスがあるかを `process.kill(pid, 0)` で見る。無い（`ESRCH`）ときだけ止める。
+
+変えていないこと:
+
+- 端末で前面に動かすとき（`interactive: true`）の環境。askpass も端末の入力も今までどおり。
+- credential helper。端末なしでも呼ばれることをテストで確かめた。
+
+### 5.3. Windows の監視役
+
+- Node の公式の文書（`process.ppid`）は「親の PID を返す」とだけ書き、親が終わった後の値は書いていない。Windows で変わらないことは、文書では確かめられなかった。
+- libuv の実装（`src/win/util.c` の `uv_os_getppid`）は、プロセスの作成時に記録された `InheritedFromUniqueProcessId` を返す。親が終わっても変わらない値のため、見立ては実装の上では正しい。
+- `process.kill(pid, 0)` は、Node の公式の文書が「OS によらずプロセスがあるかを確かめる方法」として挙げている。これを足した。
+- **Windows での動きは未確認**。追加したテスト「stops Git when the caller ends first」は Linux では直す前から通る（`ppid` が変わるため）。Windows でこのテストが通るかは、GitHub の Windows の検査で確かめる。
+- 残る限界: 親の PID がすぐ別のプロセスに使い回されると気づかず、時間の上限まで残る。
+
+### 5.4. テスト
+
+`cli:tests/src/shared/git-network.integration.test.ts` に 8 件を足した（14 件 → 22 件）。今あるテストは減らしていない。どれも「on every platform」の組にあり、Windows でも飛ばさない。
+
+| 場合                                                                    | 件数 |
+| ----------------------------------------------------------------------- | ---- |
+| 端末なしで、3 つの設定のどれでも askpass を呼ばず、認証が必要と案内する | 3    |
+| 端末ありの扱いで、3 つの設定のどれでも askpass を呼ぶ                   | 3    |
+| 端末なしで、credential helper は呼び、askpass は呼ばない                | 1    |
+| 呼び出し元を強制終了すると、Git が起動したプロセスが残らない            | 1    |
+
+既存の「`ssh.exe` のパスにも `BatchMode` を足す」に、`GIT_ASKPASS` が空で `SSH_ASKPASS` が無いことの確かめを足した。既存の HTTP のテストは、利用者の Git の設定を空のファイルに差し替える形にした（`core.askPass` を空に設定すると `SSH_ASKPASS` の場合を試せないため）。
+
+### 5.5. 文書
+
+- `cli:docs/ja/specdojo/references/specdojo-config-reference.md` と英語版: 端末の無い実行で、入力の画面にも求めないことを足した。
+- `cli:docs/ja/specdojo/references/command-reference-orchestrator.md` と英語版: attach の fetch について同じことを足した。
+- `cli:docs/ja/product/020-external-interface-specs/ifx-cmd-git-cli.yaml`: `secret_source` の説明を合わせた。英語版は無い。`generated/` の写しは直していない。
+- 英語版 2 件の `source_hash` を、直した日本語版の SHA-256 に更新した。
+
+### 5.6. 検証
+
+- 直す前: 追加した端末なしの 3 件が失敗（再現）。
+- 直した後: 対象のファイル 22 件すべて通った（Linux、約 27 秒）。`nonInteractiveGitEnvironment` を使うほかの結合テスト 3 ファイル（attach の fetch、取り込み、記帳）と合わせて 43 件通った。
+- 変えたファイルに Prettier をかけ、差分は出なかった。`ifx-cmd-git-cli.yaml` の schema 検査は通った。
+- 再開後: 親の検証の `cli:test-unit` で `tests/tools/check-japanese-literals.test.ts` が落ちた。監視役の文字列の中に置いた日本語のコメントを、文字列の外の説明へ移した（動きとテストは変えず、検査の除外も増やしていない）。このテストと対象の結合テストを流し、2 ファイル 28 件が通った。
+- 型検査・lint・全件のテストは親の検証で確かめる。
+- **未確認**: Windows と macOS での合否。Git for Windows が空の `GIT_ASKPASS` を「設定あり」と読むこと、`#!/bin/sh` の偽の askpass が Windows で起動することも、Linux では試せない。
+
+### 5.7. 迷った点
+
+- askpass を止める方法は、環境変数だけにした。`-c core.askPass=` を引数に足す案は、attach の fetch が環境だけを受け取るため採らなかった。Windows で空の環境変数が読まれないと分かったときは、`GIT_CONFIG_COUNT` で `core.askPass` を空にする方法を足す。
+- VS Code の端末などは、`GIT_ASKPASS` に画面を出さずに認証情報を返すプログラムを設定することがある。端末なしの実行では、これも使わなくなる。完了条件が askpass の設定があっても画面を出さないことを求め、画面を出すかどうかを外から見分けられないため、一律に止めた。その環境では credential helper の設定が要る。
+- 親があるかの確かめは Windows だけに絞らず、どの OS でも行う。分岐を増やさず、Linux のテストでも同じ経路を通すため。権限が無くて確かめられないとき（`EPERM`）は、あるものとして扱う。
+
+### 5.8. 保護された設定
+
+変更の案は無い。Windows と macOS でこのテストを流す段は、PJR-XDGK の対応結果の案（`cli:.github/workflows/onboarding.yml`）がそのまま使える。追加したテストは同じファイルにあるため、案の変更は要らない。
+
+### 5.9. CHANGELOG に書く事項
+
+- 区分: 修正（Fixed）
+- 文案: cron・CI・バックグラウンドなど端末の無い実行と attach の fetch で、`GIT_ASKPASS`・`core.askPass`・`SSH_ASKPASS` が設定されていると、認証の入力の画面が出て止まることがあったのを直しました。入力を求めず、認証が要ることを示して失敗します。画面を出さない askpass に認証を任せていた環境では、credential helper を設定してください（PJR-ACZD）。
+- 区分: 修正（Fixed）
+- 文案: Windows で、specdojo が先に終わると、同期の通信の Git が時間の上限まで残ることがあったのを直しました（PJR-ACZD）。Windows の検査で確かめてから載せる。
+
+### 5.10. 残課題
+
+- GitHub の Windows と macOS の検査での合否の確かめ（PJR-XDGK の案を取り込んだ後、オーケストレーター）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-xdgk-git-network-cross-platform-tests|PJR-XDGK]]: 起票の元の「気づいた点」と、Windows・macOS の検査の案
+- [[prj-0001:pjr-aptb-sync-fetch-noninteractive-auth|PJR-APTB]]、[[prj-0001:pjr-9s0t-sync-write-noninteractive-auth|PJR-9S0T]]: 通信の監視を入れた項目

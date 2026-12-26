@@ -5,17 +5,17 @@ path: ../specdojo-cli/docs/ja/specdojo/standards/git-branching-standard.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-24T13:47:17.979Z"
+score: 92
+graded_at: "2026-12-26T15:15:05.302Z"
 graded_by: sonnet-review-executor
-content_hash: 65f1311cb1aec470159fdb2bbea18c4502059f205ca0bf1b7c213d59e4e84a1b
+content_hash: 97d6fc0a8ad13396a536144c5cb6b86b145c535ddb889055156f215e47301419
 source_hashes:
   authoring-standard: 75fb19bf668786ce6c569d5f5807ca760aebbd785a70ea3300a3c7b629070a9c
   catalog-entry: 6fa538470e45cd2c3a2e04f673e5f60ad8522062a3465797fd0c6490b15ba515
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:standard-authoring-standard: 75fb19bf668786ce6c569d5f5807ca760aebbd785a70ea3300a3c7b629070a9c
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
@@ -28,7 +28,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -93,8 +93,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -122,17 +122,17 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
-  note: 0
+  minor: 13
+  note: 1
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 129
+    line: 132
     anchor: >-
       有効にする設定は [[specdojo:specdojo-config-reference|設定リファレンス]] の `sync`、作成・同期・取り込み・検査・復旧の手順は
       [[specdojo:register-operation-guide|登録簿運用ガイド]] の「専用ブランチへの同期（v0.10.0）」を参照してください。
-    quote: 作成・同期・取り込み・検査・復旧の手順は
+    quote: 作成・同期・取り込み・検査・復旧の手順は [[specdojo:register-operation-guide|登録簿運用ガイド]]
     message: >-
       本文は sync ブランチの作成・同期・取り込み・検査・復旧の手順を specdojo:register-operation-guide の「専用ブランチへの同期（v0.10.0）」に委ねる。同節は
       `sync/routine-reports` に触れるようになったが、専用ブランチを「種類ごとに 2 本」と書いたままで、lease の置き場 `project/＜project-id＞/sync/routine`
@@ -148,7 +148,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 199
+    line: 202
     anchor: >-
       - リポジトリの統合方式は merge commit を作る方式だけを許可します。`main` では `developからmainへの昇格方式` を守るため、統合ブランチでは sync
       ブランチとの祖先関係を保つためです。祖先関係が失われると、`register branch-guard` が取り込んだ記帳を直接の変更とみなします。
@@ -165,55 +165,99 @@ findings:
       type: document
   - id: F003
     severity: minor
-    rule: vp-arc-conciseness
-    line: 183
-    anchor: 本方式は、**本規約の適用後に行う昇格から有効になります**。それ以前に作られた `main` の first-parent 履歴は集約されません。
-    quote: 本規約の適用後に行う昇格から有効になります
+    rule: vp-arc-cross-document-consistency
+    line: 271
+    anchor: >-
+      - 上記以外の承認（`decision` / `risk` / `question` / `issue` / `todo` の通常運用）は commit ベースで残し、PR
+      を正式承認の証跡にすることを必須にしません。schedule 上の計画済みタスクによる成果物更新や日常の agent commit も、正式承認ゲートの対象外です。
+    quote: 上記以外の承認（`decision` / `risk` / `question` / `issue` / `todo` の通常運用）は commit ベースで残し
     message: >-
-      「昇格方式の適用開始」は、適用前の区間が first-parent で集約されないことを 3 つの段落で言い直している。「適用後の昇格から有効で、過去区間は push 済み履歴を書き換えないためそのまま残る」の 1
-      文と、merge の向きの確認だけを残せば、判断情報を失わずに縮められる。
+      本文は PR 強制を 3 ケースに限り、ほかの `decision` は commit ベースで残すとする。一方、specdojo:register-operation-guide の「PO 留保事項の PR 承認運用」は、PO
+      留保事項の decision に PR のレビュー承認を併用するとする。PO 留保事項が 3 ケースのどれに当たるのか、別の例外なのかを明記する必要がある。
     message_ja: >-
-      「昇格方式の適用開始」は、適用前の区間が first-parent で集約されないことを 3 つの段落で言い直している。「適用後の昇格から有効で、過去区間は push 済み履歴を書き換えないためそのまま残る」の 1
-      文と、merge の向きの確認だけを残せば、判断情報を失わずに縮められる。
+      本文は PR 強制を 3 ケースに限り、ほかの `decision` は commit ベースで残すとする。一方、specdojo:register-operation-guide の「PO 留保事項の PR 承認運用」は、PO
+      留保事項の decision に PR のレビュー承認を併用するとする。PO 留保事項が 3 ケースのどれに当たるのか、別の例外なのかを明記する必要がある。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 232
-    anchor: >-
-      プロダクトリポジトリが `repos[].preview_branch`（例: 文書サイトの開発中の版を出す
-      `site/next`）を宣言している場合に限り、そのリポジトリの統合ブランチの先端を公開用のブランチへも送れます。リモートの公開用のブランチが統合ブランチの祖先である fast-forward
-      だけを許し、統合ブランチ以外を元にした送信は送りません。stable（タグ・`main`）の公開は引き続き利用者が行います。
-    quote: リモートの公開用のブランチが統合ブランチの祖先である
+    line: 186
+    anchor: 本方式は、**本規約の適用後に行う昇格から有効になります**。それ以前に作られた `main` の first-parent 履歴は集約されません。
+    quote: 本方式は、**本規約の適用後に行う昇格から有効になります**。
     message: >-
-      公開用ブランチへ統合ブランチの先端だけを fast-forward で送るという説明は、specdojo:specdojo-config-reference の `preview_branch` と
-      specdojo:command-reference の guarded-push 節にもある。送れる範囲の表に「宣言した `repos[].preview_branch`（統合ブランチの先端のみ）」の 1
-      項目を足し、詳細は参照に置き換えられる。
+      「昇格方式の適用開始」は、適用前の区間が first-parent で集約されないことを 3 つの段落で言い直している。「適用後の昇格から有効で、過去区間は push 済み履歴を書き換えないためそのまま残る」の 1
+      文と、merge の向きの確認だけを残せば、判断情報を失わずに縮められる。
     message_ja: >-
-      公開用ブランチへ統合ブランチの先端だけを fast-forward で送るという説明は、specdojo:specdojo-config-reference の `preview_branch` と
-      specdojo:command-reference の guarded-push 節にもある。送れる範囲の表に「宣言した `repos[].preview_branch`（統合ブランチの先端のみ）」の 1
-      項目を足し、詳細は参照に置き換えられる。
+      「昇格方式の適用開始」は、適用前の区間が first-parent で集約されないことを 3 つの段落で言い直している。「適用後の昇格から有効で、過去区間は push 済み履歴を書き換えないためそのまま残る」の 1
+      文と、merge の向きの確認だけを残せば、判断情報を失わずに縮められる。
     cause:
       type: document
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 206
+    line: 235
     anchor: >-
-      このフックはローカルの誤操作を早期に止める防護柵であり、アクセス制御の境界ではありません。`--no-verify` で迂回でき、Lefthook を導入していない環境では実行されません。実際の境界は `main`
-      のサーバー側の保護です。
-    quote: このフックはローカルの誤操作を早期に止める防護柵であり
-    message: hook は迂回でき、導入していない環境では動かず、実際の境界はサーバー側の保護であるという説明は、153 行（運用規模ごとの必須条件）と同じ内容である。一方を残し、他方は章名での参照に置き換えられる。
-    message_ja: hook は迂回でき、導入していない環境では動かず、実際の境界はサーバー側の保護であるという説明は、153 行（運用規模ごとの必須条件）と同じ内容である。一方を残し、他方は章名での参照に置き換えられる。
+      プロダクトリポジトリが `repos[].preview_branch`（例: 文書サイトの開発中の版を出す
+      `site/next`）を宣言している場合に限り、そのリポジトリの統合ブランチの先端を公開用のブランチへも送れます。リモートの公開用のブランチが統合ブランチの祖先である fast-forward
+      だけを許し、統合ブランチ以外を元にした送信は送りません。stable（タグ・`main`）の公開は引き続き利用者が行います。
+    quote: そのリポジトリの統合ブランチの先端を公開用のブランチへも送れます。
+    message: >-
+      公開用ブランチへ統合ブランチの先端だけを fast-forward で送るという説明は、specdojo:specdojo-config-reference の `preview_branch` と
+      specdojo:command-reference の guarded-push 節にもある。送れる範囲の表に「宣言した `repos[].preview_branch`（統合ブランチの先端のみ）」の 1
+      項目を足し、詳細は参照に置き換えられる。
+    message_ja: >-
+      公開用ブランチへ統合ブランチの先端だけを fast-forward で送るという説明は、specdojo:specdojo-config-reference の `preview_branch` と
+      specdojo:command-reference の guarded-push 節にもある。送れる範囲の表に「宣言した `repos[].preview_branch`（統合ブランチの先端のみ）」の 1
+      項目を足し、詳細は参照に置き換えられる。
     cause:
       type: document
   - id: F006
     severity: minor
+    rule: vp-arc-conciseness
+    line: 209
+    anchor: >-
+      このフックはローカルの誤操作を早期に止める防護柵であり、アクセス制御の境界ではありません。`--no-verify` で迂回でき、Lefthook を導入していない環境では実行されません。実際の境界は `main`
+      のサーバー側の保護です。
+    quote: このフックはローカルの誤操作を早期に止める防護柵であり、アクセス制御の境界ではありません。
+    message: hook は迂回でき、導入していない環境では動かず、実際の境界はサーバー側の保護であるという説明は、153 行（運用規模ごとの必須条件）と同じ内容である。一方を残し、他方は章名での参照に置き換えられる。
+    message_ja: hook は迂回でき、導入していない環境では動かず、実際の境界はサーバー側の保護であるという説明は、153 行（運用規模ごとの必須条件）と同じ内容である。一方を残し、他方は章名での参照に置き換えられる。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 85
+    anchor: project/<project-id>/sync/register        ──(一方向 merge)──> project/<project-id>/develop
+    quote: sync/register        ──(一方向 merge)──>
+    message: 経路図の sync 4 行は、後の sync ブランチの表（置くものと統合の有無）と同じ、一方向の merge と lease の非統合を示している。図は feature と exec の経路に絞り、sync は表に任せられる。
+    message_ja: 経路図の sync 4 行は、後の sync ブランチの表（置くものと統合の有無）と同じ、一方向の merge と lease の非統合を示している。図は feature と exec の経路に絞り、sync は表に任せられる。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 38
+    anchor: >-
+      - sync ブランチは、複数人運用で記帳を共有するための専用ブランチです。`<kind>` は `register`・`exec-events`・`routine` と、routine の報告を公開する
+      `routine-reports` で、将来ほかのものを共有するときは `sync/` の下に足します。以前の設定 `register_sync` が使った 1 本の
+      `project/<project-id>/register` は 0.19.0 で廃止しました。移し替えは [[specdojo:register-operation-guide|登録簿運用ガイド]]
+      に従います。置くもの、書き手、統合の有無は `developへ入る3層の変更経路` と `運用規模ごとの必須条件` に従います。
+    quote: 以前の設定 `register_sync` が使った 1 本の
+    message: >-
+      廃止した `register_sync` の経緯は、今の命名の判断に要らず、specdojo:specdojo-config-reference の「`register_sync` の廃止」にも同じ内容がある。移し替えの参照 1
+      文に縮められる。
+    message_ja: >-
+      廃止した `register_sync` の経緯は、今の命名の判断に要らず、specdojo:specdojo-config-reference の「`register_sync` の廃止」にも同じ内容がある。移し替えの参照 1
+      文に縮められる。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 252
+    line: 255
     anchor: "- 共通基盤の変更を複数の project `develop` で独立に長期間保持しません。共通変更の統合順序を決め、`main` を経由して各 project `develop` へ同期します。"
-    quote: 独立に長期間保持しません
+    quote: 独立に長期間保持しません。
     message: >-
       完了条件のうち、基準のない「長期間」が残るため DC-001、merge 方式の適用範囲と routine の lease の手順の参照先がほかの正本と揃わないため DC-002、同じ説明の重複が残るため DC-004
       が未充足である。
@@ -222,24 +266,64 @@ findings:
       が未充足である。
     cause:
       type: document
-  - id: F007
+  - id: F010
     severity: minor
     rule: vp-qe-verifiability
-    line: 252
+    line: 255
     anchor: "- 共通基盤の変更を複数の project `develop` で独立に長期間保持しません。共通変更の統合順序を決め、`main` を経由して各 project `develop` へ同期します。"
-    quote: 独立に長期間保持しません
+    quote: 独立に長期間保持しません。
     message: 共通基盤の変更を「独立に長期間保持しません」とするが、長期間の基準がなく、守れたかを判定できない。「ほかの project が同じ共通ファイルの変更を始める前に `main` を経由して同期する」のような契機で示す必要がある。
     message_ja: 共通基盤の変更を「独立に長期間保持しません」とするが、長期間の基準がなく、守れたかを判定できない。「ほかの project が同じ共通ファイルの変更を始める前に `main` を経由して同期する」のような契機で示す必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F011
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 269
+    anchor: >-
+      | 不可逆・高リスク・framework schema 破壊的変更 | `todo`/`issue`/`decision` の一部 | 当該 type の承認権限者   | 承認対象差分の PR
+      approve               |
+    quote: "| 不可逆・高リスク・framework schema 破壊的変更 |"
+    message: PR 強制の対象となる「不可逆・高リスク」は判定基準も判定者も示されず、`todo` / `issue` / `decision` のどれが「一部」に当たるかを判定できない。基準か、判定する Role と記録先を示す必要がある。
+    message_ja: PR 強制の対象となる「不可逆・高リスク」は判定基準も判定者も示されず、`todo` / `issue` / `decision` のどれが「一部」に当たるかを判定できない。基準か、判定する Role と記録先を示す必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: note
+    rule: vp-qe-verifiability
+    line: 312
+    anchor: "- 複数プロジェクト運用で競合や誤統合が繰り返される場合は、ベースブランチの明示を自動実行設定へ昇格させます。"
+    quote: 競合や誤統合が繰り返される場合は
+    message: 「繰り返される場合」は回数などの基準がなく、「自動実行設定へ昇格」が指す設定も分からない。
+    message_ja: 「繰り返される場合」は回数などの基準がなく、「自動実行設定へ昇格」が指す設定も分からない。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 29
+    anchor: >-
+      | exec             | `exec/<project-id>-<task-id>`                   | ○             | 実行時の統合先            |
+      単独運用は対象 project の `develop`。複数人運用はそこから切った feature | SpecDojo CLI     |
+    quote: ○             | 実行時の統合先
+    message: >-
+      表は exec ブランチを `exec/＜project-id＞-＜task-id＞` に固定するが、specdojo:specdojo-config-reference の `repos[].branch_template`
+      は、プロダクトリポジトリの作業ブランチ名を `feature/{topic}` などに変えられる（`exec/{project}-{id}`
+      を変えないのは記帳用リポジトリ）。固定する対象をプロジェクトリポジトリと既定値に限り、プロダクトの例外を参照で示す必要がある。
+    message_ja: >-
+      表は exec ブランチを `exec/＜project-id＞-＜task-id＞` に固定するが、specdojo:specdojo-config-reference の `repos[].branch_template`
+      は、プロダクトリポジトリの作業ブランチ名を `feature/{topic}` などに変えられる（`exec/{project}-{id}`
+      を変えないのは記帳用リポジトリ）。固定する対象をプロジェクトリポジトリと既定値に限り、プロダクトの例外を参照で示す必要がある。
+    cause:
+      type: document
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
     line: 5
     anchor: >-
       プロジェクトドキュメントと型をまとめて管理するプロジェクトリポジトリで、プロジェクト単位の変更と task 単位の自動実行を安全に統合するためのブランチ構成、命名、統合方向、保護条件を定義します。具体的な操作は
       [branch-workflow-guide.md](../guides/branch-workflow-guide.md) を参照してください。
-    quote: 具体的な操作は [branch-workflow-guide.md]
+    quote: "[branch-workflow-guide.md](../guides/branch-workflow-guide.md)"
     message: >-
       関連 guide への参照が、5・258・307 行では相対パスの Markdown リンク（`branch-workflow-guide.md` など）、ほかの箇所では `[[specdojo:...]]` の
       wikilink になっていて、書き方が揃っていない。ファイル名を変えたときにリンクが追従しないため、wikilink に揃える必要がある。
@@ -249,8 +333,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 9
-  restated: 6
+  shown: 8
+  restated: 8
   dropped: 0
 done_criteria:
   satisfied: 1
@@ -264,8 +348,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:git-branching-standard-grade-criteria
 size_metrics:
-  characters: 16874
-  previous_characters: 16759
-  growth_ratio: 1.01
+  characters: 17587
+  previous_characters: 16874
+  growth_ratio: 1.04
   operations_characters: 1230
   operations_ratio: 0.07

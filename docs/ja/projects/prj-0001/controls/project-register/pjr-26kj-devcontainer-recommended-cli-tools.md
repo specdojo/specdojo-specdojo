@@ -46,16 +46,45 @@ full だけに入る fd・fzf・yq・shellcheck・shfmt を recommended にも�
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
-| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                              |
+| --- | -------------------------------------------- | ---- | ---- | ------------------------------------------------- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | done | 判定は Slidev・Ollama・cron の 3 つで行う         |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | done | cli のコード 2・テスト 2・文書 2 ファイル         |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | done | 整形は実施。テスト・型検査・lint は親の検証で流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:src/devcontainer/scaffold.ts`: fd・fzf・yq・shellcheck・shfmt と `fd` のリンクを `recommended` 以上に入れた。`full` だけに足すのは Slidev の拡張・Ollama 接続・cron になる。`minimal` と `full` の生成物は変わらない。
+- `cli:src/update/generated-drift.ts`: `gh` の volume があれば `recommended`、さらに Slidev の拡張・Ollama 接続・cron がそろえば `full` と判定する。
+- `cli:tests/src/devcontainer/scaffold.test.ts`・`cli:tests/src/update/generated-drift.test.ts`: preset の中身と、前の版・新しい版の写しの判定のテストを足した。
+- `cli:docs/ja/specdojo/references/command-reference-setup.md` と英語版: preset の表を直し、英語版の翻訳元のハッシュを更新した。[[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]] とクイックスタートは、preset の説明が新しい構成と合っているため変えていない。
+
+### 5.2. 判断と制約
+
+- Slidev の拡張だけで `full` とみなすと、手で拡張を足した `recommended` に Ollama と cron を勧めるため、3 つがそろうことを条件にした。引き換えに、`full` からどれかを外した写しは `recommended` に残りの指定を足したものとみなし、Slidev の拡張が残っていれば、それを外す差分が出る。
+- 接続時に cron を確かめる処理が無い版の写しも `full` と判定できるよう、cron は apt の package の一覧からも読む。
+- 0.4.3〜0.4.5 の `full` は Slidev の拡張を持たず、`recommended` に Ollama と cron を足したものと区別できない。後者とみなすため、Slidev の拡張は勧めないが、ほかの構成は保つ。
+- 前の版の `recommended` の写しは、テストの中で新しい描画から足した分を除いて作った。`minimal` と `full` は中身が変わらないため、新しい描画を前の版の写しとしても使う。
+
+### 5.3. 検証
+
+- 変えた 6 ファイルに Prettier を流した。
+- 単体テスト・型検査・lint は親の検証の対象のため、executor では流していない。
+- コンテナの作成と `fd` の起動の実機確認はしていない。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分「変更」: Dev Container の `recommended` の preset に fd・fzf・yq・shellcheck・shfmt を足しました。`full` は `recommended` に Slidev の拡張・Ollama 接続・cron を足す構成になります。`minimal` と `full` の生成物は変わりません。`update` は、`full` かどうかを shellcheck の有無ではなく、Slidev の拡張・Ollama 接続・cron がそろっているかで判定します（PJR-26KJ）。
+- 区分「移行の注意」: `recommended` の Dev Container を使っている場合は、`npx specdojo update --files-only` で `.devcontainer/devcontainer.json`（apt の package の一覧）と `.devcontainer/post-create.sh`（`fd` のリンク）に差分が出ます。取り込むときは両方を `y` で更新し、コンテナを作り直してください。約 50 MB 増えます。手で直した箇所があるファイルは、差分を見て必要な行だけを足してください。要らない場合は `k` で残す理由を記録できます（PJR-26KJ）。
+
+### 5.5. 残課題
+
+- 保護された設定の変更: なし。
+- 人の確認: `recommended` でコンテナを作り、`fd --version` が動くことを確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]
+- [[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]]

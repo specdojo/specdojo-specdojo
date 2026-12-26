@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:30:07Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T13:33:23Z"
+  conclusion: 実行記録の伏せ字と検査が、接頭辞の付いた名前と token への代入を見つけるようにした
   derived_from:
     - PJR-E5GJ
   commit_type: fix

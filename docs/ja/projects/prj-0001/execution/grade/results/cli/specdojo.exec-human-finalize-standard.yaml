@@ -5,17 +5,17 @@ path: ../specdojo-cli/docs/ja/specdojo/standards/exec-human-finalize-standard.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-24T13:47:03.963Z"
+score: 92
+graded_at: "2026-12-26T16:42:25.291Z"
 graded_by: sonnet-review-executor
-content_hash: 21cef21dc88709dca7c5e1e91f8d3e49f54fcba4693d0d2b68fb58cad2a63999
+content_hash: 1df58bbaa718b232eb1ff1cdb2f6a90cbe6fb6f18412a931c1a7fe9c0ffef59c
 source_hashes:
   authoring-standard: 75fb19bf668786ce6c569d5f5807ca760aebbd785a70ea3300a3c7b629070a9c
   catalog-entry: ee4d5c3621d130c1b79b59eb4ae61272f16f7283094305297a20ba9d6aeb3af2
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:standard-authoring-standard: 75fb19bf668786ce6c569d5f5807ca760aebbd785a70ea3300a3c7b629070a9c
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
 categories:
@@ -32,9 +32,9 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 88
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 88
 viewpoints:
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
@@ -96,8 +96,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -122,25 +122,77 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
-  note: 0
+  minor: 10
+  note: 1
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-dependency-risk
-    line: 55
-    anchor: "- 確定判断が差し戻しでも、`exec complete` を記録するとタスクは完了になり、後続タスクの依存が充足します。"
-    quote: 確定判断が差し戻しでも、`exec complete` を記録するとタスクは完了になり
-    message: 差し戻しでも `exec complete` で後続の依存が充足する影響は書かれたが、差し戻し時に後続を解放してよいかの規範がない。未確定の成果物を前提に後続が始まるリスクを防ぐため、解放の可否を規範として定める必要がある。
-    message_ja: 差し戻しでも `exec complete` で後続の依存が充足する影響は書かれたが、差し戻し時に後続を解放してよいかの規範がない。未確定の成果物を前提に後続が始まるリスクを防ぐため、解放の可否を規範として定める必要がある。
+    line: 38
+    anchor: >-
+      - 「確定判断」は承認または差し戻しのどちらかを実値で記録します。`judgement` に書くのは雛形の語だけとし、補足は語の後ろの括弧か備考に書きます。差し戻しは、「差し戻し:
+      根拠が無い」のように区切りの記号（句点・読点・コロン・ダッシュなど）と理由が続いても、差し戻しと読み取られます。「差し戻し不要、承認」「差し戻し:
+      不要。承認」のように打ち消しや承認が続く文と、承認の語の後ろに括弧を使わず続けた文は読み取られず、`exec complete` は警告を出して、判定せずに完了を記録します。
+    quote: "`exec complete` は警告を出して、判定せずに完了を記録します"
+    message: >-
+      判断が読み取れなくても `exec complete` が完了を記録して後続を解放するのに、警告を受けた後の対応（`exec reopen`
+      など）がなく、未記入の雛形では警告も出ずに完了することも書かれていないため、未確定の成果物を前提に後続が始まるリスクが残る。
+    message_ja: >-
+      判断が読み取れなくても `exec complete` が完了を記録して後続を解放するのに、警告を受けた後の対応（`exec reopen`
+      など）がなく、未記入の雛形では警告も出ずに完了することも書かれていないため、未確定の成果物を前提に後続が始まるリスクが残る。
     cause:
       type: document
   - id: F002
     severity: minor
+    rule: vp-arc-conciseness
+    line: 17
+    anchor: "- 承認は、「対象範囲と確定の判定基準」の該当する判定対象がすべて承認できる条件を満たす場合に限ります。"
+    quote: 該当する判定対象がすべて承認できる条件を満たす場合に限ります
+    message: 「承認は、すべての条件を満たす場合に限る」は「対象範囲と確定の判定基準」の表の言い直しなので、削っても判断情報は失われない。
+    message_ja: 「承認は、すべての条件を満たす場合に限る」は「対象範囲と確定の判定基準」の表の言い直しなので、削っても判断情報は失われない。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 55
+    anchor: >-
+      - 確定判断が差し戻しの result があるタスクは、`exec complete` で完了を記録できません。`--force` でも記録できません。拒否の理由に、直す点の場所（result
+      の備考）と次の操作が出ます。未充足を直して確定判断を承認に書き換えてから完了を記録します。
+    quote: 拒否の理由に、直す点の場所（result の備考）と次の操作が出ます
+    message: 拒否の表示内容と直して完了するまでの手順は recipe の「全体の実行手順」と重なるため、本標準は「差し戻しのままでは完了を記録できない」という規範に絞り、手順は recipe への参照にする。
+    message_ja: 拒否の表示内容と直して完了するまでの手順は recipe の「全体の実行手順」と重なるため、本標準は「差し戻しのままでは完了を記録できない」という規範に絞り、手順は recipe への参照にする。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 69
+    anchor: >-
+      - result の項目を変更するときは、「Frontmatter」に示す schema、result
+      のテンプレート（[finalize](../exec-templates/xer-human-finalize-template.md)、[bootstrap-finalize](../exec-templates/xer-human-bootstrap-finalize-template.md)）、「基本方針」に示す
+      commit 対象の許可範囲を同時に確認します。
+    quote: result の項目を変更するときは
+    message: result の項目を変えるときの確認先に `exec complete` の確定判断の読み取りがなく、`judgement` の行や語を変えると差し戻しを読み落として完了が記録される影響を識別できない。
+    message_ja: result の項目を変えるときの確認先に `exec complete` の確定判断の読み取りがなく、`judgement` の行や語を変えると差し戻しを読み落として完了が記録される影響を識別できない。
+    cause:
+      type: document
+  - id: F005
+    severity: note
+    rule: vp-dev-testability
+    line: 70
+    anchor: "- `done_criteria` の展開規則を変更するときは、catalog と finalize result の対応が一対一か検証します。"
+    quote: catalog と finalize result の対応が一対一か検証します
+    message: "`done_criteria` の展開規則を変えた後の一対一の検証方法（テストやコマンド）を示すと、確認しやすくなる。"
+    message_ja: "`done_criteria` の展開規則を変えた後の一対一の検証方法（テストやコマンド）を示すと、確認しやすくなる。"
+    cause:
+      type: document
+  - id: F006
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 56
+    line: 57
     anchor: "- 差し戻した後に claim し直すと、同じ result を使い直します。本文と `targets` は前回の内容のまま残り、catalog から展開し直されません。"
-    quote: 差し戻した後に claim し直すと、同じ result を使い直します。
+    quote: 差し戻した後に claim し直すと
     message: >-
       差し戻し後の claim し直しは、`blocked` や `done` のままでは拒否されるのに、先に必要な状態遷移が本文にも recipe
       にもないため、実装との一致（DC-002）と本文と参照先だけで作業を終えること（DC-003）を満たしていない。
@@ -149,32 +201,32 @@ findings:
       にもないため、実装との一致（DC-002）と本文と参照先だけで作業を終えること（DC-003）を満たしていない。
     cause:
       type: document
-  - id: F003
+  - id: F007
     severity: minor
     rule: vp-qe-done-criteria
-    line: 63
+    line: 64
     anchor: "- `targets` に含まれない文書を、根拠なく commit または `ready` 昇格の対象へ追加しません。"
     quote: "`targets` に含まれない文書を、根拠なく commit"
     message: 記述標準は禁止事項に違反例または理由を添えることを求めるが、`targets` 外の文書の追加を禁じる項目にはどちらもなく、DC-001 を満たしていない。
     message_ja: 記述標準は禁止事項に違反例または理由を添えることを求めるが、`targets` 外の文書の追加を禁じる項目にはどちらもなく、DC-001 を満たしていない。
     cause:
       type: document
-  - id: F004
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
-    line: 63
+    line: 64
     anchor: "- `targets` に含まれない文書を、根拠なく commit または `ready` 昇格の対象へ追加しません。"
     quote: "`targets` に含まれない文書を、根拠なく commit"
     message: "`targets` に含まれない文書を「根拠なく」追加しないとあるが、何を根拠と認めるか、どこに記録するかがなく、違反かどうかを判定できない。例外を認めないなら「根拠なく」を削り、認めるなら条件と記録先を示す必要がある。"
     message_ja: "`targets` に含まれない文書を「根拠なく」追加しないとあるが、何を根拠と認めるか、どこに記録するかがなく、違反かどうかを判定できない。例外を認めないなら「根拠なく」を削り、認めるなら条件と記録先を示す必要がある。"
     cause:
       type: document
-  - id: F005
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 56
+    line: 57
     anchor: "- 差し戻した後に claim し直すと、同じ result を使い直します。本文と `targets` は前回の内容のまま残り、catalog から展開し直されません。"
-    quote: 差し戻した後に claim し直すと、同じ result を使い直します。
+    quote: 差し戻した後に claim し直すと
     message: >-
       「差し戻した後に claim し直す」は、`exec block` 後の `blocked` や `exec complete` 後の `done` では claim が拒否されるため実装と食い違う。`blocked` なら
       `exec release`、`done` なら `exec reopen` で `todo` に戻してから claim することと、差し戻し時に使う状態遷移を定める必要がある。
@@ -183,12 +235,25 @@ findings:
       `exec release`、`done` なら `exec reopen` で `todo` に戻してから claim することと、差し戻し時に使う状態遷移を定める必要がある。
     cause:
       type: document
-  - id: F006
+  - id: F010
+    severity: minor
+    rule: vp-ux-readability
+    line: 38
+    anchor: >-
+      - 「確定判断」は承認または差し戻しのどちらかを実値で記録します。`judgement` に書くのは雛形の語だけとし、補足は語の後ろの括弧か備考に書きます。差し戻しは、「差し戻し:
+      根拠が無い」のように区切りの記号（句点・読点・コロン・ダッシュなど）と理由が続いても、差し戻しと読み取られます。「差し戻し不要、承認」「差し戻し:
+      不要。承認」のように打ち消しや承認が続く文と、承認の語の後ろに括弧を使わず続けた文は読み取られず、`exec complete` は警告を出して、判定せずに完了を記録します。
+    quote: 「確定判断」は承認または差し戻しのどちらかを実値で記録します
+    message: 一つの箇条書きに、記入の規範、差し戻しと読み取る形、読み取れない形、CLI の挙動が続いていて、何を書けばよいかをつかみにくいため、規範と読み取り結果を分ける。
+    message_ja: 一つの箇条書きに、記入の規範、差し戻しと読み取る形、読み取れない形、CLI の挙動が続いていて、何を書けばよいかをつかみにくいため、規範と読み取り結果を分ける。
+    cause:
+      type: document
+  - id: F011
     severity: minor
     rule: vp-ops-operability
-    line: 56
+    line: 57
     anchor: "- 差し戻した後に claim し直すと、同じ result を使い直します。本文と `targets` は前回の内容のまま残り、catalog から展開し直されません。"
-    quote: 差し戻した後に claim し直すと、同じ result を使い直します。
+    quote: catalog から展開し直されません
     message: >-
       claim し直しても `targets` と本文が展開し直されないことは書かれたが、対象解決不能や完了条件の未展開を直した後に、result を手で更新するか作り直すかの規範がない。再び claim
       できる状態へ戻す方法を含め、`specdojo:exec-operation-guide` などの再開方法への参照を加える必要がある。
@@ -198,11 +263,11 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 5
-  restated: 3
+  shown: 6
+  restated: 5
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 0
   total: 4
   unsatisfied:
     DC-001:
@@ -211,10 +276,12 @@ done_criteria:
       - QE
     DC-003:
       - BA
+    DC-004:
+      - ARC
   detail_ref: specdojo:exec-human-finalize-standard-grade-criteria
 size_metrics:
-  characters: 2780
+  characters: 3225
   previous_characters: 2780
-  growth_ratio: 1
+  growth_ratio: 1.16
   operations_characters: 431
-  operations_ratio: 0.16
+  operations_ratio: 0.13

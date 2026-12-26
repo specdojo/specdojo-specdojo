@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 94
-graded_at: "2026-12-26T15:13:44.227Z"
+graded_at: "2026-12-26T16:41:54.055Z"
 graded_by: sonnet-review-executor
-content_hash: 63193ed39c551911939fe744c33b36d819156def94f76bc86377911fdbc15f06
+content_hash: 790a9ebba5e8be35cbebe724494f3af5844f96594f6441c6f6c97202155c8755
 source_hashes:
   authoring-standard: 5f4e949c95a96830c1cf3baf4ccfbfe8f8574851dfd35b6d7a7c1730ae9fa15a
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
@@ -121,8 +121,8 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 10
-  note: 0
+  minor: 11
+  note: 1
 findings:
   - id: F001
     severity: minor
@@ -215,7 +215,7 @@ findings:
     rule: vp-ux-readability
     line: 446
     anchor: "- `before_update: true` のお知らせは、`update` が新しい版を入れる前にも評価します（本書の「update」の「入れる前の段」）。"
-    quote: 本書の「update」の「入れる前の段」
+    quote: （本書の「update」の「入れる前の段」）
     message: 「update」の「入れる前の段」という見出しはなく、該当する記述は「update」の章の手順を並べた1文の中だけなので、実在する章名で参照するか、その段の説明に見出しを付けてください。
     message_ja: 「update」の「入れる前の段」という見出しはなく、該当する記述は「update」の章の手順を並べた1文の中だけなので、実在する章名で参照するか、その段の説明に見出しを付けてください。
     cause:
@@ -234,24 +234,52 @@ findings:
       type: document
   - id: F010
     severity: minor
+    rule: vp-ux-readability
+    line: 541
+    anchor: >-
+      接続時の `postAttachCommand` は `kill-stale-vscode.sh` で旧 VS Code Server・既知の拡張ホスト・file watcher
+      と、親を失った言語サーバーなどを整理します。ptyHost とその子孫、および実行ファイル名が `claude`・`codex`・`agy`・`copilot`・`opencode` の agent CLI
+      とその子孫は、停止せず保護対象として表示します（Node.js で起動した同名のエントリーポイントも含む）。ptyHost 配下のシェルに実行中の子プロセスがある旧 server も保護します。子が無い場合や tmux
+      クライアントだけの場合は旧 server を停止します。最新の server
+      と接続中のプロセスツリーは残し、接続状態を調べられない場合は停止を見送ります。停止の直前にも起動時刻と接続を確かめ直し、一覧の後に入れ替わったものや接続が付いたものは停止しません。ターミナルや CLI
+      まで停止する場合だけ、手動で `bash .devcontainer/kill-stale-vscode.sh --include-terminals` を使います（`--dry-run` と併用可）。手動で `bash
+      .devcontainer/kill-stale-vscode.sh --list`（一覧）または `--dry-run`（停止候補）も使えます。cron を含む構成だけ `ensure-cron.sh`
+      も生成し、接続時に未起動なら開始します。cron が未導入なら何もしません。
+    quote: 接続時の `postAttachCommand` は `kill-stale-vscode.sh` で
+    message: 接続時のプロセス整理の説明が、停止対象、保護対象、見送る条件、手動のオプション、cron を1段落に詰めていて判断点を追いにくいため、停止するもの・保護するもの・手動操作に分けた箇条書きか表にしてください。
+    message_ja: 接続時のプロセス整理の説明が、停止対象、保護対象、見送る条件、手動のオプション、cron を1段落に詰めていて判断点を追いにくいため、停止するもの・保護するもの・手動操作に分けた箇条書きか表にしてください。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
     rule: vp-ux-language-consistency
     line: 63
     anchor: >-
       | `--no-register`                | register
       を作らない                                                                              | register
       を作る                                   |
-    quote: register を作らない
+    quote: "| `--no-register`"
     message: 本書の他の箇所で「登録簿」と呼んでいる対象を、オプション表では「register を作らない」「register を作る」と書いているため、「登録簿」にそろえてください。
     message_ja: 本書の他の箇所で「登録簿」と呼んでいる対象を、オプション表では「register を作らない」「register を作る」と書いているため、「登録簿」にそろえてください。
     cause:
       type: document
+  - id: F012
+    severity: note
+    rule: vp-ux-language-consistency
+    line: 575
+    anchor: "| エージェント設定    | [exec設定ガイド](../guides/exec-config-guide.md)       |"
+    quote: "[exec設定ガイド](../guides/exec-config-guide.md)"
+    message: 関連ガイドの表で exec設定ガイドだけが相対パスの Markdown リンクになっており、本文と表の他の行の wikilink 表記とそろっていません。
+    message_ja: 関連ガイドの表で exec設定ガイドだけが相対パスの Markdown リンクになっており、本文と表の他の行の wikilink 表記とそろっていません。
+    cause:
+      type: document
 previous_findings:
-  shown: 11
+  shown: 10
   restated: 10
   dropped: 0
 size_metrics:
-  characters: 37511
-  previous_characters: 37961
-  growth_ratio: 0.99
+  characters: 37597
+  previous_characters: 37511
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

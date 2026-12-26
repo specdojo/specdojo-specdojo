@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ha7h-cdsd-execution-grade-results
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:03:30Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T00:05:34Z"
+  conclusion: 評価の結果・再試行の状態・評価の実行記録を概念データストア定義に加え、完了の受入条件からの参照をそろえた
   derived_from:
     - PJR-9T1P
   commit_type: docs

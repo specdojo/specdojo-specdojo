@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gahe-guides-standards-needs-work-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T13:37:36Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T14:38:13Z"
+  conclusion: 語の定義の正本を philosophy へ移し、テスト文書の標準のケースの置き場を rulebook に合わせ、計画と結果のガイドの章を分けた
   commit_type: docs
   commit_scope: guide
 ---

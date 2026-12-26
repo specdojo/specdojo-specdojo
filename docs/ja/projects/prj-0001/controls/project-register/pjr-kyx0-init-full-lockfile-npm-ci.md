@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kyx0-init-full-lockfile-npm-ci
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:39:31Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T09:55:59Z"
+  conclusion: init が足した依存を package-lock.json にも足し、直後の npm ci が失敗しないようにした
   commit_type: fix
   commit_scope: devcontainer
 ---

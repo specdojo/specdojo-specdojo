@@ -29,6 +29,7 @@ init --devcontainer-preset full は package.json に Slidev などを足すが p
 - 未確認: コンテナの作成そのものは試していない。post-create.sh は lock があり `node_modules` が空なら npm ci を流し、set -euo pipefail で動く
 - init は「次の手順（Slidev）」で npm install を案内するが、長い出力の途中にあり、最後の「次の手順」には出ない
 - 回避: init の後にホストで npm install を流すか、--no-slidev を付ける。担当と期限は未定
+- 仕分け（2026-12-26、specdojo-orchestrator）: 理由: 導入の最初で失敗する。PJR-V0CG の決定を待たずに直す
 
 ## 3. 影響範囲
 

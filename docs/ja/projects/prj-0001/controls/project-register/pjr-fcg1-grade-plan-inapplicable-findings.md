@@ -84,6 +84,12 @@ specdojo:
 - 区分: Fixed
 - 文案: 再採点の指示に、今の文書に適用しない観点の前回の指摘が混ざり、採点が `unknown or non-applicable viewpoint` で確定しないことがあったのを直した。除いた指摘は標準エラーに警告し、観点ごとの件数を grade result の `previous_findings.not_applicable` に残す。
 
+### 5.5. オーケストレーターの確認と、原因の訂正（2026-12-26）
+
+- 直した版で、落ちたときと同じ `--target kata` を指定して `command-reference-grade` を採点し、結果が確定した（pass、86 点）。`previous_findings.not_applicable` に `vp-ux-user-flow: 2` が残った。結果は使い捨ての作業ツリーに作り、このリポジトリの採点の記録には入れていない。0.21.0 が知らない項目を含むためである。
+- 起票のときの原因の説明は足りなかった。この文書はこれまで `--target deliverable` で採点しており、オーケストレーターが誤って `--target kata` を指定したことが引き金だった。成果物の採点の指摘が、型の採点の指示に混ざった。直しは、対象の指定を変えたときにも、観点の適用範囲が変わったときにも効く。
+- 同じ誤りで、2026-12-26 の採点のうちガイドとリファレンスの 12 件が `--target kata` で記録されている。`--target deliverable` で採点し直す。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-grade|CLI コマンドリファレンス（grade）]]

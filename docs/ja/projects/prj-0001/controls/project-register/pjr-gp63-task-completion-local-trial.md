@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gp63-task-completion-local-trial
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:05:41Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T06:46:47Z"
+  conclusion: 2 回の試行に分ける案を indie が承認し、1 回目の結果を条件ごとに書いた。9 条件はまだ合格と判定していない
   derived_from:
     - PJR-MJC2
   commit_type: docs

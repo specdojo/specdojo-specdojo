@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dry5-slidev-option-deprecation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T13:16:45Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T14:18:59Z"
+  conclusion: Slidev を full から外し、--slidev に非推奨の案内を出し、入れ方を型の活用ガイドに書いた
   derived_from:
     - PJR-V0CG
   commit_type: feat

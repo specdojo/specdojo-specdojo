@@ -9,7 +9,7 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-K609/20261226T071333Z-ce53ce14/plan.md
   started_at: "2026-12-26T07:13:44.424Z"
-  completed_at: "2026-12-26T07:37:51.956Z"
+  completed_at: "2026-12-26T08:10:27.752Z"
   agent: fable-executor
   block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/completion-rules: docs/ja/product/050-business-acceptance-criteria…"
 ---

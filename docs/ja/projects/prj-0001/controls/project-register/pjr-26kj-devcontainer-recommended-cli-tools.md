@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-26kj-devcontainer-recommended-cli-tools
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:39:53Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T09:56:17Z"
+  conclusion: fd・fzf・yq・shellcheck・shfmt を devcontainer の recommended に移し、update の preset の判定を shellcheck に頼らない形にした
   commit_type: feat
   commit_scope: devcontainer
 ---

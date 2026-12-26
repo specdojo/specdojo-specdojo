@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:39:31Z"
   due_on: "2027-01-05"
-  block_reason: "executor reported incomplete: `init` が足した依存を `package-lock.json` にも足すようにし、直後の `npm ci` が失敗しないことを実物の npm で確かめた。実装・テスト・日英の文書・個票は終えたが、確認に使った一時ファイル `cli:tests/src/init/tmp-real.integration.test.ts` を exec…"
   commit_type: fix
   commit_scope: devcontainer
 ---

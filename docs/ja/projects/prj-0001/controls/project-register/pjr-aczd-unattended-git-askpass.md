@@ -41,6 +41,10 @@ GIT_TERMINAL_PROMPT だけでは askpass の画面が止まらない見込みと
 - 日本語の文書を直して英訳があれば、英語版も同じ内容に直し、翻訳元のハッシュを更新する。
 - 変えた範囲のテスト・型検査・整形を流す。全件のテストと lint は親の検証で確かめる。迷った点は選んだ理由を対応結果に書く。
 
+- （2 回目の直し）GitHub の Windows の検査（cli の `6b76fb0`、Onboarding の `windows-git-bash`）で、`stops Git when the caller ends first (PJR-ACZD)` が失敗した。呼び出し元を止めた後、15 秒待っても Git が起動した子（remote helper）が残る。原因を調べて直してある。見込みは、Node（libuv）が子を job object に入れ、呼び出し元が終わると監視役も止まるため、監視役が子孫を片づけられないことである。libuv の `detached` の扱いなど、根拠を対応結果に書く。
+- （2 回目の直し）Windows の直しで、時間の上限・出力の受け渡し・窓を出さないこと・呼び出し元が正常に終わる場合の動きを変えない。Linux と macOS の動きも変えない。手元では Windows を試せないため、確かめていないことは、そう書く。
+- （2 回目の直し）同じ版の macOS の検査で、`reads the terminal only in the foreground (foreground)` が `typed= batch=no` で失敗した。入力が届く前か、パイプが閉じた後に読む競合の見込みである。テストの入力の渡し方を、待ち時間に頼りすぎずに安定させる。実装の問題なら実装を直す。確かめる中身（前面では入力でき、背面では読まない）は弱めない。
+
 ## 4. 作業内容
 
 | No  | 作業                                   | 担当 | 状態 | メモ                                                       |

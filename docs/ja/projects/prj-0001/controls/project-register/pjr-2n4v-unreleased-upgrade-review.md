@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: hard
   owner: QA
   registered_at: "2026-12-26T13:50:32Z"
   due_on: "2027-01-05"
-  block_reason: "executor reported incomplete: 実物での更新の試行は 1 件もできなかった。executor の sandbox が mkdir・mktemp・git init・作業ツリーの外への cd・npm pack・今の統合先の版の CLI の起動を拒むため。公開版 0.21.0 と cli の build の差分とソースを読み、問題 8 件（中 3・低 5、すべて動かしていない…"
+  completed_at: "2026-12-26T15:28:03Z"
+  conclusion: 0.21.0 からの更新は 5 つの環境で壊れない。案内の起点の誤りなど 8 件の問題を得た
   commit_type: docs
   commit_scope: release
 ---

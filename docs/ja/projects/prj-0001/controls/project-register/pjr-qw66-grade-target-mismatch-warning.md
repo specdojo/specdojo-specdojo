@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qw66-grade-target-mismatch-warning
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T13:48:44Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T14:37:41Z"
+  conclusion: 採点の種類が前回と違うときと、ガイドなどを型の種類で採点しようとしたとき、始める前に警告するようにした
   derived_from:
     - PJR-FCG1
   commit_type: feat

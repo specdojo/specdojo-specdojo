@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qffb-agent-scenario-relative-dates
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-26T13:49:09Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T14:38:37Z"
+  conclusion: オーケストレーターの試験のシナリオの期日を、流した日の 30 日後にした
   derived_from:
     - PJR-QRCH
   commit_type: test

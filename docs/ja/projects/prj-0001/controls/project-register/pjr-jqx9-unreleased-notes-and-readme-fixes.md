@@ -43,16 +43,46 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                 | 担当 | 状態 | メモ |
-| --- | ------------------------------------ | ---- | ---- | ---- |
-| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | open |      |
-| 2   | 直してテストを足す                   | DEV  | open |      |
-| 3   | 検証し、対応結果にまとめる           | DEV  | open |      |
+| No  | 作業                                 | 担当 | 状態 | メモ                                                         |
+| --- | ------------------------------------ | ---- | ---- | ------------------------------------------------------------ |
+| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | done | `src` と、導入済みの公開版 0.21.0 の `dist` を読んで確かめた |
+| 2   | 直してテストを足す                   | DEV  | done | 変更は文書だけで動きが変わらないため、テストは足していない   |
+| 3   | 検証し、対応結果にまとめる           | DEV  | done | 整形を流した。全件のテストと lint は親の検証に任せた         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+根拠はすべてコードを読んで確かめたもので、該当のコマンドは動かしていない。
+
+| 対象                                | 直した内容                                                                                                                               | 根拠                                                                                        |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `cli:CHANGELOG.md` の PJR-0ETK      | 移行の注意に、影響・拒まれるコマンドの例・代わりに流す主体・通る一覧の場所を足した                                                       | `cli:src/shared/agent-role.ts`                                                              |
+| 同 PJR-94X6                         | 増えた保護の場所を agent に直させている task は人が行うことを足した                                                                      | `cli:src/exec/agent-protected-config.ts`                                                    |
+| 同 PJR-B8M4                         | 版をそろえる注意と記録し直しの案内を、「不具合修正」から移行の注意へ移した。0.21.0 が新しい `recommended` を `full` と見誤る場合も書いた | 0.21.0 の `dist/update/generated-drift.js`（shellcheck の有無で `full` と決める）           |
+| 同 PJR-7FAS                         | `update --files-only` を先に案内し、`--force` の上書きと `--protect-main` の付け直しを書いた。GitHub Actions だけの環境も対象に含めた    | `cli:src/update/generated-drift.ts`、`cli:src/shared/lefthook-scaffold.ts`                  |
+| 同 PJR-ACZD                         | VS Code の端末の askpass に頼る環境の例と、`orchestrator attach` の fetch も当たることを足した                                           | `cli:src/shared/git-network.ts`、`cli:src/orchestrator/attach-fetch.ts`                     |
+| 同 PJR-KYX0                         | 「`full` か `--slidev`」を「`--slidev`」にした                                                                                           | `cli:src/init/init.ts`（preset は Slidev を選ばない）                                       |
+| 同 PJR-26KJ                         | 道具の一覧に ripgrep を足した                                                                                                            | `cli:src/devcontainer/scaffold.ts`（0.21.0 では `full` だけに入る）                         |
+| `cli:README.ja.md`・`cli:README.md` | close が止まるのは作業内容の表の行で、ほかの章の `_TODO_` は警告だけと書いた                                                             | `cli:src/register/work-table.ts`・`transition-commands.ts`・`update.ts`、Quick Start ガイド |
+
+### 5.2. 迷った点
+
+- GitHub Actions だけの環境には、PJR-E0ZP と PJR-2N4V が `config scaffold --github-actions --force` の案内を勧めていた。今のコードでは `update --files-only` が同じスクリプトを比べる（PJR-TNS0）ため、案内を `update --files-only` にそろえた。
+- 計画の todo が使う 5 つのコマンド（`catalog plan scaffold` など）は、今は拒まれるが、拒まれる例に挙げていない。通すかどうかを PJR-CR0D で決めるため。
+- README には翻訳元のハッシュの欄が無いため、ハッシュの更新は無い。
+
+### 5.3. CHANGELOG に書く事項
+
+なし。Unreleased はこの項目で直した。README の直しは説明だけで、動作は変わらない。
+
+### 5.4. 残課題
+
+- PJR-CR0D の対応をしないまま公開する場合は、PJR-0ETK の移行の注意に、計画の todo が使う 5 つのコマンドも拒まれることを足す。
+- PJR-TNS0 の変更の項が Unreleased に無い。載せるかはオーケストレーターが決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-e0zp-unreleased-docs-review|PJR-E0ZP]]、[[prj-0001:pjr-2n4v-unreleased-upgrade-review|PJR-2N4V]]: 指摘の元
+- [[prj-0001:pjr-cr0d-agent-planning-commands-allowed|PJR-CR0D]]: 計画の todo が使うコマンドの扱い
+- [[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（オーケストレーター）]]: agent の環境で通すコマンドの一覧

@@ -30,6 +30,7 @@ full だけに入る fd・fzf・yq・shellcheck・shfmt を recommended にも�
 - 直す箇所: src/devcontainer/scaffold.ts の full の apt の一覧と fd のリンク、src/update/generated-drift.ts の preset の判定（shellcheck があれば full とする）
 - 既存の recommended の環境を full と誤って判定しないことを確かめる。既存の利用者には devcontainer.json の更新の差分が出る
 - コマンドリファレンスの preset の表と英語版も合わせる。担当と期限は未定
+- 仕分け（2026-12-26、specdojo-orchestrator）: 理由: indie が承認済み。PJR-KYX0 と同じ場所に触れるため、その後に行う
 
 ## 3. 完了条件
 

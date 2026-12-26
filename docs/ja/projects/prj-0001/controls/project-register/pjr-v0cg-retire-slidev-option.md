@@ -29,6 +29,7 @@ Slidev は記録用リポジトリの多くの利用者に使い道がなく、�
 - 案 A: full から外し、--slidev は残す。今の使い方は変わらないが、例外と npm ci の修正が残る
 - 案 B（起票時の推奨）: full から外し、次の版で --slidev を非推奨と案内し、その後の版で廃止する。入れ方と、整形・検査の設定は型（kata）のガイドに書く。導入済みの設定は変えない
 - 関連: PJR-KYX0（full で npm ci が失敗する）は、--slidev が残る間は修正が要る。PJR-26KJ（道具を recommended に移す）と合わせると、full に残るのは Ollama と cron になる。PJR-2ZMY の記述も合わせる。期限は未定
+- 仕分け（2026-12-26、specdojo-orchestrator）: 理由: PJR-84F7 の決定の見直しのため、indie の判断を求める。勧めは案 B
 
 ## 3. 影響評価
 

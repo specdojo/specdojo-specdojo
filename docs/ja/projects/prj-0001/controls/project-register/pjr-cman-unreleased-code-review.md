@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cman-unreleased-code-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: QA
   registered_at: "2026-12-26T13:49:34Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T15:23:45Z"
+  conclusion: 未公開の変更のコードを見直し、10 件の問題と、版の番号はマイナー（0.22.0）とする判定を得た
   commit_type: docs
   commit_scope: release
 ---

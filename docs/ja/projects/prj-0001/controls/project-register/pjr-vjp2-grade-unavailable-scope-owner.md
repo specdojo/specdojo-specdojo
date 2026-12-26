@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vjp2-grade-unavailable-scope-owner
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:03:06Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T00:21:22Z"
+  conclusion: 評価不能で review を止めるとき、止めた範囲（scope）と補完の担当（owner）を理由に残す
   derived_from:
     - PJR-9T1P
   commit_type: feat

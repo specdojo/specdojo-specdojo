@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-fc8t-grader-editor-separation-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-25T22:02:18Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T06:37:38Z"
+  conclusion: 案 B。同じ agent なら警告して評価結果に残し、止めるかは設定で選ぶ
   derived_from:
     - PJR-9T1P
 ---

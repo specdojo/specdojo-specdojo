@@ -9,7 +9,12 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: medium
+  owner: DEV
   registered_at: "2026-12-26T08:39:53Z"
+  due_on: "2027-01-05"
+  commit_type: feat
+  commit_scope: devcontainer
 ---
 
 # PJR-26KJ fd・fzf・yq・shellcheck・shfmt を devcontainer の recommended に移す
@@ -28,13 +33,23 @@ full だけに入る fd・fzf・yq・shellcheck・shfmt を recommended にも�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `recommended` に fd・fzf・yq・shellcheck・shfmt が入り、`fd` の名前で起動できる。`full` は、それに Slidev・Ollama・cron を足した構成になる。
+- `minimal` の中身は変わらない。
+- `update` の preset の判定が、shellcheck の有無に頼らない。前の版で作った `minimal`・`recommended`・`full` と、新しい版で作ったものを、どれも正しく判定するテストがある。
+- 既存の `recommended` の利用者に出る更新の差分と、取り込み方が、変更履歴の文案に書いてある。
+- コマンドリファレンスの preset の表と、preset の中身に触れるガイドが、日英で合っている。
+- `CHANGELOG.md`・保護された設定・文書の `status` は変えない。変更履歴に書く事項は、対応結果に「CHANGELOG に書く事項」の小節を作り、区分と文案を書く（無ければ「なし」）。
+- 保護された設定の変更が要るときは、案を対応結果に書き、報告の `handoff` にも書く。
+- 日本語の文書を直して英訳があれば、英語版も同じ内容に直し、翻訳元のハッシュを更新する。
+- 変えた範囲のテスト・型検査・整形を流す。全件のテストと lint は親の検証で確かめる。迷った点は選んだ理由を対応結果に書く。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ |
+| --- | -------------------------------------------- | ---- | ---- | ---- |
+| 1   | 今の動きと影響の範囲を確かめ、直し方を決める | DEV  | open | -    |
+| 2   | 直して、テストと文書（日英）をそろえる       | DEV  | open | -    |
+| 3   | 検証し、対応結果にまとめる                   | DEV  | open | -    |
 
 ## 5. 対応結果
 

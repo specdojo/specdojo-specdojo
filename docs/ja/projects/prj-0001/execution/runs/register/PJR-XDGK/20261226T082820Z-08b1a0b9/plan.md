@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-26T08:50:30.943Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 型検査が 1 件のエラーで落ちた。`tests/src/shared/git-network.integration.test.ts` の 49 行目の `spawnSync` の呼び出しが、`TS2769`（No overload matches this call）になる。`spawnSync` の型に `detached` が無いためと見られる。型の抑制の注釈は使わず、`spawn` で切り離して起動し、出力と終了を待つ形などに直す。ほかのテストと実装は変えない。直した後に、このファイルのテストを流す。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

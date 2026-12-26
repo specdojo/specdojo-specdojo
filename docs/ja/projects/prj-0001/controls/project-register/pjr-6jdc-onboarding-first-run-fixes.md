@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6jdc-onboarding-first-run-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:00:03Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-26T00:39:42Z"
+  conclusion: 初めての導入で、案内するブランチを develop にそろえ、commit を先に案内し、渡したニックネームを手元の設定に保存するようにした
   derived_from:
     - PJR-PZVF
   commit_type: fix

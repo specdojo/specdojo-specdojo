@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fcg1-grade-plan-inapplicable-findings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T06:36:06Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T08:42:58Z"
+  conclusion: 採点の指示から、適用外の観点の前回の指摘を除き、除いたことを警告と採点の結果に残すようにした
   commit_type: fix
   commit_scope: grade
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1085-plan-ticket-input-as-premise
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:30:54Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T09:10:36Z"
+  conclusion: plan に入る個票の入力を引用で区切り、指示ではなく前提として読むと日英で明記した
   derived_from:
     - PJR-E5GJ
   commit_type: fix

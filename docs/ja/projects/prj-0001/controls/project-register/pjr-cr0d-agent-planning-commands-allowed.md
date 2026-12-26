@@ -25,9 +25,7 @@ agent の環境でコマンドを拒む変更で、catalog と strategy の計�
 
 ## 2. 入力
 
-<!-- 対話で得た前提・制約・委任範囲を記録する。完了・回答の判定条件とは分ける。 -->
-
--
+- indie の承認（2026-12-27）: 計画の todo で agent が使う 5 つのコマンド（catalog plan prompt・catalog plan scaffold・catalog scaffold・schedule strategy generate・schedule build）を通す。commit の付いた形は拒む。ほかのコマンドへは広げない
 
 ## 3. 完了条件
 

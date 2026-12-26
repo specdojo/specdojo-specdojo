@@ -25,9 +25,7 @@ agent の起動前後の Git の全体設定の比較が、VS Code の認証の�
 
 ## 2. 入力
 
-<!-- 対話で得た前提・制約・委任範囲を記録する。完了・回答の判定条件とは分ける。 -->
-
--
+- indie の承認（2026-12-27）: VS Code のつなぎ直しで変わる認証の設定（credential.helper の、VS Code の決まった形から決まった形への変化）だけを見逃す。ほかの項目と、ほかの形への変化は今までどおり見つける。実測した形: !f() { `<home>`/.vscode-server/bin/`<40 桁の commit>`/node /tmp/`vscode-remote-containers-<UUID>.js` git-credential-helper `$*;` }; f
 
 ## 3. 完了条件
 

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-qftz-product-message-defaults
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-26T13:32:59Z"
+  completed_at: "2026-12-26T23:51:57Z"
+  conclusion: 案 A。設定がないときの既定を一般的な commit・merge・ブランチ名の形に変え、元へ戻す設定を移行の注意に書く
   derived_from:
     - prj-0002:PJR-A650
 ---
@@ -55,32 +57,38 @@ A を採る場合に合わせて決めること:
 
 ## 4. 決定内容
 
-_TODO_: 採択した内容を明確に記載する。
+案 A を採る。プロダクトのリポジトリで書式の設定がないときの既定を、次の 4 つの値に変える。
+
+- `branch_template`: `feature/{topic}`
+- `commit_subject_template`: `{type}({scope}): {title}`
+- `merge_message_template`: `Merge branch '{branch}' into {target}`
+- `commit_body`: `true`
+
+元の形へ戻す設定を、変更履歴の移行の注意と設定リファレンスに載せる。`Refs:` は常に付け、SpecDojo 自身の記帳の commit は変えない。始まっている run の再開では、記録済みのブランチ名を使い続ける。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 設定がなくても、SpecDojo を知らない人に何の変更かが履歴から伝わる。
+- 案 B は手で足したリポジトリで漏れ、案 C は同じ設定の漏れが繰り返される。
+- 未設定の既存プロジェクトの形が変わる懸念は、元の形へ戻す設定を移行の注意に書くことで補う。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
-- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。
+| 項目     | 内容                                                                                      |
+| -------- | ----------------------------------------------------------------------------------------- |
+| 決定者   | indie                                                                                     |
+| 決定日   | 2026-12-27                                                                                |
+| 承認方式 | commit                                                                                    |
+| 証跡     | オーケストレーターとの対話で、案 A（元へ戻す方法を移行の注意に書く）を含む 5 件を承認した |
 
 ## 7. 影響範囲とフォローアップ
 
-| 項目       | 内容   |
-| ---------- | ------ |
-| 影響範囲   | _TODO_ |
-| 必要な対応 | _TODO_ |
-| 追跡先     | _TODO_ |
+| 項目       | 内容                                                                                                      |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| 影響範囲   | `exec run` がプロダクトのリポジトリに作るブランチ・commit・merge commit。設定済みのリポジトリは変わらない |
+| 必要な対応 | 既定値の実装、設定リファレンスとガイド、変更履歴の移行の注意                                              |
+| 追跡先     | PJR-7VTQ                                                                                                  |
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-7vtq-product-commit-defaults]]

@@ -2,32 +2,22 @@
 version: 1
 document: specdojo:command-reference-orchestrator
 path: ../specdojo-cli/docs/ja/specdojo/references/command-reference-orchestrator.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-12-25T03:02:39.123Z"
+score: 91
+graded_at: "2026-12-26T01:25:00.389Z"
 graded_by: sonnet-review-executor
-content_hash: d7f09189e246f0ce30f86352dddd5f0518be7537d6bfae7921b65c50f37e16d4
-source_hashes:
-  authoring-standard: 5f4e949c95a96830c1cf3baf4ccfbfe8f8574851dfd35b6d7a7c1730ae9fa15a
-  catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+content_hash: f3bb9f57c801e9b641076f7884e7e3ae6ac7a81f653ef2ab3521c21dafe8ff13
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 88
   planning:
     score: 100
   business:
     score: 92
-  consistency:
-    score: 88
   architecture:
     score: 100
   usability:
@@ -36,6 +26,8 @@ categories:
     score: 100
   quality:
     score: 100
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -64,9 +56,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -85,19 +74,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 4
+    score: 100
   vp-ux-readability:
-    level: 3
-    score: 75
-  vp-ux-user-flow:
     level: 3
     score: 75
   vp-ux-language-consistency:
@@ -107,24 +93,29 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 4
-    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
-  note: 0
+  minor: 10
+  note: 1
 findings:
   - id: F001
+    severity: note
+    rule: vp-po-publication-accountability
+    line: 272
+    anchor: '"command": "npx specdojo register close --project prj-0001 --id PJR-XXXX --by indie",'
+    quote: --id PJR-XXXX --by indie",
+    message: 公開する出力例の `—by indie` は特定の人の呼び名とみられるため、`＜nickname＞` などの例示用の値にすることを検討してください。
+    message_ja: 公開する出力例の `—by indie` は特定の人の呼び名とみられるため、`＜nickname＞` などの例示用の値にすることを検討してください。
+  - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
     line: 164
@@ -139,21 +130,17 @@ findings:
     message_ja: >-
       `orchestrator night` の節に `—dry-run` の説明と `—on-rate-limit`
       の取り得る値（`stop`・`wait`・`fallback`）がなく、実行前の確認方法と選択肢を引けないため、他の節と同じオプション表を足す。
-    cause:
-      type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 489
+    line: 491
     anchor: >-
       承認後の実行では dry-run と同じ project・branch・remote に `--expect` を付けます。不一致で止まったら dry-run で範囲を再表示し、承認を得直します。照合した SHA を push
       に渡すため、照合後にローカルのブランチが動いても後続 commit は送りません。
     quote: 承認後の実行では dry-run と同じ project・branch・remote に
     message: 承認後に同じ条件へ `—expect` を付けて実行する手順は、コード例のコメントと直前の `—expect` の段落の言い直しなので、不一致時に承認を得直す点だけを直前の段落へまとめる。
     message_ja: 承認後に同じ条件へ `—expect` を付けて実行する手順は、コード例のコメントと直前の `—expect` の段落の言い直しなので、不一致時に承認を得直す点だけを直前の段落へまとめる。
-    cause:
-      type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 455
@@ -161,12 +148,10 @@ findings:
       `status`・`log`・`diff`・`show` などの読み取りはロックも project 設定も不要です。index の任意更新を避けるため `GIT_OPTIONAL_LOCKS=0`
       を渡します。`--output` によるファイル出力、`-c` / `--config-env` を伴う呼び出しは書き込みとして扱います。追加依存はなく、既存の heartbeat
       付きロックを使います。所有プロセスが落ちた場合、heartbeat が止まってから30秒で後続が取り直せます。
-    quote: 追加依存はなく、既存の heartbeat 付きロックを使います
+    quote: 追加依存はなく、既存の heartbeat 付きロックを使います。
     message: 依存の有無とロック実装の説明は利用者の判断に寄与しない実装の背景なので、heartbeat が止まってから取り直せるまでの条件だけを残して削る。
     message_ja: 依存の有無とロック実装の説明は利用者の判断に寄与しない実装の背景なので、heartbeat が止まってから取り直せるまでの条件だけを残して削る。
-    cause:
-      type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 314
@@ -177,16 +162,14 @@ findings:
       --commit`）だけを記帳します。autopilot・状態遷移・`priority`・成果物や `src` の変更・コマンドの実行・知らない操作を含む案は、その項目ごと拒否します。agent
       の実行中に作業ツリーのファイルが変わったときは、何も記帳せずに残りの項目も止めます。判定と記録の詳細は [[specdojo:register-operation-guide|登録簿運用ガイド]] の「よその project
       から来た項目を仕分ける（受信箱）」を参照してください。
-    quote: だけを記帳します。autopilot・状態遷移・`priority`
+    quote: コマンドは案のうち question・handoff の起票（各 3 件まで
     message: >-
       「優先度の案」を記帳するとしながら `priority` を含む案は拒否するとしていて矛盾に読めるため、案は `priority_proposal` として個票の「入力」に書き、frontmatter の `priority`
       は変えないことを明記する。
     message_ja: >-
       「優先度の案」を記帳するとしながら `priority` を含む案は拒否するとしていて矛盾に読めるため、案は `priority_proposal` として個票の「入力」に書き、frontmatter の `priority`
       は変えないことを明記する。
-    cause:
-      type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-ux-readability
     line: 52
@@ -197,14 +180,12 @@ findings:
       行を注入します。文面は件数・ラベル・確かめるコマンドだけで、項目の題・本文・主体は入れません。カーソルは進めず、進めるのは通知を受けて読む `register changes` です。`--no-notify`
       を付けると、通知も後に述べる再開の合図も入れず、リモートからも取らずに、PTY で包むだけにします。`projects` が空のときは、監視しないことを標準エラー出力に示して起動します。最初の project
       を作った後に起動し直すと、監視を始めます。
-    quote: 起動だけを PTY（`node-pty`）へ替えます
+    quote: "`orchestrator attach` は、`orchestrator launch` と同じ組み立て"
     message: "`attach` の冒頭段落に起動方式・監視間隔・注入条件・カーソル・`—no-notify`・空の `projects` の扱いが詰め込まれているため、論点ごとの段落か箇条書きに分ける。"
     message_ja: "`attach` の冒頭段落に起動方式・監視間隔・注入条件・カーソル・`—no-notify`・空の `projects` の扱いが詰め込まれているため、論点ごとの段落か箇条書きに分ける。"
-    cause:
-      type: document
-  - id: F006
+  - id: F007
     severity: minor
-    rule: vp-ux-user-flow
+    rule: vp-ux-readability
     line: 52
     anchor: >-
       `orchestrator attach` は、`orchestrator launch` と同じ組み立て（対象 project の解決・宣言したリポジトリの許可・`--` の後の引数）で provider CLI
@@ -213,22 +194,18 @@ findings:
       行を注入します。文面は件数・ラベル・確かめるコマンドだけで、項目の題・本文・主体は入れません。カーソルは進めず、進めるのは通知を受けて読む `register changes` です。`--no-notify`
       を付けると、通知も後に述べる再開の合図も入れず、リモートからも取らずに、PTY で包むだけにします。`projects` が空のときは、監視しないことを標準エラー出力に示して起動します。最初の project
       を作った後に起動し直すと、監視を始めます。
-    quote: 起動だけを PTY（`node-pty`）へ替えます
+    quote: "`orchestrator attach` は、`orchestrator launch` と同じ組み立て"
     message: "`attach` のオプションが長い節の地の文に散在し、目的の指定を引きにくいため、オプション表を節の先頭に置き、通知・更新・利用上限の再開などの小見出しで区切る。"
     message_ja: "`attach` のオプションが長い節の地の文に散在し、目的の指定を引きにくいため、オプション表を節の先頭に置き、通知・更新・利用上限の再開などの小見出しで区切る。"
-    cause:
-      type: document
-  - id: F007
+  - id: F008
     severity: minor
-    rule: vp-ux-user-flow
-    line: 502
+    rule: vp-ux-readability
+    line: 526
     anchor: "| exec運用（経路の選び方） | [exec運用ガイド](../guides/exec-operation-guide.md)                           |"
-    quote: exec運用（経路の選び方）
+    quote: "| exec運用（経路の選び方） |"
     message: 関連ガイドに、本文で見張りの詳細を委ねている exec-watch-guide がないため追加し、経路の選び方だけを扱う行との要否を見直す。
     message_ja: 関連ガイドに、本文で見張りの詳細を委ねている exec-watch-guide がないため追加し、経路の選び方だけを扱う行との要否を見直す。
-    cause:
-      type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 152
@@ -240,27 +217,34 @@ findings:
     quote: 型の無いプロバイダー（`antigravity`・`copilot`）
     message: 同じ対象を他の箇所では `provider` と書いているのに、ここだけ「プロバイダー」なので表記をそろえる。
     message_ja: 同じ対象を他の箇所では `provider` と書いているのに、ここだけ「プロバイダー」なので表記をそろえる。
-    cause:
-      type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-ops-release-readiness
-    line: 493
+    line: 495
     anchor: >-
       CLI は人の承認を代行しません。オーケストレーターでは、[[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] のとおり入口だけを毎回の承認対象にし、`git
       push` の deny を維持します。既存設定と指示の更新が承認・反映されるまでは、従来の push 禁止を維持してください。
     quote: 既存設定と指示の更新が承認・反映されるまでは
     message: 「既存設定と指示の更新」が何を指し、何をもって承認・反映済みとするかが分からないため、対象と確認方法を示すか、経過措置を移行のお知らせなどの正本への参照に置き換える。
     message_ja: 「既存設定と指示の更新」が何を指し、何をもって承認・反映済みとするかが分からないため、対象と確認方法を示すか、経過措置を移行のお知らせなどの正本への参照に置き換える。
-    cause:
-      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ops-operability
+    line: 164
+    anchor: >-
+      各 wave は worktree と post-review を必須にし、成功は close、未完了は `waiting` にします。`--max-items` は一晩の件数、`--parallel` は wave
+      の同時数、`--max-consecutive-failures` は次の wave を止める閾値です。`--on-rate-limit fallback` では fallback executor
+      の指定が必須です。失敗を含む朝報告を保存できた場合は部分成功を表す終了コード 2、コマンド自体の異常は 1 を返します。
+    quote: 失敗を含む朝報告を保存できた場合は
+    message: "`orchestrator night` の朝報告の保存先が書かれておらず結果を確認する場所を引けないため、`execution/reports/night-orchestrator/` に保存することを追記する。"
+    message_ja: "`orchestrator night` の朝報告の保存先が書かれておらず結果を確認する場所を引けないため、`execution/reports/night-orchestrator/` に保存することを追記する。"
 previous_findings:
-  shown: 0
-  restated: 0
+  shown: 9
+  restated: 9
   dropped: 0
 size_metrics:
-  characters: 29176
+  characters: 30987
   previous_characters: 29176
-  growth_ratio: 1
+  growth_ratio: 1.06
   operations_characters: 0
   operations_ratio: 0

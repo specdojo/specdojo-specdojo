@@ -2,22 +2,13 @@
 version: 1
 document: specdojo:record-event-versioning-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/record-event-versioning-guide.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 86
-graded_at: "2026-12-24T13:27:54.378Z"
+score: 84
+graded_at: "2026-12-26T01:23:07.777Z"
 graded_by: sonnet-review-executor
-content_hash: 2347f36dd08ec13bdb776ad7a5c8d467603c4a19abfaf98a4923a7b231324aec
-source_hashes:
-  authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
-  catalog-entry: 218d74943756d1a96fb4a6e6e4e92967292495da210d74401b6ad90911422a48
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:guide-authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+content_hash: 950ef514ed431a5b09c3c6d1a4ca54cc89e618f26acdca8c8d3bf9d1f30e997b
 categories:
   purpose:
     score: 100
@@ -27,8 +18,6 @@ categories:
     score: 100
   business:
     score: 100
-  consistency:
-    score: 75
   architecture:
     score: 100
   usability:
@@ -36,7 +25,9 @@ categories:
   implementation:
     score: 75
   quality:
-    score: 81
+    score: 75
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,9 +56,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -86,19 +74,16 @@ viewpoints:
   vp-dev-testability:
     level: 3
     score: 75
-  vp-qe-done-criteria:
-    level: 3
-    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-ux-readability:
+  vp-qe-kata-conformance:
     level: 3
     score: 75
-  vp-ux-user-flow:
+  vp-ux-readability:
     level: 3
     score: 75
   vp-ux-language-consistency:
@@ -116,56 +101,16 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 4
-    score: 100
 finding_counts:
   blocker: 0
   major: 0
-  minor: 15
+  minor: 16
   note: 1
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 24
-    anchor: >-
-      | exec のイベント | `<execution_path>/exec/events/<task_id>/*.json`（1 event 1 ファイル） | `v: 1` |
-      `docs/specdojo/schemas/v1/exec-event.schema.yaml`      | `specdojo exec validate --records-only`（`--commit <rev>`
-      は commit の tree）                |
-    quote: "`docs/specdojo/schemas/v1/exec-event.schema.yaml`"
-    message: >-
-      本書は exec のイベントの置き場を `exec/events/＜task_id＞/*.json` とし、形の正本を `docs/specdojo/schemas/v1/exec-event.schema.yaml`
-      とするが、その schema の description は置き場を昔の `exec/events/＜ts＞_＜by＞_＜task_id＞_＜type＞_＜random＞.json` と書き、読み替えも 4
-      種だけで直下の置き場を挙げていない。正本を見た読み手が昔の名前を今の規則と誤解するため、schema の説明文を直すか、置き場とファイル名の正本は本書であると表に明記する。
-    message_ja: >-
-      本書は exec のイベントの置き場を `exec/events/＜task_id＞/*.json` とし、形の正本を `docs/specdojo/schemas/v1/exec-event.schema.yaml`
-      とするが、その schema の description は置き場を昔の `exec/events/＜ts＞_＜by＞_＜task_id＞_＜type＞_＜random＞.json` と書き、読み替えも 4
-      種だけで直下の置き場を挙げていない。正本を見た読み手が昔の名前を今の規則と誤解するため、schema の説明文を直すか、置き場とファイル名の正本は本書であると表に明記する。
-    cause:
-      type: document
-  - id: F002
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 88
-    anchor: >-
-      3. `versions.below` の版で `v: n` の読み取りと schema の分岐を外し、その版の CHANGELOG の「移行の注意」に書きます。外した後の CLI は `v: n` を
-      `[invalid-event]` として止めます。
-    quote: "`versions.below` の版で `v: n` の読み取りと schema の分岐を外し"
-    message: >-
-      本書は `versions.below` の版で同じ `schemas/v1` のファイルから `v: n` の分岐を外すとするが、`specdojo:schema-versioning-standard` の「`v2`
-      に上げる変更」は既存データが検査に落ちる制約の厳格化を schema 群の `v2` に上げる変更（must）とし、例外は `type`・`action` の値の追加だけである。分岐を外すときに schema
-      群の版を上げるのか、例外として扱うのかを、標準と本書でそろえて書く。
-    message_ja: >-
-      本書は `versions.below` の版で同じ `schemas/v1` のファイルから `v: n` の分岐を外すとするが、`specdojo:schema-versioning-standard` の「`v2`
-      に上げる変更」は既存データが検査に落ちる制約の厳格化を schema 群の `v2` に上げる変更（must）とし、例外は `type`・`action` の値の追加だけである。分岐を外すときに schema
-      群の版を上げるのか、例外として扱うのかを、標準と本書でそろえて書く。
-    cause:
-      type: document
-  - id: F003
-    severity: minor
     rule: vp-arc-conciseness
-    line: 54
+    line: 56
     anchor: >-
       - exec-events の専用ブランチ（`sync`）を有効にした project では、統合ブランチで event を移すと `register-branch-guard` が commit
       を止めます。入口は統合ブランチでは `events` 段を移さず `deferred` に手順を示し、専用ブランチの worktree で流したときだけ `events` 段を移します。`exec move-events`
@@ -179,12 +124,18 @@ findings:
     message_ja: >-
       専用ブランチを有効にした project での `deferred`、worktree での移動、`branch-push`、`branch-merge` の流れは、直後に参照している plan・result
       ライフサイクルガイドの「専用ブランチを有効にした project」とほぼ同じ内容の再掲である。統合ブランチでは commit が止まることだけを残し、手順は参照に置き換えられる。
-    cause:
-      type: document
-  - id: F004
+  - id: F002
+    severity: note
+    rule: vp-arc-single-responsibility
+    line: 1
+    anchor: "# 記録のイベントの版と移行ガイド"
+    quote: "# 記録のイベントの版と移行ガイド"
+    message: 題名は「記録のイベントの版と移行」だが、本文は実行証跡と段の状態の版の決まりも扱うため、題名からその範囲が分かるようにするとよい。
+    message_ja: 題名は「記録のイベントの版と移行」だが、本文は実行証跡と段の状態の版の決まりも扱うため、題名からその範囲が分かるようにするとよい。
+  - id: F003
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 86
+    line: 88
     anchor: "1. 新しい版（`v: n+1`）を書き始める版で、読み手は `v: n` と `v: n+1` の両方を読みます。schema は `v` を `enum` にし、版ごとの形を `if`/`then` で分けます。"
     quote: "読み手は `v: n` と `v: n+1` の両方を読みます"
     message: >-
@@ -195,12 +146,10 @@ findings:
       読み手が `v: n` と `v: n+1` の両方を読むとあるが、変更する実装箇所を示していない。`v` は schema だけでなく `src/exec/events.ts` の `validateEventShape` と
       `src/register/events.ts` の `validateRegisterEventShape` でも 1 に固定されており、schema だけを直すと読み取りが例外で止まるため、この 2
       か所と型定義を変更対象として挙げる。
-    cause:
-      type: document
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-dev-change-impact
-    line: 94
+    line: 96
     anchor: >-
       - 新しい移行は、`--project <project-id>` と `--dry-run` を持つ段の道具（例: `dist/migrations/migrate-exec-events-v2.js`）として作り、入口の
       `MIGRATION_STAGES`（`src/migrations/migrate-records.ts`）の、前の段の結果を前提にできる位置へ足します。
@@ -213,12 +162,10 @@ findings:
       新しい段を `MIGRATION_STAGES` へ足すとだけ書いているが、`migrate-records.ts` の `deferral` は段の名前が `events`
       のときだけ専用ブランチへ回す。`exec/events/` の中身を書き換える段を足すだけでは、専用ブランチを有効にした project の統合ブランチで書き換えが走り、`register-branch-guard` が
       commit を止める。`deferral` の対象にも足すことと、登録簿の event の専用ブランチでの扱いを書く。
-    cause:
-      type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-dev-testability
-    line: 62
+    line: 64
     anchor: >-
       v1 の読み手は次の昔の形を今の意味へ読み替えます。件数は prj-0001 の 4,001
       件（2026-12-06）での値で、テスト（`tests/src/exec/event-records.test.ts`）が読み替えの対象を列挙して固定しています。今の CLI はこれらを新たに書かないため、件数は増えません。
@@ -231,24 +178,20 @@ findings:
       `tests/src/exec/event-records.test.ts` が読み替えの対象を列挙して固定しているとあるが、該当のテストは
       `docs/ja/projects/prj-0001/execution/exec/events` が無いと `describe.skipIf` で飛ばされ、今の specdojo-cli
       リポジトリにはその置き場が無い。読み替えを壊しても検知されないため、飛ばされる条件と、記録のあるリポジトリでの確かめ方を書く。
-    cause:
-      type: document
-  - id: F007
+  - id: F006
     severity: minor
-    rule: vp-qe-done-criteria
-    line: 62
+    rule: vp-qe-verifiability
+    line: 64
     anchor: >-
       v1 の読み手は次の昔の形を今の意味へ読み替えます。件数は prj-0001 の 4,001
       件（2026-12-06）での値で、テスト（`tests/src/exec/event-records.test.ts`）が読み替えの対象を列挙して固定しています。今の CLI はこれらを新たに書かないため、件数は増えません。
     quote: 今の CLI はこれらを新たに書かないため、件数は増えません
     message: 完了条件の「今の実装・schema・ほかの正本と食い違わないこと」に対し、読み替えを固定するテストと「今の CLI はこれらを新たに書かない」の記述が今の実装の状態と合っていない。該当の記述を実装に合わせて直す。
     message_ja: 完了条件の「今の実装・schema・ほかの正本と食い違わないこと」に対し、読み替えを固定するテストと「今の CLI はこれらを新たに書かない」の記述が今の実装の状態と合っていない。該当の記述を実装に合わせて直す。
-    cause:
-      type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
-    line: 88
+    line: 90
     anchor: >-
       3. `versions.below` の版で `v: n` の読み取りと schema の分岐を外し、その版の CHANGELOG の「移行の注意」に書きます。外した後の CLI は `v: n` を
       `[invalid-event]` として止めます。
@@ -259,12 +202,10 @@ findings:
     message_ja: >-
       版を上げる手順は exec のイベントと登録簿の event の共通としているのに、外した後の CLI は `v: n` を `[invalid-event]` として止めるとしか書いていない。`[invalid-event]`
       は exec のイベントの検査の表示で、登録簿の event の検査はこの表示を出さないため、記録の種類ごとに期待する検査コマンドと失敗の表示を分けて書く。
-    cause:
-      type: document
-  - id: F009
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 62
+    line: 64
     anchor: >-
       v1 の読み手は次の昔の形を今の意味へ読み替えます。件数は prj-0001 の 4,001
       件（2026-12-06）での値で、テスト（`tests/src/exec/event-records.test.ts`）が読み替えの対象を列挙して固定しています。今の CLI はこれらを新たに書かないため、件数は増えません。
@@ -275,14 +216,12 @@ findings:
     message_ja: >-
       「今の CLI はこれらを新たに書かないため、件数は増えません」とあるが、表にある「同じ秒の複数イベント」は `ts` が秒の精度である今の CLI でも生じ、文字列の `take_over` も `—meta
       take_over=true` の指定を受け付ける限り書かれうる。断定の対象を昔の `cancel`・4 桁の乱数・直下の置き場に限り、残る 2 つは今後も続く読み方として分ける。
-    cause:
-      type: document
-  - id: F010
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 80
+    line: 82
     anchor: "- 既存のキーの意味・型・必須を変える、キーを消す・改名する場合は `v` を上げます。"
-    quote: キーを消す・改名する場合は `v` を上げます
+    quote: 既存のキーの意味・型・必須を変える、キーを消す・改名する場合は `v` を上げます
     message: >-
       版を上げる条件や読み替えを残す範囲という規範を guide で定義しており、`specdojo:guide-authoring-standard` の「規範を guide
       で新規に定義しない」に反する（`specdojo:schema-versioning-standard` も本書を `v` の上げ方の正本として参照している）。規範は standard
@@ -291,41 +230,81 @@ findings:
       版を上げる条件や読み替えを残す範囲という規範を guide で定義しており、`specdojo:guide-authoring-standard` の「規範を guide
       で新規に定義しない」に反する（`specdojo:schema-versioning-standard` も本書を `v` の上げ方の正本として参照している）。規範は standard
       へ移して本書は参照と手順にするか、本書を正本とする例外を標準側に明記する。
-    cause:
-      type: document
-  - id: F011
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 107
+    line: 131
     anchor: 記録を別のリポジトリへ移す（PJR-S3PZ など）ときは、版を上げる移行と同じ commit にせず、内容を変えずに移します。移す前後で次の 2 つが一致すれば、件数と内容が揃っています。
-    quote: 記録を別のリポジトリへ移す（PJR-S3PZ など）ときは
+    quote: 移す前後で次の 2 つが一致すれば、件数と内容が揃っています
     message: "`specdojo:guide-authoring-standard` は手順を番号付きリストで示すとするが、移す前後の照合の手順は地の文とコードのコメントだけで書かれている。実行する順に番号付きリストにする。"
     message_ja: "`specdojo:guide-authoring-standard` は手順を番号付きリストで示すとするが、移す前後の照合の手順は地の文とコードのコメントだけで書かれている。実行する順に番号付きリストにする。"
-    cause:
-      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 24
+    anchor: >-
+      | exec のイベント | `<execution_path>/exec/events/<task_id>/*.json`（1 event 1
+      ファイル）                                                | `v: 1`              |
+      `docs/specdojo/schemas/v1/exec-event.schema.yaml`      | `specdojo exec validate --records-only`（`--commit <rev>`
+      は commit の tree）                       |
+    quote: "`<execution_path>/exec/events/<task_id>/*.json`（1 event 1 ファイル）"
+    message: >-
+      本書は exec のイベントの置き場を `exec/events/＜task_id＞/*.json` とし、形の正本を `docs/specdojo/schemas/v1/exec-event.schema.yaml`
+      とするが、その schema の description は置き場を昔の `exec/events/＜ts＞_＜by＞_＜task_id＞_＜type＞_＜random＞.json` と書き、読み替えも 4
+      種だけで直下の置き場を挙げていない。正本を見た読み手が昔の名前を今の規則と誤解するため、schema の説明文を直すか、置き場とファイル名の正本は本書であると表に明記する。
+    message_ja: >-
+      本書は exec のイベントの置き場を `exec/events/＜task_id＞/*.json` とし、形の正本を `docs/specdojo/schemas/v1/exec-event.schema.yaml`
+      とするが、その schema の description は置き場を昔の `exec/events/＜ts＞_＜by＞_＜task_id＞_＜type＞_＜random＞.json` と書き、読み替えも 4
+      種だけで直下の置き場を挙げていない。正本を見た読み手が昔の名前を今の規則と誤解するため、schema の説明文を直すか、置き場とファイル名の正本は本書であると表に明記する。
   - id: F012
     severity: minor
+    rule: vp-qe-kata-conformance
+    line: 90
+    anchor: >-
+      3. `versions.below` の版で `v: n` の読み取りと schema の分岐を外し、その版の CHANGELOG の「移行の注意」に書きます。外した後の CLI は `v: n` を
+      `[invalid-event]` として止めます。
+    quote: "の版で `v: n` の読み取りと schema の分岐を外し"
+    message: >-
+      本書は `versions.below` の版で同じ `schemas/v1` のファイルから `v: n` の分岐を外すとするが、`specdojo:schema-versioning-standard` の「`v2`
+      に上げる変更」は既存データが検査に落ちる制約の厳格化を schema 群の `v2` に上げる変更（must）とし、例外は `type`・`action` の値の追加だけである。分岐を外すときに schema
+      群の版を上げるのか、例外として扱うのかを、標準と本書でそろえて書く。
+    message_ja: >-
+      本書は `versions.below` の版で同じ `schemas/v1` のファイルから `v: n` の分岐を外すとするが、`specdojo:schema-versioning-standard` の「`v2`
+      に上げる変更」は既存データが検査に落ちる制約の厳格化を schema 群の `v2` に上げる変更（must）とし、例外は `type`・`action` の値の追加だけである。分岐を外すときに schema
+      群の版を上げるのか、例外として扱うのかを、標準と本書でそろえて書く。
+  - id: F013
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 1
+    anchor: "# 記録のイベントの版と移行ガイド"
+    quote: "# 記録のイベントの版と移行ガイド"
+    message: >-
+      `specdojo:guide-authoring-standard` の記述ガイドは推奨表のカラム定義（操作、目的、手順、注意点など）を 1
+      つ以上示すことを求めているが、本書の表は記録と読み替えの一覧だけで、操作の推奨表がない。版の変更や移行の操作を目的・手順・注意点で整理した表を足す。
+    message_ja: >-
+      `specdojo:guide-authoring-standard` の記述ガイドは推奨表のカラム定義（操作、目的、手順、注意点など）を 1
+      つ以上示すことを求めているが、本書の表は記録と読み替えの一覧だけで、操作の推奨表がない。版の変更や移行の操作を目的・手順・注意点で整理した表を足す。
+  - id: F014
+    severity: minor
     rule: vp-ux-readability
-    line: 54
+    line: 56
     anchor: >-
       - exec-events の専用ブランチ（`sync`）を有効にした project では、統合ブランチで event を移すと `register-branch-guard` が commit
       を止めます。入口は統合ブランチでは `events` 段を移さず `deferred` に手順を示し、専用ブランチの worktree で流したときだけ `events` 段を移します。`exec move-events`
       は統合ブランチで流しても専用ブランチの worktree で移して stage し、worktree が無ければ何も移さずに作るコマンド（`register branch-push --sync
       exec-events`）を示して止まります。その worktree で commit して `register branch-push --sync exec-events` で送り、統合ブランチへ `register
       branch-merge` で取り込みます（手順は plan・result ライフサイクルガイドの「専用ブランチを有効にした project」）。取り込むまでは昔の置き場を読み続けます。
-    quote: 入口は統合ブランチでは `events` 段を移さず `deferred` に手順を示し
+    quote: exec-events の専用ブランチ（`sync`）を有効にした project では
     message: >-
       1 つの箇条書きに、commit が止まる理由、入口の動き、`exec move-events` の動き、worktree が無い場合、commit
       から取り込みまでの手順、取り込む前の読み方が続いている。統合ブランチと専用ブランチのどちらで何をするかを追いにくいため、動きの違いと手順を分ける。
     message_ja: >-
       1 つの箇条書きに、commit が止まる理由、入口の動き、`exec move-events` の動き、worktree が無い場合、commit
       から取り込みまでの手順、取り込む前の読み方が続いている。統合ブランチと専用ブランチのどちらで何をするかを追いにくいため、動きの違いと手順を分ける。
-    cause:
-      type: document
-  - id: F013
+  - id: F015
     severity: minor
-    rule: vp-ux-user-flow
-    line: 118
+    rule: vp-ux-readability
+    line: 142
     anchor: diff tmp/exec-events-before.txt tmp/exec-events-after.txt
     quote: diff tmp/exec-events-before.txt tmp/exec-events-after.txt
     message: >-
@@ -334,12 +313,10 @@ findings:
     message_ja: >-
       照合のコマンド例は `*-before.txt` だけを作り、続く `diff` が使う `*-after.txt` を作る操作がない。注記にも移した後は出力先の名前を変えることや、2
       つのリポジトリの出力を同じ場所へ置くことが書かれておらず、そのまま流すと `diff` が失敗する。移す前・移した後・比較の 3 段を番号付きの手順で示す。
-    cause:
-      type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-ux-language-consistency
-    line: 54
+    line: 56
     anchor: >-
       - exec-events の専用ブランチ（`sync`）を有効にした project では、統合ブランチで event を移すと `register-branch-guard` が commit
       を止めます。入口は統合ブランチでは `events` 段を移さず `deferred` に手順を示し、専用ブランチの worktree で流したときだけ `events` 段を移します。`exec move-events`
@@ -353,22 +330,10 @@ findings:
     message_ja: >-
       冒頭では「exec のイベント」と「登録簿の event」を書き分けているのに、この箇所では exec のイベントを「event を移す」と書いており、登録簿の event と取り違えやすい。exec 側は「exec
       のイベント」にそろえる。
-    cause:
-      type: document
-  - id: F015
-    severity: note
-    rule: vp-ux-language-consistency
-    line: 27
-    anchor: "- `schemas/v1/` の `v1` は schema 群の版で、イベントの `v` とは別に数えます。イベントの版を上げても、同じ schema ファイルの中で版ごとの形を分けます（移行の道を参照）。"
-    quote: 版ごとの形を分けます（移行の道を参照）
-    message: 「移行の道を参照」は章タイトル「版を上げるときの移行の道」と一致しない。参照は章タイトルのとおりに書く。
-    message_ja: 「移行の道を参照」は章タイトル「版を上げるときの移行の道」と一致しない。参照は章タイトルのとおりに書く。
-    cause:
-      type: document
-  - id: F016
+  - id: F017
     severity: minor
     rule: vp-ops-operability
-    line: 103
+    line: 105
     anchor: >-
       - `steps` に入口の `--dry-run` と本実行と、同じ project を扱う全員の CLI の版をそろえる注意を、`verification` に「もう一度 `--dry-run`
       を流すと、どの段も書き換える件数が 0」と「`npx specdojo exec validate --project {project_id} --records-only` が通る」を書きます。
@@ -379,28 +344,13 @@ findings:
     message_ja: >-
       お知らせの `steps` に書く内容が `—dry-run`・本実行・CLI の版の統一だけで、対象 project の `exec run`・`exec queue` を止めて exec worktree
       を片付ける手順がない。前例の `records-migration-0-15.yaml` とライフサイクルガイドはこれを必須の前段としており、抜けると移行中に旧い形のイベントが書き足されるため、`steps` の項目に加える。
-    cause:
-      type: document
 previous_findings:
-  shown: 13
-  restated: 13
+  shown: 16
+  restated: 15
   dropped: 0
-done_criteria:
-  satisfied: 0
-  total: 4
-  unsatisfied:
-    DC-001:
-      - ARC
-    DC-002:
-      - QE
-    DC-003:
-      - BA
-    DC-004:
-      - ARC
-  detail_ref: specdojo:record-event-versioning-guide-grade-criteria
 size_metrics:
-  characters: 6927
-  previous_characters: 6849
-  growth_ratio: 1.01
+  characters: 8559
+  previous_characters: 6927
+  growth_ratio: 1.24
   operations_characters: 0
   operations_ratio: 0

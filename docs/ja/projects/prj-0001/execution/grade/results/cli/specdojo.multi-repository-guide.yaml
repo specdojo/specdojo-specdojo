@@ -2,22 +2,13 @@
 version: 1
 document: specdojo:multi-repository-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/multi-repository-guide.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-12-25T03:56:13.904Z"
+score: 94
+graded_at: "2026-12-26T01:22:58.035Z"
 graded_by: sonnet-review-executor
-content_hash: 6445d1aacdb473d74082521c1a648c5a529829d0ea50f1018541cdf9e69777e5
-source_hashes:
-  authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
-  catalog-entry: f2e34188091bbcbbb12aa1ed66da40ce5e22737bcf71e77d124d210ff6b1128b
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:guide-authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+content_hash: 6e91728f8809ccf30b7203ad87e8d55eae6ebfdf7377f8d98e11c5f47f0b465c
 categories:
   purpose:
     score: 100
@@ -27,16 +18,16 @@ categories:
     score: 100
   business:
     score: 100
-  consistency:
-    score: 75
   architecture:
     score: 100
   usability:
-    score: 81
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 94
+    score: 100
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,9 +56,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -86,19 +74,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 3
-    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 4
+    score: 100
   vp-ux-readability:
-    level: 3
-    score: 75
-  vp-ux-user-flow:
     level: 3
     score: 75
   vp-ux-language-consistency:
@@ -116,9 +101,6 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 4
-    score: 100
 finding_counts:
   blocker: 0
   major: 0
@@ -127,7 +109,23 @@ finding_counts:
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-cross-document-consistency
+    rule: vp-arc-conciseness
+    line: 40
+    anchor: "- `targets`・`paths` の `<repo>:<path>`（例: `app1:src/auth/token.ts`）を、プロダクトリポジトリのパスとして解決します。接頭辞の無い値は従来どおり解決します。"
+    quote: "`targets`・`paths` の `<repo>:<path>`"
+    message: "`＜repo＞:＜path＞` の解決規則は config リファレンスの「`repos`のキー」にある説明の再掲なので、参照に置き換える。"
+    message_ja: "`＜repo＞:＜path＞` の解決規則は config リファレンスの「`repos`のキー」にある説明の再掲なので、参照に置き換える。"
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 155
+    anchor: この確認により、rebase や squash で hash が変わっても item ID からプロダクトの到達可能な履歴を検索
+    quote: この確認により、rebase や squash で hash が変わっても
+    message: hash が変わっても item ID で追跡できるという趣旨と、PR・hash が補助値であることは章の冒頭などで述べているため、この段落は削るかまとめる。
+    message_ja: hash が変わっても item ID で追跡できるという趣旨と、PR・hash が補助値であることは章の冒頭などで述べているため、この段落は削るかまとめる。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
     line: 46
     anchor: "- 宣言したリポジトリが SpecDojo 本体（型のディレクトリを持つ）なら、型と plan の資源を「利用リポジトリ → 本体の作業版 → npm 同梱」の順に解決します。"
     quote: 型と plan の資源を「利用リポジトリ → 本体の作業版 → npm 同梱」の順に解決します
@@ -137,49 +135,15 @@ findings:
     message_ja: >-
       「型と plan の資源」が本体の作業版を npm 同梱より優先するとあるが、`specdojo:plan-result-lifecycle-guide` と実装では exec テンプレートと言語共通の schema
       は作業版から読まないため、この例外を示すか対象を型に限る必要がある。
-    cause:
-      type: document
-  - id: F002
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 40
-    anchor: "- `targets`・`paths` の `<repo>:<path>`（例: `app1:src/auth/token.ts`）を、プロダクトリポジトリのパスとして解決します。接頭辞の無い値は従来どおり解決します。"
-    quote: "`targets`・`paths` の `<repo>:<path>`（例: `app1:src/auth/token.ts`）を"
-    message: "`＜repo＞:＜path＞` の解決規則は config リファレンスの「`repos`のキー」にある説明の再掲なので、参照に置き換える。"
-    message_ja: "`＜repo＞:＜path＞` の解決規則は config リファレンスの「`repos`のキー」にある説明の再掲なので、参照に置き換える。"
-    cause:
-      type: document
-  - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 155
-    anchor: この確認により、rebase や squash で hash が変わっても item ID からプロダクトの到達可能な履歴を検索
-    quote: この確認により、rebase や squash で hash が変わっても item ID から
-    message: hash が変わっても item ID で追跡できるという趣旨と、PR・hash が補助値であることは章の冒頭などで述べているため、この段落は削るかまとめる。
-    message_ja: hash が変わっても item ID で追跡できるという趣旨と、PR・hash が補助値であることは章の冒頭などで述べているため、この段落は削るかまとめる。
-    cause:
-      type: document
   - id: F004
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 1
-    anchor: "# 複数リポジトリの運用ガイド"
-    quote: "# 複数リポジトリの運用ガイド"
-    message: 完了条件のうち、記述標準への準拠（規範の定義）、実装・正本との一致、重複の排除に未充足が残る。
-    message_ja: 完了条件のうち、記述標準への準拠（規範の定義）、実装・正本との一致、重複の排除に未充足が残る。
-    cause:
-      type: document
-  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 50
     anchor: "- review の段の claude は読み取りだけにします。"
-    quote: review の段の claude は読み取りだけにします。
+    quote: review の段の claude は読み取りだけにします
     message: review の段でプロダクトが読み取り専用なのは `claude` に限らず、ほかの provider で変更した場合も runner が検出して止めるため、その扱いを書く。
     message_ja: review の段でプロダクトが読み取り専用なのは `claude` に限らず、ほかの provider で変更した場合も runner が検出して止めるため、その扱いを書く。
-    cause:
-      type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 201
@@ -190,9 +154,7 @@ findings:
     quote: プロダクト側が `integration_branch`（省略時はそのリポジトリの現在のブランチ）の先端から作ります
     message: 統合先は `exec run —integration-branch` の指定が `integration_branch` より優先されるが、この説明には上書きが抜けている。
     message_ja: 統合先は `exec run —integration-branch` の指定が `integration_branch` より優先されるが、この説明には上書きが抜けている。
-    cause:
-      type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 170
@@ -200,48 +162,43 @@ findings:
     quote: commit message の `Refs:` trailer は必須とします
     message: "`Refs:` を必須とする規範を guide で定めており、記述標準の禁止事項に当たるため、`specdojo:git-branching-standard` などの正本への参照にする。"
     message_ja: "`Refs:` を必須とする規範を guide で定めており、記述標準の禁止事項に当たるため、`specdojo:git-branching-standard` などの正本への参照にする。"
-    cause:
-      type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-ux-readability
     line: 99
     anchor: >-
       | `prj-0001:PJR-XXXX` | `app1`     | `main`             | `exec/prj-0001-PJR-XXXX` | merged    | #123           |
       `0123456789abcdef0123456789abcdef01234567` | 2026-10-01T00:00:00.000Z |
-    quote: "| merged    | #123"
+    quote: "merged    | #123"
     message: 例の `merged` の行に `#123` があるが、直前では runner がローカルで統合した行の PR は `not applicable` としているため、どの統合方法の行かを示す。
     message_ja: 例の `merged` の行に `#123` があるが、直前では runner がローカルで統合した行の PR は `not applicable` としているため、どの統合方法の行かを示す。
-    cause:
-      type: document
-  - id: F009
+  - id: F008
     severity: minor
-    rule: vp-ux-user-flow
+    rule: vp-ux-readability
     line: 116
     anchor: "- runner が統合する場合（`merge`・`ff`）: runner がプロダクトとプロジェクトを続けて統合し、`Refs:` と commit snapshot も"
     quote: runner が統合する場合（`merge`・`ff`）
     message: 統合方式 `merge`・`ff`・`branch-only` の説明が後の章にしかないまま手順の分岐に使っているため、先に説明するか説明箇所への参照を置く。
     message_ja: 統合方式 `merge`・`ff`・`branch-only` の説明が後の章にしかないまま手順の分岐に使っているため、先に説明するか説明箇所への参照を置く。
-    cause:
-      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 55
+    anchor: "- 定期の grade は、宣言したリポジトリの成果物と型を `grade list` の `../<repo>/...` のまま渡します。"
+    quote: 定期の grade は、宣言したリポジトリの成果物と型を
+    message: >-
+      「`grade list` の `../＜repo＞/...` のまま渡します」は渡す先（`—path`）と誰が渡すかが書かれておらず意味を読み取れないため、定期の grade の Job が出力パスをそのまま `—path`
+      に渡すと書くか、`specdojo:job-definition-standard` への参照にする。
+    message_ja: >-
+      「`grade list` の `../＜repo＞/...` のまま渡します」は渡す先（`—path`）と誰が渡すかが書かれておらず意味を読み取れないため、定期の grade の Job が出力パスをそのまま `—path`
+      に渡すと書くか、`specdojo:job-definition-standard` への参照にする。
 previous_findings:
-  shown: 0
-  restated: 0
+  shown: 9
+  restated: 8
   dropped: 0
-done_criteria:
-  satisfied: 1
-  total: 4
-  unsatisfied:
-    DC-001:
-      - ARC
-    DC-002:
-      - QE
-    DC-004:
-      - ARC
-  detail_ref: specdojo:multi-repository-guide-grade-criteria
 size_metrics:
-  characters: 10579
-  previous_characters: 10272
-  growth_ratio: 1.03
+  characters: 10647
+  previous_characters: 10579
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

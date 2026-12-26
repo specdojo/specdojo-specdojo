@@ -2,21 +2,13 @@
 version: 1
 document: specdojo:environment-setup-guide
 path: ../specdojo-cli/docs/ja/specdojo/guides/environment-setup-guide.md
-target: deliverable
+target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 94
-graded_at: "2026-12-25T00:07:59.552Z"
+graded_at: "2026-12-26T01:21:37.765Z"
 graded_by: sonnet-review-executor
-content_hash: d72db9dcb6a65648626aa7b53480d931920e32a3f87bacdfc4c5faf669597146
-source_hashes:
-  authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
-  catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
-  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
-  roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+content_hash: 53ea8ec6d1816fdeb8dcbbe1ba1405139a348a55ac80a39a2ce568ca15bb935b
 categories:
   purpose:
     score: 100
@@ -26,16 +18,16 @@ categories:
     score: 100
   business:
     score: 92
-  consistency:
-    score: 88
   architecture:
     score: 92
   usability:
-    score: 88
+    score: 92
   implementation:
     score: 100
   quality:
     score: 100
+  consistency:
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -64,9 +56,6 @@ viewpoints:
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
-  vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -85,19 +74,16 @@ viewpoints:
   vp-dev-testability:
     level: 4
     score: 100
-  vp-qe-done-criteria:
-    level: 4
-    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-kata-conformance:
+    level: 4
+    score: 100
   vp-ux-readability:
-    level: 3
-    score: 75
-  vp-ux-user-flow:
     level: 3
     score: 75
   vp-ux-language-consistency:
@@ -115,9 +101,6 @@ viewpoints:
   vp-arc-document-structure:
     level: 4
     score: 100
-  vp-qe-config-validity:
-    level: 4
-    score: 100
 finding_counts:
   blocker: 0
   major: 0
@@ -129,29 +112,25 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 342
     anchor: オーケストレーターと executor に使う provider の CLI を、少なくとも 1 つ入れます。Claude Code を各章の手順で入れた場合は、ログインだけを行います。
-    quote: オーケストレーターと executor に使う provider の CLI を、少なくとも 1 つ入れます。
+    quote: provider の CLI を、少なくとも 1 つ入れます。
     message: >-
       CLI の表に `init` と `doctor` が対応する Copilot と
       Antigravity（agy）がなく、対象外の明示も案内先もないため、これらを選ぶ利用者は導入方法が分かりません。表に足すか、対象外と参照先を示してください。
     message_ja: >-
       CLI の表に `init` と `doctor` が対応する Copilot と
       Antigravity（agy）がなく、対象外の明示も案内先もないため、これらを選ぶ利用者は導入方法が分かりません。表に足すか、対象外と参照先を示してください。
-    cause:
-      type: document
   - id: F002
     severity: minor
     rule: vp-arc-technical-constraints
     line: 311
     anchor: "`init` が作るコンテナには、Node.js・Git と、選んだ provider の CLI が入ります。agent のログインはホストと別なので、コンテナを開いたら、**コンテナの中の端末**で次を行います。"
-    quote: Node.js・Git と、選んだ provider の CLI が入ります
+    quote: 選んだ provider の CLI が入ります
     message: >-
       Dev Container のひな形は copilot の CLI を導入しないため、「選んだ provider の CLI が入ります」は copilot を選んだ場合に成り立ちません。自動で入る provider
       を列挙するか、例外と導入方法を示してください。
     message_ja: >-
       Dev Container のひな形は copilot の CLI を導入しないため、「選んだ provider の CLI が入ります」は copilot を選んだ場合に成り立ちません。自動で入る provider
       を列挙するか、例外と導入方法を示してください。
-    cause:
-      type: document
   - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
@@ -164,8 +143,6 @@ findings:
     message_ja: >-
       直前の行はホストの章に Windows を含めるのに、ここでは Windows のホストに WSL を指定しており、VS Code だけで開く場合に Git Bash のホストが使えるか判断できません。WSL
       が必須か推奨か、条件を明記してください。
-    cause:
-      type: document
   - id: F004
     severity: minor
     rule: vp-ux-readability
@@ -174,22 +151,24 @@ findings:
       アプリも長いパスに対応している必要があるため、Git で取得できても、エディターなどが開けない場合があります（[Microsoft
       のパス長の説明](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)）。管理者の権限がない場合は、浅い配置と
       ID の短縮で避けます。
-    quote: 浅い配置と ID の短縮で避けます
+    quote: 浅い配置と ID の短縮で避けます。
     message: 「ID の短縮」がどの ID をどう短くすることか説明も参照もなく、管理者権限のない読者は回避策を実行できません。対象の ID と方法、または参照先を示してください。
     message_ja: 「ID の短縮」がどの ID をどう短くすることか説明も参照もなく、管理者権限のない読者は回避策を実行できません。対象の ID と方法、または参照先を示してください。
-    cause:
-      type: document
   - id: F005
     severity: minor
-    rule: vp-ux-user-flow
+    rule: vp-ux-readability
     line: 5
     anchor: SpecDojo を動かす前に要る道具を、環境ごとに上から順に導入します。使う環境の章だけを最後まで進めると、`npx specdojo init` を流せる状態になります。
     quote: 使う環境の章だけを最後まで進めると
     message: 「使う環境の章だけ」を進めれば `init` を流せるという説明は、共通の設定と確かめの章や、Dev Container でのホストの章が必要な構成と合いません。読む章の順序を冒頭で正しく示してください。
     message_ja: 「使う環境の章だけ」を進めれば `init` を流せるという説明は、共通の設定と確かめの章や、Dev Container でのホストの章が必要な構成と合いません。読む章の順序を冒頭で正しく示してください。
-    cause:
-      type: document
+previous_findings:
+  shown: 5
+  restated: 5
+  dropped: 0
 size_metrics:
-  characters: 10706
+  characters: 10738
+  previous_characters: 10706
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

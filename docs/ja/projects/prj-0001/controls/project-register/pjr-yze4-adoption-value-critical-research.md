@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-yze4-adoption-value-critical-research
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-26T13:38:36Z"
+  completed_at: "2026-12-26T14:04:28Z"
+  conclusion: 普及の意義を厳しく調べ、結果を note（PJR-6FV5）へ写した。課題は実在するが、SpecDojo が減らすと言える根拠は今は無い
   derived_from:
     - PJR-6FV5
   commit_type: docs

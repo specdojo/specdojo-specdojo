@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-tns0-brief-start-point-and-actions-drift
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T15:24:04Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-26T16:03:21Z"
+  conclusion: 案内の起点を今の commit と main の関係で決め、GitHub Actions だけの環境でも検査のスクリプトの差分を示すようにした
   derived_from:
     - PJR-2N4V
 ---

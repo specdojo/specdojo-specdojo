@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-26T13:21:20.120Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- indie の許可を得て、オーケストレーターが cli の `check-evidence-secrets.mjs` に同じ規則を写し、3 か所の規則が一致することと、見本での検知を確かめた。このファイルと、権限設定で読めない PJR-7FAS の個票には触れなくてよい。個票の対応結果は、報告の内容をもとにオーケストレーターが書く。英語版の設定ガイド `exec-config-guide.md` の翻訳元のハッシュは、統合先の値に合わせてある。日本語版の今の内容で計算し直して更新する。残りの完了条件に漏れが無ければ、報告を完了にする。CHANGELOG の文案は報告の `handoff` に書く。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

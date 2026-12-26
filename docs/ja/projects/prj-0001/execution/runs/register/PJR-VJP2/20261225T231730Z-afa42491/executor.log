@@ -1,0 +1,33 @@
+検査はすべて通りました。作業は完了です。
+
+## 実施内容
+
+評価不能の記録は、runner が review タスクを blocked にするときの block の理由（自由記述の文字列）でした。評価不能の 2 つの場合（grade が再試行の後も失敗、verdict が `grade-unavailable`）に、その末尾へ `; scope=<停止の範囲>; owner=<補完の担当>` を足しました。
+
+- **停止の範囲**: その review タスクの完了と、それに依存するタスク（タスク ID 入り）。
+- **補完の担当**: schedule のタスクの `owner`。無いときは `owner=undetermined (...)` と理由を書きます。成果物カタログの項目には owner が無いため、タスクの `owner` から取りました。
+- **互換**: 記録の形は自由記述のままで schema は変えていません。以前の記録はそのまま読めます。
+
+## 変更ファイル
+
+- `cli:src/exec/review-completion.ts`
+- `cli:src/exec/run/schedule-task.ts`
+- `cli:src/exec/run/in-place.ts`
+- `cli:tests/src/exec/review-completion.test.ts`
+- `cli:docs/ja/specdojo/guides/review-guide.md`
+- `cli:docs/en/specdojo/guides/review-guide.md`（`source_hash` と `date` も更新）
+- `cli:docs/ja/product/050-business-acceptance-criteria/bac-task-completion.md`（BAC-03 の実装状況。`status` は変えていません）
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-vjp2-grade-unavailable-scope-owner.md`（作業内容と対応結果）
+
+## 検証
+
+- 変えたテストのファイルは 15 件が通りました。
+- 整形、個票の markdownlint、カタログの検証は通りました。
+- `validate:history-links` は project の `package.json` に script が無く、流していません。
+- 全件のテスト・型検査・lint は親の検証に任せています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"評価不能（grade の再試行後の失敗と verdict `grade-unavailable`）の block の理由に、停止の範囲（`scope=`）と補完の担当（`owner=`、schedule のタスクの `owner`。無ければ未定と書く）を足した。schema は変えず、以前の記録もそのまま読める。テスト、review ガイド（日英、`source_hash` 更新）、BAC-03 の実装状況、個票の対応結果をそろえた。","handoff":["完了条件の定義が無い成果物の扱いは変えていない。案は A: 今のまま（完了条件なしとして評価）、B: 評価はそのまま行い、定義が無いことを評価結果と review plan に明示してカタログの検証で警告にする、C: 評価不能（`grade-unavailable`）にして完了を保留する。お勧めは B。C は既存の成果物の review がすべて blocked になるため、`done_criteria` を必須にする移行と合わせて decision で決める。カタログの検証が今この警告を出しているかは確かめていない。","CHANGELOG に書く事項: 区分 Changed。文案「評価不能（review の前の grade が再試行の後も失敗した場合と、verdict が `grade-unavailable` の場合）で review タスクを blocked にするとき、block の理由に停止の範囲（`scope=`）と補完の担当（`owner=`）を残すようにした。担当は schedule のタスクの `owner` で、無いときは未定と書く。」","保護された設定の変更は要らない。","選んだ理由: 構造化した欄を新設せず block の理由の `key=value` に足した（event・result の `block_reason`・画面の 3 か所へ同じ文が流れ、互換の処理が要らないため）。担当は、成果物カタログの項目に owner が無いため schedule のタスクの `owner` から取った。これは review の担当の役割で、業務仕様の E-01 が記録の担当とする QE と同じとは限らない。","`grade-stale` と `changed-during-review` には `scope=`・`owner=` を付けていない（評価不能ではなく鮮度の保留のため）。そろえる場合は `cli:src/exec/review-completion.ts` の 1 行で足せる。","_ASSUMPTION_: BAC-03 の対象は schedule のタスクの完了とした。登録簿の項目の post-review（`cli:src/exec/run/register-post-review.ts`）と Job（`cli:src/exec/run/job.ts`）は別の経路で verdict を扱い、今回は直していない。同じ欄が要るかは次の照合で決める。","`cli:docs/ja/product/050-business-acceptance-criteria/bac-task-completion.md` は Prettier の整形で、BAC-03 の行のほかに表の桁もそろえ直されている。"],"validations":[{"command":"npx vitest run tests/src/exec/review-completion.test.ts (in cli)","status":"passed","summary":"1 ファイル 15 件が通った。全件の `npm run test:unit` は親の検証に任せる"},{"command":"npx prettier --write <変更した 7 ファイル> (in cli)","status":"passed","summary":"ソース 3・テスト 1・文書 3 を整形した。BAC の文書だけ表の桁が直った"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-vjp2-grade-unavailable-scope-owner.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-vjp2-grade-unavailable-scope-owner.md","status":"passed","summary":"指摘なし"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"全カタログが OK。出力は既存の WARN だけ"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"実行していない","reason":"project リポジトリの `package.json` に `validate:history-links` の script が無い（実行すると Missing script になる）"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

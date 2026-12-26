@@ -40,16 +40,50 @@ schedule に無い review の incomplete、確定判断の前方一致、fast-fo
 
 ## 4. 作業内容
 
-| No  | 作業                                 | 担当 | 状態 | メモ |
-| --- | ------------------------------------ | ---- | ---- | ---- |
-| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | open |      |
-| 2   | 直してテストを足す                   | DEV  | open |      |
-| 3   | 検証し、対応結果にまとめる           | DEV  | open |      |
+| No  | 作業                                 | 担当 | 状態 | メモ                                                                      |
+| --- | ------------------------------------ | ---- | ---- | ------------------------------------------------------------------------- |
+| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | done | 3 か所とも指摘のとおりだった                                              |
+| 2   | 直してテストを足す                   | DEV  | done | 文書 2 件も日英で直した                                                   |
+| 3   | 検証し、対応結果にまとめる           | DEV  | done | 関係するテストが成功した。全件のテスト・型検査・lint は親の検証で確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- schedule に無い review: `readLaterHumanFinalizeTaskIds`（`cli:src/exec/finalize-gate.ts`）が、schedule に無い task には「答えなし」を返し、`incomplete` でも blocked にしない。schedule の置き場が無いとき・YAML が壊れているときは、今までどおり止める。
+- 確定判断: 雛形の語とその活用が行の全体のときだけ読み取る。「差戻し」も読む。語の後ろの括弧書き（「承認（留保付き）」など）は補足として許す。読めない語のときは `exec complete` が警告を出し、今までどおり完了を記録する。
+- 統合済みの判定: `productWasIntegrated`（`cli:src/exec/repo-integration.ts`）は、exec branch の reflog のうち、その branch で作った commit だけを見る。作成・reset・fast-forward で指しただけの先端は数えない。
+- 文書: [[specdojo:review-guide|レビューガイド]] と [[specdojo:exec-human-finalize-standard|human finalize 実行標準]] を日英で直し、翻訳元のハッシュを更新した。
+
+### 5.2. 検証
+
+- `cli:tests/src/exec/product-was-integrated.integration.test.ts` を新設し、統合先を取り込んだ別ブランチへの fast-forward を一時のリポジトリで再現した。
+- `exec run --plan` の経路は `cli:tests/src/exec/kata-review-stage.integration.test.ts` で、schedule が読める場合と壊れている場合を確かめた。
+- 関係する 7 ファイルの 111 件が成功した。PJR-AC7B の統合テスト 2 ファイルを含む。
+
+### 5.3. 判断の理由
+
+- schedule に無い review を止めない: 後ろに確定のタスクが付くことがなく、案内の「claim を release」もできないため。未充足は result に残り、流した人が判断できる。
+- 括弧書きを許す: 既存の result に「承認（留保付き）」があるため。括弧の全体が「不要」や別の判断のときは読めない語とする。「差し戻し（根拠の記載なし）」のような理由は差し戻しと読む。
+- 「差し戻し。理由は…」「差し戻し: …」のように、括弧を使わず文を続けた差し戻しは読めない語になり、警告だけで完了が記録される。完了条件の「雛形の語だけを読み取る」に従った。
+- 自分の commit が統合先の first-parent にあっても統合済みとする: exec branch へ fast-forward された場合も、作業は統合先に入っているため。
+
+### 5.4. 残課題
+
+- 統合段の記録に使う `productMergeState` は、同じ fast-forward の後に、変更の無いプロダクトを `merged` と記録しうる。その記録がある run は `--resume-from executor` で断られる。統合と trace の動きに関わるため、この項目では変えていない。別の項目での対応を判断する。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: schedule に無い review の plan を `exec run --plan` で流し、verdict が `incomplete` のとき、後ろに人の確定が無いことを理由に blocked にしていた不具合を直した。
+- 文案: 確定用の result の確定判断を前方一致で読み、「差し戻し不要、承認」を差し戻しと扱っていた不具合を直した。雛形の語だけを読み取り、「差戻し」も差し戻しと読む。読み取れない語のときは `exec complete` が警告を出す。
+- 文案: プロダクトの統合先が、統合先を取り込んだ別ブランチへ fast-forward された後、`--resume-from executor` が何も統合していない run を統合済みとして断る不具合を直した。
+
+### 5.6. 保護された設定の変更
+
+- なし
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 元の項目: [[prj-0001:pjr-cman-unreleased-code-review]]
+- 統合済みの判定を足した項目: [[prj-0001:pjr-ac7b-resume-executor-unchanged-repos]]

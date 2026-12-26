@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-q6gk-completion-authority-check-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-25T22:02:42Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-26T06:38:26Z"
+  conclusion: 案 B。担当と合わない完了は警告し、人のタスクを agent の名前で完了にするときは理由を必須にする
   derived_from:
     - PJR-9T1P
 ---

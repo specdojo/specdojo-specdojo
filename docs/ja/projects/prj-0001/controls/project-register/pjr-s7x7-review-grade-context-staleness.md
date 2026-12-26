@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-25T22:00:59Z"
   due_on: "2027-01-05"
+  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/day-1226-code: docs/en/specdojo/guides/review-guide.md, docs/ja/pr…"
   derived_from:
     - PJR-9T1P
   commit_type: fix

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-h0dq-guard-ignored-agent-local-settings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T18:23:22Z"
   due_on: null
+  completed_at: "2026-12-27T19:34:19Z"
+  conclusion: git の除外の対象でも、agent が手元の設定（claude・copilot）と opencode の依存を変えたら、次の agent を起動する前に止めるようにした
   derived_from:
     - PJR-T9D1
   commit_type: fix

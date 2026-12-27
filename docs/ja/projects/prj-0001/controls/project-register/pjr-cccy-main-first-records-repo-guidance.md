@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cccy-main-first-records-repo-guidance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T13:16:16Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T00:54:21Z"
+  conclusion: main で始めて統合ブランチを対話で作る案内に、README・ガイド・標準・orchestrator brief・オンボーディングの skill をそろえた
   derived_from:
     - PJR-F7A7
   commit_type: feat

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -51,16 +51,65 @@ agent の環境の specdojo git は、-- をオプションの値にした書き
 
 ## 4. 作業内容
 
-| No  | 作業                           | 担当 | 状態 | メモ |
-| --- | ------------------------------ | ---- | ---- | ---- |
-| 1   | 抜け道になるオプションを調べる | DEV  | open | -    |
-| 2   | 判定を直し、テストを足す       | DEV  | open | -    |
-| 3   | 検証し、対応結果にまとめる     | DEV  | open | -    |
+| No  | 作業                           | 担当 | 状態 | メモ                                           |
+| --- | ------------------------------ | ---- | ---- | ---------------------------------------------- |
+| 1   | 抜け道になるオプションを調べる | DEV  | done | Git 2.53.0 に 2,938 通りの書き方を渡して調べた |
+| 2   | 判定を直し、テストを足す       | DEV  | done | `--` の後ろも含めて、すべての引数を調べる      |
+| 3   | 検証し、対応結果にまとめる     | DEV  | done | 全件のテストと lint は親の検証で確かめる       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:src/git/git.ts`: `agentGitRefusal` が、`-C` の有無によらず `--` の後ろも含めてすべての引数を調べるようにした。長いオプションの省略形と、つなげた短いオプションも拒む。拒む文に、`-` で始まるパスとパターンの書き方を足した。
+- `cli:tests/src/git/git.test.ts`: 拒む形と、今までどおり通す読み取りを足した。
+- `cli:tests/src/git/agent-read-scope.integration.test.ts`: 入力の 3 つの形と、下の調査で見つけた 2 つの形を `specdojo git` に渡し、ファイルができずスクリプトも起動しないことを、`-C` の有無の両方で確かめる。同じ形が人の環境では今までどおり効くことも確かめる。
+- `cli:tests/src/git/agent-output-survey.integration.test.ts`（新規）: 多くの書き方を実際の Git に渡し、効いたものを判定がすべて拒むことを確かめる。
+- `cli:docs/ja/specdojo/references/command-reference-orchestrator.md` と英語版: 拒む形の説明を足し、英語版の `source_hash` を更新した。どちらも `status` は `draft` のまま。
+
+### 5.2. 抜け道の調査
+
+`--` を値にできるオプションのうち、後ろの `--output` か `--open-files-in-pager` が実際に効いたものは次のとおり。直した後の判定は、効いた書き方をすべて拒んだ。
+
+| コマンド            | `--` を値にすると効いたオプション                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------------- |
+| `grep`              | `-e`・`-f`                                                                                      |
+| `diff --no-index`   | `-S`・`-G`・`-O`・`-I`・`--src-prefix`・`--word-diff-regex`・`--anchored`・`--skip-to` など     |
+| `range-diff`        | 上と同じ                                                                                        |
+| `shortlog`          | `-S`・`-G`・`-O`・`-I`・`--author`・`--grep`・`--since`・`--encoding` など                      |
+| `blame`・`annotate` | `-S`・`-G`・`-O`・`-I`・`-L`・`--author`・`--grep`・`--since`・`--ignore-revs-file`（後者）など |
+| `log`・`show`       | `-L`。`-S`・`-G` は、入力のとおり効かない                                                       |
+
+`--` を値にしない抜け道も 2 つあった。
+
+- `blame -- <file> --output=<file>`: Git が後ろの引数を `--` の前へ移すため、ファイルが作られた。`-C` を付けたときの前の判定でも見落としていた。
+- `grep -5O<script>`・`grep -in5O<script>`: 数字とつなげた `-O` を見落とし、スクリプトが起動した。
+
+`--output` の省略形（`--outpu` など）は、試した Git ではどのコマンドも受け付けなかったが、版で変わりうるため拒む。
+
+### 5.3. 選んだ理由
+
+- `--` が区切りかどうかを見分ける案は採らなかった。コマンドごとに違い、`blame` のように区切りの後ろが効くものもあるため。
+- その代わり、`diff HEAD -- --output=x` のように、パスやパターンがこれらのオプションと同じ形のときも拒む。パスは `./--output=x` と書けば読める。
+- `grep -eTODO` は、`-e` の後ろが値なので通すようにした。今までは `O` を含むだけで誤って拒んでいた。
+
+### 5.4. 検証
+
+- `tests/src/git/` の関係する 4 ファイル（164 件）、型検査、Prettier が通った。
+- 調査に使った `tmp/c17r/probe.mjs` が task の worktree に残っている。agent の環境では削除に承認が要るため消せなかった。`tmp/` は commit の対象外で、中身は動かしていない。
+
+### 5.5. 残課題
+
+- Git の設定に書かれた外部のコマンド（外部 diff・textconv・pager など）の起動は、今までどおり止めない。コマンドリファレンスに書いてある範囲の外の扱いで、この項目では変えていない。
+- 保護された設定の変更は要らない。
+
+### 5.6. CHANGELOG に書く事項
+
+- 区分: 修正
+- 文案: executor・reporter の環境の `specdojo git` で、`--` をオプションの値にした書き方（`grep -e -- --open-files-in-pager=<command>`、`diff --no-index -S -- --output=<file>` など）、`blame -- <file> --output=<file>`、数字とつなげた `grep -5O<command>` が、ファイルへの出力と外部のコマンドの起動の禁止をすり抜けていたのを直しました。これらの指定は `--` の後ろでも拒みます。`-` で始まるパスは `./` を付けて書いてください。人とオーケストレーターの環境の動きは変わりません（PJR-C17R）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-b2pe-agent-product-worktree-git-read]]: この抜け道を見つけた項目
+- [[prj-0001:pjr-0etk-agent-cli-role-guard]]: agent の環境の判定を入れた項目
+- [[specdojo:command-reference-orchestrator]]: `specdojo git` の説明

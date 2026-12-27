@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9zyh-protected-config-scan-speed
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T19:10:22Z"
   due_on: null
+  completed_at: "2026-12-27T19:56:34Z"
+  conclusion: 起動の前から除外されている最上位のフォルダを、下の階層の設定の走査から外した。ほかの作業の書き込みによる誤った停止も防ぐ。共有のフォルダにある本体の作業ツリーでは、docs の分で 1 回 6〜10 秒が残る
   derived_from:
     - PJR-QMYP
   commit_type: fix
@@ -104,6 +106,12 @@ specdojo:
 - 本体の作業ツリーでは、検査の対象の指定（`**/*.md` など）が ignore 済みの最上位のフォルダを含むと、agent がそこに置いた設定を検査の道具が読みうる。道具ごとの対象は判定できないため、対象に含めないようガイドに書いた。
 - 起動の時に無かった ignore 済みのフォルダを、実行の間にほかの作業が作って設定を置くと、今までどおり止まる。
 - 計測に使った一時のファイルが、この run の作業ツリーの `tmp/`（`cli` に 4 件、`project` に 1 件）に残る。削除の承認を得られなかった。ignore 済みで commit には入らない。
+
+### 5.6. 本体の作業ツリーでの測定（オーケストレーター、2026-12-28）
+
+- この環境の本体の作業ツリーは、ホストと共有するフォルダにあり、フォルダを 1 つ読むのに約 0.35 ミリ秒かかる。run の作業ツリーは別のディスクにあり、確認は約 0.2 秒で済む。
+- 直しの後も、本体の作業ツリーでは 1 回 6〜10 秒（最初の 1 回は 33 秒）かかる。`tmp/`（約 9 秒分）と `.vitepress/`（約 1.7 秒分）は省けている。残りは `docs/` の約 1 万 4 千個のフォルダ（主に `execution/`）で、守る対象のため省かない。
+- run は既定で作業ツリーを使うため、影響は in-place と試しの実行に限られる。
 
 ## 6. 関連ドキュメント
 

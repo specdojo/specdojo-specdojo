@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xapv-global-config-compare-vscode-reconnect
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T15:25:56Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-27T00:23:36Z"
+  conclusion: VS Code のつなぎ直しによる認証の設定の変化だけを、走行中の run の検査から外した
   derived_from:
     - PJR-CMAN
 ---

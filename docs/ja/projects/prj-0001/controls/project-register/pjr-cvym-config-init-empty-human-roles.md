@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cvym-config-init-empty-human-roles
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T14:02:23Z"
+  completed_at: "2026-12-27T16:37:07Z"
+  conclusion: init が pm-roles.yaml に標準の 8 ロールを書き、最初の人に 8 ロールをすべて割り当てるようにした
   commit_type: fix
   commit_scope: init
 ---

@@ -30,6 +30,7 @@ LP と README の Dev Container の手順どおりに進めると、devcontainer
 - 差分は .devcontainer/devcontainer.json の worktrees の volume の target と、.devcontainer/post-create.sh の `WORKTREE_DIR` の 2 か所。どちらも ../worktrees から ../`<repo>-worktrees` に変わる
 - 見込みの原因: init は project があるときだけ `worktree_base` を devcontainer の生成へ渡す（cli の src/init/init.ts の 1322 行付近）。無いときは ../worktrees になる。後で作る project の `worktree_base` は defaultWorktreeBase で ../`<repo>-worktrees` になる
 - コンテナの作成と exec run は試していない。volume から外れて速度が落ちることは、設定の差からの見込み
+- 仕分け（2026-12-27、specdojo-orchestrator）: 理由: 0.22.0 の公開前に直す。原因を確かめ、範囲を対応方針に書いた
 
 ## 3. 影響範囲
 

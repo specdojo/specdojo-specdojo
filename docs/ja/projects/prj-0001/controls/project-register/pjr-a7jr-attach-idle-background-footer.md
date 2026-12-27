@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a7jr-attach-idle-background-footer
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:56:32Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T14:09:24Z"
+  conclusion: 裏の処理が動いている間も、待ち受けなら通知が入るようにした。0.22.0 の実機で、exec run の実行中に依頼の通知が届いた
   commit_type: fix
   commit_scope: orchestrator
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vdet-push-range-preview-command
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T01:05:25Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-27T01:42:43Z"
+  conclusion: 送信せずに範囲だけを示す specdojo push-range を足した。本文と設定の雛形の案は、承認の後に反映する
 ---
 
 # PJR-VDET 送信の範囲の確認だけなら、許可を聞かれないようにする

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -53,16 +53,48 @@ agent の環境で -C を一律に拒むため、プロダクトの履歴や差�
 
 ## 4. 作業内容
 
-| No  | 作業                                 | 担当 | 状態 | メモ |
-| --- | ------------------------------------ | ---- | ---- | ---- |
-| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | open |      |
-| 2   | 直してテストを足す                   | DEV  | open |      |
-| 3   | 検証し、対応結果にまとめる           | DEV  | open |      |
+| No  | 作業                                 | 担当 | 状態 | メモ                                             |
+| --- | ------------------------------------ | ---- | ---- | ------------------------------------------------ |
+| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | done | `agentGitRefusal` が `-C` を一律に拒むことを確認 |
+| 2   | 直してテストを足す                   | DEV  | done | 実際の Git と worktree を作る統合テストを含む    |
+| 3   | 検証し、対応結果にまとめる           | DEV  | done | 全件のテストと lint は親の検証で確かめる         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:src/git/agent-read-scope.ts`（新規）: `-C` の先を読めるかを決める。実体のパスから `.git` を上へたどり、共通の Git ディレクトリが、プロジェクトリポジトリか対象 project の `repos` と同じかを比べる。Git は起動しない。
+- `cli:src/git/git.ts`: 読み取りのコマンドに限って `-C` を 1 つだけ通し、確かめた実体のパスで Git を起動する。拒む文に、読める範囲（場所で拒むときはリポジトリ名とパスも）を書く。
+- `cli:src/shared/specdojo-config.ts`: `.env` を読まずに、手元の設定を重ねた設定を返す `readConfigWithLocal` を足した。
+- `cli:src/exec/task-repos.ts`: agent に渡す案内に、`-C` での読み方と、ほかの作業ツリーの commit していない内容を根拠にしないことを書いた。
+- `cli:tests/src/git/agent-read-scope.integration.test.ts`（新規）、`cli:tests/src/git/git.test.ts`、`cli:tests/src/exec/task-repos.test.ts`: 通す場合と拒む場合、案内の文を確かめる。
+- `cli:docs/ja/specdojo/references/command-reference-orchestrator.md` と英語版: 「git」の節を新しい範囲に合わせ、英語版の `source_hash` を更新した。どちらも `status` は `draft` で、確定済みの文書は変えていない。
+
+### 5.2. 選んだ理由
+
+- 対象 project は、runner がすべての agent に渡す `SPECDOJO_EXECUTION_PATH` から決める。作業の場所に左右されず、`--worktree` を付けない実行でも渡るため。`SPECDOJO_REPO_PROJECT` は、プロダクトの worktree が無い実行では渡らない。実行中の project と違う `--project` は、範囲を広げないよう拒む。
+- `-C` を付けた読み取りは、`blame` のように人が使うとロックを取るコマンドでもロックを取らない。書き込みを先に拒んでおり、プロダクトの作業ツリーからはロックの置き場を決められないため。
+- `.git` だけを宣言済みのリポジトリへ向けた場所は、Git に登録された作業ツリーでないため拒む。
+- `git grep --open=<command>` のような省略形でも pager を起動できたため、`-C` の有無によらず拒むようにした。読み取りの動きは変わらない。
+
+### 5.3. 検証
+
+- 変えた範囲のテスト（`tests/src/git/`、`task-repos`、`local-config`）、型検査、Prettier、markdownlint が通った。
+- 実際に runner が起動した agent から新しい `-C` を使う確認は、sandbox の承認が要るためしていない。CLI を子プロセスで起動する統合テストで代えた。
+
+### 5.4. 残課題
+
+- `-C` の無い呼び出しでは、`git diff -S -- --output=<file>` のように `--` をオプションの値にすると、出力の拒否をすり抜ける。`-C` 付きでは拒むようにしたが、`-C` の無い読み取りの動きを変えない条件のため、そちらは残した。直すかどうかの判断が要る。
+- `--worktree` を付けない実行には、プロダクトの場所を伝える案内の文がもともと無い。`-C` は使えるが、読み方は案内されない。
+- 保護された設定の変更は要らない。配布の `settings.edit.json` は `npx specdojo` を許している。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: 変更
+- 文案: executor・reporter の環境の `specdojo git -- -C <path>` が、プロジェクトリポジトリと、対象 project の `repos` に宣言したリポジトリのすべての作業ツリーを読めるようにしました。今までは `-C` を一律に拒んでいました。読み取りのコマンドに限り、`external_projects` の作業ツリーと宣言していないリポジトリは拒みます。あわせて、`git grep` の `--open-files-in-pager` を省略形で書いた場合も拒むようにしました（PJR-B2PE）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-cman-unreleased-code-review]]: この項目の元になった指摘
+- [[prj-0001:pjr-0etk-agent-cli-role-guard]]: `-C` を一律に拒む動きを入れた項目
+- [[specdojo:command-reference-orchestrator]]: `specdojo git` の説明

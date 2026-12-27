@@ -43,7 +43,7 @@ specdojo:
 
 ## 5. 注意点
 
-- 最初にすること: 登録簿の変化の通知が届くかを確かめる。届けば PJR-A7JR に結果を書いて close し、PJR-D8Y0 の作業 3 を done にして close する。届かなければ、`specdojo orchestrator attach status` の `last_injected_at` と状態を PJR-A7JR に書く。
+- 最初にすること: 登録簿の変化の通知が届くかを確かめる。届けば PJR-A7JR に結果を書いて close し、PJR-D8Y0 の作業 3 を done にして close する。届かなければ、`.git/specdojo/orchestrator-attach/prj-0001.json` の `last_injected_at` と状態を PJR-A7JR に書く。
 - 起票しただけで始めていないもの: PJR-C1GB（再採番の途中の失敗）と PJR-RA2X（skill のガイドの会話の例）。着手は indie に確かめる。
 - PJR-6XYD は indie の一読待ち。計画の「v0.20.0 の公開日は未定」が古く、2026-12-24 に直す必要がある。
 - GitHub の cli `develop`（`9d3f6bb5`）の `ci` は、引き継ぎの時点で実行中。`Onboarding` は合格した。

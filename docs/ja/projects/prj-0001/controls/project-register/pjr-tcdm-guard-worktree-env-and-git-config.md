@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-tcdm-guard-worktree-env-and-git-config
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T18:10:15Z"
   due_on: null
+  completed_at: "2026-12-27T19:45:06Z"
+  conclusion: 環境変数のファイルから、Git・Node・npm・シェルなどが起動する物を選ぶ名前を取り込まないようにし、SpecDojo が流す Git で core.fsmonitor を切った
   derived_from:
     - PJR-4XW9
   depends_on:

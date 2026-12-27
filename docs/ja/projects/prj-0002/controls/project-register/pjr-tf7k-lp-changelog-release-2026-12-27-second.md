@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-tf7k-lp-changelog-release-2026-12-27-second
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-12-27T14:32:55Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-27T14:35:49Z"
+  conclusion: "PR #12 で公開した 2 件を、LP の CHANGELOG の 2026-12-27 の節へ足した"
   derived_from:
     - PJR-8JET
     - PJR-TNN6

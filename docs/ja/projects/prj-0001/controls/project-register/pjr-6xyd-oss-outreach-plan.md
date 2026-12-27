@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-6xyd-oss-outreach-plan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: PO
   registered_at: "2026-11-23T13:11:16Z"
+  completed_at: "2026-12-27T15:12:50Z"
+  conclusion: v0.20.0 公開後の普及の計画を確定した。公開日を起点に、対象・事例・届け方・時期・指標を定めた
   derived_from:
     - PJR-Y5RD
   commit_type: docs

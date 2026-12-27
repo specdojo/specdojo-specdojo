@@ -2,11 +2,11 @@
 specdojo:
   id: prj-0001:pm-oss-outreach-plan
   type: project
-  status: draft
+  status: ready
   rulebook: none
 ---
 
-# v0.20.0 公開に向けた普及の計画
+# v0.20.0 公開後の普及の計画
 
 ## 1. 目的と前提
 

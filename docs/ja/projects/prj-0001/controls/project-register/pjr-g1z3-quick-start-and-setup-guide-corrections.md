@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -49,16 +49,45 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | open | -    |
-| 2   | 直してテストを足す                     | DEV  | open | -    |
-| 3   | 対応結果にまとめる                     | DEV  | open | -    |
+| No  | 作業                                   | 担当 | 状態 | メモ                                                              |
+| --- | -------------------------------------- | ---- | ---- | ----------------------------------------------------------------- |
+| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | done | 採点の指摘を、CLI の実装・ヘルプ・`project list` の出力と照合した |
+| 2   | 直してテストを足す                     | DEV  | done | 文書だけの変更のため、テストは足していない                        |
+| 3   | 対応結果にまとめる                     | DEV  | done | -                                                                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件に挙がった指摘はすべて妥当と判断し、日本語版と英語版の両方を直した。誤りとして直さなかった指摘は無い。挙がっていない指摘（章の移動や言い直しなど）は直していない。
+
+### 5.1. クイックスタート
+
+- strategy の生成: `--force` は既存の strategy を書き換える。`exec run` と close の間にあった生成のコマンドを別のコードブロックへ分け、自分で流すのは agent に任せない場合だけと書いた。
+- commit の時点: epic と子 todo の起票・close に `--commit` を付けた。個票に書いた完了条件は、`exec run` の前に commit する手順を足した。`--commit` 付きの close は、個票に未 commit の変更があると止まる（`src/register/register.ts` で確認）。
+- schedule の生成: 案内を `build --only schedule` にそろえた。`--track` と `--force` を受け付けることをヘルプで確かめた。
+- `project list`: 出力は project ID と schedule・execution のパスだけで、repos は出ない。コメントを出力に合わせた。
+- cron の例: 毎日の朝 9 時（`0 9 * * *`）に直した。
+- 失敗・待機で止まったとき: exec運用ガイドの「中断・訂正・再実行」と「register実行の再開」への参照を足した。
+
+### 5.2. 環境の準備ガイド
+
+- CLI の表に Copilot と Antigravity を足した。導入とログインの方法は、公式の文書で 2026-12-28 に確かめた。実機では導入していない。
+- Dev Container で自動で入る CLI を列挙し、Copilot は手で入れること、volume が無く作り直すとやり直しになることを書いた（`src/devcontainer/scaffold.ts` で確認）。
+- 読む順番を冒頭と「環境を選ぶ」に書き、共通の章の途中に Dev Container の章へ進んで戻る案内を足した。
+- Windows のホストの WSL は推奨とし、必須なのは端末からコンテナの tmux に入るスクリプトを使う場合だけと書いた。Git Bash のホストは、ホストで動く `initializeCommand` が `cmd.exe` に対応することを実装で確かめただけで、実機では通していない。
+- 「ID の短縮」を、短い track 名を使うことと、28 文字を超える新しいタスク ID の自動の短縮の説明に置き換えた。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: 不具合修正
+- 文案: クイックスタートと環境の準備ガイドの、手順の誤りと抜けを直しました。クイックスタートでは、agent が作った strategy を上書きしうるコマンドの並びを分け、起票・close・個票の記入を commit する時点と、実行が止まったときの参照先を足しました。環境の準備ガイドでは、Copilot と Antigravity の CLI の導入、Dev Container を使うときに読む順番、Windows で WSL が要る条件を書きました（PJR-G1Z3）。
+
+### 5.4. 残課題
+
+- 「Schedule を生成する」で作られる `sch-track-launch.yaml` を commit する時点は、今回の指摘に無いため書いていない。要るかは別に判断する。
+- ほかのガイド（Schedule設計ガイドなど）には `schedule build` の案内が残る。今回の対象外とした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:quick-start-guide|Quick Start ガイド]]
+- [[specdojo:environment-setup-guide|環境の準備ガイド]]
+- [[specdojo:exec-operation-guide|exec運用ガイド]]

@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T14:02:30Z"
-  block_reason: "executor reported incomplete: `config init --name` の値は、設定ではなく人の名簿（`members_path`）の `title` に入ることを `cli:src/init/init.ts` で確認した。`cli` のクイックスタート（日英）の同じ誤りを直し、個票の対応結果に skill の差分案と CHANGELOG の文案を書いた。配布する s…"
   commit_type: fix
   commit_scope: skill
 ---

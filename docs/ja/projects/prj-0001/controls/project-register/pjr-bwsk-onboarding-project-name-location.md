@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: easy
   owner: DEV
@@ -55,8 +55,29 @@ specdojo-onboarding の skill は、名前を .specdojo/specdojo.config.json の
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+`config init --name` の値は、人の名簿（設定の `members_path` のファイル）の `title` に `<name> メンバー名簿`（英語は `<name> Human Member Roster`）の形で入り、設定には入らない（`cli:src/init/init.ts`、`cli:src/init/messages/`）。
+
+- `cli:docs/ja/specdojo/guides/quick-start-guide.md` と英語版の同じ誤り（対話例と、名前の変え方の説明）を直した。
+- README（`cli`・`vscode`）・ほかのガイド・リファレンスは、`name`・「名前」などの語で検索し、同じ誤りは見つからなかった。
+- 再発防止の案: 案内に保存先を書くときは、生成する実装で確かめる。
+- 再開の指示（2026-12-27）により、今回の範囲はクイックスタートの日英の直しと skill の差分案の記載までとする。skill の反映は indie の承認後にオーケストレーターが行い、最初の完了条件はそのときに確かめる。
+
+### 5.1. 未反映の skill の差分案
+
+skill の正本 `cli:.agents/skills/specdojo-onboarding/SKILL.md` は保護された設定のため未反映。写しの `cli:templates/agent-skills/` も直していない。差分を indie に見せて承認を得た後、正本の「段階 0: project を作る」の手順 1 を次のように置き換え、`cli` で `npm run orchestrator:sync` を流して写しを作り直す。
+
+```diff
+- 名前は `.specdojo/specdojo.config.json` の `name` で変えられること。
++ 名前は人の名簿（設定の `members_path` のファイル）の `title` に入り、そこを書き換えて変えられること。
+```
+
+### 5.2. CHANGELOG に書く事項
+
+- 区分: 修正
+- 文案: `specdojo-onboarding` の skill とクイックスタートが、project の名前を設定の `name` で変えられると案内していたのを直しました。名前は人の名簿の `title` に入ります。skill を取り込むには `npx specdojo update --files-only` で差分を確かめてください（PJR-BWSK）。
+
+skill の差分案を反映しない場合は、文案から skill と `update` の記述を外す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:quick-start-guide]]

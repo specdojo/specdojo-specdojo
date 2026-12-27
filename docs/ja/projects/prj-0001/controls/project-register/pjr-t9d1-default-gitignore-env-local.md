@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-t9d1-default-gitignore-env-local
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-27T15:10:21Z"
+  completed_at: "2026-12-27T18:22:31Z"
+  conclusion: config init と init が .gitignore に、秘密情報と agent の手元の設定の除外も足すようにした。利用者が前から書いた行の効き方は変わらない
 ---
 
 # PJR-T9D1 config init が作る .gitignore に、秘密情報と手元の設定（.env.local・.claude/settings.local.json など）の除外が入っていない

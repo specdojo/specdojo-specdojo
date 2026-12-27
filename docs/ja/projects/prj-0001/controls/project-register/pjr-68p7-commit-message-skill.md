@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-68p7-commit-message-skill
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T04:32:22Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T06:40:23Z"
+  conclusion: commit メッセージの書き方を skill specdojo-commit-message にまとめ、ほかの文書と指示文を参照に置き換えた
   depends_on:
     - PJR-5VSS
   commit_type: feat

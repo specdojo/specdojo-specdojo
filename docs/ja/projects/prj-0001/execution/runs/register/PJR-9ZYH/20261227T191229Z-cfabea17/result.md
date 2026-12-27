@@ -4,35 +4,31 @@ specdojo:
   type: exec-result
   task_id: PJR-9ZYH
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-9ZYH/20261227T191229Z-cfabea17/plan.md
   started_at: "2026-12-27T19:12:46.336Z"
-  completed_at: "2026-12-27T19:38:04.605Z"
+  completed_at: "2026-12-27T19:52:02.359Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- agent の起動前後の保護の確認について、本体の作業ツリーに限り、起動の前から ignore 済みで追跡するファイルを含まない最上位のディレクトリを走査から外す変更を行った。下の階層の ignore 済みのディレクトリと `docs` は外さず、linked worktree と git で判定できないときは今までどおりすべて探す。
-- 今回の試行では、親の検証で落ちた既存のテスト 1 件を、スナップショットの新しい形（`files`）に合わせて直した。同じ使い方がほかのテストと実装に残っていないことは、検索で確かめた。
-- runner の検証では、cli の `typecheck`・`test:unit`（関連テストのみ）と lint 系が passed だった。一方、cli の `test:integration`（関連テストのみ）は failed（exit 1）だった。どのテストが落ちたかは、要約からは分からない。
+- 親の検証で落ちた既存のテスト 1 件を、保護の確認のスナップショットの新しい形（`files`）に合わせた。同じ使い方がほかのテストと実装に残っていないことを検索で確かめた。型検査とテストは executor では流しておらず、親の検証で確かめる。ほかの変更は前回のまま。
 
 ## 2. 変更ファイル
 
-- `cli:docs/en/specdojo/guides/exec-config-guide.md`: 日本語版の実行の設定ガイドに合わせ、英語版にも探さない範囲と注意を追記した。
-- `cli:docs/ja/product/040-system-design/sysd-cross-cutting-policy.md`: システム設計横断ルールに、保護の確認で探さない範囲と、検査の対象に関する注意を追記した。
-- `cli:docs/ja/specdojo/guides/exec-config-guide.md`: 保護の確認で探さない範囲と、検査の対象に ignore 済みの最上位のフォルダを含めない注意を追記した。
-- `cli:src/exec/agent-protected-config.ts`: 本体の作業ツリーでは、起動の前から ignore 済みで追跡するファイルを含まない最上位のディレクトリを、保護の確認の走査から外すようにした。`docs` は外さない。外す場所は起動の前に決めて比較の記録に持たせ、終了後も同じものを使う。このため agent が `.gitignore` を変えても、外す範囲は広がらない。
-- `cli:tests/src/exec/agent-protected-config.test.ts`: 保護の確認の変更に対応するテストの変更。今回の試行では、`before.has(...)` を使っていた既存のテストを、スナップショットの新しい形（`files`）に合わせて直した。
+- `cli:docs/en/specdojo/guides/exec-config-guide.md`: 変更
+- `cli:docs/ja/product/040-system-design/sysd-cross-cutting-policy.md`: 変更
+- `cli:docs/ja/specdojo/guides/exec-config-guide.md`: 変更
+- `cli:src/exec/agent-protected-config.ts`: 変更
+- `cli:tests/src/exec/agent-protected-config.test.ts`: 変更
 
 ## 3. 申し送り
 
-- cli の `npm run test:integration` が親の検証で failed（exit 1）になっている。`docs/ja/projects/prj-0001/execution/runs/register/PJR-9ZYH/20261227T191229Z-cfabea17/parent-validation-attempt-1-cli_test-integration.log` で落ちたテストを確かめ、今回の変更が原因かを切り分ける必要がある。
 - 本体の作業ツリーで確認の時間を測り、効果を確かめる（オーケストレーター）。一時のリポジトリでは、外さずに走査しても約 50 ミリ秒で、個票の入力にある約 6 秒は再現していない。
 - 本体の作業ツリーでは、検査の対象の指定（`**/*.md` など）が ignore 済みの最上位のフォルダを含むと、agent がそこに置いた設定を検査の道具が読みうる。対象に含めないよう実行の設定ガイドに書いた。run の作業ツリーでは範囲を変えていない。
 - 起動の時に無かった ignore 済みのフォルダを、実行の間にほかの作業が作って設定を置くと、今までどおり止まる。
@@ -43,4 +39,21 @@ specdojo:
 
 ## 4. 進め方
 
-保護の確認で外す対象は、本体の作業ツリーの、起動の前から ignore 済みで追跡するファイルを含まない最上位のディレクトリに限った。下の階層の ignore 済みのディレクトリ（`docs/**/generated/` など）と `docs` は、検査の道具やコマンドが読むため対象から外していない。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-9ZYH` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                           | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | ------------------------------------- | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-9ZYH` | `cli`      | `feature/next-0230` | `feature/protected-config-scan-speed` | merged    | not applicable | `3f1195ab7e3ab25ee13c224fab391b5b78c29b97` | 2026-12-27T19:52:32.879Z |
+| `prj-0001:PJR-9ZYH` | `vscode`   | `develop`           | `feature/protected-config-scan-speed` | unchanged | not applicable | not applicable (no changes)                | 2026-12-27T19:52:32.879Z |
+
+<!-- markdownlint-enable MD013 -->

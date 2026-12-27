@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-n12p-audit-0220-changes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-27T06:29:00Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T07:10:18Z"
+  conclusion: 統合と取り込みの変更に、公開を止める問題は無かった。公開の前に直す指摘 2 件と後でよい指摘 4 件を PJR-SQKP で直す
 ---
 
 # PJR-N12P 0.22.0 の公開の前に、12/27 のコードの変更を監査する

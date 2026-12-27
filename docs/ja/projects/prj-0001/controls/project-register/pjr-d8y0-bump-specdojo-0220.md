@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-d8y0-bump-specdojo-0220
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T11:39:24Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-27T14:09:53Z"
+  conclusion: specdojo を 0.22.0、docs-site を 0.13.2 に上げ、配布の写しと指示文を合わせた
   derived_from:
     - PJR-D0KX
 ---

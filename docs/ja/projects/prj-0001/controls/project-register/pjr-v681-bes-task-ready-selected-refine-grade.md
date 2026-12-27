@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-v681-bes-task-ready-selected-refine-grade
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: sol-executor
   registered_at: "2026-11-11T11:57:32Z"
+  completed_at: "2026-12-27T10:47:47Z"
+  conclusion: 採点の指摘を直し、grade で pass になった（90 点）
   derived_from:
     - PJR-2GD6
     - PJR-T88P

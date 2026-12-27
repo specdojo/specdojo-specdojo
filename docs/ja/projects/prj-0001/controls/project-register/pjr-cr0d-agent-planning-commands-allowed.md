@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -38,16 +38,39 @@ agent の環境でコマンドを拒む変更で、catalog と strategy の計�
 
 ## 4. 作業内容
 
-| No  | 作業                                 | 担当 | 状態 | メモ |
-| --- | ------------------------------------ | ---- | ---- | ---- |
-| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | open |      |
-| 2   | 直してテストを足す                   | DEV  | open |      |
-| 3   | 検証し、対応結果にまとめる           | DEV  | open |      |
+| No  | 作業                                 | 担当 | 状態 | メモ                                             |
+| --- | ------------------------------------ | ---- | ---- | ------------------------------------------------ |
+| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | done | 許可一覧に 5 つのコマンドが無いことを確かめた    |
+| 2   | 直してテストを足す                   | DEV  | done | 許可一覧・plan の文・日英のリファレンスを直した  |
+| 3   | 検証し、対応結果にまとめる           | DEV  | done | 変えた範囲のテストは成功。全件は親の検証に任せる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:src/shared/agent-role.ts`: 承認された 5 つのコマンドだけを許可一覧に足した。どれにも今は `--commit` が無いが、後から足されても拒むよう `forbid` を付けた。
+- `cli:src/shared/messages/ja.ts`・`en.ts`: review の plan に出る「採点し直すコマンド」（`grade run`）に、人かオーケストレーターが流すことを書いた。
+- `cli:docs/ja/specdojo/references/command-reference-orchestrator.md` と英語版: 通すコマンドの一覧と説明に 5 つを足し、英語版の翻訳元のハッシュを更新した。
+- `cli:tests/src/commands/agent-role-guard.test.ts`: 次の 3 点を固定した。
+  - 5 つのコマンドが通り、`--commit` の付いた形は拒まれる。
+  - 日英の plan の雛形と差し込む文にある `specdojo` のコマンドが、人が流すものを除いてすべて通る。
+  - 日英のリファレンスの一覧が、許可一覧と一致する。
+
+### 5.2. 判断
+
+- plan の文には、agent の環境で拒まれるコマンドが 4 つ残る。context の担当者（人）が流す `exec claim`・`exec complete`・`deliverable scaffold` と、採点し直しの `grade run` である。承認の範囲は 5 つのコマンドなので許可は広げず、テストに例外として文の ID ごとに並べた。例外に無いコマンドが plan の文に増えると、テストが失敗する。
+
+### 5.3. 検証
+
+- 変えた範囲のテスト（4 ファイル、141 件）が成功した。型検査・lint・全件のテストは親の検証で確かめる。
+- 計画の todo を実際の agent に流す確認と、実物の CLI に agent の目印を付けて 5 つを起動する確認はしていない（executor の環境では、CLI のソースからの起動に承認が要るため）。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 変更（`[Unreleased]` の PJR-0ETK の項に足す）
+- 文案: 計画の todo（`catalog-planning`・`strategy-planning`）の plan が使う `catalog plan prompt`・`catalog plan scaffold`・`catalog scaffold`・`schedule strategy generate`・`schedule build` は、agent の環境でも通します（PJR-CR0D）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-e0zp-unreleased-docs-review]]: 指摘の元
+- [[specdojo:command-reference-orchestrator]]: 通すコマンドの一覧

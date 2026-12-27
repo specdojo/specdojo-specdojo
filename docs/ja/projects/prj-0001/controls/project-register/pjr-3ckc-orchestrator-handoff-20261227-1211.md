@@ -54,4 +54,4 @@ specdojo:
 
 - [[prj-0001:pjr-d8y0-bump-specdojo-0220]]
 - [[prj-0001:pjr-a7jr-attach-idle-background-footer]]
-- [[prj-0001:pjr-d0kx-release-0220]]
+- [[prj-0001:pjr-d0kx-release-0-22-0]]

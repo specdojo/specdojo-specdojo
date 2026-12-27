@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vmsf-agent-git-read-outside-files
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T16:55:10Z"
   due_on: null
+  completed_at: "2026-12-27T18:26:56Z"
+  conclusion: agent の specdojo git で、作業ツリーの外のファイルを読む指定を拒むようにした。素の git の許可は PJR-MFZX で扱う
   derived_from:
     - PJR-W3MW
   commit_type: fix

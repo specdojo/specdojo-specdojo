@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zxbd-grade-size-metric-subject-chapters
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T20:38:56Z"
   due_on: null
+  completed_at: "2026-12-27T23:18:00Z"
+  conclusion: 採点の大きさの指標が、ガイド・リファレンス・標準で、検証を主題にした章を文書の運用の章と数えないようにした
   commit_type: fix
   commit_scope: grade
 ---

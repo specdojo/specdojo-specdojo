@@ -9,10 +9,10 @@ description: パッケージ specdojo（prj-0001）の新しい版を公開す�
 
 ## 前提
 
-- 作業の場所を分ける。版の更新・CHANGELOG・`npm ci`・`npm run check:release`・`npm pack`・`tools/release/publish.mjs` は隣の `specdojo-cli`（統合ブランチ `develop`）で流す。リリースの todo の起票・close と記帳はこの `specdojo-specdojo` で流す。
-- `specdojo-cli` の `develop` を送るときは、`specdojo-specdojo` から `npx specdojo guarded-push --project prj-0001 --repo cli --dry-run` で範囲を示し、承認を得てから送る。
+- 作業の場所を分ける。版の更新・CHANGELOG・`npm ci`・`npm run check:release`・`npm pack`・`tools/release/publish.mjs` は隣の `specdojo-cli` で流す。公開の準備を始めるときに `develop` から `release/<版>` を切り、公開の前の直し・版の更新・CHANGELOG はそこへ入れる。パッチは `main` から切る `hotfix/<版>` で同じ手順を流す（使い分けは Git ブランチ運用標準の「マイナーとパッチのリリースのブランチ」）。`develop` の変更を止められるときは、`develop` から出してもよい。0.22.0 以前の `npx specdojo` は `release/<版>` の送信を断るため、0.23.0 を入れるまでは `node ../specdojo-cli/dist/specdojo.js` で流す。リリースの todo の起票・close と記帳はこの `specdojo-specdojo` で流す。
+- `specdojo-cli` の `develop` か `release/<版>` を送るときは、`specdojo-specdojo` から `npx specdojo push-range --project prj-0001 --repo cli --branch <ブランチ>` で範囲を示し、承認を得てから送る。
 - 書き込みを伴う git 操作は `npx specdojo git --project prj-0001 -- <git の引数>` で流す。
-- `package.json`・`package-lock.json` は保護された設定のため、版の更新は agent の run に渡さず、オーケストレーターが feature ブランチで行う。
+- `package.json`・`package-lock.json` は保護された設定のため、版の更新は agent の run に渡さず、オーケストレーターが `release/<版>` で行う。
 - PR の作成と merge、タグの push、npm の公開の承認は利用者が行う。オーケストレーターが feature ブランチを送るときは、`npx specdojo guarded-push --project prj-0001 --dry-run` で範囲を示し、承認を得てから送る。
 
 ## 手順
@@ -24,18 +24,18 @@ PJR-EPQ3 以降は、各項目が `CHANGELOG.md` を書かず、個票の対応�
 3. 各対象の個票の対応結果から、見出しの文言「CHANGELOG に書く事項」（連番付きで `### <n>.<m>. CHANGELOG に書く事項` のように書かれている）を探して集め、区分（追加・変更・不具合修正など）と行の文案を、CHANGELOG の `## [<版>] - <日付>` の節へまとめる。『なし』の項目は外す。`## [Unreleased]` に書かれていた行（旧方）もここへ取り込み、取り込んだ分は `## [Unreleased]` から消す。移行が要る版では、リリースノートと CHANGELOG の版の節の冒頭に上げ方を書く（0.18.x から上げるときは `npx @specdojo/update` を流す、など）。
 4. 漏れを確かめる。手順 2 の範囲について、register event の `close` 件数と集めた個票の件数を照合し、未確認の項目が残っていないかを確かめる。『なし』以外の文案がすべて手順 3 の節に取り込まれたことを確かめてから手順 5 へ進む。
 5. 「更新の修正要否の確認」の差分の判断を行い、結果をリリースの項目に書く。直しが要るときは、版を上げる前に項目を起票して直す。
-6. feature ブランチ（`feature/prj-0001/release-v<版>`）で `npm version <版> --no-git-tag-version --ignore-scripts` と、手順 3 の節を commit する。docs-lint・docs-site・update に変更があれば、その版も上げる（版を上げないと公開の対象に入らない）。
+6. `specdojo-cli` の `develop` から `release/<版>` を切り、そこで `npm version <版> --no-git-tag-version --ignore-scripts` と、手順 3 の節を commit する。docs-lint・docs-site・update に変更があれば、その版も上げる（版を上げないと公開の対象に入らない）。切った後に `develop` へ入れた変更は、次の版に入る。commit したら、手元の検査を待たずに範囲を示して送信の承認を伺い、GitHub の Windows と macOS の検査を並べて流す。0.22.0 では、手元の検査が全部通った後の送信で、Windows の失敗が見つかった。
 7. そのブランチで `npm ci`（`packages/*` も）をしてから `npm run check:release` を流す。`npm run check` と同じ検査を、静的な検査は並べて（11 段で、docs-site の型検査 `docs-site:typecheck` を含む）、`npm test` は並列 4 で流す（PJR-5RAY）。`npm test` が unit と integration の両方を流すため、`npm run test:integration` は重ねて流さない。`npm audit --omit=dev --audit-level=high` も流し、公開の workflow の関門で止まらないことを先に確かめる（運用メモの「依存とコードのセキュリティ検査」）。文書の公開前の確認が要る場合は `npm run docs:build` を流す。push の前に、隣のリポジトリも自分の設定も無い複製で、`.github/workflows/ci.yml` と同じ段を流す（下の「GitHub と同じ条件での検査」）。手元の作業ツリーだけで通るテストがあるためである。
 8. `npm pack` した tarball を空のリポジトリに入れ、`init` と、その版で変えた機能（lefthook、名簿の雛形など）、`register add` と `exec run --register` を確かめる。続けて「更新の修正要否の確認」の実際の更新を流す。WSL では「WSL の導入確認」に従う。
-9. feature ブランチを develop へ `--no-ff` で取り込み、PR の本文ファイル（例: `tmp/release-v<版>-pr.md`）を作って、`develop` の push（`npx specdojo guarded-push --project prj-0001 --dry-run` で範囲を示して承認後に送る）と、利用者向けの公開スクリプト実行コマンド（`node tools/release/publish.mjs --version <版> --phase merge --body <PR本文ファイル>` と、その後の `node tools/release/publish.mjs --version <版> --phase publish`。どちらも先に `--dry-run` で確認可）を利用者に渡す。
-10. 利用者が `develop` で、端末から次の 2 回に分けて流す。段ごとの確認は `--yes` で省略でき、途中で止まっても同じコマンドで再開できる。
+9. PR の本文ファイル（例: `tmp/release-v<版>-pr.md`）を作って、`release/<版>` の push（範囲を示して承認後に送る）と、利用者向けの公開スクリプト実行コマンド（`node tools/release/publish.mjs --version <版> --phase merge --body <PR本文ファイル>` と、その後の `node tools/release/publish.mjs --version <版> --phase publish`。どちらも先に `--dry-run` で確認可）を利用者に渡す。公開の前に見つかった不具合は `release/<版>` で直し、検査をやり直して送り直す。`develop` を `release/<版>` へ merge しない。
+10. 利用者が `release/<版>` で、端末から次の 2 回に分けて流す（`publish.mjs` は `--version` と同じ版の `release/<版>` を受け付ける）。段ごとの確認は `--yes` で省略でき、途中で止まっても同じコマンドで再開できる。
     - 前半 `node tools/release/publish.mjs --version <版> --phase merge --body <PR本文ファイル>`: PR 作成・必須 CI 待機（CodeQL 等の止めない扱いの確認を除く）・merge commit でのマージ・取り込んだ commit の `main` の検査の確認まで進む。タグは打たずに終わり、後半のコマンドを表示する。
     - 後半 `node tools/release/publish.mjs --version <版> --phase publish`: 版を上げた package（`@specdojo/update` を含む）の軽量タグ作成と push・公開 workflow の完了待機・npm の承認の起動まで進む。
     - `--phase` を省くと続けて最後まで進む。どの流し方でも、`main` の検査が失敗・取り消しのとき、または見つからないときは、タグを打たずに止まる。
 
     利用者は npm の login（していないときだけ）と 2FA の操作だけを行う。`@specdojo/update` が対象のときは先に承認し、`latest` に反映されてからほかの package の承認へ進むため、別にタグを打ったり待ったりしない。承認を起動できないときはスクリプトがコマンドを表示して反映を待つので、別の端末か npmjs.com で 2FA を通して承認する（2FA を迂回する token では 401 になる）。
 
-11. スクリプトは npm の `latest` 反映・`provenance`・GitHub Pages の deploy 完了までを確かめて終了する。続いて npm から入れた版での導入を確かめ、リリースの todo を `register close` で close する。あわせて、`specdojo-specdojo` の依存（`devDependencies` の `specdojo`）を新しい版に上げる todo を `register add` で起票する。
+11. スクリプトは npm の `latest` 反映・`provenance`・GitHub Pages の deploy 完了までを確かめて終了する。続いて npm から入れた版での導入を確かめ、リリースの todo を `register close` で close する。あわせて、`specdojo-specdojo` の依存（`devDependencies` の `specdojo`）を新しい版に上げる todo を `register add` で起票する。`specdojo-cli` では `main` を `develop` へ merge し、範囲を示して承認を得てから送る。`release/<版>` は、利用者が消す（`guarded-push` は削除を受け付けない）。
 
 ## 更新の修正要否の確認
 
@@ -59,7 +59,7 @@ PJR-EPQ3 以降は、各項目が `CHANGELOG.md` を書かず、個票の対応�
 - [ ] 計画に CHANGELOG の「移行の注意」が出て、版が上がる。
 - [ ] `npx specdojo update --files-only --apply-unmodified` の後に、新しく配るファイルが入っている。
 - [ ] 指示文と skill が参照する `.agents/skills/<name>/SKILL.md` が、すべて手元にある。
-- [ ] `npx specdojo orchestrator brief --project prj-0001 --format json` に `distributed-files` の注意が無い。
+- [ ] `npx specdojo orchestrator brief --project prj-0001 --format json` の `distributed-files` の注意が、手直ししたファイルの分だけになる（手直しが無ければ出ない）。
 - [ ] 上げる前に手直ししたファイルと消したファイルが、一括更新で上書きされたり戻ったりしない。
 
 ## GitHub と同じ条件での検査

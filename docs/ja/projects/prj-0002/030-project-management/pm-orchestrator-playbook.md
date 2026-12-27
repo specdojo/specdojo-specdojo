@@ -78,16 +78,20 @@ agent が書けない設定の範囲は、`.specdojo/claude/` の executor の�
 
 LP のリリースとは、specdojo-lp の `develop` を `main` へ取り込み、本番へ配置することである。prj-0001 と同じく、リリースごとに todo を起票し、`exec run --register` で流す（indie の決定、2026-11-29）。CHANGELOG の書き方と、`develop`・`main` の運用は specdojo-lp の README を正とし、ここでは繰り返さない。
 
-1. 公開する項目がすべて close されていることを確かめ、利用者が specdojo-lp の `develop` を push する。
+`develop` の push と、PR の作成・`main` へのマージは、オーケストレーターが利用者の承認を得て行う（indie の決定、2026-12-27）。配布された指示の「PR 作成は行わず利用者へ引き渡す」に対する、specdojo-lp だけの例外とする。承認は公開のたびに得て、前の公開の承認を使い回さない。
+
+1. 公開する項目がすべて close されていることを確かめ、specdojo-lp の `develop` を push する。`guarded-push --project prj-0002 --repo specdojo-lp --dry-run` で範囲を示し、承認を得てから送る。
    - 次へ進む条件: `origin/main..origin/develop` に、公開する変更だけがある。
-2. オーケストレーターが PR の本文を作り、PR を作るコマンドを利用者に渡す。利用者が PR を作り、`main` へ merge する。
-   - 次へ進む条件: 利用者から、PR の番号と、本番への配置が終わった日（公開日）を受け取る。
+2. PR の作成とマージの承認を得て（手順 1 の承認と一緒に聞いてよい）、`gh pr create` で `develop` から `main` への PR を作る。Cloudflare の検査（Workers Builds）が成功したら、`gh pr merge --merge --match-head-commit <承認を得た commit>` でマージする。
+   - 検査が失敗したとき、または PR の範囲が承認を得たものと違うときは、マージせずに利用者へ伝える。
+   - 反映には 1〜2 分かかり、その間は 404 や表示の崩れが出ることがある。反映が終わってから <https://specdojo.org/> の変えたページを開いて確かめる。
+   - 次へ進む条件: 本番で変更を確かめ、PR の番号と、確かめた日（公開日）を利用者へ伝えている。
 3. リリースの todo を起票する。タイトルは「specdojo-lp の公開済み変更を CHANGELOG の `<公開日>` 節へ移す」、優先度は medium、難しさは easy、担当は BA とする。完了条件は PJR-0YVR に倣い、次を含める。
-   - 公開済みの範囲は、PR の merge commit と照らして確かめる。公開日は利用者から受け取った日を使い、commit の日から推測しない。
+   - 公開済みの範囲は、PR の merge commit と照らして確かめる。公開日は手順 2 で確かめた日を使い、commit の日から推測しない。
    - 変えてよいのは、LP の `CHANGELOG.md` と個票の対応結果だけとする。LP で `npm run lint:md` と `npm run format:check` が通る。
 4. `exec run --register <PJR-XXXX> --worktree` で流す。
    - 次へ進む条件: 統合した後の CHANGELOG の差分が、移した項目と空の `## Unreleased` だけで、検査が通る。オーケストレーターが確かめてから close する。
-5. 利用者が specdojo-lp の `develop` を push する。CHANGELOG を移した変更は、次のリリースで `main` に入る。
+5. 手順 1 と同じく、承認を得て specdojo-lp の `develop` を push する。CHANGELOG を移した変更は、次のリリースで `main` に入る。
 
 ## 10. prj-0001 との分担
 

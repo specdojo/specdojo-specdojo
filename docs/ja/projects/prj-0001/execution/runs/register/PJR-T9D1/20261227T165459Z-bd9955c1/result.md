@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-T9D1
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-T9D1/20261227T165459Z-bd9955c1/plan.md
   started_at: "2026-12-27T16:55:20.524Z"
-  completed_at: "2026-12-27T17:14:44.713Z"
+  completed_at: "2026-12-27T18:14:09.937Z"
   agent: sonnet-executor
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: a merge is in progress in /workspaces/specdojo-workspace/worktrees/cli-b2pe-check; integrated r…"
 ---
 
 # Edit Result
@@ -44,3 +43,20 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-T9D1` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                           | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | ------------------------------------- | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-T9D1` | `cli`      | `feature/next-0230` | `feature/default-gitignore-env-local` | merged    | not applicable | `54cf18d40aa58c9694df9374a15b9d6581b4284a` | 2026-12-27T18:14:52.890Z |
+| `prj-0001:PJR-T9D1` | `vscode`   | `develop`           | `feature/default-gitignore-env-local` | unchanged | not applicable | not applicable (no changes)                | 2026-12-27T18:14:52.890Z |
+
+<!-- markdownlint-enable MD013 -->

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -47,11 +47,12 @@ GIT_TERMINAL_PROMPT だけでは askpass の画面が止まらない見込みと
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ                                                       |
-| --- | -------------------------------------- | ---- | ---- | ---------------------------------------------------------- |
-| 1   | 今の動きを確かめ、直し方を決める       | DEV  | done | 偽の askpass が 3 つの設定のどれでも呼ばれることを再現した |
-| 2   | 直して、テストと文書（日英）をそろえる | DEV  | done | `src` 1 件、テスト 8 件を追加、文書は日 3 件・英 2 件      |
-| 3   | 検証し、対応結果にまとめる             | DEV  | done | Linux で確かめた。Windows と macOS は未確認                |
+| No  | 作業                                    | 担当 | 状態 | メモ                                                                     |
+| --- | --------------------------------------- | ---- | ---- | ------------------------------------------------------------------------ |
+| 1   | 今の動きを確かめ、直し方を決める        | DEV  | done | 偽の askpass が 3 つの設定のどれでも呼ばれることを再現した               |
+| 2   | 直して、テストと文書（日英）をそろえる  | DEV  | done | `src` 1 件、テスト 8 件を追加、文書は日 3 件・英 2 件                    |
+| 3   | 検証し、対応結果にまとめる              | DEV  | done | Linux で確かめた。Windows と macOS は未確認                              |
+| 4   | 2 回目の直し（Windows と macOS の検査） | DEV  | done | `src` 1 件とテスト 1 件。Linux で 22 件通った。Windows と macOS は未確認 |
 
 ## 5. 対応結果
 
@@ -79,7 +80,7 @@ SSH の通信で ssh 自身が askpass を出す場合は、再現していな�
 - Node の公式の文書（`process.ppid`）は「親の PID を返す」とだけ書き、親が終わった後の値は書いていない。Windows で変わらないことは、文書では確かめられなかった。
 - libuv の実装（`src/win/util.c` の `uv_os_getppid`）は、プロセスの作成時に記録された `InheritedFromUniqueProcessId` を返す。親が終わっても変わらない値のため、見立ては実装の上では正しい。
 - `process.kill(pid, 0)` は、Node の公式の文書が「OS によらずプロセスがあるかを確かめる方法」として挙げている。これを足した。
-- **Windows での動きは未確認**。追加したテスト「stops Git when the caller ends first」は Linux では直す前から通る（`ppid` が変わるため）。Windows でこのテストが通るかは、GitHub の Windows の検査で確かめる。
+- **Windows での動きは未確認**。追加したテスト「stops Git when the caller ends first」は Linux では直す前から通る（`ppid` が変わるため）。Windows の検査ではこの直しだけでは失敗した。続きは「2 回目の直し」に書く。
 - 残る限界: 親の PID がすぐ別のプロセスに使い回されると気づかず、時間の上限まで残る。
 
 ### 5.4. テスト
@@ -128,9 +129,40 @@ SSH の通信で ssh 自身が askpass を出す場合は、再現していな�
 - 区分: 修正（Fixed）
 - 文案: Windows で、specdojo が先に終わると、同期の通信の Git が時間の上限まで残ることがあったのを直しました（PJR-ACZD）。Windows の検査で確かめてから載せる。
 
-### 5.10. 残課題
+### 5.10. 2 回目の直し
 
-- GitHub の Windows と macOS の検査での合否の確かめ（PJR-XDGK の案を取り込んだ後、オーケストレーター）。
+#### 5.10.1. Windows で Git の子が残る原因と直し
+
+見込みのとおりだった。根拠は libuv の `src/win/process.c`（`v1.x`）と Node の `src/spawn_sync.cc`（`v24.x`）である。
+
+- libuv の `uv_spawn` は、`UV_PROCESS_DETACHED` でない子を job に入れる。job は `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` を持ち、ハンドルを持つのは親だけのため、親が終わると子も止まる。
+- 同じ job は `JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK` も持ち、子が起動したプロセス（孫）には及ばない。
+- そのため、呼び出し元が終わると監視役が止まり、監視役の子の git も同じ仕組みで止まる。git が起動した remote helper は job の外にあり、片づける監視役がもう無いため残る。1 回目に足した `process.kill(pid, 0)` は、監視役が先に止まるため働かなかった。
+- 直し: `cli:src/shared/git-network.ts` の `runSyncRemoteGit` で、Windows のときだけ監視役を `detached: true` で起動する。監視役は job に入らず、呼び出し元の終了に 1 秒以内に気づき、今までどおり `taskkill /T /F` で git と子孫を止める。`spawnSync` の `detached` は Node の公式の文書の一覧に無いが、`spawn_sync.cc` が読んで `UV_PROCESS_DETACHED` を立てる。`@types/node` の `spawnSync` のオプションの型にも無い（`spawn` の型にだけある）。
+- 監視役の中身（時間の上限、git の `stdio`、`windowsHide`、終了コード）は変えていない。呼び出し元は今までどおり監視役の終了と出力の終わりを待つ。`detached` は Windows 以外では `false` のままで、Linux と macOS の動きは変わらない。
+- 窓: `detached` の監視役は端末を持たない（`DETACHED_PROCESS`）。git は `windowsHide` で起動するため、libuv が `wShowWindow = SW_HIDE` を渡し、git の端末は隠れて作られる見込みである。
+- **未確認**: Windows での動きすべて（テストが通ること、窓が出ないこと、時間の上限と出力が今までどおりであること）。手元は Linux だけのため、GitHub の Windows の検査と、Windows の実機で窓が出ないことの確かめが要る。
+
+#### 5.10.2. macOS のテストの競合
+
+原因は実機で確かめていない。テストは、入力を先に書いてすぐ閉じていた。考えられる競合は 2 つで、どちらも実装ではなくテストの入力の渡し方にある。
+
+- 入力が、疑似端末の用意（子のセッションの設定）より先に届いて捨てられる。
+- 入力が閉じると、macOS の `script` は端末へ入力の終わり（`VEOF`）を送る。読む側が遅いと、これと前後する。
+
+直し（`cli:tests/src/shared/git-network.integration.test.ts`）: 偽の ssh が読む直前に `ready` のファイルを作り、テストはそれを見てから `secret` を打つ。結果を書き終えた印の `done` ができるまで入力を閉じない。Linux も同じ渡し方にそろえた。確かめる中身（前面は `typed=secret batch=no`、背面は `typed= batch=yes`）は変えていない。待ちには 20 秒の上限があり、届かなければ今までどおり失敗する。
+
+#### 5.10.3. 検証
+
+- 変えた 2 ファイルに Prettier をかけた。対象の結合テストのファイルを 2 回流し、どちらも 22 件通った（Linux）。
+- 再開後: 親の検証の `cli:typecheck` が TS2769 で落ちた。`spawnSync` のオプションを、`SpawnSyncOptionsWithStringEncoding` に `detached` を足した型の変数にした（`any` と検査の抑止は使わず、動きとテストは変えていない）。`spawnSync` が実行時に `detached` を受け取ることは、オーケストレーターが手元の Node で確かめている。
+- **未確認**: Windows と macOS での合否。
+
+### 5.11. 残課題
+
+- GitHub の Windows と macOS の検査での合否の確かめ（オーケストレーター）。Windows で `stops Git when the caller ends first`、macOS で `reads the terminal only in the foreground` を見る。
+- Windows の実機で、端末の無い実行の同期のときに窓が出ないことの確かめ（人）。
+- `cli:tmp/detached-check.cjs` は確かめ用に作ったファイルで、sandbox で消せなかった。commit の対象外だが、消してよい。
 
 ## 6. 関連ドキュメント
 

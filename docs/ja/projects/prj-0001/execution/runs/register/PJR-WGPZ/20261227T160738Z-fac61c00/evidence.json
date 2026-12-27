@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-WGPZ",
+  "run_id": "PJR-WGPZ-20261227T160738Z-fac61c00",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-27T16:21:24.540Z",
+    "completed_at": "2026-12-27T16:23:13.431Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-wgpz-mixed-version-and-history-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:CHANGELOG.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/en/specdojo/guides/exec-worktree-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/en/specdojo/guides/quick-start-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/specdojo/guides/exec-worktree-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/specdojo/guides/quick-start-guide.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-wgpz-mixed-version-and-history-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:CHANGELOG.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/en/specdojo/guides/exec-worktree-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/en/specdojo/guides/quick-start-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/specdojo/guides/exec-worktree-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/specdojo/guides/quick-start-guide.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 6,
+    "summary": ".../pjr-wgpz-mixed-version-and-history-guide.md    | 28 ++++++++++++++++------\n .../20261227T160738Z-fac61c00/pipeline-state.json  | 10 ++++----\n 2 files changed, 26 insertions(+), 12 deletions(-)\n[cli]\nCHANGELOG.md                                   |  2 +-\n docs/en/specdojo/guides/exec-worktree-guide.md | 15 +++++++++++++--\n docs/en/specdojo/guides/quick-start-guide.md   | 10 ++++++++--\n docs/ja/specdojo/guides/exec-worktree-guide.md | 11 +++++++++++\n docs/ja/specdojo/guides/quick-start-guide.md   |  6 ++++++\n 5 files changed, 39 insertions(+), 5 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "bash tmp/wgpz/try.sh",
+      "status": "requires_human",
+      "summary": "tag かブランチで途中の commit が残ることの確認。agent の環境ではコマンドが許可されず実行できなかった"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write (changed Markdown files)",
+      "status": "passed",
+      "summary": "個票とガイド 4 件を整形した。翻訳元の 2 件は整形で変わらず、ハッシュは一致する"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "project リポジトリに script がない",
+      "reason": "package.json に validate:history-links の script がない（npm の Missing script）"
+    }
+  ],
+  "final_message": "版をそろえる理由と手順、途中の commit の扱いをガイドの日英に足し、CHANGELOG の 0.22.0 の日付を 2026-12-27 に直した。途中の commit を残す方法を使い捨てのリポジトリで試す確認は、bash のスクリプト実行と git init が許可されず未実施。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "完了条件のうち「残す方法を使い捨てのリポジトリで試して確かめる」が未達。task の project worktree で `bash tmp/wgpz/try.sh` を実行する。`none` の行が `first=gone`、`tag` と `branch` の行が `first=commit`、全行が `content=2` なら、ガイドの記述どおり。結果を個票の対応結果と作業内容の 1 行目へ反映し、`tmp/wgpz/` を消す。executor を再開しても、同じ許可の設定では実行できない。",
+    "畳んでから `--no-ff` で merge する形（Schedule タスクなど）の、畳む前の commit の扱いは、今回のガイドの追記の対象にしていない。",
+    "CHANGELOG に書く事項は、日付の修正のほかにはない。"
+  ],
+  "commit_bodies": [
+    {
+      "repo": "cli",
+      "body": "同じリポジトリを使う環境で SpecDojo の版が違うと、古い版が新しい版の記録や commit の形を\n読めないことがある。この注意と版のそろえ方がガイドに無かったため、Quick Start ガイドに足し、\n版ごとの影響は変更履歴の移行の注意へ案内した。\n\n1 件の commit で統合した後は、exec ブランチの途中の commit が後の git gc で削除されうる。\nexec worktree ガイドに、統合先に残るものと、tag かブランチを付けて残す方法を足した。\n\nあわせて、変更履歴の 0.22.0 の日付を実際の公開日の 2026-12-27 に直した。"
+    }
+  ],
+  "commit_subjects": [
+    {
+      "repo": "cli",
+      "subject": "版のそろえ方と途中の commit の扱いをガイドに足し、0.22.0 の日付を直す"
+    }
+  ],
+  "block_reason": "executor reported incomplete: 版をそろえる理由と手順、途中の commit の扱いをガイドの日英に足し、CHANGELOG の 0.22.0 の日付を 2026-12-27 に直した。途中の commit を残す方法を使い捨てのリポジトリで試す確認は、bash のスクリプト実行と git init が許可されず未実施。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WGPZ/20261227T160738Z-fac61c00/executor.log",
+      "bytes": 3969,
+      "truncated": false
+    }
+  ]
+}

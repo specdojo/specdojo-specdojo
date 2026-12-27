@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-twkf-item-level-change-log
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T03:58:19Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T05:02:41Z"
+  conclusion: 記帳の commit を除き、1 項目 1 行で変更を追える register log を足した
   commit_type: feat
 ---
 

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-0vmb-devcontainer-guide-first-run-gaps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T14:02:33Z"
+  completed_at: "2026-12-27T16:27:00Z"
+  conclusion: 環境の準備ガイドに、lock ファイル・開発サーバーのポート・新しいサイトの package.json の扱いを書いた
   commit_type: docs
   commit_scope: guides
 ---

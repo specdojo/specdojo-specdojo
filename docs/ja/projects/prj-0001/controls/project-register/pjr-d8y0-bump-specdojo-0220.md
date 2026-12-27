@@ -50,6 +50,31 @@ specdojo:
 
 _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
+### 5.1. 版の更新と写しの更新（2026-12-27）
+
+`c9c281c0d` で変え、indie の承認を得て手元の `develop` へ取り込んだ。
+
+| 対象                    | 変えたこと                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 依存                    | `specdojo` 0.22.0、`@specdojo/docs-site` 0.13.2。`@specdojo/docs-lint` は 0.10.0 のまま                        |
+| 配布の写し              | 未編集の 11 件を更新し、skill `specdojo-commit-message` の 2 ファイルを足した                                  |
+| 権限の設定              | 送信の範囲を見せるだけの `push-range` を確認なしで許した。`guarded-push` は今までどおり毎回確認する            |
+| 指示文と運用メモ        | 範囲の確認を `push-range` に変えた。運用メモの commit の決まりは skill を指し、1 行 100 文字の制限だけを残した |
+| `.claude/settings.json` | 重複していた 1 行を消した                                                                                      |
+
+手直しのある次の 2 件は残し、理由を `.specdojo/distributed-files.json` に書いた。
+
+- `.specdojo/claude/settings.edit.json`: 雛形との違いは、`npm --prefix` の run と test を許す 2 行だけである。
+- `.devcontainer/devcontainer.json`: 独自の構成のため残す（2026-12-23 に indie が判断）。雛形の変更は worktree の置き場の決め方で、ここは既定の `../worktrees` に volume を合わせてある。
+
+### 5.2. 検証（2026-12-27）
+
+配布の写しの見直しは 0 件、`specdojo doctor`・`npm run lint:md`・`exec validate` は合格。文書サイトは公開の workflow と同じ `specdojo-docs-site build` で組み立てられた。
+
+### 5.3. 残り
+
+本体の作業ツリーの `node_modules` は 0.21.0 のままである。動いているオーケストレーターがそこから起動しているため、終了してから `npm install` を流す。起動し直した後に、登録簿の変化の通知が届くことを確かめ、結果を PJR-A7JR に書く。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

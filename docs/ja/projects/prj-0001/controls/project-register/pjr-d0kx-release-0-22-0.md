@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-27T06:28:05Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T11:42:46Z"
+  conclusion: 0.22.0 を公開した（specdojo 0.22.0、docs-site 0.13.2）
 ---
 
 # PJR-D0KX 0.22.0 を公開する

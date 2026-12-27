@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-crmq-register-sync-merge-consolidation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T03:57:41Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T06:17:33Z"
+  conclusion: 同期用のブランチの取り込みを、要る時点だけに減らし、題名に取り込んだ項目を載せた
   commit_type: feat
 ---
 

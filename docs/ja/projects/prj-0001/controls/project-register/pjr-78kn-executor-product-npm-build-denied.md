@@ -30,6 +30,7 @@ claude の executor が、プロダクトの worktree で npm run build を流�
 - 原因の見込み（未確認）: 配布の .specdojo/claude/settings.edit.json の許可は Bash(npm run `*)` だけで、npm --prefix `<path>` run build や、cd と組み合わせたコマンドは一致しない。実際に拒まれたコマンドの文字列は、利用者の実行記録を見ていないため分からない
 - 同じ利用者の前の run（Dev Container の中で土台を作る todo）は止まらなかった。そのとき build を流したかは確かめていない
 - reporter の報告に「package.json に build の script が無い」という誤りもあった。script はあり、オーケストレーターが流して通した
+- 仕分け（2026-12-27、specdojo-orchestrator）: 優先度の案は medium（今は medium）。理由: 0.22.1 に入れる。まず再現して原因を確かめる。agent の許可を広げる場合は indie に伺う
 
 ## 3. 影響範囲
 

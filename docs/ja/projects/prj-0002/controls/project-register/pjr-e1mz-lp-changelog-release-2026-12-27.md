@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-e1mz-lp-changelog-release-2026-12-27
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-12-27T07:30:20Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-27T07:33:39Z"
+  conclusion: "PR #11 で公開した 2 件を、LP の CHANGELOG の 2026-12-27 の節へ文を変えずに移し、その上に空の Unreleased を残した。"
   derived_from:
     - PJR-FWT7
   commit_type: docs
@@ -42,17 +44,19 @@ PR #11 の本番公開を受け、LP の CHANGELOG の Unreleased にある 2 �
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当 | 状態 | メモ                                                                                         |
-| --- | ----------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------- |
-| 1   | PR #11 の公開範囲と `Unreleased` の項目を照合する     | BA   | done | オーケストレーターが照合済み。main と develop の tree が同じ                                 |
-| 2   | 公開済みの 2 件を 2026-12-27 の節へ移し、次の節を残す | BA   | done | 文と分類は変えていない                                                                       |
-| 3   | 親の検証を通し、対応結果を記録する                    | BA   | open | 対応結果は記録済み。親の検証は executor の終了後に runner が実行するため、この時点では未実施 |
+| No  | 作業                                                  | 担当 | 状態 | メモ                                                         |
+| --- | ----------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| 1   | PR #11 の公開範囲と `Unreleased` の項目を照合する     | BA   | done | オーケストレーターが照合済み。main と develop の tree が同じ |
+| 2   | 公開済みの 2 件を 2026-12-27 の節へ移し、次の節を残す | BA   | done | 文と分類は変えていない                                       |
+| 3   | 親の検証を通し、対応結果を記録する                    | BA   | done | 親の検証は 5 件とも成功。差分も確かめた                      |
 
 ## 5. 対応結果
 
 - 実施内容: `specdojo-lp:CHANGELOG.md` の `Unreleased` にあった公開済みの 2 件（「追加」「変更」）を、文と分類を変えずに `## 2026-12-27` の節へ移した。節は `## 2026-12-25` の上に置き、その上に空の `## Unreleased` を残した。公開範囲は入力の照合の結果を使い、git での照合はしていない。
 - 検証結果: 変更後の節の並びをファイルで確認した。format-check・lint-md・lint-ts・typecheck・build は親の検証で確かめる。
 - 残課題: 親の検証の結果の確認（runner が実行する）。
+
+- オーケストレーターの確認: 親の検証で specdojo-lp の format-check・lint-md・lint-ts・typecheck・build がすべて通った。差分は `CHANGELOG.md` への `## 2026-12-27` の見出しと空行の追加だけで、2 件の文と分類、`## 2026-12-25` 以前の節は変わっていない。specdojo-lp の手元の `develop` へ取り込んだ（push は未実施）。
 
 ## 6. 関連ドキュメント
 

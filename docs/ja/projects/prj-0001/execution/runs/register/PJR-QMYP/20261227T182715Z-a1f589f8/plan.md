@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-27T18:58:37.759Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。親の検証の `cli:test-unit` で `tests/src/exec/agent-protected-config.test.ts` の「hides known credential forms in other files and every value of a personal file」だけが落ちた。`.claude/settings.local.json` が、流す人の global の git の除外設定に当たると未追跡として出ず、commit の無いリポジトリで `git diff HEAD` が失敗し、伏せたことの行が出ない。テストを、global の除外設定と commit の有無に左右されない形に直す。実際の動きとしても、git の除外の対象や commit の無い場合に、値が記録に出ないことを確かめる（出ていないなら動きは変えなくてよい）。ほかの変更はそのままでよい。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

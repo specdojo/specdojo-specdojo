@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-932s-update-adds-new-distributed-files
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T07:26:36Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T07:48:29Z"
+  conclusion: 一括の更新で新しく配るファイルも足し、足りないことを brief と doctor が知らせるようにした
   commit_type: fix
 ---
 

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-27T06:29:00Z"
   due_on: "2026-12-30"
+  block_reason: "executor reported incomplete: 0.22.0 の監査で、公開を止める問題は見つからなかった。公開の前に直す指摘が 2 件（F1: 本文の統合済みの行の偽装で未統合の branch が消える、F2: pre-merge-commit hook が統合前の作業ツリーを見る）、後でよい指摘が 4 件、変更履歴の直しが 3 件ある。cli で Git を実行できず、完了条件の差…"
 ---
 
 # PJR-N12P 0.22.0 の公開の前に、12/27 のコードの変更を監査する

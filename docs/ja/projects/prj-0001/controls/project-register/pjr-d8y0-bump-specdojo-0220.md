@@ -75,4 +75,5 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-d0kx-release-0-22-0]]
+- [[prj-0001:pjr-a7jr-attach-idle-background-footer]]

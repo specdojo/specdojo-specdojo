@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -44,13 +44,23 @@ exec queue の段として流すと、列の環境変数が親の検証へ伝わ
 
 | No  | 作業                                       | 担当 | 状態 | メモ |
 | --- | ------------------------------------------ | ---- | ---- | ---- |
-| 1   | 親の検証へ渡す環境変数から、列のものを外す | DEV  | open | -    |
-| 2   | テストを環境に左右されない形に直す         | DEV  | open | -    |
+| 1   | 親の検証へ渡す環境変数から、列のものを外す | DEV  | done | -    |
+| 2   | テストを環境に左右されない形に直す         | DEV  | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli:src/exec/parent-validation.ts`: 親の検証の子のプロセスを起動するときに、`SPECDOJO_EXEC_QUEUE_ID` を外すようにした。列が渡す環境変数はこれだけで、検証へ伝える必要があるものは見つからなかった。
+- `cli:tests/setup/git-environment.ts` と `cli:tests/src/exec/run/lock-command.test.ts`: 起動した環境の列の ID を消してから始めるようにした。
+- `cli:tests/src/exec/parent-validation-output.integration.test.ts`: 列の ID がある環境でも、検証の子に伝わらないことを実プロセスで確かめるテストを足した。
+- 列の段への ID の受け渡し、止める依頼、終了コードの扱いは変えていない。`lock-command.test.ts` の列の段の終了コードの確認と、既存の stop のテストで確かめる。
+- テストと型検査は親の検証で確かめる。
+- 残課題: routine の環境変数（`SPECDOJO_ROUTINE_EXEC`）も親の検証へ伝わる形だが、この項目の範囲外として変えていない。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: 修正
+- 文案: `exec queue run` の段として流した `exec run` で、列の ID の環境変数が親の検証へ伝わり、正しい変更でもテストが失敗することがある問題を直しました（PJR-CBX6）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-index|プロジェクト登録簿]]（派生元: PJR-78KN）

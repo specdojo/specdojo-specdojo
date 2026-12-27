@@ -73,4 +73,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 途中の commit の残し方は、オーケストレーターが 2026-12-28 に使い捨てのリポジトリで確かめた。squash で統合して exec branch を消し、reflog を消して gc すると、tag を付けない方の途中の commit は消え、Integrated-Exec-Commit の先端に tag を付けた方は先端より前の途中の commit も差分つきで残った。この結果を対応結果に書けば、この条件は確かめ済みとしてよい。自分で試す必要はない。文書の変更はそのまま残す。
 
+## 再開の指示（2026-12-27T16:44:55.256Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の test-docs が落ちた。docs/en/specdojo/guides/quick-start-guide.md の 166 行目に日本語の節の名前（移行の注意）が残っている。CHANGELOG は日本語だけなので、英語版では節の名前を日本語で書かず、the section on migration notes のような英語の説明に直す。ほかの文書の変更はそのまま残す。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

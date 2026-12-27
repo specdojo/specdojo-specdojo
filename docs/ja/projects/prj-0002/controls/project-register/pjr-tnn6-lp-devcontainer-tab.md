@@ -65,6 +65,14 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 - 判断が要る点: `repos` を足した後に起動し直す案内が出なかった（起動し直さずに書き込めた）。新しいサイトの土台作りは、`package.json` が保護されているため `exec run` だけでは終わらない。
 - 残り: 同じディレクトリを WSL から直接使う確かめ。
 
+- WSL から直接使う確かめ（2026-12-27、利用者が実施、specdojo 0.22.0、Node.js 24.20.0）: コンテナを止めた後、同じディレクトリで `npm run orch:opus` を動かした。前の会話を引き継がずに状況を正しく答え、文書（`prj-overview`）と product（`tinyshrine-lp` のトップページ）の todo を、どちらも `exec run` で最後まで通した。
+- 追加で見つかった本体の改善点（prj-0001 へは未起票）:
+  - Dev Container を使った後、WSL から直接 `exec run` すると、`<repo>-worktrees` の持ち主が root のため EACCES で止まる。利用者が `chown` して再開した。コンテナの volume を重ねる場所として Docker が作ったと見ている。
+  - `config init` が最初の人を `roles: []` で登録し、`pm-roles.yaml` も作らない。`pm-members-rulebook` は人の `roles` を 1 件以上とし、`[]` を禁じている。
+  - executor が product の worktree で `npm run build` を許可されずに止まった。親の検証に `build` を足して対処した。止まった詳しい原因は未確認。
+  - コンテナの時計が UTC と見られる。日付がずれた例は見ていない。
+- 残り: LP の直しと公開、本体の改善点の起票。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

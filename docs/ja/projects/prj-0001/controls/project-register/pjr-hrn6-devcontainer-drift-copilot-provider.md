@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-hrn6-devcontainer-drift-copilot-provider
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T14:02:16Z"
+  completed_at: "2026-12-27T15:25:58Z"
+  conclusion: copilot を選んだ Dev Container に誤った差分が出ず、更新しても Copilot の拡張が残るようにした
   commit_type: fix
   commit_scope: update
 ---

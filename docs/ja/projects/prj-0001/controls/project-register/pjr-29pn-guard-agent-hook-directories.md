@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-29pn-guard-agent-hook-directories
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T19:34:49Z"
   due_on: null
+  completed_at: "2026-12-27T19:58:20Z"
+  conclusion: 5 つの agent が hook・許可・起動するコマンドを読む場所を公式の文書で調べ、足りなかった場所を保護に加えた。配布する許可の設定への追加は案まで
   derived_from:
     - PJR-H0DQ
   commit_type: fix

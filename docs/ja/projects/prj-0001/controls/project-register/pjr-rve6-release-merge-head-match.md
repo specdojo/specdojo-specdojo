@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-rve6-release-merge-head-match
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T14:07:27Z"
   due_on: null
+  completed_at: "2026-12-27T16:26:37Z"
+  conclusion: リリースの PR は、ci・Onboarding と PR の CI を確かめた同じ commit だけをマージするようにした
   derived_from:
     - PJR-D0KX
   commit_type: fix

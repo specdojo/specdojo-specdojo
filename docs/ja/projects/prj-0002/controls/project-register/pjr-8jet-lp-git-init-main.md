@@ -11,6 +11,7 @@ specdojo:
   priority: medium
   owner: DEV
   registered_at: "2026-12-26T08:28:49Z"
+  due_on: "2026-12-31"
 ---
 
 # PJR-8JET LP の始め方を git init -b main と最初の commit に直す
@@ -22,9 +23,11 @@ LP の始め方は git init -b develop で始めている。main に最初の co
 ## 2. 入力
 
 - 利用者の承認（2026-12-26）: git init -b main で始め、最初の commit は利用者が行い、統合ブランチはオーケストレーターとの対話で作る
-- 先に決まるべき項目: prj-0001 の PJR-F7A7。prj-0002 の設定に prj-0001 が無く、`depends_on` には書けない
+- prj-0001 の PJR-F7A7 は 2026-12-26 に案 B（main で始め、統合ブランチを対話で作る）で決まり、本体の案内は PJR-CCCY で直された（0.22.0 で公開する予定）
+- 利用者の承認（2026-12-27）: LP の手順を 0.22.0 に合わせて直し、feature/split-pages に commit する。0.22.0 の公開後に公開版で手順を通し、利用者が WSL で確かめてから、PJR-TNN6 と一緒に公開する
 - 確認（2026-12-26、specdojo 0.21.0）: main で init・commit した後、brief が案内する git branch project/prj-0001/develop で作れ、起票まで通った
 - LP の今の手順は init の後に commit が無く、commit は後の「repos をつなぐ」手順にある。最初の commit をオーケストレーターの起動の前へ移す必要がある
+- Dev Container のタブの full の説明（スライド作成、コンテナを作る前の npm install）は、0.22.0 で full から Slidev が外れ（PJR-DRY5）、lock も直る（PJR-KYX0）ため合わなくなる。一緒に直す
 
 ## 3. 完了条件
 

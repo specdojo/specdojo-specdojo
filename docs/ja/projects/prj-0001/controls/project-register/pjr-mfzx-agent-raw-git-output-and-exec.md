@@ -209,6 +209,19 @@ specdojo:
   - opencode の `"sed -n *": allow` は、sed の `w`（ファイルへの書き出し）と、GNU sed の `e`（コマンドの起動）を通すおそれがある。
 - `task-repos.ts` の今の案内は `npx specdojo git --` と書くが、copilot の allow は `specdojo` だけで、`npx specdojo` を持たない。案内の文案で両方を書く形にした。
 
+### 5.8. claude の案の試し（オーケストレーター、2026-12-28）
+
+使い捨てのリポジトリで、`claude -p --settings <ファイル>`（sonnet）に同じ 8 つのコマンドを 1 回ずつ流させ、許可されたかと、ファイルが作られたかを確かめた。
+
+| 形                                                                                   | 今の配布の設定 | 案の設定 |
+| ------------------------------------------------------------------------------------ | -------------- | -------- |
+| `git diff --stat HEAD~1`・`git log --oneline -3`・`git show --stat HEAD`・`git grep` | 通る           | 通る     |
+| `git log --output=<file>`・`git diff --output=<file>`                                | 通る           | 拒む     |
+| `git grep -Oecho`                                                                    | 通る           | 拒む     |
+| `git difftool -y -x echo HEAD~1`                                                     | 通る           | 拒む     |
+
+今の設定では `--output` の 2 つのファイルが実際にできた。案の設定ではできなかった。opencode・copilot・antigravity の案は試していない。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-w3mw-agent-guard-audit-fable]]: 由来の監査。S-02・S-03 の根拠と再現の手順

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-6xyd-oss-outreach-plan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: PO
   registered_at: "2026-11-23T13:11:16Z"
+  completed_at: "2026-12-27T15:12:50Z"
+  conclusion: v0.20.0 公開後の普及の計画を確定した。公開日を起点に、対象・事例・届け方・時期・指標を定めた
   derived_from:
     - PJR-Y5RD
   commit_type: docs
@@ -74,6 +76,10 @@ specdojo:
 ### 5.4. CHANGELOG に書く事項
 
 なし（`CHANGELOG.md` は変えない。計画の文書のみの追加で、利用者への影響はない）。
+
+### 5.5. 確認と確定（2026-12-28）
+
+indie が計画を読み、内容を承認した。その前に、v0.20.0 の公開日（2026-12-24）を入れた。指示を受けて題名を「v0.20.0 公開後の普及の計画」に直し、`status` を `ready` に上げた。PJR-Q5YP の完了条件が復元を前提にしている食い違いは、そのまま残っている。
 
 ## 6. 関連ドキュメント
 

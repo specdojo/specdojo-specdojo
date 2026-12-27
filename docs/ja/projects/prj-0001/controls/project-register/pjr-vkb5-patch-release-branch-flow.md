@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T03:42:42Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-27T03:58:40Z"
+  conclusion: マイナーは develop、パッチは main から切る hotfix/`<版>` で出す運用を、標準・手順・検査・道具に反映した
 ---
 
 # PJR-VKB5 パッチのリリース用のブランチの運用を決め、検査と道具を合わせる

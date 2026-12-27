@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1h73-hook-failure-reason-line-endings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T08:46:43Z"
   due_on: "2026-12-27"
+  completed_at: "2026-12-27T09:04:22Z"
+  conclusion: hook の失敗の理由に、Git の改行の警告を選ばないようにした
   commit_type: fix
   commit_scope: exec
 ---

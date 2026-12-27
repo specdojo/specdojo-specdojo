@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-maj5-v0221-audit-fable
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T15:44:03Z"
   due_on: null
+  completed_at: "2026-12-27T18:05:29Z"
+  conclusion: 0.22.1 の変更に、公開を止めるべき新しい不具合は見つからなかった。公開の前に決めることが 3 件（変更履歴、skill の反映、Dev Container の差分の注意）と、低い指摘が 9 件ある
   commit_type: docs
 ---
 

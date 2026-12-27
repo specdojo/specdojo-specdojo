@@ -43,16 +43,60 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                 | 担当 | 状態 | メモ |
-| --- | ------------------------------------ | ---- | ---- | ---- |
-| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | open |      |
-| 2   | 直してテストを足す                   | DEV  | open |      |
-| 3   | 検証し、対応結果にまとめる           | DEV  | open |      |
+| No  | 作業                                 | 担当 | 状態 | メモ                                                                  |
+| --- | ------------------------------------ | ---- | ---- | --------------------------------------------------------------------- |
+| 1   | 指摘の場所を読み、今の動きを確かめる | DEV  | done | 題名は項目の題名だけから作り、流し直しは件数で `(run N)` を付けていた |
+| 2   | 直してテストを足す                   | DEV  | done | `commit_subjects` と `commit_subject_source` を足した                 |
+| 3   | 検証し、対応結果にまとめる           | DEV  | done | 全件のテストと lint は親の検証で確かめる                              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+executor が報告の `commit_subjects` に、変えたリポジトリごとの題名の案を書けるようにした。runner はその案を commit の 1 行目の `{title}` に使う。type・scope・`commit_subject_template`・`Refs:` の行・merge commit の題名は変えていない。
+
+### 5.1. 変更したもの
+
+- `cli:src/exec/product-commit-subject.ts`（新規）: 指示の文、案の検査、同じ項目の commit の題名の読み取り。
+- `cli:src/exec/register-product-message.ts`: 案・重なり・戻し方を決める `registerProductCommitMessage` を足した。
+- `cli:src/exec/evidence.ts`・`cli:src/exec/pipeline-state.ts`: 案の記録と、再開したときの前の試行からの引き継ぎ。
+- `cli:src/exec/repo-integration.ts`: 題名を実際に commit するときだけ組み立てる。変えていないリポジトリに「案なし」の記録が残らない。
+- `cli:src/exec/run/` の 5 ファイル（`agent-pipeline.ts`・`register-worktree.ts`・`register-resume.ts`・`register-finalize.ts`・`mode-shared.ts`）: 指示と記録のつなぎ込み。
+- `cli:src/shared/specdojo-config.ts` と schema 2 件（`specdojo-config.schema.yaml`・`exec-evidence.schema.yaml`）: 設定と報告欄の定義。
+- 文書: 設定リファレンスとブランチ運用ガイドの日英、`ifx-file-agent-evidence.yaml`。
+
+### 5.2. 決めたことと理由
+
+- 設定は `repos[].commit_subject_source`、値は `change`（既定）と `item`（今までの形）。既定を `change` にしたのは、同じ題名の繰り返しが設定なしで起きる問題であり、この案が利用者の承認を得ているため。既存の利用者は、更新の後の run から題名が変わる。
+- 整えて使うもの: 重ねた type、`fixup!` などの接頭辞、括弧か行頭の登録簿の ID、`(run N)`、文末の句点。取り除いても意味が変わらない。
+- 項目の題名に戻すもの: 案なし、空、複数行、文中の登録簿の ID、内部の用語、1 行目が 100 文字を超えるもの。長すぎる案は、途中で切ると意味が欠けるため切り詰めない。理由は run の `integrate.log` と標準出力に残す。
+- 内部の用語の検査は `SpecDojo`・`plan.md` など明らかなものに限った。「登録簿」「個票」「ticket」「plan」はプロダクト自身の言葉でもあり、断ると正しい題名を失うため、指示の文で避けるよう求めるだけにした。項目の題名にもある用語は、戻しても消えないため通す。
+- 前の作業ブランチが統合先に無いときは、その commit を数えず `(run N)` を付けない。積む先の履歴では重なっておらず、手元に残るブランチで番号が変わるのを避けるため。
+- squash で件数が減り番号が既存の題名と重なるときは、空いている次の番号にする。
+- `rerun_commit: "fixup"` の流し直しは今までどおりで、案を使わない。最初の commit には案を使う。最初の commit が見つからず `numbered` に戻るときは案を使う。
+- `commit_body: false` でも題名の案は使う。題名と本文は別の設定のため。pipeline を使わない run は報告が無いので、項目の題名を使い理由を残す。
+- 再開した executor が案を書かなかったリポジトリは、同じ run の前の試行の案を使う。commit に前の試行の変更も入るため。
+- 題名からプロダクトの commit や項目を探す処理は無かった。重なりと件数の判定も `Refs:` で探す。記録のリポジトリの記帳の題名を見る処理は、題名が変わらないため直していない。
+
+### 5.3. 検証
+
+- 変えた範囲のテスト 11 ファイル 357 件が通った。4 回の流し直し（毎回違う題名・同じ題名・案なし・不正な案）、`item`、`fixup`、2 つのリポジトリ、再開での引き継ぎを含む。確かめは一時のリポジトリだけで行った。
+- 型検査（`tsc`）と整形（prettier）が通り、`index stale-translations --strict` で古い翻訳は 0 件だった。
+- 親の検証で、`product-commit-subject.ts` の正規表現にある全角の記号が日本語の直書きとして見つかった。動きを変えずに文字コードの書き方へ替え、全角のコロンと括弧のテストを 3 件足した。直書きの検査と、題名の検査のテストが通った。
+- 実際の agent が書く題名の質は確かめていない。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分「変更」: プロダクトへの commit の 1 行目に、項目の題名の代わりに、executor が報告したその回の変更の要約を使うようにしました。`(run N)` は、同じ項目の commit と 1 行目が重なるときだけ付きます。使える報告がないときは、今までどおり項目の題名を使います（PJR-5VSS）。
+- 区分「追加」: `specdojo.config.json` の `repos[].commit_subject_source` で、commit の題名の元を選べるようにしました。`change`（既定）は変更の要約、`item` は項目の題名です（PJR-5VSS）。
+- 移行の注意: 設定を書いていないリポジトリでは、更新の後の run から commit の題名が変わります。今までの題名を使い続けるには、`repos` の要素に `"commit_subject_source": "item"` を足してください。`commit_subject_template` などで以前の形に戻しているリポジトリにも、この設定が要ります。
+
+### 5.5. 残課題
+
+- 0.22.0 の変更履歴への転記。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-n4d0-product-commit-subject-repeats]]
+- [[prj-0001:pjr-ahzk-product-rerun-commit-squash]]
+- [[prj-0001:pjr-3kwm-product-commit-body]]
+- [[prj-0001:pjr-7vtq-product-commit-defaults]]
+- [[specdojo:specdojo-config-reference]]

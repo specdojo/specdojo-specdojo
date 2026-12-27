@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4xw9-guard-worktree-git-pointer
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T16:57:38Z"
   due_on: null
+  completed_at: "2026-12-27T18:09:40Z"
+  conclusion: agent の終了の後、git を流す前に .git とその指す先を起動の前と比べ、違えば止め、その作業ツリーでは git を流さないようにした
   derived_from:
     - PJR-W3MW
   commit_type: fix

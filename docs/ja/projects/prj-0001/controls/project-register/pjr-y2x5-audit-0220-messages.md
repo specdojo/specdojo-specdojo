@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-27T06:40:40Z"
   due_on: "2026-12-30"
-  block_reason: "executor reported incomplete: 監査の結果を個票の対応結果に書いた。公開を止める指摘は無く、公開の前に直す指摘が 2 件（A-1・A-2、一時のリポジトリで再現済み）、後でよい指摘が 6 件、変更履歴の指摘が 7 件。完了条件の `git diff 44c67173..HEAD` は、executor の環境で cli の worktree を指す Git が許可されず…"
 ---
 
 # PJR-Y2X5 0.22.0 の公開の前に、commit の題名と表示と送信範囲の変更を監査する

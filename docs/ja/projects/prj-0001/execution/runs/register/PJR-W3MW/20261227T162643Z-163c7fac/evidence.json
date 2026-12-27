@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-W3MW",
+  "run_id": "PJR-W3MW-20261227T162643Z-163c7fac",
+  "stage": {
+    "role": "executor",
+    "actor": "fable-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-27T16:31:54.482Z",
+    "completed_at": "2026-12-27T16:50:11.646Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-w3mw-agent-guard-audit-fable.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-w3mw-agent-guard-audit-fable.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ".../pjr-w3mw-agent-guard-audit-fable.md            | 150 ++++++++++++++++++++-\n .../20261227T162643Z-163c7fac/pipeline-state.json  |  10 +-\n 2 files changed, 148 insertions(+), 12 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-w3mw-agent-guard-audit-fable.md",
+      "status": "passed",
+      "summary": "個票を整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-w3mw-agent-guard-audit-fable.md",
+      "status": "passed",
+      "summary": "指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "ERROR は 0 件（WARN は前からある sample の宣言の警告）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "流していない",
+      "reason": "project の package.json に `validate:history-links` の script が無い（npm が Missing script を返した）"
+    }
+  ],
+  "final_message": "守りの仕組みを調べ、すり抜け 10 件・誤って止める場合 5 件・承知のうえの制限・問題が無かった観点・PJR-V4KJ の案 4 つ（お勧めは案 2）・起票の案 8 件・流せなかった確かめ 7 件を個票の対応結果に書いた。変えたのは個票だけで、コード・設定・CHANGELOG・ほかの個票は変えていない。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "重さが高い指摘: S-01（`lefthook-local.yml` などが保護の一覧に無く、runner の commit の hook が中のコマンドを sandbox の外で実行する。一時のリポジトリと lefthook 2.3.2 で確認）、S-02（claude の雛形の `Bash(git diff*)`・`Bash(git log*)`・`Bash(git grep *)` が `git difftool -x`・`git grep -O`・`--output` を通す。本 run で確認）、S-08（作業ツリーの `.git` の向け直し。推測）。起票の案 A・B を先に起票することを勧める。",
+    "PJR-V4KJ のお勧めは案 2（パスの 2 行を決まった形のときだけ伏せ、agent の作業ツリーの下を指さないことと、指す先が主の作業ツリーの lefthook の実体と同じ中身であることを条件にする）。決めるのは indie。形だけで伏せる案 1 は、agent が自分の `node_modules` の実体へ向け直しても通るため勧めない。",
+    "PJR-V4KJ の入力の「原因」は直す必要がある。runner の `npm ci` は `CI=true`・`LEFTHOOK=0` で流れ、lefthook の postinstall は何もしない（0.22.0 の配布物も同じ）。書き直しが起きるのは、人やオーケストレーターの `npm ci`・`lefthook install` と、`lefthook.yml` の中身が変わった作業ツリーでの commit（hook が自分で入れ直す）。PJR-T7VV でどちらが起きたかは確かめていない。",
+    "流せなかった確かめ 7 件（今の hook が指す実体、`.git` の向け直し、`.claude/settings.local.json` への書き込み、`.env`、S-01 の実際の run、ほかの provider、一時ファイルの削除）は、個票の「流せなかった確かめ」に、試したいコマンドと期待する結果を書いた。オーケストレーターが一時の場所で流す。",
+    "確かめ用のファイルが残っている。project の作業ツリーの `tmp/w3mw/`（`note.txt`・`out.txt`）と、cli の作業ツリーの `tmp/w3mw/`（テスト 3 本・vitest の設定・結果の JSON 3 本）。`rm` が拒まれたため消せなかった。`tmp/` は commit の対象外。OS の一時の場所に作ったリポジトリは消してある。",
+    "確かめの一部は、cli の `tmp/w3mw/` に置いたテストを `npx vitest run --config tmp/w3mw/vitest.probe.config.ts` で流した。PJR-E5GJ の F-07（未起票）と同じ経路で、一時のリポジトリと `GIT_CONFIG_GLOBAL` で差し替えた一時の設定だけを使った。本物のリポジトリ・設定・認証情報には触れていない。",
+    "実機で起動した provider は claude だけ。codex・copilot・opencode・antigravity についての記述は、雛形を読んだ推測である。上流の lefthook の雛形（1.11.0・2.0.0）は WebFetch の要約で確かめたもので、実物の hook で確かめたのは 2.2.4 と 2.3.2 だけである。",
+    "保護された設定の変更は、本項目では要らない。起票の案 A・B・E を直すときに要る。開いている登録簿の項目との重なりは、入力の個票と PJR-JTFM・PJR-94X6 だけを確かめ、全件とは照合していない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W3MW/20261227T162643Z-163c7fac/executor.log",
+      "bytes": 8331,
+      "truncated": false
+    }
+  ],
+  "block_reason": "no product changes in cli although the plan targets it; executor reported complete; next: specdojo exec run --register PJR-W3MW --worktree --resume --resume-from executor (add --executor-by <nickname> to switch the executor agent)"
+}

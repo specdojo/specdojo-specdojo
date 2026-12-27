@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-26T15:09:46.257Z"
-graded_by: sonnet-review-executor
-content_hash: 6bacaaa7c76c06af12f8450face9ab74cbddaf732566137d95292b5d7a53ae36
+graded_at: "2026-12-27T20:34:10.533Z"
+graded_by: opus-review-executor
+content_hash: b5b25ce8c70ff9d2f2fece26ab32a66a6f1b4043d40449c85707fc3551fed91f
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: e305714363d4f5f07dd540a10d05925e2b0b22d2e0f1102b12b25338b997ded6
@@ -18,6 +18,7 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -128,31 +129,34 @@ findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 495
+    line: 556
     anchor: >-
-      - 成功時: 統合ブランチへ merge back します。`start → review`、plan、result、成果物は `exec(register <PJR-ID>): <title>` の merge commit
-      に同梱され、統合ブランチの first-parent には 1 項目 1 commit だけが増えます。
-    quote: の merge commit に同梱され
+      - 成功時: 統合ブランチへ統合します。`start → review`、plan、result、成果物は `exec(register <PJR-ID>): <title>` の commit 1 件に入り、統合ブランチには
+      1 項目 1 commit だけが増えます。同じ題名の merge commit は作りません（統合の仕方と、merge commit になる場合は [[specdojo:exec-worktree-guide|exec
+      worktree運用ガイド]] の「自動実行の merge」を参照）。
+    quote: "成功時: 統合ブランチへ統合します。"
     message: >-
-      worktree 実行の成功時に `start → review` の遷移が merge commit に同梱され、統合ブランチには「1 項目 1 commit だけ」が増えると無条件に書いている。一方
-      `specdojo:command-reference` の「exec」は、`sync.enabled: true` では遷移を register のブランチへ commit し、exec の commit
-      に個票・イベントを含めず、統合先の commit は成功した 1 回の実行で 3
-      件になると定める。同じガイドの「操作ごとの記帳先とロック」とも合わない。この箇条書きは同期が無効な場合の動作だと断り、有効な場合は「操作ごとの記帳先とロック」を参照させる。
+      worktree 実行の成功時に、`start → review` が `exec(register ＜PJR-ID＞): ＜title＞` の commit に入り、統合ブランチには 1 項目 1 commit
+      だけが増えると無条件に書いている。`specdojo:command-reference-exec` の `exec run` は、`sync.enabled: true` では exec の commit
+      に個票・イベントを含めず、遷移は register のブランチへ commit し、統合先の commit は取り込みの merge commit を含めて 2
+      件になると定める。同じガイドの「操作ごとの記帳先とロック」とも合わない。成功時・失敗時・再開時の箇条書きは同期が無効な場合の動作だと断り、有効な場合の参照先を添える。前回の指摘のうち merge commit
+      に同梱するという記述は解消した。
     message_ja: >-
-      worktree 実行の成功時に `start → review` の遷移が merge commit に同梱され、統合ブランチには「1 項目 1 commit だけ」が増えると無条件に書いている。一方
-      `specdojo:command-reference` の「exec」は、`sync.enabled: true` では遷移を register のブランチへ commit し、exec の commit
-      に個票・イベントを含めず、統合先の commit は成功した 1 回の実行で 3
-      件になると定める。同じガイドの「操作ごとの記帳先とロック」とも合わない。この箇条書きは同期が無効な場合の動作だと断り、有効な場合は「操作ごとの記帳先とロック」を参照させる。
+      worktree 実行の成功時に、`start → review` が `exec(register ＜PJR-ID＞): ＜title＞` の commit に入り、統合ブランチには 1 項目 1 commit
+      だけが増えると無条件に書いている。`specdojo:command-reference-exec` の `exec run` は、`sync.enabled: true` では exec の commit
+      に個票・イベントを含めず、遷移は register のブランチへ commit し、統合先の commit は取り込みの merge commit を含めて 2
+      件になると定める。同じガイドの「操作ごとの記帳先とロック」とも合わない。成功時・失敗時・再開時の箇条書きは同期が無効な場合の動作だと断り、有効な場合の参照先を添える。前回の指摘のうち merge commit
+      に同梱するという記述は解消した。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 651
+    line: 714
     anchor: >-
       - 相互リンク: 個票の承認章に PR URL と merge SHA を本文テキストで記録し、PR 説明には対象 decision 個票の `id` を記載します。PR URL と merge SHA
       を本文へ転記することで、platform に依存せずリポジトリ内だけで承認事実を追跡できます。
-    quote: 個票の承認章に PR URL と merge SHA を本文テキストで記録し
+    quote: "相互リンク: 個票の承認章に PR URL と merge SHA を本文テキストで記録し"
     message: >-
       PR URL と merge SHA を個票へ記録すること、PR 説明に個票の `id` を書くことが、この「相互リンク」の項目と、直後の承認フローの手順 2・4
       の両方に書かれている。この項目は転記する理由だけを残し、記録する内容は手順にまとめる。
@@ -164,9 +168,9 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 382
+    line: 409
     anchor: "- `generated/` 配下は追跡対象外の生成物です。生成ファイルを手編集しても次回の `build --only register` で失われるため、内容を直したい場合は個票を修正して再生成します。"
-    quote: 生成ファイルを手編集しても次回の
+    quote: "`generated/` 配下は追跡対象外の生成物です。"
     message: 生成物を直接編集せず個票を直して再生成するという説明が、「登録簿の位置づけ」「個票の作成」と、この節の 2 か所の計 4 か所にある。この節の 1 項目にまとめ、ほかは省く。
     message_ja: 生成物を直接編集せず個票を直して再生成するという説明が、「登録簿の位置づけ」「個票の作成」と、この節の 2 か所の計 4 か所にある。この節の 1 項目にまとめ、ほかは省く。
     cause:
@@ -174,7 +178,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 782
+    line: 846
     anchor: >-
       移し替えの後に、古い設定のままの利用者が古いブランチへ記帳した場合は、その commit を範囲ごとに新しいブランチへ移します。個票・イベントの commit は `sync/register` の専用 worktree
       で、exec のイベントの commit は `sync/exec-events` の専用 worktree で `git cherry-pick` し、`specdojo register branch-push
@@ -208,7 +212,7 @@ findings:
   - id: F006
     severity: minor
     rule: vp-arc-conciseness
-    line: 435
+    line: 496
     anchor: >-
       - exec event と共通化するのは UTC 秒精度、version、actor、reason、追記・検証の原則です。exec は task state の SSOT で 1 event 1 JSON、Register
       は現在値を個票に維持し項目別 YAML 配列を監査履歴とするため、保存形式と fold 処理は共通化しません。
@@ -224,7 +228,7 @@ findings:
   - id: F007
     severity: minor
     rule: vp-arc-conciseness
-    line: 590
+    line: 652
     anchor: >-
       別の project から起票された項目は、受け手が気づくまで open のまま埋もれがちです。受信箱は、そうした項目を一覧にします。主な経路は、受け手のオーケストレーターが動くときに受信箱を読むことです。セッションの始めに
       `specdojo doctor` を流すと、受信箱に項目のある project が `[!!] inbox <project-id>` の 1 行で出ます。長いセッションでは、項目の close や run
@@ -238,9 +242,9 @@ findings:
   - id: F008
     severity: minor
     rule: vp-arc-conciseness
-    line: 666
+    line: 729
     anchor: "- 統合ブランチへの自動ルーティング、予約起票、同期用オプションは廃止済みです。廃止済みのオプションを指定した場合は未知オプションとしてエラー終了します。"
-    quote: 予約起票、同期用オプションは廃止済みです
+    quote: 統合ブランチへの自動ルーティング、予約起票、同期用オプションは廃止済みです。
     message: 廃止済みの自動ルーティング・予約起票・同期用オプションの経緯は、採番の理解や操作に使わない。「同期用オプションは廃止済み」は専用ブランチへの同期の章とも紛らわしいため、この項目は削る。
     message_ja: 廃止済みの自動ルーティング・予約起票・同期用オプションの経緯は、採番の理解や操作に使わない。「同期用オプションは廃止済み」は専用ブランチへの同期の章とも紛らわしいため、この項目は削る。
     cause:
@@ -248,7 +252,7 @@ findings:
   - id: F009
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 541
+    line: 603
     anchor: >-
       merge に commit-msg hook を使うリポジトリでは、Git が hook に渡すメッセージファイルを検査してください。Lefthook の設定例は `run: npx commitlint --edit
       "{1}"` です。`$1` は Lefthook の引数置換ではないため、ファイル名が渡らず `COMMIT_EDITMSG` を検査する場合があります。merge で渡される `MERGE_MSG` と異なり、linked
@@ -267,7 +271,7 @@ findings:
   - id: F010
     severity: minor
     rule: vp-qe-done-criteria
-    line: 244
+    line: 246
     anchor: "| `register close`  | `draft` → `ready`    | 必須節に `_TODO_` が残っていないこと（残る場合は昇格せず警告して据え置く） |"
     quote: 必須節に `_TODO_` が残っていないこと
     message: >-
@@ -281,9 +285,9 @@ findings:
   - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 244
+    line: 246
     anchor: "| `register close`  | `draft` → `ready`    | 必須節に `_TODO_` が残っていないこと（残る場合は昇格せず警告して据え置く） |"
-    quote: 残る場合は昇格せず警告して据え置く
+    quote: 必須節に `_TODO_` が残っていないこと
     message: >-
       `register close` は `_TODO_`
       が残っていても警告だけで完了できるように読めるが、実装（`src/register/transition-commands.ts`・`work-table.ts`）は、「作業内容」の表に `_TODO_` が残る行、または状態が
@@ -297,11 +301,11 @@ findings:
   - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 647
+    line: 710
     anchor: >-
       プロジェクト憲章の権限委譲章で PO の承認を要する事項（PO 留保事項）は、decision 個票の起票だけでなく pull request
       のレビュー承認を併用します。個票のセル文字列だけでは作成者と承認者が分離されず自己承認になりうるため、承認者・承認日時・承認対象差分を platform 側で担保します。
-    quote: PO の承認を要する事項（PO 留保事項）は
+    quote: decision 個票の起票だけでなく pull request のレビュー承認を併用します
     message: >-
       PO 留保事項の decision は PR の承認を併用すると定めているが、「承認フローと承認者」は `decision` を commit ベースとし、PR の強制を 3 ケースに限っている。PO 留保事項が 3
       ケースのどれに当たるのか、または別に加わる条件なのかが書かれておらず、どちらの方式で承認するか迷う。両者の関係を 1 文で示す。
@@ -313,7 +317,7 @@ findings:
   - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 443
+    line: 504
     anchor: 承認を要する type（`change-request` / `decision` / `risk` / `question` / `issue`）について、承認の種類・状態遷移・承認方式・承認者を次のとおり運用します。
     quote: 承認の種類・状態遷移・承認方式・承認者を次のとおり運用します
     message: >-
@@ -341,15 +345,15 @@ findings:
   - id: F015
     severity: minor
     rule: vp-ux-language-consistency
-    line: 448
+    line: 509
     anchor: "- 内容承認: 権限者が判断・変更・対応方針そのものを承認する行為です。チケット個票の「審査・決定」「採択理由」「対応方針」「承認」節が担います。本節が対象とするのは主に内容承認です。"
-    quote: チケット個票の「審査・決定」「採択理由」
+    quote: チケット個票の「審査・決定」「採択理由」「対応方針」「承認」節が担います
     message: 「個票」を指す「チケット個票」という別名と、「承認節」「承認章」の揺れがある。「個票」と一方の呼び方にそろえるとよい。
     message_ja: 「個票」を指す「チケット個票」という別名と、「承認節」「承認章」の揺れがある。「個票」と一方の呼び方にそろえるとよい。
     cause:
       type: document
 previous_findings:
-  shown: 14
+  shown: 15
   restated: 14
   dropped: 0
 done_criteria:
@@ -366,8 +370,8 @@ done_criteria:
       - ARC
   detail_ref: specdojo:register-operation-guide-grade-criteria
 size_metrics:
-  characters: 41316
-  previous_characters: 40838
-  growth_ratio: 1.01
+  characters: 45252
+  previous_characters: 41316
+  growth_ratio: 1.1
   operations_characters: 5216
-  operations_ratio: 0.13
+  operations_ratio: 0.12

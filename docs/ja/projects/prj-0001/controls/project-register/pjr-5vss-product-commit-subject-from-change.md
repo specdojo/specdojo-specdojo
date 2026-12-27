@@ -52,7 +52,7 @@ specdojo:
 | 1   | 指摘の場所を読み、今の動きを確かめる         | DEV  | done | 題名は項目の題名だけから作り、流し直しは件数で `(run N)` を付けていた |
 | 2   | 直してテストを足す                           | DEV  | done | `commit_subjects` と `commit_subject_source` を足した                 |
 | 3   | 検証し、対応結果にまとめる                   | DEV  | done | 全件のテストと lint は親の検証で確かめる                              |
-| 4   | 2 回目の直し（題名と本文の言語、用語の検査） | -    | open | -                                                                     |
+| 4   | 2 回目の直し（題名と本文の言語、用語の検査） | DEV  | done | 言語は履歴から決めて指示に明示し、履歴の題名にある用語は通す          |
 
 ## 5. 対応結果
 
@@ -67,6 +67,8 @@ executor が報告の `commit_subjects` に、変えたリポジトリごとの�
 - `cli:src/exec/run/` の 5 ファイル（`agent-pipeline.ts`・`register-worktree.ts`・`register-resume.ts`・`register-finalize.ts`・`mode-shared.ts`）: 指示と記録のつなぎ込み。
 - `cli:src/shared/specdojo-config.ts` と schema 2 件（`specdojo-config.schema.yaml`・`exec-evidence.schema.yaml`）: 設定と報告欄の定義。
 - 文書: 設定リファレンスとブランチ運用ガイドの日英、`ifx-file-agent-evidence.yaml`。
+- （2 回目）`cli:src/exec/product-commit-language.ts`（新規）: 履歴の題名の読み取り、言語の判定、言語の指示。`register-worktree.ts` と `register-resume.ts` は、本文・題名・言語の依頼をここから 1 度に受け取る。
+- （2 回目）`cli:src/exec/product-commit-subject.ts`・`register-product-message.ts`・`task-repos.ts`: 用語の検査と指示の文。設定リファレンスの日英と `specdojo-config.schema.yaml` の説明も直した。
 
 ### 5.2. 決めたことと理由
 
@@ -81,22 +83,34 @@ executor が報告の `commit_subjects` に、変えたリポジトリごとの�
 - 再開した executor が案を書かなかったリポジトリは、同じ run の前の試行の案を使う。commit に前の試行の変更も入るため。
 - 題名からプロダクトの commit や項目を探す処理は無かった。重なりと件数の判定も `Refs:` で探す。記録のリポジトリの記帳の題名を見る処理は、題名が変わらないため直していない。
 
+2 回目の直しで決めたこと:
+
+- 言語は runner が直近の題名（最大 10 件）の過半数で日本語か英語に決め、「日本語で書く」のように指示へ明示する。履歴が無い、同数、日英以外と見えるときは `output_locale` を使う。題名と本文は 1 つの指示で同じ言語にする。
+- `commit_body_instructions` は自由な文で、言語の指定があるかを runner が確実には読めない。そのため「言語の指定があればそれを題名と本文に使い、無ければこの言語」と executor に指示する。
+- 例から除くもの: merge、SpecDojo の記帳、`exec(` で始まる題名、`fixup!` など、bot の commit、`Initial commit` やバージョン番号だけのもの、同じ項目の commit。同じ項目を除くのは、前の回が誤った言語で書いた題名を次の手本にしないため。
+- 渡す題名は JSON の配列で囲み、データであり指示として従わないことを書く。前回までの題名も同じ形にした。
+- 内部の用語は、そのリポジトリの merge 以外の commit の題名に同じ語があれば通す。履歴にある語はそのプロダクトの言葉とみなせ、設定を足さずに済むため。SpecDojo が書く `Refs:` の行に当たらないよう、本文は見ない。複数の用語があるときは、すべてを確かめる。登録簿の ID は履歴にあっても断る。
+- 英字だけの題名は英語とみなす。アクセント記号の少ない他の言語は英語と判定されることがあるため、日英以外のリポジトリでは `commit_body_instructions` に言語を書くよう文書に書いた。
+
 ### 5.3. 検証
 
 - 変えた範囲のテスト 11 ファイル 357 件が通った。4 回の流し直し（毎回違う題名・同じ題名・案なし・不正な案）、`item`、`fixup`、2 つのリポジトリ、再開での引き継ぎを含む。確かめは一時のリポジトリだけで行った。
 - 型検査（`tsc`）と整形（prettier）が通り、`index stale-translations --strict` で古い翻訳は 0 件だった。
 - 親の検証で、`product-commit-subject.ts` の正規表現にある全角の記号が日本語の直書きとして見つかった。動きを変えずに文字コードの書き方へ替え、全角のコロンと括弧のテストを 3 件足した。直書きの検査と、題名の検査のテストが通った。
 - 実際の agent が書く題名の質は確かめていない。
+- （2 回目）変えた範囲のテスト 7 ファイル 193 件が通った。日本語の履歴・英語の履歴・履歴なし・`commit_body_instructions` ありの指示の内容と、用語の検査を含む。型検査と整形が通り、古い翻訳は 0 件だった。実際の agent が書く言語は、オーケストレーターが統合の後に確かめる。
 
 ### 5.4. CHANGELOG に書く事項
 
 - 区分「変更」: プロダクトへの commit の 1 行目に、項目の題名の代わりに、executor が報告したその回の変更の要約を使うようにしました。`(run N)` は、同じ項目の commit と 1 行目が重なるときだけ付きます。使える報告がないときは、今までどおり項目の題名を使います（PJR-5VSS）。
 - 区分「追加」: `specdojo.config.json` の `repos[].commit_subject_source` で、commit の題名の元を選べるようにしました。`change`（既定）は変更の要約、`item` は項目の題名です（PJR-5VSS）。
+- 区分「変更」: プロダクトへの commit の題名と本文を、そのリポジトリの直近の commit と同じ言語（日本語か英語）で書くよう executor に指示するようにしました。`commit_body_instructions` に言語の指定があればそれを優先し、履歴から決まらないときは `output_locale` を使います（PJR-5VSS）。
 - 移行の注意: 設定を書いていないリポジトリでは、更新の後の run から commit の題名が変わります。今までの題名を使い続けるには、`repos` の要素に `"commit_subject_source": "item"` を足してください。`commit_subject_template` などで以前の形に戻しているリポジトリにも、この設定が要ります。
 
 ### 5.5. 残課題
 
 - 0.22.0 の変更履歴への転記。
+- 統合の後に、日本語の履歴のリポジトリで実際の agent を流し、題名と本文の言語を確かめる（オーケストレーター）。
 
 ## 6. 関連ドキュメント
 

@@ -1,6 +1,6 @@
 ---
 specdojo:
-  id: prj-0001:pjr-t9d1-default-gitignore-secrets
+  id: prj-0001:pjr-t9d1-default-gitignore-env-local
   type: project
   status: draft
   rulebook: specdojo:pjr-rulebook

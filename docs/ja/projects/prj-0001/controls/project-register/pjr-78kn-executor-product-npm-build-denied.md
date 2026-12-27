@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-78kn-executor-product-npm-build-denied
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T14:02:26Z"
+  completed_at: "2026-12-27T16:36:03Z"
+  conclusion: プロダクトの script を、許可に一致する書き方で流すよう agent に案内し、その書き方を検証の照合が読むようにした。許可は広げていない
   commit_type: fix
   commit_scope: exec
 ---

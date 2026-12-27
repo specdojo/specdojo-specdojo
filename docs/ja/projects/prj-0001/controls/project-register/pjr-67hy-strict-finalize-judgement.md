@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-67hy-strict-finalize-judgement
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T14:06:59Z"
   due_on: null
+  completed_at: "2026-12-27T16:36:26Z"
+  conclusion: project の設定 finalize.require_approval を足し、選ぶと承認と読めない確定を止めるようにした。既定では警告にとどめる
   derived_from:
     - PJR-7TJR
   commit_type: feat

@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-27T14:08:01Z"
   due_on: null
-  block_reason: "executor reported incomplete: 版をそろえる理由と手順、途中の commit の扱いをガイドの日英に足し、CHANGELOG の 0.22.0 の日付を 2026-12-27 に直した。途中の commit を残す方法を使い捨てのリポジトリで試す確認は、bash のスクリプト実行と git init が許可されず未実施。"
+  block_reason: "parent validation failed: cli:test-docs"
   derived_from:
     - PJR-D0KX
   commit_type: docs

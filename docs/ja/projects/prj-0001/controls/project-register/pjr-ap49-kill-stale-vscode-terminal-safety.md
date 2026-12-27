@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ap49-kill-stale-vscode-terminal-safety
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:50:44Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-27T11:35:53Z"
+  conclusion: 古い VS Code Server の整理が、ターミナルで流している実行と agent を止めないようにした
   derived_from:
     - PJR-12WY
 ---

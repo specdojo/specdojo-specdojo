@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vkds-release-branch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T08:56:41Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T11:53:09Z"
+  conclusion: 公開の準備を release/`<版>` で行い、その間も develop の変更を続けられるようにした
   commit_type: feat
   commit_scope: release
 ---
@@ -53,7 +55,7 @@ specdojo:
 | 1   | 公開の道具と送信の範囲を直し、テストを足す     | DEV  | done | `publish.mjs` と `guarded-push` を直し、変えた範囲のテスト 312 件が通った                                   |
 | 2   | 標準・ガイド・手順（日英）を直す               | DEV  | done | 標準・ガイド・コマンドリファレンス（日英）、`CONTRIBUTING.md`、データ辞書を直し、翻訳元のハッシュを更新した |
 | 3   | 検査の設定・指示文・skill の案を対応結果に書く | DEV  | done | 「保護された設定の変更の案」に書いた                                                                        |
-| 4   | 案を反映し、使い捨ての clone で流れを確かめる  | DEV  | open | オーケストレーターが行う。保護された設定の反映と実物の push を伴うため、executor は行えない                 |
+| 4   | 案を反映し、使い捨ての clone で流れを確かめる  | DEV  | done | オーケストレーターが行う。保護された設定の反映と実物の push を伴うため、executor は行えない                 |
 
 ## 5. 対応結果
 
@@ -185,6 +187,21 @@ skill `prj-0001-release`（`.agents/skills/prj-0001-release/SKILL.md`。`.claude
 - _ASSUMPTION_: `guarded-push` の `release/<topic>` は、`hotfix/<topic>` と同じく下の名前の形を版に限らない（`release/2027-q1` なども送れる）。版と一致させる確認は `publish.mjs` が行う。
 - `release/<版>` の削除（`git push origin --delete`）は `guarded-push` の範囲の外のため、利用者が行う。
 - 作業内容の 4（案の反映、使い捨ての clone での確認）と、`index stale-translations --strict` の実行はオーケストレーターが行う。
+
+### 5.7. 案の反映と取り込み（2026-12-27、オーケストレーター）
+
+0.22.0 の公開の後に、cli の `main` と `feature/release-branch` を手元の `develop`（`9d3f6bb`）へ取り込んだ。このリポジトリの `CLAUDE.md`・`AGENTS.md`・`.github/copilot-instructions.md`・skill `prj-0001-release` は `44ca5d257` で直し、手元の `develop` へ取り込んだ。
+
+| 確かめたこと                                                       | 結果                                                                                           |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| 使い捨ての clone で、切る・直す・`main` へ入れる・`develop` へ戻す | 通った。切った後に `develop` へ入れた変更は `main` に混ざらない。版の違う `release/*` は止まる |
+| プロジェクトリポジトリの `release/*` の送信                        | 断る                                                                                           |
+| `npm run check:release`                                            | 合格。テスト 10,074 件（5 件は skip）                                                          |
+| 翻訳と指示文の写し                                                 | 古い翻訳 0 件、写しは一致                                                                      |
+
+全件の検査の 1 回目は 5 件が失敗した。2 件は 180 秒の時間切れで、オーケストレーターが残していたファイル検索で環境が遅くなっていた時間と重なる。検索が終わった後に同じ commit で流し直し、5 件とも通った。
+
+GitHub で `release/<版>` の検査が動くことと、`publish.mjs` を実際の `release/<版>` で流すことは、0.23.0 の公開の準備で確かめる。
 
 ## 6. 関連ドキュメント
 

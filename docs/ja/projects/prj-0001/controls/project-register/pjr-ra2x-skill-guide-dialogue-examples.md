@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: easy
   owner: DEV
@@ -45,13 +45,22 @@ specdojo:
 
 | No  | 作業                                      | 担当 | 状態 | メモ |
 | --- | ----------------------------------------- | ---- | ---- | ---- |
-| 1   | 各 skill の手順を読み、会話の例を書き直す | DEV  | open | -    |
-| 2   | 検証し、対応結果にまとめる                | DEV  | open | -    |
+| 1   | 各 skill の手順を読み、会話の例を書き直す | DEV  | done | -    |
+| 2   | 検証し、対応結果にまとめる                | DEV  | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli:docs/ja/specdojo/guides/orchestrator-skill-guide.md` の 6 つの場面の会話の例を、各 `SKILL.md` の手順に沿って、skill がすることと利用者に返る結果が分かる内容に書き直した。
+- `specdojo-commit-message` の会話の例は足した。差分から題名と本文の案を作り、承認を求める動きは、ほかの場面と同じく利用者に返る結果を示せるためである。
+- 英語版 `cli:docs/en/specdojo/guides/orchestrator-skill-guide.md` を同じ内容に直し、`source_hash` と翻訳日を更新した。
+- 確認: `index stale-translations --strict` は 469 件すべて fresh（stale 0）、2 ファイルの prettier と markdownlint は問題なし。全件のテストと lint は親の検証で確かめる。
+- 残課題: なし。
+
+### 5.1. CHANGELOG に書く事項
+
+- 変更: オーケストレーターの skill 活用ガイドの会話の例を、各 skill がすることと利用者に返る結果が分かる内容にした（`specdojo-commit-message` の例を追加。日本語版・英語版）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:orchestrator-skill-guide|オーケストレーターの skill 活用ガイド]]
+- [[specdojo:skill-reference|オーケストレーターの skill リファレンス]]

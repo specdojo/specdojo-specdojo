@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-8jet-lp-git-init-main
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-26T08:28:49Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-27T14:06:34Z"
+  conclusion: LP の始め方を、main で始めて統合ブランチを後から作る 0.22.0 の手順に直した
 ---
 
 # PJR-8JET LP の始め方を git init -b main と最初の commit に直す

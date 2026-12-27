@@ -27,6 +27,13 @@ config init の既定の除外は SpecDojo の生成物と自身の手元の設�
 - 除外の対象をどこまで広げるか（ほかの .env の類、Codex・OpenCode・Copilot の手元の設定、OS・エディタのファイルなど）は未定で、本家が判断する。
 - 仕分け（2026-12-28、specdojo-orchestrator）: 優先度の案は medium（今は medium）。理由: 受け付けた。秘密情報（.env の類）と agent の手元の設定に絞って除外へ足す。OS とエディタのファイルは足さない。0.23.0 で直す。
 
+- 公式の文書の調べ（オーケストレーター、2026-12-28）
+  - Claude Code: `.claude/settings.local.json` は個人用で、手で作ったときは自分で `.gitignore` に足すよう書いてある（<https://code.claude.com/docs/en/settings>）
+  - GitHub Copilot CLI: `.github/copilot/settings.local.json` は個人の上書き用で、`.gitignore` に足すよう書いてある（<https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference>）
+  - Codex・OpenCode: 検索の範囲では、commit しない前提の project 内の個人用のファイルは見つからなかった（<https://developers.openai.com/codex/config-basic>、<https://opencode.ai/docs/config/>）。無いと言い切れるほどは調べていない
+  - agy（Antigravity）: 調べていない。根拠が見つからなければ足さない
+- この結果から、agent の手元の設定として足すのは上の 2 つとする。executor が外部の文書を読めないときは、この調べを根拠に使ってよい
+
 ## 3. 影響範囲
 
 | 観点         | 影響                                                                           |

@@ -73,4 +73,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - オーケストレーターの連絡。未完了の理由だった一時ファイル（cli の `tests/tmp-zxbd-inventory.test.ts`）はオーケストレーターが消した。直しの中身は確かめ、このままでよい。対応結果の一時ファイルの記述を「消した」に直し、ほかは変えずに完了と報告する。
 
+## 再開の指示（2026-12-27T23:10:34.968Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。英語版 `docs/en/specdojo/references/command-reference-grade.md` の 326 行に、日本語の見出しの例が残っていて、`tests/docs/specdojo/english-docs-japanese.test.ts` が落ちた。例を英語の訳で書き直し、数え方が日本語の見出し語で働くことは英語の文で説明する。例外の一覧には足さない。このテストだけを流して通ることを確かめる。ほかの変更はそのままでよい。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

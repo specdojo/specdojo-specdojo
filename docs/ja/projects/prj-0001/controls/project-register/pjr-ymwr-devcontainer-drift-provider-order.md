@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: easy
   owner: DEV
@@ -41,15 +41,31 @@ codex,claude のように既定と違う順で選ぶと、導入の直後から�
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 並びの扱いを決めて直す                 | DEV  | open | -    |
-| 2   | 順を変えた組み合わせをテストで確かめる | DEV  | open | -    |
+| No  | 作業                                   | 担当 | 状態 | メモ                                         |
+| --- | -------------------------------------- | ---- | ---- | -------------------------------------------- |
+| 1   | 並びの扱いを決めて直す                 | DEV  | done | 選んだ順を復元して比べる                     |
+| 2   | 順を変えた組み合わせをテストで確かめる | DEV  | done | テストを追加した。実行の結果は親の検証による |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+原因は、差分の比較が provider を `claude`・`codex`・`opencode`・`antigravity` の固定の順で描き直していたこと。scaffold は選んだ順に mount・導入の手順・拡張を足すため、違う順で選ぶと並びが食い違っていた。
+
+並びを復元して比べる方法を選んだ。書き出す並びを決まった順にそろえると、選んだ順のまま導入済みのリポジトリで差分の注意が残るためである。
+
+- `cli:src/update/generated-drift.ts`: provider の順を `devcontainer.json` の mount の並びから復元する。copilot を選んだときだけの扱いだったものを、すべての組み合わせに広げた。
+- 同じファイルで、前の版の固定の順の描画とも比べる。前の版の案内で一部のファイルだけを更新した写しと、「残す」と記録した写しに、新しい注意を出さないためである。
+- `cli:tests/src/update/generated-drift.test.ts`: 5 つの provider の単独と、2 つを選ぶすべての順、3 つ以上の代表の順、`minimal` と `full`、導入済みの写しの場合を足した。
+
+残る点:
+
+- テストと lint は executor では流していない。3 つ以上を選ぶ順は代表だけをテストしている。
+- `init` と `update --files-only` を続けて流す確かめはしていない。テストは比較の関数を対象にした。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `init --devcontainer` で provider を `codex,claude` のような順で選ぶと、導入の直後から `.devcontainer/` のファイルに差分の注意が出る不具合を直しました。どの順で選んでも出なくなります。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-hrn6-devcontainer-drift-copilot-provider|PJR-HRN6 init で copilot を選ぶと devcontainer.json に誤った差分の注意が出て、更新すると Copilot の拡張が外れる]]

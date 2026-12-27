@@ -12,7 +12,7 @@ specdojo:
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T14:02:20Z"
-  block_reason: "agent exited with non-zero code: agent-git-state-write: Git state changes detected; fields=cli:hooks; agent must leave commits and repository configuration changes to the parent runner"
+  block_reason: "parent validation failed: cli:test-unit"
   commit_type: fix
   commit_scope: devcontainer
 ---

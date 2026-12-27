@@ -29,6 +29,7 @@ init --devcontainer で copilot を選ぶと、導入の直後から distributed
 - 差分は .devcontainer/devcontainer.json の VS Code の拡張 github.copilot と github.copilot-chat の 2 行だけ。新しい版の側で消える
 - 原因の見込み: cli の src/update/generated-drift.ts の inferDevcontainerOptions が、使っている provider を mount から推定する。copilot は専用の mount が無く推定に入らないため、拡張の無い形で描画して比べる
 - 影響の大きさ: brief の next が npx specdojo update --files-only --apply-unmodified を勧め、これは確認なしで拡張を外す
+- 仕分け（2026-12-27、specdojo-orchestrator）: 優先度の案は high（今は high）。理由: 0.22.1 に入れる。案内に従うと拡張が外れるため、先に直す
 
 ## 3. 影響範囲
 

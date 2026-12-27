@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ymwr-devcontainer-drift-provider-order
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T15:26:18Z"
   due_on: null
+  completed_at: "2026-12-27T19:00:41Z"
+  conclusion: Dev Container の差分の比較が、選んだ provider の順を復元してから比べるようにした
   derived_from:
     - PJR-HRN6
   commit_type: fix

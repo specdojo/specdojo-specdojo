@@ -46,11 +46,9 @@ LP の始め方の 2 番目の手順（初期設定する）に、手元の端�
 | 1   | タブの部品を、手順の中でも使えるように直す    | DEV  | done | 入れ子にできる汎用の部品にした（69ee002）                           |
 | 2   | 日英の手順と、用意するものを書く              | DEV  | done | 日英の手順と用意するものを書いた（69ee002）                         |
 | 3   | 実機のホストで手順を通す                      | DEV  | done | 利用者が Windows（WSL）で通した。起動・起票・exec run・表示まで確認 |
-| 4   | 検査と表示を確かめ、PJR-8JET と一緒に公開する | DEV  | open | 公開はそのつど承認を得る                                            |
+| 4   | 検査と表示を確かめ、PJR-8JET と一緒に公開する | DEV  | done | 検査と表示は c061ab6 で確かめた。公開は close の後に承認を得て行う  |
 
 ## 5. 対応結果
-
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
 - Windows での確かめ（2026-12-27、利用者が実施、specdojo 0.22.0）: WSL の端末から Dev Container（既定の recommended）を作り、`devcontainer-tmux.sh` で中の tmux に入って `npm run orch:opus` を動かした。project と統合ブランチの作成、todo と decision の起票、product のリポジトリの作成と `repos` への登録、`exec run`（Sonnet）、結果の取り込み、ブラウザでの表示まで通った。`main` には、どちらのリポジトリも最初の commit だけが残った。
 - LP で直す点:
@@ -76,7 +74,8 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 - LP の直し（2026-12-27）: 見つかった 4 点を、日英とも specdojo-lp の `feature/split-pages` で直した（6907398）。Git の設定は注記としては載っていたため、コマンドの枠へ移した。format:check・lint:md・lint:ts・typecheck・build は成功し、幅 1280 と 375 で横のはみ出しが無いことを確かめた。
 - 本体への起票（2026-12-27）: prj-0001 の PJR-HRN6（copilot の誤った差分）・PJR-T7VV（root の worktree の置き場）・PJR-CVYM（最初の人の roles）・PJR-78KN（executor の build）・PJR-BWSK（project の名前の案内）・PJR-0VMB（ガイドの補足）。上の「未起票」は、これで済んだ。
 - 残り: specdojo-lp の `develop` への取り込みと公開。
+- 完了の確認（2026-12-27、specdojo-orchestrator）: specdojo-lp の `develop` に取り込んだ（c061ab6）後、検査とビルドの成功と、日英の幅 1280・375 での表示を確かめた。タブはマウスとキーボードで切り替わり、外側のタブも動く。JavaScript が無効のときは両方の内容が見える。`full` の注記からスライドを外したのは、0.22.0 で `full` に含まれなくなったため（prj-0001 の PJR-DRY5）。公開は、この項目を閉じた後に承認を得て行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0002:pjr-8jet-lp-git-init-main]]

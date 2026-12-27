@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a7jr-attach-idle-background-footer
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T08:56:32Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T14:09:24Z"
+  conclusion: 裏の処理が動いている間も、待ち受けなら通知が入るようにした。0.22.0 の実機で、exec run の実行中に依頼の通知が届いた
   commit_type: fix
   commit_scope: orchestrator
 ---
@@ -111,6 +113,15 @@ attach から知らせる方法は見送った。
 - 実際の処理中の画面の最下行は `⏵⏵ auto mode on · 2 shells · esc to interrupt · ← 1 agent · ↓ to manage` で、処理中とみなした。未確認としていた `esc to interrupt` は、裏の処理があっても残る。
 - 承認の確認の文を足した画面は、承認の確認とみなした。
 - 残り: 直した版でオーケストレーターを起動し直し、裏の処理がある間に通知が入ることを見てから close する。
+
+### 5.8. 実機での通知の確認（2026-12-27）
+
+0.22.0 で起動し直した claude のオーケストレーター（22:45 に `orchestrator attach` で起動）に、通知が届いた。
+
+- prj-0002 からの起票 6 件（23:02 台）を受けて、23:05:03 に依頼の通知の 1 行が会話へ入った。監視の状態ファイルの `last_injected_at` も同じ時刻である。
+- そのとき、裏で PJR-B2PE の `exec run` が動いていた。画面の最下行の文字は記録していない。
+- 通知の件数（6 件）は、`register changes --only requests` で読んだ件数と一致した。
+- その前に行った自分の記帳（PJR-3CKC の close など）では、通知は入らなかった。通常の project は依頼だけを通知するためで、決めたとおりの動きである。
 
 ## 6. 関連ドキュメント
 

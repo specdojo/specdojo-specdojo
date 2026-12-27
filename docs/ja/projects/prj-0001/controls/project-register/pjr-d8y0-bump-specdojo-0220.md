@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-d8y0-bump-specdojo-0220
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T11:39:24Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-27T14:09:53Z"
+  conclusion: specdojo を 0.22.0、docs-site を 0.13.2 に上げ、配布の写しと指示文を合わせた
   derived_from:
     - PJR-D0KX
 ---
@@ -44,7 +46,7 @@ specdojo:
 | --- | -------------------------------------------- | ------------ | ---- | ---------------------------------- |
 | 1   | 版を上げ、配布の写しと指示文の差分をまとめる | orchestrator | done | feature ブランチの worktree で行う |
 | 2   | 検査を流し、indie の承認を得て取り込む       | orchestrator | done | -                                  |
-| 3   | 起動し直して通知を確かめる                   | indie        | open | -                                  |
+| 3   | 起動し直して通知を確かめる                   | indie        | done | 23:05 に依頼の通知が届いた         |
 
 ## 5. 対応結果
 
@@ -72,6 +74,10 @@ specdojo:
 ### 5.3. 残り
 
 本体の作業ツリーの `node_modules` は 0.21.0 のままである。動いているオーケストレーターがそこから起動しているため、終了してから `npm install` を流す。起動し直した後に、登録簿の変化の通知が届くことを確かめ、結果を PJR-A7JR に書く。
+
+### 5.4. 起動し直した後の確認（2026-12-27）
+
+本体の作業ツリーの `node_modules` は、`specdojo` 0.22.0、`@specdojo/docs-site` 0.13.2 になっている。起動し直したオーケストレーターに、prj-0002 からの依頼 6 件の通知が 23:05 に届いた。結果は PJR-A7JR に書いた。上の「残り」は、これで無くなった。
 
 ## 6. 関連ドキュメント
 

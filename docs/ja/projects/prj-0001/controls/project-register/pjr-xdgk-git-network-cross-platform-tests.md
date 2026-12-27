@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xdgk-git-network-cross-platform-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T07:10:42Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T01:41:04Z"
+  conclusion: 同期の通信の監視のテストを、GitHub の Windows と macOS の検査で流すようにした
   derived_from:
     - PJR-N6Q2
   commit_type: test

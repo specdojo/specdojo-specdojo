@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -69,8 +69,23 @@ claude の executor が、プロダクトの worktree で npm run build を流�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+許可の設定は変えず、通る書き方を案内し、その書き方を照合が読めるようにした。
+
+- `cli:src/exec/task-repos.ts`: プロダクトの案内に、`npm run <script> --prefix <実際のパス>` の例、拒まれることがある形、流せなかったときの報告（試したコマンド・理由・親の検証への追加の提案）を足した。空白などを含むパスは例を引用符で囲む。
+- `cli:src/exec/reporter-validation-applicability.ts`: 照合はこれまで `--prefix` の値をリポジトリ名か設定の `path` としか比べず、task worktree の絶対パスを指すコマンドをプロジェクトのコマンドと読んでいた。task worktree の絶対パス、`../<repo>`、引用符つきの値を読むようにした。
+- exec の設定ガイドと exec 結果の判定・再開ガイド（日本語・英語）を直し、翻訳元のハッシュを更新した。
+- 確認: `reporter.test.ts` と `task-repos.test.ts` の 191 件が成功した。実際の agent での再確認は、統合の後にオーケストレーターが行う。
+
+reporter が「`package.json` に build の script が無い」と報告した原因は、照合の処理から次のように推定する（利用者の実行記録は未確認）。リポジトリを見分けられないコマンドはプロジェクトリポジトリの `package.json` で判定するため、そこに `build` が無いと、runner が `not_run` の検証を「script がない」と確定して reporter に渡す。
+
+残る点（起票の案）: 「executor の検証の照合が、対象を示さないプロダクトのコマンドをプロジェクトのコマンドと読む」。裸の `npm run build` は上の誤りがそのまま起き、`--prefix "$SPECDOJO_REPO_<NAME>"` は環境変数の照合まで進まない。前者はコマンドだけでは対象が決まらず、判定の方針を決める必要がある。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: 修正
+- 文案: プロダクトリポジトリの script を流すとき、executor が agent の権限で拒まれる書き方を選んで止まることがあったため、通る書き方（`npm run <script> --prefix <path>`）を案内するようにしました。この書き方で task worktree のパスを指した検証を、そのプロダクトの検証として判定します。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:exec-config-guide|exec 設定ガイド]]
+- [[specdojo:exec-outcome-guide|exec 結果の判定・再開ガイド]]

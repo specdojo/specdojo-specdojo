@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "fable-executor",
     "status": "succeeded",
-    "started_at": "2026-12-27T00:08:31.679Z",
-    "completed_at": "2026-12-27T00:15:32.730Z",
+    "started_at": "2026-12-27T00:25:25.074Z",
+    "completed_at": "2026-12-27T00:27:20.713Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -33,53 +33,37 @@
     {
       "path": "cli:src/shared/git-network.ts",
       "status": "M"
-    },
-    {
-      "path": "cli:tests/src/shared/git-network.integration.test.ts",
-      "status": "M"
     }
   ],
   "diff_summary": {
     "files_changed": 3,
-    "summary": ".../pjr-aczd-unattended-git-askpass.md             | 47 ++++++++++++++++++----\n .../20261226T235755Z-906310af/pipeline-state.json  | 10 ++---\n 2 files changed, 44 insertions(+), 13 deletions(-)\n[cli]\nsrc/shared/git-network.ts                        |  5 ++\n tests/src/shared/git-network.integration.test.ts | 61 ++++++++++++++----------\n 2 files changed, 42 insertions(+), 24 deletions(-)"
+    "summary": ".../pjr-aczd-unattended-git-askpass.md             | 48 ++++++++++++++++++----\n .../20261226T235755Z-906310af/pipeline-state.json  | 38 ++++++++---------\n .../PJR-ACZD/20261226T235755Z-906310af/plan.md     |  6 +++\n 3 files changed, 65 insertions(+), 27 deletions(-)\n[cli]\nsrc/shared/git-network.ts                        | 30 ++++++++----\n tests/src/shared/git-network.integration.test.ts | 61 ++++++++++++++----------\n 2 files changed, 58 insertions(+), 33 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "cd cli && npx vitest run --config vitest.integration.config.ts tests/src/shared/git-network.integration.test.ts",
+      "command": "npm run typecheck (in cli)",
       "status": "passed",
-      "summary": "Linux で 1 ファイル 22 件が通った（直しの後に 2 回）。Windows と macOS では流していない。"
+      "summary": "`tsc -b --noEmit` がエラーなしで終わった"
     },
     {
       "source": "executor",
-      "command": "cd cli && npx prettier --write tests/src/shared/git-network.integration.test.ts src/shared/git-network.ts",
+      "command": "vitest run tests/src/shared/git-network.integration.test.ts tests/tools/check-japanese-literals.test.ts (in cli)",
       "status": "passed",
-      "summary": "テストのファイルを整形した。`src` は差分なし。"
+      "summary": "2 ファイル 28 件が通った（Linux）"
     },
     {
       "source": "executor",
-      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-aczd-unattended-git-askpass.md",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-aczd-unattended-git-askpass.md cli:src/shared/git-network.ts",
       "status": "passed",
-      "summary": "個票を整形した。"
-    },
-    {
-      "source": "executor",
-      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-aczd-unattended-git-askpass.md",
-      "status": "passed",
-      "summary": "指摘なし。"
-    },
-    {
-      "source": "executor",
-      "command": "npx specdojo catalog validate --project prj-0001",
-      "status": "passed",
-      "summary": "全カタログが OK（WARN のみ）。"
+      "summary": "2 ファイルとも整形の差分なし"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "not_applicable",
-      "summary": "project の `package.json` に script が無い。",
-      "reason": "project リポジトリの `package.json` に `validate:history-links` の script が無い。"
+      "summary": "流していない",
+      "reason": "project リポジトリの `package.json` にこの script が無い（Missing script）"
     },
     {
       "id": "lint-ts",
@@ -88,7 +72,7 @@
       "command": "npm run lint:ts",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.21.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  359:8  warning  Function 'registerCatalogCommands' has too many lines (301). Maximum allowed is 200      max-lines-per-function\n  691:1  warning  Function 'registerCatalogPlanCommands' has too many lines (223). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  353:8  warning  Async fun\n… output omitted …\nig.ts\n  283:8  warning  Function 'applyLocalConfigs' has too many lines (233). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/shared/specdojo-config-commands.ts\n  128:8  warning  Function 'registerConfigCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/test-docs/cbt/match.ts\n  282:8  warning  Function 'matchCbt' has too many lines (268). Maximum allowed is 200  max-lines-per-function\n\n✖ 57 problems (0 errors, 57 warnings)",
-      "content_fingerprint": "183958de4c6539e3d026631a9558059cfc69af8470f8244cdd1446426737a5d8"
+      "content_fingerprint": "dd27ef944aebda2dfa5f28bc4568c7a26ec75d8e250d2bc1ba472e5457265ad6"
     },
     {
       "id": "lint-md-changed",
@@ -96,7 +80,7 @@
       "repo": "project",
       "command": "npm run lint:md:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 1 ファイル、警告 0 件"
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 2 ファイル、警告 0 件"
     },
     {
       "id": "lint-md-changed",
@@ -105,7 +89,7 @@
       "command": "npm run lint:md:changed",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.21.0 lint:md:changed\n> node tools/lint-changed.mjs md\n\nlint:md:changed: no changed files",
-      "content_fingerprint": "183958de4c6539e3d026631a9558059cfc69af8470f8244cdd1446426737a5d8"
+      "content_fingerprint": "dd27ef944aebda2dfa5f28bc4568c7a26ec75d8e250d2bc1ba472e5457265ad6"
     },
     {
       "id": "lint-fm-changed",
@@ -113,7 +97,7 @@
       "repo": "project",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-aczd-unattended-git-askpass\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: review\n  priority: medium\n  difficulty: hard\n  owner: DEV\n  registered_at: \"2026-12-26T13:48:19Z\"\n  due_on: \"2027-01-05\"\n  derived_from:\n    - PJR-XDGK\n  commit_type: fix\n  commit_scope: sync\n---\n\n# PJR-ACZD 人が操作しない同期で、認証の入力の画面を出さない\n\n#\n… output omitted …\ns で `stops Git when the caller ends first`、macOS で `reads the terminal only in the foreground` を見る。\n- Windows の実機で、端末の無い実行の同期のときに窓が出ないことの確かめ（人）。\n- `cli:tmp/detached-check.cjs` は確かめ用に作ったファイルで、sandbox で消せなかった。commit の対象外だが、消してよい。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-xdgk-git-network-cross-platform-tests|PJR-XDGK]]: 起票の元の「気づいた点」と、Windows・macOS の検査の案\n- \\[\\[prj-0001:pjr-aptb-sync-fetch-noninteractive-auth|PJR-APTB]]、\\[\\[prj-0001:pjr-9s0t-sync-write-noninteractive-auth|PJR-9S0T]]: 通信の監視を入れた項目"
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
     },
     {
       "id": "lint-fm-changed",
@@ -122,7 +106,7 @@
       "command": "npm run lint:fm:changed",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.21.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\nlint:fm:changed: no changed files",
-      "content_fingerprint": "183958de4c6539e3d026631a9558059cfc69af8470f8244cdd1446426737a5d8"
+      "content_fingerprint": "dd27ef944aebda2dfa5f28bc4568c7a26ec75d8e250d2bc1ba472e5457265ad6"
     },
     {
       "id": "lint-md",
@@ -354,7 +338,7 @@
           "tests/tools/src-move-codemod.integration.test.ts"
         ]
       },
-      "content_fingerprint": "183958de4c6539e3d026631a9558059cfc69af8470f8244cdd1446426737a5d8"
+      "content_fingerprint": "dd27ef944aebda2dfa5f28bc4568c7a26ec75d8e250d2bc1ba472e5457265ad6"
     },
     {
       "id": "validate-schema",
@@ -363,16 +347,16 @@
       "command": "npm run validate:schema",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.21.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.21.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.21.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
-      "content_fingerprint": "183958de4c6539e3d026631a9558059cfc69af8470f8244cdd1446426737a5d8"
+      "content_fingerprint": "dd27ef944aebda2dfa5f28bc4568c7a26ec75d8e250d2bc1ba472e5457265ad6"
     },
     {
       "id": "typecheck",
       "source": "runner",
       "repo": "cli",
       "command": "npm run typecheck",
-      "status": "failed",
-      "summary": "exit 2: > specdojo@0.21.0 typecheck\n> tsc -b --noEmit\n\nsrc/shared/git-network.ts(246,7): error TS2769: No overload matches this call.\n  Overload 1 of 8, '(command: string, args: readonly string[], options: SpawnSyncOptionsWithStringEncoding): SpawnSyncReturns<string>', gave the following error.\n    Object literal may only specify known properties, and 'detached' does not exist in type 'SpawnSyncOptionsWithStringEncoding'.\n  Overload 2 of 8, '(command: string, args: readonly string[], o\n… output omitted …\n, args: readonly string[], options: SpawnSyncOptionsWithBufferEncoding): SpawnSyncReturns<NonSharedBuffer>', gave the following error.\n    Type '\"utf8\"' is not assignable to type '\"buffer\"'.\n  Overload 3 of 8, '(command: string, args?: readonly string[] | undefined, options?: SpawnSyncOptions | undefined): SpawnSyncReturns<string | NonSharedBuffer>', gave the following error.\n    Object literal may only specify known properties, and 'detached' does not exist in type 'SpawnSyncOptions'.",
-      "content_fingerprint": "183958de4c6539e3d026631a9558059cfc69af8470f8244cdd1446426737a5d8"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.21.0 typecheck\n> tsc -b --noEmit",
+      "content_fingerprint": "dd27ef944aebda2dfa5f28bc4568c7a26ec75d8e250d2bc1ba472e5457265ad6"
     },
     {
       "id": "test-unit",
@@ -856,7 +840,7 @@
           "tests/tools/validate-orchestrator-sync.test.ts"
         ]
       },
-      "content_fingerprint": "183958de4c6539e3d026631a9558059cfc69af8470f8244cdd1446426737a5d8"
+      "content_fingerprint": "dd27ef944aebda2dfa5f28bc4568c7a26ec75d8e250d2bc1ba472e5457265ad6"
     },
     {
       "id": "typecheck",
@@ -886,29 +870,41 @@
       "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "2 回目の直しを入れた。Windows では監視役を `detached` で起動し、libuv の job で監視役が先に止まって Git の子が残る問題を直した。macOS で失敗した前面・背面のテストは、入力をファイルの有無で合わせる渡し方に変えた。Linux で対象の結合テスト 22 件が通った。Windows と macOS の合否は未確認。",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-aczd-unattended-git-askpass.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-aczd-unattended-git-askpass.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/shared/git-network.ts",
+      "status": "changed",
+      "path": "cli:src/shared/git-network.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/shared/git-network.integration.test.ts",
+      "status": "changed",
+      "path": "cli:tests/src/shared/git-network.integration.test.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "`cli:typecheck` の TS2769 を、`spawnSync` のオプションを `SpawnSyncOptionsWithStringEncoding & { detached: boolean }` の型の変数にして直した。動きとテストは変えていない。型検査と対象のテスト 2 ファイル 28 件が通った（Linux）。個票の対応結果の誤り（`@types/node` の型にもある）を訂正した。Windows と macOS の動きは未確認のまま。",
   "completion_status": "complete",
   "handoff": [
-    "GitHub の Windows の検査で `stops Git when the caller ends first (PJR-ACZD)`、macOS の検査で `reads the terminal only in the foreground` が通ることを確かめる（オーケストレーター）。手元は Linux だけで、どちらも未確認。",
-    "Windows の実機で、端末の無い実行の同期のときに窓が出ないことを確かめる（人）。`detached` の監視役は端末を持たず、git は `windowsHide` で起動するため libuv が `wShowWindow = SW_HIDE` を渡して隠れる見込みだが、試していない。",
-    "Windows の原因の根拠: libuv の `src/win/process.c`（`v1.x`）は、`UV_PROCESS_DETACHED` でない子を `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` と `JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK` を持つ job に入れる。親が終わると子は止まり、孫には及ばない。呼び出し元が終わると監視役と git が止まり、git の子だけが残る。",
-    "`spawnSync` の `detached` は Node の公式の文書の一覧に無い。Node の `src/spawn_sync.cc`（`v24.x`）が読んで `UV_PROCESS_DETACHED` を立てること、`@types/node` の `CommonSpawnOptions` にあることは確かめた。",
-    "macOS の競合の原因は実機で確かめていない。入力が疑似端末の用意より先に届く場合と、入力が閉じて `script` が `VEOF` を送る場合の両方を、`ready` と `done` のファイルで避けた。実装は変えていない。",
-    "`cli:tmp/detached-check.cjs` は確かめ用に作ったが、sandbox で実行も削除もできなかった。commit の対象外で、消してよい。",
-    "保護された設定の変更の案は無い。CHANGELOG に書く事項は 1 回目の「CHANGELOG に書く事項」のまま（Windows の文案は、Windows の検査で確かめてから載せる）。",
-    "個票の対応結果の「2 回目の直し」に、原因・直し・未確認の事項を書いた。"
+    "GitHub の Windows と macOS の検査での合否の確かめ（オーケストレーター）。Windows で `stops Git when the caller ends first`、macOS で `reads the terminal only in the foreground` を見る。",
+    "Windows の実機で、端末の無い実行の同期のときに窓が出ないことの確かめ（人）。",
+    "`cli:tmp/detached-check.cjs` は前回の確かめ用のファイルで、sandbox で消せなかった。commit の対象外だが、消してよい。",
+    "CHANGELOG に書く事項は個票の対応結果「CHANGELOG に書く事項」のとおり（修正 2 件。Windows の 1 件は Windows の検査で確かめてから載せる）。",
+    "保護された設定の変更の案は無い。",
+    "個票の対応結果で、`spawnSync` の `detached` が「`@types/node` の型にもある」としていた記述は誤りだったため訂正した（`spawn` の型にだけある）。実行時に効くことは、オーケストレーターが手元の Node で確かめている。"
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ACZD/20261226T235755Z-906310af/executor.log",
-      "bytes": 6393,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ACZD/20261226T235755Z-906310af/parent-validation-attempt-1-cli_typecheck.log",
-      "bytes": 2835,
+      "bytes": 4163,
       "truncated": false
     }
   ]

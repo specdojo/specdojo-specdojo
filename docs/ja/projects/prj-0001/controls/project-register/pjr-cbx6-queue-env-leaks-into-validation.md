@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cbx6-queue-env-leaks-into-validation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T15:32:23Z"
   due_on: null
+  completed_at: "2026-12-27T16:58:44Z"
+  conclusion: 予約の列の環境変数を親の検証へ渡さず、テストも環境に左右されないようにした
   derived_from:
     - PJR-78KN
   commit_type: fix

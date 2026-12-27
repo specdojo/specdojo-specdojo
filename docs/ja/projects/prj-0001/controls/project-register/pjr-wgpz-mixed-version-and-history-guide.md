@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wgpz-mixed-version-and-history-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T14:08:01Z"
   due_on: null
+  completed_at: "2026-12-27T16:58:19Z"
+  conclusion: 複数の環境で版をそろえる理由と手順、途中の commit の残し方をガイドに書き、変更履歴の 0.22.0 の日付を直した
   derived_from:
     - PJR-D0KX
   commit_type: docs

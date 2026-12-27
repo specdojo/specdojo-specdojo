@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8wgr-init-devcontainer-worktree-base-mismatch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T08:28:56Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T08:45:43Z"
+  conclusion: project が無いときの Dev Container の worktree の置き場を、後で作る project の worktree_base と同じにした
   commit_type: fix
   commit_scope: init
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-797d-exec-bookkeeping-commit-consolidation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T03:57:02Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T06:16:52Z"
+  conclusion: 実行の結果を 1 件の commit にし、対応結果の転記と確認待ちへの遷移をまとめ、題名を起きたことが分かる形にした
   commit_type: feat
 ---
 

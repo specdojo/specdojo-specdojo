@@ -9,40 +9,38 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-9ZYH/20261227T191229Z-cfabea17/plan.md
   started_at: "2026-12-27T19:12:46.336Z"
-  completed_at: "2026-12-27T19:23:23.930Z"
+  completed_at: "2026-12-27T19:38:04.605Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:typecheck, cli:test-unit"
+  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 本体の作業ツリーに限り、起動の前から ignore 済みの最上位のディレクトリを、下の階層の保護設定の走査から外した。executor の報告では、追跡するファイルを含むディレクトリと `docs` は外さず、linked worktree と git で判定できない場合は今までどおりすべて探す。
-- 外す場所は起動の前に決め、終了後の比較でも同じものを使う。このため、agent が `.gitignore` を変えても外す範囲は広がらない。
-- executor の計測では、起動の前が 3.3〜4.1 ミリ秒、終了の後が 0.1〜0.2 ミリ秒、外さずに走査した場合が 44〜57 ミリ秒だった。個票の入力にある約 6 秒は、計測に使った一時のリポジトリでは再現していない。
-- 親の検証では `cli` の `npm run typecheck` と `npm run test:unit` が失敗した。型の検査のエラーは `tests/src/exec/agent-protected-config.test.ts` の 466 行にあり、戻り値の型に `has` プロパティが無いというもの。lint、文書の検査、`test:integration` (関連するテストのみ)、`validate:schema` は通った。
+- agent の起動前後の保護の確認について、本体の作業ツリーに限り、起動の前から ignore 済みで追跡するファイルを含まない最上位のディレクトリを走査から外す変更を行った。下の階層の ignore 済みのディレクトリと `docs` は外さず、linked worktree と git で判定できないときは今までどおりすべて探す。
+- 今回の試行では、親の検証で落ちた既存のテスト 1 件を、スナップショットの新しい形（`files`）に合わせて直した。同じ使い方がほかのテストと実装に残っていないことは、検索で確かめた。
+- runner の検証では、cli の `typecheck`・`test:unit`（関連テストのみ）と lint 系が passed だった。一方、cli の `test:integration`（関連テストのみ）は failed（exit 1）だった。どのテストが落ちたかは、要約からは分からない。
 
 ## 2. 変更ファイル
 
-- `cli:docs/en/specdojo/guides/exec-config-guide.md`: 日本語版のガイドに対応して、探さない範囲の説明と、検査の対象に ignore 済みの最上位のフォルダを含めない注意を英語版にも足した。
-- `cli:docs/ja/product/040-system-design/sysd-cross-cutting-policy.md`: システム設計横断ルールに、保護の確認で探さない範囲と注意を反映した。
-- `cli:docs/ja/specdojo/guides/exec-config-guide.md`: 探さない範囲の説明と、検査の対象の指定に ignore 済みの最上位のフォルダを含めないという注意を足した。
-- `cli:src/exec/agent-protected-config.ts`: 本体の作業ツリーでは、ignore 済みで追跡するファイルを含まない最上位のディレクトリを、下の階層の走査から外すようにした。外す場所は起動の前に決めて比較の記録に持たせ、終了後も同じものを使う。下の階層の ignore 済みディレクトリと `docs` は引き続き探す。
-- `cli:tests/src/exec/agent-protected-config.test.ts`: 走査の範囲の変更に合わせてテストを足した。executor はこのテストを実行しておらず、親の型の検査ではこのファイルの 466 行でエラーになった。
+- `cli:docs/en/specdojo/guides/exec-config-guide.md`: 日本語版の実行の設定ガイドに合わせ、英語版にも探さない範囲と注意を追記した。
+- `cli:docs/ja/product/040-system-design/sysd-cross-cutting-policy.md`: システム設計横断ルールに、保護の確認で探さない範囲と、検査の対象に関する注意を追記した。
+- `cli:docs/ja/specdojo/guides/exec-config-guide.md`: 保護の確認で探さない範囲と、検査の対象に ignore 済みの最上位のフォルダを含めない注意を追記した。
+- `cli:src/exec/agent-protected-config.ts`: 本体の作業ツリーでは、起動の前から ignore 済みで追跡するファイルを含まない最上位のディレクトリを、保護の確認の走査から外すようにした。`docs` は外さない。外す場所は起動の前に決めて比較の記録に持たせ、終了後も同じものを使う。このため agent が `.gitignore` を変えても、外す範囲は広がらない。
+- `cli:tests/src/exec/agent-protected-config.test.ts`: 保護の確認の変更に対応するテストの変更。今回の試行では、`before.has(...)` を使っていた既存のテストを、スナップショットの新しい形（`files`）に合わせて直した。
 
 ## 3. 申し送り
 
-- 親の検証の `npm run typecheck` が失敗している。`tests/src/exec/agent-protected-config.test.ts(466,19)` の TS2339 を直して、型の検査を流し直す必要がある。
-- 親の検証の `npm run test:unit` (関連するテストのみ) が失敗している。提示された evidence には失敗の内容が含まれないため、run の `parent-validation-attempt-1-cli_test-unit.log` で原因を確かめる必要がある。
+- cli の `npm run test:integration` が親の検証で failed（exit 1）になっている。`docs/ja/projects/prj-0001/execution/runs/register/PJR-9ZYH/20261227T191229Z-cfabea17/parent-validation-attempt-1-cli_test-integration.log` で落ちたテストを確かめ、今回の変更が原因かを切り分ける必要がある。
 - 本体の作業ツリーで確認の時間を測り、効果を確かめる（オーケストレーター）。一時のリポジトリでは、外さずに走査しても約 50 ミリ秒で、個票の入力にある約 6 秒は再現していない。
 - 本体の作業ツリーでは、検査の対象の指定（`**/*.md` など）が ignore 済みの最上位のフォルダを含むと、agent がそこに置いた設定を検査の道具が読みうる。対象に含めないよう実行の設定ガイドに書いた。run の作業ツリーでは範囲を変えていない。
 - 起動の時に無かった ignore 済みのフォルダを、実行の間にほかの作業が作って設定を置くと、今までどおり止まる。
-- 採点（grade）は agent を直接起動し、この確認を通らない。試しの実行（trial）・in-place・worktree の実行は通る。コードを読んで確かめた。
-- 計測に使った一時のファイルが run の作業ツリーに残る。`cli` の `tmp/` に `edit-notes.txt`・`measure.test.ts`・`measure.log`・`vitest.measure.config.ts`、`project` の `tmp/` に `probe.mjs`。削除の承認を得られなかった。ignore 済みで commit には入らない。
+- 採点（grade）は agent を直接起動し、この確認を通らない。試しの実行（trial）・in-place・worktree の実行は通る。前回の試行でコードを読んで確かめた。
+- 前回の試行の計測に使った一時のファイルが、run の作業ツリーに残る（前回の報告による。今回は確かめていない）。`cli` の `tmp/` に `edit-notes.txt`・`measure.test.ts`・`measure.log`・`vitest.measure.config.ts`、`project` の `tmp/` に `probe.mjs`。ignore 済みで commit には入らない。
 - CHANGELOG に書く事項: 区分は修正。文案は個票の対応結果の「CHANGELOG に書く事項」にある。
-- 適用外の検証: `npm run validate:history-links`（プロジェクトのリポジトリの package.json に validate:history-links の script が無い。個票の参照は wikilink で書いた）
+- 適用外の検証: `npm run validate:history-links`（プロジェクトのリポジトリの package.json に validate:history-links の script が無い）
 
 ## 4. 進め方
 
-起動前後の保護の確認が作業ツリー全体をたどることへの対応として、本体の作業ツリーに限り、起動の前から ignore 済みの最上位のディレクトリを走査の対象から外す方法をとった。外す範囲は起動の前に固定し、終了後の比較でも同じものを使う。
+保護の確認で外す対象は、本体の作業ツリーの、起動の前から ignore 済みで追跡するファイルを含まない最上位のディレクトリに限った。下の階層の ignore 済みのディレクトリ（`docs/**/generated/` など）と `docs` は、検査の道具やコマンドが読むため対象から外していない。

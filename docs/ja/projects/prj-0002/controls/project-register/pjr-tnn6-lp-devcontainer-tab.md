@@ -73,6 +73,10 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
   - コンテナの時計が UTC と見られる。日付がずれた例は見ていない。
 - 残り: LP の直しと公開、本体の改善点の起票。
 
+- LP の直し（2026-12-27）: 見つかった 4 点を、日英とも specdojo-lp の `feature/split-pages` で直した（6907398）。Git の設定は注記としては載っていたため、コマンドの枠へ移した。format:check・lint:md・lint:ts・typecheck・build は成功し、幅 1280 と 375 で横のはみ出しが無いことを確かめた。
+- 本体への起票（2026-12-27）: prj-0001 の PJR-HRN6（copilot の誤った差分）・PJR-T7VV（root の worktree の置き場）・PJR-CVYM（最初の人の roles）・PJR-78KN（executor の build）・PJR-BWSK（project の名前の案内）・PJR-0VMB（ガイドの補足）。上の「未起票」は、これで済んだ。
+- 残り: specdojo-lp の `develop` への取り込みと公開。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

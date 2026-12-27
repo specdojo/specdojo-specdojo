@@ -147,7 +147,7 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 ## 7. 落とし穴
 
 - 待機が自分自身を数える: `while pgrep -f "register PJR-XXXX"` のような待機は、待機のコマンドの文字列にも同じ語が含まれるため、自分自身に一致して終わらない。結果の行の有無か、プロセスの番号（`kill -0 <pid>`）で待つ。
-- commit メッセージの本文は 1 行 100 文字以内（commitlint の `body-max-line-length`）。長い文は折り返す。
+- commit メッセージは skill `specdojo-commit-message` に従って書く。このリポジトリでは本文を 1 行 100 文字以内にする（commitlint の `body-max-line-length`）。
 - orchestrator の commit・merge・add・checkout などは `npx specdojo git --project prj-0001 -- <Git の引数>` で実行し、runner の統合と同じ `exec-lifecycle` ロックに並べる。例: `npx specdojo git --project prj-0001 -- commit -m "docs: update playbook"`。`status`・`log`・`diff` はロックを待たない。ロックなしの commit を検知する pre-commit 警告の設定案は [[prj-0001:pjr-30sa-specdojo-git-serialized|PJR-30SA]] にある。
 - YAML の成果物を変えた項目は、close の前に `specdojo build --only yaml-pages` で表示のページを作り直し、`npx markdownlint-cli2 docs/**/generated/<name>.md` を流す（PJR-TF6F が入るまでの回避策）。
 - skill `specdojo-exec-in-session` の手順で自分の worktree を作ったら、commit の前に `npx tsx src/specdojo.ts build` で生成物（登録簿の一覧など）を作る。作らないと commit の hook の `index-build` が止まる。
@@ -182,10 +182,10 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 - 開発中の版は、公開用のブランチ `site/next` の文書を公開する。開発中の機能の文書を見せたいときに、`specdojo-cli` の `develop` から fast-forward して push する（develop の commit のたびには更新しない）。設定の `repos[].preview_branch` に `site/next` を宣言してある（PJR-J0WP）。
 
 ```bash
-npx specdojo guarded-push --project prj-0001 --repo cli --branch site/next --dry-run
+npx specdojo push-range --project prj-0001 --repo cli --branch site/next
 ```
 
-- push はオーケストレーターが guarded-push で行う。送るたびに `--dry-run` の範囲を示して利用者の承認を得て、承認後は同じ引数で `--dry-run` の代わりに `--expect <Tip の SHA>` を付けて送る。stable（タグ・`main`）と npm の公開は利用者が行う。`site/next` を fast-forward できないとき（develop の履歴が書き換わったなど）は、利用者に確かめてから扱いを決める。
+- push はオーケストレーターが guarded-push で行う。送るたびに `push-range` の範囲を示して利用者の承認を得て、承認後は同じ引数の `guarded-push` に `--expect <Tip の SHA>` を付けて送る。stable（タグ・`main`）と npm の公開は利用者が行う。`site/next` を fast-forward できないとき（develop の履歴が書き換わったなど）は、利用者に確かめてから扱いを決める。
 - 開発中の版は全ページに帯を出し、`noindex` で検索エンジンに載せない。docs-site の環境変数 `SPECDOJO_DOCS_CHANNEL=next`・`SPECDOJO_DOCS_BASE=/specdojo/next/` でビルドする。
 - GitHub Pages の環境 `github-pages` の公開を許すブランチに、`site/next` を足してある（`main` と `v*` のタグに加えて）。
 

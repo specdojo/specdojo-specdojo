@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-z195-cmdref-exec-structure
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:15:17Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-27T11:26:07Z"
+  conclusion: exec のコマンドリファレンスを目的別に分け、各コマンドの小見出しの順をそろえた
   derived_from:
     - PJR-GQHB
 ---

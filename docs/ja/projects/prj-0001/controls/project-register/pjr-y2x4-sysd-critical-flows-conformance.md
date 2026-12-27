@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-y2x4-sysd-critical-flows-conformance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-15T04:05:25Z"
+  completed_at: "2026-12-27T11:36:43Z"
+  conclusion: 重要フローの受入条件と証跡の対応表を作り、足りない証跡と判断の要る点を分けた
 ---
 
 # PJR-Y2X4 重要フローの実装・運用への適合を確かめる（sysd-critical-flows の CF-U02〜04）

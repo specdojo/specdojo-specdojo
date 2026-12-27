@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9zyh-protected-config-scan-speed
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T19:10:22Z"
   due_on: null
+  completed_at: "2026-12-27T19:56:34Z"
+  conclusion: 起動の前から除外されている最上位のフォルダを、下の階層の設定の走査から外した。ほかの作業の書き込みによる誤った停止も防ぐ。共有のフォルダにある本体の作業ツリーでは、docs の分で 1 回 6〜10 秒が残る
   derived_from:
     - PJR-QMYP
   commit_type: fix

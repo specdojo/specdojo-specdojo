@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T16:53:53Z"
   due_on: null
+  block_reason: "parent validation failed: cli:test-unit"
   derived_from:
     - PJR-W3MW
   commit_type: fix

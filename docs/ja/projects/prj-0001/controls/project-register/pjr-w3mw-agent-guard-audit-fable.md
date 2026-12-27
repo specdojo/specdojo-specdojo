@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T15:43:39Z"
   due_on: null
-  block_reason: "no product changes in cli although the plan targets it; executor reported complete; next: specdojo exec run --register PJR-W3MW --worktree --resume --resume-from executor (add --executor-by `<nickname>`…"
+  completed_at: "2026-12-27T16:59:56Z"
+  conclusion: agent の守りについて、すり抜け 10 件と誤って止める場合 5 件を見つけ、PJR-V4KJ の案を 4 つ比べた。重い指摘は 3 件
   commit_type: docs
 ---
 

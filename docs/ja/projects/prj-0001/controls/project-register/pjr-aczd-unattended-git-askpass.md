@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-aczd-unattended-git-askpass
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T13:48:19Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T01:40:25Z"
+  conclusion: 人が操作しない同期で認証の入力の画面を出さず、Windows で specdojo が先に終わっても Git が残らないようにした
   derived_from:
     - PJR-XDGK
   commit_type: fix

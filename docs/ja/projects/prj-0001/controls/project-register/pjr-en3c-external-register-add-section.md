@@ -27,6 +27,7 @@ external_projects の project への register add は --section をエラーで�
 - きっかけ（2026-12-26）: prj-0002 から PJR-QFTZ を起票したとき、`--section` が `Cross-repository register add for external project prj-0001 does not support --section.` で止まり、起票と章の記入の commit が 2 件に分かれた
 - 経緯: `--section` は PJR-5N1Q で足し、外部の project への起票では使えない（エラーにする）とした。使えなくした理由は個票に書かれていない
 - 確認（0.20.0 の実装）: PJR-SS31 で直した外部の project への `--batch` は、YAML の `sections` を読み込んで相手の CLI に渡す（`src/register/external-project.ts`）
+- 仕分け（2026-12-27、specdojo-orchestrator）: 理由: 完了条件がそろった小さな改善のため、そのまま着手する。次の版に間に合えば含める
 
 ## 3. 完了条件
 

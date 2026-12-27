@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qmyp-guard-tool-config-aliases
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T16:56:24Z"
   due_on: null
+  completed_at: "2026-12-27T19:10:04Z"
+  conclusion: 検査の道具の設定・.gitattributes・hook と action の置き場を保護に足し、止めたときの記録で認証情報の値を伏せ、申し送りが消えないようにした。配布する許可の設定への追加は案まで
   derived_from:
     - PJR-W3MW
   commit_type: fix

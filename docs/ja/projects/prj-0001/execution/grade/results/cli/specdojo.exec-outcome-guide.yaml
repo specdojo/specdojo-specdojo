@@ -6,7 +6,7 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 91
-graded_at: "2026-12-27T21:03:38.131Z"
+graded_at: "2026-12-27T23:20:36.067Z"
 graded_by: opus-review-executor
 content_hash: 15419e73902425f2ffa443f78c9ff1cff5ed5762845b13a941b3cd9e2aaf2bec
 source_hashes:
@@ -123,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 15
+  minor: 16
   note: 0
 findings:
   - id: F001
@@ -180,7 +180,7 @@ findings:
       `requires_human` のいずれかです。`not_applicable` はリポジトリが検査の適用条件を満たさない場合に使い、`reason` へ理由を必ず記録します。`requires_human` は、実
       agent CLI の起動、利用枠や課金を伴う操作、認証情報やホスト側の操作など、agent の sandbox から実行できない確認だけに使います。実行できるが省略した検証には使わず、`not_run`
       として記録します。タグが無い場合は標準出力の残りを最終メッセージとして扱います。
-    quote: "`final_message`・`validations`・省略可能な `completion_status`・`handoff`"
+    quote: executor が構造化した最終報告を返す場合は
     message: executor の報告タグの欄の列挙に、runner が判定に使う `target_coverage` と `condense_records` がないため、報告の形を本文だけでは確認できません。
     message_ja: executor の報告タグの欄の列挙に、runner が判定に使う `target_coverage` と `condense_records` がないため、報告の形を本文だけでは確認できません。
     cause:
@@ -195,7 +195,7 @@ findings:
       `requires_human` のいずれかです。`not_applicable` はリポジトリが検査の適用条件を満たさない場合に使い、`reason` へ理由を必ず記録します。`requires_human` は、実
       agent CLI の起動、利用枠や課金を伴う操作、認証情報やホスト側の操作など、agent の sandbox から実行できない確認だけに使います。実行できるが省略した検証には使わず、`not_run`
       として記録します。タグが無い場合は標準出力の残りを最終メッセージとして扱います。
-    quote: 標準出力に `<specdojo_executor_evidence>` タグで JSON
+    quote: 省略可能な `completion_status`・`handoff`
     message: >-
       実装は報告タグの `commit_bodies` と `commit_subjects` をプロダクトの commit の本文・件名として evidence
       に取り込みますが、欄の列挙にも参照先の案内にもないため、evidence にこの欄がある理由が分かりません。
@@ -322,6 +322,24 @@ findings:
       type: document
   - id: F016
     severity: minor
+    rule: vp-ux-readability
+    line: 117
+    anchor: >-
+      - `handoff` は executor が申し送る判断の理由、保護された設定の変更案、次のアクションなどの文字列配列です。先頭 100 件、各 4,000 文字までを秘匿処理して evidence
+      に保存し、空文字列や文字列以外の要素は除外します。省略した既存の報告・evidence も有効です。reporter にはこの欄も渡し、edit result の「申し送り」には runner が reporter
+      の補足と合わせて機械的に転記します。同一の文字列は重複させず、reporter が省略しても executor の記録は残します。register の完了条件が result への記録を求める場合、pipeline の
+      executor は個票の対応結果と報告の `handoff` の両方に書きます。close の前には個票の対応結果と result の両方を確認します。
+    quote: "`handoff` は executor が申し送る判断の理由"
+    message: >-
+      `handoff` の形と上限、result への転記の規則、register の項目での記録先、close 前の確認が1項目に続いており、利用者が行う確認が埋もれるため、runner
+      の処理と利用者の確認を別の項目に分ける必要があります。
+    message_ja: >-
+      `handoff` の形と上限、result への転記の規則、register の項目での記録先、close 前の確認が1項目に続いており、利用者が行う確認が埋もれるため、runner
+      の処理と利用者の確認を別の項目に分ける必要があります。
+    cause:
+      type: document
+  - id: F017
+    severity: minor
     rule: vp-ux-user-flow
     line: 5
     anchor: >-
@@ -333,8 +351,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 14
-  restated: 14
+  shown: 15
+  restated: 15
   dropped: 0
 done_criteria:
   satisfied: 2

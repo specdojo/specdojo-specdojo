@@ -2,31 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-TCDM",
   "run_id": "PJR-TCDM-20261227T185209Z-31f3224d",
-  "updated_at": "2026-12-27T19:10:56.922Z",
+  "updated_at": "2026-12-27T19:44:01.161Z",
   "stages": {
     "executor": {
       "status": "succeeded",
-      "actor": "fable-executor",
+      "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-27T18:54:55.709Z",
-      "completed_at": "2026-12-27T19:03:50.546Z",
+      "started_at": "2026-12-27T19:28:43.925Z",
+      "completed_at": "2026-12-27T19:36:20.369Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-TCDM/20261227T185209Z-31f3224d/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-27T19:10:41.916Z",
-      "completed_at": "2026-12-27T19:10:56.922Z",
+      "attempts": 0,
+      "started_at": "2026-12-27T19:42:44.866Z",
+      "completed_at": "2026-12-27T19:42:44.866Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-TCDM/20261227T185209Z-31f3224d/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
-      "actor": "fable-executor",
+      "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-27T18:53:06.189Z",
-      "completed_at": "2026-12-27T18:54:55.523Z",
-      "artifact_ref": null
+      "started_at": "2026-12-27T19:43:33.072Z",
+      "completed_at": "2026-12-27T19:44:01.161Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "37ed30f05339ea44ad1859406f92ccf303681681",
+          "merged_at": "2026-12-27T19:43:42.744Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-27T19:43:42.745Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +52,13 @@
   },
   "integration_branches": {
     "cli": "feature/next-0230"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-27T19:28:43.692Z",
+      "notes": [
+        "オーケストレーターの指示。直しの方針はよい。親の検証で落ちた 4 か所を直す。1) `tests/src/exec/agent-env-and-shared-config.integration.test.ts` の 159 行と 231 行の git の起動が、`git-environment-isolation.test.ts` の決まり（`gitEnvironment()` を使う）に反している。`gitEnvironment()` の環境を直接渡し、対照として fsmonitor を効かせたい場合は、その環境から上書きの分だけを外す。2) `tests/src/git/agent-read-scope.integration.test.ts` の「does not restrict -C for a person」と、`tests/src/exec/agent-git-pointer.integration.test.ts` の「stops without running the fsmonitor command of a redirected .git」は、守りの外の git なら fsmonitor のコマンドが動くことを対照として確かめている。`gitEnvironment()` が fsmonitor を切るようになったため動かない。対照の意味を残し、上書きを外した環境の git で動くことを確かめる形に直す。人の環境の `specdojo git` でも fsmonitor が切れることを、テストと対応結果に書く。"
+      ]
+    }
+  ]
 }

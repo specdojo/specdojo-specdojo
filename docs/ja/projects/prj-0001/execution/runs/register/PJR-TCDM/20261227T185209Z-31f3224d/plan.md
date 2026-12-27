@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-27T19:28:43.692Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。直しの方針はよい。親の検証で落ちた 4 か所を直す。1) `tests/src/exec/agent-env-and-shared-config.integration.test.ts` の 159 行と 231 行の git の起動が、`git-environment-isolation.test.ts` の決まり（`gitEnvironment()` を使う）に反している。`gitEnvironment()` の環境を直接渡し、対照として fsmonitor を効かせたい場合は、その環境から上書きの分だけを外す。2) `tests/src/git/agent-read-scope.integration.test.ts` の「does not restrict -C for a person」と、`tests/src/exec/agent-git-pointer.integration.test.ts` の「stops without running the fsmonitor command of a redirected .git」は、守りの外の git なら fsmonitor のコマンドが動くことを対照として確かめている。`gitEnvironment()` が fsmonitor を切るようになったため動かない。対照の意味を残し、上書きを外した環境の git で動くことを確かめる形に直す。人の環境の `specdojo git` でも fsmonitor が切れることを、テストと対応結果に書く。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c1gb-renumber-partial-write
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T11:09:52Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T16:48:29Z"
+  conclusion: 再採番と topic の改名が書き込みの途中で失敗したとき、始める前の状態に戻り、同じコマンドをやり直せるようにした
   derived_from:
     - PJR-Y2X4
   commit_type: fix

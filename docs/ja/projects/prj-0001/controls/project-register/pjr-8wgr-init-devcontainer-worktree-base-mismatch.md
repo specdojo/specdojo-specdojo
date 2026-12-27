@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -71,8 +71,43 @@ LP と README の Dev Container の手順どおりに進めると、devcontainer
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 直した内容
+
+置き場の決め方を、`cli:src/devcontainer/scaffold.ts` の `devcontainerWorktreeBase` の 1 か所にまとめた。`init --devcontainer`・`devcontainer scaffold`・差分の比較（`update --files-only`・`doctor`・`orchestrator brief`）が、同じ関数を使う。
+
+| 設定の状態                                       | 使う置き場                                     | 前との違い                |
+| ------------------------------------------------ | ---------------------------------------------- | ------------------------- |
+| 設定ファイルが無い、または project が 1 つも無い | `../<repo>-worktrees`（`defaultWorktreeBase`） | `../worktrees` から変えた |
+| 設定ファイルを JSON として読めない               | 同上。読めない旨の警告に、使う置き場を示す     | `../worktrees` から変えた |
+| project に `worktree_base` がある                | その値                                         | なし                      |
+| project に `worktree_base` が無い                | `../worktrees`（`exec run` の既定）            | なし                      |
+
+- 実行時の既定値（`cli:src/shared/worktree-base.ts`）、作成済みの project の設定、`templates/`、`CHANGELOG.md` は変えていない。
+- [[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]] の置き場の説明を日英とも直し、翻訳元のハッシュを更新した。
+
+### 5.2. 0.21.0 以前に作ったリポジトリの扱い
+
+差分の取り込みと、コンテナの作り直しが要る。自動では直さない。
+
+- **project がまだ無い**: 前の版では注意が出なかったが、直した版では `.devcontainer/devcontainer.json` と `.devcontainer/post-create.sh` に `distributed-files` の注意が出る。手を加えていなければ「配ったまま」と判定されるので、`npx specdojo update --files-only --apply-unmodified` で取り込み、コンテナを作り直す。その後に project を作っても差分は出ない。
+- **project を作った後**: 前の版と同じ 2 つのファイルに注意が出る。取り込み方は同じ。
+- **作り直しの前**: ホストの `../<repo>-worktrees` と、コンテナの `../worktrees`（volume の中）にある worktree を、統合・撤去しておく。volume の名前は変わらず mount 先だけが変わるため、前者はコンテナから見えなくなり、後者は記録されたパスと合わなくなる。
+- **「残す」と記録したファイル**: project が無いリポジトリでは、比べる元が変わるため見直しの注意が 1 度出る。project を作ったときにも見直しの注意が出る（前の版と同じ動き）。
+
+### 5.3. 確認結果
+
+- 足したテスト（`cli:tests/src/init/init-first-run.integration.test.ts`）は、project なしの対話の `init --devcontainer` の後に `config init --project` または `init --exec --project` を流す順番を通す。volume の置き場・`WORKTREE_DIR`・project の `worktree_base` の一致と、差分の注意が出ないことを見る。`init --yes --devcontainer` の一括、`worktree_base` を変えた設定、値の無い project、0.21.0 の生成物の取り込みも見る。
+- `cli:tests/src/devcontainer/scaffold.test.ts` に決め方の単体テストを足した。project の無い条件で `../worktrees` を期待していた既存の 2 件は、新しい置き場に直した。
+- テスト・型・lint は親の検証で確かめる。executor は実行していない。`update --files-only` のコマンドそのものは流さず、テストは同じ比較の関数を直接呼ぶ。
+- `index stale-translations --strict` は 469 件すべて最新で、古い翻訳は 0 件。
+- コンテナの作成と、一時のリポジトリでの手動の再現は、executor の権限では実行できず未確認。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 修正
+- 文案: project を作る前に `init --devcontainer` や `devcontainer scaffold` を流すと、exec の worktree の volume の置き場が、後で作る project の `worktree_base` と食い違う問題を直しました（PJR-8WGR）。project が無いときは `../<リポジトリ名>-worktrees` を使います。以前の版で project より先に Dev Container を作ったリポジトリでは、`.devcontainer/` の 2 つのファイルに差分の注意が出ます。置き場にある worktree を統合・撤去してから `npx specdojo update --files-only` で取り込み、コンテナを作り直してください。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]]: 置き場の決まり方の説明を直した。
+- [[specdojo:specdojo-config-reference|設定リファレンス]]: `worktree_base` の既定値と、`config init` が書く値。

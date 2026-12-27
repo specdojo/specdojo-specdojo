@@ -57,6 +57,17 @@ LP と README の Dev Container の手順どおりに進めると、devcontainer
 - 上の順番を通すテストを足す。全件のテストと lint は親の検証で確かめる。
 - `CHANGELOG.md` は変えず、対応結果に「CHANGELOG に書く事項」の小節を作り、区分と文案を書く。
 
+### 4.1. 着手の前の確認と、足した完了条件（2026-12-27）
+
+オーケストレーターが cli の `a028466` のソースを読み、報告の原因を確かめた。`src/devcontainer/scaffold.ts` は、設定に project が無いときも `worktree_base` の無い project と同じ `../worktrees` に落ちる。`init` と `config init --project` は、新しい project に `defaultWorktreeBase` の値を書く。
+
+- 次の 2 つを分けて扱う。project が 1 つも無いときは、後で作る project と同じ値（`defaultWorktreeBase`）を使う。project があって `worktree_base` が無いときは、`exec run` の既定が `../worktrees` なので、今の値のままにする。
+- `devcontainer scaffold` の単独の実行と、`update --files-only`・`doctor`・`orchestrator brief` が比べる元（`src/update/generated-drift.ts`）も、同じ決め方にする。決め方は 1 か所にまとめる。
+- 0.21.0 以前に作り、まだ project の無いリポジトリで、どの注意が出てどうすればよいかも確かめて書く。
+- 実行時の `worktree_base` の解決（`src/shared/worktree-base.ts` の既定値）と、作成済みの project の設定は変えない。
+- 文書に置き場の決まり方の説明があれば、日英を同じ内容に直し、翻訳元のハッシュを更新する。`index stale-translations --strict` で古い翻訳が 0 件であることを確かめる。
+- 保護された設定・`templates/`・`CHANGELOG.md` は変えない。確かめは一時のリポジトリだけで行う。
+
 ## 5. 対応結果
 
 _TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。

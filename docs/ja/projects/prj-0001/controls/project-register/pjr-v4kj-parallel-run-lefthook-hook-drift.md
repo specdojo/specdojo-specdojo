@@ -27,12 +27,16 @@ lefthook を使うプロダクトの run を並べると、別の run の準備�
 
 ## 2. 入力
 
-- 起きたこと（2026-12-28、specdojo 0.22.0）: 2 本の列で並べて流した PJR-T7VV が、executor が作業を終えた後に `agent-git-state-write`（`fields=cli:hooks`）で止まった。agent の操作の記録 254 件を調べ、hook を変える操作が無いことを確かめた
-- 原因: 依存に lefthook があるプロダクトでは、`npm ci` の postinstall が `lefthook install` を流し、本体と worktree が共有する `.git/hooks` を書き直す。hook の中には、書いた lefthook の実行ファイルの絶対パスが入る。使う lefthook の置き場が変わるたびに、中身が変わる
+- 起きたこと（2026-12-28、specdojo 0.22.0）: 並べて流した PJR-T7VV が、executor が作業を終えた後に `agent-git-state-write`（`fields=cli:hooks`）で止まった。agent の操作の記録 254 件を調べ、hook を変える操作が無いことを確かめた
+- 書き直しが起きる操作は 2 つある。hook の中には、書いた lefthook の実行ファイルの絶対パスが入るため、書いた側の置き場が違うと中身が変わる
+  - lefthook の hook が動く git の操作。lefthook は `lefthook.yml` の更新時刻を `.git/info/lefthook.checksum` に覚え、違うと hook を入れ直す。新しい作業ツリーの `lefthook.yml` は更新時刻が必ず変わる。`git worktree add` の 1 秒後に、`npm ci` を流す前の時点で hook の全部が書き直されたことを、時刻で確かめた（2026-12-28 02:43、オーケストレーター）
+  - 素の `npm ci` と `lefthook install`
+- PJR-T7VV を止めた書き直しが、上のどちらだったかは確かめられていない
 - 再現: 使い捨てのリポジトリで、`specdojo-cli` と `specdojo-specdojo` の lefthook を順に `install` すると、hook の違いは実行ファイルのパスの 2 行だけだった
-- 並べて流した別の run の worktree の準備や、その間にオーケストレーターが流した git の hook でも書き直しが起きる。`cli:src/exec/agent-git-state.ts` は「同じ hook の入れ直しは変化とみなさない」としているが、中身のパスの違いは想定していない
-- 0.22.0 で hook の比較を加えたことによる退行（PJR-94X6 の後の変更、変更履歴の「agent の起動前後の Git の状態の比較」）。止まると executor からのやり直しになりうる
-- 回避: 1 件ずつ流す
+- cli の `src/exec/agent-git-state.ts` は「同じ hook の入れ直しは変化とみなさない」としているが、中身のパスの違いは想定していない
+- 0.22.0 で hook の比較を加えたことによる退行（変更履歴の「agent の起動前後の Git の状態の比較」）。止まると executor からのやり直しになりうる
+- 比べ方の案: PJR-W3MW の対応結果に、4 案の比較がある。監査のお勧めは案 2（パスの 2 行を、指す先が主の lefthook の実体と同じ中身で、agent の作業ツリーの下でないときだけ伏せる）
+- 回避: 1 件ずつ流す。別の作業ツリーを作る・依存を入れるときは `LEFTHOOK=0` を付ける
 
 ## 3. 完了条件
 

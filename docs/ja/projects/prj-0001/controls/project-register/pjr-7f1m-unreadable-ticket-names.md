@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7f1m-unreadable-ticket-names
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T16:38:54Z"
   due_on: null
+  completed_at: "2026-12-27T17:45:50Z"
+  conclusion: agent の許可の設定が読み取りを拒む名前の個票を、起票・改名・実行の前に見つけて、理由と直し方を示すようにした
   derived_from:
     - PJR-T9D1
   commit_type: fix

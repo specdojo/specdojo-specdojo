@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: UX
   registered_at: "2026-12-27T05:55:21Z"
+  completed_at: "2026-12-27T06:31:02Z"
+  conclusion: 始め方の手順と比較を別のページに分け、トップページを PC で約 18 画面分から約 7 画面分に短くして公開した
   commit_type: feat
   commit_scope: pages
 ---

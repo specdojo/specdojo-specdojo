@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ra2x-skill-guide-dialogue-examples
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T11:13:42Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T16:37:29Z"
+  conclusion: skill の活用ガイドの会話の例を、skill がすることと利用者に返る結果が分かる内容に直した
   derived_from:
     - PJR-H7KR
   commit_type: docs

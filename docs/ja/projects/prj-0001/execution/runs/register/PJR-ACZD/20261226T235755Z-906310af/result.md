@@ -4,44 +4,53 @@ specdojo:
   type: exec-result
   task_id: PJR-ACZD
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-ACZD/20261226T235755Z-906310af/plan.md
   started_at: "2026-12-27T00:05:00.612Z"
-  completed_at: "2026-12-27T00:21:44.517Z"
+  completed_at: "2026-12-27T00:36:35.502Z"
   agent: fable-executor
-  block_reason: "parent validation failed: cli:typecheck"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 2 回目の直しとして、Windows で監視役を `detached` で起動するようにした。監視役が先に止まって Git の子が残る問題への対応で、Windows では未確認。
-- macOS で失敗した前面・背面のテストは、入力をファイルの有無で合わせる渡し方に変えた。実装は変えていない。
-- 対象の結合テストは Linux で 22 件が通った。Windows と macOS では流していない。
-- 親 runner の `npm run typecheck`（`cli`）は失敗した（exit 2）。`src/shared/git-network.ts` の 246 行目で TS2769 となり、`SpawnSyncOptionsWithStringEncoding` の型に `detached` が無いと指摘されている。
-- 親 runner の `lint:ts`（エラー 0 件、警告 57 件）、`test:unit` と `test:integration`（どちらも関連テストのみ）、`validate:schema`、`lint:md:changed`、`lint:fm:changed` は通った。
+- `cli:typecheck` の TS2769 を、`spawnSync` のオプションを `SpawnSyncOptionsWithStringEncoding & { detached: boolean }` の型の変数にして直した。動きとテストは変えていない。型検査と対象のテスト 2 ファイル 28 件が通った（Linux）。個票の対応結果の誤り（`@types/node` の型にもある）を訂正した。Windows と macOS の動きは未確認のまま。
 
 ## 2. 変更ファイル
 
-- `cli:src/shared/git-network.ts`: Windows で監視役を `detached` で起動し、呼び出し元が先に終わったときに Git の子だけが残る問題に対応した。この変更に関係する 246 行目の `detached` の指定で、型検査が失敗している。
-- `cli:tests/src/shared/git-network.integration.test.ts`: macOS で失敗した前面・背面のテストで、入力を `ready` と `done` のファイルの有無で合わせて渡すように変え、整形した。
+- `cli:src/shared/git-network.ts`: 変更
+- `cli:tests/src/shared/git-network.integration.test.ts`: 変更
 
 ## 3. 申し送り
 
-- `cli` の型検査の失敗を直す必要がある。`src/shared/git-network.ts` の 246 行目で、`spawnSync` のオプション型に `detached` が無い。executor は `@types/node` の `CommonSpawnOptions` に `detached` があることを確かめたと報告しているが、型検査はこの指定を受け付けていない。直した後に `npm run typecheck` を再実行する。
-- GitHub の Windows の検査で `stops Git when the caller ends first (PJR-ACZD)`、macOS の検査で `reads the terminal only in the foreground` が通ることを確かめる（オーケストレーター）。手元は Linux だけで、どちらも未確認。
-- Windows の実機で、端末の無い実行の同期のときに窓が出ないことを確かめる（人）。`detached` の監視役は端末を持たず、git は `windowsHide` で起動するため libuv が `wShowWindow = SW_HIDE` を渡して隠れる見込みだが、試していない。
-- Windows の原因の根拠: libuv の `src/win/process.c`（`v1.x`）は、`UV_PROCESS_DETACHED` でない子を `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` と `JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK` を持つ job に入れる。親が終わると子は止まり、孫には及ばない。呼び出し元が終わると監視役と git が止まり、git の子だけが残る。
-- `spawnSync` の `detached` は Node の公式の文書の一覧に無い。Node の `src/spawn_sync.cc`（`v24.x`）が読んで `UV_PROCESS_DETACHED` を立てること、`@types/node` の `CommonSpawnOptions` にあることは確かめた。
-- macOS の競合の原因は実機で確かめていない。入力が疑似端末の用意より先に届く場合と、入力が閉じて `script` が `VEOF` を送る場合の両方を、`ready` と `done` のファイルで避けた。実装は変えていない。
-- `cli:tmp/detached-check.cjs` は確かめ用に作ったが、sandbox で実行も削除もできなかった。commit の対象外で、消してよい。
-- 保護された設定の変更の案は無い。CHANGELOG に書く事項は 1 回目の「CHANGELOG に書く事項」のまま（Windows の文案は、Windows の検査で確かめてから載せる）。
-- 個票の対応結果の「2 回目の直し」に、原因・直し・未確認の事項を書いた。
-- 適用外の検証: `npm run validate:history-links`（project リポジトリの `package.json` に `validate:history-links` の script が無い。）
+- GitHub の Windows と macOS の検査での合否の確かめ（オーケストレーター）。Windows で `stops Git when the caller ends first`、macOS で `reads the terminal only in the foreground` を見る。
+- Windows の実機で、端末の無い実行の同期のときに窓が出ないことの確かめ（人）。
+- `cli:tmp/detached-check.cjs` は前回の確かめ用のファイルで、sandbox で消せなかった。commit の対象外だが、消してよい。
+- CHANGELOG に書く事項は個票の対応結果「CHANGELOG に書く事項」のとおり（修正 2 件。Windows の 1 件は Windows の検査で確かめてから載せる）。
+- 保護された設定の変更の案は無い。
+- 個票の対応結果で、`spawnSync` の `detached` が「`@types/node` の型にもある」としていた記述は誤りだったため訂正した（`spawn` の型にだけある）。実行時に効くことは、オーケストレーターが手元の Node で確かめている。
+- 適用外の検証: `npm run validate:history-links`（project リポジトリの `package.json` にこの script が無い（Missing script））
 
 ## 4. 進め方
 
-Windows の監視役の残りは、libuv の job の扱いが原因と判断し、監視役を `detached` で起動して対応した。macOS のテストの失敗は、入力の到着と疑似端末の用意の競合などを想定し（実機では未確認）、テストの入力の渡し方をファイルの有無で合わせる形にした。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-ACZD` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-ACZD` | `cli`      | `feature/next-1227` | `exec/prj-0001-PJR-ACZD` | merged    | not applicable | `17cd9a017de37dd62d1f0bc0065996806b5b448f` | 2026-12-27T00:37:22.893Z |
+| `prj-0001:PJR-ACZD` | `vscode`   | `develop`           | `exec/prj-0001-PJR-ACZD` | unchanged | not applicable | not applicable (no changes)                | 2026-12-27T00:37:22.893Z |
+
+<!-- markdownlint-enable MD013 -->

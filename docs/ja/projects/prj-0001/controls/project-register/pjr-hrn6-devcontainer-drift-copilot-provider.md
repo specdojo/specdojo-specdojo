@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -59,8 +59,33 @@ init --devcontainer で copilot を選ぶと、導入の直後から distributed
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+原因は見込みのとおりで、`inferDevcontainerOptions` が provider を mount だけから推定し、mount の無い copilot を落としていた。
+
+- `cli:src/update/generated-drift.ts`: `github.copilot` と `github.copilot-chat` の両方があれば copilot とみなし、拡張と mount の並びから選んだ順を復元して描画する。片方だけを手で足した写しの判定は変えない。
+- `cli:src/devcontainer/scaffold.ts`: copilot を既知の provider に加えた。以前は `init` と scaffold で「未知の provider」の注意が出ていた。
+- `cli:tests/src/update/generated-drift.test.ts`: copilot だけ・併用・非選択の各場合のテストを足した。テストと lint は親の検証で確かめる（executor では成功を確認していない）。
+- `brief`・`doctor`・`update --files-only` は同じ比較を使う前提で、テストは比較の関数を対象にした。コマンドごとの実行は確かめていない。
+
+選べる provider の確認結果（コードの確認による）:
+
+| provider      | 見分け方 | 見落とし     |
+| ------------- | -------- | ------------ |
+| `claude`      | mount    | なし         |
+| `codex`       | mount    | なし         |
+| `opencode`    | mount    | なし         |
+| `antigravity` | mount    | なし         |
+| `copilot`     | 拡張     | 今回直した分 |
+
+残る点:
+
+- copilot を含まない構成で、`codex,claude` のように `claude`・`codex`・`opencode`・`antigravity` の順と違う順で選ぶと、並びの違いが差分になる見込み（未確認）。非選択の判定を変えない完了条件のため、直していない。
+- copilot を選んだ構成で `devcontainer.json` を「残す」と記録していた場合は、描画が変わるため 1 回だけ見直しの注意が出る。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `init --devcontainer` で copilot を選ぶと、導入の直後から `.devcontainer/devcontainer.json` の差分の注意が出て、案内のとおり更新すると Copilot の拡張が外れる不具合を直しました。copilot を選んだときに出ていた「未知の provider」の注意も出なくなります。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- なし

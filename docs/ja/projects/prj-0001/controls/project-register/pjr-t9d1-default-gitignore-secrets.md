@@ -25,6 +25,7 @@ config init の既定の除外は SpecDojo の生成物と自身の手元の設�
 - 例として挙げる候補は .env.local と .claude/settings.local.json（利用者 naoji の指摘）。
 - 起票元の tinyshrine-specdojo では、手元で .env、`.env.*`（!.env.example）、`*.pem`、.claude/settings.local.json、`.DS_Store`、Thumbs.db、.idea/、`*.swp`、`*~`、`npm-debug.log*` を足した。`*.log` は実行の記録の executor.log を外してしまうため使わなかった。
 - 除外の対象をどこまで広げるか（ほかの .env の類、Codex・OpenCode・Copilot の手元の設定、OS・エディタのファイルなど）は未定で、本家が判断する。
+- 仕分け（2026-12-28、specdojo-orchestrator）: 優先度の案は medium（今は medium）。理由: 受け付けた。秘密情報（.env の類）と agent の手元の設定に絞って除外へ足す。OS とエディタのファイルは足さない。0.23.0 で直す。
 
 ## 3. 影響範囲
 

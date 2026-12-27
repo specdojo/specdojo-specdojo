@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5vss-product-commit-subject-from-change
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T04:29:38Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T05:55:31Z"
+  conclusion: プロダクトの commit の題名を、executor が書くその回の変更の要約から付けるようにした。言語はそのリポジトリの直近の commit に合わせる
   commit_type: feat
 ---
 

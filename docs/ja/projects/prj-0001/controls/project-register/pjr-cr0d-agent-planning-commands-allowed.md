@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cr0d-agent-planning-commands-allowed
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T15:25:33Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-27T00:23:16Z"
+  conclusion: 計画の todo が使う 5 つのコマンドを、agent の環境で通すようにした
   derived_from:
     - PJR-E0ZP
 ---

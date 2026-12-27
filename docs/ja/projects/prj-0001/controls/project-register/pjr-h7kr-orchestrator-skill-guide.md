@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-h7kr-orchestrator-skill-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-20T12:16:00Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-27T11:33:01Z"
+  conclusion: オーケストレーターの skill の活用ガイドを作り、場面ごとの使い方と直し方を書いた
   depends_on:
     - PJR-2WZ9
 ---

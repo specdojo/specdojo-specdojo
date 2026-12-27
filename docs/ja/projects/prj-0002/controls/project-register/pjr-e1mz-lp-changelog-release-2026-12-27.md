@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0002:pjr-e1mz-lp-changelog-release-2026-12-27
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-12-27T07:30:20Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-27T07:33:39Z"
+  conclusion: "PR #11 で公開した 2 件を、LP の CHANGELOG の 2026-12-27 の節へ文を変えずに移し、その上に空の Unreleased を残した。"
   derived_from:
     - PJR-FWT7
   commit_type: docs

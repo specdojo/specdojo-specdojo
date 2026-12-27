@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-27T18:08:37.381Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。1) cli の `tests/src/exec/lefthook-config-files.integration.test.ts` で git を起動する 3 か所が `gitEnvironment()` を使っておらず、`git-environment-isolation.test.ts` が落ちた。ほかのテストと同じように `gitEnvironment()` を使う形に直す。2) `templates/claude/settings.edit.json` と `templates/antigravity/settings.edit.json` の変更は、完了条件（差分の案を書く）を超えるため、変更前の内容に戻し、同じ差分を案として対応結果に書く。戻したことで落ちるテストがあれば、テストを案の前の状態に合わせる。3) 実行の設定ガイドの文が、雛形に入っている前提になっていれば直す。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

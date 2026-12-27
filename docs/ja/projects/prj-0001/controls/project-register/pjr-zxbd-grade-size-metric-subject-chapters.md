@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-27T20:38:56Z"
   due_on: null
-  block_reason: "executor reported incomplete: guide・reference・standard で、検証や承認を主題とする章を文書の運用・検証の章と数えないようにし、テスト・説明文書・個票を更新した。127 件の比較で判定が変わったのは exec-outcome-guide だけ（major → なし）。rm が許可されておらず、一時ファイル cli:tests/tmp-zxbd-i…"
+  block_reason: "parent validation failed: cli:test-docs, cli:test-unit"
   commit_type: fix
   commit_scope: grade
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7vtq-product-commit-defaults
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-26T23:51:11Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-27T00:37:25Z"
+  conclusion: プロダクトの作業ブランチ・commit・merge の既定を、一般的な形に変えた
   derived_from:
     - PJR-QFTZ
 ---

@@ -186,6 +186,21 @@ skill `prj-0001-release`（`.agents/skills/prj-0001-release/SKILL.md`。`.claude
 - `release/<版>` の削除（`git push origin --delete`）は `guarded-push` の範囲の外のため、利用者が行う。
 - 作業内容の 4（案の反映、使い捨ての clone での確認）と、`index stale-translations --strict` の実行はオーケストレーターが行う。
 
+### 5.7. 案の反映と取り込み（2026-12-27、オーケストレーター）
+
+0.22.0 の公開の後に、cli の `main` と `feature/release-branch` を手元の `develop`（`9d3f6bb`）へ取り込んだ。このリポジトリの `CLAUDE.md`・`AGENTS.md`・`.github/copilot-instructions.md`・skill `prj-0001-release` は `44ca5d257` で直し、手元の `develop` へ取り込んだ。
+
+| 確かめたこと                                                       | 結果                                                                                           |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| 使い捨ての clone で、切る・直す・`main` へ入れる・`develop` へ戻す | 通った。切った後に `develop` へ入れた変更は `main` に混ざらない。版の違う `release/*` は止まる |
+| プロジェクトリポジトリの `release/*` の送信                        | 断る                                                                                           |
+| `npm run check:release`                                            | 合格。テスト 10,074 件（5 件は skip）                                                          |
+| 翻訳と指示文の写し                                                 | 古い翻訳 0 件、写しは一致                                                                      |
+
+全件の検査の 1 回目は 5 件が失敗した。2 件は 180 秒の時間切れで、オーケストレーターが残していたファイル検索で環境が遅くなっていた時間と重なる。検索が終わった後に同じ commit で流し直し、5 件とも通った。
+
+GitHub で `release/<版>` の検査が動くことと、`publish.mjs` を実際の `release/<版>` で流すことは、0.23.0 の公開の準備で確かめる。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:git-branching-standard|Git ブランチ運用標準]]

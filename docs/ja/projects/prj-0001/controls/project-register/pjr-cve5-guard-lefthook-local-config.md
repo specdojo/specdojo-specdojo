@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cve5-guard-lefthook-local-config
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T16:53:53Z"
   due_on: null
+  completed_at: "2026-12-27T18:25:45Z"
+  conclusion: lefthook が読む 30 個の設定の名前を保護に加え、agent が作る・変えると統合の前に止まるようにした。配布する許可の設定への追加は案まで
   derived_from:
     - PJR-W3MW
   commit_type: fix

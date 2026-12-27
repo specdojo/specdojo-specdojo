@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v4kj-parallel-run-lefthook-hook-drift
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T15:19:11Z"
   due_on: null
+  completed_at: "2026-12-27T23:54:18Z"
+  conclusion: hook の中の lefthook の場所だけが変わり、その先が信頼できる実体と同じ中身のときは、run を止めないようにした
   derived_from:
     - PJR-T7VV
   commit_type: fix

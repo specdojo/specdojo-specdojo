@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0002:pjr-tnn6-lp-devcontainer-tab
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-26T08:38:46Z"
+  completed_at: "2026-12-27T14:06:41Z"
+  conclusion: LP の初期設定に手元の端末と Dev Container のタブを足し、Windows の実機で手順を通した
 ---
 
 # PJR-TNN6 LP の初期設定に、手元の端末と Dev Container のタブを足す

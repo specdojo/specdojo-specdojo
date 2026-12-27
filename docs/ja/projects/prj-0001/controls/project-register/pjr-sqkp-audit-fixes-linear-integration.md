@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sqkp-audit-fixes-linear-integration
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T07:03:04Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T08:05:04Z"
+  conclusion: 監査の指摘 7 件（F1〜F6、A-1〜A-3）を直し、未統合の branch が偽の行で消えないようにした
   commit_type: fix
 ---
 

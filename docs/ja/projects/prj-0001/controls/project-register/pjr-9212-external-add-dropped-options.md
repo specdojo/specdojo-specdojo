@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9212-external-add-dropped-options
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T02:14:55Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-27T02:50:22Z"
+  conclusion: 別リポジトリの project への起票で、commit の種別・範囲と、成果物のパス・rulebook の指定を相手へ渡すようにした
   commit_type: fix
 ---
 

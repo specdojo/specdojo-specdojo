@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/specdojo/guides/environment-setup-guide.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-26T10:14:25.240Z"
-graded_by: sonnet-review-executor
-content_hash: 53ea8ec6d1816fdeb8dcbbe1ba1405139a348a55ac80a39a2ce568ca15bb935b
+score: 93
+graded_at: "2026-12-27T20:30:15.300Z"
+graded_by: opus-review-executor
+content_hash: bedf186712c672d449c317d31654255815339711f8667ab8eb357716490ef9bd
 source_hashes:
   authoring-standard: 5f48e7911f51446ce9ec91ad99c9491048199a7e558c5089a105d7ba5354fe12
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
@@ -17,6 +17,7 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -29,7 +30,7 @@ categories:
   consistency:
     score: 88
   architecture:
-    score: 92
+    score: 83
   usability:
     score: 88
   implementation:
@@ -74,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-single-responsibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -121,15 +122,15 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 7
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-ba-requirements-completeness
-    line: 342
+    line: 370
     anchor: オーケストレーターと executor に使う provider の CLI を、少なくとも 1 つ入れます。Claude Code を各章の手順で入れた場合は、ログインだけを行います。
-    quote: 使う provider の CLI を、少なくとも 1 つ入れます。
+    quote: オーケストレーターと executor に使う provider の CLI を、少なくとも 1 つ入れます。
     message: >-
       CLI の表に `init` と `doctor` が対応する Copilot と
       Antigravity（agy）がなく、対象外の明示も案内先もないため、これらを選ぶ利用者は導入方法が分かりません。表に足すか、対象外と参照先を示してください。
@@ -143,7 +144,7 @@ findings:
     rule: vp-arc-technical-constraints
     line: 311
     anchor: "`init` が作るコンテナには、Node.js・Git と、選んだ provider の CLI が入ります。agent のログインはホストと別なので、コンテナを開いたら、**コンテナの中の端末**で次を行います。"
-    quote: Node.js・Git と、選んだ provider の CLI が入ります。
+    quote: "`init` が作るコンテナには、Node.js・Git と、選んだ provider の CLI が入ります。"
     message: >-
       Dev Container のひな形は copilot の CLI を導入しないため、「選んだ provider の CLI が入ります」は copilot を選んだ場合に成り立ちません。自動で入る provider
       を列挙するか、例外と導入方法を示してください。
@@ -153,6 +154,23 @@ findings:
     cause:
       type: document
   - id: F003
+    severity: minor
+    rule: vp-arc-single-responsibility
+    line: 343
+    anchor: >-
+      `package.json` は、`exec run` の executor が作成も変更もできない保護されたファイルです。そのため、新しいサイトの土台作りは `exec run`
+      だけでは終わりません。先にオーケストレーター（または自分）が `package.json` を用意して commit し、残りを `exec run` に任せます。Dev Container
+      を使わない場合も同じです。保護の範囲は、[[specdojo:exec-config-guide|exec設定ガイド]] の「親 runner が実行する設定と Git 状態の変更ガード」を参照してください。
+    quote: Dev Container を使わない場合も同じです。
+    message: >-
+      `package.json` の保護は `exec run` 全般の注意で、Dev Container にも `init` 前の道具の準備にも固有でないため、Dev Container
+      を使わない読者はこの章を読まずに見落とします。exec の運用か設定のガイドへ移し、本書からは参照だけにしてください。
+    message_ja: >-
+      `package.json` の保護は `exec run` 全般の注意で、Dev Container にも `init` 前の道具の準備にも固有でないため、Dev Container
+      を使わない読者はこの章を読まずに見落とします。exec の運用か設定のガイドへ移し、本書からは参照だけにしてください。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 280
@@ -166,7 +184,7 @@ findings:
       が必須か推奨か、条件を明記してください。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-ux-readability
     line: 271
@@ -174,25 +192,25 @@ findings:
       アプリも長いパスに対応している必要があるため、Git で取得できても、エディターなどが開けない場合があります（[Microsoft
       のパス長の説明](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)）。管理者の権限がない場合は、浅い配置と
       ID の短縮で避けます。
-    quote: 浅い配置と ID の短縮で避けます。
+    quote: 管理者の権限がない場合は、浅い配置と ID の短縮で避けます。
     message: 「ID の短縮」がどの ID をどう短くすることか説明も参照もなく、管理者権限のない読者は回避策を実行できません。対象の ID と方法、または参照先を示してください。
     message_ja: 「ID の短縮」がどの ID をどう短くすることか説明も参照もなく、管理者権限のない読者は回避策を実行できません。対象の ID と方法、または参照先を示してください。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-ux-readability
     line: 5
     anchor: SpecDojo を動かす前に要る道具を、環境ごとに上から順に導入します。使う環境の章だけを最後まで進めると、`npx specdojo init` を流せる状態になります。
-    quote: 使う環境の章だけを最後まで進めると
+    quote: 使う環境の章だけを最後まで進めると、
     message: 「使う環境の章だけ」を進めれば `init` を流せるという説明は、共通の設定と確かめの章や、Dev Container でのホストの章が必要な構成と合いません。読む章の順序を冒頭で正しく示してください。
     message_ja: 「使う環境の章だけ」を進めれば `init` を流せるという説明は、共通の設定と確かめの章や、Dev Container でのホストの章が必要な構成と合いません。読む章の順序を冒頭で正しく示してください。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-ux-user-flow
-    line: 364
+    line: 392
     anchor: 最後の行が次のとおりなら、`init` へ進めます。
     quote: 最後の行が次のとおりなら、`init` へ進めます。
     message: >-
@@ -204,12 +222,12 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 5
-  restated: 5
+  shown: 6
+  restated: 6
   dropped: 0
 size_metrics:
-  characters: 10738
+  characters: 12026
   previous_characters: 10738
-  growth_ratio: 1
+  growth_ratio: 1.12
   operations_characters: 0
   operations_ratio: 0

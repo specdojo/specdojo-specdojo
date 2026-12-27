@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3d06-agent-guidance-path-quoting
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T18:03:54Z"
   due_on: null
+  completed_at: "2026-12-27T18:55:04Z"
+  conclusion: agent への案内の git の例も npm の例と同じ形で引用し、環境変数の使い所を分けた。持ち主を取れない環境では root 向けの直し方を出さない
   derived_from:
     - PJR-MAJ5
   commit_type: fix

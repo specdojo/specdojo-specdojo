@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-27T05:11:26.407Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で 3 件落ちた。(1) `tests/tools/check-japanese-literals.test.ts`: `src/register/commit-message.ts` に日本語の文を直に書いている。既存のメッセージの表（日英）へ移す。(2) `tests/docs/specdojo/english-docs-japanese.test.ts`: 英語版の登録簿運用ガイドの表に日本語の題名の列がある。英語版には英語の題名だけを載せ、日本語の題名は日本語版に載せる。(3) `tests/src/shared/command-shape.test.ts`: 変えたコマンドの形のスナップショットを、意図した差か確かめて更新する。あわせて題名の形を見直す。項目の題名は「〇〇を直す」のような文で終わることが多く、「〇〇を直す に着手する」「〇〇を直す を完了にする」は文としてつながらない。「着手: 〇〇」「確認待ち: 〇〇」「完了: 〇〇」のように、起きたことを先頭に置く短い形にする（英語も同じ考え方）
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

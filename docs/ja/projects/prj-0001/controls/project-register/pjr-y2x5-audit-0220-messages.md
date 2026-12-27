@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-y2x5-audit-0220-messages
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-27T06:40:40Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-27T07:10:42Z"
+  conclusion: 題名・表示・送信範囲・skill の変更に、公開を止める問題は無かった。公開の前に直す指摘 2 件と A-3 を PJR-SQKP で直す
 ---
 
 # PJR-Y2X5 0.22.0 の公開の前に、commit の題名と表示と送信範囲の変更を監査する

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b2pe-agent-product-worktree-git-read
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-26T15:26:18Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-27T16:35:41Z"
+  conclusion: agent が、登録したリポジトリの作業ツリーを specdojo git -C で読めるようにした。範囲の外と書き込みは拒む
   derived_from:
     - PJR-CMAN
   commit_type: fix

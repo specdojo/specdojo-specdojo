@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-en3c-external-register-add-section
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-12-26T23:48:31Z"
+  completed_at: "2026-12-27T01:21:37Z"
+  conclusion: 別リポジトリの project への register add で --section を使えるようにし、起票と章の記入を 1 件の commit にした
   commit_type: feat
   commit_scope: register
 ---

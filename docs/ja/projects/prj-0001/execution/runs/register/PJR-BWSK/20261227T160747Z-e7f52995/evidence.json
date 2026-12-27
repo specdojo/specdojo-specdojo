@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-27T16:15:40.066Z",
-    "completed_at": "2026-12-27T16:18:23.727Z",
+    "started_at": "2026-12-27T16:43:57.773Z",
+    "completed_at": "2026-12-27T16:46:34.845Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -29,72 +29,246 @@
     {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-bwsk-onboarding-project-name-location.md",
       "status": "M"
-    },
-    {
-      "path": "cli:docs/en/specdojo/guides/quick-start-guide.md",
-      "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/specdojo/guides/quick-start-guide.md",
-      "status": "M"
     }
   ],
   "diff_summary": {
     "files_changed": 3,
-    "summary": ".../pjr-bwsk-onboarding-project-name-location.md   | 24 ++++++++++++++++++++--\n .../20261227T160747Z-e7f52995/pipeline-state.json  | 10 ++++-----\n 2 files changed, 27 insertions(+), 7 deletions(-)\n[cli]\ndocs/en/specdojo/guides/quick-start-guide.md | 4 ++--\n docs/ja/specdojo/guides/quick-start-guide.md | 4 ++--\n 2 files changed, 4 insertions(+), 4 deletions(-)"
+    "summary": ".../pjr-bwsk-onboarding-project-name-location.md   | 25 ++++++++++++++++--\n .../20261227T160747Z-e7f52995/pipeline-state.json  | 30 +++++++++++-----------\n .../PJR-BWSK/20261227T160747Z-e7f52995/plan.md     |  6 +++++\n 3 files changed, 44 insertions(+), 17 deletions(-)\n[cli]\ndocs/en/specdojo/guides/quick-start-guide.md | 4 ++--\n docs/ja/specdojo/guides/quick-start-guide.md | 4 ++--\n 2 files changed, 4 insertions(+), 4 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-bwsk-onboarding-project-name-location.md ../cli/docs/ja/specdojo/guides/quick-start-guide.md ../cli/docs/en/specdojo/guides/quick-start-guide.md",
+      "command": "npx prettier --check (ticket and cli quick-start-guide ja/en)",
       "status": "passed",
-      "summary": "3 件とも変更なし"
-    },
-    {
-      "source": "executor",
-      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-bwsk-onboarding-project-name-location.md",
-      "status": "passed",
-      "summary": "指摘なし"
+      "summary": "3 ファイルとも整形済み"
     },
     {
       "source": "executor",
       "command": "npx specdojo catalog validate --project prj-0001",
       "status": "passed",
-      "summary": "エラーなし。WARN は今回変えていないカタログと sample に対するもの"
+      "summary": "終了コード 0（既存の WARN のみ確認した範囲）"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "not_applicable",
-      "summary": "実行していない",
-      "reason": "project リポジトリの `package.json` に `validate:history-links` script が無い"
+      "summary": "実行対象外",
+      "reason": "project リポジトリの package.json に validate:history-links script がない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 2 ファイル、警告 0 件"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.0 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 2 ファイル、警告 0 件",
+      "content_fingerprint": "ab1acd06be2e8b7c8d70c478913620793723163c0b9e29a2405fd504bcd2b425"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.0 lint:fm:changed\n> node tools/lint-changed.mjs fm",
+      "content_fingerprint": "ab1acd06be2e8b7c8d70c478913620793723163c0b9e29a2405fd504bcd2b425"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1067 file(s), 197 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 3 passed, 0 error, 0 未検査\n  flowchart: 155 passed, 0 error, 0 未検査\n  graph: 10 passed, 0 error, 0 未検査\n  sequenceDiagram: 4 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "content_fingerprint": "ab1acd06be2e8b7c8d70c478913620793723163c0b9e29a2405fd504bcd2b425"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1067 file(s), 78 diagram(s), 78 passed, 0 error",
+      "content_fingerprint": "ab1acd06be2e8b7c8d70c478913620793723163c0b9e29a2405fd504bcd2b425"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (80 tests) 16ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/sche\n… output omitted …\ners > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\ngrade: 非推奨（status: deprecated）のため対象から外した型の文書: 43 件。採点するには --path か --kata で名指ししてください\ngrade: 読めないため対象から飛ばした文書: 1 件\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail.",
+      "content_fingerprint": "ab1acd06be2e8b7c8d70c478913620793723163c0b9e29a2405fd504bcd2b425"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.22.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.22.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "content_fingerprint": "ab1acd06be2e8b7c8d70c478913620793723163c0b9e29a2405fd504bcd2b425"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "`config init --name` の値は、設定ではなく人の名簿（`members_path`）の `title` に入ることを `cli:src/init/init.ts` で確認した。`cli` のクイックスタート（日英）の同じ誤りを直し、個票の対応結果に skill の差分案と CHANGELOG の文案を書いた。配布する skill `specdojo-onboarding` は、正本が保護された設定にあるため未反映。写しの `cli:templates/agent-skills/` も直していない。",
-  "completion_status": "incomplete",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-bwsk-onboarding-project-name-location.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-bwsk-onboarding-project-name-location.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/en/specdojo/guides/quick-start-guide.md",
+      "status": "changed",
+      "path": "cli:docs/en/specdojo/guides/quick-start-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/specdojo/guides/quick-start-guide.md",
+      "status": "changed",
+      "path": "cli:docs/ja/specdojo/guides/quick-start-guide.md",
+      "reason": ""
+    }
+  ],
+  "final_message": "再開の指示の範囲（クイックスタート日英の直しと、skill の差分案を個票の対応結果に書くこと）を終えた。今回は個票に範囲の注記を1行足した。配布する skill `specdojo-onboarding` は未反映で、最初の完了条件は反映のときに確かめる。",
+  "completion_status": "complete",
   "handoff": [
-    "indie に差分を見せて承認を得た後、`cli:.agents/skills/specdojo-onboarding/SKILL.md` の「段階 0: project を作る」の手順 1 で、「名前は `.specdojo/specdojo.config.json` の `name` で変えられること。」を「名前は人の名簿（設定の `members_path` のファイル）の `title` に入り、そこを書き換えて変えられること。」に置き換える。その後 `cli` で `npm run orchestrator:sync` を流し、`templates/agent-skills/` の写しを作り直す。",
-    "skill の反映後に、個票の対応結果の「未反映の skill の差分案」を実績に合わせて更新する。反映しない場合は、CHANGELOG の文案から skill と `update` の記述を外す。",
-    "`CHANGELOG.md` は変えていない。区分と文案は個票の対応結果の「CHANGELOG に書く事項」にある（区分は修正）。"
+    "indie に差分を見せて承認を得た後、オーケストレーターが `cli:.agents/skills/specdojo-onboarding/SKILL.md` の「段階 0: project を作る」の手順 1 で、「名前は `.specdojo/specdojo.config.json` の `name` で変えられること。」を「名前は人の名簿（設定の `members_path` のファイル）の `title` に入り、そこを書き換えて変えられること。」に置き換える。その後 `cli` で `npm run orchestrator:sync` を流し、`templates/agent-skills/` の写しを作り直す。",
+    "skill の反映時に、個票の最初の完了条件（`specdojo-onboarding` の案内が名前の実際の保存先と一致すること）を確かめ、対応結果の「未反映の skill の差分案」を実績に合わせて更新する。反映しない場合は、CHANGELOG の文案から skill と `update` の記述を外す。",
+    "`CHANGELOG.md` は変えていない。区分（修正）と文案は、個票の対応結果の「CHANGELOG に書く事項」にある。"
   ],
   "commit_bodies": [
     {
       "repo": "cli",
-      "body": "クイックスタートは、project の名前を .specdojo/specdojo.config.json の name で変えられると\n案内していました。config init は name を書かず、設定の schema にも project の name はありません。\nこの案内に従って name を足すと、設定の検査に反します。\n\n渡した名前は人の名簿の title に入るため、日本語版と英語版の対話例と説明をそれに合わせます。"
+      "body": "クイックスタートは、project の名前を設定の name で変えられると読める説明をしていましたが、\nconfig init は設定に name を書かず、設定の schema にも project の name はありません。\nそのとおりに name を足すと、設定の検査に反します。\n\n渡した名前は人の名簿（設定の members_path のファイル）の title に入るため、日英の対話例と\n名前の変え方の説明を、この保存先に合わせました。"
     }
   ],
   "commit_subjects": [
     {
       "repo": "cli",
-      "subject": "クイックスタートの、project の名前の変え方の案内を直す"
+      "subject": "クイックスタートの project の名前の変え方の説明を直す"
     }
   ],
-  "block_reason": "executor reported incomplete: `config init --name` の値は、設定ではなく人の名簿（`members_path`）の `title` に入ることを `cli:src/init/init.ts` で確認した。`cli` のクイックスタート（日英）の同じ誤りを直し、個票の対応結果に skill の差分案と CHANGELOG の文案を書いた。配布する skill `specdojo-onboarding` は、正本が保護された設定にあるため未反映。写しの `cli:templates/agent-skills/` も直していない。",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BWSK/20261227T160747Z-e7f52995/executor.log",
-      "bytes": 3440,
+      "bytes": 3829,
       "truncated": false
     }
   ]

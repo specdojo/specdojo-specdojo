@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c17r-agent-git-option-separator-bypass
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T14:35:16Z"
   due_on: null
+  completed_at: "2026-12-27T15:20:04Z"
+  conclusion: agent の環境の specdojo git が、-- の後ろも含めて、ファイルへの出力と外部のコマンドの起動を拒むようにした
   derived_from:
     - PJR-B2PE
   commit_type: fix

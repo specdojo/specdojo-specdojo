@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://docs.specdojo.org/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0ea91b6cf79a45dcade3f7a2519a45f4
+  ts: "2026-12-27T15:19:17Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: waiting
+  reason: 守りの検査の比べ方を indie に決めてもらうため
+  changes:
+    - field: status
+      from: ""
+      to: waiting
+    - field: title
+      from: ""
+      to: 並べて流した run の準備で、hook が変わったと誤って止まらないようにする
+    - field: description
+      from: ""
+      to: lefthook を使うプロダクトの run を並べると、別の run の準備が共有の hook を書き直し、agent が変えたと誤って判定される。比べ方の判断を待つ。
+    - field: input
+      from: ""
+      to: '["起きたこと（2026-12-28、specdojo 0.22.0）: 2 本の列で並べて流した PJR-T7VV が、executor が作業を終えた後に `agent-git-state-write`（`fields=cli:hooks`）で止まった。agent の操作の記録 254 件を調べ、hook を変える操作が無いことを確かめた","原因: 依存に lefthook があるプロダクトでは、`npm ci` の postinstall が `lefthook install` を流し、本体と worktree が共有する `.git/hooks` を書き直す。hook の中には、書いた lefthook の実行ファイルの絶対パスが入る。使う lefthook の置き場が変わるたびに、中身が変わる","再現: 使い捨てのリポジトリで、`specdojo-cli` と `specdojo-specdojo` の lefthook を順に `install` すると、hook の違いは実行ファイルのパスの 2 行だけだった","並べて流した別の run の worktree の準備や、その間にオーケストレーターが流した git の hook でも書き直しが起きる。`cli:src/exec/agent-git-state.ts` は「同じ hook の入れ直しは変化とみなさない」としているが、中身のパスの違いは想定していない","0.22.0 で hook の比較を加えたことによる退行（PJR-94X6 の後の変更、変更履歴の「agent の起動前後の Git の状態の比較」）。止まると executor からのやり直しになりうる","回避: 1 件ずつ流す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-28"
+    - field: derived_from
+      from: ""
+      to: '["PJR-T7VV"]'
+    - field: commit_type
+      from: ""
+      to: fix
+    - field: commit_scope
+      from: ""
+      to: exec

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-3ckc-orchestrator-handoff-20261227-1211
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-27T12:11:34Z"
   due_on: null
+  completed_at: "2026-12-27T13:46:47Z"
+  conclusion: 0.22.0 で起動し直したセッションのオーケストレーターが受け取った。通知の確認（PJR-A7JR・PJR-D8Y0）から続ける
 ---
 
 # PJR-3CKC オーケストレーターの引き継ぎ（2026-12-27 12:11 UTC）

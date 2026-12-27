@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a4zy-agent-git-state-coverage
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T16:55:58Z"
   due_on: null
+  completed_at: "2026-12-27T18:46:50Z"
+  conclusion: Git の状態の比較に、include 先の設定・.git/info・branch の送り先・index の印を足し、gh の記録と退避した hook では止めないようにした
   derived_from:
     - PJR-W3MW
   commit_type: fix

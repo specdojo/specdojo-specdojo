@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-z2fk-validation-product-path-forms
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T18:04:19Z"
   due_on: null
+  completed_at: "2026-12-27T18:47:23Z"
+  conclusion: 本体の checkout の絶対パスと環境変数で指した検証をそのプロダクトのものと読み、対象の分からない検証は、候補のすべてで通ったときだけ満たしたとするようにした
   derived_from:
     - PJR-MAJ5
   commit_type: fix

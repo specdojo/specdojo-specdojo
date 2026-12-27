@@ -30,6 +30,7 @@ Dev Container を作るとホスト側に root の所有の空の worktree の�
 - 原因の見込み（未確認）: 親ディレクトリの bind mount の中に worktree の volume を重ねるため、重ねる場所のフォルダを Docker が root でホスト側に作る
 - 同じ作りの `node_modules` は、ホストで先に npm install した後にコンテナを作るため、今回は問題が出なかった
 - macOS と Linux のホストで同じことが起きるかは試していない
+- 仕分け（2026-12-27、specdojo-orchestrator）: 優先度の案は high（今は high）。理由: 0.22.1 に入れる。実行が始まる前に止まるため、先に直す。実機の確認は indie に頼む
 
 ## 3. 影響範囲
 

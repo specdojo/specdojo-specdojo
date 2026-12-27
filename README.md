@@ -18,6 +18,7 @@ specdojo-workspace/
 
 - Node.js 22.17 以上と Git。Windows では `git config --global core.longpaths true` か WSL を使います（昔の実行記録に長いパスがあるため）。
 - 図の検査には d2 の CLI が要ります（版は specdojo-cli の `packages/docs-site/README.md`）。
+- ダッシュボードなどを projects.specdojo.org と同じ設定で手元に表示するには、`npm run docs:dev` を実行し、`http://localhost:5173/` を開きます（一覧を作り直すため数分かかります）。設定は `tools/projects-site.env` にあります。
 - `exec run`・`grade run` には agent の CLI（Claude Code・Codex など）が要ります。
 
 ## 3. 使い始める

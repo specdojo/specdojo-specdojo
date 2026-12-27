@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vkds-release-branch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T08:56:41Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-27T11:53:09Z"
+  conclusion: 公開の準備を release/`<版>` で行い、その間も develop の変更を続けられるようにした
   commit_type: feat
   commit_scope: release
 ---

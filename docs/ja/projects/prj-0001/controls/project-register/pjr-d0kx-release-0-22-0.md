@@ -46,7 +46,7 @@ specdojo:
 | 3   | 公開前の検査と、固めた版での導入を確かめる       | orchestrator | done | -    |
 | 4   | `develop` へ取り込む                             | orchestrator | done | -    |
 | 5   | push・PR・公開                                   | indie        | done | -    |
-| 6   | 公開した版を確かめ、依存を上げる todo を起票する | orchestrator | open | -    |
+| 6   | 公開した版を確かめ、依存を上げる todo を起票する | orchestrator | done | -    |
 
 ## 5. 対応結果
 

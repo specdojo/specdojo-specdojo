@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-g1z3-quick-start-and-setup-guide-corrections
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T20:39:21Z"
   due_on: null
+  completed_at: "2026-12-27T20:50:56Z"
+  conclusion: 採点で見つかった、クイックスタートのコマンドの順番と commit の時点、環境の準備ガイドの導入の対象と読む順番などの誤りを直した
   commit_type: fix
   commit_scope: docs
 ---

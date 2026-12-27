@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-r2se-kinuya-accounting-run1
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-20T06:06:11Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-27T11:19:15Z"
+  conclusion: きぬやの会計の通しの文書を型だけで作り、18 文書すべてが採点で pass になった
   derived_from:
     - PJR-FFTX
   depends_on:

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-12-26T23:48:31Z"
@@ -43,16 +43,41 @@ external_projects の project への register add は --section をエラーで�
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当 | 状態 | メモ                                             |
-| --- | ---------------------------------------- | ---- | ---- | ------------------------------------------------ |
-| 1   | 章の渡し方を決めて実装する               | DEV  | open | `--batch` で章を渡す処理を使えるか、先に確かめる |
-| 2   | 単体テストを足す                         | DEV  | open | -                                                |
-| 3   | コマンドリファレンスとガイドを日英で直す | DEV  | open | -                                                |
+| No  | 作業                                     | 担当 | 状態 | メモ                                                                         |
+| --- | ---------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------- |
+| 1   | 章の渡し方を決めて実装する               | DEV  | done | `--batch` には変換せず、`--section` と絶対パスの `--section-file` で委譲する |
+| 2   | 単体テストを足す                         | DEV  | done | 実際の CLI へ委譲する統合テストも 1 件足した                                 |
+| 3   | コマンドリファレンスとガイドを日英で直す | DEV  | done | ガイドに「使えない」の記述は無く、必要な版の説明を足した                     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 渡し方: 相手の `register add` が 0.10.0 から持つ `--section` / `--section-file` をそのまま使う。`--batch` への変換は、必要な版が 0.12.0 に上がり、ほかの項目の渡し方も変わるため採らない。
+- 呼び出し元の検査: 組の数・ファイルの読み取り・見出しは、相手の CLI を起動する前に確かめる。`--section-file` は呼び出し元の cwd から絶対パスにして渡す。
+- 版の検査: 相手が 0.10.0 より古いときは、必要な版を示して起票の前に止まる。
+- 章名の検査: 相手の template に無い章名は、相手の CLI が書き込みの前にエラーにし、その終了コードと出力を呼び出し元へ引き継ぐ。
+- `--from`・`--depends-on`・`-m` の渡し方は変えていない。章の指定を除いた引数が、付けないときと同じになることを単体テストで確かめる。
+
+### 5.2. 変更ファイル
+
+- `cli:src/register/external-project.ts`
+- `cli:tests/src/register/external-project.test.ts`
+- `cli:tests/src/register/external-project.integration.test.ts`
+- `cli:docs/ja/specdojo/references/command-reference-register.md`、`cli:docs/en/specdojo/references/command-reference-register.md`
+- `cli:docs/ja/specdojo/guides/register-operation-guide.md`、`cli:docs/en/specdojo/guides/register-operation-guide.md`
+
+### 5.3. CHANGELOG に書く事項
+
+区分は「追加」。
+
+- 別のリポジトリの project（`external_projects`）への `register add` でも `--section` / `--section-file` を使えるようにしました。起票と章の記入が 1 件の commit で済みます。相手のリポジトリには SpecDojo 0.10.0 以上が必要です（PJR-EN3C）。
+
+### 5.4. 残課題
+
+- 外部の project への単体の `register add` は、`--commit-type`・`--commit-scope`・`--target-path`・`--target-rulebook` を相手へ渡さず、エラーにもしない（この項目の前からの動作）。完了条件の外のため直していない。起票するかは利用者が決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]]
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]

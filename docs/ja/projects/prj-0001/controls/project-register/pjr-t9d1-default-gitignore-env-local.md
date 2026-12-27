@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   owner: DEV
   registered_at: "2026-12-27T15:10:21Z"
-  block_reason: "executor reported incomplete: cli の既定の .gitignore に .env の類と Claude Code・Copilot の手元の設定の除外を足し、テスト・snapshot・日英の文書・CHANGELOG を更新した。個票は読み取りが権限設定で拒否されたため、完了条件の確認と、作業内容・対応結果の更新が未実施。"
 ---
 
 # PJR-T9D1 config init が作る .gitignore に、秘密情報と手元の設定（.env.local・.claude/settings.local.json など）の除外が入っていない

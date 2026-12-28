@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-h6xh-release-0224-independent-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-28T19:10:08Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T20:13:13Z"
+  conclusion: 0.22.4 の候補は、グローバルの Git 設定の守りに抜けが 2 つあり、そのままでは公開しないと判断した。直しは PJR-VFCR と PJR-KQAA で 0.22.4 に入れる。
   derived_from:
     - PJR-93NT
 ---

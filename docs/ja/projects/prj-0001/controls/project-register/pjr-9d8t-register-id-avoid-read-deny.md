@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9d8t-register-id-avoid-read-deny
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-28T15:20:07Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-28T17:22:13Z"
+  conclusion: 採番した ID で個票が読み取りの拒否に当たるときは引き直し、避けられないときは警告する。0.23.0 に入る。
   derived_from:
     - PJR-DE1B
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3cqy-guarded-push-wait-checks
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:35:10Z"
   due_on: null
+  completed_at: "2026-12-28T04:29:40Z"
+  conclusion: guarded-push --wait-checks と wait-checks で、送った commit の GitHub の検査の終わりを待ち、失敗したジョブ・段とログの要点を表示できるようにした
   commit_type: feat
   commit_scope: git
 ---

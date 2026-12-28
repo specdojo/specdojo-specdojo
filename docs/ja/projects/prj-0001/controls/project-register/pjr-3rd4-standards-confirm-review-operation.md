@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3rd4-standards-confirm-review-operation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:10:19Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T05:57:50Z"
+  conclusion: 運用と命名の標準 7 件を見直した。確定してよい 3 件、直してから 1 件、判断待ち 3 件。直しと判断待ちは、別の項目にした。
 ---
 
 # PJR-3RD4 運用と命名の標準 7 件を、確定の前に Fable で review する

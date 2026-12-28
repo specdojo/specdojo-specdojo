@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-bwsk-onboarding-project-name-location
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-27T14:02:30Z"
+  completed_at: "2026-12-28T03:03:45Z"
+  conclusion: project の名前の保存先の案内を、クイックスタートと skill の両方で直した。0.22.1 で公開した
   commit_type: fix
   commit_scope: skill
 ---

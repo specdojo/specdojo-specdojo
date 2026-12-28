@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-28T06:15:14Z"
   due_on: "2026-12-30"
+  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/references/deliverables-reference.md, …"
   derived_from:
     - PJR-AP37
 ---

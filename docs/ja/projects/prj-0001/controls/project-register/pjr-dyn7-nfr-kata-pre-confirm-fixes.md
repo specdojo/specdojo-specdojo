@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dyn7-nfr-kata-pre-confirm-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:27:05Z"
   due_on: null
+  completed_at: "2026-12-28T00:52:41Z"
+  conclusion: 非機能要件の型 9 種の、要件 ID の決まり・列の名前・必須の見出しなどの食い違いを、レビューと決定に沿ってそろえた
   derived_from:
     - PJR-5WRB
   commit_type: fix

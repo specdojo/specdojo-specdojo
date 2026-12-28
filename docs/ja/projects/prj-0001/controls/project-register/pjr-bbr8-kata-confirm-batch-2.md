@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-28T11:31:06Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-28T11:31:34Z"
+  conclusion: 型 24 種を確定する。ifx-msg の sample は今のまま確定する。
   derived_from:
     - PJR-Q6ET
     - PJR-P6D6

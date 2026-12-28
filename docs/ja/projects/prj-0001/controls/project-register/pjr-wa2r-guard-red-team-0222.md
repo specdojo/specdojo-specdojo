@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wa2r-guard-red-team-0222
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:07:04Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T06:04:01Z"
+  conclusion: 0.22.2 の守りを攻める側の目で点検し、公開を止める問題は見つからなかった。指摘 11 件のうち直す 10 件は、PJR-Q1TN で再現してから直す。
 ---
 
 # PJR-WA2R 0.22.2 で足した守りを、公開の前に Fable で攻めて確かめる

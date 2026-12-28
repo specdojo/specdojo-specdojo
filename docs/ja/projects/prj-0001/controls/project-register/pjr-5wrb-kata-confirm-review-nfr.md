@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T23:54:36Z"
   due_on: null
-  block_reason: "no product changes in cli although the plan targets it; executor reported complete; next: specdojo exec run --register PJR-5WRB --worktree --resume --resume-from executor (add --executor-by `<nickname>`…"
+  completed_at: "2026-12-28T00:19:53Z"
+  conclusion: 非機能要件の型 9 種を読み、章と ID の形は今のままでよいこと、先に決める 4 点と直す 4 件があることがわかった。直しは別の項目で行う
   commit_type: docs
   commit_scope: kata
 ---

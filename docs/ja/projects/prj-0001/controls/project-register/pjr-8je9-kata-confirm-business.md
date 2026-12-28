@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-28T10:55:05Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-28T10:55:45Z"
+  conclusion: bes-index・cdfd-uc・sf-index を確定する。dmd-index の見出しから「（必須）」を外し、画面とコマンドの索引は ID だけを先に決める。
   derived_from:
     - PJR-Y7TN
 ---

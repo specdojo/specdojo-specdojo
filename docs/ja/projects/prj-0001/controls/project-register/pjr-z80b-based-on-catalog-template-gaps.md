@@ -7,10 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   owner: DEV
   registered_at: "2026-12-28T05:02:46Z"
+  block_reason: "parent validation failed: cli:test-integration"
   derived_from:
     - PJR-QZ03
   depends_on:

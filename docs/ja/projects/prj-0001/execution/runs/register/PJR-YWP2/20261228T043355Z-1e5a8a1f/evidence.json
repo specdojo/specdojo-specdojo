@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-28T05:36:55.040Z",
-    "completed_at": "2026-12-28T05:44:42.914Z",
+    "started_at": "2026-12-28T05:56:47.075Z",
+    "completed_at": "2026-12-28T05:59:48.324Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -33,6 +33,10 @@
       "status": "M"
     },
     {
+      "path": "cli:tests/src/commands/agent-role-guard.test.ts",
+      "status": "M"
+    },
+    {
       "path": "cli:tests/src/shared/command-shape.snapshot.json",
       "status": "M"
     },
@@ -51,28 +55,8 @@
       "status": "M"
     },
     {
-      "path": "cli:docs/en/specdojo/references/command-reference-orchestrator.md",
+      "path": "cli:tests/src/commands/agent-role-guard.test.ts",
       "status": "M"
-    },
-    {
-      "path": "cli:docs/ja/specdojo/references/command-reference-orchestrator.md",
-      "status": "M"
-    },
-    {
-      "path": "cli:src/commands/git.ts",
-      "status": "M"
-    },
-    {
-      "path": "cli:src/git/git.ts",
-      "status": "M"
-    },
-    {
-      "path": "cli:tests/src/shared/command-shape.snapshot.json",
-      "status": "M"
-    },
-    {
-      "path": "cli:src/git/integrate.ts",
-      "status": "??"
     },
     {
       "path": "cli:tests/src/git/integrate.integration.test.ts",
@@ -80,34 +64,40 @@
     }
   ],
   "diff_summary": {
-    "files_changed": 8,
-    "summary": ".../pjr-ywp2-git-integrate-command.md              | 64 +++++++++++++++++++---\n .../20261228T043355Z-1e5a8a1f/pipeline-state.json  | 14 ++---\n 2 files changed, 64 insertions(+), 14 deletions(-)\n[cli]\n.../references/command-reference-orchestrator.md   | 39 +++++++++++++++-\n .../references/command-reference-orchestrator.md   | 37 +++++++++++++++\n src/commands/git.ts                                | 36 ++++++++++++++-\n src/git/git.ts                                     | 20 +++++++--\n tests/src/shared/command-shape.snapshot.json       | 52 ++++++++++++++++++++++\n 5 files changed, 179 insertions(+), 5 deletions(-)"
+    "files_changed": 9,
+    "summary": ".../pjr-ywp2-git-integrate-command.md              | 65 +++++++++++++++++++---\n .../20261228T043355Z-1e5a8a1f/pipeline-state.json  | 38 ++++++-------\n .../PJR-YWP2/20261228T043355Z-1e5a8a1f/plan.md     | 10 ++++\n 3 files changed, 87 insertions(+), 26 deletions(-)\n[cli]\n.../references/command-reference-orchestrator.md   | 39 +++++++++++++++-\n .../references/command-reference-orchestrator.md   | 37 +++++++++++++++\n src/commands/git.ts                                | 36 ++++++++++++++-\n src/git/git.ts                                     | 20 +++++++--\n tests/src/commands/agent-role-guard.test.ts        | 10 ++++-\n tests/src/shared/command-shape.snapshot.json       | 52 ++++++++++++++++++++++\n 6 files changed, 187 insertions(+), 7 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx vitest run --config vitest.integration.config.ts tests/src/git/integrate.integration.test.ts",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-ywp2-git-integrate-command.md",
       "status": "passed",
-      "summary": "cli で新規のテスト 28 件が成功。使い捨てのリポジトリで実際に動かす確認を兼ねる"
+      "summary": "個票の整形に問題なし"
     },
     {
       "source": "executor",
-      "command": "npx vitest run --config vitest.unit.config.ts tests/src/shared/command-shape.test.ts -u",
+      "command": "npx prettier --check <repo:cli>/tests/src/commands/agent-role-guard.test.ts <repo:cli>/tests/src/git/integrate.integration.test.ts",
       "status": "passed",
-      "summary": "cli でコマンドの形のスナップショットを更新し、6 件が成功"
+      "summary": "今回変えたテスト 2 件の整形に問題なし"
     },
     {
       "source": "executor",
-      "command": "npx specdojo catalog validate",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-ywp2-git-integrate-command.md",
       "status": "passed",
-      "summary": "終了コード 0（sample の宣言に関する警告あり）"
+      "summary": "指摘 0 件"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "カタログはすべて OK。WARN は文書が見つからないものと、宣言の無い sample で、今回変えたファイルへの指摘は無い"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "not_applicable",
-      "summary": "個票に Markdown リンクは書いていない",
-      "reason": "プロジェクトリポジトリの package.json に `validate:history-links` script がない"
+      "summary": "script が無い",
+      "reason": "プロジェクトリポジトリの package.json に validate:history-links script が無い（実行すると Missing script になる）"
     },
     {
       "id": "lint-ts",
@@ -115,8 +105,8 @@
       "repo": "cli",
       "command": "npm run lint:ts",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.22.1 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  359:8  warning  Function 'registerCatalogCommands' has too many lines (301). Maximum allowed is 200      max-lines-per-function\n  691:1  warning  Function 'registerCatalogPlanCommands' has too many lines (223). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  375:8  warning  Async fun\n… output omitted …\nig.ts\n  283:8  warning  Function 'applyLocalConfigs' has too many lines (233). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/shared/specdojo-config-commands.ts\n  128:8  warning  Function 'registerConfigCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/test-docs/cbt/match.ts\n  282:8  warning  Function 'matchCbt' has too many lines (268). Maximum allowed is 200  max-lines-per-function\n\n✖ 61 problems (0 errors, 61 warnings)",
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "summary": "exit 0: > specdojo@0.22.1 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  359:8  warning  Function 'registerCatalogCommands' has too many lines (301). Maximum allowed is 200      max-lines-per-function\n  691:1  warning  Function 'registerCatalogPlanCommands' has too many lines (223). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  375:8  warning  Async fun\n… output omitted …\nig.ts\n  283:8  warning  Function 'applyLocalConfigs' has too many lines (233). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/shared/specdojo-config-commands.ts\n  128:8  warning  Function 'registerConfigCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/test-docs/cbt/match.ts\n  282:8  warning  Function 'matchCbt' has too many lines (268). Maximum allowed is 200  max-lines-per-function\n\n✖ 62 problems (0 errors, 62 warnings)",
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "lint-md-changed",
@@ -124,7 +114,7 @@
       "repo": "project",
       "command": "npm run lint:md:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 1 ファイル、警告 0 件"
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 2 ファイル、警告 0 件"
     },
     {
       "id": "lint-md-changed",
@@ -133,7 +123,7 @@
       "command": "npm run lint:md:changed",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.22.1 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 2 ファイル、警告 0 件",
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "lint-fm-changed",
@@ -141,7 +131,7 @@
       "repo": "project",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-ywp2-git-integrate-command\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: in-progress\n  priority: low\n  difficulty: medium\n  owner: DEV\n  registered_at: \"2026-12-28T00:35:35Z\"\n  due_on: null\n  commit_type: feat\n  commit_scope: git\n---\n\n# PJR-YWP2 作業ブランチを、決まった題名で手元の統合先へ取り込むコマンドを足す\n\n## 1. 概要\n\n題名の形・--no-ff・取り込んだ\n… output omitted …\nrun を確かめ、衝突や hook の失敗で止まったときは始める前の状態に戻します。`--repo <name>` でプロダクトリポジトリを選び、`--build` で取り込んだ後に組み立て直せます。push はしません（PJR-YWP2）。」\n\n### 5.4. 申し送り\n\n- オーケストレーターの定義と skill `specdojo-exec-in-session` は、`specdojo git -- merge` の手順のまま残した。保護された設定のため、`git integrate` への置き換えは人の判断で行う。\n- 全件のテストと lint は、親の検証で確かめる。\n\n## 6. 関連ドキュメント\n\n- \\[\\[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（オーケストレーター）]]\n- \\[\\[specdojo:branch-workflow-guide|ブランチワークフローガイド]]\n- \\[\\[specdojo:git-branching-standard|Git ブランチ運用標準]]"
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
     },
     {
       "id": "lint-fm-changed",
@@ -150,7 +140,7 @@
       "command": "npm run lint:fm:changed",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.22.1 lint:fm:changed\n> node tools/lint-changed.mjs fm",
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "lint-md",
@@ -186,7 +176,7 @@
       "command": "npm run lint:mermaid",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.22.1 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1067 file(s), 197 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 3 passed, 0 error, 0 未検査\n  flowchart: 155 passed, 0 error, 0 未検査\n  graph: 10 passed, 0 error, 0 未検査\n  sequenceDiagram: 4 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "lint-d2",
@@ -204,7 +194,7 @@
       "command": "npm run lint:d2",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.22.1 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1067 file(s), 78 diagram(s), 78 passed, 0 error",
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "test-docs",
@@ -212,8 +202,8 @@
       "repo": "cli",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.22.1 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/documented-lint-commands.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/sp\n… output omitted …\ners > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\ngrade: 非推奨（status: deprecated）のため対象から外した型の文書: 43 件。採点するには --path か --kata で名指ししてください\ngrade: 読めないため対象から飛ばした文書: 1 件\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail.",
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "summary": "exit 0: > specdojo@0.22.1 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/documented-lint-commands.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/gl-rulebook-commands.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"\n… output omitted …\ners > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\ngrade: 非推奨（status: deprecated）のため対象から外した型の文書: 43 件。採点するには --path か --kata で名指ししてください\ngrade: 読めないため対象から飛ばした文書: 1 件\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail.",
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "test-integration",
@@ -221,12 +211,12 @@
       "repo": "cli",
       "command": "npm run test:integration",
       "status": "passed",
-      "summary": "full run (non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json): exit 0: > specdojo@0.22.1 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/agent-git-state.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/devcontainer/scaffold.integration.test.ts\"}\nWritten: .devcontainer/prepare-agent-dirs.sh\nWritten: .devcontainer/post-start.sh\nWritten: .devcontainer/kill-stale-vscode.sh\nWritten: .devcontainer/dev\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-…",
+      "summary": "full run (non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json): exit 0: > specdojo@0.22.1 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/local-project-hooks.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/routine/routine-sync.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\n… output omitted …\nory will fail.\nWARN: projects.prj-test.repos[2].path \"../app3\" does not exist (repository \"app3\", resolved to /tmp/specdojo-repo-resolver-it-aA4KvF/wt/PJR-MULTI/app3). Operations using this repository will fail.\nPreparing worktree (new branch 'worktree/codex-work')\nPreparing worktree (checking out 'worktree/codex-work')\nPreparing worktree (new branch 'worktree/codex-work')\nPreparing wor…",
       "test_selection": {
         "mode": "full",
         "reason": "non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json"
       },
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "validate-schema",
@@ -235,7 +225,7 @@
       "command": "npm run validate:schema",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.22.1 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.22.1 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.22.1 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "typecheck",
@@ -244,20 +234,20 @@
       "command": "npm run typecheck",
       "status": "passed",
       "summary": "exit 0: > specdojo@0.22.1 typecheck\n> tsc -b --noEmit",
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "test-unit",
       "source": "runner",
       "repo": "cli",
       "command": "npm run test:unit",
-      "status": "failed",
-      "summary": "full run (non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json): exit 1: > specdojo@0.22.1 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/reporter.test.ts\"}\n ✓ tests/src/exec/reporter.test.ts (156 tests) 76ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/exec/reporter.test.ts\",\"duration_ms\":76}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\n… output omitted …\n[\n+   \"git\",\n+ ]\n\n ❯ tests/src/commands/agent-role-guard.test.ts:219:61\n    217|     const allowed = Object.keys(agentAllowedCommands);\n    218|\n    219|     expect(allowed.filter((path) => !paths.includes(path))).toEqual([]…\n       |                                                             ^\n    220|     const refused = paths.filter((path) => agentRoleRefusal(path, {}, …\n    221|   …",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json): exit 0: > specdojo@0.22.1 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/translations.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/commands/agent-role-guard.test.ts\"}\n ✓ tests/src/commands/agent-role-guard.test.ts (70 tests) 42ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/commands/agent-role-guard.test.ts\",\"duration_ms\":42}\n[pare\n… output omitted …\ne dashboard build.\nWARN: external_projects.customer.path \"external-project\" does not exist (project_id \"remote\", resolved to /tmp/specdojo-orchestrator-external-AMSxSW/external-project). Operations using this external project will fail.\n[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed\n[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed\nWARN: tml-…",
       "test_selection": {
         "mode": "full",
         "reason": "non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json"
       },
-      "content_fingerprint": "c04f8feb8a99bf4d7c84ed87cce586c87592c2d0b0eed6a6dfd4bd156ad26f6a"
+      "content_fingerprint": "0a8a4df8fc0e80e8491da01c0edaf9bd5f94ae35509b9c87a9b6edbb7a32db34"
     },
     {
       "id": "typecheck",
@@ -287,38 +277,87 @@
       "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "`specdojo git integrate <branch>` を追加した。統合ブランチの作業ツリーで、固定の題名の `--no-ff` merge を行い、事前確認、失敗時の復元、任意の本文と組み立てに対応する。変更ファイル: cli:src/git/integrate.ts（新規）、cli:src/git/git.ts、cli:src/commands/git.ts、cli:tests/src/git/integrate.integration.test.ts（新規）、cli:tests/src/shared/command-shape.snapshot.json、cli:docs/ja/specdojo/references/command-reference-orchestrator.md、cli:docs/en/specdojo/references/command-reference-orchestrator.md、docs/ja/projects/prj-0001/controls/project-register/pjr-ywp2-git-integrate-command.md。",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-ywp2-git-integrate-command.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ywp2-git-integrate-command.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/en/specdojo/references/command-reference-orchestrator.md",
+      "status": "changed",
+      "path": "cli:docs/en/specdojo/references/command-reference-orchestrator.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/specdojo/references/command-reference-orchestrator.md",
+      "status": "changed",
+      "path": "cli:docs/ja/specdojo/references/command-reference-orchestrator.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/commands/git.ts",
+      "status": "changed",
+      "path": "cli:src/commands/git.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/git/git.ts",
+      "status": "changed",
+      "path": "cli:src/git/git.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/shared/command-shape.snapshot.json",
+      "status": "changed",
+      "path": "cli:tests/src/shared/command-shape.snapshot.json",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/git/integrate.ts",
+      "status": "changed",
+      "path": "cli:src/git/integrate.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/git/integrate.integration.test.ts",
+      "status": "changed",
+      "path": "cli:tests/src/git/integrate.integration.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/commands/agent-role-guard.test.ts",
+      "status": "changed",
+      "path": "cli:tests/src/commands/agent-role-guard.test.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "agent-role-guard のテストの一覧が、自分の action を持つ親のコマンド（git）も数えるように直した。agent の環境で git integrate が拒否され、git -- diff と git -- log が通ることを確かめるテストを足した。許可の一覧と実装は変えていない。直したテストと足したテストは executor では流しておらず、親の検証で確かめる。",
   "completion_status": "complete",
   "handoff": [
-    "CHANGELOG に書く事項（区分: 追加、0.23.0）: 「`specdojo git integrate <branch>` を足しました。手元の作業ブランチを、決まった題名の merge commit で統合ブランチへ取り込みます。始める前に作業ツリーとブランチ、動いている run を確かめ、衝突や hook の失敗で止まったときは始める前の状態に戻します。`--repo <name>` でプロダクトリポジトリを選び、`--build` で取り込んだ後に組み立て直せます。push はしません（PJR-YWP2）。」",
-    "名前は案のとおり `git integrate` にした。統合先は設定の統合ブランチだけとし、`hotfix/<版>` などへの取り込みは今までどおり `specdojo git -- merge` で行う。`--build` は `repos[].setup.build` のある `--repo` だけで使える。",
-    "使い捨てのリポジトリで CLI を子プロセスとして起動した。hook の失敗では終了コード 1 で始める前の状態に戻り、hook を外した再実行では終了コード 0 で取り込めた。出力は個票の対応結果に書いた。",
-    "ほかの run への影響は、agent の worktree で runner と同じ Git の状態の比較関数を使って確かめた。成功時も衝突時も差は出ず、`git fetch . <元>:<先>` では `branches` の差が出た。実際の agent を動かした run との並行は試していない。",
-    "オーケストレーターの定義と skill `specdojo-exec-in-session` は `specdojo git -- merge` の手順のまま残した。保護された設定のため、`git integrate` への置き換えは人の判断で行う。"
+    "今回直した単体テストと足した統合テストは executor では流していない。親の検証の cli:test-unit と cli:test-integration の結果で確かめる。",
+    "オーケストレーターの定義と skill specdojo-exec-in-session は、`specdojo git -- merge` の手順のまま残した。保護された設定のため、`git integrate` への置き換えは人の判断で行う。",
+    "CHANGELOG に書く事項（区分: 追加、0.23.0）の文案は、個票の対応結果に書いた。",
+    "確認用に作った `tmp/check-agent-git.mjs` は、実行も削除も許可されず worktree の `tmp/` に残っている。commit の対象外で、消してよい。"
   ],
   "commit_bodies": [
     {
       "repo": "cli",
-      "body": "作業ブランチの取り込みは git merge を手で打っていた。題名の形を誤ると commit の hook で落ち、\n途中の merge が残って、動いている run の統合を止めていた。\n\nspecdojo git integrate <branch> は、統合ブランチの作業ツリーで --no-ff の merge を行い、題名を\nMerge branch '<branch>' into <target> に固定する。始める前に、ブランチ、未コミットの変更、\n途中の Git の操作、本体の作業ツリーを使いうる run を、runner と同じロックの下で確かめる。\n衝突や hook の失敗では原因を示し、始める前の状態へ戻す。--build を付けると、取り込んだ後に\nnpm run build を流す。push と main への取り込みはしない。\n\ngit fetch や git branch -f で作業ツリーの外からブランチを進める方法は採らなかった。ほかの run の\nagent の状態の検査が、ブランチの変化を agent の操作とみなして run を止めるためである。\n\nコマンドリファレンスの日本語版と英語版に、使い方と終了コードを足した。"
+      "body": "作業ブランチの取り込みでは merge の引数と題名を手で書いていたため、題名の形を間違えると\ncommit の検査で落ち、取り込みの途中の状態が作業ツリーに残っていた。\n\nspecdojo git integrate <branch> は、手元のブランチを --no-ff と決まった題名で統合ブランチへ\n取り込む。始める前に、作業ツリーが clean か、統合ブランチにいるか、本体の作業ツリーを使いうる\n実行が動いていないかを確かめる。衝突や hook の失敗で止まったときは、始める前の状態に戻して\n原因を示す。--build を付けると、取り込んだ後に組み立て直す。main への取り込みと push はしない。\n\n取り込みは統合先の作業ツリーでの merge で行う。git fetch . などで外からブランチを進めると、\n並行して動く agent の Git の状態の検査に当たり、その実行を止めるためである。\n\nexecutor・reporter の環境では git integrate を拒否する。git が下位のコマンドを持つようになった\nため、許可の一覧を照合するテストは、自分の action を持つ親のコマンドも数えるように直した。"
     }
   ],
   "commit_subjects": [
     {
       "repo": "cli",
-      "subject": "作業ブランチを決まった題名で統合ブランチへ取り込む git integrate を追加する"
+      "subject": "作業ブランチを決まった題名で統合ブランチへ取り込む git integrate を足す"
     }
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-YWP2/20261228T043355Z-1e5a8a1f/executor.log",
-      "bytes": 6617,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-YWP2/20261228T043355Z-1e5a8a1f/parent-validation-attempt-1-cli_test-unit.log",
-      "bytes": 206433,
+      "bytes": 6341,
       "truncated": false
     }
   ]

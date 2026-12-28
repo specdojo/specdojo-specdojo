@@ -66,4 +66,14 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T05:56:46.847Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。親の検証で、`cli:tests/src/commands/agent-role-guard.test.ts` の「lists only commands that exist in the CLI, and refuses every other command」だけが失敗した。ここだけを直す。
+  原因は、`git` が下位のコマンド `integrate` を持つようになり、テストの `actionCommandPaths` が、自分でも動く親のコマンド `git` を一覧に入れなくなったことである。
+  (1) 自分で動く親のコマンドも一覧に入るように、一覧の作り方を直す。許可の一覧から `git` を外したり、期待値を緩めたりして通さない。
+  (2) agent の役割の環境では、`specdojo git integrate` が拒否され、読み取りの `specdojo git -- diff` などは今までどおり通ることを、テストで確かめる。拒否されていなければ、拒否するように直す。
+  (3) ほかは変えない。流せない検査は `validations` に載せない。計画の対象のファイルは、報告に 1 つ残らず挙げる。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

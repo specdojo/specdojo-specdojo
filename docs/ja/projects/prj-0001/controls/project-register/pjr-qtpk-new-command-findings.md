@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qtpk-new-command-findings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T06:00:06Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T10:19:46Z"
+  conclusion: 0.23.0 で足す新しいコマンドの不具合を直した。検査の失敗は 7、検査を聞けないときは 8 で終わる。英語の型の確定、行番号の引用符なしの指定、途中で落ちた確定の扱いも直した。
   derived_from:
     - PJR-5YE6
 ---

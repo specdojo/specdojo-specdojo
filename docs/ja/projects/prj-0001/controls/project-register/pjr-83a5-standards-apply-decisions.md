@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-83a5-standards-apply-decisions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-28T06:26:11Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T10:20:31Z"
+  conclusion: 単独運用での main への昇格の条件、章の名前を問わないこと、表の前に 1 文を置く表を 2 種類に絞ることを、標準・ガイド・記述例に反映した。0.23.0 に入る。
   derived_from:
     - PJR-4S1A
   depends_on:

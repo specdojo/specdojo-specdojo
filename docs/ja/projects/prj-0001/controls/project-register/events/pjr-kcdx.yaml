@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://docs.specdojo.org/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_36dafca869db46ae84009b0f8de83e60
+  ts: "2026-12-28T05:17:46Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 登録簿の記帳の取り込みと応答の公開の commit を減らす
+    - field: description
+      from: ""
+      to: 記帳の取り込みの merge と応答の公開の commit が、履歴の 4 分の 1 を占める。要る取り込みだけにし、応答の公開を遷移の記帳と 1 件にする。
+    - field: input
+      from: ""
+      to: '["indie の承認（2026-12-28、案 C と D）。2026-12-10 以降の 8,216 件のうち、取り込みの merge が 1,523 件、応答の公開が 508 件、登録簿の記帳が 3,812 件だった。PJR-SX7G の残課題に、応答の公開をまとめる案がある。入れる版は 0.23.0"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-28"
+    - field: due
+      from: ""
+      to: "2026-12-29"
+- v: 1
+  id: reg_7ce195724dd6406694ac8e11e7b0e20b
+  ts: "2026-12-28T05:18:22Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: difficulty
+      from: "-"
+      to: hard
+  previous_event_id: reg_36dafca869db46ae84009b0f8de83e60
+- v: 1
+  id: reg_eabb5c74422344aeba30f13d4ba7ae66
+  ts: "2026-12-28T05:18:59Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_7ce195724dd6406694ac8e11e7b0e20b
+- v: 1
+  id: reg_a78377a348fd49c58ac51f64e51f3c05
+  ts: "2026-12-28T05:25:47Z"
+  action: start
+  actor: fable-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_eabb5c74422344aeba30f13d4ba7ae66
+- v: 1
+  id: reg_768444b73fb8445fa76ec3df456c4d67
+  ts: "2026-12-28T06:09:03Z"
+  action: wait
+  actor: fable-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/references/command-reference-exec.md, …"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/references/command-reference-exec.md, …"
+  previous_event_id: reg_a78377a348fd49c58ac51f64e51f3c05
+- v: 1
+  id: reg_d96d834bf0fc4e6ba1236e472f7f4f64
+  ts: "2026-12-28T07:10:53Z"
+  action: start
+  actor: sonnet-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: integration resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/references/command-reference-exec.md, …"
+      to: "-"
+  previous_event_id: reg_768444b73fb8445fa76ec3df456c4d67
+- v: 1
+  id: reg_947fc5d40cc747079ca8d4f3cc535a07
+  ts: "2026-12-28T07:19:39Z"
+  action: review
+  actor: sonnet-reporter
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d96d834bf0fc4e6ba1236e472f7f4f64
+- v: 1
+  id: reg_80593bacc9d1423b9b79c9b092ebdad9
+  ts: "2026-12-28T07:21:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合された src の差分と、使い捨てのリポジトリでの件数の比較を読み、途中の失敗で応答だけ・遷移だけが残らない作りを確かめた。統合の衝突は、再開の処理の隣り合う追加で、両方を残して型検査と再開のテスト 16 件を通した。
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-28"
+    - field: conclusion
+      from: "-"
+      to: 登録簿の専用ブランチの取り込みを run の終わりの 1 回にまとめ、対応結果と review への遷移を 1 件の commit にした。3 項目を並べて流したとき、取り込みの commit は 3 件から 1 件になる。0.23.0 に入る。
+  previous_event_id: reg_947fc5d40cc747079ca8d4f3cc535a07

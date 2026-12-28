@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bdkr-kata-pre-confirm-fixes-4
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T01:39:51Z"
   due_on: null
+  completed_at: "2026-12-28T07:04:17Z"
+  conclusion: 型の見直しの指摘を直し、recipe・template・sample の宣言をそろえた（要る型は項目を省き、要らない型は not-needed。undecided は無くなった）。opr-index と影響調査の template は利用者に伺う。0.23.0 に入る。
   derived_from:
     - PJR-57RT
     - PJR-V3F0
@@ -181,16 +183,102 @@ Fable のレビューで見つかった直しと、recipe の要否の決定を�
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | open | -    |
-| 2   | 直してテストを足す                     | DEV  | open | -    |
-| 3   | 対応結果にまとめる                     | DEV  | open | -    |
+| No  | 作業                                   | 担当 | 状態 | メモ                                                                       |
+| --- | -------------------------------------- | ---- | ---- | -------------------------------------------------------------------------- |
+| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | done | 由来の 3 件と PJR-604Y の指摘の箇所が、今の型に残っていることを確かめた    |
+| 2   | 直してテストを足す                     | DEV  | done | 文書の宣言と本文だけの変更で、実装は変えていないため、テストは足していない |
+| 3   | 対応結果にまとめる                     | DEV  | done | 「対応結果」に書いた                                                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+PJR-57RT・PJR-V3F0・PJR-SQNJ・PJR-604Y の直しと indie の決定（R1〜R5）を、`cli` リポジトリの型の日本語版と英語版へ反映した。実装・`status`・`CHANGELOG.md` は変えていない。
+
+### 5.1. 本文の直し
+
+| 由来              | 直した内容                                                                                                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| F-1               | `cdfd-d2` の図の例に、線の class（`flow_purchasing`・`flow_sales`）を足した                                                                                                                      |
+| F-2               | `cdfd-d2-sequence` の委譲先のグループの表示ラベルを、例と sample に合わせて「グループ」を添える決まりにした                                                                                      |
+| F-3               | `cdfd-mermaid` の凡例の注記の理由を直し、全体概要の凡例のサンプル図を例外として書いた                                                                                                            |
+| F-4               | `cnd` の template で、不一致は修正し、未確認・未判定の経路だけを「メモ / 将来課題」へ書くことにした                                                                                              |
+| F-5               | `cxd-mermaid` の人には `👤` を付け、外部システムには付けないと書いた                                                                                                                             |
+| 57RT の気づき     | `cdfd-uc` の sample の図直後の注記に、使用線種を足した                                                                                                                                           |
+| V3F0 の 1〜4      | 成果物カタログの template の `sf-index` の rulebook、進捗報告・議事録の ID の連番、個票の ID の説明を直した。`dct` の rulebook と `dct.schema.yaml` の例もそろえた                               |
+| V3F0 の 5         | `pr` の sample の根拠 ID を schedule の形にし、同じ作業は同じ ID でそろえた                                                                                                                      |
+| V3F0 の 6         | `trc-requirements-to-specs` に `recipe`・`template` の `not-needed` を足した                                                                                                                     |
+| `sac`             | カタログの template の `note` に、`name` は H1 になるため`システム受入条件: <受入対象>` の形に替えることを足した。`done_criteria` は、システムとしての合格基準が根拠の要件と対応することに改めた |
+| `prj-fact-ledger` | sample の M-12 の追跡先を「候補」にし、直前の説明の文も合わせた                                                                                                                                  |
+| `mm`              | 置き場（`reporting/meeting-minutes/`）を「位置づけ」に足した                                                                                                                                     |
+| 604Y の 2 件目    | `cbt-contracts` の検査の母集団の良い例を、wikilink の形にした                                                                                                                                    |
+
+宣言の変更に合わせて、次の文も直した。
+
+- `opd-index`・`opd`・`opr-index` の「recipe・template は不要」から recipe を外した。`dct`・`bes-index`・`cnd-mermaid`・`cpd-mermaid` の、宣言と合わない文を直した。
+- 成果物作成ガイドの「template を持たない」rulebook の説明に、宣言が無い場合を足した（例に挙げている `tsd` の宣言が変わったため）。
+- 成果物リファレンスの `型` 列を作り直し、`dct` の説明の文を合わせた。英語版の列は生成の対象外なので、手で直した。
+
+### 5.2. 宣言の変更
+
+| 項目       | 今の宣言            | 型                                                                                                                                                                                                            |
+| ---------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `recipe`   | 項目を省いた        | `sf-index`、`sf`、`uis`、`clis`、`opd-index`、`opd`、`opr-index`、`opr`、`otp-index`、`otp`、`cop-index`、`cop`、`dmd-index`                                                                                  |
+| `recipe`   | `not-needed` にした | `nfr-index`、`dct`、`trc-requirements-to-specs`、`cnd-mermaid`、`cpd-mermaid`、`cxd-mermaid`                                                                                                                  |
+| `template` | 項目を省いた        | `sf-index`、`sf`、`uis`、`clis`、`bds`、`ccd-mermaid`、`bdd`、`gl`、`cdsd`、`cdt`、`bes-index`、`tsd-index`、`tsd`、`ifx-api`、`ifx-msg`、`ifx-file`、`imp-business`、`imp-data`、`imp-interface`、`mm`、`pr` |
+| `template` | `not-needed` にした | `dct`、`trc-requirements-to-specs`、`cnd-mermaid`、`cpd-mermaid`、`cxd-mermaid`                                                                                                                               |
+| `sample`   | 項目を省いた        | `sysd`                                                                                                                                                                                                        |
+| `sample`   | `not-needed` にした | `cnd-mermaid`、`cpd-mermaid`、`cxd-mermaid`、`stsd-mermaid`                                                                                                                                                   |
+
+- 上に無い対象の型は、もとの宣言が判定と決定に合っていたので変えていない。
+- 非機能要件の 8 分冊（`nfr-index` を除く `nfr-*`）は、PJR-GVTC が先に `recipe: specdojo:nfr-recipe` を宣言したため、その宣言を残し、変えていない。
+- rulebook の 3 欄に `undecided` は残っていない。
+
+`template: not-needed` を変えなかった型は次のとおり（廃止済みの型を除く）。
+
+| 区分                           | 型                                                                                            |
+| ------------------------------ | --------------------------------------------------------------------------------------------- |
+| 本文などに理由がある           | `sld`、`dss`、`opd-index`、`opd`、`opr-index`、`imp-operations`、`sysd`、`pjr`                |
+| 足さないほうがよいと判定された | `sch`、`cdfd-d2`、`cdfd-d2-sequence`、`cdfd-mermaid`、`cdfd-mermaid-sequence`、`stsd-mermaid` |
+
+`opr-index` に `opr-template` は宣言しなかった。`opr-template` は、分冊 `opr-<term>` に向けた文（`opr-index` のどの共通規約を参照し、何を具体化するかなど）で書かれ、章の名前も `opr-index` の 12 章と合わない。生成する文書の `rulebook` も `specdojo:opr-rulebook` である。
+
+### 5.3. 読む実装への影響
+
+- 図の記法の型: 困る影響は無いので、3 欄を `not-needed` にそろえた。plan は主の型の宣言だけを読むので変わらない。採点と確定で `cnd-mermaid` などを名指ししたとき、主の型の sample などを巻き込まなくなる。主の型の側では、これまでどおり対象になる。
+- `not-needed` から省略に変えた型: 既存のカタログ・schedule・plan は書き換わらない。次の扱いは、「要るが、まだ無い」と宣言した結果として変わる。
+  - 新しく schedule の strategy を作るとき、足りない型があるため `fully-guided` は選ばれず、`freeform` か `recipe-guided` になる。型を整備する段も省かれなくなる。
+  - カタログに無い成果物の todo に `fully-guided` か `bootstrap-finalize` を指定すると、足りない型を示して起票を断る。
+  - `sysd` は、sample を作るまで、型の見直しのレビューで sample が足りないと扱われる。
+- 採点の対象: 該当する recipe・template・sample のファイルが無い型だけなので、増えない。
+
+### 5.4. 確かめたこと
+
+- `index stale-translations`: 翻訳 470 件がすべて最新である。
+- `index kata-column --check`: `型` 列は最新である。
+- `catalog validate --project prj-0001`: エラーは無い。未作成の文書と、宣言の無い会計の sample についての警告が出る。
+- `grade list --target kata`: `cnd-mermaid`・`stsd-mermaid` は rulebook だけ、`cnd` は rulebook と sample が選ばれた。`sf-index`・`opr-index`・`sysd`・`dmd-index`・`tsd`・`nfr-index`・`dct` は、今あるファイルだけが選ばれた。
+- 変えた文書の整形（prettier）を確かめた。全件のテストと lint は親の検証で確かめる。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Changed
+  - 文案: 型の `recipe`・`sample`・`template` の宣言を見直しました。必要だがまだ無い型は項目を省き、不要な型は `not-needed` と宣言します。`undecided` の宣言は無くなりました。図の記法の型は、3 つとも `not-needed` です。
+- 区分: Fixed
+  - 文案: 成果物カタログの template で、システム化機能一覧に当てる rulebook と、進捗報告・議事録の ID の形（同日内の連番）を直しました。図の記法・進捗報告・議事録・システム受入条件・契約一覧などの型で、決まりと例の食い違いを直しました。
+- すでに型を使っている利用者への影響
+  - 作成済みの成果物・カタログ・schedule は、直さなくてよい。
+  - 新しく schedule の strategy を作ると、recipe や template がまだ無い型で、進め方の選択と、型を整備する段が変わることがある。
+  - カタログに無い成果物の todo に `fully-guided` を指定すると、足りない型があるときは起票できない。その場合は、ほかの進め方を選ぶか、自分のプロジェクトに型を用意する。
+  - 前の版の template から作ったカタログは、`sf-index` の `rulebook` を `specdojo:sf-index-rulebook` に、進捗報告・議事録の `instance_id_pattern` を連番付きに直すとよい。
+
+### 5.6. 残課題と引き継ぎ
+
+- indie が選ぶこと: `opr-index` の template。案は、入口用の template を新しく作る、`opr-template` を入口と分冊の両方に使える形に直す、`not-needed` のままにする、の 3 つ。
+- indie が選ぶこと: 影響調査の 4 種の template。`imp-operations` だけ本文に理由があるため `not-needed` のまま、ほかの 3 種は「要るが、まだ無い」になった。4 種をそろえるなら、どちらかに寄せる。
+- 後続の作業: 項目を省いた型の recipe・template と、`sysd` の sample を、型の確定の後に作る。
+- 後片付け: worktree の `tmp/bdkr/list.mjs`（使わなかった確認用のスクリプト）は、削除が許可されず残っている。commit の対象ではない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 由来: [[prj-0001:pjr-57rt-kata-confirm-review-diagram-notation]]、[[prj-0001:pjr-v3f0-kata-confirm-review-project-trace]]、[[prj-0001:pjr-sqnj-kata-recipe-necessity]]、[[prj-0001:pjr-604y-nfr-cbt-kata-recheck]]
+- 先に同じ型を直した項目: [[prj-0001:pjr-b1wj-kata-pre-confirm-fixes-2]]、[[prj-0001:pjr-0rhh-kata-pre-confirm-fixes-3]]
+- 宣言の意味の正本: [[specdojo:kata-guide]]

@@ -4,12 +4,12 @@
   "run_id": "PJR-2FQZ-20261228T041639Z-8e85ed9f",
   "stage": {
     "role": "executor",
-    "actor": "terra-executor",
-    "status": "rate_limited",
-    "started_at": "2026-12-28T04:19:38.376Z",
-    "completed_at": "2026-12-28T04:32:25.245Z",
-    "exit_code": 1,
-    "attempts": 2
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-28T05:34:17.966Z",
+    "completed_at": "2026-12-28T05:37:40.469Z",
+    "exit_code": 0,
+    "attempts": 1
   },
   "changes": [
     {
@@ -37,11 +37,23 @@
       "status": "M"
     },
     {
+      "path": "cli:src/exec/run/register-command.ts",
+      "status": "M"
+    },
+    {
+      "path": "cli:src/exec/run/register-mode.ts",
+      "status": "M"
+    },
+    {
       "path": "cli:src/exec/run/register-resume.ts",
       "status": "M"
     },
     {
       "path": "cli:tests/src/exec/register-resume-from-integration-repos.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "cli:tests/src/shared/command-shape.snapshot.json",
       "status": "M"
     },
     {
@@ -63,10 +75,6 @@
       "status": "M"
     },
     {
-      "path": "cli:docs/ja/product/010-business-specs/040-user-interface-model/clis-exec-commands.md",
-      "status": "M"
-    },
-    {
       "path": "cli:docs/ja/specdojo/references/command-reference-exec.md",
       "status": "M"
     },
@@ -79,6 +87,14 @@
       "status": "M"
     },
     {
+      "path": "cli:src/exec/run/register-command.ts",
+      "status": "M"
+    },
+    {
+      "path": "cli:src/exec/run/register-mode.ts",
+      "status": "M"
+    },
+    {
       "path": "cli:src/exec/run/register-resume.ts",
       "status": "M"
     },
@@ -87,8 +103,8 @@
       "status": "M"
     },
     {
-      "path": "cli:tests/src/exec/queue-command.integration.test.ts",
-      "status": "??"
+      "path": "cli:tests/src/shared/command-shape.snapshot.json",
+      "status": "M"
     },
     {
       "path": "cli:tests/src/exec/queue-lanes.test.ts",
@@ -96,26 +112,324 @@
     }
   ],
   "diff_summary": {
-    "files_changed": 10,
-    "summary": ".../pjr-2fqz-exec-queue-defaults-and-lanes.md      | 48 ++++++++++++++++++----\n .../20261228T041639Z-8e85ed9f/pipeline-state.json  | 10 ++---\n 2 files changed, 46 insertions(+), 12 deletions(-)\n[cli]\n.../specdojo/references/command-reference-exec.md  |  63 +++-\n .../040-user-interface-model/clis-exec-commands.md |   2 +-\n .../specdojo/references/command-reference-exec.md  |  61 +++-\n src/exec/queue-command.ts                          | 205 +++++++++--\n src/exec/queue.ts                                  | 389 ++++++++++++++++-----\n src/exec/run/register-resume.ts                    |   7 +\n ...sume-from-integration-repos.integration.test.ts |  40 +++\n 7 files changed, 617 insertions(+), 150 deletions(-)"
+    "files_changed": 13,
+    "summary": ".../pjr-2fqz-exec-queue-defaults-and-lanes.md      | 57 +++++++++++++++++++---\n .../20261228T041639Z-8e85ed9f/pipeline-state.json  | 28 ++++++-----\n .../PJR-2FQZ/20261228T041639Z-8e85ed9f/plan.md     | 11 +++++\n 3 files changed, 78 insertions(+), 18 deletions(-)\n[cli]\n.../specdojo/references/command-reference-exec.md  |  63 ++-\n .../040-user-interface-model/clis-exec-commands.md |   2 +-\n .../specdojo/references/command-reference-exec.md  |  61 ++-\n src/exec/queue-command.ts                          | 207 ++++++++--\n src/exec/queue.ts                                  | 437 ++++++++++++++++-----\n src/exec/run/register-command.ts                   |  16 +-\n src/exec/run/register-mode.ts                      |  10 +\n src/exec/run/register-resume.ts                    |  20 +\n ...sume-from-integration-repos.integration.test.ts |  46 +++\n tests/src/shared/command-shape.snapshot.json       | 201 ++++++++++\n 10 files changed, 907 insertions(+), 156 deletions(-)"
   },
-  "validations": [],
-  "rate_limit_events": [
+  "validations": [
     {
-      "action": "fallback",
-      "trigger": "rate_limit",
-      "from_actor": "sol-executor",
-      "to_actor": "terra-executor",
-      "resumed_at": "2026-12-28T04:32:22.056Z"
+      "source": "executor",
+      "command": "npm --prefix ../cli run build",
+      "status": "passed",
+      "summary": "tsc のビルドが成功した"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-2fqz-exec-queue-defaults-and-lanes.md",
+      "status": "passed",
+      "summary": "個票の整形に問題なし"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "カタログはすべて OK。WARN は based_on を検証する文書が見つからないものと、rulebook が宣言していない sample で、エラーはない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "script が無い",
+      "reason": "プロジェクトの package.json に validate:history-links script が無い（Missing script で終了）"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../cli exec -- prettier --check src/exec tests/src/exec tests/src/shared/command-shape.snapshot.json",
+      "status": "requires_human",
+      "summary": "executor の環境では実行に承認が要る。cli の変更ファイルの整形を commit の hook か手元で確かめる"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.1 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n<repo:cli>/src/catalog/catalog.ts\n  359:8  warning  Function 'registerCatalogCommands' has too many lines (301). Maximum allowed is 200      max-lines-per-function\n  691:1  warning  Function 'registerCatalogPlanCommands' has too many lines (223). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/devcontainer/scaffold.ts\n  375:8  warning  Async fun\n… output omitted …\nig.ts\n  283:8  warning  Function 'applyLocalConfigs' has too many lines (233). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/shared/specdojo-config-commands.ts\n  128:8  warning  Function 'registerConfigCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n<repo:cli>/src/test-docs/cbt/match.ts\n  282:8  warning  Function 'matchCbt' has too many lines (268). Maximum allowed is 200  max-lines-per-function\n\n✖ 62 problems (0 errors, 62 warnings)",
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 2 ファイル、警告 0 件"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.1 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 3 ファイル、警告 0 件",
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.1 lint:fm:changed\n> node tools/lint-changed.mjs fm",
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.1 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1067 file(s), 197 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 3 passed, 0 error, 0 未検査\n  flowchart: 155 passed, 0 error, 0 未検査\n  graph: 10 passed, 0 error, 0 未検査\n  sequenceDiagram: 4 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.1 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1067 file(s), 78 diagram(s), 78 passed, 0 error",
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.1 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/documented-lint-commands.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/gl-rulebook-commands.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"\n… output omitted …\ners > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\ngrade: 非推奨（status: deprecated）のため対象から外した型の文書: 43 件。採点するには --path か --kata で名指ししてください\ngrade: 読めないため対象から飛ばした文書: 1 件\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail.",
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json): exit 0: > specdojo@0.22.1 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/agent-git-state.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/routine/routine-sync.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"\n… output omitted …\nion\":\"build-if-stale\",\"duration_ms\":2019,\"event_loop_delay_max_ms\":1}\n{\"event\":\"worktree-operation-timing\",\"at\":\"2026-12-28T05:42:12.735Z\",\"operation\":\"yaml-pages-build\",\"duration_ms\":2017,\"event_loop_delay_max_ms\":2}\n{\"event\":\"worktree-operation-timing\",\"at\":\"2026-12-28T05:42:14.752Z\",\"operation\":\"fixture\",\"duration_ms\":2,\"event_loop_delay_max_ms\":0}\n{\"event\":\"worktree-operation-timing…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json"
+      },
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.1 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.22.1 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.22.1 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.1 typecheck\n> tsc -b --noEmit",
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json): exit 0: > specdojo@0.22.1 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 <repo:cli>\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/orchestrator/attach.test.ts\"}\n ✓ tests/src/register/commands.test.ts (96 tests) 2230ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/register/commands.test.ts\",\"duration_ms\":2230}\n[parent-validation:test-file\n… output omitted …\n\"Setting up Slidev yourself\" in the Kata Guide: https://docs.specdojo.org/en/specdojo/guides/kata-guide.html\nWARN: The Slidev setup (--slidev) is deprecated and will be removed in a later version. It still works as before in this version. To set up Slidev yourself, see \"Setting up Slidev yourself\" in the Kata Guide: https://docs.specdojo.org/en/specdojo/guides/kata-guide.html\nWARN: tml-…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "non-code file changed under a source root: tests/src/shared/command-shape.snapshot.json"
+      },
+      "content_fingerprint": "3c9234b52ef3000fc65e65cad761b215c970baadcb32cc82a1eb75d999f97053"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "",
-  "block_reason": "executor rate limit reached",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-2fqz-exec-queue-defaults-and-lanes.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-2fqz-exec-queue-defaults-and-lanes.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/en/specdojo/references/command-reference-exec.md",
+      "status": "changed",
+      "path": "cli:docs/en/specdojo/references/command-reference-exec.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/product/010-business-specs/040-user-interface-model/clis-exec-commands.md",
+      "status": "changed",
+      "path": "cli:docs/ja/product/010-business-specs/040-user-interface-model/clis-exec-commands.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:docs/ja/specdojo/references/command-reference-exec.md",
+      "status": "changed",
+      "path": "cli:docs/ja/specdojo/references/command-reference-exec.md",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/exec/queue-command.ts",
+      "status": "changed",
+      "path": "cli:src/exec/queue-command.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/exec/queue.ts",
+      "status": "changed",
+      "path": "cli:src/exec/queue.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/exec/run/register-resume.ts",
+      "status": "changed",
+      "path": "cli:src/exec/run/register-resume.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/exec/run/register-command.ts",
+      "status": "changed",
+      "path": "cli:src/exec/run/register-command.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:src/exec/run/register-mode.ts",
+      "status": "changed",
+      "path": "cli:src/exec/run/register-mode.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/exec/register-resume-from-integration-repos.integration.test.ts",
+      "status": "changed",
+      "path": "cli:tests/src/exec/register-resume-from-integration-repos.integration.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/exec/queue-command.integration.test.ts",
+      "status": "changed",
+      "path": "cli:tests/src/exec/queue-command.integration.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/exec/queue-lanes.test.ts",
+      "status": "changed",
+      "path": "cli:tests/src/exec/queue-lanes.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "cli:tests/src/shared/command-shape.snapshot.json",
+      "status": "changed",
+      "path": "cli:tests/src/shared/command-shape.snapshot.json",
+      "reason": ""
+    }
+  ],
+  "final_message": "親の検証で失敗した 4 点を直した。未使用の import を削除し、再開時は統合先の照合をブランチの存在検査より先に行い、列名は列が 2 つ以上の予約だけに表示し、コマンドの形のスナップショットへ追加分を反映した。npm run build は成功した。関わるテストは executor では実行できず、親の検証で確かめる。",
+  "completion_status": "complete",
+  "handoff": [
+    "関わるテストファイルだけの実行は、vitest の起動に承認が要るため executor ではできていない。親の cli:test-unit・cli:test-integration・cli:lint-ts の結果で確かめる。",
+    "`cli:tests/src/shared/command-shape.snapshot.json` は -u で作り直せず、前回の親検証ログの差分（追加だけ）を手で反映した。",
+    "使い捨てリポジトリでの実行エンジンの確認は、前の試行で行ったもの。その後の直し（統合先の既定値の渡し方、空いている列への追加、今回の 4 点）の後には再確認していない。",
+    "CHANGELOG に書く事項は、個票の対応結果の同名の小節に Added と Fixed の文案がある。`CHANGELOG.md` は変えていない。"
+  ],
+  "commit_bodies": [
+    {
+      "repo": "cli",
+      "body": "複数の項目を流すとき、agent と統合先を段ごとに繰り返し書き、並べるには別のスクリプトを\n起動する必要があった。一つの予約の中で列を分け、列ごとの既定値を一度だけ指定して、\n上限の範囲で並べて流せるようにする。\n\nexec queue add に --lane、--parallel、--on-lane-failure と agent・統合先の既定値を足し、\n流している間に段を足す append と、未着手の段を外す remove を加えた。既存の予約ファイルは\n一列の予約としてそのまま動き、列が一つの予約の表示も変わらない。別の runner は作らず、\n既存の run の枠、provider の上限、排他ロックを使う。\n\nexec run --resume に前と違う統合先を渡したときは、ブランチの有無を調べるより先に記録と\n照合し、両方の名前を示して止まる。存在しないブランチを渡すと、統合先が違うことが\n伝わらなかったためである。--dry-run でも同じ照合を行う。"
+    }
+  ],
+  "commit_subjects": [
+    {
+      "repo": "cli",
+      "subject": "exec queue に列ごとの既定値と並列実行を足し、再開時の統合先を先に照合する"
+    }
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2FQZ/20261228T041639Z-8e85ed9f/executor.log",
-      "bytes": 22791,
+      "bytes": 7286,
       "truncated": false
     }
   ]

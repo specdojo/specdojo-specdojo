@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-q576-wait-checks-transient-and-cancelled
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T17:36:22Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-28T18:38:17Z"
+  conclusion: CI の検査を待つコマンドが、一時的な通信の失敗では待ち続け、新しい成功に置き換えられた取り消しを失敗に数えないようにした。0.23.0 に入る。
   derived_from:
     - PJR-KCT1
 ---

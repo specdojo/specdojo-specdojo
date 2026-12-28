@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3fmy-kata-confirm-review-migration
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T23:57:09Z"
   due_on: null
+  completed_at: "2026-12-28T01:05:29Z"
+  conclusion: 移行の型 6 種のうち、3 種は確定してよく、2 種は小さな直し、1 種は列の名前の決定が要ることがわかった
   commit_type: docs
   commit_scope: kata
 ---

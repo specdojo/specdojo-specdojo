@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: ARC
@@ -38,14 +38,43 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                         | 担当 | 状態 | メモ                                          |
+| --- | -------------------------------------------- | ---- | ---- | --------------------------------------------- |
+| 1   | 指摘 10 件を日本語版に反映する               | ARC  | done | 下の「実施内容」のとおり                      |
+| 2   | 章の名前を指す参照を検索して直す             | ARC  | done | `rulebook-authoring-standard` の 1 件を直した |
+| 3   | 英語版を同じ内容に直し、`source_hash` を更新 | ARC  | done | 7 件                                          |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+specdojo-cli の `docs/ja/specdojo/` の下の文書と、その英語版を直した。
+
+- G-1: `git-branching-standard` の `<name>` を文字の種類の決まりにし、今の名前は例にした。起動スクリプトのパスと、npm package に含まれないことを足した。
+- I-1: `id-and-file-naming-standard` の予約語の表から `rules` を外し、`index`・`common` と型のサフィックス 8 つに合わせた。見出しの「（更新）」は、対応表の見出しを含めて外した。
+- I-2・I-3: 同じ標準に、`philosophy/` の置き場と、分割した文書・`defaults/` の YAML の例外を足した。
+- I-4: 章の名前を「NGパターン」から「禁止事項」に変えた。
+- I-5: 行は外さず、エージェント実行戦略と決定ログには対応する rulebook が無いという注を付けた。実行戦略と決定ログの命名をたどれる場所を残すためである。
+- T-1: `translation-standard` の適用範囲に YAML と `exec-templates` を足し、版を書く場所は `document-metadata-standard` を参照させた。構造の検査が Markdown だけを見ることも書いた。由来の指摘にある `id-and-file-naming-standard` の版の決まりにも、同じ参照を足した。
+- J-1: `job-definition-standard` の記述例の nickname を `sonnet-reporter`・`opus-review-executor` に置き換えた。
+- P-1: 「最小運用・標準運用・拡張運用」を小規模・中規模・大規模に置き換えた。この語を使う `pm-raci-rulebook` も同じ語に直した（`status` は変えていない）。
+- P-2: WBS の語は `pm-raci-*` の型からも指されているため残し、WBS Item と `owner` が成果物カタログと Schedule の戦略のどこに当たるかを 1 段落で書いた。
+- 英語版の予約語の表は、ほかの行と同じ `**日本語の表示名** (english)` の形を保った。日本語名との対応を示す表で、既存の行も `cli:tests/docs/specdojo/english-docs-japanese.test.ts` の許可の一覧で同じ形が認められているためである。一覧に「標準」「作成ルール」「作成手順」「記述例」「雛形」の 5 語を足し、`rules` の行の削除で使われなくなった「ルール」を外した。
+
+### 5.2. CHANGELOG に書く事項
+
+- 運用と命名の標準を直した。常設 worktree の名前を 5 つに限る決まりをやめた。予約語の表を型のサフィックスに合わせた（`rules` を削除）。命名標準の章「NGパターン」を「禁止事項」に改め、見出しの「（更新）」を外した。人と組織の定義標準の「最小運用・標準運用・拡張運用」を、小規模・中規模・大規模に改めた。
+
+### 5.3. 残課題
+
+- 決めること D-1〜D-3 は indie の判断待ちで、当たる文は変えていない。
+- 他の文書（ガイドと製品の設計書）の記述例に残る `claude-reporter` などの別名は、指摘の範囲外のため変えていない。別名のため動作はする。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-3rd4-standards-confirm-review-operation|PJR-3RD4 の指摘]]
+- [[specdojo:git-branching-standard|Git ブランチ運用標準]]
+- [[specdojo:id-and-file-naming-standard|ドキュメントIDおよびファイル命名標準]]
+- [[specdojo:translation-standard|翻訳標準]]
+- [[specdojo:job-definition-standard|Job 定義標準]]
+- [[specdojo:people-and-organization-definition-standard|人と組織の定義標準]]

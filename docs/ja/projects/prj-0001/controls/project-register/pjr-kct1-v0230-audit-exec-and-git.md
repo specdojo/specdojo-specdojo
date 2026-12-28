@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kct1-v0230-audit-exec-and-git
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T12:12:27Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T17:35:49Z"
+  conclusion: 実行・Git まわりの監査を終えた。公開を止める指摘は無い。中 2 件と低 4 件は直しを起票し、残りは変更履歴で扱うか見送る。
   derived_from:
     - PJR-YWP2
 ---

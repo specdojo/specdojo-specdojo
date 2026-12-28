@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-rp62-kata-pre-confirm-fixes-5
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-28T11:04:55Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T11:51:15Z"
+  conclusion: 見直し 2 組の指摘と PJR-8JE9 の決定を反映した。dmd-index の見出しを直し、uis-index・clis-index の ID を予約した。0.23.0 に入る。
   derived_from:
     - PJR-Y7TN
   depends_on:

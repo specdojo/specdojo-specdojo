@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-KWE8/20261228T140136Z-a4f97000/plan.md
   started_at: "2026-12-28T14:01:55.146Z"
-  completed_at: "2026-12-28T14:04:43.289Z"
+  completed_at: "2026-12-28T16:56:34.045Z"
   agent: sonnet-executor
-  block_reason: "executor rate limit reached; rate limit fallback: sonnet-executor -> opus-executor at 2026-12-28T14:04:38.663Z"
+  block_reason: "executor reported incomplete: `grade prune`、`catalog validate` の廃止文書の警告、テスト、日英のリファレンス、個票を更新した。prj-0001 への `grade prune --dry-run` は、開発版の CLI の起動が権限で拒否されたため未実施。確認済み: 新しい `prune.integration.test.ts`（8 件…"
 ---
 
 # Edit Result

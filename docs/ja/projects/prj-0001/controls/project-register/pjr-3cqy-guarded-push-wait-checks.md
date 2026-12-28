@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:35:10Z"
   due_on: null
+  block_reason: "executor reported incomplete: gh 2.46.0 対応と文書・テストを更新したが、模擬 gh の実動確認が応答形式エラーとなり未完了。"
   commit_type: feat
   commit_scope: git
 ---

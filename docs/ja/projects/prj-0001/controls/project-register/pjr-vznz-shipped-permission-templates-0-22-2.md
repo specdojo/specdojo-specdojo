@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T02:59:44Z"
   due_on: null
+  block_reason: "agent exited with non-zero code: blocked: Antigravity review/report still deny command(*); need=approval to include the minimal antigravity-session.ts change outside the template-only scope; ref=docs/…"
   derived_from:
     - PJR-MFZX
     - PJR-CVE5

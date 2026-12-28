@@ -4,56 +4,77 @@ specdojo:
   type: exec-result
   task_id: PJR-BDKR
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-BDKR/20261228T054316Z-acbe28ac/plan.md
   started_at: "2026-12-28T05:43:52.509Z"
-  completed_at: "2026-12-28T06:13:39.182Z"
+  completed_at: "2026-12-28T06:37:37.190Z"
   agent: opus-executor
-  block_reason: "executor validation failed or not run: markdownlint-cli2（変えた rulebook）"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- PJR-57RT・PJR-V3F0・PJR-SQNJ・PJR-604Y の直しと、indie の決定 R1〜R5 を、cli の型の日本語版と英語版へ反映した。
-- 型の宣言は、必要だがまだ無いものは項目を省き、要らないものは `not-needed` と書く形にそろえた。図の記法の型は、読む実装に困る影響が無いことを確かめたうえで、`recipe`・`sample`・`template` の 3 欄をすべて `not-needed` にした。
-- 宣言と合わなくなった本文の文と成果物リファレンスの表を直し、図の線の書き方と凡例、進捗報告と議事録の ID の連番、機能一覧に当てる作成ルール、システム受入条件の題名と完了条件、契約一覧の例の書き方などにあった決まりと例の食い違いも直した。
-- `opr-index` の template は、`opr-template` が分冊向けの文面のため宣言しなかった。実装・`status`・`CHANGELOG.md` は変えていない。
-- 個票の対応結果には、宣言の変更一覧、`not-needed` のまま残した型、読む実装への影響、CHANGELOG に書く事項を記載した。
-- executor の確認では、翻訳 469 件がすべて最新（stale 0）で、成果物リファレンスの型の列も最新だった。`catalog validate` と `exec validate` は警告ありで通過した。
-- 親の検証では、`lint:md:changed`・`lint:fm:changed`・`lint:mermaid`・`lint:d2`・`test:docs`・`validate:schema` の実行分がすべて passed だった。
+- 再開の指示の3点を直した。成果物リファレンスの日英の `nfr-index` の行を今の宣言に合わせ、英語版の `source_hash` を計算し直し、個票の対応結果を、非機能要件の8分冊は PJR-GVTC の宣言を残して変えないという内容に直した。cli での git diff は許可されず、16ファイルの変更なしは再開の指示と今の宣言から、ほかの cli のファイルの変更ありは前回の実行記録から判断した。
 
 ## 2. 変更ファイル
 
-- `cli:docs/en/specdojo/references/deliverables-reference.md`: 日本語版と同じく、成果物リファレンスの表を型の宣言に合わせて直した。
-- `cli:docs/en/specdojo/samples/cdfd-uc-sample.md`: 日本語版の見本と同じ内容を英語版へ反映した。
-- `cli:docs/en/specdojo/templates/dct-system-acceptance-criteria-template.yaml`: 日本語版の同テンプレートと同じ内容を英語版へ反映した。
-- `cli:docs/en/translated-from.yaml`: 英語版の反映に合わせて、翻訳元の版を更新した。
-- `cli:docs/ja/specdojo/references/deliverables-reference.md`: 成果物リファレンスの表を、そろえた型の宣言に合わせて直した。
-- `cli:docs/ja/specdojo/samples/cdfd-uc-sample.md`: 図の線の書き方と凡例について、決まりと例の食い違いを直した。
-- `cli:docs/ja/specdojo/templates/dct-system-acceptance-criteria-template.yaml`: システム受入条件の題名・完了条件に関する決まりとの食い違いを直す対象として更新した。
+- `cli:docs/en/`: 1 件（変更 1 件）
 - `cli:docs/en/specdojo/guides/`: 1 件（変更 1 件）
-- `cli:docs/en/specdojo/rulebooks/`: 50 件（変更 50 件）
-- `cli:docs/en/specdojo/samples/`: ほか 2 件（変更 2 件）
-- `cli:docs/en/specdojo/templates/`: ほか 3 件（変更 3 件）
+- `cli:docs/en/specdojo/references/`: 1 件（変更 1 件）
+- `cli:docs/en/specdojo/rulebooks/`: 42 件（変更 42 件）
+- `cli:docs/en/specdojo/samples/`: 3 件（変更 3 件）
+- `cli:docs/en/specdojo/templates/`: 4 件（変更 4 件）
 - `cli:docs/ja/specdojo/guides/`: 1 件（変更 1 件）
-- `cli:docs/ja/specdojo/rulebooks/`: 50 件（変更 50 件）
-- `cli:docs/ja/specdojo/samples/`: ほか 2 件（変更 2 件）
-- `cli:docs/ja/specdojo/templates/`: ほか 3 件（変更 3 件）
+- `cli:docs/ja/specdojo/references/`: 1 件（変更 1 件）
+- `cli:docs/ja/specdojo/rulebooks/`: 42 件（変更 42 件）
+- `cli:docs/ja/specdojo/samples/`: 3 件（変更 3 件）
+- `cli:docs/ja/specdojo/templates/`: 4 件（変更 4 件）
 - `cli:docs/specdojo/schemas/v1/`: 1 件（変更 1 件）
 
 ## 3. 申し送り
 
-- indie が選ぶこと: opr-index の template。入口用を新しく作る、opr-template を入口と分冊の両方に使える形に直す、not-needed のままにする、の 3 案がある。
-- indie が選ぶこと: 影響調査の 4 種の template。imp-operations だけ本文に理由があるため not-needed のまま、ほかの 3 種は「要るが、まだ無い」になった。4 種をそろえるなら、どちらかに寄せる。
-- 後続の作業: 項目を省いた型の recipe・template と、sysd の sample を、型の確定の後に作る。sysd は sample を作るまで、型の見直しのレビューで sample が足りないと扱われる。
+- indie が選ぶこと: `opr-index` の template。入口用を新しく作る、`opr-template` を入口と分冊の両方に使える形に直す、`not-needed` のままにする、の3案がある。
+- indie が選ぶこと: 影響調査の4種の template。`imp-operations` だけ本文に理由があるため `not-needed` のまま、ほかの3種は「要るが、まだ無い」になった。4種をそろえるなら、どちらかに寄せる。
+- 後続の作業: 項目を省いた型の recipe・template と、`sysd` の sample を、型の確定の後に作る。`sysd` は sample を作るまで、型の見直しのレビューで sample が足りないと扱われる。
 - CHANGELOG に書く事項（Changed と Fixed の文案、利用者への影響）は、個票の対応結果の小節にある。
-- 後片付け: project の tmp/bdkr/list.mjs（使わなかった確認用のスクリプト）は、削除が許可されず残っている。commit の対象ではない。
-- 適用外の検証（runner の判定）: `npm run validate:history-links`（変更に 履歴蓄積ファイル（登録簿の個票 `controls/project-register/pjr-*.md` など、pjr-index.md と runner が書く plan・result を除く） がない）
+- 後片付け: project の `tmp/bdkr/list.mjs`（使わなかった確認用のスクリプト）は、前回の実行で削除が許可されず残っている。commit の対象ではない。
+- 対象 `cli:docs/en/specdojo/rulebooks/nfr-availability-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/en/specdojo/rulebooks/nfr-integrity-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/en/specdojo/rulebooks/nfr-maintainability-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/en/specdojo/rulebooks/nfr-operations-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/en/specdojo/rulebooks/nfr-performance-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/en/specdojo/rulebooks/nfr-reliability-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/en/specdojo/rulebooks/nfr-security-safety-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/en/specdojo/rulebooks/nfr-usability-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/ja/specdojo/rulebooks/nfr-availability-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/ja/specdojo/rulebooks/nfr-integrity-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/ja/specdojo/rulebooks/nfr-maintainability-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/ja/specdojo/rulebooks/nfr-operations-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/ja/specdojo/rulebooks/nfr-performance-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/ja/specdojo/rulebooks/nfr-reliability-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/ja/specdojo/rulebooks/nfr-security-safety-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
+- 対象 `cli:docs/ja/specdojo/rulebooks/nfr-usability-rulebook.md` は未変更: PJR-GVTC が宣言した `recipe: specdojo:nfr-recipe` を残すため、統合先の内容のまま変えていない
 
 ## 4. 進め方
 
-個票の入力にあるレビュー由来の直しと indie の決定 R1〜R5 を基準に、cli の型の宣言と本文を日本語版・英語版の両方で直した。図の記法の型の欄をそろえる前に、その欄を読む実装への影響を確かめた。運用手順の入口の文書に個別の手順書のひな形を使う案は、文と章の名前が入口の文書の章と合わないため採らなかった。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-BDKR` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                        | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | ---------------------------------- | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-BDKR` | `cli`      | `feature/next-0230` | `feature/kata-pre-confirm-fixes-4` | merged    | not applicable | `b654cb0fbe0352455ed6f3ff700aeb1c5934c3da` | 2026-12-28T06:55:33.588Z |
+| `prj-0001:PJR-BDKR` | `vscode`   | `develop`           | `feature/kata-pre-confirm-fixes-4` | unchanged | not applicable | not applicable (no changes)                | 2026-12-28T06:55:33.588Z |
+
+<!-- markdownlint-enable MD013 -->

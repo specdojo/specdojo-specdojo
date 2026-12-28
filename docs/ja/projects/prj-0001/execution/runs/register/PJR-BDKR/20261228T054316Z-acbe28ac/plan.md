@@ -83,4 +83,16 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T06:27:28.002Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。止まったのは、流せない検査（markdownlint-cli2）を `validations` に載せたためである。オーケストレーターが、変えた 112 の Markdown に markdownlint と prettier を流し、どちらも指摘は無かった。
+  この間に PJR-GVTC の `nfr-recipe` が統合先に入り、非機能要件の 8 分冊（`nfr-index` を除く `nfr-*`）の rulebook が `recipe: specdojo:nfr-recipe` を宣言した。オーケストレーターが、この 8 種の日英 16 ファイルを統合先の内容にそろえ、`deliverables-reference.md` の日英で衝突した行も統合先の内容にした。8 種の宣言はそのまま残す。
+  直すのは次だけである。
+  (1) `deliverables-reference.md` の日英の `nfr-index` の行の `型` 列を、`nfr-index-rulebook` の今の宣言（`recipe: not-needed`）に合わせる。`npx specdojo index kata-column` の形にそろえ、英語版は手で直す。
+  (2) 英語版の `deliverables-reference.md` の `source_hash` を、日本語版の今の内容から計算し直す。
+  (3) 対応結果の「宣言の変更」の表と本文を、8 種は PJR-GVTC の宣言を残すため変えない、という内容に直す。
+  ほかは変えない。流せない検査は `validations` に載せない。計画の対象のファイルは、報告に 1 つ残らず挙げ、変えていないものは「変更なし」とする。そのうえで完了として報告する。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

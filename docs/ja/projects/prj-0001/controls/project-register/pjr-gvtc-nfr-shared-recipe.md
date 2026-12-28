@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T01:40:16Z"
   due_on: null
-  block_reason: "executor validation failed or not run: npx specdojo grade plan"
   derived_from:
     - PJR-SQNJ
   depends_on:

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bdkr-kata-pre-confirm-fixes-4
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T01:39:51Z"
   due_on: null
+  completed_at: "2026-12-28T07:04:17Z"
+  conclusion: 型の見直しの指摘を直し、recipe・template・sample の宣言をそろえた（要る型は項目を省き、要らない型は not-needed。undecided は無くなった）。opr-index と影響調査の template は利用者に伺う。0.23.0 に入る。
   derived_from:
     - PJR-57RT
     - PJR-V3F0

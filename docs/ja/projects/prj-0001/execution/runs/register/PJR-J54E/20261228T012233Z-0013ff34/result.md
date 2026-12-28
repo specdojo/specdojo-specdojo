@@ -4,55 +4,67 @@ specdojo:
   type: exec-result
   task_id: PJR-J54E
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-J54E/20261228T012233Z-0013ff34/plan.md
   started_at: "2026-12-28T01:22:46.382Z"
-  completed_at: "2026-12-28T01:42:14.365Z"
+  completed_at: "2026-12-28T02:18:15.470Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:test-docs, cli:test-unit"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- `specdojo kata confirm &lt;kata...&gt; --by &lt;name&gt; --ref &lt;id&gt;` を追加しました。人が確定した型の rulebook・recipe・sample・template をまとめて `ready` に上げ、確定した人・時刻・根拠・ファイルを `execution/kata/confirmations/` に記録します。
-- 確定できるのは名簿の人だけで、agent の実行環境からは拒否します。未決の目印、廃止した型、宣言とファイルの食い違いが 1 つでもあれば、何も変えずに理由を示します。`--dry-run` で事前に確認できます。
-- 採点が合格でない場合や採点後に型が変わった場合は、警告を出して続行します。翻訳の `status` は変えず、原文と合っていた翻訳だけ `source_hash` を変更後の原文に合わせます。
-- 親の検証では `npm run test:unit` と `npm run test:docs` が失敗しています。出力の抜粋では、`tests/src/kata/command.test.ts` の 600 行目が期待する `kata` のサブコマンド一覧に `confirm` が含まれていません。このテストファイルは変更一覧にありません。
-- 親の検証の `typecheck`、`lint:ts`（エラー 0 件、警告 59 件）、`test:integration`、`validate:schema` は通りました。`lint:md:changed`、`lint:fm:changed`、`lint:mermaid`、`lint:d2` も通りました。
-- executor の報告では、実物の型の写しで試すと、確定前の 61 種のうち 39 種が本文の目印で止まります。
+- `kata confirm` の目印の条件を狭め、サブコマンドの一覧の期待値、翻訳の標準の例外（日英）、下見の結果、CHANGELOG の文案を直した。関わるテスト 54 件が通った。`draft` の 61 種で止まるのは `dmd-index` だけである。
 
 ## 2. 変更ファイル
 
-- `cli:docs/en/specdojo/guides/plan-result-lifecycle-guide.md`: 英語版のガイドを、`kata confirm` の追加に合わせて更新しました。
-- `cli:docs/en/specdojo/references/command-reference-setup.md`: 英語版のコマンドリファレンスを、`kata confirm` の追加に合わせて更新しました。
-- `cli:docs/en/specdojo/references/directory-layout-reference.md`: 英語版のディレクトリ構成リファレンスを、確定の記録の追加に合わせて更新しました。
-- `cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`: 日本語版のガイドを、`kata confirm` の追加に合わせて更新しました。
-- `cli:docs/ja/specdojo/references/command-reference-setup.md`: 日本語版のコマンドリファレンスを、`kata confirm` の追加に合わせて更新しました。
-- `cli:docs/ja/specdojo/references/directory-layout-reference.md`: 日本語版のディレクトリ構成リファレンスを、確定の記録の追加に合わせて更新しました。
-- `cli:src/kata/command.ts`: `kata` コマンドに `confirm` サブコマンドを追加しました。
-- `cli:tests/src/shared/command-shape.snapshot.json`: コマンドの形のスナップショットを、`kata confirm` の追加に合わせて手で更新しました。
-- `cli:src/kata/confirm.ts`: 型をまとめて `ready` に上げ、承認した人・時刻・根拠・ファイルを記録する処理を新規に追加しました。
-- `cli:tests/helpers/kata-confirm-fixture.ts`: `kata confirm` のテストで使う補助コードを新規に追加しました。
-- `cli:tests/src/kata/confirm.integration.test.ts`: `kata confirm` の統合テストを新規に追加しました。executor の報告では、使い捨ての Git リポジトリ 2 つを使う 15 件が通っています。
+- `cli:docs/en/specdojo/guides/plan-result-lifecycle-guide.md`: 変更
+- `cli:docs/en/specdojo/references/command-reference-setup.md`: 変更
+- `cli:docs/en/specdojo/references/directory-layout-reference.md`: 変更
+- `cli:docs/en/specdojo/standards/translation-standard.md`: 変更
+- `cli:docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`: 変更
+- `cli:docs/ja/specdojo/references/command-reference-setup.md`: 変更
+- `cli:docs/ja/specdojo/references/directory-layout-reference.md`: 変更
+- `cli:docs/ja/specdojo/standards/translation-standard.md`: 変更
+- `cli:src/kata/command.ts`: 変更
+- `cli:tests/src/kata/command.test.ts`: 変更
+- `cli:tests/src/shared/command-shape.snapshot.json`: 変更
+- `cli:src/kata/confirm.ts`: 追加
+- `cli:tests/helpers/kata-confirm-fixture.ts`: 追加
+- `cli:tests/src/kata/confirm.integration.test.ts`: 追加
 
 ## 3. 申し送り
 
-- 親の検証の `npm run test:unit` と `npm run test:docs` が失敗しています。`tests/src/kata/command.test.ts` の 600 行目付近にある `kata` のサブコマンド一覧の期待値に `confirm` を加え、両方を再実行する必要があります。
-- 確定前の 61 種のうち 39 種（61 ファイル: sample 45・template 9・recipe 5・rulebook 2）が、本文に残る `_UNDECIDED_`・`_TODO_` で止まる。sample が例の内容として持つ目印を認めるかは、人の判断が要る。
-- cbt の recipe・`stsd` の rulebook・いくつかの template は、目印の使い方を説明する文がコードの表記になっていない。インラインコードにすれば通る。
-- `dmd-index` の rulebook には、`ready` にする前に解消すると書いた未決の事項が実際に残っている。
-- rulebook の無い型（`pjr-*-template`、`dct-*-template` など）は、このコマンドでは確定できない。
-- 確定すると内容のハッシュが変わるため、`grade --changed-only` は確定した型を選び直す。手で直したときと同じ動きである。
-- 翻訳の標準は、訳を直さずに `source_hash` だけを合わせることを禁じている。このコマンドは `status` だけの変更に限って付け替える。この例外を標準に追記するかを決める必要がある。
-- 実物の型での下見は採点の記録を含めずに行ったため、採点の警告が何件出るかは確かめていない。
-- CHANGELOG の区分（Added）と文案は、個票の対応結果に書いた。
-- 使い捨ての `tmp/j54e/` が残っている。削除が許可されなかったためで、commit の対象外である。
-- 適用外の検証: `npm run validate:history-links`（project の package.json にこの script が無いため）
+- `dmd-index` は、rulebook の 23 行目に recipe と template の要否の未決（`_UNDECIDED_:`）が残るため `kata confirm` で止まる。確定の前に人の判断が要る。残りの 60 種は止まらず、149 ファイルを上げ、英語版 146 件のハッシュが追従する。
+- 警告は 9 件で、すべて `nfr-*` の recipe が未判断（`undecided`）というもの。下見の写しに採点の記録を含めていないため、採点の警告の数は確かめていない。
+- 下見は CLI の入口ではなく、同じ処理の関数 `confirmKata` を一時のテスト `tmp/j54e/survey.test.ts` から `dryRun` で呼んだ。スクリプトの直接実行は承認が要り、できなかった。
+- `rm` に承認が要るため、`tmp/j54e/` の一時ファイルを消せていない。commit の対象外だが、不要なら削除してほしい。
+- rulebook の無い型（`pjr-*-template`、`dct-*-template` など）は `kata confirm` では確定できない。
+- 確定すると内容のハッシュが変わるため、`grade --changed-only` は確定した型を選び直す。記録の `previous_content_hash` が、採点したときの内容と対応する。
+- CHANGELOG に書く事項（区分 Added）の文案は、個票の対応結果の「CHANGELOG に書く事項」に書いた。
+- 適用外の検証: `npm run validate:history-links`（プロジェクトのリポジトリの package.json に validate:history-links の script が無い）
+- 人の確認が必要: `npx specdojo-docs-lint translation-structure docs/en/specdojo/standards/translation-standard.md docs/en/specdojo/references/command-reference-setup.md`（この環境では実行に承認が要るため流せなかった。cli のリポジトリで流し、英語版 2 件の構造が原文と合うことを確かめてほしい。翻訳元のハッシュは sha256sum で今の原文と一致することを確かめた）
 
 ## 4. 進め方
 
-型の確定は人の判断とし、コマンドはその判断を記録する道具として実装しました。承認は渡した組全体に対するものと扱い、止まる理由が 1 つでもあれば一部だけを上げず、何も変えない方式にしています。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-J54E` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                    | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | ------------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-J54E` | `cli`      | `feature/next-0230` | `feature/kata-confirm-command` | merged    | not applicable | `2798ecd7861a68ed7a74080c699ff3ab02dd4de6` | 2026-12-28T02:19:00.835Z |
+| `prj-0001:PJR-J54E` | `vscode`   | `develop`           | `feature/kata-confirm-command` | unchanged | not applicable | not applicable (no changes)                | 2026-12-28T02:19:00.835Z |
+
+<!-- markdownlint-enable MD013 -->

@@ -4,47 +4,49 @@ specdojo:
   type: exec-result
   task_id: PJR-VFZ0
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-VFZ0/20261228T122747Z-0a45f1b3/plan.md
   started_at: "2026-12-28T12:47:00.035Z"
-  completed_at: "2026-12-28T13:46:06.102Z"
+  completed_at: "2026-12-28T15:23:27.258Z"
   agent: fable-executor
-  block_reason: "executor rate limit reached; rate limit fallback: sonnet-executor -> opus-executor at 2026-12-28T13:39:00.375Z"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- 個票の対応結果を読み直し、完了条件の抜けは無いことを確かめた。中身は書き換えていない。成果物の変更は個票 docs/ja/projects/prj-0001/controls/project-register/pjr-vfz0-agent-allow-git-mv-and-sed.md のみ。実際の git mv による移動、opencode での sed の w・e、起動の後の検知 (`agent-config-write:`) は試しておらず、個票にその旨を書いてある。差分の案は適用していない。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- なし
 
 ## 3. 申し送り
 
-<!-- specdojo:agent-protection-handoff -->
-
-**保護機構による自動記録**: `agent-git-state-write` が agent の変更を止めた。適用するかどうかは人または対話型 orchestrator が agent 実行外で判断する。
-
-- 対象フィールド: `global-config`, `cli:global-config`, `vscode:global-config`
-- 変更理由: agent の記入なし。自動記録では意図までは復元できないため、下の差分と block メッセージから判断する。
-- 変更後に必要な検証: agent の記入なし。適用者が対象設定に対応する test / hook / CI 検証を判断する。
-- block メッセージ: `agent-git-state-write: Git state changes detected; fields=global-config, cli:global-config, vscode:global-config; agent must leave commits and repository configuration changes to the parent runner`
-
-検知した変更:
-
-```text
-global-config: 変化しました（値は記録・出力しない。変化の有無だけを比べる）
-# repo: cli
-global-config: 変化しました（値は記録・出力しない。変化の有無だけを比べる）
-# repo: vscode
-global-config: 変化しました（値は記録・出力しない。変化の有無だけを比べる）
-```
+- 使い捨てのリポジトリでの確かめが残る。claude で Edit 後の追跡済みファイルを `git mv` で `.claude/` と `.prettierrc.json` へ移せるか、opencode で `sed -n` の w・e・-i が通るか、できた書き込みが `agent-config-write:` で止まるかを、今の配布の設定と案の設定で確かめる。
+- opencode の `cat *`・`grep *`・`ls *` がリダイレクト付きの形を通すかは未確認。上の確かめに足すとよい。
+- 許可の差分の案（claude は `Bash(git mv *)`、opencode は `sed -n *` を外す）は未適用。次のマイナーで入れることを勧める。決めるのは indie。対象ファイルと代わりの方法は個票の「差分の案」にある。
+- `tmp/vfz0-probe/repo/payload.txt` が残っている（commit には入らない）。
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-VFZ0` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                          | state     | PR             | commit snapshot             | recorded at              |
+| ------------------- | ---------- | ------------------- | ------------------------------------ | --------- | -------------- | --------------------------- | ------------------------ |
+| `prj-0001:PJR-VFZ0` | `cli`      | `feature/next-0230` | `feature/agent-allow-git-mv-and-sed` | unchanged | not applicable | not applicable (no changes) | 2026-12-28T15:23:58.327Z |
+| `prj-0001:PJR-VFZ0` | `vscode`   | `develop`           | `feature/agent-allow-git-mv-and-sed` | unchanged | not applicable | not applicable (no changes) | 2026-12-28T15:23:58.327Z |
+
+<!-- markdownlint-enable MD013 -->

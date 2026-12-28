@@ -4,12 +4,12 @@
   "run_id": "PJR-VFZ0-20261228T122747Z-0a45f1b3",
   "stage": {
     "role": "executor",
-    "actor": "opus-executor",
-    "status": "rate_limited",
-    "started_at": "2026-12-28T13:38:55.142Z",
-    "completed_at": "2026-12-28T13:39:04.735Z",
-    "exit_code": 1,
-    "attempts": 2
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-28T15:21:58.063Z",
+    "completed_at": "2026-12-28T15:22:15.890Z",
+    "exit_code": 0,
+    "attempts": 1
   },
   "changes": [
     {
@@ -20,25 +20,192 @@
   "attempt_changes": [],
   "diff_summary": {
     "files_changed": 1,
-    "summary": ".../pjr-vfz0-agent-allow-git-mv-and-sed.md         | 86 ++++++++++++++++++++--\n .../20261228T122747Z-0a45f1b3/pipeline-state.json  | 32 ++++----\n .../PJR-VFZ0/20261228T122747Z-0a45f1b3/plan.md     |  7 ++\n 3 files changed, 104 insertions(+), 21 deletions(-)"
+    "summary": ".../pjr-vfz0-agent-allow-git-mv-and-sed.md         | 86 ++++++++++++++++++++--\n .../20261228T122747Z-0a45f1b3/pipeline-state.json  | 23 ++----\n 2 files changed, 88 insertions(+), 21 deletions(-)"
   },
-  "validations": [],
-  "rate_limit_events": [
+  "validations": [
     {
-      "action": "fallback",
-      "trigger": "rate_limit",
-      "from_actor": "sonnet-executor",
-      "to_actor": "opus-executor",
-      "resumed_at": "2026-12-28T13:39:00.375Z"
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 1 ファイル、警告 0 件"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.2 lint:md:changed\n> node tools/lint-changed.mjs md\n\nlint:md:changed: no changed files",
+      "content_fingerprint": "cdd598076ee9e6ec574a94dbc94949b5f24c962b48af0da4ccba5c240eaf8aad"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-vfz0-agent-allow-git-mv-and-sed\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: waiting\n  priority: medium\n  difficulty: hard\n  owner: ARC\n  registered_at: \"2026-12-28T12:02:46Z\"\n  block_reason: \"executor rate limit reached; rate limit fallback: sonnet-executor -> opus-executor at 2026-12-28T13:39:00.375Z\"\n  d\n… output omitted …\nで `.claude/` などにファイルができた run が、`agent-config-write:` で止まることを見る。\n- opencode の `\"cat *\"`・`\"grep *\"`・`\"ls *\"` が、後ろにリダイレクト（`> <file>`）を付けた形を通すかは確かめていない。通るなら同じ種類の抜け道になる。上の確かめに 1 つ足すとよい。\n- `tmp/vfz0-probe/repo/payload.txt` が残っている。`rm` が許可に無く消せなかった。`tmp/` は commit に入らない。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-mfzx-agent-raw-git-output-and-exec]]: 気付きの元。残課題に 2 つの経路がある\n- \\[\\[prj-0001:pjr-e5gj-audit-agent-permission-guards]]: F-07（検査のコマンドでの任意の実行）の出どころ\n- \\[\\[specdojo:exec-config-guide]]: 反映のときに直す設計書"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.2 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\nlint:fm:changed: no changed files",
+      "content_fingerprint": "cdd598076ee9e6ec574a94dbc94949b5f24c962b48af0da4ccba5c240eaf8aad"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.22.2 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.22.2 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.22.2 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "content_fingerprint": "cdd598076ee9e6ec574a94dbc94949b5f24c962b48af0da4ccba5c240eaf8aad"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "final_message": "You've hit your 5-hour limit · resets 12am (Asia/Tokyo)",
-  "block_reason": "executor rate limit reached",
+  "final_message": "個票の対応結果を読み直し、完了条件の抜けは無いことを確かめた。中身は書き換えていない。成果物の変更は個票 docs/ja/projects/prj-0001/controls/project-register/pjr-vfz0-agent-allow-git-mv-and-sed.md のみ。実際の git mv による移動、opencode での sed の w・e、起動の後の検知 (`agent-config-write:`) は試しておらず、個票にその旨を書いてある。差分の案は適用していない。",
+  "completion_status": "complete",
+  "handoff": [
+    "使い捨てのリポジトリでの確かめが残る。claude で Edit 後の追跡済みファイルを `git mv` で `.claude/` と `.prettierrc.json` へ移せるか、opencode で `sed -n` の w・e・-i が通るか、できた書き込みが `agent-config-write:` で止まるかを、今の配布の設定と案の設定で確かめる。",
+    "opencode の `cat *`・`grep *`・`ls *` がリダイレクト付きの形を通すかは未確認。上の確かめに足すとよい。",
+    "許可の差分の案（claude は `Bash(git mv *)`、opencode は `sed -n *` を外す）は未適用。次のマイナーで入れることを勧める。決めるのは indie。対象ファイルと代わりの方法は個票の「差分の案」にある。",
+    "`tmp/vfz0-probe/repo/payload.txt` が残っている（commit には入らない）。"
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-VFZ0/20261228T122747Z-0a45f1b3/executor.log",
-      "bytes": 578,
+      "bytes": 3075,
       "truncated": false
     }
   ]

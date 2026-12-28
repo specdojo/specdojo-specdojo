@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T12:52:32Z"
   due_on: "2026-12-29"
-  block_reason: "parent validation failed: cli:test-integration (timed out after 601s (stage: test:integration)), cli:test-unit (timed out after 600s (stage: test:unit))"
   derived_from:
     - PJR-Q1TN
 ---

@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:35:10Z"
   due_on: null
-  block_reason: "parent validation failed: cli:lint-ts, cli:typecheck"
   commit_type: feat
   commit_scope: git
 ---

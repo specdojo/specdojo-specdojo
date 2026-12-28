@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1qp2-grade-ignore-status-only-change
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T01:51:31Z"
   due_on: null
+  completed_at: "2026-12-28T02:46:13Z"
+  conclusion: 状態だけが変わった文書を採点し直さず、前の採点の結果をそのまま使うようにした。0.23.0 に入る
   derived_from:
     - PJR-J54E
   commit_type: fix

@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-28T19:33:14Z"
   due_on: "2026-12-30"
-  block_reason: "parent validation failed: cli:test-unit"
+  block_reason: "executor reported incomplete: 未知の欄を返す仕様にテストの期待値を合わせ、関連単体テスト165件が成功した。統合テストはサンドボックスでGit起動が拒否されたため未完了。"
   derived_from:
     - PJR-H6XH
     - PJR-A0HR

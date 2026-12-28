@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5ye6-new-commands-review-0230
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:08:53Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T05:57:05Z"
+  conclusion: 0.23.0 の新しいコマンドを点検した。公開の前に直すのは、英語の型を確定できないことと、一括の更新の行番号のキーの読まれ方で、別の項目で直す。
 ---
 
 # PJR-5YE6 0.23.0 に入れた新しいコマンドを、Fable で使う目と壊す目から確かめる
@@ -156,6 +158,19 @@ experimental のコマンドに足したものは変えられるが、呼び出�
 - F1 を 0.23.0 の公開の前に直す。
 - U1〜U6 を、手元で動かして確かめる。
 - この run で、再現用のスクリプト `tmp/pjr-5ye6/setup.mjs` をプロジェクトの作業ツリーに作った。実行も削除も許可されず、残っている。`tmp/` は commit の対象外である。
+
+### オーケストレーターの確認
+
+2026-12-28 に、`feature/next-0230` の組み立て済みの CLI を使い捨てのリポジトリで動かした。
+
+- F1 は起きなかった。`--target-path`・`--source` の併用は、起票でも更新でも、別の検査が記帳の前に拒否した。公開の前に直すものから外す。
+- U1 は起きた。`no:` を引用符なしで書くと、必須の `no` が無いとして拒否される。
+- U2 は問題なし。別のリポジトリの project への一括の更新は、単体と同じ文で拒否された。
+- U3 は、run の統合先の記録を比べる基準に使うため当たらない（読んで確かめた）。
+- U4 は起きた。`kata_locale` が `en` のリポジトリでは、英語の置き場の型を確定できない。
+- U5 は PJR-3CQY の確かめで、実物の成功と失敗の commit に対して流した。
+
+直すものは、別の項目にまとめて起票した。
 
 ## 6. 関連ドキュメント
 

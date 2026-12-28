@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-z80b-based-on-catalog-template-gaps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-28T05:02:46Z"
+  completed_at: "2026-12-28T17:08:02Z"
+  conclusion: 同梱のカタログ・雛形と型の例の食い違いを直し、4 つの大きさと日英の 8 通りで catalog validate がエラー 0 件になった。0.23.0 に入る。
   derived_from:
     - PJR-QZ03
   depends_on:

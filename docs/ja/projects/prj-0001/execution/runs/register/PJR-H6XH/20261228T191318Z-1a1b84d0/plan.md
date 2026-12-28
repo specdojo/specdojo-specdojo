@@ -65,4 +65,13 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T19:41:30.719Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 調べと対応結果は終わっている。書き直さず、完了条件と照らして欠けが無いことだけを確かめる。
+  この項目は調べるだけで `cli` に変更が無いため、`cli` のテスト・型検査・lint は適用外である。未実行ではなく「適用外」と報告する。
+  カタログの検査は `npx specdojo catalog validate --project prj-0001` を流して結果を報告する。変更が原因でない警告は、そう書けばよい。
+  指摘 1〜3 は PJR-VFCR、指摘 5・6 は PJR-KQAA として起票済みで、0.22.4 に入れる。このことを対応結果の末尾に 1 行足す。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

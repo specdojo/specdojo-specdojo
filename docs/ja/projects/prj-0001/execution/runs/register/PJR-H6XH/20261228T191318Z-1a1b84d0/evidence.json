@@ -4,12 +4,12 @@
   "run_id": "PJR-H6XH-20261228T191318Z-1a1b84d0",
   "stage": {
     "role": "executor",
-    "actor": "opus-executor",
+    "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-28T19:15:47.433Z",
-    "completed_at": "2026-12-28T19:31:35.569Z",
+    "started_at": "2026-12-28T19:41:30.966Z",
+    "completed_at": "2026-12-28T19:43:17.625Z",
     "exit_code": 0,
-    "attempts": 2
+    "attempts": 1
   },
   "changes": [
     {
@@ -25,51 +25,55 @@
   ],
   "diff_summary": {
     "files_changed": 1,
-    "summary": ".../pjr-h6xh-release-0224-independent-review.md    | 114 ++++++++++++++++++++-\n .../20261228T191318Z-1a1b84d0/pipeline-state.json  |  10 +-\n 2 files changed, 114 insertions(+), 10 deletions(-)"
+    "summary": ".../pjr-h6xh-release-0224-independent-review.md    | 115 ++++++++++++++++++++-\n .../20261228T191318Z-1a1b84d0/pipeline-state.json  |  51 ++++-----\n .../PJR-H6XH/20261228T191318Z-1a1b84d0/plan.md     |   9 ++\n 3 files changed, 140 insertions(+), 35 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx vitest run --config ../project/tmp/h6xh/vitest.config.mjs --disable-console-intercept",
+      "command": "npx specdojo catalog validate --project prj-0001",
       "status": "passed",
-      "summary": "使い捨ての試し 7 件が最後まで動き、指摘 1〜6 の動きを出力で確かめた。通過は試しが動き切ったことを示し、対象に誤りが無いことは示さない。"
+      "summary": "失敗なし。警告は based_on の参照先が見つからないものと、rulebook に宣言されていないサンプルで、この変更が原因ではない"
     },
     {
       "source": "executor",
-      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-h6xh-release-0224-independent-review.md",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-h6xh-release-0224-independent-review.md",
       "status": "passed",
-      "summary": "個票を整形した。"
-    },
-    {
-      "source": "executor",
-      "command": "npx specdojo git -- -C <cli> status --short --branch",
-      "status": "passed",
-      "summary": "cli に変更が無いことを確かめた。"
+      "summary": "整形の違反なし"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "not_applicable",
-      "summary": "このリポジトリの package.json に script が無い。",
-      "reason": "Missing script で終了した。個票に Markdown リンクは書いていない。"
+      "summary": "実行を試みたが script が無い",
+      "reason": "プロジェクトリポジトリの package.json に validate:history-links の script が無い（Missing script）"
     },
     {
       "source": "executor",
-      "command": "catalog validate",
-      "status": "not_run",
-      "summary": "流していない。"
+      "command": "npm run test:unit --prefix <repo:cli>",
+      "status": "not_applicable",
+      "summary": "適用外",
+      "reason": "調べるだけの項目で cli に変更が無い"
     },
     {
       "source": "executor",
-      "command": "npm run lint:md / npm run lint:fm",
-      "status": "not_run",
-      "summary": "executor では流していない。"
+      "command": "npm run test:integration --prefix <repo:cli>",
+      "status": "not_applicable",
+      "summary": "適用外",
+      "reason": "調べるだけの項目で cli に変更が無い"
     },
     {
       "source": "executor",
-      "command": "cli の test:unit / test:integration / typecheck",
-      "status": "not_run",
-      "summary": "executor では流していない。"
+      "command": "npm run typecheck --prefix <repo:cli>",
+      "status": "not_applicable",
+      "summary": "適用外",
+      "reason": "調べるだけの項目で cli に変更が無い"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:ts --prefix <repo:cli>",
+      "status": "not_applicable",
+      "summary": "適用外",
+      "reason": "調べるだけの項目で cli に変更が無い"
     },
     {
       "id": "lint-ts",
@@ -86,7 +90,7 @@
       "repo": "project",
       "command": "npm run lint:md:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 1 ファイル、警告 0 件"
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\n[active-content] 2 ファイル、警告 0 件"
     },
     {
       "id": "lint-md-changed",
@@ -103,7 +107,7 @@
       "repo": "project",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-h6xh-release-0224-independent-review\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: high\n  difficulty: hard\n  owner: QA\n  registered_at: \"2026-12-28T19:10:08Z\"\n  due_on: \"2026-12-30\"\n  derived_from:\n    - PJR-93NT\n---\n\n# PJR-H6XH 0.22.4 の公開の前に、差分を実装者と別の目で確かめる\n\n## 1. 概要\n\n0.22.3 から 0.22.4 の候補まで\n… output omitted …\nレンス、版上げの差分も読んだ。`cli` の既存のテスト・型検査・lint は流していない。\n- `cli` は変えていない。\n- 次の行動: 指摘 1・2 を 0.22.4 で直すか、変更履歴を直して公開するかを決める。直す場合は、同期を有効にした run でコマンドが動かないことと、`.git` と設定を同時に変えた場合をテストに足す。指摘 3〜7 は起票するかを決める。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-93nt-release-0224]]: 0.22.4 の公開。この結果を受けて公開の可否を決める\n- \\[\\[prj-0001:pjr-2r1e-global-git-config-early-check]]: 指摘 1〜4 の対象\n- \\[\\[prj-0001:pjr-a0hr-register-events-unknown-field-tolerance]]: 指摘 5・7 の対象\n- \\[\\[prj-0001:pjr-2ae7-change-scope-ignore-branch-names]]: 指摘 6 の対象"
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm"
     },
     {
       "id": "lint-fm-changed",
@@ -241,37 +245,26 @@
       "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
     }
   ],
-  "rate_limit_events": [
+  "target_coverage": [
     {
-      "action": "fallback",
-      "trigger": "rate_limit",
-      "from_actor": "sol-executor",
-      "to_actor": "opus-executor",
-      "resumed_at": "2026-12-28T19:24:43.790Z"
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-h6xh-release-0224-independent-review.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-h6xh-release-0224-independent-review.md",
+      "reason": ""
     }
   ],
-  "final_message": "0.22.3 から 0.22.4 の候補（508f3394）までの差分を確かめ、個票に結果を書いた。公開を止める指摘が 2 件（どちらも PJR-2R1E の直しの漏れ、run の処理で再現）、次の版でよい指摘が 4 件、0.23.0 の前までに取り込むものが 1 件。PJR-A0HR と PJR-2AE7 に公開を止める誤りは無い。cli は変えていない。",
+  "final_message": "調べと対応結果が完了条件を満たすことを確かめ、起票先の 1 行を対応結果の末尾に足した。このままの 0.22.4 の公開は指摘 1・2 により止めるべきという判断は変えていない。cli に変更は無い。",
   "completion_status": "complete",
   "handoff": [
-    "指摘 1（公開を止める）: 登録簿の同期が有効な schedule の run では、global-config・local-config で止めた後に spawnBlock（src/exec/run/mode-shared.ts）が別プロセスで exec block を起動する。Git を拒む状態が子に渡らず、子の git status・add・commit で agent の書いた filter が動いた。",
-    "指摘 2（公開を止める）: agentGitPointerChanged（src/exec/agent-git-state.ts）は .git の変化を見つけるとグローバルと共有の設定を比べずに戻る。同時に変えると git-dir だけで止まり、主の作業ツリーの Git は拒まれず、書かれたコマンドが動いた。",
-    "次の版でよい指摘 3〜6: XDG 側のグローバルの設定の見逃し、core.attributesFile の中身だけの変化、統合で競合した個票に知らない欄の変更が入らないこと、枝の名前と同じパスが宣言したリポジトリだけにあると範囲から落ちること。指摘 3 は指摘 1・2 と一緒に直すのが望ましい。",
-    "指摘 7: feature/next-0230 に 0.22.4 の知らない欄の許容が入っていない。0.23.0 の公開の前に取り込む。",
-    "未決: 指摘 1・2 を 0.22.4 で直すか、変更履歴の合わない文を直して公開するか。直すことを勧める。",
-    "次の行動: 直す場合は、同期を有効にした run と、.git と設定を同時に変えた場合のテストを足す。指摘 3〜7 を起票するかを決める。",
-    "片づけの残り: 試しの project/tmp/h6xh/ と、作られていれば /tmp/h6xh-vitest-cache は、削除が許可の設定で拒まれたため残っている。project/tmp/pjr-h6xh-review.mjs は自分が作ったものではなく、触っていない。"
+    "指摘 1〜3 は PJR-VFCR、指摘 5・6 は PJR-KQAA として起票済みで、0.22.4 に入れる。指摘 1・2 が直るまで、このままの 0.22.4 は公開しない。",
+    "指摘 4（`core.attributesFile` の指すファイルの中身だけの変化を見つけない）は次の版でよい。上の 2 件の起票には含まれない。",
+    "指摘 7（`feature/next-0230` に知らない欄の許容が入っていない）は、0.23.0 の公開の前に取り込む。"
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-H6XH/20261228T191318Z-1a1b84d0/executor.log",
-      "bytes": 6045,
-      "truncated": false
-    },
-    {
-      "kind": "agent-output-excerpt",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-H6XH/20261228T191318Z-1a1b84d0/reporter-attempt-1.stderr.log",
-      "bytes": 32284,
+      "bytes": 3732,
       "truncated": false
     }
   ]

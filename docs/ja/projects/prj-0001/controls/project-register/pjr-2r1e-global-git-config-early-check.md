@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T12:52:32Z"
   due_on: "2026-12-29"
-  block_reason: "executor rate limit reached; rate limit fallback: fable-executor -> opus-executor at 2026-12-28T13:30:13.650Z"
   derived_from:
     - PJR-Q1TN
 ---

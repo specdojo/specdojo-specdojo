@@ -9,19 +9,21 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-DE1B/20261228T121432Z-50e6ee45/plan.md
   started_at: "2026-12-28T12:14:49.163Z"
-  completed_at: "2026-12-28T12:25:38.288Z"
+  completed_at: "2026-12-28T13:08:07.951Z"
   agent: fable-executor
-  block_reason: "parent validation failed: cli:validate-schema"
+  block_reason: "agent exited with non-zero code: parent validation failed: cli:test-integration"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- specdojo-cli の `v0.22.3` から `feature/next-0230`（先端 `88d846cb`）までの差分のうち、対象の本体のコードを読み、指摘 5 件（中 1、低 4）を個票の対応結果に書いた。公開を止める重さの指摘は無い。
-- 利用者が何もしなくても変わる動き 8 件（うち移行の注意に要るもの 5 件）と、読まなかった範囲も個票に書いた。
-- コードは変えておらず、テストも実行していない。executor がかけたのは個票への `npx prettier --write` だけである。
-- 親の検証では `lint:md:changed` と `lint:fm:changed` が project と cli の両方で成功し、cli の `validate:schema` が失敗した（exit 1）。出力の抜粋には `dct-rulebook.md` の enum coverage が無効（`dct.schema.yaml` の `status` に `ready` と `deprecated` が足りない）とある。
+- specdojo-cli の `v0.22.3` から `feature/next-0230`（先端 `88d846cb`）までの差分のうち、対象の本体コードを読んで監査した。
+- 指摘は5件（中1件、低4件）で、公開を止める重さのものは無い。
+- 利用者が何もしなくても変わる動きは8件あり、うち5件は変更履歴の「移行の注意」に要る。
+- 指摘、変わる動き、読まなかった範囲は、個票の対応結果に記載した。
+- コードは変更していない。executor はテストもコマンドも実行せず、個票に `npx prettier --write` だけをかけた。
+- 親の検証では `cli` の `npm run test:integration` が失敗した（全件実行、exit 1）。ほかの親の検証は通った。
 
 ## 2. 変更ファイル
 
@@ -29,7 +31,7 @@ specdojo:
 
 ## 3. 申し送り
 
-- 親の検証の cli の `validate:schema` が失敗している。今回の executor はコードを変えておらず、`dct-rulebook.md` と `dct.schema.yaml` の不一致が監査対象の差分によるものかは evidence からは分からない。公開前に原因と扱いを確かめる必要がある。詳細はログ `parent-validation-attempt-1-cli_validate-schema.log` にある。
+- `cli` の `npm run test:integration` の失敗出力の抜粋には `tests/src/exec/register-read-only.integration.test.ts` が現れている。出力は途中で省略されており、失敗の原因は evidence からは分からない。詳細は run の `parent-validation-attempt-2-cli_test-integration.log` を確認する。
 - 指摘 1（中）: `--read-only` を記帳した登録簿は、event の `field: read_only` のために 0.22.x の CLI で読めなくなる。変更履歴の「移行の注意」に書くだけにするか、知らない field を無視する読み方へ変えるかの判断が要る。
 - 「移行の注意」に要る 5 件（採点の鮮度の扱い、`kata` の誤りの出力先、`register add` の topic の扱い、`catalog validate` の `pm-roles.yaml` の検査、`--read-only` と古い版）が、今の 0.23.0 の変更履歴に書いてあるかは確かめていない。
 - 指摘 2（低）: 起票のときの読めない名前の検査は仮の ID `PJR-0000` で調べるため、採番された ID が拒否の規則に当たっても気付かない。既定の設定にそのような規則があるかと、`exec run` の起動前の検査は確かめていない。
@@ -39,4 +41,4 @@ specdojo:
 
 ## 4. 進め方
 
-executor は対象の差分の本体コードを読むだけで監査し、結果を個票の対応結果に記録した。完了条件に従い検査は流さず、コードの実行もしていない。
+監査のみのタスクとして、`v0.22.3` から `feature/next-0230` までの差分のうち対象範囲の本体コードを読み、指摘と移行の注意に要る動きを個票の対応結果にまとめた。コードの修正はしていない。`tests/` の本文など、読まなかった範囲は申し送りに明記されている。

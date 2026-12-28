@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -38,14 +38,25 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                               | 担当 | 状態 | メモ                              |
+| --- | ------------------------------------------------------------------ | ---- | ---- | --------------------------------- |
+| 1   | `update` の既定の題名に変えた章と欄の名前を入れる                  | DEV  | done | `update-subject.ts`、日英の文の表 |
+| 2   | 場合分けのテストを足し、既存の期待値を直す                         | DEV  | done | 全件の実行は親の検証              |
+| 3   | リファレンスと運用ガイド（日英）を直し、翻訳元のハッシュを更新する | DEV  | done | -                                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`register update --commit` の既定の題名を `docs(register PJR-XXXX): 完了条件・作業内容を更新: <題>` の形にした（英語は `updated …: <題>`）。
+
+- 名前は、本文が変わった章と、event の差分に出た欄から取る。トピックの変更は「トピック」と書く。章の名前は指定されたとおりに書き、`output_locale` で訳さない。欄の名前と文の形は `output_locale` に従う。
+- 100 文字を超えるときは項目の題を末尾から切る。名前が入らないときは後ろを「ほか N 件」にまとめる。
+- `--batch` は `docs(register): <名前>を更新: <ID の並び>`。`register log` が題名の ID が 1 つだと 1 項目の commit とみなすため、ID は 2 つ以上残す。
+- 前の形を読む処理は変えていない。`register log` は ID と変えたパス、文書の履歴は以前の題名の型と `Register-Event:` の行で判定し、`update` の扱いは新旧で同じ。`-m` の扱いも変えていない。
+- 型検査は通った。テストと lint の全件は親の検証で確かめる。
+
+CHANGELOG に書く事項: `register update --commit` の既定の commit の題名に、変えた章と欄の名前が入る。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-register|CLIコマンドリファレンス（register）]]
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]

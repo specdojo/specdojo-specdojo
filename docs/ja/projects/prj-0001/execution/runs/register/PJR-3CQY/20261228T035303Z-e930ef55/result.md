@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-3CQY/20261228T035303Z-e930ef55/plan.md
   started_at: "2026-12-28T03:53:14.025Z"
-  completed_at: "2026-12-28T04:09:07.207Z"
+  completed_at: "2026-12-28T04:15:27.137Z"
   agent: terra-executor
-  block_reason: "executor reported incomplete: 模擬応答と最新状態のテストを修正し個票を更新したが、模擬 gh の子プロセスが EPERM となり 101 件以上の実動確認は未完了。"
+  block_reason: "resumed executor did not account for every plan target: docs/ja/projects/prj-0001/controls/project-register/pjr-3cqy-guarded-push-wait-checks.md, cli:docs/en/specdojo/references/command-reference-orch…"
 ---
 
 # Edit Result

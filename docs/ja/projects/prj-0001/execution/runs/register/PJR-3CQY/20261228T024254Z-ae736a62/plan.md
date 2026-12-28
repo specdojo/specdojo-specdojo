@@ -66,4 +66,11 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T03:35:07.476Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。親の検証で `cli:typecheck` と `cli:lint-ts` が落ちた。`src/git/github-checks.ts` の 157 行と 160 行（`Error` に `code` が無い）と、`tests/src/git/github-checks.test.ts` の 67 行と 70 行（引数の型が無い）を直す。`lint-ts` は、エラーになっている行だけを直し、前からある警告は触らない。cli で `npm run typecheck` と `npm run lint:ts` を流して通ることを確かめ、このテストのファイルも流す。
+   統合先と合わせるために、英語版の `command-reference-orchestrator.md` と `command-reference.md` の翻訳元のハッシュと日付を古い値に戻してある。最後に日本語版から計算し直す。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

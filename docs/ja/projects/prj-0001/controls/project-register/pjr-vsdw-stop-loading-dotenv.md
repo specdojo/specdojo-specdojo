@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vsdw-stop-loading-dotenv
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T10:35:23Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T11:06:58Z"
+  conclusion: 起動のときに .env を読み込むのをやめた。残っている SPECDOJO_ の設定と agent の鍵の名前は、doctor が値を出さずに案内する。hotfix/0.22.3 に入れた。
   derived_from:
     - PJR-Q1TN
 ---

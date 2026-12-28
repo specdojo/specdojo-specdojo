@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-q6et-kata-pre-confirm-interface-impact
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T10:04:28Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T11:04:35Z"
+  conclusion: 外部接続・規約・用語・影響調査・移行の型 12 種を読み、確定してよい 5 種、直してから確定 6 種、利用者が決める 1 種に分けた。
   derived_from:
     - PJR-SQNJ
 ---

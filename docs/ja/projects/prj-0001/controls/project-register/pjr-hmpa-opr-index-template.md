@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hmpa-opr-index-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-28T07:17:45Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T11:03:54Z"
+  conclusion: 運用手順の入口（opr-index）用の template を、日本語版と英語版で作り、rulebook の宣言を合わせた。0.23.0 に入る。
   derived_from:
     - PJR-BDKR
 ---

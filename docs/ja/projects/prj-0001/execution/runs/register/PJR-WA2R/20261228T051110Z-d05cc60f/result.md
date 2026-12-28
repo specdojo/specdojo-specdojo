@@ -4,30 +4,47 @@ specdojo:
   type: exec-result
   task_id: PJR-WA2R
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-WA2R/20261228T051110Z-d05cc60f/plan.md
   started_at: "2026-12-28T05:11:21.602Z"
-  completed_at: "2026-12-28T05:28:12.917Z"
+  completed_at: "2026-12-28T05:59:02.083Z"
   agent: fable-executor
-  block_reason: "executor reported incomplete: 守りの現在のソースと配布する許可の設定を読み、指摘 11 件（すべて次の版で直すか直さなくてよい）と問題が無かった観点を個票に書いた。読んだ範囲では公開を止めるべき問題は見つかっていない。ただし、タグ v0.22.1 との差分は executor の環境で Git の履歴を読めず未読で、使い捨てのリポジトリでの再現も許可が通らず行えていな…"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- 公開を止めるべき問題は無い。v0.22.1 との差分はオーケストレーターが 2026-12-28 に全部読んで確かめ、再現していない指摘は PJR-Q1TN で再現してから直す。個票の対応結果・作業内容の表・残課題をこれに合わせた。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- なし
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- v0.22.1 との差分（src/ の 30 余りのファイルと配布する許可の設定）は、executor ではなくオーケストレーターが 2026-12-28 に全部読み、公開を止める問題は無いと確かめた。
+- 再現していない指摘は、PJR-Q1TN で再現してから直す。作業内容の表の作業 2 は、この理由で `open` のままにした。
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-WA2R` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch | exec branch                   | state     | PR             | commit snapshot             | recorded at              |
+| ------------------- | ---------- | ------------------ | ----------------------------- | --------- | -------------- | --------------------------- | ------------------------ |
+| `prj-0001:PJR-WA2R` | `cli`      | `hotfix/0.22.2`    | `feature/guard-red-team-0222` | unchanged | not applicable | not applicable (no changes) | 2026-12-28T06:00:04.471Z |
+| `prj-0001:PJR-WA2R` | `vscode`   | `develop`          | `feature/guard-red-team-0222` | unchanged | not applicable | not applicable (no changes) | 2026-12-28T06:00:04.471Z |
+
+<!-- markdownlint-enable MD013 -->

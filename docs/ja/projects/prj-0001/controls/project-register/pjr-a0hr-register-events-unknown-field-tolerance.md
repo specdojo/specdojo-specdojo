@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a0hr-register-events-unknown-field-tolerance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T15:20:01Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-28T17:41:37Z"
+  conclusion: 登録簿の記帳に知らない欄があっても、警告して読み書きを続けるようにした。0.22.4 のブランチに入れた。
   derived_from:
     - PJR-DE1B
 ---

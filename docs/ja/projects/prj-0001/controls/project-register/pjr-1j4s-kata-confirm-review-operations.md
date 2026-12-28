@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1j4s-kata-confirm-review-operations
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T23:57:33Z"
   due_on: null
+  completed_at: "2026-12-28T01:06:10Z"
+  conclusion: 運用の型 8 種のうち、3 種は確定してよく、1 種は直し、4 種は見出しと宣言の決定が要ることがわかった。採点の不合格は、廃止した sample の古い記録だった
   commit_type: docs
   commit_scope: kata
 ---

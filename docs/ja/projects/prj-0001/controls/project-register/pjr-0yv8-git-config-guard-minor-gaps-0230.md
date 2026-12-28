@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0yv8-git-config-guard-minor-gaps-0230
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T21:07:14Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-28T21:38:26Z"
+  conclusion: 0.22.4 の再確認で出た細かい抜け 4 件（Windows のホームの決め方・統合先で消した欄・in-place の続け方・記録を commit した後の再開）を直した。0.23.0 に入る。
   derived_from:
     - PJR-NCNG
 ---

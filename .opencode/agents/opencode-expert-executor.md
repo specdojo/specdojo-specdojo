@@ -12,9 +12,6 @@ permission:
     {
       "*": deny,
       "git status*": allow,
-      "git diff*": allow,
-      "git log*": allow,
-      "git show*": allow,
       "npm run *": allow,
       "npm test*": allow,
       "npx prettier*": allow,
@@ -31,7 +28,6 @@ permission:
       "npx eslint*": allow,
       "npx markdownlint-cli2*": allow,
       "npx specdojo*": allow,
-      "git diff *": allow,
       "git rm docs/*": allow,
       "git rm src/*": allow,
       "git rm tests/*": allow,

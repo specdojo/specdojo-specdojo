@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-0RYK
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-0RYK/20261228T063245Z-bc497fd3/plan.md
   started_at: "2026-12-28T06:33:09.571Z"
-  completed_at: "2026-12-28T07:02:16.471Z"
+  completed_at: "2026-12-28T07:45:16.989Z"
   agent: fable-executor
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/rulebooks/dct-rulebook.md; integrated …"
 ---
 
 # Edit Result
@@ -68,3 +67,20 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-0RYK` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch            | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | ---------------------- | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-0RYK` | `cli`      | `feature/next-0230` | `feature/custom-roles` | merged    | not applicable | `8b155dbf4d9ff1b23a82e564d224337414ead909` | 2026-12-28T07:45:41.929Z |
+| `prj-0001:PJR-0RYK` | `vscode`   | `develop`           | `feature/custom-roles` | unchanged | not applicable | not applicable (no changes)                | 2026-12-28T07:45:41.929Z |
+
+<!-- markdownlint-enable MD013 -->

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-1qn8-codeql-open-alerts-after-split
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-12-28T04:01:26Z"
+  completed_at: "2026-12-28T17:11:59Z"
+  conclusion: 開いている CodeQL の 24 件を、直す 1 件・誤検知 12 件・想定どおり 11 件に分けた。直す 1 件は 0.23.0 に入れた。GitHub で閉じる操作は、indie の承認の後に行う。
   derived_from:
     - PJR-FY4Q
 ---

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:35:10Z"
   due_on: null
+  block_reason: "executor reported incomplete: 模擬応答と最新状態のテストを修正し個票を更新したが、模擬 gh の子プロセスが EPERM となり 101 件以上の実動確認は未完了。"
   commit_type: feat
   commit_scope: git
 ---

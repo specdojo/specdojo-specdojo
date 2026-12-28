@@ -74,4 +74,15 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - オーケストレーターの指示。前の担当（別の agent）が利用枠に達して途中で止まった。作業ツリーの変更は残っている。作り直さず、変更を読んで完了条件と 1 つずつ照らし、足りないものを足す。個票の作業内容の表と対応結果（CHANGELOG に書く事項を含む）を書いて終える。計画の対象のファイルは、報告に 1 つ残らず挙げる。
 
+## 再開の指示（2026-12-28T05:34:17.820Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。親の検証で次が失敗した。ここだけを直す。
+  (1) lint: `cli:src/exec/queue-command.ts` の 29 行の `QueueOnFailure` が使われていない。消す。
+  (2) `cli:tests/src/exec/register-resume-from-integration-repos.integration.test.ts` の「refuses a changed target before any work and reuses the saved target when omitted」: 渡した統合先のブランチが無いという検査が先に働き、「前の統合先と違う」ことを示す文が出ない。再開では、前の統合先と違うことの検査を先に行い、両方の名前を示して止まるようにする（期待値を変えて通さない）。
+  (3) `cli:tests/src/exec/exec-records-locale.test.ts` の 2 件: 列を 1 つしか使わない予約の表示にも `[default]` が付いた。列が 1 つだけの予約では、今までどおりの表示にし、列が 2 つ以上のときだけ列の名前を出す。スナップショットは、変えずに通るようにする。
+  (4) `cli:tests/src/shared/command-shape.test.ts`: 足したオプションをスナップショットへ反映する。足したもの以外の差分が出ないことを確かめる。
+  この 4 つに関わるテストファイルだけを流して確かめる。計画の対象のファイルは、報告に 1 つ残らず挙げる。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

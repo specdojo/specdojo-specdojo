@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qz03-based-on-range-standard
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T02:38:20Z"
   due_on: null
+  completed_at: "2026-12-28T05:02:25Z"
+  conclusion: based_on に書ける範囲の決まりをドキュメントメタ情報標準に 1 か所で定め、37 の rulebook から参照し、catalog validate の文と検査のコマンドを直した
   derived_from:
     - PJR-B1WJ
   commit_type: fix

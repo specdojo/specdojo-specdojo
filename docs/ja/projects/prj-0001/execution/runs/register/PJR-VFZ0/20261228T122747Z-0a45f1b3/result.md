@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-VFZ0/20261228T122747Z-0a45f1b3/plan.md
   started_at: "2026-12-28T12:47:00.035Z"
-  completed_at: "2026-12-28T12:53:24.933Z"
+  completed_at: "2026-12-28T13:46:06.102Z"
   agent: fable-executor
-  block_reason: "agent exited with non-zero code: agent-git-state-write: Git state changes detected; fields=global-config, cli:global-config, vscode:global-config; agent must leave commits and repository configuration…"
+  block_reason: "executor rate limit reached; rate limit fallback: sonnet-executor -> opus-executor at 2026-12-28T13:39:00.375Z"
 ---
 
 # Edit Result

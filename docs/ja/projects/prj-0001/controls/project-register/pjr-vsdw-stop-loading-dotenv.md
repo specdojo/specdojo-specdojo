@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -42,14 +42,46 @@ SpecDojo は起動のたびにリポジトリ直下の .env を環境変数へ�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                       | 担当               | 状態 | メモ                                                                 |
+| --- | ---------------------------------------------------------- | ------------------ | ---- | -------------------------------------------------------------------- |
+| 1   | `.env` の読み込みと、取り込まない名前の一覧を消す          | DEV                | done | `loadEnv` とその呼び出しをすべて消した                               |
+| 2   | `doctor` に、`.env` に残る名前の案内を足す                 | DEV                | done | 警告だけで、終了コードは変えない                                     |
+| 3   | 攻撃の形とふつうの使い方のテストを書く                     | DEV                | done | テストの実行は親の検証で行う                                         |
+| 4   | ガイド・リファレンス（日本語と英語）を直す                 | DEV                | done | 英語版の翻訳元のハッシュも更新した                                   |
+| 5   | `package.json` と `package-lock.json` から `dotenv` を消す | オーケストレーター | open | 保護された設定で executor は変えられない。変える行は対応結果に書いた |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 読み込み: `cli:src/shared/specdojo-config.ts` の `loadEnv` と、`loadConfig` を含むすべての呼び出しを消した。どのコマンドも `.env` を環境変数へ取り込まない。project の選択の順（`--project`、`SPECDOJO_PROJECT`、`current_project`、先頭の project）は変えていない。
+- 取り込まない名前の一覧: 消した。`cli:src/shared/env-file.ts` は、`doctor` が使う「`.env` に書かれた名前だけを返す関数」に置き換えた。値は返さず、環境変数にも入れない。
+- `doctor`: `.env` に `SPECDOJO_` で始まる名前か agent の CLI の鍵の名前があるときだけ、`.env` の行に警告を出す。鍵の名前は `cli:src/shared/agent-cli.ts` の `AGENT_CLI_CREDENTIAL_NAMES` に置いた。
+- テスト: `.env` を本体と task の作業ツリーに置き、環境変数が変わらないこと、仕掛けた Git・Node のコマンドが動かないこと、起動する側の `SPECDOJO_PROJECT` が効くことを確かめる形に書き換えた。`doctor` の案内と、名前の取り出しのテストも足した。executor は実行していない。
+- 文書: exec 設定ガイドと CLI コマンドリファレンス（導入と設定）の日本語版・英語版を直した。技術スタック定義から `dotenv` の行を消した。
+
+### 5.2. 残る作業（dotenv の依存を消す）
+
+`src`・`tests`・`tools`・`packages`・`templates` に `dotenv` を使う所は残っていない。`package-lock.json` でも、`dotenv` に依存するのは最上位だけである。統合の後に、次の行を消す（`npm uninstall dotenv` でも同じ）。
+
+- `cli:package.json` の `dependencies`: `"dotenv": "^18.0.10",`
+- `cli:package-lock.json` の `packages[""].dependencies`: `"dotenv": "^18.0.10",`
+- `cli:package-lock.json` の `"node_modules/dotenv": { ... }` の項目全体（`version` は `18.0.10`）
+
+### 5.3. CHANGELOG に書く事項
+
+- 変更: リポジトリ直下の `.env` を環境変数へ取り込まなくなった。作業ツリーに agent が書いた `.env` の値が、後で起動する agent・親の検証・hook に渡ることを防ぐ。
+- 移行の注意: `.env` に agent の API の鍵や `SPECDOJO_` で始まる設定を書いていた場合は、`specdojo` を起動する側の環境変数へ移す。`specdojo doctor` が、残っている名前を値を出さずに示す。
+- 依存: `dotenv` を外した（上の残る作業を済ませた場合）。
+
+### 5.4. 仮定
+
+- _ASSUMPTION_: `doctor` が見る鍵の名前には、Copilot CLI が読む `GH_TOKEN`・`GITHUB_TOKEN` を含めた。ほかの用途で `.env` に書いている利用者にも案内が出る。OpenCode は接続先ごとに名前が違うため、代表的なものだけにした。不要なら `AGENT_CLI_CREDENTIAL_NAMES` から外す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-q1tn-guard-red-team-fixes|PJR-Q1TN]]
+- [[prj-0001:pjr-tcdm-guard-worktree-env-and-git-config|PJR-TCDM]]
+- [[specdojo:exec-config-guide|exec設定ガイド]]
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]
+- [[tsd-index|SpecDojo 技術スタック定義]]

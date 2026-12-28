@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vxvm-standards-review-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-28T06:00:13Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T07:18:28Z"
+  conclusion: 標準 4 件の見直しの指摘 10 件を直した。予約語の表への型の語の追加、中規模・大規模という言い方への統一、置き場と翻訳元の版の書き場所の補足、sample の agent の名前を含む。0.23.0 に入る。
   derived_from:
     - PJR-3RD4
 ---

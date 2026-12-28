@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-Q1TN/20261228T063340Z-23afed7c/plan.md
   started_at: "2026-12-28T06:58:08.283Z"
-  completed_at: "2026-12-28T07:17:20.322Z"
+  completed_at: "2026-12-28T10:15:17.975Z"
   agent: fable-executor
-  block_reason: "executor rate limit reached; rate limit fallback: fable-executor -> opus-executor at 2026-12-28T07:14:02.919Z"
+  block_reason: "executor reported incomplete: 指摘 10 件のうち 6 件を直してテストを足し、4 件は理由・移行の注意の文・0.23.0 の案を個票に残した。ガイド（日本語・英語）と個票も更新済み。残りは再現用テストのファイル `cli:tests/src/exec/q1tn-repro.integration.test.ts` の削除だけで、executor の許可では `rm`…"
 ---
 
 # Edit Result

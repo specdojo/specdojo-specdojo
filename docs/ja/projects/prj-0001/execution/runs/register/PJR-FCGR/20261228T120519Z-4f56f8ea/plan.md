@@ -67,4 +67,13 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T12:25:38.209Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証 `cli:validate-schema` は、この項目の変更ではなく、統合先で先に確定した `dct` の型が原因で落ちた。統合先では直してある。統合で衝突しないよう、この作業ツリーの次の 2 ファイルを、統合先と同じ中身に直す。
+  1. `docs/ja/specdojo/rulebooks/dct-rulebook.md` の「共通の項目（`id`・`status` など）の型・許可値・必須は」で始まる行で、「YAML 成果物のため、」の直前に「`status` は `draft` / `ready` / `deprecated` のいずれかとする。」を足す。
+  2. `docs/en/specdojo/rulebooks/dct-rulebook.md` の対応する行で、`Because the deliverable is YAML,` の直前に「`status` is one of `draft`, `ready`, or `deprecated`. 」（後ろに空白 1 つ）を足し、`source_hash` を日本語版の新しい値に直す。
+  ほかの変更は、前の回のまま残す。個票の対応結果が埋まっていなければ、前の回の内容で埋める。検査は親の検証で確かめるため流さず、報告の `validations` にも載せない。計画の対象のファイルを 1 つ残らず挙げる。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

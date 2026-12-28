@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ap37-standards-confirm-review-authoring
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:11:56Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T06:16:12Z"
+  conclusion: 書き方の標準 6 件を見直した。確定してよい 2 件、直してから 2 件、判断待ち 2 件。直しと判断待ちは、別の項目にした。
 ---
 
 # PJR-AP37 書き方の標準 6 件を、確定の前に Fable で review する

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-604y-nfr-cbt-kata-recheck
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T00:53:01Z"
   due_on: null
+  completed_at: "2026-12-28T01:50:13Z"
+  conclusion: 非機能要件 9 種と契約テスト 5 種の直しを Fable が見直し、残っていた食い違い 1 件を直して、14 種とも確定してよいと判定した
   derived_from:
     - PJR-DYN7
   depends_on:

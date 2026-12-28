@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T01:39:51Z"
   due_on: null
+  block_reason: "executor validation failed or not run: markdownlint-cli2（変えた rulebook）"
   derived_from:
     - PJR-57RT
     - PJR-V3F0

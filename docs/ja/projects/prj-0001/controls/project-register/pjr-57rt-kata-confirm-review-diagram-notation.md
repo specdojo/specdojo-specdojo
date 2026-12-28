@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-57rt-kata-confirm-review-diagram-notation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T23:58:42Z"
   due_on: null
+  completed_at: "2026-12-28T01:30:04Z"
+  conclusion: 図と記法の型 10 種のうち、5 種は確定してよく、5 種は小さな直しが要ることがわかった
   commit_type: docs
   commit_scope: kata
 ---

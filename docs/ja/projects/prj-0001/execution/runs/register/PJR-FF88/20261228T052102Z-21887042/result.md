@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-FF88/20261228T052102Z-21887042/plan.md
   started_at: "2026-12-28T05:29:16.762Z"
-  completed_at: "2026-12-28T06:02:33.536Z"
+  completed_at: "2026-12-28T06:36:08.076Z"
   agent: opus-executor
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/references/command-reference-exec.md; …"
+  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: a merge is in progress in /workspaces/specdojo-workspace/worktrees/cli-next-check; integrated r…"
 ---
 
 # Edit Result

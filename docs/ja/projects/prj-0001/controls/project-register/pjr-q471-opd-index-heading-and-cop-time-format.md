@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-12-28T15:17:39Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T15:21:41Z"
+  conclusion: opd-index の 11 章の見出しを応答目標にそろえ、cop の例の時刻を T-60分 に直した。日英に反映し、0.23.0 に入る。
   derived_from:
     - PJR-AJCV
 ---

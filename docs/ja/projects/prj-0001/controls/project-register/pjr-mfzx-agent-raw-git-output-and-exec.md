@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-mfzx-agent-raw-git-output-and-exec
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T16:54:19Z"
   due_on: null
+  completed_at: "2026-12-28T12:03:43Z"
+  conclusion: agent の許可から素の git diff・log・show・grep を外す案を作り、0.22.2 で配布の設定に反映して公開した。
   derived_from:
     - PJR-W3MW
   commit_type: fix

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ajcv-operations-kata-recheck
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T12:50:02Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T13:21:39Z"
+  conclusion: 運用の型 8 種を見直した。6 種は確定してよい。cop は時刻の書式 1 語の直し、opd-index は見出し 1 つの決定が残る。
   derived_from:
     - PJR-FCGR
 ---

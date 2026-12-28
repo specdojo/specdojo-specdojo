@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gvtc-nfr-shared-recipe
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T01:40:16Z"
   due_on: null
+  completed_at: "2026-12-28T06:01:47Z"
+  conclusion: 非機能要件の 8 分冊で共通に使う recipe（nfr-recipe）を日英で作り、8 つの rulebook から引けるようにした。
   derived_from:
     - PJR-SQNJ
   depends_on:

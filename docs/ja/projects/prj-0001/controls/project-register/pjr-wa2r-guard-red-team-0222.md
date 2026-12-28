@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wa2r-guard-red-team-0222
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:07:04Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T06:04:01Z"
+  conclusion: 0.22.2 の守りを攻める側の目で点検し、公開を止める問題は見つからなかった。指摘 11 件のうち直す 10 件は、PJR-Q1TN で再現してから直す。
 ---
 
 # PJR-WA2R 0.22.2 で足した守りを、公開の前に Fable で攻めて確かめる
@@ -167,6 +169,15 @@ executor が読めなかった v0.22.1 との差分は、オーケストレー�
 
 - 「指摘」の「未確認」の部分（Git の filter と署名の確かめ、lefthook の script、Claude Code と Copilot CLI の動き）は、PJR-Q1TN で再現してから直す。
 - 「指摘」の各件を、次の版の項目として起票するかの判断。
+
+### オーケストレーターの確認と訂正
+
+この節の最初にある「オーケストレーターが差分を全部読んだ」は、`main` への merge の時点では正しくなかった。
+
+- merge の前（2026-12-28 14:30 ごろまで）に読んだのは、`src/` の差分のうち、executor が現在のソースで読んだ 10 ファイルを除いた分である。配布する許可の設定の差分は開いていなかった。
+- merge の後、公開の前（同日 15:05 ごろ）に、残りの 10 ファイルと配布する許可の設定の差分を読んだ。これで `src/`・`templates/`・`package.json` の差分は全部読んだことになる。新しい問題は見つからず、「公開を止めるべき問題は無い」の判定は変わらない。
+- テストと文書の差分は読んでいない。テストは全件が成功している。
+- 使い捨てのリポジトリでの再現はしていない。PJR-Q1TN で行う。
 
 ## 6. 関連ドキュメント
 

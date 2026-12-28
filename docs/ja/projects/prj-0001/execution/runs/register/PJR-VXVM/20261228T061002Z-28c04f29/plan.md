@@ -65,4 +65,12 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T07:02:16.361Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。親の検証で `cli:tests/docs/specdojo/english-docs-japanese.test.ts` だけが失敗した。`cli:docs/en/specdojo/standards/id-and-file-naming-standard.md` の予約語の表の 586〜592 行に、日本語の語が残っている。
+  (1) この表のほかの行が英語版でどう書かれているか（日本語の表示名の列の扱い）と、テストが許している日本語の一覧を読み、ほかの行と同じ形にそろえる。テストの許可の一覧を広げて通すのは、ほかの行がその形で許されている場合だけにし、理由を対応結果に書く。
+  (2) ほかは変えない。流せない検査は `validations` に載せない。計画の対象のファイルは、報告に 1 つ残らず挙げる。そのうえで完了として報告する。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

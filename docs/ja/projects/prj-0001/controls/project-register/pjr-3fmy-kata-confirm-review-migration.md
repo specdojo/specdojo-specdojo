@@ -30,7 +30,7 @@ specdojo:
 - 対象の型: `imp-business`・`imp-data`・`imp-interface`・`imp-operations`・`mip-index`・`mtp`
 - 1 つの型は、specdojo-cli の日本語の型のフォルダにある rulebook・recipe・sample・template の、ある物の組とする
 - 型の決まりの正本: [[specdojo:rulebook-authoring-standard]]・[[specdojo:sample-authoring-standard]]・[[specdojo:template-authoring-standard]]・[[specdojo:kata-guide]]
-- 前の採点の結果: project の実行記録の `grade/results/cli` のフォルダ。読むだけで、変えない
+- 前の採点の結果: project の実行記録にある、cli の採点の結果のフォルダ。読むだけで、変えない
 
 ## 3. 完了条件
 

@@ -41,8 +41,7 @@ specdojo:
 - 上の場合分けを、テストで確かめてある。使い捨てのリポジトリで実際に動かした結果を、対応結果に書いてある。
 - `CHANGELOG.md`・保護された設定・文書の `status` は変えない。対応結果に「CHANGELOG に書く事項」の小節を作り、区分と文案を書く。
 - 全件のテストと lint は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せない。
-
-- ほかの run の agent が動いている間に取り込んでも、その run を `agent-git-state-write`（`cli:branches` など）で止めない。`npx specdojo git` で人がブランチを作る・進めるときも同じにできるかを調べ、守りを弱めずにできる場合だけ直す（2026-12-28 に PJR-1QEZ がこれで止まった）
+- 作業ツリーの外からブランチを進める操作（`git fetch . <元>:<先>`・`git branch -f` など）は、ほかの run の agent が動いていると、その run を `agent-git-state-write`（`cli:branches`）で止める。取り込みは統合先の作業ツリーでの merge で行い、この形の更新を使わない。ほかの run の agent が動いている間に取り込んでも、その run が止まらないことを、テストで確かめてある（2026-12-28 に、`git fetch` で進めたため PJR-1QEZ が止まった）
 
 ## 4. 作業内容
 

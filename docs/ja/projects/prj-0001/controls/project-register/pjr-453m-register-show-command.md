@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-453m-register-show-command
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:34:47Z"
   due_on: null
+  completed_at: "2026-12-28T03:17:35Z"
+  conclusion: 項目 1 件の最新の個票と、対応する commit をまとめて見せる register show を足した。0.23.0 に入る
   commit_type: feat
   commit_scope: register
 ---
@@ -108,6 +110,8 @@ project (integration branch develop): 0 (left out: 1 bookkeeping)
 
 - 区分: 追加
 - 文案: `specdojo register show --id <PJR-ID>` を足しました。1 つの登録項目の最新の個票と、その項目を `Refs:` で指す commit を、統合の前のブランチのものも含めてまとめて見られます。章の指定（`--section`）、差分の全文（`--diff`）、JSON（`--json`）に対応し、読み取り専用で agent の環境でも使えます（PJR-453M）。
+
+- 残ることの確かめ（オーケストレーター、2026-12-28）: 実物の登録簿で `register show --id PJR-453M` と `--json` を流し、2〜4 秒で個票と commit が正しく出た。似た ID の案内も確かめた。
 
 ## 6. 関連ドキュメント
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-rs77-kata-confirm-review-cbt
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T23:54:56Z"
   due_on: null
+  completed_at: "2026-12-28T00:37:27Z"
+  conclusion: 契約テストの型 5 種のうち、テスト方針と導通テストは確定してよく、残り 3 種は小さな直しの後に確定できることがわかった。直しは別の項目で行う
   commit_type: docs
   commit_scope: kata
 ---

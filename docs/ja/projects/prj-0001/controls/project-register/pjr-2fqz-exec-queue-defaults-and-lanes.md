@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T00:35:58Z"
   due_on: null
-  block_reason: "executor rate limit reached; rate limit fallback: sol-executor -> terra-executor at 2026-12-28T04:32:22.056Z"
   commit_type: feat
   commit_scope: exec
 ---

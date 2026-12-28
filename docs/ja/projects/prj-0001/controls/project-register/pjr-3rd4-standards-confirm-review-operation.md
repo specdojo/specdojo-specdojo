@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:10:19Z"
   due_on: "2026-12-29"
@@ -26,7 +27,14 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 対象の標準（`git-branching-standard`・`id-and-file-naming-standard`・`schema-versioning-standard`・`translation-standard`・`job-definition-standard`・`people-and-organization-definition-standard`・`test-document-scope-standard`）を 1 つずつ全文読み、次を確かめてある。その標準に従って初めて書く人（AI を含む）が迷わず書けるか。ほかの標準・型・ガイドとの矛盾や重なりが無いか。実際の型と文書が、その標準に従っているか。事実の誤りと、実在しないコマンド・ファイル・項目への参照が無いか。確定した後に変えると利用者が困る決まりが、今のままでよいか
+- 標準ごとに「確定してよい」「直してから確定」「indie が決める」のどれかに判定し、1〜2 文の理由と、その標準の要点を 2〜3 文で書いてある。決めることには、選択肢とお勧めがある
+- 指摘は、該当の箇所を読み直すか、使い捨てのリポジトリで再現して、正しいことを確かめてある。確かめられなかったものは、その旨を分けて書く
+- 指摘ごとに、場所（ファイルと行）・起きること・重さ（公開の前に直す／次の版で直す／直さなくてよい）・直し方の案がある。言い回しや好みの指摘は載せない
+- 問題が無かった観点も、何を確かめて無いと判断したかを 1 行ずつ書いてある
+- 調べるだけで、個票のほかのファイルは変えない。試すときは、OS の一時の置き場に作ったリポジトリだけを使う
+- 個票に場所を書くときは、製品のファイルを「specdojo-cli の `src/` の下の何」のように文で書き、`cli:` で始まる書き方を使わない
+- 全件のテストと lint は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せない
 
 ## 4. 作業内容
 

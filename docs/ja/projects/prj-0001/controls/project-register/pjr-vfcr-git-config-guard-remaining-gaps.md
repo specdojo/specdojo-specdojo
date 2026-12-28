@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vfcr-git-config-guard-remaining-gaps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T19:33:09Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T20:24:47Z"
+  conclusion: Git の設定の変化で止まった後は、子のプロセスを含めて Git を流さないようにした。.git の同時の変更と、XDG 側の設定の変化も見つける。0.22.4 に入れた。
   derived_from:
     - PJR-H6XH
     - PJR-2R1E

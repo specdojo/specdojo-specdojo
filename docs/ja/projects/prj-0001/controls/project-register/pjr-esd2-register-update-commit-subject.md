@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T05:26:32Z"
   due_on: "2026-12-30"
+  block_reason: "parent validation failed: cli:lint-md-changed, cli:lint-fm-changed, cli:test-integration (timed out after 600s (stage: test:integration))"
 ---
 
 # PJR-ESD2 登録簿の update の題名に、変えた章と欄の名前を入れる

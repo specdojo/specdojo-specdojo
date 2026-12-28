@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2yg1-tests-isolate-from-real-project
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: QA
   registered_at: "2026-12-28T16:45:14Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-28T18:03:28Z"
+  conclusion: テストが、起動した側の環境変数とグローバルの Git 設定を引き継がないようにし、本物のプロジェクトへ書かないことを確かめる検査を足した。0.23.0 に入る。
   derived_from:
     - PJR-YH30
     - PJR-2R1E

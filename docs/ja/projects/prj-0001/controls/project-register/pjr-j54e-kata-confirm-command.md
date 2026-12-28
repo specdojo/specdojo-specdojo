@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T00:34:24Z"
   due_on: null
+  block_reason: "parent validation failed: cli:test-docs, cli:test-unit"
   commit_type: feat
   commit_scope: kata
 ---

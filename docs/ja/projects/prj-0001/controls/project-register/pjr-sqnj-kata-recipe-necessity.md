@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sqnj-kata-recipe-necessity
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T00:25:57Z"
   due_on: null
+  completed_at: "2026-12-28T01:30:45Z"
+  conclusion: recipe が要る型は 21 種（recipe は 9 本）、要らない型は 26 種、決定が要る型は 7 種とわかった
   commit_type: docs
   commit_scope: kata
 ---

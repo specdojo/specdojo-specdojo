@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fcgr-operations-kata-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-28T12:02:19Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T12:49:34Z"
+  conclusion: 運用の型の指摘 7 件を直し、応答目標の語と、切替手順の全体と分冊の分担を反映した。0.23.0 に入る。
   derived_from:
     - PJR-8X6J
 ---

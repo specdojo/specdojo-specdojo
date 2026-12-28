@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T23:28:51Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-28T03:02:29Z"
+  conclusion: 0.22.1 を npm へ公開し、導入と 0.22.0 からの更新が動くことを確かめた
   commit_type: chore
   commit_scope: release
 ---
@@ -43,9 +45,9 @@ specdojo:
 
 | No  | 作業                                   | 担当 | 状態 | メモ |
 | --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | open | -    |
-| 2   | 直してテストを足す                     | DEV  | open | -    |
-| 3   | 対応結果にまとめる                     | DEV  | open | -    |
+| 1   | GitHub の検査と公開の結果を確かめる    | DEV  | done | -    |
+| 2   | npm から入れて、導入と更新を確かめる   | DEV  | done | -    |
+| 3   | main を develop へ戻し、結果をまとめる | DEV  | done | -    |
 
 ## 5. 対応結果
 

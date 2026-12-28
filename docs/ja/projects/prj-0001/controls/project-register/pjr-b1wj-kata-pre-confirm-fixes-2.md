@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -108,16 +108,84 @@ indie が決めるもの:
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | open | -    |
-| 2   | 直してテストを足す                     | DEV  | open | -    |
-| 3   | 対応結果にまとめる                     | DEV  | open | -    |
+| No  | 作業                                   | 担当 | 状態 | メモ                                                                                                 |
+| --- | -------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------- |
+| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | done | 「入力」にある写しを、今の本文・同梱カタログ・検査のコードと突き合わせた。直す前の失敗は流していない |
+| 2   | 直してテストを足す                     | DEV  | done | 日英の型を直し、テストを 2 件足した                                                                  |
+| 3   | 対応結果にまとめる                     | DEV  | done | -                                                                                                    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了条件にある直しを日英の型に入れ、`gl` のコマンドと `ifx-cmd` の列挙値を確かめるテストを足した。
+
+### 5.1. 実施内容
+
+| 型                          | 直したこと                                                                                                                                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gl`                        | 構造検査と参照検査を `npx specdojo-docs-lint yaml-schema …`・`npx specdojo-docs-lint glossary-references …` にした                                                                                |
+| `dmd-index`                 | `_UNDECIDED_` の行を登録簿の ID ごと消し、`recipe` を `undecided` にし、`template` の項目を省いた。禁止事項の理由を書いた                                                                         |
+| `dss`                       | プロダクト成果物とプロジェクト限定で、配置と ID の文を分けた                                                                                                                                      |
+| `ifx-cmd`                   | `type`・`status` の値と、`arguments` の `kind`・`value_source` の値を書いた                                                                                                                       |
+| `cdsd`                      | `SLL` を `SLD` にした（2 か所）                                                                                                                                                                   |
+| `bes-index`・`bes`          | `bes-index` から行削除の選択肢の句を消した。一覧の略し方は、一覧の rulebook の題名に合わせて `BES Index` にそろえた                                                                               |
+| `bps`                       | 禁止事項 2 行の理由を書いた                                                                                                                                                                       |
+| `mip-index`                 | `based_on` に範囲の注意を足した。体制・役割の表は、連絡と判断の情報を残すため template を sample の 4 列に合わせた。ハイパーケアの表の行名は「旧システム」にそろえ、sample の中身にノートと書いた |
+| `imp-operations`            | `based_on` に範囲の注意を足した。個別の変更要求では検査が働かないため、プロジェクト全体の場面に限って書いた                                                                                       |
+| `imp-interface`・`sf-index` | sample から「影響調査（テスト）」を外した。`sf-index` の sample に、つけ販売（`P-04`）を「つけ」に入れる理由を書いた                                                                              |
+
+- `dmd-index` の宣言が変わったため、`cli:docs/ja/specdojo/references/deliverables-reference.md` と英語版の「型」の列も `te:— re:—` にした。
+- 英語版 15 ファイルをそろえ、`source_hash` と `date` を更新した。
+- 足したテストは、`cli:tests/docs/specdojo/gl-rulebook-commands.integration.test.ts`（`vitest.docs.config.ts` にも登録）と、`cli:tests/packages/docs-lint/rulebook-schema-enums.test.ts` の `ifx-cmd` の 1 件である。
+- 文書の `status`・`CHANGELOG.md`・保護された設定は変えていない。
+
+### 5.2. 確かめたこと
+
+- `gl`: テストが、パッケージだけを `node_modules` に置いた使い捨ての置き場を作り、rulebook の本文から取り出したコマンドを `npx --no-install` で流す。日英とも、正しい用語集で終了コード 0、`locale` の無い用語集と参照先の無い用語集で終了コード 1 になった。パッケージは開発中のものへのリンクで、npm に公開した版を入れて試したものではない。
+- `ifx-cmd`: `status` を見ない検査の関数に日英の本文と schema を渡し、足りない列挙値が 0 件だった。`status` は `draft` のまま変えていないため、`ready` に書き換えてコマンドを流す確かめはしていない。
+- 翻訳: `index stale-translations` で、469 件すべてが今の原文と一致した。`check:kata-column` も最新だった。
+
+### 5.3. based_on の範囲を知らずに間違える型
+
+rulebook の `based_on` の説明に範囲の注意が無く、勧める根拠が同梱カタログの `depends_on` の推移閉包に入らない型を挙げる。rulebook の行とカタログを目で突き合わせた結果で、実際のエラーは起こしていない。エラーになるのは、根拠の成果物も同じプロジェクトのカタログに載せた場合である。
+
+| 型                                                                                                                                        | 勧める根拠                                          | 同梱カタログの `depends_on`                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- |
+| `cop-index`                                                                                                                               | 切替判断に使った成果物（例は無い）                  | `mip-index`・`mtp-index`。`opd-*`・`nfr-*`・`dmd-<term>` は外               |
+| `otp-index`                                                                                                                               | 作成済み文書（例の `cop-index` は範囲の中）         | `cop-index`。監視や体制の根拠になる `opd-*` は外                            |
+| `dmd`                                                                                                                                     | `br-*`・`nfr-*`                                     | `dmd-index`                                                                 |
+| `opd`・`opr`                                                                                                                              | `opd` は `nfr-*`・`sac-*`・`br-*`、`opr` は `nfr-*` | `opd-index`、`opr-index`                                                    |
+| `bes-index`                                                                                                                               | 概念データフロー図（全体概要）                      | なし                                                                        |
+| `br`・`uis`・`bds`                                                                                                                        | 先行成果物、業務プロセス・機能・イベント            | なし                                                                        |
+| `nfr-index`                                                                                                                               | 業務仕様・アーキテクチャ方針・運用方針              | なし                                                                        |
+| `nfr-availability`・`nfr-integrity`・`nfr-maintainability`・`nfr-operations`・`nfr-performance`・`nfr-reliability`・`nfr-security-safety` | 業務や規程などの根拠文書                            | `nfr-index`                                                                 |
+| `cbt-policy`                                                                                                                              | 受入条件・非機能要件・I/F 仕様                      | なし                                                                        |
+| `cbt-contracts`・`cbt-consistency`・`cbt-smoke`                                                                                           | 契約や突き合わせの正本                              | `cbt-*` だけ                                                                |
+| `sysd-index`・`tsd-index`・`tsd`・`ifd-mermaid`                                                                                           | 直接の根拠、上位設計、上位構成図                    | なし                                                                        |
+| `cdfd-overview`                                                                                                                           | 目的・範囲・業務要求の根拠                          | 同梱カタログは `cdfd-_TERM_` で、なし                                       |
+| `prj-stakeholder-register`                                                                                                                | 憲章                                                | `prj-overview`。憲章がこの文書に依存するため、`depends_on` へ足すと循環する |
+| `prj-assumptions-constraints-dependencies`                                                                                                | 憲章                                                | `prj-scope`                                                                 |
+| `pm-communication-plan`                                                                                                                   | ステークホルダー登録簿                              | `pm-plan`                                                                   |
+
+- 同梱カタログに載っていないが、カタログへ足すと同じことが起きうる型は、`cop`（例に `dmd-*` がある）・`otp`・`tsp-index`・`etc-index`・`stc-index`・`sysd`・`dss`・`cdr` である。`atc-index`・`itc-index`・`utc-index` には注意がある。
+- 根は、検査の決まりが [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] と [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]] に無いことにある。型ごとに足すより、標準に 1 か所書いて参照するほうが漏れない。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分「修正」: 「用語集の型（`gl`）の検査のコマンドを、利用者のリポジトリで動く `npx specdojo-docs-lint` の形に直しました。今までの形は、specdojo-cli のリポジトリでしか動きませんでした。」
+- 区分「修正」: 「業務・データ・連携・移行の型の、矛盾と抜けを直しました。デザインシステム（`dss`）のプロダクト成果物の ID、外部コマンド連携仕様（`ifx-cmd`）の値の一覧、移行計画（`mip-index`）と影響調査（運用）（`imp-operations`）の `based_on` に書ける範囲などです。」
+- 区分「変更」: 「移行計画の template の体制・役割の表を、役割・担当・責務・連絡/判断の 4 列にしました。前の 3 列で書いた文書は、そのまま使えます。」
+
+### 5.5. 残課題
+
+- [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] の 369 行（英語版は 371 行）に、一覧の略号 `BEL` が残っている。この項目の対象の外のため直していない。
+- `bdd`・`pm-members`・`ifx-file` の rulebook と、ドキュメントメタ情報標準は、今も `npm run validate:schema:file` を案内している。`gl` と同じく、利用者の `package.json` に script が無ければ動かない。
+- `based_on` の範囲の注意は、上の表の型と標準について、別の項目で扱う。
+- 「入力」のうち、完了条件に無い `dmd` の H1 と、A-2〜A-5 は直していない。
+- 完成例 `kinuya-accounting-mip-index-sample` の体制の表は「役割・移行での分担」の 2 列で、template の 4 列と違う。対象に無いため直していない。
+- 作業用の `tmp/b1wj/` が project の作業ツリーに残っている。commit の対象外である。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 由来: [[prj-0001:pjr-v9rd-kata-confirm-review-business-data]]、[[prj-0001:pjr-wvde-kata-confirm-review-interface-design]]、[[prj-0001:pjr-3fmy-kata-confirm-review-migration]]
+- 後で行うこと: [[prj-0001:pjr-sqnj-kata-recipe-necessity]]（recipe の要否）
+- 直した型: [[specdojo:gl-rulebook]]、[[specdojo:dmd-index-rulebook]]、[[specdojo:dss-rulebook]]、[[specdojo:ifx-cmd-rulebook]]、[[specdojo:cdsd-rulebook]]、[[specdojo:bes-index-rulebook]]、[[specdojo:bes-rulebook]]、[[specdojo:bps-rulebook]]、[[specdojo:mip-index-rulebook]]、[[specdojo:imp-operations-rulebook]]

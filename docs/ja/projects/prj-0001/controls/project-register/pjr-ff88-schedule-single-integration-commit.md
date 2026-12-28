@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ff88-schedule-single-integration-commit
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:16:02Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T07:37:27Z"
+  conclusion: schedule のタスクの成功した 1 回の実行で、成果の commit を 1 件にした。タスク 1 つの commit は 4 件から 3 件に減る。イベントの commit の題名に、タスクの名前と起きたことが入る。0.23.0 に入る。
 ---
 
 # PJR-FF88 schedule の実行の commit を 1 件にまとめ、題名でタスクがわかるようにする

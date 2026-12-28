@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:36:24Z"
   due_on: null
+  block_reason: "agent exited with non-zero code: agent-git-state-write: Git state changes detected; fields=cli:branches; agent must leave commits and repository configuration changes to the parent runner"
   commit_type: feat
   commit_scope: register
 ---

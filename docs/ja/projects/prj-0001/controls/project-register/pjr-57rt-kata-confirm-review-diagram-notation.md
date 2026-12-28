@@ -30,7 +30,7 @@ specdojo:
 - 対象の型: `cdfd-d2`・`cdfd-d2-sequence`・`cdfd-mermaid`・`cdfd-mermaid-sequence`・`cnd`・`cnd-mermaid`・`cpd-mermaid`・`cxd-mermaid`・`stsd`・`stsd-mermaid`
 - 1 つの型は、specdojo-cli の日本語の型のフォルダにある rulebook・recipe・sample・template の、ある物の組とする
 - 型の決まりの正本: [[specdojo:rulebook-authoring-standard]]・[[specdojo:sample-authoring-standard]]・[[specdojo:template-authoring-standard]]・[[specdojo:kata-guide]]
-- 前の採点の結果: project の実行記録の `grade/results/cli` のフォルダ。読むだけで、変えない
+- 前の採点の結果: project の実行記録にある、cli の採点の結果のフォルダ。読むだけで、変えない
 - 記法の型の多くは、sample の採点の記録が無い。sample がある場合は、図の書き方が決まりに合うかも確かめる
 
 ## 3. 完了条件

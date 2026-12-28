@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1qez-register-batch-section-update
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:36:24Z"
   due_on: null
+  completed_at: "2026-12-28T04:12:08Z"
+  conclusion: register update で章の置き換え・追記と複数の作業行を 1 回でまとめて更新でき、register close --complete-work で残る作業行を完了にできるようにした
   commit_type: feat
   commit_scope: register
 ---

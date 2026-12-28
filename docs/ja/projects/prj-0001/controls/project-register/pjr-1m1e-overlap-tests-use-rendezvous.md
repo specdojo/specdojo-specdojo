@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1m1e-overlap-tests-use-rendezvous
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: QA
   registered_at: "2026-12-28T15:20:20Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-28T17:49:07Z"
+  conclusion: 別のプロセスの重なりを固定の待ちで確かめるテスト 3 件を、開始の待ち合わせに変えた。0.23.0 に入る。
   derived_from:
     - PJR-QSZQ
 ---

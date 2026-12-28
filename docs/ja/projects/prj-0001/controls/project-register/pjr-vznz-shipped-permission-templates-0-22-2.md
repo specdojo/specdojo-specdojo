@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vznz-shipped-permission-templates-0-22-2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T02:59:44Z"
   due_on: null
+  completed_at: "2026-12-28T04:33:37Z"
+  conclusion: 配布する agent の許可の設定から、書き出しと外部のコマンドの起動に使える素の git を外し、読み取りを specdojo git にそろえ、保護の範囲を runner に合わせた
   derived_from:
     - PJR-MFZX
     - PJR-CVE5

@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:27:05Z"
   due_on: null
-  block_reason: "executor reported incomplete: D1〜D4 と F1〜F4 を非機能要件の型 9 種の rulebook・sample・英語版に反映した。「確定の後でよいこと」の 3 点は、内容が読める記録に無いため未着手で、完了条件を満たしていない。"
   derived_from:
     - PJR-5WRB
   commit_type: fix

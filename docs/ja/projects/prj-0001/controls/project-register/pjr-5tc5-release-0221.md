@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-27T23:28:51Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-28T03:02:29Z"
+  conclusion: 0.22.1 を npm へ公開し、導入と 0.22.0 からの更新が動くことを確かめた
   commit_type: chore
   commit_scope: release
 ---

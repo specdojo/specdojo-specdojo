@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:35:10Z"
   due_on: null
+  block_reason: "resumed executor did not account for every plan target: docs/ja/projects/prj-0001/controls/project-register/pjr-3cqy-guarded-push-wait-checks.md, cli:docs/en/specdojo/references/command-reference-orch…"
   commit_type: feat
   commit_scope: git
 ---

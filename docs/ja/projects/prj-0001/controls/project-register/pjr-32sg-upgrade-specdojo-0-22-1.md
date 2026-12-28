@@ -38,6 +38,8 @@ specdojo:
 - `exec validate` と `register build` が、更新の前と同じ結果になる。
 - 動いている run が無いときに行い、commit してある。
 
+- agent の許可の設定の変更（ブランチ `feature/prj-0001/perm-settings-0222`、2026-12-28 に利用者が承認）を、依存を上げた後に続けて取り込む。0.22.0 のままでは、agent が `specdojo git -- -C <path>` で製品の差分を読めず、素の `git diff` を外すと読み取りが細る
+
 ## 4. 作業内容
 
 | No  | 作業                                   | 担当 | 状態 | メモ |

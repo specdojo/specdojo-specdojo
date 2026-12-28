@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:16:02Z"
   due_on: "2026-12-29"
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/references/command-reference-exec.md; …"
 ---
 
 # PJR-FF88 schedule の実行の commit を 1 件にまとめ、題名でタスクがわかるようにする

@@ -78,6 +78,8 @@ skill の正本 `cli:.agents/skills/specdojo-onboarding/SKILL.md` は保護さ�
 
 skill の差分案を反映しない場合は、文案から skill と `update` の記述を外す。
 
+- skill の直しは、indie の承認を得て 0.22.1 に入れ、公開した（2026-12-28）。最初の完了条件は、公開した版の正本と写しで確かめた。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:quick-start-guide]]

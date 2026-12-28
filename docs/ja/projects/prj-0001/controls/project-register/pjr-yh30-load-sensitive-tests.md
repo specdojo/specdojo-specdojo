@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-yh30-load-sensitive-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T03:11:09Z"
   due_on: null
+  completed_at: "2026-12-28T16:45:45Z"
+  conclusion: 負荷で落ちるテスト 6 本を直した。Git の起動を減らし、時間の上限を実測に基づいて延ばした。0.23.0 に入る。
   derived_from:
     - PJR-0RHH
     - PJR-453M

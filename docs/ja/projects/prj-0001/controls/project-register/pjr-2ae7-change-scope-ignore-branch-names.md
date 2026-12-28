@@ -28,6 +28,8 @@ specdojo:
 - 2026-12-28、PJR-KCT1 が `[scope] PJR-KCT1 blocked by unintegrated PJR-DE1B: project:feature/next-0230 <> project:feature/next-0230` で始まらなかった
 - 重なりの判定は `cli:src/exec/run/change-scope.ts`
 
+- 2 回目（2026-12-29）: 1 回目の直しは `hotfix/0.22.4` に入っているが、元の状況は直っていない。枝の名前をプロジェクトのリポジトリでしか探さないため、宣言したプロダクト（`cli`）にだけある枝の名前が、今も場所に数えられる。オーケストレーターが、`inferChangeScope` に元の文を渡して確かめた（`project:feature/next-0230` と `project:hotfix/0.22.4` が残る）
+
 ## 3. 完了条件
 
 - リポジトリに実在する枝の名前（手元と追跡中のリモート）と一致する語は、変更する場所に数えない。同じ名前のパスが実在するときは、今までどおり場所として数える

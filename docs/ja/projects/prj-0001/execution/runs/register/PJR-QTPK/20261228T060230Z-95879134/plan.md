@@ -76,4 +76,16 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
   (3) 流せない検査は `validations` に載せない。計画の対象のファイルは、報告に 1 つ残らず挙げる。そのうえで完了として報告する。
   (4) `cli:docs/en/specdojo/references/command-reference-orchestrator.md` の `source_hash` は、統合先と合わせるためにオーケストレーターが統合先の値へそろえた。統合先を取り込んだ今の日本語版（`cli:docs/ja/specdojo/references/command-reference-orchestrator.md`）の内容から計算し直す。ほかに変えた英語版の `source_hash` も、今の日本語版と合うことを確かめる。
 
+## 再開の指示（2026-12-28T10:07:46.441Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。親の検証で次の 3 つだけが失敗した。ここだけを直す。
+  (1) `cli:tests/src/register/register-locale.test.ts` の日本語と英語の画面の見本。`--read-only` の説明の文を変えたのは意図どおりなので、見本の 2 ファイル（`ja-screens` と `en-screens`）の同じ箇所を新しい文に合わせる。新しい 4 行は `but the ticket and its run records (the`・`item cannot have an approach, targets, a`・`target path or rulebook, or sources)` で、字下げは前の行と同じにする。ほかの行は変えない。
+  (2) `cli:tests/src/kata/confirm.integration.test.ts` の 27 行 40 列。`import()` の型の書き方は禁止なので、ファイルの先頭の `import type` に直す。
+  (3) 流せない検査は `validations` に載せない。計画の対象のファイルは、報告に 1 つ残らず挙げる。そのうえで完了として報告する。
+  (4) `cli:docs/en/specdojo/references/command-reference-orchestrator.md` の `source_hash` は、統合先と合わせるためにオーケストレーターが統合先の値へそろえた。統合先を取り込んだ今の日本語版（`cli:docs/ja/specdojo/references/command-reference-orchestrator.md`）の内容から計算し直す。ほかに変えた英語版の `source_hash` も、今の日本語版と合うことを確かめる。
+  (5) `cli:docs/en/specdojo/references/command-reference-register.md` の `source_hash` も、同じ理由で統合先の値へそろえた。今の日本語版から計算し直す。
+  (6) 前の実行は、利用の上限で途中で止まった。作業ツリーに残る変更を引き継ぎ、終わっていないところだけを行う。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

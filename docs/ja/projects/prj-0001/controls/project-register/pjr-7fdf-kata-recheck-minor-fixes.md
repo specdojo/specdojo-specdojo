@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-7fdf-kata-recheck-minor-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: ARC
   registered_at: "2026-12-28T11:21:47Z"
+  completed_at: "2026-12-28T17:35:14Z"
+  conclusion: 見本とカタログの雛形の 2 件を直し、図の見本は主の型の見本を足すときに回した。0.23.0 に入る。
   derived_from:
     - PJR-P6D6
 ---

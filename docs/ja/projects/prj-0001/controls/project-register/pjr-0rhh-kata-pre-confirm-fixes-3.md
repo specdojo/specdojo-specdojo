@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0rhh-kata-pre-confirm-fixes-3
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T01:12:42Z"
   due_on: null
+  completed_at: "2026-12-28T03:28:33Z"
+  conclusion: 影響調査・切替・運用の型の列と見出しをそろえ、対象名の決まりを 11 種で直した。0.23.0 に入る
   derived_from:
     - PJR-3FMY
     - PJR-1J4S

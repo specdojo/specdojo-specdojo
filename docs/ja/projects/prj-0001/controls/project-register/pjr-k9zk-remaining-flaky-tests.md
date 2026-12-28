@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: QA
@@ -40,15 +40,20 @@ PJR-2YG1 と PJR-YH30 で見つかったが範囲の外だった、置き場に�
 
 ## 4. 作業内容
 
-| No  | 作業                         | 担当 | 状態 | メモ |
-| --- | ---------------------------- | ---- | ---- | ---- |
-| 1   | 目印の無いテストを探して直す | QA   | open | -    |
-| 2   | 個別の上限を見直す           | QA   | open | -    |
+| No  | 作業                         | 担当 | 状態 | メモ                                                              |
+| --- | ---------------------------- | ---- | ---- | ----------------------------------------------------------------- |
+| 1   | 目印の無いテストを探して直す | QA   | done | plan を読み戻す一時領域を調査し、目印と親の目印があるケースを追加 |
+| 2   | 個別の上限を見直す           | QA   | done | 統合テスト 5 件を共通の 90 秒にそろえた                           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli` のテストで `readPlanFile` と plan 生成関数の呼び出し、一時領域と `.git`・設定を検索し、生成した plan を参照展開して読む領域を確認した。目印が不足していた `tests/src/exec/plans.test.ts` の一時領域に `.git` を置いた。`plans-generated-kata.test.ts`、`register-plan-escape.test.ts`、`plan-conventions.test.ts`、`run/resume-notes.test.ts`、`run/change-scope.test.ts` は `.git` または設定があり、`register/catalogless-target.test.ts` と `plan-output-locale.test.ts` も設定がある。他の生成テストは参照を展開せずファイルを直接読むか、Git リポジトリを作っている。
+- `plans.test.ts` の生成と読み戻しで、専用の一時親ディレクトリと子の両方に `.git` を置く。親側の目印があっても子を基準に解決できることを既存の検証で確かめ、後片付けする。
+- 個別に 30 秒を指定していた統合テストは `register-pipeline-e2e-runs.integration.test.ts` の 2 件、`register-resume-guard.integration.test.ts`、`watch-coexist.integration.test.ts`、`run/change-scope.integration.test.ts` の各 1 件。指定を外し、統合テスト共通の 90 秒を適用する。テスト内の subprocess、待機、動作時間の上限は処理や異常終了の検証条件であり、テスト全体の上限とは役割が異なるため維持した。
+- 変更したテストの実行と全件の lint は親 runner の検証で確認する。
+- CHANGELOG に書く事項: なし（テストの安定化のみ）。
+- 残課題: なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- なし。

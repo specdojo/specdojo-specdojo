@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2fqz-exec-queue-defaults-and-lanes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T00:35:58Z"
   due_on: null
+  completed_at: "2026-12-28T05:56:42Z"
+  conclusion: exec queue で、列ごとに agent と統合先の既定値を決め、複数の列を上限付きで並べて流せるようにした。実行中の段の追加と、待ちの段の削除もできる。
   commit_type: feat
   commit_scope: exec
 ---

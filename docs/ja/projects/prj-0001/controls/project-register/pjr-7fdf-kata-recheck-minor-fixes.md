@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: easy
   owner: ARC
@@ -35,14 +35,20 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                        | 担当 | 状態 | メモ                             |
+| --- | ------------------------------------------- | ---- | ---- | -------------------------------- |
+| 1   | 進捗報告の sample の根拠 ID を直す（日英）  | ARC  | done | 内容の側を成果物の完了に直した   |
+| 2   | カタログの雛形の `cnd` の名前を直す（日英） | ARC  | done | 参照するテストも直した           |
+| 3   | Mermaid の CDFD の完成例を扱う              | ARC  | done | 見送り。理由と見送り先は対応結果 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+変更は specdojo-cli のリポジトリで、パスはその最上位からの相対である。
+
+- `docs/ja/specdojo/samples/pr-sample.md` と英語版: 完了事項の 2 件目を「欠品の日次記録の手順を確定した」に直し、根拠 ID（タスク `T-LAUNCH-opr-stockout-record-010`）で確かめられる内容にした。日々の記録の結果（欠品 9 回）は削った。英語版の翻訳元のハッシュを更新した。
+- `docs/ja/specdojo/templates/dct-architecture-template.yaml` と英語版: `cnd-_CONTAINER_` を `cnd-_CONTEXT_NAME_` に変え、`note` を `cxd` と同じ「対象システム・文脈名の略称」にした。`cpd` の `depends_on` と `tests/src/catalog/catalog-sizes.test.ts` も合わせた。
+- Mermaid の CDFD の完成例は見送る。案は「主の型の sample を足すときに入れる」であり、今回は足す sample が無い。今ある D2 の sample に Mermaid の図を併記すると、同じ図が二重になる。見送り先は、CDFD の主の型（`cdfd`・`cdfd-uc`・`cdfd-overview`）の sample を次に足す作業で、その作業はまだ起票していない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-p6d6-kata-pre-confirm-recheck]]: 3 件の場所と案（「直すことの一覧」）

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-esd2-register-update-commit-subject
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T05:26:32Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T17:21:34Z"
+  conclusion: register update の commit の題名に、変えた章と欄の名前が入るようにした。0.23.0 に入る。
 ---
 
 # PJR-ESD2 登録簿の update の題名に、変えた章と欄の名前を入れる

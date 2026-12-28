@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-28T12:02:19Z"
   due_on: "2026-12-29"
+  block_reason: "parent validation failed: cli:validate-schema"
   derived_from:
     - PJR-8X6J
 ---

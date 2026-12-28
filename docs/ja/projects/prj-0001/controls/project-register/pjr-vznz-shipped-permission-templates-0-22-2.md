@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -322,7 +322,7 @@ specdojo:
 ## 3. 完了条件
 
 - 5 件の案が、配布の雛形（claude・opencode・copilot・antigravity と、初期設定が書く実行の設定）に入っている。案どおりに入れられない行は、理由を対応結果に書いてある。
-- opencode の review と、antigravity の review・report は、素の `git diff`・`git log`・`git show` を外したうえで、`specdojo git --` での読み取りができる。`specdojo guarded-push` など、ほかの書き込みは今までどおり拒む。antigravity は、拒否の書き方が許可より優先されないかを、公式の文書か手元の挙動で確かめ、確かめられなければ対応結果に書く。
+- opencode の review は、素の `git diff`・`git log`・`git show` を外したうえで、`specdojo git --` での読み取りができる。`specdojo guarded-push` など、ほかの書き込みは今までどおり拒む。antigravity の review・report は、2026-12-28 の再開指示に従い、素の diff/log/show の allow を外し、`command(git status)` だけを残す。`command(*)` の拒否と起動処理を維持し、`command(specdojo git --)` は足さず、コマンドを一切実行できない理由を文書に書く。
 - agent への案内の文が、素の `git` で差分を読むよう勧めていない。plan の雛形・ガイド・README も同じである。
 - 雛形の拒否と、runner の保護の一覧の突き合わせのテストから、除外の一覧を消してある。許可の一覧と文書の突き合わせのテストも合っている。
 - PJR-MFZX の「F-07 を設計書に書く場所の案」の段落を、設定のガイドに入れてある。
@@ -333,16 +333,49 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | open | -    |
-| 2   | 直してテストを足す                     | DEV  | open | -    |
-| 3   | 対応結果にまとめる                     | DEV  | open | -    |
+| No  | 作業                                   | 担当 | 状態 | メモ                                                                                                                                                             |
+| --- | -------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | done | 5 件の対応結果、runner の保護定義、配布設定を照合。Antigravity の deny 優先を公式文書で確認。実 agent CLI の起動は認証・使用枠を伴うため、人による確認へ引き継ぐ |
+| 2   | 直してテストを足す                     | DEV  | done | 配布設定、日英の案内・回帰テストを更新。Antigravity review/report は再開指示に従い、全面拒否を維持して効いていない diff/log/show の allow を削除                 |
+| 3   | 対応結果にまとめる                     | DEV  | done | 反映内容、Antigravity の判断と残る案、検証の分担、更新時の手順を以下に記録                                                                                       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 反映内容
+
+- `cli:templates/claude/settings.edit.json` の素の `git diff`・`git log`・`git show`・`git grep` の allow を外し、`git difftool` の deny を追加した。保護対象には lefthook 全 30 形式、hook・agent の起動設定とディレクトリ、どの階層でも効く検査・整形の設定を追加した。`cli:tests/src/shared/provider-scaffold.test.ts` の除外一覧を削除し、runner の全ディレクトリ・個別パスと照合する。
+- OpenCode の edit/review の素の Git 読み取りの allow を外した。review には `specdojo git -- *` と、`npx`・ローカル実行ファイルを使う形だけを追加し、ほかの書き込みと `guarded-push` の拒否を維持した。Copilot は配布スニペットと init の実行設定から素の diff/log/show の allow を外した。
+- Antigravity edit の配布設定に lefthook 全 30 形式と、runner が守るディレクトリの拒否を追加した。個別ファイルと既存の検査設定は起動処理でも保護する。edit の `command(*)` と Codex の sandbox の仕様は変更していない。
+- `cli:src/exec/task-repos.ts` は、プロダクトの無い run にも `specdojo git --` の読み取り案内を出す。日英の post-run/job review plan の差分の例、設定ガイド、4 provider の README と OpenCode executor の案内をそろえた。設定ガイドの「共通の構造的対策」に、検査コマンドが agent の書いたコードを実行するため許可リストだけでは任意の処理を防げないことを追記した。
+- 回帰テストでは、OpenCode の読み取り入口とほかのコマンドの拒否、Copilot の雛形・初期設定・日英ガイドの許可一覧の一致、Claude の危険な Git 許可の不在、Antigravity edit の lefthook 拒否と review/report の全面拒否の維持を確認する。
+
+### 5.2. Antigravity review/report の判断
+
+公式 CLI 権限仕様 <https://antigravity.google/docs/permissions/?tab=cli>（2026-12-28 確認）は deny が allow より優先すると定める。配布プロファイルの `command(*)` に加え、`cli:src/exec/antigravity-session.ts` も review/report に同じ拒否を必ず追加する。このため、allow に残す `command(git status)` も効かず、`specdojo git --` を含むコマンドを一切実行できない。
+
+2026-12-28 の再開指示に従い、両プロファイルから効いていない `command(git diff)`・`command(git log)`・`command(git show)` を削除し、allow は `command(git status)` だけにした。`command(specdojo git --)` は足さず、全面拒否と起動処理は維持した。README と日英ガイドにはこの制約と、runner が渡す資料・ファイルの読み取りを使い、検証を親 runner に委ねることを書いた。完了条件の当該行は再開指示に従って読み替え、対応を完了した。
+
+残る案は、両プロファイルと起動処理から `command(*)` の拒否を外し、`command(specdojo git --)` だけを許す形である。review/report が差分・履歴を直接読める利点がある一方、全面拒否を外すと既存の独自 allow や暗黙の許可も効きうるため、読み取り入口の追加より広い権限変更になる。採用には許可全体と書き込み拒否の検証を含む別の承認が必要であり、本対応では適用しない。
+
+### 5.3. 検証と引き継ぎ
+
+- CLI の変更ファイルを Prettier で整形し、変更した YAML 2 件のスキーマ検証は成功した。project の `catalog validate --project prj-0001` は成功したが、この作業ツリーの配置で参照先文書が見つからないことなどの警告が出た。
+- 日英ガイドと review plan の雛形 2 件をそろえ、英語ガイドの `source_hash` と `cli:docs/en/translated-from.yaml` の該当 2 件を更新した。英訳 3 件の構造検査はエラー 0 件で、post-run 雛形の既存見出しの用語に関する警告が 1 件残る。CLI の変更した Markdown 12 件の active-content 検査は警告 0 件だった。
+- 全件のテスト・lint・型検査は親 runner の検証へ委ねた。executor から重ねて実行していない。
+- 実 provider CLI での許可・拒否は、認証・使用枠が必要なため人が確認する。Claude・OpenCode・Copilot では `specdojo git --` の通常の読み取りが通り、書き出し・外部起動につながる素の Git 許可を足さないことを、秘密情報の無い使い捨てリポジトリで確かめる。`specdojo git --` での `--output`・`difftool`・`grep -O` と、review/report の書き込みは拒まれることも確認する。Antigravity review/report は `git status` と `specdojo git --` を含む全コマンドが拒まれることを確認する。Antigravity edit の全コマンド許可は従来どおりであり、保護設定は runner の比較で守る。
+- project の保護された設定とその写しは変更していない。オーケストレーターが配布との差分を確認し、既存の独自設定を保って反映する。文書の status、登録簿の状態、`CHANGELOG.md`、result は更新していない。result への記録は reporter と runner が行う。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 修正
+- 文案: 配布する agent の許可設定から、ファイルへの書き出しや外部コマンドの起動にも使える素の Git 読み取り許可を外しました。コマンドを許可する役割では、差分と履歴は `specdojo git --` で読みます。Antigravity review/report は全コマンドの拒否を維持します。また、lefthook の別名・手元の設定、agent の起動設定、検査・整形ツールの設定の拒否を runner の保護対象にそろえました。
+- 更新する利用者がすること: `npx specdojo update --files-only` で配布ファイルとの差分を取り込み、変更提案が出た設定を確認して適用する。既存の `.specdojo/exec-defaults.yaml` に残る Copilot の素の Git 許可は手動でも外す。独自の allow に素の diff/log/show/grep を加え直さず、コマンドを許可する役割の読み取りに `specdojo git --` を使う。Antigravity review/report の全面拒否は外さない。保護対象の設定の編集は人かオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:exec-config-guide|exec設定ガイド]]
+- [[prj-0001:pjr-mfzx-agent-raw-git-output-and-exec|PJR-MFZX]]
+- [[prj-0001:pjr-cve5-guard-lefthook-local-config|PJR-CVE5]]
+- [[prj-0001:pjr-qmyp-guard-tool-config-aliases|PJR-QMYP]]
+- [[prj-0001:pjr-h0dq-guard-ignored-agent-local-settings|PJR-H0DQ]]
+- [[prj-0001:pjr-29pn-guard-agent-hook-directories|PJR-29PN]]

@@ -2,23 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-2YG1",
   "run_id": "PJR-2YG1-20261228T172852Z-c22f38a5",
-  "updated_at": "2026-12-28T17:49:17.195Z",
+  "updated_at": "2026-12-28T18:02:27.736Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-28T17:39:15.464Z",
-      "completed_at": "2026-12-28T17:43:28.333Z",
+      "started_at": "2026-12-28T17:53:26.710Z",
+      "completed_at": "2026-12-28T17:55:44.575Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2YG1/20261228T172852Z-c22f38a5/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-28T17:49:00.301Z",
-      "completed_at": "2026-12-28T17:49:17.195Z",
+      "attempts": 0,
+      "started_at": "2026-12-28T18:01:02.511Z",
+      "completed_at": "2026-12-28T18:01:02.511Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2YG1/20261228T172852Z-c22f38a5/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-28T18:01:55.368Z",
+      "completed_at": "2026-12-28T18:02:27.736Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "1e6c47443788e71f9035cead2ae5211f785934de",
+          "merged_at": "2026-12-28T18:02:08.825Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-28T18:02:08.826Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -33,6 +58,12 @@
       "at": "2026-12-28T17:39:15.268Z",
       "notes": [
         "前の回で、原因（`orchestrator attach` が渡す `SPECDOJO_REGISTER_CHANGES_CURSOR` をテストが引き継ぐ）が分かり、共通の準備で変数を除いてある。その変更は残して続ける。残りは次の 2 つ。\n1. 警告を出しうるテストを、コードから特定する。`register ... --commit` を流して自分の記帳を既読にする経路を通るテストを検索し、ファイルの名前を個票に書く。全件を流して探さなくてよい。\n2. 触れようとしたら落ちる検査を足す。例えば、使い捨ての「本物役」のリポジトリを作ってそのカーソルの場所を変数に入れ、共通の準備を通した環境で記帳を流し、「本物役」のファイルが変わらないことを確かめる。共通の準備を外すと落ちることも確かめる。`SPECDOJO_` で始まるほかの変数（作業ツリーの場所・段の役割など）が同じように漏れないかも見て、要るものを除く。\n全件のテストと lint は親の検証で確かめるため、流さず、`validations` にも載せない。"
+      ]
+    },
+    {
+      "at": "2026-12-28T17:53:26.524Z",
+      "notes": [
+        "親の検証で 2 か所が落ちた。どちらも直す。\n1. `cli:tests/repo/test-environment.integration.test.ts` の 2 件: `cli:tests/setup/git-environment.ts` が最上位で `afterAll` を呼ぶため、テストの集まりの外でこの準備を読み込む処理が「failed to find the current suite」で落ちる。片付けは `process.on(\"exit\", ...)` など、テストの集まりに依らない形にする。このテストの期待は弱めない。\n2. `cli:tests/src/exec/plans-generated-kata.test.ts` の「kind: work の成果物の rulebook-maintenance の解決は変わらない」: 規約の版のファイルが見つからない。参照の基準は、上へたどって最初に見つかるリポジトリで決まる。PJR-YH30 が `register-plan-escape` で直したのと同じ形（テストの置き場に目印が無い）なら、同じ直し方で、テストの置き場をリポジトリにする。今回の変更（`GIT_CONFIG_GLOBAL` や変数の除去）が原因なら、そちらを直す。\n直した後、この 2 つのファイルと、変えたテストのファイルだけを流して通ることを確かめる。全件は親の検証で確かめる。"
       ]
     }
   ]

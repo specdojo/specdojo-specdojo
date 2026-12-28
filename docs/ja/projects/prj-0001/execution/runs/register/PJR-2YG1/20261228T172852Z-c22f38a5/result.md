@@ -4,41 +4,54 @@ specdojo:
   type: exec-result
   task_id: PJR-2YG1
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-2YG1/20261228T172852Z-c22f38a5/plan.md
   started_at: "2026-12-28T17:29:06.838Z"
-  completed_at: "2026-12-28T17:49:24.127Z"
+  completed_at: "2026-12-28T18:01:55.348Z"
   agent: terra-executor
-  block_reason: "parent validation failed: cli:test-integration, cli:test-unit"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- テストが利用者の Git 共通ディレクトリに触れる原因は、`orchestrator attach` が渡す `SPECDOJO_REGISTER_CHANGES_CURSOR` をテストが引き継ぐことだった。使い捨てのリポジトリで `register ... --commit` を流すと利用者の既読カーソルを書き換え、警告は書けないときだけ出ていた。
-- テストの共通の準備で、`SPECDOJO_` で始まる変数を、残すもの以外すべて除くようにした。残すのは、テストの動かし方の指定と Windows の Git Bash の場所だけである。製品側は、渡された場所に書く設計どおりに動いているため変えていない。
-- 記帳の経路を通る 18 ファイルを特定し、「本物役」のリポジトリを使う検査を足した。executor の実行では追加した検査 4 件が通過し、共通の準備からカーソルの除去を外すと 2 件が落ち、戻すと通過した。
-- 親の検証では、cli の `npm run test:unit` と `npm run test:integration` の全件実行がいずれも exit 1 で失敗した。`lint:ts`（エラー 0、警告 66）、`typecheck`、`validate:schema`、変更分の Markdown と frontmatter の lint は通過した。
+- 親の検証で落ちた 2 か所を直した。共通の準備は Vitest の外で読み込んでも落ちず、`exit` と `afterAll` で一時の設定を片付ける。`plans-generated-kata.test.ts` はテストの置き場に `.git` を置いた。対象の unit 25 件と integration 6 件が通った。
 
 ## 2. 変更ファイル
 
-- `cli:tests/setup/git-environment.ts`: テストの共通の準備を、`SPECDOJO_` で始まる変数を残すもの（`KEPT_SPECDOJO_VARIABLES`）以外すべて除く形にした。Git のグローバル設定は空の一時ファイルへ向け、システム設定は読まない。
-- `cli:tests/src/shared/git-environment-isolation.test.ts`: 共通の準備による環境の隔離を確かめる既存のテストを変更した。変更の細部は executor の evidence に記載がない。
-- `cli:tests/fixtures/real-project-isolation/register-commit.probe.ts`: 新規追加。隔離の検査で子の Vitest から流し、記帳と `git config --global` を行うための probe。
-- `cli:tests/repo/real-project-isolation.integration.test.ts`: 新規追加。使い捨ての「本物役」リポジトリの場所を渡して子の Vitest を起動し、記帳と `git config --global` の後も本物役が変わらないことを確かめる。共通の準備を外すと本物役に書くことも対照として確かめる。
+- `cli:tests/setup/git-environment.ts`: 変更
+- `cli:tests/src/exec/plans-generated-kata.test.ts`: 変更
+- `cli:tests/src/shared/git-environment-isolation.test.ts`: 変更
+- `cli:tests/fixtures/real-project-isolation/register-commit.probe.ts`: 追加
+- `cli:tests/repo/real-project-isolation.integration.test.ts`: 追加
 
 ## 3. 申し送り
 
-- 親の検証の `test:integration` は失敗した。出力の抜粋では、`tests/setup/git-environment.ts` の 13 行目（`afterAll` で一時ディレクトリを削除する行）を指す箇所で、期待値 0 に対して 1 となる不一致が出ている。原因は evidence からは確定できないため、`parent-validation-attempt-1-cli_test-integration.log` の確認が必要。
-- 親の検証の `test:unit` は失敗した。出力の抜粋には `src/shared/plan-conventions.ts` の `Plan conventions version not found` のエラーがある。今回の変更との関係は evidence からは確定できないため、`parent-validation-attempt-1-cli_test-unit.log` の確認が必要。
-- PJR-YH30 の 2 回の警告は、同項目が流した 6 本のうち記帳の経路を通る `sync-lock-batch` と `sync-worktree-root` から出たと推定した。当時の記録に警告の全文とテスト名が無く、1 対 1 の対応は確かめられない。出どころが別でも、個票に挙げた 18 ファイルのどれかであり、同じ直しで防げる。
-- `SPECDOJO_` で始まる変数は、テストの共通の準備で残すものだけを挙げる形にした。今後、外からテストの動かし方を渡す変数を足すときは、cli の tests/setup/git-environment.ts の `KEPT_SPECDOJO_VARIABLES` に加える必要がある。
 - CHANGELOG に書く事項: なし（テストの隔離のみ）。
-- 適用外の検証: `npm run validate:history-links`（プロジェクトのリポジトリの package.json に validate:history-links の script が無い。個票の参照は wikilink だけで書いた）
+- `cli:tests/src/exec/plans.test.ts` など、目印の無い一時ディレクトリで plan を作って読み戻すテストがほかにもあり、`plans-generated-kata.test.ts` と同じ揺れが起きうる。この項目の範囲の外のため直していない。次のアクション: 別の項目で、テストの置き場に `.git` を置く直しをまとめて行うか決める。
+- `cli:.github/instructions/vitest.instructions.md` は、共通の準備が `SPECDOJO_REPO_` で始まる変数を除くとだけ書いている。変更の案: 「`SPECDOJO_` で始まる変数は `tests/setup/git-environment.ts` の `KEPT_SPECDOJO_VARIABLES` に挙げたもの以外をすべて除き、Git のグローバルの設定は空の一時ファイルへ向ける」に改める。
+- `_ASSUMPTION_:` PJR-YH30 で出た 2 回の警告は `sync-lock-batch` と `sync-worktree-root` のテストから出たと見ている。元の記録に警告の全文が無く、1 対 1 の対応は確かめられない。
+- 適用外の検証: `npm run validate:history-links`（project リポジトリの package.json に `validate:history-links` script が無い（Missing script））
 
 ## 4. 進め方
 
-再開の指示に従い、前の回で足した共通の準備での変数の除去を残した。そのうえで、記帳の経路を通るテストをコードから特定し、本物役のリポジトリが変わらないことを確かめる検査と、準備を外すと本物役に書くことを確かめる対照を足した。全件のテストと lint は executor では流さず、親の検証に任せた。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-2YG1` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                               | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | ----------------------------------------- | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-2YG1` | `cli`      | `feature/next-0230` | `feature/tests-isolate-from-real-project` | merged    | not applicable | `1e6c47443788e71f9035cead2ae5211f785934de` | 2026-12-28T18:02:27.735Z |
+| `prj-0001:PJR-2YG1` | `vscode`   | `develop`           | `feature/tests-isolate-from-real-project` | unchanged | not applicable | not applicable (no changes)                | 2026-12-28T18:02:27.735Z |
+
+<!-- markdownlint-enable MD013 -->

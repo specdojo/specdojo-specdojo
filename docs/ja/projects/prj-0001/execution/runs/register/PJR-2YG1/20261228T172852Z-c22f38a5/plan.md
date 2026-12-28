@@ -74,4 +74,13 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
   2. 触れようとしたら落ちる検査を足す。例えば、使い捨ての「本物役」のリポジトリを作ってそのカーソルの場所を変数に入れ、共通の準備を通した環境で記帳を流し、「本物役」のファイルが変わらないことを確かめる。共通の準備を外すと落ちることも確かめる。`SPECDOJO_` で始まるほかの変数（作業ツリーの場所・段の役割など）が同じように漏れないかも見て、要るものを除く。
   全件のテストと lint は親の検証で確かめるため、流さず、`validations` にも載せない。
 
+## 再開の指示（2026-12-28T17:53:26.524Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で 2 か所が落ちた。どちらも直す。
+  1. `cli:tests/repo/test-environment.integration.test.ts` の 2 件: `cli:tests/setup/git-environment.ts` が最上位で `afterAll` を呼ぶため、テストの集まりの外でこの準備を読み込む処理が「failed to find the current suite」で落ちる。片付けは `process.on("exit", ...)` など、テストの集まりに依らない形にする。このテストの期待は弱めない。
+  2. `cli:tests/src/exec/plans-generated-kata.test.ts` の「kind: work の成果物の rulebook-maintenance の解決は変わらない」: 規約の版のファイルが見つからない。参照の基準は、上へたどって最初に見つかるリポジトリで決まる。PJR-YH30 が `register-plan-escape` で直したのと同じ形（テストの置き場に目印が無い）なら、同じ直し方で、テストの置き場をリポジトリにする。今回の変更（`GIT_CONFIG_GLOBAL` や変数の除去）が原因なら、そちらを直す。
+  直した後、この 2 つのファイルと、変えたテストのファイルだけを流して通ることを確かめる。全件は親の検証で確かめる。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

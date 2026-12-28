@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qszq-read-only-parallel-test-race
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T07:17:53Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-28T15:18:32Z"
+  conclusion: 読み取り専用の 2 件の並行を確かめるテストを、固定の待ちから開始の待ち合わせに変えた。0.23.0 に入る。
   derived_from:
     - PJR-15MW
 ---

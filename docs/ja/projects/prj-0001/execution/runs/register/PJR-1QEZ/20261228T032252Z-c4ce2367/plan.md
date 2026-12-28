@@ -73,4 +73,14 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - オーケストレーターの指示。止まった理由の `cli:branches` は、オーケストレーターが run の間に cli のブランチを作ったためで、agent の変更ではない。前の作業の成果はそのまま作業ツリーに残っている。完了条件と今の変更が合っていることを確かめ、足りないものだけを足して終える。
 
+## 再開の指示（2026-12-28T03:58:31.786Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。親の検証で 3 件が失敗した。ここだけを直す。
+  (1) `cli:tests/src/register/batch.integration.test.ts` の「1 項目の YAML でも章と追記と異なる列値の複数行を 1 commit で更新する」: 期待が undefined の値に 1 が返る。コマンドが失敗している。標準エラーを見て、実装とテストのどちらが誤りかを確かめて直す。期待値だけを合わせて通さない。
+  (2) `cli:tests/src/register/section.test.ts`: 数が合わないときの文が `(got 2 --section and 1 values)` に変わった。前と同じ `got 2 --section and 1 --section-file` を含む文に戻す。`--append-file` などを混ぜたときの文は、それに合う形でよい。前からあるテストの期待値は変えない。
+  (3) `cli:tests/src/shared/command-shape.test.ts`: 足した `--complete-work` などをスナップショットへ反映する。足したもの以外の差分が出ないことを確かめる。
+  この 3 つのテストファイルだけを流して確かめる。個票の「作業内容」の表と「対応結果」がまだ空なら、完了条件に沿って書く。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

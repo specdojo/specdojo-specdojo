@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-28T02:02:04Z"
   due_on: null
+  completed_at: "2026-12-28T10:02:25Z"
+  conclusion: このリポジトリの specdojo を 0.22.2 へ上げ、承認済みの agent の許可の設定を取り込んだ。
   derived_from:
     - PJR-5TC5
   commit_type: chore

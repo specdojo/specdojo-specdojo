@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j834-integrate-source-hash-conflict
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T06:10:44Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T15:18:06Z"
+  conclusion: 翻訳元のハッシュだけの衝突を、両側の訳が原文に合っていたときだけ runner が計算し直して統合を続けるようにした。0.23.0 に入る。
 ---
 
 # PJR-J834 統合の前に、翻訳元のハッシュだけの衝突を runner が解く

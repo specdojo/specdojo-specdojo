@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T05:26:32Z"
   due_on: "2026-12-30"
-  block_reason: "executor rate limit reached; rate limit fallback: sonnet-executor -> opus-executor at 2026-12-28T13:42:22.683Z"
 ---
 
 # PJR-ESD2 登録簿の update の題名に、変えた章と欄の名前を入れる

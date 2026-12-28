@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xzmx-authoring-standards-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-28T06:15:14Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T07:32:32Z"
+  conclusion: 書き方の標準の見直しの指摘 14 件を直した。検査コマンドを利用者のリポジトリで動く形にし、共通の目印の意味を 1 か所にまとめ、通しの sample 17 件を rulebook から引けるようにした。0.23.0 に入る。
   derived_from:
     - PJR-AP37
 ---

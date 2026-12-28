@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: QA
   registered_at: "2026-12-28T16:45:14Z"
   due_on: "2026-12-31"
+  block_reason: "executor reported incomplete: 共通環境のカーソル変数と Git 設定を隔離したが、警告を出したテストの特定と実領域へのアクセスを拒む検査が未完了。"
   derived_from:
     - PJR-YH30
     - PJR-2R1E

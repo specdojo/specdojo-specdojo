@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xvjm-cbt-kata-pre-confirm-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:37:47Z"
   due_on: null
+  completed_at: "2026-12-28T01:29:22Z"
+  conclusion: 契約テストの型 3 種の、道具の読み方と合わない例と sample の抜けを直し、リンクの検査が例を読み違える点も直した。0.23.0 に入る
   derived_from:
     - PJR-RS77
   commit_type: fix

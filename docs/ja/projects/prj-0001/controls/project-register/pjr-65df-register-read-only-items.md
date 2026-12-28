@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-65df-register-read-only-items
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T00:34:02Z"
   due_on: null
+  completed_at: "2026-12-28T01:29:44Z"
+  conclusion: 調べるだけの項目を --read-only で宣言でき、並べて流せて、ほかのファイルを変えると統合の前に止まるようにした。0.23.0 に入る
   commit_type: feat
   commit_scope: exec
 ---

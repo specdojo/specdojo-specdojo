@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v3f0-kata-confirm-review-project-trace
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T23:59:04Z"
   due_on: null
+  completed_at: "2026-12-28T01:30:25Z"
+  conclusion: プロジェクトと追跡の型 8 種のうち、4 種は確定してよく、3 種は小さな直し、1 種は決定が要ることがわかった
   commit_type: docs
   commit_scope: kata
 ---

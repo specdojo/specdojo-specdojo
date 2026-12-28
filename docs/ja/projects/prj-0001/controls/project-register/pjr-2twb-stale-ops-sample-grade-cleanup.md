@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2twb-stale-ops-sample-grade-cleanup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-28T01:13:26Z"
   due_on: null
+  completed_at: "2026-12-28T02:50:38Z"
+  conclusion: 廃止した運用の sample 2 件の採点の記録とカタログの項目を片付け、不合格の型があるように見える状態を無くした
   derived_from:
     - PJR-1J4S
   commit_type: chore

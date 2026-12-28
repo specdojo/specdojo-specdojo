@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j54e-kata-confirm-command
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T00:34:24Z"
   due_on: null
+  completed_at: "2026-12-28T02:37:30Z"
+  conclusion: 人が確定した型をまとめて ready に上げ、確定した人・時刻・根拠を残す kata confirm を足した。0.23.0 に入る
   commit_type: feat
   commit_scope: kata
 ---

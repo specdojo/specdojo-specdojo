@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T12:02:46Z"
+  block_reason: "agent exited with non-zero code: agent-git-state-write: Git state changes detected; fields=global-config, cli:global-config, vscode:global-config; agent must leave commits and repository configuration…"
   derived_from:
     - PJR-MFZX
 ---

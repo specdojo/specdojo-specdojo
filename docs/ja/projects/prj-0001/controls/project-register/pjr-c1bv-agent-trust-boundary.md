@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-c1bv-agent-trust-boundary
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T12:52:39Z"
+  completed_at: "2026-12-28T17:49:47Z"
+  conclusion: 守りの受け持ちの分担・対応の基準・今の守りへの当てはめ・ガイドの差分の案を作った。採否は PJR-K34B で決める。
   derived_from:
     - PJR-WA2R
 ---

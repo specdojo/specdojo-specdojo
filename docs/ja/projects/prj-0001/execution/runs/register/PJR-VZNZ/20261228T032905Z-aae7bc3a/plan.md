@@ -99,4 +99,13 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
   (4) 対応結果の外部の URL は、`<https://...>` の形で書く（個票では Markdown リンクを使わない）。
   ほかの変更はそのままでよい。英語版の翻訳元のハッシュを更新し、変えたファイルに関わるテストだけを流す。
 
+## 再開の指示（2026-12-28T04:07:29.512Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。差分は読んで確かめた。設定と文書は変えなくてよい。
+  親の検証の失敗は 1 件だけである。`cli:tests/src/exec/agent-config-allow-commands.test.ts` の「keeps Copilot snippets, init defaults, and both guides on the same allowlist」が、ガイドの説明文にある書き方の例 `shell(...)` まで許可の一覧として数えている。
+  テストが読む範囲を、ガイドの copilot の設定例のコードブロックの `--allow-tool` の行だけに絞る。例の文を消したり、`...` だけを除く特別扱いを足したりしない。日本語と英語の両方で、一覧が 1 つも取れないときは失敗するようにする。
+  このテストファイルだけを流して確かめる。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

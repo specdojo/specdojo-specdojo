@@ -11,9 +11,6 @@ permission:
     {
       "*": deny,
       "git status*": allow,
-      "git diff*": allow,
-      "git log*": allow,
-      "git show*": allow,
       "npm run *": allow,
       "npm test*": allow,
       "npx prettier*": allow,

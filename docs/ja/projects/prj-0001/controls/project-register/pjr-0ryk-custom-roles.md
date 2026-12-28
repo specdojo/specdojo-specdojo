@@ -133,6 +133,17 @@ specdojo:
 - 名簿の `roles` は、claim の時に先頭のロールだけを照合する（今までと同じ）。名簿の読み込み時に全件を照合するかは別の項目で決める。
 - `status` が `ready` の日本語の rulebook（ロール定義 作成ルールなど）の本文を直した。確定のやり直しと採点が要るかは、オーケストレーターが決める。
 
+### オーケストレーターの確認（2026-12-28）
+
+使い捨てのリポジトリで、残っていた手順を流した。`SEC`（Security Engineer）を足した結果は次のとおり。
+
+- 足す前の `--owner sec` は、使える code と、`pm-roles.yaml` に足す案内を示して止まった。
+- 足した後は、`register add --owner SEC`、カタログの `done_criteria.roles`、`schedule strategy generate --default-owner SEC`、schedule の生成（12 タスク、担当はすべて `SEC`）、`exec scheduler --owner sec`、`exec validate`、`dashboard build` が通った。
+- `SCE` と書き間違えると、カタログ・strategy・`--owner` のどれでも止まった。
+- `Sec` は `SEC` と書くよう、同じ code の重複は 1 つにするよう、場所つきで示して止まった。
+- agent のタスクの plan に独自のロールの説明が載ることは、実物では見ていない（作った schedule が人のタスクだったため）。テストで確かめてある。
+- 文だけを直した確定済みの rulebook は、`status` を変えない。型の見直しで、まとめて読む。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:people-and-organization-definition-standard|人と組織の定義標準]]: code の形と独自のロールの正本。

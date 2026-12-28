@@ -71,4 +71,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T00:46:38.434Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの連絡。未着手の「確定の後でよいこと」の 3 点の中身は次のとおり。1: `part_of` の値の書き方が、`nfr-operations` の rulebook（配列）とほかの 7 種（`nfr-index` の 1 語）で違い、sample は 8 種とも配列である。rulebook を配列の書き方にそろえる。2: `nfr-integrity` の rulebook の 109 行の付近が、章を番号（6.3 の悪い例）で指している。章の名前で指すように直す。3: `nfr-maintainability` の rulebook の 78 行の付近だけが、導線の対象から `nfr-index` を外している。ほかの型にそろえる。英語版も合わせ、翻訳元のハッシュを更新する。済んだ D1 から D4 と F1 から F4 はそのままでよい。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

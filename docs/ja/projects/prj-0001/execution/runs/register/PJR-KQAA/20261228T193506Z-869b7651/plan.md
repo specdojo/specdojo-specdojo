@@ -74,4 +74,14 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
   このテストの題名と期待を、知らない欄も残して返す形に直す。中身の統合・記帳の連鎖・警告が 1 回だけ出ることの確かめは残す。
   直した後、このファイルと `change-scope.test.ts`、`worktree-ops-merge` と `event-merge` を通すテストを流す。全件のテストと lint は親の検証で確かめるため「適用外（親の検証で確かめる）」と報告する。
 
+## 再開の指示（2026-12-28T20:25:08.691Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で `tests/src/register/events-unknown-fields.test.ts` の「preserves unknown fields on both sides of a merge while returning only known changes」が落ちた。`unionRegisterEventLogs` の戻り値の `events` に知らない欄を残すように変えたためで、変えたこと自体は正しい（呼び出し元は `worktree-ops-merge.ts` だけ）。
+  このテストの題名と期待を、知らない欄も残して返す形に直す。中身の統合・記帳の連鎖・警告が 1 回だけ出ることの確かめは残す。
+  直した後、このファイルと `change-scope.test.ts`、`worktree-ops-merge` と `event-merge` を通すテストを流す。全件のテストと lint は親の検証で確かめるため「適用外（親の検証で確かめる）」と報告する。
+  
+  前の実行でテストの期待は直した。統合テストは sandbox で流せなかっただけなので、変えたテストに関わる統合テスト（worktree-ops の統合・change-scope）を流して結果を報告し、対応結果の記述と合わせて終える。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

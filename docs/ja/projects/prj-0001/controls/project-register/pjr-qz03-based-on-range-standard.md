@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T02:38:20Z"
   due_on: null
+  block_reason: "executor rate limit reached; rate limit fallback: agy-opus-executor -> carbon-executor at 2026-12-28T03:52:29.414Z"
   derived_from:
     - PJR-B1WJ
   commit_type: fix

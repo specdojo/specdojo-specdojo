@@ -68,4 +68,12 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T21:30:02.066Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 直しと説明は終わっている。設計は変えない。オーケストレーターが差分を読み、妥当なことを確かめた。
+  `npm run validate:history-links` は、このプロジェクトリポジトリの `package.json` に無いため「適用外」と報告する。全件のテストと lint は「適用外（親の検証で確かめる）」と報告する。
+  executor は、変えたテストのファイルと型検査だけを流して結果を報告する。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

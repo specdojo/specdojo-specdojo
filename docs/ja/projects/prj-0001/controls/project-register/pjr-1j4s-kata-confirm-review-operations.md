@@ -30,7 +30,7 @@ specdojo:
 - 対象の型: `opd-index`・`opd`・`opr-index`・`opr`・`cop-index`・`cop`・`otp-index`・`otp`
 - 1 つの型は、specdojo-cli の日本語の型のフォルダにある rulebook・recipe・sample・template の、ある物の組とする
 - 型の決まりの正本: [[specdojo:rulebook-authoring-standard]]・[[specdojo:sample-authoring-standard]]・[[specdojo:template-authoring-standard]]・[[specdojo:kata-guide]]
-- 前の採点の結果: project の実行記録の `grade/results/cli` のフォルダ。読むだけで、変えない
+- 前の採点の結果: project の実行記録にある、cli の採点の結果のフォルダ。読むだけで、変えない
 - 採点では、`opd` の sample が fail（37 点）、`opr` の sample が needs-work（92 点）である。原因を確かめ、直し方の案を出す
 
 ## 3. 完了条件

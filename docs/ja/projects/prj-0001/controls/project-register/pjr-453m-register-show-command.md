@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-453m-register-show-command
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:34:47Z"
   due_on: null
+  completed_at: "2026-12-28T03:17:35Z"
+  conclusion: 項目 1 件の最新の個票と、対応する commit をまとめて見せる register show を足した。0.23.0 に入る
   commit_type: feat
   commit_scope: register
 ---

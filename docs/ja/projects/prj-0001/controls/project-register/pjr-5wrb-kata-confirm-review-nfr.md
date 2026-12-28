@@ -29,9 +29,9 @@ specdojo:
 - 目的: indie が型を確定（`ready`）するかを決めるための、最後の読み込みである。型の採点（grade）は合格済みで、採点の繰り返しは求めない
 - 進め方（indie の案、2026-12-28）: Fable で review し、問題がなければ確定していく。`ready` にするのは indie の判断の後で、この項目では行わない
 - 対象の型: `nfr-index`・`nfr-availability`・`nfr-integrity`・`nfr-maintainability`・`nfr-operations`・`nfr-performance`・`nfr-reliability`・`nfr-security-safety`・`nfr-usability`
-- 1 つの型は、`cli:docs/ja/specdojo/` の下の rulebook・recipe・sample・template の、ある物の組とする
+- 1 つの型は、specdojo-cli の日本語の型のフォルダにある rulebook・recipe・sample・template の、ある物の組とする
 - 型の決まりの正本: [[specdojo:rulebook-authoring-standard]]・[[specdojo:sample-authoring-standard]]・[[specdojo:template-authoring-standard]]・[[specdojo:kata-guide]]
-- 前の採点の結果: project の `docs/ja/projects/prj-0001/execution/grade/results/cli/`
+- 前の採点の結果: project の実行記録の `grade/results/cli` のフォルダ。読むだけで、変えない
 
 ## 3. 完了条件
 
@@ -55,7 +55,7 @@ specdojo:
 
 | No  | 作業                                   | 担当 | 状態 | メモ |
 | --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | open | -    |
+| 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | done | -    |
 | 2   | 直してテストを足す                     | DEV  | open | -    |
 | 3   | 対応結果にまとめる                     | DEV  | open | -    |
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kwe8-grade-prune-stale-records
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T02:51:00Z"
   due_on: null
+  completed_at: "2026-12-28T17:34:47Z"
+  conclusion: 対象の文書が無い、または廃止された採点の記録を一覧し、--yes で消せる grade prune を足した。0.23.0 に入る。prj-0001 の 101 件はまだ消していない。
   derived_from:
     - PJR-2TWB
   commit_type: feat

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wvde-kata-confirm-review-interface-design
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-27T23:58:18Z"
   due_on: null
+  completed_at: "2026-12-28T01:07:17Z"
+  conclusion: 画面・連携・設計の型 8 種のうち、5 種は確定してよく、2 種は小さな直し、1 種は決定が要ることがわかった
   commit_type: docs
   commit_scope: kata
 ---

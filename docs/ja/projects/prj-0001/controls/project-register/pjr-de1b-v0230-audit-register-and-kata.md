@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-de1b-v0230-audit-register-and-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T12:12:34Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T15:18:57Z"
+  conclusion: 登録簿・型・そのほかのコマンドの監査を終えた。公開を止める指摘は無い。移行の注意 5 件と、読み取り専用の記帳を古い版が読めない点を次の項目で扱う。
   derived_from:
     - PJR-YWP2
 ---

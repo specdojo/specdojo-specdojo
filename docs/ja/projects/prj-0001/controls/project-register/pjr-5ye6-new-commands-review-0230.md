@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5ye6-new-commands-review-0230
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:08:53Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T05:57:05Z"
+  conclusion: 0.23.0 の新しいコマンドを点検した。公開の前に直すのは、英語の型を確定できないことと、一括の更新の行番号のキーの読まれ方で、別の項目で直す。
 ---
 
 # PJR-5YE6 0.23.0 に入れた新しいコマンドを、Fable で使う目と壊す目から確かめる

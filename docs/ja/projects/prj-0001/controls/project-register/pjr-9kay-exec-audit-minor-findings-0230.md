@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9kay-exec-audit-minor-findings-0230
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T17:36:30Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-28T19:08:33Z"
+  conclusion: 0.23.0 の監査の低い指摘 4 件（列の状態・git integrate の統合先・調べるだけの項目の指示・並列の列の待ち方の説明）を直した。0.23.0 に入る。
   derived_from:
     - PJR-KCT1
 ---

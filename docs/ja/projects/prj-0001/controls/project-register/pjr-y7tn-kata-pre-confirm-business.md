@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-y7tn-kata-pre-confirm-business
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T10:04:22Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T10:35:54Z"
+  conclusion: 業務・データ・画面の型 9 種を読み、確定してよい 3 種、直してから確定 3 種、利用者が決める 3 種に分けた。
   derived_from:
     - PJR-SQNJ
 ---

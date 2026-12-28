@@ -84,4 +84,11 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - オーケストレーターの指示。残っていた模擬 `gh` の子プロセスでの確認は、オーケストレーターが sandbox の外で行い、成功した。101 件・200 件は全部を読んで終了コード 0、250 件で 250 番目が失敗なら 1、`total_count` より少ない件数しか返らないときは取りこぼしとして 1 で止まった。実物の GitHub（`gh` 2.46.0）でも、成功と失敗の commit で動いた。
   実装・テスト・文書は変えなくてよい。同じ確認を自分で流さない。個票の「対応結果」にこの確認を 2 行ほどで足し、古い記述（`--slurp`、模擬の確認が未完了、実 GitHub での読み取りが未確認）が残っていれば直す。作業内容の 4 行目は、オーケストレーターの確認で done にする。そのうえで完了として報告する。`validations` には何も載せない。
 
+## 再開の指示（2026-12-28T04:21:48.991Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターの指示。前の再開は、報告が計画の対象を全部挙げていなかったために止まった。成果はそろっている。変更はもうしなくてよい。
+  作業ツリーの変更を読んで、報告の対象の欄に、計画の対象のファイルを 1 つ残らず挙げる。この再開で変えなかったものは「変更なし（前の段で済み）」として挙げる。少なくとも、個票 `pjr-3cqy-guarded-push-wait-checks.md`、`cli:` の `docs/ja` と `docs/en` の `command-reference-orchestrator.md`、`docs/ja/product/020-external-interface-specs/ifx-cmd-github-cli.yaml`、`src/git/github-checks.ts`、`tests/src/git/github-checks.test.ts` が入る。そのうえで完了として報告する。`validations` には何も載せない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

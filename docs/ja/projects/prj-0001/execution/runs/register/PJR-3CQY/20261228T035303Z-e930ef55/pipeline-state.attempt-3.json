@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-3CQY",
+  "run_id": "PJR-3CQY-20261228T035303Z-e930ef55",
+  "updated_at": "2026-12-28T04:15:19.605Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "luna-executor",
+      "attempts": 1,
+      "started_at": "2026-12-28T04:13:43.765Z",
+      "completed_at": "2026-12-28T04:15:19.605Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3CQY/20261228T035303Z-e930ef55/evidence.json"
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "luna-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3CQY/20261228T035303Z-e930ef55/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3CQY/20261228T035303Z-e930ef55/result.md"
+  },
+  "integration_branches": {
+    "cli": "feature/next-0230"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-28T04:05:51.038Z",
+      "notes": [
+        "オーケストレーターの指示。今の実装は、実物の `gh` 2.46.0 と GitHub で動くことを、オーケストレーターが確かめた（成功した commit と失敗した commit の 2 つ。失敗したジョブ・段・ログの要点も出た）。`src/git/github-checks.ts` の動きは変えなくてよい。\n未完了とした模擬 `gh` の実動確認の応答形式エラーは、模擬の側が `page` ごとの形（1 ページ分のオブジェクトか配列）を返していないためと見られる。模擬を実物の形に直して確かめる。\n次の 2 点だけ、テストを直す。\n(1) `cli:tests/src/git/github-checks.test.ts` の模擬は、`--slurp` 用の外側の配列を `parsed[0]` で外している。各テストの応答を 1 ページ分の形で書き、この変換をなくす。\n(2) 前にあった、同じ context の状態が複数あるとき（大文字と小文字の違いを含む）に新しい方を採る確認が消えている。戻す。\n終わったら、個票の「作業内容」の表と「対応結果」を今の内容に合わせ、`validations` に自分で流せない検査を載せない。"
+      ]
+    },
+    {
+      "at": "2026-12-28T04:13:43.497Z",
+      "notes": [
+        "オーケストレーターの指示。残っていた模擬 `gh` の子プロセスでの確認は、オーケストレーターが sandbox の外で行い、成功した。101 件・200 件は全部を読んで終了コード 0、250 件で 250 番目が失敗なら 1、`total_count` より少ない件数しか返らないときは取りこぼしとして 1 で止まった。実物の GitHub（`gh` 2.46.0）でも、成功と失敗の commit で動いた。\n実装・テスト・文書は変えなくてよい。同じ確認を自分で流さない。個票の「対応結果」にこの確認を 2 行ほどで足し、古い記述（`--slurp`、模擬の確認が未完了、実 GitHub での読み取りが未確認）が残っていれば直す。作業内容の 4 行目は、オーケストレーターの確認で done にする。そのうえで完了として報告する。`validations` には何も載せない。"
+      ]
+    }
+  ]
+}

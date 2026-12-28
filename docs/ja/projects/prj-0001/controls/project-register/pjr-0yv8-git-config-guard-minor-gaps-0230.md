@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T21:07:14Z"
   due_on: "2027-01-05"
-  block_reason: "executor validation failed or not run: npm run validate:history-links"
   derived_from:
     - PJR-NCNG
 ---
@@ -43,14 +42,47 @@ Windows のホームの決め方、統合先で消した知らない欄、in-pla
 
 ## 4. 作業内容
 
-| No  | 作業                           | 担当 | 状態 | メモ |
-| --- | ------------------------------ | ---- | ---- | ---- |
-| 1   | 4 件を直し、テストと説明を足す | DEV  | open | -    |
+| No  | 作業                           | 担当 | 状態 | メモ                                                  |
+| --- | ------------------------------ | ---- | ---- | ----------------------------------------------------- |
+| 1   | 4 件を直し、テストと説明を足す | DEV  | done | A〜C は直し、D は再開が通ることを確かめて案内を補った |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- A: `HOME` の無い Windows のホームを、Git for Windows と同じ順で決めるようにした（`src/shared/git-home.ts`）。`HOMEDRIVE` と `HOMEPATH` をつないだパスが System32 でなく、実在するフォルダならそれを使い、だめなら `USERPROFILE` を使う。
+  - 根拠（ソース）: `compat/mingw.c` の `setup_windows_environment()` <https://raw.githubusercontent.com/git-for-windows/git/main/compat/mingw.c>
+  - 根拠（公式の文書）: `HOME` の項 <https://git-scm.com/docs/git>
+- B: 個票をイベントから組み直すとき、統合先の個票に欄が無く、その欄の最後の記帳が空（`-`・`_TODO_` を含む）なら、作業側の個票からも消すようにした（`src/register/event-merge.ts`）。作業側が後で値を入れた欄は残す。
+- C: 続け方を run の形で分けた。worktree の run は `--worktree --resume`、in-place の run は `--in-place` で最初から流し直すコマンドを、指定した実行者と `--register-commit` を付けて出す。in-place では、作業ツリーに残る agent の変更と個票の編集の扱いも続けて出す。
+- D: `sync` が無効な worktree の run を設定の変化で止め、人が記録を commit した後、出力された続け方のコマンドで `review` まで進むことを、使い捨てのリポジトリで確かめた。再開の動きの直しは要らなかった。案内には commit してから次を流す順を書いた。
+  - agent が個票も編集していた場合も `review` まで進み、編集は残った。
+  - in-place で `sync` が有効、かつ個票の編集が残っている場合は、流し直しが未記録の変更で止まった。編集を `register update` で記録し、個票を戻してから流し直す手順を案内とガイドに足し、その手順で `review` まで進むことを確かめた。
+
+### 5.2. 成果物
+
+- 実装: `src/shared/git-home.ts`、`src/exec/agent-git-state.ts`、`src/register/event-merge.ts`、`src/exec/run/` の `refused-git.ts`・`register-core.ts`・`register-state.ts`、`src/exec/messages/` の `ja.ts`・`en.ts`
+- テスト: `git-home.test.ts`、`agent-env-and-shared-config.integration.test.ts`、`events-unknown-fields.test.ts`、`register-config-block-record.integration.test.ts`
+- 説明（日英）: `exec-operation-guide.md`、`exec-config-guide.md`、`command-reference-register.md`。英語版の翻訳元のハッシュも合わせた。
+
+### 5.3. 確かめたこと
+
+- A〜D は、`tmp/` に置いた使い捨ての再現で確かめた。A は、実行環境の種類を Windows に差し替えた Linux で見た。
+- 変えたテストの 4 ファイルと cli の型検査は、再開後の executor が流して合格した。全件のテストと lint は、親の検証で確かめる。
+- `npm run validate:history-links` は、このリポジトリの `package.json` に無いため適用外である。
+
+### 5.4. CHANGELOG に書く事項
+
+- 修正: `HOME` の無い Windows で、`HOMEDRIVE` と `HOMEPATH` の指すフォルダの `.gitconfig` の変化を見落としていたのを直した。
+- 修正: 統合先で消した知らない欄が、個票の競合した統合で古い値のまま残っていたのを直した。
+- 修正: 設定の変化で止まった in-place の登録簿の run に、worktree の run の続け方を出していたのを直した。
+- 変更: 記録を commit していないときの案内に、記録を commit してから再開する順を書いた。
+
+### 5.5. 残課題
+
+- Windows の実機では確かめていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-ncng-release-0224-second-review]]: 指摘の元
+- [[specdojo:exec-operation-guide]]、[[specdojo:exec-config-guide]]、[[specdojo:command-reference-register]]: 直した説明

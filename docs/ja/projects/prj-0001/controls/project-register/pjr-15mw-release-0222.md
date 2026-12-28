@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-28T04:34:13Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T06:38:01Z"
+  conclusion: 0.22.2 を npm に公開した。守りの強化と、0.22.1 までの不具合の修正を含む。
 ---
 
 # PJR-15MW 0.22.2 を公開する

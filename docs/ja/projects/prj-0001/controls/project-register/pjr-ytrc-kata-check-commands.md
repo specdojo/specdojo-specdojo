@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ytrc-kata-check-commands
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: ARC
   registered_at: "2026-12-28T07:31:55Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T11:18:33Z"
+  conclusion: 型が挙げる検査コマンドを、利用者のリポジトリで動く npx のコマンドと、ドキュメントメタ情報標準のバリデーションへの参照に直した。0.23.0 に入る。
   derived_from:
     - PJR-XZMX
 ---

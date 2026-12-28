@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ncng-release-0224-second-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-28T20:47:29Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T21:06:57Z"
+  conclusion: 0.22.4 の直しの再確認で、公開を止める指摘は無かった。次の版でよい指摘 4 件は 0.23.0 で直す。
   derived_from:
     - PJR-H6XH
     - PJR-VFCR

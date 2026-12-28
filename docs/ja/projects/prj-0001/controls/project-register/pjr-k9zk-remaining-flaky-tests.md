@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-k9zk-remaining-flaky-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: QA
   registered_at: "2026-12-28T19:09:19Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-28T19:32:53Z"
+  conclusion: 目印の無い置き場で plan を読み戻すテストに目印を置き、30 秒を個別に書いた統合テスト 5 件を共通の 90 秒に合わせた。0.23.0 に入る。
   derived_from:
     - PJR-2YG1
     - PJR-YH30

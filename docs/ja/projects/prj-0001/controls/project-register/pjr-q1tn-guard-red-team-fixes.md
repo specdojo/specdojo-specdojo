@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:26:05Z"
   due_on: "2026-12-30"
+  block_reason: "executor reported incomplete: 指摘 10 件のうち 6 件を直してテストを足し、4 件は理由・移行の注意の文・0.23.0 の案を個票に残した。ガイド（日本語・英語）と個票も更新済み。残りは再現用テストのファイル `cli:tests/src/exec/q1tn-repro.integration.test.ts` の削除だけで、executor の許可では `rm`…"
   derived_from:
     - PJR-WA2R
   depends_on:

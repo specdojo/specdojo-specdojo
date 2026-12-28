@@ -45,6 +45,8 @@ specdojo:
 - `CHANGELOG.md`・保護された設定・文書の `status` は変えない。対応結果に「CHANGELOG に書く事項」の小節を作り、区分と文案を書く。
 - 全件のテストと lint は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せない。
 
+- `exec run --resume` が、止まった run に記録された統合先（`pipeline-state.json` の `integration_branches`）を既定で使う。違う統合先を渡したときは、始める前に両方の名前を示して止まる（2026-12-28 に PJR-VZNZ の再開で、違う統合先を渡しても始まった）
+
 ## 4. 作業内容
 
 | No  | 作業                                   | 担当 | 状態 | メモ |

@@ -66,4 +66,13 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-28T17:23:50.962Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが、この作業ツリーの開発版で `grade prune --project prj-0001 --dry-run` を流した。記録は消していない。結果は次のとおり。個票の「残課題: prj-0001 の `--dry-run`」を、この結果に書き換え、作業内容の 4 行目を done にする。ほかは変えない。
+  - 終了コード 0。「消せる記録 101 件、残す記録 0 件」。PJR-2TWB の 101 件と同じ件数である。
+  - 内訳: 廃止（`deprecated`）82 件、文書が無い（`missing`）19 件。廃止のうち 7 件は、対象のパスに `trash` を含む。
+  - `missing` には、`docs/ja/specdojo/rulebooks/` の頃の場所を指す `pipeline/` の途中の状態（`cdfd-rulebook` など）が含まれる。同じ名前の型は `cli` にあるが、途中の状態は文書の ID を持たないため、場所だけで判断している。`moved` として残る記録は無かった。消してよいかの判断は、一覧を見る人に任せる。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

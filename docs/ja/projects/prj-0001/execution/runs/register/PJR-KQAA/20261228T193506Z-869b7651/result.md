@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-KQAA/20261228T193506Z-869b7651/plan.md
   started_at: "2026-12-28T19:35:20.778Z"
-  completed_at: "2026-12-28T19:44:46.905Z"
+  completed_at: "2026-12-28T20:19:02.382Z"
   agent: terra-executor
-  block_reason: "parent validation failed: cli:test-unit"
+  block_reason: "executor reported incomplete: 未知の欄を返す仕様にテストの期待値を合わせ、関連単体テスト165件が成功した。統合テストはサンドボックスでGit起動が拒否されたため未完了。"
 ---
 
 # Edit Result

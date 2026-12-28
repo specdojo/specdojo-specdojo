@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:07:04Z"
   due_on: "2026-12-29"
-  block_reason: "executor reported incomplete: 守りの現在のソースと配布する許可の設定を読み、指摘 11 件（すべて次の版で直すか直さなくてよい）と問題が無かった観点を個票に書いた。読んだ範囲では公開を止めるべき問題は見つかっていない。ただし、タグ v0.22.1 との差分は executor の環境で Git の履歴を読めず未読で、使い捨てのリポジトリでの再現も許可が通らず行えていな…"
 ---
 
 # PJR-WA2R 0.22.2 で足した守りを、公開の前に Fable で攻めて確かめる

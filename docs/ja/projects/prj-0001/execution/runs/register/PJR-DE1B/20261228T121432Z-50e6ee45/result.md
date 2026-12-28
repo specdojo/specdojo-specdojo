@@ -4,26 +4,20 @@ specdojo:
   type: exec-result
   task_id: PJR-DE1B
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-DE1B/20261228T121432Z-50e6ee45/plan.md
   started_at: "2026-12-28T12:14:49.163Z"
-  completed_at: "2026-12-28T13:08:07.951Z"
+  completed_at: "2026-12-28T13:44:11.516Z"
   agent: fable-executor
-  block_reason: "agent exited with non-zero code: parent validation failed: cli:test-integration"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- specdojo-cli の `v0.22.3` から `feature/next-0230`（先端 `88d846cb`）までの差分のうち、対象の本体コードを読んで監査した。
-- 指摘は5件（中1件、低4件）で、公開を止める重さのものは無い。
-- 利用者が何もしなくても変わる動きは8件あり、うち5件は変更履歴の「移行の注意」に要る。
-- 指摘、変わる動き、読まなかった範囲は、個票の対応結果に記載した。
-- コードは変更していない。executor はテストもコマンドも実行せず、個票に `npx prettier --write` だけをかけた。
-- 親の検証では `cli` の `npm run test:integration` が失敗した（全件実行、exit 1）。ほかの親の検証は通った。
+- specdojo-cli の v0.22.3..feature/next-0230（先端 88d846cb）のうち、対象の本体のコードを読み、指摘 5 件（中 1・低 4）、利用者が何もしなくても変わる動き 8 件（移行の注意に要るもの 5 件）、読まなかった範囲を個票の対応結果に書いた。公開を止める重さの指摘は無い。コードは変えておらず、変えたのは個票 docs/ja/projects/prj-0001/controls/project-register/pjr-de1b-v0230-audit-register-and-kata.md だけ。テストもコマンドも実行していない。完了条件に従い検査は流さず、整形の npx prettier --write だけを個票にかけた。
 
 ## 2. 変更ファイル
 
@@ -31,7 +25,6 @@ specdojo:
 
 ## 3. 申し送り
 
-- `cli` の `npm run test:integration` の失敗出力の抜粋には `tests/src/exec/register-read-only.integration.test.ts` が現れている。出力は途中で省略されており、失敗の原因は evidence からは分からない。詳細は run の `parent-validation-attempt-2-cli_test-integration.log` を確認する。
 - 指摘 1（中）: `--read-only` を記帳した登録簿は、event の `field: read_only` のために 0.22.x の CLI で読めなくなる。変更履歴の「移行の注意」に書くだけにするか、知らない field を無視する読み方へ変えるかの判断が要る。
 - 「移行の注意」に要る 5 件（採点の鮮度の扱い、`kata` の誤りの出力先、`register add` の topic の扱い、`catalog validate` の `pm-roles.yaml` の検査、`--read-only` と古い版）が、今の 0.23.0 の変更履歴に書いてあるかは確かめていない。
 - 指摘 2（低）: 起票のときの読めない名前の検査は仮の ID `PJR-0000` で調べるため、採番された ID が拒否の規則に当たっても気付かない。既定の設定にそのような規則があるかと、`exec run` の起動前の検査は確かめていない。
@@ -41,4 +34,21 @@ specdojo:
 
 ## 4. 進め方
 
-監査のみのタスクとして、`v0.22.3` から `feature/next-0230` までの差分のうち対象範囲の本体コードを読み、指摘と移行の注意に要る動きを個票の対応結果にまとめた。コードの修正はしていない。`tests/` の本文など、読まなかった範囲は申し送りに明記されている。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-DE1B` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                             | state     | PR             | commit snapshot             | recorded at              |
+| ------------------- | ---------- | ------------------- | --------------------------------------- | --------- | -------------- | --------------------------- | ------------------------ |
+| `prj-0001:PJR-DE1B` | `cli`      | `feature/next-0230` | `feature/v0230-audit-register-and-kata` | unchanged | not applicable | not applicable (no changes) | 2026-12-28T13:44:41.154Z |
+| `prj-0001:PJR-DE1B` | `vscode`   | `develop`           | `feature/v0230-audit-register-and-kata` | unchanged | not applicable | not applicable (no changes) | 2026-12-28T13:44:41.154Z |
+
+<!-- markdownlint-enable MD013 -->

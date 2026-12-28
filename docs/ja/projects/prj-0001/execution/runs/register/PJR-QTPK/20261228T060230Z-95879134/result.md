@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-QTPK/20261228T060230Z-95879134/plan.md
   started_at: "2026-12-28T06:04:52.497Z"
-  completed_at: "2026-12-28T06:27:28.156Z"
+  completed_at: "2026-12-28T07:15:35.942Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:lint-ts, cli:test-unit"
+  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> fable-executor at 2026-12-28T07:14:37.281Z"
 ---
 
 # Edit Result

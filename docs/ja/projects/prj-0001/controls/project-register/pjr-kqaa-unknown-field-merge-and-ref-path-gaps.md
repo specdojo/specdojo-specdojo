@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kqaa-unknown-field-merge-and-ref-path-gaps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T19:33:14Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T20:31:38Z"
+  conclusion: 個票が競合した統合の後も知らない欄の値を個票に残し、実在するパスを枝の名前と読まないようにした。0.22.4 に入れた。
   derived_from:
     - PJR-H6XH
     - PJR-A0HR

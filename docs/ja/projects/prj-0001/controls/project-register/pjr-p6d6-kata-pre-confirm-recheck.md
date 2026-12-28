@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-p6d6-kata-pre-confirm-recheck
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T10:04:41Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T11:21:21Z"
+  conclusion: 前に見直した型 18 種の直しを確かめ、18 種とも確定してよいと判定した。確定は利用者の承認を待つ。
   derived_from:
     - PJR-BDKR
 ---

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-4s1a-standards-open-decisions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-28T06:00:19Z"
+  completed_at: "2026-12-28T06:27:01Z"
+  conclusion: 独自のロールを足せるようにする。単独運用の昇格は条件つきで認め、非推奨の標準は確定の対象から外し、章の名前は問わず、表の前の 1 文は 2 種類の表に絞る。
   derived_from:
     - PJR-3RD4
 ---

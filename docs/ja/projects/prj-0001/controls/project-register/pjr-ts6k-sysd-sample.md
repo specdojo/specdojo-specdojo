@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ts6k-sysd-sample
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T01:40:42Z"
   due_on: null
+  completed_at: "2026-12-28T17:22:36Z"
+  conclusion: 個別のシステム設計の見本を、共通設計と子設計の 2 本で日英に足した。0.23.0 に入る。採点と確定は残る。
   derived_from:
     - PJR-V3F0
   commit_type: feat

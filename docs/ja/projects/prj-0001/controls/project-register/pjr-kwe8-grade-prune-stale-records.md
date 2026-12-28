@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T02:51:00Z"
   due_on: null
-  block_reason: "executor reported incomplete: `grade prune`、`catalog validate` の廃止文書の警告、テスト、日英のリファレンス、個票を更新した。prj-0001 への `grade prune --dry-run` は、開発版の CLI の起動が権限で拒否されたため未実施。確認済み: 新しい `prune.integration.test.ts`（8 件…"
   derived_from:
     - PJR-2TWB
   commit_type: feat

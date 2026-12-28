@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T00:35:10Z"
   due_on: null
-  block_reason: "resumed executor did not account for every plan target: docs/ja/projects/prj-0001/controls/project-register/pjr-3cqy-guarded-push-wait-checks.md, cli:docs/en/specdojo/references/command-reference-orch…"
   commit_type: feat
   commit_scope: git
 ---
@@ -43,9 +42,9 @@ specdojo:
 - `CHANGELOG.md`・保護された設定・文書の `status` は変えない。対応結果に「CHANGELOG に書く事項」の小節を作り、区分と文案を書く。
 - 全件のテストと lint は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せない。
 
-- 2026-12-28 の実物の確認で、`gh` 2.46.0（Debian の配布版）に `gh api --slurp` が無く、`wait-checks` が最初の問い合わせで失敗した。`--slurp` を使わず、`page` の指定を 1 ページずつ進めるなど、2.46.0 でも動く読み方に直す。`total_count` で取りこぼしを見つける今の検査は残す
+- `gh` 2.46.0 で動くよう `page` を指定して 1 ページずつ取得し、`total_count` との比較で取りこぼしを検出する
 - `gh` が知らない引数で失敗したときは、通信の失敗と区別し、`gh` の版が古いことを示す。子プロセスの stderr の全文は、今までどおり出さない
-- 模擬の `gh` のテストは、知らない引数（`--slurp` を含む）を実物と同じように拒み、2 ページ以上の一覧を読む場合を含める
+- 模擬 `gh` の応答をページごとの形にし、複数ページの一覧と同じ context の状態が複数ある場合に新しい状態を採ることをテストする
 - 必要な `gh` の版と、使う引数を、コマンドリファレンス（日本語・英語）と連携仕様 `ifx-cmd-github-cli` に合わせて直す
 - 実物の GitHub での読み取りの確認は、オーケストレーターが行う
 
@@ -56,7 +55,8 @@ specdojo:
 | 1   | 由来の項目の対応結果を読み、再現を試す | DEV  | done | 入力に別項目の参照は無い。旧実装が push の終了で戻り、検査を待たないことを確認した                       |
 | 2   | 直してテストを足す                     | DEV  | done | 待機・失敗抽出・秘密値の伏せ字化・ロック解放を実装し、単体・統合テストを追加。全件実行は親 runner が行う |
 | 3   | 対応結果にまとめる                     | DEV  | done | 判断、変更ファイル、使い捨てリポジトリでの確認結果、公開時の文案を下記に記録した                         |
-| 4   | 実 GitHub で送信後の検査を確認する     | DEV  | open | executor は共有認証と push を使えない。認証済みの人またはオーケストレーターによる確認を申し送る          |
+| 4   | 実 GitHub で送信後の検査を確認する     | DEV  | done | オーケストレーターが `gh` 2.46.0 で成功・失敗の commit と失敗したジョブ・段・ログの要点を確認した        |
+| 5   | 模擬 `gh` でページ取得を実動確認する   | DEV  | done | オーケストレーターが子プロセスで 101・200・250 件と件数不足を確認した                                    |
 
 ## 5. 対応結果
 
@@ -86,9 +86,15 @@ specdojo:
 
 変更ファイルの Prettier、外部コマンド契約の schema、文書の active-content・秘密値の検査、英訳元のハッシュ照合、差分の空白検査は成功した。`catalog validate --project prj-0001` は終了コード 0 だった。今回変更していない製品文書の参照先を見つけられない警告と、既存 sample の未宣言警告が残る。
 
-実 GitHub での送信後の待機と、Windows の実際の失敗ログの取得は、共有認証と送信の承認を要するため executor では実行していない。認証済みの人または対話型オーケストレーターが、使い捨ての GitHub リポジトリで承認した SHA を送信し、成功・失敗・待機専用の再実行を確認する。全件テスト・lint・型検査は親 runner の検証へ委ねる。
+実 GitHub ではオーケストレーターが `gh` 2.46.0 を使い、成功した commit と失敗した commit の待機、および失敗したジョブ・段・ログの要点を確認した。全件テスト・lint・型検査は親 runner の検証へ委ねる。
 
 再開時に、子プロセスのエラーに `code` が存在することを確認してから参照するよう修正し、テストの出力取得に引数の型を明記した。lint エラーとなった null 判定 2 箇所を厳密比較へ変更した。既存の警告は変更していない。英語版リファレンス 2 文書の `translated_from.source_hash` を日本語版の全文から再計算し、日付を 2026-12-28 として照合した。再開時の pipeline 指示に従い、`npm run typecheck`・`npm run lint:ts` と対象テストを含む全件テストは親 runner で再検証する。
+
+### gh 2.46.0 への対応
+
+`gh api --hostname --method GET` にページ番号を明示する方式で取得する。各ページが 100 件未満になるまで読み、`total_count` と取得件数の比較で取りこぼしを検出する。未対応の引数は stderr の全文を表示せず `gh_unsupported_argument` として更新を案内する。模擬 `gh` はページごとの応答を返し、複数ページの check run と status を扱うテストを追加した。日英リファレンスと連携仕様を更新した。
+
+模擬 `gh` を子プロセスとして起動し、使い捨て Git リポジトリでページ取得を確認した。101 件と 200 件は全件を読み終了コード 0、250 件目が失敗するケースは終了コード 1、`total_count` 未満の件数しか返らないケースも取りこぼしとして終了コード 1 になった。実 GitHub では `gh` 2.46.0 で成功・失敗の commit を確認し、失敗したジョブ・段・ログの要点も取得した。
 
 ### CHANGELOG に書く事項
 

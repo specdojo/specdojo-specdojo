@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-q1tn-guard-red-team-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:26:05Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T10:34:49Z"
+  conclusion: Fable の点検で見つかった守りの穴 10 件のうち、6 件を直した。共有の Git の設定、直接の依存の package の中身、lefthook の script、作業ツリーの .git の削除、.env の危ない名前、配布する設定の .git への編集である。4 件は理由と案を残した。hotfix/0.22.3 に入れた。
   derived_from:
     - PJR-WA2R
   depends_on:

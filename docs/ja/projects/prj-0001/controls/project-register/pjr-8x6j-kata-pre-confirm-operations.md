@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8x6j-kata-pre-confirm-operations
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T10:04:35Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-28T11:33:32Z"
+  conclusion: 運用の型 8 種を読み、直してから確定 3 種、利用者が決める 5 種に分けた。直しは 7 件、決めることは 3 件。
   derived_from:
     - PJR-HMPA
 ---

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -37,14 +37,32 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                               | 担当 | 状態 | メモ                               |
+| --- | -------------------------------------------------- | ---- | ---- | ---------------------------------- |
+| 1   | 偽の agent がもう 1 件の開始を待ち合わせる形に直す | DEV  | done | 上限は 90 秒                       |
+| 2   | 製品の側を順に流すよう変え、テストが落ちるかを見る | DEV  | done | 落ちた。製品のコードは元に戻した   |
+| 3   | 同じ作りのテストがほかに無いかを調べる             | DEV  | done | 3 件あった。直すかは判断を申し送る |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+変えたファイルは `cli:tests/src/exec/register-read-only.integration.test.ts` だけである。
+
+- **待ち合わせ**: 読み取り専用の 2 件の偽の agent は、固定の 3 秒待ちをやめ、もう 1 件の start が記録に出るまで待つ。90 秒待っても来なければ `alone` を記録して先へ進み、テストは「the other item did not start within 90s, so the two did not run side by side」と記録の中身を出して落ちる
+- **宣言しない 2 件のテスト**: 確かめる内容と 3 秒待ちは変えていない。重なったときに記録へ出すための待ちであり、待ち合わせにすると順に動くときに必ず上限まで待つため
+- **確かめ**: 直した後、2 件のテストは通った（全体で 23 秒）。`cli:src/exec/run/change-scope.ts` の `scopeOverlap` を、読み取り専用でも重なりありと返すよう一時的に変えると、`PJR-CC22 alone` を理由に落ちた（103 秒）。負荷をかけた状態での実行は試していない
+
+同じ作り（別のプロセスを決まった時間だけ待たせ、重なることを期待する）のテストは、ほかに次の 3 件がある。この項目の範囲の外のため変えていない。
+
+| テスト                                                                                                                | 待ち   |
+| --------------------------------------------------------------------------------------------------------------------- | ------ |
+| `cli:tests/src/exec/resource-limits.integration.test.ts` の「does not apply the cap to an explicitly named executor」 | 4 秒   |
+| 同じファイルの「runs both executors at once when the cap is omitted」                                                 | 4 秒   |
+| `cli:tests/src/exec/queue-command.integration.test.ts` の「runs lane argv through real children …」（`peak` が 2）    | 0.1 秒 |
+
+1 つのプロセスの中で重なりを数えるテスト（`parent-validation.test.ts`・`queue-lanes.test.ts`・`run-parallel.test.ts` など）は、別のプロセスの起動の遅れを受けないため数えていない。`vscode` には該当がない。
+
+残課題: 上の 3 件を同じ待ち合わせの形に直すかを決める。待ちが最も短い `queue-command.integration.test.ts` を先にするのがよい。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-15mw-release-0222]]: この項目の派生元

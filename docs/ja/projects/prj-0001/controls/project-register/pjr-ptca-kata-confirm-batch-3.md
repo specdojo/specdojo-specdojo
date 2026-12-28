@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-28T12:02:13Z"
   due_on: "2026-12-28"
+  completed_at: "2026-12-28T12:03:18Z"
+  conclusion: 型 12 種を確定する。opr は 12 章のまま、otp の SLA は応答目標に変え、cop-index には対象をまたぐ出来事と判定点だけを書く。
   derived_from:
     - PJR-RP62
     - PJR-8X6J

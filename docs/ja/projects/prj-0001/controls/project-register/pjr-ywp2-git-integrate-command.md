@@ -42,6 +42,8 @@ specdojo:
 - `CHANGELOG.md`・保護された設定・文書の `status` は変えない。対応結果に「CHANGELOG に書く事項」の小節を作り、区分と文案を書く。
 - 全件のテストと lint は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せない。
 
+- ほかの run の agent が動いている間に取り込んでも、その run を `agent-git-state-write`（`cli:branches` など）で止めない。`npx specdojo git` で人がブランチを作る・進めるときも同じにできるかを調べ、守りを弱めずにできる場合だけ直す（2026-12-28 に PJR-1QEZ がこれで止まった）
+
 ## 4. 作業内容
 
 | No  | 作業                                   | 担当 | 状態 | メモ |

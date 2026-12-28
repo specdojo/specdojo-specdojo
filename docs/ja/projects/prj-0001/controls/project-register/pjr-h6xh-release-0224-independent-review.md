@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2026-12-28T19:10:08Z"
   due_on: "2026-12-30"
-  block_reason: "executor validation failed or not run: catalog validate, cli の test:unit / test:integration / typecheck; rate limit fallback: sol-executor -> opus-executor at 2026-12-28T19:24:43.790Z"
   derived_from:
     - PJR-93NT
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kcdx-fewer-sync-merge-commits
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-28T05:17:40Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-28T07:21:06Z"
+  conclusion: 登録簿の専用ブランチの取り込みを run の終わりの 1 回にまとめ、対応結果と review への遷移を 1 件の commit にした。3 項目を並べて流したとき、取り込みの commit は 3 件から 1 件になる。0.23.0 に入る。
 ---
 
 # PJR-KCDX 登録簿の記帳の取り込みと応答の公開の commit を減らす

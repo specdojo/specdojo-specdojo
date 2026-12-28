@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2ae7-change-scope-ignore-branch-names
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-28T15:20:13Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-28T18:20:43Z"
+  conclusion: 個票に書いたブランチとタグの名前を、プロジェクトと宣言したリポジトリの両方で見分け、変更する場所に数えないようにした。0.22.4 のブランチに入れた。
   derived_from:
     - PJR-KCT1
 ---

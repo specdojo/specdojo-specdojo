@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-b2vz-sync-execution-guard-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-12-29T04:00:23Z"
+  completed_at: "2026-12-29T07:07:48Z"
+  conclusion: 守りの要件・仕様・設計を実装に合わせ、例外 nfr-sec-ex-002 を閉じた。照合で見つかった、job の commit の前の確かめの抜けは PJR-XSE3 で直す。
   derived_from:
     - PJR-KBH3
   depends_on:

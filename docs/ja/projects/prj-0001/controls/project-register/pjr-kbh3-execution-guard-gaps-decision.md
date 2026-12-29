@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-kbh3-execution-guard-gaps-decision
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-29T02:52:08Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-29T16:00:06Z"
+  conclusion: 守りとテストの欠けは実装で埋め、記録先の無い 2 件は要件と仕様を実際に合わせ、例外 nfr-sec-ex-002 を閉じる
   derived_from:
     - PJR-7QG0
 ---

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7qg0-security-guard-design
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-29T00:08:34Z"
   due_on: "2027-01-12"
+  completed_at: "2026-12-29T01:38:21Z"
+  conclusion: 実行の守りの設計を作り、0.23.0 のブランチへ取り込んだ。要件 18 件のうち、守りかテストの対応が無いものは 5 件、一部が欠けるものは 3 件。直す案は決定を待つ。
   derived_from:
     - PJR-K34B
   depends_on:

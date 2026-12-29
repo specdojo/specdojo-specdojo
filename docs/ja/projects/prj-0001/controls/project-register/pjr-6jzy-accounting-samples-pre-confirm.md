@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-6jzy-accounting-samples-pre-confirm
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:05:44Z"
+  completed_at: "2026-12-29T06:12:36Z"
+  conclusion: 会計連携の sample 12 種と英語版を直した。12 種とも確定してよいと判断し、確定は indie に伺う。確定済みの文書の側の食い違いは、扱いを別に伺う。
 ---
 
 # PJR-6JZY 会計連携の sample 12 種を、確定の前に確かめる

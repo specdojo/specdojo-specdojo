@@ -13,8 +13,8 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-29T15:41:55Z"
   depends_on:
-    - PJR-PHYD
     - PJR-264A
+    - PJR-88Z5
   approach: sample-authoring
   targets:
     - biz:psd-slidev-sample

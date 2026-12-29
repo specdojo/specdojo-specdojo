@@ -21,7 +21,6 @@ permission:
       "cat *": allow,
       "ls *": allow,
       "grep *": allow,
-      "sed -n *": allow,
       "specdojo guarded-push*": deny,
       "npx specdojo guarded-push*": deny,
       "./node_modules/.bin/specdojo guarded-push*": deny,

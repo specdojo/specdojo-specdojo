@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-vfz0-agent-allow-git-mv-and-sed
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-28T12:02:46Z"
+  completed_at: "2026-12-29T16:02:19Z"
+  conclusion: git mv と sed -n の許可に抜け道が残ることを確かめ、許可を外す案を作った。配布の設定への反映は PJR-DNM1 で済んだ
   derived_from:
     - PJR-MFZX
 ---

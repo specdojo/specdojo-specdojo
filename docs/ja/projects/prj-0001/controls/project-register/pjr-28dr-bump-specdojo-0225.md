@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-29T07:05:25Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T23:53:21Z"
+  conclusion: このリポジトリの specdojo を 0.23.0 に上げ、保護された設定の差分は indie の承認を得て取り込んだ
 ---
 
 # PJR-28DR このリポジトリの specdojo を 0.23.0 に上げる

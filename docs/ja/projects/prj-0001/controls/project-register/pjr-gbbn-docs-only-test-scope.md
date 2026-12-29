@@ -81,6 +81,8 @@ run: node --import tsx tools/test-for-commit.mjs
 
 さらに減らすには、テストが実際に開いた文書を全件の実行の時に記録し、その記録で選ぶ方法がある。置き換えた後の時間を見て、足りなければ別の項目で扱う。
 
+indie の承認を得て、`cli:lefthook.yml` の pre-commit の test を `tools/test-for-commit.mjs` に切り替え、0.23.0 のブランチへ取り込んだ（2026-12-29）。
+
 ## 6. 関連ドキュメント
 
 - `cli:tools/test-for-commit.mjs`、`cli:tests/tools/test-for-commit.test.ts`、`cli:lefthook.yml`

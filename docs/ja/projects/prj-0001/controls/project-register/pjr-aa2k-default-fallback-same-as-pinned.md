@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T17:30:00Z"
+  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # PJR-AA2K 代わりの実行役の既定値が、いま使う実行役と同じだと、再開が始まらない

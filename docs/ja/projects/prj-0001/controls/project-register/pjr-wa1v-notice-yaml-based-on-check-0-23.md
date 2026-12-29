@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-29T23:47:13Z"
+  completed_at: "2026-12-29T23:52:58Z"
+  conclusion: 0.23.0 の検査で based_on のエラーは 0 件だった。直すものは無い
 ---
 
 # PJR-WA1V YAML の文書の based_on を、カタログの depends_on の範囲に合わせる

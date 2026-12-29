@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0003:pjr-7h81-presentation-purpose-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-29T15:13:55Z"
+  completed_at: "2026-12-29T15:46:39Z"
+  conclusion: SpecDojo を初めて知る開発者向けに、15〜20 分の発表の資料を作る。資料ごとのフォルダにシナリオとスライドを並べて置く
 ---
 
 # PJR-7H81 資料の目的・聞き手・範囲を決める

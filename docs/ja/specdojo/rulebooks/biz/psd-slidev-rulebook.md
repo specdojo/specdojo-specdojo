@@ -7,6 +7,7 @@ specdojo:
   target_format: markdown
   recipe: undecided
   template: biz:psd-slidev-template
+  sample: biz:psd-slidev-sample
 ---
 
 # プレゼンテーションのスライド（Slidev） 作成ルール

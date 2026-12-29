@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-ngtz-lp-doc-links-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-19T14:11:50Z"
+  completed_at: "2026-12-29T16:00:40Z"
+  conclusion: 公開中の LP から文書サイトへのリンク 10 件が、すべて 200 を返すことを確かめた
   derived_from:
     - PJR-556R
 ---

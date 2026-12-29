@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:32:10Z"
@@ -43,13 +43,31 @@ specdojo:
 
 | No  | 作業                               | 担当 | 状態 | メモ |
 | --- | ---------------------------------- | ---- | ---- | ---- |
-| 1   | template を日英で作る              | ARC  | open | -    |
-| 2   | 宣言・本文・リファレンスを合わせる | ARC  | open | -    |
+| 1   | template を日英で作る              | ARC  | done | -    |
+| 2   | 宣言・本文・リファレンスを合わせる | ARC  | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`cli` に次の変更をした。
+
+- `imp-business`・`imp-data`・`imp-interface` の template を `docs/ja/specdojo/templates/` と `docs/en/specdojo/templates/` に追加した（`status: draft`）。3 型とも template が要ると判断した。
+- 章と表の列は rulebook にそろえた。成功条件の表の列は sample に従った。I/F の尺度の表は rulebook の定義を載せ、業務名は記入欄にした。
+- 日英の rulebook 6 件に `template` の宣言を足した。本文に template に触れた記述はないため、本文は変えていない。
+- 日英の成果物リファレンスの 3 行に template へのリンクを足し、英語版の翻訳元のハッシュを更新した。
+- `imp-operations` は変えていない。
+
+`deliverable scaffold` は流せていない。executor の実行中は拒否される（`SPECDOJO_AGENT_ROLE` が設定されているため）。使い捨てのリポジトリで人が確かめる。
+
+- 手順: カタログに `imp-business`・`imp-data`・`imp-interface` の行を置き、この変更を含む `cli` で `specdojo deliverable scaffold` を流す。
+- 合格の条件: 生成された 3 文書に各 template の 6 章があり、Frontmatter の `id` と `based_on` が置き換わっている。
+
+権限の設定で削除できず、プロジェクト側の `tmp/m5sq/` に確認用のカタログ 1 件が残っている（commit の対象外）。
+
+CHANGELOG に書く事項:
+
+- 影響調査（業務・データ・I/F）の template を日本語版と英語版で追加し、各 rulebook に `template` を宣言した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-2jgp-missing-templates-31]]
+- [[prj-0001:pjr-e20x-operations-templates]]

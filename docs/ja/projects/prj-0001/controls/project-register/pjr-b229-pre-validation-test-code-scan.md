@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b229-pre-validation-test-code-scan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T00:08:50Z"
   due_on: "2027-01-12"
+  completed_at: "2026-12-29T09:11:31Z"
+  conclusion: 親検証の前に、run が変えたテストの危険な処理を見つけて止めるようにした。人は内容を指定して通せる。書き方を変えて避けるものは防げず、PJR-MTKX で扱う。
   derived_from:
     - PJR-K34B
 ---

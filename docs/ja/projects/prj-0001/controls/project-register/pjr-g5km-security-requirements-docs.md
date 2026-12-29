@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-g5km-security-requirements-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-29T00:08:24Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-29T00:47:52Z"
+  conclusion: セキュリティの要件 18 件と、守らない範囲・脅威・主体ごとの権限を nfr-security-safety に書き、入口の nfr-index を作った。満たせていない 2 件は例外に残した。
   derived_from:
     - PJR-K34B
 ---

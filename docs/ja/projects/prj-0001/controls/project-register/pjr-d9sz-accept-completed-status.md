@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -19,7 +19,7 @@ specdojo:
 
 ## 1. 概要
 
-executor が報告の completion_status に completed と書くと、作業が終わっていても未完了として止まる。書き方の揺れは complete と読み、それ以外の値は今までどおり未完了とする。
+executor が報告の `completion_status` に completed と書くと、作業が終わっていても未完了として止まる。書き方の揺れは complete と読み、それ以外の値は今までどおり未完了とする。
 
 ## 2. 入力
 
@@ -35,13 +35,13 @@ executor が報告の completion_status に completed と書くと、作業が�
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当 | 状態 | メモ |
-| --- | ---------------------------------------------------------- | ---- | ---- | ---- |
-| 1   | `cli:src/exec/evidence.ts` と `cli:tests/src/exec/` を直す | DEV  | open | -    |
+| No  | 作業                                                       | 担当 | 状態 | メモ                                               |
+| --- | ---------------------------------------------------------- | ---- | ---- | -------------------------------------------------- |
+| 1   | `cli:src/exec/evidence.ts` と `cli:tests/src/exec/` を直す | DEV  | done | 状態の正規化と未知の値の停止理由、単体テストを追加 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`completed` と大文字・前後の空白を正規化し、未知の値は未完了とした上で元の値と使える値を停止理由に記録する。`cli:src/exec/evidence.ts` と `cli:tests/src/exec/evidence.test.ts` を変更した。検査とテストは親 runner が実行する。残課題はない。
 
 ## 6. 関連ドキュメント
 

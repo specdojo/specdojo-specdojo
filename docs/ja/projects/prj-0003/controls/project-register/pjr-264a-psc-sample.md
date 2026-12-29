@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-264a-psc-sample
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T15:40:20Z"
+  completed_at: "2026-12-29T16:47:33Z"
+  conclusion: シナリオの型の完成例を作った。小さな店の店番の交代を題材に、4 場面・12 分の発表をまとめている
   depends_on:
     - PJR-78T7
   approach: sample-maintenance

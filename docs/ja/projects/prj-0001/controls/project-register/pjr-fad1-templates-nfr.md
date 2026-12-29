@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-fad1-templates-nfr
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:31:52Z"
+  completed_at: "2026-12-29T02:52:59Z"
+  conclusion: 非機能要件の型 9 種の template を日英で作り、0.23.0 のブランチへ取り込んだ。template は draft。
   derived_from:
     - PJR-2JGP
   depends_on:

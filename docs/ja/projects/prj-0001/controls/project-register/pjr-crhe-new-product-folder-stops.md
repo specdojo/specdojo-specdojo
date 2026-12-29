@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-crhe-new-product-folder-stops
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T16:23:27Z"
+  completed_at: "2026-12-29T17:24:42Z"
+  conclusion: 新しい最上位のフォルダが原因で統合が止まったとき、原因と直し方がエラー・ログ・申し送りに出る。前もって許すには、今ある targets にファイルかフォルダを書く
 ---
 
 # PJR-CRHE 製品のリポジトリに新しい最上位のフォルダを作る項目が、最後の統合で止まり、直し方が分からない

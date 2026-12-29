@@ -86,6 +86,8 @@ specdojo:
 - `cli:docs/en/specdojo/guides/exec-config-guide.md` は、この作業の前から翻訳元より古い（`index stale-translations`）。範囲の外なので変えていない。
 - `CHANGELOG.md` は変えていない。5.2 の文案は、公開の準備で写す。
 
+オーケストレーターが 2 回目の版で prj-0001 の検査を流し直した（2026-12-29）。同梱のガイドを指す誤検知 3 件は消え、実際の違反 3 件だけが残った。違反は、このリポジトリを 0.23.0 に上げる前にカタログで直す。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]

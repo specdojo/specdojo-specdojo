@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-29T06:46:25Z"
   due_on: "2026-12-30"
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/samples/kinuya-accounting-bac-sample.m…"
 ---
 
 # PJR-VDDJ 確定済みの見本と標準に残る食い違いを直す

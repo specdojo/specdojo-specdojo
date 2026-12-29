@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:32:22Z"
@@ -41,15 +41,34 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                               | 担当 | 状態 | メモ |
-| --- | ---------------------------------- | ---- | ---- | ---- |
-| 1   | template を日英で作る              | ARC  | open | -    |
-| 2   | 宣言・本文・リファレンスを合わせる | ARC  | open | -    |
+| No  | 作業                               | 担当 | 状態 | メモ                                       |
+| --- | ---------------------------------- | ---- | ---- | ------------------------------------------ |
+| 1   | template を日英で作る              | ARC  | done | 章と表の列は rulebook と sample に合わせた |
+| 2   | 宣言・本文・リファレンスを合わせる | ARC  | done | 英語版の翻訳元のハッシュも合わせた         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `cli:docs/ja/specdojo/templates/` と `cli:docs/en/specdojo/templates/` に、`ccd-mermaid`・`mm`・`pr` の template を `draft` で作った。章は順に 5 章・5 章・5 章である
+- `ccd-mermaid` の図は、主キーだけを持つ 3 クラスと、親子・参照の 2 本の線を持つ最小の `classDiagram` にした
+- `ccd-mermaid` の生成物の Frontmatter には `based_on` を置いていない。rulebook が任意とし、`depends_on` の代用にしないと定めるためで、辞書を根拠にした場合に足すことをコメントに書いた
+- 3 種とも template が要ると判断した（`not-needed` にした型はない）
+- 3 種の rulebook（日英）に `template` の宣言を足した。`pr-rulebook` の「template を持たないため」は削った。ほかの内容と `status` は変えていない
+- 成果物リファレンスの該当の 3 行に template へのリンクを足した。日本語版は `index kata-column` で生成し（`--check` で最新）、英語版は手で合わせた
+- 英語版の翻訳元のハッシュは、日本語版のファイルの SHA-256 に合わせた
+- **scaffold の確認はできていない**: `deliverable scaffold` は agent の実行中は CLI が拒むため（`SPECDOJO_AGENT_ROLE`）、`--dry-run` も流せなかった。コードを読んだ範囲では、rulebook の宣言が指す template を読む作りになっている
+
+残課題:
+
+- agent の外で、使い捨てのリポジトリで `deliverable scaffold` を流し、今回の 3 種の template が使われることを確かめる
+- `ready` の rulebook が `draft` の template を指すため、`index kata-column` が 3 種の分の警告を出す。template を確定すると消える
+
+CHANGELOG に書く事項:
+
+- 概念クラス図（`ccd-<term>`、Mermaid）、議事録（`mm`）、進捗報告（`pr`）の template を、日本語版と英語版で足した。`deliverable scaffold` でこれらの文書を作ると、最小の雛形ではなく、章の見出しと記入欄のある雛形ができる。作成済みの文書は変わらない
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:ccd-mermaid-rulebook]]
+- [[specdojo:mm-rulebook]]
+- [[specdojo:pr-rulebook]]
+- [[specdojo:template-authoring-standard]]

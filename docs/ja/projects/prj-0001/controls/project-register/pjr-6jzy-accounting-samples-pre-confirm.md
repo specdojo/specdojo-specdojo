@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:05:44Z"
-  block_reason: "executor reported incomplete: 会計連携の sample 12 種と英語版（計 24 ファイル）を、確定済みの型と組の中の整合で確かめて直した。12 種とも、親の検証が通れば確定してよいと判断し、根拠・確定済みの文書の側の食い違い・CHANGELOG に書く事項を個票に書いた。status と確定済みの 6 種は変えていない。"
 ---
 
 # PJR-6JZY 会計連携の sample 12 種を、確定の前に確かめる

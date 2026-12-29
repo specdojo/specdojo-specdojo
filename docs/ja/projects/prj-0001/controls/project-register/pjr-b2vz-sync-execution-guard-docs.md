@@ -30,6 +30,8 @@ PJR-WNF1・PJR-Q8WC・PJR-HYGB で直した守りを文書に反映し、例外 
 - 対象は `cli:docs/ja/product/` の `nfr-security-safety`・`sf-execution-guard`・`sysd-execution-security`。実装は変えない
 - 統合先は 0.23.0 のブランチ
 
+- PJR-HYGB の確かめで、`nfr-sec-008` の「確認の回避」の読み方が決まっていないと分かった。codex の `approval_policy="never"` は確認が要る操作を拒む指定であり、範囲を限る sandbox と組み合わせたものは違反と数えない。この読み方を要件に書く
+
 ## 3. 完了条件
 
 - 例外 `nfr-sec-ex-002` が、解消した日と根拠（PJR-WNF1）を残して閉じてあり、「今は満たせていない」「未実装」の記述が実際に合う

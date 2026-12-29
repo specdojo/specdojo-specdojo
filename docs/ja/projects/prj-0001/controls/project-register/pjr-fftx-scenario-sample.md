@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: scenario-sample
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-20T04:38:25Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-29T16:15:29Z"
+  conclusion: きぬやの会計を題材に、型だけで通しの文書 18 件を作り、通しの sample として保存した
   derived_from:
     - PJR-4HRZ
 ---

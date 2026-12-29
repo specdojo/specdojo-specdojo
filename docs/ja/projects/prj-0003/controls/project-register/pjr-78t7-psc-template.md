@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-78t7-psc-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T15:39:51Z"
+  completed_at: "2026-12-29T15:58:27Z"
+  conclusion: シナリオの型の template を作った。必須の 6 章と条件付きの 2 章を rulebook と同じ順で持ち、場面の増減と使う形による消し方を案内している
   depends_on:
     - PJR-EEZ2
   approach: template-authoring

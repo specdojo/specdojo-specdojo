@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -53,8 +53,32 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+スライドの雛形 `biz:psd-slidev-template`（`docs/ja/specdojo/templates/biz/psd-slidev-template.md`）を `draft` で新しく作り、`biz:psd-slidev-rulebook` の Frontmatter の `template` に ID を書いた。
+
+確かめたこと:
+
+- Frontmatter を `frontmatter_template` の中身に置き換えた写しを、`specdojo-presentations` の Slidev 54 で組み立てた。終了コードは 0 で、表紙・場面・区切り・最後の場面・補足の 5 ページが出た。書く人への案内と、型自身の ID・`type: template` は、組み立てた結果に無い。
+- 今の設定の Prettier と markdownlint、`prettier-plugin-slidev` を使う Prettier のどれでも、変更も指摘も無い。
+
+試していないこと:
+
+- 描いたページの下切れと重なりは、見ていない。executor はブラウザを起動できないためである。全 5 ページをオーケストレーターが描いて確かめる。
+
+判断して決めたことと理由:
+
+- ページごとの設定（`layout` など）は使わず、付け方を案内に書いた。今の markdownlint は、区切りの直後の設定を見出しと読み、`MD003` と `MD022` で止めるためである。
+- 各ページの `#` が `MD025` で止まるため、先頭に `markdownlint-disable MD025` のコメントを置いた。写した後に消すよう案内した。
+- `theme` は `default` を入れた。必須の項目で、空では組み立てられないためである。依存に合わせて替えるよう案内した。
+- 任意の区切りと補足もページとして置き、消す条件を案内した。コメントに隠すと、中に発表者ノートのコメントを入れられないためである。
+- `style.css` と画像は付けなかった。資料ごとに要否が違い、無いファイルを参照すると組み立てが止まるためである。
+
+要る設定の案（保護されているため、変えていない）:
+
+- ページごとの設定を使う型を置くときは、`docs/ja/specdojo/{samples,templates}/**/*-slidev-*.md` を対象に、Prettier へ `parser: slidev` と `prettier-plugin-slidev` を足す。markdownlint では `MD003`・`MD022`・`MD025` を外すか、`.markdownlintignore` で対象から外す。手順は [[specdojo:kata-guide|型の活用ガイド]] の「Slidev を自分で入れる」にある。ただし、そこで外す規則に `MD003` は無い。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[biz:psd-slidev-rulebook|プレゼンテーションのスライド（Slidev） 作成ルール]]
+- [[biz:psd-slidev-template]]
+- [[specdojo:template-authoring-standard|Template 記述標準]]
+- [[prj-0003:pjr-phyd-specdojo-intro-slides|PJR-PHYD SpecDojo を紹介する資料を Slidev で作る]]

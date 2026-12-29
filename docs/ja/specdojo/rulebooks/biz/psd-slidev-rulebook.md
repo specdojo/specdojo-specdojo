@@ -6,6 +6,7 @@ specdojo:
   status: draft
   target_format: markdown
   recipe: undecided
+  template: biz:psd-slidev-template
 ---
 
 # プレゼンテーションのスライド（Slidev） 作成ルール

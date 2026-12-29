@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-29T09:11:53.419Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の型の検査で、tests/src/grade/selection-union.integration.test.ts の 296 行 28 桁が止まりました（string | undefined を string の引数に渡している）。undefined のときに分かる形で失敗する確かめを入れて直してください。`!` や `as` で隠さないでください。ほかの変更はそのまま残し、検査は親の検証に任せて、報告の validations には載せないでください。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

@@ -40,7 +40,7 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+子の todo に分けて、template を系統ごとに作った。廃止を除く rulebook 100 種のうち、83 種に template があり、17 種は `not-needed` と宣言してある。宣言の抜けは無い。作った template はすべて `deliverable scaffold` で展開できることを確かめ、indie の承認を得て確定した（PJR-66BQ）。
 
 ## 6. 関連ドキュメント
 

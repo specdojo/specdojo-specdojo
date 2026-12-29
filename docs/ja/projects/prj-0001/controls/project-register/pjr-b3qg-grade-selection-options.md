@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b3qg-grade-selection-options
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T06:46:45Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T09:22:32Z"
+  conclusion: 採点の対象を、条件の和集合と件数の上限で選ぶオプションを grade list と grade run に足した。job の YAML の差し替えは、このリポジトリを 0.23.0 に上げるときに行う。
 ---
 
 # PJR-B3QG 採点の対象の選択と上限を grade のコマンドで受ける

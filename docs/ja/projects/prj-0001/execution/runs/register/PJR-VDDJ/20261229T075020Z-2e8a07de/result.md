@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-VDDJ
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-VDDJ/20261229T075020Z-2e8a07de/plan.md
   started_at: "2026-12-29T07:53:14.351Z"
-  completed_at: "2026-12-29T08:13:00.855Z"
+  completed_at: "2026-12-29T09:45:06.418Z"
   agent: agy-opus-executor
-  block_reason: "integrate failed: cli: pre-integration check failed (no repository was integrated in this attempt): cli: merge conflicts with feature/next-0230: docs/en/specdojo/samples/kinuya-accounting-bac-sample.m…"
 ---
 
 # Edit Result
@@ -82,3 +81,20 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-VDDJ` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                      | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | -------------------------------- | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-VDDJ` | `cli`      | `feature/next-0230` | `feature/confirmed-sample-fixes` | merged    | not applicable | `7418fcca860867cab0ea53a8c902a940160f911d` | 2026-12-29T09:45:35.653Z |
+| `prj-0001:PJR-VDDJ` | `vscode`   | `develop`           | `feature/confirmed-sample-fixes` | unchanged | not applicable | not applicable (no changes)                | 2026-12-29T09:45:35.653Z |
+
+<!-- markdownlint-enable MD013 -->

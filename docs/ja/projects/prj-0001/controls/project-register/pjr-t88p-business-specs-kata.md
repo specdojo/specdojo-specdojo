@@ -13,9 +13,11 @@ specdojo:
     - business-model
     - system-functions
     - external-interface-specs
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-09T22:16:28Z"
+  completed_at: "2026-12-29T16:12:36Z"
+  conclusion: 業務仕様の型 7 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-2GD6
 ---
@@ -38,7 +40,7 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 4. 完了の判断の基準
 
-- _TODO_: 子項目と schedule を確認して、人が完了を判断できる基準を記載する。
+- 対象の 7 種類の型の rulebook と sample が ready で、最新の採点が pass になっている。子の項目がすべて終わっている。
 
 ## 5. 子項目
 
@@ -46,7 +48,10 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 対象の型の rulebook と sample がすべて ready で、最新の採点が pass になっている。子の epic 3 件も閉じた。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-slim-2
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-17T23:19:13Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-29T16:13:50Z"
+  conclusion: 残りの rulebook と recipe から文書の運用の記述を外し、簡潔にした
 ---
 
 # PJR-DJZD 残りの rulebook と recipe から文書の運用の記述を外し、簡潔にする
@@ -34,7 +36,7 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 4. 完了の判断の基準
 
-- _TODO_: 子項目と schedule を確認して、人が完了を判断できる基準を記載する。
+- track `kata-slim-2` の作業が、対象の型が無くなったものを除いて完了し、子の項目がすべて終わっている。
 
 ## 5. 子項目
 
@@ -42,7 +44,10 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: schedule の 109 件のうち 108 件が完了している。残る sch-defaults の 1 件は、対象の rulebook がもう無いため行わない。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

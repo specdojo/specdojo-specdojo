@@ -10,9 +10,11 @@ specdojo:
   track: kata-wave-6-notation
   domains:
     - kata
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-21T03:03:26Z"
+  completed_at: "2026-12-29T16:09:51Z"
+  conclusion: 記法の型 6 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-6998
 ---
@@ -52,7 +54,10 @@ specdojo:
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 対象の型の rulebook と sample がすべて ready で、最新の採点が pass になっている。sample は記法を分けない親の型のものを使う。schedule の 20 件も完了している。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

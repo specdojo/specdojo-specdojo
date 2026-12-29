@@ -15,10 +15,12 @@ specdojo:
     - system-functions
     - external-interface-specs
     - planning
-  item_status: open
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-11-13T13:36:35Z"
+  completed_at: "2026-12-29T16:12:08Z"
+  conclusion: アーキテクチャ・システム設計・業務仕様の一覧の型 11 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-T88P
 ---
@@ -51,7 +53,10 @@ specdojo:
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 対象の型の rulebook と sample がすべて ready で、最新の採点が pass になっている。確定の作業（140）の記録が 2 件付いていないが、型そのものは確定済みである。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

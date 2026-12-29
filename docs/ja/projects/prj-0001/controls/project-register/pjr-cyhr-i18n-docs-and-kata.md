@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cyhr-i18n-docs-and-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: epic
   track: i18n-docs
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-15T13:25:05Z"
+  completed_at: "2026-12-29T16:15:00Z"
+  conclusion: 文書と型の英語版を docs/en にそろえた
   derived_from:
     - PJR-BRCG
   depends_on:
@@ -55,7 +57,10 @@ track `i18n-docs`。v0.20.0 で、`docs/ja/specdojo` の文書と型のすべて
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 子の 79 件がすべて done である。docs/ja/specdojo の文書のうち、英語版が無いのは非推奨のものだけである。英語の型での成果物の作成は PJR-AW40 で確かめた。更新を追う routine は用意済みで、有効にはしていない。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

@@ -13,10 +13,12 @@ specdojo:
     - data-flow
     - user-interface-model
     - external-interface-specs
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-12T13:40:24Z"
+  completed_at: "2026-12-29T16:11:12Z"
+  conclusion: 業務仕様の型の残り 5 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-T88P
 ---
@@ -48,7 +50,10 @@ specdojo:
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 対象の型の rulebook と sample がすべて ready で、最新の採点が pass になっている。確定の作業（140）の記録が 2 件付いていないが、型そのものは確定済みである。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

@@ -8,9 +8,11 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-wave-4
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-16T13:41:13Z"
+  completed_at: "2026-12-29T16:09:19Z"
+  conclusion: 非機能要件と受け入れ条件の型 11 種類が、すべて確定し採点に合格した
   depends_on:
     - PJR-ABY4
 ---
@@ -51,7 +53,10 @@ specdojo:
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 対象の型の rulebook と sample がすべて ready で、最新の採点が pass になっている。schedule の 44 件も完了している。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

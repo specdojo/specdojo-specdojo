@@ -8,9 +8,11 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-wave-3
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-16T13:40:08Z"
+  completed_at: "2026-12-29T16:10:17Z"
+  conclusion: 試験の型の整備を終えた。その後、新しい試験の型に置き換えて非推奨にした
   depends_on:
     - PJR-DD33
 ---
@@ -51,7 +53,10 @@ specdojo:
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: schedule の 65 件が、人の確定を含めて完了している。対象の 13 種類は、その後に新しい試験の型へ置き換わり、今は deprecated である。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

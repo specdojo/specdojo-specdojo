@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-c0hh-i18n-cli-messages
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: epic
   track: i18n-code
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-11-15T13:25:01Z"
+  completed_at: "2026-12-29T16:14:25Z"
+  conclusion: CLI の表示とエラーを言語ごとの文の表に分け、日本語と英語を設定で選べるようにした
   derived_from:
     - PJR-BRCG
   depends_on:
@@ -45,7 +47,10 @@ track `i18n-code`。CLI（`src/`）の表示・エラー・案内の文を、言
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 子の 11 件がすべて done である。表にない日本語の文を探す検査（check-japanese-literals）を src 全体に流し、0 件だった。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

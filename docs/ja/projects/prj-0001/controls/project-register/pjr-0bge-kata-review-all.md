@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-review-all
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-24T13:31:44Z"
   due_on: "2026-11-30"
+  completed_at: "2026-12-29T16:13:13Z"
+  conclusion: sample の全件を 5 段でレビューし、直した
   derived_from:
     - PJR-F4TG
 ---
@@ -48,7 +50,10 @@ PJR-F4TG で 3 つの型（prj-overview・opr・stsd の sample）に目合わ�
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: schedule の 515 件が、人の確定を含めて完了している。2026-12-30 の時点で、sample の最新の採点は 114 件とも pass である。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

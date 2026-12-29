@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: scenario-sample
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-12-20T04:38:25Z"
   due_on: "2026-12-26"
+  completed_at: "2026-12-29T16:15:29Z"
+  conclusion: きぬやの会計を題材に、型だけで通しの文書 18 件を作り、通しの sample として保存した
   derived_from:
     - PJR-4HRZ
 ---
@@ -49,7 +51,10 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 18 文書の最新の採点がすべて pass で、cli の samples にシナリオの事実の一覧と一緒に保存してある。子の 2 件も done である。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

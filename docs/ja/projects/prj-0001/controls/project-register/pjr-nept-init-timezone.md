@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-nept-init-timezone
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T08:54:01Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T10:00:28Z"
+  conclusion: init で時間帯を読み取り、登録簿の日付と Dev Container の両方に設定するようにした。UTC の環境では書かず、変え方を示す。
   derived_from:
     - PJR-86F4
 ---

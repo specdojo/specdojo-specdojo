@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T06:46:29Z"
   due_on: "2026-12-30"
-  block_reason: "executor reported incomplete: `cli:.remarkrc.yaml` は保護された設定で executor は編集できず、英語版はまだ検査の対象になっていない。変更案を個票に記載した。schema と文書を `grep` で突き合わせた範囲では違反は 0 件（標準 16、ガイド 34、リファレンス 12、考え方 2）で、英語の文書は変更していない。変更したファイルは…"
+  completed_at: "2026-12-29T10:00:49Z"
+  conclusion: 英語版の標準・ガイド・リファレンス・考え方にも、日本語版と同じ検査をかけた。違反は 0 件だった。
 ---
 
 # PJR-2SKA 英語版の標準と本文の構成も検査の対象にする
@@ -36,14 +37,20 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                      | 担当 | 状態 | メモ |
-| --- | ----------------------------------------- | ---- | ---- | ---- |
-| 1   | `cli:.remarkrc.yaml` に英語版の対応を足す | DEV  | open | -    |
-| 2   | `cli:docs/en/specdojo/` の違反を直す      | DEV  | open | -    |
+| No  | 作業                                      | 担当 | 状態 | メモ      |
+| --- | ----------------------------------------- | ---- | ---- | --------- |
+| 1   | `cli:.remarkrc.yaml` に英語版の対応を足す | DEV  | done | -         |
+| 2   | `cli:docs/en/specdojo/` の違反を直す      | DEV  | done | 違反 0 件 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`cli:.remarkrc.yaml` に英語版の対応を足し、0.23.0 のブランチへ取り込んだ（indie が差分を承認、2026-12-29）。保護された設定のため、executor の案をもとにオーケストレーターが反映した。
+
+- 本文の構成: ガイド・リファレンス・考え方の英語版に、英語の content schema を当てた。
+- Frontmatter: 標準・リファレンス・考え方の英語版を足した。リファレンスと考え方は、同じ抜けのため一緒に足した。
+- `npm run lint:fm` の違反は 0 件で、文書の直しは無い。区切り線と文書の種類の誤りをわざと入れ、どちらも見つかることを確かめた。
+- 利用者へ配る `.remarkrc.yaml` の雛形は無い。文書編集ガイドの設定例は日本語版のガイドだけを対象にしており、変えていない。
+- CHANGELOG に書く事項は無い（specdojo-cli の文書だけの検査）。
 
 ## 6. 関連ドキュメント
 

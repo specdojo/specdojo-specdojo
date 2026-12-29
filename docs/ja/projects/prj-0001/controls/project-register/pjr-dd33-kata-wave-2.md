@@ -16,10 +16,12 @@ specdojo:
     - data-model-cdsd
     - architecture
     - business-acceptance-criteria
-  item_status: open
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-11-14T03:51:01Z"
+  completed_at: "2026-12-29T16:10:46Z"
+  conclusion: 仕様と設計の残りと業務の受け入れ基準の型 9 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-APA2
 ---
@@ -42,7 +44,7 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 4. 完了の判断の基準
 
-- _TODO_: 子項目と schedule を確認して、人が完了を判断できる基準を記載する。
+- 対象の 9 種類の型の rulebook と sample（記法の型は親の型の sample）が ready で、最新の採点が pass になっている。
 
 ## 5. 子項目
 
@@ -50,7 +52,10 @@ _TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の�
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+2026-12-30 に完了を判断した。indie が了承した。
+
+- 根拠: 対象の型の rulebook と sample がすべて ready で、最新の採点が pass になっている。schedule の 30 件も完了している。
+- 残課題: なし。
 
 ## 7. 関連ドキュメント
 

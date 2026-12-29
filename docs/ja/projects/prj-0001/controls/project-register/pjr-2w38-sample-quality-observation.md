@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-09-05T04:15:14Z"
-  conclusion: sample の品質の観測の記録で、対処は全件レビュー（PJR-0BGE）と型の grade の周期へ移した
+  completed_at: "2026-12-29T16:15:55Z"
+  conclusion: sample の採点が低い問題は、sample の全件のレビューで解消した
 ---
 
 # PJR-2W38 sample の品質が他種別より著しく低い

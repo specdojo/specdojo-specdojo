@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-je31-dct-templates-pre-confirm
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:05:36Z"
+  completed_at: "2026-12-29T05:12:17Z"
+  conclusion: 成果物カタログの template 25 種を型と照らして直した。25 種とも確定してよいと判断し、確定は indie に伺う。
 ---
 
 # PJR-JE31 成果物カタログの template 25 種を、確定の前に確かめる

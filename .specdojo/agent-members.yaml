@@ -373,6 +373,77 @@ members:
       OpenCode CLI と Ollama の gemma4 26B（MoE）を使用する翻訳専用の agent。pipeline の段には入らず、`agent run --by` で翻訳の
       plan を処理する。reporter 向けの「識別子はインラインコードで囲む」指示を持たない。権限とプロンプトは
       .opencode/agents/gemma26-translator.md で定義。
+  - nickname: muse-executor
+    disabled: false
+    priority: 90
+    display_name: Muse Executor
+    email: null
+    roles: []
+    type: agent
+    provider: opencode
+    model: ollama-local/muse-glimmer-1.5:30b-mlx-work-64k
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - verification
+    capabilities:
+      - web_search
+      - document_authoring
+    scheduler_strategy: critical-first
+    note: >-
+      Ollama の Muse Glimmer 1.5 を使用する pipeline executor（edit）。考える過程を抑える設定。評価（PJR-WQ29）用で、
+      結果が出るまで自動では選ばれない低い優先度にする。権限は .opencode/agents/opencode-executor.md で定義。
+  - nickname: muse-expert-executor
+    disabled: false
+    priority: 90
+    display_name: Muse Expert Executor
+    email: null
+    roles: []
+    type: agent
+    provider: opencode
+    model: ollama-local/muse-glimmer-1.5:30b-mlx-work-64k
+    mode: edit
+    stage_role: executor
+    proficiency: expert
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - verification
+      - complex-analysis
+    capabilities:
+      - web_search
+      - document_authoring
+    scheduler_strategy: critical-first
+    note: >-
+      考える過程を深くした Muse Glimmer 1.5 の expert executor。評価（PJR-WQ29）用。権限は
+      .opencode/agents/opencode-expert-executor.md で定義。
+  - nickname: muse-reporter
+    disabled: false
+    priority: 90
+    display_name: Muse Reporter
+    email: null
+    roles: []
+    type: agent
+    provider: opencode
+    model: ollama-local/muse-glimmer-1.5:30b-mlx-work-64k
+    mode: report
+    stage_role: reporter
+    proficiency: normal
+    persona: execution-reporter
+    focus:
+      - evidence-summarization
+      - structured-result-generation
+    capabilities:
+      - document_authoring
+    scheduler_strategy: fifo
+    note: >-
+      Ollama の Muse Glimmer 1.5 を使用する pipeline reporter。評価（PJR-WQ29）用。権限とプロンプトは
+      .opencode/agents/opencode-reporter.md で定義。
 
   #
   # opencode (oMLX) members

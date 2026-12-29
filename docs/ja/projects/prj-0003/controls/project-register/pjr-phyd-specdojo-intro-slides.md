@@ -24,8 +24,13 @@ specdojo:
 
 ## 2. 入力
 
-- `biz` の authority を設け、プレゼンテーションのシナリオを Markdown で作る型を先に整え、それをもとに Slidev の資料を作れるようにする（indie、2026-12-30）。
-- 型の名前は、シナリオを `psc`、スライドを `psd-slidev` とする。スライドは、整形の設定の glob に合わせて `-slidev-` を入れる。
+- もとにするシナリオは `specdojo-presentations` の `presentations/specdojo-intro/scenario.md`。同じフォルダに `slides.md` を作る。文書の ID は `psd-specdojo-intro` とする。シナリオは indie の確認待ちの下書きである（indie が夜の作業を任せた、2026-12-30）。シナリオの筋と主張は変えない。
+- 決まりは `biz:psd-slidev-rulebook`、雛形は `biz:psd-slidev-template` に従う。ページの `layout` などの設定は使ってよい。`specdojo-presentations` には Slidev 用の整形の設定がある。
+- 見た目は `style.css` を同じフォルダに置いて整える。落ち着いた配色で、文字は大きく、余白を取る。見出しだけを読んで筋が追えるようにする。流れや対比は、箇条書きに頼らず図や対比の形で見せる。図は `images/` の SVG か、HTML と CSS で作る。外部の画像と通信が要る文字の種類は使わない。
+- S-04 で見せる判断の記録と S-03 の記録の抜粋は、実物か Quick Start ガイドにある内容だけを短く抜き出す。Quick Start の例は説明用と分かるようにする。
+- `package.json` などの設定は保護されているため変えない。最上位の仮の `slides.md` は、組み立ての対象になっているため今回は残す。置き換えと script の変更の案を、対応結果と `handoff` に書く。
+- executor はブラウザを起動できない。`npx slidev build presentations/specdojo-intro/slides.md --out` で一時の置き場へ組み立てて通ることを確かめ、描いたページの確かめは試していないと書く。描いて確かめ、直しを伝えるのはオーケストレーターが行う。
+- 型を使って作りにくかった点を、PJR-5J9K（完成例）と型の手直しに使えるように書く。
 
 ## 3. 完了条件
 

@@ -65,4 +65,15 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-29T06:01:24.047Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証 `cli:test-unit` で、`tests/src/exec/distributed-permissions.test.ts` の codex のケースが落ちました。配布する設定は変えず、テストの判定を直してください。
+  codex の `approval_policy="never"` は、確認を省いて許す指定ではなく、確認が要る操作を実行せずに拒む指定です。書き込みの範囲は `--sandbox workspace-write` が決めます。そのため、違反と数えるのは次の場合とします。
+  - `approval_policy="never"`（`--ask-for-approval never`・`-a never` を含む）で、`sandbox` の指定が無いか、`danger-full-access` など範囲を限らない値である
+  - `--dangerously-bypass-approvals-and-sandbox` など、確認と範囲の両方を外す指定がある
+  `workspace-write` か `read-only` と組み合わせた `never` は違反と数えません。この判定の理由をテストのコメントに短く書き、両方の場合のケースを置いてください。設定ファイルの形（`approval_policy` と `sandbox_mode` の組）でも同じ判定にします。ほかの provider の判定は変えません。
+  要件 `nfr-sec-008` の文にこの読み方が書かれていないことを、対応結果の残課題に挙げてください（文書は PJR-B2VZ で直します）。対応結果の `_TODO_` を埋め、作業内容の表を更新してください。検査は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せないでください。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

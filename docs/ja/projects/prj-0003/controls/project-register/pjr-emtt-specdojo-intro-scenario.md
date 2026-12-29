@@ -26,7 +26,10 @@ specdojo:
 ## 2. 入力
 
 - `biz` の authority を設け、プレゼンテーションのシナリオを Markdown で作る型を先に整え、それをもとに Slidev の資料を作れるようにする（indie、2026-12-30）。
-- 型の名前は、シナリオを `psc`、スライドを `psd-slidev` とする。スライドは、整形の設定の glob に合わせて `-slidev-` を入れる。
+- 最初の資料の目的・聞き手・長さ・話すことと話さないこと・置き方は、PJR-7H81 の決定内容に従う（indie、2026-12-30）。
+- シナリオは、製品のリポジトリ `specdojo-presentations` の `presentations/specdojo-intro/scenario.md` に書く。文書の ID は `psc-specdojo-intro` とする。公開のリポジトリに置くため、使う形は「両方」とする。
+- SpecDojo についての事実は、導入済みの package の文書（`node_modules/specdojo` の README とガイド）で確かめ、そこに無いことは書かない。効果の数字や、他の道具との優劣は、根拠が無い限り書かない。
+- 開発者以外の人が使って効果が出たという実績は、まだ確かめられていない。実例を挙げるときは、SpecDojo 自身の開発で使っていることまでとし、効果を言い切らない。
 
 ## 3. 完了条件
 

@@ -15,6 +15,8 @@ specdojo:
   due_on: "2027-01-12"
   derived_from:
     - PJR-K34B
+  depends_on:
+    - PJR-7QG0
 ---
 
 # PJR-0PN1 セキュリティの受入条件を書き、ガイドと SECURITY.md・CONTRIBUTING.md を受け持ちの決定に合わせる

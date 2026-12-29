@@ -83,6 +83,16 @@ specdojo-cli に `nfr-index` と `nfr-security-safety` を新しく書いた。�
 - `based_on` は書いていない。カタログの `depends_on` にある `prj-comparison-of-alternatives` は、セキュリティの要件の根拠にならないためである。根拠の決定（PJR-K34B）は本文と導線で示した。
 - 横断ルール（`sysd-cross-cutting-policy`）の導線の表は `nfr-index` を「未作成」と書いたままである。同書は `ready` で本項目の対象の外のため、変えていない。
 
+### 5.5. 利用者の決定（2026-12-29、indie）
+
+- `nfr-sec-004`: 機械の検査（PJR-B229）だけでは「確かめた」とみなさない。隔離しての実行ができるまで例外に残す。
+- `nfr-sec-ex-003`: 例外から外し、「SpecDojo が守らない範囲」の既知の限界として書く。
+- `nfr-sec-008`: 要件に残す。
+- 適用される法令・監査基準と、認証の要件は「なし」とする。
+- 例外の承認者は `PO`。期限は、`nfr-sec-ex-001` が PJR-MTKX の設計を見て決める、`nfr-sec-ex-002` が 0.23.0 のリリース。
+
+オーケストレーターが文書へ反映し、`feature/next-0230` に取り込んだ。
+
 ## 6. 関連ドキュメント
 
 - [[nfr-index]]: 書いた成果物

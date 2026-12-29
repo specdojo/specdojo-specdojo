@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   owner: BA
   registered_at: "2026-12-29T02:52:32Z"
@@ -38,12 +38,25 @@ SpecDojo が実行の管理も担うようになったため、同じ層の道�
 
 | No  | 作業                   | 担当 | 状態 | メモ |
 | --- | ---------------------- | ---- | ---- | ---- |
-| 1   | 事実を確かめて行を足す | BA   | open | -    |
+| 1   | 事実を確かめて行を足す | BA   | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`cli` の全体概要ガイドの `既存の道具との関係` の表（日英）に、Gas City・Agent Orchestrator・Symphony などの行を足した。英語版の `translated_from` のハッシュと日付を更新した。
+
+道具の事実は、次の公式の README で 2026-12-29 に確かめた。
+
+| 道具               | 確かめた内容                                                         | URL                                                     |
+| ------------------ | -------------------------------------------------------------------- | ------------------------------------------------------- |
+| Gas City           | 作業をタスクに分け、複数の coding agent を並行で動かす               | <https://github.com/gastownhall/gascity>                |
+| Agent Orchestrator | タスクごとの agent・branch・worktree で、複数の agent を同時に動かす | <https://github.com/OrchestratorInc/agent-orchestrator> |
+| Symphony           | プロジェクトの作業を、隔離した自律の実装の実行にする                 | <https://github.com/openai/symphony>                    |
+
+CHANGELOG に書く事項: 全体概要ガイドの既存の道具との比較表に、複数の agent の実行を管理する道具の行を足した（日英）。
+
+残課題: なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-overview-guide|全体概要ガイド]]（変更した文書）
+- `PJR-36QG`（調査の根拠）

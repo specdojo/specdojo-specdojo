@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-k34b-agent-guard-responsibility-and-criteria
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-28T17:48:37Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-29T00:06:50Z"
+  conclusion: PJR-C1BV の案を採る。SpecDojo は開発の過程の整合性、実行環境は agent のできること、利用者は環境の選択と承認を受け持つ。守りは 4 種類に限り、新しい抜け道は決めた基準で扱う。
   derived_from:
     - PJR-C1BV
 ---

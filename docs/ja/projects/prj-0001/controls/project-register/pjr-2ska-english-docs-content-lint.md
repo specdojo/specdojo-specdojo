@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T06:46:29Z"
   due_on: "2026-12-30"
+  block_reason: "executor reported incomplete: `cli:.remarkrc.yaml` は保護された設定で executor は編集できず、英語版はまだ検査の対象になっていない。変更案を個票に記載した。schema と文書を `grep` で突き合わせた範囲では違反は 0 件（標準 16、ガイド 34、リファレンス 12、考え方 2）で、英語の文書は変更していない。変更したファイルは…"
 ---
 
 # PJR-2SKA 英語版の標準と本文の構成も検査の対象にする

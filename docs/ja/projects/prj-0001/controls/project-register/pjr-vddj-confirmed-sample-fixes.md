@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vddj-confirmed-sample-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-29T06:46:25Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T09:52:23Z"
+  conclusion: 確定済みの見本と rulebook の食い違いを日英 17 組で直し、辞書と用語集の template から宣言行が出るようにした。nfr-rel-002 と CLI の再送の扱いは、見本の文から決まらないため直していない。
 ---
 
 # PJR-VDDJ 確定済みの見本と標準に残る食い違いを直す

@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-EMTT
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0003
   origin: register
   plan_ref: runs/register/PJR-EMTT/20261229T160136Z-e57bf03e/plan.md
   started_at: "2026-12-29T16:01:36.884Z"
-  completed_at: "2026-12-29T16:06:22.764Z"
+  completed_at: "2026-12-29T16:09:05.868Z"
   agent: opus-executor
-  block_reason: "integrate failed: specdojo-presentations: pre-integration check failed (no repository was integrated in this attempt): specdojo-presentations: uncommitted changes outside the commit scope: specdojo-pr…"
 ---
 
 # Edit Result
@@ -44,3 +43,19 @@ specdojo:
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0003:PJR-EMTT` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository               | integration branch | exec branch                       | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ------------------------ | ------------------ | --------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0003:PJR-EMTT` | `specdojo-presentations` | `develop`          | `feature/specdojo-intro-scenario` | merged | not applicable | `70778801ce82031635fac88a7bfd36f65d7e55b3` | 2026-12-29T16:09:15.451Z |
+
+<!-- markdownlint-enable MD013 -->

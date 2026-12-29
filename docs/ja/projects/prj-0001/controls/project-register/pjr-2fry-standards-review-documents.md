@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-2fry-standards-review-documents
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:05:52Z"
+  completed_at: "2026-12-29T05:50:39Z"
+  conclusion: メタ情報・命名・schema の版・翻訳の標準 4 件を実装と照らし、食い違い 8 件を直した。確定してよい（schema の版の標準だけは未決の目印を残すかの判断が要る）。確定は indie に伺う。
 ---
 
 # PJR-2FRY メタ情報・命名・schema の版・翻訳の標準 4 件を、確定の前にレビューする

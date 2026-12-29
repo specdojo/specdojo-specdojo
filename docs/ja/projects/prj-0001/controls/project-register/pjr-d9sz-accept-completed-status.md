@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-29T06:46:34Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T07:58:25Z"
+  conclusion: 報告の completed を complete と読むようにした。知らない値は未完了のままで、理由に書かれた値と使える値を出す。
 ---
 
 # PJR-D9SZ 報告の completed を complete と読む

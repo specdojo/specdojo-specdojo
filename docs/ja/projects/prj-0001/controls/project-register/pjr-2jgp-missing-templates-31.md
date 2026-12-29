@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-29T00:51:21Z"
   due_on: "2027-01-29"
+  completed_at: "2026-12-29T07:59:58Z"
+  conclusion: 必要と宣言された型の template がすべてそろい、確定した。
 ---
 
 # PJR-2JGP 確定済みで template が無い型 31 種の template を、系統ごとに分けて作る
@@ -35,12 +37,12 @@ specdojo:
 
 | No  | 作業                           | 担当 | 状態 | メモ |
 | --- | ------------------------------ | ---- | ---- | ---- |
-| 1   | 組に分けて子の todo を起票する | ARC  | open | -    |
-| 2   | 組ごとに作り、確かめる         | ARC  | open | -    |
+| 1   | 組に分けて子の todo を起票する | ARC  | done | -    |
+| 2   | 組ごとに作り、確かめる         | ARC  | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+子の todo に分けて、template を系統ごとに作った。廃止を除く rulebook 100 種のうち、83 種に template があり、17 種は `not-needed` と宣言してある。宣言の抜けは無い。作った template はすべて `deliverable scaffold` で展開できることを確かめ、indie の承認を得て確定した（PJR-66BQ）。
 
 ## 6. 関連ドキュメント
 

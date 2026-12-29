@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-27T16:27:37Z"
   due_on: null
+  completed_at: "2026-12-29T08:04:30Z"
+  conclusion: 案 C を採る。init で時間帯を 1 回だけ決め、登録簿の日付と Dev Container の両方に使う。0.23.0 に入れる。
   derived_from:
     - PJR-0VMB
 ---
@@ -30,7 +32,7 @@ specdojo:
 
 ## 3. 背景
 
-_TODO_: この確認が必要になった背景、前提、制約を記載する。
+既定が UTC のままなのは、`init` が時間帯の設定を書かないためである。日本の利用者は、朝 9 時前の起票・完了が一覧で前の日になる。
 
 ## 4. 回答候補
 
@@ -44,19 +46,16 @@ _TODO_: この確認が必要になった背景、前提、制約を記載する
 
 ## 5. 回答・結論
 
-_TODO_: 回答または採択した方針を記載する。未回答の場合は `-` とする。
+案 C を採る。`init` のときにホストの時間帯を読み取り、登録簿の日付（`run.register_date_timezone`）と Dev Container の時刻の両方に設定する。質問は増やさず、設定で変えられるようにする。導入済みの利用者には、設定の足し方を案内する。0.23.0 に入れる。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 回答者   | _TODO_ |
-| 回答日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は既定で `commit`（`register close` により `decided` へ遷移）を用いる。
-- 回答が不可逆・高リスク・framework schema 破壊的変更を伴う場合は `PR` 方式で承認し、証跡に PR URL と merge SHA を記載する。
+| 項目     | 内容                               |
+| -------- | ---------------------------------- |
+| 回答者   | indie                              |
+| 回答日   | 2026-12-29                         |
+| 承認方式 | commit                             |
+| 証跡     | 会話での承認（「お願いします。」） |
 
 ## 7. 関連ドキュメント
 

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T06:46:45Z"
   due_on: "2026-12-30"
+  block_reason: "parent validation failed: cli:typecheck"
 ---
 
 # PJR-B3QG 採点の対象の選択と上限を grade のコマンドで受ける

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-29T06:46:20Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T07:58:05Z"
+  conclusion: 型の残り 108 件を確定し、0.23.0 のブランチへ取り込んだ。日本語版の型に下書きは残っていない。
 ---
 
 # PJR-66BQ 型の残り 108 件を確定する
@@ -37,12 +39,17 @@ indie が 2026-12-29 に承認した template 80・sample 14・nfr-recipe・stan
 
 | No  | 作業                                  | 担当 | 状態 | メモ |
 | --- | ------------------------------------- | ---- | ---- | ---- |
-| 1   | 標準 2 件を直す                       | PM   | open | -    |
-| 2   | 108 件を ready にして検査し、取り込む | PM   | open | -    |
+| 1   | 標準 2 件を直す                       | PM   | done | -    |
+| 2   | 108 件を ready にして検査し、取り込む | PM   | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+型の残り 108 件を `ready` にし、0.23.0 のブランチへ取り込んだ（全 11,332 件のテストが成功）。日本語版の rulebook・standard・recipe・sample・template に、`status` が `draft` のものは残っていない。英語版は決まりどおり `draft` のままとした。
+
+- Schema 版管理標準に「1.0 を出すまでの例外」を足し、方針・`v2` の条件・禁止事項・見直しをそれに合わせた。
+- 人と組織の定義標準は、`禁止事項` を `見直し条件` の前へ移した。
+- YAML の template のテストは日英の `status` まで同じことを求めていたため、文書自身の `status` を比べないようにした。
+- `CHANGELOG.md` の未公開の節に書いた。
 
 ## 6. 関連ドキュメント
 

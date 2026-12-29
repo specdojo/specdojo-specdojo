@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: easy
   owner: DEV
@@ -33,15 +33,20 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                   | 担当 | 状態 | メモ |
-| --- | ---------------------- | ---- | ---- | ---- |
-| 1   | 検査を直してテストする | DEV  | open | -    |
-| 2   | 差分を確かめる         | PM   | open | -    |
+| No  | 作業                   | 担当 | 状態 | メモ                       |
+| --- | ---------------------- | ---- | ---- | -------------------------- |
+| 1   | 検査を直してテストする | DEV  | done | 実装と回帰テストを追加した |
+| 2   | 差分を確かめる         | PM   | open | 実装者から PM への引き継ぎ |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+remark の HTML ノードからタグ名を調べる前に HTML コメント部分を除外した。単行・複数行コメント内の目印は検出せず、コメント後の本文にある目印は検出する回帰テストを追加した。実装は `cli:packages/docs-lint/src/remark-no-unescaped-angle-placeholder.ts`、テストは `cli:tests/packages/docs-lint/remark-no-unescaped-angle-placeholder.test.ts`。検査とテストは親 runner の検証待ち。PM は実装差分を確認する。
+
+### CHANGELOG に書く事項
+
+なし
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `cli:packages/docs-lint/src/remark-no-unescaped-angle-placeholder.ts`
+- `cli:tests/packages/docs-lint/remark-no-unescaped-angle-placeholder.test.ts`

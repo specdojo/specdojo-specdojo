@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-29T00:51:06Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-29T01:09:04Z"
+  conclusion: 運用の型 8 種を確定する。全体用と分冊用を見出しで区別する書き方を残し、template 5 種を確定の後に作る。
   derived_from:
     - PJR-AJCV
 ---

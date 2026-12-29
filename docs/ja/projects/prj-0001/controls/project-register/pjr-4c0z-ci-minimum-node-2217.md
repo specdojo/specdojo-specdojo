@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T15:49:32Z"
+  block_reason: "agent exited with non-zero code: agent-config-write: protected configuration changes detected; paths=cli:.github/workflows/ci.yml; agent must record the required change in the result handoff for human…"
 ---
 
 # PJR-4C0Z 対応する最小の Node.js（22.17）で、導入と基本の操作を CI で確かめる

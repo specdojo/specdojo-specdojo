@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-29T00:51:17Z"
   due_on: "2027-01-05"
-  block_reason: "parent validation failed: cli:lint-fm-changed"
 ---
 
 # PJR-E20X 運用の template 5 種（opd-index・otp-index・otp・cop-index・cop）を作る

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-88z5-tune-kata-from-first-deck
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T16:57:04Z"
+  completed_at: "2026-12-29T17:05:59Z"
+  conclusion: スライドの型に、外部への通信・余白・日本語の改行・HTML の図・削るときのノートの決まりを足した。シナリオの型とスライドの雛形への文案は、別の todo で反映する
   depends_on:
     - PJR-X4XJ
   approach: rulebook-maintenance

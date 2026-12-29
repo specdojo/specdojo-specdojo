@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-jwx6-templates-function-test
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:32:16Z"
+  completed_at: "2026-12-29T06:30:38Z"
+  conclusion: 機能と技術スタックの型 4 種の template を日英で作り、0.23.0 のブランチへ取り込んだ。template は draft。
   derived_from:
     - PJR-2JGP
   depends_on:

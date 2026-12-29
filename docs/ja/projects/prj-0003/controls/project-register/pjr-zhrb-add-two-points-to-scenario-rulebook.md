@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T17:14:08Z"
+  completed_at: "2026-12-29T17:25:20Z"
+  conclusion: シナリオの rulebook に、質疑を会場が別に取るときの持ち時間と、共通の問い合わせ先の置き方を足した
   depends_on:
     - PJR-88Z5
   approach: rulebook-maintenance

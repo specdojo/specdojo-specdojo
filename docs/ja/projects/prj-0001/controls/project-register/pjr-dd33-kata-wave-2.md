@@ -16,10 +16,12 @@ specdojo:
     - data-model-cdsd
     - architecture
     - business-acceptance-criteria
-  item_status: open
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-11-14T03:51:01Z"
+  completed_at: "2026-12-29T16:10:46Z"
+  conclusion: 仕様と設計の残りと業務の受け入れ基準の型 9 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-APA2
 ---

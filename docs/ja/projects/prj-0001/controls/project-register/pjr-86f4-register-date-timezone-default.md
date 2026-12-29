@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-27T16:27:37Z"
   due_on: null
+  completed_at: "2026-12-29T08:04:30Z"
+  conclusion: 案 C を採る。init で時間帯を 1 回だけ決め、登録簿の日付と Dev Container の両方に使う。0.23.0 に入れる。
   derived_from:
     - PJR-0VMB
 ---

@@ -13,9 +13,11 @@ specdojo:
     - business-model
     - system-functions
     - external-interface-specs
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-09T22:16:28Z"
+  completed_at: "2026-12-29T16:12:36Z"
+  conclusion: 業務仕様の型 7 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-2GD6
 ---

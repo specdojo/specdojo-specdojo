@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cyhr-i18n-docs-and-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: epic
   track: i18n-docs
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-15T13:25:05Z"
+  completed_at: "2026-12-29T16:15:00Z"
+  conclusion: 文書と型の英語版を docs/en にそろえた
   derived_from:
     - PJR-BRCG
   depends_on:

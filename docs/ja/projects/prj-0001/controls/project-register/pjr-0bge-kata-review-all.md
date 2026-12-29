@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-review-all
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-24T13:31:44Z"
   due_on: "2026-11-30"
+  completed_at: "2026-12-29T16:13:13Z"
+  conclusion: sample の全件を 5 段でレビューし、直した
   derived_from:
     - PJR-F4TG
 ---

@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T15:41:55Z"
+  block_reason: "executor reported incomplete: 完成例 `biz:psd-slidev-sample`（11 ページ）と付属の CSS を作り、rulebook の `sample` に ID を書いた。Slidev の組み立て、Prettier、markdownlint は通った。組み立てで `docs/ja/specdojo/samples/biz/node_modules/` に…"
   depends_on:
     - PJR-264A
     - PJR-88Z5

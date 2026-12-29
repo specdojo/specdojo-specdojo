@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T15:40:01Z"
+  block_reason: "integrate failed: specdojo-presentations: pre-integration check failed (no repository was integrated in this attempt): specdojo-presentations: uncommitted changes outside the commit scope: specdojo-pr…"
   depends_on:
     - PJR-78T7
     - PJR-7H81

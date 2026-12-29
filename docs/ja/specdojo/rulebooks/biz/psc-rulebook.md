@@ -7,6 +7,7 @@ specdojo:
   target_format: markdown
   recipe: biz:psc-recipe
   template: biz:psc-template
+  sample: biz:psc-sample
 ---
 
 # プレゼンテーションのシナリオ 作成ルール

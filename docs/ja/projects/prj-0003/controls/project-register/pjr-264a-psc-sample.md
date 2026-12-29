@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -52,8 +52,25 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`docs/ja/specdojo/samples/biz/psc-sample.md` に `biz:psc-sample` を `draft` で作成した。rulebook の Frontmatter に `sample: biz:psc-sample` を追加した。
+
+架空の「駄菓子屋きぬや 販売管理システム構築」を題材に、店主代表へ販売記録の時機を提案する完成例とした。4 場面の発話 8 分、質疑 2 分、切り替え 1 分、余裕 1 分で、持ち時間 12 分と一致する。
+
+判断と理由:
+
+- sample の `type` は `flow` とした。sample 記述標準とメタ情報標準では、sample の分類には見本の成果物の型を使うためである。sample の ID・配置と rulebook の `sample` 宣言で完成例と分かるようにした。
+- 題材と役割名は sample 記述標準の共通文脈に合わせた。製品の機能や効果を架空の実績として書かず、文書内で再計算できる販売前後の数だけを主張とした。確かめた日は計算を照合した日であり、実測日ではない。
+- PJR-EMTT の指摘に対し、発話・短縮時間を見積もりとして未確認事項へ置き、「両方」の見せるものには声が無くても要る前提・条件・依頼を具体化した。意見は話し手の提案として、事実は主張 ID と計算の根拠で分けた。理由を添えた呼びかけ、最後のつなぎ欄の結び、質問ごとの案内先、同じ日に照合した根拠の日付の書き方も示した。
+- 質疑を別枠で取る場合の読み替えと、問い合わせ先を章頭だけに置く緩和は採らなかった。現行 rulebook が全体の持ち時間と答えごとの案内を求めており、完成例では規則を変えられないためである。必要なら rulebook の後続検討とする。
+- 手本ファイルは指定されていない。執筆標準・rulebook・template を根拠に新規作成し、PJR-EMTT は指摘だけを参照した。成果物カタログの設定も無いため、手本やカタログの参照の付け替えは無い。rulebook 本文、recipe、template、プロダクトリポジトリは変更していない。
+
+未確認事項の章には、実際に発表へ使う前の通し計測と、架空の相談で未決とする端末停止時の運用を例示した。未確認の効果や操作の実績は本文に置いていない。
+
+変更した 3 ファイルは Prettier と、hook と同じ独自ルールを含む markdownlint の検査を通した。全体の検査と Frontmatter 検査は親 runner に委ねる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[biz:psc-sample|店番が替わっても、売れた時に記録する]]
+- [[biz:psc-rulebook|プレゼンテーションのシナリオ 作成ルール]]
+- [[biz:psc-template|プレゼンテーションのシナリオ 雛形]]
+- [[prj-0003:pjr-emtt-specdojo-intro-scenario|PJR-EMTT SpecDojo を紹介するシナリオを 1 本書く]]

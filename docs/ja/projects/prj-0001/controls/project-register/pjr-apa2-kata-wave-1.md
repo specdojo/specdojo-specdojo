@@ -15,10 +15,12 @@ specdojo:
     - system-functions
     - external-interface-specs
     - planning
-  item_status: open
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-11-13T13:36:35Z"
+  completed_at: "2026-12-29T16:12:08Z"
+  conclusion: アーキテクチャ・システム設計・業務仕様の一覧の型 11 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-T88P
 ---

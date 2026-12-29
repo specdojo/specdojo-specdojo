@@ -8,9 +8,11 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-wave-3
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-16T13:40:08Z"
+  completed_at: "2026-12-29T16:10:17Z"
+  conclusion: 試験の型の整備を終えた。その後、新しい試験の型に置き換えて非推奨にした
   depends_on:
     - PJR-DD33
 ---

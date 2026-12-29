@@ -11,10 +11,12 @@ specdojo:
   domains:
     - project-management
     - project-definition
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-11-12T15:35:10Z"
+  completed_at: "2026-12-29T16:11:38Z"
+  conclusion: プロジェクトの型 7 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-T88P
 ---

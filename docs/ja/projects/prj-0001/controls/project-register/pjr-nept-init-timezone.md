@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T08:54:01Z"
   due_on: "2026-12-30"
+  block_reason: "parent validation failed: cli:test-unit; rate limit fallback: agy-opus-executor -> opus-executor at 2026-12-29T09:19:08.424Z"
   derived_from:
     - PJR-86F4
 ---

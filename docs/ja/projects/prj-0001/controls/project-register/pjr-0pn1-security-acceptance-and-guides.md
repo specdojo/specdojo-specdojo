@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0pn1-security-acceptance-and-guides
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-29T00:08:40Z"
   due_on: "2027-01-12"
+  completed_at: "2026-12-29T09:20:38Z"
+  conclusion: 要件 18 件に対応する受入条件を書き、設定ガイドを受け持ちと環境の選択に絞り、SECURITY.md と CONTRIBUTING.md に報告の範囲と対応の基準を書いた。
   derived_from:
     - PJR-K34B
   depends_on:

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gbbn-docs-only-test-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T06:46:38Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T09:21:20Z"
+  conclusion: 型の文書だけの commit では、その文書を読むテストだけを流す（ファイルの数で全件の約 54%）。コードが混ざる commit と判断できない commit は全件を流す。
 ---
 
 # PJR-GBBN 文書だけの commit で全件のテストを流さない
@@ -36,11 +38,11 @@ specdojo-cli で template だけを変えた commit でも、hook が全件の�
 
 ## 4. 作業内容
 
-| No  | 作業                                               | 担当 | 状態 | メモ                                                                                        |
-| --- | -------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------- |
-| 1   | `cli:tools/` で流す範囲を選ぶ                      | DEV  | done | `cli:tools/test-for-commit.mjs` を足した                                                    |
-| 2   | `cli:tests/tools/` にテストを足す                  | DEV  | done | `cli:tests/tools/test-for-commit.test.ts` を足した                                          |
-| 3   | `cli:lefthook.yml` の test から 1 の道具を呼び出す | DEV  | open | 保護された設定のため executor は変えられない。対応結果の「残る作業」の 1 行を人が置き換える |
+| No  | 作業                                               | 担当 | 状態 | メモ                                               |
+| --- | -------------------------------------------------- | ---- | ---- | -------------------------------------------------- |
+| 1   | `cli:tools/` で流す範囲を選ぶ                      | DEV  | done | `cli:tools/test-for-commit.mjs` を足した           |
+| 2   | `cli:tests/tools/` にテストを足す                  | DEV  | done | `cli:tests/tools/test-for-commit.test.ts` を足した |
+| 3   | `cli:lefthook.yml` の test から 1 の道具を呼び出す | DEV  | done | indie の承認を得て反映済み                         |
 
 ## 5. 対応結果
 
@@ -80,6 +82,8 @@ run: node --import tsx tools/test-for-commit.mjs
 置き換えた後に、template だけを stage して `node --import tsx tools/test-for-commit.mjs --list` を流すと、テストを動かさずに選ばれる一覧を確かめられる。
 
 さらに減らすには、テストが実際に開いた文書を全件の実行の時に記録し、その記録で選ぶ方法がある。置き換えた後の時間を見て、足りなければ別の項目で扱う。
+
+indie の承認を得て、`cli:lefthook.yml` の pre-commit の test を `tools/test-for-commit.mjs` に切り替え、0.23.0 のブランチへ取り込んだ（2026-12-29）。
 
 ## 6. 関連ドキュメント
 

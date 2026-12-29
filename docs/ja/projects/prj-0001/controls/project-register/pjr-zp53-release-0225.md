@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-29T01:16:59Z"
+  completed_at: "2026-12-29T07:09:16Z"
+  conclusion: 0.22.5 を公開し、npm の版で導入と更新を確かめ、main を 0.23.0 のブランチへ取り込んだ。
 ---
 
 # PJR-ZP53 v0.22.5 を公開できる状態にし、公開の後を確かめる

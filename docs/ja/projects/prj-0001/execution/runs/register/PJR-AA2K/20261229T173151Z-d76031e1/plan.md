@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-29T17:57:47.578Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `cli:test-integration` で、追加したテスト 3 件だけが落ちた。`register-resume-from-integration.integration.test.ts` の「both configured defaults match」の 1 件と「rejects invalid ... fallbacks」の 2 件である。代わりの実行役を外す動きも、指示の文が 1 度だけ入る動きも、ログでは期待どおりだった。落ちた理由は、テストの偽の実行役が `docs/pipeline-artifact.md` を作業ツリーに書かず、再開の後の「target path is absent from the cumulative worktree diff」で止まったことである。同じファイルの、成功まで進むほかのテストと同じやり方で成果物を用意し、終わりまで通るようにする。`npx vitest run --config vitest.integration.config.ts tests/src/exec/register-resume-from-integration.integration.test.ts` を流して通してから報告する。流せないときは、そのことを書く。`src/` の直しは変えなくてよい。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

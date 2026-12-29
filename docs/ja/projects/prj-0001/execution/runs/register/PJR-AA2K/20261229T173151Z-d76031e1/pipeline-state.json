@@ -2,31 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-AA2K",
   "run_id": "PJR-AA2K-20261229T173151Z-d76031e1",
-  "updated_at": "2026-12-29T17:50:57.801Z",
+  "updated_at": "2026-12-29T18:09:17.460Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-29T17:35:40.055Z",
-      "completed_at": "2026-12-29T17:43:21.629Z",
+      "started_at": "2026-12-29T17:57:47.940Z",
+      "completed_at": "2026-12-29T18:01:23.643Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AA2K/20261229T173151Z-d76031e1/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "luna-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-29T17:50:40.006Z",
-      "completed_at": "2026-12-29T17:50:57.801Z",
+      "attempts": 0,
+      "started_at": "2026-12-29T18:08:30.751Z",
+      "completed_at": "2026-12-29T18:08:30.751Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AA2K/20261229T173151Z-d76031e1/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-29T17:33:03.525Z",
-      "completed_at": "2026-12-29T17:35:39.926Z",
-      "artifact_ref": null
+      "started_at": "2026-12-29T18:08:39.750Z",
+      "completed_at": "2026-12-29T18:09:17.460Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "65a20b8c8352c907497c067e1ceca19a554a402c",
+          "merged_at": "2026-12-29T18:08:52.255Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-29T18:08:52.257Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +52,13 @@
   },
   "integration_branches": {
     "cli": "hotfix/0.23.1"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-29T17:57:47.578Z",
+      "notes": [
+        "親の検証の `cli:test-integration` で、追加したテスト 3 件だけが落ちた。`register-resume-from-integration.integration.test.ts` の「both configured defaults match」の 1 件と「rejects invalid ... fallbacks」の 2 件である。代わりの実行役を外す動きも、指示の文が 1 度だけ入る動きも、ログでは期待どおりだった。落ちた理由は、テストの偽の実行役が `docs/pipeline-artifact.md` を作業ツリーに書かず、再開の後の「target path is absent from the cumulative worktree diff」で止まったことである。同じファイルの、成功まで進むほかのテストと同じやり方で成果物を用意し、終わりまで通るようにする。`npx vitest run --config vitest.integration.config.ts tests/src/exec/register-resume-from-integration.integration.test.ts` を流して通してから報告する。流せないときは、そのことを書く。`src/` の直しは変えなくてよい。"
+      ]
+    }
+  ]
 }

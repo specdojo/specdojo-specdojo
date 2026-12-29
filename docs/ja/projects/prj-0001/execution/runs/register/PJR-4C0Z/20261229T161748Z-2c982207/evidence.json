@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-4C0Z",
+  "run_id": "PJR-4C0Z-20261229T161748Z-2c982207",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "failed",
+    "started_at": "2026-12-29T16:22:37.998Z",
+    "completed_at": "2026-12-29T16:27:13.642Z",
+    "exit_code": 1,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4c0z-ci-minimum-node-2217.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:.github/workflows/ci.yml",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4c0z-ci-minimum-node-2217.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:.github/workflows/ci.yml",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": ".../pjr-4c0z-ci-minimum-node-2217.md               | 27 +++++++---\n .../20261229T161748Z-2c982207/pipeline-state.json  | 10 ++--\n .../PJR-4C0Z/20261229T161748Z-2c982207/result.md   | 57 +++++++++++++++++++++-\n 3 files changed, 82 insertions(+), 12 deletions(-)\n[cli]\n.github/workflows/ci.yml | 31 +++++++++++++++++++++++++++++++\n 1 file changed, 31 insertions(+)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-4c0z-ci-minimum-node-2217.md ../cli/.github/workflows/ci.yml",
+      "status": "passed",
+      "summary": "変更した Markdown と YAML の整形確認に合格。"
+    },
+    {
+      "source": "executor",
+      "command": "node --input-type=module",
+      "status": "passed",
+      "summary": "インライン検証で YAML の読み取り、既存ジョブ・起動条件・権限の維持、22.17.0 への切り替え順序と基本操作のコマンドを確認。"
+    },
+    {
+      "source": "executor",
+      "command": "bash -n /tmp/pjr-4c0z-minimum-node.sh",
+      "status": "passed",
+      "summary": "追加ジョブから抽出したシェルの構文確認に合格。一時ファイルは削除済み。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "カタログ検証に合格。既存の参照先文書不足による警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo git -- diff --check",
+      "status": "passed",
+      "summary": "project の差分に空白エラーなし。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo git -- -C <repo:cli> diff --check",
+      "status": "passed",
+      "summary": "cli の差分に空白エラーなし。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file --prefix <repo:cli> -- --modeline --data .github/workflows/ci.yml",
+      "status": "not_applicable",
+      "summary": "modeline モードは missing modeline で終了。YAML の読み取りとシェル構文は別途確認済み。",
+      "reason": "変更対象は GitHub Actions workflow であり、plan に対応する SpecDojo schema の指定がなく、対象にも schema modeline がない。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "project の履歴リンク検査は適用外。",
+      "reason": "project の package.json に validate:history-links script がない。"
+    },
+    {
+      "source": "executor",
+      "command": "GitHub Actions: ci / minimum-node",
+      "status": "requires_human",
+      "summary": "22.17.0 を手元で取得できず実行未確認。送信の承認後、PM が GitHub 上で成功を確認する。"
+    }
+  ],
+  "final_message": "Linux の Node.js 22.17.0 でパッケージ導入・init・register add を確認する CI ジョブを追加しました。既存の検証構成を維持し、個票も更新しました。",
+  "completion_status": "complete",
+  "handoff": [
+    "手元には Node.js 24.15.0 のみあり、22.17.0 の取得は nodejs.org の名前解決に失敗したため、22.17 での実行は未確認です。PM は送信の承認後、GitHub Actions の ci / minimum-node と既存ジョブの成功を確認してください。失敗した場合は原因を調査し、修正案または最小対応版を上げる案を記録してください。",
+    "開発用依存の ini@7.0.0 が Node.js 22.22.2 以上を要求するため、Node.js 24 で組み立てた tarball を 22.17.0 で導入する構成にしました。engines は変更していません。",
+    "CHANGELOG は未変更です。0.23.1 の「変更」欄への文案を個票の「CHANGELOG に書く事項」に記録しました。result は後続の reporter が記入してください。"
+  ],
+  "commit_bodies": [
+    {
+      "repo": "cli",
+      "body": "対応する最小版の Node.js 22.17.0 でも導入と基本操作が動くことを継続して確かめるため、\nLinux の CI ジョブを追加する。\n\n開発用依存には 22.17 より新しい Node.js が必要なものがあるため、24 で組み立てた\nパッケージを 22.17.0 で導入し、init による設定と register add による個票の作成を確かめる。\n既存のジョブと対応版の指定は維持する。"
+    }
+  ],
+  "commit_subjects": [
+    {
+      "repo": "cli",
+      "subject": "最小対応の Node.js 22.17.0 で導入と記帳を確かめる CI を足す"
+    }
+  ],
+  "block_reason": "agent exited with non-zero code: agent-config-write: protected configuration changes detected; paths=cli:.github/workflows/ci.yml; agent must record the required change in the result handoff for human or orchestrator application",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4C0Z/20261229T161748Z-2c982207/executor.log",
+      "bytes": 65536,
+      "truncated": true
+    }
+  ]
+}

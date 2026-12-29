@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: ARC
@@ -43,16 +43,53 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当 | 状態 | メモ |
-| --- | ---------------------------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の守りの説明と決定を読み、要件に整理する                 | ARC  | open | -    |
-| 2   | 2 つの文書を書く                                           | ARC  | open | -    |
-| 3   | 満たせていない要件と、利用者が決めることを対応結果に挙げる | ARC  | open | -    |
+| No  | 作業                                                       | 担当 | 状態 | メモ                                                                                                                                     |
+| --- | ---------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 今の守りの説明と決定を読み、要件に整理する                 | ARC  | done | PJR-K34B・PJR-C1BV、exec 設定ガイドの守りの章、横断ルールの `scp-SEC-001`・`scp-SEC-002`・`scp-GIT-004` を読んだ。ソースは読んでいない   |
+| 2   | 2 つの文書を書く                                           | ARC  | done | `cli:docs/ja/product/060-non-functional-requirements/` に `nfr-index.md` と `nfr-security-safety.md` を新しく作った。`status` は `draft` |
+| 3   | 満たせていない要件と、利用者が決めることを対応結果に挙げる | ARC  | done | 対応結果の「満たせていない要件」「利用者に決めてもらうこと」                                                                             |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+specdojo-cli に `nfr-index` と `nfr-security-safety` を新しく書いた。変えたファイルは、この 2 つと本個票だけである。保護された設定と `CHANGELOG.md` は変えていない。検査は流さず、2 つの文書を Prettier で整形しただけである。
+
+### 5.1. 書いた内容
+
+- `nfr-index`: 8 カテゴリと分冊の一覧。書かれている分冊は `nfr-security-safety` だけで、ほかの 7 分冊は「未作成」と示した。7 カテゴリの目的と代表指標は、カタログ（`dct-non-functional-requirements`）の概要の写しで、確定したものではないと本文に書いた。
+- `nfr-security-safety`: 受け持ちの分担、守りの 4 種類、守るもの、脅威（T-01〜T-13）、対象の境界、SpecDojo が守らない範囲、主体ごとの権限を表にした。要件は `nfr-sec-001`〜`nfr-sec-018` で、どれも件数（0 件）で判定する。種類との対応は、A が 001〜005、B が 006〜008、C が 009〜012、D が 013〜018 である。
+- 「agent の書いたコードを、確かめる前に広い権限で動かさない」は `nfr-sec-004` である。
+- 許可した `npm test` などが agent の書いたコードを動かす前提は、脅威 T-05 と「SpecDojo が守らない範囲」に入れた。
+
+### 5.2. 満たせていない要件
+
+`nfr-security-safety` の「例外運用」に 3 件を挙げた。どれも期限か承認者が `_UNDECIDED_` で、例外としては承認されていない。
+
+- `nfr-sec-ex-001`（`nfr-sec-004`）: 親検証が、agent の書いたテストとコードを sandbox の外で実行する。予定の対応は PJR-JGP0・PJR-B229・PJR-MTKX。
+- `nfr-sec-ex-002`（`nfr-sec-005`）: commit と統合の直前の比べ直しは未実装。対応は PJR-WNF1（0.23.0）。
+- `nfr-sec-ex-003`（`nfr-sec-001`・`002`・`006`・`009`・`012`）: agent が runner と同じ権限でコードを実行できる環境では、起動前後の比較を回り込める変更が残る。種類と対策だけを書き、個別の経路は書いていない。
+
+### 5.3. 利用者に決めてもらうこと
+
+- 例外 3 件の承認者と期限。とくに `nfr-sec-ex-003` を、受け持ちの外として期限を置かないか、隔離しての実行の採否に合わせるか。
+- `nfr-sec-004` の「確かめ」を、機械の検査（PJR-B229）だけで満たしたとみなすか、隔離しての実行まで求めるか。
+- `nfr-sec-008`（配布する設定は確認の回避と範囲を限らない書き込みを与えない）を要件に残すか。守りの 4 種類そのものではなく、種類 B を支える既定値として入れた。
+- 適用規制を「なし」とした前提（_ASSUMPTION_）と、認証の要件を置かない前提（SpecDojo は利用者のログインを持たない）でよいか。
+
+### 5.4. 前提と残課題
+
+- _ASSUMPTION_: 例外に挙げた 3 件のほかの要件が、今の実装で満たせているかは判定していない。ガイドと横断ルールの記述に依り、ソースとテストは読んでいない。`nfr-sec-008` は、横断ルールで `scp-SEC-001` の実装状況が「不明」のため、未確認と書いた。照合は設計（PJR-7QG0）と受入条件（PJR-0PN1）で行う。
+- 検証先の `cbt-contracts`・`sac-security-safety`、仕様の `sf-execution-guard`、設計の `sysd-execution-security`、運用の `opd-access-management`・`opr-incident-response` は未作成で、文書では仮置きにした。できたら導線を wikilink に替える。
+- 脅威の ID（T-01〜T-13）は rulebook に決まりがなく、設計の文書が対応を取れるように本書で付けた。
+- `based_on` は書いていない。カタログの `depends_on` にある `prj-comparison-of-alternatives` は、セキュリティの要件の根拠にならないためである。根拠の決定（PJR-K34B）は本文と導線で示した。
+- 横断ルール（`sysd-cross-cutting-policy`）の導線の表は `nfr-index` を「未作成」と書いたままである。同書は `ready` で本項目の対象の外のため、変えていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[nfr-index]]: 書いた成果物
+- [[nfr-security-safety]]: 書いた成果物
+- [[prj-0001:pjr-k34b-agent-guard-responsibility-and-criteria]]: 根拠の決定
+- [[prj-0001:pjr-c1bv-agent-trust-boundary]]: 決定の元の案
+- [[sysd-cross-cutting-policy]]: `scp-SEC-001`・`scp-SEC-002`・`scp-GIT-004`
+- [[specdojo:exec-config-guide]]: 今の守りの説明
+- [[prj-0001:pjr-c8sb-security-guard-spec]]、[[prj-0001:pjr-7qg0-security-guard-design]]、[[prj-0001:pjr-0pn1-security-acceptance-and-guides]]: 本書を元にする仕様・設計・受入条件
+- [[prj-0001:pjr-jgp0-test-code-security-rules]]、[[prj-0001:pjr-b229-pre-validation-test-code-scan]]、[[prj-0001:pjr-mtkx-isolated-test-execution-design]]、[[prj-0001:pjr-wnf1-recheck-git-config-before-commit]]: 満たせていない要件の追跡先

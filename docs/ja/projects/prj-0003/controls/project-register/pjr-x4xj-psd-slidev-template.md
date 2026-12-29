@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-x4xj-psd-slidev-template
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T15:41:19Z"
+  completed_at: "2026-12-29T16:36:55Z"
+  conclusion: スライドの型の template を作った。表紙・場面・区切り・最後の場面・補足の 5 ページと、ノートの置き場を持つ
   depends_on:
     - PJR-BQDW
   approach: template-authoring

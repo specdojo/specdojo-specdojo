@@ -4,32 +4,48 @@ specdojo:
   type: exec-result
   task_id: PJR-TR0Z
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-TR0Z/20261229T033356Z-0d17a68d/plan.md
   started_at: "2026-12-29T03:36:54.895Z"
-  completed_at: "2026-12-29T03:58:17.206Z"
+  completed_at: "2026-12-29T05:47:50.198Z"
   agent: terra-executor
-  block_reason: "parent validation failed: cli:test-docs"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 日英の `nfr-recipe` を更新し、分冊ごとの測定表の列と性能の計測条件の記入先を、確定済みの rulebook・sample・template に合わせました。信頼性・可用性の記録先や、他の分冊で必要な列も明記しました。
+- 英語版 nfr-recipe の追加列の表で、保守性と操作性を 1 行にまとめ、日本語版と同じ行の分け方にした。列名は型に合わせて保守性を Judged by、操作性を Assessor のまま書き分けた。前回までの日英 recipe の修正は保ち、翻訳元ハッシュが日本語版と一致することを確かめた。個票の対応結果にも追記した。検査は親の検証に委ねる。
 
 ## 2. 変更ファイル
 
-- `cli:docs/en/specdojo/recipes/nfr-recipe.md`: 分冊ごとの測定表の列と性能の計測条件を確定済みの型に合わせ、翻訳元ハッシュを更新しました。
-- `cli:docs/ja/specdojo/recipes/nfr-recipe.md`: 分冊ごとの測定表の列と性能の計測条件の記入先を確定済みの型に合わせました。
+- `cli:docs/en/specdojo/recipes/nfr-recipe.md`: 変更
+- `cli:docs/ja/specdojo/recipes/nfr-recipe.md`: 変更
 
 ## 3. 申し送り
 
-- 照合範囲では recipe は確定してよいと判断した。信頼性・可用性・性能の列の差異を修正し、他の分冊の追加列も明示した。入口は分冊共通 recipe の対象外。最終的な確定は indie が行う。
-- 既存文書の章・列・ID の決まりの変更を要する案は見つかっていない。CHANGELOG 案: 非機能要件の分冊共通 recipe の測定表の列と性能の計測条件の記入先を rulebook・sample・template に合わせた。
+- CHANGELOG に書く事項: 非機能要件の分冊共通 recipe で、測定表の分冊ごとの列と性能の計測条件の記入先を、rulebook・sample・template に合わせた。
+- `nfr-recipe` の `status` は変えていない。確定するかは、個票の対応結果の判断を見て indie が決める。
 
 ## 4. 進め方
 
-日英の recipe を rulebook・sample・template と照合し、測定表の列、計測条件、検証先、記録先を整えました。入口は分冊共通 recipe の対象外とし、最終的な確定判断は indie に委ねます。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-TR0Z` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch                      | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | -------------------------------- | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-TR0Z` | `cli`      | `feature/next-0230` | `feature/nfr-recipe-pre-confirm` | merged    | not applicable | `133b97a88f7ac10a10071232724a6b376843020d` | 2026-12-29T05:48:25.088Z |
+| `prj-0001:PJR-TR0Z` | `vscode`   | `develop`           | `feature/nfr-recipe-pre-confirm` | unchanged | not applicable | not applicable (no changes)                | 2026-12-29T05:48:25.088Z |
+
+<!-- markdownlint-enable MD013 -->

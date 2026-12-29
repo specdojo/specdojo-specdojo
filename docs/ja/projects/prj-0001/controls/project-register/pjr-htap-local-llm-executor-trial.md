@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-htap-local-llm-executor-trial
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-10-18T06:26:31Z"
+  completed_at: "2026-12-29T16:01:39Z"
+  conclusion: 試行の結果は PJR-0ZAS のローカル LLM の役割の決定に使い終えた
 ---
 
 # PJR-HTAP ローカル LLM の executor の試行の結果（WJE6、2026-10-18）

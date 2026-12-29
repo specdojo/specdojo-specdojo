@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-bqdw-psd-slidev-rulebook
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T15:40:58Z"
+  completed_at: "2026-12-29T16:21:26Z"
+  conclusion: シナリオをもとに slides.md を作るときの、置き方・ページの役割・ノート・量・見た目・確かめ方を定めた
   depends_on:
     - PJR-78T7
   approach: rulebook-authoring

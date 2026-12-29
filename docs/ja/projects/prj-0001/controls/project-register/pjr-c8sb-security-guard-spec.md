@@ -15,6 +15,8 @@ specdojo:
   due_on: "2027-01-12"
   derived_from:
     - PJR-K34B
+  depends_on:
+    - PJR-G5KM
 ---
 
 # PJR-C8SB agent の実行の守りの仕様を sf-execution-guard に書く

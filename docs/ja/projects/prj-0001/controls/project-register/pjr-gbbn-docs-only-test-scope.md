@@ -38,11 +38,11 @@ specdojo-cli で template だけを変えた commit でも、hook が全件の�
 
 ## 4. 作業内容
 
-| No  | 作業                                               | 担当 | 状態 | メモ                                                                                        |
-| --- | -------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------- |
-| 1   | `cli:tools/` で流す範囲を選ぶ                      | DEV  | done | `cli:tools/test-for-commit.mjs` を足した                                                    |
-| 2   | `cli:tests/tools/` にテストを足す                  | DEV  | done | `cli:tests/tools/test-for-commit.test.ts` を足した                                          |
-| 3   | `cli:lefthook.yml` の test から 1 の道具を呼び出す | DEV  | open | 保護された設定のため executor は変えられない。対応結果の「残る作業」の 1 行を人が置き換える |
+| No  | 作業                                               | 担当 | 状態 | メモ                                               |
+| --- | -------------------------------------------------- | ---- | ---- | -------------------------------------------------- |
+| 1   | `cli:tools/` で流す範囲を選ぶ                      | DEV  | done | `cli:tools/test-for-commit.mjs` を足した           |
+| 2   | `cli:tests/tools/` にテストを足す                  | DEV  | done | `cli:tests/tools/test-for-commit.test.ts` を足した |
+| 3   | `cli:lefthook.yml` の test から 1 の道具を呼び出す | DEV  | done | indie の承認を得て反映済み                         |
 
 ## 5. 対応結果
 

@@ -5,6 +5,7 @@ specdojo:
   deliverable_type: flow
   status: draft
   target_format: markdown
+  template: biz:psc-template
 ---
 
 # プレゼンテーションのシナリオ 作成ルール

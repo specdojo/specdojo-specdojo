@@ -79,4 +79,10 @@ specdojo:
 - 自分で変えたファイルに markdownlint と Prettier の検査を流して通す。全体の検査は親の検証で確かめる。
 - 判断に迷って決めたことは、理由とともに個票の対応結果に書く。pipeline では報告の `handoff` にも書く。
 
+## 再開の指示（2026-12-29T15:51:47.850Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の lint-fm-changed が、templates/biz/psc-template.md の HTML コメントの中の山括弧のプレースホルダ（term を山括弧で囲んだもの）を誤りとした。コメントの中ではバッククォートで囲んでも検査に当たる。山括弧を使わず、例（psc-inventory-app-intro の形）か大文字のプレースホルダで書き直し、npm run lint:fm:changed が通ることを確かめる。ほかの本文は変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0003/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

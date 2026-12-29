@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T15:39:51Z"
-  block_reason: "parent validation failed: lint-fm-changed"
   depends_on:
     - PJR-EEZ2
   approach: template-authoring
@@ -53,8 +52,16 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+シナリオの雛形 `biz:psc-template`（`docs/ja/specdojo/templates/biz/psc-template.md`）を作り、`biz:psc-rulebook` の Frontmatter の `template` に ID を書いた。残課題はない。
+
+判断して決めたことと理由は次のとおり。
+
+- 条件付きの章（削る順、未確認事項）はコメントに隠さず本文に置き、消す条件を案内した。必須の章の並びを写した時点で確かめられるようにするため。
+- ID の記入欄は、`psc-<term>` 専用の記法を足さず、予約済みの `_LOCAL_ID_` にした。`deliverable scaffold` でそのまま置き換わるため。
+- `based_on` は任意だが `_BASED_ON_` として雛形に含め、該当が無ければ行を消すと案内した。
+- rulebook が形式を定めていない「話さないこと」「想定される質問と答え」「削る順」「未確認事項」は、項目の書き漏れが分かる表にした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[biz:psc-rulebook|プレゼンテーションのシナリオ 作成ルール]]
+- [[biz:psc-template]]

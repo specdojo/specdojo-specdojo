@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:05:40Z"
@@ -41,13 +41,49 @@ specdojo:
 
 | No  | 作業                             | 担当 | 状態 | メモ |
 | --- | -------------------------------- | ---- | ---- | ---- |
-| 1   | 対象を型・標準・CLI と照らす     | ARC  | open | -    |
-| 2   | 直し、確定してよいかの判断を書く | ARC  | open | -    |
+| 1   | 対象を型・標準・CLI と照らす     | ARC  | done | -    |
+| 2   | 直し、確定してよいかの判断を書く | ARC  | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 直した内容
+
+- `cli:docs/{ja,en}/specdojo/templates/pjr-index-template.md`
+  - 派生ビューへの wikilink 8 件（`pjr-views-by-*`・`pjr-derived-items`・`pm-*`）に `_PROJECT_ID_:` を付けた。生成物の文書 ID は project 修飾付きで、生成物の frontmatter は `id` が `specdojo:` 配下のため VS Code 拡張が project を補えず、修飾なしではリンクにならない。
+  - 導入文の管理対象に、抜けていた epic と引き継ぎを足した。
+  - 英語版の翻訳元ハッシュと日付を更新した。
+- `cli:docs/{ja,en}/specdojo/templates/agent-members-template.yaml`: `model` を足し、`model` と `stage_role` の行を消す条件をコメントで示した。`{model}` を使う `command_template` は、`model` も `command_params` も無いと起動コマンドを組み立てられない。
+- `cli:tests/fixtures/register-locale/{ja,en}-{views,empty}.snap`: 一覧の template の変更に合わせた。
+
+章・列・ID の決まりと CLI が見つける章の名前は変えていない。利用者が書いた文書の直しは要らない。
+
+### 5.2. 確定してよいかの判断
+
+| 対象（日英）                                                                                                                                        | 判断         | 根拠                                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| 個票の template 9 種（`epic`・`todo`・`question`・`decision`・`note`・`handoff`・`risk`・`issue`・`change-request`）                                | 確定してよい | 章の名前と順が `pjr-rulebook` の必須節の表と一致し、タイトルの目印が CLI の置換と一致する。変更なし                   |
+| `pjr-index-template`                                                                                                                                | 確定してよい | 13 列が CLI の行の出力と `pjr-rulebook` の標準列に一致する。wikilink と導入文は直した                                 |
+| `pjr-views-by-status`・`-priority`・`-owner`、`pjr-derived-items`・`pjr-dependent-items`・`pjr-epic-items`・`pjr-handoffs`・`pjr-inbox` の template | 確定してよい | view-slot の名前と章が CLI の差し込みと一致する。列は CLI が生成する。変更なし                                        |
+| `agent-members-template`                                                                                                                            | 確定してよい | `model` を足した後の項目が `agent-members.schema.yaml` の必須項目を満たし、`roles: []` などが人と組織の定義標準と合う |
+
+- 使われていない template はない。登録簿の 18 種はすべて `register add` か `register build` が読む。`agent-members-template` は CLI が読まず、人が写して使う。
+- 登録簿の template には recipe と sample がないため（`pjr-rulebook` で `not-needed`）、rulebook と CLI を基準にした。
+- 英語版の翻訳元ハッシュは、18 種すべて現在の日本語版と一致する。`agent-members-template.yaml` の英語版はハッシュを持たない。
+
+### 5.3. CHANGELOG に書く事項
+
+- 登録簿の一覧（`pjr-index`）の派生ビューへのリンクが開けるようになった。`register build` で作り直すと反映される。
+- 一覧の導入文の管理対象に epic と引き継ぎを足した。
+- agent の名簿の template に `model` を足した。
+
+### 5.4. 残課題
+
+いずれも確定を妨げないため直していない。
+
+- 生成ビューの `frontmatter_template` の `status` は、`epic-items`・`handoffs`・`inbox` の template が `draft`、ほかの 6 種が `ready` でそろっていない。`status` は変えない指示に従った。
+- `agent-members.schema.yaml` は member の `effort` を持つが、起動コマンドの組み立て（`cli:src/exec/agent-config.ts`）は `{effort}` にこの値を使わず、`command_params` から解決する。template には `effort` を足していない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:pjr-rulebook|プロジェクト登録簿 作成ルール]]
+- [[specdojo:people-and-organization-definition-standard|人と組織の定義標準]]

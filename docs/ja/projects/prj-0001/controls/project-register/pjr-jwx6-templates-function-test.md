@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:32:16Z"
-  block_reason: "parent validation failed: cli:lint-fm-changed"
   derived_from:
     - PJR-2JGP
   depends_on:

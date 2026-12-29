@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-eez2-psc-rulebook
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T15:39:32Z"
+  completed_at: "2026-12-29T15:47:29Z"
+  conclusion: シナリオの rulebook を draft で作り、完了条件 12 件と検査の通過を実物で確かめた
   approach: rulebook-authoring
   targets:
     - biz:psc-rulebook

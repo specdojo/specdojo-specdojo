@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-29T15:40:20Z"
   depends_on:
-    - PJR-EMTT
+    - PJR-78T7
   approach: sample-authoring
   targets:
     - biz:psc-sample
@@ -29,6 +29,9 @@ specdojo:
 
 - `biz` の authority を設け、プレゼンテーションのシナリオを Markdown で作る型を先に整え、それをもとに Slidev の資料を作れるようにする（indie、2026-12-30）。
 - 型の名前は、シナリオを `psc`、スライドを `psd-slidev` とする。スライドは、整形の設定の glob に合わせて `-slidev-` を入れる。
+- 最初のシナリオ（PJR-EMTT）は下書きができて確認待ちである。indie が筋を読む前に型を先へ進めるため、待つ相手から PJR-EMTT を外した（indie が夜の作業を任せた、2026-12-30）。
+- 最初のシナリオで見つかった型への指摘は、PJR-EMTT の対応結果の「型を使って分かったこと」にある。rulebook の本文は変えず、完成例で示せるものだけを反映する。
+- HTML コメントの中に山括弧の目印を素のまま書くと検査で止まる。書くときは、コメントの外に出すか、山括弧を使わない。
 
 ## 3. 完了条件
 

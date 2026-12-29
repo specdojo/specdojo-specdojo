@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-29T15:40:58Z"
   depends_on:
-    - PJR-EMTT
+    - PJR-78T7
   approach: rulebook-authoring
   targets:
     - biz:psd-slidev-rulebook
@@ -29,8 +29,9 @@ specdojo:
 
 - `biz` の authority を設け、プレゼンテーションのシナリオを Markdown で作る型を先に整え、それをもとに Slidev の資料を作れるようにする（indie、2026-12-30）。
 - 型の名前は、シナリオを `psc`、スライドを `psd-slidev` とする。スライドは、整形の設定の glob に合わせて `-slidev-` を入れる。
-- 手本の考え方は、公開の coderdojo-lessons-specdojo にある指導案とスライドの型（`edu-scratch:lpl-*`、`edu-scratch:lsd-slidev-*`）から取る。別のリポジトリのため、executor はこのリポジトリから読めない。要点は下の入力に写した。
-- スライドの型から取る知見: `slides.md` の最初の Frontmatter は 1 つにし、`specdojo:` と Slidev の設定を同じ階層に並べる。ページの区切りの直後に空行を置くと、ページの設定が本文として扱われる。全ページに効かせる見た目は、隣の `style.css` に置く（ページ内の `style` はそのページだけに効く）。描いて、下切れと重なりを確かめる。1 ページには 1 つのことだけを置く。
+- 手本のリポジトリは読めないため、次の知見だけを使う。`slides.md` の最初の Frontmatter は 1 つにし、`specdojo:` と Slidev の設定を同じ階層に並べる。ページの区切りの直後に空行を置くと、ページの設定が本文として扱われる。全ページに効かせる見た目は、隣の `style.css` に置く（ページ内の `style` はそのページだけに効く）。描いて、下切れと重なりを確かめる。1 ページには 1 つのことだけを置く。
+- 資料は `specdojo-presentations` の `presentations/<資料の ID>/` に `scenario.md` と `slides.md` を並べて置く（PJR-7H81）。最初のシナリオの下書きは、そこの `specdojo-intro` にある。
+- 最初のシナリオ（PJR-EMTT）は確認待ちである。indie が筋を読む前に型を先へ進めるため、待つ相手から PJR-EMTT を外した（indie が夜の作業を任せた、2026-12-30）。
 
 ## 3. 完了条件
 

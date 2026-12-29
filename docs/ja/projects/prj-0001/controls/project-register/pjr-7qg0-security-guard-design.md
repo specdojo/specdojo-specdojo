@@ -15,6 +15,8 @@ specdojo:
   due_on: "2027-01-12"
   derived_from:
     - PJR-K34B
+  depends_on:
+    - PJR-C8SB
 ---
 
 # PJR-7QG0 agent の実行の守りの設計を sysd-execution-security に書く

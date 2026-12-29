@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-m5sq-templates-impact
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:32:10Z"
+  completed_at: "2026-12-29T05:11:53Z"
+  conclusion: 影響調査の型 3 種の template を日英で作り、0.23.0 のブランチへ取り込んだ。template は draft。
   derived_from:
     - PJR-2JGP
   depends_on:

@@ -8,9 +8,11 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-wave-4
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-16T13:41:13Z"
+  completed_at: "2026-12-29T16:09:19Z"
+  conclusion: 非機能要件と受け入れ条件の型 11 種類が、すべて確定し採点に合格した
   depends_on:
     - PJR-ABY4
 ---

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -55,8 +55,28 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`docs/ja/specdojo/rulebooks/biz/psd-slidev-rulebook.md` に `biz:psd-slidev-rulebook` を `draft` で新しく作った。入力の知見、執筆標準、導入済みの Slidev 54.0.0 を根拠にした。
+
+仮の資料を `tmp/` で組み立てて、次を確かめた。`specdojo:` と Slidev の設定は 1 つの Frontmatter に共存できる。区切りの後に空行を置くと、設定が本文に出る。隣の `style.css` は全ページに、ページ内の `<style>` はそのページだけに効く。`images/` の相対参照が通る。発表者ノートと Frontmatter の内容は、組み立てた結果にも入る。
+
+迷って決めたことと理由:
+
+- `deliverable_type` は `ui` とした。シナリオは話の流れなので `flow`、スライドはその見せ方なので、画面・帳票の仕様を表す `ui` が最も近い。
+- `recipe` は、要否を判断していないため `undecided` とした。`template` と `sample` は作る個票があるため、必要だが未整備を表す省略とした。
+- ID は `psd-<term>` とし、`<term>` をシナリオとそろえた。ID だけで対になるシナリオが分かるためである。`slidev` は型の名前だけに入れる。
+- 場面との対応は、ノートの 1 行目の `場面: S-01` で示す。発表者の画面でも見え、画面の見た目を変えず、別の対応表を二重に管理せずに済むためである。
+- 1 ページの量と文字の大きさ（本文 20px 以上など）は、Slidev の既定の幅 980px から置いた目安である。実際の資料で合うかは PJR-PHYD で確かめる。
+
+残ること:
+
+- 描いたページでの下切れ・重なりの確かめ方は、手順として書いただけで、試していない。executor にはブラウザを起動する許可が無かった。PJR-X4XJ と PJR-PHYD も描いて確かめることが完了条件なので、先に手段を用意する必要がある。
+- `specdojo-presentations` の `npm run build` は、最上位の `slides.md` だけを組み立てる。`presentations/` の資料は親の検証では組み立てられない。PJR-PHYD の前に、対象を渡すか script を変えるかを決める。
+- このリポジトリの Prettier と markdownlint には Slidev 用の設定が無い。PJR-X4XJ の template を置くと、ページの設定が崩れるおそれがある。設定の案は [[specdojo:kata-guide|型の活用ガイド]] の「Slidev を自分で入れる」にある。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[biz:psd-slidev-rulebook|プレゼンテーションのスライド（Slidev） 作成ルール]]
+- [[biz:psc-rulebook|プレゼンテーションのシナリオ 作成ルール]]
+- [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]]
+- [[prj-0003:pjr-x4xj-psd-slidev-template|PJR-X4XJ スライドの template を作る]]
+- [[prj-0003:pjr-phyd-specdojo-intro-slides|PJR-PHYD SpecDojo を紹介する資料を Slidev で作る]]

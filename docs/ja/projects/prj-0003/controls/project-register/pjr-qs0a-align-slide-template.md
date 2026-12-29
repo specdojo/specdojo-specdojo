@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T17:13:53Z"
+  completed_at: "2026-12-29T17:24:52Z"
+  conclusion: スライドの雛形に、外部への通信を止める設定・副題・削るときのノート・HTML の図の案内を足した
   depends_on:
     - PJR-88Z5
   approach: template-maintenance

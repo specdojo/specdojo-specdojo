@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: easy
   owner: ARC
   registered_at: "2026-12-29T00:51:11Z"
   due_on: "2026-12-29"
+  completed_at: "2026-12-29T01:08:44Z"
+  conclusion: opr の template と sample 7 件の見出しを rulebook に合わせ、otp-index・sld・uis の重なる例を日英で外した。0.23.0 に入る。
   derived_from:
     - PJR-AJCV
 ---

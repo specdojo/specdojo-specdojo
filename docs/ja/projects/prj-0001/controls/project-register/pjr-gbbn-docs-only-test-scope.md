@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gbbn-docs-only-test-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T06:46:38Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T09:21:20Z"
+  conclusion: 型の文書だけの commit では、その文書を読むテストだけを流す（ファイルの数で全件の約 54%）。コードが混ざる commit と判断できない commit は全件を流す。
 ---
 
 # PJR-GBBN 文書だけの commit で全件のテストを流さない

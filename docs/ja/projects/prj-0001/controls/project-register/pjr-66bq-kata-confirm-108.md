@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-29T06:46:20Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T07:58:05Z"
+  conclusion: 型の残り 108 件を確定し、0.23.0 のブランチへ取り込んだ。日本語版の型に下書きは残っていない。
 ---
 
 # PJR-66BQ 型の残り 108 件を確定する

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-hygb-execution-guard-requirement-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: QE
   registered_at: "2026-12-29T02:52:20Z"
+  completed_at: "2026-12-29T06:11:13Z"
+  conclusion: 要件 nfr-sec-007・008・015 のテストを足した。3 件とも今の実装と配布の設定が要件を満たす。codex の never の読み方は PJR-B2VZ で要件に書く。
   derived_from:
     - PJR-7QG0
 ---

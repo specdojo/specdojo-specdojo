@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-yvpb-sysd-samples-pre-confirm
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T03:05:48Z"
+  completed_at: "2026-12-29T05:50:15Z"
+  conclusion: システム設計の sample 2 種を型と照らして直した。2 種とも確定してよいと判断し、確定は indie に伺う。確定済みの sample の側の食い違い 4 件は、扱いを別に伺う。
 ---
 
 # PJR-YVPB システム設計の sample 2 種を、確定の前に確かめる

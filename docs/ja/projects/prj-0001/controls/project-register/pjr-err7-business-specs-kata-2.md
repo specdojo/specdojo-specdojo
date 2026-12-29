@@ -13,10 +13,12 @@ specdojo:
     - data-flow
     - user-interface-model
     - external-interface-specs
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-12T13:40:24Z"
+  completed_at: "2026-12-29T16:11:12Z"
+  conclusion: 業務仕様の型の残り 5 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-T88P
 ---

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-h3jf-standards-review-authoring
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:06:00Z"
+  completed_at: "2026-12-29T06:12:13Z"
+  conclusion: 執筆の標準 6 件をレビューし、4 件を直した。5 件は確定してよく、standard の記述標準は章の順の食い違い 1 件を直してから確定する。確定は indie に伺う。
 ---
 
 # PJR-H3JF 執筆の標準 6 件を、確定の前にレビューする

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-5j9k-psd-slidev-sample
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T15:41:55Z"
+  completed_at: "2026-12-29T17:37:48Z"
+  conclusion: スライドの型の完成例（11 ページ）と、付属の見た目の設定を作った。シナリオの完成例と同じ題材で、続けて読める
   depends_on:
     - PJR-264A
     - PJR-88Z5

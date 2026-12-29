@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-29T00:51:21Z"
   due_on: "2027-01-29"
+  completed_at: "2026-12-29T07:59:58Z"
+  conclusion: 必要と宣言された型の template がすべてそろい、確定した。
 ---
 
 # PJR-2JGP 確定済みで template が無い型 31 種の template を、系統ごとに分けて作る

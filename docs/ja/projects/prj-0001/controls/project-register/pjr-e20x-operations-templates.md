@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-e20x-operations-templates
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-29T00:51:17Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-29T02:17:08Z"
+  conclusion: 運用の型 5 種の template を日英で作り、0.23.0 のブランチへ取り込んだ。template は draft で、確定は残り 31 種と合わせて伺う。
 ---
 
 # PJR-E20X 運用の template 5 種（opd-index・otp-index・otp・cop-index・cop）を作る

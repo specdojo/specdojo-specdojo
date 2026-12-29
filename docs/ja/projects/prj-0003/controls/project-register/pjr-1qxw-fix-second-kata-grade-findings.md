@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-1qxw-fix-second-kata-grade-findings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T18:15:29Z"
+  completed_at: "2026-12-29T18:29:11Z"
+  conclusion: 再採点の指摘 4 件を直した。7 本のうち 6 本が合格、シナリオの rulebook は 97 点で、残りは同じ決まりの重複の指摘だけ
 ---
 
 # PJR-1QXW シナリオとスライドの rulebook・recipe の、再採点の指摘 4 件を直す

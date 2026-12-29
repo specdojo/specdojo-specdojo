@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-wdz7-psc-recipe
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T15:40:39Z"
+  completed_at: "2026-12-29T16:22:09Z"
+  conclusion: 聞き手の変化から逆に組み立てる手順と、段ごとの問い・対比・書いた後の確かめ方をまとめた
   depends_on:
     - PJR-78T7
   approach: recipe-authoring

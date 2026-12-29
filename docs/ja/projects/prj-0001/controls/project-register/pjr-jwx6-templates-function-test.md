@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:32:16Z"
@@ -43,13 +43,33 @@ specdojo:
 
 | No  | 作業                               | 担当 | 状態 | メモ |
 | --- | ---------------------------------- | ---- | ---- | ---- |
-| 1   | template を日英で作る              | ARC  | open | -    |
-| 2   | 宣言・本文・リファレンスを合わせる | ARC  | open | -    |
+| 1   | template を日英で作る              | ARC  | done | -    |
+| 2   | 宣言・本文・リファレンスを合わせる | ARC  | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`cli` リポジトリの `docs/{ja,en}/specdojo/` を次のとおり変えた。
+
+- `sf-index`・`sf`・`tsd-index`・`tsd` の template を日英で追加した（`status` は `draft`）。`not-needed` にした型はない。
+- `sf-index` は、事業の仕様との対応の表（`業務プロセス仕様` の列を含む標準 6 列）と、機能構成の 5 列をそのまま持つ。
+- `tsd` は rulebook が章の構成を固定していないため、章の順と表の列を sample に合わせた。
+- 4 種の rulebook に `template` の宣言を足した。template に触れた本文はなく、本文と `status` は変えていない。
+- 成果物リファレンスの 4 行に template へのリンクを足し、英語版の翻訳元のハッシュを更新した。
+
+`deliverable scaffold` は流せていない。executor の権限では、使い捨てのディレクトリでの実行に承認が要り、worktree 内に使い捨ての `.specdojo/` の設定も書けなかった。できた template が使われることは未確認である。
+
+再開後の対応:
+
+- 親の検証 `cli:lint-fm-changed` で止まった、日英の `sf-index-template.md` と `tsd-template.md` の HTML コメント 4 か所を、山括弧を使わない書き方に直し、英語版の翻訳元のハッシュを更新した。
+- 統合先の版を取り込んだ日英の `deliverables-reference.md` に、4 種の template へのリンクを足し直し、英語版の翻訳元のハッシュを更新した。`index kata-column` は権限で実行できず、手で編集した。
+
+CHANGELOG に書く事項: システム機能一覧・システム化機能仕様・技術スタック一覧・技術スタック詳細定義の template（日本語・英語）を追加した。`deliverable scaffold` は、この 4 種の文書を template から作る。
+
+残課題: `deliverable scaffold` を流し、4 種とも template から文書ができることを確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:sf-index-rulebook|システム化機能一覧 作成ルール]]
+- [[specdojo:sf-rulebook|システム化機能仕様 作成ルール]]
+- [[specdojo:tsd-index-rulebook|技術スタック一覧 作成ルール]]
+- [[specdojo:tsd-rulebook|技術スタック詳細定義 作成ルール]]

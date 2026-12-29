@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-slim-2
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-17T23:19:13Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-29T16:13:50Z"
+  conclusion: 残りの rulebook と recipe から文書の運用の記述を外し、簡潔にした
 ---
 
 # PJR-DJZD 残りの rulebook と recipe から文書の運用の記述を外し、簡潔にする

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-ykqn-v1-release-criteria-and-feature-freeze
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-29T15:49:27Z"
+  completed_at: "2026-12-29T15:53:20Z"
+  conclusion: v1.0.0 までは不具合・安全・導入のつまずき・実際の利用で困ったことだけを 0.23.x で直し、7 つの条件がそろったら v1.0.0 を出す
 ---
 
 # PJR-YKQN v1.0.0 に進む条件と、それまでに足す機能の範囲を決める

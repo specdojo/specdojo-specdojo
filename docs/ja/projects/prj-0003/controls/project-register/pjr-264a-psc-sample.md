@@ -14,7 +14,7 @@ specdojo:
   registered_at: "2026-12-29T15:40:20Z"
   depends_on:
     - PJR-78T7
-  approach: sample-authoring
+  approach: sample-maintenance
   targets:
     - biz:psc-sample
 ---

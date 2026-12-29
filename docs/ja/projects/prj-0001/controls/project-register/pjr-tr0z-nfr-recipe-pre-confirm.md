@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-tr0z-nfr-recipe-pre-confirm
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:05:32Z"
+  completed_at: "2026-12-29T06:13:00Z"
+  conclusion: nfr-recipe の表と問いを、確定済みの見本と template に合わせた。確定してよいと判断し、確定は indie に伺う。
 ---
 
 # PJR-TR0Z nfr-recipe を直し、確定できる状態にする

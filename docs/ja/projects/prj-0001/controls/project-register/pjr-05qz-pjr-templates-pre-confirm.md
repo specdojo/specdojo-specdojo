@@ -21,7 +21,7 @@ specdojo:
 
 ## 2. 入力
 
-- 対象は `docs/{ja,en}/specdojo/templates/` の `pjr-*-template` の 18 種と `agent-members-template`
+- 対象は登録簿の template 18 種（`cli:docs/ja/specdojo/templates/pjr-index-template.md` と同じ場所の `pjr-` で始まるもの、日英）と、`cli:docs/ja/specdojo/templates/agent-members-template.yaml`（日英）
 - 個票の template は `register add` が、一覧の template は `register build` が読む。CLI の見出しの決まりを壊さない
 - indie の方針（2026-12-29）: 0.23.0 は区切りのリリースなので、型の確定の残りをすべて入れる
 - 統合先は 0.23.0 のブランチ。`status` は変えない（確定は、この項目の結果を見て indie が決める）

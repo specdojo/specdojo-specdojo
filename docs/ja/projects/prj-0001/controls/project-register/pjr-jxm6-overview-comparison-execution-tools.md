@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-jxm6-overview-comparison-execution-tools
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: BA
   registered_at: "2026-12-29T02:52:32Z"
+  completed_at: "2026-12-29T05:12:41Z"
+  conclusion: 全体概要ガイドの比較表に、複数の agent の実行を管理する道具の行を日英で足した。0.23.0 に入る。
   derived_from:
     - PJR-36QG
 ---

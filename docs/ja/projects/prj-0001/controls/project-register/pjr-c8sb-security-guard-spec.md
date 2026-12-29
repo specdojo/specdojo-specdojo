@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c8sb-security-guard-spec
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-29T00:08:29Z"
   due_on: "2027-01-12"
+  completed_at: "2026-12-29T01:09:37Z"
+  conclusion: 実行の守りの仕様（G-01〜G-14）を作り、0.23.0 のブランチへ取り込んだ。実装と食い違う 6 点は設計（PJR-7QG0）で照合する。
   derived_from:
     - PJR-K34B
   depends_on:

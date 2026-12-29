@@ -67,4 +67,11 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-29T06:11:00.547Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証 `cli:lint-fm-changed` が、template の HTML コメントの中の山括弧の書き方で止まりました。該当は日英の `sf-index-template.md`（`NN` を山括弧で囲んだ箇所）と `tsd-template.md`（`TOKEN` を山括弧で囲んだ箇所）の 4 か所です。コメントの中でも、山括弧を含む文字列は全体をインラインコードで囲むか、山括弧を使わない書き方に直してください。ほかの template のコメントにも同じ書き方があれば直してください。英語版の翻訳元のハッシュを合わせてください。検査は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せないでください。
+  再開の前に、日英の `deliverables-reference.md` を元の版に戻し、統合先の最新の版を取り込みました（ほかの項目が同じ表を変えていて衝突したため）。この項目の型の行に template へのリンクを足し直してください。`specdojo index kata-column` で作り直せるなら、それを使います。英語版の翻訳元のハッシュも、いまの日本語版に合わせてください。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

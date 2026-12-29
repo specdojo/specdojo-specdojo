@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-28T18:19:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-29T07:09:36Z"
+  conclusion: 0.22.4 を公開し、main を 0.23.0 のブランチへ取り込んだ。
   derived_from:
     - PJR-2R1E
     - PJR-A0HR

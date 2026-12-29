@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-kt96-templates-business-data
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:31:58Z"
+  completed_at: "2026-12-29T05:49:11Z"
+  conclusion: 業務とデータの型 7 種の template を日英で作り、0.23.0 のブランチへ取り込んだ。template は draft。YAML の 2 種（bdd・gl）の先頭の宣言行は、PJR-0EF1 の仕組みが入った後に足す。
   derived_from:
     - PJR-2JGP
   depends_on:

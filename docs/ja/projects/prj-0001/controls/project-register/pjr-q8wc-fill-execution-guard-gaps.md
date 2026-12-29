@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-q8wc-fill-execution-guard-gaps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-29T02:52:14Z"
+  completed_at: "2026-12-29T04:00:58Z"
+  conclusion: in-place で runner が commit する経路に範囲と ready への昇格の確かめを足し、止めた記録と機構名をそろえた。0.23.0 に入る。文書の反映は別の項目で行う。
   derived_from:
     - PJR-7QG0
 ---

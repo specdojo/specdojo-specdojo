@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xse3-job-commit-guards
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T07:07:05Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T08:00:24Z"
+  conclusion: worktree で流す job が、commit の前に範囲・ready への昇格・Git の設定の変化を確かめて止まるようにした。既存のファイルの変更を範囲で絞ることは、動いている job が止まるため行わず、統合の前の review で確かめる。
 ---
 
 # PJR-XSE3 job の commit の前にも、範囲・ready・設定の変化を確かめる

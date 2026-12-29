@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -38,16 +38,39 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                                     | 担当 | 状態 | メモ |
-| --- | -------------------------------------------------------------------------------------------------------- | ---- | ---- | ---- |
-| 1   | `cli:src/catalog/` と `cli:docs/specdojo/schemas/v1/gl.schema.yaml` を直す                               | DEV  | open | -    |
-| 2   | `cli:templates/notices/` と `cli:docs/ja/specdojo/standards/document-metadata-standard.md`、英語版を直す | DEV  | open | -    |
-| 3   | 手元の 3 つのプロジェクトで検査を流し、違反の件数を数える                                                | PM   | open | -    |
+| No  | 作業                                                                                                     | 担当 | 状態 | メモ                                                                                               |
+| --- | -------------------------------------------------------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------- |
+| 1   | `cli:src/catalog/` と `cli:docs/specdojo/schemas/v1/gl.schema.yaml` を直す                               | DEV  | done | 検査のテストも足した                                                                               |
+| 2   | `cli:templates/notices/` と `cli:docs/ja/specdojo/standards/document-metadata-standard.md`、英語版を直す | DEV  | done | お知らせ 2 件。用語集の rulebook とセットアップのリファレンスも合わせた                            |
+| 3   | 手元の 3 つのプロジェクトで検査を流し、違反の件数を数える                                                | PM   | open | PM の作業。ほかのプロジェクトの作業ツリーは executor の範囲の外のため、統合の後に新しい CLI で流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `catalog validate` が、YAML の文書（`.yaml`・`.yml`）のルートか `x-spec-meta` の `based_on` を、Markdown と同じ決まりで検査するようにした。エラーの文も Markdown と同じで、項目の `local_id`・参照先・カタログの `depends_on` へ足すものを示す（`cli:src/catalog/build-references.ts`）。
+- 構文の誤りで読めない YAML は、`based_on` を検査できないことを警告する。構文そのものは schema の検査が見つける。
+- 用語集の schema で、文書の `status` を必須にした（`cli:docs/specdojo/schemas/v1/gl.schema.yaml`）。同梱の用語集にはすべて `status` があり、直すものは無かった。
+- 移行のお知らせ `glossary-status-required-0-23` と `yaml-based-on-check-0-23` を足した。セットアップのリファレンスのお知らせの一覧も日英で足した。
+- ドキュメントメタ情報標準の検査の範囲の説明を、日英で実装に合わせた。用語集の rulebook の「`status` は schema の `required` に含まれない」の文は、実装と食い違うため日英で消した。
+- テストは `cli:tests/src/catalog/based-on.test.ts`・`cli:tests/src/notice/notice.test.ts`・`cli:tests/docs/specdojo/schemas/gl-schema.test.ts` に足した。実行は親の検証に任せた。
+
+### 5.2. 変更履歴の「移行の注意」の文案
+
+- 用語集（`type: glossary` の YAML）は、文書の `status` が必須になりました。`status` の無い用語集は schema の検査でエラーになります。ルートに `status: draft`（人が確定した用語集は `ready`）を 1 行足してください。用語ごとの `status` とは別の項目です。`status` の無い用語集がリポジトリにあると、移行のお知らせ `glossary-status-required-0-23` が `doctor` と `notice list` に出ます（PJR-SMXC）。
+- `catalog validate` が、YAML の文書（ルートか `x-spec-meta` にメタ情報を持つもの）の `based_on` も、Markdown と同じ範囲で検査してエラーにするようになりました。版を上げたら `npx specdojo catalog validate --project <project-id>` を流し、範囲の外と出たものは、エラーが示す `local_id` をカタログのその項目の `depends_on` に足してください。足すと依存が循環するときは、`based_on` から外します。解決できない ID と、自分自身を指す ID もエラーになります。対象になりうるリポジトリには、移行のお知らせ `yaml-based-on-check-0-23` が出ます（PJR-SMXC）。
+
+### 5.3. 申し送り
+
+- `yaml-based-on-check-0-23` は、範囲の外を指すかを条件で書けないため、カタログがあり、空でない `based_on` を持つ YAML が `docs/` の下にあれば出る。違反が無いプロジェクトにも、起票するまで出る。
+- お知らせの判定は、お知らせを流すリポジトリだけを見る。プロダクトリポジトリの用語集は、手順で確かめる。
+- 作業 3 は残っている。prj-0001 で `based_on` を持つ YAML は `pm-roles.yaml`・`pm-review-viewpoints.yaml`・`pm-members.yaml` の 3 件で、プロダクト文書は `cli` にある。違反があると、新しい版に上げた後の commit が `catalog validate` で止まるため、上げる前に直す。
+- 日本語版の用語集の rulebook は `status: ready` のまま 1 文を消した。確定の扱いを変えるかは人が決める。
+- `CHANGELOG.md` は変えていない。5.2 の文案は、公開の準備で写す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
+- [[specdojo:schema-versioning-standard|Schema 版管理標準]]
+- [[specdojo:gl-rulebook|用語集（Glossary）作成ルール]]
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]

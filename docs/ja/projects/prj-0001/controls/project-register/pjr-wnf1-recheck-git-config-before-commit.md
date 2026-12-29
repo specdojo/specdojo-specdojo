@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wnf1-recheck-git-config-before-commit
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T00:09:01Z"
   due_on: "2027-01-12"
+  completed_at: "2026-12-29T02:17:31Z"
+  conclusion: commit と統合の直前に Git の設定を比べ直し、変わっていれば Git を流さずに止まるようにした。0.23.0 に入る。要件・仕様・設計の『未実装』の記述と例外 nfr-sec-ex-002 の扱いは、設計の照合の決定と合わせて直す。
   derived_from:
     - PJR-K34B
     - PJR-2R1E

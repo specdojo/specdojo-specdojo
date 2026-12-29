@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-m54h-refuse-run-on-unknown-register-field
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-29T01:16:53Z"
+  completed_at: "2026-12-29T02:49:57Z"
+  conclusion: 知らない欄が残る項目の計画・実行・再開だけを断り、更新を案内するようにした。複数指定と夜間の実行は、当たった項目だけを飛ばす。0.22.5 に入る。
   derived_from:
     - PJR-A0HR
 ---

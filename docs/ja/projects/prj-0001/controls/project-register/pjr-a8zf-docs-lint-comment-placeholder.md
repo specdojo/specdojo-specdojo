@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-a8zf-docs-lint-comment-placeholder
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-29T16:23:33Z"
+  completed_at: "2026-12-29T17:10:42Z"
+  conclusion: docs-lint が HTML コメントの中の山括弧の目印を誤りにしないように直した。本文の目印は今までどおり誤りにする
 ---
 
 # PJR-A8ZF docs-lint が、HTML コメントの中の山括弧の目印も誤りにする

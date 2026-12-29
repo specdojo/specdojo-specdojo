@@ -7,10 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:32:04Z"
+  block_reason: "executor reported incomplete: 5種の日英テンプレートと宣言・参照の初稿を作成したが、YAML生成形式への対応と完成条件の照合が未了。"
   derived_from:
     - PJR-2JGP
   depends_on:

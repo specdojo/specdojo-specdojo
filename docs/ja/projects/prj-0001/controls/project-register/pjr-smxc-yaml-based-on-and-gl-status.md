@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -49,7 +49,7 @@ specdojo:
 | 1   | `cli:src/catalog/` と `cli:docs/specdojo/schemas/v1/gl.schema.yaml` を直す                                                              | DEV  | done | 検査のテストも足した                                                                                                                                 |
 | 2   | `cli:templates/notices/` と `cli:docs/ja/specdojo/standards/document-metadata-standard.md`、英語版を直す                                | DEV  | done | お知らせ 2 件。用語集の rulebook とセットアップのリファレンスも合わせた                                                                              |
 | 3   | 手元の 3 つのプロジェクトで検査を流し、違反の件数を数える                                                                               | PM   | done | prj-0001 は実際の違反 3 件（ifx-cmd の 2 文書。0.23.0 に上げる前にカタログを直す）と誤検知 3 件。prj-0002 はカタログ無し。status の無い用語集は 0 件 |
-| 4   | catalog validate の知っている ID に、同梱の文書とプロダクトリポジトリの文書を足す（cli:src/catalog/catalog.ts、cli:tests/src/catalog/） | DEV  | open | -                                                                                                                                                    |
+| 4   | catalog validate の知っている ID に、同梱の文書とプロダクトリポジトリの文書を足す（cli:src/catalog/catalog.ts、cli:tests/src/catalog/） | DEV  | done | 知っている ID の収集は `cli:src/catalog/known-document-ids.ts` に置いた。テストも足した                                                              |
 
 ## 5. 対応結果
 
@@ -62,17 +62,28 @@ specdojo:
 - ドキュメントメタ情報標準の検査の範囲の説明を、日英で実装に合わせた。用語集の rulebook の「`status` は schema の `required` に含まれない」の文は、実装と食い違うため日英で消した。
 - テストは `cli:tests/src/catalog/based-on.test.ts`・`cli:tests/src/notice/notice.test.ts`・`cli:tests/docs/specdojo/schemas/gl-schema.test.ts` に足した。実行は親の検証に任せた。
 
+2 回目:
+
+- `based_on` の ID を、プロジェクトリポジトリの `docs/`、導入した package に同梱の文書、宣言したプロダクトリポジトリの `docs/` の順に探すようにした。Markdown と YAML で同じ（`cli:src/catalog/known-document-ids.ts`・`cli:src/catalog/catalog.ts`・`cli:src/catalog/build-references.ts`）。どこにも無い ID は、今までどおり「解決できません」のエラーになる。
+- 同梱の文書は、日英の `docs/<locale>/specdojo/` にある `specdojo:` の ID だけを対象にし、配布しない `trash` は除いた。
+- package とプロダクトリポジトリは、手前の探し先に無い ID が出たときだけ読む。自分の文書だけを指すプロジェクトは、ほかのリポジトリの ID の重複などの影響を受けない。
+- 3 通り（同梱・プロダクトリポジトリ・存在しない）のテストを、Markdown と YAML の両方で `cli:tests/src/catalog/known-document-ids.test.ts` に足した。
+- ドキュメントメタ情報標準に ID の探し先を日英で足した。
+
 ### 5.2. 変更履歴の「移行の注意」の文案
 
 - 用語集（`type: glossary` の YAML）は、文書の `status` が必須になりました。`status` の無い用語集は schema の検査でエラーになります。ルートに `status: draft`（人が確定した用語集は `ready`）を 1 行足してください。用語ごとの `status` とは別の項目です。`status` の無い用語集がリポジトリにあると、移行のお知らせ `glossary-status-required-0-23` が `doctor` と `notice list` に出ます（PJR-SMXC）。
-- `catalog validate` が、YAML の文書（ルートか `x-spec-meta` にメタ情報を持つもの）の `based_on` も、Markdown と同じ範囲で検査してエラーにするようになりました。版を上げたら `npx specdojo catalog validate --project <project-id>` を流し、範囲の外と出たものは、エラーが示す `local_id` をカタログのその項目の `depends_on` に足してください。足すと依存が循環するときは、`based_on` から外します。解決できない ID と、自分自身を指す ID もエラーになります。対象になりうるリポジトリには、移行のお知らせ `yaml-based-on-check-0-23` が出ます（PJR-SMXC）。
+- `catalog validate` が、YAML の文書（ルートか `x-spec-meta` にメタ情報を持つもの）の `based_on` も、Markdown と同じ範囲で検査してエラーにするようになりました。版を上げたら `npx specdojo catalog validate --project <project-id>` を流し、範囲の外と出たものは、エラーが示す `local_id` をカタログのその項目の `depends_on` に足してください。足すと依存が循環するときは、`based_on` から外します。解決できない ID と、自分自身を指す ID もエラーになります。SpecDojo に同梱の文書（`specdojo:` の ID）と、`repos` に宣言して手元にあるリポジトリの文書は、プロジェクトの `docs/` に無くても解決できます（Markdown も同じ）。対象になりうるリポジトリには、移行のお知らせ `yaml-based-on-check-0-23` が出ます（PJR-SMXC）。
 
 ### 5.3. 申し送り
 
 - `yaml-based-on-check-0-23` は、範囲の外を指すかを条件で書けないため、カタログがあり、空でない `based_on` を持つ YAML が `docs/` の下にあれば出る。違反が無いプロジェクトにも、起票するまで出る。
 - お知らせの判定は、お知らせを流すリポジトリだけを見る。プロダクトリポジトリの用語集は、手順で確かめる。
-- 作業 3 は残っている。prj-0001 で `based_on` を持つ YAML は `pm-roles.yaml`・`pm-review-viewpoints.yaml`・`pm-members.yaml` の 3 件で、プロダクト文書は `cli` にある。違反があると、新しい版に上げた後の commit が `catalog validate` で止まるため、上げる前に直す。
-- 日本語版の用語集の rulebook は `status: ready` のまま 1 文を消した。確定の扱いを変えるかは人が決める。
+- prj-0001 の実際の違反 3 件（ifx-cmd の 2 文書）は残っている。残したまま 0.23.0 に上げると commit が `catalog validate` で止まるため、上げる前にカタログを直す。
+- 2 回目の後に prj-0001 で検査を流し直し、誤検知 3 件が消えたかを PM が確かめる。executor は、開発版の `catalog validate` の実行に承認が要り、流せなかった。
+- 宣言したプロダクトリポジトリが手元に無いと、そこにしか無い ID は「解決できません」のエラーになる。
+- 日本語版の用語集の rulebook とドキュメントメタ情報標準は、`status: ready` のまま変えた。確定の扱いを変えるかは人が決める。
+- `cli:docs/en/specdojo/guides/exec-config-guide.md` は、この作業の前から翻訳元より古い（`index stale-translations`）。範囲の外なので変えていない。
 - `CHANGELOG.md` は変えていない。5.2 の文案は、公開の準備で写す。
 
 ## 6. 関連ドキュメント

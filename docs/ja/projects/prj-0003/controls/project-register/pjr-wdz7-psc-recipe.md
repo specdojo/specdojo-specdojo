@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -48,13 +48,31 @@ specdojo:
 
 | No  | 作業                 | 担当 | 状態 | メモ |
 | --- | -------------------- | ---- | ---- | ---- |
-| 1   | 完了条件に沿って作る | DEV  | open | -    |
+| 1   | 完了条件に沿って作る | DEV  | done | -    |
 | 2   | 実物を読んで確かめる | PM   | open | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`docs/ja/specdojo/recipes/biz/psc-recipe.md` に `biz:psc-recipe` を `draft` で新しく作り、`biz:psc-rulebook` の Frontmatter に `recipe: biz:psc-recipe` を足した。
+
+迷って決めたことと理由:
+
+- recipe の記述標準は、本文に rulebook への参照や照合の指示を置かないとしている。完了条件の「参照している」は、Frontmatter の `rulebook` と、決まりの正本はそこに示した型だという本文の 1 行で満たした。wikilink は置いていない。
+- 手順は決める順、章は文書に並べる順で違うため、「各章の書き方」は決める順に並べ、文書の並びは「全体の作成手順」に示した。
+- 例は、架空の美容室の発表にした。最初のシナリオや rulebook の例を写さず、段ごとの例を 1 つの筋でつなげるためである。
+- 一番伝えたいことは、理由か良くなることが読み取れれば、呼びかけの形でもよいとした。
+- 質疑を会場が別に取るときは、質疑を除いた時間を持ち時間とし、別に取ると添える書き方にした。
+- 資料だけの読み手の問い合わせ先は、共通なら章の頭に 1 回だけ書くとした。答えごとに繰り返すと、答えが読みにくくなるためである。
+- `sample` は、`biz:psc-sample` がまだ無いため、Frontmatter に書いていない。
+
+残る確認:
+
+- `biz:psc-rulebook` は、問い合わせ先を「答えに添える」とし、持ち時間を「質疑や準備を含む全体の時間」としている。上の 2 つの扱いを認める文を rulebook に足すかを決める。今回の範囲は `recipe` の追記だけなので、本文は変えていない。
+- `biz:psc-sample` ができたら、この recipe の Frontmatter に `sample` を足す。
+- この手順で新しいシナリオを書いて試すことは、まだしていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[biz:psc-recipe|プレゼンテーションのシナリオ 作成レシピ]]
+- [[biz:psc-rulebook|プレゼンテーションのシナリオ 作成ルール]]
+- [[prj-0003:pjr-emtt-specdojo-intro-scenario|PJR-EMTT SpecDojo を紹介するシナリオを 1 本書く]]

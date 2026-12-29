@@ -5,6 +5,7 @@ specdojo:
   deliverable_type: flow
   status: draft
   target_format: markdown
+  recipe: biz:psc-recipe
   template: biz:psc-template
 ---
 

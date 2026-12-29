@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-neq8-templates-diagram-report
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-12-29T01:32:22Z"
+  completed_at: "2026-12-29T05:49:52Z"
+  conclusion: 概念クラス図・議事録・進捗報告の template を日英で作り、0.23.0 のブランチへ取り込んだ。template は draft。
   derived_from:
     - PJR-2JGP
   depends_on:

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-2900-standards-review-operations
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:05:56Z"
+  completed_at: "2026-12-29T05:51:02Z"
+  conclusion: ブランチ・job・人と組織の標準 3 件を実装と照らして直した。3 件とも確定してよいと判断し、確定は indie に伺う。
 ---
 
 # PJR-2900 ブランチ・job・人と組織の標準 3 件を、確定の前にレビューする

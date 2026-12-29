@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-smxc-yaml-based-on-and-gl-status
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T06:46:41Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T09:10:25Z"
+  conclusion: YAML の文書の based_on を Markdown と同じ範囲で検査し、用語集の status を必須にした。同梱の文書と宣言したリポジトリの文書も解決できる。
 ---
 
 # PJR-SMXC YAML の参照先の検査と用語集の status の必須化をエラーで入れる

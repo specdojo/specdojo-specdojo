@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b229-pre-validation-test-code-scan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T00:08:50Z"
   due_on: "2027-01-12"
+  completed_at: "2026-12-29T09:11:31Z"
+  conclusion: 親検証の前に、run が変えたテストの危険な処理を見つけて止めるようにした。人は内容を指定して通せる。書き方を変えて避けるものは防げず、PJR-MTKX で扱う。
   derived_from:
     - PJR-K34B
 ---
@@ -106,6 +108,8 @@ agent が書いたテストを runner が広い権限で動かす前に、外部
 - `nfr-security-safety` の例外 `nfr-sec-ex-001` は、この検査を代替統制の「予定」に挙げている。承認済みの例外の文のため変えていない。入れる版が決まったら「今」へ移す。
 - `approved_by` が名簿の人であることは確かめていない。agent が書けないことは、`.specdojo/` の保護に頼る。
 - 全件のテストと lint は、親の検証で確かめる。
+
+オーケストレーターが、検査の本体を今のテストの側のコード 730 ファイルに流した（2026-12-29）。検出は報告と同じ 2 件で、どちらも誤検知である。
 
 ## 6. 関連ドキュメント
 

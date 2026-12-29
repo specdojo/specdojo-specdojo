@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-mdbw-chatgpt-kata-review-1220
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-20T01:13:26Z"
+  completed_at: "2026-12-29T16:01:09Z"
+  conclusion: 採ると決めた対応がすべて終わった
 ---
 
 # PJR-MDBW ChatGPT による kata 文書レビュー（2026-12-20）の対応要否

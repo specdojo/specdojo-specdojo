@@ -10,9 +10,11 @@ specdojo:
   track: kata-wave-6-notation
   domains:
     - kata
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-21T03:03:26Z"
+  completed_at: "2026-12-29T16:09:51Z"
+  conclusion: 記法の型 6 種類が、すべて確定し採点に合格した
   derived_from:
     - PJR-6998
 ---

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-c0hh-i18n-cli-messages
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: epic
   track: i18n-code
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-11-15T13:25:01Z"
+  completed_at: "2026-12-29T16:14:25Z"
+  conclusion: CLI の表示とエラーを言語ごとの文の表に分け、日本語と英語を設定で選べるようにした
   derived_from:
     - PJR-BRCG
   depends_on:

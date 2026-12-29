@@ -2,31 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-0EF1",
   "run_id": "PJR-0EF1-20261229T025117Z-8569af7b",
-  "updated_at": "2026-12-29T02:56:47.047Z",
+  "updated_at": "2026-12-29T06:05:14.990Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "terra-executor",
+      "status": "succeeded",
+      "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-29T02:53:46.480Z",
-      "completed_at": "2026-12-29T02:56:47.047Z",
+      "started_at": "2026-12-29T05:50:14.343Z",
+      "completed_at": "2026-12-29T06:00:08.199Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0EF1/20261229T025117Z-8569af7b/evidence.json"
     },
     "reporter": {
-      "status": "pending",
-      "actor": "luna-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
-    },
-    "prepare": {
       "status": "succeeded",
-      "actor": "terra-executor",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-29T06:04:35.936Z",
+      "completed_at": "2026-12-29T06:04:35.936Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0EF1/20261229T025117Z-8569af7b/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-29T02:52:00.555Z",
-      "completed_at": "2026-12-29T02:53:46.370Z",
-      "artifact_ref": null
+      "started_at": "2026-12-29T06:04:43.011Z",
+      "completed_at": "2026-12-29T06:05:14.990Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "f1af37b8676c16a2a0541ae46a80e0e87b0aea4a",
+          "merged_at": "2026-12-29T06:04:54.856Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-29T06:04:54.857Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +52,13 @@
   },
   "integration_branches": {
     "cli": "feature/next-0230"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-29T05:50:14.135Z",
+      "notes": [
+        "前の executor の途中の成果（template 5 種の日英の初稿、rulebook の宣言、成果物リファレンス）を土台に、完了条件まで仕上げてください。止まった 2 点は次のとおり決めました。\n1. 外部連携 3 種の YAML の template では、メタ情報を `metadata_template` の中の `x-spec-meta` の下に置きます。今の展開は `metadata_template` の中身をそのままルートへ置くため、これで生成物のルートに `x-spec-meta` ができます。\n2. 生成物の先頭の宣言行（`specdojo-schema` の行）は、YAML の template に「生成物の先頭へ出すコメント」を書ける任意の項目を 1 つ足し、`src/catalog/generate.ts` の `expandYamlTemplate` がその行を先頭に出すようにします。項目の無い今の template の出力は 1 文字も変えません。項目の名前は既存の名前の付け方に合わせて決め、テストを足し、`document-metadata-standard` の「生成物メタ情報雛形」の節（日英）に書き方を足します。\nあわせて、初稿には雛形として直すところがあります。YAML の英語の `_TODO_` の文が日本語版に混じっているので、日本語版は日本語にそろえます。YAML のコメントは生成物に出ないため、書く人への案内は、`description` などの値か、先頭へ出すコメントに置きます。各 rulebook の必須の項目（認証、誤りの応答、結果不明の扱い、再送など）が、確定済みの sample と同じ場所で埋められる形にします。\n`deliverable scaffold` での確認は agent の中では流せないため、展開の関数を使う単体テストで代えてください。実物の確認はオーケストレーターが行います。検査は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せないでください。対応結果には「CHANGELOG に書く事項」を書いてください。\n再開の前に、日英の `deliverables-reference.md` を元の版に戻し、統合先の最新の版を取り込みました（ほかの項目が同じ表を変えていて衝突したため）。この項目の型の行に template へのリンクを足し直してください。`specdojo index kata-column` で作り直せるなら、それを使います。英語版の翻訳元のハッシュも、いまの日本語版に合わせてください。"
+      ]
+    }
+  ]
 }

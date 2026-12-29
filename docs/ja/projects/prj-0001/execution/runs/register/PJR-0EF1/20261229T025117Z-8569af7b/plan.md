@@ -67,4 +67,15 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-29T05:50:14.135Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前の executor の途中の成果（template 5 種の日英の初稿、rulebook の宣言、成果物リファレンス）を土台に、完了条件まで仕上げてください。止まった 2 点は次のとおり決めました。
+  1. 外部連携 3 種の YAML の template では、メタ情報を `metadata_template` の中の `x-spec-meta` の下に置きます。今の展開は `metadata_template` の中身をそのままルートへ置くため、これで生成物のルートに `x-spec-meta` ができます。
+  2. 生成物の先頭の宣言行（`specdojo-schema` の行）は、YAML の template に「生成物の先頭へ出すコメント」を書ける任意の項目を 1 つ足し、`src/catalog/generate.ts` の `expandYamlTemplate` がその行を先頭に出すようにします。項目の無い今の template の出力は 1 文字も変えません。項目の名前は既存の名前の付け方に合わせて決め、テストを足し、`document-metadata-standard` の「生成物メタ情報雛形」の節（日英）に書き方を足します。
+  あわせて、初稿には雛形として直すところがあります。YAML の英語の `_TODO_` の文が日本語版に混じっているので、日本語版は日本語にそろえます。YAML のコメントは生成物に出ないため、書く人への案内は、`description` などの値か、先頭へ出すコメントに置きます。各 rulebook の必須の項目（認証、誤りの応答、結果不明の扱い、再送など）が、確定済みの sample と同じ場所で埋められる形にします。
+  `deliverable scaffold` での確認は agent の中では流せないため、展開の関数を使う単体テストで代えてください。実物の確認はオーケストレーターが行います。検査は親の検証で確かめるため、executor は流さず、報告の `validations` にも載せないでください。対応結果には「CHANGELOG に書く事項」を書いてください。
+  再開の前に、日英の `deliverables-reference.md` を元の版に戻し、統合先の最新の版を取り込みました（ほかの項目が同じ表を変えていて衝突したため）。この項目の型の行に template へのリンクを足し直してください。`specdojo index kata-column` で作り直せるなら、それを使います。英語版の翻訳元のハッシュも、いまの日本語版に合わせてください。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

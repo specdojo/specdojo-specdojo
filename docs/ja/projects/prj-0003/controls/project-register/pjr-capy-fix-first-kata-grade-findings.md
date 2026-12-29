@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-capy-fix-first-kata-grade-findings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-29T17:51:33Z"
+  completed_at: "2026-12-29T18:07:11Z"
+  conclusion: 型の最初の採点の指摘 16 件のうち、14 件を直し、1 件を一部採り、1 件を理由つきで採らなかった
 ---
 
 # PJR-CAPY シナリオとスライドの型を、最初の採点の指摘に合わせて直す

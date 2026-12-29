@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-tp6w-queue-record-versioning-rule
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T15:49:36Z"
+  completed_at: "2026-12-29T16:41:54Z"
+  conclusion: 予約の列の記録の版を上げる条件を決めてガイドに書き、CLI より新しい記録では、流さずに CLI を上げるよう案内するようにした。0.23.1 に入る
 ---
 
 # PJR-TP6W 予約の列（exec queue）の記録に、版を上げる条件を決めて書く

@@ -4,56 +4,66 @@ specdojo:
   type: exec-result
   task_id: PJR-NEPT
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-NEPT/20261229T091550Z-787c8946/plan.md
   started_at: "2026-12-29T09:16:16.261Z"
-  completed_at: "2026-12-29T09:36:43.642Z"
+  completed_at: "2026-12-29T09:57:55.134Z"
   agent: agy-opus-executor
-  block_reason: "parent validation failed: cli:test-unit; rate limit fallback: agy-opus-executor -> opus-executor at 2026-12-29T09:19:08.424Z"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 新しい project を作る `init` と `config init` が、実行した環境の時間帯を `run.register_date_timezone` に書くようにした。`init --devcontainer` と `devcontainer scaffold` は、同じ値を Dev Container の `containerEnv.TZ` に書く。
-- 時間帯が UTC と読めたときと読み取れないときは設定に書かず、理由と変える場所を画面に示す。既にある設定と `.devcontainer/` は変えない。
-- テスト、日英の案内、schema の説明を用意した。変更履歴は文案だけで、`cli:CHANGELOG.md` には書いていない。
-- 親の runner が実行した `cli` の `npm run test:unit` は失敗した（exit 1）。executor は検査とテストを実行していない。
+- `devcontainer.json` に `containerEnv` が無ければ作って `TZ` を書き、形が違うときは書かずに続けるように直した。既存のテストは変えず、4 通りのテストを足した。個票の対応結果に「CHANGELOG に書く事項」を記載した。検査とテストは親の検証に任せ、executor では流していない。
 
 ## 2. 変更ファイル
 
-- `cli:docs/en/specdojo/guides/register-operation-guide.md`: 英語版の登録簿運用ガイドに、時間帯の扱いと、導入済みの利用者が設定を足す手順の案内を反映した。
-- `cli:docs/en/specdojo/references/command-reference-setup.md`: 英語版のコマンドリファレンス（setup）に、`init` などが時間帯を読んで設定することの説明を反映した。
-- `cli:docs/en/specdojo/references/specdojo-config-reference.md`: 英語版の設定リファレンスに、`run.register_date_timezone` の扱いの説明を反映した。
-- `cli:docs/ja/specdojo/guides/register-operation-guide.md`: 登録簿運用ガイドに、時間帯の扱いと、導入済みの利用者が設定を足す手順の案内を反映した。
-- `cli:docs/ja/specdojo/references/command-reference-setup.md`: コマンドリファレンス（setup）に、`init` などが時間帯を読んで設定することの説明を反映した。
-- `cli:docs/ja/specdojo/references/specdojo-config-reference.md`: 設定リファレンスに、`run.register_date_timezone` の扱いの説明を反映した。
-- `cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`: 設定の schema の説明を、時間帯の扱いに合わせて更新した。
-- `cli:src/devcontainer/scaffold.ts`: 読み取った時間帯を `devcontainer.json` の `containerEnv.TZ` に書くようにした。時間帯は描画の時に入れる。
-- `cli:src/init/init.ts`: `init` が実行した環境の時間帯を読んで設定に使い、使った値か書かなかった理由と、変える場所を画面に示すようにした。
-- `cli:src/shared/messages/en.ts`: 時間帯の扱いを画面に示すための英語のメッセージを反映した。
-- `cli:src/shared/messages/ja.ts`: 時間帯の扱いを画面に示すための日本語のメッセージを反映した。
-- `cli:src/shared/specdojo-config-commands.ts`: `config init` で新しい project を作るときに、時間帯を `run.register_date_timezone` に書くようにした。
-- `cli:src/update/generated-drift.ts`: `update` が、手で変えた `TZ` を戻す差分や、`TZ` の無い写しに足す差分を出さないようにした。
-- `cli:tests/src/shared/specdojo-config-command.test.ts`: 時間帯を設定に書く変更に合わせて、`config` コマンドのテストを更新した。
-- `cli:src/shared/host-time-zone.ts`: 新規。実行した環境の時間帯を読み取る処理を置いた。UTC や読み取れない場合は設定に書かず、古い IANA の名前は今の名前に直す。
-- `cli:tests/helpers/host-time-zone.ts`: 新規。時間帯に関するテスト用の補助を追加した。
-- `cli:tests/src/init/init-time-zone.test.ts`: 新規。`init` の時間帯の扱いを確かめるテストを追加した。
-- `cli:tests/src/shared/host-time-zone.test.ts`: 新規。時間帯の読み取り処理を確かめるテストを追加した。
+- `cli:docs/en/specdojo/guides/register-operation-guide.md`: 変更
+- `cli:docs/en/specdojo/references/command-reference-setup.md`: 変更
+- `cli:docs/en/specdojo/references/specdojo-config-reference.md`: 変更
+- `cli:docs/ja/specdojo/guides/register-operation-guide.md`: 変更
+- `cli:docs/ja/specdojo/references/command-reference-setup.md`: 変更
+- `cli:docs/ja/specdojo/references/specdojo-config-reference.md`: 変更
+- `cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml`: 変更
+- `cli:src/devcontainer/scaffold.ts`: 変更
+- `cli:src/init/init.ts`: 変更
+- `cli:src/shared/messages/en.ts`: 変更
+- `cli:src/shared/messages/ja.ts`: 変更
+- `cli:src/shared/specdojo-config-commands.ts`: 変更
+- `cli:src/update/generated-drift.ts`: 変更
+- `cli:tests/src/devcontainer/scaffold.test.ts`: 変更
+- `cli:tests/src/shared/specdojo-config-command.test.ts`: 変更
+- `cli:src/shared/host-time-zone.ts`: 追加
+- `cli:tests/helpers/host-time-zone.ts`: 追加
+- `cli:tests/src/init/init-time-zone.test.ts`: 追加
+- `cli:tests/src/shared/host-time-zone.test.ts`: 追加
 
 ## 3. 申し送り
 
-- 親の runner の `npm run test:unit`（`cli`、全件実行）が exit 1 で失敗しているため、直して再実行する必要がある。出力の抜粋は `cli:src/devcontainer/scaffold.ts` の 424 行目（`devcontainer.containerEnv.TZ` への代入）を指しているが、抜粋が省略されていて原因は確認していない。全文は `docs/ja/projects/prj-0001/execution/runs/register/PJR-NEPT/20261229T091550Z-787c8946/parent-validation-attempt-1-cli_test-unit.log` にある。
-- 作業 3（PM）: 使い捨てのリポジトリで `init --devcontainer` を流し、`run.register_date_timezone` と `containerEnv.TZ` が同じ値になることと、作ったコンテナの `date` がその時間帯になることを確かめる。ベースイメージに tzdata があることは executor では確かめていない。
-- `cli:CHANGELOG.md` には書いていない。変更履歴の文案（0.23.0 の「変更」）: `init` と `config init` が、新しい project の設定に、実行した環境の時間帯を `run.register_date_timezone` として書くようにしました。`init --devcontainer` と `devcontainer scaffold` は、同じ時間帯を `devcontainer.json` の `containerEnv.TZ` に書きます。今までは既定の UTC のままで、日本時間の朝 9 時前に起票・完了した項目の日付が、一覧で前の日になっていました。時間帯が UTC のときと読み取れないときは書かず、理由と変える場所を画面に示します。すでにある設定と `.devcontainer/` は変わりません。導入済みの場合は、登録簿運用ガイドの「状態遷移とコマンド」の手順で足してください（PJR-NEPT）。
-- 決めたこと: UTC と読めたときは、利用者の時間帯なのかコンテナの既定なのかを区別できないため、設定に書かず画面で案内する。`Asia/Calcutta` などの古い名前は、Debian の tzdata に無いことがあるため今の名前に直して書く。
-- 時間帯は描画の時に入れるため、`cli:templates/devcontainer/` は変えていない。
-- project の worktree の `tmp/ticket-dummy.txt` は誤って作った不要なファイルで、`rm` が許可されず消せなかった。commit の対象外だが、消してよい。
-- rate limit後に agy-opus-executor から opus-executor へ切り替え、2026-12-29T09:19:08.424Z に再開
+- CHANGELOG に書く事項: 個票の対応結果の「CHANGELOG に書く事項」の文案を、取り込むときに `cli:CHANGELOG.md` の 0.23.0 の「変更」へ入れる。executor は `cli:CHANGELOG.md` を変えていない。
+- 作業 3（担当 PM、`open` のまま）: 使い捨てのリポジトリで `init --devcontainer` を流し、設定の `run.register_date_timezone` と `containerEnv.TZ` が同じ値になること、作ったコンテナの `date` がその時間帯になることを確かめる。ベースイメージに tzdata があることは未確認。
+- `devcontainer.json` の原本の `containerEnv` が object でないときは `TZ` を書かずに続けるが、画面には `containerEnv.TZ` の場所の案内が出る。同梱の原本は object のため、通常の導入では起きない。
 
 ## 4. 進め方
 
-PJR-86F4 の案 C に従い、`init` の質問は増やさず、実行した環境の時間帯を読んで登録簿の日付の設定と Dev Container の時刻の両方に使う。UTC と読めたときは利用者の時間帯かコンテナの既定かを区別できないため、設定に書かず画面で案内する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-NEPT` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch  | exec branch             | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------- | ----------------------- | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-NEPT` | `cli`      | `feature/next-0230` | `feature/init-timezone` | merged    | not applicable | `c08aa7b4e05701048a7fe8592e8e4b213bc96a4a` | 2026-12-29T09:58:25.657Z |
+| `prj-0001:PJR-NEPT` | `vscode`   | `develop`           | `feature/init-timezone` | unchanged | not applicable | not applicable (no changes)                | 2026-12-29T09:58:25.657Z |
+
+<!-- markdownlint-enable MD013 -->

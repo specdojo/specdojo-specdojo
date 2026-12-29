@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -58,8 +58,25 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`docs/ja/specdojo/rulebooks/biz/psc-rulebook.md` に `biz:psc-rulebook` を `draft` で新しく作った。手本のファイルは読めないため、入力に写した要点と執筆標準を根拠にした。
+
+迷って決めたことと理由:
+
+- `deliverable_type` は `flow` とした。schema の値に発表の台本に当たるものが無い。`project` はプロジェクトの管理文書に限られ、`ui` は画面の仕様で見せ方の側に当たる。場面の順で聞き手の変化を定める文書なので `flow` が最も近い。シナリオ・sample・template の生成物の `type` もこの値になるため、変えるなら PJR-78T7 の前がよい。
+- `template`・`sample`・`recipe` は項目を書かなかった。3 つとも作る個票があり、執筆標準では省略が「必要だが未整備」を表す。
+- シナリオの ID は、製品の側の文書の決まりに合わせて `psc-<term>` とし、namespace を付けない。ファイル名は `scenario.md` に固定するため、ID とファイル名は一致しない。
+- 質疑・切り替え・余裕は、場面の一覧に ID の無い行として書く。場面だけの合計では、質疑のある発表で持ち時間と合わないためである。
+- 時間・ねらいは場面の一覧だけに書き、場面の内容には繰り返さない。2 か所に書くと食い違うためである。
+- 主張の ID は、使う側（話す内容・質問の答え）だけに書く。根拠の表に使う場面の列を置くと、二重の管理になるためである。
+- 資料だけの場合も、想定される質問と答えは必須とした。読み手はその場で聞けないためである。
+
+残る確認: 実際のシナリオに当てはめて書けるかは、PJR-EMTT で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[biz:psc-rulebook|プレゼンテーションのシナリオ 作成ルール]]
+- [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]]
+- [[specdojo:id-and-file-naming-standard|ドキュメントIDおよびファイル命名標準]]
+- [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
+- [[prj-0003:pjr-78t7-psc-template|PJR-78T7 シナリオの template を作る]]
+- [[prj-0003:pjr-emtt-specdojo-intro-scenario|PJR-EMTT SpecDojo を紹介するシナリオを 1 本書く]]

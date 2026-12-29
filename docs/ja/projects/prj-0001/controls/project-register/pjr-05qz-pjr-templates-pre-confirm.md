@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-05qz-pjr-templates-pre-confirm
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: ARC
   registered_at: "2026-12-29T03:05:40Z"
+  completed_at: "2026-12-29T06:30:59Z"
+  conclusion: 登録簿の template 18 種と agent の名簿の template を CLI と型に照らし、一覧の開けないリンクと名簿の model の抜けを直した。19 種とも確定してよいと判断し、確定は indie に伺う。
 ---
 
 # PJR-05QZ 登録簿の template 18 種と agent の名簿の template を、確定の前に確かめる

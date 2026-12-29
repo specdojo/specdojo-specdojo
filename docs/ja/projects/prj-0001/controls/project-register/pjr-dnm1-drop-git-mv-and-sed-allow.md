@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-29T02:52:27Z"
+  completed_at: "2026-12-29T05:02:53Z"
+  conclusion: 配布の雛形と cli 自身の設定から、claude の git mv と opencode の sed -n の許可を外した。このリポジトリの設定への反映は、0.23.0 への版上げのときに行う。
   derived_from:
     - PJR-VFZ0
 ---

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-29T09:59:16Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T15:12:39Z"
+  conclusion: 0.23.0 を公開し、npm からの新規の導入と 0.22.5 からの更新を確かめ、main を手元の develop へ取り込んだ
 ---
 
 # PJR-HGS7 0.23.0 をリリースする

@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: ARC
   registered_at: "2026-12-29T00:08:45Z"
   due_on: "2027-01-05"
+  completed_at: "2026-12-29T08:05:22Z"
+  conclusion: テストが触れてよい範囲の規則を、代わりの方法と一緒にテストの規則へ足した。
   derived_from:
     - PJR-K34B
 ---

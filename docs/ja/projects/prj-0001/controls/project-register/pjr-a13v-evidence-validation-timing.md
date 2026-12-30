@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-a13v-evidence-validation-timing
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T01:09:37Z"
+  completed_at: "2026-12-30T01:32:53Z"
+  conclusion: 親の検証ごとの所要時間と、失敗した検証の出力の末尾を証跡に残すようにした。ログが無くても原因と時間を追える
   derived_from:
     - PJR-KFGX
 ---

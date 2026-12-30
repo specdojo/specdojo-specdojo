@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-30T11:17:21.974Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で `cli:test-unit` が 1 件だけ失敗した。`cli:tests/src/shared/git-environment-isolation.test.ts` が、`cli:tests/src/exec/private-repo-records.test.ts` の 46 行目の git の起動に `gitEnvironment()` が無いことを見つけた。ほかのテストと同じ形で `gitEnvironment()` を渡して直す。ほかの検証はすべて通っているため、実装は変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

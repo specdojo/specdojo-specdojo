@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-qfvw-asset-rights-gate
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T08:49:55Z"
+  completed_at: "2026-12-30T09:39:50Z"
+  conclusion: specdojo-assets に公開前の権利の確かめの手順と記録の欄を作り、確かめが済んでいない画像では書き出しが止まるようにして、動きを確かめた
   derived_from:
     - PJR-ZMW0
   commit_type: feat
@@ -57,12 +59,12 @@ specdojo-assets の BRAND.md に公開前の確かめの手順、asset.yaml に�
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当         | 状態 | メモ                                                 |
-| --- | ------------------------------------------------------ | ------------ | ---- | ---------------------------------------------------- |
-| 1   | `BRAND.md` の手順と、`asset.yaml` の記録の欄を作る     | DEV          | done | 手順と原本ごとの記録欄を追加                         |
-| 2   | 確かめていない画像で書き出しを止める                   | DEV          | done | 全項目の事前検査に追加                               |
-| 3   | `README.md` を合わせる                                 | DEV          | done | 記録と停止条件を反映                                 |
-| 4   | 検査と、書き出しが止まる場合・通る場合の動きを確かめる | orchestrator | open | executor は実行せず、統合後に sandbox の外で確認する |
+| No  | 作業                                                   | 担当         | 状態 | メモ                                                                       |
+| --- | ------------------------------------------------------ | ------------ | ---- | -------------------------------------------------------------------------- |
+| 1   | `BRAND.md` の手順と、`asset.yaml` の記録の欄を作る     | DEV          | done | 手順と原本ごとの記録欄を追加                                               |
+| 2   | 確かめていない画像で書き出しを止める                   | DEV          | done | 全項目の事前検査に追加                                                     |
+| 3   | `README.md` を合わせる                                 | DEV          | done | 記録と停止条件を反映                                                       |
+| 4   | 検査と、書き出しが止まる場合・通る場合の動きを確かめる | orchestrator | done | 検査 4 種が通り、写しで止まる場合 8 通りと通る場合を確かめた（2026-12-30） |
 
 ## 5. 対応結果
 

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-wtpw-keep-run-logs-out-of-git
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-30T01:09:46Z"
+  completed_at: "2026-12-30T07:55:52Z"
+  conclusion: 新しい実行のログと計測は commit に入らず、作業ツリーを消す前に統合先の手元へ写る。cli の feature/lighten-run-records に統合した（未送信）
   derived_from:
     - PJR-KFGX
   depends_on:

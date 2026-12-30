@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-30T00:04:08Z"
+  completed_at: "2026-12-30T00:53:40Z"
+  conclusion: プロジェクトリポジトリは 1 つのまま使い、重さは記録を減らして直す。ログも実行の記録も、項目が閉じて 7 日で外す。ベンチは prj-0004、調査は prj-0005 とする
 ---
 
 # PJR-KD66 プロジェクトリポジトリを 1 つのまま使い、重さは記録を減らして直す。分ける目安も決める

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-30T06:29:39Z"
   due_on: null
+  block_reason: "parent validation failed: cli:lint-ts, cli:test-integration, cli:typecheck"
   derived_from:
     - PJR-KFGX
   depends_on:

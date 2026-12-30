@@ -66,4 +66,11 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-30T08:54:20.278Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で落ちた 2 か所だけを直す。1 つ目は `cli:src/exec/records-prune.ts` の 3 行目で、使っていない `dirname` の import を消す（`cli:lint-ts` の error）。2 つ目は `cli:tests/src/exec/records-prune.integration.test.ts` の 450 行目で、`WatchStalledLine` には `id` が無い。項目の ID は `target.id` にあるので、`scan.current.map(({ target }) => target.id)` の形に直す（`cli:typecheck` と `cli:test-integration` の失敗は、どちらもこれが原因である）。
+- オーケストレーターが prj-0001 の写しで `exec records prune --older-than 7 --dry-run` を流し、対象・件数・残す理由が出て、何も変わらないことを確かめた。この確かめは済みとし、選ぶ条件と表示の実装は変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

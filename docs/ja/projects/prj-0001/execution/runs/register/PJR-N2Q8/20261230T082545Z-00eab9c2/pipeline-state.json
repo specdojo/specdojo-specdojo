@@ -2,31 +2,48 @@
   "schema_version": 1,
   "task_id": "PJR-N2Q8",
   "run_id": "PJR-N2Q8-20261230T082545Z-00eab9c2",
-  "updated_at": "2026-12-30T08:51:04.396Z",
+  "updated_at": "2026-12-30T09:02:14.276Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-30T08:27:59.510Z",
-      "completed_at": "2026-12-30T08:38:50.715Z",
+      "started_at": "2026-12-30T08:54:20.433Z",
+      "completed_at": "2026-12-30T08:55:48.070Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-N2Q8/20261230T082545Z-00eab9c2/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "muse-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-30T08:44:34.956Z",
-      "completed_at": "2026-12-30T08:51:04.396Z",
+      "attempts": 0,
+      "started_at": "2026-12-30T09:01:40.016Z",
+      "completed_at": "2026-12-30T09:01:40.016Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-N2Q8/20261230T082545Z-00eab9c2/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-30T08:26:29.927Z",
-      "completed_at": "2026-12-30T08:27:59.427Z",
-      "artifact_ref": null
+      "started_at": "2026-12-30T09:01:44.035Z",
+      "completed_at": "2026-12-30T09:02:14.276Z",
+      "artifact_ref": null,
+      "repos": {
+        "cli": {
+          "status": "merged",
+          "commit": "0cfbb3d6dbc4b2eeeb07a8da7f123f14b8927c94",
+          "merged_at": "2026-12-30T09:01:53.378Z"
+        },
+        "vscode": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-30T09:01:53.379Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +52,14 @@
   },
   "integration_branches": {
     "cli": "feature/lighten-run-records"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-30T08:54:20.278Z",
+      "notes": [
+        "親の検証で落ちた 2 か所だけを直す。1 つ目は `cli:src/exec/records-prune.ts` の 3 行目で、使っていない `dirname` の import を消す（`cli:lint-ts` の error）。2 つ目は `cli:tests/src/exec/records-prune.integration.test.ts` の 450 行目で、`WatchStalledLine` には `id` が無い。項目の ID は `target.id` にあるので、`scan.current.map(({ target }) => target.id)` の形に直す（`cli:typecheck` と `cli:test-integration` の失敗は、どちらもこれが原因である）。",
+        "オーケストレーターが prj-0001 の写しで `exec records prune --older-than 7 --dry-run` を流し、対象・件数・残す理由が出て、何も変わらないことを確かめた。この確かめは済みとし、選ぶ条件と表示の実装は変えない。"
+      ]
+    }
+  ]
 }

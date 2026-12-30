@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-wq29-muse-glimmer-15-evaluation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-29T01:17:03Z"
+  completed_at: "2026-12-30T08:53:20Z"
+  conclusion: 報告は Muse を既定にし、編集は急がない小さな作業、採点は欠陥を探す下読みに使う（indie が決定）。切り替えて、実際の報告も確かめた
   derived_from:
     - PJR-HTAP
 ---

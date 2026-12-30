@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-30T12:56:22Z"
   due_on: null
+  completed_at: "2026-12-30T14:57:10Z"
+  conclusion: specdojo 0.23.2 と docs-site 0.13.3 を公開した
 ---
 
 # PJR-24MP v0.23.2 を公開できる状態にし、公開の後を確かめる

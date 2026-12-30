@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-30T03:32:14Z"
   due_on: null
+  completed_at: "2026-12-30T06:22:43Z"
+  conclusion: 再起動の後のセッションのオーケストレーターが受け取った。文書サイトの公開が通ったことを確かめ、indie の返事待ちの事項から続ける
 ---
 
 # PJR-Y7B8 オーケストレーターの引き継ぎ（2026-12-30 03:32 UTC）

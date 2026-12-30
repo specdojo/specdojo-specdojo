@@ -14,6 +14,8 @@ specdojo:
   registered_at: "2026-12-30T01:09:46Z"
   derived_from:
     - PJR-KFGX
+  depends_on:
+    - PJR-A13V
 ---
 
 # PJR-WTPW 実行のログと計測を Git に入れず、作業ツリーを消す前に統合先の手元へ写す

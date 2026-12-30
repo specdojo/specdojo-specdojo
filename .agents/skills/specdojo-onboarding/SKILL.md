@@ -17,7 +17,7 @@ description: orchestrator brief の段階 0〜2 に合わせ、project の作成
 
 ## 段階 0: project を作る
 
-1. 段階の番号や「未設定」などの内部の言い方を使わず、次の 4 点を 1 つの返しで伝え、ID を確かめてから名前を聞く。このリポジトリに、まだ project の初期設定が無いこと。ID は `prj-` に 4 桁以上の数字を続けた形で、お勧めは `prj-0001` であること。名前は会話の言語の分かりやすい名前でよいこと。ID は記録に入るため後から変えられないこと、名前は `.specdojo/specdojo.config.json` の `name` で変えられること。複数の既存 project があるなら対象を選び、既存の project を作り直さない。
+1. 段階の番号や「未設定」などの内部の言い方を使わず、次の 4 点を 1 つの返しで伝え、ID を確かめてから名前を聞く。このリポジトリに、まだ project の初期設定が無いこと。ID は `prj-` に 4 桁以上の数字を続けた形で、お勧めは `prj-0001` であること。名前は会話の言語の分かりやすい名前でよいこと。ID は記録に入るため後から変えられないこと、名前は人の名簿（設定の `members_path` のファイル）の `title` に入り、そこを書き換えて変えられること。複数の既存 project があるなら対象を選び、既存の project を作り直さない。
 2. 保存済みの `user.nickname` を使う。無ければニックネームを 1 問だけ聞き、次の project 作成のコマンドに `--nickname <nickname>` を添える。名簿がまだ無い間、`config set-user` は使わない。project 作成時に最初の人と手元の名前を保存する。名簿がある場合は人の nickname・別名を使う。
 3. `npx specdojo config init --project <project-id> --name "<name>" --dry-run` で差分を示し、承認後に `--dry-run` を外す。PJR-MENW の既存コマンドで設定・登録簿・人の名簿を作る。保存済みニックネームで最初の人を登録するため、別の名前を推測しない。`--force` で既存設定を上書きしない。
 4. `npx specdojo config show --project <project-id>` と `brief` で対象と段階を確かめる。ローカル設定は commit しない。
@@ -26,7 +26,7 @@ description: orchestrator brief の段階 0〜2 に合わせ、project の作成
 
 `config show` で project リポジトリの `integration_branch`（既定 `project/<project-id>/develop`）を読み、現在ブランチ・作業ツリー・起点の commit を確かめる。プロダクトの統合ブランチとは区別する。
 
-起点を利用者と決め、作るブランチと起点を示して承認を得る。`npx specdojo git --project <project-id> -- branch <integration-branch> <start-point>` で作り、必要な切り替えも同じ入口の `switch <integration-branch>` で行う。履歴の書き換えや強制切り替えはしない。commit がまだ無ければ、初回 commit の対象・ブランチ・メッセージを示して承認を得てから本文の Git 方針で準備する。`main` には commit しない。リモート追跡にあるブランチは `brief` が既存として扱うため、重ねて作らない。
+起点は `brief` が案内するコマンドに従う。今の commit が手元の `main` に含まれるときは `main`（`git switch -c <integration-branch> main`）、含まれないときや `main` が無いときは今の commit とする。作るブランチと起点を示して承認を得て、`npx specdojo git --project <project-id> -- switch -c <integration-branch> <start-point>` で作って切り替える。ほかの project の統合ブランチを起点にしない。段階 0 で作った project の設定は未 commit のまま統合ブランチへ移るので、切り替えた後に対象・ブランチ・メッセージを示して承認を得てから、統合ブランチへ commit する。履歴の書き換えや強制切り替えはしない。commit がまだ無く、今のブランチが `main` のときは、土台の commit のコマンド（`git add . && git commit -m "chore: initialize SpecDojo"`）を示して利用者に行ってもらい、済むまで待つ。`main` には commit しない。`main` 以外のブランチで commit が無いときは、初回 commit の対象・ブランチ・メッセージを示して承認を得てから本文の Git 方針で準備する。リモート追跡にあるブランチは `brief` が既存として扱うため、重ねて作らない。
 
 ## 段階 2: 最初の項目を起票する
 

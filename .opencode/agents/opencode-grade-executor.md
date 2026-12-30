@@ -11,9 +11,6 @@ permission:
     {
       "*": deny,
       "git status*": allow,
-      "git diff*": allow,
-      "git log*": allow,
-      "git show*": allow,
       "npm run *": allow,
       "npm test*": allow,
       "npx prettier*": allow,
@@ -24,7 +21,6 @@ permission:
       "cat *": allow,
       "ls *": allow,
       "grep *": allow,
-      "sed -n *": allow,
       "specdojo guarded-push*": deny,
       "npx specdojo guarded-push*": deny,
       "./node_modules/.bin/specdojo guarded-push*": deny,

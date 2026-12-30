@@ -1,0 +1,37 @@
+# Snippet of the Antigravity CLI (agy) provider settings.
+# Copy it into providers of .specdojo/exec-defaults.yaml in your repository.
+# Write the model in each member; command_template passes it with {model}.
+# Only for older members without a model, supply it with command_params.by_proficiency or
+# by_nickname (the model of the member takes precedence).
+# For the background, see the exec configuration guide:
+# https://docs.specdojo.org/en/specdojo/guides/exec-config-guide.html
+
+providers:
+  antigravity:
+    # The plan carries the role instructions of the pipeline; --role of agent launch sets the
+    # permissions.
+    # -p takes the prompt as an argument and does not read stdin, so "$(cat)" passes the plan
+    # that the runner writes to stdin (the command runs with shell: true).
+    # --sandbox redirects writes to a scratch directory under ~/.gemini, so --add-dir names the
+    # working directory (worktree) to make the deliverables writable (observed on 2026-09-21).
+    # agent launch passes settings.{mode}.json and the protection rules of the declared worktrees
+    # as one --settings JSON. It does not need to write global settings.
+    # Model IDs of agy include the reasoning effort (such as gemini-4-neon-{high,medium,low}).
+    # Adding --effort fails with "invalid model selection" when it disagrees with the ID, so set
+    # the effort only with the model ID.
+    # List the available model IDs with `agy models` (on 2026-12-05, agy 1.5.9 listed neon, carbon,
+    # and hydrogen of Gemini 4, and Claude 5.5).
+    command_template: 'specdojo agent launch --provider antigravity --role {mode} -- --sandbox --model {model} -p "$(cat)"'
+    # To keep using older members without a model:
+    # command_params:
+    #   by_proficiency:
+    #     normal: { model: gemini-4-neon-medium }
+    #     expert: { model: gemini-4-carbon-high }
+    # The limit messages of the Gemini API have not been observed yet. Start from 429, quota, and
+    # RESOURCE_EXHAUSTED, and update them with the messages that you observe.
+    rate_limit_detection:
+      stderr_patterns:
+        - "rate limit"
+        - "429"
+        - "quota"
+        - "RESOURCE_EXHAUSTED"

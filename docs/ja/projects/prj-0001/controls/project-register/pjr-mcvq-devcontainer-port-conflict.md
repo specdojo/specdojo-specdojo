@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-mcvq-devcontainer-port-conflict
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T14:18:50Z"
   due_on: null
+  completed_at: "2026-12-30T16:19:29Z"
+  conclusion: Dev Container のホスト側のポートを空きから選び、指定もできるようにした
 ---
 
 # PJR-MCVQ 2 つ目のリポジトリの Dev Container が、ポート 5173 の重なりで起動しない問題を直す
@@ -74,6 +76,11 @@ CHANGELOG に書く事項（`cli:CHANGELOG.md` の Unreleased に記載済み）
 - 5173 を実際に待ち受けた状態で、別のコンテナの割り当て（5174、`docker inspect` の形の試しのデータ）も避けて 5175 を選ぶこと、使用中の番号の指定に警告が要ると判定することを確かめた。
 - `init --devcontainer --devcontainer-port 5183` で、公開先・表示名・SSH 設定のサンプルが 5183 になり、`update` は差分を出さなかった。範囲外の番号と、`--devcontainer` なしの指定は、何も書かずに止まった。
 - `hotfix/0.23.3` に取り込んだ。残りは、Docker のあるホストで番号が選ばれ、2 つ目のコンテナが起動することの確かめ。
+
+indie の Mac での確かめ（2026-12-31）:
+
+- 5173 と 5174 が使われている状態で、`devcontainer scaffold --dry-run` が 5175 を選んだ。
+- 2 つ目のリポジトリの Dev Container が起動した。直した後の `init` が書くのと同じ `127.0.0.1:<port>:5173` の形を案内し、手で直したもの。新しい `init` で作り直しての起動は試していない。
 
 ## 6. 関連ドキュメント
 

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wsk2-docs-site-dev-exposure
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T12:34:32Z"
   due_on: null
+  completed_at: "2026-12-30T12:55:19Z"
+  conclusion: docs-site の dev が、脆弱な Vite のまま外からの接続を受け付ける起動を止め、直し方を示すようにした
   derived_from:
     - PJR-HX49
 ---

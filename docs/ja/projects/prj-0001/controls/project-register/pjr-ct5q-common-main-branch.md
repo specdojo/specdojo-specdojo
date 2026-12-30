@@ -44,7 +44,7 @@ specdojo-specdojo に main が無く、prj-0003 などが prj-0001 の文書と�
 
 | No  | 作業                                           | 担当 | 状態 | メモ                            |
 | --- | ---------------------------------------------- | ---- | ---- | ------------------------------- |
-| 1   | 共通と固有を分け、写しの上で通しで試す         | PM   | open | -                               |
+| 1   | 共通と固有を分け、写しの上で通しで試す         | PM   | done | 写しの上で全部の段が通った      |
 | 2   | 一覧と差分を確かめて承認する                   | PO   | open | 保護された設定を含む            |
 | 3   | main を作り、prj-0001 と prj-0003 に取り込む   | PM   | open | GitHub への送信は別に承認を得る |
 | 4   | 動きを確かめ、運用メモと PJR-5Z9C の手順を直す | PM   | open | -                               |
@@ -53,6 +53,33 @@ specdojo-specdojo に main が無く、prj-0003 などが prj-0001 の文書と�
 ## 5. 対応結果
 
 _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+### 写しの上での試し（2026-12-30）
+
+`main` は 107 ファイルで、project の文書を含まない。通しで試し、次を確かめた。
+
+| 段                                 | 結果                                                                                                                                                                                            |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| prj-0001 への取り込み              | 衝突は 7 ファイル。消えた文書は 0。変わるのは `README.md`・`CLAUDE.md`・`AGENTS.md`・`.github/copilot-instructions.md` だけ                                                                     |
+| prj-0003 への取り込みと文書の削除  | 33,735 → 261 ファイル、3.4 MB。prj-0003 の文書と 2 種の型は変わらない。設定以外は `main` と同じになり、0.23.0 への更新も済む                                                                    |
+| `main` を 1 回直して両方へ取り込む | どちらも衝突なし。文書の数も変わらない                                                                                                                                                          |
+| `main` から prj-0004 を作る        | `config init` と `doctor` が通る                                                                                                                                                                |
+| prj-0003 の動き                    | `register build`・`doctor`・`index build`・Markdown の検査と、prj-0001 の項目を `--from` で指す検査が通る。`catalog validate` は、prj-0003 が今も `catalog_path` を設定していないため対象が無い |
+| prj-0001 の動き                    | `register build`・`exec validate --records-only`・`routine list`・`where playbook` が通る                                                                                                       |
+
+写しでは `exec run` を試していない。適用の後に、本物の項目で確かめる。
+
+### 分け方
+
+- 共通（`main`）: agent の定義、`.specdojo/`、開発環境、検査の設定、共通の skill。`CLAUDE.md`・`README.md` などは project の名前を外した形に直した。
+- prj-0001 だけ: リリースの skill、文書のサイトの公開の workflow と設定、`docs:dev`。
+- project ごとに違うまま残る: `.specdojo/specdojo.config.json`。prj-0001 は `package.json` の `docs:dev` と、`.github/workflows/specdojo-checks.yml` の project ごとの段も持つ。
+
+### 決まり
+
+- project の `develop` を `main` へ取り込まない。文書がほかの project へ広がるためである。
+- `main` への最初の commit は利用者が行う（git-branching-standard）。後の直しは `main` から切ったブランチで行う。
+- prj-0000 と prj-0002 も、prj-0003 と同じ手順（取り込みと、prj-0001 の文書の削除）で直せる。どちらも約 27,000〜28,600 ファイルの prj-0001 の文書を持つ。
 
 ## 6. 関連ドキュメント
 

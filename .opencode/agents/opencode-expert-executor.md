@@ -22,7 +22,6 @@ permission:
       "cat *": allow,
       "ls *": allow,
       "grep *": allow,
-      "sed -n *": allow,
       "npx tsc*": allow,
       "npx vitest*": allow,
       "npx eslint*": allow,

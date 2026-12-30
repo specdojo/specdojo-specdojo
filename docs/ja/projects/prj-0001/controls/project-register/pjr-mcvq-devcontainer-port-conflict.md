@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-mcvq-devcontainer-port-conflict
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T14:18:50Z"
   due_on: null
+  completed_at: "2026-12-30T16:19:29Z"
+  conclusion: Dev Container のホスト側のポートを空きから選び、指定もできるようにした
 ---
 
 # PJR-MCVQ 2 つ目のリポジトリの Dev Container が、ポート 5173 の重なりで起動しない問題を直す

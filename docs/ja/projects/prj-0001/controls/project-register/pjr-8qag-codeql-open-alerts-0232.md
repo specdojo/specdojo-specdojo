@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8qag-codeql-open-alerts-0232
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T13:53:13Z"
   due_on: null
+  completed_at: "2026-12-30T14:09:29Z"
+  conclusion: 警告 34 と 30 は値の埋め込みを直し、29 は悪用できる経路が無いため理由を付けて閉じる
   derived_from:
     - PJR-24MP
 ---

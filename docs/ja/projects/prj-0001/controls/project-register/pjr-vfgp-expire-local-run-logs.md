@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-vfgp-expire-local-run-logs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T01:09:54Z"
+  completed_at: "2026-12-30T08:23:28Z"
+  conclusion: 閉じて 7 日たった実行のログと計測を、exec run の開始時に手元から消すようにした。日数は設定で変えられる。cli の feature/lighten-run-records に統合した（未送信）
   derived_from:
     - PJR-KFGX
   depends_on:

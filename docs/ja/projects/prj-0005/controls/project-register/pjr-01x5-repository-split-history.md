@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0005:pjr-01x5-repository-split-history
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0005:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: PM
   registered_at: "2026-12-30T17:01:48Z"
   due_on: null
+  completed_at: "2026-12-30T17:13:58Z"
+  conclusion: リポジトリを分けた経緯と教訓の下書きを作った
   derived_from:
     - prj-0001:PJR-6E75
 ---

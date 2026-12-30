@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -46,16 +46,40 @@ PJR-A623 の案 B1。既定では動かない小さなコマンドにとどめ�
 
 ## 4. 作業内容
 
-| No  | 作業                               | 担当 | 状態 | メモ |
-| --- | ---------------------------------- | ---- | ---- | ---- |
-| 1   | 対象を選ぶ処理とコマンドを作る     | DEV  | open | -    |
-| 2   | 自動テストを足す                   | DEV  | open | -    |
-| 3   | ガイドとコマンドリファレンスを直す | DEV  | open | -    |
+| No  | 作業                               | 担当 | 状態 | メモ                                                         |
+| --- | ---------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| 1   | 対象を選ぶ処理とコマンドを作る     | DEV  | done | `src/exec/records-prune.ts` に `exec records prune` を作った |
+| 2   | 自動テストを足す                   | DEV  | done | テストは書いた。実行の結果は親の検証で確かめる               |
+| 3   | ガイドとコマンドリファレンスを直す | DEV  | done | 日本語と英語の両方と、exec の画面仕様の文書を直した          |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `exec records prune --older-than <days>` を足した。register の項目と schedule のタスクについて、閉じて指定した日数がたった記録を、作業ツリーと Git の追跡から外して stage する。commit はしない。
+- 外す単位は項目とした。外してよいと確かめられない項目は残し、理由ごとに項目とファイルの件数を示す。`--dry-run` では何も変えない。
+- 残す理由は、閉じていない・閉じた時刻が分からない・日数がたっていない・専用ブランチの記帳を取り込んでいない・作業ツリーが残る・commit していない変更がある・記録を読めない・再開できる・今ある文書を最後に書いた・書き換えたリポジトリが手元にない・文書ごとの最新の condense の結果を持つ、とした。
+- `exec run` の実行中は、`--dry-run` を除いて止まる。
+- 「今ある文書」に、登録簿の個票と実行の記録は数えない。どの run も個票を書くため、数えるとほとんどの項目が残る。個票と実行の記録は採点しないため、採点の対象になる文書の書き手は変わらない。
+- 書き手を探す処理、condense の最新の結果を選ぶ処理、閉じた時刻を読む処理は、今の採点・型の改善・ログの削除と同じものを使う。索引は作っていない。
+- 外すと変わることと、Git の履歴から読む方法を、ライフサイクルガイドとコマンドリファレンスの日本語と英語に書いた。
+- prj-0001 の記録は外していない。
+
+### 5.2. CHANGELOG に書く事項
+
+- 区分: Added
+- 文案（日本語）: `exec records prune --older-than <days>` を足した。閉じて指定した日数がたった項目の実行記録を、作業ツリーと Git の追跡から外す。人が呼んだときだけ動き、commit はしない。採点・型の改善・再開に要る記録は残し、理由を示す。`--dry-run` で対象を確かめられる。
+- 文案（英語）: Added `exec records prune --older-than <days>`, which removes the execution records of items closed a given number of days ago from the working tree and Git tracking. It runs only when called and does not commit. Records that grading, kata improvement, or a resume still needs are kept, with the reason shown. Use `--dry-run` to check the targets first.
+
+### 5.3. 残課題
+
+- prj-0001 への適用は PJR-KFGX で、対象を示して承認を得てから行う。オーケストレーターが prj-0001 の写しで `--older-than 7 --dry-run` を流し、対象・件数・残す理由が出て、何も変わらないことは確かめてある。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-kfgx-lighten-run-records|PJR-KFGX]]: 元の項目。prj-0001 への適用を扱う
+- [[prj-0001:pjr-a623-run-records-usage-survey|PJR-A623]]: 残す条件の調査
+- [[prj-0001:pjr-kd66-project-repository-layout|PJR-KD66]]: 記録を減らす決定
+- [[prj-0001:pjr-vfgp-expire-local-run-logs|PJR-VFGP]]: 閉じた時刻の数え方をそろえた、ログと計測の削除
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]: 手順、外すと変わること、履歴からの読み方
+- [[specdojo:command-reference-exec|CLIコマンドリファレンス（exec）]]: コマンドの書式と動き

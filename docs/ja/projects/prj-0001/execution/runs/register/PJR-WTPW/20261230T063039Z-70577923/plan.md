@@ -74,4 +74,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 2 件目は `cli:tests/src/exec/worktree-ops.integration.test.ts` の「keeps default block logs in the selected run when called with a task ID」で、`integrate.log` が commit の対象に入る前提の古い期待である。ログが選んだ run の場所に書かれることの確かめは残し、commit の対象に入らないことを確かめる形に直す。
 - ignore の行が有る場合と無い場合の両方で、checkpoint の失敗・統合の失敗・中断の記帳が成功し、ログが commit に入らないことを自動テストに足す。ほかに、明示したパスで `git add` を呼ぶ箇所（`cli:src/grade/commit.ts`・`cli:src/routine/sync.ts` など）へログのパスが渡らないかも確かめ、結果を個票の対応結果に書く。
 
+## 再開の指示（2026-12-30T07:41:08.398Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の指摘 2 件は直っている。親の検証 `cli:test-integration` で落ちたのは、新しく足した `cli:tests/src/exec/register-wait-index.integration.test.ts` の「records the stop without the untracked run logs」の 2 件（ignored と not ignored）だけで、原因はテストの側にある。fixture が `evidence.json` を整形済みの内容で commit していて、テストが書く `UNFORMATTED` は pre-commit の hook で同じ内容に戻る。そのため commit に載るファイルが無く、`git log --name-only` に `evidence.json` が出ない。このテストでは、整形した後も最初の commit と違う内容の JSON を書き、`evidence.json` だけが commit に載り、ログが載らないことを確かめる。直すのはこのテストだけとし、`cli:src` の実装とほかのテストは変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

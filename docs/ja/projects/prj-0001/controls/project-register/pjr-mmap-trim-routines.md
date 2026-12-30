@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-30T03:01:46Z"
+  completed_at: "2026-12-30T03:04:32Z"
+  conclusion: 定期実行を 3 本に絞り、見張りの診断と根拠の変更の一覧を止め、使わない定義 7 本と古い予約 2 つを片付けた
 ---
 
 # PJR-MMAP 役に立っていない定期実行を止め、使わない定義を消す

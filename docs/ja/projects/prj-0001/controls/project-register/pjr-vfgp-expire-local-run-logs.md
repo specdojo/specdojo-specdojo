@@ -14,6 +14,8 @@ specdojo:
   registered_at: "2026-12-30T01:09:54Z"
   derived_from:
     - PJR-KFGX
+  depends_on:
+    - PJR-WTPW
 ---
 
 # PJR-VFGP 項目が閉じて指定した日数がたった実行のログと計測を、手元から消す

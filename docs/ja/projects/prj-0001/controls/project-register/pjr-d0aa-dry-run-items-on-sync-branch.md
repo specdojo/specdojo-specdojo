@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T00:56:19Z"
-  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # PJR-D0AA register の --dry-run が、専用ブランチにだけある項目を見つけられずに止まる

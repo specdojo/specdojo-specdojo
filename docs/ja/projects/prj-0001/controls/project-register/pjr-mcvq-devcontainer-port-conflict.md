@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T14:18:50Z"
   due_on: null
-  block_reason: "parent validation failed: cli:lint-ts"
 ---
 
 # PJR-MCVQ 2 つ目のリポジトリの Dev Container が、ポート 5173 の重なりで起動しない問題を直す
@@ -41,15 +40,35 @@ init --devcontainer が、どのリポジトリでもホストの 5173 番を固
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ |
-| --- | -------------------------------------- | ---- | ---- | ---- |
-| 1   | 番号の選び方を決めて実装し、テストする | DEV  | open | -    |
-| 2   | ガイドに直し方を足す                   | DEV  | open | -    |
+| No  | 作業                                   | 担当 | 状態 | メモ                             |
+| --- | -------------------------------------- | ---- | ---- | -------------------------------- |
+| 1   | 番号の選び方を決めて実装し、テストする | DEV  | done | テストの実行は親の検証で確かめる |
+| 2   | ガイドに直し方を足す                   | DEV  | done | 日本語と英語                     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容（`cli` リポジトリ）:
+
+- 番号は、指定（`init --devcontainer-port`、`devcontainer scaffold --host-port`）、今の `devcontainer.json` の番号、5173 から 5199 の空き番号の順に決め、番号と理由を表示する。空きは、待ち受けの確認と、ほかのフォルダのコンテナ（停止中を含む）の割り当てで判定する。空きが無ければ 5173 を書いて指定を案内し、指定した番号が使用中なら警告する（`src/devcontainer/host-port.ts`）。
+- コンテナの中は 5173 のまま、公開先は `127.0.0.1` だけにする。5173 のときの出力は従来と同じ `[5173]` で、ほかの番号は `127.0.0.1:<port>:5173` にする。
+- SSH 設定サンプルの `LocalForward` はホスト側の番号にする。`portsAttributes` のキーはコンテナの中の番号を指すため 5173 のままにし、表示名に `(host port <port>)` を足す。
+- 今ある設定を変えないため、`.devcontainer/` があれば `--force` なしでは何も書かず、`--force` でも指定が無ければ今の番号を保つ。`update` の比較も今の番号で描画する。
+- `--dry-run` は、実際の実行前に番号を確かめられるように、同じ判定と理由を表示して書き込まない。
+- コンテナの中ではホストの使用状況が見えないため調べず、指定が無ければ今の番号か 5173 にして、その旨を表示する。
+- 日本語と英語の環境の準備ガイド（エラーの文・直し方・作り直し方）とコマンドリファレンスを更新し、翻訳元の版を合わせた。
+- テストは `tests/src/devcontainer/host-port.test.ts` を足し、コマンドの形のスナップショットと既存テストを合わせた。
+
+残課題:
+
+- 実機の Docker で 2 つ目のコンテナが起動することは確かめていない（ホストでの確認が必要）。
+- 手で番号を変えた設定は、`update` が表示名と SSH 設定サンプルの差分を示すことがある。
+
+CHANGELOG に書く事項（`cli:CHANGELOG.md` の Unreleased に記載済み）:
+
+- 区分: 不具合修正
+- 文案: `init --devcontainer` と `devcontainer scaffold` が、ホストの 5173 番を固定で公開し、2 つ目のリポジトリの Dev Container が起動しないことがある問題を直しました。ホスト側の空いている番号を選んで表示し、`--devcontainer-port`（`init`）と `--host-port`（`scaffold`）で指定もできます。今ある `devcontainer.json` の番号は変わりません（PJR-MCVQ）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:environment-setup-guide|環境の準備ガイド]]
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]

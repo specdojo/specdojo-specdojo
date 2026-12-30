@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zkh1-init-attach-scripts
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T14:39:41Z"
   due_on: null
+  completed_at: "2026-12-30T15:02:55Z"
+  conclusion: Claude Code を選んだ init と config scaffold が、attach の起動 script も足すようにした
 ---
 
 # PJR-ZKH1 init が、Claude Code の attach の起動 script も package.json に足す
@@ -62,6 +64,14 @@ specdojo:
 ### 5.3. 残課題
 
 -
+
+### 5.4. オーケストレーターの確かめ（2026-12-31）
+
+- 親の検証は 12 件とも通った。
+- 新しいリポジトリの `init --yes --provider claude` で 4 つの script が足され、最後の案内は `orch:opus` のままだった。
+- 同じ名前の script がある `package.json` では、`config scaffold --provider claude` が足りない 2 つだけを足し、既存の 2 つを保った。
+- `npm run orch:opus:attach` は、代役の `claude` へ `launch` と同じ引数を渡して起動した。本物の Claude Code で、この script からの通知は確かめていない。
+- 変更履歴の文案は、0.23.3 のリリースの準備で `cli:CHANGELOG.md` に入れる。
 
 ## 6. 関連ドキュメント
 

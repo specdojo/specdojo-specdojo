@@ -15,6 +15,7 @@ specdojo:
     - PJR-KD66
   depends_on:
     - PJR-KD66
+    - PJR-KFGX
 ---
 
 # PJR-6E75 prj-0005 と specdojo-research を用意し、競合・普及の調査と移行の履歴の分析を移す

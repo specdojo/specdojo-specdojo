@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-qfvw-asset-rights-gate
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T08:49:55Z"
+  completed_at: "2026-12-30T09:39:50Z"
+  conclusion: specdojo-assets に公開前の権利の確かめの手順と記録の欄を作り、確かめが済んでいない画像では書き出しが止まるようにして、動きを確かめた
   derived_from:
     - PJR-ZMW0
   commit_type: feat

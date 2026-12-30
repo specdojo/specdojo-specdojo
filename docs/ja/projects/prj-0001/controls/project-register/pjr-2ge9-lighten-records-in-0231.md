@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2ge9-lighten-records-in-0231
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T09:21:52Z"
   due_on: null
+  completed_at: "2026-12-30T09:36:13Z"
+  conclusion: 軽量化の版の記載を 0.23.1 にそろえ、古いログを消すことと消さない設定をお知らせに書いた
   derived_from:
     - PJR-KFGX
 ---

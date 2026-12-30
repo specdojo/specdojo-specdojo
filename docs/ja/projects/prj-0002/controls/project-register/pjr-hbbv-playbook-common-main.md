@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-hbbv-playbook-common-main
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: PM
   registered_at: "2026-12-30T06:37:28Z"
+  completed_at: "2026-12-30T06:40:11Z"
+  conclusion: 運用メモを、共有の設定を main から受け取る形と push-range での確認に書き換えた
   derived_from:
     - PJR-P0ZF
   commit_type: docs
@@ -41,10 +43,10 @@ PJR-P0ZF で、prj-0002 の develop は共通の `main` を取り込み、specdo
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当                  | 状態 | メモ                                              |
-| --- | -------------------------------------- | --------------------- | ---- | ------------------------------------------------- |
-| 1   | 運用メモの該当する箇所を書き換える     | executor              | done | -                                                 |
-| 2   | 差分を完了条件と照らして確かめ、閉じる | specdojo-orchestrator | open | executor の範囲外。run の後に orchestrator が行う |
+| No  | 作業                                   | 担当                  | 状態 | メモ                 |
+| --- | -------------------------------------- | --------------------- | ---- | -------------------- |
+| 1   | 運用メモの該当する箇所を書き換える     | executor              | done | -                    |
+| 2   | 差分を完了条件と照らして確かめ、閉じる | specdojo-orchestrator | done | 差分と検査を確かめた |
 
 ## 5. 対応結果
 

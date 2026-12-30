@@ -42,9 +42,9 @@ specdojo:
 
 | No  | 作業                                  | 担当 | 状態 | メモ                            |
 | --- | ------------------------------------- | ---- | ---- | ------------------------------- |
-| 1   | 写しの上で取り込みを試し、差分を示す  | PM   | open | -                               |
-| 2   | 差分を承認する                        | PO   | open | 保護された設定を含む            |
-| 3   | 取り込み、文書を外し、`npm ci` を流す | PM   | open | -                               |
+| 1   | 写しの上で取り込みを試し、差分を示す  | PM   | done | -                               |
+| 2   | 差分を承認する                        | PO   | done | 保護された設定を含む            |
+| 3   | 取り込み、文書を外し、`npm ci` を流す | PM   | done | -                               |
 | 4   | 移行のお知らせと動きを確かめる        | PM   | open | GitHub への送信は別に承認を得る |
 
 手順は次のとおり。
@@ -57,7 +57,29 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+2026-12-30、`feature/prj-0002/adopt-common-main` で取り込みを試し、差分を利用者に示して承認を得てから、`project/prj-0002/develop` へ取り込んだ（e04e46b91）。GitHub への送信と、projects.specdojo.org の表示の確かめは残っている。
+
+- 版: `specdojo` は 0.23.0、`@specdojo/docs-lint` は `^0.10.1`。
+- ファイル数: 28,003 から 654。`docs/ja/projects/prj-0002` は、取り込みの前との差が 0 件だった。
+- 外したもの: `docs/ja/projects/prj-0001`、リリースの skill（`prj-0001-release`）、`main` で使わなくなった `.agents/specdojo-orchestrator.agent.md`。公開の workflow と `tools/projects-site.env` は、prj-0002 の develop にはもとから無かった。手元に残った prj-0001 の生成物 248 件も消した。
+- 検査: `doctor`・`register build`・`exec validate`・`orchestrator brief`・`lint:md`・`lint:fm`・`format:check` が成功した。
+- 実行の試し: PJR-HBBV を `exec run --register --worktree` で流し、1 回で統合まで通った。
+
+衝突した 34 件のうち 32 件は `main` の側を取った。prj-0002 の側を残したもの:
+
+| ファイル                                | 理由                                                     |
+| --------------------------------------- | -------------------------------------------------------- |
+| `.specdojo/specdojo.config.json`        | prj-0002 の project の設定を持つ。`main` は project が空 |
+| `.github/workflows/specdojo-checks.yml` | prj-0002 の実行記録の検査が `main` に無い                |
+
+このほか `.specdojo/distributed-files.json` は、上の workflow の記録だけを 0.23.0 に合わせた。
+
+移行のお知らせ: `notice apply --dry-run` は、起票するものが無いことを示した。0.21.0 から 0.23.0 までの変更履歴の「移行の注意」も読み、追加の作業は見つからなかった。
+
+残課題:
+
+- `lefthook.yml` の配布の注意が 1 件出続ける。prj-0002 にカタログが無く、配布版ではカタログの検査が省かれるため。害はないので `main` と同じ形のままにする。
+- prj-0001 への参照は、`external_projects` の宣言と参照先があることまで確かめた。取り込みの後に prj-0001 への起票は試していない。
 
 ## 6. 関連ドキュメント
 

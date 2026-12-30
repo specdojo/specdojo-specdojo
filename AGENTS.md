@@ -8,7 +8,8 @@
 
 - 変更前に関連する設計書を確認する。
 - タスクに関係しない変更を行わない。
-- prj-0001 を扱う対話型オーケストレーターは、作業の前に `npx specdojo where playbook --project prj-0001` で引いた運用メモ（`docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md`）を読む。
+- 対話型オーケストレーターは、作業の前に、扱う project の運用メモの場所を `npx specdojo where playbook --project <project-id>` で引き、ファイルがあれば読む。
+- `main` には共通の設定だけを置く。共通の設定は `main` から切ったブランチで直し、各 project の `develop` へ取り込む。project の `develop` を `main` へ取り込まない（project の文書が `main` に入り、ほかの project へ広がるため）。
 
 ## Safety
 

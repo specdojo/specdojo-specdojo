@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -37,12 +37,14 @@ specdojo-presentations の README はひな形の slides.md の開き方だけ�
 
 | No  | 作業                              | 担当 | 状態 | メモ |
 | --- | --------------------------------- | ---- | ---- | ---- |
-| 1   | README を直して組み立てで確かめる | DEV  | open | -    |
+| 1   | README を直して組み立てで確かめる | DEV  | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: `specdojo-presentations:README.md` に資料の一覧（題、資料、シナリオ）の章を足し、根の `slides.md` が見本であることと、資料を指定して開く・静的サイトを作るコマンドを書いた。
+- 確認: `npm run build -- presentations/specdojo-intro/slides.md` が通ることを確かめた（出力の `presentations/specdojo-intro/dist/` は削除が権限で拒否されたため残っている。`.gitignore` の対象で commit には入らない）。`dev` と `dev:host` は起動して確かめていない。
+- 残課題: なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0003:pjr-index|プロジェクト登録簿]]（PJR-PHYD: 最初の紹介の資料、PJR-EMTT: シナリオ）

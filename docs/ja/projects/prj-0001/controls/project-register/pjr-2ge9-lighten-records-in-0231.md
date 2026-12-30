@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -39,14 +39,20 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当 | 状態 | メモ |
-| --- | ---------------------------------------- | ---- | ---- | ---- |
-| 1   | お知らせ・ガイド・テストの版の記載を直す | DEV  | open | -    |
+| No  | 作業                                     | 担当 | 状態 | メモ                                                                                       |
+| --- | ---------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------ |
+| 1   | お知らせ・ガイド・テストの版の記載を直す | DEV  | done | 記載を直し、旧ファイル `run-logs-untracked-0-24.yaml` はオーケストレーターが削除を済ませた |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+完了（cli の作業ツリーに変更あり）。
+
+- お知らせを `cli:templates/notices/run-logs-untracked-0-23-1.yaml` として書き出し、版の下限と本文を 0.23.1 にした。本文には、閉じて 7 日たった項目の手元のログと計測を `exec run` の開始時に消すことと、残すときの `run.log_retention_days` の設定を足した。
+- テストの参照、日本語と英語のガイドとコマンドリファレンスを 0.23.1 に直し、英語版の `source_hash` を更新した。
+- CHANGELOG に書く事項: なし。パッケージの版と変更履歴は変えていない。
+- 旧ファイル `cli:templates/notices/run-logs-untracked-0-24.yaml` は、executor の権限では削除できなかったため、オーケストレーターが作業ツリーから消した。同じお知らせの重複はない。
+- 型検査・lint・自動テストの全体と schema の検査は、親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-hbbv-playbook-common-main
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: PM
   registered_at: "2026-12-30T06:37:28Z"
+  completed_at: "2026-12-30T06:40:11Z"
+  conclusion: 運用メモを、共有の設定を main から受け取る形と push-range での確認に書き換えた
   derived_from:
     - PJR-P0ZF
   commit_type: docs

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zkh1-init-attach-scripts
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T14:39:41Z"
   due_on: null
+  completed_at: "2026-12-30T15:02:55Z"
+  conclusion: Claude Code を選んだ init と config scaffold が、attach の起動 script も足すようにした
 ---
 
 # PJR-ZKH1 init が、Claude Code の attach の起動 script も package.json に足す

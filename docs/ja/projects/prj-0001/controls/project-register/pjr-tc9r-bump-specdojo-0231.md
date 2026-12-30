@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-30T10:53:57Z"
   due_on: null
+  completed_at: "2026-12-30T11:32:33Z"
+  conclusion: このリポジトリの specdojo を 0.23.1、docs-lint を 0.10.2 に上げた
   derived_from:
     - PJR-J6ZZ
 ---

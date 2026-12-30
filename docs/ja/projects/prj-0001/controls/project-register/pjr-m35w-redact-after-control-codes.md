@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-m35w-redact-after-control-codes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T01:33:25Z"
+  completed_at: "2026-12-30T02:02:28Z"
+  conclusion: 記録の伏せ字の入口を 1 つにそろえ、端末の制御コードを除いてから伏せ字にするようにした。保存した記録に制御コードは残らない
   derived_from:
     - PJR-A13V
 ---

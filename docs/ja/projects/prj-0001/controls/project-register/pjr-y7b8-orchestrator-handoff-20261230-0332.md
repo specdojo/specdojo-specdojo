@@ -45,7 +45,27 @@ specdojo:
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+### 次に行うこと
+
+1. prj-0001:PJR-CT5Q の残り。文書のサイト（projects.specdojo.org）の公開が通ったこと（GitHub の run 52670956707）を確かめ、作業 4 を済みにする。prj-0000 への適用は indie の返事を待つ。
+2. indie の返事を待っていること:
+   - `specdojo-presentations` の紹介資料とシナリオの確認（prj-0003:PJR-PHYD・PJR-EMTT）。良ければ develop の 9 件（先端 `0d11fd3`）を送る。
+   - 軽量化を進めてよいか（PJR-WTPW と PJR-VFGP、終わった記録を外すコマンド）。勧めはどちらも「はい」。
+   - 0.23.1 の範囲。`hotfix/0.23.1` に不具合と安全の直し 6 件（PJR-TP6W・PJR-A8ZF・PJR-CRHE・PJR-AA2K・PJR-D0AA・PJR-M35W）がそろい、未送信である。先に 6 件だけで公開することを勧めている。
+   - `specdojo-bench`（非公開）と `specdojo-research`（公開）の GitHub のリポジトリの作成（PJR-F2Y6・PJR-6E75）。
+   - prj-0000 から prj-0001 の文書を外すか。
+   - PJR-WQ29 の Muse の役、PJR-MTKX の案、PJR-22J4 と PJR-T7VV の実機の確かめ、PJR-4C0Z の CI の段（保護された設定）、prj-0003:PJR-P2GW の公開の方法。
+3. 画像の権利の確かめは prj-0002:PJR-ZMW0、prj-0002 の最新化は prj-0002:PJR-P0ZF に起票した。どちらも prj-0002 の側で進める。
+
+### 気を付けること
+
+- 動いている run と予約は無い。`feature/lighten-run-records`（cli、`6e55737b`）には PJR-A13V と 0.23.1 の直しが入っていて、軽量化の続きで使う。
+- 未追跡の 3 ファイル（`queues/night-grade-1220.json`・`queues/regrade-kata-1220.json`・PJR-33R7 の run の `pipeline-state.json`）は前からあるもので、触っていない。
+- この登録簿は公開で、`--commit` の記帳は同期のブランチへ自動で送られる。公開しないリポジトリの名前と内容を書かない。
+- 共通の設定は `main` で直す。使い方は運用メモの「共通の設定を置く main」にある。
+- 定期実行は 3 本に絞った（PJR-MMAP）。
+- Claude のログインは 2027-01-04〜07 ごろに切れる見込みである。
+- コンテナを作り直すと `/tmp` は消える。要るものは `tmp/orchestrator/` に置いてある。
 
 ## 6. 関連ドキュメント
 

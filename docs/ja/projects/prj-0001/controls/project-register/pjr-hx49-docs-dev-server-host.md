@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T11:35:04Z"
   due_on: null
+  completed_at: "2026-12-30T12:55:00Z"
+  conclusion: 文書サイトの Vite を 6.4.6 に差し替え、開発用サーバーが重大な脆弱性に当てはまらないようにした
   derived_from:
     - PJR-TC9R
 ---

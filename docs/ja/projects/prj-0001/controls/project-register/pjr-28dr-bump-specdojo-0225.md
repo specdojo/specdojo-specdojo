@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-29T07:05:25Z"
   due_on: "2026-12-30"
+  completed_at: "2026-12-29T23:53:21Z"
+  conclusion: このリポジトリの specdojo を 0.23.0 に上げ、保護された設定の差分は indie の承認を得て取り込んだ
 ---
 
 # PJR-28DR このリポジトリの specdojo を 0.23.0 に上げる
@@ -38,34 +40,31 @@ specdojo-specdojo の依存の下限を 0.22.2 から 0.23.0 に上げ、配布�
 | No  | 作業                                                    | 担当 | 状態 | メモ                                  |
 | --- | ------------------------------------------------------- | ---- | ---- | ------------------------------------- |
 | 1   | 版上げ・配布の写し・設定の差分を feature ブランチで作る | PM   | done | `feature/prj-0001/bump-specdojo-0230` |
-| 2   | 差分を確かめて承認する                                  | PO   | open | 保護された設定を含む                  |
-| 3   | 取り込み、動きを確かめる                                | PM   | open | -                                     |
+| 2   | 差分を確かめて承認する                                  | PO   | done | 2026-12-30 に indie が承認            |
+| 3   | 取り込み、動きを確かめる                                | PM   | done | -                                     |
 
 ## 5. 対応結果
 
-### 5.1. 用意した差分（2026-12-30、取り込みはまだ）
+### 5.1. 実施したこと（2026-12-30）
 
-`feature/prj-0001/bump-specdojo-0230` に次を入れた。保護された設定を含むため、indie の承認の後に取り込む。
+indie の承認を得て、`feature/prj-0001/bump-specdojo-0230` を `develop` に取り込んだ。
 
 - 依存: `specdojo` を 0.23.0、`@specdojo/docs-lint` を 0.10.1 に上げた。
 - 手直ししていない配布の写し 8 件: 新しい版に置き換えた。
-- 手直ししてある 3 件:
-  - `.specdojo/claude/settings.edit.json`: 新しい版に合わせ、`git mv` の許可を外し、`.git/` と `.lefthook/` への編集の拒否を足した。`npm --prefix` の許可は、cli の検査を流すために残した。
-  - `opencode.json`: 配布の側に変更が無いため、変えていない。
-  - `.devcontainer/devcontainer.json`: 時間帯は自前の Dockerfile で設定済みのため、変えていない。
+- 手直ししてある 3 件（`.specdojo/claude/settings.edit.json`・`opencode.json`・`.devcontainer/devcontainer.json`）: 残すと決め、理由を 0.23.0 で記録し直した。claude の設定は、`git mv` の許可を外し、`.git/` と `.lefthook/` への編集の拒否を足したうえで、`npm --prefix` の許可だけを残した。
 - `.opencode/agents/` の独自の 2 件: 配布と同じく `sed -n` の許可を外した。
 - job の YAML 3 件: PJR-B3QG の案のとおり、採点の選択を `grade list`・`grade run` の選び方に置き換え、廃止予定の別名を nickname に直した。
+- 移行のお知らせ: PJR-WA1V として起票した。
 
 ### 5.2. 確かめたこと
 
-- `job validate` は 10 件とも誤りなし。採点の 2 件の選択は、未採点・3 件までの条件で実際に流し、対象が出た。
-- `catalog validate` にエラーは無い。
+- `npx specdojo --version` は 0.23.0 を返す。
+- `job validate` は 10 件とも誤りなし。`catalog validate` は終了コード 0 で、エラーは 0 件。
 - `doctor` の必須の項目は満たしている。
 
 ### 5.3. 残り
 
-- 取り込んだ後に、移行のお知らせ 1 件（YAML の `based_on` の検査）を起票して確かめる。
-- 残すと決めた手直し 3 件の理由を、`specdojo update` で記録し直す。
+- 採点の job は、対象の選択までを流した。採点の実行までは、次に job を使うときに確かめる。
 
 ## 6. 関連ドキュメント
 

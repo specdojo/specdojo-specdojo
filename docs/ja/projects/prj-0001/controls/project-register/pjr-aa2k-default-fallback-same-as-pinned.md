@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-aa2k-default-fallback-same-as-pinned
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-29T17:30:00Z"
+  completed_at: "2026-12-29T18:15:54Z"
+  conclusion: 代わりの agent の既定値がいま使う agent と同じときは、1 行の案内を出して代わりなしで進める。明示した指定の誤りは、指示の文を足す前に止まる
 ---
 
 # PJR-AA2K 代わりの実行役の既定値が、いま使う実行役と同じだと、再開が始まらない

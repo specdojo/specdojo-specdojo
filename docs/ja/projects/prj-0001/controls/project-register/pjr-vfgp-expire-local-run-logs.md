@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -37,15 +37,30 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                     | 担当 | 状態 | メモ |
-| --- | ------------------------ | ---- | ---- | ---- |
-| 1   | 消す処理と設定を足す     | DEV  | open | -    |
-| 2   | 自動テストとガイドを足す | DEV  | open | -    |
+| No  | 作業                     | 担当 | 状態 | メモ                                                       |
+| --- | ------------------------ | ---- | ---- | ---------------------------------------------------------- |
+| 1   | 消す処理と設定を足す     | DEV  | done | `exec run` の開始時に消す。日数は `run.log_retention_days` |
+| 2   | 自動テストとガイドを足す | DEV  | done | テストの実行と全体の検査は親の検証で確かめる               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `exec run` の開始時に、閉じて 7 日以上たった run の追跡していないログと計測を消し、件数を表示する（`cli:src/exec/run-log-expiry.ts`）。`--dry-run` では消さない。
+- 日数は `projects.<project-id>.run.log_retention_days`（0 以上の整数か `false`）で変える。それ以外の値は設定の読み込みでエラーにする（`cli:src/shared/run-log-retention.ts`）。
+- テストは `cli:tests/src/exec/run-log-expiry.integration.test.ts`。ガイドと設定リファレンスは日本語と英語を更新した。
+
+### 5.2. 判断した点
+
+- 閉じた状態は `done`・`decided`・`rejected` と、schedule の `complete`・`cancel`。`deferred` は後で再開するため残す。
+- 「止まっている run」は、閉じた項目でも `pipeline-state.json` に `running`・`failed`・`blocked`・`rate_limited` の段が残る run を指すと読んだ（消すと戻せないため、残す側にした）。
+- `exec run --job` は job の run だけを片付ける。この経路は専用ブランチを取り込まず、登録簿の状態が古い可能性があるため。
+
+### 5.3. 残課題
+
+- 閉じた項目でも、止まったままの古い run のログは残る。これも消すかは、たまる量を見て判断する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 決定: [[prj-0001:pjr-kd66-project-repository-layout|PJR-KD66]]
+- 残す条件: [[prj-0001:pjr-a623-run-records-usage-survey|PJR-A623]]

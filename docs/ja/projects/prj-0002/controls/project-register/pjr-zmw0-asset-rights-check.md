@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0002:pjr-zmw0-asset-rights-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-30T03:21:59Z"
+  completed_at: "2026-12-30T09:58:03Z"
+  conclusion: 公開前の権利の確かめの手順と、確かめが済むまで書き出しを止める仕組みを作った。暫定のカワウソの画像は確かめを済ませ、正式な画像ができるまで条件を変えずに使い続ける
 ---
 
 # PJR-ZMW0 画像を公開へ書き出す前の権利の確かめを決め、暫定のマスコットにも適用する

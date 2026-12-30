@@ -9,6 +9,7 @@ specdojo:
   item_type: handoff
   item_status: open
   priority: medium
+  owner: PM
   registered_at: "2026-12-30T03:32:14Z"
   due_on: null
 ---
@@ -17,7 +18,7 @@ specdojo:
 
 ## 1. 引き継ぎ元と先
 
-_TODO_: どのセッション・どの LLM から、誰へ引き継ぐかを記載する。
+再起動の前の引き継ぎ。待っている返事と、次に行うことをまとめた
 
 ## 2. 有効な承認の範囲
 

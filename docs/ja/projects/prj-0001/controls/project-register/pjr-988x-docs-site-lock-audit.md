@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-30T14:00:49Z"
   due_on: null
+  completed_at: "2026-12-30T14:28:29Z"
+  conclusion: docs-site の es-toolkit と minimatch を修正版に上げ、警告を 0 件にした
   derived_from:
     - PJR-24MP
 ---
@@ -37,11 +39,15 @@ es-toolkit（high）と minimatch（moderate）の古い版が、開発と文書
 
 | No  | 作業                              | 担当 | 状態 | メモ |
 | --- | --------------------------------- | ---- | ---- | ---- |
-| 1   | lock を上げ、起動と組み立てを試す | PM   | open | -    |
+| 1   | lock を上げ、起動と組み立てを試す | PM   | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`docs-site` の lock で、`es-toolkit` を 1.54.0、`minimatch` を 11.0.31 に上げた（`cli` の `0246005d`）。0.23.3 用の手元のブランチに入れた。
+
+- `npm audit` の警告は 0 件になった。
+- 本番用の組み立て（1,125 ページ、Mermaid の図 199 件）と、開発用サーバーの起動を確かめた。
+- `check:release` は成功した（静的な検査 11 段、自動テスト 11,873 件）。
 
 ## 6. 関連ドキュメント
 

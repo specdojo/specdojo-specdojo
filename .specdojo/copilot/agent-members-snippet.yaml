@@ -1,0 +1,46 @@
+# Snippet of the GitHub Copilot CLI agent definitions.
+# Copy the entries of members into .specdojo/agent-members.yaml, which the repository shares.
+# The pm-members.yaml of each project is for humans only, so do not add agents there.
+# Do not write the start command in a member. Define it in providers.copilot.command_template of
+# .specdojo/exec-defaults.yaml (see exec-defaults-snippet.yaml).
+# For the background, see the section on agent permissions and prompt injection in the exec
+# configuration guide: https://docs.specdojo.org/en/specdojo/guides/exec-config-guide.html
+
+version: 1
+members:
+  - nickname: copilot-edit-agent
+    disabled: true
+    priority: 4
+    display_name: Copilot Edit Agent
+    email: null
+    roles: []
+    type: agent
+    provider: copilot
+    mode: edit
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+    capabilities: []
+    scheduler_strategy: critical-first
+    note: Standard agent that uses GitHub Copilot CLI. Tools follow an allow list, shell is limited to reading and validation, and git changes are denied. The default path limit keeps it inside the worktree. URL access is not allowed, so it has no web_search capability. It does not make final decisions.
+  - nickname: copilot-review-agent
+    disabled: true
+    priority: 4
+    display_name: Copilot Review Agent
+    email: null
+    roles: []
+    type: agent
+    provider: copilot
+    mode: review
+    proficiency: normal
+    persona: multi-viewpoint-reviewer
+    focus:
+      - done-criteria-verification
+      - cross-viewpoint-consistency
+      - quality-assurance
+    capabilities: []
+    scheduler_strategy: fifo
+    note: Review agent that uses GitHub Copilot CLI. Write cannot be limited by path, so it is allowed for filling in the result, and the commit allow list of the specdojo CLI (only the result for review) protects the deliverables. URL access is not allowed, so it has no web_search capability. It does not make final decisions.

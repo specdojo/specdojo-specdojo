@@ -1,0 +1,34 @@
+# Snippet of the GitHub Copilot CLI provider settings.
+# Copy it into providers of .specdojo/exec-defaults.yaml in your repository.
+# The flags in the command template define the permissions. Do not use --allow-all, --yolo,
+# --allow-all-tools, --allow-all-paths, or COPILOT_ALLOW_ALL.
+# For the background, see the section on agent permissions and prompt injection in the exec
+# configuration guide: https://docs.specdojo.org/en/specdojo/guides/exec-config-guide.html
+
+providers:
+  copilot:
+    # edit and review share one allow list, so there is no placeholder.
+    # -p requires an argument, so "$(cat)" passes the plan that arrives on standard input.
+    # "$(cat)" and the single quotes need a POSIX shell. On Windows the template runs in
+    # Git Bash (bash.exe from Git for Windows).
+    command_template: >-
+      copilot -p "$(cat)" --no-color --no-ask-user
+      --sync-session=off --disable-builtin-mcps
+      --allow-tool write
+      --allow-tool 'shell(git status)' --allow-tool 'shell(git status:*)'
+      --allow-tool 'shell(npm run)' --allow-tool 'shell(npm run:*)'
+      --allow-tool 'shell(npm test)' --allow-tool 'shell(npm test:*)'
+      --allow-tool 'shell(specdojo:*)'
+      --deny-tool 'shell(git add)' --deny-tool 'shell(git add:*)'
+      --deny-tool 'shell(git commit)' --deny-tool 'shell(git commit:*)'
+      --deny-tool 'shell(git push)' --deny-tool 'shell(git push:*)'
+      --deny-tool 'shell(git reset)' --deny-tool 'shell(git reset:*)'
+      --deny-tool 'shell(specdojo guarded-push)' --deny-tool 'shell(specdojo guarded-push:*)'
+      --deny-tool 'shell(npx specdojo guarded-push)' --deny-tool 'shell(npx specdojo guarded-push:*)'
+    # Copilot: also detect the messages for the quota and premium request limits.
+    rate_limit_detection:
+      stderr_patterns:
+        - "rate limit"
+        - "429"
+        - "quota"
+        - "premium request"

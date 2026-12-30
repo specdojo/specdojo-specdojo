@@ -14,6 +14,8 @@ CLI と型（kata）の文書は specdojo-cli、VS Code の拡張は specdojo-vs
 | `project/prj-0001/develop` | SpecDojo 本体（CLI・型・拡張）の開発           |
 | `project/prj-0002/develop` | 紹介サイト                                     |
 | `project/prj-0003/develop` | プレゼンテーション資料                         |
+| `project/prj-0004/develop` | ローカル LLM のベンチ                          |
+| `project/prj-0005/develop` | 競合・普及・開発の履歴の調査                   |
 
 - 新しい project は `main` から切ります。`git switch -c project/<project-id>/develop main` の後に `npx specdojo config init --project <project-id>` を流します。
 - 共通の設定は `main` から切ったブランチで直し、`main` へ取り込んだ後、各 project の `develop` へ merge します。

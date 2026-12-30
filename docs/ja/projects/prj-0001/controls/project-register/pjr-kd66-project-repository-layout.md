@@ -93,7 +93,7 @@ specdojo:
 公開範囲ごとの置き場（2026-12-30 に indie が追加で決定）:
 
 - 公開するもの、将来公開するものは `specdojo-specdojo` で管理する。`specdojo-research` と `specdojo-bench` を含む。`specdojo-specdojo` は公開リポジトリなので、成果物が非公開でも、登録簿と実行記録は公開される。公開できない情報は書かない。
-- 公開しないもの（`specdojo-marketing` など）は、別のプロジェクトリポジトリ `specdojo-biz-specdojo` を作って管理する。
+- 公開しないものは、別の非公開のプロジェクトリポジトリで管理する。名前と内容は、公開の登録簿に書かない。
 - project のブランチは共通の `main` から切り、それぞれの登録簿と文書だけを持つ（PJR-CT5Q）。
 - 別の workspace からの起票は、起票先を `external_projects` に宣言した project に限る。起票だけを別の人に任せる必要が出たら、触ってよい人が違うときの目安に従って見直す。
 

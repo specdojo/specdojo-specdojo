@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-30T14:15:05Z"
   due_on: null
+  completed_at: "2026-12-30T14:27:43Z"
+  conclusion: このリポジトリの specdojo を 0.23.2、docs-site を 0.13.3 に上げた
   derived_from:
     - PJR-24MP
 ---

@@ -165,10 +165,19 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
   - prj-0001 から prj-0002 への起票は、設定の `external_projects` の `prj-0002`（`../specdojo-prj-0002`）を通る。prj-0002 から prj-0001 への起票は、prj-0002 の設定の prj-0001 の同期で、`project/prj-0001/register` へ直接記帳される。
   - develop の作業の前に `specdojo register branch-merge --project prj-0001` で専用ブランチを取り込む。develop で個票とイベントを直接変えない（pre-commit の `register-branch-guard` が止める）。
   - 専用ブランチの worktree（`../worktrees/register-prj-0001`）には `node_modules` のリンクを置き、commit の hook が動くようにしてある。
-- prj-0002 の作業ツリーの `node_modules/specdojo` は、prj-0001 と同じく `../specdojo-cli` へのリンクにしてある。共有の設定（`.specdojo/exec-defaults.yaml`・agent の定義など）を prj-0001 の develop で変えたときは、prj-0002 の側で `project/prj-0001/develop` を取り込むよう、prj-0002 へ起票して頼む。
+- prj-0002 の作業ツリーの `node_modules/specdojo` は、prj-0001 と同じく `../specdojo-cli` へのリンクにしてある。共有の設定は `main` で変える（下の「共通の設定を置く main」）。prj-0002 が `main` を取り込むまでは、必要な変更を prj-0002 へ起票して頼む。
 
 - project ID の範囲（2026-12-04 の利用者の判断）: SpecDojo 本体の project ID は `prj-0001`〜`prj-0099` とし、本体だけが使う。本体の文書へ wikilink（`[[prj-0001:...]]`）を張るほかのリポジトリの project は、この範囲を使わない。文書サイトは手元の doc index を先に探すため、ID が重なると相手の文書へ届かず、人が記録を読むときもどちらの project か分からなくなる。登録簿の `--from`・`--depends-on` はリポジトリをまたげない（同じリポジトリの project だけ）。specdojo に起票するだけのリポジトリは、`prj-0001` から振ってよい。
 - 本体の外のプロジェクトリポジトリの名前と配置は、それぞれのリポジトリの運用メモで決める。この public のリポジトリの設定（`external_projects` を含む）と記録には、private のリポジトリの名前・パス・内容を書かない。
+
+### 8.1. 共通の設定を置く main（2026-12-30、PJR-CT5Q）
+
+- `main` には、どの project でも使う設定だけを置く。agent の定義、`.specdojo/`、開発環境、検査の設定、共通の skill が入る。project の文書・登録簿と、prj-0001 だけのリリースの skill・文書のサイトの公開の設定は入れない。
+- 共通の設定（SpecDojo の版上げと配布の写しの更新を含む）は、`main` から切った `feature/<project-id>/<topic>` で直す。`main` への取り込みと GitHub への送信は、差分を indie に示し、承認を得てから行う。その後、project ごとの作業ツリーで `main` を `--no-ff` で merge する。
+- project の `develop` を `main` へ取り込まない。文書が `main` に入り、ほかの project へ広がるためである。
+- `.specdojo/specdojo.config.json` は project ごとに違う。取り込みで衝突したら、その project の側を残す。衝突の印が残っている間は `specdojo` が設定を読めず `npx specdojo git` も止まるため、先に `git show HEAD:.specdojo/specdojo.config.json > .specdojo/specdojo.config.json` で中身を戻す。
+- 新しい project は `main` から切り、`config init --project <project-id>` を流す。
+- `main` を取り込んだのは prj-0001 と prj-0003。prj-0000 と prj-0002 は、まだ prj-0001 の文書を持つ。直すときは、`main` を `--allow-unrelated-histories` で取り込み、その後に `docs/ja/projects/prj-0001` を外す commit を足す。
 
 ## 9. リリースの手順
 

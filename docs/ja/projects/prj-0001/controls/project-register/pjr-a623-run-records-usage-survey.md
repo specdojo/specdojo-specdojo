@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-30T00:54:02Z"
-  block_reason: "no product changes in cli although the plan targets it; executor reported complete; next: specdojo exec run --register PJR-A623 --worktree --resume --resume-from executor (add --executor-by `<nickname>`…"
   derived_from:
     - PJR-KFGX
   depends_on:

@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-30T03:32:04Z"
+  completed_at: "2026-12-30T07:32:48Z"
+  conclusion: 共通の main を取り込み、specdojo を 0.23.0 に上げ、prj-0001 の文書を外した。GitHub へ送り、公開の表示も確かめた
   derived_from:
     - prj-0001:PJR-CT5Q
 ---

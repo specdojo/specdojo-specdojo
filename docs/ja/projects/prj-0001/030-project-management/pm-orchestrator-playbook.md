@@ -50,7 +50,7 @@ npx specdojo exec run --project prj-0001 --register <PJR-ID> --worktree \
   --join --if-busy wait --on-rate-limit fallback
 ```
 
-- executor と reporter は、指定しなければ `.specdojo/exec-defaults.yaml` の `routing` で個票の `difficulty` から決まる（第 4 節）。routing と違う agent を使うときだけ `--executor-by`・`--fallback-executor-by` を足す。reporter は routing の既定（gemma26、代わりは sonnet-reporter）のままでよい。形式のやり直しが尽きると、代わりの reporter で 1 回やり直す（PJR-Q723）。
+- executor と reporter は、指定しなければ `.specdojo/exec-defaults.yaml` の `routing` で個票の `difficulty` から決まる（第 4 節）。routing と違う agent を使うときだけ `--executor-by`・`--fallback-executor-by` を足す。reporter は routing の既定（Muse の `muse-reporter`、代わりは sonnet-reporter）のままでよい。完了した編集の実行では runner が result を作り、reporter は止まった実行と review の実行で動く。形式のやり直しが尽きると、代わりの reporter で 1 回やり直す（PJR-Q723）。
 
 - 列は 2 本までにする（codex の列と Claude の列など）。`.specdojo/exec-defaults.yaml` の設定（`providers.codex.max_concurrency: 2`、`providers.claude.max_concurrency: 3`）で並べられる本数は決まるが、親の検証（lint-ts・lint-fm・lint-md・typecheck・test-unit・test-integration・validate-schema）は `pipeline.parent_validation_concurrency: 1` により run をまたいで 1 件ずつ流れるため、列を増やしても速くならず、待ちと負荷が増える。エージェントの選定順は `priority` で制御する。
 - 文書サイトのビルド（`npm run docs:build`）はメモリを多く使うため、並べた run と重ねず、直列に流す。複数の run や grade、build を順に流す仕組みの整備（回避策: [[prj-0001:pjr-v0fq-exec-sequential-batch|PJR-V0FQ]]）までは、`exec queue` や単独の実行で分離する。
@@ -69,10 +69,11 @@ npx specdojo exec run --project prj-0001 --register <PJR-ID> --worktree \
 
 ## 4. agent の使い分けと癖
 
-難しさごとの既定の振り分けは `.specdojo/exec-defaults.yaml` の `routing` にある（hard は opus で代わりは sonnet、medium は sonnet で代わりは opus、easy はローカルの qwen で代わりは sonnet、reporter は gemma26 で代わりは sonnet-reporter）。routing に加えて、次のように選ぶ。
+難しさごとの既定の振り分けは `.specdojo/exec-defaults.yaml` の `routing` にある（hard は opus で代わりは sonnet、medium は sonnet で代わりは opus、easy はローカルの qwen で代わりは sonnet、reporter は Muse の `muse-reporter` で代わりは sonnet-reporter。PJR-WQ29）。routing に加えて、次のように選ぶ。
 
 - codex の sol（`sol-executor`）は hard、terra（`terra-executor`）は medium の作業に使える。routing には入れず、使うときは `--executor-by` で指定する（sol は 2026-11-21 に routing から外し、2026-11-24 から再び使えるようにした）。
 - agy（Antigravity）は SpecDojo から起動してよい。0.10 で外したが、consumer plan の FAQ の変化を受けて、改変していない agy を利用者自身のログインで起動する対応を戻した（PJR-HB6X、2026-12-04。実装は PJR-X0TD）。名簿の agy の agent は、hard の実装に `agy-opus-executor`（代わりは `opus-executor`）、文書の作業に `neon-executor`・`carbon-executor`、評価に `neon-review-executor`・`carbon-review-executor`・`agy-opus-review-executor` を使える。routing には入れず `--executor-by` / `--by` で指定する。同時に流せるのは 1 本まで（`.specdojo/exec-defaults.yaml` の `providers.antigravity.max_concurrency: 1`）で、agy の run を重ねない。利用者が agy を直接起動して対話のオーケストレーターとして使う手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] に従う（PJR-D5RS）。
+- Muse（`muse-executor`）は、急がない、範囲の決まった小さな編集に名前で指定して使える（gemma 31B の代わり、考える量は通常の設定）。採点では欠陥を探す下読みだけに使い、合格・要修正の判定には使わない（PJR-WQ29）。
 - easy でも、ローカルの qwen は、検査やファイルの削除を伴わない文書の作業だけに使う。それ以外は sonnet で流す。
 
 次の癖も踏まえる。
@@ -112,7 +113,7 @@ runner・register・exec のコードを変えた項目は、統合の後に PJR
 
 ```bash
 npx specdojo exec smoke --project prj-0001 --register PJR-JSEY \
-  --targets PJR-8NB8 --executor-by claude-executor --reporter-by gemma26-reporter
+  --targets PJR-8NB8 --executor-by claude-executor --reporter-by muse-reporter
 ```
 
 コマンドは対象一覧への重複しない ID 追記と commit、done の JSEY の reopen と commit、`exec run --register --worktree`、今回の start → review と実体 actor の照合を順に行う。対象は実行時点で review または done を要求する。複数項目は `--targets PJR-XXXX,PJR-YYYY` でまとめて確かめる。

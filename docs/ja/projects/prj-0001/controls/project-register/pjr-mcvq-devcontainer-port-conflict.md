@@ -75,6 +75,11 @@ CHANGELOG に書く事項（`cli:CHANGELOG.md` の Unreleased に記載済み）
 - `init --devcontainer --devcontainer-port 5183` で、公開先・表示名・SSH 設定のサンプルが 5183 になり、`update` は差分を出さなかった。範囲外の番号と、`--devcontainer` なしの指定は、何も書かずに止まった。
 - `hotfix/0.23.3` に取り込んだ。残りは、Docker のあるホストで番号が選ばれ、2 つ目のコンテナが起動することの確かめ。
 
+indie の Mac での確かめ（2026-12-31）:
+
+- 5173 と 5174 が使われている状態で、`devcontainer scaffold --dry-run` が 5175 を選んだ。
+- 2 つ目のリポジトリの Dev Container が起動した。直した後の `init` が書くのと同じ `127.0.0.1:<port>:5173` の形を案内し、手で直したもの。新しい `init` で作り直しての起動は試していない。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:environment-setup-guide|環境の準備ガイド]]

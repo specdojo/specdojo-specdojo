@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-30T09:37:21Z"
   due_on: null
+  completed_at: "2026-12-30T11:33:12Z"
+  conclusion: specdojo 0.23.1 と docs-lint 0.10.2 を公開した
 ---
 
 # PJR-J6ZZ v0.23.1 を公開できる状態にし、公開の後を確かめる

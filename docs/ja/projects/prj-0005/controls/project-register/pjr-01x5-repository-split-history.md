@@ -25,8 +25,8 @@ specdojo:
 
 ## 2. 入力
 
-- 読む記録は、隣の作業ツリー ../specdojo-specdojo の docs/ja/projects/prj-0001/controls/project-register にある個票。PJR-DK3Q・PJR-6JE3（分ける決定）、PJR-S3PZ・PJR-2BMJ（移行と記録）、PJR-R2R4・PJR-6MVW・PJR-4FZY（監査）、PJR-KD66・PJR-CT5Q（その後の決定）から始める
-- 個票の公開の URL は https&#58;//github.com/specdojo/specdojo-specdojo/blob/project/prj-0001/develop/docs/ja/projects/prj-0001/controls/project-register/（ファイル名）の形。&#58; はコロンに直して書く
+- 読む記録は、隣の作業ツリー `../specdojo-specdojo` の `docs/ja/projects/prj-0001/controls/project-register/` にある個票。PJR-DK3Q・PJR-6JE3（分ける決定）、PJR-S3PZ・PJR-2BMJ（移行と記録）、PJR-R2R4・PJR-6MVW・PJR-4FZY（監査）、PJR-KD66・PJR-CT5Q（その後の決定）から始める
+- 個票の公開の URL は、`<https://github.com/specdojo/specdojo-specdojo/blob/project/prj-0001/develop/docs/ja/projects/prj-0001/controls/project-register/>` の後にファイル名を付けた形
 - 元の記録は読むだけで、変えない
 
 ## 3. 完了条件

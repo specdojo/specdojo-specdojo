@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-a623-run-records-usage-survey
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-30T00:54:02Z"
+  completed_at: "2026-12-30T01:22:11Z"
+  conclusion: ログと計測は Git に入れなくても読み手は困らない。終わった記録を外すときは、採点の書き手の根拠を残す必要がある。直し方は案 A1 と B1 を勧める
   derived_from:
     - PJR-KFGX
   depends_on:
@@ -262,6 +264,20 @@ B1 で残すもの:
 - オーケストレーターの作業: 採否が決まったら、「作業の分け方」の表に沿って todo を起票する
 
 `specdojo-cli` のファイルは変えていない。
+
+### 5.12. オーケストレーターの確かめ（2026-12-30）
+
+- 採点の書き手を探す処理・計測の読み手・job の続きの位置を、コードで確かめた。個票の記述と合っていた。
+- 案 B1 の残す条件を当てはめた見込みを、prj-0001 の今の記録で計算した。閉じた時刻は登録簿の event から取り、schedule のタスクは実行の開始日で代えた。
+
+| 条件                                                   | ファイル | 展開後の大きさ |
+| ------------------------------------------------------ | -------- | -------------- |
+| 今                                                     | 33,666   | 384 MB         |
+| ログと計測を外す                                       | 26,192   | 173 MB         |
+| さらに、閉じて 7 日たった記録を外す                    | 12,619   | 70 MB          |
+| 同じく、今ある文書を最後に書いた記録（253 項目）は残す | 13,277   | 75 MB          |
+
+- 書き手の根拠を残しても増えるのは約 660 ファイルなので、索引を作らず、記録を残す形で足りる。
 
 ## 6. 関連ドキュメント
 

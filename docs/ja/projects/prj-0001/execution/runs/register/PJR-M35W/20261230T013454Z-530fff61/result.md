@@ -4,47 +4,65 @@ specdojo:
   type: exec-result
   task_id: PJR-M35W
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-M35W/20261230T013454Z-530fff61/plan.md
   started_at: "2026-12-30T01:35:06.220Z"
-  completed_at: "2026-12-30T01:51:27.095Z"
+  completed_at: "2026-12-30T02:00:34.356Z"
   agent: opus-executor
-  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 伏せ字処理の入口を `redactSensitiveText` にそろえ、端末の制御コードを除いてから伏せ字にするよう変更した。証跡の要約、最終メッセージ、差分の要約、停止理由、および各種ログに適用し、`integrate.log` への追記も `appendRecordLog` に統一した。先頭または末尾が途中で切れた秘密鍵を伏せる自動テストを追加した。
+- 親の検証で落ちた統合テスト 3 件の期待を、色の制御コードが無い枠の行が残り、制御コードがログに残らないことを確かめる形に直した。3 件とも通った。同じ前提のテストは、cli の tests と packages を検索した範囲でほかに無い。今回の再開では実装を変えていない。伏せ字の入口の統一、切れた秘密鍵の扱い、ログから制御コードを除く決まりは、前回の実装のまま完了条件を満たす。
 
 ## 2. 変更ファイル
 
-- `cli:docs/en/specdojo/guides/exec-outcome-guide.md`: 実行結果ガイドの英語版に、伏せ字処理の対象範囲と端末制御コードの扱いを追記した。
-- `cli:docs/ja/specdojo/guides/exec-outcome-guide.md`: 実行結果ガイドの日本語版に、伏せ字処理の対象範囲と端末制御コードの扱いを追記した。
-- `cli:src/exec/evidence.ts`: 証跡の要約などで、制御コード除去後に伏せ字を適用する処理に変更した。
-- `cli:src/exec/parent-validation.ts`: 親の検証ログの記録に共通の伏せ字処理を適用した。
-- `cli:src/exec/protected-diff-redaction.ts`: 保護された設定の提案差分に対する伏せ字処理を更新した。
-- `cli:src/exec/repo-integration.ts`: `integrate.log` への追記を共通の記録処理に置き換えた。
-- `cli:src/exec/validation-metrics.ts`: 検証ログの記録に共通の伏せ字処理を適用した。
-- `cli:src/exec/worktree-ops-commit.ts`: 実行ログへの記録を共通の伏せ字処理にそろえた。
-- `cli:src/shared/git.ts`: Git 関連ログの記録に共通の伏せ字処理を適用した。
-- `cli:src/shared/record-paths.ts`: 記録テキストを制御コード除去後に伏せ字化する共通処理を整えた。
-- `cli:src/shared/text.ts`: 端末制御コードの除去と、途中で切れた秘密鍵の伏せ字処理を追加・更新した。
-- `cli:tests/src/shared/text.test.ts`: テキスト処理の制御コード除去と秘密鍵の伏せ字についてテストを追加した。
-- `cli:tests/src/exec/record-redaction-order.test.ts`: 実行記録の伏せ字処理順序とログへの適用を確認するテストを追加した。
+- `cli:docs/en/specdojo/guides/exec-outcome-guide.md`: 変更
+- `cli:docs/ja/specdojo/guides/exec-outcome-guide.md`: 変更
+- `cli:src/exec/evidence.ts`: 変更
+- `cli:src/exec/parent-validation.ts`: 変更
+- `cli:src/exec/protected-diff-redaction.ts`: 変更
+- `cli:src/exec/repo-integration.ts`: 変更
+- `cli:src/exec/validation-metrics.ts`: 変更
+- `cli:src/exec/worktree-ops-commit.ts`: 変更
+- `cli:src/shared/git.ts`: 変更
+- `cli:src/shared/record-paths.ts`: 変更
+- `cli:src/shared/text.ts`: 変更
+- `cli:tests/src/exec/pipeline-e2e-resume-integrate.integration.test.ts`: 変更
+- `cli:tests/src/exec/register-pipeline-e2e-runs.integration.test.ts`: 変更
+- `cli:tests/src/exec/worktree-ops.integration.test.ts`: 変更
+- `cli:tests/src/shared/text.test.ts`: 変更
+- `cli:tests/src/exec/record-redaction-order.test.ts`: 追加
 
 ## 3. 申し送り
 
-- CHANGELOG の文案（CHANGELOG は変えていない）: 「実行の記録とログで、端末の制御コードを含む出力や途中で切れた秘密鍵も伏せ字にするようにした。保存するログには制御コードを残さない。」
 - ログの制御コードは残さず除くと決めた。残すと伏せる値を確実に見分けられず、ログを読むのは人の目・検索・agent で、色や位置の指定は要らないため。
-- PJR-A13V の `cli:src/exec/validation-evidence.ts` は、この作業の起点の commit に無かったため変えていない。両方が入った後も動作は正しい見込みだが、制御コードの除去と秘密鍵の処理が重なるため、`redactRecordText` だけを呼ぶ形にまとめられる。
-- 直す前に保存した記録は変わらない。共有や公開の前に、伏せ字になっていない値が残っていないかを確かめる。
-- 途中で切れた秘密鍵は、どこまでが鍵か決められないときに、その出力の終わりか、runner が中ほどを省いた印までを伏せる。その範囲にあるほかの文も読めなくなるが、stdout と stderr は別々に伏せるため、もう一方の出力は残る。
-- 適用外の検証: `npm run validate:history-links`（プロジェクトの package.json に `validate:history-links` が無い。個票の参照は wikilink とインラインコードだけで書いた）
+- CHANGELOG は変えていない。載せる文案:「実行の記録とログで、端末の制御コードを含む出力や途中で切れた秘密鍵も伏せ字にするようにした。保存するログには制御コードを残さない。」
+- PJR-A13V の `cli:src/exec/validation-evidence.ts` は、この作業の起点の commit に無かったため変えていない。両方が入った後も動作は正しいが、制御コードの除去と秘密鍵の処理が重なるため、`redactRecordText` だけを呼ぶ形にまとめられる。
+- 直す前に保存した記録は変わらない。共有や公開の前に、伏せるべき値が残っていないかを確かめる。
+- 適用外の検証: `npm run validate:history-links`（プロジェクトの package.json に `validate:history-links` が無い）
 
 ## 4. 進め方
 
-伏せ字処理を共通の入口に集約し、呼び出し元で制御コード除去と伏せ字の順序を個別に管理しない構成にした。合成値を使った自動テストを追加し、関連する単体テスト、型検査、整形、カタログ検証を実施した。runner の検証では型検査、関連単体テスト、Markdown 検査などが通過した一方、関連する統合テストは `worktree-ops.integration.test.ts` の期待値不一致で失敗した。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-M35W` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository | integration branch | exec branch                          | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ---------- | ------------------ | ------------------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-M35W` | `cli`      | `hotfix/0.23.1`    | `feature/redact-after-control-codes` | merged    | not applicable | `a1b930ee785113db6b3a1793d8ea0d7ec893fbcb` | 2026-12-30T02:01:08.710Z |
+| `prj-0001:PJR-M35W` | `vscode`   | `develop`          | `feature/redact-after-control-codes` | unchanged | not applicable | not applicable (no changes)                | 2026-12-30T02:01:08.710Z |
+
+<!-- markdownlint-enable MD013 -->

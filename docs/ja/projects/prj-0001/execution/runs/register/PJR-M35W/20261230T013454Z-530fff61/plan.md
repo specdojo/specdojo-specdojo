@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-30T01:53:50.165Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で落ちたのは統合テストの 3 件だけである。どれも、integrate.log に端末の色の制御コードが残ることを前提にした古い期待（hook output の枠の行）で、記録から制御コードを除くという今回の決まりと食い違う。3 件の期待を、色の制御コードが無い枠の行が残り、制御コードがログに残らないことを確かめる形に直す。対象は tests/src/exec/pipeline-e2e-resume-integrate.integration.test.ts、tests/src/exec/register-pipeline-e2e-runs.integration.test.ts、tests/src/exec/worktree-ops.integration.test.ts。同じ前提のテストがほかに無いかも検索して確かめる。実装は変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

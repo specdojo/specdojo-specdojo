@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0005:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: PM
@@ -42,14 +42,31 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                           | 担当 | 状態 | メモ |
-| --- | ------------------------------ | ---- | ---- | ---- |
-| 1   | 記録を読み、経緯の下書きを作る | PM   | open | -    |
+| No  | 作業                           | 担当 | 状態 | メモ                                                                        |
+| --- | ------------------------------ | ---- | ---- | --------------------------------------------------------------------------- |
+| 1   | 記録を読み、経緯の下書きを作る | PM   | done | `specdojo-research:docs/history/repository-split-2026-12.md` と一覧への追加 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+2026-12-31 に、次を作った。
+
+- `specdojo-research:docs/history/repository-split-2026-12.md`: 分ける前の困りごとから、共通の設定だけの `main` を作るまでの経緯（事実）、教訓と当てはまらない場合（見方）、確かめられなかったこと。
+- `specdojo-research:README.md`: 「開発の履歴から分かったこと」の節を足し、文書を載せた。
+
+記録の読み方:
+
+- prj-0001 の個票は、GitHub に送信済みの `origin/project/prj-0001/develop`（`a2f102164`）の内容を読んだ。元の記録は変えていない。
+- 入力に挙がった 9 件のほか、下書きの監査（PJR-4KJE・PJR-BNMA）、記録の軽量化（PJR-KFGX）、移した後の不具合 15 件などの個票も根拠にした。15 件と準備の項目の多くは、`conclusion` と、必要な箇所だけを読んだ。
+
+申し送り:
+
+- PJR-CT5Q は open のままで、prj-0000 と prj-0002 への適用が残る。文書には 2026-12-31 の時点の状態として書いた。
+- 旧リポジトリの公開の `main` の `README.md` に、移り先の記載が見つからなかった。PJR-S3PZ の作業 11 は done になっている。prj-0001 の側で確かめるとよい。
+- PJR-KD66 には、公開していないリポジトリに触れる記述があるため、文書ではその部分を書いていない。
+- `status` は `draft` のままとした。公開の前に、教訓の節を人が読んで確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-2bmj-repository-split-record|PJR-2BMJ]]: 移行の経緯と不具合の主な根拠。
+- [[prj-0001:pjr-dk3q-split-product-repository|PJR-DK3Q]]・[[prj-0001:pjr-s3pz-move-to-split-repos|PJR-S3PZ]]: 分ける決定と、移す作業。
+- [[prj-0001:pjr-kd66-project-repository-layout|PJR-KD66]]・[[prj-0001:pjr-ct5q-common-main-branch|PJR-CT5Q]]: その後の決定と、共通の `main`。

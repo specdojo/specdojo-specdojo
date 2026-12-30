@@ -15,7 +15,7 @@ specdojo:
     - PJR-KD66
   depends_on:
     - PJR-KD66
-    - PJR-KFGX
+    - PJR-CT5Q
 ---
 
 # PJR-F2Y6 prj-0004 と specdojo-bench を用意し、Muse の評価の一式を移す
@@ -37,6 +37,7 @@ specdojo:
 - `prj-0004` の登録簿・名簿・設定があり、`orchestrator brief` と `register add --dry-run` が動く
 - Muse の評価の一式が入り、書いてある手順のとおりに 1 課題を測り直せる
 - 認証情報や個人の情報が入っていない
+- 公開の登録簿と実行記録に、課題の正解が書かれていない。`specdojo-bench` を公開するときに、正解を公開する範囲が決めてある
 - 過去の gemma・qwen の評価の個票（PJR-HTAP・PJR-VQB5・PJR-WJPX・PJR-0ZAS・PJR-ZSJQ）を、結果の一覧から参照できる
 - PJR-WQ29 には結論と参照先だけが残っている
 

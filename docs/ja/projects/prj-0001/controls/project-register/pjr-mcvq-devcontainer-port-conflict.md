@@ -68,6 +68,13 @@ CHANGELOG に書く事項（`cli:CHANGELOG.md` の Unreleased に記載済み）
 - 区分: 不具合修正
 - 文案: `init --devcontainer` と `devcontainer scaffold` が、ホストの 5173 番を固定で公開し、2 つ目のリポジトリの Dev Container が起動しないことがある問題を直しました。ホスト側の空いている番号を選んで表示し、`--devcontainer-port`（`init`）と `--host-port`（`scaffold`）で指定もできます。今ある `devcontainer.json` の番号は変わりません（PJR-MCVQ）。
 
+オーケストレーターの確かめ（2026-12-31）:
+
+- 親の検証は 12 件とも通った。1 回目は、テストに残った使っていない import 1 件で止まり、消して再開した。
+- 5173 を実際に待ち受けた状態で、別のコンテナの割り当て（5174、`docker inspect` の形の試しのデータ）も避けて 5175 を選ぶこと、使用中の番号の指定に警告が要ると判定することを確かめた。
+- `init --devcontainer --devcontainer-port 5183` で、公開先・表示名・SSH 設定のサンプルが 5183 になり、`update` は差分を出さなかった。範囲外の番号と、`--devcontainer` なしの指定は、何も書かずに止まった。
+- `hotfix/0.23.3` に取り込んだ。残りは、Docker のあるホストで番号が選ばれ、2 つ目のコンテナが起動することの確かめ。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:environment-setup-guide|環境の準備ガイド]]

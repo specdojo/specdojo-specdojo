@@ -66,4 +66,12 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-30T07:07:22.287Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証 `cli:test-integration` で 2 件が落ちた。手元でも毎回再現するので、負荷による失敗ではない。1 件目は `cli:tests/src/exec/register-pipeline-e2e-runs.integration.test.ts` の「keeps the failed checkpoint step and first error in the summary and block reason」で、実装の不具合である。ログが ignore 済みのリポジトリで checkpoint の commit が失敗すると、失敗を記帳する commit の対象に ignore 済みのログのパスが渡り、`git add` が「Use -f if you really want to add them」で失敗する。その結果、項目が `waiting` に遷移せず、元の原因も表示されない。未追跡の実行のログと計測は、commit の対象を stage するすべての経路（`cli:src/shared/git.ts` の `stageCommitTargets` と、明示したパスを渡す呼び出し元）で除く。すでに追跡しているログの扱いは変えない。テストの期待や fixture の除外の行を緩めて通さない。
+- 2 件目は `cli:tests/src/exec/worktree-ops.integration.test.ts` の「keeps default block logs in the selected run when called with a task ID」で、`integrate.log` が commit の対象に入る前提の古い期待である。ログが選んだ run の場所に書かれることの確かめは残し、commit の対象に入らないことを確かめる形に直す。
+- ignore の行が有る場合と無い場合の両方で、checkpoint の失敗・統合の失敗・中断の記帳が成功し、ログが commit に入らないことを自動テストに足す。ほかに、明示したパスで `git add` を呼ぶ箇所（`cli:src/grade/commit.ts`・`cli:src/routine/sync.ts` など）へログのパスが渡らないかも確かめ、結果を個票の対応結果に書く。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

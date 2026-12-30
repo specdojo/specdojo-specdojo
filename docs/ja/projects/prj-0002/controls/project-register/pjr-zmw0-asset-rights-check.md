@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0002:pjr-zmw0-asset-rights-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-30T03:21:59Z"
+  completed_at: "2026-12-30T09:58:03Z"
+  conclusion: 公開前の権利の確かめの手順と、確かめが済むまで書き出しを止める仕組みを作った。暫定のカワウソの画像は確かめを済ませ、正式な画像ができるまで条件を変えずに使い続ける
 ---
 
 # PJR-ZMW0 画像を公開へ書き出す前の権利の確かめを決め、暫定のマスコットにも適用する
@@ -54,7 +56,8 @@ specdojo:
 - 暫定の画像を同じ手順で確かめ、5 つの項目をすべて済みにした。確かめた人は indie、日付は 2026-12-30 である（類似の画像検索は 2026-10-12）。詳しい記録と会話記録は、非公開の `specdojo-assets` に置いた（`46fc5ac`、develop への取り込みは `c0eeb48`）。
 - `specdojo-lp` の README と CHANGELOG に、AI（ChatGPT）で生成した画像であることを書いた（`4b0d7f9`、develop への取り込みは `e0c8653`）。`BRAND.md` と README の利用の条件は一致している。
 - 取り込みの後、2 つのリポジトリの検査（LP は build を含む）がすべて通った。記録が埋まったため `node scripts/export.ts` での書き出しが通り、`specdojo-lp` の画像に差分は出なかった。
-- 残ること: 2 つのリポジトリの変更はまだ GitHub へ送っていない。商標の検索は国内のデータベースと海外の Web 検索までで、正式な名前は決まっていない。名前を決めるとき（PJR-PEVV）に調べ直す。
+- 2 つのリポジトリの develop を GitHub へ送った（2026-12-30、indie の承認）。LP の `main` への公開は、次のリリースで行う。
+- 残ること: 商標の検索は国内のデータベースと海外の Web 検索までで、正式な名前は決まっていない。名前を決めるとき（PJR-PEVV）に調べ直す。
 
 ## 6. 関連ドキュメント
 

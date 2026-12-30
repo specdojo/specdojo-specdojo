@@ -18,6 +18,7 @@ prj-0002 は、specdojo-lp（`../specdojo-lp`）を作り、公開し、保つ�
 - 「リリースの手順」は、2026-11-29 に indie が決めた進め方をもとに書いた。
 - 「保護された設定の扱い」は、2026-11-29 に LP の run で止まった事例をもとに書いた。「止まったときの再開」と「close の前の確かめ方」は、2026-12-10 に LP の検査を親の検証にした後の run（PJR-B3W9・PJR-RF1S）をもとに書き直した。
 - 「ブランチと置き場」と「prj-0001 との分担」の置き場の記述は、2026-12-09 に prj-0002 を specdojo-specdojo へ移した後の構成（prj-0001:PJR-S3PZ、引き継ぎ PJR-479C）と indie の判断をもとに書いた。
+- 「prj-0001 との分担」の共有の設定の受け取り方と、「リリースの手順」の送る範囲の確かめ方は、2026-12-30 に共通の `main` を取り込み specdojo を 0.23.0 に上げた後の構成（PJR-P0ZF）をもとに書き直した。
 - ほかの章は、まだ書いていない。
 
 ## 2. agent の使い分けと癖
@@ -80,7 +81,7 @@ LP のリリースとは、specdojo-lp の `develop` を `main` へ取り込み�
 
 `develop` の push と、PR の作成・`main` へのマージは、オーケストレーターが利用者の承認を得て行う（indie の決定、2026-12-27）。配布された指示の「PR 作成は行わず利用者へ引き渡す」に対する、specdojo-lp だけの例外とする。承認は公開のたびに得て、前の公開の承認を使い回さない。
 
-1. 公開する項目がすべて close されていることを確かめ、specdojo-lp の `develop` を push する。`guarded-push --project prj-0002 --repo specdojo-lp --dry-run` で範囲を示し、承認を得てから送る。
+1. 公開する項目がすべて close されていることを確かめ、specdojo-lp の `develop` を push する。`npx specdojo push-range --project prj-0002 --repo specdojo-lp` で範囲を示し、承認を得てから送る。
    - 次へ進む条件: `origin/main..origin/develop` に、公開する変更だけがある。
 2. PR の作成とマージの承認を得て（手順 1 の承認と一緒に聞いてよい）、`gh pr create` で `develop` から `main` への PR を作る。Cloudflare の検査（Workers Builds）が成功したら、`gh pr merge --merge --match-head-commit <承認を得た commit>` でマージする。
    - 検査が失敗したとき、または PR の範囲が承認を得たものと違うときは、マージせずに利用者へ伝える。
@@ -106,12 +107,12 @@ prj-0002 の作業ツリーはプロジェクトの文書のリポジトリ spec
 
 - prj-0002 の作業で specdojo 本体の修正が要るとわかったら、prj-0002 の側では直さず、prj-0001 の登録簿へ `register add --project prj-0001 --commit` で起票する。
 - prj-0001 の同期ブランチの設定は prj-0002 を知らないため、起票で `--from prj-0002:<PJR-XXXX>` は使えない。由来は起票の入力に書く。
-- prj-0001 で直した本体の変更は、prj-0001 の develop を prj-0002 の develop へ取り込んで受け取る。
+- specdojo-specdojo の共有の設定は `main` に置き、`main` から切ったブランチで直して、`main` から prj-0002 の develop へ取り込んで受け取る。prj-0002 の develop は `main` へ取り込まない（project の文書がほかの project へ広がるため）。
 - `specdojo.config.json` の prj-0002 の `repos` に specdojo-assets が残っていても、prj-0002 では specdojo-assets を変えない。`repos` から外すかは、specdojo-assets の project を作るときに決める。
 - 本体の修正にあたる項目を prj-0002 で起票していたら、prj-0001 に起票し直し、prj-0002 の項目は移した先を書いて reject する。
 - prj-0002 の develop の設定は、prj-0002 を主（`current_project`）にし、prj-0001 を `external_projects.prj-0001`（置き場 `../specdojo-specdojo`）として宣言する（PJR-7QR8、2026-12-05。置き場は 2026-12-09 の移動で変えた）。`--project` を付けないコマンドは prj-0002 を相手に動く。
 - 主の作業ツリー `specdojo-specdojo` が prj-0001、linked worktree の `specdojo-prj-0002` が prj-0002 を扱う。外部の project の置き場は linked worktree でも主の作業ツリーから解決されるが、`../specdojo-specdojo` は主の作業ツリーそのものを指すため、手元の設定（`.specdojo/specdojo.local.config.json`）は要らない（2026-12-09 に prj-0001 への起票 PJR-AP0P で確かめた）。
-- prj-0001 の develop を取り込むときに `.specdojo/specdojo.config.json` が衝突したら、prj-0002 を主にする形を保って解く。
+- `main` を取り込むときに `.specdojo/specdojo.config.json` が衝突したら、prj-0002 の側を残し、prj-0002 を主にする形を保って解く。
 
 ## 11. ブランチと置き場
 

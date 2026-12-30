@@ -17,6 +17,7 @@ specdojo:
     - PJR-KFGX
   depends_on:
     - PJR-KD66
+  read_only: true
 ---
 
 # PJR-A623 実行のログ・計測・古い記録を読み書きする箇所を洗い出し、軽くする直し方の案を作る

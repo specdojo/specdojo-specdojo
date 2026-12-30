@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T14:18:50Z"
   due_on: null
+  block_reason: "parent validation failed: cli:lint-ts"
 ---
 
 # PJR-MCVQ 2 つ目のリポジトリの Dev Container が、ポート 5173 の重なりで起動しない問題を直す

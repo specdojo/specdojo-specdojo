@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -42,13 +42,28 @@ specdojo:
 
 | No  | 作業                                  | 担当 | 状態 | メモ |
 | --- | ------------------------------------- | ---- | ---- | ---- |
-| 1   | script を足し、読む処理とテストを直す | DEV  | open | -    |
-| 2   | ガイドとリファレンスに書く            | DEV  | open | -    |
+| 1   | script を足し、読む処理とテストを直す | DEV  | done | -    |
+| 2   | ガイドとリファレンスに書く            | DEV  | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- Claude Code を選んだ `init` と `config scaffold --provider claude` が、`orch:opus:attach`・`orch:sonnet:attach` を足すようにした（`cli:src/shared/provider-scaffold.ts`）。対応する `launch` の script との違いは `attach` だけである。足りないものだけを足し、同じ名前の script は上書きしない。
+- `doctor` が `orchestrator attach` の script からも provider を読むようにした（`cli:src/doctor/doctor.ts`）。`init` が案内する起動の方法は `orch:opus` のままで変えていない。
+- ほかの provider の `attach` は、実機での確かめが残っているため足していない（PJR-DKMN）。
+- 自動テストを足した（`cli:tests/src/shared/provider-scaffold.test.ts`・`cli:tests/src/init/init.test.ts`・`cli:tests/src/doctor/doctor.test.ts`）。実行は親の検証に任せる。
+- 日本語と英語のオーケストレーター運用ガイド・クイックスタート・コマンドリファレンス（導入と設定）に書いた。あわせて exec設定ガイドと [[sysd-orchestrator-agent-settings]] の記述を実装にそろえ、英訳の `source_hash` を更新した。
+
+### 5.2. CHANGELOG に書く事項
+
+- 追加: Claude Code を選んだ `init` と `config scaffold --provider claude` が、`orchestrator attach`（experimental）で起動する npm script `orch:opus:attach`・`orch:sonnet:attach` を足します。導入済みのリポジトリは、`config scaffold --provider claude` を流し直すと足りない script だけが追加されます。
+
+### 5.3. 残課題
+
+-
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]
+- [[sysd-orchestrator-agent-settings|SpecDojo オーケストレーターエージェント設定]]

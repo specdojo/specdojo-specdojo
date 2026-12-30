@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0003:pjr-bmf1-readme-deck-list
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0003:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-30T03:13:54Z"
+  completed_at: "2026-12-30T03:16:08Z"
+  conclusion: README に資料の一覧と、資料ごとの開き方・静的サイトの作り方を書いた
 ---
 
 # PJR-BMF1 README に、資料の一覧と資料ごとの開き方を書く

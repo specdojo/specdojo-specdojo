@@ -52,7 +52,7 @@ specdojo:
 | 1   | 読み書きする箇所の洗い出しと直し方の案を、PJR-A623 で作る | DEV  | done | 案 A1・B1 を勧める。証跡に足す分（PJR-A13V）は済み。残りは PJR-WTPW・PJR-VFGP（indie が案を確かめた後） |
 | 2   | 新しい実行の計測とログを Git の外に置く                   | DEV  | done | PJR-WTPW・PJR-VFGP・PJR-N2Q8 で実装し、cli の feature/lighten-run-records に統合した（未送信）          |
 | 3   | 終わった実行の記録を外すコマンドを作る                    | DEV  | done | PJR-WTPW・PJR-VFGP・PJR-N2Q8 で実装し、cli の feature/lighten-run-records に統合した（未送信）          |
-| 4   | prj-0001 に適用し、前と後を測る                           | PM   | open | 多くのファイルを消すため、適用の前に承認を得る                                                          |
+| 4   | prj-0001 に適用し、前と後を測る                           | PM   | open | 記録は 2026-12-30 に外した（664b3cbd0）。残るログ 1,793 件は、直した版に入れ替えるときに外す            |
 
 ## 5. 対応結果
 

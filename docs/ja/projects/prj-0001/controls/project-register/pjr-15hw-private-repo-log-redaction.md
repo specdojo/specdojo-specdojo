@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-15hw-private-repo-log-redaction
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-30T10:02:40Z"
+  completed_at: "2026-12-30T11:31:52Z"
+  conclusion: repos[].private を宣言したリポジトリの中身を、exec run の実行の記録に残さないようにした
 ---
 
 # PJR-15HW 非公開のプロダクトリポジトリの中身を、公開する実行記録に残さない

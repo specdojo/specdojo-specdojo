@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: easy
   owner: PM
@@ -41,15 +41,21 @@ PJR-P0ZF で、prj-0002 の develop は共通の `main` を取り込み、specdo
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当                  | 状態 | メモ |
-| --- | -------------------------------------- | --------------------- | ---- | ---- |
-| 1   | 運用メモの該当する箇所を書き換える     | executor              | open | -    |
-| 2   | 差分を完了条件と照らして確かめ、閉じる | specdojo-orchestrator | open | -    |
+| No  | 作業                                   | 担当                  | 状態 | メモ                                              |
+| --- | -------------------------------------- | --------------------- | ---- | ------------------------------------------------- |
+| 1   | 運用メモの該当する箇所を書き換える     | executor              | done | -                                                 |
+| 2   | 差分を完了条件と照らして確かめ、閉じる | specdojo-orchestrator | open | executor の範囲外。run の後に orchestrator が行う |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: 運用メモの次の箇所を書き換えた。
+  - 「prj-0001 との分担」: 共有の設定は `main` に置き、`main` から切ったブランチで直して、`main` から prj-0002 の develop へ取り込む。prj-0002 の develop は `main` へ取り込まない。`.specdojo/specdojo.config.json` の衝突は、`main` を取り込むときに prj-0002 の側を残して解く。
+  - 「リリースの手順」の手順 1: 送る範囲の確認を `npx specdojo push-range --project prj-0002 --repo specdojo-lp` にした。承認の決まりは変えていない。
+  - 「目的と適用範囲」: 書き換えの由来（PJR-P0ZF、2026-12-30）を足した。
+- 成果物: [[prj-0002:pm-orchestrator-playbook]]
+- 残課題: 差分と完了条件の照合と close は orchestrator が行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0002:pm-orchestrator-playbook]]
+- [[prj-0002:pjr-p0zf-adopt-common-main]]

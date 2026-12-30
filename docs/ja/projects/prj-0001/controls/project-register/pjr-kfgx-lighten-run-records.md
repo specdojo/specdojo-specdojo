@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-30T00:04:57Z"
+  completed_at: "2026-12-30T11:31:34Z"
+  conclusion: 実行のログを commit に入れず、終わった記録を外せるようにし、prj-0001 を 33,729 ファイル・390 MB から 14,310 ファイル・77 MB に減らした
   derived_from:
     - PJR-KD66
   depends_on:

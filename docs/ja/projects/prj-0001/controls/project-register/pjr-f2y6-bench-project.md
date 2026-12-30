@@ -15,6 +15,7 @@ specdojo:
     - PJR-KD66
   depends_on:
     - PJR-KD66
+    - PJR-KFGX
 ---
 
 # PJR-F2Y6 prj-0004 と specdojo-bench を用意し、Muse の評価の一式を移す

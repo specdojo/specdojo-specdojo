@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-n2q8-prune-closed-run-records
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-30T06:29:39Z"
   due_on: null
+  completed_at: "2026-12-30T09:05:05Z"
+  conclusion: 閉じて指定した日数がたった実行の記録をツリーから外す exec records prune を作った。cli の feature/lighten-run-records に統合した（未送信）。prj-0001 への適用は PJR-KFGX で行う
   derived_from:
     - PJR-KFGX
   depends_on:

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-30T14:00:49Z"
   due_on: null
+  completed_at: "2026-12-30T14:28:29Z"
+  conclusion: docs-site の es-toolkit と minimatch を修正版に上げ、警告を 0 件にした
   derived_from:
     - PJR-24MP
 ---

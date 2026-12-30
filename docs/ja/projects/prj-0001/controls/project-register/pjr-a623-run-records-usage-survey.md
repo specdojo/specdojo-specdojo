@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-a623-run-records-usage-survey
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-30T00:54:02Z"
+  completed_at: "2026-12-30T01:22:11Z"
+  conclusion: ログと計測は Git に入れなくても読み手は困らない。終わった記録を外すときは、採点の書き手の根拠を残す必要がある。直し方は案 A1 と B1 を勧める
   derived_from:
     - PJR-KFGX
   depends_on:

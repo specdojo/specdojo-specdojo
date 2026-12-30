@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-30T09:21:52Z"
   due_on: null
+  block_reason: "executor reported incomplete: 版の記載を 0.23.1 に直し、古いログを消すことをお知らせの本文に書きました。ただし旧ファイル cli:templates/notices/run-logs-untracked-0-24.yaml を削除できていないため、未完了です。rm・mv・cd を挟んだ git rm はいずれも承認が必要で、回避はしていません。このままでは同じ…"
   derived_from:
     - PJR-KFGX
 ---

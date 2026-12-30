@@ -63,6 +63,14 @@ specdojo:
 
 -
 
+### 5.4. オーケストレーターの確かめ（2026-12-31）
+
+- 親の検証は 12 件とも通った。
+- 新しいリポジトリの `init --yes --provider claude` で 4 つの script が足され、最後の案内は `orch:opus` のままだった。
+- 同じ名前の script がある `package.json` では、`config scaffold --provider claude` が足りない 2 つだけを足し、既存の 2 つを保った。
+- `npm run orch:opus:attach` は、代役の `claude` へ `launch` と同じ引数を渡して起動した。本物の Claude Code で、この script からの通知は確かめていない。
+- 変更履歴の文案は、0.23.3 のリリースの準備で `cli:CHANGELOG.md` に入れる。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]

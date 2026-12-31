@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-30T00:05:04Z"
+  completed_at: "2026-12-31T00:15:33Z"
+  conclusion: ローカル LLM の評価の一式を、非公開の specdojo-bench と prj-0004 に分けた
   derived_from:
     - PJR-KD66
   depends_on:

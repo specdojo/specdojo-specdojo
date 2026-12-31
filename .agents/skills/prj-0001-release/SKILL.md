@@ -24,7 +24,7 @@ PJR-EPQ3 以降は、各項目が `CHANGELOG.md` を書かず、個票の対応�
 3. 各対象の個票の対応結果から、見出しの文言「CHANGELOG に書く事項」（連番付きで `### <n>.<m>. CHANGELOG に書く事項` のように書かれている）を探して集め、区分（追加・変更・不具合修正など）と行の文案を、CHANGELOG の `## [<版>] - <日付>` の節へまとめる。『なし』の項目は外す。`## [Unreleased]` に書かれていた行（旧方）もここへ取り込み、取り込んだ分は `## [Unreleased]` から消す。移行が要る版では、リリースノートと CHANGELOG の版の節の冒頭に上げ方を書く（0.18.x から上げるときは `npx @specdojo/update` を流す、など）。
 4. 漏れを確かめる。手順 2 の範囲について、register event の `close` 件数と集めた個票の件数を照合し、未確認の項目が残っていないかを確かめる。『なし』以外の文案がすべて手順 3 の節に取り込まれたことを確かめてから手順 5 へ進む。
 5. 「更新の修正要否の確認」の差分の判断を行い、結果をリリースの項目に書く。直しが要るときは、版を上げる前に項目を起票して直す。
-6. `specdojo-cli` の `develop` から `release/<版>` を切り、そこで `npm version <版> --no-git-tag-version --ignore-scripts` と、手順 3 の節を commit する。docs-lint・docs-site・update に変更があれば、その版も上げる（版を上げないと公開の対象に入らない）。切った後に `develop` へ入れた変更は、次の版に入る。commit したら、手元の検査を待たずに範囲を示して送信の承認を伺い、GitHub の Windows と macOS の検査を並べて流す。0.22.0 では、手元の検査が全部通った後の送信で、Windows の失敗が見つかった。
+6. `specdojo-cli` の `develop` から `release/<版>` を切り、そこで `npm version <版> --no-git-tag-version --ignore-scripts` と、手順 3 の節を commit する。docs-lint・docs-site・update に変更があれば、その版も上げる（版を上げないと公開の対象に入らない）。切った後に `develop` へ入れた変更は、次の版に入る。commit したら、手元の検査を待たずに範囲を示して送信の承認を伺い、GitHub の Windows と macOS の検査を並べて流す。0.22.0 では、手元の検査が全部通った後の送信で、Windows の失敗が見つかった。送ったら、すぐに「GitHub の検査の待ち方」のスクリプトを background で流す。
 7. そのブランチで `npm ci`（`packages/*` も）をしてから `npm run check:release` を流す。`npm run check` と同じ検査を、静的な検査は並べて（11 段で、docs-site の型検査 `docs-site:typecheck` を含む）、`npm test` は並列 4 で流す（PJR-5RAY）。`npm test` が unit と integration の両方を流すため、`npm run test:integration` は重ねて流さない。`npm audit --omit=dev --audit-level=high` も流し、公開の workflow の関門で止まらないことを先に確かめる（運用メモの「依存とコードのセキュリティ検査」）。文書の公開前の確認が要る場合は `npm run docs:build` を流す。push の前に、隣のリポジトリも自分の設定も無い複製で、`.github/workflows/ci.yml` と同じ段を流す（下の「GitHub と同じ条件での検査」）。手元の作業ツリーだけで通るテストがあるためである。
 8. `npm pack` した tarball を空のリポジトリに入れ、`init` と、その版で変えた機能（lefthook、名簿の雛形など）、`register add` と `exec run --register` を確かめる。続けて「更新の修正要否の確認」の実際の更新を流す。WSL では「WSL の導入確認」に従う。
 9. PR の本文ファイル（例: `tmp/release-v<版>-pr.md`）を作って、`release/<版>` の push（範囲を示して承認後に送る）と、利用者向けの公開スクリプト実行コマンド（`node tools/release/publish.mjs --version <版> --phase merge --body <PR本文ファイル>` と、その後の `node tools/release/publish.mjs --version <版> --phase publish`。どちらも先に `--dry-run` で確認可）を利用者に渡す。公開の前に見つかった不具合は `release/<版>` で直し、検査をやり直して送り直す。`develop` を `release/<版>` へ merge しない。
@@ -66,6 +66,21 @@ PJR-EPQ3 以降は、各項目が `CHANGELOG.md` を書かず、個票の対応�
 ## GitHub と同じ条件での検査
 
 手順 7 で、`specdojo-cli` の公開の候補を、隣に `specdojo-specdojo` などが無い一時の場所へ `git clone` し、`env -i` で `PATH`・空の `HOME`・`CI=true`・Git の名前とメールだけを渡して流す。段は `.github/workflows/ci.yml` を読んで合わせる（`npm ci`、`packages/docs-lint` と `packages/docs-site` の `npm ci`、`build`、`typecheck`、`lint:ts`、`test:unit`、`test:integration`、`test:docs`、`validate:schema`）。
+
+## GitHub の検査の待ち方
+
+`release/<版>`・`hotfix/<版>` を送った後に、`specdojo-specdojo` の根から次を background で流し、終了の通知を待つ。
+
+```sh
+node .agents/skills/prj-0001-release/scripts/watch-checks.mjs --branch hotfix/<版>
+```
+
+GitHub の macOS の実行環境は混み合い、割り当てられないまま 15 分で取り消されることがある（0.23.4 で起きた）。このスクリプトは、失敗・取り消しが macOS のジョブだけのとき、そのジョブを最大 3 回まで自動で流し直す。
+
+- この流し直しは、利用者の指示（2026-12-31）により、都度の承認を取らずに行う。対象は、公開の準備のブランチの macOS のジョブだけとする。
+- 手で流し直した回も 3 回に含める。Windows・Linux の失敗が 1 つでもあれば流し直さず、終了コード 1 で終わる。
+- 3 回で通らないときも終了コード 1 で終わる。表示された理由を利用者に伝え、公開へ進まない。
+- 流し直して通っても、理由が「段: 」で始まるとき（環境の割り当てではなく、検査の中で失敗したとき）は、不安定な検査か不具合の疑いがある。理由をリリースの項目に書き、`issue` を起票する。
 
 ## WSL の導入確認
 

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-t3y9-greeting-local-time
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-31T11:29:52Z"
+  completed_at: "2026-12-31T13:09:48Z"
+  conclusion: 起動の合図に現地の日時と時間帯の区分を入れ、時刻に合う挨拶を選べるようにした（hotfix/0.23.4）
 ---
 
 # PJR-T3Y9 起動時の挨拶を、起動した時刻に合わせる

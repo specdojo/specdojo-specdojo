@@ -56,4 +56,5 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0005:pjr-jdt1-move-split-record|PJR-JDT1]]: 同じ取り込みで `main` に入った、移行の詳しい記録。
+- prj-0001:PJR-CS2F: 本家の個票の URL の直し。

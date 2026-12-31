@@ -52,6 +52,8 @@ Dev Container のポートの重なりとアタッチのときの失敗の直し
 - 集めた項目: PJR-ZKH1・PJR-MCVQ・PJR-M9PX。PJR-8QAG は内部の書き方の変更、PJR-988X は開発用の lock の変更で、利用者に影響しないため変更履歴に書かない。
 - GitHub の検査は、送信の後に確かめる。
 
+- 2026-12-31 に承認を得て `hotfix/0.23.3` を送信した。GitHub の検査（Linux・Windows・macOS、`ci` と `Onboarding`）はすべて成功した。公開の手順の `--dry-run` も通った。merge・タグ・npm の公開は利用者が行う。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-4qft-project-from-branch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T07:32:39Z"
+  completed_at: "2026-12-31T08:06:18Z"
+  conclusion: --project と SPECDOJO_PROJECT を省いたとき、今のブランチの名前から project を選ぶようにした。0.24.0 に入れる
   derived_from:
     - PJR-T9Q7
 ---
@@ -109,6 +111,14 @@ specdojo:
 
 - 上の「保護された設定の文案」の反映。反映するまで、オーケストレーターの本文は古い順序の説明のままになる。
 - 単体テスト・結合テストは書いただけで、executor は流していない。親の検証で確かめる。
+
+### 5.7. オーケストレーターの確かめ（2026-12-31）
+
+- 差分を読み、選ぶ処理が 1 か所にあること、残した箇所の理由が妥当なことを確かめた。
+- `cli` の `develop` に取り込み（作業ブランチは `feature/select-project-by-branch`）、関係するテスト 1,674 件が通った。
+- 2 つの project を宣言した一時のリポジトリで、`main`・detached HEAD・似た名前の ID（`prj-00020`）では `current_project`、`project/`・`feature/`・`exec/` のブランチではその project、環境変数があればそれが選ばれた。
+- 実際の prj-0001・prj-0004・prj-0005 の作業ツリーでも、それぞれの project が選ばれた。
+- オーケストレーター本文の文案（保護された設定）は、導入の流れの文案と一緒に PJR-SQMZ で反映する。0.24.0 に入れる。
 
 ## 6. 関連ドキュメント
 

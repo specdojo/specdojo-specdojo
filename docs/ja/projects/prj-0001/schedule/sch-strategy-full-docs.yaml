@@ -13,6 +13,7 @@ scope:
       local_ids:
         - tsd-specdojo-cli
         - tsd-docs-site
+        - cxd-specdojo
     - id: prj-0001:dct-business-acceptance-criteria
       path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-acceptance-criteria.yaml
       local_ids:
@@ -239,6 +240,7 @@ approach_rules:
       - bps-init-required
       - nfr-security-safety
       - nfr-index
+      - cxd-specdojo
     intent: author-deliverable
 phase_sets:
   draft-pass:
@@ -260,24 +262,6 @@ phase_sets:
         _UNDECIDED_ か _ASSUMPTION_ で示し、誰が決めるかを書く。同じ内容の正本が別にあるときは、写さずに参照する。sample と同じ程度の厚さにし、量を増やさない。まだ無い成果物への参照は、カタログにある
         ID だけを使う。Markdown の検査で止まらないよう、コードスパンの端に空白を置かず、素の URL は山括弧で囲む。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
         の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。"
-  assess-pass:
-    - id: assess
-      name: 採点と確かめ
-      execution: agent
-      mode: review
-      approach: fully-guided
-      agent_pipeline:
-        stages:
-          - stage_role: executor
-            proficiency: expert
-          - stage_role: reporter
-            proficiency: normal
-      task_suffix: "050"
-      duration_days: 0.25
-      description:
-        "文書を変更せず、採点（grade）の結果と done_criteria を確かめる。書かれた事実が実装・設定・既存の文書と合うかを、主なものについて根拠にあたって確かめる。直す必要のある箇所は、箇所・理由・直し方の案を
-        review result に書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
-        の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。"
   fix-pass:
     - id: fix
       name: 採点の指摘を直す
@@ -293,27 +277,9 @@ phase_sets:
       task_suffix: "070"
       duration_days: 0.25
       description:
-        "採点（grade）と前の段の review result の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker
-        と major はすべて直し、minor は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
-        に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1 か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
-        の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。"
-  review-pass:
-    - id: review
-      name: 直した後の採点と確かめ
-      execution: agent
-      mode: review
-      approach: fully-guided
-      agent_pipeline:
-        stages:
-          - stage_role: executor
-            proficiency: expert
-          - stage_role: reporter
-            proficiency: normal
-      task_suffix: "090"
-      duration_days: 0.25
-      description:
-        "直した文書を変更せず、採点（grade）の結果と done_criteria を確かめる。直した箇所が正本と合うこと、決まりの意味と判断に要る情報が変わっていないことを確かめる。残った指摘は「判断が要る」「誤検出」「直し漏れ」に分けて
-        review result に書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+        "採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+        は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は
+        1 か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
         の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。"
   finalize-pass:
     - id: finalize
@@ -326,26 +292,23 @@ phase_sets:
       description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
 default_phase_sets:
   - phase_set: draft-pass
-  - phase_set: assess-pass
   - phase_set: finalize-pass
 owner_rules:
   - local_ids:
       - tsd-specdojo-cli
       - nfr-reliability
+      - nfr-maintainability
+      - nfr-integrity
+      - nfr-operations
       - nfr-usability
     owner: ARC
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - tsd-docs-site
@@ -353,57 +316,45 @@ owner_rules:
     owner: ARC
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: sol-executor
           reporter: luna-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - bac-init
-      - bac-agent-config-operation
-      - br-actor-assignment
-      - br-deprecation-route-selection
-      - bdd-schedule-track
-      - cdt-deliverable-kind
-    owner: BA
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: carbon-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
       - bac-register-lifecycle
+      - bac-task-execution
+      - bac-routine
+      - bac-agent-config-operation
       - bac-derived-content
+      - bac-deprecation
+      - bes-routine-due
+      - br-actor-assignment
       - br-execution-result-judgment
+      - br-review-verdict
+      - br-agent-config-safety-boundary
+      - br-deprecation-route-selection
+      - bdd-operations-config
+      - bdd-deliverables-catalog
+      - bdd-schedule-track
       - bdd-deliverable
+      - bdd-report-record
+      - ccd-task-execution
+      - cdt-deliverable-kind
       - cdt-exec-mode
+      - cdt-role
+      - clis-index
+      - bds-index
     owner: BA
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - bac-catalog-planning
@@ -415,59 +366,11 @@ owner_rules:
     owner: BA
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: carbon-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - bac-task-execution
-      - bac-deprecation
-      - br-review-verdict
-      - bdd-operations-config
-      - bdd-report-record
-      - cdt-role
-      - clis-index
-    owner: BA
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sol-review-executor
-          reporter: luna-reporter
-  - local_ids:
-      - bac-routine
-      - bes-routine-due
-      - br-agent-config-safety-boundary
-      - bdd-deliverables-catalog
-      - ccd-task-execution
-      - bds-index
-    owner: BA
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - bac-multi-project
@@ -478,359 +381,139 @@ owner_rules:
     owner: BA
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: terra-executor
           reporter: luna-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - cdfd-jibungoto-planet
-      - imp-operations
-    owner: BA
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
       - imp-business
+      - imp-interface
+      - imp-operations
+      - prj-fact-ledger
     owner: BA
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - imp-data
     owner: BA
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: sol-executor
           reporter: luna-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - imp-interface
-      - prj-fact-ledger
-    owner: BA
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: carbon-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - mip-index
       - cop-specdojo-operations
     owner: PM
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: carbon-executor
           reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - dmd-index
+      - mtp-index
+      - otp-index
+      - dmd-slack-records
       - otp-hypercare
     owner: PM
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sol-review-executor
-          reporter: luna-reporter
-  - local_ids:
-      - mtp-index
-    owner: PM
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - cop-index
     owner: PM
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: sol-executor
           reporter: luna-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - otp-index
-    owner: PM
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: carbon-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - dmd-slack-records
-    owner: PM
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - nfr-maintainability
-    owner: ARC
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: carbon-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - nfr-integrity
-    owner: ARC
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - nfr-performance
       - dss-docs-site
     owner: ARC
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: carbon-executor
           reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - nfr-operations
-    owner: ARC
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sol-review-executor
-          reporter: luna-reporter
   - local_ids:
       - opd-index
       - opr-routine-monitoring
     owner: OPS
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: terra-executor
           reporter: luna-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - opd-monitoring
-    owner: OPS
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: carbon-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
       - opd-incident-response
+      - opr-index
+      - opr-incident-response
     owner: OPS
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - opd-access-management
     owner: OPS
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: carbon-executor
           reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - opr-index
-    owner: OPS
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sol-review-executor
-          reporter: luna-reporter
-  - local_ids:
-      - opr-incident-response
-    owner: OPS
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - sac-reliability
+      - sac-maintainability
+      - sac-integrity
+      - sac-operations
       - sac-usability
     owner: QE
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - sac-availability
@@ -838,233 +521,87 @@ owner_rules:
     owner: QE
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: carbon-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - sac-maintainability
-    owner: QE
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sol-review-executor
-          reporter: luna-reporter
-  - local_ids:
-      - sac-integrity
-    owner: QE
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - sac-performance
     owner: QE
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: terra-executor
           reporter: luna-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - sac-operations
-    owner: QE
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: carbon-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - cbt-policy
-    owner: QE
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sol-review-executor
-          reporter: luna-reporter
-  - local_ids:
       - cbt-contracts
+      - cbt-smoke
+      - cbt-test-code
     owner: QE
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: sonnet-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - cbt-consistency
     owner: QE
     phase_sets:
       - phase_set: draft-pass
-      - phase_set: assess-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: sol-executor
           reporter: luna-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - cbt-smoke
-    owner: QE
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: carbon-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - cbt-test-code
-    owner: QE
-    phase_sets:
-      - phase_set: draft-pass
-      - phase_set: assess-pass
-      - phase_set: finalize-pass
-    phase_overrides:
-      - phase: draft
-        agent:
-          executor: opus-executor
-          reporter: sonnet-reporter
-      - phase: assess
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - cdsd-sharing
+      - bps-init-required
     owner: BA
     phase_sets:
       - phase_set: fix-pass
-      - phase_set: review-pass
     phase_overrides:
       - phase: fix
         agent:
           executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: review
-        agent:
-          executor: carbon-review-executor
           reporter: sonnet-reporter
   - local_ids:
       - bps-init-optional
     owner: BA
     phase_sets:
       - phase_set: fix-pass
-      - phase_set: review-pass
     phase_overrides:
       - phase: fix
         agent:
           executor: terra-executor
           reporter: luna-reporter
-      - phase: review
-        agent:
-          executor: opus-review-executor
-          reporter: sonnet-reporter
-  - local_ids:
-      - bps-init-required
-    owner: BA
-    phase_sets:
-      - phase_set: fix-pass
-      - phase_set: review-pass
-    phase_overrides:
-      - phase: fix
-        agent:
-          executor: sonnet-executor
-          reporter: sonnet-reporter
-      - phase: review
-        agent:
-          executor: sonnet-review-executor
-          reporter: sonnet-reporter
   - local_ids:
       - nfr-security-safety
+      - cxd-specdojo
     owner: ARC
     phase_sets:
       - phase_set: fix-pass
-      - phase_set: review-pass
     phase_overrides:
       - phase: fix
         agent:
           executor: opus-executor
           reporter: sonnet-reporter
-      - phase: review
-        agent:
-          executor: sol-review-executor
-          reporter: luna-reporter
   - local_ids:
       - nfr-index
     owner: ARC
     phase_sets:
       - phase_set: fix-pass
-      - phase_set: review-pass
     phase_overrides:
       - phase: fix
         agent:
           executor: carbon-executor
-          reporter: sonnet-reporter
-      - phase: review
-        agent:
-          executor: sonnet-review-executor
           reporter: sonnet-reporter

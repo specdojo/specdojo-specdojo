@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-7jpw-coordinator-scaffold
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T07:34:13Z"
+  completed_at: "2026-12-31T09:12:02Z"
+  conclusion: 統括の宣言・skill・権限設定・運用メモ・起動コマンドを置く config scaffold --coordinator を作った。Claude Code と Codex に対応する。0.24.0 に入れる
   derived_from:
     - PJR-T9Q7
   depends_on:

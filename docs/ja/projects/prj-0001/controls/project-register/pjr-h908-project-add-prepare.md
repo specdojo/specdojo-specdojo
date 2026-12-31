@@ -103,6 +103,16 @@ config init は設定に無い project を指定すると止まるため、2 つ
 - 保護された設定の変更は要らない。
 - オーケストレーターの本文と skill（`specdojo-onboarding` など）は、まだ 2 つのコマンドを案内しない。案内するかは PJR-T9Q7 の続きで決める。
 
+### 5.9. オーケストレーターの確かめ（2026-12-31）
+
+`cli` の `feature/onboarding-coordinator` で、組み立てたパッケージを空の一時のリポジトリに入れて確かめた。
+
+- 統括 1 つと project 2 つを、`init`・`project add`・`config scaffold --coordinator`・`project prepare` だけで用意できた。設定を手で書く所は無かった。
+- 無いパスと、足し済みの ID では、何も書かずに止まった。`project prepare` を流し直しても、今あるものは変わらなかった。
+- それぞれの作業ツリーで、`--project` を付けずに起票でき、`coordinator collect` が 2 つの project の項目を読めた。
+- 置いた Codex の rule を `codex execpolicy check`（0.180.0）で読ませ、`git push`・`guarded-push`・`register close`・`coordinator plan approve` が禁止になり、`collect` は止められないことを確かめた。Claude Code の設定は、許可と拒否の並びが前と同じで、書ける場所だけが統括の project に合うことを差分で確かめた。
+- `cli` の `develop` に取り込んだ。0.24.0 に入れる。統括の agent を実際に起動する確かめは、PJR-C3GF（統括の 1 日分を通す）で行う。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-t9q7-onboarding-with-and-without-coordinator]]: 決定と設計の案

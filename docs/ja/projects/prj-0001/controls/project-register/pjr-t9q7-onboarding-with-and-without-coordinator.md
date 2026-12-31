@@ -54,7 +54,7 @@ specdojo:
 | 1   | 統括なし・ありの 2 つの流れを書き、質問と操作の数を今と比べる                       | -    | done | 2026-12-31 に indie が推奨の案で合意                                     |
 | 2   | 既存の設定へ project を足す操作と、統括のファイルを置く操作をコマンドにするか決める | -    | done | 今は `config init` が未登録の project で止まり、統括用の scaffold も無い |
 | 3   | ブランチごとに分かれる設定（`current_project` を含む）のそろえ方を決める            | -    | done | 今は同じ変更を各ブランチへ 1 件ずつ commit している                      |
-| 4   | onboarding の skill・CLI・`orchestrator brief` を直す                               | -    | todo | 大きければ、設計の後に子の項目へ分ける                                   |
+| 4   | onboarding の skill・CLI・`orchestrator brief` を直す                               | -    | done | 大きければ、設計の後に子の項目へ分ける                                   |
 | 5   | 統括の設計ガイドと導入のガイドに、2 つの流れを書く                                  | -    | todo | -                                                                        |
 | 6   | 2 通りの導入を通しで流して確かめる                                                  | -    | todo | -                                                                        |
 

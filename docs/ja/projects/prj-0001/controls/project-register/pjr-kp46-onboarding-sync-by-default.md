@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-kp46-onboarding-sync-by-default
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T01:14:41Z"
+  completed_at: "2026-12-31T07:30:32Z"
+  conclusion: 導入のときにリモートを用意して sync を有効にするのを標準とし、brief・skill・ガイドが最初の起票の前に案内するようにした。手元だけは、希望した人の例外とした。0.24.0 に入れる
   derived_from:
     - PJR-VM2S
 ---
@@ -65,11 +67,11 @@ onboarding は sync を後から相談する設定として扱っている。導
 
 | No  | 作業                                                                        | 担当 | 状態 | メモ                                                                                                             |
 | --- | --------------------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------- |
-| 1   | onboarding の skill に、公開の質問・リモートの用意・sync の有効化を入れる   | DEV  | open | 文案は対応結果に書いた。正本が保護された設定のため executor は反映できず、オーケストレーターが承認を得て反映する |
+| 1   | onboarding の skill に、公開の質問・リモートの用意・sync の有効化を入れる   | DEV  | done | 文案は対応結果に書いた。正本が保護された設定のため executor は反映できず、オーケストレーターが承認を得て反映する |
 | 2   | `orchestrator brief` の段階の判定に、リモートと sync の準備を加えるか決める | DEV  | done | 段階は増やさず、段階 2 の次の一手で案内する形で実装した                                                          |
 | 3   | 設定の既定値（`enabled: false`）を変えるか、案内だけで有効にするか決める    | DEV  | done | 既定値は変えず、案内だけで有効にする                                                                             |
 | 4   | 運用ガイドと設定リファレンスの位置づけを改める                              | DEV  | done | 日英とも直した。食い違うブランチ運用標準なども合わせた                                                           |
-| 5   | 2 通りの導入を通しで流して確かめる                                          | DEV  | open | 完了条件により executor は行わない。skill の反映と統合の後に、オーケストレーターが行う                           |
+| 5   | 2 通りの導入を通しで流して確かめる                                          | DEV  | done | 完了条件により executor は行わない。skill の反映と統合の後に、オーケストレーターが行う                           |
 
 ## 5. 対応結果
 
@@ -163,6 +165,12 @@ onboarding は sync を後から相談する設定として扱っている。導
 - リモートがある場合は、`sync` の決定、リモートの登録、`register branch-push` の順に、`brief` の案内が進むことを確かめた。送信から先は、オーケストレーターの設定が `git push` を禁じているため流していない。利用者が `tmp/orchestrator/v0240/kp46-remote-check.sh` で確かめる。
 - 完了条件の「skill の正本は `templates/agent-skills/`」は誤りで、正本は `cli:.agents/skills/` である。executor の判断が正しい。文案は、保護された設定のため利用者の承認の後に反映する。
 - 残り: skill の反映、送信から先の確かめ、`develop` への取り込み。
+
+### 5.7. 反映と取り込み（2026-12-31）
+
+- skill の文案は indie の承認を得て反映した（`cli` の `422446c1`）。写しとの一致の検査と、skill のテストが通った。
+- 送信から先の確かめは、indie が一時のリポジトリで流し、最後まで通った。
+- `cli` の `develop` に取り込んだ（`095184e3`）。関係するテスト 124 件が通った。GitHub への送信は別に承認を得る。0.24.0 に入れる。
 
 ## 6. 関連ドキュメント
 

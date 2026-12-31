@@ -47,8 +47,15 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+2026-12-31 に、`specdojo-research` の `main`（`9f08857`）に移した文書が入ったことを確かめてから行った。
+
+- PJR-2BMJ を、要点・移した先・縮める前の全文への参照だけにした（約 38 KB から約 3 KB）。縮める直前の個票は、固定した `a2f102164` と同じ内容で、prj-0005:PJR-JDT1 の突き合わせの後に変わっていない。
+- PJR-36QG の 9 件と PJR-6FV5 の 2 件の URL を、`docs/ja/` の下のパスに直した。
+- 3 つの個票にある GitHub の URL 16 件が、すべてログインなしで開けることを確かめた。
+- 新しく書いた名前は、公開のリポジトリだけである。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-2bmj-repository-split-record|PJR-2BMJ]]・[[prj-0001:pjr-36qg-competitive-landscape-and-release|PJR-36QG]]・[[prj-0001:pjr-6fv5-adoption-value-critical-review|PJR-6FV5]]: 直した個票。
+- [[prj-0001:pjr-6e75-research-project|PJR-6E75]]: research を作った項目。「元の記録は動かさない」という前提を、PJR-2BMJ について変えた。
+- prj-0005:PJR-S42F・prj-0005:PJR-JDT1: research の側の作業。

@@ -164,6 +164,12 @@ onboarding は sync を後から相談する設定として扱っている。導
 - 完了条件の「skill の正本は `templates/agent-skills/`」は誤りで、正本は `cli:.agents/skills/` である。executor の判断が正しい。文案は、保護された設定のため利用者の承認の後に反映する。
 - 残り: skill の反映、送信から先の確かめ、`develop` への取り込み。
 
+### 5.7. 反映と取り込み（2026-12-31）
+
+- skill の文案は indie の承認を得て反映した（`cli` の `422446c1`）。写しとの一致の検査と、skill のテストが通った。
+- 送信から先の確かめは、indie が一時のリポジトリで流し、最後まで通った。
+- `cli` の `develop` に取り込んだ（`095184e3`）。関係するテスト 124 件が通った。GitHub への送信は別に承認を得る。0.24.0 に入れる。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-vm2s-register-branch-migration-trial|PJR-VM2S]]

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-h908-project-add-prepare
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T07:33:27Z"
+  completed_at: "2026-12-31T09:11:37Z"
+  conclusion: すでにある設定に project を足す project add と、ブランチ・作業ツリー・名簿・登録簿を用意する project prepare を作った。0.24.0 に入れる
   derived_from:
     - PJR-T9Q7
   depends_on:

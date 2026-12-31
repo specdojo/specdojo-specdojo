@@ -46,7 +46,9 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 原因: `git log -1 --stat` は、最新の commit が統合の merge のとき、既定では変更の一覧を出さない。
+- 直し: `README.md`・`README.ja.md` と、日英の `quick-start-guide.md` の 4 か所に `--first-parent` を付けた（`hotfix/0.23.4` の `9cefff46`）。`git diff --stat HEAD~1` は、commit していない変更も混ざるため採らなかった。
+- 確認: 一時リポジトリの merge の commit で、直す前は一覧が出ず、直した後は取り込んだファイルだけが出た。
 
 ## 6. 関連ドキュメント
 

@@ -212,6 +212,13 @@ project の設定は `main` の `.specdojo/specdojo.config.json` 1 つに置き�
 - 「onboarding の skill の文案」と「オーケストレーター本文の文案」の承認と反映。反映するまで、skill は今の手順（`config init` と、統合ブランチへの設定の commit）を案内し、ガイドと食い違う。
 - 統合の後に、2 通りの導入を通しで流す確かめ。
 
+### 5.7. 統合の後の確かめ（2026-12-31）
+
+- indie の承認を得て、skill と本文の文案を反映し、`specdojo-cli` の手元の `develop` に取り込んだ（`8d700d5b`）。Claude Code 用の入口の説明文も同じ文にそろえた。
+- 一時フォルダで、同期を使わない設定の 2 通りの導入を、対話の `init` から最初の起票まで通した。統括なしでは統括のファイルも案内も出ない。統括ありでは、`brief` が残りを数え、途中で止めても再開でき、`coordinator collect` が全 project を読めた。
+- 通しで見つけた、`main` に project の文書が入る案内は PJR-CS0Z で直した。
+- 全件のテストは、文書の検査の部品を入れ忘れた 3 件を除いて合格し、その 3 件も部品を入れた後に合格した。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-t9q7-onboarding-with-and-without-coordinator|PJR-T9Q7]]: 従った決定

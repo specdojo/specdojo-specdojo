@@ -65,6 +65,11 @@ init の直後に orchestrator brief が config init を案内し、続く git a
 - `project add` は人の名簿とロール定義を作らない（`project prepare` が作る）。統括を宣言していない設定の `brief` は `project prepare` を案内しないため、名簿の無いまま段階 2 へ進む。`brief` で案内するかを決める必要がある。
 - `cli:docs/ja/product/010-business-specs/030-business-model/bps-init-required.md` は、最初の project を `config init --project` で作る流れだけを書いている。上の 2 件の扱いが決まった後に合わせる。
 
+### 5.4. 統合の後の確かめ（2026-12-31）
+
+- 対話の `init` の直後に `project add` が案内され、その後の `git add .` で project の文書が `main` に 0 件であることを、一時フォルダで確かめた。
+- 残課題の 1 件目（導入の skill）は PJR-SQMZ で反映した。2 件目は、skill の段階 1 が `project prepare` を案内するため、対話では名簿が作られる。3 件目の BPS の更新は、別の項目で扱う。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（オーケストレーター）]]

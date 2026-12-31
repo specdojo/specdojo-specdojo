@@ -110,6 +110,16 @@ npx specdojo config scaffold --coordinator --project prj-0000 \
 - 追加: `config scaffold --coordinator` を足しました。複数の project をまとめて見る統括の project の宣言・skill・権限設定・運用メモ・起動 script を、project の ID と `base_path` に合わせて置きます。Claude Code と Codex に対応し、`--dry-run` で書くファイルと設定の差分を確かめられます（PJR-7JPW）。
 - 変更: `specdojo update` と `orchestrator brief` が、`config scaffold --coordinator` で置いた統括のファイルも、新しい版の原本と比べるようになりました。統括を使わないリポジトリと、手で写したファイルには何も出しません（PJR-7JPW）。
 
+### 5.9. オーケストレーターの確かめ（2026-12-31）
+
+`cli` の `feature/onboarding-coordinator` で、組み立てたパッケージを空の一時のリポジトリに入れて確かめた。
+
+- 統括 1 つと project 2 つを、`init`・`project add`・`config scaffold --coordinator`・`project prepare` だけで用意できた。設定を手で書く所は無かった。
+- 無いパスと、足し済みの ID では、何も書かずに止まった。`project prepare` を流し直しても、今あるものは変わらなかった。
+- それぞれの作業ツリーで、`--project` を付けずに起票でき、`coordinator collect` が 2 つの project の項目を読めた。
+- 置いた Codex の rule を `codex execpolicy check`（0.180.0）で読ませ、`git push`・`guarded-push`・`register close`・`coordinator plan approve` が禁止になり、`collect` は止められないことを確かめた。Claude Code の設定は、許可と拒否の並びが前と同じで、書ける場所だけが統括の project に合うことを差分で確かめた。
+- `cli` の `develop` に取り込んだ。0.24.0 に入れる。統括の agent を実際に起動する確かめは、PJR-C3GF（統括の 1 日分を通す）で行う。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-t9q7-onboarding-with-and-without-coordinator]]: 方針と設計の案

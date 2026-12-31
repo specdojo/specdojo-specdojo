@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -53,7 +53,13 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 統括の project で `question`・`note` の `add` を許可し、両種類の通常の `update` と、close・reject・defer などの拒否を維持した。計画承認は人に限定する既存の検査を維持した。
+- 日英の設計ガイドと register リファレンスを実装に合わせ、許可・拒否の単体テストを更新した。全件検証は親 runner が行う。
+- 保護された skill は変更していない。`templates/coordinator/skills/coordinator-orchestrator/SKILL.md` の上限の行を、統括オーケストレーターが次の文案に差し替える必要がある: 「上限: 1 日の autopilot の付与は `coordinator.limits.daily_autopilot`（既定 10）まで。起票は 1 日 10 件、`derived_from` の連鎖は 2 段を運用上の目安とする。迷ったら少なめに選ぶ。」設定に存在しないキーとして記述しないため。
+
+### CHANGELOG に書く事項
+
+- Fixed: 統括オーケストレーターが統括の project に question と note を起票できない問題を修正。
 
 ## 6. 関連ドキュメント
 

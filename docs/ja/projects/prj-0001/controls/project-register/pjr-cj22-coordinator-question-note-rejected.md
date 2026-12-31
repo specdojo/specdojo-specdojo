@@ -66,6 +66,8 @@ specdojo:
 - 一時フォルダの統括の project で、`coordinator-orchestrator` が question と note を起票できた。issue の起票と、close・reject・defer は拒否された。
 - `specdojo-cli` の手元の `develop` に取り込んだ。skill の文案の反映は、利用者の承認を待つ。
 
+- 2026-12-31 に indie の承認を得て、skill の上限の文を反映し、`develop` に取り込んだ。
+
 ## 6. 関連ドキュメント
 
 - _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 GIT_CONFIG_FILE="${GIT_CONFIG_GLOBAL:-/home/node/.config/git/config}"
-WORKSPACE_DIR="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+WORKSPACE_DIR="$(dirname "$SCRIPT_DIR")"
 TMUX_CONF_SOURCE="${WORKSPACE_DIR}/.devcontainer/tmux.conf"
 TMUX_CONF_TARGET="${HOME}/.tmux.conf"
 CRON_SOURCE="${WORKSPACE_DIR}/.devcontainer/specdojo-routine.cron"

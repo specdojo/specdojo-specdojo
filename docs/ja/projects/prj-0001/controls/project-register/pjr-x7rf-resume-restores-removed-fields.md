@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-x7rf-resume-restores-removed-fields
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T11:49:26Z"
+  completed_at: "2026-12-31T13:46:05Z"
+  conclusion: 止まった実行の再開・統合で、外した欄が個票に戻らないようにした（hotfix/0.23.4）
 ---
 
 # PJR-X7RF 止まった実行を再開すると、外した欄が個票に戻る

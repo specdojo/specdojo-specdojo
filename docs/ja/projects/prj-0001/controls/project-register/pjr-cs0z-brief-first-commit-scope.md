@@ -30,7 +30,12 @@ init の直後に orchestrator brief が config init を案内し、続く git a
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- project がまだ無い設定で、今のブランチが `develop` 以外のとき、`orchestrator brief` の次の一手が `npx specdojo project add --project <project-id> --name <name>` を案内する。`develop` のときは今の `config init` のまま。
+- `main` の最初の commit を案内するとき、project の `base_path` に文書があれば、`git add . ":(exclude)<base_path>"` を案内する。無ければ今の `git add .` のまま。`integration_branch` が今のブランチと同じ設定では除かない。
+- 統括を宣言した設定の案内（`project-setup`）は変わらない。
+- 上の場合分けの単体テストがある。全件のテストは親の検証で確かめる。executor が流していないコマンドは、報告の `validations` に載せない。
+- 日英の案内文と、`brief` の出力を説明するリファレンス（日本語版と英語版）が動きに合っている。
+- 保護された設定（`.agents/`・`.claude/`・`.specdojo/`・`package.json` など）と `CHANGELOG.md` は変えない。`CHANGELOG.md` に書く事項は、個票の対応結果に区分と文案を書く。
 
 ## 4. 作業内容
 

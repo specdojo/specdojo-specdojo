@@ -5,19 +5,20 @@ path: ../specdojo-cli/docs/ja/product/030-architecture/020-infrastructure/tsd-om
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 89
-graded_at: "2026-12-25T00:06:01.947Z"
-graded_by: sonnet-review-executor
+score: 88
+graded_at: "2026-12-31T16:50:58.343Z"
+graded_by: opus-review-executor
 content_hash: 05fb0260ef77096435eb79bbb318d751757c03870068ffbed533d02920415f7a
 source_hashes:
   catalog-entry: 5f2dd78dd3649e59ee4f7601b8cf27070eb88278665b56de0fab32a8f775b196
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:ifd-specdojo: 831b7491e9fd35bfe26f92106aa57889f7c80d3b174208633e828876860a1011
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  dependency:ifd-specdojo: 26b4b14f3796378631e61c67c73e23a83438471299d4d7b1d6fef9274826419b
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: 28246d0a3d73c1fa2c970dd3628d56696aef571b1bfdf653eae4a3e62b007aea
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: cee2f0f8e642e9c0c5f50c8d1e4fc5961950700bece0023cede765ec2cc522b0
+  schedule: 8a3411380923a0452c577818f67037a3a87f68aa5651a93a271d04683623293b
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -34,7 +35,7 @@ categories:
   usability:
     score: 81
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 88
 viewpoints:
@@ -78,8 +79,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 13
+  minor: 14
   note: 1
 findings:
   - id: F001
@@ -132,7 +133,7 @@ findings:
     anchor: >-
       SpecDojo のローカル LLM の基盤は Ollama（[[tsd-ollama]]）であり、oMLX は試行のためだけに構成を残す。2026-10-18
       の決定（[[prj-0001:pjr-0zas-local-llm-consolidation]]）で、oMLX のモデルを使う member は名簿で無効にした。本書は、試行を再現するとき、または再び評価するときに使う。
-    quote: 本書は、試行を再現するとき、または再び評価するときに使う
+    quote: 本書は、試行を再現するとき、または再び評価するときに使う。
     message: >-
       「再び評価するとき」に使うとあるが、Ollama 運用のどの課題（並列待ちの時間、クラウドの利用上限など）が生じたら oMLX
       を再評価するのか、何の改善を期待するのかがなく、試行の構成を残す価値を判断しにくい。再評価の契機と期待する効果を一文で示す必要がある。
@@ -148,7 +149,7 @@ findings:
     anchor: >-
       devcontainer からは Mac ホストの `localhost` を直接参照できないため、oMLX を `0.0.0.0:8000` で待ち受けさせる。この設定では、同じ LAN や tailnet
       の他の機器からも暗号化しない HTTP で到達できる。必ず長いランダムな API key を設定し、信頼できないネットワークにつなぐときはサーバーを止めるか、macOS のファイアウォールで oMLX への受信を拒否する。
-    quote: oMLX を `0.0.0.0:8000` で待ち受けさせる
+    quote: 同じ LAN や tailnet の他の機器からも暗号化しない HTTP で到達できる
     message: >-
       本書は oMLX を `0.0.0.0:8000` で待ち受けて同じ LAN や tailnet から到達できるとするが、カタログの依存先 `ifd-specdojo` はローカル推論サービスを Ollama だけで示し、LLM
       API は Mac の `localhost` に閉じて外部端末へ公開しないとしている。oMLX は試行用の例外であることと、`PATH-06` との差をどちらかの文書で対応づける必要がある。
@@ -166,7 +167,7 @@ findings:
       `temperature`、`top_p`、`top_k`、`min_p`、`presence_penalty`、`repetition_penalty`、`chat_template_kwargs.enable_thinking`
       を、Admin UI のモデル設定より優先する。2026-10-04 に、Admin UI の Thinking を OFF にしたままリクエストで `enable_thinking: true` を送ると thinking
       が出ることで確認した。
-    quote: opencode の設定（[[tsd-omlx-opencode]] の「サンプリングと thinking」）を正とする
+    quote: 各モデルのサンプリングの値と thinking の有無は、opencode の設定
     message: >-
       本書は各モデルのサンプリングの値を `tsd-omlx-opencode` の「サンプリングと thinking」を正とするが、同文書の Ornith の表と設定例には `top_p` がなく、本書の Top P 0.8
       に対応する正本の値がない。Ornith の `top_p` は Admin UI の値を正とするのか、opencode 側に足すのかを決めて両文書をそろえる必要がある。
@@ -200,12 +201,29 @@ findings:
       type: document
   - id: F006
     severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 322
+    anchor: >-
+      普段は 2 並列とする。夜間の一括処理などで 3～4 並列を試す場合も、context は Ornith で 64K、Qwen3.6 で 128K を基準とする。並列数を増やすときは、Admin UI
+      で総スループット、リクエストごとの TTFT、Peak memory、長い文脈での品質を確認する。prefill の遅延や一時的なメモリ使用量、memory pressure に問題が出た場合に限り、実測結果に基づいて
+      context を下げる。
+    quote: 夜間の一括処理などで 3～4 並列を試す場合も
+    message: >-
+      3～4 並列を試す場合の context と監視項目は示すが、「サーバー設定」の Max Concurrent Requests を 2 にしているため、この値を上げなければ 3 件目以降は並列に処理されない。並列数に合わせて
+      Max Concurrent Requests を変えることと、試行後に 2 へ戻すことを手順として示す必要がある。
+    message_ja: >-
+      3～4 並列を試す場合の context と監視項目は示すが、「サーバー設定」の Max Concurrent Requests を 2 にしているため、この値を上げなければ 3 件目以降は並列に処理されない。並列数に合わせて
+      Max Concurrent Requests を変えることと、試行後に 2 へ戻すことを手順として示す必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-dev-testability
     line: 177
     anchor: >-
       Global Context Window Cap と Fallback Context Window の正確な定義、および Generation Defaults
       とモデル設定の優先順位は、公開情報で確認できない。モデル設定の値が有効になっていることを、Admin UI のログや chat completion の応答で確認する。
-    quote: Admin UI のログや chat completion の応答で確認する
+    quote: モデル設定の値が有効になっていることを、Admin UI のログや chat completion の応答で確認する
     message: >-
       モデル設定の有効値の確認が「ログや応答で確認する」だけで、どのログ項目や応答のどの値を見れば thinking・サンプリング・context の反映を合格とするかがない。Memory guard
       と並列数の反映の確認手順も同様に不足している。
@@ -214,7 +232,7 @@ findings:
       と並列数の反映の確認手順も同様に不足している。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: note
     rule: vp-qe-done-criteria
     line: 7
@@ -224,7 +242,7 @@ findings:
     message_ja: テスト・CI/CD の参照先は `tsd-index` の一覧を経由した間接のものなので、同じ文で参照先に含むと書くとより分かりやすい。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-verifiability
     line: 379
@@ -240,12 +258,12 @@ findings:
       を採用する」と書き、単独では合否を判定できない。採否は先に登録簿で決めた閾値で判定することを、この手順の条件として結びつける必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 55
     anchor: "## 3. oMLXのインストール"
-    quote: "## 3. oMLXのインストール"
+    quote: oMLXのインストール
     message: >-
       rulebook は更新・復旧・撤去で設定とデータの保持・削除の範囲を示すよう求めるが、本書には撤去の扱いがない。試行を終えるときに、約 42GB のモデル、最大 50GB の SSD cache、API key を含む
       `~/.omlx/settings.json`、`0.0.0.0` で待ち受ける常駐サーバーのどれを止め、残し、消すかを示す必要がある。
@@ -254,7 +272,7 @@ findings:
       `~/.omlx/settings.json`、`0.0.0.0` で待ち受ける常駐サーバーのどれを止め、残し、消すかを示す必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 204
@@ -271,24 +289,24 @@ findings:
       を per-model settings で 64K に制限するとしている。Cap では 64K に制限されないため、per-model settings が制限の手段であると読めるように直す必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-ux-readability
     line: 89
     anchor: 待ち受けアドレス、API key、Memory guard の変更は、サーバーの再起動後に有効になる。本章の設定をすべて入力した後、メニューバーの oMLX から配信統計の `Restart` を選び、サーバーを再起動する。
-    quote: 配信統計の `Restart` を選び
+    quote: メニューバーの oMLX から配信統計の `Restart` を選び
     message: 再起動の操作が「配信統計の `Restart`」と書かれ、「配信統計」が画面のどの項目を指すのか分からない。メニューバーに表示される項目名のまま、選ぶ順を示す必要がある。
     message_ja: 再起動の操作が「配信統計の `Restart`」と書かれ、「配信統計」が画面のどの項目を指すのか分からない。メニューバーに表示される項目名のまま、選ぶ順を示す必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-ux-language-consistency
     line: 383
     anchor: >-
       Ornith は 64K、Qwen3.6 は 128K を通常運用の基準とし、Ornith は必要な場合に 128K 以上への拡張を検討する。拡張する場合は、モデル設定の Max Context Window、生成の既定値の
       Global Context Window Cap、opencode の `limit.context` を合わせて上げる。
-    quote: 通常運用の基準とし
+    quote: Ornith は 64K、Qwen3.6 は 128K を通常運用の基準とし
     message: >-
       冒頭は oMLX を試行だけに使い member も無効とするが、「通常運用の基準」「通常運用では」「普段は 2
       並列とする」という表現が残り、現在も日常的に運用しているように読める。「試行の基準」など、試行の位置づけに合う語へそろえる必要がある。
@@ -297,17 +315,17 @@ findings:
       並列とする」という表現が残り、現在も日常的に運用しているように読める。「試行の基準」など、試行の位置づけに合う語へそろえる必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-ops-release-readiness
     line: 391
     anchor: "## 9. 確認状況"
-    quote: "## 9. 確認状況"
+    quote: 確認状況
     message: 確認済みと未確認の事項は一覧にまとまったため軽微とするが、oMLX と採用モデルのライセンスを確認したかどうかが一覧にない。ready 化の前に残る確認事項として、確認の状況を加える必要がある。
     message_ja: 確認済みと未確認の事項は一覧にまとまったため軽微とするが、oMLX と採用モデルのライセンスを確認したかどうかが一覧にない。ready 化の前に残る確認事項として、確認の状況を加える必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-ops-operability
     line: 137
@@ -315,7 +333,7 @@ findings:
       Qwen3.6 では、grade の計測中（2026-10-06〜07）に Memory guard が prefill を繰り返し拒否し、oMLX を再起動しても数回で再発した。拒否時の見積もりは使用中の
       19.5〜20.5GB に KV と計算領域の 27〜32GB を足した値で、実際の上限は 41.8〜44.7GB の間で変動した。Ornith
       では起きていない。出力の上限が大きいことが関係する可能性があるが、原因は確かめていない。
-    quote: Memory guard が prefill を繰り返し拒否し
+    quote: Memory guard が prefill を繰り返し拒否し、oMLX を再起動しても数回で再発した
     message: >-
       Qwen3.6 で Memory guard の拒否が再発した事実は記録されているが、発生時に取る対処がない。設定表にある prefill の方式の切り替えを試したかどうかも分からない。方式の切り替え、出力の上限や
       context の引き下げ、Ornith への切り替えなどから試す順を、未検証ならその旨とともに示す必要がある。
@@ -326,7 +344,7 @@ findings:
       type: document
 previous_findings:
   shown: 14
-  restated: 12
+  restated: 14
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -337,7 +355,7 @@ size_metrics:
   sample: specdojo:tsd-sample
   sample_characters: 12687
   sample_ratio: 1.04
-  previous_characters: 13089
-  growth_ratio: 1.01
+  previous_characters: 13169
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

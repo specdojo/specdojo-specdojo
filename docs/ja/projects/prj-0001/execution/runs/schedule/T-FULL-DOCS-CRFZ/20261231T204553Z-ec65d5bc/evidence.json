@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "task_id": "T-FULL-DOCS-CRFZ",
+  "run_id": "T-FULL-DOCS-CRFZ-20261231T204553Z-ec65d5bc",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-31T20:47:08.299Z",
+    "completed_at": "2026-12-31T20:51:01.688Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/product/010-business-specs/030-business-model/bes-routine-due.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ""
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check \"$SPECDOJO_REPO_CLI/docs/ja/product/010-business-specs/030-business-model/bes-routine-due.md\"",
+      "status": "passed",
+      "summary": "最終の編集後に整形の確認が通った"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo exec validate --project prj-0001",
+      "status": "passed",
+      "summary": "終了コード 0。`schedule` の track の差分と、run の `evidence.json` 未作成の警告が出た"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files",
+      "started_at": "2026-12-31T20:51:02.452Z",
+      "duration_ms": 19254,
+      "gate_wait_ms": 10
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 1 ファイル、警告 0 件",
+      "started_at": "2026-12-31T20:51:02.457Z",
+      "duration_ms": 19254,
+      "gate_wait_ms": 10,
+      "content_fingerprint": "1de29ab76561cead1b47c1c67bb8615f96d1c2585616687c994e816870624912"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files",
+      "started_at": "2026-12-31T20:51:02.463Z",
+      "duration_ms": 19254,
+      "gate_wait_ms": 10
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: bes-routine-due\n  type: requirement\n  status: draft\n  rulebook: specdojo:bes-rulebook\n  based_on:\n    - bes-index\n    - cdfd-routine\n    - stsd-routine-run\n  supersedes: []\n---\n\n# 業務イベント: 定期実行の期限到来\n\n定期実行定義に定めた時期が来たという事実を定義する。予定時刻、定時の起動、期限到来の判定、実行の開始を混同すると、同じ回を二重に数えたり、取りこぼした回を「発生した」と扱ったりする。対象は、経過時間（interval）または暦上の予定時刻（cron）を持つ定期実行定義の一括判定である。「発生条件」の場面から発生有無と回数を決められ、「事実データ」から実行の記録と対応付けられれば、本書を利\n… output omitted …\n認例\n\ncron の実行機会は、定期実行定義 ID と予定時刻で対応付ける。\n\n| 場面 | 確認する事実 |\n| - | - |\n| 一つの定義で 9 時と 10 時の回が同じ判定で選ばれる | 定義 ID が同じで予定時刻が異なる 2 件となる |\n| 9 時の回が busy でスキップし、次の起動で流し直す | 履歴は 2 件になるが、予定時刻が同じため期限到来は 1 回と数える |\n| 二つの定義が同じ 9 時に期限を迎える | 定義 ID で区別し、2 回と数える |\n\n*UNDECIDED*: interval の実行機会は、流し直すたびに予定時刻（判定時刻）が変わるため、定義 ID と予定時刻では同じ回と対応付けられない。端末間の取り合いで開始せず、次の判定で取り直す場合も同じである。当面は、busy のスキップの流し直し待ちの間の試行と、取り合いで開始できなかった後の取り直しを、同じ 1 回と数える。履歴だけから回数を検証する必要がある場合に、実行機会の識別情報を追加するかを PM が判断する。追加するときは、本章の項目と「発生条件」の場面を見直す。",
+      "started_at": "2026-12-31T20:51:02.468Z",
+      "duration_ms": 19253,
+      "gate_wait_ms": 10,
+      "content_fingerprint": "1de29ab76561cead1b47c1c67bb8615f96d1c2585616687c994e816870624912"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1168 file(s), 206 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 5 passed, 0 error, 0 未検査\n  flowchart: 157 passed, 0 error, 0 未検査\n  graph: 13 passed, 0 error, 0 未検査\n  sequenceDiagram: 6 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "started_at": "2026-12-31T20:51:02.475Z",
+      "duration_ms": 19252,
+      "gate_wait_ms": 10,
+      "content_fingerprint": "1de29ab76561cead1b47c1c67bb8615f96d1c2585616687c994e816870624912"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1168 file(s), 78 diagram(s), 78 passed, 0 error",
+      "started_at": "2026-12-31T20:51:02.481Z",
+      "duration_ms": 19251,
+      "gate_wait_ms": 10,
+      "content_fingerprint": "1de29ab76561cead1b47c1c67bb8615f96d1c2585616687c994e816870624912"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.23.3 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.23.3 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "started_at": "2026-12-31T20:51:21.739Z",
+      "duration_ms": 1863,
+      "gate_wait_ms": 10,
+      "content_fingerprint": "1de29ab76561cead1b47c1c67bb8615f96d1c2585616687c994e816870624912"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "`cli:docs/ja/product/010-business-specs/030-business-model/bes-routine-due.md` を下書きした（`status: draft`）。期限到来の単位、発生時点、発生条件、cron/interval の基準、取りこぼし・busy・lease の数え方、事実データと相関の確認例を、CDFD・STSD・BPS・`src/routine` の実装を根拠に記述した。",
+  "completion_status": "complete",
+  "handoff": [
+    "進め方と型の適用: `bes-rulebook`、`bes-recipe`、`bes-sample`、`bes-template` を適用した。外部調査と新しい提案値はない。`_CONTEXT_` の指示は成果物になかった。",
+    "根拠: `bes-index`、`cdfd-routine`、`stsd-routine-run`、`bdd-routine-definition`、`bps-routine-required`、`bps-routine-register-schedule-cycle`、`cli:src/routine/definition.ts`、`cli:src/routine/routine.ts`、`cli:src/routine/sync.ts`。テストは実行していない。",
+    "PO の承認待ち（`_ASSUMPTION_`）: 発生時点は予定時刻ではなく、lock 取得後の実行機会の判定で初めて期限到来として選ばれた時点とした。",
+    "PM の判断待ち（`_UNDECIDED_`）: interval の実行機会は、busy の流し直しや lease の取り直しで予定時刻が変わり、履歴だけでは同じ回と対応付けられない。実行機会の識別情報を追加するかを決める。",
+    "CDFD の未決事項を引き継ぎ（`_UNDECIDED_`）: 定時の起動元が外部スケジューラか Orchestrator か。",
+    "`bes-index` の後続改訂（対象外のため未編集）: 「個別仕様への詳細化」と「未決事項」の `bes-routine-due` の記述に、作成した本書へのリンクと状況を反映する。`bps-routine-register-schedule-cycle` の `depends_on` の改訂も同じ未決事項に残っている。",
+    "型の気づき: `specdojo:bes-rulebook`（「ファイル命名・ID規則」と「本文要件」の導入）と `specdojo:bes-template`（導入）は、BES が業務イベント一覧の行に対応することを前提にしている。本件のように一覧が意図して対象外にしたプロセス領域内部の出来事では、書き方が定まらない。直し方の案: 一覧に対応行がない場合は、対象外とする理由と、混同しやすい一覧の行を導入に書くことを認める。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-FULL-DOCS-CRFZ/20261231T204553Z-ec65d5bc/executor.log",
+      "bytes": 3745,
+      "truncated": false
+    }
+  ]
+}

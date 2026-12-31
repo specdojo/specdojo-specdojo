@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0005:pjr-s42f-research-docs-ja
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0005:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: PM
   registered_at: "2026-12-31T02:14:27Z"
   due_on: null
+  completed_at: "2026-12-31T07:35:59Z"
+  conclusion: research の文書 13 件を docs/ja の下へ移し、main で公開した
   commit_type: docs
 ---
 

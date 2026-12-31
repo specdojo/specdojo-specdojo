@@ -6,8 +6,8 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 86
-graded_at: "2026-12-31T17:44:10.453Z"
-graded_by: sonnet-review-executor
+graded_at: "2026-12-31T19:26:41.973Z"
+graded_by: opus-review-executor
 content_hash: bbb14b80598cc500ff97aebcc4bc3e9ddb1754e35de909e3d8a1fc8734102402
 source_hashes:
   catalog-entry: 8f27dfb5dae2c21713e99e1ed92daf5ee2260d421b8abce7b6b865532f26483c
@@ -19,7 +19,7 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 78f7ecb0949ba6d32f6f4e57168e91c2ce3e823c76c34d01a88a647ace585e95
-  schedule: dcd31fb1958355356d1c07f3fd20f68657bbaf8be24617d76bb94292aa9dc9ef
+  schedule: 5f0f6500c59923d1dd525011019328ce0353444138dfb579b9f6d7c29aedc176
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
@@ -125,7 +125,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 2
-  minor: 12
+  minor: 14
   note: 0
 findings:
   - id: F001
@@ -143,6 +143,23 @@ findings:
     cause:
       type: document
   - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 91
+    anchor: >-
+      | 計画トラック - マイルストーン     | 親子     | `0..1` 対 `0..*` | トラック内の節目を構成する |
+      トラックの計画には、その中の節目を任意で置ける（`docs/specdojo/schemas/v1/sch-track.schema.yaml` の
+      `milestones`）。プロジェクトのマイルストーン計画に集める節目は、戦略から生成したものも含めてトラックの構成に含めないため、トラック側は0件または1件とする。 |
+    quote: プロジェクトのマイルストーン計画に集める節目は
+    message: >-
+      「プロジェクトのマイルストーン計画」に節目を集めると書いていますが、この計画は図のクラスにも対象外にもありません。`bdd-schedule-track` は `project_id`
+      で識別する独立のエンティティとしているため、クラスと節目への関連を加えるか、図に置かない理由を示してください。
+    message_ja: >-
+      「プロジェクトのマイルストーン計画」に節目を集めると書いていますが、この計画は図のクラスにも対象外にもありません。`bdd-schedule-track` は `project_id`
+      で識別する独立のエンティティとしているため、クラスと節目への関連を加えるか、図に置かない理由を示してください。
+    cause:
+      type: document
+  - id: F003
     severity: major
     rule: vp-arc-cross-document-consistency
     line: 116
@@ -158,7 +175,7 @@ findings:
       に直して照合し、「未解決事項」の5辞書の記述と `based_on` も見直してください。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: major
     rule: vp-arc-cross-document-consistency
     line: 120
@@ -176,7 +193,7 @@ findings:
       に直して照合し、「未解決事項」の記述と `based_on` も見直してください。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 82
@@ -184,12 +201,31 @@ findings:
       | プロジェクト構成 - 担当ロール     | 参照     | `1` 対 `0..*`    | 作業責務を定める           | ロールは project
       ごとの責務として定義する。初期設定中は未定義でよいが、タスクの担当を確定する前に必要なロールを定義する。                                                                                                                                     
       |
-    quote: タスクの担当を確定する前に必要なロールを定義する。
+    quote: タスクの担当を確定する前に必要なロールを定義する
     message: "`bdd-operations-config` は標準の8ロールを定義ファイルがなくても使えるとしていますが、本書は担当確定の前にロールの定義が必要とだけ読めます。標準ロールの扱いを辞書に合わせてください。"
     message_ja: "`bdd-operations-config` は標準の8ロールを定義ファイルがなくても使えるとしていますが、本書は担当確定の前にロールの定義が必要とだけ読めます。標準ロールの扱いを辞書に合わせてください。"
     cause:
       type: document
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 129
+    anchor: >-
+      | 実装エビデンスの調査範囲 | `src/catalog/catalog.ts` では project ごとのカタログ解決、カタログ群の読込と検証の呼出しを確認した。`src/exec/strategy.ts` では、戦略を
+      track ごとに読み、`local_id` から担当ロール（`owner_rules`）とフェーズの情報を解決することを確認した。`src/schedule/build.ts` では、戦略が選ぶカタログと `local_id`
+      の存在・重複、担当の規則の網羅を検査してトラックのタスクと節目を作ることを、`src/register/epic.ts` では、epic が track を一つ指定し、同じ project
+      内で重複できないことを確認した。関連の多重度と食い違いはない。`src/exec/exec.ts` は再公開のみで根拠にしない。先行依存の循環の検査と、登録項目の起票元の解決は未照合である。 |
+      未照合の範囲の実装を調査入力へ追加し、照合する。未確認を実装との一致または乖離と判定しない。 |
+    quote: 先行依存の循環の検査と、登録項目の起票元の解決は未照合である
+    message: >-
+      本書は先行依存の循環の検査をまとめて未照合としていますが、`bdd-schedule-track`
+      の計画タスクは「欠けた先行依存と循環は計画の検証でエラーになる」と定義しています。計画要素の分はこの辞書と照合し、未照合の範囲を残る登録項目の分などに絞ってください。
+    message_ja: >-
+      本書は先行依存の循環の検査をまとめて未照合としていますが、`bdd-schedule-track`
+      の計画タスクは「欠けた先行依存と循環は計画の検証でエラーになる」と定義しています。計画要素の分はこの辞書と照合し、未照合の範囲を残る登録項目の分などに絞ってください。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 129
@@ -199,22 +235,22 @@ findings:
       の存在・重複、担当の規則の網羅を検査してトラックのタスクと節目を作ることを、`src/register/epic.ts` では、epic が track を一つ指定し、同じ project
       内で重複できないことを確認した。関連の多重度と食い違いはない。`src/exec/exec.ts` は再公開のみで根拠にしない。先行依存の循環の検査と、登録項目の起票元の解決は未照合である。 |
       未照合の範囲の実装を調査入力へ追加し、照合する。未確認を実装との一致または乖離と判定しない。 |
-    quote: "`src/catalog/catalog.ts` では project ごとのカタログ解決"
+    quote: カタログ群の読込と検証の呼出しを確認した
     message: 確認したファイルごとの調査の経過を列挙しています。確認できた結論と未照合の範囲（循環の検査、起票元の解決）だけに縮めてください。
     message_ja: 確認したファイルごとの調査の経過を列挙しています。確認できた結論と未照合の範囲（循環の検査、起票元の解決）だけに縮めてください。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 111
     anchor: 主キーの対応名と識別範囲を示す。タスクの ID が導出値でも業務上の識別単位は維持する。未作成辞書との対応は既存の識別単位に基づく `_ASSUMPTION_` とし、辞書の物理名・属性定義は未照合である。
-    quote: 未作成辞書との対応は既存の識別単位に基づく `_ASSUMPTION_` とし
+    quote: 未作成辞書との対応は既存の識別単位に基づく
     message: 未作成辞書との対応が未照合である旨の `_ASSUMPTION_` を、「未解決事項」でも言い直しています。片方を参照に置き換えてください。
     message_ja: 未作成辞書との対応が未照合である旨の `_ASSUMPTION_` を、「未解決事項」でも言い直しています。片方を参照に置き換えてください。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 81
@@ -222,12 +258,12 @@ findings:
       | プロジェクト構成 - 成果物カタログ | 参照     | `1` 対 `0..*`    | 管理対象を定める           | 各カタログの管理主体は一つの
       project。立上げ時は未定義でよく、対象領域の追加や物理分割により複数になる。構成から参照を外してもカタログ自体の廃棄判断とは分ける。                                                                                              
       |
-    quote: 構成から参照を外してもカタログ自体の廃棄判断とは分ける。
+    quote: 構成から参照を外してもカタログ自体の廃棄判断とは分ける
     message: 親子や参照を外しても物理削除や廃棄を意味しないという趣旨は、表の前の説明にあります。各行（カタログ、登録項目など）での言い直しはまとめてください。
     message_ja: 親子や参照を外しても物理削除や廃棄を意味しないという趣旨は、表の前の説明にあります。各行（カタログ、登録項目など）での言い直しはまとめてください。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -238,7 +274,7 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:ccd-sample）の 1.95 倍（5,872 字、sample は 3,006 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-dev-change-impact
     line: 128
@@ -246,12 +282,12 @@ findings:
       | 未作成辞書との対応       | `_ASSUMPTION_`
       第4章の5辞書との主キーの対応名・識別範囲・関連は未照合であり、図は既存の識別単位と多重度を維持する。登録項目・エピックの主キーと役割分担は作成済みの登録項目辞書に照合した。                                                                                                                                                                                                                                                                                                                                                                                                                                              
       | 辞書が作成された時点で名称・識別範囲・関連との対応を照合する。属性詳細の確定は辞書で行う。   |
-    quote: 辞書が作成された時点で名称・識別範囲・関連との対応を照合する。
+    quote: 辞書が作成された時点で名称・識別範囲・関連との対応を照合する
     message: 解消条件に、直す箇所（図、「関連定義と多重度の根拠」、「参照業務データ辞書」の該当行、`based_on`）がありません。追記してください。
     message_ja: 解消条件に、直す箇所（図、「関連定義と多重度の根拠」、「参照業務データ辞書」の該当行、`based_on`）がありません。追記してください。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-done-criteria
     line: 66
@@ -261,17 +297,17 @@ findings:
     message_ja: 完了条件「エンティティ関係・属性が業務観点で正確に表現されていること」に対し、マイルストーンの担当ロールの関連が欠けています。補うか、対象外の理由を示してください。
     cause:
       type: document
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 11
     anchor: "- 本図は立上げ・計画途中の未展開状態も含む。図の主キーは業務上の識別単位であり、主キー以外の属性は第4章の辞書に委ねる。"
-    quote: 主キー以外の属性は第4章の辞書に委ねる。
+    quote: 主キー以外の属性は第4章の辞書に委ねる
     message: 章を「第4章」と番号で参照しています。章タイトル「参照業務データ辞書」に置き換えてください。同じ表記はほかの箇所（計画要素の補足、整合性確認、未解決事項）にもあります。
     message_ja: 章を「第4章」と番号で参照しています。章タイトル「参照業務データ辞書」に置き換えてください。同じ表記はほかの箇所（計画要素の補足、整合性確認、未解決事項）にもあります。
     cause:
       type: document
-  - id: F012
+  - id: F014
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 115
@@ -288,7 +324,7 @@ findings:
       の修飾を外してそろえてください。
     cause:
       type: document
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-ux-readability
     line: 129
@@ -298,12 +334,12 @@ findings:
       の存在・重複、担当の規則の網羅を検査してトラックのタスクと節目を作ることを、`src/register/epic.ts` では、epic が track を一つ指定し、同じ project
       内で重複できないことを確認した。関連の多重度と食い違いはない。`src/exec/exec.ts` は再公開のみで根拠にしない。先行依存の循環の検査と、登録項目の起票元の解決は未照合である。 |
       未照合の範囲の実装を調査入力へ追加し、照合する。未確認を実装との一致または乖離と判定しない。 |
-    quote: "`src/exec/exec.ts` は再公開のみで根拠にしない。"
+    quote: "`src/exec/exec.ts` は再公開のみで根拠にしない"
     message: 一つのセルに、確認済みの事実、根拠にしないファイル、未照合の範囲が混在しています。未照合の論点を先に示し、確認済みの内容は分けて簡潔にしてください。
     message_ja: 一つのセルに、確認済みの事実、根拠にしないファイル、未照合の範囲が混在しています。未照合の論点を先に示し、確認済みの内容は分けて簡潔にしてください。
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-ux-language-consistency
     line: 97
@@ -317,8 +353,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 11
+  shown: 13
+  restated: 13
   dropped: 0
 done_criteria:
   satisfied: 4

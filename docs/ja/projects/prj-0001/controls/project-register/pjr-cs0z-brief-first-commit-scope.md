@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cs0z-brief-first-commit-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-31T09:47:09Z"
+  completed_at: "2026-12-31T11:10:08Z"
+  conclusion: 導入の直後の案内を、設定だけを main に置き project の文書を入れない手順にそろえた
   derived_from:
     - PJR-T9Q7
 ---
@@ -64,6 +66,11 @@ init の直後に orchestrator brief が config init を案内し、続く git a
 - 導入の skill（`cli:templates/agent-skills/specdojo-onboarding/SKILL.md`）は、段階 0 で `config init` を、段階 1 で `main` の最初の commit に `git add .` を案内したままで、`brief` と食い違う。`.agents/` と `.claude/` に写しがあり、保護された設定と一緒に直す必要があるため変えていない。段階 0 は「`brief` の `next` のコマンドに `--dry-run` を付けて差分を示す」、段階 1 は「`brief` が示す commit のコマンドを使う」に改める案とする。
 - `project add` は人の名簿とロール定義を作らない（`project prepare` が作る）。統括を宣言していない設定の `brief` は `project prepare` を案内しないため、名簿の無いまま段階 2 へ進む。`brief` で案内するかを決める必要がある。
 - `cli:docs/ja/product/010-business-specs/030-business-model/bps-init-required.md` は、最初の project を `config init --project` で作る流れだけを書いている。上の 2 件の扱いが決まった後に合わせる。
+
+### 5.4. 統合の後の確かめ（2026-12-31）
+
+- 対話の `init` の直後に `project add` が案内され、その後の `git add .` で project の文書が `main` に 0 件であることを、一時フォルダで確かめた。
+- 残課題の 1 件目（導入の skill）は PJR-SQMZ で反映した。2 件目は、skill の段階 1 が `project prepare` を案内するため、対話では名簿が作られる。3 件目の BPS の更新は、別の項目で扱う。
 
 ## 6. 関連ドキュメント
 

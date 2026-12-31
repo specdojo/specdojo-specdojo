@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-sqmz-onboarding-coordinator-flow
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T07:35:00Z"
+  completed_at: "2026-12-31T11:10:36Z"
+  conclusion: 統括あり・なしの導入を skill・brief・ガイドに入れ、2 通りを最初の起票まで通して確かめた
   derived_from:
     - PJR-T9Q7
   depends_on:
@@ -65,8 +67,8 @@ specdojo:
 | 3   | `init`・`project add`・`config scaffold --coordinator` の次の手順を直す   | DEV  | done | -                                                            |
 | 4   | ガイド・標準・リファレンス・README を日本語版と英語版で直す               | DEV  | done | -                                                            |
 | 5   | onboarding の skill と、本文の「プロジェクトの解決順序」の文案を書く      | DEV  | done | -                                                            |
-| 6   | 文案を skill とオーケストレーター本文に反映する                           | DEV  | open | 保護された設定のため executor は変えない。利用者の承認が要る |
-| 7   | 2 通りの導入を通しで流して確かめる                                        | DEV  | open | 統合の後にオーケストレーターが行う（PJR-T9Q7 の作業 6）      |
+| 6   | 文案を skill とオーケストレーター本文に反映する                           | DEV  | done | 保護された設定のため executor は変えない。利用者の承認が要る |
+| 7   | 2 通りの導入を通しで流して確かめる                                        | DEV  | done | 統合の後にオーケストレーターが行う（PJR-T9Q7 の作業 6）      |
 
 ## 5. 対応結果
 
@@ -211,6 +213,13 @@ project の設定は `main` の `.specdojo/specdojo.config.json` 1 つに置き�
 
 - 「onboarding の skill の文案」と「オーケストレーター本文の文案」の承認と反映。反映するまで、skill は今の手順（`config init` と、統合ブランチへの設定の commit）を案内し、ガイドと食い違う。
 - 統合の後に、2 通りの導入を通しで流す確かめ。
+
+### 5.7. 統合の後の確かめ（2026-12-31）
+
+- indie の承認を得て、skill と本文の文案を反映し、`specdojo-cli` の手元の `develop` に取り込んだ（`8d700d5b`）。Claude Code 用の入口の説明文も同じ文にそろえた。
+- 一時フォルダで、同期を使わない設定の 2 通りの導入を、対話の `init` から最初の起票まで通した。統括なしでは統括のファイルも案内も出ない。統括ありでは、`brief` が残りを数え、途中で止めても再開でき、`coordinator collect` が全 project を読めた。
+- 通しで見つけた、`main` に project の文書が入る案内は PJR-CS0Z で直した。
+- 全件のテストは、文書の検査の部品を入れ忘れた 3 件を除いて合格し、その 3 件も部品を入れた後に合格した。
 
 ## 6. 関連ドキュメント
 

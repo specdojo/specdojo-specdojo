@@ -24,6 +24,7 @@ todo を起票しても、agent の名簿と exec-defaults.yaml が無いこと�
 - 提案 2: orchestrator brief は、sync が有効な project では、登録簿の専用ブランチの項目も数えて段階を判定する
 - 確かめたこと（2026-12-31、0.23.2）: sync が有効な project で 10 件を超える項目を起票しても、register branch-merge の前は brief が段階 2（register is empty）を返した。取り込んだ後は段階 3 になった。段階 2 の間は、missing-exec-settings の注意が後回しになる
 - init の質問を 3 つに絞った決定（PJR-EVNR）は変えずに、気づく機会を足す提案である
+- 仕分け（2026-12-31、specdojo-orchestrator）: 優先度の案は medium（今は medium）。理由: 0.24.0 で扱う案。提案 1 は PJR-CFMZ で新しいリポジトリでは解消する。提案 2 の段階の判定は未対応
 
 ## 3. 影響評価
 

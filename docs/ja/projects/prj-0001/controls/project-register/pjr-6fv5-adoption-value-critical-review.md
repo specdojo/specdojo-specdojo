@@ -22,8 +22,8 @@ specdojo:
 
 調査は Fable（`fable-executor`）が [[prj-0001:pjr-yze4-adoption-value-critical-research]] で行った。調べた日は 2026-12-26。本文は、2026-12-31 に公開のリポジトリ `specdojo-research` へ移した。
 
-- 評価の本文と出典（`S1` などの番号）: <https://github.com/specdojo/specdojo-research/blob/main/docs/adoption/value-review-2026-12.md>
-- Claude のプロジェクト機能との比較（2026-12-27 の追記）: <https://github.com/specdojo/specdojo-research/blob/main/docs/adoption/claude-projects-2026-12.md>
+- 評価の本文と出典（`S1` などの番号）: <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/adoption/value-review-2026-12.md>
+- Claude のプロジェクト機能との比較（2026-12-27 の追記）: <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/adoption/claude-projects-2026-12.md>
 - 移す前の全文: <https://github.com/specdojo/specdojo-specdojo/blob/a2f102164/docs/ja/projects/prj-0001/controls/project-register/pjr-6fv5-adoption-value-critical-review.md>
 
 ### 1.1. 結論

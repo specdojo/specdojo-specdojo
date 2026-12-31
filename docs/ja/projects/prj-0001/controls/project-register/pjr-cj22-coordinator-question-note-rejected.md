@@ -40,12 +40,12 @@ specdojo:
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+次を満たしたら完了とする。
+
+- 統括の project で、`coordinator-orchestrator` が `question` と `note` を起票できる。close・reject・defer と計画の承認は、今までどおり拒否する。
+- 統括の設計ガイドの「予約名 `coordinator-orchestrator` の扱い」の表が、日英とも実装と合っている。
+- skill の本文が、設定に無い `daily_issues` と `max_derivation_depth` を、設定のキーのように書いていない。
+- 許す種類と許さない操作の、両方の単体テストがある。
 
 ## 5. 対応結果
 

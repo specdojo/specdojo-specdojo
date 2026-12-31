@@ -90,6 +90,8 @@ C の例:
 - Mac の VS Code で、「Attach to Running Container」とフォルダを開く方法の両方を indie が確かめる。
 - このリポジトリ自身の `.devcontainer/` は相対パスのままである。保護された設定で、今回の対象（配布の雛形）の外のため変更していない。
 
+オーケストレーターの確かめ（2026-12-31）: 1 回目の実行は、足したテストの git の起動に `gitEnvironment()` が無く、親の検証の単体テスト 1 件で止まった。直して再開し、すべて通った。`hotfix/0.23.3` に取り込んだ。Mac の VS Code での確かめだけが残るため、`review` のままとする。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]]

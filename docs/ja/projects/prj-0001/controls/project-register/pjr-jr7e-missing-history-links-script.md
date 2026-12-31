@@ -40,12 +40,11 @@ specdojo:
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+次を満たしたら完了とする。
+
+- `specdojo-specdojo` で `npm run validate:history-links` が動く、または `.github/instructions/markdown.instructions.md` の案内が、このリポジトリで動くコマンドになっている。
+- 直しは `main` から切ったブランチで行い、差分を indie が承認し、Pull Request で取り込んである。各 project の `develop` にも入っている。
+- 個票を変えた項目の `exec run --register` が、この検査を理由に止まらない。
 
 ## 5. 対応結果
 

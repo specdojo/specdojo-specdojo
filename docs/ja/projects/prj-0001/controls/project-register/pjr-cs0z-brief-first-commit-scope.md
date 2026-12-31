@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cs0z-brief-first-commit-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-31T09:47:09Z"
+  completed_at: "2026-12-31T11:10:08Z"
+  conclusion: 導入の直後の案内を、設定だけを main に置き project の文書を入れない手順にそろえた
   derived_from:
     - PJR-T9Q7
 ---

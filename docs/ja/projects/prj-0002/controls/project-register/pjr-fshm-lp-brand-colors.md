@@ -27,8 +27,8 @@ specdojo:
 - 朱は「決定」を表す色とし、欠けていることや注意には使わない。今の LP のエラーの色 #b3261e は朱とよく似ているため、見分け方を決める必要がある。
 - 配色の実装の例は、specdojo-presentations の theme/styles/index.css にある（2026-12-31 時点では手元の develop だけにあり、未送信）。
 - マスコットは後から変わる可能性がある。配色だけで成り立つ見た目にする。
-
 - indie の判断（2026-12-31）: 運用メモでは `specdojo-assets` の変更を prj-0002 の範囲の外としているが、この項目に限って例外とし、`BRAND.md` の配色の記述だけを prj-0002 で変える。マスコットの制作（PJR-PEVV・PJR-FSMC）は含めない
+- 仕分け（2026-12-31、specdojo-orchestrator）: 優先度の案は medium（今は medium）。理由: PJR-26GH の後に prj-0002 で扱う（indie が承認、2026-12-31）
 
 ## 3. 完了条件
 

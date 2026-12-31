@@ -58,11 +58,13 @@ scope:
         - bdd-deliverable
         - bdd-derived-view
         - bdd-report-record
+        - bdd-exec-event
     - id: prj-0001:dct-data-model-ccd
       path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-ccd.yaml
       local_ids:
         - ccd-task-execution
         - ccd-sharing
+        - ccd-project-planning
     - id: prj-0001:dct-data-model-cdt
       path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-cdt.yaml
       local_ids:
@@ -124,6 +126,7 @@ scope:
         - sac-performance
         - sac-operations
         - sac-usability
+        - sac-security-safety
     - id: prj-0001:dct-system-design
       path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-system-design.yaml
       local_ids:
@@ -152,11 +155,29 @@ scope:
       path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-cdsd.yaml
       local_ids:
         - cdsd-sharing
+        - cdsd-planning
     - id: prj-0001:dct-business-model-bps
       path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml
       local_ids:
         - bps-init-optional
         - bps-init-required
+    - id: prj-0001:dct-data-model-stsd
+      path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-stsd.yaml
+      local_ids:
+        - stsd-register-entry
+    - id: prj-0001:dct-system-functions
+      path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-system-functions.yaml
+      local_ids:
+        - sf-execution-guard
+    - id: prj-0001:dct-glossary
+      path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-glossary.yaml
+      local_ids:
+        - gl-execution
+    - id: prj-0001:dct-external-interface-specs
+      path: /docs/ja/projects/prj-0001/010-deliverables-catalog/dct-external-interface-specs.yaml
+      local_ids:
+        - ifx-cmd-git-cli
+        - ifx-index
   include_kinds:
     - work
     - control
@@ -255,6 +276,15 @@ approach_rules:
       - sysd-opencode-agent-settings
       - bac-task-completion
       - sysd-orchestrator-agent-settings
+      - bdd-exec-event
+      - ccd-project-planning
+      - cdsd-planning
+      - stsd-register-entry
+      - sf-execution-guard
+      - gl-execution
+      - ifx-cmd-git-cli
+      - ifx-index
+      - sac-security-safety
     intent: author-deliverable
 phase_sets:
   draft-pass:
@@ -274,7 +304,8 @@ phase_sets:
       description:
         "型と先行・隣接する成果物、実装、プロジェクト文書を読み、成果物カタログの done_criteria を満たす下書きを作る。事実は実装・設定・既存の文書・登録簿から取り、出どころをたどれるように書く。根拠の無い値・期日・人・合意を作らない。決まっていないことは
         _UNDECIDED_ か _ASSUMPTION_ で示し、誰が決めるかを書く。同じ内容の正本が別にあるときは、写さずに参照する。sample と同じ程度の厚さにし、量を増やさない。まだ無い成果物への参照は、カタログにある
-        ID だけを使う。Markdown の検査で止まらないよう、コードスパンの端に空白を置かず、素の URL は山括弧で囲む。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+        ID だけを使う。Markdown の検査で止まらないよう、コードスパンの端に空白を置かず、素の URL は山括弧で囲む。確かめは許されたコマンドだけで行い、流せなかった自作の確認は validations
+        に not_run で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
         の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。"
   fix-pass:
     - id: fix
@@ -293,7 +324,8 @@ phase_sets:
       description:
         "採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
         は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は
-        1 か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+        1 か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+        validations に not_run で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
         の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。"
   finalize-pass:
     - id: finalize
@@ -596,6 +628,11 @@ owner_rules:
       - cdsd-sharing
       - bps-init-required
       - bac-task-completion
+      - ccd-project-planning
+      - cdsd-planning
+      - sf-execution-guard
+      - gl-execution
+      - ifx-index
     owner: BA
     phase_sets:
       - phase_set: fix-pass
@@ -606,6 +643,8 @@ owner_rules:
           reporter: sonnet-reporter
   - local_ids:
       - bps-init-optional
+      - bdd-exec-event
+      - ifx-cmd-git-cli
     owner: BA
     phase_sets:
       - phase_set: fix-pass
@@ -650,3 +689,23 @@ owner_rules:
         agent:
           executor: sol-executor
           reporter: luna-reporter
+  - local_ids:
+      - stsd-register-entry
+    owner: BA
+    phase_sets:
+      - phase_set: fix-pass
+    phase_overrides:
+      - phase: fix
+        agent:
+          executor: carbon-executor
+          reporter: sonnet-reporter
+  - local_ids:
+      - sac-security-safety
+    owner: QE
+    phase_sets:
+      - phase_set: fix-pass
+    phase_overrides:
+      - phase: fix
+        agent:
+          executor: sonnet-executor
+          reporter: sonnet-reporter

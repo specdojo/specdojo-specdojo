@@ -23,6 +23,7 @@ specdojo:
 - 再現（2026-12-31、0.23.3、Linux）: README の手順どおりに landing-page へ FAQ を加える run を成功させ、git -C ../landing-page log -1 --stat を流すと、merge の commit の題名だけが出て、ファイルの一覧は出ない
 - 直し方の案: git -C ../landing-page diff --stat HEAD~1 なら、同じ状態で index.html と style.css の 2 つが表示された
 - 同じコマンドがある所: cli の README.md・README.ja.md（どちらも 85 行目）、docs/ja と docs/en の quick-start-guide.md（698 行目・700 行目）
+- 仕分け（2026-12-31、specdojo-orchestrator）: 優先度の案は high（今は medium）。理由: 再現した。0.23.4 で直した（--first-parent を付ける）
 
 ## 3. 影響範囲
 

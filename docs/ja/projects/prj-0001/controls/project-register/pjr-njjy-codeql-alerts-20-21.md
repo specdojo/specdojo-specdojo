@@ -48,7 +48,7 @@ specdojo:
 
 ### 5.1. #21 の修正
 
-`cli:src/test-docs/cbt/report-markdown.ts` の `code()` を修正した。[GFM の表（例 200）](https://github.github.com/gfm/#example-200)ではコード内の `|` も逃がす。一方、[インラインコード（例 348）](https://github.github.com/gfm/#example-348)ではバックスラッシュ自体は文字として残る。一律の二重化では表示値が変わり、従来の `|` だけの置換では直前のバックスラッシュが奇数個のとき列が割れる（remark-gfm で確認）。
+`cli:src/test-docs/cbt/report-markdown.ts` の `code()` を修正した。GFM の表（例 200、<https://github.github.com/gfm/#example-200>）ではコード内の `|` も逃がす。一方、インラインコード（例 348、<https://github.github.com/gfm/#example-348>）ではバックスラッシュ自体は文字として残る。一律の二重化では表示値が変わり、従来の `|` だけの置換では直前のバックスラッシュが奇数個のとき列が割れる（remark-gfm で確認）。
 
 バックスラッシュ直後に `|` がある値は、全内容を数値文字参照にした `<code>` で出力する。表の区切りと Markdown の記号として解釈されず、元の文字が表示される。その他は従来のコード区間と可変長のバッククォートを維持する。空白の一行化は既存仕様のままとした。
 

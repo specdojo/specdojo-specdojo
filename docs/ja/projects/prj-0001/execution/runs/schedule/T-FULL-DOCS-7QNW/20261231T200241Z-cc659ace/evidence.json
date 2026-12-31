@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "task_id": "T-FULL-DOCS-7QNW",
+  "run_id": "T-FULL-DOCS-7QNW-20261231T200241Z-cc659ace",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-31T20:03:56.607Z",
+    "completed_at": "2026-12-31T20:10:06.333Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/product/060-non-functional-requirements/nfr-security-safety.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "[cli]\n.../nfr-security-safety.md                         | 256 ++++++++++-----------\n 1 file changed, 127 insertions(+), 129 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write ../cli/docs/ja/product/060-non-functional-requirements/nfr-security-safety.md",
+      "status": "passed",
+      "summary": "対象の Markdown を整形した。エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint ../cli/docs/ja/product/060-non-functional-requirements/nfr-security-safety.md",
+      "status": "passed",
+      "summary": "指摘 0 件"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "not_applicable",
+      "summary": "実行していない",
+      "reason": "変更は cli リポジトリの docs/ja/product の下だけで、docs/ja/projects の下の成果物を変更していないため"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "実行していない",
+      "reason": "履歴蓄積ファイル（個票・plan・result）を変更していないため"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files",
+      "started_at": "2026-12-31T20:10:07.318Z",
+      "duration_ms": 200,
+      "gate_wait_ms": 14
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 1 ファイル、警告 0 件",
+      "started_at": "2026-12-31T20:10:07.326Z",
+      "duration_ms": 767,
+      "gate_wait_ms": 14,
+      "content_fingerprint": "0b578f97aa19b65840a9c56b182cc925d69b261070f0221f729c979d54057a2d"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files",
+      "started_at": "2026-12-31T20:10:07.335Z",
+      "duration_ms": 191,
+      "gate_wait_ms": 14
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: nfr-security-safety\n  type: requirement\n  status: draft\n  rulebook: specdojo:nfr-security-safety-rulebook\n  part_of:\n    - nfr-index\n---\n\n# SpecDojo 機密性・安全性要件\n\n## 1. 概要（対象・目的）\n\n本書は、agent を無人で動かす `specdojo exec` の実行で、統合先のブランチ、runner と hook が実行する設定、agent の許可と規則、状態と result の記録を、確認を経ない変更と偽りから守る要件を定める。防ぎたい事象は、取り込んだ文書に埋められた指示、または agent の誤りによって、agent の出力が人や runner の確認を経ずに統合先・runner・次の agent・記録へ効くこと\n… output omitted …\nty\\|機密性・安全性の受入条件]] | `nfr-sec-001`〜`nfr-sec-018` の合否 |\n| 契約とテスト | \\[\\[cbt-contracts\\|契約一覧]]、\\[\\[cbt-policy\\|SpecDojo テスト方針]] | 要件 ID ごとの行と、例外の関門での扱い |\n| 運用方針 | `opd-access-management`（未作成） | 認証情報の置き場と、緊急の権限の扱い |\n| 運用手順 | \\[\\[opr-incident-response\\|運用手順（障害対応）]]、\\[\\[specdojo:exec-operation-guide\\|exec運用ガイド]] | 守りが run を止めた後の一次対応 |\n| 運用手順 | \\[\\[opr-index\\|運用手順（全体構成）]] | 依存と脆弱性の点検と、報告への対応 |\n| 利用者の設定 | \\[\\[specdojo:exec-config-guide\\|exec設定ガイド]] | 環境・provider・provider 別の権限の選択、親検証と設定変更への対応 |",
+      "started_at": "2026-12-31T20:10:07.342Z",
+      "duration_ms": 1096,
+      "gate_wait_ms": 14,
+      "content_fingerprint": "0b578f97aa19b65840a9c56b182cc925d69b261070f0221f729c979d54057a2d"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1163 file(s), 205 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 5 passed, 0 error, 0 未検査\n  flowchart: 157 passed, 0 error, 0 未検査\n  graph: 12 passed, 0 error, 0 未検査\n  sequenceDiagram: 6 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "started_at": "2026-12-31T20:10:07.351Z",
+      "duration_ms": 5295,
+      "gate_wait_ms": 14,
+      "content_fingerprint": "0b578f97aa19b65840a9c56b182cc925d69b261070f0221f729c979d54057a2d"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1163 file(s), 78 diagram(s), 78 passed, 0 error",
+      "started_at": "2026-12-31T20:10:07.360Z",
+      "duration_ms": 2171,
+      "gate_wait_ms": 14,
+      "content_fingerprint": "0b578f97aa19b65840a9c56b182cc925d69b261070f0221f729c979d54057a2d"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.23.3 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.23.3 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "started_at": "2026-12-31T20:10:12.657Z",
+      "duration_ms": 1837,
+      "gate_wait_ms": 14,
+      "content_fingerprint": "0b578f97aa19b65840a9c56b182cc925d69b261070f0221f729c979d54057a2d"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "nfr-security-safety.md の採点の指摘 13 件を扱った。12 件は反映した。F001・F011 の例外の失効日は PO の決定が要るため、日付を作らず _UNDECIDED_ と決まるまでの扱いを書いて申し送る。本文は約 12,900 字から約 12,150 字（sample の約 2.43 倍）になり major の上限を下回ったが、minor の上限 1.5 倍は超えている。変更ファイルは cli:docs/ja/product/060-non-functional-requirements/nfr-security-safety.md の 1 件。",
+  "completion_status": "complete",
+  "handoff": [
+    "判断が要る指摘（F001・F011）: 例外 `nfr-sec-ex-001` の失効日を `PO` が決める必要がある。2027-01-19 は PJR-MTKX の期日で失効日ではないため、日付を作らず `_UNDECIDED_` とした。決まるまでは `cbt-policy` の記載に合わせ、期限の内にある例外として扱わず `SAC-SEC-04` を不合格のまま示すと書いた。PJR-MTKX の「利用者に決めてもらうこと」の 4 は、期限を見直しの条件に替える案を勧めているが、rulebook は期限切れを期限の欄から判別できることを求めるため、日付か版が要る。",
+    "`PO`・`QE` の確認が要る仮置き（F010）: リリース後の件数は、違反と確かめられた時点で数えてその版を fail に直し、直した版は測り直して前の版の件数を引き継がない、という扱いを `_ASSUMPTION_` で置いた。採るなら目印を外す。",
+    "F003 の扱い: 公表済みの脆弱性への対応は、PJR-K34B の守りの 4 種類に当たらないため対象外とし、`SECURITY.md` と `opr-index` へ委譲した。修正期限を要件として置きたい場合は `PO` の決定が要る。",
+    "F008 の残り: 本文は sample の約 2.43 倍で、minor の上限 1.5 倍を超えている。守るものの表の統合、守らない範囲の行の統合、横断ルールと設計への参照への置き換え、解消済みの例外の表の文への集約、導線の行（PJR-C1BV・PJR-KBH3・`sysd-agent-settings`・`SECURITY.md`）の削除と集約で減らした。PJR-KBH3 と `SECURITY.md` は本文に参照が残り、PJR-C1BV は PJR-K34B からたどれる。残りは主に要件 18 件、測定方法、脅威、主体ごとの権限である。",
+    "例外 `nfr-sec-ex-001` の代替統制で「予定」としている PJR-JGP0 と PJR-B229 は、登録簿では 2026-12-29 に done である。PJR-B229 は承認済みの例外の文のため変えず、入れる版が決まったら「今」へ移すとしているので、本文は変えていない。移すかを `PO` が判断する。",
+    "ほかの文書の古い記述（変えていない）: `sac-security-safety`・`nfr-index` は `cbt-contracts` を未作成とし、`sysd-execution-security`・`nfr-index` は `opr-incident-response` も未作成としているが、どちらも作成済みである。`cbt-policy` と `cbt-contracts` の `nfr-sec-004` の期限の未決の行は、失効日が決まったときに合わせて直す。",
+    "型の気づき: `specdojo:nfr-security-safety-sample` は約 5,000 字で、脅威と主体が少ない小さな業務システムを題材にする。要件が 18 件で脅威 ID と受け持ちの分担を持つ題材では、必須の表だけで大きさの指標の minor の上限（1.5 倍）を超えやすい。直し方の案: 要件の件数に応じて上限を読み替えるか、要件の多い題材での測定方法の表のまとめ方（共通の判定時期と検証先を表の外に書いてよいか）を `specdojo:nfr-security-safety-rulebook` の「測定・検証方法」に書く。",
+    "型の気づき: `specdojo:nfr-security-safety-rulebook` の「例外運用」は、失効日がまだ決まらない例外の書き方（`_UNDECIDED_` を置けるか、決まるまで有効とみなすか）を定めていない。直し方の案: 期限が未決の例外は有効と扱わず、決める役割と判断の時機を書く、と足す。",
+    "作業用に作った project の `tmp/build.py` は、実行も削除も承認が要るため残っている。使っておらず commit の対象外なので、消してよい。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-FULL-DOCS-7QNW/20261231T200241Z-cc659ace/executor.log",
+      "bytes": 7202,
+      "truncated": false
+    }
+  ]
+}

@@ -5,25 +5,26 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/040-user-interface-mode
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-24T12:24:56.540Z"
-graded_by: sonnet-review-executor
+score: 91
+graded_at: "2026-12-31T17:18:46.391Z"
+graded_by: sol-review-executor
 content_hash: 1068e98f44f7af097be980eaa91e8521b23e0fc267fb2e233e6fb1e946d01860
 source_hashes:
   catalog-entry: 19f2e84078e6030142aa3b37f7ed24aaf101e1028bc8c2e6966f2e67b192b3a4
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: 7ff47fc9c5cd035df65c5ff2d1444331ce50ec6bc6024e3fd03a8de048fa8a3a
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: be04e302ed86d406f97d0557c5a235fb1560e6d16ab55efb248bd1f783068699
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   consistency:
@@ -33,9 +34,9 @@ categories:
   usability:
     score: 88
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -53,8 +54,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-control-reporting:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-business-value:
     level: 4
     score: 100
@@ -77,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -86,11 +87,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -121,10 +122,22 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 12
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 75
+    anchor: >-
+      - _UNDECIDED_:
+      索引のファイルを消しても、拡張は読み込み済みの索引を使い続ける（削除も検知して読み直しを試みるが、ファイルがないため前の索引が残る）。消した後も「索引なし」にならず古い対応で開く点を、仕様として許すか、削除で索引を空にするかは決まっていない。
+    quote: 索引のファイルを消しても、拡張は読み込み済みの索引を使い続ける
+    message: 索引削除時とファイル不在時の未決事項に、追跡先となるPJR項目IDへの参照がない。uis-rulebookが参照するドキュメントメタ情報標準6.3に従い、担当や判断状況を登録簿で追えるよう、対応する個票への参照を付ける必要がある。
+    message_ja: 索引削除時とファイル不在時の未決事項に、追跡先となるPJR項目IDへの参照がない。uis-rulebookが参照するドキュメントメタ情報標準6.3に従い、担当や判断状況を登録簿で追えるよう、対応する個票への参照を付ける必要がある。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-technical-constraints
     line: 8
@@ -132,42 +145,121 @@ findings:
       - プロダクトリポジトリの場所は、`.specdojo/specdojo.config.json` と `.specdojo/specdojo.local.config.json` の
       `projects.<project-id>.repos[]` から決める。場所（`path`）は両方にあればローカル設定の値を使う。同じ名前を複数のプロジェクトが宣言していれば、`current_project`
       の宣言を優先する。複数リポジトリのタスクの `project` worktree を開いているときは、`path` ではなく隣のディレクトリ `../<repo>` を使う。設定のファイルが変わったときも読み直す。
-    quote: 場所（`path`）は両方にあればローカル設定の値を使う
+    quote: 場所（`path`）は両方にあればローカル設定の値を使う。
     message: 相対指定の `path` の起点（主作業ツリーのルート）と、linked worktree では主作業ツリーのローカル設定も読むことが書かれておらず、「手元にない」場合の判定条件や `path` の直し方を本文から確定できない。
     message_ja: 相対指定の `path` の起点（主作業ツリーのルート）と、linked worktree では主作業ツリーのローカル設定も読むことが書かれておらず、「手元にない」場合の判定条件や `path` の直し方を本文から確定できない。
     cause:
       type: document
-  - id: F002
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 77
-    anchor: "- 複数フォルダのワークスペースでは 1 つ目のフォルダだけを対象にする。2 つ目以降のフォルダの文書を開く手段は本画面の対象外とする。"
-    quote: 複数フォルダのワークスペースでは 1 つ目のフォルダだけを対象にする
-    message: 1つ目のフォルダだけを対象とする制約は本文7行ですでに定義されている。2つ目以降が対象外である旨を概要の同じ箇条にまとめ、末尾の再掲を削除すると、判断情報を保ったまま範囲定義を一元化できる。
-    message_ja: 1つ目のフォルダだけを対象とする制約は本文7行ですでに定義されている。2つ目以降が対象外である旨を概要の同じ箇条にまとめ、末尾の再掲を削除すると、判断情報を保ったまま範囲定義を一元化できる。
-    cause:
-      type: document
   - id: F003
     severity: minor
-    rule: vp-arc-conciseness
-    line: 41
-    anchor: "- 入力欄は確定の時点で閉じ、警告の後に入力は残らない。入力し直すにはコマンドを実行し直す。"
-    quote: 入力欄は確定の時点で閉じ、警告の後に入力は残らない
-    message: 確定時に入力欄が閉じて入力が残らないことは「遷移」と「エラー表示と利用者の次の手」の表にもあり、この箇条は削っても判断情報を失わない。
-    message_ja: 確定時に入力欄が閉じて入力が残らないことは「遷移」と「エラー表示と利用者の次の手」の表にもあり、この箇条は削っても判断情報を失わない。
+    rule: vp-arc-technical-constraints
+    line: 59
+    anchor: >-
+      | リポジトリの場所     | `<repo>` のある値で必須 | `<repo>` が `repos[]` に宣言され、場所（`path`）が決まり、その場所が手元にあり、パスがそのリポジトリの中を指す | 入力の確定 |
+      「リポジトリ未解決」の警告       |
+    quote: 場所（`path`）が決まり、その場所が手元にあり
+    message: >-
+      リポジトリの場所の条件が `path` の設定を一律に必須としており、70行でも未設定を警告条件にしている。一方、概要8行と ../../specdojo-vscode/src/repo-path.ts の
+      resolveIndexLocation は、複数リポジトリのタスクの `project` worktree では宣言済みリポジトリを `path` 未設定でも `../＜repo＞`
+      で解決するため、両表にこの例外を反映する必要がある。
+    message_ja: >-
+      リポジトリの場所の条件が `path` の設定を一律に必須としており、70行でも未設定を警告条件にしている。一方、概要8行と ../../specdojo-vscode/src/repo-path.ts の
+      resolveIndexLocation は、複数リポジトリのタスクの `project` worktree では宣言済みリポジトリを `path` 未設定でも `../＜repo＞`
+      で解決するため、両表にこの例外を反映する必要がある。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
+    line: 77
+    anchor: "- 複数フォルダのワークスペースでは 1 つ目のフォルダだけを対象にする。2 つ目以降のフォルダの文書を開く手段は本画面の対象外とする。"
+    quote: 複数フォルダのワークスペースでは 1 つ目のフォルダだけを対象にする。
+    message: 1つ目のフォルダだけを対象とする制約は本文7行ですでに定義されている。2つ目以降が対象外である旨を概要の同じ箇条にまとめ、末尾の再掲を削除すると、判断情報を保ったまま範囲定義を一元化できる。
+    message_ja: 1つ目のフォルダだけを対象とする制約は本文7行ですでに定義されている。2つ目以降が対象外である旨を概要の同じ箇条にまとめ、末尾の再掲を削除すると、判断情報を保ったまま範囲定義を一元化できる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 41
+    anchor: "- 入力欄は確定の時点で閉じ、警告の後に入力は残らない。入力し直すにはコマンドを実行し直す。"
+    quote: 入力欄は確定の時点で閉じ、警告の後に入力は残らない。
+    message: 確定時に入力欄が閉じて入力が残らないことは「遷移」と「エラー表示と利用者の次の手」の表にもあり、この箇条は削っても判断情報を失わない。
+    message_ja: 確定時に入力欄が閉じて入力が残らないことは「遷移」と「エラー表示と利用者の次の手」の表にもあり、この箇条は削っても判断情報を失わない。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
     line: 76
     anchor: "- _UNDECIDED_: 「ファイルなし」のときに、拡張が独自の警告と次の手（索引の作り直し）を出すかは決まっていない。"
-    quote: 「ファイルなし」のときに、拡張が独自の警告と次の手
+    quote: 「ファイルなし」のときに、拡張が独自の警告と次の手（索引の作り直し）を出すかは決まっていない。
     message: 「ファイルなし」で独自の警告を持たない点が未決であることは、エラー表の「ファイルなし」の行にも書かれているため、どちらか一方にまとめられる。
     message_ja: 「ファイルなし」で独自の警告を持たない点が未決であることは、エラー表の「ファイルなし」の行にも書かれているため、どちらか一方にまとめられる。
     cause:
       type: document
-  - id: F005
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 39
+    anchor: >-
+      - 索引の値は `<path>`・`<path>:<line>`・`<repo>:<path>`・`<repo>:<path>:<line>` のどれかである。`<line>` があればその行にカーソルを置き、なければ 1
+      行目で開く。
+    quote: "`<line>` があればその行にカーソルを置き、なければ 1 行目で開く。"
+    message: 行番号があればその行、なければ1行目にカーソルを置く説明は、表示項目の「開いた文書」にもある。索引の値の4形式は残し、後半のカーソル位置の説明を表示項目へ集約すると、判断情報を保ったまま重複を減らせる。
+    message_ja: 行番号があればその行、なければ1行目にカーソルを置く説明は、表示項目の「開いた文書」にもある。索引の値の4形式は残し、後半のカーソル位置の説明を表示項目へ集約すると、判断情報を保ったまま重複を減らせる。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 70
+    anchor: >-
+      | リポジトリ未解決 | 値の `<repo>` が `repos[]` に宣言されていない、`path` がない、決まった場所が手元にない、またはパスがリポジトリの外を指す | `SpecDojo:`
+      で始まる警告。索引の値と、止まった理由を示す。設定の誤りでは、直す設定のファイルも示す | 入力を破棄し、文書は開かない | 理由に合わせて、`projects.<project-id>.repos[]`
+      へ宣言を足す、`path` を直す、またはリポジトリを clone する。外を指すときは `specdojo index build` で索引を作り直す |
+    quote: "`path` がない、決まった場所が手元にない"
+    message: >-
+      `path` がない場合を例外なく「リポジトリ未解決」としているため、この表から実装すると、概要8行で定義した複数リポジトリのタスクの `project` worktree でも警告終了させてしまう。通常の場所解決と、隣接する
+      `../＜repo＞` を使う場合の分岐を区別する必要がある。
+    message_ja: >-
+      `path` がない場合を例外なく「リポジトリ未解決」としているため、この表から実装すると、概要8行で定義した複数リポジトリのタスクの `project` worktree でも警告終了させてしまう。通常の場所解決と、隣接する
+      `../＜repo＞` を使う場合の分岐を区別する必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 59
+    anchor: >-
+      | リポジトリの場所     | `<repo>` のある値で必須 | `<repo>` が `repos[]` に宣言され、場所（`path`）が決まり、その場所が手元にあり、パスがそのリポジトリの中を指す | 入力の確定 |
+      「リポジトリ未解決」の警告       |
+    quote: 場所（`path`）が決まり、その場所が手元にあり
+    message: >-
+      概要8行では `project` worktree において `path`
+      を使わないとしているが、この行と70行は設定を必須としている。この不整合が本文に残るため、実装の分岐との一致を求めるDC-002と、警告条件から受入テストを設計できることを求めるDC-003を満たすよう、例外条件を補う必要がある。
+    message_ja: >-
+      概要8行では `project` worktree において `path`
+      を使わないとしているが、この行と70行は設定を必須としている。この不整合が本文に残るため、実装の分岐との一致を求めるDC-002と、警告条件から受入テストを設計できることを求めるDC-003を満たすよう、例外条件を補う必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 59
+    anchor: >-
+      | リポジトリの場所     | `<repo>` のある値で必須 | `<repo>` が `repos[]` に宣言され、場所（`path`）が決まり、その場所が手元にあり、パスがそのリポジトリの中を指す | 入力の確定 |
+      「リポジトリ未解決」の警告       |
+    quote: 場所（`path`）が決まり、その場所が手元にあり
+    message: >-
+      宣言済みリポジトリに `path` がなく、複数リポジトリのタスクの `project` worktree
+      の隣に実体がある場合、概要8行からは文書を開き、この行と70行からは警告になると読める。この入力・環境条件に対する期待結果を一意にして、受入テストのpass / failを確定できるようにする必要がある。
+    message_ja: >-
+      宣言済みリポジトリに `path` がなく、複数リポジトリのタスクの `project` worktree
+      の隣に実体がある場合、概要8行からは文書を開き、この行と70行からは警告になると読める。この入力・環境条件に対する期待結果を一意にして、受入テストのpass / failを確定できるようにする必要がある。
+    cause:
+      type: document
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 48
@@ -177,7 +269,7 @@ findings:
     message_ja: 「文書を開く」の条件にファイルの存在が含まれず、条件をすべて満たしてもファイルがない場合は開かないという「ファイルなし」の行と対応していないため、遷移の条件か別の遷移行でこの分岐を示す必要がある。
     cause:
       type: document
-  - id: F006
+  - id: F012
     severity: minor
     rule: vp-ux-readability
     line: 8
@@ -185,33 +277,38 @@ findings:
       - プロダクトリポジトリの場所は、`.specdojo/specdojo.config.json` と `.specdojo/specdojo.local.config.json` の
       `projects.<project-id>.repos[]` から決める。場所（`path`）は両方にあればローカル設定の値を使う。同じ名前を複数のプロジェクトが宣言していれば、`current_project`
       の宣言を優先する。複数リポジトリのタスクの `project` worktree を開いているときは、`path` ではなく隣のディレクトリ `../<repo>` を使う。設定のファイルが変わったときも読み直す。
-    quote: プロダクトリポジトリの場所は、`.specdojo/specdojo.config.json`
+    quote: 同じ名前を複数のプロジェクトが宣言していれば
     message: 概要の1つの箇条に、宣言の場所、ローカル設定の優先、複数プロジェクトの優先順、worktree の例外、再読み込みが詰め込まれており、利用者に要る規則を拾いにくいため、条件ごとに分けて示すのがよい。
     message_ja: 概要の1つの箇条に、宣言の場所、ローカル設定の優先、複数プロジェクトの優先順、worktree の例外、再読み込みが詰め込まれており、利用者に要る規則を拾いにくいため、条件ごとに分けて示すのがよい。
     cause:
       type: document
 previous_findings:
-  shown: 13
-  restated: 2
+  shown: 6
+  restated: 6
   dropped: 0
 done_criteria:
-  satisfied: 4
+  satisfied: 2
   total: 4
+  unsatisfied:
+    DC-002:
+      - ARC
+    DC-003:
+      - QE
   detail_ref: uis-open-document-by-id-grade-criteria
 size_metrics:
   characters: 3525
   sample: specdojo:uis-sample
-  sample_characters: 6208
+  sample_characters: 6217
   sample_ratio: 0.57
-  previous_characters: 2582
-  growth_ratio: 1.37
+  previous_characters: 3525
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0
 evidence_baseline:
-  recorded_at: "2026-12-24T12:24:56.540Z"
+  recorded_at: "2026-12-31T17:18:46.391Z"
   method: grade
-  run_id: regrade-1224d-01
-  by: sonnet-review-executor
+  run_id: full-docs-3
+  by: sol-review-executor
   content_hash: 1068e98f44f7af097be980eaa91e8521b23e0fc267fb2e233e6fb1e946d01860
   refs:
     - path: vscode:src/extension.ts

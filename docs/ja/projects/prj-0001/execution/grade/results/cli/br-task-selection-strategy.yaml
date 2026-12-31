@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-24T12:23:46.411Z"
-graded_by: sonnet-review-executor
+graded_at: "2026-12-31T17:16:27.073Z"
+graded_by: opus-review-executor
 content_hash: 56210b9d6cb2b7326bf736d2ca0610d2f163fa017e50381d38965337eeec871d
 source_hashes:
   catalog-entry: 06967746e3f53eed01b7b2dbb62c00bebe1df11f8c2a76ad9a42cbb0245bf25d
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bps-task-selection-preparation: 145557da68321ed83ecabc0b44ab1b6d5270479ddc33fe83c02838e1193b3778
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  dependency:bps-task-selection-preparation: 565aa7aa328573f3db45f6b0e0bfd9fd7f5e9843f91c55b7094b507a51311ed4
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: 31b7b1dc3afe2a529c996176403a9988fc64d41fa04a4d36dd2a9bbd8f87b39b
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: cbd320a57443a0bd604125978d1acc626cb3ab4c409c4353d465c8b1c036af49
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -152,7 +153,7 @@ findings:
     anchor: >-
       - Ready になった時刻は、最後の先行タスクの `complete` の時刻とする。先行タスクがないタスクは最初から Ready とみなし、計画の順で先に並べる。`reopen` で戻ったタスクは `reopen`
       の時刻とし、先行の完了時刻もある場合は遅いほうを使う。
-    quote: Ready になった時刻は、最後の先行タスクの
+    quote: Ready になった時刻は、最後の先行タスクの `complete` の時刻とする
     message: 先行がタスクでなく gate や milestone の場合（`complete` event を持たない）に Ready になった時刻をどう求めるかが定義されていないため、その先のタスクの完了時刻をたどるなどの扱いを明記する。
     message_ja: 先行がタスクでなく gate や milestone の場合（`complete` event を持たない）に Ready になった時刻をどう求めるかが定義されていないため、その先のタスクの完了時刻をたどるなどの扱いを明記する。
     cause:
@@ -160,15 +161,15 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 15
-    anchor: "- 登録簿（register）の個票や定期実行定義（routine）の選択。"
-    quote: 登録簿（register）の個票や定期実行定義（routine）の選択。
+    line: 9
+    anchor: "- 適用範囲: Schedule（track）から展開されたタスクのうち Ready なもの。単発の着手（1 件選択）と、並行実行で上位から複数件を順に取り出す場合の両方に同じ順位を使う。"
+    quote: 単発の着手（1 件選択）と、並行実行で上位から複数件を順に取り出す場合
     message: >-
-      本書は登録簿（register）の個票の選択を対象外とするが、`bps-task-selection-preparation` の `S-01` は「register 系は filter
-      で絞り込み、タスク選択戦略の順位で指示された件数だけ対象を確定する」としており相反するため、どちらを正とするかを決めて揃える（現行の `register-mode.ts` は選択戦略を使わない）。
+      本書は「単発の着手（1 件選択）」に順位を使うとするが、`bes-task-ready-selected` の起点区分は「単発」を指名による実行として「順位付けは行わない」とし、順位が最も高い 1
+      件を選ぶ場合を「自動」と呼ぶため、本書の「単発」を「自動（次の 1 件の選択）」などへ揃え、指名による実行は順位付けの対象外と明記する。
     message_ja: >-
-      本書は登録簿（register）の個票の選択を対象外とするが、`bps-task-selection-preparation` の `S-01` は「register 系は filter
-      で絞り込み、タスク選択戦略の順位で指示された件数だけ対象を確定する」としており相反するため、どちらを正とするかを決めて揃える（現行の `register-mode.ts` は選択戦略を使わない）。
+      本書は「単発の着手（1 件選択）」に順位を使うとするが、`bes-task-ready-selected` の起点区分は「単発」を指名による実行として「順位付けは行わない」とし、順位が最も高い 1
+      件を選ぶ場合を「自動」と呼ぶため、本書の「単発」を「自動（次の 1 件の選択）」などへ揃え、指名による実行は順位付けの対象外と明記する。
     cause:
       type: document
   - id: F005
@@ -186,7 +187,7 @@ findings:
     rule: vp-arc-conciseness
     line: 60
     anchor: 指定された戦略にかかわらず、`fifo` と同じ順位で選ぶ（`E-02`）。
-    quote: 指定された戦略にかかわらず
+    quote: 指定された戦略にかかわらず、`fifo` と同じ順位で選ぶ
     message: 3.1.4（本文 57〜59 行目）と 5 章の E-02（本文 101 行目）で工程計算不能時に着手を止めず fifo と同じ代替順位へ切り替える同一規則が重複しているため、どちらかを正として片方を参照に簡略化する。
     message_ja: 3.1.4（本文 57〜59 行目）と 5 章の E-02（本文 101 行目）で工程計算不能時に着手を止めず fifo と同じ代替順位へ切り替える同一規則が重複しているため、どちらかを正として片方を参照に簡略化する。
     cause:
@@ -219,7 +220,7 @@ findings:
     rule: vp-dev-implementation-readiness
     line: 56
     anchor: "- 同じ時刻のときは計画の順（`phase_suffix` の文字コード順 → track のファイル内の並び）、それも同じならタスク ID の文字コード順で並べる。"
-    quote: track のファイル内の並び
+    quote: 同じ時刻のときは計画の順
     message: >-
       異なる track のタスクが同じ時刻・同じ `phase_suffix` の場合に「track のファイル内の並び」をどう比べるか（各ファイル内の順番号を比べるのか、track
       間の順を先に決めるのか）が定まらないため、比較方法を明記する。
@@ -235,7 +236,7 @@ findings:
     anchor: >-
       | Ready になった時刻     | 実行 event から求めた先行タスクの `complete` と、当該タスクの `reopen` の時刻                                     |
       `fifo` の順位比較                                  | 時刻がなければ最初から Ready とみなす                             |
-    quote: 実行 event から求めた先行タスクの
+    quote: 実行 event から求めた先行タスクの `complete`
     message: Ready になった時刻の入力が実行 event だけになっているが、実装（`fifo.ts`）は初期状態で完了済みのタスクの完了時刻も使うため、この入力元と event との優先関係を追記する。
     message_ja: Ready になった時刻の入力が実行 event だけになっているが、実装（`fifo.ts`）は初期状態で完了済みのタスクの完了時刻も使うため、この入力元と event との優先関係を追記する。
     cause:
@@ -245,7 +246,7 @@ findings:
     rule: vp-dev-testability
     line: 118
     anchor: 規則を変えるときは `tests/src/exec/schedule/fifo.test.ts` と `tests/src/exec/schedule/ready.test.ts` で順位を確かめる。
-    quote: 規則を変えるときは
+    quote: 規則を変えるときは `tests/src/exec/schedule/fifo.test.ts`
     message: >-
       検証先が順位のテスト 2 件だけで、戦略の確定（`E-01`、判定例 7・9）と派生ビュー経路（`E-04`）を確かめるテスト（`tests/src/exec/run/track-filter.test.ts`
       など）と実行コマンドがないため追記する。
@@ -283,7 +284,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 105
     anchor: "## 6. メモ / 将来課題"
-    quote: "## 6. メモ / 将来課題"
+    quote: メモ / 将来課題
     message: rulebook は該当する未決事項がなければ「なし」と明示することを求めるが、6 章は決定済みの表だけで未決事項の有無が書かれていないため明記する。
     message_ja: rulebook は該当する未決事項がなければ「なし」と明示することを求めるが、6 章は決定済みの表だけで未決事項の有無が書かれていないため明記する。
     cause:
@@ -296,7 +297,7 @@ findings:
       | track 指定             | 対象とする
       Schedule（track）の識別子                                                                              | 指定時に候補を同じ track
       のタスクだけに限る        | 任意。絞り込み後に候補が空なら `E-03`                             |
-    quote: 絞り込み後に候補が空なら
+    quote: 対象とする Schedule（track）の識別子
     message: 存在しない track を指定した場合の扱いが入力にも例外にもなく、「候補が空なら `E-03`（正常終了）」と読めるが、実装は候補を確認する前に失敗とするため、例外として追記する。
     message_ja: 存在しない track を指定した場合の扱いが入力にも例外にもなく、「候補が空なら `E-03`（正常終了）」と読めるが、実装は候補を確認する前に失敗とするため、例外として追記する。
     cause:
@@ -306,27 +307,18 @@ findings:
     rule: vp-ops-release-readiness
     line: 105
     anchor: "## 6. メモ / 将来課題"
-    quote: "## 6. メモ / 将来課題"
+    quote: メモ / 将来課題
     message: status が draft のままであるが、6 章に本書を ready へ昇格させるための承認条件・公開前確認事項が明記されていないため、ready 化の前提条件を 6 章へ追記する。
     message_ja: status が draft のままであるが、6 章に本書を ready へ昇格させるための承認条件・公開前確認事項が明記されていないため、ready 化の前提条件を 6 章へ追記する。
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 12
+  shown: 15
+  restated: 14
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-001:
-      - BA
-    DC-003:
-      - ARC
-    DC-004:
-      - QE
-    DC-005:
-      - DEV
   detail_ref: br-task-selection-strategy-grade-criteria
 size_metrics:
   characters: 4428

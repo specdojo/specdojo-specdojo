@@ -6,17 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-24T23:58:50.229Z"
-graded_by: sonnet-review-executor
+graded_at: "2026-12-31T17:07:46.311Z"
+graded_by: opus-review-executor
 content_hash: 8b33f491055ba14ade05260cdd670fe2297a7295252d8a111bae223aed06bac7
 source_hashes:
   catalog-entry: 8cb4c238c781b2da464a85131c297e9c29917c2825b8d9d015a5514baae7ea3b
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: 7c7f9711342166526908caecb4ed0641f274ab3c943db0a8e43e70706d508ae8
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: d424bf62fe1a33255819d116b8076573660f38509de1234453053f2ae40224c9
 categories:
   purpose:
     score: 100
@@ -136,7 +137,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 54
     anchor: Job Definition から作った 1 回の実行（Run）と、その試行の記録。重複実行の防止、反復位置の引き継ぎ、実行結果の監査に使う。完了済みの同じ Run は変更しない。
-    quote: 完了済みの同じ Run は変更しない。
+    quote: 完了済みの同じ Run は変更しない
     message: >-
       本書の「完了済みの同じ Run は変更しない」は、stsd-job-run の「2. 適用範囲」が結果記録後もレビュー結果と確認時刻の更新を継続するとする記述、および src/job/job.ts の
       recordJobRunReview が review・updated_at を更新する処理と整合しません。重複要求で実行結果を作り直さない制約と、完了後にも許すレビュー記録の更新を区別してください。
@@ -150,7 +151,7 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 57
     anchor: Run の記録（`job-run.json`）は plan・result と同じ run のディレクトリに置く。置き場は [[sld-specdojo|保管場所一覧（SpecDojo）]] に従う。
-    quote: plan・result と同じ run のディレクトリに置く
+    quote: は plan・result と同じ run のディレクトリに置く
     message: >-
       本書は Run の記録を plan・result と同じ run のディレクトリに置くとだけ述べていますが、stsd-job-run の「3. 状態の判定」と src/job/noop.ts
       では処理不要の記録を端末の状態ディレクトリへ移して Git で共有しないため、この例外を追記してください。
@@ -174,7 +175,7 @@ findings:
     rule: vp-arc-conciseness
     line: 58
     anchor: 前提条件で見送った場合は Run を作らない。Run の状態の意味・遷移は [[stsd-job-run|ステータス定義（job run）]] を正本とする。
-    quote: 前提条件で見送った場合は Run を作らない。
+    quote: 前提条件で見送った場合は Run を作らない
     message: 前提条件で見送ると Run を作らないことは生成タスクの説明に、状態の意味・遷移の参照先は Job 定義の説明に既にあるため、この行は削るか一方にまとめてください。
     message_ja: 前提条件で見送ると Run を作らないことは生成タスクの説明に、状態の意味・遷移の参照先は Job 定義の説明に既にあるため、この行は削るか一方にまとめてください。
     cause:
@@ -184,7 +185,7 @@ findings:
     rule: vp-qe-done-criteria
     line: 54
     anchor: Job Definition から作った 1 回の実行（Run）と、その試行の記録。重複実行の防止、反復位置の引き継ぎ、実行結果の監査に使う。完了済みの同じ Run は変更しない。
-    quote: 実行結果の監査に使う。完了済みの同じ Run は変更しない。
+    quote: 完了済みの同じ Run は変更しない
     message: >-
       DC-001 が求める業務的定義の正確性について、完了済み Run
       を一律に変更禁止とする説明では、完了後にも更新するレビュー記録を含むエンティティの扱いを正確に表せません。実行結果の再作成禁止と、レビュー記録の更新可能範囲を明記してください。
@@ -198,7 +199,7 @@ findings:
     rule: vp-qe-verifiability
     line: 113
     anchor: Job がレビューを宣言した Run で、成果を確認した記録。判定が受け入れの場合だけ成果を統合する。
-    quote: 判定が受け入れの場合だけ成果を統合する。
+    quote: 判定が受け入れの場合だけ成果を統合する
     message: >-
       `review` の説明にある「判定が受け入れの場合だけ成果を統合する」について、参照先 `job-run.schema.yaml` の `review.verdict` 6
       値のうちどれが受け入れに当たるか（例：`complete`・`complete-with-findings`）を明記するか正本参照先を示し、辞書とスキーマから統合可否を判定できるようにしてください。
@@ -212,7 +213,7 @@ findings:
     rule: vp-ux-language-consistency
     line: 41
     anchor: コマンドの作業は、対象がなければ Run を作らずに見送る前提条件（precondition）を持てる。
-    quote: 見送る前提条件（precondition）を持てる
+    quote: 対象がなければ Run を作らずに見送る前提条件
     message: >-
       用語集 `gl-execution.yaml`（`tm-job-precondition`: 「ジョブ事前判定」、`tm-job-idempotency-key`: 「ジョブ冪等キー」）および
       `stsd-job-run.md`（「事前判定」「冪等キー」）と比べ、本書では「前提条件」（41・56 行目）と「冪等性キー」（13・42・45・55・66・67
@@ -230,30 +231,28 @@ findings:
     anchor: >-
       checkpoint を進めた Run の記録と、人が `job checkpoint seed` で記録した checkpoint の
       seed（`execution/jobs/seeds/`）から作り直せる派生情報であり、食い違えば Run と seed の記録を正とする。
-    quote: checkpoint を進めた Run の記録と、人が
+    quote: から作り直せる派生情報であり
     message: 引き継ぎ状態の作り直しに使う Run の記録のうち、処理不要の記録は端末の状態ディレクトリにあって Git で共有されないため、別の端末では同じ状態を復旧できない場合があることを追記してください。
     message_ja: 引き継ぎ状態の作り直しに使う Run の記録のうち、処理不要の記録は端末の状態ディレクトリにあって Git で共有されないため、別の端末では同じ状態を復旧できない場合があることを追記してください。
     cause:
       type: document
 previous_findings:
-  shown: 11
-  restated: 7
+  shown: 9
+  restated: 9
   dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 4
   total: 5
   unsatisfied:
     DC-001:
       - BA
-    DC-004:
-      - QE
   detail_ref: bdd-job-run-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-24T23:58:50.229Z"
+  recorded_at: "2026-12-31T17:07:46.311Z"
   method: grade
-  run_id: regrade-1225-d3
-  by: sonnet-review-executor
+  run_id: full-docs-3
+  by: opus-review-executor
   content_hash: 8b33f491055ba14ade05260cdd670fe2297a7295252d8a111bae223aed06bac7
   refs:
     - path: cli:src/job/job.ts
-      hash: a9af67d4c60b4a8c15d46b6b32c94e2caacfae35c7bbb8d305835b779a1b6daf
+      hash: 3d017885d5d4155b18df223d0a23989b48aafe40f305b5a9ac60d55906caac09

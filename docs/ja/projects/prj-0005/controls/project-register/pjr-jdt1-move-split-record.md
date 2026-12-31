@@ -65,4 +65,6 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0005:pjr-s42f-research-docs-ja|PJR-S42F]]: 文書を `docs/ja` へ移した項目。
+- [[prj-0005:pjr-01x5-repository-split-history|PJR-01X5]]: この記録をもとにした分析。
+- [[prj-0001:pjr-2bmj-repository-split-record|PJR-2BMJ]]: 移す前の置き場。要点と参照先だけを残した（prj-0001:PJR-CS2F）。

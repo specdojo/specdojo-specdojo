@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-kp46-onboarding-sync-by-default
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T01:14:41Z"
+  completed_at: "2026-12-31T07:30:32Z"
+  conclusion: 導入のときにリモートを用意して sync を有効にするのを標準とし、brief・skill・ガイドが最初の起票の前に案内するようにした。手元だけは、希望した人の例外とした。0.24.0 に入れる
   derived_from:
     - PJR-VM2S
 ---

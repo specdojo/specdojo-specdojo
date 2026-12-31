@@ -1,0 +1,56 @@
+---
+specdojo:
+  id: prj-0001:pjr-cj22-coordinator-question-note-rejected
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: issue
+  item_status: open
+  priority: medium
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-31T09:13:27Z"
+  derived_from:
+    - PJR-7JPW
+---
+
+# PJR-CJ22 統括オーケストレーターが、skill の手順どおりに question と note を起票できない
+
+## 1. 課題内容
+
+統括の skill は、困ったときに question を、翌朝の要約に note を統括の project へ起票するよう求めるが、CLI がどちらも拒否する。統括が止まったときに、利用者へ知らせられない
+
+## 2. 入力
+
+- 2026-12-31 に一時のリポジトリで確かめた: Register actor "coordinator-orchestrator" is not allowed to run "add" for type "question"（note も同じ）
+- 許す種類は cli の src/shared/specdojo-members.ts の `RESERVED_ACTOR_PERMISSIONS` にある。設計ガイドの表も epic・decision・todo だけを挙げている
+- 0.24.0 に入れる。PJR-C3GF（統括の 1 日分を通す）の前に直す
+
+## 3. 影響範囲
+
+| 観点         | 影響   |
+| ------------ | ------ |
+| スコープ     | _TODO_ |
+| スケジュール | _TODO_ |
+| コスト       | _TODO_ |
+| 品質         | _TODO_ |
+| 関係者       | _TODO_ |
+
+## 4. 対応方針
+
+| 項目     | 内容   |
+| -------- | ------ |
+| 原因     | _TODO_ |
+| 対応策   | _TODO_ |
+| 依存事項 | _TODO_ |
+| 完了条件 | _TODO_ |
+
+## 5. 対応結果
+
+_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

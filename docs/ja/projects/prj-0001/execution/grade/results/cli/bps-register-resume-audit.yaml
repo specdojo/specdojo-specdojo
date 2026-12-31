@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 92
-graded_at: "2026-12-25T04:35:07.560Z"
-graded_by: sonnet-review-executor
+graded_at: "2026-12-31T16:18:08.172Z"
+graded_by: opus-review-executor
 content_hash: e45fa338c122a49fa91eae176b4bdc95e550dadf2f76d64ee92495defbf4c2e0
 source_hashes:
   catalog-entry: 8214c40e801b596e041ded2250d101d9884c743e6d33f983e551366b226d4c6a
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: acfbacd1557f9f906b67e561a92bd5f9252984918534fd9ab29b83d12d7fa554
+  rulebook: 87583d8df969c6da8480e28882fbda435b100917d2c4f2c516ea09981607c071
   schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 13
+  minor: 14
   note: 0
 findings:
   - id: F001
@@ -152,7 +153,7 @@ findings:
     rule: vp-ba-stakeholder-clarity
     line: 9
     anchor: "- 対象者: 履歴を調べる参加者、再開を判断する人間の権限者、復旧を記帳する PM、再開する runner。"
-    quote: "対象者: 履歴を調べる参加者"
+    quote: "対象者: 履歴を調べる参加者、再開を判断する人間の権限者"
     message: S-01 の担当「調査担当者」と E-系の「復旧担当者」が対象者に定義されておらず、誰（参加者、PM、AI Agent を含むか）が調査を担うのか読み取れません。
     message_ja: S-01 の担当「調査担当者」と E-系の「復旧担当者」が対象者に定義されておらず、誰（参加者、PM、AI Agent を含むか）が調査を担うのか読み取れません。
     cause:
@@ -164,7 +165,7 @@ findings:
     anchor: >-
       - プロセス領域: Plan の登録簿定義（`P-02`）の終了・再開判断（`P-02-04`）と、履歴の監査・ID の復旧（`U-02`）。境界は [[cdfd-overview|全体概要]]、個別プロセスは
       [[cdfd-register|概念データフロー図（プロセスグループ別）: register 系]]、実行サイクルとの受け渡しは [[cdfd-uc-register|登録簿起票から完了まで]] を参照する。
-    quote: 終了・再開判断（`P-02-04`）と、履歴の監査
+    quote: 終了・再開判断（`P-02-04`）と、履歴の監査・ID の復旧（`U-02`）
     message: >-
       成果物カタログ dct-business-model-bps.yaml の overview は本書を「（P-02-01）を定義する」としていますが、本書は P-02-04 と `U-02` に対応付けて P-02-01
       のステップを持たず、双方が食い違います。
@@ -180,7 +181,7 @@ findings:
     anchor: >-
       | `epic`                                                                | `P-02-02` の epic・track
       対応付け（[[bps-register-required\|登録簿・必須プロセス]] の `S-03`） |
-    quote: の epic・track 対応付け（
+    quote: "`P-02-02` の epic・track 対応付け"
     message: >-
       再開した epic を bps-register-required の S-03 へ渡すとしていますが、同書の S-03 の入力は「S-02 の
       epic」で、トリガーにも再開項目の受け口がなく、引き渡し先で受領できるかが定まりません。
@@ -191,6 +192,23 @@ findings:
       type: document
   - id: F006
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 53
+    anchor: >-
+      | `S-04`      | `P-02-04`     | PM（実行再開の記帳は runner） | 再開判断、現在値、待機理由と再開条件、実行記録 | 終了済みなら旧結論を保持して再開を記録する。中断実行なら、PM
+      が記録した再開条件の成立と、最新の実行・保持成果を確認して再実行か人の対応かを選ぶ。再実行では runner が待機中から対応中への遷移を記録し、実行サイクルへ渡す |
+      再開理由と対象、または再開を見送った理由が残る。待機中だった項目を再実行した場合は対応中になっている | `E-02` |
+    quote: PM（実行再開の記帳は runner）
+    message: >-
+      S-04 は活動中項目の中断実行の再開（待機中から対応中への遷移）まで `P-02-04` に対応付けていますが、cdfd-register の「状態遷移の参照」は `P-02-04` の再開を終えた項目の
+      `T-25`〜`T-40`・`T-42` に限り、着手・待機などの変更は `cdfd-exec-cycle` のプロセスが担うとしており、対応付けが食い違います。
+    message_ja: >-
+      S-04 は活動中項目の中断実行の再開（待機中から対応中への遷移）まで `P-02-04` に対応付けていますが、cdfd-register の「状態遷移の参照」は `P-02-04` の再開を終えた項目の
+      `T-25`〜`T-40`・`T-42` に限り、着手・待機などの変更は `cdfd-exec-cycle` のプロセスが担うとしており、対応付けが食い違います。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-qe-verifiability
     line: 86
     anchor: "## 8. 検証・受入観点"
@@ -199,19 +217,19 @@ findings:
     message_ja: S-03 で再開しないと判断した経路を確かめる受入行がなく、見送り理由が残り状態が変わらないことを pass / fail で判定できません。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 90
     anchor: >-
       | 監査のみ         | 対象・期間を指定し、不整合も再開要求もない                  |
       主体・時点・理由を追えて、個票の状態と履歴は変更されない                                      | 履歴の閲覧結果、個票                       |
-    quote: 主体・時点・理由を追えて、個票の状態と履歴は変更されない
+    quote: 対象・期間を指定し、不整合も再開要求もない
     message: 監査のみの受入行は、出力の確定条件である対象・期間、確認事実、不明点、処置の有無の区別を期待成果に含めておらず、確認結果の合否を判定できません。
     message_ja: 監査のみの受入行は、出力の確定条件である対象・期間、確認事実、不明点、処置の有無の区別を期待成果に含めておらず、確認結果の合否を判定できません。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 67
@@ -219,19 +237,6 @@ findings:
     quote: 再開記録と対応要求の渡し先は、再開した対象で分ける。
     message: 再開の渡し先の表は `handoff` 以外の8 type しか扱わず、完了した `handoff` の再開を対象外とするのか、STSD の `M-01` の判断待ちとするのかが書かれていません。
     message_ja: 再開の渡し先の表は `handoff` 以外の8 type しか扱わず、完了した `handoff` の再開を対象外とするのか、STSD の `M-01` の判断待ちとするのかが書かれていません。
-    cause:
-      type: document
-  - id: F009
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 102
-    anchor: >-
-      - `U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は終えた項目の再開を終了・再開判断（`P-02-04`）に置くが、履歴の監査（`S-01`・`S-05`）と ID
-      の復旧（`S-02`）に当たる個別プロセスを持たない。本書は `S-03`・`S-04` だけを `P-02-04` に対応付け、`S-01`・`S-02`・`S-05` は CDFD プロセスを対応付けない。CDFD の
-      `P-02` に監査と ID の復旧を加えるかを ARC が決める。
-    quote: CDFD の `P-02` に監査と ID の復旧を加えるかを ARC が決める
-    message: rulebook は未決事項の決定の担当を本文に書かないと定めていますが、「ARC が決める」と担当を記しています。
-    message_ja: rulebook は未決事項の決定の担当を本文に書かないと定めていますが、「ARC が決める」と担当を記しています。
     cause:
       type: document
   - id: F010
@@ -242,12 +247,25 @@ findings:
       - `U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は終えた項目の再開を終了・再開判断（`P-02-04`）に置くが、履歴の監査（`S-01`・`S-05`）と ID
       の復旧（`S-02`）に当たる個別プロセスを持たない。本書は `S-03`・`S-04` だけを `P-02-04` に対応付け、`S-01`・`S-02`・`S-05` は CDFD プロセスを対応付けない。CDFD の
       `P-02` に監査と ID の復旧を加えるかを ARC が決める。
-    quote: 履歴の監査（`S-01`・`S-05`）と ID の復旧（`S-02`）に当たる個別プロセスを持たない
+    quote: CDFD の `P-02` に監査と ID の復旧を加えるかを ARC が決める。
+    message: rulebook は未決事項の決定の担当を本文に書かないと定めていますが、「ARC が決める」と担当を記しています。
+    message_ja: rulebook は未決事項の決定の担当を本文に書かないと定めていますが、「ARC が決める」と担当を記しています。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 102
+    anchor: >-
+      - `U-02` _UNDECIDED_: [[cdfd-register|register 系の CDFD]] は終えた項目の再開を終了・再開判断（`P-02-04`）に置くが、履歴の監査（`S-01`・`S-05`）と ID
+      の復旧（`S-02`）に当たる個別プロセスを持たない。本書は `S-03`・`S-04` だけを `P-02-04` に対応付け、`S-01`・`S-02`・`S-05` は CDFD プロセスを対応付けない。CDFD の
+      `P-02` に監査と ID の復旧を加えるかを ARC が決める。
+    quote: に当たる個別プロセスを持たない。
     message: U-02 は CDFD に監査の個別プロセスがないことだけを述べ、cdfd-register が「履歴参照」などの補助操作を明示的に対象外としている事実に触れないため、CDFD へ加えるかの判断材料が欠けます。
     message_ja: U-02 は CDFD に監査の個別プロセスがないことだけを述べ、cdfd-register が「履歴参照」などの補助操作を明示的に対象外としている事実に触れないため、CDFD へ加えるかの判断材料が欠けます。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 99
@@ -257,7 +275,7 @@ findings:
     message_ja: 未決事項が template の表（論点、影響する章・ステップ、当面の扱い）ではなく長い箇条書きで、当面の扱いと論点の区切りが読み取りにくくなっています。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-ux-readability
     line: 8
@@ -269,7 +287,7 @@ findings:
     message_ja: 「プロセス領域」に未決事項の番号 `U-02` を説明なしで併記しているため、プロセス ID のように読めます。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 53
@@ -277,14 +295,14 @@ findings:
       | `S-04`      | `P-02-04`     | PM（実行再開の記帳は runner） | 再開判断、現在値、待機理由と再開条件、実行記録 | 終了済みなら旧結論を保持して再開を記録する。中断実行なら、PM
       が記録した再開条件の成立と、最新の実行・保持成果を確認して再実行か人の対応かを選ぶ。再実行では runner が待機中から対応中への遷移を記録し、実行サイクルへ渡す |
       再開理由と対象、または再開を見送った理由が残る。待機中だった項目を再実行した場合は対応中になっている | `E-02` |
-    quote: 終了済みなら旧結論を保持して再開を記録する。中断実行なら
+    quote: 終了済みなら旧結論を保持して再開を記録する。
     message: S-04 の1行に終了済み項目の再開記録と中断実行の再実行判断、PM と runner の2主体が詰め込まれ、rulebook の「複数主体はステップを分ける」にも反して経路を追いにくくなっています。
     message_ja: S-04 の1行に終了済み項目の再開記録と中断実行の再実行判断、PM と runner の2主体が詰め込まれ、rulebook の「複数主体はステップを分ける」にも反して経路を追いにくくなっています。
     cause:
       type: document
 previous_findings:
-  shown: 0
-  restated: 0
+  shown: 13
+  restated: 13
   dropped: 0
 done_criteria:
   satisfied: 5
@@ -295,7 +313,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 4337
   sample_ratio: 1.32
-  previous_characters: 5419
-  growth_ratio: 1.06
+  previous_characters: 5744
+  growth_ratio: 1
   operations_characters: 463
   operations_ratio: 0.08

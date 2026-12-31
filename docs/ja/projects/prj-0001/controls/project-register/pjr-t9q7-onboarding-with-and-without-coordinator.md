@@ -139,7 +139,24 @@ A の順番は、`--project`、`SPECDOJO_PROJECT`、ブランチの名前、`cur
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+2026-12-31 に、設計の 3 点（いずれも案 A）の決定に沿って、次の項目で実装した。どれも `specdojo-cli` の `develop`（`8d700d5b`）に入っている。0.24.0 で公開する。
+
+| 項目     | 内容                                                                 |
+| -------- | -------------------------------------------------------------------- |
+| PJR-4QFT | `--project` を省いたとき、今のブランチの名前から project を選ぶ      |
+| PJR-H908 | `project add`・`project prepare`                                     |
+| PJR-7JPW | `config scaffold --coordinator`                                      |
+| PJR-SQMZ | `orchestrator brief` の残りの準備の案内、onboarding の skill、ガイド |
+| PJR-CS0Z | 導入の直後の案内を、project の文書を `main` に入れない手順にそろえる |
+
+確かめたこと（いずれも一時フォルダ）:
+
+- 統括なし: 対話の `init` から最初の起票まで通した。統括の質問・設定・ファイルは出ない。
+- 統括 1 つと project 2 つ: 設定を手で書かずに最初の起票まで通した。途中で止めても `orchestrator brief` が残りを示した。`coordinator collect` が全 project を読めた。
+- 同じ構成で同期を使う場合: 一時のリモートへの送信、専用ブランチの作成、起票、取り込みまでを indie が流し、最後まで通った。
+- 運用を始めた後に project を 1 つ足す: `main` から切ったブランチで足し、取り込んだ後の準備と起票まで通した。
+
+残っていること: 統括の agent を実際に起動する確かめは PJR-C3GF、統括が `question`・`note` を起票できない点は PJR-CJ22 で扱う。
 
 ## 6. 関連ドキュメント
 

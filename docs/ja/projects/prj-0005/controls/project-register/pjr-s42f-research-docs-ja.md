@@ -44,7 +44,6 @@ specdojo:
 | 1   | 文書を `docs/ja/` へ移し、README と書き方の決まりを直す | PM   | done | `specdojo-research` の feature ブランチで、オーケストレーターが行う |
 | 2   | `develop` へ取り込み、push する                         | PM   | done | 差分を見せ、承認を得てから行う                                      |
 | 3   | `main` へ取り込む                                       | PO   | open | indie が行う                                                        |
-| 4   | PJR-36QG・PJR-6FV5 の URL を直す                        | PM   | open | `main` に入る前に直すとリンクが切れるため、入った後に行う           |
 
 ## 5. 対応結果
 

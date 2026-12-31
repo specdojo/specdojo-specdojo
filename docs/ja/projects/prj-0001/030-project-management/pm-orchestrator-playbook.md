@@ -174,10 +174,11 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 ### 8.1. 共通の設定を置く main（2026-12-30、PJR-CT5Q）
 
 - `main` には、どの project でも使う設定だけを置く。agent の定義、`.specdojo/`、開発環境、検査の設定、共通の skill が入る。project の文書・登録簿と、prj-0001 だけのリリースの skill・文書のサイトの公開の設定は入れない。
-- 共通の設定（SpecDojo の版上げと配布の写しの更新を含む）は、`main` から切った `feature/<project-id>/<topic>` で直し、Pull Request で `main` に入れる（2026-12-31、indie の決定）。`main` への直接の push は、Git hook の pre-push（`--protect-main`）が止める。
-  1. オーケストレーターが差分を indie に示し、承認を得てブランチを `guarded-push` で送る。手元の `main` へは先に取り込まない。
-  2. indie が Pull Request を作り、検査が通ったら `gh pr merge <branch> --merge --delete-branch` で取り込む。squash と rebase は、commit が別物になり各 project と履歴が食い違うため使わない。
-  3. 手元の `main` を `git pull --ff-only origin main` で合わせ、project ごとの作業ツリーで `main` を `--no-ff` で merge する。
+- 共通の設定（SpecDojo の版上げと配布の写しの更新を含む）は、`main` から切った `feature/<project-id>/<topic>` で直し、手元で `main` に merge して push する（2026-12-31、indie の決定。同じ日に決めた Pull Request での運用から変えた）。検査は push の前の hook と、push の後の GitHub の両方で動く。
+  1. オーケストレーターが差分を indie に示し、承認を得て作業ブランチに commit する。
+  2. indie が `main` の作業ツリーで `git merge --no-ff <branch>` を行い、`git diff --stat origin/main` で共通の設定だけが変わることを見てから、`git push origin main` で送る。オーケストレーターと agent は `main` に push しない。
+  3. project ごとの作業ツリーで `main` を `--no-ff` で merge する。
+- agent の権限など、ほかの人にも見てもらう変更や、indie 以外の人の変更は、Pull Request で `main` に入れる。squash と rebase は、commit が別物になり各 project と履歴が食い違うため使わない。
 - project の `develop` を `main` へ取り込まない。文書が `main` に入り、ほかの project へ広がるためである。
 - `.specdojo/specdojo.config.json` は project ごとに違う。取り込みで衝突したら、その project の側を残す。衝突の印が残っている間は `specdojo` が設定を読めず `npx specdojo git` も止まるため、先に `git show HEAD:.specdojo/specdojo.config.json > .specdojo/specdojo.config.json` で中身を戻す。
 - 新しい project は `main` から切り、`config init --project <project-id>` を流す。

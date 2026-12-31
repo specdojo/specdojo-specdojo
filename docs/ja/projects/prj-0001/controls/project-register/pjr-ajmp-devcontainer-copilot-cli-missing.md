@@ -94,6 +94,13 @@ specdojo:
 
 - `opencode` の導入は、失敗すると `post-create.sh` を止める。copilot より先に選ぶと、copilot の導入まで進まない。copilot を選んでいない生成物を変えない条件のため、直していない。直すなら別の項目で扱う。
 
+### 5.6. 統合の後の確かめ（2026-12-31）
+
+- 3 つの preset と、copilot だけ・claude と copilot の組み合わせの 6 通りで、CLI の導入・サインインの保存先・持ち主の調整がそろい、`post-create.sh` の文法も正しかった。
+- copilot を選ばない生成物は、置き場の名前を除いて 0.23.3 と同じだった。
+- 既存の `.devcontainer/` に後から足すと、変えていないことと反映する手順が出た。
+- 実際のコンテナでの起動と、サインインが残ることは、人の確かめを待つ。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:environment-setup-guide]]

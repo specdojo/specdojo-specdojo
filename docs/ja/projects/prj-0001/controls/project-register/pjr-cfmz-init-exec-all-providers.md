@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cfmz-init-exec-all-providers
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T10:48:20Z"
+  completed_at: "2026-12-31T13:12:21Z"
+  conclusion: init が全 provider の実行の設定を置き、割り当てと起動用の script は選んだ provider だけにした。後から足すのは config scaffold --provider の 1 つでできる
   derived_from:
     - PJR-MZ88
 ---
@@ -127,6 +129,8 @@ init の直後から agent に実行を任せられるようにし、後から�
 - 一時フォルダで、claude を選んだ対話の `init` を流した。全 provider の設定（53 ファイル）が置かれ、割り当てと起動の script は claude だけだった。`brief` は実行の設定の注意を出さない。
 - `exec-defaults.yaml` を手で直した後に `config scaffold --provider codex` を流すと、手直しとコメントを残したまま codex が足された。`exec validate` も通った。
 - `specdojo-cli` の手元の `develop` に取り込んだ。skill の文案の反映は、利用者の承認を待つ。
+
+- 2026-12-31 に indie の承認を得て、導入の skill の文案を反映し、配布する `opencode.json` から既定の `model` を外した。直接起動したときのモデルは、その人の設定が使われる。CHANGELOG の「変更」の文案のうち、既定の `model` を確かめるよう求める文は不要になった。
 
 ## 6. 関連ドキュメント
 

@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T11:47:34Z"
+  completed_at: "2026-12-31T13:10:18Z"
+  conclusion: agent が流す履歴リンクの検査を、変更したファイルだけに絞った（hotfix/0.23.4）
 ---
 
 # PJR-0ARK 今回変えていない個票の違反で、実行が最後に止まる

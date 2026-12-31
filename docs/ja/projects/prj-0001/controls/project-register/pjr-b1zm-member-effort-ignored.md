@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-b1zm-member-effort-ignored
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T11:46:24Z"
+  completed_at: "2026-12-31T13:10:42Z"
+  conclusion: 名簿の effort を起動のコマンドに使うようにした（hotfix/0.23.4）
 ---
 
 # PJR-B1ZM agent の名簿に書いた effort が、起動のコマンドに使われない

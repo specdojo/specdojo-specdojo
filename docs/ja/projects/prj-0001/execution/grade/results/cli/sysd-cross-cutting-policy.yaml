@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 86
-graded_at: "2026-12-26T01:17:29.770Z"
-graded_by: sonnet-review-executor
-content_hash: 6345e240ecb695d5fd944b2ba585790fc1eb4a360677dd31230b61336197b856
+graded_at: "2026-12-31T16:56:48.285Z"
+graded_by: sol-review-executor
+content_hash: dc663b642b44872869af29abaf988a7961a0fcfd15513b883b4276cf5a632cb9
 source_hashes:
   catalog-entry: 05723ae9d491fb15666570ae1ae41d6532d2464564fcd9da34b4907774da39c0
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:sysd-index: ed8067ed506038f0375caf12fe96a3e1b17336fb610a05a2fa57ddf44f76045d
+  dependency:sysd-index: 5c8b1f45674d8c5df9cb66e1b8fe8e488187de59de745ff73d4fa08d8f32a676
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 6898965fac5af73556b7c5279ad7ba61ef2c4e1a2dd4a403937a8cf60de596df
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  schedule: 8a3411380923a0452c577818f67037a3a87f68aa5651a93a271d04683623293b
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 22
+  minor: 25
   note: 0
 findings:
   - id: F001
@@ -135,7 +136,7 @@ findings:
       数値境界の合否は判断不能。自動制御の受入を保留。留保                                                                                |
       照合の結果、実装は `on_non_critical` を読まず、criticality によらず `on_critical.retry` を使う。規則を実装へ合わせるか切替えを実装するかを decision
       で決め、本書へ接続                                |
-    quote: 照合の結果、実装は `on_non_critical` を読まず
+    quote: "Q1: RET-002 の criticality / signal / attempt"
     message: >-
       Q1 の残る論点（`on_non_critical` を規則に合わせるか実装するかの decision）に、追跡先の登録簿 ID も未起票の明示もない。照合元の PJR-39AB
       は完了済みのため、留保が追跡から漏れる恐れがある。Q2〜Q4 も含め、実 ID または「未起票」を各行に示す必要がある。
@@ -147,14 +148,30 @@ findings:
   - id: F002
     severity: minor
     rule: vp-pm-control-reporting
-    line: 292
-    anchor: "| 既に発生したルール違反・障害・未解決の不足 | PJR issue。失敗実行の証跡と Rule ID を付す |"
-    quote: 既に発生したルール違反・障害・未解決の不足
+    line: 288
+    anchor: "### 4.2. 報告と追跡"
+    quote: 4.2. 報告と追跡
     message: 「報告と追跡」の表に事象ごとの報告・追跡の担当がなく、違反や依存遅延を誰が起票し、追い、解消を確かめるかを特定できない。template の「報告・追跡責務」列を Role code で足す必要がある。
     message_ja: 「報告と追跡」の表に事象ごとの報告・追跡の担当がなく、違反や依存遅延を誰が起票し、追い、解消を確かめるかを特定できない。template の「報告・追跡責務」列を Role code で足す必要がある。
     cause:
       type: document
   - id: F003
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 294
+    anchor: "| 横断ルール・設定契約・保護境界の変更要求   | PJR change                                 |"
+    quote: 横断ルール・設定契約・保護境界の変更要求
+    message: >-
+      変更要求の記録種別を「PJR change」としているが、ドキュメントメタ情報標準の「未決事項・課題の PJR への引き継ぎ」と
+      `docs/specdojo/schemas/v1/register-item-frontmatter.schema.yaml` が定める種別は `change-request`
+      である。起票時に正しい種別を選べるよう、表記を正本に揃える必要がある。
+    message_ja: >-
+      変更要求の記録種別を「PJR change」としているが、ドキュメントメタ情報標準の「未決事項・課題の PJR への引き継ぎ」と
+      `docs/specdojo/schemas/v1/register-item-frontmatter.schema.yaml` が定める種別は `change-request`
+      である。起票時に正しい種別を選べるよう、表記を正本に揃える必要がある。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 137
@@ -162,7 +179,7 @@ findings:
       - **Rule（MUST）**: provider や register の実行計画で解決される criticality に応じて、`on_non_critical` / `on_critical` の policy
       を選び、retry・fallback・block の条件と上限を確定する。正常時は `skip`、critical 時は候補順で `try_next` し、candidate が尽きたら `block`
       する。再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し、quota exhausted は自動 retry しない。設定・条件が確認できない経路を自動化の受入済みとしない。
-    quote: criticality に応じて、`on_non_critical` / `on_critical` の policy を選び
+    quote: criticality に応じて、`on_non_critical` / `on_critical`
     message: >-
       本書は criticality に応じて `on_non_critical` / `on_critical` の policy を選ぶことを MUST とする。一方、設定の正本
       `docs/specdojo/schemas/v1/exec-defaults.schema.yaml` は、critical path に属するかによらず全タスクで `on_critical.retry`
@@ -173,7 +190,27 @@ findings:
       を使うと記述しており、相反する。Q1 の decision で一方に揃え、それまでは規則の箇所に現行動作との差を示す必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 215
+    anchor: >-
+      - **Enforcement（検証）**: 保護パスの全件と除外は下記の実装の固定定義を正とし、agent 起動前後の差分を親検証前に検査する。`node_modules/**` のうち起動前後で比較するのは、親検証と
+      hook が起動する `specdojo`・`@specdojo/*`・`.bin` とする。任意の階層の設定は、本体の作業ツリーに限り、起動前から ignore 済みで追跡ファイルを含まない最上位のディレクトリ（`docs`
+      を除く）を探さない。探さない範囲は起動前に確定し、agent による ignore 規則の変更を反映しない。worktree 統合時は未 commit 差分と exec branch 上の commit
+      済み差分を再検査し、違反パスを標準エラーへ出力して block する。result へ書く提案差分は、認証情報を含みうる値を伏せ、伏せたことを記す。伏せた差分は自動で適用しない。
+    quote: "`node_modules/**` のうち起動前後で比較するのは"
+    message: >-
+      `node_modules/**` の起動前後の比較対象を `specdojo`・`@specdojo/*`・`.bin` に限定しているが、`sysd-execution-security` の「5.2.1. runner と
+      hook が起動するもの」と `src/exec/agent-protected-config.ts` の `directDependencyRoots` は、起動前の root `package.json`
+      に宣言された直接依存 package も比較対象としている。保護範囲を誤認しないよう現行定義へ揃えるか、その正本への参照に置き換える必要がある。
+    message_ja: >-
+      `node_modules/**` の起動前後の比較対象を `specdojo`・`@specdojo/*`・`.bin` に限定しているが、`sysd-execution-security` の「5.2.1. runner と
+      hook が起動するもの」と `src/exec/agent-protected-config.ts` の `directDependencyRoots` は、起動前の root `package.json`
+      に宣言された直接依存 package も比較対象としている。保護範囲を誤認しないよう現行定義へ揃えるか、その正本への参照に置き換える必要がある。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-arc-technical-constraints
     line: 137
@@ -190,19 +227,19 @@ findings:
       Q1), so the retry/fallback/block choice cannot yet be pinned to an implementation.
     cause:
       type: document
-  - id: F005
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 331
     anchor: >-
       次表は今回の参照範囲では確定できない事項である。Q ID は本書内の論点 ID であり、PJR や Schedule の発行済み ID ではない。各項目は期限付きの留保として扱う。Q1・Q2・Q4 の照合は
       [[prj-0001:pjr-39ab-sysd-cross-cutting-policy-conformance|PJR-39AB]] で終え、残る論点だけを留保とする。Q3 は非機能要件と運用方針・手順の整備に回す。
-    quote: 次表は今回の参照範囲では確定できない事項である。
+    quote: Q1・Q2・Q4 の照合は
     message: PJR-39AB で照合を終えたことは「適合確認の順序と時機」で説明済みで、ここで言い直している。Q3 の回し先も Q3 の行と重複する。前置きは Q ID の意味と留保の扱いだけに絞れる。
     message_ja: PJR-39AB で照合を終えたことは「適合確認の順序と時機」で説明済みで、ここで言い直している。Q3 の回し先も Q3 の行と重複する。前置きは Q ID の意味と留保の扱いだけに絞れる。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 150
@@ -212,7 +249,7 @@ findings:
     message_ja: 推測の再開時刻では自動再開しないという判断は、`scp-RET-003` の Rule と Exception にあり、RET-002 の表で三度目の言い直しになっている。この行を削り、RET-003 への参照に置き換えられる。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 15
@@ -222,7 +259,7 @@ findings:
     message_ja: 「利用場面」の一文は、冒頭の「適用条件、意図、検証、未決事項を管理する」と、適合確認・未決事項の各章の役割をほぼ言い直している。冒頭文へ統合して節を削れる。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
     line: 47
@@ -235,7 +272,7 @@ findings:
     message_ja: 規則があることを実装済みとみなさないという判断は、概要の「実装済みの保証ではない」、この文、「公開・昇格の判断条件」の「未確認を実装済みとしない」で言い直されている。概要の一文に寄せ、ほかは削れる。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-arc-conciseness
     line: 315
@@ -243,23 +280,41 @@ findings:
       Rule 変更時は、まず本文で Rule ID・Rationale・Scope・Enforcement を更新し、実装・schema・設定・生成物に影響がある場合は、関連導線表の「参照」列を実在する wikilink
       か未作成のバッククォート表記で揃える。以下は将来の変更時の手順であり、本タスクでの実行済み証跡ではない。検証はリポジトリルートで行い、単体・統合各 script
       の該当ケースが全件成功し、規則詳細の期待結果を満たすことを要求する。
-    quote: 実在する wikilink か未作成のバッククォート表記で揃える
+    quote: Rule 変更時は、まず本文で Rule ID・Rationale・Scope・Enforcement を更新し
     message: 「変更影響と再検証」の冒頭にある、本文の章要素を先に更新して「参照」列の記法を揃えるという指示は、文書の書き方の手順であり、変更の追従先や合否の判断に寄与しない。次の表と重複する部分とともに削れる。
     message_ja: 「変更影響と再検証」の冒頭にある、本文の章要素を先に更新して「参照」列の記法を揃えるという指示は、文書の書き方の手順であり、変更の追従先や合否の判断に寄与しない。次の表と重複する部分とともに削れる。
     cause:
       type: document
-  - id: F010
+  - id: F012
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 215
+    anchor: >-
+      - **Enforcement（検証）**: 保護パスの全件と除外は下記の実装の固定定義を正とし、agent 起動前後の差分を親検証前に検査する。`node_modules/**` のうち起動前後で比較するのは、親検証と
+      hook が起動する `specdojo`・`@specdojo/*`・`.bin` とする。任意の階層の設定は、本体の作業ツリーに限り、起動前から ignore 済みで追跡ファイルを含まない最上位のディレクトリ（`docs`
+      を除く）を探さない。探さない範囲は起動前に確定し、agent による ignore 規則の変更を反映しない。worktree 統合時は未 commit 差分と exec branch 上の commit
+      済み差分を再検査し、違反パスを標準エラーへ出力して block する。result へ書く提案差分は、認証情報を含みうる値を伏せ、伏せたことを記す。伏せた差分は自動で適用しない。
+    quote: 任意の階層の設定は、本体の作業ツリーに限り
+    message: >-
+      SEC-002 の Enforcement は、比較する package や ignore 済みディレクトリの探索条件まで記載しており、`sysd-execution-security`
+      の「保護対象と生成物の比較の細目」と実装の固定定義を二重管理している。起動前後・統合前の検査、違反時の停止、差分の秘匿化という合否条件を残し、比較対象と探索の細目を正本への参照にまとめられる。
+    message_ja: >-
+      SEC-002 の Enforcement は、比較する package や ignore 済みディレクトリの探索条件まで記載しており、`sysd-execution-security`
+      の「保護対象と生成物の比較の細目」と実装の固定定義を二重管理している。起動前後・統合前の検査、違反時の停止、差分の秘匿化という合否条件を残し、比較対象と探索の細目を正本への参照にまとめられる。
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# SpecDojo システム設計横断ルール"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-cross-cutting-policy-sample）の 1.91 倍（19,683 字、sample は 10,282 字）で、上限（minor
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-cross-cutting-policy-sample）の 1.92 倍（20,256 字、sample は 10,560 字）で、上限（minor
       1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-cross-cutting-policy-sample）の 1.91 倍（19,683 字、sample は 10,282 字）で、上限（minor
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-cross-cutting-policy-sample）の 1.92 倍（20,256 字、sample は 10,560 字）で、上限（minor
       1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F011
+  - id: F014
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 137
@@ -267,7 +322,7 @@ findings:
       - **Rule（MUST）**: provider や register の実行計画で解決される criticality に応じて、`on_non_critical` / `on_critical` の policy
       を選び、retry・fallback・block の条件と上限を確定する。正常時は `skip`、critical 時は候補順で `try_next` し、candidate が尽きたら `block`
       する。再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し、quota exhausted は自動 retry しない。設定・条件が確認できない経路を自動化の受入済みとしない。
-    quote: 再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し
+    quote: 有限の attempt・待機上限を要求し
     message: >-
       Concrete setting keys, units and limits for retry (`scp-RET-002`) and timeout (`scp-TIM-001`) remain unresolved
       pending Q1/Q2, so DEV cannot finalize configuration changes for those paths.
@@ -276,7 +331,7 @@ findings:
       pending Q1/Q2, so DEV cannot finalize configuration changes for those paths.
     cause:
       type: document
-  - id: F012
+  - id: F015
     severity: minor
     rule: vp-dev-testability
     line: 320
@@ -285,7 +340,7 @@ findings:
       typecheck`、`npm run
       test:unit`。`tests/src/shared/specdojo-config*.test.ts`                                                                                          
       |
-    quote: 設定実装・schema・設定リファレンスを同期。廃止キーは移行案内を準備
+    quote: 設定実装・schema・設定リファレンスを同期。
     message: >-
       検証の実行場所が CLI とプロジェクトのどちらのリポジトリか特定されていない。`sysd-index` によれば CLI ルートの `npm run validate:schema` は
       `.specdojo/exec-defaults.yaml` と `.specdojo/agent-members.yaml` を検証しないため、設定変更を検証済みと誤認する。V2
@@ -296,7 +351,7 @@ findings:
       に実行リポジトリと、プロジェクト側の設定検証コマンドを示す必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F016
     severity: minor
     rule: vp-qe-verifiability
     line: 137
@@ -313,12 +368,12 @@ findings:
       pending in Q1/Q2, so boundary results are not judgeable yet.
     cause:
       type: document
-  - id: F014
+  - id: F017
     severity: minor
     rule: vp-qe-verifiability
     line: 66
     anchor: "- **Enforcement（検証）**: agent指示、runner統合テスト、event actorと状態遷移の検証。"
-    quote: agent指示、runner統合テスト、event actorと状態遷移の検証
+    quote: agent指示、runner統合テスト、event actorと状態遷移の検証。
     message: >-
       `scp-EXE-001` の Enforcement は検査名の列挙だけで、どの入力でどの結果なら適合かを示していない。`scp-EXE-002`・`scp-CFG-002` も同様である。agent
       が状態を変更した場合の停止や、秘密値を模した設定の検出など、入力と期待結果を補う必要がある。
@@ -327,17 +382,17 @@ findings:
       が状態を変更した場合の停止や、秘密値を模した設定の検出など、入力と期待結果を補う必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F018
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 19
-    anchor: "| Rule ID     | Category      | Summary                                                  | Level    |"
-    quote: "| Rule ID     | Category      | Summary"
+    line: 17
+    anchor: "## 2. ルール一覧（ID/カテゴリ/要約/必須度）"
+    quote: 2. ルール一覧（ID/カテゴリ/要約/必須度）
     message: rulebook の本文要件が必須とするルールごとの Owner が、一覧にも詳細にもない。規則の変更・廃止時に、参照先と検証の追従を誰が確かめるかを特定できない。一覧に Owner 列を加える必要がある。
     message_ja: rulebook の本文要件が必須とするルールごとの Owner が、一覧にも詳細にもない。規則の変更・廃止時に、参照先と検証の追従を誰が確かめるかを特定できない。一覧に Owner 列を加える必要がある。
     cause:
       type: document
-  - id: F016
+  - id: F019
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 25
@@ -351,14 +406,14 @@ findings:
       も含め、要約を禁止する行為そのものの表現に直す必要がある。
     cause:
       type: document
-  - id: F017
+  - id: F020
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 140
     anchor: >-
       - **Enforcement（検証）**: 次表の入力別期待結果を V3 で確認する。signal 対応、attempt・backoff 上限値、候補順、`on_exhausted: block` までの判定は Q1
       の判断まで保留する。
-    quote: "`on_exhausted: block` までの判定は Q1 の判断まで保留する"
+    quote: signal 対応、attempt・backoff 上限値、候補順
     message: >-
       RET-002 は signal 対応、attempt・backoff 上限、候補順、上限到達時の処置まで、すべて Q1 まで保留とする。一方、Q1 の行と PJR-39AB の照合結果では、残る論点は主に
       criticality による切替えである。照合済みの項目を保留から外し、保留範囲を揃える必要がある。
@@ -367,7 +422,7 @@ findings:
       criticality による切替えである。照合済みの項目を保留から外し、保留範囲を揃える必要がある。
     cause:
       type: document
-  - id: F018
+  - id: F021
     severity: minor
     rule: vp-ux-readability
     line: 315
@@ -375,19 +430,19 @@ findings:
       Rule 変更時は、まず本文で Rule ID・Rationale・Scope・Enforcement を更新し、実装・schema・設定・生成物に影響がある場合は、関連導線表の「参照」列を実在する wikilink
       か未作成のバッククォート表記で揃える。以下は将来の変更時の手順であり、本タスクでの実行済み証跡ではない。検証はリポジトリルートで行い、単体・統合各 script
       の該当ケースが全件成功し、規則詳細の期待結果を満たすことを要求する。
-    quote: 本タスクでの実行済み証跡ではない
+    quote: 本タスクでの実行済み証跡ではない。
     message: 「本タスク」は作成時の作業を指す語で、初見の読者にはどの作業か分からない。後の章の「今回の参照範囲」も同様である。「本書は実行済みの証跡を示さない」など、文書を主語にした表現へ直す必要がある。
     message_ja: 「本タスク」は作成時の作業を指す語で、初見の読者にはどの作業か分からない。後の章の「今回の参照範囲」も同様である。「本書は実行済みの証跡を示さない」など、文書を主語にした表現へ直す必要がある。
     cause:
       type: document
-  - id: F019
+  - id: F022
     severity: minor
     rule: vp-ux-user-flow
     line: 95
     anchor: >-
       - **Rule（MUST）**: `frontier` member は、provider の `command_params.by_proficiency.frontier`
       がなければ名前と設定パスを示して起動前にエラーとする。member command も例外にせず、追加変数が不要な provider は空 mapping で対応を明示する。
-    quote: "`frontier` member は、provider の `command_params.by_proficiency.frontier`"
+    quote: "`frontier` member は、provider の"
     message: >-
       `scp-CFG-001` の二つ目の Rule（`frontier` member の起動前エラー）が Enforcement の後に置かれている。ほかの規則と要素の順序が違い、要求を Rule
       だけ読んで把握する読者が見落とすため、一つ目の Rule の直後へ移す必要がある。
@@ -396,7 +451,7 @@ findings:
       だけ読んで把握する読者が見落とすため、一つ目の Rule の直後へ移す必要がある。
     cause:
       type: document
-  - id: F020
+  - id: F023
     severity: minor
     rule: vp-ux-language-consistency
     line: 306
@@ -404,7 +459,7 @@ findings:
       | EXE / SEL / CFG / RET / SEC | [[sysd-agent-settings\|agent 実行設計 hub]]、[[ifx-cmd-ai-provider-cli\|AI CLI
       連携契約]]、[[opr-agent-cli-update\|外部 CLI 更新手順]]                                                 | provider
       別起動・認証・更新の詳細へ進む                           |
-    quote: "[[sysd-agent-settings\\|agent 実行設計 hub]]"
+    quote: agent 実行設計 hub
     message: >-
       参照の呼称が参照先の文書名と一致していない。`sysd-agent-settings` の題名は「エージェント実行・共通設計」だが「agent 実行設計 hub」、`stsd-task-execution`
       は「ステータス定義（タスク実行）」だが「状態遷移仕様（タスク実行）」と書かれている。各規則の参照欄も含め、文書名に揃える必要がある。
@@ -413,7 +468,7 @@ findings:
       は「ステータス定義（タスク実行）」だが「状態遷移仕様（タスク実行）」と書かれている。各規則の参照欄も含め、文書名に揃える必要がある。
     cause:
       type: document
-  - id: F021
+  - id: F024
     severity: minor
     rule: vp-ux-language-consistency
     line: 137
@@ -421,7 +476,7 @@ findings:
       - **Rule（MUST）**: provider や register の実行計画で解決される criticality に応じて、`on_non_critical` / `on_critical` の policy
       を選び、retry・fallback・block の条件と上限を確定する。正常時は `skip`、critical 時は候補順で `try_next` し、candidate が尽きたら `block`
       する。再試行には冪等性または途中状態の照合、有限の attempt・待機上限を要求し、quota exhausted は自動 retry しない。設定・条件が確認できない経路を自動化の受入済みとしない。
-    quote: 正常時は `skip`、critical 時は候補順で `try_next`
+    quote: 正常時は `skip`、critical 時は
     message: >-
       「正常時は `skip`」の「正常時」は、`critical 時` と対になる非 critical（`on_non_critical`）を指すと読めるが、障害が起きていない実行とも読める。区分の呼称を「非 critical
       時」と「critical 時」に揃える必要がある。
@@ -430,12 +485,12 @@ findings:
       時」と「critical 時」に揃える必要がある。
     cause:
       type: document
-  - id: F022
+  - id: F025
     severity: minor
     rule: vp-ops-release-readiness
     line: 340
     anchor: "### 6.2. 公開・昇格の判断条件"
-    quote: 公開・昇格の判断条件
+    quote: 6.2. 公開・昇格の判断条件
     message: >-
       本書の `status` はすでに `ready` で、Q1〜Q4 は未解消のまま残っているが、この節は「公開・昇格の判断条件」となっている。条件が `ready`
       の前提なのか、実装の根拠にする前や公開の前の条件なのかを判断できないため、何の判断に使う条件かを明記する必要がある。
@@ -445,28 +500,28 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 16
-  restated: 16
+  shown: 21
+  restated: 21
   dropped: 0
 done_criteria:
   satisfied: 4
   total: 4
   detail_ref: sysd-cross-cutting-policy-grade-criteria
 size_metrics:
-  characters: 19683
+  characters: 20256
   sample: specdojo:sysd-cross-cutting-policy-sample
-  sample_characters: 10282
-  sample_ratio: 1.91
-  previous_characters: 19430
-  growth_ratio: 1.01
+  sample_characters: 10560
+  sample_ratio: 1.92
+  previous_characters: 19683
+  growth_ratio: 1.03
   operations_characters: 1573
   operations_ratio: 0.08
 evidence_baseline:
-  recorded_at: "2026-12-26T01:17:29.770Z"
+  recorded_at: "2026-12-31T16:56:48.285Z"
   method: grade
-  run_id: g1226-del
-  by: sonnet-review-executor
-  content_hash: 6345e240ecb695d5fd944b2ba585790fc1eb4a360677dd31230b61336197b856
+  run_id: full-docs-2
+  by: sol-review-executor
+  content_hash: dc663b642b44872869af29abaf988a7961a0fcfd15513b883b4276cf5a632cb9
   refs:
     - path: cli:src/exec/limit.ts
       hash: 4766ec8692f7c5aacf2ae18f72cab1619488503fb99b4d6d48289608f2bb8800

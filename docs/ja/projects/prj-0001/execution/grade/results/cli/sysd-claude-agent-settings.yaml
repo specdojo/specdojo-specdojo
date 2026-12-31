@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 88
-graded_at: "2026-12-24T12:38:52.378Z"
+graded_at: "2026-12-31T16:52:30.096Z"
 graded_by: sonnet-review-executor
-content_hash: c808dcaa582f30a38ba7c8fcf032ddc3d8c3628854a7bcc4ffdb421ca7affbc2
+content_hash: dfcf30217ea9ab0aa7fbafdcc1cb9991234b910e1d4eb812ca81166d09ec9c8e
 source_hashes:
   catalog-entry: 22480bf5f7f04e6ffb7cd6b5f572e1c3e560402d90a380ecd33a0d2234947162
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:sysd-agent-settings: 6e5cc52b4643272334dd56eb807c27613fa3bc6377507e7e328edaf273943f8b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  dependency:sysd-agent-settings: 16353ffa2415762c03e79492129d66f858171922c4fab685ae264966458b3432
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: 7d109f5087e1f833a92bc2741e1db7411e3fc955b5f7d7b1128a8bd6139e8bdd
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: c65484818210449a62285aa5f9ea88e5fdeb635797eaba3a6f0626875e79e600
+  schedule: 8a3411380923a0452c577818f67037a3a87f68aa5651a93a271d04683623293b
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 88
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 15
+  minor: 19
   note: 0
 findings:
   - id: F001
@@ -188,6 +189,34 @@ findings:
       type: document
   - id: F005
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 20
+    anchor: >-
+      3層の共通責務は親設計に従う。Claude Code agent は、Claude 固有の Web ツール、権限モード、モデル、agent 定義を使用して plan
+      を処理する。claim、complete、reopen、block、並列起動、worktree 管理は行わない。
+    quote: 3層の共通責務は親設計に従う
+    message: >-
+      本書は「3層の共通責務は親設計に従う」とするが、`sysd-agent-settings` の「設計方針・責務境界」の表は SpecDojo CLI、agent、`specdojo exec run`、orchestrator
+      の4層を定めている。層の数を親設計に合わせるか、数を書かない必要がある。
+    message_ja: >-
+      本書は「3層の共通責務は親設計に従う」とするが、`sysd-agent-settings` の「設計方針・責務境界」の表は SpecDojo CLI、agent、`specdojo exec run`、orchestrator
+      の4層を定めている。層の数を親設計に合わせるか、数を書かない必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 224
+    anchor: >-
+      共通の実行コマンドは親設計を参照する。Claude Code の member は phase の `capabilities` / `proficiency` と `.specdojo/agent-members.yaml`
+      の属性により自動選択される。
+    quote: 共通の実行コマンドは親設計を参照する
+    message: 本書は「共通の実行コマンドは親設計を参照する」とするが、`sysd-agent-settings` には実行コマンドの一覧や指定方法がない。コマンドを定めているガイドへ参照先を直す必要がある。
+    message_ja: 本書は「共通の実行コマンドは親設計を参照する」とするが、`sysd-agent-settings` には実行コマンドの一覧や指定方法がない。コマンドを定めているガイドへ参照先を直す必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-arc-conciseness
     line: 143
     anchor: "### 8.5. エージェント一覧"
@@ -196,14 +225,14 @@ findings:
     message_ja: 「エージェント一覧」の表は、直前の3節が述べる tools、stage_role、用途と Edit/Write の有無を再掲している。表へ集約して各節は設定ファイルと例外だけにするか、表を削っても判断情報は失われない。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 96
     anchor: >-
       - **エージェント固有の指示**: 役割ごとのツールと最小実行契約は `.claude/agents/*.md` に置く。モデルは agent member に置き、対象成果物、owner 観点、検証、終了条件は edit /
       review plan に置いて重複記載しない。
-    quote: モデルは agent member に置き
+    quote: モデルは agent member に置き、対象成果物
     message: >-
       「モデルは agent 定義でなく member に置く」という同じ判断を、「設計方針」「モデル選択」「`CLAUDE.md` 設計」「frontmatter
       フィールド一覧」などで言い直している。「モデル選択」を正とし、ほかは削るか参照にまとめても判断情報は失われない。
@@ -212,7 +241,7 @@ findings:
       フィールド一覧」などで言い直している。「モデル選択」を正とし、ほかは削るか参照にまとめても判断情報は失われない。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 220
@@ -228,7 +257,18 @@ findings:
       時刻を取得する手段を前提にしないという判断を、「設計方針」、制限の表の後、「バックグラウンドセッションによる並列実行」で言い直している。制限の表の後にまとめ、ほかは削っても判断情報は失われない。
     cause:
       type: document
-  - id: F008
+  - id: F010
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# Claude Code エージェント設定"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 2.01 倍（10,721 字、sample は 5,323
+      字）で、上限（minor 1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 2.01 倍（10,721 字、sample は 5,323
+      字）で、上限（minor 1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F011
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 218
@@ -244,14 +284,14 @@ findings:
       limit」がない。既存の語句を含まない週次上限の通知は制限と検出されず、通常の失敗になる。検出パターンを足すか、未対応と明記する必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F012
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 217
     anchor: >-
       | 5時間枠（session）  | 最初のメッセージからのローリング枠。stderr に reset 時刻を含む | 時間       | `session_limit`   | run 内で待たない。別候補が無ければ
       block し、読み取った reset 時刻で再開 |
-    quote: 最初のメッセージからのローリング枠
+    quote: run 内で待たない。別候補が無ければ block し
     message: >-
       `session_limit` は「run 内で待たない」と言い切るが、agent を指名した実行で rate limit の扱いを `wait` にすると、`src/exec/run/agent.ts` は
       `max_wait_seconds` を上限に reset まで run 内で待つ。自動選択の場合の扱いであることと、指名時の例外を示す必要がある。
@@ -260,22 +300,38 @@ findings:
       `max_wait_seconds` を上限に reset まで run 内で待つ。自動選択の場合の扱いであることと、指名時の例外を示す必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F013
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 173
+    anchor: >-
+      - 役割別設定の許可範囲は「エージェント定義ファイル設計」の各定義、許可コマンドは [[specdojo:exec-config-guide|exec設定ガイド]] の「claude の edit executor
+      に許すコマンド」を参照する。
+    quote: 役割別設定の許可範囲は「エージェント定義ファイル設計」の各定義
+    message: >-
+      起動コマンドの説明に、`providers.claude.allow_commands` が edit の起動コマンドへ `—allowedTools`
+      を足す規則がない。この設定名は検証観点の表で初めて現れるため、許可コマンドを足す設定先と適用 mode を本節に示す必要がある。
+    message_ja: >-
+      起動コマンドの説明に、`providers.claude.allow_commands` が edit の起動コマンドへ `—allowedTools`
+      を足す規則がない。この設定名は検証観点の表で初めて現れるため、許可コマンドを足す設定先と適用 mode を本節に示す必要がある。
+    cause:
+      type: document
+  - id: F014
     severity: minor
     rule: vp-dev-change-impact
     line: 82
     anchor: エイリアスの解決先は Claude Code 側で決まるため、モデル更新時も名簿と agent 定義を変えなくてよい。版を固定する場合だけフルモデル ID を書く。
-    quote: エイリアスの解決先は Claude Code 側で決まる
+    quote: エイリアスの解決先は Claude Code 側で決まるため
     message: エイリアスの解決先が変わっても名簿を変えなくてよいという利点だけを述べ、出力品質や料金が予告なく変わる影響と、フルモデル ID で版を固定すべき条件を示していない。
     message_ja: エイリアスの解決先が変わっても名簿を変えなくてよいという利点だけを述べ、出力品質や料金が予告なく変わる影響と、フルモデル ID で版を固定すべき条件を示していない。
     cause:
       type: document
-  - id: F011
+  - id: F015
     severity: minor
     rule: vp-dev-testability
     line: 245
     anchor: "| 制限の検出         | `tests/src/exec/limit.test.ts`。通常の失敗を制限と扱わず、kind と reset 時刻を読み取る                      |"
-    quote: 通常の失敗を制限と扱わず、kind と reset 時刻を読み取る
+    quote: "`tests/src/exec/limit.test.ts`。通常の失敗を制限と扱わず"
     message: >-
       「制限の検出」は `limit.test.ts` で「通常の失敗を制限と扱わず」を確認するとしているが、制限かどうかを判定する `isRateLimitError` のテストは
       `tests/src/exec/run/run.test.ts` にある。`limit.test.ts` だけでは期待結果を確認できないため、検証先に追加する必要がある。
@@ -284,7 +340,7 @@ findings:
       `tests/src/exec/run/run.test.ts` にある。`limit.test.ts` だけでは期待結果を確認できないため、検証先に追加する必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F016
     severity: minor
     rule: vp-qe-verifiability
     line: 244
@@ -298,7 +354,7 @@ findings:
       の読み取り限定といった権限境界の合否条件がない。同テストには該当ケースがあるため、期待結果に加える必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F017
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 3
@@ -308,7 +364,7 @@ findings:
     message_ja: "`sysd-rulebook` の本文要件は子設計にも「目的・適用範囲」として対象、対象外、利用者を求めるが、本書は対象の一文だけで、対象外と利用者の記載が欠けている。"
     cause:
       type: document
-  - id: F014
+  - id: F018
     severity: minor
     rule: vp-ux-user-flow
     line: 209
@@ -322,40 +378,43 @@ findings:
       `templates/init-exec-defaults.yaml` を参照するか、利用先リポジトリのパスとしてインラインコードで示す必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F019
     severity: minor
     rule: vp-ux-user-flow
     line: 121
     anchor: >-
       対話型 orchestrator は pipeline member ではないため、`.specdojo/claude/settings.orchestrator.json` を使う。executor 用の
       `settings.edit.json` は親 runner・hook・CI・agent 設定などの保護対象を編集できないため、利用者の承認後に設定を変更する orchestrator へ流用しない。orchestrator
-      用設定は編集対象を制限せず、`git push` と GitHub CLI の書き込み操作を deny し、`specdojo guarded-push` は都度の確認（ask）、`gh pr view` などの読み取りは
-      allow とする。
+      用設定は編集対象を制限せず、`git push` と GitHub CLI の書き込み操作を deny し、`specdojo guarded-push` は都度の確認（ask）、`gh pr view`
+      などの読み取りと、送る範囲を表示するだけの `specdojo push-range` は allow とする。
     quote: 対話型 orchestrator は pipeline member ではないため
     message: 対話型 orchestrator の設定と権限を説明しているが、起動方法や承認境界を定める `sysd-orchestrator-agent-settings` への参照がなく、読者は次に読む設計へ移れない。
     message_ja: 対話型 orchestrator の設定と権限を説明しているが、起動方法や承認境界を定める `sysd-orchestrator-agent-settings` への参照がなく、読者は次に読む設計へ移れない。
     cause:
       type: document
 previous_findings:
-  shown: 12
-  restated: 12
+  shown: 15
+  restated: 15
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: sysd-claude-agent-settings-grade-criteria
 size_metrics:
-  characters: 10687
+  characters: 10721
+  sample: specdojo:sysd-head-office-product-lookup-sample
+  sample_characters: 5323
+  sample_ratio: 2.01
   previous_characters: 10687
   growth_ratio: 1
   operations_characters: 575
   operations_ratio: 0.05
 evidence_baseline:
-  recorded_at: "2026-12-24T12:38:52.378Z"
+  recorded_at: "2026-12-31T16:52:30.096Z"
   method: grade
-  run_id: regrade-1224d-01
+  run_id: full-docs-2
   by: sonnet-review-executor
-  content_hash: c808dcaa582f30a38ba7c8fcf032ddc3d8c3628854a7bcc4ffdb421ca7affbc2
+  content_hash: dfcf30217ea9ab0aa7fbafdcc1cb9991234b910e1d4eb812ca81166d09ec9c8e
   refs:
     - path: cli:src/exec/agent-config.ts
-      hash: 4a75ad030be1ddadd6ea7e9f8b03653b43c55dc7640c21f98fbefe2363efe8a1
+      hash: 8a5f294b7a3db0e9198359cc0956b0a8c80c93cdbaed0d35c93f0943585fd42f

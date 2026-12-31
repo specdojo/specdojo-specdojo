@@ -5,18 +5,19 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-index.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 90
-graded_at: "2026-12-26T15:03:27.189Z"
+score: 88
+graded_at: "2026-12-31T16:57:29.913Z"
 graded_by: sonnet-review-executor
-content_hash: 6872ce99825c30d6396e239ba7e77adfe2af4f840187d73dbe3c700c3eb17b36
+content_hash: 5c8b1f45674d8c5df9cb66e1b8fe8e488187de59de745ff73d4fa08d8f32a676
 source_hashes:
   catalog-entry: 12db07bb179d631f46877932c02a350246df77336f73b664bf4292a40d3cc77a
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: 6768aca1e13749c00ff3ba7da53642492a1356f1819e1638843e5e5116db1cec
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: b21f3975f664c35c4e9922227cf04a68727760c2e280daa85b005dd663744cc8
+  schedule: 8a3411380923a0452c577818f67037a3a87f68aa5651a93a271d04683623293b
+  viewpoints: 79b41006c181cea10ba5358169a6a86416e6fce8bd3169ef5b521f96793e6ec4
 categories:
   purpose:
     score: 100
@@ -27,7 +28,7 @@ categories:
   business:
     score: 83
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -65,8 +66,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -118,7 +119,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 14
+  minor: 16
   note: 0
 findings:
   - id: F001
@@ -144,7 +145,7 @@ findings:
       通知先・閾値・一次対応の承認済み設計は未整備で、無通知で運用可能とは判断しない。「SSOT
       一覧（表形式）」の監視の行の方式を、運用方針・手順の整備まで留保付きで採用する                                                          |
       失敗記録と運用上の検知要件を照合し、監視・通知を追加するかを決める。決定後に設定正本と運用導線を更新する            |
-    quote: 運用方針・手順の整備まで留保付きで採用する
+    quote: 通知先・閾値・一次対応の承認済み設計は未整備で
     message: 監視・通知の未整備を留保して採用しているのに、追跡先の PJR ID や関連論点（sysd-critical-flows の CF-U05 など）への参照がなく、後続作業への接続を追えない。
     message_ja: 監視・通知の未整備を留保して採用しているのに、追跡先の PJR ID や関連論点（sysd-critical-flows の CF-U05 など）への参照がなく、後続作業への接続を追えない。
     cause:
@@ -190,6 +191,45 @@ findings:
       type: document
   - id: F006
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 56
+    anchor: >-
+      | データ移行・保持（DB migration 相当）           | **SQL migration
+      は非該当**。状態移行コマンド・圧縮処理が正本                                                                                                                                                                                
+      | `src/migrations/`、`src/shared/condense-records.ts`、[[specdojo:release-v0-3-0-migration-guide\|v0.3.0
+      移行ガイド]]                                                                                                                                                                                                                                     
+      | 更新・実装検証                                                         |
+      登録簿の個別チケット化移行、実行記録レイアウト移行、完了済み実行記録の要約圧縮（condense）                                                                                                                                                                                                                                                                                                                                                                               
+      |
+    quote: "[[specdojo:release-v0-3-0-migration-guide\\|v0.3.0 移行ガイド]]"
+    message: >-
+      データ移行の参照先に非推奨の v0.3.0 移行ガイド（docs/ja/specdojo/guides/release-v0-3-0-migration-guide.md は status: deprecated
+      で、移行の注意の正本を CHANGELOG.md とする）を現行の導線として挙げているため、CHANGELOG.md の「移行の注意」へ差し替えるか、非推奨と明記する必要がある。
+    message_ja: >-
+      データ移行の参照先に非推奨の v0.3.0 移行ガイド（docs/ja/specdojo/guides/release-v0-3-0-migration-guide.md は status: deprecated
+      で、移行の注意の正本を CHANGELOG.md とする）を現行の導線として挙げているため、CHANGELOG.md の「移行の注意」へ差し替えるか、非推奨と明記する必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 108
+    anchor: >-
+      | 技術スタック（TSD）         | [[tsd-index\|SpecDojo
+      技術スタック定義]]、[[tsd-home-mac-dev-server\|自宅Mac開発サーバー構成]]、[[tsd-home-mac-dev-server-usage\|自宅Mac開発サーバー利用]]、[[tsd-ollama\|ローカルLLM実行環境（Ollama）]]                                                                                          
+      | 採用言語・ランタイム・品質ツール・ローカル LLM 基盤・開発サーバー構成と責務の参照                                                      |
+      整備済み                                                                                                |
+    quote: 採用言語・ランタイム・品質ツール・ローカル LLM 基盤
+    message: >-
+      技術スタックなどの行を「整備済み」としているが、リンク先の tsd-index（docs/ja の Frontmatter は status: draft）などは draft
+      のままで、確定済みと誤読されるため、「作成済み（draft を含む）」のように状態の意味を区別する必要がある。
+    message_ja: >-
+      技術スタックなどの行を「整備済み」としているが、リンク先の tsd-index（docs/ja の Frontmatter は status: draft）などは draft
+      のままで、確定済みと誤読されるため、「作成済み（draft を含む）」のように状態の意味を区別する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
     rule: vp-arc-conciseness
     line: 48
     anchor: >-
@@ -201,7 +241,7 @@ findings:
     message_ja: 非該当の範囲と確定日の記述は各行の「非該当」の説明と重なる経緯であり、削っても利用判断は失われない。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 130
@@ -211,18 +251,18 @@ findings:
     message_ja: 昇格の判断と lint の扱いは共通の正本にある運用の記述の再掲なので、この一文は削り、本書に固有の確認条件だけを残せる。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# SpecDojo システム設計索引（SYSD Index）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-index-sample）の 2.45 倍（17,885 字、sample は 7,309 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-index-sample）の 2.29 倍（17,949 字、sample は 7,852 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-index-sample）の 2.45 倍（17,885 字、sample は 7,309 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-index-sample）の 2.29 倍（17,949 字、sample は 7,852 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-dev-testability
     line: 93
@@ -236,12 +276,12 @@ findings:
       `tests/src/shared/specdojo-config.test.ts`・`tests/src/shared/specdojo-config-env.test.ts`
       の設定解決・不正値拒否ケース                                                                                                                                                                          
       |
-    quote: 設定解決・不正値拒否ケース
+    quote: "`.specdojo/exec-defaults.yaml` の変更は、プロジェクトのリポジトリで"
     message: 設定の変更の行は `.specdojo/exec-defaults.yaml` と実装の検証だけで、`.specdojo/specdojo.config.json` の値を変えた場合の検証コマンドと期待結果がない。
     message_ja: 設定の変更の行は `.specdojo/exec-defaults.yaml` と実装の検証だけで、`.specdojo/specdojo.config.json` の値を変えた場合の検証コマンドと期待結果がない。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 84
@@ -251,7 +291,7 @@ findings:
     message_ja: 変更の入口に、SSOT 一覧にある Git フック・CI（`lefthook.yml`、`.github/`）の変更と、正本の移動・廃止の行がなく、これらの追従先と検証をたどれない。
     cause:
       type: document
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 62
@@ -273,7 +313,7 @@ findings:
       の検査だけで、pre-commit もスキーマ検証を流さないため、実際の検査内容に合わせる必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 59
@@ -290,17 +330,17 @@ findings:
     message_ja: Agent 実行構成の行は、正本、権限の適用確認、人のメンバー、配布テンプレート、プロバイダ別の導線を1行に詰めており、最初に直すファイルを選びにくい。
     cause:
       type: document
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-ux-user-flow
     line: 7
     anchor: 本書のパスは、次のリポジトリのルートを基準にする。
-    quote: 本書のパスは、次のリポジトリのルートを基準にする
+    quote: 本書のパスは、次のリポジトリのルートを基準にする。
     message: 概要がパスの基準と schema 検証コマンドから始まり、何を扱う索引かを示す対象範囲が後ろにあるため、対象範囲を先に置く必要がある。
     message_ja: 概要がパスの基準と schema 検証コマンドから始まり、何を扱う索引かを示す対象範囲が後ろにあるため、対象範囲を先に置く必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: minor
     rule: vp-ux-language-consistency
     line: 59
@@ -318,28 +358,28 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 15
-  restated: 11
+  shown: 13
+  restated: 13
   dropped: 0
 done_criteria:
   satisfied: 4
   total: 4
   detail_ref: sysd-index-grade-criteria
 size_metrics:
-  characters: 17885
+  characters: 17949
   sample: specdojo:sysd-index-sample
-  sample_characters: 7309
-  sample_ratio: 2.45
-  previous_characters: 18653
-  growth_ratio: 0.96
+  sample_characters: 7852
+  sample_ratio: 2.29
+  previous_characters: 17885
+  growth_ratio: 1
   operations_characters: 1091
   operations_ratio: 0.06
 evidence_baseline:
-  recorded_at: "2026-12-26T15:03:27.189Z"
+  recorded_at: "2026-12-31T16:57:29.913Z"
   method: grade
-  run_id: gd-night-1227
+  run_id: full-docs-2
   by: sonnet-review-executor
-  content_hash: 6872ce99825c30d6396e239ba7e77adfe2af4f840187d73dbe3c700c3eb17b36
+  content_hash: 5c8b1f45674d8c5df9cb66e1b8fe8e488187de59de745ff73d4fa08d8f32a676
   refs:
     - path: cli:src/specdojo.ts
       hash: e4c4943d733070741835d5caec62637b813fa734fc4bd4964a3856c3c608af03

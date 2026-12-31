@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-31T08:35:07.291Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 実装と親の検証は通っている。止まった理由は、このリポジトリに無い npm script の `validate:history-links` を報告の `validations` に載せたことだけである。この script は流さず、報告の `validations` にも載せない。流していないほかのコマンドも載せない。最後に直した案内の文 3 か所の表示を一時のリポジトリで確かめ、問題があれば直す。ほかの実装は変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

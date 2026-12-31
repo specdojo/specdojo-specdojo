@@ -35,7 +35,7 @@ specdojo:
 - `README.md` の一覧のリンクと、`docs/ja/writing-rules.md` の「置き場所」の表が、新しいパスを指している
 - リポジトリの中の相対リンクがすべて実在するファイルを指すことを、スクリプトで確かめてある
 - `README.md` は日本語のまま、根に置く。英語の文書（`docs/en/`）は、この項目では作らない
-- `specdojo-research` の `main` に移動が入った後、prj-0001 の PJR-36QG・PJR-6FV5 にある `main` の URL が新しいパスに直り、開ける
+- `specdojo-research` の `main` に移動が入っている。PJR-36QG・PJR-6FV5 の URL の直しは、prj-0001:PJR-CS2F で行う
 
 ## 4. 作業内容
 

@@ -47,15 +47,22 @@ specdojo:
 
 ## 3. 範囲（track と domain）
 
-_TODO_: Frontmatter の `track` が担う範囲と対象 domain、対象外の境界を記載する。
+- track `full-docs` は、prj-0001 のプロジェクト文書（現状・影響調査・移行計画）と、cli のプロダクト文書（`cli:docs/ja/product/`）のうち、カタログにあってまだ無い成果物の作成と、作成済みの文書の採点・手直しを担う。
+- 対象外: `kata`・`framework-docs`・`planning` のカタログの成果物、登録簿から生成する一覧、廃止した文書。
+- 型（Kata）は直さない。型の不備は result と本個票に記録し、別の項目で直す。
 
 ## 4. 完了の判断の基準
 
-- _TODO_: 子項目と schedule を確認して、人が完了を判断できる基準を記載する。
+- カタログの対象の成果物がすべて作成され、`grade` の verdict が `pass` である。`pass` にできない文書は、理由と次に誰が決めるかを対応結果に書いてある。
+- 作成済みの文書を `grade` で評価し、`needs-work` と `fail` の文書を直して評価し直してある。
+- 作成と採点で分かった型の不備を一覧にし、直す項目を起票してある。
+- 確定（`ready` への昇格）は人が行い、確定する文書と下書きに残す文書を人が決めてある。
 
 ## 5. 子項目
 
-子 todo は `register add --type todo --from <epic-id>` で起票する。現在の一覧と状態は `register build` が生成する epic 別ビューで確認する。
+子 todo は `register add --type todo --from <epic-id>` で起票する。一覧と状態は `register build` が生成する epic 別ビューで確認する。
+
+起票のイベントの actor は `indie` になっているが、起票したのは `specdojo-orchestrator` である（indie の依頼を受けて起票した。2027-01-01 に訂正）。
 
 ## 6. 対応結果
 

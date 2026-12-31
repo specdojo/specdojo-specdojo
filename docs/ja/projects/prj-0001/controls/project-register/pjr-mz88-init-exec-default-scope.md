@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-12-31T10:16:22Z"
+  completed_at: "2026-12-31T10:48:01Z"
+  conclusion: 全 provider の実行の設定を init で最初から置き、割り当てと起動用の script は選んだ provider だけにする
 ---
 
 # PJR-MZ88 init で agent の実行の設定を最初から入れる範囲を決める

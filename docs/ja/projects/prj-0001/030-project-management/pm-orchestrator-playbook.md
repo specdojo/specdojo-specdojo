@@ -174,11 +174,14 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 ### 8.1. 共通の設定を置く main（2026-12-30、PJR-CT5Q）
 
 - `main` には、どの project でも使う設定だけを置く。agent の定義、`.specdojo/`、開発環境、検査の設定、共通の skill が入る。project の文書・登録簿と、prj-0001 だけのリリースの skill・文書のサイトの公開の設定は入れない。
-- 共通の設定（SpecDojo の版上げと配布の写しの更新を含む）は、`main` から切った `feature/<project-id>/<topic>` で直す。`main` への取り込みと GitHub への送信は、差分を indie に示し、承認を得てから行う。その後、project ごとの作業ツリーで `main` を `--no-ff` で merge する。
+- 共通の設定（SpecDojo の版上げと配布の写しの更新を含む）は、`main` から切った `feature/<project-id>/<topic>` で直し、Pull Request で `main` に入れる（2026-12-31、indie の決定）。`main` への直接の push は、Git hook の pre-push（`--protect-main`）が止める。
+  1. オーケストレーターが差分を indie に示し、承認を得てブランチを `guarded-push` で送る。手元の `main` へは先に取り込まない。
+  2. indie が Pull Request を作り、検査が通ったら `gh pr merge <branch> --merge --delete-branch` で取り込む。squash と rebase は、commit が別物になり各 project と履歴が食い違うため使わない。
+  3. 手元の `main` を `git pull --ff-only origin main` で合わせ、project ごとの作業ツリーで `main` を `--no-ff` で merge する。
 - project の `develop` を `main` へ取り込まない。文書が `main` に入り、ほかの project へ広がるためである。
 - `.specdojo/specdojo.config.json` は project ごとに違う。取り込みで衝突したら、その project の側を残す。衝突の印が残っている間は `specdojo` が設定を読めず `npx specdojo git` も止まるため、先に `git show HEAD:.specdojo/specdojo.config.json > .specdojo/specdojo.config.json` で中身を戻す。
 - 新しい project は `main` から切り、`config init --project <project-id>` を流す。
-- `main` を取り込んだのは prj-0001 と prj-0003。prj-0000 と prj-0002 は、まだ prj-0001 の文書を持つ。直すときは、`main` を `--allow-unrelated-histories` で取り込み、その後に `docs/ja/projects/prj-0001` を外す commit を足す。
+- `main` を取り込んだのは prj-0001 と prj-0003。prj-0004 と prj-0005 は `main` から切った。prj-0000 と prj-0002 は、まだ prj-0001 の文書を持つ。直すときは、`main` を `--allow-unrelated-histories` で取り込み、その後に `docs/ja/projects/prj-0001` を外す commit を足す。
 
 ## 9. リリースの手順
 

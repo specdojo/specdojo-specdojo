@@ -32,7 +32,7 @@ specdojo:
 
 ## 2. 競合の状況
 
-Spec Kit・Kiro・OpenSpec・beads・Gas Town / Gas City の概要（旧 2 章）: <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/tool-profiles.md>
+Spec Kit・Kiro・OpenSpec・beads・Gas Town / Gas City の概要（旧 2 章）: <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/tool-profiles.md>
 
 ## 3. SpecDojo との比較
 

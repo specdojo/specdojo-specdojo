@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-31T14:21:03Z"
+  completed_at: "2026-12-31T14:38:05Z"
+  conclusion: README とクイックスタートの 4 か所のコマンドに --first-parent を付けた（hotfix/0.23.4）
 ---
 
 # PJR-EJ7S README と Quick Start の、変わったファイルを見るコマンドが何も表示しない

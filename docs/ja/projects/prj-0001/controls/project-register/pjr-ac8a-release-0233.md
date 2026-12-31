@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-31T05:50:22Z"
+  completed_at: "2026-12-31T10:15:44Z"
+  conclusion: 0.23.3 を公開し、npm の版・公開元の証明・コード解析の警告 0 件を確かめ、develop に取り込んだ
 ---
 
 # PJR-AC8A v0.23.3 を公開できる状態にし、公開の後を確かめる

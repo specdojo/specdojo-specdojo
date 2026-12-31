@@ -1,0 +1,55 @@
+---
+specdojo:
+  id: prj-0005:pjr-s42f-research-docs-ja
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0005:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  difficulty: easy
+  owner: PM
+  registered_at: "2026-12-31T02:14:27Z"
+  due_on: null
+  commit_type: docs
+---
+
+# PJR-S42F specdojo-research の文書を docs/ja の下へ移す
+
+## 1. 概要
+
+今後の国際化で docs/en などを並べられるように、specdojo-research の文書を docs/ から docs/ja/ へ移す
+
+## 2. 入力
+
+- indie の依頼（2026-12-31）。国際化を考えて docs/ja の下に移す
+- specdojo-cli は docs/ja と docs/en に分けている。同じ構成にそろえる
+- 実装はオーケストレーターが行う。長い移行の記録（prj-0001:PJR-2BMJ）と research の参照の向きは、この項目では扱わない
+
+## 3. 完了条件
+
+- `specdojo-research` の文書 12 件が、`docs/` の直下から `docs/ja/` の下へ、フォルダの分け方（`competitors`・`adoption`・`history`）とファイル名を変えずに移っている
+- 文書の `specdojo.id` は変わっていない。本文は、置き場所を示すパスのほかは変わっていない
+- `README.md` の一覧のリンクと、`docs/ja/writing-rules.md` の「置き場所」の表が、新しいパスを指している
+- リポジトリの中の相対リンクがすべて実在するファイルを指すことを、スクリプトで確かめてある
+- `README.md` は日本語のまま、根に置く。英語の文書（`docs/en/`）は、この項目では作らない
+- `specdojo-research` の `main` に移動が入った後、prj-0001 の PJR-36QG・PJR-6FV5 にある `main` の URL が新しいパスに直り、開ける
+
+## 4. 作業内容
+
+| No  | 作業                                                    | 担当 | 状態 | メモ                                                                |
+| --- | ------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------- |
+| 1   | 文書を `docs/ja/` へ移し、README と書き方の決まりを直す | PM   | open | `specdojo-research` の feature ブランチで、オーケストレーターが行う |
+| 2   | `develop` へ取り込み、push する                         | PM   | open | 差分を見せ、承認を得てから行う                                      |
+| 3   | `main` へ取り込む                                       | PO   | open | indie が行う                                                        |
+| 4   | PJR-36QG・PJR-6FV5 の URL を直す                        | PM   | open | `main` に入る前に直すとリンクが切れるため、入った後に行う           |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

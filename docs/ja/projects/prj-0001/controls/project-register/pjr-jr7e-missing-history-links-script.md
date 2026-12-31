@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-31T08:33:38Z"
+  completed_at: "2026-12-31T11:12:18Z"
+  conclusion: 共通の設定に検査の script を足し、4 つの project で通ることを確かめた
   derived_from:
     - PJR-H908
 ---

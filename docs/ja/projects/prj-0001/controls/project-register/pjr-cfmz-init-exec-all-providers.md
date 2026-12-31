@@ -122,6 +122,12 @@ init の直後から agent に実行を任せられるようにし、後から�
 - OpenCode を選んでいないときの `opencode.json` の `model` を外すかは、別に決める。外すと、OpenCode を選んだときのファイルと内容が分かれる。
 - プロダクトリポジトリ向けの親の検証（`{ id, repo }`）は、`--parent-validations` の対象にしていない。手で書く。
 
+### 5.7. 統合の後の確かめ（2026-12-31）
+
+- 一時フォルダで、claude を選んだ対話の `init` を流した。全 provider の設定（53 ファイル）が置かれ、割り当てと起動の script は claude だけだった。`brief` は実行の設定の注意を出さない。
+- `exec-defaults.yaml` を手で直した後に `config scaffold --provider codex` を流すと、手直しとコメントを残したまま codex が足された。`exec validate` も通った。
+- `specdojo-cli` の手元の `develop` に取り込んだ。skill の文案の反映は、利用者の承認を待つ。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-mz88-init-exec-default-scope|PJR-MZ88 init の実行の設定の範囲]]: 根拠の決定。

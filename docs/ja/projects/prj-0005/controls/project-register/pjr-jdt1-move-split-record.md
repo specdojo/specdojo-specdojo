@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0005:pjr-jdt1-move-split-record
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0005:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: PM
   registered_at: "2026-12-31T04:02:18Z"
   due_on: null
+  completed_at: "2026-12-31T07:36:03Z"
+  conclusion: 分割の移行の詳しい記録の全文を research の文書にし、main で公開した
   derived_from:
     - prj-0001:PJR-2BMJ
   commit_type: docs

@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T00:19:05Z"
+  block_reason: "parent validation failed: cli:test-unit"
 ---
 
 # PJR-M9PX 実行中のコンテナにアタッチすると、devcontainer のコマンドがスクリプトを見つけられず失敗する

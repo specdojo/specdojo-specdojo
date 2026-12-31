@@ -128,6 +128,8 @@ init の直後から agent に実行を任せられるようにし、後から�
 - `exec-defaults.yaml` を手で直した後に `config scaffold --provider codex` を流すと、手直しとコメントを残したまま codex が足された。`exec validate` も通った。
 - `specdojo-cli` の手元の `develop` に取り込んだ。skill の文案の反映は、利用者の承認を待つ。
 
+- 2026-12-31 に indie の承認を得て、導入の skill の文案を反映し、配布する `opencode.json` から既定の `model` を外した。直接起動したときのモデルは、その人の設定が使われる。CHANGELOG の「変更」の文案のうち、既定の `model` を確かめるよう求める文は不要になった。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-mz88-init-exec-default-scope|PJR-MZ88 init の実行の設定の範囲]]: 根拠の決定。

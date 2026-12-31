@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-7jpw-coordinator-scaffold
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T07:34:13Z"
+  completed_at: "2026-12-31T09:12:02Z"
+  conclusion: 統括の宣言・skill・権限設定・運用メモ・起動コマンドを置く config scaffold --coordinator を作った。Claude Code と Codex に対応する。0.24.0 に入れる
   derived_from:
     - PJR-T9Q7
   depends_on:
@@ -47,14 +49,14 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                        | 担当   | 状態 | メモ                                               |
-| --- | ------------------------------------------------------------------------------------------- | ------ | ---- | -------------------------------------------------- |
-| 1   | `config scaffold --coordinator` を作り、宣言・skill・権限設定・運用メモ・起動 script を置く | DEV    | done | `src/coordinator/scaffold.ts`・`scaffold-files.ts` |
-| 2   | `templates/coordinator/` の雛形を差し込みの形に直し、起動の入口と英語の運用メモを足す       | DEV    | done | 許可と拒否の並びは変えていない                     |
-| 3   | 配った写しの記録を、`update` と `orchestrator brief` の比較の対象にする                     | DEV    | done | `src/update/generated-drift.ts`                    |
-| 4   | 単体テストと結合テストを書く                                                                | DEV    | done | 書いただけで、実行は親の検証に任せる               |
-| 5   | ガイドとリファレンスの日本語版と英語版を直す                                                | DEV    | done | 英語版の `source_hash` も更新                      |
-| 6   | Codex の実機で、起動と rule の読み込みを確かめる                                            | 利用者 | open | executor は `codex` を起動できない                 |
+| No  | 作業                                                                                        | 担当   | 状態 | メモ                                                                            |
+| --- | ------------------------------------------------------------------------------------------- | ------ | ---- | ------------------------------------------------------------------------------- |
+| 1   | `config scaffold --coordinator` を作り、宣言・skill・権限設定・運用メモ・起動 script を置く | DEV    | done | `src/coordinator/scaffold.ts`・`scaffold-files.ts`                              |
+| 2   | `templates/coordinator/` の雛形を差し込みの形に直し、起動の入口と英語の運用メモを足す       | DEV    | done | 許可と拒否の並びは変えていない                                                  |
+| 3   | 配った写しの記録を、`update` と `orchestrator brief` の比較の対象にする                     | DEV    | done | `src/update/generated-drift.ts`                                                 |
+| 4   | 単体テストと結合テストを書く                                                                | DEV    | done | 書いただけで、実行は親の検証に任せる                                            |
+| 5   | ガイドとリファレンスの日本語版と英語版を直す                                                | DEV    | done | 英語版の `source_hash` も更新                                                   |
+| 6   | Codex の実機で、起動と rule の読み込みを確かめる                                            | 利用者 | done | rule の読み込みと禁止はオーケストレーターが確かめた。起動は PJR-C3GF で確かめる |
 
 ## 5. 対応結果
 
@@ -109,6 +111,16 @@ npx specdojo config scaffold --coordinator --project prj-0000 \
 
 - 追加: `config scaffold --coordinator` を足しました。複数の project をまとめて見る統括の project の宣言・skill・権限設定・運用メモ・起動 script を、project の ID と `base_path` に合わせて置きます。Claude Code と Codex に対応し、`--dry-run` で書くファイルと設定の差分を確かめられます（PJR-7JPW）。
 - 変更: `specdojo update` と `orchestrator brief` が、`config scaffold --coordinator` で置いた統括のファイルも、新しい版の原本と比べるようになりました。統括を使わないリポジトリと、手で写したファイルには何も出しません（PJR-7JPW）。
+
+### 5.9. オーケストレーターの確かめ（2026-12-31）
+
+`cli` の `feature/onboarding-coordinator` で、組み立てたパッケージを空の一時のリポジトリに入れて確かめた。
+
+- 統括 1 つと project 2 つを、`init`・`project add`・`config scaffold --coordinator`・`project prepare` だけで用意できた。設定を手で書く所は無かった。
+- 無いパスと、足し済みの ID では、何も書かずに止まった。`project prepare` を流し直しても、今あるものは変わらなかった。
+- それぞれの作業ツリーで、`--project` を付けずに起票でき、`coordinator collect` が 2 つの project の項目を読めた。
+- 置いた Codex の rule を `codex execpolicy check`（0.180.0）で読ませ、`git push`・`guarded-push`・`register close`・`coordinator plan approve` が禁止になり、`collect` は止められないことを確かめた。Claude Code の設定は、許可と拒否の並びが前と同じで、書ける場所だけが統括の project に合うことを差分で確かめた。
+- `cli` の `develop` に取り込んだ。0.24.0 に入れる。統括の agent を実際に起動する確かめは、PJR-C3GF（統括の 1 日分を通す）で行う。
 
 ## 6. 関連ドキュメント
 

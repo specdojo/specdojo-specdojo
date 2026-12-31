@@ -48,6 +48,14 @@ specdojo:
 
 - PJR-4QFT の対応結果にある、オーケストレーター本文の「プロジェクトの解決順序」の文案も、この項目の文案と一緒に承認を得て反映する。
 
+2026-12-31 に、統括ありの流れをコマンドだけで流して分かったこと:
+
+- コマンドは `project add`・`project prepare`・`config scaffold --coordinator` である。流れは、`init`（project は作らない）→ 全 project を設定へ足す → 統括を置く → 利用者が `main` へ最初の commit → project ごとに `project prepare`、の順にする。
+- `init --project` と `config scaffold --coordinator` は、統括の project の文書（登録簿・名簿・運用メモ）も今のブランチの作業ツリーに書く。`main` の最初の commit に project の文書を入れない手順にする。`main` の commit に案内する `git add .` が、そのまま使えるかも確かめて直す。
+- 設定が `main` の 1 つのファイルになるため、`sync` を使うかの答えは、全 project の分を最初の commit の前に書く。project ごとに `brief` が聞き直さないようにする。
+- 完了条件の「2 通りの導入を通しで流す確かめ」は、統合の後にオーケストレーターが行う。
+- `validate:history-links` は `specdojo-specdojo` に無い script のため、流さず、報告の `validations` にも載せない（PJR-JR7E）。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

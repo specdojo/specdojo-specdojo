@@ -9,6 +9,8 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  difficulty: medium
+  owner: DEV
   registered_at: "2026-12-31T00:19:05Z"
 ---
 
@@ -20,19 +22,22 @@ devcontainer の雛形は postStartCommand などを相対パスで指定する�
 
 ## 2. 入力
 
-- 2026-12-31 に 利用リポジトリの 1 つ（SpecDojo 0.23.2 で生成）で確認した。アタッチすると postAttachCommand の bash .devcontainer/kill-stale-vscode.sh が No such file or directory、終了コード 127 で失敗した
+- 2026-12-31 に 利用リポジトリの 1 つ（SpecDojo 0.23.2 で生成）で確認した。アタッチすると postAttachCommand の `bash .devcontainer/kill-stale-vscode.sh` が No such file or directory、終了コード 127 で失敗した
 - VS Code の接続そのものは成功しており、失敗の表示が出るだけである
 - 0.23.2 の配布の雛形も、同じ相対パスの書き方である
-- kill-stale-vscode.sh の自動実行は PJR-1Y0G と PJR-12WY で入れた
+- `kill-stale-vscode.sh` の自動実行は PJR-1Y0G と PJR-12WY で入れた
+- 2026-12-31 に indie が、0.23.3 に入れることと、直し方の候補の C（`containerEnv` で場所を渡す）を承認した。`post-create.sh` も `git rev-parse` と `pwd` で場所を決めているため、一緒に直す
 
 ## 3. 完了条件
 
-- `devcontainer scaffold` が作る `devcontainer.json` の `postCreateCommand`・`postStartCommand`・`postAttachCommand` が、どのフォルダから実行されてもスクリプトを見つけられる。
-- VS Code の「Attach to Running Container」でつないだとき、`No such file or directory`（終了コード 127）の表示が出ない。
-- ホストでフォルダを開いてつなぐ従来の方法でも、3 つのコマンドがこれまでどおり動く。
-- 作業フォルダの名前や、`/workspaces` の下の親フォルダの名前が違っても動く。
-- 生成される 3 つのコマンドの書き方を確かめるテストがある。
-- すでに生成済みの環境での直し方（反映にはコンテナのリビルドが要ること）が、ガイドか変更履歴に書いてある。
+- `devcontainer scaffold` と `init --devcontainer` が作る `devcontainer.json` の `postCreateCommand`・`postStartCommand`・`postAttachCommand` が、どのフォルダから実行されてもスクリプトを見つけられる。
+- `post-create.sh` が、実行されたフォルダではなく自分の置き場からリポジトリを決める。別のリポジトリや空のフォルダから実行しても、`node_modules` の用意・`safe.directory`・`gc.worktreePruneExpire` の設定の対象が、スクリプトのあるリポジトリになる。
+- 作業フォルダの名前や、`/workspaces` の下の親フォルダの名前が違っても動く。名前に空白があっても動く。
+- 生成した `devcontainer.json` の 3 つのコマンドを、変数を置き換えて別のフォルダから実際に起動し、スクリプトが見つかることを確かめるテストがある。
+- `update` が配布の写しとの違いを調べる処理（`src/update/generated-drift.ts`）と、lock を合わせる処理（`src/init/lockfile-sync.ts`）が、新旧どちらの書き方の `devcontainer.json` でもこれまでどおり働く。
+- 生成済みの環境での直し方（直す行と、反映にはコンテナのリビルドが要ること）が、日英のガイドに書いてある。
+- `typecheck`・lint・関係するテストが通る。全件のテストは親の検証で確かめる。
+- Mac の VS Code で、「Attach to Running Container」でつないだときに終了コード 127 の表示が出ず、フォルダを開いてつなぐ方法でも 3 つのコマンドが動く。この 1 点は、実装の後に indie が確かめる。executor は確かめず、報告にその旨を書く。
 
 ## 4. 作業内容
 

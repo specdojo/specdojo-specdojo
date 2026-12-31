@@ -73,4 +73,5 @@ init の直後は agent に実行を任せる設定が無く、使いたいと�
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-evnr-onboarding-stages-decision|PJR-EVNR]]: `init` で聞く範囲を絞った決定。
+- [[prj-0001:pjr-cfmz-init-exec-all-providers|PJR-CFMZ]]: 実装。

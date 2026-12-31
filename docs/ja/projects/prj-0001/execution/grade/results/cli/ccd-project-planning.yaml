@@ -5,8 +5,8 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/ccd-proj
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 88
-graded_at: "2026-12-31T17:10:32.112Z"
+score: 86
+graded_at: "2026-12-31T17:44:10.453Z"
 graded_by: sonnet-review-executor
 content_hash: bbb14b80598cc500ff97aebcc4bc3e9ddb1754e35de909e3d8a1fc8734102402
 source_hashes:
@@ -15,10 +15,11 @@ source_hashes:
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bdd-operations-config: 14cdeb1ae7fe9a0c75389afc6c3533684524352cef95f334f930d7a301dd5519
   dependency:bdd-register-entry: c57a1453a6f0a8099931393574ee2e345b3cc290dac10a16b31b5c67e24ec7df
+  dependency:bdd-schedule-track: aabba3841c18caab1cafd47e20deec8e178632e4aa6f5db79159ddac0e4d6bc9
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 78f7ecb0949ba6d32f6f4e57168e91c2ce3e823c76c34d01a88a647ace585e95
-  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  schedule: dcd31fb1958355356d1c07f3fd20f68657bbaf8be24617d76bb94292aa9dc9ef
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
@@ -30,7 +31,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 63
+    score: 50
   architecture:
     score: 100
   usability:
@@ -68,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 1
+    score: 25
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -123,7 +124,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
+  major: 2
   minor: 12
   note: 0
 findings:
@@ -142,24 +143,6 @@ findings:
     cause:
       type: document
   - id: F002
-    severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 95
-    anchor: >-
-      | 計画タスク - 成果物定義           | 参照     | `0..*` 対 `1..*` | 作業対象とする             |
-      通常は一つの成果物を扱い、横断タスクは複数成果物をまとめて扱う。成果物側は未展開なら0件、フェーズ分割・反復・複数 track
-      で複数タスクになる。                                                                                                                  
-      |
-    quote: 通常は一つの成果物を扱い、横断タスクは複数成果物をまとめて扱う
-    message: >-
-      計画タスクから成果物定義への必要数を1件以上としていますが、トラックの schema はタスクの `local_id`・`target_local_ids`
-      を任意としています。成果物を持たないタスクを許すか見直すか、1件以上とする業務規則の根拠を示してください。
-    message_ja: >-
-      計画タスクから成果物定義への必要数を1件以上としていますが、トラックの schema はタスクの `local_id`・`target_local_ids`
-      を任意としています。成果物を持たないタスクを許すか見直すか、1件以上とする業務規則の根拠を示してください。
-    cause:
-      type: document
-  - id: F003
     severity: major
     rule: vp-arc-cross-document-consistency
     line: 116
@@ -175,6 +158,24 @@ findings:
       に直して照合し、「未解決事項」の5辞書の記述と `based_on` も見直してください。
     cause:
       type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 120
+    anchor: >-
+      | 計画トラック                         | `project_id` と `track`。`track` は project
+      内で一意                                                        | `prj-0001:bdd-schedule-track`（未作成）                |
+    quote: "`project_id` と `track`。`track` は project 内で一意"
+    message: >-
+      `bdd-schedule-track`
+      は作成済みで、計画トラック（`project_id`・`track`）と計画タスク・マイルストーン（`id`）を定義していますが、本書は計画トラックと計画要素の行で「未作成」としています。wikilink
+      に直して照合し、「未解決事項」の記述と `based_on` も見直してください。
+    message_ja: >-
+      `bdd-schedule-track`
+      は作成済みで、計画トラック（`project_id`・`track`）と計画タスク・マイルストーン（`id`）を定義していますが、本書は計画トラックと計画要素の行で「未作成」としています。wikilink
+      に直して照合し、「未解決事項」の記述と `based_on` も見直してください。
+    cause:
+      type: document
   - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
@@ -183,7 +184,7 @@ findings:
       | プロジェクト構成 - 担当ロール     | 参照     | `1` 対 `0..*`    | 作業責務を定める           | ロールは project
       ごとの責務として定義する。初期設定中は未定義でよいが、タスクの担当を確定する前に必要なロールを定義する。                                                                                                                                     
       |
-    quote: タスクの担当を確定する前に必要なロールを定義する
+    quote: タスクの担当を確定する前に必要なロールを定義する。
     message: "`bdd-operations-config` は標準の8ロールを定義ファイルがなくても使えるとしていますが、本書は担当確定の前にロールの定義が必要とだけ読めます。標準ロールの扱いを辞書に合わせてください。"
     message_ja: "`bdd-operations-config` は標準の8ロールを定義ファイルがなくても使えるとしていますが、本書は担当確定の前にロールの定義が必要とだけ読めます。標準ロールの扱いを辞書に合わせてください。"
     cause:
@@ -198,7 +199,7 @@ findings:
       の存在・重複、担当の規則の網羅を検査してトラックのタスクと節目を作ることを、`src/register/epic.ts` では、epic が track を一つ指定し、同じ project
       内で重複できないことを確認した。関連の多重度と食い違いはない。`src/exec/exec.ts` は再公開のみで根拠にしない。先行依存の循環の検査と、登録項目の起票元の解決は未照合である。 |
       未照合の範囲の実装を調査入力へ追加し、照合する。未確認を実装との一致または乖離と判定しない。 |
-    quote: "`src/exec/exec.ts` は再公開のみで根拠にしない"
+    quote: "`src/catalog/catalog.ts` では project ごとのカタログ解決"
     message: 確認したファイルごとの調査の経過を列挙しています。確認できた結論と未照合の範囲（循環の検査、起票元の解決）だけに縮めてください。
     message_ja: 確認したファイルごとの調査の経過を列挙しています。確認できた結論と未照合の範囲（循環の検査、起票元の解決）だけに縮めてください。
     cause:
@@ -221,7 +222,7 @@ findings:
       | プロジェクト構成 - 成果物カタログ | 参照     | `1` 対 `0..*`    | 管理対象を定める           | 各カタログの管理主体は一つの
       project。立上げ時は未定義でよく、対象領域の追加や物理分割により複数になる。構成から参照を外してもカタログ自体の廃棄判断とは分ける。                                                                                              
       |
-    quote: 構成から参照を外してもカタログ自体の廃棄判断とは分ける
+    quote: 構成から参照を外してもカタログ自体の廃棄判断とは分ける。
     message: 親子や参照を外しても物理削除や廃棄を意味しないという趣旨は、表の前の説明にあります。各行（カタログ、登録項目など）での言い直しはまとめてください。
     message_ja: 親子や参照を外しても物理削除や廃棄を意味しないという趣旨は、表の前の説明にあります。各行（カタログ、登録項目など）での言い直しはまとめてください。
     cause:
@@ -245,7 +246,7 @@ findings:
       | 未作成辞書との対応       | `_ASSUMPTION_`
       第4章の5辞書との主キーの対応名・識別範囲・関連は未照合であり、図は既存の識別単位と多重度を維持する。登録項目・エピックの主キーと役割分担は作成済みの登録項目辞書に照合した。                                                                                                                                                                                                                                                                                                                                                                                                                                              
       | 辞書が作成された時点で名称・識別範囲・関連との対応を照合する。属性詳細の確定は辞書で行う。   |
-    quote: 辞書が作成された時点で名称・識別範囲・関連との対応を照合する
+    quote: 辞書が作成された時点で名称・識別範囲・関連との対応を照合する。
     message: 解消条件に、直す箇所（図、「関連定義と多重度の根拠」、「参照業務データ辞書」の該当行、`based_on`）がありません。追記してください。
     message_ja: 解消条件に、直す箇所（図、「関連定義と多重度の根拠」、「参照業務データ辞書」の該当行、`based_on`）がありません。追記してください。
     cause:
@@ -265,12 +266,29 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 11
     anchor: "- 本図は立上げ・計画途中の未展開状態も含む。図の主キーは業務上の識別単位であり、主キー以外の属性は第4章の辞書に委ねる。"
-    quote: 主キー以外の属性は第4章の辞書に委ねる
+    quote: 主キー以外の属性は第4章の辞書に委ねる。
     message: 章を「第4章」と番号で参照しています。章タイトル「参照業務データ辞書」に置き換えてください。同じ表記はほかの箇所（計画要素の補足、整合性確認、未解決事項）にもあります。
     message_ja: 章を「第4章」と番号で参照しています。章タイトル「参照業務データ辞書」に置き換えてください。同じ表記はほかの箇所（計画要素の補足、整合性確認、未解決事項）にもあります。
     cause:
       type: document
   - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 115
+    anchor: >-
+      | プロジェクト構成                     | 設定に登録する project
+      の識別子。設定内で一意                                                               |
+      `prj-0001:bdd-project-config`（未作成）                |
+    quote: "`prj-0001:bdd-project-config`（未作成）"
+    message: >-
+      辞書の予定 ID を `prj-0001:` で修飾していますが、作成済みのプロダクトの辞書の ID（`bdd-register-entry` など）は修飾しません。予定 ID から project
+      の修飾を外してそろえてください。
+    message_ja: >-
+      辞書の予定 ID を `prj-0001:` で修飾していますが、作成済みのプロダクトの辞書の ID（`bdd-register-entry` など）は修飾しません。予定 ID から project
+      の修飾を外してそろえてください。
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-ux-readability
     line: 129
@@ -280,12 +298,12 @@ findings:
       の存在・重複、担当の規則の網羅を検査してトラックのタスクと節目を作ることを、`src/register/epic.ts` では、epic が track を一つ指定し、同じ project
       内で重複できないことを確認した。関連の多重度と食い違いはない。`src/exec/exec.ts` は再公開のみで根拠にしない。先行依存の循環の検査と、登録項目の起票元の解決は未照合である。 |
       未照合の範囲の実装を調査入力へ追加し、照合する。未確認を実装との一致または乖離と判定しない。 |
-    quote: 実装エビデンスの調査範囲
+    quote: "`src/exec/exec.ts` は再公開のみで根拠にしない。"
     message: 一つのセルに、確認済みの事実、根拠にしないファイル、未照合の範囲が混在しています。未照合の論点を先に示し、確認済みの内容は分けて簡潔にしてください。
     message_ja: 一つのセルに、確認済みの事実、根拠にしないファイル、未照合の範囲が混在しています。未照合の論点を先に示し、確認済みの内容は分けて簡潔にしてください。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
     line: 97
@@ -293,14 +311,14 @@ findings:
       | 登録項目 - エピック               | 継承     | —                | 全体計画を担う種類         | epic は登録項目として識別・追跡し、track
       全体の範囲と完了判断を担う。子 todo・Schedule との責務分担は [[bdd-register-entry\|業務データ辞書（登録項目個票）]]
       に従う。                                                                                          |
-    quote: 子 todo・Schedule との責務分担
+    quote: 子 todo・Schedule との責務分担は
     message: 「Schedule」が図のどの概念（スケジュール戦略、計画トラック、計画タスク）を指すかが分かりません。クラス名にそろえるか、対応を示してください。「track」「project」との表記の混在もそろえてください。
     message_ja: 「Schedule」が図のどの概念（スケジュール戦略、計画トラック、計画タスク）を指すかが分かりません。クラス名にそろえるか、対応を示してください。「track」「project」との表記の混在もそろえてください。
     cause:
       type: document
 previous_findings:
-  shown: 9
-  restated: 9
+  shown: 12
+  restated: 11
   dropped: 0
 done_criteria:
   satisfied: 4

@@ -52,7 +52,8 @@ if command -v codex >/dev/null 2>&1; then
   fi
 fi
 
-WORKSPACE_DIR="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+# The repository is the parent of .devcontainer/. Do not depend on the current directory.
+WORKSPACE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # worktree と node_modules の named volume の持ち主をそろえ、空の node_modules に依存を入れる
 # （PJR-TATP）。下の npm run build と npm link は依存を必要とするため、その前に行う。

@@ -30,7 +30,7 @@ specdojo:
 
 ## 3. 完了条件
 
-- `specdojo-research` の文書 12 件が、`docs/` の直下から `docs/ja/` の下へ、フォルダの分け方（`competitors`・`adoption`・`history`）とファイル名を変えずに移っている
+- `specdojo-research` の文書 13 件（`writing-rules.md` を含む）が、`docs/` の直下から `docs/ja/` の下へ、フォルダの分け方（`competitors`・`adoption`・`history`）とファイル名を変えずに移っている
 - 文書の `specdojo.id` は変わっていない。本文は、置き場所を示すパスのほかは変わっていない
 - `README.md` の一覧のリンクと、`docs/ja/writing-rules.md` の「置き場所」の表が、新しいパスを指している
 - リポジトリの中の相対リンクがすべて実在するファイルを指すことを、スクリプトで確かめてある

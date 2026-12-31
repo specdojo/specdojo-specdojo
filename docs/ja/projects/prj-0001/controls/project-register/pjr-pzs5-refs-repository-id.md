@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-pzs5-refs-repository-id
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-30T16:57:26Z"
   due_on: null
+  completed_at: "2026-12-31T11:42:19Z"
+  conclusion: Refs の project ID の前にリポジトリの 6 桁の値を付ける。値は設定ファイルに置き、0.24.0 で読めるようにして 0.25.0 から書く
   derived_from:
     - PJR-1SXK
 ---
@@ -56,30 +58,30 @@ specdojo:
 
 ## 4. 決定内容
 
-未決定。推奨の案は次のとおり。
+2026-12-31 に indie が、推奨の案で決めた。
 
-- `Refs: <リポジトリの値>/<project-id>:<項目の ID>` と書く（A）。プロダクトとプロジェクトの両方のリポジトリで、同じ形にする。
-- 値は 6 桁の乱数とし、`init` が 1 度だけ作る。登録簿の ID と同じ、読み間違えにくい英数字（32 種）を使うと約 10 億通りで、1,000 個のリポジトリでも、どれかが重なる見込みは 0.05% ほどである。16 進の 6 桁（約 1,700 万通り）では約 3% になる。
-- `.specdojo/` の専用のファイルに保存し、commit する。clone では同じ値を使う。雛形として複製したリポジトリは別物なので、作り直すコマンドと注意をガイドに書く。
+- `Refs: <リポジトリの値>/<project-id>:<項目の ID>` と書く（案 A。例: `Refs: a1b2c3/prj-0001:PJR-36QG`）。プロダクトとプロジェクトの両方のリポジトリで、同じ形にする。
+- 値は 6 桁の乱数とし、`init` が 1 度だけ作る。登録簿の ID と同じ、読み間違えにくい英数字（32 種）を使う。
+- 値は `.specdojo/specdojo.config.json` の最上位のキーに置く。検討のときに推奨した専用のファイルは、project の設定を `main` の 1 つのファイルに置く決定（PJR-T9Q7）で、分ける理由が弱くなったため採らない。
+- 0.24.0 で新しい形を読めるようにし、0.25.0 から書く。古い版が新しい形を読めず、再実行の回数や統合の commit の形が変わるのを避けるため。
 - 値を持たないリポジトリは、今までの形で書く。既存の commit は書き換えず、`PJR-XXXX`・`<project-id>:PJR-XXXX`・新しい形の 3 つを読めるようにする。
-- 値は秘密ではないが、非公開のリポジトリの名前は出ない。値からリポジトリを引けるのは、そのリポジトリか、`external_projects` で宣言した相手を手元に持つ人だけになる。
-- 起票元の `origin_repository`（フォルダの名前）にも値を並べて残すかは、別の項目で扱う。
+- 雛形として複製したリポジトリは別物なので、値を作り直すコマンドと注意をガイドに書く。
+- 起票元の `origin_repository`（フォルダの名前）にも値を並べて残すかは、0.25.0 の項目の中で案を出す。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 1 行で全体が分かり、1 つの commit に別のリポジトリの項目を並べて書ける。
+- 公開の commit に、非公開のリポジトリの名前が出ない。
+- 人が気を付けて project ID を重ならない名前にする方法では、重なりに気づけない。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
-
-- 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
-- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。
+| 項目     | 内容                            |
+| -------- | ------------------------------- |
+| 決定者   | indie                           |
+| 決定日   | 2026-12-31                      |
+| 承認方式 | commit                          |
+| 証跡     | 会話での承認。この個票の commit |
 
 ## 7. 影響範囲とフォローアップ
 
@@ -93,4 +95,5 @@ specdojo:
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-1sxk-refs-trailer-project-qualified-id|PJR-1SXK]]: `Refs` の形の先の決定。
+- [[prj-0001:pjr-t9q7-onboarding-with-and-without-coordinator|PJR-T9Q7]]: project の設定を `main` の 1 つのファイルに置く決定。

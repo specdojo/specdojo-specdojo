@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2026-12-30T00:05:10Z"
+  completed_at: "2026-12-31T00:16:16Z"
+  conclusion: 競合・普及・開発の履歴の調査を、公開の specdojo-research と prj-0005 に分けた
   derived_from:
     - PJR-KD66
   depends_on:

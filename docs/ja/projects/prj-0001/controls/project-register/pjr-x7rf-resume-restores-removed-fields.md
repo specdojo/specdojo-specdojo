@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T11:49:26Z"
+  block_reason: "agent exited with non-zero code: agent-git-state-write: Git state changes detected; fields=cli:hooks; agent must leave commits and repository configuration changes to the parent runner"
 ---
 
 # PJR-X7RF 止まった実行を再開すると、外した欄が個票に戻る

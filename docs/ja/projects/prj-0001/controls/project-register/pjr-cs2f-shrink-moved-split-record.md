@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cs2f-shrink-moved-split-record
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: PM
   registered_at: "2026-12-31T05:51:45Z"
   due_on: null
+  completed_at: "2026-12-31T07:38:49Z"
+  conclusion: PJR-2BMJ を要点と参照先だけにし、PJR-36QG・PJR-6FV5 の URL 11 件を直した
   derived_from:
     - PJR-2BMJ
   commit_type: docs

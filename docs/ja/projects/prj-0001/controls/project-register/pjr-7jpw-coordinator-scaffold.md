@@ -47,14 +47,14 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                        | 担当   | 状態 | メモ                                               |
-| --- | ------------------------------------------------------------------------------------------- | ------ | ---- | -------------------------------------------------- |
-| 1   | `config scaffold --coordinator` を作り、宣言・skill・権限設定・運用メモ・起動 script を置く | DEV    | done | `src/coordinator/scaffold.ts`・`scaffold-files.ts` |
-| 2   | `templates/coordinator/` の雛形を差し込みの形に直し、起動の入口と英語の運用メモを足す       | DEV    | done | 許可と拒否の並びは変えていない                     |
-| 3   | 配った写しの記録を、`update` と `orchestrator brief` の比較の対象にする                     | DEV    | done | `src/update/generated-drift.ts`                    |
-| 4   | 単体テストと結合テストを書く                                                                | DEV    | done | 書いただけで、実行は親の検証に任せる               |
-| 5   | ガイドとリファレンスの日本語版と英語版を直す                                                | DEV    | done | 英語版の `source_hash` も更新                      |
-| 6   | Codex の実機で、起動と rule の読み込みを確かめる                                            | 利用者 | open | executor は `codex` を起動できない                 |
+| No  | 作業                                                                                        | 担当   | 状態 | メモ                                                                            |
+| --- | ------------------------------------------------------------------------------------------- | ------ | ---- | ------------------------------------------------------------------------------- |
+| 1   | `config scaffold --coordinator` を作り、宣言・skill・権限設定・運用メモ・起動 script を置く | DEV    | done | `src/coordinator/scaffold.ts`・`scaffold-files.ts`                              |
+| 2   | `templates/coordinator/` の雛形を差し込みの形に直し、起動の入口と英語の運用メモを足す       | DEV    | done | 許可と拒否の並びは変えていない                                                  |
+| 3   | 配った写しの記録を、`update` と `orchestrator brief` の比較の対象にする                     | DEV    | done | `src/update/generated-drift.ts`                                                 |
+| 4   | 単体テストと結合テストを書く                                                                | DEV    | done | 書いただけで、実行は親の検証に任せる                                            |
+| 5   | ガイドとリファレンスの日本語版と英語版を直す                                                | DEV    | done | 英語版の `source_hash` も更新                                                   |
+| 6   | Codex の実機で、起動と rule の読み込みを確かめる                                            | 利用者 | done | rule の読み込みと禁止はオーケストレーターが確かめた。起動は PJR-C3GF で確かめる |
 
 ## 5. 対応結果
 

@@ -6,17 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-24T11:55:43.635Z"
-graded_by: sonnet-review-executor
-content_hash: 99a948ee91273b6e68ffb9145ec96ab39056bafa9dd863f2b961cca3e0e8dd3f
+graded_at: "2026-12-31T17:08:42.325Z"
+graded_by: sol-review-executor
+content_hash: 62f1845e777ce4d8cbdff51236cc7bb0ea350ed3c0a9580dfa97d9217f103155
 source_hashes:
   catalog-entry: c9e1d2c8d9990781ebf57724e3fb3c4c93a1364820e343fd563869eee601964f
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: 7c7f9711342166526908caecb4ed0641f274ab3c943db0a8e43e70706d508ae8
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: d424bf62fe1a33255819d116b8076573660f38509de1234453053f2ae40224c9
 categories:
   purpose:
     score: 100
@@ -118,7 +119,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -138,7 +139,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-ba-stakeholder-clarity
-    line: 74
+    line: 80
     anchor: run の結果の記録。plan の Frontmatter から雛形を作り、executor の終了後に reporter と runner が実施根拠記録を根拠に記入する。executor は記入しない。
     quote: executor は記入しない。
     message: >-
@@ -168,7 +169,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 74
+    line: 80
     anchor: run の結果の記録。plan の Frontmatter から雛形を作り、executor の終了後に reporter と runner が実施根拠記録を根拠に記入する。executor は記入しない。
     quote: executor は記入しない。
     message: >-
@@ -183,6 +184,36 @@ findings:
       type: document
   - id: F005
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 13
+    anchor: run（task を 1 回実行した単位）の指示の正本。成果物カタログの完了条件、登録簿の個票、grade の指摘から run の開始時に生成し、開始後は書き換えない。
+    quote: 開始後は書き換えない。
+    message: >-
+      本書は plan を「開始後は書き換えない」とする一方、`docs/ja/specdojo/guides/exec-operation-guide.md` の「register実行の再開」と
+      `src/exec/run/resume-notes.ts` の `appendResumeNotesToPlan` は、単一の登録項目を `—resume —resume-from executor —resume-note`
+      で再開すると同じ run の plan に指示を追記するため、通常の不変性と runner による再開指示の追記例外、履歴の保存先を区別して記述する必要がある。
+    message_ja: >-
+      本書は plan を「開始後は書き換えない」とする一方、`docs/ja/specdojo/guides/exec-operation-guide.md` の「register実行の再開」と
+      `src/exec/run/resume-notes.ts` の `appendResumeNotesToPlan` は、単一の登録項目を `—resume —resume-from executor —resume-note`
+      で再開すると同じ run の plan に指示を追記するため、通常の不変性と runner による再開指示の追記例外、履歴の保存先を区別して記述する必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 29
+    anchor: plan を特定する文書 ID。同じ run の実行結果と共通の語幹を持ち、編集（`xep-`）と確認（`xrp-`）で接頭辞を分ける。
+    quote: 編集（`xep-`）と確認（`xrp-`）で接頭辞を分ける。
+    message: >-
+      本書は確認用 plan の接頭辞を一律に `xrp-` とする一方、`src/job/job.ts` の `jobPlanFrontmatter` は Job の `task.mode` が `review` でも `xep-`
+      を生成し、別途生成する統合前 review の plan だけを `xrp-` としているため、Job での適用範囲または実装との未決の相違を明記する必要がある。
+    message_ja: >-
+      本書は確認用 plan の接頭辞を一律に `xrp-` とする一方、`src/job/job.ts` の `jobPlanFrontmatter` は Job の `task.mode` が `review` でも `xep-`
+      を生成し、別途生成する統合前 review の plan だけを `xrp-` としているため、Job での適用範囲または実装との未決の相違を明記する必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-dev-implementation-readiness
     line: 65
     anchor: task が扱う文書の ID。先頭が対象成果物、以降は進め方に応じて変更・確定してよい参考資料。
@@ -195,7 +226,7 @@ findings:
       `domain:＜id＞`・`track:＜id＞` と未作成の Kata ID の扱いを追記する必要がある。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-qe-done-criteria
     line: 65
@@ -209,12 +240,12 @@ findings:
       を説明していないため、用途別の意味を補って完了条件との不足を解消する必要がある。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-verifiability
-    line: 100
+    line: 106
     anchor: "label: 終わっていない試行を、同じ task の新しい run が置き換えた"
-    quote: 終わっていない試行を、同じ task の新しい run が置き換えた
+    quote: "label: 終わっていない試行を、同じ task の新しい run が置き換えた"
     message: >-
       `superseded` を「終わっていない試行」の置き換えと説明しているが、実装は `in_progress` に加えて中断記録済みの `blocked` の試行も置き換えるため、対象となる元の状態を
       `in_progress`・`blocked` と明記する必要がある。
@@ -223,10 +254,10 @@ findings:
       `in_progress`・`blocked` と明記する必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 74
+    line: 80
     anchor: run の結果の記録。plan の Frontmatter から雛形を作り、executor の終了後に reporter と runner が実施根拠記録を根拠に記入する。executor は記入しない。
     quote: executor は記入しない。
     message: >-
@@ -237,7 +268,7 @@ findings:
       `agentTask.agent` が認める reporter なしの単独実行を説明できないため、適用条件と例外を追記する必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 13
@@ -251,12 +282,12 @@ findings:
       Definition を加える必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 66
     anchor: 変更の許可範囲と、対象を漏れなく変更したか（target coverage）の確認の基準になる。
-    quote: 変更の許可範囲と、対象を漏れなく変更したか
+    quote: 変更の許可範囲と、対象を漏れなく変更したか（target coverage）の確認の基準になる。
     message: >-
       `targets` を「先頭が対象成果物、以降は参考資料」で変更の許可範囲の基準とする説明は、複数の成果物を対象にする cross-deliverable の作業と、commit
       の範囲を作業ツリーの差分で決める登録簿起点の作業に当てはまらないため、適用する起点と例外を示す必要がある。
@@ -265,10 +296,10 @@ findings:
       の範囲を作業ツリーの差分で決める登録簿起点の作業に当てはまらないため、適用する起点と例外を示す必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-ops-operability
-    line: 74
+    line: 80
     anchor: run の結果の記録。plan の Frontmatter から雛形を作り、executor の終了後に reporter と runner が実施根拠記録を根拠に記入する。executor は記入しない。
     quote: executor は記入しない。
     message: >-
@@ -280,8 +311,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 8
-  restated: 8
+  shown: 11
+  restated: 11
   dropped: 0
 done_criteria:
   satisfied: 4
@@ -291,11 +322,11 @@ done_criteria:
       - BA
   detail_ref: bdd-exec-plan-result-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-24T11:55:43.635Z"
+  recorded_at: "2026-12-31T17:08:42.325Z"
   method: grade
-  run_id: regrade-1224d-00
-  by: sonnet-review-executor
-  content_hash: 99a948ee91273b6e68ffb9145ec96ab39056bafa9dd863f2b961cca3e0e8dd3f
+  run_id: full-docs-3
+  by: sol-review-executor
+  content_hash: 62f1845e777ce4d8cbdff51236cc7bb0ea350ed3c0a9580dfa97d9217f103155
   refs:
     - path: cli:src/exec/plans-generation.ts
-      hash: 077aa352cba0abf26dd10a46aafcb248cd5e4a09aaea9f0e697190277b0d5fb3
+      hash: 09c58dce33cc77de51c041d834f7a46ecb47f27421e4e82e3e69e64f4eda9ee7

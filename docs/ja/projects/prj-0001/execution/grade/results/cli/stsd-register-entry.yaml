@@ -5,19 +5,20 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/stsd-reg
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 90
-graded_at: "2026-12-26T15:00:39.936Z"
+score: 88
+graded_at: "2026-12-31T17:13:36.401Z"
 graded_by: sonnet-review-executor
 content_hash: 9105275506d752f39df62702be9e16ddb3b28a608c63e09eae0ca9a77785c7eb
 source_hashes:
   catalog-entry: 45f414cef39fac704a5e6434e58bca9828044e4f746007aa47c6763c7dee4871
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bdd-register-entry: 51528107427bba6c7657871e88a19b1f4a648eec46305af0ad36ac8f0887f228
+  dependency:bdd-register-entry: c57a1453a6f0a8099931393574ee2e345b3cc290dac10a16b31b5c67e24ec7df
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: fe42ec8176bd896dc67f3daa06f20dedd905f8f1fe72918bb33adcf9b4c3c8d2
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: 1cc19033b0ce72f290ab508149231723972c47e330ee3f254566967bd0bcdcd1
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -28,7 +29,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -66,8 +67,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -122,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 12
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -143,7 +144,7 @@ findings:
     rule: vp-pm-control-reporting
     line: 245
     anchor: "`M-01` は本書内の追跡番号であり、登録簿への起票と日程は未設定である。"
-    quote: 登録簿への起票と日程は未設定である
+    quote: "`M-01` は本書内の追跡番号であり、登録簿への起票と日程は未設定である。"
     message: >-
       `M-01` は PJR へ接続すると書くだけで、判断待ちの `question` などの起票がなく、項目 ID で追跡できない。ドキュメントメタ情報標準の未決事項の引き継ぎに沿って起票し、その ID
       をここから参照する必要がある。
@@ -159,12 +160,28 @@ findings:
     anchor: >-
       | `T-08`  | 審査待ち | 待機中   | 審査差し戻し       | 審査材料・権限者・証跡が不足している、統合後の review が未完了の判定か失敗である、または作業内容の表が実績に合わない | 未完了の判定は
       verdict の `incomplete` を指す                                                           |
-    quote: 統合後の review が未完了の判定か失敗である、または作業内容の表が実績に合わない
+    quote: 審査材料・権限者・証跡が不足している
     message: 審査で対応結果が完了条件を満たさず手直しが必要な場合に使える遷移の条件がない。`T-08` の条件にこの場合を含めるか、別の扱いを示す必要がある。
     message_ja: 審査で対応結果が完了条件を満たさず手直しが必要な場合に使える遷移の条件がない。`T-08` の条件にこの場合を含めるか、別の扱いを示す必要がある。
     cause:
       type: document
   - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 150
+    anchor: >-
+      | `T-41`  | 起票済み | 完了     | 記録の利用終了     | type が `note` で、移した先または古くなった理由を結論へ記録し、権限者が利用終了を承認した |
+      -                                    |
+    quote: 記録の利用終了
+    message: >-
+      `T-41` は `note` を完了へ遷移させるが、`gl-register` の `tm-register-close` の注記は「note は終了させない」としており矛盾する。`cdt-register-type` と
+      `src/register/transition-commands.ts` は本書と一致するため、用語集の注記の追従を関係する作業に含める必要がある。
+    message_ja: >-
+      `T-41` は `note` を完了へ遷移させるが、`gl-register` の `tm-register-close` の注記は「note は終了させない」としており矛盾する。`cdt-register-type` と
+      `src/register/transition-commands.ts` は本書と一致するため、用語集の注記の追従を関係する作業に含める必要がある。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 186
@@ -178,7 +195,7 @@ findings:
       など）を繰り返している。遷移先と条件が同じ行は、遷移元を並べた1行の遷移にまとめられる。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: major
     rule: vp-arc-conciseness
     line: 1
@@ -189,7 +206,7 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 3.32 倍（12,210 字、sample は 3,682 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -200,18 +217,6 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 21%（2,564 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F007
-    severity: minor
-    rule: vp-dev-change-impact
-    line: 251
-    anchor: >-
-      方針の決定による影響先は `src/register/`、「後続検証へ渡す判定基準」に示す schema とテスト、`pjr-rulebook.md`、`register-operation-guide.md` とする。遷移
-      ID を使う仕様は [[cdfd-register|register 系のプロセスグループ別 CDFD]]、[[bac-task-completion|業務受入条件（タスクの評価と完了）]] とする。
-    quote: 遷移 ID を使う仕様は [[cdfd-register|register 系のプロセスグループ別 CDFD]]
-    message: 関係する仕様に、状態と各操作の用語で本書を出典とする `gl-register` がない。状態や遷移を変えると用語の定義と注記も追従が要るため、関係する仕様の列挙に加える必要がある。
-    message_ja: 関係する仕様に、状態と各操作の用語で本書を出典とする `gl-register` がない。状態や遷移を変えると用語の定義と注記も追従が要るため、関係する仕様の列挙に加える必要がある。
-    cause:
-      type: document
   - id: F008
     severity: minor
     rule: vp-dev-change-impact
@@ -219,12 +224,24 @@ findings:
     anchor: >-
       方針の決定による影響先は `src/register/`、「後続検証へ渡す判定基準」に示す schema とテスト、`pjr-rulebook.md`、`register-operation-guide.md` とする。遷移
       ID を使う仕様は [[cdfd-register|register 系のプロセスグループ別 CDFD]]、[[bac-task-completion|業務受入条件（タスクの評価と完了）]] とする。
-    quote: "[[bac-task-completion|業務受入条件（タスクの評価と完了）]] とする"
+    quote: 方針の決定による影響先は `src/register/`
+    message: 関係する仕様に、状態と各操作の用語で本書を出典とする `gl-register` がない。状態や遷移を変えると用語の定義と注記も追従が要るため、関係する仕様の列挙に加える必要がある。
+    message_ja: 関係する仕様に、状態と各操作の用語で本書を出典とする `gl-register` がない。状態や遷移を変えると用語の定義と注記も追従が要るため、関係する仕様の列挙に加える必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 251
+    anchor: >-
+      方針の決定による影響先は `src/register/`、「後続検証へ渡す判定基準」に示す schema とテスト、`pjr-rulebook.md`、`register-operation-guide.md` とする。遷移
+      ID を使う仕様は [[cdfd-register|register 系のプロセスグループ別 CDFD]]、[[bac-task-completion|業務受入条件（タスクの評価と完了）]] とする。
+    quote: 遷移 ID を使う仕様は
     message: 遷移 ID を使う仕様の列挙に、`T-06` を引用する `bps-register-resume-audit` がない。遷移 ID を振り直したり行をまとめたりすると追従が漏れるため、列挙に加える必要がある。
     message_ja: 遷移 ID を使う仕様の列挙に、`T-06` を引用する `bps-register-resume-audit` がない。遷移 ID を振り直したり行をまとめたりすると追従が漏れるため、列挙に加える必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-dev-testability
     line: 241
@@ -233,7 +250,7 @@ findings:
       `commands.test.ts`・`register.test.ts`・`work-table.test.ts`・`history.test.ts`、記録の形は
       `register-item-frontmatter.schema.yaml` と `register-events.schema.yaml`、個票と event の整合は `register build` で確かめる。全
       T-ID との対応は未照合である。
-    quote: 個票と event の整合は `register build` で確かめる
+    quote: コマンドの許可・拒否とフィールド更新は `tests/src/register/`
     message: >-
       コマンドの許可・拒否を確かめるテストファイルと schema は挙げているが、それらを実行するコマンドがない。`npm run test:unit` と `npm run validate:schema`
       のように、実行するコマンドと合格の条件を併記する必要がある。
@@ -242,24 +259,24 @@ findings:
       のように、実行するコマンドと合格の条件を併記する必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-done-criteria
     line: 98
     anchor: >-
       | `T-08`  | 審査待ち | 待機中   | 審査差し戻し       | 審査材料・権限者・証跡が不足している、統合後の review が未完了の判定か失敗である、または作業内容の表が実績に合わない | 未完了の判定は
       verdict の `incomplete` を指す                                                           |
-    quote: 審査材料・権限者・証跡が不足している、統合後の review が未完了の判定か失敗である
+    quote: 審査材料・権限者・証跡が不足している
     message: 完了条件が求める遷移条件の正確な定義と業務的妥当性の承認に対し、`T-08` の条件が実際の差し戻し理由を網羅していない。
     message_ja: 完了条件が求める遷移条件の正確な定義と業務的妥当性の承認に対し、`T-08` の条件が実際の差し戻し理由を網羅していない。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 13
     anchor: "- 到達点: 完了・決定済み・却下・延期。再評価のため再開できる状態として管理を続けるため（`handoff` の完了を除く）、終了点は置かない。出力遷移のない継続状態はない"
-    quote: 終了点は置かない。出力遷移のない継続状態はない
+    quote: 出力遷移のない継続状態はない
     message: >-
       「出力遷移のない継続状態はない」は、直前で再開の例外とした `handoff` の完了と矛盾する。`handoff` は `T-43` だけを使い完了から出る遷移がないため、`handoff`
       の完了を出力遷移のない継続状態として示す必要がある。
@@ -268,7 +285,7 @@ findings:
       の完了を出力遷移のない継続状態として示す必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-ux-readability
     line: 235
@@ -284,7 +301,7 @@ findings:
       update` の `T-02` だけである、と分けて書く必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-ops-agent-boundary
     line: 55
@@ -298,8 +315,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 16
-  restated: 7
+  shown: 11
+  restated: 11
   dropped: 0
 done_criteria:
   satisfied: 3
@@ -315,7 +332,7 @@ size_metrics:
   sample: specdojo:stsd-sample
   sample_characters: 3682
   sample_ratio: 3.32
-  previous_characters: 14125
-  growth_ratio: 0.86
+  previous_characters: 12210
+  growth_ratio: 1
   operations_characters: 2564
   operations_ratio: 0.21

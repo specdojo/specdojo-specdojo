@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-24T12:29:11.351Z"
+graded_at: "2026-12-31T17:22:15.234Z"
 graded_by: sonnet-review-executor
 content_hash: 93164aaa1b9e11739b41c426c5181b2c9a53b9cd892c83cd7ea02b3cfc96dabd
 source_hashes:
   catalog-entry: 699855dcb3961da9a79f1495c1c572063246f4c7824d677a3a5e283491c0080f
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:gl-common: 194d7033dfa8e8532e0d66f0b6e5c1994718d161b1aadb4b08534acf2bdebfd8
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  dependency:gl-common: e0ce9b1cb6772a5dfbe39009c15b98d119baed9aaaf8fdbfe7ab003ed53b4d10
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: 4ed5dffcbb6a438915ac5a1939382714a1226ca54cb63d9b246c734f7ac685ea
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: aae4b95065a60996d81a4948021e0e4dd7589a910cb665dc5eaf236269ceb11d
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: d424bf62fe1a33255819d116b8076573660f38509de1234453053f2ae40224c9
 categories:
   purpose:
     score: 88
@@ -156,7 +157,7 @@ findings:
       notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
       `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
       の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
-    quote: 全候補が制限に当たった場合だけ `on_critical.retry`
+    quote: 全候補が制限に当たった場合だけ `on_critical.retry` に従って待機と再試行を行い
     message: >-
       Qualify the automatic wait/retry description for session_limit and quota_exhausted: src/exec/run/agent.ts:807–810
       returns after candidate exhaustion for those signals without entering the short backoff loop.
@@ -211,7 +212,7 @@ findings:
       notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
       `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
       の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
-    quote: 全候補が制限に当たった場合だけ `on_critical.retry`
+    quote: 全候補が制限に当たった場合だけ `on_critical.retry` に従って待機と再試行を行い
     message: >-
       The former critical/non-critical inconsistency is resolved, but gl-setup still describes waiting and retrying
       after all candidates are limited without the session_limit and quota_exhausted exception in
@@ -250,7 +251,7 @@ findings:
       notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
       `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
       の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
-    quote: 全候補が制限に当たった場合だけ `on_critical.retry`
+    quote: 全候補が制限に当たった場合だけ `on_critical.retry` に従って待機と再試行を行い
     message: >-
       The previous critical-path implementation mismatch is resolved; add the session_limit and quota_exhausted
       early-return exception from src/exec/run/agent.ts:807–810 so an implementation based on this entry does not
@@ -363,7 +364,7 @@ findings:
       notes: "`rate_limit_policy` に対応する。自動選択では、クリティカルパスの内外にかかわらず、待たずに次の候補の agent へ切り替え、全候補が制限に当たった場合だけ
       `on_critical.retry` に従って待機と再試行を行い、尽きたら止める。schema の `on_non_critical`（見送る）は今の振る舞いには使われていない。指名実行の回復設定は `pinned`、CLI
       の明示指定は `--on-rate-limit` と段ごとの fallback 指定に対応する。実行方法に応じた適用条件は schema の `RateLimitPolicy` と exec 設定ガイドを参照する。"
-    quote: 全候補が制限に当たった場合だけ `on_critical.retry`
+    quote: 全候補が制限に当たった場合だけ `on_critical.retry` に従って待機と再試行を行い
     message: >-
       The previous non-critical skipping error is resolved; state that session_limit and quota_exhausted bypass the
       short wait/backoff loop after candidate exhaustion, as implemented in src/exec/run/agent.ts:807–810, so operators
@@ -375,8 +376,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 13
-  restated: 13
+  shown: 16
+  restated: 16
   dropped: 0
 done_criteria:
   satisfied: 1
@@ -392,19 +393,19 @@ done_criteria:
       - QE
   detail_ref: gl-setup-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-24T12:29:11.351Z"
+  recorded_at: "2026-12-31T17:22:15.234Z"
   method: grade
-  run_id: regrade-1224d-01
+  run_id: full-docs-3
   by: sonnet-review-executor
   content_hash: 93164aaa1b9e11739b41c426c5181b2c9a53b9cd892c83cd7ea02b3cfc96dabd
   refs:
     - path: cli:docs/specdojo/schemas/v1/specdojo-config.schema.yaml
-      hash: 678f0c4d52444a1f43dc9a0c8b42b336bb50128e66fd9061d5801f7fbd631be9
+      hash: 1970e142558f85e9df96079f54403d1204894142db90a8d8dad3a4f3b6e408bb
     - path: cli:docs/specdojo/schemas/v1/agent-members.schema.yaml
-      hash: 14e66233029a57d058ad5eb5e5600c448bf541d004a317921977e34589f6b046
+      hash: 92d7ce466b39aba876791812ab7c6d0afdf296f122b5fd24cf1fb5785bd06f24
     - path: cli:docs/specdojo/schemas/v1/pm-members.schema.yaml
-      hash: 3dbdd6084a1a87b6ac0eaad9478c32ca6d90fcf04974379c980d93d8eb8f00ae
+      hash: 601989a8654920d6800e52306351fed7a635e05741ffd04004a40d052fb92481
     - path: cli:docs/specdojo/schemas/v1/pm-roles.schema.yaml
-      hash: 84013e22255a117ff428c0f30f03bb9548b23cd2a5d7707a797b50898690a1c7
+      hash: cd32504105aa62bbea65fe36fcafe72d870dd1ef86002bad030e75cd2ea6268a
     - path: cli:docs/specdojo/schemas/v1/exec-defaults.schema.yaml
-      hash: 7514a2752eb09320b556b77443313cb0194b44b04d44ef104e02ea9fbc344259
+      hash: 9c2985ba3b72d481d7787f876ae670353bef72469f78daf42dadc6146e08dcc3

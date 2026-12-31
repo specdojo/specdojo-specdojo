@@ -5,21 +5,22 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/bdd-exec
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-12-24T11:55:26.973Z"
+score: 92
+graded_at: "2026-12-31T17:07:35.568Z"
 graded_by: sonnet-review-executor
 content_hash: 32ef770788e704073cdf32913aebc7ce065225d84e3be0941cb27a6c6ea4de87
 source_hashes:
   catalog-entry: 1d66dc7e81c9e325695fa79abf64829b9bdd74f606a910a8967fd6113c8d3f06
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: ad2ae2d236147b72e031009cc80658dc14b4e09944ec727795a7f17a251473cf
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: 7c7f9711342166526908caecb4ed0641f274ab3c943db0a8e43e70706d508ae8
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: d424bf62fe1a33255819d116b8076573660f38509de1234453053f2ae40224c9
 categories:
   purpose:
-    score: 88
+    score: 100
   operations:
     score: 100
   planning:
@@ -41,8 +42,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -123,16 +124,6 @@ finding_counts:
 findings:
   - id: F001
     severity: minor
-    rule: vp-po-decision-readiness
-    line: 42
-    anchor: 実行中・中断中の task の着手を持つ人または agent。着手宣言と、人間が引き取りを指定した再開でだけ移る。
-    quote: 実行中・中断中の task の着手を持つ人または agent。着手宣言と
-    message: "`status: draft` から承認へ進めるための判断論点や未決前提（`stsd-task-execution` 側の未決事項との照合前提など）が読み取れないため、承認判断に必要な前提・未決事項を明示すること。"
-    message_ja: "`status: draft` から承認へ進めるための判断論点や未決前提（`stsd-task-execution` 側の未決事項との照合前提など）が読み取れないため、承認判断に必要な前提・未決事項を明示すること。"
-    cause:
-      type: document
-  - id: F002
-    severity: minor
     rule: vp-ba-requirements-completeness
     line: 66
     anchor: "key_fields: [id]"
@@ -141,7 +132,7 @@ findings:
     message_ja: "`cpm_node` のキー `id` が何を識別するか（Schedule の task・マイルストーン・ゲートの ID で、一意であること）が `fields` にも説明にもないため、追記すること。"
     cause:
       type: document
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
     line: 17
@@ -153,6 +144,16 @@ findings:
     message_ja: >-
       `StateSnapshot.tasks` には `src/exec/events.ts` の `foldEventsToState` が Schedule
       の全ノード（マイルストーン・ゲートを含み、基本状態は未着手）を登録するため、「task ごと」という範囲との関係（task 以外の項目を実行状態として扱うか）を明記すること。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 55
+    anchor: "description: 最後の event の理由。中断中の task では再開に要る条件の手がかりになる。"
+    quote: 中断中の task では再開に要る条件の手がかりになる
+    message: "`last_msg` は中断の後に記録された note などの理由でも上書きされるため、中断中の再開条件の手がかりが常に残るとは読めないように、置き換わる場合があることと中断理由の確認先を補うこと。"
+    message_ja: "`last_msg` は中断の後に記録された note などの理由でも上書きされるため、中断中の再開条件の手がかりが常に残るとは読めないように、置き換わる場合があることと中断理由の確認先を補うこと。"
     cause:
       type: document
   - id: F004
@@ -196,7 +197,7 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 62
     anchor: 日付ではなく、プロジェクト開始日を 0 とする稼働日の数で表す。計算結果の一式（`CpmResult`）と着手候補の表示（`ReadyTaskView`）はこのノードから導くため、別のエンティティにしない。
-    quote: （`ReadyTaskView`）はこのノードから導くため、別のエンティティにしない
+    quote: 着手候補の表示（`ReadyTaskView`）はこのノードから導くため
     message: >-
       `CpmResult` の `project_start_date` や `ReadyTaskView` の `fifo_rank`・`approach` などは `CpmNode`
       から導けないため、「このノードから導く」という記述を、別エンティティにしない実際の理由と対象外の範囲に直すこと。
@@ -229,8 +230,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 7
-  restated: 7
+  shown: 9
+  restated: 8
   dropped: 0
 done_criteria:
   satisfied: 2
@@ -244,9 +245,9 @@ done_criteria:
       - DEV
   detail_ref: bdd-exec-state-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-24T11:55:26.973Z"
+  recorded_at: "2026-12-31T17:07:35.568Z"
   method: grade
-  run_id: regrade-1224d-00
+  run_id: full-docs-3
   by: sonnet-review-executor
   content_hash: 32ef770788e704073cdf32913aebc7ce065225d84e3be0941cb27a6c6ea4de87
   refs:

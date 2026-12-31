@@ -5,20 +5,21 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/stsd-tas
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-24T23:42:19.150Z"
-graded_by: sonnet-review-executor
-content_hash: 623d9b83a6bcf4574bdb605a9bc287f5443f5c7c39d4433b1584e2593148d465
+score: 94
+graded_at: "2026-12-31T17:14:36.424Z"
+graded_by: opus-review-executor
+content_hash: 870ef8a55e41cffbabbf0f65c4a03e57edb445af7170b7658645a6c63171c88e
 source_hashes:
   catalog-entry: 58747bb7694d0d00ece229eb2284d2589ffa2409902566548f0caf49ca92b7ce
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bdd-exec-event: 3d933c98a269e830b48ab3b47d8be93a8e04dec43568e3b66cf7f72110051140
   dependency:bdd-exec-state: 32ef770788e704073cdf32913aebc7ce065225d84e3be0941cb27a6c6ea4de87
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: fe42ec8176bd896dc67f3daa06f20dedd905f8f1fe72918bb33adcf9b4c3c8d2
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: 1cc19033b0ce72f290ab508149231723972c47e330ee3f254566967bd0bcdcd1
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -27,7 +28,7 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   consistency:
     score: 88
   architecture:
@@ -61,8 +62,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -123,13 +124,30 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 84
+    anchor: >-
+      | `T-05`  | 着手可能 | 実行中   | 着手宣言   | 先行依存がすべて充足している |
+      `claim`。記録者が担当アクターになる。ロール一致を必須とせず、別ロールでも着手できる。ただしタスクと実行者の双方でロールを指定した場合は照合し、不一致には明示的な許可を要する                            
+      |
+    quote: ロール一致を必須とせず、別ロールでも着手できる
+    message: >-
+      T-05 の補足に、同じアクターが別の実行中タスクを担当している場合は既定で着手を拒否し、複数の実行中を明示的に許可したときだけ着手できるという制限がない。実装（src/exec/core.ts の
+      requireSingleDoing と —allow-multiple-doing）にある着手の条件なので、補足へ追記する。
+    message_ja: >-
+      T-05 の補足に、同じアクターが別の実行中タスクを担当している場合は既定で着手を拒否し、複数の実行中を明示的に許可したときだけ着手できるという制限がない。実装（src/exec/core.ts の
+      requireSingleDoing と —allow-multiple-doing）にある着手の条件なので、補足へ追記する。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 120
+    line: 124
     anchor: >-
       状態名・イベント名・担当アクターの項目は、統合済みの実装の現在動作（[[prj-0001:pjr-m495-exec-unblock-keeps-claim-owner]]、[[prj-0001:pjr-t4g3-exec-block-after-actor-switch]]）に合わせており、[[bdd-exec-state|業務データ辞書（実行状態・計画情報）]]
       と [[bdd-exec-event|業務データ辞書（実行イベント）]] との食い違いはない。
@@ -144,12 +162,12 @@ findings:
       の後に並べると定義しているため、「食い違いはない」と断定せず、この差を整合確認の対象として明記し、辞書の説明を既定順に限定するか詳細規則を本書へ委ねる調整を行う。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 123
+    line: 127
     anchor: "- 本書の `ready` への昇格は、140 で人間が承認した後に行う。本書を直すタスクの完了は、本書の確定を意味しない。"
-    quote: 140 で人間が承認した後に行う
+    quote: への昇格は、140 で人間が承認した後に行う。
     message: >-
       本書は ready への昇格を「140 で人間が承認した後」とするが、決定 prj-0001:pjr-p003-kata-finalize-by-orchestrator は stsd-task-execution の確定の段を
       grade とオーケストレーターの判断で行う例外に含め、PJR-2C9W の完了条件もそう記しているため、昇格の条件を決定に合わせるか、本文から工程固有の条件を外す。
@@ -158,7 +176,7 @@ findings:
       grade とオーケストレーターの判断で行う例外に含め、PJR-2C9W の完了条件もそう記しているため、昇格の条件を決定に合わせるか、本文から工程固有の条件を外す。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 51
@@ -170,17 +188,17 @@ findings:
     message_ja: 末尾の「人間の強制操作による記録でも担当アクターは変わらない。」は、本文23行ですでに block の人間による強制操作を含めて定義しているため、この再掲を削り、同項には操作権限の条件と担当アクターの定義への参照を残す。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 123
+    line: 127
     anchor: "- 本書の `ready` への昇格は、140 で人間が承認した後に行う。本書を直すタスクの完了は、本書の確定を意味しない。"
-    quote: 本書を直すタスクの完了は、本書の確定を意味しない
+    quote: 本書を直すタスクの完了は、本書の確定を意味しない。
     message: status の昇格と承認の運用は共通の正本（ドキュメントメタ情報標準）にあるため、「本書を直すタスクの完了は、本書の確定を意味しない」などの再掲を削り、未決事項の決定が昇格の前提である点だけを残す。
     message_ja: status の昇格と承認の運用は共通の正本（ドキュメントメタ情報標準）にあるため、「本書を直すタスクの完了は、本書の確定を意味しない」などの再掲を削り、未決事項の決定が昇格の前提である点だけを残す。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 32
@@ -188,7 +206,7 @@ findings:
       - 互換の扱い: 以下の図表は現在発行する状態変更を扱う。過去の実行中・中断中からの `cancel` は、中止ではなく基本状態を `todo` に戻す記録として再生し、依存を再判定する。現在この操作は `release`
       で記録する。担当アクターの規則は過去のイベントにも同じく適用し、過去に別のアクターが記録した `note` や引き取りを指定しない `unblock` があっても、担当アクターは `claim`
       の記録者のままとする。担当アクターを保持しない旧形式の集約状態は、最新イベントの記録者を担当アクターとして読む。
-    quote: 担当アクターは `claim` の記録者のままとする
+    quote: 担当アクターの規則は過去のイベントにも同じく適用し
     message: >-
       互換の扱いのうち「別のアクターの note や引き取りを指定しない unblock があっても担当アクターは claim
       の記録者のまま」は本文23行の規則の言い直しなので、「担当アクターの規則は過去のイベントにも同じく適用する」だけに縮める。
@@ -197,25 +215,25 @@ findings:
       の記録者のまま」は本文23行の規則の言い直しなので、「担当アクターの規則は過去のイベントにも同じく適用する」だけに縮める。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# ステータス定義（タスク実行）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.18 倍（6,935 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.06 倍（7,588 字、sample は 3,682 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.18 倍（6,935 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.06 倍（7,588 字、sample は 3,682 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 29
     anchor: >-
       - 実行中からの記録: 直前の記録者が同じ秒に `block`・`complete`・`release`・`cancel` のいずれかを記録していれば、別のアクターの同種の記録より先に採る。同じ秒に直前の記録者の `block`
       と `unblock` があり `reopen` がない場合、`complete` は `block`・`unblock` の後に採る。
-    quote: 直前の記録者の `block` と `unblock` があり
+    quote: 同じ秒に直前の記録者の `block` と `unblock` があり
     message: >-
       「直前の記録者の `block` と `unblock` があり」は unblock も直前の記録者に限ると読め、人間が別アクターとして unblock した場合の期待順が実装と分かれるため、「直前の記録者の block
       と、記録者を問わない unblock」のように条件を分けて記述する。
@@ -224,41 +242,41 @@ findings:
       と、記録者を問わない unblock」のように条件を分けて記述する。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-ux-readability
-    line: 123
+    line: 127
     anchor: "- 本書の `ready` への昇格は、140 で人間が承認した後に行う。本書を直すタスクの完了は、本書の確定を意味しない。"
-    quote: 140 で人間が承認した後に行う
+    quote: 140 で人間が承認した後
     message: 「140」が何の工程を指すか本文から分からないため、「人間による確定の工程」のように意味が分かる表現へ置き換える。
     message_ja: 「140」が何の工程を指すか本文から分からないため、「人間による確定の工程」のように意味が分かる表現へ置き換える。
     cause:
       type: document
 previous_findings:
-  shown: 16
-  restated: 4
+  shown: 7
+  restated: 7
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: stsd-task-execution-grade-criteria
 size_metrics:
-  characters: 6935
+  characters: 7588
   sample: specdojo:stsd-sample
-  sample_characters: 3184
-  sample_ratio: 2.18
-  previous_characters: 6674
-  growth_ratio: 1.04
+  sample_characters: 3682
+  sample_ratio: 2.06
+  previous_characters: 6935
+  growth_ratio: 1.09
   operations_characters: 0
   operations_ratio: 0
 evidence_baseline:
-  recorded_at: "2026-12-24T23:42:19.150Z"
+  recorded_at: "2026-12-31T17:14:36.424Z"
   method: grade
-  run_id: regrade-1225-d2
-  by: sonnet-review-executor
-  content_hash: 623d9b83a6bcf4574bdb605a9bc287f5443f5c7c39d4433b1584e2593148d465
+  run_id: full-docs-3
+  by: opus-review-executor
+  content_hash: 870ef8a55e41cffbabbf0f65c4a03e57edb445af7170b7658645a6c63171c88e
   refs:
     - path: cli:src/exec/events.ts
-      hash: 0a6aedb18a56d0ea87db72394e6ab552d413ea7719beb977c35f285638f514a6
+      hash: 5edb4cf1eb2a2a4a1fc8f1fd41c423acb9485a9a9e324df3141aad45cb73f6f4
     - path: cli:src/exec/types.ts
-      hash: 38e2abdeb449958008c1dc6ca6a5db53ab14403f0477fcb8bcf220ec8f9de56e
+      hash: 5436d32ebe6bc227a4fd3bbb5d5eb21fe039a77a1bc636127be5c700f47444a1

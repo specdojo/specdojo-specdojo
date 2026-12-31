@@ -6,18 +6,19 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 92
-graded_at: "2026-12-24T12:28:28.097Z"
-graded_by: sonnet-review-executor
+graded_at: "2026-12-31T17:22:00.810Z"
+graded_by: opus-review-executor
 content_hash: e7a7d95153d79e40a0deed9e0591e0a05ba3f08dffcf432cdb9eb2790b94ad6d
 source_hashes:
   catalog-entry: 722cc67d5734ccfbbd69d21a63460a997542593469bd7668ee372a9d2646d5fd
-  deliverable:pm-organization: df8e36f0ba60d09b583cab2ca4be84d64bc2775ad536307e98ade4e5815c9572
+  deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:gl-common: 194d7033dfa8e8532e0d66f0b6e5c1994718d161b1aadb4b08534acf2bdebfd8
-  members: 99372b63ab97a16a624feb1e48b65e2d43019ecae1d5135f421b46b3dabf9fba
+  dependency:gl-common: e0ce9b1cb6772a5dfbe39009c15b98d119baed9aaaf8fdbfe7ab003ed53b4d10
+  members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: 4ed5dffcbb6a438915ac5a1939382714a1226ca54cb63d9b246c734f7ac685ea
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: aae4b95065a60996d81a4948021e0e4dd7589a910cb665dc5eaf236269ceb11d
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: d424bf62fe1a33255819d116b8076573660f38509de1234453053f2ae40224c9
 categories:
   purpose:
     score: 100
@@ -119,7 +120,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -148,15 +149,29 @@ findings:
       type: document
   - id: F003
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 320
+    anchor: "term: 登録日時"
+    quote: "term: 登録日時"
+    message: >-
+      同じ schema 項目の呼び方が `bdd-register-entry` と異なる（`registered_at` は本書「登録日時」に対し「起票日時」、`derived_from`
+      は「登録項目の派生元」に対し「起票元」、`autopilot` は「夜間実行承認」に対し「実行承認」）。別名にも対応がなく同じ概念か判別しにくいため、呼び方をそろえるか `aliases` に加える必要がある。
+    message_ja: >-
+      同じ schema 項目の呼び方が `bdd-register-entry` と異なる（`registered_at` は本書「登録日時」に対し「起票日時」、`derived_from`
+      は「登録項目の派生元」に対し「起票元」、`autopilot` は「夜間実行承認」に対し「実行承認」）。別名にも対応がなく同じ概念か判別しにくいため、呼び方をそろえるか `aliases` に加える必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-dev-implementation-readiness
     line: 121
     anchor: 'notes: "活動中は起票済み・対応中・待機中・審査待ち、終端は完了・決定済み・却下・延期。個票の文書成熟度やタスク実行状態とは別に管理する。終了と再開は人が判断し、引き継ぎの受け取りなどの例外は状態定義に従う。"'
-    quote: 活動中は起票済み・対応中・待機中・審査待ち
+    quote: 活動中は起票済み・対応中・待機中・審査待ち、終端は完了
     message: 登録項目の処理状態の説明に frontmatter の項目名 `item_status` がなく、schema の項目名の参照として使えないため、追記する必要がある。
     message_ja: 登録項目の処理状態の説明に frontmatter の項目名 `item_status` がなく、schema の項目名の参照として使えないため、追記する必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 248
@@ -166,7 +181,7 @@ findings:
     message_ja: "`register wait —id —reason` は `—reason` が必須と読めるが、実装と `stsd-register-entry` の「現行制約との対応」では省略できるため、任意であることを区別する必要がある。"
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-done-criteria
     line: 8
@@ -176,7 +191,7 @@ findings:
     message_ja: 完了条件のうち、主要用語の網羅（主担当の欠落）、schema の項目名の参照（`item_status`・`owner` の欠落）、条件付きの決まりの schema 参照（`handoff`）が未充足である。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 184
@@ -188,7 +203,7 @@ findings:
     message_ja: 状態を変えない操作を `update` だけとする記述は、同じ分類の `register triage`（状態を変えずに仕分けを記録する）と食い違うため、操作の総称の定義と注記に仕分けを含める必要がある。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 386
@@ -198,7 +213,7 @@ findings:
     message_ja: "`台帳` は登録簿に限らない横断の概念で、`gl-common` の「登録簿」「成果物カタログ」の定義にも使われているため、rulebook の定めに従って `gl-common` へ移し、本書からは参照する必要がある。"
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-ux-language-consistency
     line: 44
@@ -209,30 +224,32 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 7
-  restated: 7
+  shown: 8
+  restated: 8
   dropped: 0
 done_criteria:
-  satisfied: 2
+  satisfied: 1
   total: 5
   unsatisfied:
     DC-001:
       - BA
     DC-003:
       - ARC
+    DC-004:
+      - QE
     DC-005:
       - ARC
   detail_ref: gl-register-grade-criteria
 evidence_baseline:
-  recorded_at: "2026-12-24T12:28:28.097Z"
+  recorded_at: "2026-12-31T17:22:00.810Z"
   method: grade
-  run_id: regrade-1224d-01
-  by: sonnet-review-executor
+  run_id: full-docs-3
+  by: opus-review-executor
   content_hash: e7a7d95153d79e40a0deed9e0591e0a05ba3f08dffcf432cdb9eb2790b94ad6d
   refs:
     - path: cli:docs/specdojo/schemas/v1/register-item-frontmatter.schema.yaml
-      hash: b6478660df2ed25302239842ee95fc1ee192d6ae83efdb9bf5ca083cefb0940e
+      hash: 1c337406526113b5c7c1517f99a4078cfb4a215ced66ed724ea422bec2480ddc
     - path: cli:docs/specdojo/schemas/v1/register-events.schema.yaml
-      hash: 20d327d4bb1d46420be50ea179bb54859cacc091b748dc85a9d540d6ccb7449f
+      hash: e407328e02b218594d6ae0dd83b21c101239e1e3e9e0b1cb18d918628c98eed7
     - path: cli:src/register
-      hash: 1706c4ae6e511f39475fb8b9341ec3691d1258a6bb0032d6994d2de0556275aa
+      hash: 019bc61e217ee42fb213450745e382b64cd3df3894ff31ed3f377bcb5b472ff2

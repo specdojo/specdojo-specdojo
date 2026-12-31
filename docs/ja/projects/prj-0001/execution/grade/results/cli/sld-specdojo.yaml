@@ -5,21 +5,22 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/020-data-model/sld-spec
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-12-26T01:14:21.896Z"
-graded_by: sonnet-review-executor
-content_hash: 0a3107adae4dc897f61c0d0bf66f43fcc81d07e687c240574bdf6c72a6a64c9b
+score: 92
+graded_at: "2026-12-31T17:15:05.385Z"
+graded_by: sol-review-executor
+content_hash: 9541a066cb696c6f31fd3bb9269bc5615de5b67b765777c4522a3be7831cbe6d
 source_hashes:
   catalog-entry: 24d5d3d22886ef0051bbbe870f9b9921764a91e5591271573c6daa1866c984ca
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdsd-execution: dc8b97009a79f6981726a663e48633556549e011d66532eeff823fcf2e9b03d9
-  dependency:cdsd-planning: 3b3240e8cff949dcecc8a933f826d48dc4a4256146744e577f379de63eaf4280
-  dependency:cdsd-sharing: aaca62e0f2b9b94253c5edb9a0525db4631a9b3982ec9eb898b3b76ce8fc5f94
+  dependency:cdsd-execution: 143e328fe0ae1b5f7c883845be241d5e3334ab177c55ca41d4a33eef58cf2e38
+  dependency:cdsd-planning: 06b4eee12044d83a3c420d945786d7d24a473912cf7b74fc0f2ac3f501d47afd
+  dependency:cdsd-sharing: 1924333af52ea82ac95d925220c785ac857ad445522df358b90a3662169f45b3
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
-  rulebook: a36c02e16d8d5ca4e7fedf8d7cd1c538978f18043fe8c65ff5edd52f718a38eb
-  schedule: f418c0db906158f92156f159252fa3d19db23519784d829d3dd478ad977d3eef
+  rulebook: 2f6f9bb2aee1531ed07bf08033cec81774279b0dc1431f406ae9e1e189ee3101
+  schedule: 907f6d95af940f4f034089975b7b43b6657ef3abdb97ce8fc640af84bdf81a15
+  viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
@@ -30,7 +31,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -68,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -124,7 +125,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 13
   note: 1
 findings:
   - id: F001
@@ -139,6 +140,36 @@ findings:
       type: document
   - id: F002
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 24
+    anchor: >-
+      |
+      タスク・品質評価の実行履歴領域（`docs/<lang>/projects/<project-id>/execution/runs/{register,schedule}/`、`conventions/`、`exec/{events,stops,trials}/`、`queues/`、`jobs/seeds/`、`grade/{results,criteria,pipeline}/`）
+      | 実行単位別の記録（`runs/<origin>/<item-id>/<run-id>/` の
+      `plan.md`・`result.md`・`evidence.json`・`pipeline-state.json`・`*.log`）、再試行退避ファイル（`*.attempt-<N>.*`）、共通規約スナップショット（`conventions/<sha256>.txt`）、タスク状態イベント（`exec/events/`）、停止の記録（`exec/stops/`）、試行の記録（`exec/trials/`）、実行の列の定義と進み具合（`queues/`）、Job
+      の checkpoint の起点（`jobs/seeds/`）、品質評価結果サイドカー・達成基準・パイプライン状態（`grade/{results,criteria,pipeline}/`） | `exec
+      plan`、`exec run`、`exec stop`、`exec trial`、`exec queue`、`job checkpoint seed`、`grade plan`、`grade run`、`grade
+      status`                                             | `Git 共有（追跡対象）`（`runs/` と `exec/trials/` のログ `*.log` と計測
+      `parent-validation-metrics.jsonl` は commit せず、実行した端末内にだけ残す）                              |
+      プロジェクト存続期間中（恒久保持・再試行時は同一 run 内に退避）                                                      |
+      `削除不可`。実行・検証・品質評価の証跡（SSOT）のため手動削除しない。`grade/results/` のサイドカーも再評価時に更新されるため直接削除・編集しない。未完了の `queues/`
+      を消すと列を再開できない                                                                                                       
+      |
+    quote: プロジェクト存続期間中（恒久保持・再試行時は同一 run 内に退避）
+    message: >-
+      実行履歴領域は `*.log` と `parent-validation-metrics.jsonl`
+      を含めて「恒久保持」としているが、`../../specdojo-cli/docs/ja/specdojo/references/specdojo-config-reference.md` の
+      `projects.＜project-id＞.run.log_retention_days`
+      は既定値7日で閉じた項目のログ・計測を削除すると定義している。正本記録と端末内ログ・計測の寿命を分け、保持設定と削除条件を正本への参照で示す。
+    message_ja: >-
+      実行履歴領域は `*.log` と `parent-validation-metrics.jsonl`
+      を含めて「恒久保持」としているが、`../../specdojo-cli/docs/ja/specdojo/references/specdojo-config-reference.md` の
+      `projects.＜project-id＞.run.log_retention_days`
+      は既定値7日で閉じた項目のログ・計測を削除すると定義している。正本記録と端末内ログ・計測の寿命を分け、保持設定と削除条件を正本への参照で示す。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
     rule: vp-arc-conciseness
     line: 73
     anchor: >-
@@ -147,7 +178,7 @@ findings:
       で削除する                                                                                                                                       
       | 実行中タスク、再開予定（`incomplete` / `failed`）のタスクの worktree を無断で `rm -rf` してはならない。worktree の削除と同時に未統合の `branch-only` の
       exec branch を削除してはならない（プロダクト側の PR 作業を終えてから退避・削除する）。判断不能時は PM・PO へ確認する |
-    quote: worktree の削除と同時に未統合の `branch-only` の exec branch を削除してはならない
+    quote: worktree の削除と同時に未統合の `branch-only` の exec branch
     message: >-
       実行中・再開予定の worktree を消さないことと、`branch-only` の exec branch を消さないことは、一覧の worktree の行の削除条件と重なる。rulebook
       も削除前の条件を一覧以外で言い直すことを禁じているため、一覧への参照に置き換え、確認コマンドと連絡先だけを残す。
@@ -156,7 +187,7 @@ findings:
       も削除前の条件を一覧以外で言い直すことを禁じているため、一覧への参照に置き換え、確認コマンドと連絡先だけを残す。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 64
@@ -166,19 +197,19 @@ findings:
     message_ja: 区分の判断規則の表が、前提条件（プロセス非稼働、統合済みまたは破棄合意済み、再開予定なし）を一覧から言い直している。「一覧の条件をすべて確認できた場合に限り削除し、確認できなければ残す」に縮める。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 7
     anchor: >-
       保管場所の区分と共有制御（Git 追跡・`.gitignore`・端末ローカル分離・worktree
       分離）が実装の配置と一致しているか、概念データストア定義（CDSD）で定義された管理単位の保管先が漏れなく網羅されているかを確認する。運用・保守・障害対応時に「消してよい場所」と「残すべき場所」を判断する基準としても利用する。
-    quote: 分離・worktree 分離）が実装の配置と一致しているか
+    quote: 実装の配置と一致しているか、概念データストア定義（CDSD）
     message: 概要の「実装の配置と一致しているか、網羅されているかを確認する」は、「検証手順と受入条件」の表と同じ内容である。削って、誰がどの判断に使うかの文だけを残す。
     message_ja: 概要の「実装の配置と一致しているか、網羅されているかを確認する」は、「検証手順と受入条件」の表と同じ内容である。削って、誰がどの判断に使うかの文だけを残す。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 71
@@ -189,38 +220,59 @@ findings:
       refresh`）を実行する | `generated/` 内の Markdown を手編集して正本修正の代わりにしてはならない。`generated/` を一括削除してはならない。再生成でエラーが出る場合は正本
       YAML・Markdown を DEV・ARC
       が確認する                                                                                         |
-    quote: "`generated/` を一括削除してはならない。"
+    quote: 未移行の `routines/generated/` を削除対象から除外する
     message: "`generated/` の除外対象は、一覧の派生生成ビューの行、区分 `削除可` の規則、この場面の手順と禁止操作で繰り返されている。場面の行は一覧の行への参照と再生成コマンドに縮め、一括削除の禁止の言い直しを削る。"
     message_ja: "`generated/` の除外対象は、一覧の派生生成ビューの行、区分 `削除可` の規則、この場面の手順と禁止操作で繰り返されている。場面の行は一覧の行への参照と再生成コマンドに縮め、一括削除の禁止の言い直しを削る。"
     cause:
       type: document
-  - id: F006
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 74
+    anchor: >-
+      | 仕様書や計画文書が廃止・統合により不要になった                       | 直接 `git rm`
+      で履歴ごと消去せず、[[specdojo:document-metadata-standard\|ドキュメントメタ情報標準]] に従い旧文書を `status: deprecated` にし、後継文書があればその
+      `supersedes` に旧文書の ID を書く。そのうえで、旧文書を `trash/`
+      へ移す                                                                                                                      
+      | 参照元（カタログ・Schedule・既存 `plan.md` /
+      `result.md`・`pjr-*`）を確認せずに正本ファイルを削除してはならない                                                                                                                                                             
+      |
+    quote: "旧文書を `status: deprecated` にし、後継文書があれば"
+    message: >-
+      `deprecated` 化と後継文書の `supersedes` 設定は、参照先のドキュメントメタ情報標準6.3にある共通の廃止手順を再掲している。共通手順への参照にまとめ、本書では保管先の `trash/`
+      と場所固有の確認事項を示す。
+    message_ja: >-
+      `deprecated` 化と後継文書の `supersedes` 設定は、参照先のドキュメントメタ情報標準6.3にある共通の廃止手順を再掲している。共通手順への参照にまとめ、本書では保管先の `trash/`
+      と場所固有の確認事項を示す。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 保管場所一覧（SpecDojo）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sld-sample）の 2.35 倍（15,110 字、sample は 6,435 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:sld-sample）の 2.21 倍（15,144 字、sample は 6,850 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sld-sample）の 2.35 倍（15,110 字、sample は 6,435 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:sld-sample）の 2.21 倍（15,144 字、sample は 6,850 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-done-criteria
     line: 49
     anchor: "補足（旧配置との互換性）:"
-    quote: 補足（旧配置との互換性）
+    quote: "補足（旧配置との互換性）:"
     message: 完了条件「保管場所ごとに置くもの・共有の有無・寿命・消してよいかが記述されていること」に対し、旧配置の補足3件は共有の有無と寿命がなく未充足である。
     message_ja: 完了条件「保管場所ごとに置くもの・共有の有無・寿命・消してよいかが記述されていること」に対し、旧配置の補足3件は共有の有無と寿命がなく未充足である。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-qe-verifiability
     line: 53
     anchor: "- 定期処理状態の旧配置（`routines/generated/`）: 端末状態ディレクトリへの移行完了後に整理（削除）可。"
-    quote: 端末状態ディレクトリへの移行完了後に整理（削除）可
+    quote: 端末状態ディレクトリへの移行完了後に整理（削除）可。
     message: >-
       旧配置 `routines/generated/` を消せる「移行完了」の判定方法がない。端末状態ディレクトリに `routine-state.json` と `routine-runs.jsonl`
       があることの確認など、判定条件を書く。
@@ -229,7 +281,7 @@ findings:
       があることの確認など、判定条件を書く。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-qe-verifiability
     line: 101
@@ -244,32 +296,32 @@ findings:
     message_ja: 合格条件の「迷わず判断できること」は判定者によって結果が変わる。確かめる場面（残ったロック、`generated/` の清掃、worktree の残存など）と、期待する答えを示す。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 67
     anchor: "### 3.2. 場面別の対処と禁止操作"
-    quote: 場面別の対処と禁止操作
+    quote: "### 3.2. 場面別の対処と禁止操作"
     message: rulebook が場面別の対処に挙げる誤削除、消失・破損、容量逼迫の場面がない。Git から復元できない定期処理状態・job run・見張りの記録を失ったときの確認、対処、連絡先を足す。
     message_ja: rulebook が場面別の対処に挙げる誤削除、消失・破損、容量逼迫の場面がない。Git から復元できない定期処理状態・job run・見張りの記録を失ったときの確認、対処、連絡先を足す。
     cause:
       type: document
-  - id: F011
+  - id: F013
     severity: note
     rule: vp-qe-omissions-consistency
     line: 80
     anchor: "`depends_on` の各概念データストア定義（CDSD）の管理単位と、実装モジュール・設定ファイルの対応は次のとおりである。"
-    quote: の管理単位と、実装モジュール・設定ファイルの対応は次のとおりである
+    quote: 各概念データストア定義（CDSD）の管理単位と、実装モジュール・設定ファイルの対応
     message: 対応表は CDSD の管理単位との対応だけで、rulebook が求める隣接仕様との分担（意味や更新責務は CDSD、置き場所は本書）が読み取れない。表の前の文に分担を一文で足すとよい。
     message_ja: 対応表は CDSD の管理単位との対応だけで、rulebook が求める隣接仕様との分担（意味や更新責務は CDSD、置き場所は本書）が読み取れない。表の前の文に分担を一文で足すとよい。
     cause:
       type: document
-  - id: F012
+  - id: F014
     severity: minor
     rule: vp-ops-operability
     line: 67
     anchor: "### 3.2. 場面別の対処と禁止操作"
-    quote: 場面別の対処と禁止操作
+    quote: "### 3.2. 場面別の対処と禁止操作"
     message: >-
       定期処理状態・job
       run・見張りの記録はGitから復元できないと一覧にあるが、消失・破損後に実行を継続してよいか、何を照合し、誰が再開を判断するかが場面別の表にない。重複実行や見張りの意図しない再開を防ぐため、停止・確認・連絡と、復旧できない場合の保留方針を追記する。
@@ -279,8 +331,8 @@ findings:
     cause:
       type: document
 previous_findings:
-  shown: 9
-  restated: 9
+  shown: 11
+  restated: 11
   dropped: 0
 done_criteria:
   satisfied: 2
@@ -290,24 +342,24 @@ done_criteria:
       - BA
   detail_ref: sld-specdojo-grade-criteria
 size_metrics:
-  characters: 15110
+  characters: 15144
   sample: specdojo:sld-sample
-  sample_characters: 6435
-  sample_ratio: 2.35
-  previous_characters: 15088
+  sample_characters: 6850
+  sample_ratio: 2.21
+  previous_characters: 15110
   growth_ratio: 1
   operations_characters: 1085
   operations_ratio: 0.07
 evidence_baseline:
-  recorded_at: "2026-12-26T01:14:21.896Z"
+  recorded_at: "2026-12-31T17:15:05.385Z"
   method: grade
-  run_id: g1226-del
-  by: sonnet-review-executor
-  content_hash: 0a3107adae4dc897f61c0d0bf66f43fcc81d07e687c240574bdf6c72a6a64c9b
+  run_id: full-docs-3
+  by: sol-review-executor
+  content_hash: 9541a066cb696c6f31fd3bb9269bc5615de5b67b765777c4522a3be7831cbe6d
   refs:
     - path: cli:src/shared/run-records.ts
-      hash: ca68eca9c69eacb6c1e2973f950e8c199629ac62a0dd2b114a82ecce4f791aed
+      hash: 04f1c50082bfece7731b91c790900429783d1bbcae1fdd7523a7132f63300e10
     - path: cli:src/routine/storage.ts
       hash: 8f232e1e3b1f020e769fa5ccda04b4694d028bc5773be9331fa83b97b8f65616
     - path: cli:src/exec/worktree.ts
-      hash: 8a6b8048348a3394db0ca698ddf9fe00d71d420dbdadf6527f72452cc8322ac0
+      hash: b49971aa1cd8d3d2e3e9d32689721bf8eb68a18e5513929464a96e9310d395f4

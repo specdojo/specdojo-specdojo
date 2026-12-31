@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-km0z-provider-add-not-merged
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T11:45:19Z"
+  completed_at: "2026-12-31T13:30:49Z"
+  conclusion: init --exec で後から選んだ provider の agent と起動の設定を、手直しを残したまま足すようにした（hotfix/0.23.4）
 ---
 
 # PJR-KM0Z init --exec で後から足した provider が、名簿と実行の設定に入らない

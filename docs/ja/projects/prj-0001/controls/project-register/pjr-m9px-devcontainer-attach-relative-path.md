@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-m9px-devcontainer-attach-relative-path
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T00:19:05Z"
+  completed_at: "2026-12-31T05:02:24Z"
+  conclusion: devcontainer.json の 3 つのコマンドが containerEnv の SPECDOJO_DEVCONTAINER_DIR でスクリプトを指定するようにし、どのフォルダから実行されても動くようにした。0.23.3 に入れる
 ---
 
 # PJR-M9PX 実行中のコンテナにアタッチすると、devcontainer のコマンドがスクリプトを見つけられず失敗する

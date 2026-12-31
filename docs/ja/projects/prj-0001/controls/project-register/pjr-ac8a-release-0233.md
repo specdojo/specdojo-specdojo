@@ -1,0 +1,50 @@
+---
+specdojo:
+  id: prj-0001:pjr-ac8a-release-0233
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: high
+  owner: PM
+  registered_at: "2026-12-31T05:50:22Z"
+---
+
+# PJR-AC8A v0.23.3 を公開できる状態にし、公開の後を確かめる
+
+## 1. 概要
+
+Dev Container のポートの重なりとアタッチのときの失敗の直し、attach の起動 script の追加を 0.23.3 として出す
+
+## 2. 入力
+
+- 入れるもの: PJR-8QAG・PJR-988X・PJR-ZKH1・PJR-MCVQ・PJR-M9PX
+- 手順は skill の prj-0001-release。送信と公開は承認を得てから進め、merge・タグ・npm の公開は indie が行う
+
+## 3. 完了条件
+
+- 版と変更履歴が 0.23.3 で、入れた変更と差分が合う
+- 公開前の検査（`check:release`）と依存の検査、GitHub の検査が成功している
+- パッケージの新規の導入と、0.23.2 からの更新が成功している
+- 更新の修正要否の判断と理由が、対応結果に書いてある
+- 送信・PR・公開が承認を得て済み、npm の版を確かめ、`main` を `develop` へ取り込んである
+
+## 4. 作業内容
+
+| No  | 作業                                         | 担当 | 状態 | メモ |
+| --- | -------------------------------------------- | ---- | ---- | ---- |
+| 1   | 版と変更履歴を書いて検査する                 | PM   | open | -    |
+| 2   | パッケージで導入・更新・直した動きを確かめる | PM   | open | -    |
+| 3   | 送信・PR・公開の承認を得て進める             | PM   | open | -    |
+| 4   | 公開の後の確かめと取り込みを行う             | PM   | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

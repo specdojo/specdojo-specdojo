@@ -24,7 +24,7 @@ npm run orch:opus で起動すると、時刻によらず「おはようござ�
 
 - indie の依頼（2026-12-31）
 - 変える場所は cli の src/orchestrator/greeting.ts・launch.ts と src/shared/messages の orchestrator.greetingInstruction。今の合図の文に時刻は入っていない
-- 0.24.0 に入れる
+- 0.23.4 に入れる（indie の合意、2026-12-31）
 
 ## 3. 完了条件
 

@@ -92,6 +92,12 @@ C の例:
 
 オーケストレーターの確かめ（2026-12-31）: 1 回目の実行は、足したテストの git の起動に `gitEnvironment()` が無く、親の検証の単体テスト 1 件で止まった。直して再開し、すべて通った。`hotfix/0.23.3` に取り込んだ。Mac の VS Code での確かめだけが残るため、`review` のままとする。
 
+実機の確かめ（2026-12-31）: 試すためのフォルダに `hotfix/0.23.3` の雛形で Dev Container を作り、indie が Mac の VS Code で接続を確かめた。「エラーは出ませんでした」と報告を受けた。コンテナの作成時のコマンドが動いた跡（`gc.worktreePruneExpire = never` と `node_modules` の用意）も、フォルダに残っていた。
+
+close の前の確かめ: Dev Container と `update` の関係のテスト 9 ファイル・228 件が通った。空白を含む名前は、リポジトリのフォルダではそのまま動く。親フォルダの名前に空白があるときは、これまでどおり生成が止まり、`--workspace-name` の指定が要る。
+
+このリポジトリ自身の `.devcontainer/` は、0.23.3 への更新と一緒に `main` の Pull Request で直す。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]]

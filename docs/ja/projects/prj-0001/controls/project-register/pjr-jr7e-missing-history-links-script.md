@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-31T08:33:38Z"
+  completed_at: "2026-12-31T11:12:18Z"
+  conclusion: 共通の設定に検査の script を足し、4 つの project で通ることを確かめた
   derived_from:
     - PJR-H908
 ---
@@ -48,7 +50,9 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 共通の設定に `validate:history-links` を足し、2026-12-31 に `main` と、prj-0001・0003・0004・0005 の `develop` に入れた（`3f2f3ae86`）。
+- 足した検査で、PJR-NJJY の URL の書き方の違反が 1 件見つかったので直した。その後、4 つの project で検査が通ることを確かめた。
+- prj-0002 には、その project の作業の中で `main` を取り込んだときに入る。
 
 ## 6. 関連ドキュメント
 

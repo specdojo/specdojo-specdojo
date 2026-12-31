@@ -154,6 +154,16 @@ onboarding は sync を後から相談する設定として扱っている。導
 - skill の文案の反映（作業 1）。
 - 空のリモートから始める場合と手元だけの場合の、通しの確かめ（作業 5）。`sync` が有効な場合は、起票の後に `register branch-merge` を流すまで `brief` が段階 2 のままになる点も見る。
 
+### 5.6. オーケストレーターの確かめ（2026-12-31）
+
+`cli` の `feature/onboarding-sync-default`（`f62e7b7e`）で確かめた。親の検証はすべて通っている。
+
+- 差分を読み、段階の番号・`version`・既定値が変わらず、段階 3 に案内が増えないことを確かめた。
+- 組み立てたパッケージを一時のリポジトリに入れて流した。手元だけの場合は、導入から最初の起票まで通り、`brief` が段階 3 になった。
+- リモートがある場合は、`sync` の決定、リモートの登録、`register branch-push` の順に、`brief` の案内が進むことを確かめた。送信から先は、オーケストレーターの設定が `git push` を禁じているため流していない。利用者が `tmp/orchestrator/v0240/kp46-remote-check.sh` で確かめる。
+- 完了条件の「skill の正本は `templates/agent-skills/`」は誤りで、正本は `cli:.agents/skills/` である。executor の判断が正しい。文案は、保護された設定のため利用者の承認の後に反映する。
+- 残り: skill の反映、送信から先の確かめ、`develop` への取り込み。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-vm2s-register-branch-migration-trial|PJR-VM2S]]

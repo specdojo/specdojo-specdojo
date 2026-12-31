@@ -29,7 +29,11 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `npx specdojo --version` が 0.23.3 を返す。
+- Dev Container の 3 つのコマンドとスクリプトが、実行したフォルダに頼らずに動く。リビルドの後に indie が、アタッチして終了コード 127 の表示が出ないことを確かめている。
+- `npm run validate:history-links` が動く（PJR-JR7E）。
+- `main` から切ったブランチで直し、差分を indie が承認し、Pull Request で `main` に入っている。`project/prj-0001/develop`・`prj-0004`・`prj-0005` に取り込んである。
+- 取り込みの後に、起票の `--dry-run` と `register build` が通る。
 
 ## 4. 作業内容
 

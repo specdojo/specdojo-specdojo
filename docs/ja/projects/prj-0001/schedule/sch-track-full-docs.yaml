@@ -823,13 +823,34 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-028T
   - local_id: bdd-operations-config
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-028T
+    owner: BA
+    agent:
+      executor: carbon-executor
+      reporter: sonnet-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+    id: T-FULL-DOCS-7SZP
+  - local_id: bdd-operations-config
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-028T
+      - T-FULL-DOCS-7SZP
     owner: BA
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-EKW2
@@ -1023,13 +1044,34 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-NPPB
   - local_id: bdd-report-record
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-NPPB
+    owner: BA
+    agent:
+      executor: carbon-executor
+      reporter: sonnet-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+    id: T-FULL-DOCS-6DB9
+  - local_id: bdd-report-record
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-NPPB
+      - T-FULL-DOCS-6DB9
     owner: BA
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-RY89
@@ -1041,7 +1083,7 @@ tasks:
     duration_days: 0.25
     depends_on:
       - T-FULL-DOCS-7CG7
-      - T-FULL-DOCS-028T
+      - T-FULL-DOCS-7SZP
       - T-FULL-DOCS-0VT9
       - T-FULL-DOCS-5SEC
       - T-FULL-DOCS-T19E
@@ -1098,7 +1140,7 @@ tasks:
     depends_on:
       - T-FULL-DOCS-VGG9
       - T-FULL-DOCS-Y6JV
-      - T-FULL-DOCS-NPPB
+      - T-FULL-DOCS-6DB9
     owner: BA
     agent:
       executor: terra-executor
@@ -1222,7 +1264,7 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-028T
+      - T-FULL-DOCS-7SZP
     owner: BA
     agent:
       executor: sonnet-executor
@@ -1898,13 +1940,33 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-opd-index-020
   - local_id: opd-index
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-opd-index-020
+    owner: OPS
+    agent:
+      executor: sonnet-executor
+      reporter: sonnet-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+  - local_id: opd-index
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-opd-index-020
+      - T-FULL-DOCS-opd-index-070
     owner: OPS
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-opd-index-140
@@ -1915,7 +1977,7 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-opd-index-020
+      - T-FULL-DOCS-opd-index-070
     owner: OPS
     agent:
       executor: sonnet-executor
@@ -1929,13 +1991,34 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-7Y75
   - local_id: opd-monitoring
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-7Y75
+    owner: OPS
+    agent:
+      executor: terra-executor
+      reporter: luna-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+    id: T-FULL-DOCS-B92P
+  - local_id: opd-monitoring
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-7Y75
+      - T-FULL-DOCS-B92P
     owner: OPS
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-D6AW
@@ -1946,7 +2029,7 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-opd-index-020
+      - T-FULL-DOCS-opd-index-070
     owner: OPS
     agent:
       executor: sonnet-executor
@@ -1960,13 +2043,34 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-4HEE
   - local_id: opd-incident-response
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-4HEE
+    owner: OPS
+    agent:
+      executor: sonnet-executor
+      reporter: sonnet-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+    id: T-FULL-DOCS-P3NK
+  - local_id: opd-incident-response
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-4HEE
+      - T-FULL-DOCS-P3NK
     owner: OPS
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-YPJH
@@ -1977,7 +2081,7 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-opd-index-020
+      - T-FULL-DOCS-opd-index-070
     owner: OPS
     agent:
       executor: carbon-executor
@@ -2008,7 +2112,7 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-opd-index-020
+      - T-FULL-DOCS-opd-index-070
     owner: OPS
     agent:
       executor: sonnet-executor
@@ -2022,13 +2126,33 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-opr-index-020
   - local_id: opr-index
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-opr-index-020
+    owner: OPS
+    agent:
+      executor: carbon-executor
+      reporter: sonnet-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+  - local_id: opr-index
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-opr-index-020
+      - T-FULL-DOCS-opr-index-070
     owner: OPS
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-opr-index-140
@@ -2039,8 +2163,8 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-opr-index-020
-      - T-FULL-DOCS-4HEE
+      - T-FULL-DOCS-opr-index-070
+      - T-FULL-DOCS-P3NK
     owner: OPS
     agent:
       executor: sonnet-executor
@@ -2054,13 +2178,34 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-PW95
   - local_id: opr-incident-response
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-PW95
+    owner: OPS
+    agent:
+      executor: sonnet-executor
+      reporter: sonnet-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+    id: T-FULL-DOCS-PVC1
+  - local_id: opr-incident-response
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-PW95
+      - T-FULL-DOCS-PVC1
     owner: OPS
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-3EXZ
@@ -2071,8 +2216,8 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-opr-index-020
-      - T-FULL-DOCS-7Y75
+      - T-FULL-DOCS-opr-index-070
+      - T-FULL-DOCS-B92P
     owner: OPS
     agent:
       executor: terra-executor
@@ -2557,13 +2702,33 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-cbt-policy-020
   - local_id: cbt-policy
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-cbt-policy-020
+    owner: QE
+    agent:
+      executor: carbon-executor
+      reporter: sonnet-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+  - local_id: cbt-policy
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-cbt-policy-020
+      - T-FULL-DOCS-cbt-policy-070
     owner: QE
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-cbt-policy-140
@@ -2574,7 +2739,7 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-cbt-policy-020
+      - T-FULL-DOCS-cbt-policy-070
     owner: QE
     agent:
       executor: opus-executor
@@ -2588,13 +2753,34 @@ tasks:
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
     id: T-FULL-DOCS-X23X
   - local_id: cbt-contracts
+    phase_suffix: "070"
+    phase_set: fix-pass
+    phase_id: fix
+    name: 採点の指摘を直す
+    duration_days: 0.25
+    depends_on:
+      - T-FULL-DOCS-X23X
+    owner: QE
+    agent:
+      executor: opus-executor
+      reporter: sonnet-reporter
+    description: >-
+      採点（grade）の指摘を直す。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker と major はすべて直し、minor
+      は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+      に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1
+      か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+      validations に not_run
+      で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+      の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+    id: T-FULL-DOCS-HDDN
+  - local_id: cbt-contracts
     phase_suffix: "140"
     phase_set: finalize-pass
     phase_id: finalize
     name: 確定
     duration_days: 0.125
     depends_on:
-      - T-FULL-DOCS-X23X
+      - T-FULL-DOCS-HDDN
     owner: QE
     description: 担当ロールの人が、採点と確かめの結果と done_criteria を見て、完成版として確定するか下書きに残すかを決める。
     id: T-FULL-DOCS-RN3J
@@ -2605,8 +2791,8 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-cbt-policy-020
-      - T-FULL-DOCS-X23X
+      - T-FULL-DOCS-cbt-policy-070
+      - T-FULL-DOCS-HDDN
     owner: QE
     agent:
       executor: sol-executor
@@ -2637,8 +2823,8 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-cbt-policy-020
-      - T-FULL-DOCS-X23X
+      - T-FULL-DOCS-cbt-policy-070
+      - T-FULL-DOCS-HDDN
     owner: QE
     agent:
       executor: opus-executor
@@ -2669,8 +2855,8 @@ tasks:
     name: 下書き
     duration_days: 0.5
     depends_on:
-      - T-FULL-DOCS-cbt-policy-020
-      - T-FULL-DOCS-X23X
+      - T-FULL-DOCS-cbt-policy-070
+      - T-FULL-DOCS-HDDN
     owner: QE
     agent:
       executor: opus-executor
@@ -2792,7 +2978,7 @@ tasks:
     duration_days: 0.25
     depends_on:
       - T-FULL-DOCS-7CG7
-      - T-FULL-DOCS-028T
+      - T-FULL-DOCS-7SZP
       - T-FULL-DOCS-0VT9
       - T-FULL-DOCS-5SEC
       - T-FULL-DOCS-T19E
@@ -2818,7 +3004,7 @@ tasks:
     depends_on:
       - T-FULL-DOCS-VGG9
       - T-FULL-DOCS-Y6JV
-      - T-FULL-DOCS-NPPB
+      - T-FULL-DOCS-6DB9
     owner: BA
     agent:
       executor: sonnet-executor
@@ -2871,6 +3057,7 @@ tasks:
       validations に not_run
       で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+    id: T-FULL-DOCS-gl-execution-070
   - local_id: ifx-index
     phase_suffix: "070"
     phase_set: fix-pass
@@ -2890,6 +3077,7 @@ tasks:
       validations に not_run
       で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
       の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。
+    id: T-FULL-DOCS-ifx-index-070
   - local_id: ifx-cmd-git-cli
     phase_suffix: "070"
     phase_set: fix-pass

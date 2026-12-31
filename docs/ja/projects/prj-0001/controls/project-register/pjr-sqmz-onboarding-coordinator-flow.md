@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-sqmz-onboarding-coordinator-flow
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T07:35:00Z"
+  completed_at: "2026-12-31T11:10:36Z"
+  conclusion: 統括あり・なしの導入を skill・brief・ガイドに入れ、2 通りを最初の起票まで通して確かめた
   derived_from:
     - PJR-T9Q7
   depends_on:

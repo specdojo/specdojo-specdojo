@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-critical-flows.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 88
-graded_at: "2026-12-31T16:54:43.272Z"
+score: 87
+graded_at: "2026-12-31T22:15:14.971Z"
 graded_by: opus-review-executor
-content_hash: d3d1e61f670dc3d9ac1a95cb2817973d804f984858dc1ac8a0f77cfaf67d7b77
+content_hash: 061c4505076d649aae08e198e7a1d0a28a1295b14274a9be1f7cf53323f680c2
 source_hashes:
   catalog-entry: c1cedc24b0f25444b1993b78778ebd59f534f4b71cc2741f5b11c7424eef7f19
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -20,15 +20,15 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 53ee9bfdb080e29ab5142b5fe8863bc5020f5b2dd034c7b98d8f42f3b1b978f5
-  schedule: 8a3411380923a0452c577818f67037a3a87f68aa5651a93a271d04683623293b
+  schedule: a017b9bb72f00a28e8879d8f7eb5e01d987ca7189bb63a3c5c3ca145db1ba58c
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 88
   operations:
-    score: 100
+    score: 94
   planning:
-    score: 83
+    score: 92
   business:
     score: 100
   consistency:
@@ -36,11 +36,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 81
+    score: 88
   implementation:
-    score: 75
+    score: 100
   quality:
-    score: 94
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -52,8 +52,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-pm-dependency-risk:
     level: 4
     score: 100
@@ -82,11 +82,11 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 3
     score: 75
@@ -94,8 +94,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -106,14 +106,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -121,91 +121,105 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 18
+  major: 2
+  minor: 11
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-po-decision-readiness
-    line: 233
+    line: 260
     anchor: >-
-      | scf-001 | [[specdojo:git-branching-standard\|Gitブランチ標準]]、hosting の保護設定（CF-U02）          |
-      [[specdojo:command-reference\|コマンド参照]]、個票承認節、PR
-      review条件。旧承認を使った昇格可否を確認                                                          |
-      [[specdojo:register-operation-guide\|登録簿運用]]、CF-U02   |
-    quote: 個票承認節、PR review条件。旧承認を使った昇格可否を確認
-    message: CF-U05 は全フロー対象の未決事項ですが、「正本と変更影響」の表では scf-001 と scf-003 の導線に CF-U05 がなく、PO がこの2フローを運用面の留保なしと読んで承認し得ます。
-    message_ja: CF-U05 は全フロー対象の未決事項ですが、「正本と変更影響」の表では scf-001 と scf-003 の導線に CF-U05 がなく、PO がこの2フローを運用面の留保なしと読んで承認し得ます。
+      | CF-U03 / scf-004／005 | 枠・retry の適用値の妥当性と claim
+      排他の境界が未確認                                                                                                                                                  
+      | 並列・自動再開の受入を保留                                 | OPS が有効値を整理、ARC が境界確認 → PM
+      が検証依存を計画                                         | 自動運転前に有効値と手順をそろえ運用条件を判断。変更は
+      change-request                                                         |
+    quote: 枠・retry の適用値の妥当性と claim 排他の境界が未確認
+    message: >-
+      scf-005 の未決事項に、quota でも provider が再開時刻を示すと現在の実装は自動再開の対象にする、という既知の差がありません。`opd-incident-response` は実装と方針のどちらを改めるかを
+      PO の判断待ちとしているため、CF-U03 などに論点・影響・当面の扱いを足さないと、PO は「quota は自動再開しない」が満たされていると読んで承認し得ます。
+    message_ja: >-
+      scf-005 の未決事項に、quota でも provider が再開時刻を示すと現在の実装は自動再開の対象にする、という既知の差がありません。`opd-incident-response` は実装と方針のどちらを改めるかを
+      PO の判断待ちとしているため、CF-U03 などに論点・影響・当面の扱いを足さないと、PO は「quota は自動再開しない」が満たされていると読んで承認し得ます。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-pm-plan-feasibility
-    line: 265
+    rule: vp-pm-control-reporting
+    line: 259
     anchor: >-
-      | ID / 対象             |
-      未充足事項・依存とScheduleへの影響                                                                                                                                                                                                                                          
-      |
-      完了条件・判断時期・登録先                                                                                                                                 
-      |
-    quote: 未充足事項・依存とScheduleへの影響
-    message: 未決事項の表に担当 Role code と作業単位・依存順がなく、CF-U01〜05 の解消作業を順序付けて計画できません。
-    message_ja: 未決事項の表に担当 Role code と作業単位・依存順がなく、CF-U01〜05 の解消作業を順序付けて計画できません。
+      | CF-U02 / scf-001      | hosting
+      の保護・承認・証跡転記の実効性未確認                                                                                                                                                           
+      | 昇格受入を保留                                             | PM が証跡整理 → PO が V-01
+      を確認                                                                |
+      昇格前に最新SHA・職務分離・検査・個票証跡を照合                                                                               |
+    quote: 昇格前に最新SHA・職務分離・検査・個票証跡を照合
+    message: >-
+      列見出しは「完了条件・判断時期・登録先」ですが、CF-U02 と CF-U04 には登録先と記録種別（issue・risk・decision など）がありません。PM
+      が起票するときの種別と、受入判断の結論の残し先が決まらないため、CF-U03／05 と同じ粒度で補う必要があります。
+    message_ja: >-
+      列見出しは「完了条件・判断時期・登録先」ですが、CF-U02 と CF-U04 には登録先と記録種別（issue・risk・decision など）がありません。PM
+      が起票するときの種別と、受入判断の結論の残し先が決まらないため、CF-U03／05 と同じ粒度で補う必要があります。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-pm-control-reporting
-    line: 263
+    rule: vp-arc-cross-document-consistency
+    line: 262
     anchor: >-
-      CF-U は本書内の追跡 ID である。CF-U02〜04 は留保とする。受入条件と証跡の対応表は [[prj-0001:pjr-y2x4-sysd-critical-flows-conformance|PJR-Y2X4]]
-      にある（完了済み）。残る未充足事項は下表で管理し、対応を始めるときに PM が新しい項目を起票する。昇格・運用開始の前に、対象フローの受入条件（AC）と検証（V）の証跡、下表の完了条件を照合し、残す留保の範囲と影響を明示する。
-    quote: 残る未充足事項は下表で管理し、対応を始めるときに PM が新しい項目を起票する
+      | CF-U05 / 全フロー     | 閾値・通知・応答期限、`flow_id` の保存先・既存IDとの対応が未確定。`opd-index` は draft
+      で主要項目が未決（`docs/ja/product/090-operations/opd-index.md`）。`opr-incident-response`／`opr-index` は未作成 |
+      運用方針・手順の整備まで留保。無通知で運用可能とは扱わない | OPS／ARC が復旧・再開条件と記録方式を整理 → PM が影響整理 → PO が採否判断。受入証跡は CF-U02〜04 |
+      運用開始前に実在OPRへ接続、または代替と限界を人間が承認。risk は [[prj-0001:pm-risk-register\|リスク登録簿]]、採否は decision |
+    quote: "`opr-incident-response`／`opr-index` は未作成"
     message: >-
-      「管理記録への引渡し」は上限・通知の未確定を risk として記録すると定めますが、この節は「対応を始めるときに PM が新しい項目を起票する」とし、参照先の PJR-Y2X4 も完了済みです。留保中の CF-U02〜04
-      を登録簿でいつから追うかが定まらず、未決のまま漏れる恐れがあるため、起票の時期を一方へそろえる必要があります。
+      CF-U05 は `opr-incident-response` と `opr-index`
+      を「未作成」としますが、`docs/ja/product/090-operations/opr-incident-response.md` と
+      `docs/ja/product/090-operations/opr-index.md` は `status: draft` で実在し、利用制限からの復旧・再開・破棄の手順を定めています。「draft
+      で連絡先・期限などが未決」と改め、完了条件の「実在OPRへ接続」も、残る条件に絞る必要があります。
     message_ja: >-
-      「管理記録への引渡し」は上限・通知の未確定を risk として記録すると定めますが、この節は「対応を始めるときに PM が新しい項目を起票する」とし、参照先の PJR-Y2X4 も完了済みです。留保中の CF-U02〜04
-      を登録簿でいつから追うかが定まらず、未決のまま漏れる恐れがあるため、起票の時期を一方へそろえる必要があります。
+      CF-U05 は `opr-incident-response` と `opr-index`
+      を「未作成」としますが、`docs/ja/product/090-operations/opr-incident-response.md` と
+      `docs/ja/product/090-operations/opr-index.md` は `status: draft` で実在し、利用制限からの復旧・再開・破棄の手順を定めています。「draft
+      で連絡先・期限などが未決」と改め、完了条件の「実在OPRへ接続」も、残る条件に絞る必要があります。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 270
+    line: 197
     anchor: >-
-      | CF-U05 / 全フロー     | 留保とする（運用方針・手順の整備まで）。定量閾値・通知・応答期限、未作成 `opr-incident-response`／`opd-index`／`opr-index`
-      の扱い。運用開始の前提が未充足                                                                                                                   
-      | 実在OPRへ接続し復旧・再開条件を確認、または代替と限界を人間が承認。運用開始前に risk として [[prj-0001:pm-risk-register\|リスク登録簿]] へ、採否は decision |
-    quote: 未作成 `opr-incident-response`／`opd-index`／`opr-index` の扱い
+      - **失敗・再開**: retry 枯渇で runner が block を記録する。quota exhausted・再開時刻不明は自動再開しない。最新 event が対象 block
+      のままで、一つの再開処理が確保した場合だけ保持環境で継続する。再制限は新しい block 情報へ接続する。
+    quote: quota exhausted・再開時刻不明は自動再開しない
     message: >-
-      CF-U05 は `opd-index` を「未作成」としますが、`docs/ja/product/090-operations/opd-index.md` は `status: draft`
-      で実在し、監視の閾値・通知先・応答期限を未決事項として扱っています。未作成ではなく「draft で主要項目が未決」と改め、参照先を示す必要があります。
+      本文は「quota exhausted・再開時刻不明は自動再開しない」としますが、`opr-incident-response` と `opd-incident-response` は、quota
+      でも再開時刻が示されれば現在の実装では自動再開の対象になると記し、`src/exec/limit.ts` もそう動きます。設計要求と現状の差であることを示し、運用側の暫定措置へつなぐ必要があります。
     message_ja: >-
-      CF-U05 は `opd-index` を「未作成」としますが、`docs/ja/product/090-operations/opd-index.md` は `status: draft`
-      で実在し、監視の閾値・通知先・応答期限を未決事項として扱っています。未作成ではなく「draft で主要項目が未決」と改め、参照先を示す必要があります。
+      本文は「quota exhausted・再開時刻不明は自動再開しない」としますが、`opr-incident-response` と `opd-incident-response` は、quota
+      でも再開時刻が示されれば現在の実装では自動再開の対象になると記し、`src/exec/limit.ts` もそう動きます。設計要求と現状の差であることを示し、運用側の暫定措置へつなぐ必要があります。
     cause:
       type: document
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 269
+    line: 161
     anchor: >-
-      | CF-U04 / scf-002〜005 | V-02〜05のsuite所在のみ確認。原子的更新・grade分離を含む網羅性／実行結果は未確認。検証作業が受入に先行。scf-003
-      の途中失敗の部分適用は、始める前の状態へ戻す動きとテストを足して解消した（[[prj-0001:pjr-c1gb-renumber-partial-write\|PJR-C1GB]]）。AC-03 の受入の判断は残る |
-      AC-02〜05とgrade分離の証跡を、受入前に対応付ける。依存は PM が計画。証跡で足りるかは ARC と PO が受入前に判断する                                           |
-    quote: scf-003 の途中失敗の部分適用は、始める前の状態へ戻す動きとテストを足して解消した
+      - **変更範囲の排他**: register の並列・合流実行と schedule の自動選択は、worktree 作成前に範囲の照合と予約を原子的に行い、重なる項目は先行項目の統合後に準備する。agent
+      終了だけでは予約を解放せず、未統合の失敗では後続を停止する。範囲の推定・取り消し・回収・待機記録の規則は [[specdojo:exec-operation-guide|exec運用ガイド]]
+      の「変更範囲が重なる項目の順番待ち」を正本とする。
+    quote: agent 終了だけでは予約を解放せず、未統合の失敗では後続を停止する
     message: >-
-      CF-U04 の行にある scf-003 の部分適用を解消した経緯は、もう未充足事項ではなく、現在の動作は scf-003 の「失敗・再開」と V-03 に書かれています。経緯を削り「AC-03
-      の受入の判断は残る」だけを残しても、判断情報は失われません。
+      「agent 終了だけで予約を解放しない」「未統合の失敗では後続を停止する」は、正本とする exec運用ガイドの規則の再掲で、AC-04 と V-04
+      でも繰り返しています。この項は重要な境界（準備前の原子的な予約と、統合による解放）と正本への参照に絞り、判定条件は AC-04 に一本化して V-04 からは AC-04 を指せば、判断情報を失わずに短くできます。
     message_ja: >-
-      CF-U04 の行にある scf-003 の部分適用を解消した経緯は、もう未充足事項ではなく、現在の動作は scf-003 の「失敗・再開」と V-03 に書かれています。経緯を削り「AC-03
-      の受入の判断は残る」だけを残しても、判断情報は失われません。
+      「agent 終了だけで予約を解放しない」「未統合の失敗では後続を停止する」は、正本とする exec運用ガイドの規則の再掲で、AC-04 と V-04
+      でも繰り返しています。この項は重要な境界（準備前の原子的な予約と、統合による解放）と正本への参照に絞り、判定条件は AC-04 に一本化して V-04 からは AC-04 を指せば、判断情報を失わずに短くできます。
     cause:
       type: document
   - id: F006
@@ -214,10 +228,10 @@ findings:
     line: 1
     anchor: "# SpecDojo システム設計重要フロー"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-critical-flows-sample）の 1.54 倍（11,490 字、sample は 7,484 字）で、上限（minor 1.5
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-critical-flows-sample）の 1.57 倍（11,720 字、sample は 7,484 字）で、上限（minor 1.5
       倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-critical-flows-sample）の 1.54 倍（11,490 字、sample は 7,484 字）で、上限（minor 1.5
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-critical-flows-sample）の 1.57 倍（11,720 字、sample は 7,484 字）で、上限（minor 1.5
       倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F007
     severity: major
@@ -225,188 +239,125 @@ findings:
     line: 1
     anchor: "# SpecDojo システム設計重要フロー"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 33%（3,767 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 32%（3,789 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 33%（3,767 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 32%（3,789 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F008
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 245
+    rule: vp-dev-testability
+    line: 250
     anchor: >-
-      | provider 枠          |
-      `providers.<provider>.max_concurrency`                                                               |
-      `.specdojo/exec-defaults.yaml`、`src/exec/agent-config.ts`                |
-    quote: "`.specdojo/exec-defaults.yaml`、`src/exec/agent-config.ts`"
+      | V-04 / scf-004 / AC-04     | 内部排他・統合          | `npm run test:unit -- tests/src/exec/run/worker-pool.test.ts
+      tests/src/exec/run/lock.test.ts tests/src/exec/slot-lock.test.ts`、`npm run test:integration --
+      concurrent-claims`     | 競合claim・枠境界・統合失敗で重複・枠超過なし、直列統合と依存再計算。範囲重複は統合まで待機し、agent終了で予約解放せず、未統合失敗で後続停止 |
+      既存suiteは所在のみ確認、追加 ID は採点記録による。範囲予約のテスト所在・全体の網羅性・結果未確認：CF-U04、適用値：CF-U03 |
+    quote: 範囲予約のテスト所在・全体の網羅性・結果未確認
     message: >-
-      設定の正本 `.specdojo/exec-defaults.yaml` はプロジェクトのリポジトリにあり、`src/` やテストは CLI
-      のリポジトリにありますが、本文はどちらのルートかを区別しないため、実装者が設定を見つけ損ねます。
+      V-04 は範囲重複の待機を期待結果に挙げながら、実行方法にそのテストがなく「テスト所在」を未確認としています。`tests/src/exec/run/change-scope.integration.test.ts` と
+      `tests/src/exec/run/change-scope.test.ts` が実在し `cbt-contracts` にも載っているため、コマンドへ足さないと記載どおりに流しても該当条件を確かめられません。
     message_ja: >-
-      設定の正本 `.specdojo/exec-defaults.yaml` はプロジェクトのリポジトリにあり、`src/` やテストは CLI
-      のリポジトリにありますが、本文はどちらのルートかを区別しないため、実装者が設定を見つけ損ねます。
+      V-04 は範囲重複の待機を期待結果に挙げながら、実行方法にそのテストがなく「テスト所在」を未確認としています。`tests/src/exec/run/change-scope.integration.test.ts` と
+      `tests/src/exec/run/change-scope.test.ts` が実在し `cbt-contracts` にも載っているため、コマンドへ足さないと記載どおりに流しても該当条件を確かめられません。
     cause:
       type: document
   - id: F009
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 202
+    rule: vp-dev-testability
+    line: 248
     anchor: >-
-      全フローの設計上の必須記録は `flow_id`、対象 ID、actor、timestamp、result。分散 trace の採用は未確認であり、以下の相関キーを使って人間・外部 CLI・保存記録を照合する。外部
-      hosting／provider へ内部 trace を伝搬できるとは仮定しない。
-    quote: 全フローの設計上の必須記録は `flow_id`、対象 ID、actor
+      | V-02 / scf-002 / AC-02     | 内部保存・統合          | `npm run test:integration --
+      tests/src/exec/worktree.integration.test.ts tests/src/exec/worktree-ops.integration.test.ts
+      register-resume-merge-conflict`                            |
+      正常統合後だけcomplete。検証不合格・競合時は保持し、競合解消後のresumeで同じ試行を継続                                                       |
+      既存2suiteは所在のみ確認、追加テスト ID は採点記録による。網羅性・結果未確認：CF-U04                                      |
+    quote: 追加テスト ID は採点記録による
     message: >-
-      全フローの必須記録に `flow_id` を挙げますが、`src/exec` 配下にも `docs/specdojo/schemas/v1` にも `flow_id`
-      の項目が見当たりません。未実装であることも記録先も本文と未決事項に示されていないため、実装者は追加が必要なのか既存の task ID などで代替するのかを判断できません。
+      「追加テスト ID は採点記録による」は採点記録の所在を示さず、読者が根拠を辿れません。`tests/src/exec/register-resume-merge-conflict.integration.test.ts`
+      は実在するため、ほかの suite と同じくパスで示し、所在を確認済みとする必要があります。V-04・V-05 の `concurrent-claims` も同様です。
     message_ja: >-
-      全フローの必須記録に `flow_id` を挙げますが、`src/exec` 配下にも `docs/specdojo/schemas/v1` にも `flow_id`
-      の項目が見当たりません。未実装であることも記録先も本文と未決事項に示されていないため、実装者は追加が必要なのか既存の task ID などで代替するのかを判断できません。
+      「追加テスト ID は採点記録による」は採点記録の所在を示さず、読者が根拠を辿れません。`tests/src/exec/register-resume-merge-conflict.integration.test.ts`
+      は実在するため、ほかの suite と同じくパスで示し、所在を確認済みとする必要があります。V-04・V-05 の `concurrent-claims` も同様です。
     cause:
       type: document
   - id: F010
     severity: minor
-    rule: vp-dev-change-impact
-    line: 236
+    rule: vp-qe-verifiability
+    line: 251
     anchor: >-
-      | scf-004 | `src/exec/run/run.ts`、`src/exec/run/lock.ts`、`.specdojo/exec-defaults.yaml`               |
-      `docs/specdojo/schemas/v1/pipeline-state.schema.yaml`、実行状態・Ready、grade結果と分離試行状態、exec
-      CLI。既存eventから再計算可能なこと                       | [[specdojo:exec-operation-guide\|実行運用]]、CF-U03／04／05 |
-    quote: "`src/exec/run/run.ts`、`src/exec/run/lock.ts`"
+      | V-05 / scf-005 / AC-05     | 外部 provider／内部再開 | `npm run test:unit -- tests/src/exec/limit.test.ts
+      tests/src/exec/run/pinned-rate-limit.test.ts tests/src/exec/run/resume.test.ts`、`npm run test:integration --
+      concurrent-claims` |
+      予算内外・時刻有無・quota・同時再開で有限retry、根拠付き延期、単一再開・保持継続                                                             |
+      所在・網羅性・結果の区別は V-04 と同じ。外部CLIとの実照合も未確認：CF-U04、適用値：CF-U03                                 |
+    quote: 予算内外・時刻有無・quota・同時再開で有限retry
     message: >-
-      scf-004 の実装入口に変更範囲の予約（src/exec/run/change-scope.ts など）と claim 判定・provider
-      枠（src/exec/events.ts、slot-lock.ts）がなく、排他を変えるときの影響先を辿れません。
+      V-05 の「quota」は、provider が明示の再開時刻を示した場合と示さない場合を分けていません。AC-05 は quota を一律に自動解除しないと読めますが、`src/exec/limit.ts`
+      は時刻が読めれば自動再開の対象にするため、suite が終了コード0でも AC-05 の pass／fail を決められません。2つの場合の期待結果を分けて書く必要があります。
     message_ja: >-
-      scf-004 の実装入口に変更範囲の予約（src/exec/run/change-scope.ts など）と claim 判定・provider
-      枠（src/exec/events.ts、slot-lock.ts）がなく、排他を変えるときの影響先を辿れません。
+      V-05 の「quota」は、provider が明示の再開時刻を示した場合と示さない場合を分けていません。AC-05 は quota を一律に自動解除しないと読めますが、`src/exec/limit.ts`
+      は時刻が読めれば自動再開の対象にするため、suite が終了コード0でも AC-05 の pass／fail を決められません。2つの場合の期待結果を分けて書く必要があります。
     cause:
       type: document
   - id: F011
     severity: minor
-    rule: vp-dev-testability
-    line: 253
+    rule: vp-qe-omissions-consistency
+    line: 243
     anchor: >-
-      | 検証ID / フロー / 受入条件 |
-      実在する確認先・実行方法                                                                                                          
-      | 対象条件と期待結果                                                                                              |
-    quote: 検証ID / フロー / 受入条件
-    message: 検証の表に確認状況・不足の解消先の欄がなく、V-01〜05 の各検証が未実施か、どの CF-U で追うかを行ごとに判別できません。
-    message_ja: 検証の表に確認状況・不足の解消先の欄がなく、V-01〜05 の各検証が未実施か、どの CF-U で追うかを行ごとに判別できません。
+      コマンドは CLI のリポジトリルートで実行する。終了コード0と期待結果の両方で pass、ケース欠落・重複処理・保持消失・先行完了は fail とする。_TODO_: 内部／外部の区分と `cbt-contracts` の契約
+      ID との照合は CF-U04。
+    quote: 内部／外部の区分と `cbt-contracts` の契約 ID との照合は CF-U04
+    message: >-
+      `cbt-contracts` は draft で実在しますが、V-01〜05 との対応は _TODO_ のままです。同書は契約を ID ではなく名前と「自分か相手か」で並べるため、「契約 ID
+      との照合」もそのままでは実施できません。「同じ対象の着手」「変更範囲の予約」「統合の失敗の扱い」などの契約名と区分で対応付ける必要があります。
+    message_ja: >-
+      `cbt-contracts` は draft で実在しますが、V-01〜05 との対応は _TODO_ のままです。同書は契約を ID ではなく名前と「自分か相手か」で並べるため、「契約 ID
+      との照合」もそのままでは実施できません。「同じ対象の着手」「変更範囲の予約」「統合の失敗の扱い」などの契約名と区分で対応付ける必要があります。
     cause:
       type: document
   - id: F012
     severity: minor
-    rule: vp-dev-testability
-    line: 258
+    rule: vp-ops-operability
+    line: 234
     anchor: >-
-      | V-04 / scf-004 / AC-04     | `npm run test:unit -- tests/src/exec/run/worker-pool.test.ts
-      tests/src/exec/run/lock.test.ts tests/src/exec/slot-lock.test.ts`     |
-      同一taskへの競合claim、全体／provider枠の境界、統合失敗を投入し、重複なし・枠超過なし・直列統合・停止範囲を確認 |
-    quote: V-04 / scf-004 / AC-04
-    message: V-04 の実行対象と期待結果に変更範囲の予約と排他の確認がなく、scf-004 の当該規則を変更した後に流すテストが分かりません。
-    message_ja: V-04 の実行対象と期待結果に変更範囲の予約と排他の確認がなく、scf-004 の当該規則を変更した後に流すテストが分かりません。
+      | scf-005 |
+      `src/exec/limit.ts`、`.specdojo/exec-defaults.yaml`、[[sysd-agent-settings\|agent共通設計]]                                                                 
+      |
+      `docs/specdojo/schemas/v1/exec-evidence.schema.yaml`、block／unblock記録、[[ifx-cmd-ai-provider-cli\|外部CLI契約]]。時刻根拠欠落時の旧記録も自動再開しないこと   
+      | [[specdojo:exec-operation-guide\|実行運用]]、CF-U03／05       |
+    quote: 時刻根拠欠落時の旧記録も自動再開しないこと
+    message: >-
+      scf-005 の運用導線は実行運用ガイドだけで、利用制限からの復旧・block 解除・停止の操作を役割と完了条件つきで定める `opr-incident-response`（draft）に到達できません。停止時に OPS
+      が使う手順なので、draft で未決を含むと添えて導線に加える必要があります。scf-002・004 の行も同様です。
+    message_ja: >-
+      scf-005 の運用導線は実行運用ガイドだけで、利用制限からの復旧・block 解除・停止の操作を役割と完了条件つきで定める `opr-incident-response`（draft）に到達できません。停止時に OPS
+      が使う手順なので、draft で未決を含むと添えて導線に加える必要があります。scf-002・004 の行も同様です。
     cause:
       type: document
   - id: F013
-    severity: minor
-    rule: vp-dev-testability
-    line: 256
+    severity: major
+    rule: vp-qe-config-validity
+    line: 204
     anchor: >-
-      | V-02 / scf-002 / AC-02     | `npm run test:integration -- tests/src/exec/worktree.integration.test.ts
-      tests/src/exec/worktree-ops.integration.test.ts`          |
-      正常統合後だけcomplete。検証不合格・競合時は未統合commitとworktreeを保持し、resumeで同じ試行を継続              |
-    quote: V-02 / scf-002 / AC-02
-    message: >-
-      競合後の再開、同時 claim、同時再開を確かめる追加済みの統合テスト（register-resume-merge-conflict、concurrent-claims）が V-02・V-04・V-05
-      の実行方法になく、記載のコマンドだけでは受入条件の当該部分を確認できません。
-    message_ja: >-
-      競合後の再開、同時 claim、同時再開を確かめる追加済みの統合テスト（register-resume-merge-conflict、concurrent-claims）が V-02・V-04・V-05
-      の実行方法になく、記載のコマンドだけでは受入条件の当該部分を確認できません。
-    cause:
-      type: document
-  - id: F014
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 253
-    anchor: >-
-      | 検証ID / フロー / 受入条件 |
-      実在する確認先・実行方法                                                                                                          
-      | 対象条件と期待結果                                                                                              |
-    quote: 実在する確認先・実行方法
-    message: 検証の表は template にある「確認状況・不足の解消先」の列がなく、所在・網羅性・実行結果を検証ごとに区別できません。
-    message_ja: 検証の表は template にある「確認状況・不足の解消先」の列がなく、所在・網羅性・実行結果を検証ごとに区別できません。
-    cause:
-      type: document
-  - id: F015
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 265
-    anchor: >-
-      | ID / 対象             |
-      未充足事項・依存とScheduleへの影響                                                                                                                                                                                                                                          
-      |
-      完了条件・判断時期・登録先                                                                                                                                 
-      |
-    quote: 完了条件・判断時期・登録先
-    message: 未決事項の表に「受入や運用への影響」「当面の扱い」の列がなく、CF-U04 などは未解消の間の扱いが明示されていないため、rulebook が求める項目を行ごとに確認できません。
-    message_ja: 未決事項の表に「受入や運用への影響」「当面の扱い」の列がなく、CF-U04 などは未解消の間の扱いが明示されていないため、rulebook が求める項目を行ごとに確認できません。
-    cause:
-      type: document
-  - id: F016
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 162
-    anchor: "- **受入 AC-04**: PM／DEV が重複 claim の拒否、枠内実行、統合の直列化、終了後の依存再計算を確認できる。停止条件では新規投入が増えない。"
-    quote: PM／DEV が重複 claim の拒否、枠内実行、統合の直列化
-    message: AC-04 は重複 claim・枠・直列統合・依存再計算だけを扱い、同じフローの変更範囲の排他（重なる項目の順番待ちと未統合時の後続停止）の受入条件がありません。
-    message_ja: AC-04 は重複 claim・枠・直列統合・依存再計算だけを扱い、同じフローの変更範囲の排他（重なる項目の順番待ちと未統合時の後続停止）の受入条件がありません。
-    cause:
-      type: document
-  - id: F017
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 249
-    anchor: "### 5.2. 検証への引渡し"
-    quote: 5.2. 検証への引渡し
-    message: 「検証への引渡し」が rulebook の求める契約一覧（cbt-contracts）の内部の契約と外部の契約の区分に合わせておらず、hosting や provider との境界の検証と内部の検証を区分で辿れません。
-    message_ja: 「検証への引渡し」が rulebook の求める契約一覧（cbt-contracts）の内部の契約と外部の契約の区分に合わせておらず、hosting や provider との境界の検証と内部の検証を区分で辿れません。
-    cause:
-      type: document
-  - id: F018
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 225
-    anchor: "## 5. 関連ドキュメント導線（SDI/テスト/運用/DEC）"
-    quote: 関連ドキュメント導線（SDI/テスト/運用/DEC）
-    message: 章見出しの略語 SDI と DEC は本文で定義されず対応する節もないため、読者が指す対象を判断できません。
-    message_ja: 章見出しの略語 SDI と DEC は本文で定義されず対応する節もないため、読者が指す対象を判断できません。
-    cause:
-      type: document
-  - id: F019
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 18
-    anchor: >-
-      | scf-002 | task worktreeの分離・統合・保持 | 変更競合・部分統合・変更消失  | task owner、設計確認 ARC、復旧 OPS、計画 PM |
-      完了表示と成果物が食い違い、引継ぎや再作業が増える   | 統合後の完了と失敗時保持を保証する。通常編集と異なり複数の保存境界を持つ |
-    quote: task owner、設計確認 ARC、復旧 OPS、計画 PM
-    message: 「利用者・運用者（Role code）」の列に Role code でない「task owner」が混在し、どの役割が成果の確認を担うかを特定できません。
-    message_ja: 「利用者・運用者（Role code）」の列に Role code でない「task owner」が混在し、どの役割が成果の確認を担うかを特定できません。
-    cause:
-      type: document
+      全フローの設計上の必須記録は `flow_id`、対象 ID、actor、timestamp、result。_TODO_: `flow_id` の保存先・実装適合と既存 ID による代替の可否は CF-U05 で判断する。分散
+      trace の採用も未確認のため、以下のキーで照合し、外部への trace 伝搬は仮定しない。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 previous_findings:
-  shown: 15
-  restated: 13
+  shown: 17
+  restated: 0
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: sysd-critical-flows-grade-criteria
 size_metrics:
-  characters: 11490
+  characters: 11720
   sample: specdojo:sysd-critical-flows-sample
   sample_characters: 7484
-  sample_ratio: 1.54
-  previous_characters: 11396
-  growth_ratio: 1.01
-  operations_characters: 3767
-  operations_ratio: 0.33
+  sample_ratio: 1.57
+  previous_characters: 11490
+  growth_ratio: 1.02
+  operations_characters: 3789
+  operations_ratio: 0.32

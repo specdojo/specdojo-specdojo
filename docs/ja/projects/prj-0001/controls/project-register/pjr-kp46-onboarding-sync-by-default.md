@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -63,18 +63,100 @@ onboarding は sync を後から相談する設定として扱っている。導
 
 ## 4. 作業内容
 
-| No  | 作業                                                                        | 担当 | 状態 | メモ                                        |
-| --- | --------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------- |
-| 1   | onboarding の skill に、公開の質問・リモートの用意・sync の有効化を入れる   | -    | todo | -                                           |
-| 2   | `orchestrator brief` の段階の判定に、リモートと sync の準備を加えるか決める | -    | todo | 段階は増やさず、段階 2 の次の一手で案内する |
-| 3   | 設定の既定値（`enabled: false`）を変えるか、案内だけで有効にするか決める    | -    | todo | 既定値は変えず、案内だけで有効にする        |
-| 4   | 運用ガイドと設定リファレンスの位置づけを改める                              | -    | todo | -                                           |
-| 5   | 2 通りの導入を通しで流して確かめる                                          | -    | todo | -                                           |
+| No  | 作業                                                                        | 担当 | 状態 | メモ                                                                                                             |
+| --- | --------------------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------- |
+| 1   | onboarding の skill に、公開の質問・リモートの用意・sync の有効化を入れる   | DEV  | open | 文案は対応結果に書いた。正本が保護された設定のため executor は反映できず、オーケストレーターが承認を得て反映する |
+| 2   | `orchestrator brief` の段階の判定に、リモートと sync の準備を加えるか決める | DEV  | done | 段階は増やさず、段階 2 の次の一手で案内する形で実装した                                                          |
+| 3   | 設定の既定値（`enabled: false`）を変えるか、案内だけで有効にするか決める    | DEV  | done | 既定値は変えず、案内だけで有効にする                                                                             |
+| 4   | 運用ガイドと設定リファレンスの位置づけを改める                              | DEV  | done | 日英とも直した。食い違うブランチ運用標準なども合わせた                                                           |
+| 5   | 2 通りの導入を通しで流して確かめる                                          | DEV  | open | 完了条件により executor は行わない。skill の反映と統合の後に、オーケストレーターが行う                           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cli:src/orchestrator/brief.ts`: 段階 2 で登録簿を作ってあるとき、起票より先に `sync` の準備を案内する。判定は通信せず、設定・登録済みのリモート・手元の ref だけで行う。`sync` の事実は登録簿が空のときだけ集めるため、段階 3 の表示は変わらない。段階の番号・`version`・schema・設定の既定値は変えていない。
+- テスト: 段階 2 の 3 通りと段階 3 の単体テスト、手元の ref を読む結合テストを足した。導入の結合テストは、手元だけと決めてから起票する流れに合わせた。
+- 登録簿運用ガイドと設定リファレンス（日英）: `sync` を標準とし、導入の順番、public の注意、登録簿を private に分ける方法、後から有効にする手順を書いた。
+- Git ブランチ運用標準・ブランチワークフローガイド・クイックスタートガイド・オーケストレーターのコマンドリファレンス・skill リファレンス（日英）: 上と食い違う記述と、`brief`・skill の説明を合わせた。英語版は翻訳元のハッシュも更新した。
+
+判断したこと:
+
+- `project_register_path` が無いときと登録簿が未作成のときは、今までどおり、その設定と `register scaffold` を先に案内する。`branch-push` は登録簿のパスが無いと動かず、専用ブランチは統合ブランチから分けるためである。
+- `sync` のキーがあっても `enabled` が書かれていないときは、「まだ決めていない」と扱う。
+- 専用ブランチの有無は、最初の起票の記帳先になる register のブランチで見る。
+
+### 5.2. skill の文案（保護された設定）
+
+完了条件は `templates/agent-skills/` を正本としているが、`cli:tools/validate-orchestrator-sync.mjs` では `cli:.agents/skills/specdojo-onboarding/SKILL.md` が正本で、`templates/` は commit の hook（`orchestrator-sync`）が作り直す写しである。写しだけを直すと commit のときに消えるため、どちらも変えていない。**skill に関する完了条件は、次の文案を反映するまで満たさない。**
+
+反映の手順: 利用者の承認を得て正本を直し、`cli` で `npm run orchestrator:sync` を流して写しを作り直し、`npm run lint:orchestrator-sync` で一致を確かめる。
+
+1. frontmatter の `description` を次に置き換える。
+
+   ```yaml
+   description: orchestrator brief の段階 0〜2 に合わせ、project の作成、統合ブランチの準備、リモートと同期の準備、最初の起票を 1 問ずつ案内する。段階 3 では注意の扱いを本文へ返し、必要になった設定だけを補う。 Use to set up SpecDojo in a repository (orchestrator brief stages 0 to 2). Guides the user one question at a time through creating the project, preparing the integration branch, preparing a remote and enabling sync, and filing the first register item, and adds missing settings later when they are needed.
+   ```
+
+2. 「段階 2: 最初の項目を起票する」の章を、次の章に置き換える。
+
+   ```markdown
+   ## 段階 2: リモートと同期を用意し、最初の項目を起票する
+
+   設定が作った登録簿を使い、未作成の場合だけ `npx specdojo register scaffold --project <project-id>` を提案し、できたファイルを統合ブランチへ commit する。
+
+   ### リモートと同期を用意する
+
+   リモートのリポジトリを用意し、最初の起票の前に `sync` を有効にするのを標準とする。`brief` の `next` が起票（`register add`）を案内しているときは、準備が済んでいるか、手元だけと決めてあるので、次の「最初の項目を起票する」へ進む。途中まで済んでいれば、残りの手順だけを行う。
+
+   1. この project の内容を公開するかを 1 問で聞く。公開なら public、非公開なら private のリポジトリを案内し、迷うときは private を勧める。リモートが登録済みのときも、そのリポジトリが public か private かを確かめる。手元だけで開発したいと利用者が言ったときと、リモートをすぐに用意できないときは、「手元だけで始める」へ進む。手元だけの選択肢を、こちらから並べて勧めない。
+   2. public のときは、`sync` を有効にする前に次を伝え、それでよいかを確かめる。登録簿の内容（課題・リスク・判断の経緯・担当者名など）が、起票のたびに公開されること。後で非公開にしても、公開した間に写された内容は取り消しきれないこと。登録簿を公開したくなければ、project を private のプロジェクトリポジトリに置き、公開するプロダクトのリポジトリを `repos` でつなぐ方法があること。
+   3. リポジトリの作成と `main` の push は利用者の操作である。次を示し、終わったと返るまで待つ。README などを入れない空のリポジトリを作る。`git remote add origin <url>` で登録する。`git push -u origin main` で `main` を最初に送る（最初に送ったブランチが既定のブランチになるホスティングサービスがあるため）。済んでいる操作は省く。`main` が無いリポジトリでは、統合ブランチを最初に送ることと、既定のブランチがそれになることを伝える。`--protect-main` の hook が `main` の push を拒むときは、最初の 1 回だけ `LEFTHOOK=0 git push -u origin main` で送るよう利用者に案内する。
+   4. 統合ブランチにいることを確かめ、`.specdojo/specdojo.config.json` の `projects.<project-id>` に `"sync": { "enabled": true }` を足す差分を示し、承認後に書いて commit する。リモートの名前が `origin` でなければ `"remote"` も書く。
+   5. 本文の Git 方針に従い、`push-range` で範囲を示して承認を得てから、`guarded-push` で統合ブランチを送る。専用ブランチはリモートの統合ブランチから作られるため、この順を変えない。統合ブランチが保護されているなど直接送れないときは、利用者に取り込みを頼んで待つ。
+   6. `npx specdojo register branch-push --project <project-id> --dry-run` で作るブランチを示し、承認後に `--dry-run` を外す。
+
+   途中で止まったときは、原因を示して直してから同じ手順を続ける。すぐに直せなければ「手元だけで始める」へ切り替えてよいかを聞く。
+
+   ### 手元だけで始める
+
+   統合ブランチの設定の `projects.<project-id>` に `"sync": { "enabled": false }` を書く差分を示し、承認後に書いて commit し、最初の起票へ進む。後から有効にできること、その手順は `docs/ja/specdojo/guides/register-operation-guide.md` の「同期を導入する」にあることを伝える。リモートを用意できなかっただけのときは、用意できたら知らせてもらい、上の手順で有効にする。
+
+   ### 最初の項目を起票する
+
+   利用者が解決したい課題は `issue`、決めたいことは `decision`、やることは `todo` として、最初の 1 件を提案する。
+
+   本文の「登録簿（register）の使い方」に従い、タイトル・説明・種類・優先度・担当・期限を会話から読み、足りない値だけを聞く。承認後に `npx specdojo register add --project <project-id> --type <type> --title "<title>" --description "<description>" --topic <topic> --by specdojo-orchestrator --commit` で起票する。合意した優先度・担当・期限も渡し、個票の入力・完了条件・作業内容を整える。catalog や schedule の設定を最初の起票の前提にしない。
+
+   `sync` が有効なときは、起票が専用ブランチに入り、今の作業ツリーにはまだ無い。`npx specdojo register branch-merge --project <project-id>` で取り込んでから `brief` を読み直す。取り込む前の `brief` は段階 2 のままなので、同じ項目を重ねて起票しない。
+   ```
+
+3. 「必要になった設定を足す」の箇条書きのうち、`catalog_path` で始まる文を次に置き換える。
+
+   ```markdown
+   - 成果物が定まったら `catalog_path` と `catalog scaffold`、別 project へ起票するなら `external_projects` を相談する。
+   - 手元だけで始めた project でリモートを使えるようになったら、`docs/ja/specdojo/guides/register-operation-guide.md` の「同期を導入する」に従って `sync` を有効にする。
+   ```
+
+### 5.3. 検証
+
+- executor は、変えたファイルの Prettier、`cli` の `check:src-imports`、`catalog validate` を流した。`brief` の動きは手元で実行しておらず、型検査・lint・単体テスト・結合テストとともに親の検証で確かめる。
+- 写しとの一致を見る検査は `cli` の `npm run lint:orchestrator-sync` である。この変更では正本も写しも変えていないため、一致は変わらない。
+
+### 5.4. CHANGELOG に書く事項
+
+- 変更: `orchestrator brief` は、登録簿が空で `sync` の設定が無い project に、最初の起票より先に、リモートの用意と `sync` を使うかを決めるよう案内します。`sync` が有効で準備が済んでいないときは、リモートの登録か `register branch-push` を案内します。項目のある project の表示と、`sync.enabled` の既定値（`false`）は変わりません（PJR-KP46）。
+- 変更: 導入のときにリモートのリポジトリを用意して `sync` を有効にするのを標準の進め方とし、登録簿運用ガイド・設定リファレンス・Git ブランチ運用標準・クイックスタートガイドを改めました。手元だけで開発する project は `"sync": { "enabled": false }` と書きます（PJR-KP46）。
+- 変更: 配布する skill `specdojo-onboarding` が、公開するかを聞き、リモートの用意と `sync` の有効化を最初の起票の前に案内します（PJR-KP46。skill の文案を反映した版で書く）。
+
+### 5.5. 残ること
+
+- skill の文案の反映（作業 1）。
+- 空のリモートから始める場合と手元だけの場合の、通しの確かめ（作業 5）。`sync` が有効な場合は、起票の後に `register branch-merge` を流すまで `brief` が段階 2 のままになる点も見る。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-vm2s-register-branch-migration-trial|PJR-VM2S]]
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]
+- [[specdojo:git-branching-standard|Git ブランチ運用標準]]

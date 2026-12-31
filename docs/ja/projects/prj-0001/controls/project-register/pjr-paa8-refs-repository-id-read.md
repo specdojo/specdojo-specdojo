@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-paa8-refs-repository-id-read
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T11:42:37Z"
+  completed_at: "2026-12-31T15:00:03Z"
+  conclusion: リポジトリの値が付いた Refs を、今の 2 つの形と同じ項目として読めるようにした。書く形は変えていない
   derived_from:
     - PJR-PZS5
 ---

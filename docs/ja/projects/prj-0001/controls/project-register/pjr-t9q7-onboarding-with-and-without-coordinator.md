@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T01:34:08Z"
+  completed_at: "2026-12-31T11:25:25Z"
+  conclusion: 1 問で統括の有無を選び、設定を手で書かずに最初の起票まで進める導入にした
 ---
 
 # PJR-T9Q7 統括オーケストレーターを使う場合と使わない場合で、onboarding を分けて円滑にする

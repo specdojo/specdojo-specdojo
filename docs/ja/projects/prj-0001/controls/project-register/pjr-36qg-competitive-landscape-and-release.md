@@ -38,16 +38,16 @@ Spec Kit・Kiro・OpenSpec・beads・Gas Town / Gas City の概要（旧 2 章�
 
 ほかの記録が挙げている節の番号は、次の文書に当たる。
 
-| 移す前の節 | 内容                                                   | 文書                                                                                                      |
-| ---------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| 3.1〜3.10  | 考え方・登録簿・使い始めやすさの比較                   | <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/comparison-2026-09.md>          |
-| 3.11〜3.13 | 仕様駆動のツールとの、機能・設計文書・ほかの領域の比較 | <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/spec-driven-tools-2026-10.md>   |
-| 3.14       | BMAD・AI-DLC との比較                                  | <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/bmad-and-aidlc-2026-10.md>      |
-| 3.15       | 長期タスクの実行力の比較                               | <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/long-running-tasks-2026-11.md>  |
-| 3.16       | 外部の分析との突き合わせ                               | <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/external-analysis-2026-11.md>   |
-| 3.17・3.24 | 理解の負債という課題の一般性と、競合の扱い             | <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/comprehension-debt-2026-11.md>  |
-| 3.18〜3.23 | 0.20.0 と競合の最新版の比較                            | <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/latest-versions-2026-12.md>     |
-| 3.25〜3.29 | 実行管理の層を持つ競合との比較                         | <https://github.com/specdojo/specdojo-research/blob/main/docs/competitors/orchestration-layer-2026-12.md> |
+| 移す前の節 | 内容                                                   | 文書                                                                                                         |
+| ---------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| 3.1〜3.10  | 考え方・登録簿・使い始めやすさの比較                   | <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/comparison-2026-09.md>          |
+| 3.11〜3.13 | 仕様駆動のツールとの、機能・設計文書・ほかの領域の比較 | <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/spec-driven-tools-2026-10.md>   |
+| 3.14       | BMAD・AI-DLC との比較                                  | <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/bmad-and-aidlc-2026-10.md>      |
+| 3.15       | 長期タスクの実行力の比較                               | <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/long-running-tasks-2026-11.md>  |
+| 3.16       | 外部の分析との突き合わせ                               | <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/external-analysis-2026-11.md>   |
+| 3.17・3.24 | 理解の負債という課題の一般性と、競合の扱い             | <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/comprehension-debt-2026-11.md>  |
+| 3.18〜3.23 | 0.20.0 と競合の最新版の比較                            | <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/latest-versions-2026-12.md>     |
+| 3.25〜3.29 | 実行管理の層を持つ競合との比較                         | <https://github.com/specdojo/specdojo-research/blob/main/docs/ja/competitors/orchestration-layer-2026-12.md> |
 
 ## 4. 関連ドキュメント
 

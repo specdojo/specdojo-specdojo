@@ -93,4 +93,5 @@ specdojo:
 
 ## 8. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-1sxk-refs-trailer-project-qualified-id|PJR-1SXK]]: `Refs` の形の先の決定。
+- [[prj-0001:pjr-t9q7-onboarding-with-and-without-coordinator|PJR-T9Q7]]: project の設定を `main` の 1 つのファイルに置く決定。

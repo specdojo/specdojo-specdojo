@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -48,7 +48,11 @@ exec の手順が求める個票のリンクの検査はリポジトリ全体を
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+共通手順の日英版と agent の案内を、変更した履歴ファイルのパスを `--data` で指定する検査に揃えた。既存の npm script と docs-lint を使い、削除されたパスも指定して `--allow-empty` で扱う。runner の適用判定が引数付きコマンドにも適用されることと、対象外の違反は影響せず対象の違反は失敗することを単体テストに追加した。全件テストと lint は親 runner が実行する。
+
+### CHANGELOG に書く事項
+
+- 修正: exec の履歴リンク検査を変更したファイルに限定し、無関係な個票の違反で実行が止まる問題を修正。
 
 ## 6. 関連ドキュメント
 

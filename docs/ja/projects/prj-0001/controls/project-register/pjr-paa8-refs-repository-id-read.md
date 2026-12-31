@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-paa8-refs-repository-id-read
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T11:42:37Z"
+  completed_at: "2026-12-31T15:00:03Z"
+  conclusion: リポジトリの値が付いた Refs を、今の 2 つの形と同じ項目として読めるようにした。書く形は変えていない
   derived_from:
     - PJR-PZS5
 ---
@@ -77,6 +79,12 @@ specdojo:
 - 0.25.0 で設定に値のキーを足したら、`ownRepositoryCheck` は記帳からの推定より設定の値を優先する。
 - 複数リポジトリの運用ガイドの検索の例と、commit の文の skill は、書く形を変える 0.25.0 で直す。
 - 手元の試しに使った `cli:tmp/refs-check.ts` は、削除に承認が要り、空の内容で残した。Git の管理外で、commit には入らない。
+
+### 5.5. 統合の後の確かめ（2026-12-31）
+
+- 一時リポジトリで、ID だけ・project つき・自分の値つきの 3 つの形が数えられ、別のリポジトリの値つきは数えられなかった。
+- 設定の最上位に知らないキーがあっても、起票は成功した。
+- 手元の `develop` に取り込んだ。
 
 ## 6. 関連ドキュメント
 

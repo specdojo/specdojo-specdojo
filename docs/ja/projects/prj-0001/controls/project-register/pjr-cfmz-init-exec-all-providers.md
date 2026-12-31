@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cfmz-init-exec-all-providers
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-31T10:48:20Z"
+  completed_at: "2026-12-31T13:12:21Z"
+  conclusion: init が全 provider の実行の設定を置き、割り当てと起動用の script は選んだ provider だけにした。後から足すのは config scaffold --provider の 1 つでできる
   derived_from:
     - PJR-MZ88
 ---

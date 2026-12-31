@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-31T09:13:27Z"
+  completed_at: "2026-12-31T12:01:20Z"
+  conclusion: 統括が統括の project に question と note を起票できるようにし、skill から実在しない設定名を外した
   derived_from:
     - PJR-7JPW
 ---

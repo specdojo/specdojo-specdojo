@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-pzs5-refs-repository-id
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-30T16:57:26Z"
   due_on: null
+  completed_at: "2026-12-31T11:42:19Z"
+  conclusion: Refs の project ID の前にリポジトリの 6 桁の値を付ける。値は設定ファイルに置き、0.24.0 で読めるようにして 0.25.0 から書く
   derived_from:
     - PJR-1SXK
 ---

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-qmj9-devcontainer-d2-cli-missing
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2027-01-01T01:57:46Z"
+  completed_at: "2027-01-01T04:56:28Z"
+  conclusion: Dev Container の雛形で D2 CLI を入れ、無い環境でも文書サイトの dev が起動するようにした（0.23.5 に入る）
 ---
 
 # PJR-QMJ9 Dev Container の雛形に D2 CLI が入らず、作ったままの環境で文書サイトが起動しない
@@ -87,6 +89,15 @@ CHANGELOG に書く事項:
 - 実機の確かめ（人が行う）: 雛形から作った Dev Container で D2 CLI が入ること、D2 CLI を外して `dev` が起動し、入れて起動し直すと図が出ること。
 - docs-site も変わるため、0.23.5 と一緒に docs-site の版も上げて公開する。
 - 本家の specdojo-specdojo には、中身の違う同じ名前の `.devcontainer/install-d2.sh`（`Dockerfile` が使う）がある。次の版を入れると、`doctor` と `update --files-only` がこのファイルの違いを示す見込み。上書きせず、残す判断を記録する。
+
+オーケストレーターの確かめ（2027-01-01、`hotfix/0.23.5` の `b45d7510`、Linux arm64）:
+
+- `install-d2.sh` を空のホームで流すと、D2 CLI v0.9.0 の実物が入った。もう一度流すと入れ直さなかった。取得を失敗させると、手で入れる方法を示した（`post-create.sh` は失敗しても続ける）。
+- D2 CLI が無い状態で `specdojo-docs-site dev` が起動し、警告が 1 回出て、図の場所に代わりの表示を返した。代わりの表示はキャッシュに残らず、D2 CLI を入れて起動し直すと同じ場所に図が出た。
+- D2 CLI が無い状態の `build` は、終了コード 1 で止まった。
+- 雛形からコンテナを実際に作る確かめと、amd64 での導入は行っていない。
+
+CHANGELOG に書く事項: `init --devcontainer` と `devcontainer scaffold` が D2 CLI を入れる。D2 CLI が無くても `dev` は代わりの表示で起動する。`doctor` が D2 CLI の不足と版の違いを示す。既にある `.devcontainer/` へは `npx specdojo update --files-only` で差分を取り込む。docs-site の版も上げる。
 
 ## 6. 関連ドキュメント
 

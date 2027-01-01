@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-f5r2-resume-after-limit-actor-mismatch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2027-01-01T07:19:55Z"
+  completed_at: "2027-01-01T13:33:06Z"
+  conclusion: 上限で止まったタスクの再開で、担当の食い違いと記録の消失を直した
 ---
 
 # PJR-F5R2 上限で止まった schedule のタスクが、引き継ぎ先の重なりや停止の解除の後に再開できない

@@ -7,10 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: high
   owner: DEV
   registered_at: "2027-01-01T01:57:46Z"
+  block_reason: "parent validation failed: cli:typecheck"
 ---
 
 # PJR-QMJ9 Dev Container の雛形に D2 CLI が入らず、作ったままの環境で文書サイトが起動しない

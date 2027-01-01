@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: QE
   registered_at: "2027-01-01T13:46:08Z"
-  block_reason: "executor rate limit reached; rate limit fallback: fable-executor -> sonnet-executor at 2027-01-01T14:33:18.714Z"
   derived_from:
     - PJR-2F91
   read_only: true

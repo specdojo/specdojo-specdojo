@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   owner: PM
   registered_at: "2027-01-01T10:13:13Z"
@@ -43,15 +43,37 @@ nfr・sac・bac などの型は決まっていない値に印を付けるよう�
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当 | 状態 | メモ |
-| --- | ---------------------------------------- | ---- | ---- | ---- |
-| 1   | 今の観点・型・検査を読み、判定をそろえる | DEV  | open | -    |
-| 2   | 観点・道具・型を直す                     | DEV  | open | -    |
+| No  | 作業                                     | 担当 | 状態 | メモ                                                 |
+| --- | ---------------------------------------- | ---- | ---- | ---------------------------------------------------- |
+| 1   | 今の観点・型・検査を読み、判定をそろえる | DEV  | done | 決める人と決める時機の有無で、判断待ちと抜けを分ける |
+| 2   | 観点・道具・型を直す                     | DEV  | done | 印の正本・観点・採点の検査と表示・型・英訳を直した   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 決めた扱い
+
+- 決める人と決める時機が書いてある `_UNDECIDED_`・`_ASSUMPTION_` は判断待ちとし、採点の指摘にしない。`_TODO_` と、どちらかが書かれていない印は major とする。
+- 添える場所は、印と同じ段落・項目・表の行、章の中の共通の 1 文、同じ要件 ID を挙げた未決事項の行のどれかとする。書き方の正本は [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] の「文脈の目印」に置いた。
+- 受入の試行をまだ行っていないことは、印を付けず普通の文で書く。bac と sac の rulebook に定めた。
+- `ready` に上げてよいかの決まりは変えていない。採点の扱いは `draft` でも `ready` でも同じで、判断待ちは `pending_decisions` に残し、`_TODO_` と、決める人か時機の無い印は major とする。
+
+### 5.2. 成果物
+
+- 採点: 判断待ちを grade result の `pending_decisions` に残し、`grade run`・`grade list` の出力、dashboard、review plan に示す。
+- 観点: `vp-qe-config-validity` の確認内容を同じ判定に書き換えた。
+- 型: nfr・sac・bac・imp の rulebook・recipe・template・sample を直し、英訳がある文書は英訳もそろえた。
+- テスト: プロダクトリポジトリの `tests/src/grade/pending-markers.test.ts` と `tests/src/grade/pending-decisions.test.ts` を足した。
+
+### 5.3. 残課題
+
+- 採点し直しは、統合の後にオーケストレーターが行う。
+- 今までの検査が見ていなかった、決める人か決める時機の無い `_UNDECIDED_` は、次の採点から major になる。
+- nfr・sac・bac・imp 以外の型の sample には、決める人と決める時機の書き方をまだ反映していない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 印の正本: [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
+- 採点の観点: [[specdojo:pm-review-viewpoints|共通レビュー観点]]
+- 採点の動き: [[specdojo:command-reference-grade|grade のコマンドリファレンス]]
+- 直した型: [[specdojo:nfr-recipe|nfr の recipe]]、[[specdojo:sac-rulebook|sac の rulebook]]、[[specdojo:bac-rulebook|bac の rulebook]]、[[specdojo:imp-business-rulebook|imp-business の rulebook]]
+- 利用者への影響: プロダクトリポジトリの `CHANGELOG.md` の `[Unreleased]`

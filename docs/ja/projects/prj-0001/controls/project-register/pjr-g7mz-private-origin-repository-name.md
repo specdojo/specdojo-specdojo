@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-g7mz-private-origin-repository-name
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2027-01-01T05:07:31Z"
+  completed_at: "2027-01-01T05:49:24Z"
+  conclusion: 別のリポジトリへの起票で残す名前を、設定の repository_name で選べるようにした（0.23.5 に入る）
 ---
 
 # PJR-G7MZ 公開しないリポジトリからの起票で、リポジトリの名前が公開の登録簿に記録される

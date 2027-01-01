@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "task_id": "T-FULL-DOCS-cxd-specdojo-070",
+  "run_id": "T-FULL-DOCS-cxd-specdojo-070-20270101T004241Z-5ffb1b38",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2027-01-01T00:43:58.530Z",
+    "completed_at": "2027-01-01T00:45:57.216Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/product/030-architecture/010-c4/cxd-specdojo.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "[cli]\n.../030-architecture/010-c4/cxd-specdojo.md        | 74 ++++++++++++----------\n 1 file changed, 42 insertions(+), 32 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check <repo:cli>/docs/ja/product/030-architecture/010-c4/cxd-specdojo.md",
+      "status": "passed",
+      "summary": "整形後の確認で差分なし"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint <repo:cli>/docs/ja/product/030-architecture/010-c4/cxd-specdojo.md",
+      "status": "passed",
+      "summary": "エラーなし。Mermaid の構文は単一ファイルの検査が権限の確認で流せなかったため、親検証の cli:lint-mermaid で確かめる"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files",
+      "started_at": "2027-01-01T00:45:58.408Z",
+      "duration_ms": 195,
+      "gate_wait_ms": 13
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 1 ファイル、警告 0 件",
+      "started_at": "2027-01-01T00:45:58.414Z",
+      "duration_ms": 487,
+      "gate_wait_ms": 13,
+      "content_fingerprint": "cdb5b0ddf0c6fa2e8145b1d2625a246beafa6e24dfbecb503ea7ba23cf22ef9d"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files",
+      "started_at": "2027-01-01T00:45:58.420Z",
+      "duration_ms": 194,
+      "gate_wait_ms": 13
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: cxd-specdojo\n  type: architecture\n  status: ready\n  rulebook: specdojo:cxd-rulebook\n  part_of: []\n  based_on: []\n  supersedes: []\n---\n\n# SpecDojo C4コンテキスト図\n\n## 1. 概要\n\nSpecDojo CLI を、仕様・判断・検証の記録を人と AI Agent が共有して作業を引き継ぐための対象システムとして定義する。\\[\\[prj-0001:prj-overview|プロジェクト概要]] の判断原則を受け、本図では利用者、AI provider CLI、Git / GitHub との責任分界を示す。\n\n| 対象者 | 課題・関心事 | 本図で確認する内容 |\n| - | - | - |\n| プロジェクト運営・承認者 | 技術支援\n… output omitted …\n将来課題\n\n| 対象・論点 | 区分と追跡先 | 影響範囲 | 担当ロール | 判断時点 | 解消条件・引き継ぎ先 |\n| - | - | - | - | - | - |\n| リモート操作と検査状態の確認の認証 | 課題。PJR は未登録 | `REL-05`・`REL-06`。認証方式と権限範囲の標準 | ARC が案を整理し、PO が承認する | 外部結合テストの着手前 | 標準を決め、\\[\\[ifx-cmd-git-cli\\|Git CLI 連携仕様]] と \\[\\[ifx-cmd-github-cli\\|GitHub CLI 連携仕様]] へ反映する |\n| AI 実行の結果不明・情報の持ち出し | リスク。PJR は未登録 | `REL-04`。途中変更、認証管理、外部へ渡す情報 | ARC / QE | `REL-04` の結合検証設計の着手前 | \\[\\[ifx-cmd-ai-provider-cli\\|AI provider CLI 外部コマンド連携仕様]] で期待結果と扱う情報を照合し、境界テストの期待値を定める。根拠が不足する保証は追加しない |",
+      "started_at": "2027-01-01T00:45:58.426Z",
+      "duration_ms": 665,
+      "gate_wait_ms": 13,
+      "content_fingerprint": "cdb5b0ddf0c6fa2e8145b1d2625a246beafa6e24dfbecb503ea7ba23cf22ef9d"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1197 file(s), 206 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 5 passed, 0 error, 0 未検査\n  flowchart: 157 passed, 0 error, 0 未検査\n  graph: 13 passed, 0 error, 0 未検査\n  sequenceDiagram: 6 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "started_at": "2027-01-01T00:45:58.433Z",
+      "duration_ms": 5401,
+      "gate_wait_ms": 13,
+      "content_fingerprint": "cdb5b0ddf0c6fa2e8145b1d2625a246beafa6e24dfbecb503ea7ba23cf22ef9d"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1197 file(s), 78 diagram(s), 78 passed, 0 error",
+      "started_at": "2027-01-01T00:45:58.441Z",
+      "duration_ms": 2120,
+      "gate_wait_ms": 13,
+      "content_fingerprint": "cdb5b0ddf0c6fa2e8145b1d2625a246beafa6e24dfbecb503ea7ba23cf22ef9d"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.23.3 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.23.3 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "started_at": "2027-01-01T00:46:03.844Z",
+      "duration_ms": 1905,
+      "gate_wait_ms": 13,
+      "content_fingerprint": "cdb5b0ddf0c6fa2e8145b1d2625a246beafa6e24dfbecb503ea7ba23cf22ef9d"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "cli:docs/ja/product/030-architecture/010-c4/cxd-specdojo.md の F001〜F012 をすべて修正した。実装 src/git/github-checks.ts と ifx-cmd-github-cli に照らし、「gh は起動しない」を除いて REL-06（送信後の検査状態の確認）を図・関係表・外部システム表・前提・検証観点に追加した。対象外の範囲と委譲先を概要に明記し、承認の分離の重複を整理した（概要の文を削除し、人間に委ねる判断は境界表へ統合）。AI への委譲の検証観点を失敗と応答欠落に分け、未決事項に区分と追跡先・担当ロール・判断時点を加えた。メモの「内部構成と実行環境」の行は未決ではなく確定済みの正本への案内のため、概要へ移した。status・ID・見出しは変更していない。参照した資料は、宣言された rulebook・recipe・sample・プロジェクト概要に加え、指摘が突き合わせ先に挙げた cnd-specdojo、ifx-cmd-github-cli、ifx-cmd-git-cli、ifx-cmd-ai-provider-cli と実装 src/git/github-checks.ts。",
+  "completion_status": "complete",
+  "handoff": [
+    "cnd-specdojo の REL-10 に「CLI は GitHub CLI を起動しない」とあり、実装 src/git/github-checks.ts と ifx-cmd-github-cli に反する。ほかの文書の本文は変えない決まりのため直していない。cnd-specdojo の側で、検査待ち（guarded-push の検査待ちと wait-checks）のときだけ gh を起動する関係を反映する必要がある。",
+    "未決事項 2 件（リモート操作と検査状態の確認の認証の標準、AI 実行の結果不明・情報の持ち出し）は PJR に未登録と記載した。根拠は cnd-specdojo と ifx-cmd-git-cli の記述である。追跡するなら起票が要る。",
+    "型の気づき: なし"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-FULL-DOCS-cxd-specdojo-070/20270101T004241Z-5ffb1b38/executor.log",
+      "bytes": 4309,
+      "truncated": false
+    }
+  ]
+}

@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2027-01-01T13:12:06Z"
+  completed_at: "2027-01-01T13:14:51Z"
+  conclusion: 7 点ともお勧めどおりに決めた
   derived_from:
     - PJR-5MJ5
 ---

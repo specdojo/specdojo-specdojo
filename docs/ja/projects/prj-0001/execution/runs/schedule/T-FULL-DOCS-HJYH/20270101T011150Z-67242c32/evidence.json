@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "task_id": "T-FULL-DOCS-HJYH",
+  "run_id": "T-FULL-DOCS-HJYH-20270101T011150Z-67242c32",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2027-01-01T01:23:37.588Z",
+    "completed_at": "2027-01-01T01:26:16.356Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/product/060-non-functional-requirements/nfr-availability.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "[cli]\n.../nfr-availability.md                            | 105 +++++++++++++--------\n 1 file changed, 68 insertions(+), 37 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write <repo:cli>/docs/ja/product/060-non-functional-requirements/nfr-availability.md",
+      "status": "passed",
+      "summary": "対象ファイルを整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint <repo:cli>/docs/ja/product/060-non-functional-requirements/nfr-availability.md",
+      "status": "passed",
+      "summary": "エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "成果物カタログの検証は対象外",
+      "reason": "変更は cli リポジトリの docs/ja/product/ 配下だけで、docs/ja/projects/ 配下の成果物を変更していないため"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files",
+      "started_at": "2027-01-01T01:26:17.149Z",
+      "duration_ms": 2907,
+      "gate_wait_ms": 9
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 1 ファイル、警告 0 件",
+      "started_at": "2027-01-01T01:26:17.155Z",
+      "duration_ms": 2905,
+      "gate_wait_ms": 9,
+      "content_fingerprint": "8e230a280639e37e8945b37c1c225dbb6664c08e86d19292fbb0a4ff86e21087"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files",
+      "started_at": "2027-01-01T01:26:17.160Z",
+      "duration_ms": 2906,
+      "gate_wait_ms": 9
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: nfr-availability\n  type: requirement\n  status: draft\n  rulebook: specdojo:nfr-availability-rulebook\n  part_of:\n    - nfr-index\n  based_on:\n    - nfr-index\n    - prj-0001:prj-comparison-of-alternatives\n---\n\n# SpecDojo 非機能要件（可用性）\n\n## 1. 概要（対象・目的）\n\n利用者・貢献者が、CLI・runner・文書の検査と生成・VS Code 拡張による作業を、中断後もリポジトリ内の正本から再開できるための停止許容・復旧目標を定める。対象は \\[\\[nfr-index|非機能要件インデックス]] の都度起動するツール群と正本ファイルであり、常駐サービスを前提とし\n… output omitted …\n上限は送信間隔に合わせて決める | 追加の仕組みが要らない | 送信が空くほど損失が広がる。`nfr-ops-004` の点検は月 1 回のため、1 か月分を失い得る |\n| RPO（未送信 commit・未コミット差分） | 案 B: 24 時間以内 | 失う作業を 1 日分に抑えられる | 毎日の送信か手元以外への控えが要る。送信は `PO` の承認を伴い、承認と作業の負荷が増える |\n\n未転記の受付情報の RPO は、回収規則が決まるまで候補を置かない。\n\n進める順は次のとおりとし、前の段の結果を次の段の入力にする。\n\n1. 予備試験: `OPS` が現行の構成で復旧・復元を試し、暫定の合否、所要時間、戻らなかったもの、再作業の負荷を記録する。\n2. 目標値の決定: `BA` が許容停止・損失を、`ARC`・`OPS` が候補の実現性を整理し、`PO` が RTO・RPO を決める。\n3. 方式の具体化: `ARC`・`OPS` が目標値に合わせて冗長化・監視・バックアップの方式と回収元を決める。\n4. 確認試験: 決めた方式で試験し、目標値で合否を判定する。",
+      "started_at": "2027-01-01T01:26:17.166Z",
+      "duration_ms": 2905,
+      "gate_wait_ms": 9,
+      "content_fingerprint": "8e230a280639e37e8945b37c1c225dbb6664c08e86d19292fbb0a4ff86e21087"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1197 file(s), 206 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 5 passed, 0 error, 0 未検査\n  flowchart: 157 passed, 0 error, 0 未検査\n  graph: 13 passed, 0 error, 0 未検査\n  sequenceDiagram: 6 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "started_at": "2027-01-01T01:26:17.172Z",
+      "duration_ms": 6896,
+      "gate_wait_ms": 9,
+      "content_fingerprint": "8e230a280639e37e8945b37c1c225dbb6664c08e86d19292fbb0a4ff86e21087"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1197 file(s), 78 diagram(s), 78 passed, 0 error",
+      "started_at": "2027-01-01T01:26:17.178Z",
+      "duration_ms": 2896,
+      "gate_wait_ms": 9,
+      "content_fingerprint": "8e230a280639e37e8945b37c1c225dbb6664c08e86d19292fbb0a4ff86e21087"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.23.3 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.23.3 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "started_at": "2027-01-01T01:26:24.076Z",
+      "duration_ms": 4344,
+      "gate_wait_ms": 9,
+      "content_fingerprint": "8e230a280639e37e8945b37c1c225dbb6664c08e86d19292fbb0a4ff86e21087"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "`cli:docs/ja/product/060-non-functional-requirements/nfr-availability.md` の採点指摘 F001〜F013 を修正した。F014（未解決の `_ASSUMPTION_`）は人の判断が要るため残した。RTO・RPO に暫定の合否条件と候補値を置き、着手順を 4 段に分け、未送信 commit・測定する環境の範囲・RTO の起点・記録先・関連文書の導線を補った。既存の要件 ID・見出し・status は変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "判断が要る指摘 F014（major）: `_ASSUMPTION_` は、再開判断の担当、測定定義、暫定の合否条件、RTO・RPO の候補に残る。根拠となる決定がなく、外すと仮説を確定値に見せるため残した。次のアクション: 予備試験の記録を得て `PO` が承認した後に外す。",
+    "`PO` の判断: RTO は案 A（24 時間以内）か案 B（48 時間以内）、未送信 commit・未コミット差分の RPO は案 A（最後の送信時点まで）か案 B（24 時間以内）を選ぶ。RTO の候補は `nfr-mnt-001`・`nfr-mnt-002` の仮の値（各 24 時間以内）から置いた案で、業務影響の実績に基づく値ではない。",
+    "`PO` の確認: 従来の「暫定の合格値を設けない」を、F008・F009 に従い、時間の目標を含まない暫定の合否条件（`_ASSUMPTION_`）へ改めた。この条件を試験に使ってよいか確認する。",
+    "参照範囲の記録: F004・F005・F007・F010・F013 の事実確認のため、指摘が名指しする `nfr-operations`、`nfr-maintainability`、`opd-index`、`opd-monitoring`、`opd-incident-response`、`opr-index`、`opr-incident-response`、`cbt-contracts` を読み取りだけで参照した。F012 はプロジェクト登録簿の一覧の件名と概要を語句検索して確かめ、個票の本文は精査していない。",
+    "ほかの文書の古い記述（本タスクでは未変更）: `nfr-index` の分冊一覧は `nfr-availability` などを未作成とし、`nfr-maintainability`・`nfr-reliability`・`nfr-operations` の導線も `nfr-availability` を未作成としている。各文書のタスクで作成済みの表記とリンクへ直す。",
+    "未作成の接続先: `sac-availability` と、`cbt-contracts` の `nfr-avl-001`〜`nfr-avl-003` の行はまだない。作成時に暫定の合否条件と登録簿の記録を接続する。",
+    "型の気づき: `nfr-availability-rulebook` の「可用性要件一覧」「未決事項」には、基準が未決の間の暫定の合否条件と、承認者が選ぶ候補値の置き場の決まりがない。今回は `nfr-availability` の「測定・検証方法」と「未決事項」に分けて置いた。直し方の案: rulebook の「未決事項」の記述ガイドに、候補・影響・決める順を書いてよいことと、暫定の合否条件は「測定・検証方法」に置くことを足す。",
+    "型の気づき: rulebook は初期仮説に `_ASSUMPTION_` を付けるよう求める一方、`vp-qe-config-validity` の採点は残った `_ASSUMPTION_` を major とするため、型どおりに書いた `draft` の文書が必ず指摘を受ける。直し方の案: `draft` で未決事項と対応する `_ASSUMPTION_` は major としない扱いを、採点の側で検討する。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-FULL-DOCS-HJYH/20270101T011150Z-67242c32/executor.log",
+      "bytes": 5842,
+      "truncated": false
+    }
+  ]
+}

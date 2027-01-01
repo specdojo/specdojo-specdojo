@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: PM
   registered_at: "2027-01-01T09:55:52Z"
+  completed_at: "2027-01-01T11:35:36Z"
+  conclusion: specdojo 0.23.5 と docs-site 0.13.4 に上げ、手元の main と 3 つの develop へ取り込んだ。--settings は足さない
   derived_from:
     - PJR-JTBS
 ---

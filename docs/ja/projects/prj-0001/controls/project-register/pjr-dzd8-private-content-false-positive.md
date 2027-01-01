@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-dzd8-private-content-false-positive
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   registered_at: "2027-01-01T03:52:21Z"
+  completed_at: "2027-01-01T11:15:19Z"
+  conclusion: 公開側にすでにある言葉の一致を引用とみなさないようにし、守りの強さは変えずに develop へ取り込んだ（0.24.0）
   derived_from:
     - prj-0001:PJR-15HW
 ---

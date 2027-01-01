@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-v8pv-worktree-build-dashboard-slow
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-31T16:40:13Z"
   due_on: "2027-01-05"
+  completed_at: "2027-01-01T00:30:17Z"
+  conclusion: 作業場所の用意から dashboard の生成を外し、用意の時間を 1 件約 4 分から約 33 秒に縮めた
   derived_from:
     - PJR-1HKX
 ---
@@ -38,17 +40,26 @@ schedule のタスクごとに作業場所で specdojo build を通しで流す�
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                           |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | 用意のたびに `specdojo build` を通しで流し、dashboard まで作っていた。dashboard は評価の記録 1 件ごとに git を起動していた                     |
+| 対応策   | 作業場所では dashboard を作らない。ブランチ名の検査の結果を同じ処理の中で使い回す                                                              |
+| 依存事項 | なし                                                                                                                                           |
+| 完了条件 | 用意で dashboard を作らず、検証に要る生成物はそろう。project の無いリポジトリと、設定を読めない場合は今までの build を使う。全件のテストが通る |
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+cli の `5d13f604` で直し、`31d630e3` で `develop` へ取り込んだ（未送信）。
+
+- 用意の build は、2027-01-01 の full-docs の実行で測って、146〜217 秒から 1 件あたり平均約 33 秒（product リポジトリの分を含む）になった。
+- dashboard の生成は 107 秒から 30 秒になった。
+- 直した版で下書きと手直しを 50 件以上流し、作業場所の生成物が足りないための検証の失敗は無かった。
+- 全件のテスト 12,162 件が通った（skip 5 件）。project の無いリポジトリ、置き場の一部が無い project、読めない設定のテストを足した。
+- 最初の版は、project の無い product リポジトリで用意に失敗し、14 件の着手が取り消された。成果は失われていない。同じ場合をテストに足した。
+
+CHANGELOG に書く事項: タスクの作業場所の用意から dashboard の生成を外し、並列の実行の待ち時間を短くした。dashboard の生成も速くした。利用者の作業は要らない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-1hkx-full-docs|PJR-1HKX]]: 遅さを見つけた作業
+- 仕様: [[specdojo:exec-worktree-guide]] の作業場所を用意する手順

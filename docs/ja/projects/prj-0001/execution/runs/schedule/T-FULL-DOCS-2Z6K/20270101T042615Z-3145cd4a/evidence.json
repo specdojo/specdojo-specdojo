@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "task_id": "T-FULL-DOCS-2Z6K",
+  "run_id": "T-FULL-DOCS-2Z6K-20270101T042615Z-3145cd4a",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2027-01-01T04:27:30.605Z",
+    "completed_at": "2027-01-01T04:30:38.341Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/product/040-system-design/sysd-execution-security.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "[cli]\n.../040-system-design/sysd-execution-security.md   | 100 +++++++++------------\n 1 file changed, 43 insertions(+), 57 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check \"$SPECDOJO_REPO_CLI/docs/ja/product/040-system-design/sysd-execution-security.md\"",
+      "status": "passed",
+      "summary": "整形の違反なし"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint \"$SPECDOJO_REPO_CLI/docs/ja/product/040-system-design/sysd-execution-security.md\"",
+      "status": "passed",
+      "summary": "違反なし"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo git -- -C \"$SPECDOJO_REPO_CLI\" grep -n -e \"adds the override after the Git config\" -e \"keeps core.fsmonitor off\" feae0de8 -- tests/src",
+      "status": "passed",
+      "summary": "`G-03` の確認の行に挙げた 2 つのテストのケースが、0.23.3 の commit にあることを確かめた"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files",
+      "started_at": "2027-01-01T04:30:39.216Z",
+      "duration_ms": 19776,
+      "gate_wait_ms": 12
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 1 ファイル、警告 0 件",
+      "started_at": "2027-01-01T04:30:39.223Z",
+      "duration_ms": 19774,
+      "gate_wait_ms": 12,
+      "content_fingerprint": "e96c28edc175fb79f54d91f11b434324c70259c08dcc5b1a9ce8862ea7bb456b"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files",
+      "started_at": "2027-01-01T04:30:39.231Z",
+      "duration_ms": 19773,
+      "gate_wait_ms": 12
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: sysd-execution-security\n  type: architecture\n  status: draft\n  rulebook: specdojo:sysd-rulebook\n  part_of:\n    - sysd-index\n  based_on:\n    - nfr-security-safety\n    - sf-execution-guard\n    - sysd-agent-settings\n---\n\n# 実行の守りの設計\n\nagent を無人で動かす実行で、runner が agent の出力を統合の前に確かめて止める仕組みと、その理由を定める。要件（`nfr-sec-001`〜`nfr-sec-018`）・守り（`G-01`〜`G-14`）・テスト・コードの対応と、残る弱点の種類もここに集める。\n\n## 1. 目的・適用範囲\n\n対象は、\\[\\[\n… output omitted …\n 受け持ちの分担と守りの 4 種類 |\n| 利用者の設定 | \\[\\[specdojo:exec-config-guide\\|exec設定ガイド]] | 実行環境と provider の選択、親検証と設定変更への対応 |\n| 運用手順 | \\[\\[specdojo:exec-operation-guide\\|exec運用ガイド]]、\\[\\[opr-incident-response\\|運用手順（障害対応）]] | 止まった後の一次対応、確かめと再開 |\n| テスト設計 | \\[\\[cbt-contracts\\|契約一覧]]、\\[\\[sac-security-safety\\|機密性・安全性の受入条件]] | 要件 ID ごとの契約の行と、合否の判定記録 |\n| 運用方針 | \\[\\[opd-access-management\\|SpecDojo 運用方針・設計（権限管理）]] | 認証情報の置き場と、権限の付与・剥奪 |\n\n## 11. 未決事項\n\n本書が決める未決事項はない。例外 `nfr-sec-ex-001` の失効日は要件の側の未決事項で、「残る弱点」に示す。",
+      "started_at": "2027-01-01T04:30:39.238Z",
+      "duration_ms": 19772,
+      "gate_wait_ms": 12,
+      "content_fingerprint": "e96c28edc175fb79f54d91f11b434324c70259c08dcc5b1a9ce8862ea7bb456b"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1212 file(s), 209 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 8 passed, 0 error, 0 未検査\n  flowchart: 157 passed, 0 error, 0 未検査\n  graph: 13 passed, 0 error, 0 未検査\n  sequenceDiagram: 6 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "started_at": "2027-01-01T04:30:39.245Z",
+      "duration_ms": 19771,
+      "gate_wait_ms": 12,
+      "content_fingerprint": "e96c28edc175fb79f54d91f11b434324c70259c08dcc5b1a9ce8862ea7bb456b"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1212 file(s), 78 diagram(s), 78 passed, 0 error",
+      "started_at": "2027-01-01T04:30:39.254Z",
+      "duration_ms": 19769,
+      "gate_wait_ms": 12,
+      "content_fingerprint": "e96c28edc175fb79f54d91f11b434324c70259c08dcc5b1a9ce8862ea7bb456b"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.23.3 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.23.3 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "started_at": "2027-01-01T04:30:59.035Z",
+      "duration_ms": 1824,
+      "gate_wait_ms": 12,
+      "content_fingerprint": "e96c28edc175fb79f54d91f11b434324c70259c08dcc5b1a9ce8862ea7bb456b"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "`sysd-execution-security` の指摘 F002〜F005・F007・F008 を直した。F006 は重複を削って参照に置き換えたが、大きさの上限は超えたままで、分冊の判断を申し送る。F001 は実装に照らして本書が正しく、`sysd-cross-cutting-policy` の側の更新が要るため申し送る。\n未作成としていた `opd-access-management` への参照は、既存の文書へのリンクに直した。\n変更したファイルは `cli:docs/ja/product/040-system-design/sysd-execution-security.md` だけである。",
+  "completion_status": "complete",
+  "handoff": [
+    "F001（本書は直さない）: `cli:src/exec/agent-protected-config.ts` の `directDependencyRoots` は、作業ツリーの直下の `package.json` が依存に挙げる package も起動の前後で比べるため、本書の記述が正しい。`sysd-cross-cutting-policy` の `scp-SEC-002` の Enforcement は比較の対象を `specdojo`・`@specdojo/*`・`.bin` だけとしており古い。直下の `package.json` の依存を足すか、細目を本書の「保護対象と生成物の比較の細目」への参照に替える。対象外の文書のため変更していない。",
+    "判断が要る指摘 F006（一部対応）: 仕様と本書の中で重なる記述を参照に置き換えたが、大きさの指標の上限（sample の 2.5 倍）は超えたままである。残る大きな部分は、保護対象の一覧、Git の状態の欄ごとの条件、commit の範囲、要件とテストの対応表で、本書が正本の判断情報のため削らなかった。さらに小さくするには、保護対象の一覧と Git の状態の細目を子設計へ分ける案がある。文書の新設と、`nfr-security-safety`・`sf-execution-guard` などからの参照の変更を伴うため、ARC と PO の判断が要る。",
+    "`nfr-security-safety` の「関連ドキュメント導線」も `opd-access-management` を未作成と書いているが、文書は存在する。リンクへの更新が要る。対象外の文書のため変更していない。",
+    "削除・統合の記録: 委譲先の一覧は 1 段落にまとめた。先に比べる理由は「設計方針・採用理由」へ寄せ、`core.attributesFile` などの例は `G-05` の行へ移した。並行する run・job の親・順に起動する側の扱い、in-place と job の比べ直しの時点、機構名ごとの記録の内容、保つ制約は、仕様か「設計方針・採用理由」への参照に替えた。実行中に戻せないことと比較の回り込みの対策は、`nfr-security-safety` の「SpecDojo が守らない範囲」への参照に替えた。",
+    "型の気づき: `specdojo:sysd-rulebook` と `specdojo:sysd-head-office-product-lookup-sample`。大きさの指標の基準が、1 つの照会機能を扱う小さな sample だけのため、14 の守りと 18 の要件の対応を正本として持つ横断の設計では、重複を削っても上限を超える。直し方の案: rulebook に、対応表や一覧の正本を持つ設計の分冊の目安を足すか、規模の近い sample を足す。",
+    "作業用の `tmp/edit-2z6k.mjs`（未実行）は、削除のコマンドに承認が要るため残した。commit の対象外で、削除してよい。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-FULL-DOCS-2Z6K/20270101T042615Z-3145cd4a/executor.log",
+      "bytes": 6159,
+      "truncated": false
+    }
+  ]
+}

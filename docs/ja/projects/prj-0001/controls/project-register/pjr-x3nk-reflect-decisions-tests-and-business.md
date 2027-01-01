@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-x3nk-reflect-decisions-tests-and-business
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: PM
   registered_at: "2027-01-01T11:36:58Z"
+  completed_at: "2027-01-01T12:23:14Z"
+  conclusion: 決定 5〜9 をテスト仕様・業務仕様・業務受入条件へ反映した。見つかった食い違いは PJR-RGA9 で直す
   derived_from:
     - PJR-Q4KD
 ---

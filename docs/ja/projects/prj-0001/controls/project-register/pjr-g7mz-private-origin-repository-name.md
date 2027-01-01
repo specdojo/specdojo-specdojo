@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-g7mz-private-origin-repository-name
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2027-01-01T05:07:31Z"
+  completed_at: "2027-01-01T05:49:24Z"
+  conclusion: 別のリポジトリへの起票で残す名前を、設定の repository_name で選べるようにした（0.23.5 に入る）
 ---
 
 # PJR-G7MZ 公開しないリポジトリからの起票で、リポジトリの名前が公開の登録簿に記録される
@@ -75,6 +77,14 @@ specdojo:
 - linked worktree から起票するときは、その worktree の設定を読む。`repository_name` を足す前のブランチの worktree では、フォルダの名前が記録される。
 - CLI の受信箱の既存のテスト（`tests/src/register/inbox.test.ts`）に、実在するリポジトリの名前に見える値があった。実在するか、公開しないものかは確かめていないが、架空の名前に替えた。過去の commit には残る。履歴の扱いは利用者が判断する。
 - 統括の実行計画（`coordinator plan draft`）の表にも、管理する project のリポジトリのフォルダの名前が載る。今回の完了条件の外で、承認済みの計画との照合にも使うため変えていない。統括の登録簿が公開で、公開しないリポジトリを管理する場合は、別の項目での対応を検討する。
+
+オーケストレーターの確かめ（2027-01-01、`hotfix/0.23.5` の `bd5e3b24`、架空の名前の 2 つのリポジトリ）:
+
+- `repository_name` を書いたリポジトリから別のリポジトリの project へ起票すると、`origin_repository` にはその名前だけが残り、フォルダの名前は相手のファイルにも commit のメッセージにも出なかった。
+- 書かないときはフォルダの名前を使い、`--dry-run` を含めて、記録する名前と変え方を端末に示した。明示した `--origin-repository` は最優先になった。使えない文字の名前はエラーになった。
+- 受け手の受信箱は、`repository_name` の起票と、フォルダの名前で残した起票を、どちらも同じ別名で示した。
+
+残ること: 公開しないリポジトリの側で、0.23.5 に上げて `repository_name` を書くまでは、今までどおりフォルダの名前が残る。既に記録した名前は書き換えていない。
 
 ## 6. 関連ドキュメント
 

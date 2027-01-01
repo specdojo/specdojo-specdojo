@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: medium
   registered_at: "2027-01-01T03:11:41Z"
 ---
@@ -59,7 +59,34 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+解決内容（specdojo-cli）:
+
+- `doctor` に `.gitattributes` の点検を足した。`config init` と同じ処理を書き込みなしで呼び、足りない行があれば警告して `npx specdojo config init` を案内する。
+- `doctor` に `orch scripts` の点検を足した。雛形と同じ名前の `orch:*` のうち、`$(cat …)` を含むものと、雛形にある `--settings` が無いものを警告する。今の雛形の行を、`package.json` の行とそのまま置き換えられる形（行末のコンマを含む）で示す。自分で足した引数を移すことと、行が指すファイルが無いときの `config scaffold` も案内する。
+- どちらもファイルと終了コードを変えず、問題が無ければ行を出さない。
+- コマンドリファレンス（導入と設定）の日本語版と英語版の `doctor` の表に、2 つの点検を足した。
+
+判断したこと:
+
+- `.gitattributes` の点検は、`.specdojo/specdojo.config.json` があるときだけ行う。環境の準備ガイドは `init` の前に `doctor` を流すよう案内しており、その時点で `config init` を勧めると導入の順番が変わるため。
+- 「入力」にある `orch:codex` は今の雛形に無い名前のため、完了条件に従って警告しない。消し方はオーケストレーター運用ガイドにある。
+
+確認結果:
+
+- 足したテスト: 不足・一部不足・充足・`init` の前、古い形 2 種、示した行に置き換えた `package.json` が JSON として読めて雛形と一致すること、引数を足した script と雛形に無い名前、`package.json` が無い・壊れている場合、ファイルを変えないこと。
+- executor はテストを流していない。関係するテストも全件も親の検証で確かめる。`doctor` を実物で流す確かめは、executor の権限では動かせず、していない。
+
+再発防止: 求める行と script は `config init`・`config scaffold` と同じ定義から取るため、雛形に行や `--settings` が増えても点検が追従する。
+
+CHANGELOG に書く事項:
+
+- `doctor` が、導入済みのリポジトリで `.gitattributes` に改行をそろえる行が足りないときに警告する。`npx specdojo config init` で足せる。
+- `doctor` が、`package.json` の古い形の `orch:*`（`$(cat …)` を含む、または Claude Code の `--settings` が無い）を警告し、置き換える行を示す。script は自動では書き換えない。
+
+申し送り:
+
+- 本家の specdojo-specdojo の `orch:opus`・`orch:opus:attach` にも `--settings` が無いため、次の版を入れると警告が出る見込み。`package.json` を直すかは人が決める。
+- 利用側で、0.23.5 の `doctor` が `.gitattributes` の不足と古い `orch:*` を示すことを実物で確かめる。
 
 ## 6. 関連ドキュメント
 

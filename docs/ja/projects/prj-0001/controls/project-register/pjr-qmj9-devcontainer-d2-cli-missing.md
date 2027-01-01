@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-qmj9-devcontainer-d2-cli-missing
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2027-01-01T01:57:46Z"
+  completed_at: "2027-01-01T04:56:28Z"
+  conclusion: Dev Container の雛形で D2 CLI を入れ、無い環境でも文書サイトの dev が起動するようにした（0.23.5 に入る）
 ---
 
 # PJR-QMJ9 Dev Container の雛形に D2 CLI が入らず、作ったままの環境で文書サイトが起動しない

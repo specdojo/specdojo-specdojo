@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-q29s-notice-missing-exec-settings
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: change-request
-  item_status: review
+  item_status: done
   priority: medium
   registered_at: "2026-12-31T14:21:49Z"
+  completed_at: "2027-01-01T16:57:24Z"
+  conclusion: todo の起票で実行の設定の不足を知らせ、取り込み前の登録簿を空と誤らないようにした
 ---
 
 # PJR-Q29S agent の実行の設定が無いことに、todo を起票しても気づけない

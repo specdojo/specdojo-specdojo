@@ -88,6 +88,14 @@ CHANGELOG に書く事項:
 - 本家の specdojo-specdojo の `orch:opus`・`orch:opus:attach` にも `--settings` が無いため、次の版を入れると警告が出る見込み。`package.json` を直すかは人が決める。
 - 利用側で、0.23.5 の `doctor` が `.gitattributes` の不足と古い `orch:*` を示すことを実物で確かめる。
 
+オーケストレーターの確かめ（2027-01-01、`hotfix/0.23.5` の `ac1697a5`）:
+
+- claude と codex で `init` した直後のリポジトリでは、新しい警告は出なかった。
+- `.gitattributes` が無い場合と 1 行だけ足りない場合に警告し、無い場合は案内のとおり `config init` を流すと警告が消えた。
+- `$(cat …)` を使う `orch:sol` と、`--settings` の無い `orch:opus` を警告し、置き換える行を示した。引数を足しただけの script と、雛形に無い名前の script は警告しなかった。
+- `doctor` はファイルを変えず、終了コードは 0 のままだった。
+- 本家の specdojo-specdojo でも `orch:opus` と `orch:opus:attach` に警告が出る。直すかどうかは、保護された設定のため indie の判断を待つ。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-qmj9-devcontainer-d2-cli-missing]]: 同じ版で doctor に点検を足した項目

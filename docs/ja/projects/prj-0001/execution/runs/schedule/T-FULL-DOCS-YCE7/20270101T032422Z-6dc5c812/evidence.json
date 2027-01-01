@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "task_id": "T-FULL-DOCS-YCE7",
+  "run_id": "T-FULL-DOCS-YCE7-20270101T032422Z-6dc5c812",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2027-01-01T03:28:37.369Z",
+    "completed_at": "2027-01-01T03:30:10.537Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/product/010-business-specs/020-data-model/ccd-project-planning.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "[cli]\n.../020-data-model/ccd-project-planning.md         | 98 ++++++++++++----------\n 1 file changed, 52 insertions(+), 46 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write \"$SPECDOJO_REPO_CLI/docs/ja/product/010-business-specs/020-data-model/ccd-project-planning.md\"",
+      "status": "passed",
+      "summary": "整形済み"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint \"$SPECDOJO_REPO_CLI/docs/ja/product/010-business-specs/020-data-model/ccd-project-planning.md\"",
+      "status": "passed",
+      "summary": "指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "対象外",
+      "reason": "`docs/ja/projects/` 配下の成果物は変更していない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "対象外",
+      "reason": "履歴蓄積ファイルは変更していない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files",
+      "started_at": "2027-01-01T03:30:11.419Z",
+      "duration_ms": 3851,
+      "gate_wait_ms": 8
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 1 ファイル、警告 0 件",
+      "started_at": "2027-01-01T03:30:11.424Z",
+      "duration_ms": 3851,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "6867e228e8419d2d322ea84021f348710f6c699d08b97ccb9a580e24438bec07"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files",
+      "started_at": "2027-01-01T03:30:11.430Z",
+      "duration_ms": 3850,
+      "gate_wait_ms": 8
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: ccd-project-planning\n  type: data\n  status: draft\n  rulebook: specdojo:ccd-mermaid-rulebook\n  based_on:\n    - bdd-project-config\n    - bdd-operations-config\n    - bdd-register-entry\n    - bdd-deliverables-catalog\n    - bdd-schedule-strategy\n    - bdd-schedule-track\n---\n\n# 概念クラス図（プロジェクトの立上と計画）\n\n## 1. 目的と適用範囲\n\n参加者が交代しても、管理する成果物、計画の根拠、作業責任と先後関係を共通の仕様から引き継げるよう、プロジェクト構成・運用構成・登録項目・成果物カタログ・スケジュール戦略\n… output omitted …\nhedule-track\\|業務データ辞書（スケジュールトラック）]] |\n| 登録項目・エピック | プロジェクト修飾の文書 `id`。エピックは継承 | \\[\\[bdd-register-entry\\|業務データ辞書（登録項目個票）]] |\n\n## 5. 未解決事項\n\n| 論点 | 現在の扱い | 解消の条件と直す箇所 |\n| - | - | - |\n| 成果物定義の依存の自己参照・循環 | *UNDECIDED*: 検査で拒否するかは ARC が決める（\\[\\[bdd-deliverables-catalog]]）。本書の禁止の対象に含めない。 | ARC の決定後に「関連定義と多重度の根拠」の整合性確認の条件を直す。 |\n| 登録項目の関連と実装の照合 | 先行依存の循環の検査と、起票元の解決は実装と未照合である。カタログ解決、戦略の読込、トラックの生成、エピックのトラック重複の検査は確認済みで、関連の多重度との食い違いはない。 | 未照合の範囲の実装を調査入力に加えて照合し、「関連定義と多重度の根拠」の登録項目の行と整合性確認の条件を必要に応じて直す。 |",
+      "started_at": "2027-01-01T03:30:11.436Z",
+      "duration_ms": 3849,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "6867e228e8419d2d322ea84021f348710f6c699d08b97ccb9a580e24438bec07"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1209 file(s), 208 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 7 passed, 0 error, 0 未検査\n  flowchart: 157 passed, 0 error, 0 未検査\n  graph: 13 passed, 0 error, 0 未検査\n  sequenceDiagram: 6 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "started_at": "2027-01-01T03:30:11.442Z",
+      "duration_ms": 52964,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "6867e228e8419d2d322ea84021f348710f6c699d08b97ccb9a580e24438bec07"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1209 file(s), 78 diagram(s), 78 passed, 0 error",
+      "started_at": "2027-01-01T03:30:11.448Z",
+      "duration_ms": 3843,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "6867e228e8419d2d322ea84021f348710f6c699d08b97ccb9a580e24438bec07"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.23.3 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.23.3 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "started_at": "2027-01-01T03:31:04.424Z",
+      "duration_ms": 2943,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "6867e228e8419d2d322ea84021f348710f6c699d08b97ccb9a580e24438bec07"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "`cli:docs/ja/product/010-business-specs/020-data-model/ccd-project-planning.md` の採点指摘を直した。F012（分量）は一部の削減にとどまり、ほかの指摘は反映した。F001/F015: マイルストーンと担当ロールの関連（`0..*` 対 `0..1`）を図と関連表に追加した（schema の `owner` は任意）。F002: プロジェクトマイルストーン計画を図に置かない理由を対象外に明記した。F003〜F006、F010、F014、F018: `depends_on` の辞書はすべて作成済みと確認し、wikilink にして照合し、`based_on` に追加した。未作成と未照合の記述は削除した。F005/F013: スケジュール戦略の主キーを辞書と schema に合わせて文書識別子（`id`）にし、トラックとの対応は多重度を変えずに残した。F007: 標準の8ロールの扱いを辞書に合わせた。F008、F009、F019、F020: 未解決事項を書き直し、列見出しを改めた。先行依存の循環の未照合は登録項目の分に絞った。F016: 成果物定義の依存の自己参照・循環が未決であることを記した。F011、F017、F021: 言い直しの削除、章番号の参照を章タイトルへ置換、用語を「プロジェクト」「トラック」「エピック」「計画タスク」にそろえた。型の使い分け: 章構成と記法は rulebook を基準とし、sample は形式の参考だけにした。recipe は `not-needed`。判断が要る指摘はない。型の気づきは `handoff` を参照。",
+  "completion_status": "complete",
+  "handoff": [
+    "F012（分量の指標）: 言い直しと経過の記述は削ったが、指摘で求められた関連・辞書対応・未決事項を足したため、sample の 1.5 倍以内にはなっていない見込み。関連の網羅は rulebook の必須要件なので、これ以上は削っていない。",
+    "型の気づき: `specdojo:ccd-sample`（分量の指標の基準）。sample は関連が3件で、本書は20件超ある。rulebook は全関連を表で網羅することを求めるため、sample との文字数比では大きな図が必ず超過する。直し方の案は、関連の件数やエンティティ数で分量の基準を補正すること。",
+    "参考（対象外の文書のため変更していない）: `cli:docs/ja/product/010-business-specs/020-data-model/bdd-operations-config.yaml` の冒頭コメントは `bdd-project-config` を「未作成」としているが、同辞書は作成済み。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-FULL-DOCS-YCE7/20270101T032422Z-6dc5c812/executor.log",
+      "bytes": 3849,
+      "truncated": false
+    }
+  ]
+}

@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: review
   priority: high
   owner: DEV
   registered_at: "2027-01-01T01:57:46Z"
-  block_reason: "parent validation failed: cli:typecheck"
 ---
 
 # PJR-QMJ9 Dev Container の雛形に D2 CLI が入らず、作ったままの環境で文書サイトが起動しない
@@ -61,7 +60,33 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+解決内容（specdojo-cli）:
+
+- 雛形: `templates/devcontainer/install-d2.sh` を足し、`post-create.sh` から呼ぶ。版（0.9.0）と SHA-256 を固定し、Linux の amd64 と arm64 に対応する。`~/.local/bin` に入れ、正しい版があれば入れ直さない。失敗すると警告と手で入れる方法を示し、コンテナの作成は続く。`update --files-only` の比較対象にも入る。
+- `specdojo-docs-site dev`: D2 CLI が無いときだけ、図の場所に代わりの表示を出し、端末に入れ方を 1 回警告する。代わりの表示はファイルに書かず、ブラウザにも残させない。正しい版で生成済みの図があれば、それを表示する。
+- `specdojo-docs-site build` と `d2`、版の不一致、図の構文の誤りは、今までどおり止まる。
+- `doctor`: リポジトリの `node_modules` に docs-site があり、その docs-site が求める版の D2 CLI が無いときに、`D2 CLI` の警告と入れ方を示す。終了コードは変えない。
+- 文書: リモート開発ガイド・文書編集ガイド・コマンドリファレンス（導入と設定）の日本語版と英語版、docs-site の README（英語版は無い）を直した。
+
+確認結果:
+
+- docs-site の型検査、`check:src-imports`、整形は通った。
+- 足したテスト: 雛形の版・SHA-256 と docs-site の `D2_VERSION` の一致、導入の成功・入れ直しなし・失敗 3 種、`dev` と `build` の違い、`doctor` の警告。executor は流しておらず、関係するテストも全件も親の検証で確かめる。
+- 実物の取得と導入、D2 CLI の無い環境での `dev` の画面は、executor の権限では動かせず、確かめていない。
+
+再発防止: docs-site の `D2_VERSION` だけを上げて雛形を直し忘れると、`docs-lint-subcommands.test.ts` のテストが落ちる。
+
+CHANGELOG に書く事項:
+
+- specdojo: `init --devcontainer` と `devcontainer scaffold` が作る Dev Container に、文書サイトが使う D2 CLI（v0.9.0）が入るようになった。既にある `.devcontainer/` には、`npx specdojo update --files-only` で `install-d2.sh` と `post-create.sh` の差分を取り込み、コンテナの中で `bash .devcontainer/install-d2.sh` を流す。
+- specdojo: `doctor` が、docs-site を入れたリポジトリで D2 CLI が無いか版が違うときに、警告と入れ方を示す。
+- docs-site: D2 CLI が無くても `dev` が起動し、図の場所に案内を表示する。`build` は今までどおり失敗する。
+
+申し送り:
+
+- 実機の確かめ（人が行う）: 雛形から作った Dev Container で D2 CLI が入ること、D2 CLI を外して `dev` が起動し、入れて起動し直すと図が出ること。
+- docs-site も変わるため、0.23.5 と一緒に docs-site の版も上げて公開する。
+- 本家の specdojo-specdojo には、中身の違う同じ名前の `.devcontainer/install-d2.sh`（`Dockerfile` が使う）がある。次の版を入れると、`doctor` と `update --files-only` がこのファイルの違いを示す見込み。上書きせず、残す判断を記録する。
 
 ## 6. 関連ドキュメント
 

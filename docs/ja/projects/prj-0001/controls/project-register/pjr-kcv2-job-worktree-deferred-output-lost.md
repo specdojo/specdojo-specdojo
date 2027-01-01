@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   owner: PM
   registered_at: "2027-01-01T10:25:45Z"
@@ -46,8 +46,16 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 解決内容:
+  - Job が終了コード 75 で終わったとき、`cli:src/exec/run/job.ts` が job run の記録を読む。段が 1 つでも始まっていれば作業場所とブランチを残し、`[routine-job] deferred` の行で場所と理由を示す。始まっていなければ今までどおり片付ける。終了コードは 75 のまま変えない。
+  - 同じ `--scheduled-at` と入力で再実行すると、残した作業場所で次の attempt を先頭から実行する（やり直しは先頭からという既存の決まりのまま）。前の attempt と同じ出力しか出ないと `noop` と判定され、統合されずに終わるため、未 commit の出力が残る再実行は commit・review へ進むようにした。
+- _ASSUMPTION_: 残す条件は「段が終わった」ではなく「段が始まった」とした。1 段目が途中で延期した場合や、段のない Job がコード 75 で終わった場合も、記録と出力があるため。
+- 文書: [[br-routine-action-routing|委譲先と実行制御の判定]] の `R-07` に残す条件と判定例 17 を足し、[[bps-routine-register-schedule-cycle|定期起点の PDCA 運転]] の `E-03` に片付ける場合を足した。[[sysd-job-execution|Job 実行の設計]] と変更履歴も直した。
+- 確認結果: 「2 段目で延期 → 残る → 再実行で統合される」と「排他待ちの超過で始まらない → 作業場所もブランチも片付く」の統合テストを `cli:tests/src/exec/job-worktree.integration.test.ts` に足した。executor は実行しておらず、合否は親の検証（`cli:test-integration`）で確かめる。
+- 再発防止策: 上の 2 つのテストで守る。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[br-routine-action-routing]]
+- [[bps-routine-register-schedule-cycle]]
+- [[sysd-job-execution]]

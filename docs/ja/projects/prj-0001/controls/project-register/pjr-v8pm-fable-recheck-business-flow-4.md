@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-v8pm-fable-recheck-business-flow-4
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2027-01-01T16:00:12Z"
+  completed_at: "2027-01-01T16:28:04Z"
+  conclusion: 21 文書を見直した。指摘 16 件はすべて直った。今すぐ ready にできる 15、決定の後 5、軽い直しが要る 1。人が決めることを 7 件（J-01〜J-07）にまとめた
   derived_from:
     - PJR-2F91
   depends_on:

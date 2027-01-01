@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-cw9c-kata-assumption-marker-grading
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2027-01-01T10:13:13Z"
+  completed_at: "2027-01-01T16:58:10Z"
+  conclusion: 採点で、判断待ちの印と書き手の抜けを分け、型の書き方をそろえた
   derived_from:
     - PJR-1HKX
 ---
@@ -69,6 +71,13 @@ nfr・sac・bac などの型は決まっていない値に印を付けるよう�
 - 採点し直しは、統合の後にオーケストレーターが行う。
 - 今までの検査が見ていなかった、決める人か決める時機の無い `_UNDECIDED_` は、次の採点から major になる。
 - nfr・sac・bac・imp 以外の型の sample には、決める人と決める時機の書き方をまだ反映していない。
+
+### 5.9. 確かめと取り込み（specdojo-orchestrator、2027-01-02）
+
+- 判定の処理を 8 か所で 1 つずつ壊すと、対応するテストが落ちた。
+- 途中で `ready` の一律の禁止が足されていたため、完了条件に「決まりを変えない」と明記して取り除かせ、残っていないことを差分で確かめた。禁止を設けるかは indie に聞く。
+- 採点し直しは、次に採点する機会に行う。決める人か時機の無い `_UNDECIDED_` は、そのとき major になる。
+- 統合ブランチに `develop` を取り込んで全テスト 12,634 件・型・lint の合格を確かめ、cli の `develop`（`024fad9d`）へ取り込んだ（GitHub へは未送信）。
 
 ## 6. 関連ドキュメント
 

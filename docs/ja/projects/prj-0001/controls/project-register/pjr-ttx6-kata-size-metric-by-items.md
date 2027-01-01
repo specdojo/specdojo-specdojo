@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-ttx6-kata-size-metric-by-items
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2027-01-01T10:12:23Z"
+  completed_at: "2027-01-01T17:06:36Z"
+  conclusion: 採点の大きさの上限を項目の数で補正し、業務の章を運用の章と数えないようにした。採点し直した 3 文書で、大きさの重い指摘は無くなった
   derived_from:
     - PJR-1HKX
 ---
@@ -130,6 +132,12 @@ specdojo:
 - sample を題材で選び分ける件（`opr` の障害対応、`sysd` の agent 設定・provider 別の子設計、時期で起きる `bes`）。項目の数が sample と変わらないため、この補正では解けない。
 - 型ごとの分冊の目安（`br`・`sysd`・`bps`・`cbt-contracts` など）。
 - `specdojo:bac-rulebook` に実装との対応を書く章を置けるかと、`specdojo:sac-rulebook` の受入条件の件数の目安（2〜8 件）を要件と 1 対 1 の文書にどう当てるか。
+
+### 5.9. 確かめと取り込み（specdojo-orchestrator、2027-01-02）
+
+- 歯止めを 5 か所で 1 つずつ外すと、対応するテストが落ちた。全テスト 12,634 件・型・lint の合格を確かめ、cli の `develop`（`024fad9d`）へ取り込んだ（GitHub へは未送信）。
+- 3 文書を採点し直した（run `ttx6-size-0102`）。大きさの指標による major は 3 文書とも無い。`sysd-execution-security` は 94 点で合格、`br-actor-assignment` は 93 点で合格。どちらも大きさは minor に収まった。
+- `trc-requirements-to-specs` は 91 点で要修正のまま。残る major 3 件は内容の指摘で、大きさではない。
 
 ## 6. 関連ドキュメント
 

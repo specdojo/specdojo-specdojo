@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9kdz-init-warn-missing-agent-pair
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-01T13:13:00Z"
+  completed_at: "2027-01-01T16:56:57Z"
+  conclusion: init で選んだ provider の agent の定義が足りないことと直し方を画面に示すようにした
   derived_from:
     - PJR-AE64
 ---
@@ -54,6 +56,11 @@ specdojo:
 - 仕様（`bps-init-optional` の `E-01`、`bac-init` の `C-17`）にはこの動きがすでに書かれていたため、変えていない。
 - 直し方には、名簿を足した後に `routing` へ書くことまで含めた。選択済みの provider では、`init` を流し直しても `routing` は補われないためである。
 - 残課題: なし。
+
+### 5.9. 確かめと取り込み（specdojo-orchestrator、2027-01-02）
+
+- 差分を読み、日本語と英語の表示、処理を止めないこと、書き出す中身が変わらないことを見た。日本語の環境で表示のテストが実際に落ちた経緯も確かめた。
+- 統合ブランチに `develop` を取り込んで全テスト 12,634 件・型・lint の合格を確かめ、cli の `develop`（`024fad9d`）へ取り込んだ（GitHub へは未送信）。
 
 ## 6. 関連ドキュメント
 

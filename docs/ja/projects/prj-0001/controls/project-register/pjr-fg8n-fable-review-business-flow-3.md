@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-fg8n-fable-review-business-flow-3
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QE
   registered_at: "2027-01-01T13:44:54Z"
+  completed_at: "2027-01-01T14:21:49Z"
+  conclusion: 15 文書をレビューした。合格 3、直せば合格 9、確定できない 3。指摘 17 件（重い 2、軽い 15）と、人が決めること 6 件を出した
   derived_from:
     - PJR-2F91
   read_only: true

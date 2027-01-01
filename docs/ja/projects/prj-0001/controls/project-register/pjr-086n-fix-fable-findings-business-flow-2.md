@@ -90,6 +90,12 @@ PJR-BDBK の指摘 F-01〜F-18 を直す。人が決めること（J-01〜J-08�
 - 判定の無いレビューの扱いは PJR-R9C2 に任せ、文書を変えていない。
 - 対象の文書の `status` は変えていない。
 
+### 5.4. 確かめと取り込み（specdojo-orchestrator、2027-01-01）
+
+- F-01〜F-18 の結果の表を読み、F-02・F-03・F-05 は `src/exec/review-completion.ts`・`src/review/grade.ts`・`src/exec/run/job.ts` で合うことを見た。`status` の変更は差分に無い。
+- 変更は cli の `develop` に入っている（GitHub へは未送信）。
+- 承認済みの `bac-task-completion` に入れた 3 点と、2 つの仮説は、Fable の見直しと indie の確認に回す。
+
 ## 6. 関連ドキュメント
 
 - 根拠: [[prj-0001:pjr-bdbk-fable-review-business-flow-2]]、[[stsd-task-execution]]、[[bes-task-ready-selected]]、[[bes-derived-content-requested]]

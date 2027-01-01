@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-execution-security.
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 94
-graded_at: "2026-12-31T21:12:58.570Z"
-graded_by: sonnet-review-executor
-content_hash: 840c1f6cb5aa65766039d15789220d379f4bdd386f45005226c7f94c6b385aef
+score: 93
+graded_at: "2027-01-01T04:58:31.276Z"
+graded_by: opus-review-executor
+content_hash: b63a6f45a513249dc747e95df0f62cc306fe5307536eb9256831668097c5d728
 source_hashes:
   catalog-entry: b3b9b97ea6b74bc5245c38c4a41d4bc8657317a34a6cfd03332d664a845891f8
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -19,7 +19,7 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: c65484818210449a62285aa5f9ea88e5fdeb635797eaba3a6f0626875e79e600
-  schedule: b3d053e608d49c91e49af82ad3faeec506366e87e1bacffa563682806bab6fdf
+  schedule: 0500603676e270666808d300ebc06975424ffc85476ae78b08a0fa97c347f6b6
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
@@ -31,15 +31,15 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 81
+    score: 88
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 94
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -81,14 +81,14 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-done-criteria:
     level: 4
     score: 100
@@ -96,11 +96,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
-  vp-ux-readability:
     level: 3
     score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -125,13 +125,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 7
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 151
+    line: 145
     anchor: >-
       - `node_modules/**`。前後で内容を比べるのは、`node_modules/specdojo`・`node_modules/@specdojo`・`node_modules/.bin` と、agent
       の起動の前に作業ツリーの直下の `package.json`
@@ -148,50 +148,52 @@ findings:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-conciseness
-    line: 238
-    anchor: "- **並行する run**: 自分の agent の終了の後の比較か、commit と統合の前の比べ直しで、それぞれ止まる。"
-    quote: "**並行する run**: 自分の agent の終了の後の比較か"
+    rule: vp-arc-cross-document-consistency
+    line: 244
+    anchor: >-
+      止める変化と止めない変化は `G-04`・`G-05` と同じだが、コマンドを起動しないキーだけの変更は止めず、変わった後の値で commit する。利用者が行った変化も、agent
+      が書いたものと見分けられないため止める。戻さずに再開したときは、再開したプロセスがその時の値を読み直す。
+    quote: コマンドを起動しないキーだけの変更は止めず、変わった後の値で commit する
     message: >-
-      並行する run、job の親、run を順に起動する側の扱いは、「設計方針・採用理由」の表、`G-09` の行、仕様で述べた内容の言い直しなので、固有の細目だけに絞れます（前回の major は登録簿の edit
-      の重複と復旧手順が解消したため、minor とします）。
+      `sf-execution-guard` の `G-13` は「止めない変化は `G-05` と同じ」としていますが、本書は `user.name` などコマンドを起動しないキーだけの変更を `G-13`
+      では止めないとしており、`G-05` では止まる変化の扱いが食い違うため、仕様の側にもこの例外を反映する必要があります。
     message_ja: >-
-      並行する run、job の親、run を順に起動する側の扱いは、「設計方針・採用理由」の表、`G-09` の行、仕様で述べた内容の言い直しなので、固有の細目だけに絞れます（前回の major は登録簿の edit
-      の重複と復旧手順が解消したため、minor とします）。
+      `sf-execution-guard` の `G-13` は「止めない変化は `G-05` と同じ」としていますが、本書は `user.name` などコマンドを起動しないキーだけの変更を `G-13`
+      では止めないとしており、`G-05` では止まる変化の扱いが食い違うため、仕様の側にもこの例外を反映する必要があります。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 227
+    line: 100
     anchor: >-
-      - 先に比べる理由は、`core.attributesFile` と `filter.<name>.clean` などを書くと、止めた理由を記録する `git status` や `git diff`
-      が、設定されたコマンドを起動するためである。
-    quote: 先に比べる理由は、`core.attributesFile`
-    message: 設定が指すコマンドを起動させないために先に比べるという理由は、「設計方針・採用理由」、「順序の理由」、`G-04` の行で述べた判断の言い直しなので、参照にできます。
-    message_ja: 設定が指すコマンドを起動させないために先に比べるという理由は、「設計方針・採用理由」、「順序の理由」、`G-04` の行で述べた判断の言い直しなので、参照にできます。
+      | `G-10` | agent 自身の commit
+      と、再開をまたいで残った変更を、統合の直前に確かめる                                                                                                                                            
+      | 人の実行（`execution: human`）                                                                     | in-place の実行と job
+      には無い。同じ変化は、各試行の `G-06` と、`G-08` の `HEAD` が止める                                                   |
+    quote: in-place の実行と job には無い。同じ変化は、各試行の `G-06` と
+    message: "`G-10` の「残る範囲」は、仕様の「前提条件と事後条件」にある in-place と job の適用範囲の説明とほぼ同じ文なので、仕様への参照に置き換えられます。"
+    message_ja: "`G-10` の「残る範囲」は、仕様の「前提条件と事後条件」にある in-place と job の適用範囲の説明とほぼ同じ文なので、仕様への参照に置き換えられます。"
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 283
-    anchor: >-
-      | `agent-config-write`                                      | 対象パスの提案差分。未追跡と確かめた新規ファイルは、今の内容を追加行として書く。Git
-      の失敗で差分を取れないときは、ファイルの全文で代えず、取れなかった事実と理由だけを書く      |
-    quote: 対象パスの提案差分。未追跡と確かめた新規ファイルは
-    message: 機構名ごとの申し送りの内容の表は、仕様の「止めたときの表示と記録」の表の再掲が大半なので、差分を取れないときの扱いなど本書固有の点だけに絞れます。
-    message_ja: 機構名ごとの申し送りの内容の表は、仕様の「止めたときの表示と記録」の表の再掲が大半なので、差分を取れないときの扱いなど本書固有の点だけに絞れます。
+    line: 233
+    anchor: "- **起動しないもの**: 次の agent に加え、親検証、統合の後のビルド、依存の導入、job のコマンドを起動しない。Git を使うかを SpecDojo が知りえないためである。"
+    quote: Git を使うかを SpecDojo が知りえないためである
+    message: Git を使うかを SpecDojo が知りえないため起動しないという理由は、「守りごとの設計」の `G-09` の行で述べた採用理由の言い直しなので、起動しないものの列挙だけを残して理由は参照にできます。
+    message_ja: Git を使うかを SpecDojo が知りえないため起動しないという理由は、「守りごとの設計」の `G-09` の行で述べた採用理由の言い直しなので、起動しないものの列挙だけを残して理由は参照にできます。
     cause:
       type: document
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
-    line: 332
-    anchor: "- in-place の実行と job の commit にも、worktree の commit と同じ判定の関数を使い、経路ごとに判定を持たない。"
-    quote: in-place の実行と job の commit にも、worktree の commit と同じ判定の関数を使い
-    message: 「保つ制約」の3項目は、「設計方針・採用理由」の表と仕様の「止めたときの表示と記録」にある内容の言い直しなので、参照にまとめられます。
-    message_ja: 「保つ制約」の3項目は、「設計方針・採用理由」の表と仕様の「止めたときの表示と記録」にある内容の言い直しなので、参照にまとめられます。
+    line: 255
+    anchor: agent が runner と同じ権限でコードを実行できる環境では、前後の比較は回り込める。次は種類で、網羅ではない。個別の例は追加せず、新しい経路は `CONTRIBUTING.md` の基準で扱う。
+    quote: agent が runner と同じ権限でコードを実行できる環境では、前後の比較は回り込める
+    message: runner と同じ権限では比較を回り込めるという限界は、「残る弱点」の表と要件の「SpecDojo が守らない範囲」でも述べているため、この節は固有の見つけられない変更と止まる操作の一覧に絞れます。
+    message_ja: runner と同じ権限では比較を回り込めるという限界は、「残る弱点」の表と要件の「SpecDojo が守らない範囲」でも述べているため、この節は固有の見つけられない変更と止まる操作の一覧に絞れます。
     cause:
       type: document
   - id: F006
@@ -200,40 +202,53 @@ findings:
     line: 1
     anchor: "# 実行の守りの設計"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 5.59 倍（29,752 字、sample は 5,323
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 5.44 倍（28,965 字、sample は 5,323
       字）で、上限（minor 1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 5.59 倍（29,752 字、sample は 5,323
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 5.44 倍（28,965 字、sample は 5,323
       字）で、上限（minor 1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F007
     severity: minor
-    rule: vp-dev-testability
-    line: 363
-    anchor: >-
-      | Git の起動は、隔離した環境だけで行う（`G-02`）                             | 単体           |
-      `shared/git-environment-isolation.test.ts` の `TypeScript から git を起動する箇所はすべて gitEnvironment()
-      を使う`                                                                                                                                                                                                                                                                           
-      | 隔離していない起動が 0 件                                                                                   |
-    quote: Git の起動は、隔離した環境だけで行う（`G-02`）
-    message: 制約ごとの確認方法の表に `G-03`（Git の監視コマンドの無効化）の行がなく、この守りを変えた後に確かめるケースと期待結果が表から分かりません。
-    message_ja: 制約ごとの確認方法の表に `G-03`（Git の監視コマンドの無効化）の行がなく、この守りを変えた後に確かめるケースと期待結果が表から分かりません。
-    cause:
-      type: document
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 実行の守りの設計"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 21%（5,956 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 21%（5,956 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F008
     severity: minor
-    rule: vp-ux-readability
-    line: 220
+    rule: vp-dev-implementation-readiness
+    line: 62
+    anchor: └ 変化あり → その範囲で Git を流さない。残りの比較をせずに止める
+    quote: 変化あり → その範囲で Git を流さない。残りの比較をせずに止める
+    message: >-
+      全体フローは `G-05` の変化で必ず残りの比較をせずに止めるとしていますが、仕様の「守りの一覧」では利用者名や branch の upstream だけの変化なら残りの比較を済ませてから止めるため、この例外を図か「Git
+      を流す前の確かめ」に書かないと実装の分岐を誤ります。
+    message_ja: >-
+      全体フローは `G-05` の変化で必ず残りの比較をせずに止めるとしていますが、仕様の「守りの一覧」では利用者名や branch の upstream だけの変化なら残りの比較を済ませてから止めるため、この例外を図か「Git
+      を流す前の確かめ」に書かないと実装の分岐を誤ります。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 103
     anchor: >-
-      - **lefthook のパス**: hook の中の実行ファイルの絶対パスは、別の worktree から入れ直すと変わる。変化がそのパスだけで、前後とも lefthook の package
-      の決まった形であり、新しいパスがリンクの先も含めて agent の使う worktree の外にあり、中身が起動の前に主の作業ツリーにあった同じ package の実行ファイルと同じ場合だけ止めない。主の作業ツリーで動かす
-      in-place の実行では、主の実行ファイルも agent の作業ツリーの中にあるため、そこへ向け直す変化も止める。
-    quote: 変化がそのパスだけで、前後とも lefthook の package の決まった形であり
-    message: lefthook のパスの項目は、止めない条件が長い1文に重なり、すべてを満たす必要があるのかを追いにくいため、条件を箇条書きに分けてください。
-    message_ja: lefthook のパスの項目は、止めない条件が長い1文に重なり、すべてを満たす必要があるのかを追いにくいため、条件を箇条書きに分けてください。
+      | `G-13` |
+      「設計方針・採用理由」に示す                                                                                                                                                                                        
+      | `G-05` と同じ                                                                                      | 「commit
+      と統合の前の比べ直し」に示す                                                                                                      
+      |
+    quote: 「commit と統合の前の比べ直し」に示す
+    message: 守りの表は `G-13` の止めない変化を「`G-05` と同じ」としていますが、「commit と統合の前の比べ直し」ではコマンドを起動しないキーだけの変更も止めないとしているため、表にもこの例外を加えて一致させてください。
+    message_ja: 守りの表は `G-13` の止めない変化を「`G-05` と同じ」としていますが、「commit と統合の前の比べ直し」ではコマンドを起動しないキーだけの変更も止めないとしているため、表にもこの例外を加えて一致させてください。
     cause:
       type: document
 previous_findings:
-  shown: 18
+  shown: 7
   restated: 1
   dropped: 0
 done_criteria:
@@ -241,11 +256,11 @@ done_criteria:
   total: 5
   detail_ref: sysd-execution-security-grade-criteria
 size_metrics:
-  characters: 29752
+  characters: 28965
   sample: specdojo:sysd-head-office-product-lookup-sample
   sample_characters: 5323
-  sample_ratio: 5.59
-  previous_characters: 39154
-  growth_ratio: 0.76
-  operations_characters: 5601
-  operations_ratio: 0.19
+  sample_ratio: 5.44
+  previous_characters: 29752
+  growth_ratio: 0.97
+  operations_characters: 5956
+  operations_ratio: 0.21

@@ -31,13 +31,17 @@ bps-parallel-main-promotion の E-01 と bps-task-judgment-integration の S-06 
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `bps-parallel-main-promotion` の `E-01` と `bps-task-judgment-integration` の `S-06` が、作業場所の片付けの失敗（schedule と登録項目）と、枝の削除の失敗を分けて書き、`src/` の実装と合う。根拠のファイルが対応結果にある。
+- 同じことを書いているほかの文書（CDFD・業務受入条件・状態定義）も合っている。変えた文書と、読んで変えなかった文書が対応結果にある。
+- `bds-progress-report` の、削除済みの `rtn-weekly-report` があるように書いた 3 か所が直っている。
+- 対象の文書の `status` は変えていない。`catalog validate` と lint は親の検証で確かめる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                 | 担当 | 状態 | メモ |
+| --- | ------------------------------------ | ---- | ---- | ---- |
+| 1   | 片付けの失敗の扱いを実装で調べて直す | DEV  | open | -    |
+| 2   | 帳票仕様の古い記述を直す             | DEV  | open | -    |
 
 ## 5. 対応結果
 

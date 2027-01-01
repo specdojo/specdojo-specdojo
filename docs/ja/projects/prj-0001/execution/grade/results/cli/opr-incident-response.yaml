@@ -5,24 +5,24 @@ path: ../specdojo-cli/docs/ja/product/090-operations/opr-incident-response.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 81
-graded_at: "2026-12-31T21:20:32.689Z"
-graded_by: sonnet-review-executor
-content_hash: acb2bddd02101e3fd6a3d94ad2193cf919382f67bdecc6e7cad2ba5ad9780b14
+score: 91
+graded_at: "2027-01-01T06:46:42.701Z"
+graded_by: opus-review-executor
+content_hash: f04a91d468d9e7a73386b8088a8ea4e645e5836d2f0b832bd0e916ee3348e1b4
 source_hashes:
   catalog-entry: b57bef42565a336620f3c60bb20d4a0a90a2c907bd3e624c53cabe8b3dfba1b6
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:opd-incident-response: ebe8a7789fd5394e44791dbd18e3c79b0d004e1a2ee0249095f664fe0de44980
-  dependency:opr-index: ed0107f20edc2278091f1ad774b2446fa983773196a912a411e6fbc232eb35c0
+  dependency:opd-incident-response: 0cb4ba81d64ea0696b6160c767047035d6b94e8f3b9529c46f366276db23ae4b
+  dependency:opr-index: ef2d7ab35d99915e57ef2f7cb00c239076f3a9e0e9dac99dff2c1c6ac6fdfc6f
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: bfb9989b9d4a4629a70dfa3040cb1b3fe1229923bf218b44b0a84c872cf2a34b
-  schedule: b3d053e608d49c91e49af82ad3faeec506366e87e1bacffa563682806bab6fdf
+  schedule: da68284af21a2f714df057f60176c80a675f376bdafb860e746b309cbd7955fb
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
-    score: 88
+    score: 100
   operations:
     score: 94
   planning:
@@ -30,19 +30,19 @@ categories:
   business:
     score: 100
   consistency:
-    score: 50
+    score: 88
   architecture:
-    score: 83
+    score: 92
   usability:
     score: 94
   implementation:
     score: 100
   quality:
-    score: 69
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -68,11 +68,11 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -89,14 +89,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 2
-    score: 50
-  vp-qe-verifiability:
     level: 4
     score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -123,53 +123,11 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 5
-  minor: 9
-  note: 1
+  major: 1
+  minor: 8
+  note: 0
 findings:
   - id: F001
-    severity: minor
-    rule: vp-po-purpose-alignment
-    line: 14
-    anchor: "| _UNDECIDED_: quota で provider が再開時刻を示した場合の扱い  | 現在の実装では自動再開の対象になるため、`exec resume --due` を流す前に対象を見る | 障害対応手順 |"
-    quote: "`exec resume --due` を流す前に対象を見る"
-    message: 上位方針は quota で再開時刻が示された場合に自動の再開を防ぐとしているため、`exec resume —due` を「対象を見て流す」扱いを方針の暫定措置に合わせる。
-    message_ja: 上位方針は quota で再開時刻が示された場合に自動の再開を防ぐとしているため、`exec resume —due` を「対象を見て流す」扱いを方針の暫定措置に合わせる。
-    cause:
-      type: document
-  - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 90
-    anchor: >-
-      | 再開時刻があり、時刻を過ぎた（schedule のタスク）   | 期限の来た分をまとめて再開するときは `npx specdojo exec resume --project prj-0001 --due`、1 件なら
-      `--task <task-id>` | 対象が `done`、または新しい理由で `blocked` になった                                      |
-    quote: 期限の来た分をまとめて再開するときは `npx specdojo exec resume --project prj-0001 --due`
-    message: >-
-      `opd-incident-response` は quota の該当中に `exec resume —due` を流さず `—task` で1件ずつ再開し `—on-rate-limit wait`
-      を指定しないと定めるが、本書は quota の例外なしに `—due` のまとめ再開を指示しているので、同じ暫定措置を手順に入れる。
-    message_ja: >-
-      `opd-incident-response` は quota の該当中に `exec resume —due` を流さず `—task` で1件ずつ再開し `—on-rate-limit wait`
-      を指定しないと定めるが、本書は quota の例外なしに `—due` のまとめ再開を指示しているので、同じ暫定措置を手順に入れる。
-    cause:
-      type: document
-  - id: F003
-    severity: major
-    rule: vp-arc-technical-constraints
-    line: 147
-    anchor: >-
-      | schedule のタスク | `npx specdojo exec release --project prj-0001 --task <task-id> --by <actor>`。worktree も捨てるときは
-      `--reset-worktree` | `--reset-worktree` は退避してから破棄する       |
-    quote: exec release --project prj-0001 --task <task-id> --by <actor>
-    message: >-
-      `exec release` は claim の持ち主以外の actor だと拒否されるため、`—by ＜actor＞` に指定する役割と、人が agent のタスクを戻すときの `—force` およびその前提（run
-      が停止していること）を示す。
-    message_ja: >-
-      `exec release` は claim の持ち主以外の actor だと拒否されるため、`—by ＜actor＞` に指定する役割と、人が agent のタスクを戻すときの `—force` およびその前提（run
-      が停止していること）を示す。
-    cause:
-      type: document
-  - id: F004
     severity: minor
     rule: vp-arc-technical-constraints
     line: 218
@@ -182,38 +140,46 @@ findings:
     message_ja: 利用制限からの再開、block 解除、再実行前の退避を検証環境で確認し、コマンドと前提が現行実装で成立する根拠を残す。
     cause:
       type: document
-  - id: F005
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 53
-    anchor: "次のいずれかに当たれば、`OPS` が `PO` へ引き上げる（_ASSUMPTION_: `opd-incident-response` の条件）。"
-    quote: 次のいずれかに当たれば、`OPS` が `PO` へ引き上げる
-    message: 引き上げ条件の4項目は `opd-incident-response` の「体制・責任分界」の表の再掲なので、参照に置き換え、本書固有の操作だけを残す。
-    message_ja: 引き上げ条件の4項目は `opd-incident-response` の「体制・責任分界」の表の再掲なので、参照に置き換え、本書固有の操作だけを残す。
+    line: 101
+    anchor: 再開の条件は、利用制限からの再開を含め、原因を除き、worktree の途中の変更と外部への影響を確かめたことである。確かめられなければ `blocked`・`waiting` のままにする。
+    quote: 原因を除き、worktree の途中の変更と外部への影響を確かめたことである
+    message: >-
+      直前で `opd-incident-response` の「block・再開・破棄の判断」に従うとしながら、同じ節にある再開前の確認条件と「確かめられない場合は block
+      のまま」を言い直しているので、利用制限からの再開にも適用することと登録簿の `waiting` の扱いだけを残し、条件は参照にまとめる。
+    message_ja: >-
+      直前で `opd-incident-response` の「block・再開・破棄の判断」に従うとしながら、同じ節にある再開前の確認条件と「確かめられない場合は block
+      のまま」を言い直しているので、利用制限からの再開にも適用することと登録簿の `waiting` の扱いだけを残し、条件は参照にまとめる。
     cause:
       type: document
-  - id: F006
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 102
-    anchor: block は人の判断や外部の対応が要る状態を表す。通常の再試行には再開を使い、`reopen` は使わない。
-    quote: block は人の判断や外部の対応が要る状態を表す。
-    message: block の定義と reopen を使わない方針は `opd-incident-response` の「block・再開・破棄の判断」の再掲なので、参照にまとめる。
-    message_ja: block の定義と reopen を使わない方針は `opd-incident-response` の「block・再開・破棄の判断」の再掲なので、参照にまとめる。
+    line: 128
+    anchor: "`agent-config-write` または `agent-git-state-write` が出た run は、親の検証・reporter・統合へ進めず、worktree を保持する。自動で再試行しない。"
+    quote: 親の検証・reporter・統合へ進めず、worktree を保持する
+    message: >-
+      親の検証・reporter・統合へ進めず worktree を保持し自動で再試行しないという方針は、`opd-incident-response`
+      の「止まり方と一次対応の方針」の表の再掲なので、参照に置き換えて以下の操作だけを残す。
+    message_ja: >-
+      親の検証・reporter・統合へ進めず worktree を保持し自動で再試行しないという方針は、`opd-incident-response`
+      の「止まり方と一次対応の方針」の表の再掲なので、参照に置き換えて以下の操作だけを残す。
     cause:
       type: document
-  - id: F007
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# SpecDojo 運用手順（障害対応）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:opr-access-control-sample）の 1.6 倍（10,000 字、sample は 6,240 字）で、上限（minor 1.5
+      大きさの指標: 本文が宣言された sample（specdojo:opr-access-control-sample）の 1.7 倍（10,581 字、sample は 6,240 字）で、上限（minor 1.5
       倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:opr-access-control-sample）の 1.6 倍（10,000 字、sample は 6,240 字）で、上限（minor 1.5
+      大きさの指標: 本文が宣言された sample（specdojo:opr-access-control-sample）の 1.7 倍（10,581 字、sample は 6,240 字）で、上限（minor 1.5
       倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F008
+  - id: F005
     severity: minor
     rule: vp-dev-testability
     line: 218
@@ -221,107 +187,74 @@ findings:
       _TODO_: 本書の手順の模擬は未実施である。`OPS` は登録簿の項目を起票して進み具合を追い、本書を確定（`ready`）する判断の前に終える。一時のリポジトリで、利用制限の延期と `exec resume
       --due`、`exec unblock` と再開、変更を写した後の
       `--force-restart`、「停止の操作」を実行する。期待する状態は各章の完了条件とし、確認日、確認環境、操作、結果の状態、`run_id`、合否を項目に残す。手順を改訂したときは、該当する操作をやり直す。
-    quote: 本書の手順の模擬は未実施である
+    quote: 一時のリポジトリで、利用制限の延期と
     message: 指定した模擬ケースを実施し、確認環境、操作、期待状態と合否を記録して、手順変更後も再確認できるようにする。
     message_ja: 指定した模擬ケースを実施し、確認環境、操作、期待状態と合否を記録して、手順変更後も再確認できるようにする。
     cause:
       type: document
-  - id: F009
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 147
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 109
     anchor: >-
-      | schedule のタスク | `npx specdojo exec release --project prj-0001 --task <task-id> --by <actor>`。worktree も捨てるときは
-      `--reset-worktree` | `--reset-worktree` は退避してから破棄する       |
-    quote: exec release --project prj-0001 --task <task-id> --by <actor>
-    message: 試行の破棄の手順は書かれたコマンドのままでは実行者によって拒否されるため、「個別手順が実施可能」「技術的正確性が確認できる」の完了条件を満たすように actor と `—force` の条件を直す。
-    message_ja: 試行の破棄の手順は書かれたコマンドのままでは実行者によって拒否されるため、「個別手順が実施可能」「技術的正確性が確認できる」の完了条件を満たすように actor と `—force` の条件を直す。
+      | 外部の対応で障害が解け、agent の run を続けさせる          | `exec unblock --task <task-id> --by <人> --msg "<原因と対応>"` の後に `exec
+      resume --task
+      <task-id>`                                                                                            | `doing`
+      に戻り、再開した run が終わった |
+    quote: 外部の対応で障害が解け、agent の run を続けさせる
+    message: 完了条件の「再開した run が終わった」は run が失敗して再び `blocked` になった場合も満たしてしまうので、ほかの行と同じくタスクが `done` になったことなど合否を判定できる状態で書く。
+    message_ja: 完了条件の「再開した run が終わった」は run が失敗して再び `blocked` になった場合も満たしてしまうので、ほかの行と同じくタスクが `done` になったことなど合否を判定できる状態で書く。
     cause:
       type: document
-  - id: F010
-    severity: major
+  - id: F007
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 90
+    line: 132
     anchor: >-
-      | 再開時刻があり、時刻を過ぎた（schedule のタスク）   | 期限の来た分をまとめて再開するときは `npx specdojo exec resume --project prj-0001 --due`、1 件なら
-      `--task <task-id>` | 対象が `done`、または新しい理由で `blocked` になった                                      |
-    quote: 期限の来た分をまとめて再開するときは `npx specdojo exec resume --project prj-0001 --due`
-    message: quota の暫定措置（`—due` を流さない、`—on-rate-limit wait` を指定しない、見張りの自動手当てを設定しない）が手順の禁止事項から抜け、OPD と矛盾する操作になっている。
-    message_ja: quota の暫定措置（`—due` を流さない、`—on-rate-limit wait` を指定しない、見張りの自動手当てを設定しない）が手順の禁止事項から抜け、OPD と矛盾する操作になっている。
+      3. 設定の提案がある場合（`agent-config-write`）は、`PO` が差分を確かめて承認した後、登録簿の run なら `npx specdojo exec handoff apply --project
+      prj-0001 --register <PJR-ID>` で統合先へ適用する。承認なしに `--yes` を付けない。
+    quote: 登録簿の run なら `npx specdojo exec handoff apply
+    message: >-
+      保護対象の設定の提案を適用する操作が登録簿の run の `exec handoff apply` だけで、同コマンドを使えない schedule のタスクで `PO`
+      の承認後に誰がどう統合先へ適用するかが抜けているので追加する。
+    message_ja: >-
+      保護対象の設定の提案を適用する操作が登録簿の run の `exec handoff apply` だけで、同コマンドを使えない schedule のタスクで `PO`
+      の承認後に誰がどう統合先へ適用するかが抜けているので追加する。
     cause:
       type: document
-  - id: F011
-    severity: note
-    rule: vp-ux-language-consistency
-    line: 42
-    anchor: >-
-      | 日次 | `npx specdojo exec status --project prj-0001 --state blocked` と `--state doing`
-      で、再開時刻を過ぎた利用制限の延期がないかを見る。あれば「障害対応手順」へ進む | `OPS`  | 再開時刻を過ぎた各タスクに、再開・保持の扱いを決めた | 朝報告、対応した登録項目 |
-    quote: 朝報告、対応した登録項目
-    message: 「登録項目」と「登録簿の項目」が混在しているので、どちらかにそろえると読みやすい。
-    message_ja: 「登録項目」と「登録簿の項目」が混在しているので、どちらかにそろえると読みやすい。
-    cause:
-      type: document
-  - id: F012
+  - id: F008
     severity: minor
     rule: vp-ops-operability
-    line: 42
-    anchor: >-
-      | 日次 | `npx specdojo exec status --project prj-0001 --state blocked` と `--state doing`
-      で、再開時刻を過ぎた利用制限の延期がないかを見る。あれば「障害対応手順」へ進む | `OPS`  | 再開時刻を過ぎた各タスクに、再開・保持の扱いを決めた | 朝報告、対応した登録項目 |
-    quote: で、再開時刻を過ぎた利用制限の延期がないかを見る
-    message: 日次点検は schedule のタスクを見る `exec status` だけで、再開時刻を過ぎた登録簿の run を見つける操作がないので、確認先を追加する。
-    message_ja: 日次点検は schedule のタスクを見る `exec status` だけで、再開時刻を過ぎた登録簿の run を見つける操作がないので、確認先を追加する。
-    cause:
-      type: document
-  - id: F013
-    severity: minor
-    rule: vp-ops-operability
-    line: 157
+    line: 155
     anchor: >-
       新しい起動を防ぐために routine を先に無効にし、次に走っている実行を区切りで止める。コマンドは `npx specdojo` に続けて `--project prj-0001` を付ける。SIGTERM
       は走っているタスクが途中で切れるため使わない。
-    quote: 次に走っている実行を区切りで止める
-    message: 単独の `grade run` の停止は区切りを待たず、評価中の agent を中断して途中の文書の結果が残らないため、例外と同じ `—run-id` での再実行を示す。
-    message_ja: 単独の `grade run` の停止は区切りを待たず、評価中の agent を中断して途中の文書の結果が残らないため、例外と同じ `—run-id` での再実行を示す。
+    quote: 新しい起動を防ぐために routine を先に無効にし
+    message: 停止の操作に、P2 で止めるときの判断者と、原因を除いた後に routine の `enabled` を戻して自動実行や列を起動し直す条件・操作がなく、定期処理が止まったまま残り得るので追加する。
+    message_ja: 停止の操作に、P2 で止めるときの判断者と、原因を除いた後に routine の `enabled` を戻して自動実行や列を起動し直す条件・操作がなく、定期処理が止まったまま残り得るので追加する。
     cause:
       type: document
-  - id: F014
-    severity: minor
-    rule: vp-ops-operability
-    line: 177
-    anchor: "- 閾値: `--stale-after`（既定 2 時間）は、実行中の対象を繰り返し中断と判定する場合だけ、「運用変更作業」に従い routine の定義で変える。"
-    quote: 「運用変更作業」に従い routine の定義で変える
-    message: "`—stale-after` の変更は「運用変更作業」に従うとしているが、その表に該当する行がなく、承認者と戻す条件が分からないので追加する。"
-    message_ja: "`—stale-after` の変更は「運用変更作業」に従うとしているが、その表に該当する行がなく、承認者と戻す条件が分からないので追加する。"
-    cause:
-      type: document
-  - id: F015
+  - id: F009
     severity: major
     rule: vp-qe-config-validity
     line: 53
-    anchor: "次のいずれかに当たれば、`OPS` が `PO` へ引き上げる（_ASSUMPTION_: `opd-incident-response` の条件）。"
+    anchor: "`opd-incident-response` の「体制・責任分界」の引き上げる条件に当たれば、`OPS` が `PO` へ引き上げる（_ASSUMPTION_: 条件と引き上げる役割は同書の仮定）。"
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 previous_findings:
-  shown: 11
+  shown: 13
   restated: 2
   dropped: 0
 done_criteria:
-  satisfied: 1
+  satisfied: 3
   total: 3
-  unsatisfied:
-    DC-001:
-      - OPS
-    DC-002:
-      - ARC
   detail_ref: opr-incident-response-grade-criteria
 size_metrics:
-  characters: 10000
+  characters: 10581
   sample: specdojo:opr-access-control-sample
   sample_characters: 6240
-  sample_ratio: 1.6
-  previous_characters: 10383
-  growth_ratio: 0.96
+  sample_ratio: 1.7
+  previous_characters: 10000
+  growth_ratio: 1.06
   operations_characters: 0
   operations_ratio: 0

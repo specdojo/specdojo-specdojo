@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/product/080-test-specs/070-traceability/trc-requir
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 91
-graded_at: "2027-01-01T01:20:44.770Z"
+score: 90
+graded_at: "2027-01-01T06:42:05.442Z"
 graded_by: opus-review-executor
-content_hash: 0a0724c66cb7a01f0e7ef3cdd679dfbb305d5bd2a96a2c74481d8783ab501232
+content_hash: 4488c0ec56b8c9988aafe59e14a7c79ea7bc8ee344f27fd528eb1f4e0242e0eb
 source_hashes:
   catalog-entry: 517014bf7681c3485ff8d17876e5f9b3b3f95365993fd076f000b4d9cec21007
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -16,23 +16,23 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 548aded23736d39bad198de4eec7b294c1c2d53ecaa236cfdb9cbfe16d20eb7e
-  schedule: 380ee9ee08e9bf70dd591b91feb0e7a5f916b6f5f780a36c4a91e3b23f48260f
+  schedule: da68284af21a2f714df057f60176c80a675f376bdafb860e746b309cbd7955fb
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
-    score: 100
+    score: 92
   consistency:
     score: 75
   architecture:
     score: 100
   usability:
-    score: 75
+    score: 81
   implementation:
     score: 100
   quality:
@@ -42,8 +42,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -54,14 +54,14 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-control-reporting:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-business-value:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -84,11 +84,11 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
-  vp-qe-done-criteria:
     level: 4
     score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -96,8 +96,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -122,36 +122,84 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 2
-  minor: 5
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 31
+    rule: vp-po-decision-readiness
+    line: 44
     anchor: >-
-      | 対応の候補（根拠とする業務仕様が共通） | [[sf-index\|システム化機能一覧]] の機能と対応する。`bac-init`: `SF-SETUP-01`、`bac-register-lifecycle`:
-      `SF-REG-01`、`bac-catalog-planning`: `SF-PLAN-01`・`SF-PLAN-02`、`bac-task-execution`・`bac-multi-project`:
-      `SF-EXEC-01`（個別仕様は [[sf-task-execution\|タスク実行]]）、`bac-task-completion`:
-      `SF-EXEC-01`・`SF-EXEC-02`、`bac-derived-content`: `SF-VIEW-02`、`bac-routine`:
-      `SF-ROUT-01`・`SF-ROUT-03`、`bac-agent-config-operation`: `SF-SETUP-02`、`bac-deprecation`: `SF-DEPR-01` |
-    quote: "`bac-catalog-planning`: `SF-PLAN-01`・`SF-PLAN-02`"
+      | カタログとの整合                   | _UNDECIDED_: [[prj-0001:dct-test-specs\|成果物カタログ（テスト）]] の `kind` を `generated`
+      に変えるか、`depends_on` に母集団の `bac-*` を足すか。`QE`・`PM` が決める。それまでは `catalog validate` を通すため、例外として生成後に `based_on`
+      だけを空に戻す                                                                                                                                  
+      |
+    quote: "`depends_on` に母集団の `bac-*` を足すか。`QE`・`PM` が決める。"
     message: >-
-      `bac-catalog-planning` の候補を `SF-PLAN-01`・`SF-PLAN-02` だけとするが、突き合わせ先の `bac-catalog-planning` は設計の正本に「必要時の plan
-      生成で接続する `SF-EXEC-01`」も挙げる。`bac-routine` の候補にも、`sf-index` が「成功条件に照らして Run を記録する」と定める `SF-ROUT-02` がなく、job run を記録する
-      BAC-03 の候補をたどれない。両機能を候補に加えるか、除いた理由を生成設定の `context` に書く。
+      「カタログとの整合」の未決事項は選択肢と決める役割だけで、判断の時期と各案の影響がない。このままでは `based_on` を空に戻す例外がいつまで続くか判断できない。「充足宣言の置き場」と同じように、決める時点と、`kind`
+      を変える案・`depends_on` を足す案の違いを生成設定の `context` に書く。
     message_ja: >-
-      `bac-catalog-planning` の候補を `SF-PLAN-01`・`SF-PLAN-02` だけとするが、突き合わせ先の `bac-catalog-planning` は設計の正本に「必要時の plan
-      生成で接続する `SF-EXEC-01`」も挙げる。`bac-routine` の候補にも、`sf-index` が「成功条件に照らして Run を記録する」と定める `SF-ROUT-02` がなく、job run を記録する
-      BAC-03 の候補をたどれない。両機能を候補に加えるか、除いた理由を生成設定の `context` に書く。
+      「カタログとの整合」の未決事項は選択肢と決める役割だけで、判断の時期と各案の影響がない。このままでは `based_on` を空に戻す例外がいつまで続くか判断できない。「充足宣言の置き場」と同じように、決める時点と、`kind`
+      を変える案・`depends_on` を足す案の違いを生成設定の `context` に書く。
     cause:
       type: document
   - id: F002
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 45
+    anchor: >-
+      | ギャップの管理                     | 型付き参照の追記、充足宣言の置き場、カタログとの整合を追う登録簿の項目は未起票（2027-01-01
+      時点）                                                                                                                                                                                                                                                                                              
+      |
+    quote: カタログとの整合を追う登録簿の項目は未起票
+    message: 直し方・担当・期限を登録簿の項目で管理すると定めながら、追う項目は未起票で、全 78 件のギャップと未決 2 件の担当・期限をたどれない。登録簿に起票し、その ID を生成設定の `context` から参照する。
+    message_ja: 直し方・担当・期限を登録簿の項目で管理すると定めながら、追う項目は未起票で、全 78 件のギャップと未決 2 件の担当・期限をたどれない。登録簿に起票し、その ID を生成設定の `context` から参照する。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 30
+    anchor: >-
+      | 対応の候補の根拠                   | [[sf-index\|システム化機能一覧]]
+      の機能のうち、根拠とする業務仕様が共通するものと、要求文書か機能の概要が関係を示すもの。項目ごとの充足は確かめていない                                                                                                                                                                                                                                        
+      |
+    quote: 項目ごとの充足は確かめていない
+    message: >-
+      対応の候補は要求文書の単位だけで、項目ごとの充足を確かめていない。全 78 件が一律に `未着手` となるため、本当に仕様がない要求と、仕様はあるが参照を書いていない要求を見分けられない。仕様へ
+      `relations.satisfies` と `@req:` を書いて生成し直し、要求項目ごとの対応を示す。
+    message_ja: >-
+      対応の候補は要求文書の単位だけで、項目ごとの充足を確かめていない。全 78 件が一律に `未着手` となるため、本当に仕様がない要求と、仕様はあるが参照を書いていない要求を見分けられない。仕様へ
+      `relations.satisfies` と `@req:` を書いて生成し直し、要求項目ごとの対応を示す。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 38
+    anchor: >-
+      | 候補: `bac-routine`                | `SF-ROUT-01`・`SF-ROUT-03`、job run の記録は
+      `SF-ROUT-02`                                                                                                                                                                                                                                                                                                                                      
+      |
+    quote: "`SF-ROUT-01`・`SF-ROUT-03`、job run の記録は `SF-ROUT-02`"
+    message: >-
+      `bac-routine` の候補を `SF-ROUT-01`〜`SF-ROUT-03` だけとするが、突き合わせ先の `sf-index` は、根拠の業務仕様
+      `bps-routine-register-schedule-cycle` について、要求先の起動を `SF-EXEC-01`・`SF-ROUT-02`、登録項目の状態記録を `SF-REG-01`、タスクの状態記録を
+      `SF-EXEC-01` に割り当てると注記する。`bac-routine` の BAC-04（登録項目への反映）と BAC-05（Schedule のタスクへの反映）の候補をたどれないため、`SF-REG-01` と
+      `SF-EXEC-01` を候補に加えるか、除いた理由を書く。
+    message_ja: >-
+      `bac-routine` の候補を `SF-ROUT-01`〜`SF-ROUT-03` だけとするが、突き合わせ先の `sf-index` は、根拠の業務仕様
+      `bps-routine-register-schedule-cycle` について、要求先の起動を `SF-EXEC-01`・`SF-ROUT-02`、登録項目の状態記録を `SF-REG-01`、タスクの状態記録を
+      `SF-EXEC-01` に割り当てると注記する。`bac-routine` の BAC-04（登録項目への反映）と BAC-05（Schedule のタスクへの反映）の候補をたどれないため、`SF-REG-01` と
+      `SF-EXEC-01` を候補に加えるか、除いた理由を書く。
+    cause:
+      type: document
+  - id: F005
     severity: major
     rule: vp-arc-conciseness
-    line: 142
+    line: 158
     anchor: "| `bac-init BAC-01`                   | `未着手` | 対応する仕様がない |"
-    quote: "| `bac-init BAC-01`                   | `未着手` | 対応する仕様がない |"
+    quote: "`bac-init BAC-01`                   | `未着手` | 対応する仕様がない"
     message: >-
       ギャップ章の24行は、マトリクスの充足状況「未着手」とギャップ「対応する仕様がない」を同じ要求 ID
       の順で再掲しており、固有の情報がない。全件が同じ理由なら「全24件が未着手、理由は対応する仕様がない」の1行にまとめても判断情報を失わない。
@@ -162,94 +210,68 @@ findings:
       type: kata
       kind: rulebook
       location: 「5. 本文要件」の表のギャップの行「`充足` でない要求項目ごとの充足状況と理由」
-  - id: F003
+  - id: F006
     severity: major
     rule: vp-arc-conciseness
     line: 1
     anchor: "# SpecDojo トレーサビリティ（要求→仕様）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:trc-requirements-to-specs-sample）の 6.3 倍（11,462 字、sample は 1,820 字）で、上限（minor 1.5
-      倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 本文が宣言された sample（specdojo:trc-requirements-to-specs-sample）の 6.72 倍（12,224 字、sample は 1,820 字）で、上限（minor
+      1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:trc-requirements-to-specs-sample）の 6.3 倍（11,462 字、sample は 1,820 字）で、上限（minor 1.5
-      倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F004
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# SpecDojo トレーサビリティ（要求→仕様）"
-    message: >-
-      大きさの指標: 本文が前回の grade の時点（6,902 字）から 1.66 倍（11,462 字）に増え、上限（minor 1.3 倍・major 1.8
-      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が前回の grade の時点（6,902 字）から 1.66 倍（11,462 字）に増え、上限（minor 1.3 倍・major 1.8
-      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
-  - id: F005
-    severity: minor
-    rule: vp-dev-testability
-    line: 36
-    anchor: >-
-      | 生成の確認                             | 「生成の手段」に `--check --fail-on none` を付け、終了コード 0 なら生成元との差がない（`based_on`
-      を空に戻している間は、その差で 1 になる）。`--fail-on none` を付けないと、`未着手` が残る間は差がなくても終了コード 1
-      になる                                                                                                                                                                                                                                                                   
-      |
-    quote: "`based_on` を空に戻している間は、その差で 1 になる"
-    message: >-
-      `based_on` を空に戻している現在は、差分の確認が必ず終了コード 1 になり、想定内の差と本文の古さや手直しによる差を終了コードで区別できない。暫定期間に、差が `based_on`
-      だけであることを確かめる手順と合格条件を生成設定の `context` に足す。
-    message_ja: >-
-      `based_on` を空に戻している現在は、差分の確認が必ず終了コード 1 になり、想定内の差と本文の古さや手直しによる差を終了コードで区別できない。暫定期間に、差が `based_on`
-      だけであることを確かめる手順と合格条件を生成設定の `context` に足す。
-    cause:
-      type: document
-  - id: F006
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 34
-    anchor: >-
-      | カタログとの整合                       | _UNDECIDED_: [[prj-0001:dct-test-specs\|成果物カタログ（テスト）]] の `kind` を `generated`
-      に変えるか、`depends_on` に母集団の `bac-*` を足すか。`QE`・`PM` が、次に生成し直す前に決める。それまでは `catalog validate` を通すため、生成後に frontmatter の
-      `based_on`
-      だけを空に戻す                                                                                                                                                                                                           
-      |
-    quote: 生成後に frontmatter の `based_on` だけを空に戻す
-    message: >-
-      冒頭で「手で直さず、生成元を直して生成し直す」と宣言しながら、生成後に frontmatter の `based_on` を手で空に戻す運用を定めている。rulebook の「生成した文書を手で直す」の禁止にも反し、母集団 10
-      文書への依存が frontmatter から消える。カタログの `kind` または `depends_on` を先に直し、生成結果をそのまま使えるようにする。
-    message_ja: >-
-      冒頭で「手で直さず、生成元を直して生成し直す」と宣言しながら、生成後に frontmatter の `based_on` を手で空に戻す運用を定めている。rulebook の「生成した文書を手で直す」の禁止にも反し、母集団 10
-      文書への依存が frontmatter から消える。カタログの `kind` または `depends_on` を先に直し、生成結果をそのまま使えるようにする。
-    cause:
-      type: document
+      大きさの指標: 本文が宣言された sample（specdojo:trc-requirements-to-specs-sample）の 6.72 倍（12,224 字、sample は 1,820 字）で、上限（minor
+      1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F007
     severity: minor
-    rule: vp-ux-readability
-    line: 31
+    rule: vp-qe-done-criteria
+    line: 9
     anchor: >-
-      | 対応の候補（根拠とする業務仕様が共通） | [[sf-index\|システム化機能一覧]] の機能と対応する。`bac-init`: `SF-SETUP-01`、`bac-register-lifecycle`:
-      `SF-REG-01`、`bac-catalog-planning`: `SF-PLAN-01`・`SF-PLAN-02`、`bac-task-execution`・`bac-multi-project`:
-      `SF-EXEC-01`（個別仕様は [[sf-task-execution\|タスク実行]]）、`bac-task-completion`:
-      `SF-EXEC-01`・`SF-EXEC-02`、`bac-derived-content`: `SF-VIEW-02`、`bac-routine`:
-      `SF-ROUT-01`・`SF-ROUT-03`、`bac-agent-config-operation`: `SF-SETUP-02`、`bac-deprecation`: `SF-DEPR-01` |
-    quote: 対応の候補（根拠とする業務仕様が共通）
-    message: 10 個の要求文書と機能 ID の対応が 1 つの表セルに続けて書かれ、ある要求の候補を探すには長い文を端から読む必要がある。マトリクスが全件「なし」の現在は唯一の手がかりなので、要求文書ごとなどの行に分ける。
-    message_ja: 10 個の要求文書と機能 ID の対応が 1 つの表セルに続けて書かれ、ある要求の候補を探すには長い文を端から読む必要がある。マトリクスが全件「なし」の現在は唯一の手がかりなので、要求文書ごとなどの行に分ける。
+      全要求が `未着手` なのは、どの仕様にも型付き参照（`relations.satisfies` と
+      `@req:`）が書かれていないためであり、仕様がないことを意味しない。本文から読める対応の候補は「トレース対象の前提」に示す。
+    quote: 仕様がないことを意味しない
+    message: >-
+      DC-001 の「要求ごとに対応する仕様と、対応のない要求・仕様が識別できること」を満たしていない。本文自身が、全件の `未着手`
+      は仕様がないことを意味しないと断っており、対応のない要求を特定できない。型付き参照を書いて生成し直すまで未充足であることと、解消の条件を明示する。
+    message_ja: >-
+      DC-001 の「要求ごとに対応する仕様と、対応のない要求・仕様が識別できること」を満たしていない。本文自身が、全件の `未着手`
+      は仕様がないことを意味しないと断っており、対応のない要求を特定できない。型付き参照を書いて生成し直すまで未充足であることと、解消の条件を明示する。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 44
+    anchor: >-
+      | カタログとの整合                   | _UNDECIDED_: [[prj-0001:dct-test-specs\|成果物カタログ（テスト）]] の `kind` を `generated`
+      に変えるか、`depends_on` に母集団の `bac-*` を足すか。`QE`・`PM` が決める。それまでは `catalog validate` を通すため、例外として生成後に `based_on`
+      だけを空に戻す                                                                                                                                  
+      |
+    quote: 例外として生成後に `based_on` だけを空に戻す
+    message: >-
+      冒頭で「手で直さず、生成元を直して生成し直す」と宣言しながら、生成後に frontmatter の `based_on` を手で空に戻す運用を定めている。rulebook の「生成した文書を手で直す」の禁止にも反し、母集団 10
+      文書への依存が frontmatter から消える。カタログの `kind` または `depends_on` を先に直し、生成結果をそのまま使えるようにする。
+    message_ja: >-
+      冒頭で「手で直さず、生成元を直して生成し直す」と宣言しながら、生成後に frontmatter の `based_on` を手で空に戻す運用を定めている。rulebook の「生成した文書を手で直す」の禁止にも反し、母集団 10
+      文書への依存が frontmatter から消える。カタログの `kind` または `depends_on` を先に直し、生成結果をそのまま使えるようにする。
     cause:
       type: document
 previous_findings:
-  shown: 11
-  restated: 1
+  shown: 5
+  restated: 2
   dropped: 0
 done_criteria:
-  satisfied: 2
+  satisfied: 1
   total: 2
+  unsatisfied:
+    DC-001:
+      - BA
   detail_ref: trc-requirements-to-specs-grade-criteria
 size_metrics:
-  characters: 11462
+  characters: 12224
   sample: specdojo:trc-requirements-to-specs-sample
   sample_characters: 1820
-  sample_ratio: 6.3
-  previous_characters: 6902
-  growth_ratio: 1.66
+  sample_ratio: 6.72
+  previous_characters: 11462
+  growth_ratio: 1.07
   operations_characters: 0
   operations_ratio: 0

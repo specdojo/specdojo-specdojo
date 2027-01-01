@@ -64,4 +64,4 @@ _TODO_: 解決内容、確認結果、再発防止策を記載する。未解決
 
 ## 6. 関連ドキュメント
 
-- [[specdojo:remote-development-guide]]: 文書サイトの説明
+- [[specdojo:remote-host-development-guide]]: 文書サイトの説明

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-xyk4-fix-fable-recheck-business-flow-1
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-01T13:39:50Z"
+  completed_at: "2027-01-01T13:48:04Z"
+  conclusion: N-01・N-02 と空白の抜けを直した。12 文書は見直しの指摘が 0 件になった
   derived_from:
     - PJR-S00J
 ---

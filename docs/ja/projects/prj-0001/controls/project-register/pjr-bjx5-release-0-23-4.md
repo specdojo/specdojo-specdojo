@@ -66,4 +66,4 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-ajmp-devcontainer-copilot-cli-missing]]: Copilot の実機での確かめ

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: change-request
-  item_status: in-progress
+  item_status: review
   priority: medium
   registered_at: "2026-12-31T14:21:49Z"
 ---
@@ -52,7 +52,7 @@ todo を起票しても、agent の名簿と exec-defaults.yaml が無いこと�
 | 実施担当 | DEV                      |
 | 実施期限 | 0.24.0 の公開まで        |
 | 完了条件 | 次の一覧のすべてを満たす |
-| 対応結果 | -                        |
+| 対応結果 | 下の「対応結果」のとおり |
 
 完了条件:
 
@@ -62,8 +62,22 @@ todo を起票しても、agent の名簿と exec-defaults.yaml が無いこと�
 - 変えた動きのテストがあり、関係する文書（日本語と、英語版のあるもの）を直してある。全体のテストは親の検証で確かめる。
 - 利用者への影響を `CHANGELOG.md` の `[Unreleased]` に書いてある。
 
+対応結果:
+
+- `register add`（`cli:src/register/create-commands.ts`）: `todo` の起票が済んだ後、agent の名簿か実行の設定が無ければ、足りないファイルと `init --exec` のコマンドを標準エラー出力に 1 行で案内する。標準出力・終了コード・`--commit` の動きは変えていない。`--batch` は何件でも 1 行。ほかの type・`--dry-run`・起票の失敗では出さない。
+- `orchestrator brief`（`cli:src/orchestrator/brief.ts`）: 手元に項目が 1 件も無く `sync` が有効なときだけ、登録簿の専用ブランチ（ローカルとリモート追跡）の項目を通信せずに数える。無い・読めない ref は飛ばす。手元に項目がある project と、`sync` が無効な project の判定は変わらない。
+- 足りないファイルの判定と案内のコマンドは `cli:src/shared/exec-settings-files.ts` にまとめ、両方のコマンドで使う。このため `brief` も、`exec_defaults` の古い名前 `agent_config` で指定したファイルを見るようになった。
+- テスト: `cli:tests/src/register/missing-exec-settings.test.ts` を足し、`brief.integration.test.ts` に取り込む前の項目の場合を足した。`inbox.test.ts` と、親の統合テストで落ちた `sync-branches.integration.test.ts` の 1 件は、案内が出ないよう準備に足りない設定を足した。標準エラー出力の比べ方は変えていない。ほかに標準エラー出力の全体を比べるテストは、`todo` を起票しないか、起票を別の処理に置き換えているため、影響しない。executor では実行していない（親の検証で確かめる）。
+- 文書: コマンドリファレンスの register と orchestrator（日本語・英語）と `CHANGELOG.md` の `[Unreleased]` を直した。
+
+申し送り:
+
+- _ASSUMPTION_: 別のリポジトリからの起票（`--origin-repository` があるとき）では案内しない。起票した人が直す設定ではなく、示したコマンドを起票元で流す誤りを招くため。
+- `brief` の注意 `open-handoff`・`inbox`・`review`・`waiting` は、今までどおり取り込んだ項目だけを数える。完了条件が段階の判定に限られるため。
+- 未反映（保護された設定）: `cli:.agents/skills/specdojo-onboarding/SKILL.md` の「最初の項目を起票する」に「取り込む前の `brief` は段階 2 のままなので、同じ項目を重ねて起票しない。」とあり、実装と合わなくなる。「取り込む前でも `brief` は段階 3 になるが、注意は取り込んだ項目だけを数えるため、先に取り込む。」へ直す案。正本を直すと、写しの `cli:templates/agent-skills/` は commit の hook が作り直す。
+
 ## 6. 関連ドキュメント
 
-<!-- 影響調査を文書に分けたときは、作った影響調査へのリンクをここに書く。 -->
-
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-evnr-onboarding-stages-decision|PJR-EVNR]]: `init` の質問を 3 つに絞り、`brief` の段階を決めた決定。
+- [[prj-0001:pjr-cfmz-init-exec-all-providers|PJR-CFMZ]]: 新しいリポジトリで agent の実行の設定を作る対応。
+- [[specdojo:command-reference-register|コマンドリファレンス（register）]]・[[specdojo:command-reference-orchestrator|コマンドリファレンス（orchestrator）]]: 変えた動きの説明。

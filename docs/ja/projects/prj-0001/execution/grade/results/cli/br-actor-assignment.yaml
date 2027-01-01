@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/br-a
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 85
-graded_at: "2026-12-31T22:10:57.752Z"
-graded_by: sonnet-review-executor
-content_hash: 70bf674df3f6231ca7eee9532b095856a1c32437d4601f885fff408f8a2c32f5
+score: 93
+graded_at: "2027-01-01T03:24:16.723Z"
+graded_by: sol-review-executor
+content_hash: 63af2900daebe3be0f9719dd4d148c2e14063d37fa7ef89eaf7da3de6ab2edab
 source_hashes:
   catalog-entry: 8e346ce6e8305e6fd80d1bffa0e90508a3bcfb4aca9e358c2541b035f5072d52
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -17,7 +17,7 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: cbd320a57443a0bd604125978d1acc626cb3ab4c409c4353d465c8b1c036af49
-  schedule: a017b9bb72f00a28e8879d8f7eb5e01d987ca7189bb63a3c5c3ca145db1ba58c
+  schedule: ef704d22e4623c6b23ed5fc92dece17c4a2f477bdd6669feadd1f69c4a039c76
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
@@ -27,9 +27,9 @@ categories:
   planning:
     score: 100
   business:
-    score: 83
+    score: 100
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
@@ -37,7 +37,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -61,8 +61,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -88,14 +88,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -122,32 +122,16 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 5
-  minor: 7
+  major: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-ba-requirements-completeness
-    line: 173
-    anchor: >-
-      | `E-04` | 人の実行区分のタスクを、指名なしで agent に実行させようとした                 | 失敗。一括の実行では飛ばす（`R-02`） | 人が作業するか、`--by` で agent
-      を指名する     |
-    quote: 人の実行区分のタスクを、指名なしで agent に実行させようとした
-    message: >-
-      E-04 は指名のない人のタスクの実行を「失敗」とするが、R-02 と出力の「割り当てなし」は agent を起動しない正常な結果とするため、単発と一括を分けてどちらの結果になるかを R-02・出力・E-04
-      で一致させる必要がある。
-    message_ja: >-
-      E-04 は指名のない人のタスクの実行を「失敗」とするが、R-02 と出力の「割り当てなし」は agent を起動しない正常な結果とするため、単発と一括を分けてどちらの結果になるかを R-02・出力・E-04
-      で一致させる必要がある。
-    cause:
-      type: document
-  - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 11
     anchor: "- 着手するタスクの順位（[[br-task-selection-strategy|タスク選択戦略]]）と、Ready の判定。"
-    quote: 着手するタスクの順位
+    quote: 着手するタスクの順位（[[br-task-selection-strategy|タスク選択戦略]]）
     message: >-
       `br-task-selection-strategy` の対象外は「担当ロール・実行区分・mode による候補の絞り込み」を本書の責務とするが、本書は agent の候補の絞り込みと人のタスクの扱いだけを定め、ロールと
       mode によるタスク候補の絞り込みを定めず対象外にも書いていないため、責務の所在をそろえる必要がある。
@@ -156,128 +140,74 @@ findings:
       mode によるタスク候補の絞り込みを定めず対象外にも書いていないため、責務の所在をそろえる必要がある。
     cause:
       type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 74
+    anchor: "- 名簿にない、無効化されている、または起動コマンドを解決できない指名は失敗とする（`E-01`）。`frontier` の担当は、その provider に `frontier` 用の起動設定がなければ起動できない。"
+    quote: 名簿にない、無効化されている、または起動コマンドを解決できない指名
+    message: 指名の無効条件と段不一致の条件は R-04 と E-01・E-02 で重複しているため、R-04 は例外 ID の参照と frontier 固有の追加条件にまとめることで、判断情報を失わずに短くできる。
+    message_ja: 指名の無効条件と段不一致の条件は R-04 と E-01・E-02 で重複しているため、R-04 は例外 ID の参照と frontier 固有の追加条件にまとめることで、判断情報を失わずに短くできる。
+    cause:
+      type: document
   - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 175
-    anchor: >-
-      | `E-06` | 実行担当の候補の provider がすべて同時実行上限                                | 失敗にせず繰り延べる                 |
-      操作不要（枠が空いた後に選び直す）             |
-    quote: 実行担当の候補の provider がすべて同時実行上限
-    message: 同時実行上限による繰り延べは R-06 の末尾、出力の「繰り延べ」、E-06 の3か所で言い直されているため、規則を1か所に置き、ほかは ID の参照にできる。
-    message_ja: 同時実行上限による繰り延べは R-06 の末尾、出力の「繰り延べ」、E-06 の3か所で言い直されているため、規則を1か所に置き、ほかは ID の参照にできる。
-    cause:
-      type: document
-  - id: F004
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 178
-    anchor: >-
-      | `E-09` | command の job に `--by` / `--executor-by` を指定                             |
-      失敗                                 | 指定を外す                                     |
-    quote: command の job に `--by` / `--executor-by` を指定
-    message: command の job で `—by` / `—executor-by` を受け付けないことは R-08 の表と E-09 で重複しているため、R-08 側は E-09 の参照にできる。
-    message_ja: command の job で `—by` / `—executor-by` を受け付けないことは R-08 の表と E-09 で重複しているため、R-08 側は E-09 の参照にできる。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 176
-    anchor: >-
-      | `E-07` | claim のロールがタスクの owner ロールと一致しない                             | claim を受け付けない                 | `--owner`
-      の指定、指名の変更、または明示の許可 |
-    quote: claim のロールがタスクの owner ロールと一致しない
-    message: claim のロール不一致を受け付けない条件と解除方法は R-09 と E-07 で重複しているため、一方を ID の参照にできる。
-    message_ja: claim のロール不一致を受け付けない条件と解除方法は R-09 と E-07 で重複しているため、一方を ID の参照にできる。
-    cause:
-      type: document
-  - id: F006
     severity: major
     rule: vp-arc-conciseness
     line: 1
     anchor: "# ビジネスルール（担当・claim解決）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:br-sample）の 4.37 倍（7,796 字、sample は 1,786 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:br-sample）の 4.77 倍（8,512 字、sample は 1,786 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:br-sample）の 4.37 倍（7,796 字、sample は 1,786 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:br-sample）の 4.77 倍（8,512 字、sample は 1,786 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F007
+  - id: F004
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 109
-    anchor: 段の指定がない再開では、難易度別の指定ではなく、前回の実行状態に記録した担当を使う。
-    quote: 段の指定がない再開では、難易度別の指定ではなく
-    message: 段の指定がない再開で使う「前回の実行状態に記録した担当」が入力の表になく、取得元と記録がない場合の扱いが分からないため、入力に追加する必要がある。
-    message_ja: 段の指定がない再開で使う「前回の実行状態に記録した担当」が入力の表になく、取得元と記録がない場合の扱いが分からないため、入力に追加する必要がある。
-    cause:
-      type: document
-  - id: F008
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 193
-    anchor: 承認の条件は、上の論点が解消または現行の維持と判断され、判定例 1〜11 の期待結果が `R-02`〜`R-09` から一意に導けることである。
-    quote: 承認の条件は、上の論点が解消または現行の維持と判断され
-    message: 承認条件は判定例1〜11の期待結果が一意に導けることを求めるが、判定例9は E-04 の「失敗」と両立しないため、現状では DC-001 と DC-004 を満たせない。
-    message_ja: 承認条件は判定例1〜11の期待結果が一意に導けることを求めるが、判定例9は E-04 の「失敗」と両立しないため、現状では DC-001 と DC-004 を満たせない。
-    cause:
-      type: document
-  - id: F009
-    severity: major
-    rule: vp-qe-verifiability
-    line: 149
-    anchor: "| 9   | 実行区分 `human`、`--edit-by ex-a` だけ                          | `R-02`         | 割り当てない（一括の実行では飛ばす） |"
-    quote: 実行区分 `human`、`--edit-by ex-a` だけ
-    message: 判定例9は断りがないため worktree 経路の単発実行と読めるが、期待結果は「割り当てない」と一括の扱いを併記しており、E-04 の失敗とも食い違うため、単発と一括の例に分けて期待結果を一つにする必要がある。
-    message_ja: 判定例9は断りがないため worktree 経路の単発実行と読めるが、期待結果は「割り当てない」と一括の扱いを併記しており、E-04 の失敗とも食い違うため、単発と一括の例に分けて期待結果を一つにする必要がある。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 126
-    anchor: "### 3.2. 判定例"
-    quote: "### 3.2. 判定例"
-    message: 判定例には R-08 の job の review と command、R-07 の難易度別の指定、R-06 の優先度と名簿順の決着、E-03・E-06・E-09 の例がないため、代表例を追加する必要がある。
-    message_ja: 判定例には R-08 の job の review と command、R-07 の難易度別の指定、R-06 の優先度と名簿順の決着、E-03・E-06・E-09 の例がないため、代表例を追加する必要がある。
-    cause:
-      type: document
-  - id: F011
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 50
+    line: 32
     anchor: >-
-      実行区分が `human` の対象には agent を自動で割り当てない。`--by`、`--executor-by`、定義の指名のいずれかがある場合だけ、その agent で実行する。`--edit-by` /
-      `--review-by` は指名に数えない。一括の自動実行では、指名のない人のタスクを飛ばし、人の完了待ちとして扱う。
-    quote: 実行区分が `human` の対象には agent を自動で割り当てない
-    message: R-02 は指名のない人のタスクを agent に割り当てない扱い（一括では飛ばす）とだけ定め、単発の実行が E-04 の失敗になることを示さないため、出力の「正常な結果」との矛盾が解けない。
-    message_ja: R-02 は指名のない人のタスクを agent に割り当てない扱い（一括では飛ばす）とだけ定め、単発の実行が E-04 の失敗になることを示さないため、出力の「正常な結果」との矛盾が解けない。
+      | 実行既定値               | provider ごとの起動コマンドと同時実行上限、自動選択に使う provider の一覧、難易度別の担当の指定                    |
+      起動できる候補に限る                   | 一覧の未指定は全 provider、上限の未指定は無制限                                  |
+    quote: provider ごとの起動コマンドと同時実行上限
+    message: R-06 の同時実行上限の判定には provider ごとの現在実行中の数が必要だが、入力は上限の設定だけを挙げているため、現在値の取得元・集計対象・取得できない場合の扱いを入力に追加するか、定義済みの参照先を示す必要がある。
+    message_ja: R-06 の同時実行上限の判定には provider ごとの現在実行中の数が必要だが、入力は上限の設定だけを挙げているため、現在値の取得元・集計対象・取得できない場合の扱いを入力に追加するか、定義済みの参照先を示す必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 66
-    anchor: "- 成果物や実行計画を直接指定し、2 段の宣言がない in-place の実行は、`--executor-by` / `--reporter-by` を指定すると 2 段になる。`--by` とは併用できない。"
-    quote: 成果物や実行計画を直接指定し
-    message: 成果物や実行計画を直接指定する実行が R-03 に現れるが、適用範囲、入力の「対象の起点」、R-01 の表にはないため、この起点に適用する規則が分からない。
-    message_ja: 成果物や実行計画を直接指定する実行が R-03 に現れるが、適用範囲、入力の「対象の起点」、R-01 の表にはないため、この起点に適用する規則が分からない。
+    line: 125
+    anchor: >-
+      - claim のロールは、`--owner` → `SPECDOJO_OWNER` → 担当者が複数ロールを持つ場合はタスクの owner ロールと一致するロール →
+      担当者の名簿の最初のロール、の順で定める。未知のロールは失敗とする。
+    quote: 未知のロールは失敗とする。
+    message: R-09 は未知のロールを失敗とするが、出力の「解決の失敗」が要求する例外 ID に対応する定義が E-01〜E-09 にないため、未知ロールの例外 ID と回復行動を定める必要がある。
+    message_ja: R-09 は未知のロールを失敗とするが、出力の「解決の失敗」が要求する例外 ID に対応する定義が E-01〜E-09 にないため、未知ロールの例外 ID と回復行動を定める必要がある。
     cause:
       type: document
+previous_findings:
+  shown: 11
+  restated: 1
+  dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 1
   total: 5
   unsatisfied:
     DC-001:
       - BA
-    DC-004:
-      - QE
+    DC-002:
+      - PO
+    DC-003:
+      - ARC
+    DC-005:
+      - DEV
   detail_ref: br-actor-assignment-grade-criteria
 size_metrics:
-  characters: 7796
+  characters: 8512
   sample: specdojo:br-sample
   sample_characters: 1786
-  sample_ratio: 4.37
+  sample_ratio: 4.77
+  previous_characters: 7796
+  growth_ratio: 1.09
   operations_characters: 0
   operations_ratio: 0

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ax5x-fix-recheck-leftovers-routine-actor
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-01T15:49:17Z"
+  completed_at: "2027-01-01T16:01:55Z"
+  conclusion: 戻りの受け口と、担当の割当の 2 つの規則・判定例を足し、既存の規則の違い 3 点も直した
   derived_from:
     - PJR-8WP9
   depends_on:

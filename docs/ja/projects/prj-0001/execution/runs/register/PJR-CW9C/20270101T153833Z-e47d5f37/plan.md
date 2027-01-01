@@ -76,4 +76,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 個票の完了条件を直した（オーケストレーター）。次の 2 つを直す。(1) `ready` の決まりを元に戻す。今の標準が `ready` を止めるのは `_CONTEXT_:` の段落だけで、`_UNDECIDED_`・`_ASSUMPTION_` が残る文書を一律に禁じる決まりは無かった。`docs/ja/specdojo/standards/document-metadata-standard.md` の「判断待ちだけであっても `ready` にしない」の項目と禁止事項の行、`docs/ja/specdojo/standards/exec-human-finalize-standard.md`・`docs/ja/specdojo/guides/review-guide.md`・`docs/ja/specdojo/exec-templates/` の人の確定のテンプレートなどに足した同じ趣旨の記述、`placeholder.pendingInReady` の判定と文、`isReadyDocument` による分岐、`CHANGELOG.md` の該当の文、それぞれの英訳とテストを取り除く。決める人と決める時機が書いてある印は、`ready` の文書でも判断待ちとして `pending_decisions` に残す。`_TODO_` と、決める人か時機の無い印は、`ready` の文書でも major のままにする。(2) 親の単体テスト `tests/tools/check-japanese-literals.test.ts` が `src/grade/pending-markers.ts` の 50〜68 行の正規表現で落ちた。文ではなく読み取りの形なので、宣言ごとの直前のコメントに `i18n-exempt:` と理由を書く（1 つのコメントは直後の宣言にしか効かない）。
 
+## 再開の指示（2027-01-01T16:26:46.583Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で `docs/ja/specdojo/defaults/pm-review-viewpoints.yaml` と `docs/en/specdojo/defaults/pm-review-viewpoints.yaml` の観点の 1 つ（21 番目）に、必須の `evidence` が無くなっていた。前回の直しで消しすぎたと見られる。変更前の `evidence` を戻す（判断待ちの扱いに合わせて直す所があれば、その分だけ直す）。`tests/src/review/plan.test.ts` と `tests/src/review/viewpoints-locale.test.ts` が通ることを自分で確かめる。ほかは変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

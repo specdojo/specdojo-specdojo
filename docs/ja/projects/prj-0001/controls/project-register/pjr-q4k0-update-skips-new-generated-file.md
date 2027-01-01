@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-q4k0-update-skips-new-generated-file
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2027-01-01T06:15:35Z"
+  completed_at: "2027-01-01T06:48:30Z"
+  conclusion: 版を上げた後の update で、新しく配る Dev Container などのファイルが届くようにした（0.23.5 に入る）
 ---
 
 # PJR-Q4K0 版を上げた後の update --files-only が、新しく配る Dev Container のファイルを足さず、知らせもしない

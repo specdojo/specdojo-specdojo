@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: in-progress
   priority: medium
   owner: DEV
   registered_at: "2027-01-01T07:19:55Z"

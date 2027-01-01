@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-0jc2-existing-repo-stale-setup-notice
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   registered_at: "2027-01-01T03:11:41Z"
+  completed_at: "2027-01-01T06:03:25Z"
+  conclusion: doctor が .gitattributes の不足と古い形の orch:* を知らせ、直し方を示すようにした（0.23.5 に入る）
 ---
 
 # PJR-0JC2 以前に導入したリポジトリで、.gitattributes の不足と古い orch:* の script が知らされない

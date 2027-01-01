@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: PM
   registered_at: "2027-01-01T10:26:21Z"
@@ -47,8 +47,54 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 記録にある実物の通知
+
+実行の記録（evidence と実行イベント）から集めた。どれも 1 行で、行の先頭に CLI 固有の書き出しがある。
+
+| provider    | 通知の書き出し                                                                   | 検出の種類 |
+| ----------- | -------------------------------------------------------------------------------- | ---------- |
+| claude      | `You've hit your 5-hour limit · resets …`、`You've hit your session limit · …`   | 利用制限   |
+| claude      | `API Error: 529 Overloaded. …`                                                   | 利用制限   |
+| codex       | `ERROR: You’ve hit your usage limit. …`（2 回続き、後ろに `tokens used` と数字） | 利用制限   |
+| antigravity | `AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): …"}`                  | 利用制限   |
+| opencode    | `Error: Cannot connect to API: …`                                                | 接続の失敗 |
+
+copilot の実物は記録に無い。
+
+### 5.2. 判定の案の比較
+
+| 案                       | 引用だけの失敗                                                       | 実物の通知                         | 採否 |
+| ------------------------ | -------------------------------------------------------------------- | ---------------------------------- | ---- |
+| 場所だけ（末尾の行）     | 末尾の説明文や引用に当たる                                           | 検出する                           | 否   |
+| 形だけ（通知の書き出し） | テストの出力に出た生の通知に当たる                                   | 検出する                           | 否   |
+| 文言を実物の全文へ絞る   | テストの出力に当たる。利用者の設定の書き直しも要る                   | 文言が変わると検出できない         | 否   |
+| 場所と形の両方           | 当たらない（末尾の 10 行に通知と同じ形の行を生で貼ったときだけ残る） | 検出する。設定の文言はそのまま使う | 採用 |
+
+### 5.3. 解決内容
+
+- `cli:src/exec/agent-error-notice.ts` を足し、`isRateLimitError` と `isConnectionError` がこれを使うようにした。stdout と stderr それぞれの末尾の 10 行（空行を除く）のうち、CLI の通知の形をした行だけで文言を探す。
+- コードの囲み・差分・検索結果・行番号付きの中身・引用の行は除く。権限の拒否の検出（PJR-B9FC）と同じ規則を `quotedLineIndices` として共用した。executor の報告の封筒も除く。
+- 終了コードによる判定、`stderr_requires_nonzero_exit`、設定の書き方は変えていない。
+- 設定のガイド（日本語・英語）、schema の説明、`ifx-cmd-ai-provider-cli`、`CHANGELOG.md` を合わせた。`sac-reliability` の、この問題を示す _TODO_ の行を外した。
+
+### 5.4. 確認結果
+
+- `cli:tests/src/exec/agent-error-notice.test.ts` を足した。配布する設定の文言を使い、上の表の通知が今までと同じ種類で検出されることと、引用だけの失敗がどちらにも数えられないことを provider ごとに確かめる。
+- テスト・型・lint は親の検証で確かめる。executor は実行していない。
+
+### 5.5. 残る点
+
+- 実行の生ログは worktree に無く、antigravity と opencode の通知の後ろに続く行数は確かめていない。10 行を超えて続く CLI があれば、ふつうの失敗になる。その場合は生ログを見て `NOTICE_TAIL_LINES` を見直す。
+- 検出した後の種類と再開の時刻の読み取り（`cli:src/exec/limit.ts` の `limitKind`）は、今も出力の全体を見る。本物の制限で止まったとき、引用された別の種類の文言で種類を取り違えうる。別の項目にする案とする。
+
+### 5.6. 再発防止策
+
+通知と引用の両方を上のテストで固定した。新しい通知の文言を観測したら、設定の文言と合わせてこのテストへ足す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[nfr-reliability]]
+- [[sac-reliability]]
+- [[ifx-cmd-ai-provider-cli]]
+- [[specdojo:exec-config-guide]]
+- [[prj-0001:pjr-b9fc-denial-detection-false-positive]]

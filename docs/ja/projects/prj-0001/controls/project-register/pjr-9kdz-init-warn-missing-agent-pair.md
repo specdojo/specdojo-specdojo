@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9kdz-init-warn-missing-agent-pair
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-01T13:13:00Z"
+  completed_at: "2027-01-01T16:56:57Z"
+  conclusion: init で選んだ provider の agent の定義が足りないことと直し方を画面に示すようにした
   derived_from:
     - PJR-AE64
 ---

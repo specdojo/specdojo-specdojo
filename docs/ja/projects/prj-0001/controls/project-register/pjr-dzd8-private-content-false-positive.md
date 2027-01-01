@@ -87,6 +87,12 @@ CHANGELOG に書く事項:
 
 - `cli:tests/src/exec/zz-measure.test.ts` は、計測用に作ったファイルを executor の権限では消せなかったため、公開側の照合の部品（`fragmentsInText`）の単体テストに書き換えた。内容は残してよいが、名前が合わないので、`private-repo-fragments.test.ts` などへの改名を勧める。
 
+確かめと取り込み（specdojo-orchestrator、2027-01-01）:
+
+- 差分を読み、完了条件を 1 つずつ照合した。断片 2 つ分以上の一致を調べる処理を外すと、対応するテストが落ちることを確かめた。
+- 計測用の名前で残っていたテストは `tests/src/shared/private-repo-fragments.test.ts` へ移した（`e40f24e7`）。
+- cli の `develop` へ取り込んだ（`8f054f93`）。検査の時間は実行者の計測で、測り直していない。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:specdojo-config-reference|設定リファレンス]]

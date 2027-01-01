@@ -348,6 +348,28 @@ phase_sets:
         に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1 か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
         validations に not_run で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
         の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。"
+  fix3-pass:
+    - id: fix3
+      name: 残った重い指摘を直す
+      execution: agent
+      mode: edit
+      approach: fully-guided
+      agent_pipeline:
+        stages:
+          - stage_role: executor
+            proficiency: expert
+          - stage_role: reporter
+            proficiency: normal
+      task_suffix: "077"
+      duration_days: 0.25
+      description:
+        "2 度直した後の採点（grade）で残った major だけを直す。ほかの文書と食い違う指摘は、両方の文書と実装（specdojo-cli の src）を読んで正しいほうを確かめ、対象の文書を正しいほうに合わせる。対象の文書が正しく相手が誤りなら、対象は変えず、相手の文書名と直し方を
+        handoff に書く。人の判断が要る点は値を作らず _TODO_ のまま残す。minor と言い回しは変えない。「未作成」と書いた文書が今はあるかを確かめ、あれば参照と範囲の説明を今の中身に合わせる。人が決めるまで外せない
+        _TODO_ と _ASSUMPTION_ の印は残し、それだけが残る指摘は直さない。指摘の正本は execution/grade/results/ の対象文書の記録である。blocker
+        と major はすべて直し、minor は同じ箇所を直すときや誤りが明らかなときに直す。指摘は実装・schema・ほかの正本に照らしてから直す。誤った指摘は直さず、理由を result
+        に書く。決まりの意味（誰が何をしてよいか・必須か任意か・例外の範囲）を変えないと解けない指摘は直さず、「判断が要る指摘」として申し送る。分量を増やして解かず、同じ内容は 1 か所にまとめるか正本を参照する。ID・ファイル名・status・見出しの名前と、ほかの文書の本文は変えない。判断が要る指摘が残っても、ほかを直し終えたら完了として報告する。確かめは許されたコマンドだけで行い、流せなかった自作の確認は
+        validations に not_run で残さず、別の確かめ方に替えて結果を書く。型（rulebook・recipe・sample・template）が今回の題材に合わない・不足する・食い違うと気づいたら、型は変えずに、result
+        の「申し送り」に「型の気づき」として、文書の ID、箇所、何が困ったか、直し方の案を書く。無ければ「型の気づき: なし」と書く。"
   finalize-pass:
     - id: finalize
       name: 確定
@@ -398,13 +420,12 @@ owner_rules:
           reporter: sonnet-reporter
   - local_ids:
       - bac-init
-      - bac-agent-config-operation
-      - br-actor-assignment
     owner: BA
     phase_sets:
       - phase_set: draft-pass
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
@@ -418,6 +439,10 @@ owner_rules:
       - phase: fix2
         agent:
           executor: carbon-executor
+          reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: opus-executor
           reporter: sonnet-reporter
   - local_ids:
       - bac-register-lifecycle
@@ -475,7 +500,6 @@ owner_rules:
           reporter: sonnet-reporter
   - local_ids:
       - bac-routine
-      - br-agent-config-safety-boundary
     owner: BA
     phase_sets:
       - phase_set: draft-pass
@@ -498,12 +522,12 @@ owner_rules:
   - local_ids:
       - bac-multi-project
       - bes-derived-content-requested
-      - ccd-sharing
     owner: BA
     phase_sets:
       - phase_set: draft-pass
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
@@ -517,6 +541,32 @@ owner_rules:
       - phase: fix2
         agent:
           executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: opus-executor
+          reporter: sonnet-reporter
+  - local_ids:
+      - bac-agent-config-operation
+      - br-actor-assignment
+    owner: BA
+    phase_sets:
+      - phase_set: draft-pass
+      - phase_set: fix-pass
+      - phase_set: fix2-pass
+      - phase_set: finalize-pass
+    phase_overrides:
+      - phase: draft
+        agent:
+          executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix
+        agent:
+          executor: terra-executor
+          reporter: luna-reporter
+      - phase: fix2
+        agent:
+          executor: carbon-executor
           reporter: sonnet-reporter
   - local_ids:
       - bac-derived-content
@@ -559,6 +609,32 @@ owner_rules:
       - phase: fix2
         agent:
           executor: sonnet-executor
+          reporter: sonnet-reporter
+  - local_ids:
+      - br-agent-config-safety-boundary
+    owner: BA
+    phase_sets:
+      - phase_set: draft-pass
+      - phase_set: fix-pass
+      - phase_set: fix2-pass
+      - phase_set: fix3-pass
+      - phase_set: finalize-pass
+    phase_overrides:
+      - phase: draft
+        agent:
+          executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix
+        agent:
+          executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix2
+        agent:
+          executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: opus-executor
           reporter: sonnet-reporter
   - local_ids:
       - br-branch-integration-direction
@@ -620,6 +696,27 @@ owner_rules:
           executor: carbon-executor
           reporter: sonnet-reporter
   - local_ids:
+      - ccd-sharing
+    owner: BA
+    phase_sets:
+      - phase_set: draft-pass
+      - phase_set: fix-pass
+      - phase_set: fix2-pass
+      - phase_set: finalize-pass
+    phase_overrides:
+      - phase: draft
+        agent:
+          executor: terra-executor
+          reporter: luna-reporter
+      - phase: fix
+        agent:
+          executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix2
+        agent:
+          executor: sonnet-executor
+          reporter: sonnet-reporter
+  - local_ids:
       - imp-data
     owner: BA
     phase_sets:
@@ -658,6 +755,7 @@ owner_rules:
           reporter: luna-reporter
   - local_ids:
       - mip-index
+      - cop-specdojo-operations
     owner: PM
     phase_sets:
       - phase_set: draft-pass
@@ -674,20 +772,29 @@ owner_rules:
           reporter: sonnet-reporter
   - local_ids:
       - dmd-index
-      - otp-index
-      - dmd-slack-records
       - otp-hypercare
     owner: PM
     phase_sets:
       - phase_set: draft-pass
+      - phase_set: fix-pass
+      - phase_set: fix2-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: opus-executor
           reporter: sonnet-reporter
+      - phase: fix
+        agent:
+          executor: sol-executor
+          reporter: luna-reporter
+      - phase: fix2
+        agent:
+          executor: sol-executor
+          reporter: luna-reporter
   - local_ids:
       - mtp-index
+      - dmd-slack-records
     owner: PM
     phase_sets:
       - phase_set: draft-pass
@@ -707,22 +814,42 @@ owner_rules:
     owner: PM
     phase_sets:
       - phase_set: draft-pass
+      - phase_set: fix-pass
+      - phase_set: fix2-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
           executor: sol-executor
           reporter: luna-reporter
+      - phase: fix
+        agent:
+          executor: opus-executor
+          reporter: sonnet-reporter
+      - phase: fix2
+        agent:
+          executor: opus-executor
+          reporter: sonnet-reporter
   - local_ids:
-      - cop-specdojo-operations
+      - otp-index
     owner: PM
     phase_sets:
       - phase_set: draft-pass
+      - phase_set: fix-pass
+      - phase_set: fix2-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
         agent:
-          executor: carbon-executor
+          executor: opus-executor
+          reporter: sonnet-reporter
+      - phase: fix
+        agent:
+          executor: sol-executor
+          reporter: luna-reporter
+      - phase: fix2
+        agent:
+          executor: opus-executor
           reporter: sonnet-reporter
   - local_ids:
       - nfr-maintainability
@@ -800,6 +927,7 @@ owner_rules:
       - phase_set: draft-pass
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
@@ -813,6 +941,10 @@ owner_rules:
       - phase: fix2
         agent:
           executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: opus-executor
           reporter: sonnet-reporter
   - local_ids:
       - opd-monitoring
@@ -977,6 +1109,7 @@ owner_rules:
       - phase_set: draft-pass
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
@@ -990,6 +1123,10 @@ owner_rules:
       - phase: fix2
         agent:
           executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: opus-executor
           reporter: sonnet-reporter
   - local_ids:
       - sac-performance
@@ -1088,6 +1225,7 @@ owner_rules:
       - phase_set: draft-pass
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
@@ -1099,6 +1237,10 @@ owner_rules:
           executor: opus-executor
           reporter: sonnet-reporter
       - phase: fix2
+        agent:
+          executor: opus-executor
+          reporter: sonnet-reporter
+      - phase: fix3
         agent:
           executor: opus-executor
           reporter: sonnet-reporter
@@ -1146,6 +1288,7 @@ owner_rules:
       - phase_set: draft-pass
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
       - phase_set: finalize-pass
     phase_overrides:
       - phase: draft
@@ -1159,6 +1302,10 @@ owner_rules:
       - phase: fix2
         agent:
           executor: opus-executor
+          reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: sol-executor
           reporter: sonnet-reporter
   - local_ids:
       - cdsd-sharing
@@ -1181,6 +1328,7 @@ owner_rules:
     phase_sets:
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
     phase_overrides:
       - phase: fix
         agent:
@@ -1190,13 +1338,17 @@ owner_rules:
         agent:
           executor: carbon-executor
           reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: sol-executor
+          reporter: sonnet-reporter
   - local_ids:
       - bps-init-required
-      - bac-task-completion
     owner: BA
     phase_sets:
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
     phase_overrides:
       - phase: fix
         agent:
@@ -1205,6 +1357,10 @@ owner_rules:
       - phase: fix2
         agent:
           executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: opus-executor
           reporter: sonnet-reporter
   - local_ids:
       - nfr-security-safety
@@ -1226,6 +1382,7 @@ owner_rules:
     phase_sets:
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
     phase_overrides:
       - phase: fix
         agent:
@@ -1235,12 +1392,17 @@ owner_rules:
         agent:
           executor: sol-executor
           reporter: luna-reporter
+      - phase: fix3
+        agent:
+          executor: opus-executor
+          reporter: sonnet-reporter
   - local_ids:
       - sysd-critical-flows
     owner: ARC
     phase_sets:
       - phase_set: fix-pass
       - phase_set: fix2-pass
+      - phase_set: fix3-pass
     phase_overrides:
       - phase: fix
         agent:
@@ -1249,6 +1411,10 @@ owner_rules:
       - phase: fix2
         agent:
           executor: carbon-executor
+          reporter: sonnet-reporter
+      - phase: fix3
+        agent:
+          executor: opus-executor
           reporter: sonnet-reporter
   - local_ids:
       - sysd-execution-security
@@ -1274,6 +1440,21 @@ owner_rules:
       - phase: fix
         agent:
           executor: carbon-executor
+          reporter: sonnet-reporter
+  - local_ids:
+      - bac-task-completion
+    owner: BA
+    phase_sets:
+      - phase_set: fix-pass
+      - phase_set: fix2-pass
+    phase_overrides:
+      - phase: fix
+        agent:
+          executor: sonnet-executor
+          reporter: sonnet-reporter
+      - phase: fix2
+        agent:
+          executor: sonnet-executor
           reporter: sonnet-reporter
   - local_ids:
       - bdd-exec-event

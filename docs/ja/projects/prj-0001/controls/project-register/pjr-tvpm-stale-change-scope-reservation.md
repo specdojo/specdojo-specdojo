@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-tvpm-stale-change-scope-reservation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2027-01-01T05:07:56Z"
+  completed_at: "2027-01-01T13:32:23Z"
+  conclusion: 止めた run の予約を、何も残っていなければ外し、残っていれば実際の変更に絞るようにした
 ---
 
 # PJR-TVPM 途中で止めた run の変更範囲の予約が残り、同じ文書のタスクを待たせ続ける

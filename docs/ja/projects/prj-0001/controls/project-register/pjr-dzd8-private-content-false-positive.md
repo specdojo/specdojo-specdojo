@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-dzd8-private-content-false-positive
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   registered_at: "2027-01-01T03:52:21Z"
+  completed_at: "2027-01-01T11:15:19Z"
+  conclusion: 公開側にすでにある言葉の一致を引用とみなさないようにし、守りの強さは変えずに develop へ取り込んだ（0.24.0）
   derived_from:
     - prj-0001:PJR-15HW
 ---
@@ -86,6 +88,12 @@ CHANGELOG に書く事項:
 申し送り:
 
 - `cli:tests/src/exec/zz-measure.test.ts` は、計測用に作ったファイルを executor の権限では消せなかったため、公開側の照合の部品（`fragmentsInText`）の単体テストに書き換えた。内容は残してよいが、名前が合わないので、`private-repo-fragments.test.ts` などへの改名を勧める。
+
+確かめと取り込み（specdojo-orchestrator、2027-01-01）:
+
+- 差分を読み、完了条件を 1 つずつ照合した。断片 2 つ分以上の一致を調べる処理を外すと、対応するテストが落ちることを確かめた。
+- 計測用の名前で残っていたテストは `tests/src/shared/private-repo-fragments.test.ts` へ移した（`e40f24e7`）。
+- cli の `develop` へ取り込んだ（`8f054f93`）。検査の時間は実行者の計測で、測り直していない。
 
 ## 6. 関連ドキュメント
 

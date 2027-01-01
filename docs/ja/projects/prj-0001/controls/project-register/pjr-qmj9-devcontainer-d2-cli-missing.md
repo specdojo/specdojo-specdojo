@@ -25,6 +25,7 @@ specdojo:
 - D2 CLI が要ることは、文書編集ガイドと docs-site の README には書いてある。一方、リモート開発ガイドの文書サイトの説明は、Vite を差し替えた後に `specdojo-docs-site dev` を起動すれば閲覧できるとし、D2 CLI に触れていない。`doctor` も、D2 CLI が無いことを示さなかった。
 - 本家のリポジトリの `.devcontainer/install-d2.sh` は、版と SHA-256 を固定して D2 CLI を入れている。利用側も、同じ形の処理を `post-create.sh` に足して対応した。
 - 直し方の候補は、雛形の `post-create.sh` で D2 CLI を入れる、`doctor` で不足を示す、リモート開発ガイドに書く、D2 CLI が無いときは図だけを省いて警告にする、の 4 つ。どれを採るかは本家で決める。
+- 仕分け（2027-01-01、specdojo-orchestrator）: 優先度の案は high（今は medium）。理由: 作ったままの環境で文書サイトが起動せず、新しい利用者が最初につまずくため、次のパッチ 0.23.5 で直す
 
 ## 3. 影響範囲
 

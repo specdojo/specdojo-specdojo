@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: DEV
   registered_at: "2027-01-01T07:19:55Z"
@@ -53,7 +53,29 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+解決内容（`cli`）:
+
+- 引き継ぎ先の重なり: schedule の `exec resume` では、`--fallback-executor-by`・`--fallback-reporter-by` が元の担当と同じタスクだけ、引き継ぎなしで元の担当のまま再開する。使えない引き継ぎ先だったことを `[fallback] Ignoring requested ...` の 1 行で示す。`exec run` で同じ agent を明示したときは、今までどおりエラーで止まる。
+- 準備の段の停止: 再開のために解除した block を、上限と止まった段の記録ごと戻す。`--due` と `--task` のどちらでも、次の再開の対象になる。担当の指定の誤りのように例外を出さずに準備が失敗したときも、`doing` のまま残さない。
+- 別の者の `exec unblock`: 再開した run は、最後の記録の名前ではなく claim の持ち主として完了まで進む。`--take-over` の判定は変えていない。
+- 仕上げの前の担当の食い違い: 今の claim の持ち主の名前で block を記録し、再開のコマンドを理由に示す。pipeline のタスクは統合の段の記録を残すため、`exec resume --task` で agent を動かし直さずに統合から続けられる。
+
+確認結果:
+
+- 完了条件ごとのテストを `pipeline-e2e-resume-limit.integration.test.ts` と `pinned-rate-limit.test.ts` に足した。
+- テスト・型検査・lint は executor では流していない。親の検証（`cli:test-integration`・`cli:test-unit`・`cli:typecheck`・`cli:lint-ts`）の結果で確かめる。
+
+残る注意:
+
+- 準備の失敗の原因が直らない間は、定時の `exec resume --due` が毎回同じタスクを試して失敗する。上限の記録を残して再開できるようにしたためで、agent は起動しない。
+- この直しより前に上限の記録を失って `blocked` になったタスクは、自動では戻らない。
+
+CHANGELOG に書く事項（不具合修正）:
+
+- `exec resume` で `--fallback-executor-by`・`--fallback-reporter-by` が元の担当と同じタスクが混じると、そのタスクが再開できず、上限の記録も失う問題を直しました。そのタスクは案内を出し、引き継ぎなしで再開します。
+- `exec resume` が agent の起動前に止まったとき、上限と止まった段の記録を残し、もう一度再開できるようにしました。
+- claim の持ち主と違う人や agent が `exec unblock` した後の `exec resume` が、agent の作業の後で止まって統合されない問題を直しました。
+- agent の実行中に claim の持ち主が変わって統合の前に止まったとき、`doing` のまま残さず、block と再開の仕方を記録するようにしました。
 
 ## 6. 関連ドキュメント
 

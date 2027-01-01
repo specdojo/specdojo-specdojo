@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-sr6q-reflect-business-flow-decisions-1
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-01T13:12:33Z"
+  completed_at: "2027-01-01T13:28:04Z"
+  conclusion: 7 つの決定を文書へ反映し、PJR-41G1 の残課題 4 件も直した。見直しは Fable で行う
   derived_from:
     - PJR-AE64
 ---

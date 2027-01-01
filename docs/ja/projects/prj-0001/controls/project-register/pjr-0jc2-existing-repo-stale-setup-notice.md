@@ -26,6 +26,7 @@ specdojo:
 - 同じ原因の例がもう 1 つある。今の雛形の `orch:opus` などには `--settings .specdojo/claude/settings.orchestrator.json` が付くが、利用側の古い script には無く、これも知らされなかった。
 - Linux で Windows の Git の設定を再現して確かめた結果で、Windows の実機では確かめていない。
 - 直し方の候補は、`doctor` で不足と古い形を知らせる、`update --files-only` の比較に `.gitattributes` と `orch:*` を含める、移行のお知らせを出す、の 3 つ。利用者が手直しした script を上書きしないことが要る。どれを採るかは本家で決める。
+- 仕分け（2027-01-01、specdojo-orchestrator）: 優先度の案は medium（今は medium）。理由: 前から使っているリポジトリが不足に気づけないため、doctor で知らせる（0.23.5）
 
 ## 3. 影響範囲
 

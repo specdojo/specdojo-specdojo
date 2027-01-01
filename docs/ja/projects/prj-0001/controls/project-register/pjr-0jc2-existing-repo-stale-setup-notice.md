@@ -63,4 +63,4 @@ _TODO_: 解決内容、確認結果、再発防止策を記載する。未解決
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-qmj9-devcontainer-d2-cli-missing]]: 同じ版で doctor に点検を足した項目

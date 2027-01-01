@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2027-01-01T10:24:31Z"
+  completed_at: "2027-01-01T11:39:16Z"
+  conclusion: 11 点ともお勧めどおりに決めた。管理用リポジトリの持ち方だけは PJR-2BA6 で決める
   derived_from:
     - PJR-1HKX
 ---

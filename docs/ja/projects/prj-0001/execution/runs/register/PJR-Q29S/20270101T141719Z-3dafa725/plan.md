@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2027-01-01T14:35:46.300Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の統合テストで、`tests/src/register/sync-branches.integration.test.ts` の「passes register branch-check with an unrelated external project missing」だけが落ちた。原因は、起票の後に足した案内の 1 行（agent で実行するための設定が無い）が標準エラーに出て、警告の中身の比較に混ざること。案内の動きは正しいので実装は変えない。テストの側で、準備に名簿と実行の設定を置くか、この案内を明示して比べるように直し、比べる厳しさは緩めない。同じ理由で落ちうるほかのテスト（`register add` の標準エラーを比べるもの）も探して確かめる。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

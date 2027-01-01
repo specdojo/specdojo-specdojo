@@ -59,4 +59,5 @@ CHANGELOG に書く事項: タスクの作業場所の用意から dashboard の
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-1hkx-full-docs|PJR-1HKX]]: 遅さを見つけた作業
+- 仕様: [[specdojo:exec-worktree-guide]] の作業場所を用意する手順

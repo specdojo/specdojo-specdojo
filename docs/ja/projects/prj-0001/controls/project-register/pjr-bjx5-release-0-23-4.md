@@ -43,7 +43,26 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- 0.23.4 を 2026-12-31 に `main` へ取り込み（`ce0e27a4`）、タグ `v0.23.4` から npm へ公開した。
+- 版は、`specdojo` が 0.23.4、`@specdojo/docs-site` が 0.13.3、`@specdojo/docs-lint` が 0.10.2。docs-site と docs-lint は変えていない。
+
+確かめたこと（2027-01-01）:
+
+- GitHub の `ci`・CodeQL・Security audit・Onboarding と、npm の公開・文書サイトの公開の workflow が成功した。
+- 公開した 0.23.4 を空のリポジトリへ導入し、`init` が成功した。
+- 0.23.3 で `init` したリポジトリを 0.23.4 に上げ、`update --files-only` が「見直しの要る配布ファイルは無い」と示し、`doctor` が終了コード 0 で終わった。どちらも provider は claude だけで試した。
+
+更新の修正要否の判断:
+
+- プロジェクトのデータの移行と、配布した雛形・skill の取り込みは要らない。
+- 手での対応が要る場合は 3 つで、変更履歴の「移行の注意」に書いた（Copilot を選んで作った Dev Container、`init --exec` で後から足した provider、名簿の `effort`）。
+
+残課題:
+
+- `main` の `develop` への取り込みは 9 ファイルが衝突する。0.23.5 の公開の後に一度で取り込む。それまで、この項目は閉じない。
+- Copilot の実機での確かめは PJR-AJMP で続ける。
 
 ## 6. 関連ドキュメント
 

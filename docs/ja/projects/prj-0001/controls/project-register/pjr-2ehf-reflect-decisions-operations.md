@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-2ehf-reflect-decisions-operations
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: PM
   registered_at: "2027-01-01T11:35:59Z"
+  completed_at: "2027-01-01T12:10:19Z"
+  conclusion: 決定 1〜4 と 11 を運用・非機能・システム受入条件の文書へ反映し、利用枠の自動再開を実装に合わせた。決まっていない点の印は残した
   derived_from:
     - PJR-Q4KD
 ---

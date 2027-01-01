@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-086n-fix-fable-findings-business-flow-2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-01T14:08:26Z"
+  completed_at: "2027-01-01T14:34:42Z"
+  conclusion: 14 文書の指摘 18 件をすべて直した。承認済みの bac-task-completion の 3 点は indie の確認に回す
   derived_from:
     - PJR-BDBK
 ---
@@ -89,6 +91,12 @@ PJR-BDBK の指摘 F-01〜F-18 を直す。人が決めること（J-01〜J-08�
 - `bac-task-completion` は承認済みの文書なので、上の 3 点を人が確かめる。
 - 判定の無いレビューの扱いは PJR-R9C2 に任せ、文書を変えていない。
 - 対象の文書の `status` は変えていない。
+
+### 5.4. 確かめと取り込み（specdojo-orchestrator、2027-01-01）
+
+- F-01〜F-18 の結果の表を読み、F-02・F-03・F-05 は `src/exec/review-completion.ts`・`src/review/grade.ts`・`src/exec/run/job.ts` で合うことを見た。`status` の変更は差分に無い。
+- 変更は cli の `develop` に入っている（GitHub へは未送信）。
+- 承認済みの `bac-task-completion` に入れた 3 点と、2 つの仮説は、Fable の見直しと indie の確認に回す。
 
 ## 6. 関連ドキュメント
 

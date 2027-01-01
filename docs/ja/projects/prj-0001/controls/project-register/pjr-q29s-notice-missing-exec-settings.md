@@ -10,7 +10,7 @@ specdojo:
   item_status: waiting
   priority: medium
   registered_at: "2026-12-31T14:21:49Z"
-  block_reason: "parent validation failed: cli:test-integration"
+  block_reason: executor rate limit reached
 ---
 
 # PJR-Q29S agent の実行の設定が無いことに、todo を起票しても気づけない

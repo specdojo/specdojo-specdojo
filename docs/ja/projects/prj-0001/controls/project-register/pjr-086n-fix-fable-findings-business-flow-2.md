@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-086n-fix-fable-findings-business-flow-2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-01T14:08:26Z"
+  completed_at: "2027-01-01T14:34:42Z"
+  conclusion: 14 文書の指摘 18 件をすべて直した。承認済みの bac-task-completion の 3 点は indie の確認に回す
   derived_from:
     - PJR-BDBK
 ---

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -39,14 +39,23 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業               | 担当 | 状態 | メモ |
-| --- | ------------------ | ---- | ---- | ---- |
-| 1   | 表示とテストを足す | DEV  | open | -    |
+| No  | 作業               | 担当 | 状態 | メモ                                       |
+| --- | ------------------ | ---- | ---- | ------------------------------------------ |
+| 1   | 表示とテストを足す | DEV  | done | 足したテストの実行は親の検証（結合テスト） |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 名簿に通常の executor か reporter がいない provider について、足りない定義、難しさごとの割り当て（`routing`）から外したこと、直し方を標準出力に示すようにした。処理は止めない（`cli:src/init/exec-settings.ts`）。
+- 実行の設定がすでにあるときは「外した」ではなく「足していない。すでにある割り当ては変えていない」と示す。同じ処理を使う `config scaffold --provider` でも出る（このコマンドの出力は今までどおり英語）。
+- 最初に選んだ provider が当たるときは、続けて、次の手順に agent で実行する案内を出さない理由を示す（`cli:src/init/init.ts`）。
+- 文は日本語と英語を用意し、`output_locale` に従う。書き出すファイルの中身を決める処理は変えていない。
+- 結合テストを 4 件足した（複数の provider の 1 つが足りない、後から足す・日本語、最初の provider が足りない、定義がそろっている）。`CHANGELOG.md` の `[Unreleased]` に書いた。
+- `init` を通しで動かす 2 件のテストは、`outputLocale: "en"` を明示した。`--yes` では端末の言語によらず既定の日本語で出るため、英語の文の確認が落ちていた。
+- 仕様（`bps-init-optional` の `E-01`、`bac-init` の `C-17`）にはこの動きがすでに書かれていたため、変えていない。
+- 直し方には、名簿を足した後に `routing` へ書くことまで含めた。選択済みの provider では、`init` を流し直しても `routing` は補われないためである。
+- 残課題: なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-ae64-business-flow-decisions-1|PJR-AE64 業務の流れの文書を確定するための 7 つの判断]] の No.2
+- 仕様: [[bps-init-optional]]、[[bac-init]]

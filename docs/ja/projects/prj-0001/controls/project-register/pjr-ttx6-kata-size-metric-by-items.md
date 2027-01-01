@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-ttx6-kata-size-metric-by-items
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2027-01-01T10:12:23Z"
+  completed_at: "2027-01-01T17:06:36Z"
+  conclusion: 採点の大きさの上限を項目の数で補正し、業務の章を運用の章と数えないようにした。採点し直した 3 文書で、大きさの重い指摘は無くなった
   derived_from:
     - PJR-1HKX
 ---

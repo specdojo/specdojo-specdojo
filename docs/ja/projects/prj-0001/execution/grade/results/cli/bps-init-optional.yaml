@@ -5,10 +5,10 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bps-
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 85
-graded_at: "2027-01-01T00:07:15.040Z"
-graded_by: opus-review-executor
-content_hash: 1b580eb51c74638a8c80f68da8914f34679a172fc9a43b61408228de7d3c39ed
+score: 91
+graded_at: "2027-01-01T07:52:52.211Z"
+graded_by: sol-review-executor
+content_hash: a04ab0fae227247bb73e54e76bccbbfb8b842f8f5340d087cf77e34bd380bc37
 source_hashes:
   catalog-entry: c7f336c700867842e8e25a8e5dbaa8b256b4b1e36c29faf442a96c1618bea90c
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -17,7 +17,7 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 87583d8df969c6da8480e28882fbda435b100917d2c4f2c516ea09981607c071
-  schedule: a12bb66eae8bb9801963c2b16876c6ab57c9e643f498615bc505fdbcb3dc06ac
+  schedule: c1681fcd288e47bd495f3d6838cdf03629520b1b9ed522c8dccecd1c0e49e2b2
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
@@ -29,7 +29,7 @@ categories:
   business:
     score: 83
   consistency:
-    score: 63
+    score: 88
   architecture:
     score: 100
   usability:
@@ -37,7 +37,7 @@ categories:
   implementation:
     score: 63
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -67,14 +67,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -91,14 +91,14 @@ viewpoints:
     level: 2
     score: 50
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -122,53 +122,32 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 4
-  minor: 8
+  major: 3
+  minor: 5
   note: 1
 findings:
   - id: F001
     severity: major
     rule: vp-ba-requirements-completeness
-    line: 37
-    anchor: >-
-      | agent への委譲の要否 | 実施者                 | agent 名簿と実行既定値を作るかを決める                                         |
-      条件付き。委譲する場合は provider が 1 つ以上 | 稼働構成                 |
-    quote: agent 名簿と実行既定値を作るかを決める
+    line: 30
+    anchor: "- agent に委譲する場合、選んだ各 provider について、配布原本に通常の executor と reporter の定義がある。ない場合は `E-01` とする。"
+    quote: 配布原本に通常の executor と reporter の定義がある。
     message: >-
-      入力は agent への委譲の要否で agent
-      名簿と実行既定値を作るかを決めるとするが、現行の初期化は新しいリポジトリでは委譲の指定がなくても両方を作る（指定が効くのは設定が既にあるリポジトリだけ）ため、入力の条件と必須性を現行の挙動に合わせる必要がある。
+      前提条件は通常の executor・reporter の定義がなければ E-01 で停止する扱いだが、現行の src/init/exec-settings.ts は組を作れない provider
+      の割り当てを省いて継続するため、実際に生じる「割り当てなし」の成果と後続処理が定義されていない。現行の経路を記述するか、停止を未実装の要求として明示する必要がある。
     message_ja: >-
-      入力は agent への委譲の要否で agent
-      名簿と実行既定値を作るかを決めるとするが、現行の初期化は新しいリポジトリでは委譲の指定がなくても両方を作る（指定が効くのは設定が既にあるリポジトリだけ）ため、入力の条件と必須性を現行の挙動に合わせる必要がある。
+      前提条件は通常の executor・reporter の定義がなければ E-01 で停止する扱いだが、現行の src/init/exec-settings.ts は組を作れない provider
+      の割り当てを省いて継続するため、実際に生じる「割り当てなし」の成果と後続処理が定義されていない。現行の経路を記述するか、停止を未実装の要求として明示する必要がある。
     cause:
       type: document
   - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 49
-    anchor: >-
-      | `S-03`      | `P-01-03`     | ARC  | provider の組                    | 選んだ各 provider の agent 定義・権限設定・skill
-      と起動入口を置く。なしを選んだ場合は置かず、起動入口も案内しない                               | 選んだ provider ごとに雛形が揃い、起動入口の script が
-      `package.json` にある、またはなしの選択が反映された                                                     | `E-02`、`E-05`         |
-    quote: 選んだ各 provider の agent 定義・権限設定・skill と起動入口を置く
-    message: >-
-      突き合わせ先の specdojo:command-reference-setup の「init」は agent の定義・権限の設定・skill・agent 名簿・実行既定値を全 provider
-      の分置き、起動スクリプトと仕事の割り当てだけを選んだ provider に限る（`—provider none` でも定義と名簿は置く）とするが、本書の S-03・S-04・出力・受入観点は選んだ provider
-      の分だけを置き、なしなら置かないとするため、現行の配置範囲に合わせて直す必要がある。
-    message_ja: >-
-      突き合わせ先の specdojo:command-reference-setup の「init」は agent の定義・権限の設定・skill・agent 名簿・実行既定値を全 provider
-      の分置き、起動スクリプトと仕事の割り当てだけを選んだ provider に限る（`—provider none` でも定義と名簿は置く）とするが、本書の S-03・S-04・出力・受入観点は選んだ provider
-      の分だけを置き、なしなら置かないとするため、現行の配置範囲に合わせて直す必要がある。
-    cause:
-      type: document
-  - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 48
+    line: 50
     anchor: >-
       | `S-02`      | `P-01-02`     | ARC  | 条件の組、既存の構成             |
-      事前確認を選んだ場合だけ、書き込まずに作成予定とスキップ予定を示す                                                                              |
-      事前確認だけなら終了し、書き込むときは必須プロセスの `S-02` から再実施する。事前確認なしなら必須プロセスの `S-03`・`S-04` の Kata 参照を経て本書 `S-03` へ進む |
+      事前確認を選んだ場合だけ、書き込まずに作成予定とスキップ予定を示す                                                                                                                                                                                                                                                                                                                                            
+      | 事前確認だけなら終了し、書き込むときは必須プロセスの `S-02` から再実施する。事前確認なしなら必須プロセスの `S-03`・`S-04` の Kata 参照を経て本書 `S-03` へ進む |
       -                      |
     quote: 事前確認を選んだ場合だけ、書き込まずに作成予定とスキップ予定を示す
     message: >-
@@ -179,7 +158,7 @@ findings:
       の行は事前確認で終える経路に触れており、CDFD 内でも表記が割れている）、扱う範囲を CDFD とそろえる必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 8
@@ -188,7 +167,7 @@ findings:
       構成配置（`P-01-03`）とカタログ雛形配置（`P-01-04`）と、それに伴う導入条件確定（`P-01-01`）・事前確認（`P-01-02`）・初期構成確認（`P-01-05`）の条件付きの部分。領域の境界は
       [[cdfd-overview|概念データフロー図（全体概要）]]、個別プロセスは [[cdfd-project-config|概念データフロー図（プロセスグループ別）: プロジェクト構成の構築・管理]]
       の「プロジェクト初期セットアップ（P-01）」を正本とする。
-    quote: カタログ雛形配置（`P-01-04`）と、それに伴う導入条件確定
+    quote: カタログ雛形配置（`P-01-04`）
     message: >-
       突き合わせ先の成果物カタログ dct-business-model-bps.yaml は bps-init-optional の overview を「（P-01-01〜03）」とするが、本書は P-01-04
       のカタログ雛形配置と P-01-05 も扱うため、対象プロセスの範囲をそろえる必要がある。
@@ -197,165 +176,120 @@ findings:
       のカタログ雛形配置と P-01-05 も扱うため、対象プロセスの範囲をそろえる必要がある。
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: note
     rule: vp-arc-cross-document-consistency
     line: 13
     anchor: >-
       - 対象外: 全経路に共通するプロジェクト登録・人間名簿の作成と Kata の参照は必須プロセス、成果物カタログの中身の整備は `P-03`、初期化後の構成の変更と Kata の eject・版の更新は `P-12`
       に委ねる。開発環境そのもの（Dev Container・tmux・Git hook・main 保護・CI・Slidev の構成）の配置と後からの追加は、同 CDFD の適用範囲に従い本書では扱わない。
-    quote: 同 CDFD の適用範囲に従い本書では扱わない
+    quote: 開発環境そのもの（Dev Container・tmux・Git hook・main 保護・CI・Slidev の構成）
     message: 突き合わせ先の sf-index は開発環境配置の境界が本書の `U-04` の制限を受けるとするが、本書には `U-04` も未決事項の章もないため、sf-index 側の参照か本書の対象外の記述をそろえるとよい。
     message_ja: 突き合わせ先の sf-index は開発環境配置の境界が本書の `U-04` の制限を受けるとするが、本書には `U-04` も未決事項の章もないため、sf-index 側の参照か本書の対象外の記述をそろえるとよい。
     cause:
       type: document
-  - id: F006
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 50
-    anchor: >-
-      | `S-04`      | `P-01-03`     | ARC  | 委譲の要否、provider の組        | 委譲する場合、選んだ provider の分だけ agent
-      名簿と実行既定値を作る。難易度ごとの割当てと切替先を provider 順に決め、親の検査は実在分だけ入れる | 難易度ごとに executor と reporter
-      が割り当たり、最初の割当てで実行する案内を受けた                                                                             |
-      `E-01`、`E-02`         |
-    quote: 選んだ provider の分だけ agent 名簿と実行既定値を作る
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 56
+    anchor: "`S-03`〜`S-05` は選んだ条件と全 provider 配置に当たる分だけ行い、当たらない行は飛ばす。provider 配置は必須プロセスの `S-04` と二重に行わない。"
+    quote: "`S-03`〜`S-05` は選んだ条件と全 provider 配置に当たる分だけ行い"
     message: >-
-      S-04 は委譲する場合に選んだ provider の分だけ agent 名簿と実行既定値を作るとするが、現行の実装は新しいリポジトリでは全 provider の agent
-      と起動の設定を書き、割り当てと自動選択の対象だけを選んだ provider に限るため、作る範囲と選択で限る範囲を分けて書く必要がある。
+      S-01 が実施・省略する配置を定め、S-03〜S-05 の各行も実施条件を示しているため、この段落の最初の文は同じ判断の再説明になっている。最初の文を削り、必須プロセスの S-04
+      と二重に配置しないという固有の制約だけを残せる。
     message_ja: >-
-      S-04 は委譲する場合に選んだ provider の分だけ agent 名簿と実行既定値を作るとするが、現行の実装は新しいリポジトリでは全 provider の agent
-      と起動の設定を書き、割り当てと自動選択の対象だけを選んだ provider に限るため、作る範囲と選択で限る範囲を分けて書く必要がある。
+      S-01 が実施・省略する配置を定め、S-03〜S-05 の各行も実施条件を示しているため、この段落の最初の文は同じ判断の再説明になっている。最初の文を削り、必須プロセスの S-04
+      と二重に配置しないという固有の制約だけを残せる。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 78
-    anchor: >-
-      | `E-05`  | `S-03`         | 既存の `package.json` に、provider の起動入口が要る script
-      が既にある、または不足している                                   | 停止しない                           | ARC  | 同名の script
-      は変えずにスキップを示し、不足分だけ足す。`package.json` がなければ作らずスキップを示す | `S-06` で既存の値と導入条件の差を判断する                                    
-      |
-    quote: 同名の script は変えずにスキップを示し、不足分だけ足す
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 初期セットアップ・条件付きプロセス"
     message: >-
-      E-05 は script が既にあるか不足する場合と `package.json` がない場合だけを扱い、`package.json` を解析できない・書き込めない場合（実装は起動入口を足さずに失敗を示して後続を続ける）に
-      S-03 の完了条件を満たせないときの成果と再開条件がないため、この場合の扱いを追加する必要がある。
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（6,573 字、sample は 4,337 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      E-05 は script が既にあるか不足する場合と `package.json` がない場合だけを扱い、`package.json` を解析できない・書き込めない場合（実装は起動入口を足さずに失敗を示して後続を続ける）に
-      S-03 の完了条件を満たせないときの成果と再開条件がないため、この場合の扱いを追加する必要がある。
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（6,573 字、sample は 4,337 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F007
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 76
+    anchor: >-
+      | `E-01`  | `S-04`         | 選んだ provider の配布原本に通常の executor か reporter
+      の定義がない                                                            | 委譲の構成以降と `S-06` への合流     | ARC  |
+      理由を示して停止する。共通構成と配置済みの provider
+      雛形は残る                                                                                                                                       
+      | 原本の不足を除き、「前提条件」の再実施条件に従う                                                              |
+    quote: 選んだ provider の配布原本に通常の executor か reporter の定義がない
+    message: >-
+      E-01 は通常の executor または reporter の定義不足で S-04 以降を停止するとするが、現行の src/init/exec-settings.ts では agentPair
+      が成立しなければ割り当てと実行案内を省いて継続する。定義不足時の処理を現行挙動に合わせるか、停止処理を追加すべき未実装の仕様として区別しないと、実装・変更作業の完了条件を誤る。
+    message_ja: >-
+      E-01 は通常の executor または reporter の定義不足で S-04 以降を停止するとするが、現行の src/init/exec-settings.ts では agentPair
+      が成立しなければ割り当てと実行案内を省いて継続する。定義不足時の処理を現行挙動に合わせるか、停止処理を追加すべき未実装の仕様として区別しないと、実装・変更作業の完了条件を誤る。
     cause:
       type: document
   - id: F008
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 75
+    rule: vp-dev-change-impact
+    line: 58
     anchor: >-
-      | `E-02`  | `S-03`〜`S-05` | ファイルごと配る構成（agent 定義・権限設定・skill、agent 名簿・実行既定値、カタログの雛形）の配置先に同じファイルが既にある |
-      そのファイルの配置だけ               | ARC  | 上書きせず、スキップしたことを示す。`package.json` はこの対象に含めず `E-05` で扱う                   |
-      `S-06` で既存の内容と導入条件の差を判断する                                   |
-    quote: agent 名簿・実行既定値、カタログの雛形）の配置先に同じファイルが既にある
+      途中停止後の再実施は「前提条件」の再実施条件に従う。初期化は稼働構成から条件を復元せず今回の入力から配置先を計算し（`src/init/init.ts`）、既存ファイルを上書きしないため、未配置分の補完と既存ファイルの修復を区別する。稼働構成は
+      provider の配置より先に書くため、再実施が全 provider 配置に当たらなければ、未選択の provider の定義と、委譲を指定しない場合の名簿・実行既定値は補わない。要る場合は `P-12` で扱う。
+    quote: 初期化は稼働構成から条件を復元せず今回の入力から配置先を計算し
     message: >-
-      E-02 は既存の agent 名簿・実行既定値を上書きせずスキップするとだけ定めるが、現行の実装（`src/init/exec-settings.ts`）は委譲を指定すると既存の2ファイルに選んだ provider
-      の不足分を追記するため、この2ファイルを丸ごとスキップする対象から分け、既存の値を保って不足分だけ足す扱いを書く必要がある。
+      再実施時の配置先を今回の入力から計算すると説明しているが、src/init/init.ts の scaffoldCatalog は既存の catalog_path
+      を使い、src/shared/exec-settings-files.ts も既存の agent_members_path・run.exec_defaults を使う。今回指定する
+      provider・委譲・規模などの導入条件と、稼働構成から引き継ぐ配置先を分けて説明する必要がある。
     message_ja: >-
-      E-02 は既存の agent 名簿・実行既定値を上書きせずスキップするとだけ定めるが、現行の実装（`src/init/exec-settings.ts`）は委譲を指定すると既存の2ファイルに選んだ provider
-      の不足分を追記するため、この2ファイルを丸ごとスキップする対象から分け、既存の値を保って不足分だけ足す扱いを書く必要がある。
+      再実施時の配置先を今回の入力から計算すると説明しているが、src/init/init.ts の scaffoldCatalog は既存の catalog_path
+      を使い、src/shared/exec-settings-files.ts も既存の agent_members_path・run.exec_defaults を使う。今回指定する
+      provider・委譲・規模などの導入条件と、稼働構成から引き継ぐ配置先を分けて説明する必要がある。
     cause:
       type: document
   - id: F009
-    severity: minor
-    rule: vp-dev-change-impact
-    line: 56
-    anchor: 途中停止後の再実施は3章に従う。初期化は稼働構成から条件を復元せず今回の入力から配置先を計算し（`src/commands/init.ts`）、既存ファイルを上書きしないため、未配置分の補完と既存ファイルの修復を区別する。
-    quote: 今回の入力から配置先を計算し（`src/commands/init.ts`）
-    message: >-
-      配置先を計算する根拠として示す `src/commands/init.ts` は現在コマンド登録だけで処理は `src/init/init.ts`
-      にあり、変更時の影響先を誤るため、参照パス（1.1節の照合対象の記述を含む）を現状に合わせる必要がある。
-    message_ja: >-
-      配置先を計算する根拠として示す `src/commands/init.ts` は現在コマンド登録だけで処理は `src/init/init.ts`
-      にあり、変更時の影響先を誤るため、参照パス（1.1節の照合対象の記述を含む）を現状に合わせる必要がある。
-    cause:
-      type: document
-  - id: F010
     severity: major
     rule: vp-qe-done-criteria
-    line: 62
+    line: 76
     anchor: >-
-      | provider ごとの雛形と起動入口 | 全参加者、AI Agent     | 今回の新規配置は選んだ provider の不足分だけ。未選択を含む既存雛形は `E-02` で保ち、起動入口は `E-05` で不足の
-      script だけ足す。なしなら新規配置と起動案内がない | 稼働構成                 | provider ありならオーケストレーターの起動 |
-    quote: 今回の新規配置は選んだ provider の不足分だけ
+      | `E-01`  | `S-04`         | 選んだ provider の配布原本に通常の executor か reporter
+      の定義がない                                                            | 委譲の構成以降と `S-06` への合流     | ARC  |
+      理由を示して停止する。共通構成と配置済みの provider
+      雛形は残る                                                                                                                                       
+      | 原本の不足を除き、「前提条件」の再実施条件に従う                                                              |
+    quote: 委譲の構成以降と `S-06` への合流
     message: >-
-      出力の確定条件は新規配置が選んだ provider の不足分だけで、なしなら新規配置がないとするが、現行の挙動では新しいリポジトリに全 provider
-      の雛形を置くため、完了条件の「出力が正確に記述されていること」と「実装設計の基礎として参照できること」を満たさない。
+      現行実装は executor・reporter の組を作れない場合に割り当てを省いて継続するため、本行の停止・再開経路は現在の処理と出力を正確に表していない。DC-001 の業務記述の正確性、および DC-003・DC-005
+      の設計入力としての前提を満たすには、定義不足時の成果と後続処理を修正する必要がある。
     message_ja: >-
-      出力の確定条件は新規配置が選んだ provider の不足分だけで、なしなら新規配置がないとするが、現行の挙動では新しいリポジトリに全 provider
-      の雛形を置くため、完了条件の「出力が正確に記述されていること」と「実装設計の基礎として参照できること」を満たさない。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 91
-    anchor: >-
-      | カタログと登録簿 | カタログを作る場合と、作らず登録簿もなしにする場合を比べる |
-      作る場合は選択した不足分を配置し、カタログの場所が揃う。作らない場合は後から整える案内が示される                                                       |
-      稼働構成、作成・スキップと後から整える案内の出力、カタログ |
-    quote: カタログを作る場合と、作らず登録簿もなしにする場合を比べる
-    message: 受入行「カタログと登録簿」は登録簿なしを入力条件に含めるが、期待する業務成果と記録は登録簿に触れておらず、この条件の合否を判定できないため、登録簿の条件を外して必須プロセスの受入行「条件付き経路」に委ねるか、期待結果を加える必要がある。
-    message_ja: 受入行「カタログと登録簿」は登録簿なしを入力条件に含めるが、期待する業務成果と記録は登録簿に触れておらず、この条件の合否を判定できないため、登録簿の条件を外して必須プロセスの受入行「条件付き経路」に委ねるか、期待結果を加える必要がある。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 56
-    anchor: 途中停止後の再実施は3章に従う。初期化は稼働構成から条件を復元せず今回の入力から配置先を計算し（`src/commands/init.ts`）、既存ファイルを上書きしないため、未配置分の補完と既存ファイルの修復を区別する。
-    quote: 途中停止後の再実施は3章に従う
-    message: >-
-      再実施の条件を「3章に従う」と章番号だけで参照しており（E-01・E-03 の再開条件も同じ）、章参照を章タイトルで書くとする Markdown
-      記述ルールに反し章番号の変更で参照が壊れるため、「前提条件」と章タイトルで示す必要がある。
-    message_ja: >-
-      再実施の条件を「3章に従う」と章番号だけで参照しており（E-01・E-03 の再開条件も同じ）、章参照を章タイトルで書くとする Markdown
-      記述ルールに反し章番号の変更で参照が壊れるため、「前提条件」と章タイトルで示す必要がある。
-    cause:
-      type: document
-  - id: F013
-    severity: minor
-    rule: vp-ux-readability
-    line: 50
-    anchor: >-
-      | `S-04`      | `P-01-03`     | ARC  | 委譲の要否、provider の組        | 委譲する場合、選んだ provider の分だけ agent
-      名簿と実行既定値を作る。難易度ごとの割当てと切替先を provider 順に決め、親の検査は実在分だけ入れる | 難易度ごとに executor と reporter
-      が割り当たり、最初の割当てで実行する案内を受けた                                                                             |
-      `E-01`、`E-02`         |
-    quote: 難易度ごとの割当てと切替先を provider 順に決め、親の検査は実在分だけ入れる
-    message: >-
-      S-04 の「切替先」「親の検査は実在分だけ入れる」は本書・必須プロセスのどちらにも定義がなく、63行の出力の確定条件と86行の受入でも何の存在で判定するかが読み取れない。業務上の意味（例: 割当てが使えないときの代わりの
-      agent、親の実行者が追加で行う検査のうち実在するものだけ）を一言補うか、正本への参照を示す必要がある。
-    message_ja: >-
-      S-04 の「切替先」「親の検査は実在分だけ入れる」は本書・必須プロセスのどちらにも定義がなく、63行の出力の確定条件と86行の受入でも何の存在で判定するかが読み取れない。業務上の意味（例: 割当てが使えないときの代わりの
-      agent、親の実行者が追加で行う検査のうち実在するものだけ）を一言補うか、正本への参照を示す必要がある。
+      現行実装は executor・reporter の組を作れない場合に割り当てを省いて継続するため、本行の停止・再開経路は現在の処理と出力を正確に表していない。DC-001 の業務記述の正確性、および DC-003・DC-005
+      の設計入力としての前提を満たすには、定義不足時の成果と後続処理を修正する必要がある。
     cause:
       type: document
 previous_findings:
-  shown: 16
-  restated: 10
+  shown: 13
+  restated: 3
   dropped: 0
 done_criteria:
-  satisfied: 3
+  satisfied: 2
   total: 5
   unsatisfied:
     DC-001:
       - BA
+    DC-003:
+      - ARC
     DC-005:
       - DEV
   detail_ref: bps-init-optional-grade-criteria
 size_metrics:
-  characters: 5554
+  characters: 6573
   sample: specdojo:bps-sample
   sample_characters: 4337
-  sample_ratio: 1.28
-  previous_characters: 5714
-  growth_ratio: 0.97
+  sample_ratio: 1.52
+  previous_characters: 5554
+  growth_ratio: 1.18
   operations_characters: 0
   operations_ratio: 0

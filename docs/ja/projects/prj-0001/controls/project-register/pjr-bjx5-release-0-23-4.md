@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-bjx5-release-0-23-4
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2026-12-31T13:33:03Z"
+  completed_at: "2027-01-01T09:53:55Z"
+  conclusion: 0.23.4 を公開し、確かめと develop への取り込みを終えた
 ---
 
 # PJR-BJX5 v0.23.4 を公開できる状態にし、公開の後を確かめる

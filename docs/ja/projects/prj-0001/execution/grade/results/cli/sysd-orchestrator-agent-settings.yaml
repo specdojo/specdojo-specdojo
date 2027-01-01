@@ -4,11 +4,11 @@ document: sysd-orchestrator-agent-settings
 path: ../specdojo-cli/docs/ja/product/040-system-design/sysd-orchestrator-agent-settings.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 87
-graded_at: "2026-12-31T16:59:39.954Z"
-graded_by: sol-review-executor
-content_hash: a243651cfe22cf2b306ca54e84edd5d83a5734032047de96941b8e584304a6cb
+verdict: pass
+score: 92
+graded_at: "2027-01-01T00:12:02.680Z"
+graded_by: opus-review-executor
+content_hash: b14e4584ab7e314eee359913dd4756375a42762fa2556c409d94ab166f1e97a5
 source_hashes:
   catalog-entry: 0b2bb9de403e71d839ae0c4e92022d0dd078dc8bb24e52518333df0d5ce3da1c
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -17,15 +17,15 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: c65484818210449a62285aa5f9ea88e5fdeb635797eaba3a6f0626875e79e600
-  schedule: 8a3411380923a0452c577818f67037a3a87f68aa5651a93a271d04683623293b
+  schedule: a12bb66eae8bb9801963c2b16876c6ab57c9e643f498615bc505fdbcb3dc06ac
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
-    score: 92
+    score: 100
   business:
     score: 100
   consistency:
@@ -33,11 +33,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 75
-  implementation:
-    score: 75
-  quality:
     score: 88
+  implementation:
+    score: 88
+  quality:
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -52,8 +52,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -73,8 +73,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -82,11 +82,11 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-done-criteria:
     level: 4
     score: 100
@@ -100,8 +100,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-user-flow:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -109,8 +109,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -122,252 +122,182 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 15
+  major: 0
+  minor: 9
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-pm-dependency-risk
-    line: 81
-    anchor: >-
-      - **OpenCode**: `permission.bash` を許可リスト方式とし、読み取り系 `specdojo`（`--help` / `project list` / `exec status` / `where
-      exec` / `exec validate` / `* --help` / `* --dry-run`）は `allow`、その他の `specdojo *` は `ask` とする。`guarded-push` は
-      `ask`、送信できない `push-range` は `npx specdojo` の形も `allow` とする。`.env` / `secrets/` の読み取りは `deny`
-      する。規則はコマンドの文字列で照合するため、SSOT が提示する `npx specdojo` の形は `guarded-push` と `push-range` を除いてどの規則にも合わず、既定の `deny`
-      で止まる（未充足の制約）。定義に `npx specdojo` の規則を足すまでは、`npm run orch:opencode` など `node_modules/.bin` が `PATH` に入る起動で
-      `specdojo` の形を使う。また OpenCode は最後に合った規則を使うため、今の並び（`specdojo *` の `ask` が読み取り系の `allow` より後）では、読み取り系にも確認が出うる。
-    quote: 既定の `deny` で止まる（未充足の制約）
-    message: OpenCode の `npx specdojo` の規則の不足を「未充足の制約」と記すが、対応を追う登録簿項目への参照がなく、後続の作業や解消の時期を追えない。
-    message_ja: OpenCode の `npx specdojo` の規則の不足を「未充足の制約」と記すが、対応を追う登録簿項目への参照がなく、後続の作業や解消の時期を追えない。
+    rule: vp-arc-cross-document-consistency
+    line: 78
+    anchor: "- **Claude Code / GitHub Copilot**: 状態変更コマンドはハーネスの承認フローを通す。破壊的操作と `git push` は本文で禁止する。"
+    quote: 破壊的操作と `git push` は本文で禁止する。
+    message: >-
+      本書は Claude Code の `git push` を「本文で禁止する」とだけ記すが、`sysd-claude-agent-settings` は orchestrator 用設定が `git push` と GitHub
+      CLI の書き込みを deny し `guarded-push` を ask にすると定めており、禁止を担う仕組みが食い違う。Claude Code と GitHub Copilot を分け、Claude Code
+      は設定による拒否も書く必要がある。
+    message_ja: >-
+      本書は Claude Code の `git push` を「本文で禁止する」とだけ記すが、`sysd-claude-agent-settings` は orchestrator 用設定が `git push` と GitHub
+      CLI の書き込みを deny し `guarded-push` を ask にすると定めており、禁止を担う仕組みが食い違う。Claude Code と GitHub Copilot を分け、Claude Code
+      は設定による拒否も書く必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 69
+    rule: vp-arc-conciseness
+    line: 57
     anchor: >-
-      | OpenCode / Qwen    | `.opencode/agents/qwen-orchestrator.md`    | frontmatter に `mode: primary` と
-      `permission`、本文は SSOT と同一    |
-    quote: .opencode/agents/qwen-orchestrator.md
+      対象 project の解決順序は CLI 共通で `--project <id>` → 環境変数 `SPECDOJO_PROJECT` →
+      今のブランチの名前（統合ブランチ、`project/<id>/`・`feature/<id>/`・`exec/<id>-`） → `specdojo.config.json` の `current_project` →
+      `projects` 先頭、の順とする。会話で対象を特定できない場合は利用者に確認する。
+    quote: 対象 project の解決順序は CLI 共通で
     message: >-
-      OpenCode の設定ファイルに `qwen-orchestrator.md` と `gemma-orchestrator.md` だけを挙げるが、`sysd-opencode-agent-settings` は対話型が
-      `.opencode/agents/specdojo-orchestrator.md` を使うと定め、本書の起動方法も `—agent specdojo-orchestrator`
-      を指定しており、配布される定義が構成表から抜けている。
+      対象 project の解決順序を「CLI 共通」としながら全段を再掲しており、SSOT の指示本文の「プロジェクトの解決順序」とコマンドリファレンスの「orchestrator
+      launch」にも同じ順序がある。正本への参照と、特定できない場合は利用者に確認するという本書固有の判断だけに縮められる。
     message_ja: >-
-      OpenCode の設定ファイルに `qwen-orchestrator.md` と `gemma-orchestrator.md` だけを挙げるが、`sysd-opencode-agent-settings` は対話型が
-      `.opencode/agents/specdojo-orchestrator.md` を使うと定め、本書の起動方法も `—agent specdojo-orchestrator`
-      を指定しており、配布される定義が構成表から抜けている。
+      対象 project の解決順序を「CLI 共通」としながら全段を再掲しており、SSOT の指示本文の「プロジェクトの解決順序」とコマンドリファレンスの「orchestrator
+      launch」にも同じ順序がある。正本への参照と、特定できない場合は利用者に確認するという本書固有の判断だけに縮められる。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 84
-    anchor: 共通の禁止事項は次のとおりとする。
-    quote: 共通の禁止事項は次のとおりとする。
-    message: 共通の禁止事項の 4 項目は、設計方針の「提案 → 承認 → 実行」と「安全既定」、責務分担表の責務外とほぼ同じ内容の言い直しであり、設計方針への参照に置き換えても判断情報を失わない。
-    message_ja: 共通の禁止事項の 4 項目は、設計方針の「提案 → 承認 → 実行」と「安全既定」、責務分担表の責務外とほぼ同じ内容の言い直しであり、設計方針への参照に置き換えても判断情報を失わない。
+    line: 94
+    anchor: >-
+      入口は対象 project を共通の解決順序で選び、その project の `repos` に宣言したプロダクトリポジトリ本体と、設定の `external_projects` に宣言した外部 project
+      のルートを、provider の書き込みの許可対象へ加えてから CLI を起動する。`references` のルートは読み取りだけを許す。宣言のないリポジトリは加えない。Claude Code、Codex、GitHub
+      Copilot の引数規則は exec の追加ルートと共通化する。OpenCode は選択 agent の `permission.external_directory` を起動時の inline config
+      で「全拒否、宣言済みルートだけ許可」にし、同じルートの `permission.edit` も許可する。Antigravity は、宣言済みルートの権限を起動時にセッション内だけに生成する。どの CLI
+      でも、永続設定・user-level 設定・agent 定義は変更しない。
+    quote: OpenCode は選択 agent の `permission.external_directory` を起動時の inline config で
+    message: >-
+      宣言したルートを許可対象へ加える処理と OpenCode の inline config の説明は、コマンドリファレンスの「orchestrator
+      launch」とほぼ同じ内容である。宣言済みルートだけを許し永続設定を変えないという設計判断を残し、provider ごとの渡し方は参照に置き換えられる。
+    message_ja: >-
+      宣言したルートを許可対象へ加える処理と OpenCode の inline config の説明は、コマンドリファレンスの「orchestrator
+      launch」とほぼ同じ内容である。宣言済みルートだけを許し永続設定を変えないという設計判断を残し、provider ごとの渡し方は参照に置き換えられる。
     cause:
       type: document
   - id: F004
-    severity: major
-    rule: vp-arc-conciseness
-    line: 73
-    anchor: 各ラッパーの本文は SSOT とバイト単位で一致させる。個別 CLI の認証・provider・モデル選択・非対話起動の詳細は共通設定の各子設計に従う。
-    quote: 個別 CLI の認証・provider・モデル選択・非対話起動の詳細
-    message: 個別 CLI の認証・provider・非対話起動の詳細を子設計に従うとする文が、設計方針・設定ファイル構成・起動方法で繰り返されており、1 か所にまとめられる。
-    message_ja: 個別 CLI の認証・provider・非対話起動の詳細を子設計に従うとする文が、設計方針・設定ファイル構成・起動方法で繰り返されており、1 か所にまとめられる。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 137
-    anchor: >-
-      Antigravity は `orchestrator launch --provider antigravity` が宣言済みルートの権限をセッション内に生成する。`references`
-      は読み取り専用とし、user-level 設定は変更しない。詳細は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] に従う。
-    quote: 宣言済みルートの権限をセッション内に生成する。
-    message: >-
-      「保守」末尾の Antigravity の段落は、宣言済みルートの権限を起動時に生成すること、`references` を読み取り専用とすること、永続設定を変えないことを述べるが、「起動方法」の入口と agy
-      の段落に同じ内容がある。子設計へのリンクだけを「起動方法」へ移せば、段落を削っても判断情報を失わない。
-    message_ja: >-
-      「保守」末尾の Antigravity の段落は、宣言済みルートの権限を起動時に生成すること、`references` を読み取り専用とすること、永続設定を変えないことを述べるが、「起動方法」の入口と agy
-      の段落に同じ内容がある。子設計へのリンクだけを「起動方法」へ移せば、段落を削っても判断情報を失わない。
-    cause:
-      type: document
-  - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 13
-    anchor: "- 利用者が方針を任せた範囲の操作（起票、`exec run` と再開、完了条件を確かめた項目の close、手元での取り込み、小さな直しの feature ブランチでの commit）。続けて行い、まとめて報告する。"
-    quote: 利用者が方針を任せた範囲の操作
-    message: 承認を省く操作の範囲を「正本は SSOT の指示本文」としながら、続く箇条書きで SSOT の「承認の聞き方」の内容を再掲している。承認判断に要る要点と SSOT への参照に縮めても判断情報を失わない。
-    message_ja: 承認を省く操作の範囲を「正本は SSOT の指示本文」としながら、続く箇条書きで SSOT の「承認の聞き方」の内容を再掲している。承認判断に要る要点と SSOT への参照に縮めても判断情報を失わない。
-    cause:
-      type: document
-  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# SpecDojo オーケストレーターエージェント設定"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 1.8 倍（9,560 字、sample は 5,323
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 1.73 倍（9,200 字、sample は 5,323
       字）で、上限（minor 1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 1.8 倍（9,560 字、sample は 5,323
+      大きさの指標: 本文が宣言された sample（specdojo:sysd-head-office-product-lookup-sample）の 1.73 倍（9,200 字、sample は 5,323
       字）で、上限（minor 1.5 倍・major 2.5 倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F008
+  - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 120
+    line: 66
     anchor: >-
-      - `orch:opus:attach`・`orch:sonnet:attach` は `specdojo orchestrator attach` を、ほかは `specdojo orchestrator launch`
-      を入口とする。
-    quote: "`orch:opus:attach`・`orch:sonnet:attach`"
-    message: "`orch:opus:attach` の入口が `orchestrator attach` であることしか示されず、`launch` と異なる動作（利用上限の後の再開の合図、登録簿の通知）と、その仕様の参照先がない。"
-    message_ja: "`orch:opus:attach` の入口が `orchestrator attach` であることしか示されず、`launch` と異なる動作（利用上限の後の再開の合図、登録簿の通知）と、その仕様の参照先がない。"
+      | Claude Code        | `.claude/agents/specdojo-orchestrator.md`            | frontmatter に `tools` /
+      `model`                                                                                |
+    quote: "`.claude/agents/specdojo-orchestrator.md`"
+    message: >-
+      Claude Code の構成に frontmatter の `tools` / `model` しか挙げておらず、承認と拒否の規則を持つ
+      `.specdojo/claude/settings.orchestrator.json`（配布原本は
+      `templates/claude/`）が設定ファイル構成にない。起動方法の引数にだけ現れるため、権限を変えるときの編集先を構成表から特定できない。
+    message_ja: >-
+      Claude Code の構成に frontmatter の `tools` / `model` しか挙げておらず、承認と拒否の規則を持つ
+      `.specdojo/claude/settings.orchestrator.json`（配布原本は
+      `templates/claude/`）が設定ファイル構成にない。起動方法の引数にだけ現れるため、権限を変えるときの編集先を構成表から特定できない。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 80
+    anchor: >-
+      - **OpenCode**: `permission.bash` を許可リスト方式とする。読み取り系の `specdojo`（`--help`・`exec status`・`where`・`* --dry-run`
+      など）と送信しない `push-range` は `allow`、`guarded-push` とその他の `specdojo *` は `ask`、`.env` / `secrets/` の読み取りは `deny` とする。
+    quote: 送信しない `push-range` は `allow`
+    message: >-
+      OpenCode の権限を全定義に共通のように書くが、CLI のリポジトリの `qwen-orchestrator.md` と `gemma-orchestrator.md` には `push-range` の `allow`
+      がなく、`edit` も `docs/**` など一部のパスに限られ、配布の定義の `edit: allow` と異なる。記述が配布の定義だけを指すことか、定義ごとの差を示す必要がある。
+    message_ja: >-
+      OpenCode の権限を全定義に共通のように書くが、CLI のリポジトリの `qwen-orchestrator.md` と `gemma-orchestrator.md` には `push-range` の `allow`
+      がなく、`edit` も `docs/**` など一部のパスに限られ、配布の定義の `edit: allow` と異なる。記述が配布の定義だけを指すことか、定義ごとの差を示す必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 146
+    anchor: "承認の設定を変えたときは、使い捨てのリポジトリで各 CLI のオーケストレーターを起動し、状態を変える操作（例: `register add`）を頼む。次を満たせば合格とする。"
+    quote: "状態を変える操作（例: `register add`）を頼む"
+    message: >-
+      手動の確認は状態を変える操作で承認が出ることだけを見ており、「安全と権限」で定めた直接の `git push` の拒否、`.env` / `secrets/` の読み取りの拒否、`guarded-push`
+      の都度確認について、agy 以外の CLI の手順と期待結果がない。権限の設定が緩んでも合格と判定しうる。
+    message_ja: >-
+      手動の確認は状態を変える操作で承認が出ることだけを見ており、「安全と権限」で定めた直接の `git push` の拒否、`.env` / `secrets/` の読み取りの拒否、`guarded-push`
+      の都度確認について、agy 以外の CLI の手順と期待結果がない。権限の設定が緩んでも合格と判定しうる。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 92
+    anchor: >-
+      入口は `specdojo orchestrator launch` とする。`:attach` 付きの npm script は `specdojo orchestrator attach`
+      を使い、同じ組み立てに加えて、登録簿の変化の通知と、利用上限のリセットの後の再開の合図を対話へ入れる。その仕様は
+      [[specdojo:command-reference-orchestrator|CLIコマンドリファレンス（オーケストレーター）]] の「orchestrator attach」に従う。
+    quote: 入口は `specdojo orchestrator launch` とする。
+    message: >-
+      `launch` と `attach` は既定で `[specdojo]` で始まる挨拶の指示を最初に渡し、利用者の入力前に agent
+      を読み取りだけで動かすが、本書にはこの動作と、それを承認として扱わない境界、`—no-greeting` への参照がない。利用者の発言から始まる実行フローだけでは、起動直後の動作と承認の境界を読み取れない。
+    message_ja: >-
+      `launch` と `attach` は既定で `[specdojo]` で始まる挨拶の指示を最初に渡し、利用者の入力前に agent
+      を読み取りだけで動かすが、本書にはこの動作と、それを承認として扱わない境界、`—no-greeting` への参照がない。利用者の発言から始まる実行フローだけでは、起動直後の動作と承認の境界を読み取れない。
     cause:
       type: document
   - id: F009
     severity: minor
-    rule: vp-dev-change-impact
-    line: 135
-    anchor: "- モデル・権限・provider の変更は本文ではなく各ラッパーの frontmatter / TOML 側で行い、共通設定の各子設計と整合させる。"
-    quote: モデル・権限・provider の変更は本文ではなく各ラッパーの frontmatter / TOML 側
-    message: >-
-      権限の変更先を各ラッパーの frontmatter / TOML とするが、120行では対話起動する Codex の承認・sandbox は Codex
-      の設定に従うとしており、`sysd-codex-agent-settings` の第6章も共有設定を `.codex/config.toml` と定めている。Codex
-      の権限変更では有効な設定と起動時の上書きを確認するよう例外を示さないと、起動に反映されない agent 定義だけを変更しうる。
-    message_ja: >-
-      権限の変更先を各ラッパーの frontmatter / TOML とするが、120行では対話起動する Codex の承認・sandbox は Codex
-      の設定に従うとしており、`sysd-codex-agent-settings` の第6章も共有設定を `.codex/config.toml` と定めている。Codex
-      の権限変更では有効な設定と起動時の上書きを確認するよう例外を示さないと、起動に反映されない agent 定義だけを変更しうる。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-dev-testability
-    line: 144
-    anchor: "| 起動と権限        | `tests/src/orchestrator/launch.test.ts`。宣言済みルートだけを書き込み可能にし、`references` は読み取り専用にする            |"
-    quote: tests/src/orchestrator/launch.test.ts
-    message: >-
-      検証先として `tests/` の各ファイルと期待結果は示されているが、それを流すコマンド（`npm run test:unit` / `npm run
-      test:integration`）と、どのファイルがどちらに属するかが示されていない。OpenCode の権限規則の確認先は手動手順で補われたため、残る不足はこの点に限る。
-    message_ja: >-
-      検証先として `tests/` の各ファイルと期待結果は示されているが、それを流すコマンド（`npm run test:unit` / `npm run
-      test:integration`）と、どのファイルがどちらに属するかが示されていない。OpenCode の権限規則の確認先は手動手順で補われたため、残る不足はこの点に限る。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
-    rule: vp-qe-verifiability
-    line: 154
-    anchor: "- Codex: 定義の `approval_policy` が `on-request`、`sandbox_mode` が `workspace-write` で、sandbox の外への操作で確認が出る。"
-    quote: 定義の `approval_policy` が `on-request`
-    message: >-
-      Codex の合格条件は「定義の `approval_policy`」と `sandbox_mode` の値を見るが、本書の起動方法では Codex は agent
-      の定義を選ばずに指示本文を初期プロンプトで渡し、承認・sandbox は Codex の設定（本体では
-      `.codex/config.toml`）に従うとしている。定義の値が正しくても実際の起動に効くとは限らないため、確認対象を起動時に有効な設定とする必要がある。
-    message_ja: >-
-      Codex の合格条件は「定義の `approval_policy`」と `sandbox_mode` の値を見るが、本書の起動方法では Codex は agent
-      の定義を選ばずに指示本文を初期プロンプトで渡し、承認・sandbox は Codex の設定（本体では
-      `.codex/config.toml`）に従うとしている。定義の値が正しくても実際の起動に効くとは限らないため、確認対象を起動時に有効な設定とする必要がある。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 40
-    anchor: "## 3. 実行フロー"
-    quote: "## 3. 実行フロー"
-    message: 失敗の確認と再開は運用ガイドへの参照で補われたため重大度を下げるが、実行フローにコマンド失敗・権限拒否・承認の取消しで止まる分岐がなく、設計としての失敗境界を読み取れない。
-    message_ja: 失敗の確認と再開は運用ガイドへの参照で補われたため重大度を下げるが、実行フローにコマンド失敗・権限拒否・承認の取消しで止まる分岐がなく、設計としての失敗境界を読み取れない。
-    cause:
-      type: document
-  - id: F013
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 157
-    anchor: >-
-      承認の取り方、失敗した操作の確認、再開は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] と
-      [[specdojo:exec-operation-guide|exec運用ガイド]]、全体の所在は [[sysd-index|システム設計索引]] を参照する。
-    quote: 承認の取り方、失敗した操作の確認、再開は
-    message: >-
-      関連文書に `sysd-cross-cutting-policy` への参照がなく、秘密情報や agent の権限の禁止を Rule ID（`scp-SEC-001`、`scp-CFG-002`
-      など）で参照していないため、rulebook の記述ガイドを満たさない。
-    message_ja: >-
-      関連文書に `sysd-cross-cutting-policy` への参照がなく、秘密情報や agent の権限の禁止を Rule ID（`scp-SEC-001`、`scp-CFG-002`
-      など）で参照していないため、rulebook の記述ガイドを満たさない。
-    cause:
-      type: document
-  - id: F014
-    severity: minor
     rule: vp-ux-readability
-    line: 81
+    line: 94
     anchor: >-
-      - **OpenCode**: `permission.bash` を許可リスト方式とし、読み取り系 `specdojo`（`--help` / `project list` / `exec status` / `where
-      exec` / `exec validate` / `* --help` / `* --dry-run`）は `allow`、その他の `specdojo *` は `ask` とする。`guarded-push` は
-      `ask`、送信できない `push-range` は `npx specdojo` の形も `allow` とする。`.env` / `secrets/` の読み取りは `deny`
-      する。規則はコマンドの文字列で照合するため、SSOT が提示する `npx specdojo` の形は `guarded-push` と `push-range` を除いてどの規則にも合わず、既定の `deny`
-      で止まる（未充足の制約）。定義に `npx specdojo` の規則を足すまでは、`npm run orch:opencode` など `node_modules/.bin` が `PATH` に入る起動で
-      `specdojo` の形を使う。また OpenCode は最後に合った規則を使うため、今の並び（`specdojo *` の `ask` が読み取り系の `allow` より後）では、読み取り系にも確認が出うる。
-    quote: "- **OpenCode**: `permission.bash`"
-    message: OpenCode の箇条書き 1 項目に、許可の規則、秘密の読み取り拒否、`npx specdojo` が拒否される制約、回避策、規則の並びの問題が詰め込まれ、設計の内容と現状の制約を区別して読み取りにくい。
-    message_ja: OpenCode の箇条書き 1 項目に、許可の規則、秘密の読み取り拒否、`npx specdojo` が拒否される制約、回避策、規則の並びの問題が詰め込まれ、設計の内容と現状の制約を区別して読み取りにくい。
-    cause:
-      type: document
-  - id: F015
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 93
-    anchor: >-
-      `specdojo-orchestrator` は各 CLI の agent 選択機構で起動する。設定ファイルの配置は `設定ファイル構成` のとおりで、非対話起動の具体的なフラグは共通設定の各子設計（[Claude Code
-      エージェント設定](sysd-claude-agent-settings.md) / [Codex エージェント設定](sysd-codex-agent-settings.md) / [GitHub Copilot
-      エージェント設定](sysd-github-copilot-agent-settings.md) / [OpenCode
-      エージェント設定（Ollama）](sysd-opencode-agent-settings.md)）に従う。edit / review agent と異なり、本エージェントは対話セッションで使うことを主用途とする。
-    quote: 非対話起動の具体的なフラグは共通設定の各子設計
-    message: 起動方法の子設計の一覧に Antigravity がなく、その権限と子設計へのリンクは「保守」の末尾に置かれているため、agy の利用者が起動の章から必要な設計へ直接進めない。
-    message_ja: 起動方法の子設計の一覧に Antigravity がなく、その権限と子設計へのリンクは「保守」の末尾に置かれているため、agy の利用者が起動の章から必要な設計へ直接進めない。
-    cause:
-      type: document
-  - id: F016
-    severity: minor
-    rule: vp-ops-operability
-    line: 126
-    anchor: >-
-      - `open-agent-worktree.sh` はブランチ `worktree/<name>` と配置 `../worktrees/<name>` を対応させ、未作成なら `git worktree add`
-      で作成し、既存の場合は実際のブランチとの一致を検証してから、その worktree 内で agent を起動する。
-    quote: 既存の場合は実際のブランチとの一致を検証してから
-    message: 失敗後の確認と再開は運用ガイドへの参照で補われたため重大度を下げるが、既存 worktree のブランチが一致しない場合に起動せず終了することと、その後の復旧の方法または参照先が書かれていない。
-    message_ja: 失敗後の確認と再開は運用ガイドへの参照で補われたため重大度を下げるが、既存 worktree のブランチが一致しない場合に起動せず終了することと、その後の復旧の方法または参照先が書かれていない。
+      入口は対象 project を共通の解決順序で選び、その project の `repos` に宣言したプロダクトリポジトリ本体と、設定の `external_projects` に宣言した外部 project
+      のルートを、provider の書き込みの許可対象へ加えてから CLI を起動する。`references` のルートは読み取りだけを許す。宣言のないリポジトリは加えない。Claude Code、Codex、GitHub
+      Copilot の引数規則は exec の追加ルートと共通化する。OpenCode は選択 agent の `permission.external_directory` を起動時の inline config
+      で「全拒否、宣言済みルートだけ許可」にし、同じルートの `permission.edit` も許可する。Antigravity は、宣言済みルートの権限を起動時にセッション内だけに生成する。どの CLI
+      でも、永続設定・user-level 設定・agent 定義は変更しない。
+    quote: 入口は対象 project を共通の解決順序で選び
+    message: >-
+      1段落に、対象 project の選択、許可するルートの範囲、`references` の扱い、5つの CLI の渡し方、永続設定を変えない原則が続き、共通の規則と CLI ごとの差を区別して読み取りにくい。共通の規則と CLI
+      ごとの差を段落か箇条書きで分ける必要がある。
+    message_ja: >-
+      1段落に、対象 project の選択、許可するルートの範囲、`references` の扱い、5つの CLI の渡し方、永続設定を変えない原則が続き、共通の規則と CLI ごとの差を区別して読み取りにくい。共通の規則と CLI
+      ごとの差を段落か箇条書きで分ける必要がある。
     cause:
       type: document
 previous_findings:
   shown: 15
-  restated: 15
+  restated: 0
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: sysd-orchestrator-agent-settings-grade-criteria
 size_metrics:
-  characters: 9560
+  characters: 9200
   sample: specdojo:sysd-head-office-product-lookup-sample
   sample_characters: 5323
-  sample_ratio: 1.8
-  previous_characters: 9286
-  growth_ratio: 1.03
-  operations_characters: 992
-  operations_ratio: 0.1
+  sample_ratio: 1.73
+  previous_characters: 9560
+  growth_ratio: 0.96
+  operations_characters: 1127
+  operations_ratio: 0.12
 evidence_baseline:
-  recorded_at: "2026-12-24T12:43:31.756Z"
+  recorded_at: "2027-01-01T00:12:02.680Z"
   method: grade
-  run_id: regrade-1224d-01
-  by: sonnet-review-executor
-  content_hash: bbed8ddc07903672721beecbe7b29194f68b96079c918eacfb2e85d1daa842a0
+  run_id: full-docs-c6
+  by: opus-review-executor
+  content_hash: b14e4584ab7e314eee359913dd4756375a42762fa2556c409d94ab166f1e97a5
   refs:
     - path: .claude/agents/specdojo-orchestrator.md
-      hash: 8f80d76cf2683d01f101d5d9ab327beee7f7c9bbeb334d7b9f0e7ee00efa8677
+      hash: 5d92733e5440cea53084d0c92157edb8a2f69194e0bff7d6316dd5a5019a91fd
     - path: .codex/agents/specdojo-orchestrator.toml
-      hash: 116378cc6cd24e5ede7c8a85d1b2be2003d118c1008fa5b14f5d24512c486791
+      hash: fa2ecfab1c483d7ed81c0183a63c61d9f018d2831df00a051188659cf7638490

@@ -5,19 +5,21 @@ path: ../specdojo-cli/docs/ja/product/010-business-specs/030-business-model/bes-
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 88
-graded_at: "2026-12-31T21:08:21.230Z"
+score: 97
+graded_at: "2027-01-01T00:07:02.820Z"
 graded_by: sonnet-review-executor
-content_hash: ab6ce086f049b809cc09f704865a0d585eb38f7c7e695212c1d5d84061a744c0
+content_hash: b6c9bef7e79143512e5aa8d889d78bb08533fdf1bbd711befea3fd117d7dcd77
 source_hashes:
-  catalog-entry: e77e7ffa2e7173a13b11243c8fd115dcb84cf3a163c1e2b03d368dd6d3826fac
+  catalog-entry: 32ef7c6fd5ca4f1292286849688683ffe5bbb13578d2b75bc6737ceec105bcb9
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: f019849943cd4d884a522dc797e8005e7394685f0c3a542807933215ce59fd5c
+  dependency:cdfd-routine: c45af93f856bf5f519636a479f7b38ed0013c2330df61cb3d5a16c0a42188ddf
+  dependency:stsd-routine-run: 1f5f3f3df5f3dd11ecde819ce24a35e793276c5457583ed1145b7b3b4e17e40a
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: e6cb4e2fdd6691880422c466fe2d0be1920e47681cc36dd9b7432a9f7d2f226e
-  schedule: b3d053e608d49c91e49af82ad3faeec506366e87e1bacffa563682806bab6fdf
+  schedule: a12bb66eae8bb9801963c2b16876c6ab57c9e643f498615bc505fdbcb3dc06ac
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
@@ -29,15 +31,15 @@ categories:
   business:
     score: 100
   consistency:
-    score: 63
+    score: 100
   architecture:
     score: 100
   usability:
-    score: 88
+    score: 94
   implementation:
-    score: 88
+    score: 100
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -67,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -79,8 +81,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -88,17 +90,17 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -122,25 +124,11 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 7
+  major: 1
+  minor: 2
   note: 1
 findings:
   - id: F001
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 31
-    anchor: "| 試行開始時刻 | 実行状態に「試行中」を記録した時点                                       | 発生より後。端末間の取り合いに負けると記録なし |"
-    quote: 端末間の取り合いに負けると記録なし
-    message: >-
-      「取り合いに負けると記録なし」は `stsd-routine-run`（lease の節と `T-12`〜`T-17`）と矛盾し、完了済みなら `last_run` が更新されて次の interval
-      の起点になること、取れない回も履歴に残ることを読み落とさせるため、試行中は記録しないが残る記録はある形に直す必要がある。
-    message_ja: >-
-      「取り合いに負けると記録なし」は `stsd-routine-run`（lease の節と `T-12`〜`T-17`）と矛盾し、完了済みなら `last_run` が更新されて次の interval
-      の起点になること、取れない回も履歴に残ることを読み落とさせるため、試行中は記録しないが残る記録はある形に直す必要がある。
-    cause:
-      type: document
-  - id: F002
     severity: note
     rule: vp-arc-cross-document-consistency
     line: 18
@@ -150,101 +138,48 @@ findings:
     message_ja: "`dct-business-model-bes.yaml` の `bes-routine-due` の概要は「期限または条件が到来」のままで、本文の対象外の扱いに合わせたカタログの改訂が残る。"
     cause:
       type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 106
+    anchor: cron の実行機会は、定期実行定義 ID と予定時刻の組で対応付ける。定義か予定時刻が異なれば別の回である。busy の流し直しは試行ごとに履歴が増えるが、組が同じなので 1 回と数える。
+    quote: busy の流し直しは試行ごとに履歴が増えるが、組が同じなので 1 回と数える
+    message: 「busy の流し直しは…1 回と数える」は「いつ」の章の「同じ回の再選択であり、新しい発生ではない」と場面の表の busy の行の言い直しなので、相関の章では削るか参照に置き換えられる。
+    message_ja: 「busy の流し直しは…1 回と数える」は「いつ」の章の「同じ回の再選択であり、新しい発生ではない」と場面の表の busy の行の言い直しなので、相関の章では削るか参照に置き換えられる。
+    cause:
+      type: document
   - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 44
-    anchor: "| cron     | 定時の起動元       | runner               | 起動元は判定の機会を渡す。runner は処理済み予定時刻と取りこぼしの扱いで回を確定する |"
-    quote: 起動元は判定の機会を渡す。runner は処理済み予定時刻と取りこぼしの扱いで回を確定する
-    message: 主体の表の interval 行と cron 行は主体が同じで責務もほぼ同文のため、1 行にまとめて判定の基準の違いは「いつ」の章に任せられる。
-    message_ja: 主体の表の interval 行と cron 行は主体が同じで責務もほぼ同文のため、1 行にまとめて判定の基準の違いは「いつ」の章に任せられる。
-    cause:
-      type: document
-  - id: F004
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 87
-    anchor: busy の流し直しは 24 回まで待ち、25 回目も busy ならその実行機会を消化済みとする。以後の時期の到来は別の発生である。
-    quote: busy の流し直しは 24 回まで待ち
-    message: busy の流し直しの上限回数は `stsd-routine-run` の「busy の流し直し」の再掲で、同じ回を 1 回と数えることは場面の表にもあるため、参照に置き換えられる。
-    message_ja: busy の流し直しの上限回数は `stsd-routine-run` の「busy の流し直し」の再掲で、同じ回を 1 回と数えることは場面の表にもあるため、参照に置き換えられる。
-    cause:
-      type: document
-  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 業務イベント: 定期実行の期限到来"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bes-sample）の 1.78 倍（4,093 字、sample は 2,302 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bes-sample）の 1.8 倍（4,134 字、sample は 2,302 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bes-sample）の 1.78 倍（4,093 字、sample は 2,302 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bes-sample）の 1.8 倍（4,134 字、sample は 2,302 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F006
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 101
-    anchor: >-
-      実行後の結果、job run、完了時刻は発生時点の事実に含めない。項目の構造は [[bdd-routine-definition|業務データ辞書（定期処理定義・実行状態）]]
-      を正本とする。予定時刻は同辞書の定期処理実行履歴の予定時刻、定期実行定義 ID は定期処理識別子に当たる。
-    quote: 予定時刻は同辞書の定期処理実行履歴の予定時刻
-    message: >-
-      データ辞書との対応が予定時刻と定義 ID の 2
-      項目だけで、判定の基準（`last_run`・`last_scheduled_for`）、時期の型、取りこぼしの扱い、判定時刻と対象プロジェクトの対応先または対応なしが分からない。
-    message_ja: >-
-      データ辞書との対応が予定時刻と定義 ID の 2
-      項目だけで、判定の基準（`last_run`・`last_scheduled_for`）、時期の型、取りこぼしの扱い、判定時刻と対象プロジェクトの対応先または対応なしが分からない。
-    cause:
-      type: document
-  - id: F007
-    severity: minor
-    rule: vp-qe-done-criteria
-    line: 36
-    anchor: "- interval: 直前の試行開始からの経過が間隔以上になった後の、最初の判定。予定時刻や直前の完了時刻は基準にしない。試行の記録がない、または日時が不正なら、直ちに期限到来とする。"
-    quote: "interval: 直前の試行開始からの経過が間隔以上になった後の"
-    message: interval の判定基準に busy の流し直し待ちの扱いがなく、DC-001 の「タイミングが正確」を満たしきれていない。
-    message_ja: interval の判定基準に busy の流し直し待ちの扱いがなく、DC-001 の「タイミングが正確」を満たしきれていない。
-    cause:
-      type: document
-  - id: F008
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 36
-    anchor: "- interval: 直前の試行開始からの経過が間隔以上になった後の、最初の判定。予定時刻や直前の完了時刻は基準にしない。試行の記録がない、または日時が不正なら、直ちに期限到来とする。"
-    quote: 経過が間隔以上になった後の、最初の判定
-    message: busy の流し直し待ちの interval は経過を待たずに再び選ばれるが、判定基準が経過時間だけを述べているため、同じ回の再選択であり新しい発生ではないことを添える必要がある。
-    message_ja: busy の流し直し待ちの interval は経過を待たずに再び選ばれるが、判定基準が経過時間だけを述べているため、同じ回の再選択であり新しい発生ではないことを添える必要がある。
-    cause:
-      type: document
-  - id: F009
-    severity: minor
-    rule: vp-ux-readability
-    line: 66
-    anchor: "| 最新（`latest`）   | 処理済みより後の一致のうち最新の 1 件だけ。指定がない場合も |"
-    quote: 最新の 1 件だけ。指定がない場合も
-    message: 「指定がない場合も」は述語がなく、未指定が `latest` 扱いになることを読み取りにくいため、文を完結させる必要がある。
-    message_ja: 「指定がない場合も」は述語がなく、未指定が `latest` 扱いになることを読み取りにくいため、文を完結させる必要がある。
-    cause:
-      type: document
-  - id: F010
+  - id: F004
     severity: major
     rule: vp-qe-config-validity
     line: 24
     anchor: "_ASSUMPTION_: 予定時刻そのものではなく判定の時点を採る。定時の起動がなければ期限到来は観測されず、取りこぼしの扱いによっては予定時刻が過ぎても選ばれないためである。この境界の承認は PO が判断する。"
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+previous_findings:
+  shown: 8
+  restated: 1
+  dropped: 0
 done_criteria:
-  satisfied: 4
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-001:
-      - BA
   detail_ref: bes-routine-due-grade-criteria
 size_metrics:
-  characters: 4093
+  characters: 4134
   sample: specdojo:bes-sample
   sample_characters: 2302
-  sample_ratio: 1.78
+  sample_ratio: 1.8
+  previous_characters: 4093
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

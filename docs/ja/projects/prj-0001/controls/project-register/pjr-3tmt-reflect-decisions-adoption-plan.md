@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-3tmt-reflect-decisions-adoption-plan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: PM
   registered_at: "2027-01-01T11:37:56Z"
+  completed_at: "2027-01-01T11:54:59Z"
+  conclusion: 仮想の導入先の前提値を移行計画に 1 組置き、ほかの文書を参照に替え、締めの時点をそろえた。PJR-2BA6 の点は未決のまま残した
   derived_from:
     - PJR-Q4KD
 ---

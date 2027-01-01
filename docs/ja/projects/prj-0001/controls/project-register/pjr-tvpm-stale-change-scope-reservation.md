@@ -7,10 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   owner: DEV
   registered_at: "2027-01-01T05:07:56Z"
+  block_reason: "parent validation failed: cli:test-unit"
 ---
 
 # PJR-TVPM 途中で止めた run の変更範囲の予約が残り、同じ文書のタスクを待たせ続ける

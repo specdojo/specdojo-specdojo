@@ -7,9 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: change-request
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   registered_at: "2026-12-31T14:21:49Z"
+  block_reason: "parent validation failed: cli:test-integration"
 ---
 
 # PJR-Q29S agent の実行の設定が無いことに、todo を起票しても気づけない

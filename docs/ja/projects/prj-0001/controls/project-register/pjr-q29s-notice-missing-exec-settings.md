@@ -78,6 +78,11 @@ todo を起票しても、agent の名簿と exec-defaults.yaml が無いこと�
 - `brief` の注意 `open-handoff`・`inbox`・`review`・`waiting` は、今までどおり取り込んだ項目だけを数える。完了条件が段階の判定に限られるため。
 - 未反映（保護された設定）: `cli:.agents/skills/specdojo-onboarding/SKILL.md` の「最初の項目を起票する」に「取り込む前の `brief` は段階 2 のままなので、同じ項目を重ねて起票しない。」とあり、実装と合わなくなる。「取り込む前でも `brief` は段階 3 になるが、注意は取り込んだ項目だけを数えるため、先に取り込む。」へ直す案。正本を直すと、写しの `cli:templates/agent-skills/` は commit の hook が作り直す。
 
+### 5.9. 確かめと取り込み（specdojo-orchestrator、2027-01-02）
+
+- 守りの処理を 6 か所（todo だけ・別リポジトリからの起票・dry-run・不足なし・同期が無効・リモート追跡）で 1 つずつ外すと、対応するテストが落ちた。
+- 統合ブランチに `develop` を取り込んで全テスト 12,634 件・型・lint の合格を確かめ、cli の `develop`（`024fad9d`）へ取り込んだ（GitHub へは未送信）。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-evnr-onboarding-stages-decision|PJR-EVNR]]: `init` の質問を 3 つに絞り、`brief` の段階を決めた決定。

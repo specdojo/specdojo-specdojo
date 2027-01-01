@@ -14,6 +14,7 @@ specdojo:
   registered_at: "2027-01-01T11:48:40Z"
   derived_from:
     - PJR-2F91
+  read_only: true
 ---
 
 # PJR-5MJ5 業務の流れ（登録簿・初期化・設定の変更）の 12 文書を Fable でレビューする

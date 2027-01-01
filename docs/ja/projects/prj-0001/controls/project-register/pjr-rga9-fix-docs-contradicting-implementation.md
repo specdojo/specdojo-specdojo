@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-rga9-fix-docs-contradicting-implementation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2027-01-01T10:28:31Z"
+  completed_at: "2027-01-01T12:41:21Z"
+  conclusion: 実装・決定と食い違う記述を直し、要求と仕様の対応表を 81 件で作り直した。採点し直しは Fable のレビューと合わせて行う
   derived_from:
     - PJR-1HKX
 ---

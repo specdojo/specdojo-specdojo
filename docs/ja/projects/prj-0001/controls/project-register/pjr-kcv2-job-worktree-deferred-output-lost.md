@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-kcv2-job-worktree-deferred-output-lost
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2027-01-01T10:25:45Z"
+  completed_at: "2027-01-01T13:33:52Z"
+  conclusion: 途中で延期した Job の作業場所を残し、再実行で続けられるようにした
   derived_from:
     - PJR-1HKX
 ---

@@ -30,13 +30,20 @@ PJR-AE64 の決定を文書へ反映し、PJR-41G1 で見つかった参照の�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-AE64 の 7 点が、関係する文書（`cdfd-overview`・`cdfd-register`・`cdfd-project-config`・`bps-register-response`・`bps-register-resume-audit`・`bps-init-required`・`bps-init-optional`・`bps-config-change-*`・`stsd-register-entry` など）に反映され、決まった点の `_UNDECIDED_` が消えている。
+- 未決で残す 3 点（検証の既定、ID が重複したときに移す側、「プロジェクトの追加」のプロセス ID）に、当面の扱いが書いてある。
+- PJR-41G1 の残課題 4 件が直っている。
+- 同じ決定について、文書どうしが食い違わない。図を変えたときは、番号と説明が一致している。
+- 残った印の一覧と、`ready` にした後に困るかが、対応結果に書いてある。
+- 対象の文書の `status` は変えていない。
+- `catalog validate` と lint は親の検証で確かめる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業              | 担当 | 状態 | メモ |
+| --- | ----------------- | ---- | ---- | ---- |
+| 1   | 7 点を反映する    | DEV  | open | -    |
+| 2   | 残課題 4 件を直す | DEV  | open | -    |
 
 ## 5. 対応結果
 

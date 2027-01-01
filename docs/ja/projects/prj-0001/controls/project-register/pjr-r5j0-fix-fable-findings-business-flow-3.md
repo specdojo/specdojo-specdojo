@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-r5j0-fix-fable-findings-business-flow-3
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-01T14:22:12Z"
+  completed_at: "2027-01-01T15:30:14Z"
+  conclusion: 15 文書の指摘 17 件のうち 15 件を直した。F-11（J-01）と F-12（J-05）は決定の後に直す
   derived_from:
     - PJR-FG8N
   depends_on:

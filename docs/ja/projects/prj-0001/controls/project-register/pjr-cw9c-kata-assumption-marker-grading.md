@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-cw9c-kata-assumption-marker-grading
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2027-01-01T10:13:13Z"
+  completed_at: "2027-01-01T16:58:10Z"
+  conclusion: 採点で、判断待ちの印と書き手の抜けを分け、型の書き方をそろえた
   derived_from:
     - PJR-1HKX
 ---

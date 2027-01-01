@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-s00j-fable-recheck-business-flow-1
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QE
   registered_at: "2027-01-01T13:28:23Z"
+  completed_at: "2027-01-01T13:39:32Z"
+  conclusion: 前回の 14 件はすべて直った。合格 10、直せば合格 2。新しい食い違いは軽い 2 件（N-01・N-02）
   derived_from:
     - PJR-2F91
   depends_on:

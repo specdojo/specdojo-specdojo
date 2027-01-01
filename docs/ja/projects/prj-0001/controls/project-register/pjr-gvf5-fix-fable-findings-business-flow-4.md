@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-gvf5-fix-fable-findings-business-flow-4
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-01T15:38:20Z"
+  completed_at: "2027-01-01T15:58:49Z"
+  conclusion: 13 文書の指摘 16 件をすべて直し、照らしていなかった範囲の違い 7 か所も直した。残った点は後続の項目で扱う
   derived_from:
     - PJR-E9MD
   depends_on:

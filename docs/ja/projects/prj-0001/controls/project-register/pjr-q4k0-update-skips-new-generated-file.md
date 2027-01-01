@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-q4k0-update-skips-new-generated-file
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2027-01-01T06:15:35Z"
+  completed_at: "2027-01-01T06:48:30Z"
+  conclusion: 版を上げた後の update で、新しく配る Dev Container などのファイルが届くようにした（0.23.5 に入る）
 ---
 
 # PJR-Q4K0 版を上げた後の update --files-only が、新しく配る Dev Container のファイルを足さず、知らせもしない
@@ -57,7 +59,25 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+対応経路: indie の指定により、オーケストレーターが会話の中で直接実装した（2027-01-01）。
+
+実施内容（specdojo-cli、`98aace2d`。`hotfix/0.23.5` に取り込み済み）:
+
+- `src/update/generated-drift.ts`: 前の版の描画が無いときに、手元に無いファイルをすべて飛ばしていた。配った写しの記録で、同じ組の記録がありそのファイルの記録が無ければ、新しく配るファイルとして候補にする。
+- 組の記録が無いときは `unknown` の候補にする。聞かずには足さず、一覧に `not in this repository` と示す。対話で足せる。
+- hook と workflow が共有する道具の記録だけがあるとき（自作の `lefthook.yml` を使う構成）は、hook の道具を新しく配るファイルとみなさない。
+- コマンドリファレンス（導入と設定）の日本語版と英語版に、記録が無い組の扱いを足した。
+
+`--to` の流れで「0 new」と出た原因: 更新の道具が最後に新しい版の `update --files-only` を呼ぶため、同じ判定を通っていた。1 か所の直しで両方が直った。
+
+確かめたこと:
+
+- 公開済みの 0.23.4 で `init --devcontainer` したリポジトリを、組み立てたパッケージへ `--to` で上げると、`install-d2.sh` が新しく配るファイルと示された。`--files-only --apply-unmodified` で足され、記録に載り、`post-create.sh` も更新された。手を加えた `post-start.sh` は変わらなかった。権限は `post-create.sh` と同じだった。
+- 足した後に消すと、もう一度流しても戻らなかった。記録のファイルを消した状態では、足さずに一覧に示した。
+- 「置かない」と記録したファイルを候補にしないことと、共有の道具の例外は、テストで確かめた。`doctor` と `orchestrator brief` は同じ判定の関数を使う。
+- 公開前の検査（`check:release`）が全件通った。
+
+CHANGELOG に書く事項: 不具合修正として 0.23.5 の節に書いた。
 
 ## 6. 関連ドキュメント
 

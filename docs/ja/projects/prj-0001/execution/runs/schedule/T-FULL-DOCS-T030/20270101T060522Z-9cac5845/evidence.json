@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "task_id": "T-FULL-DOCS-T030",
+  "run_id": "T-FULL-DOCS-T030-20270101T060522Z-9cac5845",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2027-01-01T06:15:50.993Z",
+    "completed_at": "2027-01-01T06:20:08.608Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "cli:docs/ja/product/080-test-specs/070-traceability/trc-requirements-to-specs.md",
+      "status": "M"
+    },
+    {
+      "path": "cli:docs/ja/product/080-test-specs/070-traceability/trc-requirements-to-specs.yaml",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": "[cli]\n.../070-traceability/trc-requirements-to-specs.md  | 58 +++++++++++++++-------\n .../trc-requirements-to-specs.yaml                 | 24 ++++++---\n 2 files changed, 57 insertions(+), 25 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run dev --prefix <repo:cli> -- trace specs --config docs/ja/product/080-test-specs/070-traceability/trc-requirements-to-specs.yaml --check --fail-on unknown-id",
+      "status": "passed",
+      "summary": "生成の直後（`based_on` を空に戻す前）に `unchanged`。存在しない ID への参照はない。`unsatisfied` と `unmapped-spec` は警告として出る"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "`based_on` を空に戻した後に ERROR 0 件、終了コード 0。戻す前は `trc-requirements-to-specs` の `based_on` で 11 件のエラーになることを確かめた"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check <repo:cli>/docs/ja/product/080-test-specs/070-traceability/trc-requirements-to-specs.md <repo:cli>/docs/ja/product/080-test-specs/070-traceability/trc-requirements-to-specs.yaml",
+      "status": "passed",
+      "summary": "2 ファイルとも整形済み"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint <repo:cli>/docs/ja/product/080-test-specs/070-traceability/trc-requirements-to-specs.md",
+      "status": "passed",
+      "summary": "違反なし"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:md:changed\n> specdojo-docs-lint changed md\n\nlint:md:changed: no changed files",
+      "started_at": "2027-01-01T06:20:11.108Z",
+      "duration_ms": 213,
+      "gate_wait_ms": 8
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:md:changed\n> node tools/lint-changed.mjs md\n\n[active-content] 1 ファイル、警告 0 件",
+      "started_at": "2027-01-01T06:20:11.112Z",
+      "duration_ms": 583,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "ace8f3ab8101bc76e82f6ac99b16e29c333f9028c0da1d965f987e8e682eff2f"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > lint:fm:changed\n> specdojo-docs-lint changed fm\n\nlint:fm:changed: no changed files",
+      "started_at": "2027-01-01T06:20:11.116Z",
+      "duration_ms": 209,
+      "gate_wait_ms": 8
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: trc-requirements-to-specs\n  type: project\n  status: draft\n  rulebook: specdojo:trc-requirements-to-specs-rulebook\n  based_on: []\n---\n\n# SpecDojo トレーサビリティ（要求→仕様）\n\n## 1. 目的と適用範囲\n\n本書は `specdojo trace specs` が要求文書・仕様の文書・生成の設定から作る。手で直さず、生成元を直して生成し直す。\n\n業務受入条件（`bac-*`）と、それを充足するシステム化機能（`sf-*`）・ユーザーインターフェース仕様（`clis-*`・`uis-*`・`bds-*`）の対応を示す。仕様レビューで要求漏れ・仕様漏れを見つけ、要求や仕様を変えるときに影響する相手をたどるために使う。\n\n全要求が `未着手\n… output omitted …\noperation BAC-07` | `未着手` | 対応する仕様がない |\n| `bac-agent-config-operation BAC-08` | `未着手` | 対応する仕様がない |\n| `bac-agent-config-operation BAC-09` | `未着手` | 対応する仕様がない |\n| `bac-deprecation BAC-01` | `未着手` | 対応する仕様がない |\n| `bac-deprecation BAC-02` | `未着手` | 対応する仕様がない |\n| `bac-deprecation BAC-03` | `未着手` | 対応する仕様がない |\n| `bac-deprecation BAC-04` | `未着手` | 対応する仕様がない |\n| `bac-deprecation BAC-05` | `未着手` | 対応する仕様がない |\n| `bac-deprecation BAC-06` | `未着手` | 対応する仕様がない |\n\n直し方・担当・期限は本書に書かず、プロジェクト登録簿の項目で管理する。",
+      "started_at": "2027-01-01T06:20:11.121Z",
+      "duration_ms": 790,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "ace8f3ab8101bc76e82f6ac99b16e29c333f9028c0da1d965f987e8e682eff2f"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (.remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 1212 file(s), 209 diagram(s)\n  architecture-beta: 2 passed, 0 error, 0 未検査\n  block: 2 passed, 0 error, 0 未検査\n  classDiagram: 8 passed, 0 error, 0 未検査\n  flowchart: 157 passed, 0 error, 0 未検査\n  graph: 13 passed, 0 error, 0 未検査\n  sequenceDiagram: 6 passed, 0 error, 0 未検査\n  stateDiagram-v2: 21 passed, 0 error, 0 未検査",
+      "started_at": "2027-01-01T06:20:11.125Z",
+      "duration_ms": 5546,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "ace8f3ab8101bc76e82f6ac99b16e29c333f9028c0da1d965f987e8e682eff2f"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/projects/*/0*/**/*.md)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 1212 file(s), 78 diagram(s), 78 passed, 0 error",
+      "started_at": "2027-01-01T06:20:11.130Z",
+      "duration_ms": 2091,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "ace8f3ab8101bc76e82f6ac99b16e29c333f9028c0da1d965f987e8e682eff2f"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/en/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.23.3 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.23.3 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/en/specdojo/defaults/pm-review-viewpoints.yaml: schema none (translated-display-text)\ndocs/en/specdojo/samples/ifx-api-sample.yaml: s\n… output omitted …\no/rulebooks/ifx-index-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/ifx-index.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (<repo:cli>/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.23.3 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+      "started_at": "2027-01-01T06:20:16.678Z",
+      "duration_ms": 1801,
+      "gate_wait_ms": 8,
+      "content_fingerprint": "ace8f3ab8101bc76e82f6ac99b16e29c333f9028c0da1d965f987e8e682eff2f"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "cli",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, eslint.config.*, package.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "vscode",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,test}/**, tsconfig*.json, package.json)"
+    }
+  ],
+  "final_message": "生成の設定を直して対象文書を `specdojo trace specs` で作り直した（要求 11 文書 78 件、仕様 8 件）。F001・F005・F007 を解消し、作成済みになった `bac-reporting` を母集団に加えた。F002・F003・F004・F006 は生成コマンド・rulebook・カタログの変更が要るため直さず、判断が要る指摘として申し送る。",
+  "completion_status": "complete",
+  "handoff": [
+    "変更ファイル: `cli:docs/ja/product/080-test-specs/070-traceability/trc-requirements-to-specs.yaml`（生成の設定。`targets` には載っていないが、対象文書の生成元なのでこちらを直した）と、そこから作り直した `cli:docs/ja/product/080-test-specs/070-traceability/trc-requirements-to-specs.md`。2 ファイルとも commit に入ることを確かめる。",
+    "進め方と型の適用: rulebook の「手で直さず生成元を直す」に従い、本文は手で編集していない。生成の後に手で変えたのは `based_on` を空に戻した 1 か所だけ。F001 は `bac-catalog-planning` に `SF-EXEC-01`、`bac-routine` に `SF-ROUT-02` を足した。F005 は、暫定期間の確かめ方（生成し直して `git diff` の差が `based_on` だけなら合格）を「生成の確認」に書いた。F007 は候補を要求文書ごとの行に分けた。`bac-reporting` は今はあるため、対象外の行を削除して母集団（6 件）と候補（`SF-VIEW-01`・`bds-progress-report`）に加えた。",
+    "判断が要る指摘 F002（major、直していない）: 「ギャップ」の章の要求ごとの行は `specdojo trace specs` の固定出力で、設定では変えられない。rulebook の「本文要件」も要求項目ごとの充足状況と理由を求める。手でまとめると生成結果と食い違い、「生成した文書を手で直す」の禁止にも反する。次のアクション: rulebook と生成コマンドを、充足状況と理由が同じ要求をまとめる形に変えるかを決める。なお、指摘の「24 件」は今は 78 件である。",
+    "判断が要る指摘 F003（major）・F004（minor、いずれも解消していない）: 大きさの大半は生成の表で、`bac-reporting` の 6 件を加えたため表の行はさらに増えた。母集団を減らすと要求漏れの確認ができなくなるため減らしていない。次のアクション: F002 の変更、生成の表を大きさの指標から除く、分冊（`trc-requirements-to-specs-<term>`）のどれにするかを決める。",
+    "判断が要る指摘 F006（minor、直していない）: 生成コマンドは `based_on` に母集団を必ず書き、そのままでは `catalog validate` が 11 件のエラーになるため、空に戻す例外を残した。次のアクション: `QE`・`PM` が `dct-test-specs.yaml` の `trc-requirements-to-specs` の `kind` を `generated` に変えるか、`depends_on` に母集団の `bac-*` 11 件を足すかを決め、その後に生成し直して `based_on` をそのまま残す。",
+    "判断が要る未決事項（充足宣言の置き場）: 型付き参照を `sf-index` の一覧行に置くか、`bps-*`・`clis-*` にも書くかを、`BA`・`ARC` が型付き参照を書き始める前に決める。選択肢ごとの影響は対象文書の「トレース対象の前提」にある。",
+    "対象文書の「候補」は文書の単位の手がかりで、要求項目ごとの充足は確かめていない。型付き参照を書くときに `BA` が確認する。",
+    "型の気づき: ID `specdojo:trc-requirements-to-specs-rulebook`、箇所「本文要件」のギャップの行。全件が同じ理由のとき、マトリクスと同じ内容が要求の数だけ繰り返される。案: 充足状況と理由が同じ要求を、要求文書ごと、または件数で 1 行にまとめる形を認め、`specdojo trace specs` の出力も合わせる。",
+    "型の気づき: ID `specdojo:trc-requirements-to-specs-rulebook`、箇所「ファイル命名・ID規則」と「推奨 Frontmatter 項目」の `based_on`。カタログが `kind: work` で `depends_on` がないと、生成された `based_on` のままでは `catalog validate` が失敗する。案: `kind: work` で載せるときは `depends_on` に母集団の要求文書を足すことを書く。",
+    "型の気づき: ID `specdojo:trc-requirements-to-specs-sample`。要求 4 件の例なので、大きさの指標の基準にすると、要求が多い実際の文書は上限を超えやすい。案: 生成のビューは文字数の比較から外すか、表の行を除いて比べる。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-FULL-DOCS-T030/20270101T060522Z-9cac5845/executor.log",
+      "bytes": 7715,
+      "truncated": false
+    }
+  ]
+}

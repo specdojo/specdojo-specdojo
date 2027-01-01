@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-v8pv-worktree-build-dashboard-slow
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-31T16:40:13Z"
   due_on: "2027-01-05"
+  completed_at: "2027-01-01T00:30:17Z"
+  conclusion: 作業場所の用意から dashboard の生成を外し、用意の時間を 1 件約 4 分から約 33 秒に縮めた
   derived_from:
     - PJR-1HKX
 ---

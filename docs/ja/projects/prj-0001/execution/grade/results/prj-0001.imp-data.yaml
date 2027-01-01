@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 93
-graded_at: "2027-01-01T08:27:46.358Z"
+graded_at: "2027-01-01T08:57:15.363Z"
 graded_by: opus-review-executor
-content_hash: fc3a0b7eec21f7b3814a5abc02481d42102f7b4cd8eb581713ffa246b8eac15a
+content_hash: d4b983da2bf109d9233aa3b6d13c57bb3f6bfaea9c22e6c38232ac75d3b52c97
 source_hashes:
   catalog-entry: ce9890f96195492360896771fc0beccd64376c318c486dac25a6d349255dc075
   deliverable:pm-organization: dda0348537bab305df6057ccd76ff4939f54c2abb2352c3913e02350408218b0
@@ -17,7 +17,7 @@ source_hashes:
   members: 60e00dda123049d33436a20fe6303ae5c1de273edc8df7869de75b1743d26ad5
   roles: 09786111d5e42026424abd87734cf99b48cbee011eec1fba69519dd77a1e69d7
   rulebook: 617e846d91c27a0c6e292441ed3dcfd82cdd8e4d4cfd1d613fd30e570159587c
-  schedule: 15bc6181cdc1fd0e6ded339f7d907158ac20d780d58e29281613b9965c35da5e
+  schedule: c05caa1847362badc6268f3a650b66f713c6185cbfa1c994e176cb727ec1b200
   viewpoints: 7995ef00da6508c0029e62cb031eda9325f252f60a3602a94c3fe0277cc64a24
 categories:
   purpose:
@@ -123,7 +123,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 6
   note: 0
 findings:
   - id: F001
@@ -160,6 +160,22 @@ findings:
       type: document
   - id: F003
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 52
+    anchor: >-
+      根拠は業務影響調査の「影響詳細一覧」と変更前の図のデータストア・入出力である。実装は直接確かめておらず、実装への影響は同調査の「CLI の機能追加・変更は不要、アプリは変更しない」という評価に基づく。波及先のうち
+      `prj-0001:dmd-index` と `prj-0001:dmd-slack-records` は未作成である。
+    quote: "`prj-0001:dmd-index` と `prj-0001:dmd-slack-records` は未作成である"
+    message: >-
+      本書は `prj-0001:dmd-index` と `prj-0001:dmd-slack-records` を「未作成である」としていますが、`060-migration-planning/dmd-index.md` と
+      `dmd-slack-records.md` は下書きとして存在し、どちらも本書を `based_on` に挙げているため、未作成の記述を削り、波及先と「未解決事項」の表記を wikilink に改める必要があります。
+    message_ja: >-
+      本書は `prj-0001:dmd-index` と `prj-0001:dmd-slack-records` を「未作成である」としていますが、`060-migration-planning/dmd-index.md` と
+      `dmd-slack-records.md` は下書きとして存在し、どちらも本書を `based_on` に挙げているため、未作成の記述を削り、波及先と「未解決事項」の表記を wikilink に改める必要があります。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
     line: 62
     anchor: 業務影響調査が挙げた [[cbt-contracts|契約一覧]] のうち、データ面で確認する行とテストは次のとおり。同調査の参照を引き継ぐもので、今回、コードや契約の正本を変更する根拠はない。
@@ -168,7 +184,7 @@ findings:
     message_ja: 契約の正本を変更する根拠はないと表の前で述べた後、表の3行すべてで「既存行の変更は不要」を繰り返しているため、表の前の文に「いずれも既存行の変更は不要」とまとめ、表には行ごとに異なる確認事項だけを残すと判断情報を失わずに減らせます。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 78
@@ -180,32 +196,32 @@ findings:
     message_ja: 完了条件が「記載した全ルールが根拠と一致」と「未確認の箇所が明示されている」を並べており、未確認と明示したルールが残る状態を完了とするか判定できないため、未確認のルールを全ルールの母集団から外すのか、残る間は未完了とするのかを明記する必要があります。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 9
     anchor: >-
-      - 対象期間: 比較元は 2021 年 11 月〜2022-08-31
-      の開発記録。導入側は記録の整理着手から、切替後の初回ハックデーで照合を終えるまでとする案である。着手日・切替日・確認完了日は決まっておらず、「未解決事項」の期日の論点で扱う。
+      - 対象期間: 比較元は 2021 年 11 月〜2022-08-31 の開発記録。導入側は記録の整理着手から、切替後の初回ハックデーで照合を終えるまでとする案である。切替後の初回は
+      [[prj-0001:mip-index|移行計画]] の基準の時点 T に当たる。着手日・切替日・確認完了日の暦日は決まっておらず、「未解決事項」の期日の論点で扱う。
     quote: 切替後の初回ハックデーで照合を終えるまでとする案である
     message: 対象期間の終わりを切替後の初回ハックデーの照合完了としていますが、対応方針には「公開可否を判断する前」の検証記録や「公開直前のハックデーまで」の再評価があり、期間後に残り得る作業の扱いが不明なため、終点を最後の確認まで延ばすか、期間後の対応として区別する必要があります。
     message_ja: 対象期間の終わりを切替後の初回ハックデーの照合完了としていますが、対応方針には「公開可否を判断する前」の検証記録や「公開直前のハックデーまで」の再評価があり、期間後に残り得る作業の扱いが不明なため、終点を最後の確認まで延ばすか、期間後の対応として区別する必要があります。
     cause:
       type: document
 previous_findings:
-  shown: 9
-  restated: 0
+  shown: 5
+  restated: 5
   dropped: 0
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: prj-0001:imp-data-grade-criteria
 size_metrics:
-  characters: 6648
+  characters: 7070
   sample: specdojo:imp-data-sample
   sample_characters: 4965
-  sample_ratio: 1.34
-  previous_characters: 6331
-  growth_ratio: 1.05
+  sample_ratio: 1.42
+  previous_characters: 6648
+  growth_ratio: 1.06
   operations_characters: 0
   operations_ratio: 0

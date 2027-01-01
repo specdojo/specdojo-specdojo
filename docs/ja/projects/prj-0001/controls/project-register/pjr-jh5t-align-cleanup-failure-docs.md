@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-jh5t-align-cleanup-failure-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-01T15:59:12Z"
+  completed_at: "2027-01-01T16:12:31Z"
+  conclusion: 作業場所の片付けと枝の削除の失敗を分けて書き、実装に合わせた。帳票仕様の古い記述も直した
   derived_from:
     - PJR-GVF5
   depends_on:

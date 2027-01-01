@@ -70,4 +70,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 2027-01-01T13:36:08.825Z: `PJR-9KDZ` は `PJR-TTX6` の統合を待った。重複: `project:CHANGELOG.md <> project:CHANGELOG.md`。
 
+## 再開の指示（2027-01-01T14:10:03.194Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の統合テストで、`tests/src/init/init-exec-settings.integration.test.ts` に足した「explains why init does not show the step to run an item」だけが落ちた。原因は実装ではなく、`runInit` に表示の言語を渡していないため、日本語の環境では出力が日本語になること。テストが環境の言語に左右されないよう、言語を明示するか、環境変数を固定して直す。ほかの実装は変えない。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

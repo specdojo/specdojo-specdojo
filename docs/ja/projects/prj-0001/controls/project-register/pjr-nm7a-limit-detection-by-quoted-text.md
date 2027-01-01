@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2027-01-01T10:26:21Z"
+  completed_at: "2027-01-01T13:34:37Z"
+  conclusion: 引用した文言を利用制限や接続の失敗に数えないようにした
   derived_from:
     - PJR-1HKX
 ---

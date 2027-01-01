@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: PM
   registered_at: "2027-01-01T10:26:21Z"
+  completed_at: "2027-01-01T13:34:37Z"
+  conclusion: 引用した文言を利用制限や接続の失敗に数えないようにした
   derived_from:
     - PJR-1HKX
 ---
@@ -90,6 +92,11 @@ copilot の実物は記録に無い。
 ### 5.6. 再発防止策
 
 通知と引用の両方を上のテストで固定した。新しい通知の文言を観測したら、設定の文言と合わせてこのテストへ足す。
+
+オーケストレーターの確かめと取り込み（2027-01-01）:
+
+- 手元の生ログ 1,086 件に当てた。本物の利用制限・接続の失敗 85 件（claude・codex・antigravity・opencode）をすべて検出し、末尾に引用があるだけの 45 件は数えなかった。「残る点」の、通知の後ろに続く行数の心配は、この範囲では起きていない。
+- 全テスト 12,529 件・型・lint の合格を確かめ、`f4b1dabe` で specdojo-cli の `develop` へ取り込んだ。0.24.0 に入る。
 
 ## 6. 関連ドキュメント
 

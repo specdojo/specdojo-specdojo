@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-kcv2-job-worktree-deferred-output-lost
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   owner: PM
   registered_at: "2027-01-01T10:25:45Z"
+  completed_at: "2027-01-01T13:33:52Z"
+  conclusion: 途中で延期した Job の作業場所を残し、再実行で続けられるようにした
   derived_from:
     - PJR-1HKX
 ---
@@ -53,6 +55,12 @@ specdojo:
 - 文書: [[br-routine-action-routing|委譲先と実行制御の判定]] の `R-07` に残す条件と判定例 17 を足し、[[bps-routine-register-schedule-cycle|定期起点の PDCA 運転]] の `E-03` に片付ける場合を足した。[[sysd-job-execution|Job 実行の設計]] と変更履歴も直した。
 - 確認結果: 「2 段目で延期 → 残る → 再実行で統合される」と「排他待ちの超過で始まらない → 作業場所もブランチも片付く」の統合テストを `cli:tests/src/exec/job-worktree.integration.test.ts` に足した。executor は実行しておらず、合否は親の検証（`cli:test-integration`）で確かめる。
 - 再発防止策: 上の 2 つのテストで守る。
+
+オーケストレーターの確かめと取り込み（2027-01-01）:
+
+- 残す・片付ける・再実行の扱いを 1 つずつ外すと、対応するテストが落ちた。
+- 気づき: 残した作業場所は、同じ予定時刻で再実行しない限り自動では消えない。延期が続くとたまりうる。
+- 全テスト 12,529 件・型・lint の合格を確かめ、`f4b1dabe` で specdojo-cli の `develop` へ取り込んだ。0.24.0 に入る。
 
 ## 6. 関連ドキュメント
 

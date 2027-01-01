@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-tvpm-stale-change-scope-reservation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2027-01-01T05:07:56Z"
+  completed_at: "2027-01-01T13:32:23Z"
+  conclusion: 止めた run の予約を、何も残っていなければ外し、残っていれば実際の変更に絞るようにした
 ---
 
 # PJR-TVPM 途中で止めた run の変更範囲の予約が残り、同じ文書のタスクを待たせ続ける
@@ -81,6 +83,11 @@ CHANGELOG に書く事項:
 - 途中で止めた `exec run` の変更範囲の予約が残っても、何も残っていなければ次の run が外して進む。
 - 止まった項目の予約は、実際に変更したファイルに絞る。個票に名前が出るだけのファイルでは、後の項目を待たせない。
 - `exec slots` が、変更範囲の予約と待っている項目を示す。`exec slots --release-scope <項目>` で、schedule から無くなったタスクなどの予約を外せる。
+
+オーケストレーターの確かめと取り込み（2027-01-01）:
+
+- 予約の持ち主の状態・プロセス・残った変更・解放の守りを 1 つずつ外すと、対応するテストが落ちた。
+- 全テスト 12,529 件・型・lint の合格を確かめ、`f4b1dabe` で specdojo-cli の `develop` へ取り込んだ。0.24.0 に入る。
 
 ## 6. 関連ドキュメント
 

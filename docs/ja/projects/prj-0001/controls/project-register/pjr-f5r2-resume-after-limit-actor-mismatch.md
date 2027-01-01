@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-f5r2-resume-after-limit-actor-mismatch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2027-01-01T07:19:55Z"
+  completed_at: "2027-01-01T13:33:06Z"
+  conclusion: 上限で止まったタスクの再開で、担当の食い違いと記録の消失を直した
 ---
 
 # PJR-F5R2 上限で止まった schedule のタスクが、引き継ぎ先の重なりや停止の解除の後に再開できない
@@ -76,6 +78,11 @@ CHANGELOG に書く事項（不具合修正）:
 - `exec resume` が agent の起動前に止まったとき、上限と止まった段の記録を残し、もう一度再開できるようにしました。
 - claim の持ち主と違う人や agent が `exec unblock` した後の `exec resume` が、agent の作業の後で止まって統合されない問題を直しました。
 - agent の実行中に claim の持ち主が変わって統合の前に止まったとき、`doing` のまま残さず、block と再開の仕方を記録するようにしました。
+
+オーケストレーターの確かめと取り込み（2027-01-01）:
+
+- block の復元・claim の持ち主・食い違いの記録・引き継ぎ先の扱いを 1 つずつ外すと、対応するテストが落ちた。
+- 全テスト 12,529 件・型・lint の合格を確かめ、`f4b1dabe` で specdojo-cli の `develop` へ取り込んだ。0.24.0 に入る。
 
 ## 6. 関連ドキュメント
 

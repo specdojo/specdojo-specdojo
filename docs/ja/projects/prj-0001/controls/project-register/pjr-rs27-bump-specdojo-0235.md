@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: PM
   registered_at: "2027-01-01T09:55:52Z"
+  completed_at: "2027-01-01T11:35:36Z"
+  conclusion: specdojo 0.23.5 と docs-site 0.13.4 に上げ、手元の main と 3 つの develop へ取り込んだ。--settings は足さない
   derived_from:
     - PJR-JTBS
 ---
@@ -37,16 +39,24 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                              | 担当 | 状態 | メモ |
-| --- | ------------------------------------------------- | ---- | ---- | ---- |
-| 1   | `main` から切ったブランチで版を上げ、差分を見せる | PM   | open | -    |
-| 2   | `--settings` を足すかを決める                     | PO   | open | -    |
-| 3   | `main` と各 project の `develop` へ取り込む       | PM   | open | -    |
-| 4   | 取り込みの後の動きを確かめる                      | PM   | open | -    |
+| No  | 作業                                              | 担当 | 状態 | メモ                              |
+| --- | ------------------------------------------------- | ---- | ---- | --------------------------------- |
+| 1   | `main` から切ったブランチで版を上げ、差分を見せる | PM   | done | `ba61dcf05`                       |
+| 2   | `--settings` を足すかを決める                     | PO   | done | 足さない（indie、2027-01-01）     |
+| 3   | `main` と各 project の `develop` へ取り込む       | PM   | done | 手元の `main` と 3 つの `develop` |
+| 4   | 取り込みの後の動きを確かめる                      | PM   | done | -                                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- `main` から切ったブランチで `specdojo` を 0.23.5、`@specdojo/docs-site` を 0.13.4 に上げ（`ba61dcf05`）、手元の `main` と prj-0001・prj-0004・prj-0005 の `develop` へ取り込んだ。GitHub への送信は別に承認を得る。
+- `--settings` は足さない（indie の決定、2027-01-01）。足すと `gh run rerun` と `gh api` が禁止になり、macOS のジョブの流し直しとタグの確認が止まるため。`doctor` の警告は承知のうえで残す。
+- `.devcontainer/install-d2.sh` は、同じ版の D2 を入れる独自のものなので、配布版で上書きしていない。
+
+確認結果:
+
+- 3 つの作業場所で `npx specdojo --version` が 0.23.5 を返した。prj-0001 で起票の `--dry-run` と `register build` が通った。
 
 ## 6. 関連ドキュメント
 

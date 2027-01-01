@@ -66,7 +66,33 @@ specdojo:
 
 ## 6. 対応結果
 
-_TODO_: 完了を判断した根拠と残課題を記載する。未完了の場合は `-` とする。
+実施内容（2026-12-31〜2027-01-01）:
+
+- full の構成で足りなかったプロジェクト文書とプロダクト文書 79 件を、すべて下書きした。
+- 作成済みの文書も含めて採点し、要修正の文書を最大 3 回直した（1 回目 83 件・2 回目 35 件・3 回目 12 件）。止まったままのタスクは無い。
+- 実行の内訳は、claude 140・codex 36・antigravity 33。antigravity は週の上限に達し、途中から claude に替えた。
+
+採点の結果（102 件）:
+
+- 合格 57 件。
+- 人の判断を待つ印だけが残る 38 件。判断は PJR-Q4KD の 11 個にまとめた。
+- ほかの重い指摘が残る 7 件。3 回で打ち切り、次のとおり扱う。
+  - `bps-init-required`: 相手の `cdfd-project-config` が古い。PJR-RGA9 で直す。
+  - `bac-multi-project`: 範囲の決定を待つ。PJR-Q4KD の 6 に含める。
+  - `sysd-critical-flows`: 単独で運用するときの `main` への昇格の例外が、図と受入条件に入っていない。直す作業が残る。
+  - `br-actor-assignment`・`sysd-execution-security`・`trc-requirements-to-specs`: 大きさの指標による。型の側を PJR-TTX6 で見直す。
+  - `pm-members`: 人の名簿なので直していない。
+
+見つけて起票したもの:
+
+- 型の不足 11 件: PJR-TTX6・PJR-CW9C・PJR-JH1G・PJR-N3WG・PJR-VA4C・PJR-RA5T・PJR-MR2X・PJR-R5CW・PJR-VP6H・PJR-EPPQ・PJR-3H53
+- 実装の不具合の疑い: PJR-KCV2・PJR-NM7A・PJR-8B0C。小さな食い違いは PJR-GSB2
+- 実行の道具の不具合: PJR-TVPM・PJR-PVN6・PJR-F5R2
+
+残課題:
+
+- できた文書はすべて `draft`。`ready` への確定は人が行う。
+- PJR-Q4KD の決定を文書へ反映する。
 
 ## 7. 関連ドキュメント
 

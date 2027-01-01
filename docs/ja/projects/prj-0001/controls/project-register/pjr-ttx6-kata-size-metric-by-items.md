@@ -131,6 +131,12 @@ specdojo:
 - 型ごとの分冊の目安（`br`・`sysd`・`bps`・`cbt-contracts` など）。
 - `specdojo:bac-rulebook` に実装との対応を書く章を置けるかと、`specdojo:sac-rulebook` の受入条件の件数の目安（2〜8 件）を要件と 1 対 1 の文書にどう当てるか。
 
+### 5.9. 確かめと取り込み（specdojo-orchestrator、2027-01-02）
+
+- 歯止めを 5 か所で 1 つずつ外すと、対応するテストが落ちた。全テスト 12,634 件・型・lint の合格を確かめ、cli の `develop`（`024fad9d`）へ取り込んだ（GitHub へは未送信）。
+- 3 文書を採点し直した（run `ttx6-size-0102`）。大きさの指標による major は 3 文書とも無い。`sysd-execution-security` は 94 点で合格、`br-actor-assignment` は 93 点で合格。どちらも大きさは minor に収まった。
+- `trc-requirements-to-specs` は 91 点で要修正のまま。残る major 3 件は内容の指摘で、大きさではない。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-grade|CLIコマンドリファレンス（grade）]]

@@ -46,7 +46,15 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- `main` から切ったブランチで `specdojo` を 0.23.5、`@specdojo/docs-site` を 0.13.4 に上げ（`ba61dcf05`）、手元の `main` と prj-0001・prj-0004・prj-0005 の `develop` へ取り込んだ。GitHub への送信は別に承認を得る。
+- `--settings` は足さない（indie の決定、2027-01-01）。足すと `gh run rerun` と `gh api` が禁止になり、macOS のジョブの流し直しとタグの確認が止まるため。`doctor` の警告は承知のうえで残す。
+- `.devcontainer/install-d2.sh` は、同じ版の D2 を入れる独自のものなので、配布版で上書きしていない。
+
+確認結果:
+
+- 3 つの作業場所で `npx specdojo --version` が 0.23.5 を返した。prj-0001 で起票の `--dry-run` と `register build` が通った。
 
 ## 6. 関連ドキュメント
 

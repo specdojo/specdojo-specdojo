@@ -29,13 +29,20 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `npx specdojo --version` が 0.23.5 を返し、`@specdojo/docs-site` が 0.13.4 になっている。
+- `orch:opus`・`orch:opus:attach` に `--settings` を足すかを indie が決め、決めたとおりになっている。足さない場合は、`doctor` の警告が残る理由を対応結果に書いてある。
+- このリポジトリの `.devcontainer/install-d2.sh` は、配布版で上書きしていない。
+- `main` から切ったブランチで直し、差分を indie が承認し、`main` に入っている。`project/prj-0001/develop`・`prj-0004`・`prj-0005` に取り込んである。
+- 取り込みの後に、起票の `--dry-run` と `register build` が通る。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                              | 担当 | 状態 | メモ |
+| --- | ------------------------------------------------- | ---- | ---- | ---- |
+| 1   | `main` から切ったブランチで版を上げ、差分を見せる | PM   | open | -    |
+| 2   | `--settings` を足すかを決める                     | PO   | open | -    |
+| 3   | `main` と各 project の `develop` へ取り込む       | PM   | open | -    |
+| 4   | 取り込みの後の動きを確かめる                      | PM   | open | -    |
 
 ## 5. 対応結果
 

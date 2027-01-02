@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QE
   registered_at: "2027-01-02T02:30:10Z"
+  completed_at: "2027-01-02T03:11:52Z"
+  conclusion: 22 文書のうち 17 が合格、5 が直せば合格。指摘 18 件と決めること 5 件をまとめた
   derived_from:
     - PJR-2F91
   read_only: true

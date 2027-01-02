@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-85dy-data-model-final-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2027-01-02T07:07:31Z"
+  completed_at: "2027-01-02T07:52:38Z"
+  conclusion: 未決事項 9 件に決める人と時機を書き、残る指摘を直し、データモデルの 32 文書を ready にした
   derived_from:
     - PJR-A5GE
 ---

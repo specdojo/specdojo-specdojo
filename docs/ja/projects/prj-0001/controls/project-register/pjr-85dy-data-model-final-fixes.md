@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-85dy-data-model-final-fixes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2027-01-02T07:07:31Z"
+  completed_at: "2027-01-02T07:52:38Z"
+  conclusion: 未決事項 9 件に決める人と時機を書き、残る指摘を直し、データモデルの 32 文書を ready にした
   derived_from:
     - PJR-A5GE
 ---
@@ -90,6 +92,14 @@ PJR-A5GE の指摘 N-01〜N-10 を indie の承認した案で直す。差分の
 - `index broken-refs` は、プロジェクトに入っている版にコマンドが無く、手元の版の起動は権限で止まったため流せていない。足したリンクの先（`nfr-integrity`・`bdd-report-record`）が実在することは確かめた。差分の確かめのときに、件数が増えていないことを確かめる。
 - 費用・作業時間の記録単位は、`cdsd-sharing` では「初めて報告に載せる前」、成功基準と `bac-reporting` では「代表試行の開始前」に決める。早く来る方で一緒に決めれば両立する。1 つにそろえるかは PO が決める。
 - 32 文書の `ready` への昇格は、差分の確かめの後に行う。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を言葉の単位で読み、9 件の決める人と時機が indie の承認のとおりで、論点と当面の扱いが変わっていないことを確かめた。N-07〜N-10 も直っている。
+- 32 文書のほかに `bac-routine` の同じ論点がそろえてある。status は変えていない。
+- `ready` の前に片付けると書いた条件が 32 文書に残っていないことを確かめ、承認のとおり 32 文書を `ready` にした（cli の `baa77662`）。
+- `index broken-refs` は `develop` への取り込みの後も 0 件だった。全テスト 12,799 件が通った。
+- 残る論点: 費用・作業時間の記録単位の時機が、成功基準（代表試行の開始前）と今回の文書（初めて報告に載せる前）で違う。早く来る方で一緒に決めれば両立する。
 
 ## 6. 関連ドキュメント
 

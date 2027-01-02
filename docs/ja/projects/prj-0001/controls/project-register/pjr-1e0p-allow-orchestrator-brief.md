@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1e0p-allow-orchestrator-brief
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2027-01-02T06:45:24Z"
+  completed_at: "2027-01-02T07:53:25Z"
+  conclusion: 配る許可の雛形で、読むだけの orchestrator brief を確認なしで実行できるようにした
   derived_from:
     - PJR-9X1J
 ---
@@ -61,6 +63,12 @@ specdojo:
 - 文書: コマンドリファレンス（日本語・英語）と、オーケストレーター・Claude の設定の設計書を合わせた。
 
 残る確認: Codex の rule を実物の `codex execpolicy check` で読ませる確認は、agent の許可の範囲で実行できなかった。人が流して確かめる。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 雛形の差分を読み、足したのが `orchestrator brief` だけであることを確かめた。
+- 残っていた確認: 配る Codex の rule 2 つを `codex execpolicy check` で読ませた。`npx specdojo orchestrator brief` は `allow`、`orchestrator handoff` は当たる規則が無い（今までどおり確認が出る）。
+- 全テスト 12,799 件が通り、cli の `develop` に取り込んだ。このリポジトリで使う設定は変えていない。
 
 ## 6. 関連ドキュメント
 

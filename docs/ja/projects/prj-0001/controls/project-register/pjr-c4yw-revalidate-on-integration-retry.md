@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-c4yw-revalidate-on-integration-retry
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T00:26:07Z"
+  completed_at: "2027-01-02T01:21:19Z"
+  conclusion: schedule の統合だけの再開でも、統合先を取り込んだら検証を流し直すようにした
   derived_from:
     - PJR-M6XM
 ---

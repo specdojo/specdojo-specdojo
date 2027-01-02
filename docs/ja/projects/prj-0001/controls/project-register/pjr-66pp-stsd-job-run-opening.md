@@ -22,7 +22,7 @@ specdojo:
     - PJR-P9SW
   approach: fully-guided
   targets:
-    - prj-0001:stsd-job-run
+    - stsd-job-run
 ---
 
 # PJR-66PP stsd-job-run の冒頭と図の表示名を新しい Kata に合わせる
@@ -52,7 +52,7 @@ stsd-job-run の「概要」を頭書き・目的・適用範囲に分け、状�
 
 ## 5. 対応結果
 
-- 実施内容: [[prj-0001:stsd-job-run|ステータス定義（Job Run）]] の冒頭を頭書き・目的・適用範囲へ再構成し、7 か所の状態宣言を `状態名<br>値` にした。
+- 実施内容: [[stsd-job-run|ステータス定義（Job Run）]] の冒頭を頭書き・目的・適用範囲へ再構成し、7 か所の状態宣言を `状態名<br>値` にした。
 - 確かめたこと（orchestrator）: 編集の前後で状態一覧・遷移表・図の矢印が一致し、図の表示名がすべて状態一覧と一致する。変更は対象文書のみ。markdownlint と Prettier に合格。
 - 残課題: review の指摘（呼出元の調査担当、結果選択の判断表、`T-07` の再試行の運用境界）は内容保持の条件により未解消で、確定の段（人）の材料として申し送る。
 

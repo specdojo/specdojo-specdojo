@@ -50,7 +50,7 @@ cdfd-overview の rulebook・recipe・sample・template を、目的を全体像
 - [[specdojo:cdfd-overview-sample]] の目的が全体像の書き方になっている。図と、図の方式（データストアの区分）は変えない
 - 4 文書の status は ready のまま変えない。[[specdojo:cdfd-d2-rulebook]] と詳細の CDFD の文書は変えない。全体概要は、次の 1 点だけを直す
   - 「PDCA のプロセスとデータの関係」の図（5.1）で、routine 系から実行サイクルへ「実行要求」の線を足し、routine 系に受け渡しの線がない状態をなくす。ほかの区分の位置、ほかの図、表、status（draft）は変えない。`d2 --layout elk` で SVG に出力し、並びと大きさを個票の対応結果に記録する
-- 4 文書の間と、[[prj-0001:cdfd-overview]] の書き方との間で矛盾がないことを確かめ、文書ごとの変更点と確かめた結果を個票の対応結果に表で記録する
+- 4 文書の間と、[[cdfd-overview]] の書き方との間で矛盾がないことを確かめ、文書ごとの変更点と確かめた結果を個票の対応結果に表で記録する
 - 未決の点は executor が決め、理由を個票の対応結果に記録する
 - `npm run lint:md` と親の検証が通る
 
@@ -116,7 +116,7 @@ sandbox 内の適用検査と文書の照合は完了した。親検証の実行
 
 ## 6. 関連ドキュメント
 
-- [[prj-0001:cdfd-overview]]
+- [[cdfd-overview]]
 - [[specdojo:cdfd-overview-rulebook]]
 - [[specdojo:cdfd-overview-recipe]]
 - [[specdojo:cdfd-overview-sample]]

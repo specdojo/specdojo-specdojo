@@ -190,6 +190,6 @@ glob: "{.agents/specdojo-orchestrator.agent.md,.claude/agents/specdojo-orchestra
 
 - [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]
 - [[specdojo:command-reference|コマンドリファレンス]]
-- [[prj-0001:sysd-orchestrator-agent-settings|オーケストレーターエージェント設定]]
+- [[sysd-orchestrator-agent-settings|オーケストレーターエージェント設定]]
 - [[prj-0001:pjr-n6fq-remove-antigravity-0-10|PJR-N6FQ]]
 - [[prj-0001:pjr-d4rj-orchestrator-git-push-with-approval|PJR-D4RJ]]

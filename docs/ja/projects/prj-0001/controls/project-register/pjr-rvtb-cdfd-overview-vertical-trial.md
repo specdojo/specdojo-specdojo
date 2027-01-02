@@ -35,7 +35,7 @@ specdojo:
 
 ## 3. 完了条件
 
-- [[prj-0001:cdfd-overview]] の 4 つの図が `direction: down` になっている。プロセスは上から Orchestrator・Plan・Do・Check・Action の順に並び、共通・基盤の図では Onboarding が Orchestrator の上にある。`a <- b` の書き方と、共通・基盤の図の透明度 0 の線は保つ
+- [[cdfd-overview]] の 4 つの図が `direction: down` になっている。プロセスは上から Orchestrator・Plan・Do・Check・Action の順に並び、共通・基盤の図では Onboarding が Orchestrator の上にある。`a <- b` の書き方と、共通・基盤の図の透明度 0 の線は保つ
 - 各図に、その系統を始める起点イベントが 1〜3 個、`event` class の六角形で描かれ、始まるプロセスへラベル付きの線でつながっている。イベントの文言は「プロセス領域」の表の「起点イベント」列と同じである。選んだイベントと理由を個票の対応結果に記録している
 - イベントの線のほかは受け渡しを変えていない。変更前の 57 本が向き・ラベルを含めてすべて残ることを確かめ、個票の対応結果に記録している
 - 「概念データフロー（概要）」の図の説明と「凡例（本プロダクト共通）」の説明が、縦向きとイベントの描き方に合っている。「プロセス領域」と「データストア」の表は変えていない
@@ -126,6 +126,6 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- [[prj-0001:cdfd-overview]]
+- [[cdfd-overview]]
 - [[specdojo:cdfd-overview-rulebook]]
 - [[specdojo:cdfd-d2-rulebook]]

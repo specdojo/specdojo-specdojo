@@ -49,7 +49,7 @@ specdojo:
 - `vp-ba-business-value` は、対象者、業務課題、放置時の影響、期待価値・効果を根拠に、主要な成果・方針が Why に応えるかを確認する責務とした。
 - `vp-ux-readability` は、Why の内容自体を再判定せず、初見の読者が必要性と主要な判断の関係、目的と手段の区別を理解できるかを確認する責務とした。
 - 構造・設定中心の成果物では業務上の Why の詳細な再掲を要求せず、上位参照、名称、メタデータ、下流利用との整合で判定する適用条件を各観点へ反映した。
-- [[prj-0001:xrp-t-launch-prj-charter-090|プロジェクト憲章の review plan]] / [[prj-0001:xrr-t-launch-prj-charter-090|review result]] の BA 観点と、[[prj-0001:xrp-t-launch-prj-scope-090|プロジェクトスコープの review plan]] / [[prj-0001:xrr-t-launch-prj-scope-090|review result]] の PO 観点を代表例として確認した。前者は対象者・期待効果・上位目的との対応、後者は対象範囲・対象外・上位目的との対応を証拠に判定できており、既存の `business_goal` / `scope_boundary` / `traceability` coverage と矛盾せず、後続文書へ委譲した詳細を過剰に要求しない。
+- プロジェクト憲章の review plan（`xrp-t-launch-prj-charter-090`。記録は片付け済み） / review result（`xrr-t-launch-prj-charter-090`。記録は片付け済み） の BA 観点と、プロジェクトスコープの review plan（`xrp-t-launch-prj-scope-090`。記録は片付け済み） / review result（`xrr-t-launch-prj-scope-090`。記録は片付け済み） の PO 観点を代表例として確認した。前者は対象者・期待効果・上位目的との対応、後者は対象範囲・対象外・上位目的との対応を証拠に判定できており、既存の `business_goal` / `scope_boundary` / `traceability` coverage と矛盾せず、後続文書へ委譲した詳細を過剰に要求しない。
 
 ## 5. 関連ドキュメント
 

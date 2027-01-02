@@ -26,7 +26,7 @@ specdojo:
     - PJR-FS9A
   approach: retrofit
   targets:
-    - prj-0001:stsd-routine-run
+    - stsd-routine-run
 ---
 
 # PJR-JWGN stsd-routine-run を新しい Kata に合わせる
@@ -44,7 +44,7 @@ stsd-routine-run を新しい章立てと遷移 ID 入りのラベルに合わ�
 
 ## 3. 完了条件
 
-- [[prj-0001:stsd-routine-run]] が、PJR-S8EF〜PJR-93NK で直した Kata（[[specdojo:stsd-rulebook]]・[[specdojo:stsd-mermaid-rulebook]]）の必須の章・表・図の規則を満たしている。目的は状態が何を管理し何のために使われるかを書き、文書の読み手や使い方を書いていない。状態の正本と判定の規則は「状態の判定」の章にある。
+- [[stsd-routine-run]] が、PJR-S8EF〜PJR-93NK で直した Kata（[[specdojo:stsd-rulebook]]・[[specdojo:stsd-mermaid-rulebook]]）の必須の章・表・図の規則を満たしている。目的は状態が何を管理し何のために使われるかを書き、文書の読み手や使い方を書いていない。状態の正本と判定の規則は「状態の判定」の章にある。
 - 「現行実装（AS-IS）」などのスコープの表記を、TO-BE の文書と並ばない限り書いていない。
 - 図の遷移ラベルが `T-<nn> イベント / 条件` で、分けた図ごとにすぐ下へその図の遷移の表がある。図の全遷移が、その図の下の表へ一度ずつ対応している。
 - 状態と遷移の中身は、カタログの `evidence_refs` の実装で確かめられる。実装で確かめられないことは推測で埋めず、`_UNDECIDED_` か今後の検討メモで残す。
@@ -68,7 +68,7 @@ stsd-routine-run を新しい章立てと遷移 ID 入りのラベルに合わ�
 
 **部分反映**とした。既存の6状態・11遷移と判定規則は列挙された実装エビデンスに対応するが、章構成、図直下の表、遷移ラベルが新しい Kata に適合していなかったため、状態・遷移の意味を保持して構造を直した。
 
-- [[prj-0001:stsd-routine-run|ステータス定義（定期処理の実行結果）]]: 目的を管理対象・利用者の業務判断に絞り、読み手別の利用説明と不要なスコープ表記を削除した。「状態の判定」を新設し、正本・一意判定・互換の扱い・実行機会の選択・結果集約を配置した。
+- [[stsd-routine-run|ステータス定義（定期処理の実行結果）]]: 目的を管理対象・利用者の業務判断に絞り、読み手別の利用説明と不要なスコープ表記を削除した。「状態の判定」を新設し、正本・一意判定・互換の扱い・実行機会の選択・結果集約を配置した。
 - 「状態遷移」に二図と各図の直下の遷移表をまとめ、全ラベルに遷移 ID を付けた。図表順で欠番なく振り直し、本文・検討メモの参照も更新した。
 - 実装で確認できた例外中断・履歴追記失敗時の記録と欠損ファイルの読み取りを本文へ移し、検討メモには未決の復旧・移行判断を残した。routine 全体の lock 取得失敗では `policy.overlap: skip` の指定によらず状態を更新しないことを明記した。
 - 本個票の対応結果以外は対象 STSD だけを編集した。実装、他の成果物、Kata、成果物の `status: draft` と `based_on: []` は維持した。result は後段 reporter が記入する。
@@ -124,6 +124,6 @@ stsd-routine-run を新しい章立てと遷移 ID 入りのラベルに合わ�
 
 ## 6. 関連ドキュメント
 
-- [[prj-0001:stsd-routine-run]]: retrofit の対象
+- [[stsd-routine-run]]: retrofit の対象
 - [[specdojo:stsd-rulebook]]・[[specdojo:stsd-mermaid-rulebook]]: そろえる先
 - [[stsd-task-execution]]: レビューした代表の 1 件

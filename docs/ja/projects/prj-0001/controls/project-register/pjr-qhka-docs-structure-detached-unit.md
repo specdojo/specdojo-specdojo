@@ -486,4 +486,4 @@ hash は記録時点のスナップショットとして残す価値はあるが
 
 - [[specdojo:docs-structure-guide]]: 追記先のガイド。
 - [[specdojo:exec-operation-guide]]: 親検証と編集対象の前提。
-- [[specdojo:catalog-authoring-standard]]: 成果物カタログが `base_path` で成果物を宣言する規約。
+- `specdojo:catalog-authoring-standard`: 成果物カタログが `base_path` で成果物を宣言する規約。

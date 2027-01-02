@@ -57,7 +57,7 @@ specdojo:
 ### 5.1. 実施内容
 
 - 親の検証: `pipeline.parent_validations` の要素に `paths`（glob）を書けるようにした。executor が変えたファイルが合わない検証は流さず、runner の `not_applicable` として記録する。`paths` が無い検証、変更一覧が無いか上限で切れた場合、統合先を取り込んだ後の再検証では今までどおりすべて流す。runner の `not_applicable` は失敗として扱わず、executor の同じ検証の `not_run` も満たしたものとする。`{ id, paths }` のように `repo` を省いた書き方も受け付ける。
-- 統合の commit: `pipeline.commit_hook_skips`（`{ hook, covered_by }`）で、`covered_by` の親の検証がその run ですべて `passed` のときだけ、runner の統合の commit を `LEFTHOOK_EXCLUDE` 付きで実行する。流し直さない理由と証跡の関係は [[prj-0001:sysd-agent-settings|エージェント実行・共通設計]] の「1 段の所要時間を減らす処理」に書いた。手動の commit とプロダクトリポジトリの commit の hook は変えない。
+- 統合の commit: `pipeline.commit_hook_skips`（`{ hook, covered_by }`）で、`covered_by` の親の検証がその run ですべて `passed` のときだけ、runner の統合の commit を `LEFTHOOK_EXCLUDE` 付きで実行する。流し直さない理由と証跡の関係は [[sysd-agent-settings|エージェント実行・共通設計]] の「1 段の所要時間を減らす処理」に書いた。手動の commit とプロダクトリポジトリの commit の hook は変えない。
 - reporter: `pipeline.mechanical_result: true` のとき、完了で `final_message` のある edit result を runner が作る。どの項目を runner が作り、どの項目を reporter に任せるかも同じ節に書いた。reporter なしで作った出力が reporter の JSON Schema に通り、result に描画しても frontmatter を変えず、markdownlint と未記入の検査に通ることをテスト（`tests/src/exec/mechanical-result.test.ts`）で確かめた。
 - worktree の準備: `npm ci` を `--prefer-offline --no-audit --no-fund` で流す。`specdojo build` はコードの注記どおり数秒で、生成物は worktree の tree に依存するため使い回さなかった。
 - テスト: `tests/src/exec/parent-validation.test.ts`・`tests/src/exec/commit-hook-skips.test.ts`・`tests/src/exec/mechanical-result.test.ts`・`tests/src/exec/reporter.test.ts` に追加し、`tests/src/exec/agent-config.test.ts`・`tests/src/exec/task-repos.integration.test.ts` の期待値を新しい書き方とエラー文言に合わせた。
@@ -134,6 +134,6 @@ pipeline:
 
 ## 6. 関連ドキュメント
 
-- [[prj-0001:sysd-agent-settings|エージェント実行・共通設計]]: 1 段の所要時間を減らす処理の設計。
+- [[sysd-agent-settings|エージェント実行・共通設計]]: 1 段の所要時間を減らす処理の設計。
 - [[specdojo:exec-config-guide|exec設定ガイド]]: `paths`・`commit_hook_skips`・`mechanical_result` の設定。
 - [[specdojo:exec-worktree-guide]]: worktree の準備の `npm ci` の引数。

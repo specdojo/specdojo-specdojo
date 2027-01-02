@@ -26,7 +26,7 @@ specdojo:
     - PJR-FS9A
   approach: retrofit
   targets:
-    - prj-0001:stsd-register-entry
+    - stsd-register-entry
 ---
 
 # PJR-H18K stsd-register-entry を新しい Kata に合わせる
@@ -44,7 +44,7 @@ stsd-register-entry を新しい章立てと遷移 ID 入りのラベルに合�
 
 ## 3. 完了条件
 
-- [[prj-0001:stsd-register-entry]] が、PJR-S8EF〜PJR-93NK で直した Kata（[[specdojo:stsd-rulebook]]・[[specdojo:stsd-mermaid-rulebook]]）の必須の章・表・図の規則を満たしている。目的は状態が何を管理し何のために使われるかを書き、文書の読み手や使い方を書いていない。状態の正本と判定の規則は「状態の判定」の章にある。
+- [[stsd-register-entry]] が、PJR-S8EF〜PJR-93NK で直した Kata（[[specdojo:stsd-rulebook]]・[[specdojo:stsd-mermaid-rulebook]]）の必須の章・表・図の規則を満たしている。目的は状態が何を管理し何のために使われるかを書き、文書の読み手や使い方を書いていない。状態の正本と判定の規則は「状態の判定」の章にある。
 - 「現行実装（AS-IS）」などのスコープの表記を、TO-BE の文書と並ばない限り書いていない。
 - 図の遷移ラベルが `T-<nn> イベント / 条件` で、分けた図ごとにすぐ下へその図の遷移の表がある。図の全遷移が、その図の下の表へ一度ずつ対応している。
 - 状態と遷移の中身は、カタログの `evidence_refs` の実装で確かめられる。実装で確かめられないことは推測で埋めず、`_UNDECIDED_` か今後の検討メモで残す。
@@ -64,7 +64,7 @@ stsd-register-entry を新しい章立てと遷移 ID 入りのラベルに合�
 
 ## 5. 対応結果
 
-判断は部分反映とした。[[prj-0001:stsd-register-entry|ステータス定義（登録項目個票）]] の 8 状態・40 遷移と既存の業務判断は保持し、新しい Kata の必須章と図表の配置へ移し替えた。
+判断は部分反映とした。[[stsd-register-entry|ステータス定義（登録項目個票）]] の 8 状態・40 遷移と既存の業務判断は保持し、新しい Kata の必須章と図表の配置へ移し替えた。
 
 - 「目的」は登録項目の進み具合・追跡継続の必要性と、owner・権限者の行動判断に絞った。頭書きと適用範囲から不要なスコープ表記を削除し、適用範囲には対象・業務境界・到達点を残した。
 - 「状態の判定」を新設し、個票の現在値・監査履歴・派生ビューの役割、欠損値の読み取り、旧 Git 履歴の event 変換を整理した。実装で確認した互換動作を本文へ反映した。
@@ -116,6 +116,6 @@ Prettier 整形、登録簿 build、hook のカタログ検証、履歴リンク
 
 ## 6. 関連ドキュメント
 
-- [[prj-0001:stsd-register-entry]]: retrofit の対象
+- [[stsd-register-entry]]: retrofit の対象
 - [[specdojo:stsd-rulebook]]・[[specdojo:stsd-mermaid-rulebook]]: そろえる先
 - [[stsd-task-execution]]: レビューした代表の 1 件

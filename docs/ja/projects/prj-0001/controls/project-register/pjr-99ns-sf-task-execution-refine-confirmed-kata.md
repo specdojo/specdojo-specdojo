@@ -19,7 +19,7 @@ specdojo:
   autopilot: approved
   approach: fully-guided
   targets:
-    - prj-0001:sf-task-execution
+    - sf-task-execution
 ---
 
 # PJR-99NS 代表の sf-task-execution を、確定した型で磨き込む
@@ -35,7 +35,7 @@ business-specs-kata で確定した型（specdojo:sf-rulebook と sample）に�
 
 ## 3. 完了条件
 
-- 代表の [[prj-0001:sf-task-execution]] を、確定した型 [[specdojo:sf-rulebook]] と [[specdojo:sf-sample]] に合わせて磨き込んでいる。型の本文要件の章立て・必須の項目・記述ガイドの判断の基準に沿い、型が禁止することを書いていない。
+- 代表の [[sf-task-execution]] を、確定した型 [[specdojo:sf-rulebook]] と [[specdojo:sf-sample]] に合わせて磨き込んでいる。型の本文要件の章立て・必須の項目・記述ガイドの判断の基準に沿い、型が禁止することを書いていない。
 - 冗長さを整理している（判断に要る背景・制約・例外と意味は保ち、新しい内容を足さない）。
 - 実装・schema・リファレンスと同じことを書かず、正本を参照する方針（PJR-2GD6）を保っている。
 - 決められない点は `_UNDECIDED_` か `_ASSUMPTION_` のまま、理由（どの成果物がない、誰の判断が要る）を書いて残してよい。依存の成果物がないことを理由に未完了としない。
@@ -57,7 +57,7 @@ business-specs-kata で確定した型（specdojo:sf-rulebook と sample）に�
 
 ### 5.1. 実施内容・変更ファイル
 
-[[prj-0001:sf-task-execution|システム化機能（タスク実行）]] を既存の 8 章構成のまま磨き込んだ。公開範囲・確認者の合意対象・上位目的との対応と文書の承認条件を補い、業務対応表の重複説明、設定値の再掲、根拠のない互換性保証を整理した。変更ファイルは対象仕様と本個票だけであり、実装・型・カタログ・CHANGELOG は変更していない。result の記入は reporter、状態遷移は runner に委ねる。
+[[sf-task-execution|システム化機能（タスク実行）]] を既存の 8 章構成のまま磨き込んだ。公開範囲・確認者の合意対象・上位目的との対応と文書の承認条件を補い、業務対応表の重複説明、設定値の再掲、根拠のない互換性保証を整理した。変更ファイルは対象仕様と本個票だけであり、実装・型・カタログ・CHANGELOG は変更していない。result の記入は reporter、状態遷移は runner に委ねる。
 
 ### 5.2. 進め方と実践の型の適用
 
@@ -93,5 +93,5 @@ executor は対象 2 文書の Prettier 整形、`npm run validate:history-links
 ## 6. 関連ドキュメント
 
 - 親: [[prj-0001:pjr-2gd6-business-specs-reps]]、[[prj-0001:pjr-t88p-business-specs-kata]]
-- 対象: [[prj-0001:sf-task-execution]]
+- 対象: [[sf-task-execution]]
 - 型: [[specdojo:sf-rulebook]]

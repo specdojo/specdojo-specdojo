@@ -39,7 +39,7 @@ cdfd-overview.md の図は今、トランザクションデータとマスタ・
 ## 3. 完了条件
 
 - [[specdojo:cdfd-overview-rulebook]] で、全体概要の図を「データストアの区分で分ける」か「使い方の流れで分ける」かを選べる。宣言しない場合は今の分け方（データストアの区分）として扱う
-- [[prj-0001:cdfd-overview]] の図が register 系・schedule 系・routine 系・共通の 4 つに分かれ、[[specdojo:cdfd-d2-rulebook]] に従って D2 で描かれている。凡例で記法を D2、分け方を使い方の流れと宣言している
+- [[cdfd-overview]] の図が register 系・schedule 系・routine 系・共通の 4 つに分かれ、[[specdojo:cdfd-d2-rulebook]] に従って D2 で描かれている。凡例で記法を D2、分け方を使い方の流れと宣言している
 - 共通の図に Onboarding（P-01）・稼働構成管理（P-12）・非推奨化（P-13）が入っている
 - 変更前の図にある受け渡し（エッジ）が、4 つの図のどれかに必ず残っている。対応を個票の対応結果に記録する
 - データストアの表の分類（マスタ・構成データとトランザクションデータ）と、PJR-8TQJ で決めた文章の密度（表中心で、流れは図を正とする）を保っている
@@ -161,4 +161,4 @@ cdfd-overview.md の図は今、トランザクションデータとマスタ・
 
 - [[specdojo:cdfd-overview-rulebook]]
 - [[specdojo:cdfd-d2-rulebook]]
-- [[prj-0001:cdfd-overview]]
+- [[cdfd-overview]]

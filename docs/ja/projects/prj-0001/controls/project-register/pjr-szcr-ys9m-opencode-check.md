@@ -70,5 +70,5 @@ qwen の executor で、PJR-YS9M が許可した 4 コマンド（`git rm docs/*
 
 ## 6. 関連ドキュメント
 
-- [[pjr-ys9m-opencode-executor-allow-commands|PJR-YS9M opencode の executor が sandbox で検証のコマンドとファイルの削除を流せない]]（起票元。反映した 4 コマンドの許可を確かめる対象）
+- [[prj-0001:pjr-ys9m-opencode-executor-allow-commands|PJR-YS9M opencode の executor が sandbox で検証のコマンドとファイルの削除を流せない]]（起票元。反映した 4 コマンドの許可を確かめる対象）
 - `docs/ja/projects/prj-0001/execution/runs/register/PJR-SZCR/pjr-szcr-20261122T124938Z-5c80a3f4/result.md`（未作成。報告・申し送りの宛先）

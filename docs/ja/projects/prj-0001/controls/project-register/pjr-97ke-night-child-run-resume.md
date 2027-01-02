@@ -60,7 +60,7 @@ specdojo:
 
 - 実装: `src/exec/register-foreign-wait.ts`（新規）、`src/exec/run/register-resume.ts`。
 - 回帰テスト: `tests/src/exec/register-resume.integration.test.ts` にテストを足した。job の worktree を模した branch の worktree の中で子の run を reporter の失敗で止め、job の出力を commit する。その後、主の作業ツリーから `--resume` して review・統合まで通ること、wait より後の job の出力を取り込まないこと、後で job の branch を merge しても衝突しないことを確かめる。取り込みを無効にすると同じテストが失敗することも確かめた。同じファイルと `tests/src/exec/job-worktree.integration.test.ts` の 29 件が成功した。
-- 設計: [[prj-0001:sysd-job-execution|Job実行設計]] に、主の作業ツリーからの再開の段落を足した。
+- 設計: [[sysd-job-execution|Job実行設計]] に、主の作業ツリーからの再開の段落を足した。
 - `tsc -p tsconfig.build.json --noEmit` と、変更ファイルの Prettier 整形が成功した。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` と統合テストは親 runner が実行する。
 
 ### 5.3. 判断と申し送り
@@ -78,4 +78,4 @@ specdojo:
 
 - [[prj-0001:pjr-0x0s-night-register-child-run-env-isolation]]
 - [[prj-0001:pjr-ewzg-register-resume-ticket-edits-lost]]
-- [[prj-0001:sysd-job-execution|Job実行設計]]
+- [[sysd-job-execution|Job実行設計]]

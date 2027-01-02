@@ -95,4 +95,4 @@ CDFD の文書が長く、要点がつかみにくい。主な原因は rulebook
 - [[specdojo:cdfd-overview-rulebook]]
 - [[specdojo:cdfd-rulebook]]
 - [[specdojo:cdfd-uc-rulebook]]
-- [[prj-0001:cdfd-overview]]
+- [[cdfd-overview]]

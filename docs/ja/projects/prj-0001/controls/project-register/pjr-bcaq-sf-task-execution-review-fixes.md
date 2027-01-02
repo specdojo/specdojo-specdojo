@@ -17,7 +17,7 @@ specdojo:
     - PJR-2GD6
   approach: fully-guided
   targets:
-    - prj-0001:sf-task-execution
+    - sf-task-execution
 ---
 
 # PJR-BCAQ 代表の sf-task-execution を、review の指摘（業務プロセスとの整合・確かめ方・実装との照合）に合わせて磨き込む
@@ -117,4 +117,4 @@ business-specs-reps の review で incomplete となった sf-task-execution を
 ## 6. 関連ドキュメント
 
 - 親: [[prj-0001:pjr-2gd6-business-specs-reps]]
-- 対象: [[prj-0001:sf-task-execution]]
+- 対象: [[sf-task-execution]]

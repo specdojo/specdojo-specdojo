@@ -134,8 +134,8 @@ SSOT から Claude・Codex・Copilot・OpenCode と agy の本文・配布テン
 
 - [[prj-0001:pjr-d4rj-orchestrator-git-push-with-approval|PJR-D4RJ 入口と承認の決定]]
 - [[prj-0001:pjr-hpaw-specdojo-git-push-bypass|PJR-HPAW Git ラッパーの迂回防止]]
-- [[prj-0001:sysd-agent-settings|エージェント実行・共通設計]]
-- [[prj-0001:sysd-orchestrator-agent-settings|オーケストレーターエージェント設定]]
+- [[sysd-agent-settings|エージェント実行・共通設計]]
+- [[sysd-orchestrator-agent-settings|オーケストレーターエージェント設定]]
 - [[prj-0001:pjr-d5rs-agy-interactive-orchestrator|PJR-D5RS agy の直接起動]]
 - [[specdojo:command-reference|コマンドリファレンス]]
 - [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]

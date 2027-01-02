@@ -51,6 +51,6 @@ resume等でclaiming actorと異なるactorとして完了させると、spawnCo
 ## 5. 関連ドキュメント
 
 - [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]
-- [[prj-0001:xer-pjr-h95r-20260810t035508z-9fac|PJR-H95R Edit Result]]
+- PJR-H95R Edit Result（`xer-pjr-h95r-20260810t035508z-9fac`。記録は片付け済み）
 - 実装: `src/exec-run.ts`
 - 回帰テスト: `tests/src/exec-run-resolve-claiming-actor.test.ts`

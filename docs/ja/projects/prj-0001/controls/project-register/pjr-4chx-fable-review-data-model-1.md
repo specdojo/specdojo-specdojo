@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QE
   registered_at: "2027-01-02T02:29:18Z"
+  completed_at: "2027-01-02T02:52:25Z"
+  conclusion: 10 文書のうち 6 が合格、4 が直せば合格。指摘 19 件と決めること 3 件をまとめた
   derived_from:
     - PJR-2F91
   read_only: true
@@ -130,6 +132,11 @@ specdojo:
 - 指摘の反映は、この項目では行っていない。文書を直す項目を別に起こす。
 - F-01 の位置づけ（J-01・J-02）と、`M-01` の起票（J-03）は人が決める。
 - この個票の「関連ドキュメント」の章は、executor が書ける範囲の外のため、記入案内のままである。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 10 文書の判定・根拠つきの指摘 19 件（重い 4）・決めること 3 件がそろい、文書を変えていないことを確かめた。
+- 直しは後続の項目で行う。決めること（J-01〜J-03）は indie に聞く。
 
 ## 6. 関連ドキュメント
 

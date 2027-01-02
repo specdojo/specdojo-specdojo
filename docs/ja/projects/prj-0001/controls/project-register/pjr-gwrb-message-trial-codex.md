@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: PM
   registered_at: "2027-01-02T06:47:26Z"
+  completed_at: "2027-01-02T06:55:29Z"
+  conclusion: Codex は配る設定のまま受信箱に書け、Codex と Claude の 2 つの組で 1 往復できた。直す点は PJR-AA4E と PJR-1E0P で扱う
   derived_from:
     - PJR-V63J
 ---

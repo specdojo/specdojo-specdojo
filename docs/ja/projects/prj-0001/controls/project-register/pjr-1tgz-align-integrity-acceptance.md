@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1tgz-align-integrity-acceptance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T02:27:33Z"
+  completed_at: "2027-01-02T04:41:55Z"
+  conclusion: 完全性の 3 条件を、作った検査のコマンドで判定する形に直した
   derived_from:
     - PJR-R1YT
   depends_on:

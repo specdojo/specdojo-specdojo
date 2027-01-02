@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-n7jh-count-broken-references
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T02:25:51Z"
+  completed_at: "2027-01-02T03:57:41Z"
+  conclusion: 指す先の無い文書の参照を全件数える `index broken-refs` を作った。今の参照切れは 189 件
   derived_from:
     - PJR-R1YT
 ---
@@ -93,6 +95,12 @@ prj-0001 の件数は、executor の権限では開発版の CLI をこのリポ
 - 実行の記録をツリーから外すと、それを指す参照が切れる。記録を外すときの参照の扱いを、別の項目で決める。
 - `index replace` が表の中の `\|` を未解決と示す問題は、この項目の範囲の外なので直していない。
 - 文書サイトは `[[id#見出し]]` をリンクにしない。`clis-exec-commands` などがこの書き方を使っている。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 統合先でビルドし、`index broken-refs --project prj-0001 --json` を流した。2,740 文書・20,485 参照のうち 189 件（`wrong-prefix` 151、`not-found` 38）で、終了コードは 1、所要は 38 秒。38 件の一覧を読み、表の区切り・コードの中の例示による誤りが無いことを見た（説明の `[[id]]` を囲まずに書いた文書は、数えられて正しい）。
+- 表の区切り・コードの囲み・`trash/`・ほかの project・実行の記録・終了コードの処理を 1 つずつ外すと、どれもテストが落ちた。
+- 残ること: 151 件を参照切れに数えるかは indie に聞く。189 件の直しは別の項目にする。
 
 ## 6. 関連ドキュメント
 

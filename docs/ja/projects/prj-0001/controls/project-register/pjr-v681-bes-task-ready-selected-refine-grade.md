@@ -23,7 +23,7 @@ specdojo:
   commit_scope: register
   approach: fully-guided
   targets:
-    - prj-0001:bes-task-ready-selected
+    - bes-task-ready-selected
 ---
 
 # PJR-V681 代表の bes-task-ready-selected を、grade の指摘で磨き込む

@@ -22,7 +22,7 @@ specdojo:
     - PJR-P9SW
   approach: fully-guided
   targets:
-    - prj-0001:stsd-job-run
+    - stsd-job-run
 ---
 
 # PJR-66PP stsd-job-run の冒頭と図の表示名を新しい Kata に合わせる

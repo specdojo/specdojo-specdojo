@@ -19,7 +19,7 @@ specdojo:
   autopilot: approved
   approach: fully-guided
   targets:
-    - prj-0001:sf-task-execution
+    - sf-task-execution
 ---
 
 # PJR-99NS 代表の sf-task-execution を、確定した型で磨き込む

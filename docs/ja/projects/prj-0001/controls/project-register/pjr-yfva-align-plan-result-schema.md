@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -37,15 +37,35 @@ schema の説明の配置、result の block_reason、plan の paths、project �
 
 ## 4. 作業内容
 
-| No  | 作業                       | 担当 | 状態 | メモ |
-| --- | -------------------------- | ---- | ---- | ---- |
-| 1   | schema と型を直す          | DEV  | open | -    |
-| 2   | 既存の記録と文書に合わせる | DEV  | open | -    |
+| No  | 作業                       | 担当 | 状態 | メモ                                                            |
+| --- | -------------------------- | ---- | ---- | --------------------------------------------------------------- |
+| 1   | schema と型を直す          | DEV  | done | schema 3 件と型を直し、テストを 2 件足した                      |
+| 2   | 既存の記録と文書に合わせる | DEV  | done | 既存の記録の値を確かめ、辞書 2 件の印と説明を消した。記録は不変 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+変えたのは specdojo-cli である。
+
+- 配置の説明: `exec-plan-frontmatter.schema.yaml` と `exec-result-frontmatter.schema.yaml` を、`runs/<origin>/<item>/<run>/` の `plan.md`・`result.md` に直した。
+- `block_reason`: result の schema に、空でない文字列の任意の項目として足した。書き込んだ値が通り、空・数値・配列が通らないことをテストにした（`tests/src/exec/results.test.ts`）。
+- `paths`: 型 `ExecPlanMeta` に足した。書き出しは今までどおり `src/job/job.ts` が行い、動きは変わらない。
+- 親の検証の ID: `specdojo-config.schema.yaml` の列挙に `lint-fm-changed`・`lint-md-changed`・`test-docs` を足した。設定の schema・共有の一覧の schema・実装の登録表の 3 つがそろうことをテストにした（`tests/docs/specdojo/schemas/specdojo-config-schema.test.ts`）。比べるために、実装の ID の一覧を `PARENT_VALIDATION_IDS` として公開した。
+- 辞書: [[bdd-exec-plan-result]] の未決の印 4 か所と、[[bdd-project-config]] の食い違いの説明を消した。`status` は変えていない。
+- `CHANGELOG.md` の未公開の節（不具合修正）に書いた。
+
+### 5.2. 既存の記録の確かめ
+
+- plan の schema は説明だけの変更で、検査の結果は変わらない。
+- result の schema で増えた制約は `block_reason` だけである。prj-0001 の実行記録でこの項目を持つ 46 件を `grep` で調べ、すべて引用符で囲んだ空でない文字列だった。よって既存の記録は引き続き通る。
+- 新しい schema で全件を流す検査は、executor の権限で実行できず、行っていない。プロジェクト側の `npm run lint:fm` は導入済みの公開版の schema を使うため、この変更の確かめにはならない。
+
+### 5.3. 残課題
+
+- 全テスト・typecheck は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 決定: [[prj-0001:pjr-69mn-data-model-and-follow-up-decisions|PJR-69MN]]
+- 食い違いの出どころ: [[prj-0001:pjr-qk63-fable-review-data-model-2|PJR-QK63]]、[[prj-0001:pjr-f32e-fix-data-model-2|PJR-F32E]]

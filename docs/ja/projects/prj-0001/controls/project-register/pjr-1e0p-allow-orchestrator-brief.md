@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1e0p-allow-orchestrator-brief
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2027-01-02T06:45:24Z"
+  completed_at: "2027-01-02T07:53:25Z"
+  conclusion: 配る許可の雛形で、読むだけの orchestrator brief を確認なしで実行できるようにした
   derived_from:
     - PJR-9X1J
 ---

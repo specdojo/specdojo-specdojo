@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-r1yt-mandatory-acceptance-gaps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2027-01-02T00:34:45Z"
+  completed_at: "2027-01-02T02:24:45Z"
+  conclusion: 完全性の 3 条件は直し、安全性の 1 条件は 2027-03-31 までの期限付きの例外とする
 ---
 
 # PJR-R1YT 初期公開の必須条件を満たしていない安全性・完全性の 4 条件を、直すか例外とするか

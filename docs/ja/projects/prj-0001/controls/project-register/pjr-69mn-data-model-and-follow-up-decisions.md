@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2027-01-02T04:11:59Z"
+  completed_at: "2027-01-02T04:12:55Z"
+  conclusion: 個票の status の連動は正規の動きとし、データモデル・review の理由・伝言・実行の環境・参照切れの 9 点を決めた
   derived_from:
     - PJR-2F91
 ---

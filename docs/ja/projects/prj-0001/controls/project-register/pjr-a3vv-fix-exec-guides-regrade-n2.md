@@ -111,4 +111,4 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- 元の項目: [[prj-0001:pjr-ggn8-size-metric-required-chapters-from-rulebook]]
+- 元の項目: [[prj-0001:pjr-ggn8-size-metric-nfr-required-chapters]]

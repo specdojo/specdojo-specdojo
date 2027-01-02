@@ -66,12 +66,12 @@ specdojo:
 ### 5.1. 実施内容と復元根拠
 
 - カタログの `base_path`・`path` に従い、`docs/ja/product/010-business-specs/030-business-model/` に次の文書を追加した。
-  - [[prj-0001:bps-derived-project-scoped|project 構成依存の派生生成]]: 対象構成の解決、カタログ・登録簿の表示生成、一括要求の適用判定・停止と再実行。
-  - [[prj-0001:bps-derived-document-wide|文書全体対象の派生生成]]: YAML 表示ページ、文書索引、親検証に先立つ表示再生成、既存表示の保護。
-  - [[prj-0001:bps-derived-standalone|一括再生成の外で起動する派生生成]]: 個別要求の委譲、変更監視の対象と通知集約、失敗後の継続、サイト生成・閲覧提供。
+  - [[bps-derived-project-scoped|project 構成依存の派生生成]]: 対象構成の解決、カタログ・登録簿の表示生成、一括要求の適用判定・停止と再実行。
+  - [[bps-derived-document-wide|文書全体対象の派生生成]]: YAML 表示ページ、文書索引、親検証に先立つ表示再生成、既存表示の保護。
+  - [[bps-derived-standalone|一括再生成の外で起動する派生生成]]: 個別要求の委譲、変更監視の対象と通知集約、失敗後の継続、サイト生成・閲覧提供。
 - `bps-rulebook` と template の章立てに従い、観測可能な開始条件、責任主体、分岐・例外と再開条件、第三者が確認できる成果を記載した。成果物の `status` はすべて `draft`、`based_on` は依存閉包内で実在する `bes-index` のみとした。
 - 根拠は [[specdojo:command-reference|CLI コマンドリファレンス]]、[[specdojo:exec-operation-guide|exec 運用ガイド]]、`src/commands/build.ts`・`build-freshness.ts`・`watch.ts`、`src/catalog/build.ts`、`src/register/maintenance-commands.ts`、`src/docs/` の YAML 表示・索引生成、`src/exec/worktree-yaml-pages.ts`、`packages/docs-site/bin/specdojo-docs-site.js`・`README.md`。
-- [[prj-0001:pjr-e73z-docs-generate-fresh-per-step|PJR-E73Z]] と [[prj-0001:xer-pjr-e73z-20261123t043039z-44fc5dac|その実行結果]]、[[prj-0001:pjr-tf6f-lint-generated-yaml-pages|PJR-TF6F]] と [[prj-0001:xer-pjr-tf6f-20261122t080311z-36b64d00|その実行結果]] を読み、変更時だけの再生成と親検証前の再生成を実装と照合した。
+- [[prj-0001:pjr-e73z-docs-generate-fresh-per-step|PJR-E73Z]] と その実行結果（`xer-pjr-e73z-20261123t043039z-44fc5dac`。記録は片付け済み）、[[prj-0001:pjr-tf6f-lint-generated-yaml-pages|PJR-TF6F]] と その実行結果（`xer-pjr-tf6f-20261122t080311z-36b64d00`。記録は片付け済み） を読み、変更時だけの再生成と親検証前の再生成を実装と照合した。
 
 ### 5.2. executor の判断と理由
 
@@ -150,10 +150,10 @@ project 構成依存 BPS は major の上限 30% を下回った。文書全体�
 
 - [[prj-0001:dct-business-model-bps|成果物カタログ（業務モデル／業務プロセス仕様）]]
 - [[specdojo:bps-rulebook|業務プロセス仕様 作成ルール]]
-- [[prj-0001:cdfd-overview|概念データフロー図（全体概要）]]
-- [[prj-0001:cdfd-uc-schedule|スケジュール計画から完了まで]]
-- [[prj-0001:sf-index|システム化機能一覧]]
-- [[prj-0001:bes-index|業務イベント一覧]]
-- [[prj-0001:bps-task-completion|タスク完了]]
-- [[prj-0001:bps-deliverable-evaluation|成果物評価]]
+- [[cdfd-overview|概念データフロー図（全体概要）]]
+- [[cdfd-uc-schedule|スケジュール計画から完了まで]]
+- [[sf-index|システム化機能一覧]]
+- [[bes-index|業務イベント一覧]]
+- [[bps-task-completion|タスク完了]]
+- [[bps-deliverable-evaluation|成果物評価]]
 - [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V：BPS 作成後の対応照合]]

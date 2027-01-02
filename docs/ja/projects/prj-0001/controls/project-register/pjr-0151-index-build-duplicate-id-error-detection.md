@@ -3,7 +3,7 @@ specdojo:
   id: prj-0001:pjr-0151-index-build-duplicate-id-error-detection
   type: project
   status: ready
-  rulebook: pjr-rulebook
+  rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
@@ -56,5 +56,5 @@ src/doc-index.tsのID登録処理(scanFile/collectFromFields)は既存キーの�
 ## 5. 関連ドキュメント
 
 - src/doc-index.ts
-- [[id-and-file-naming-standard|ドキュメントIDおよびファイル命名標準]]
-- [[command-reference|SpecDojoコマンドリファレンス]]
+- [[specdojo:id-and-file-naming-standard|ドキュメントIDおよびファイル命名標準]]
+- [[specdojo:command-reference|SpecDojoコマンドリファレンス]]

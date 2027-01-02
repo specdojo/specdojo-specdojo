@@ -82,7 +82,7 @@ CDFD を、共通・基盤と register・schedule・routine の関係を描く c
 
 ## 8. 関連ドキュメント
 
-- [[prj-0001:cdfd-overview]]
+- [[cdfd-overview]]
 - [[specdojo:cdfd-overview-rulebook]]
 - [[specdojo:cdfd-uc-rulebook]]
 - [[specdojo:cdfd-d2-rulebook]]

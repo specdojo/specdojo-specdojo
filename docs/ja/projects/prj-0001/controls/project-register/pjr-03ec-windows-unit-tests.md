@@ -100,7 +100,7 @@ windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、
   - `tests/packages/docs-site/gen-mermaid-svg.test.ts`: Error: Cannot find module '@mermaid-js/mermaid-cli'
   - `tests/src/catalog/plan-command.test.ts`: AssertionError: expected false to be true // Object.is equality
   - `tests/src/devcontainer/scaffold.test.ts`: AssertionError: expected 'mhutchie.git-graph' to be 'existing.extension' // Object.is equality
-  - `tests/src/exec/deliverable.test.ts`: AssertionError: expected '---\nspecdojo:\n id: prj-test:xep-de…' to contain '- 'depends_on':\n - [[base-doc]]'
+  - `tests/src/exec/deliverable.test.ts`: AssertionError: expected '---\nspecdojo:\n id: prj-test:xep-de…' to contain '- 'depends_on':\n - `[[base-doc]]`'
   - `tests/src/exec/draft-plan.test.ts`: AssertionError: expected '---\nspecdojo:\n id: test:xep-t-test…' to contain 'docs/ja/specdojo/rulebooks/prj-overvi…'
   - `tests/src/exec/plan-conventions.test.ts`: Error: Invalid plan conventions reference: ..%5C..%5C..%5C..%5C..%5Cexecution%20with%20space%20%28copy%29%5Cconventions%5Ce0a2214421bb23a2239380f3dc9365f420b6b1
   - `tests/src/exec/plan-implementation-evidence.test.ts`: AssertionError: expected '---\nspecdojo:\n id: test:xep-t-test…' to contain ''src/exec/plans-generation.ts'（implem…'

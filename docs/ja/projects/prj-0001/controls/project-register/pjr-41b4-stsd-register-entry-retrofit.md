@@ -21,7 +21,7 @@ specdojo:
     - PJR-PT5N
   approach: retrofit
   targets:
-    - prj-0001:stsd-register-entry
+    - stsd-register-entry
 ---
 
 # PJR-41B4 stsd-register-entry を確定した Kata と実装に合わせる（retrofit）

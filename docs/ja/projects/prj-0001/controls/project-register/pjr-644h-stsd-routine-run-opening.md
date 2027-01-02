@@ -22,7 +22,7 @@ specdojo:
     - PJR-P9SW
   approach: fully-guided
   targets:
-    - prj-0001:stsd-routine-run
+    - stsd-routine-run
 ---
 
 # PJR-644H stsd-routine-run の冒頭と図の表示名を新しい Kata に合わせる
@@ -52,7 +52,7 @@ stsd-routine-run の「概要」を頭書き・目的・適用範囲に分け、
 
 ## 5. 対応結果
 
-- 実施内容: [[prj-0001:stsd-routine-run|ステータス定義（定期処理の実行結果）]] の冒頭を頭書き・目的・適用範囲へ再構成し、両図の表示名を `状態名<br>値`（値が `-` の未実行は状態名のみ）にした。本文の章番号による参照は章タイトルへ置き換えた。
+- 実施内容: [[stsd-routine-run|ステータス定義（定期処理の実行結果）]] の冒頭を頭書き・目的・適用範囲へ再構成し、両図の表示名を `状態名<br>値`（値が `-` の未実行は状態名のみ）にした。本文の章番号による参照は章タイトルへ置き換えた。
 - 確かめたこと（orchestrator）: 編集の前後で状態一覧・遷移表・図の矢印が一致し、図の表示名がすべて状態一覧と一致する。変更は対象文書のみ。markdownlint と Prettier に合格。
 - 残課題: review の指摘（`bdd-routine-definition` 未作成による `based_on` 不足、検証手順、復旧手順 `M-01`）は内容保持の条件により未解消で、確定の段（人）の材料として申し送る。
 

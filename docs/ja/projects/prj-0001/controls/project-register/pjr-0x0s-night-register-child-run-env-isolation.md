@@ -65,7 +65,7 @@ Git の repository 固有変数は既存の command 実行・Git 操作・親検
 
 - 実装: `src/exec/worktree.ts`、`src/exec/run/job.ts`、`src/commands/night-orchestrator.ts`。
 - 回帰テスト: 夜間の子プロセスの Git 環境除去と lock 継承、主・Job worktree 間の配置一致、Job command への内部印の非継承、Job worktree 内での別 Job の review・merge、register run の plan・result・evidence・pipeline 状態の Job ブランチへの統合を追加した。`job-worktree.integration.test.ts` の fixture の Git identity は既存のテスト共通環境を使う。
-- 設計・ガイド: [[prj-0001:sysd-job-execution|Job実行設計]]、[[specdojo:exec-worktree-guide|exec worktree運用ガイド]]、[[specdojo:command-reference|CLIコマンドリファレンス]] を更新した。
+- 設計・ガイド: [[sysd-job-execution|Job実行設計]]、[[specdojo:exec-worktree-guide|exec worktree運用ガイド]]、[[specdojo:command-reference|CLIコマンドリファレンス]] を更新した。
 - 変更ファイルの Prettier 整形、カタログ検証、履歴リンク検証、register build、差分の空白検査は成功した。単体・統合テスト、型検査、各 lint、schema 検証は指定どおり親 runner が実行し、確定結果を追記する。
 
 ### 5.3. 判断と申し送り

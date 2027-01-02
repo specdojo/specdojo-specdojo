@@ -43,7 +43,7 @@ track `data-flow-uc-rewrite` は、domain data-flow のうち系統別の詳細 
 ## 4. 完了の判断の基準
 
 - track の 3 タスク（`T-DATA-FLOW-UC-REWRITE-cdfd-uc-register-010`・`-cdfd-uc-schedule-010`・`-cdfd-uc-routine-010`）が done になっている
-- 3 文書が PJR-PRYZ で直した Kata（[[specdojo:cdfd-uc-rulebook]]）と [[prj-0001:cdfd-overview]] に合っていることを、利用者が VitePress で確かめている
+- 3 文書が PJR-PRYZ で直した Kata（[[specdojo:cdfd-uc-rulebook]]）と [[cdfd-overview]] に合っていることを、利用者が VitePress で確かめている
 
 ## 5. 子項目
 
@@ -56,6 +56,6 @@ _TODO_: 完了を判断した根拠と残課題を記載する。未完了の場
 ## 7. 関連ドキュメント
 
 - [[prj-0001:sch-strategy-data-flow-uc-rewrite]]
-- [[prj-0001:cdfd-uc-register]]
-- [[prj-0001:cdfd-uc-schedule]]
-- [[prj-0001:cdfd-uc-routine]]
+- [[cdfd-uc-register]]
+- [[cdfd-uc-schedule]]
+- [[cdfd-uc-routine]]

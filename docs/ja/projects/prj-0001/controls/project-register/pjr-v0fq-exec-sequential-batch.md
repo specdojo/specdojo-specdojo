@@ -77,7 +77,7 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- [[prj-0001:sysd-job-execution|Job実行設計]]
+- [[sysd-job-execution|Job実行設計]]
 - [[specdojo:job-definition-standard|Job 定義標準]]
 - [[specdojo:routine-operation-guide|routine運用ガイド]]
 - [[specdojo:command-reference|CLIコマンドリファレンス]]

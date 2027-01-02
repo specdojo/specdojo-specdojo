@@ -54,14 +54,14 @@ specdojo:
 
 カタログの `base_path` と `path` に従い、`docs/ja/product/010-business-specs/030-business-model/` に次の 3 件を作成した。
 
-- [[prj-0001:bps-reporting-monitoring-detection|報告対象確定・進捗集計]]: 対象・時点の確定から計画・実行・登録簿・評価の集計までを記述した。取得失敗と「該当なし」、予定と実績、未評価と最新評価を区別する。
-- [[prj-0001:bps-reporting-consistency-delegation|進捗報告確定]]: PM による正本照合、不一致の委譲、留保を伴う報告、関係者・Action への引き渡しを記述した。
-- [[prj-0001:bps-reporting-conditional|条件付き報告]]: 対応・エスカレーション・会議情報の該当分岐を整理し、診断案・実施・結果・権限者の判断を区別した。
+- [[bps-reporting-monitoring-detection|報告対象確定・進捗集計]]: 対象・時点の確定から計画・実行・登録簿・評価の集計までを記述した。取得失敗と「該当なし」、予定と実績、未評価と最新評価を区別する。
+- [[bps-reporting-consistency-delegation|進捗報告確定]]: PM による正本照合、不一致の委譲、留保を伴う報告、関係者・Action への引き渡しを記述した。
+- [[bps-reporting-conditional|条件付き報告]]: 対応・エスカレーション・会議情報の該当分岐を整理し、診断案・実施・結果・権限者の判断を区別した。
 
 ### 5.1. 復元時の判断
 
 - 文書名と対象は現行カタログの P-09 の 3 区分に従った。過去の領域別 CDFD にあったプロセス分割を復活させず、現行 CDFD の領域・入出力・データストア名を使用した。
-- [[prj-0001:bps-deliverable-evaluation|成果物評価]] と [[prj-0001:bps-task-completion|タスク完了]] の責任境界に合わせ、報告は品質評価の再実施、完了可否の確定、状態の更新を行わないものとした。dashboard の grade 集計が現在の内容との一致を保証しない点も明記した。
+- [[bps-deliverable-evaluation|成果物評価]] と [[bps-task-completion|タスク完了]] の責任境界に合わせ、報告は品質評価の再実施、完了可否の確定、状態の更新を行わないものとした。dashboard の grade 集計が現在の内容との一致を保証しない点も明記した。
 - PM の確認・エスカレーションと会議の条件は [[prj-0001:pm-communication-plan|コミュニケーション計画]]、報告の正本照合は [[specdojo:pr-rulebook|進捗報告作成ルール]] を根拠とした。文書上の責務と、自動化が確認できた範囲を区別した。
 - 時点固定の仕組み、会議の実績など、読み取れない点は `_UNDECIDED_` と根拠ファイル・当面の扱いを記した。未確認の機能を実装済みとして補う仮定は置いていない。
 
@@ -94,6 +94,6 @@ specdojo:
 
 - [[prj-0001:dct-business-model-bps|成果物カタログ（業務モデル／業務プロセス仕様）]]
 - [[specdojo:bps-rulebook|業務プロセス仕様作成ルール]]
-- [[prj-0001:cdfd-overview|CDFD 全体概要]]、[[prj-0001:cdfd-uc-schedule|スケジュール計画から完了まで]]
-- [[prj-0001:sf-index|システム化機能一覧]]、[[prj-0001:bes-index|業務イベント一覧]]
+- [[cdfd-overview|CDFD 全体概要]]、[[cdfd-uc-schedule|スケジュール計画から完了まで]]
+- [[sf-index|システム化機能一覧]]、[[bes-index|業務イベント一覧]]
 - [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]

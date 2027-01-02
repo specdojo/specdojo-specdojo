@@ -67,7 +67,7 @@ merge のときの commit-msg の hook と、朝報告の frontmatter・見出�
 - `src/commands/night-orchestrator.ts`: 朝報告を `type: project`・`status: draft`・`rulebook: none` にし、「1. 集計」「2. 実行結果」の見出しへ変更した。プロジェクト管理の実行報告なので既存の `project` を採用し、専用の rulebook がないため `none` とした。schema・型の列挙を広げず、既存文書の検査条件も変えない。
 - `tests/src/commands/night-orchestrator.test.ts`: 空 queue と失敗を含む朝報告を、実際の成果物 schema・リポジトリの Markdown 規約で検査する回帰テストを追加した。見出し番号と frontmatter の値も確認する。
 - `tests/tools/commit-msg-merge.integration.test.ts`: 旧 hook の主の作業ツリーでの誤受理と、新しい linked worktree での ENOENT を再現する。提案する hook は両方の作業ツリーで正しい merge を受理し、不正な merge を拒否することを確認する。古い `COMMIT_EDITMSG` の内容を反転させ、今回のメッセージを読んでいることを検証する。fixture 以外の Git 設定を変更しない。
-- [[prj-0001:sysd-job-execution|Job実行設計]] と [[specdojo:register-operation-guide|プロジェクト登録簿の運用ガイド]] に朝報告の形式を反映し、ガイドに merge のメッセージファイルの渡し方を記載した。
+- [[sysd-job-execution|Job実行設計]] と [[specdojo:register-operation-guide|プロジェクト登録簿の運用ガイド]] に朝報告の形式を反映し、ガイドに merge のメッセージファイルの渡し方を記載した。
 - result・登録簿一覧・個票の状態項目は編集せず、親 runner と reporter に引き継ぐ。全件の型・lint・単体・統合・schema 検査は親 runner が実行する。
 - executor の検証: 変更ファイルの Prettier 整形、`git diff --check`、`npm run validate:history-links`、hook と同じ `node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build` は成功した。catalog には既存の再 export 参照・未作成文書の警告があるがエラーはない。`node tools/check-evidence-secrets.mjs --staged` も成功した（対象 0 ファイル）。executor 自身の YAML 変更はないため、ファイル単位の YAML schema 検査は非適用。
 

@@ -106,4 +106,4 @@ cron などの端末の無い実行で同期の fetch が認証の入力を待�
 
 ## 6. 関連ドキュメント
 
-- 元の指摘と案: [[prj-0001:pjr-jqya-audit-rest-guard]] の No 11 の残りの案 1
+- 元の指摘と案: [[prj-0001:pjr-jqya-audit-rest-after-0200]] の No 11 の残りの案 1

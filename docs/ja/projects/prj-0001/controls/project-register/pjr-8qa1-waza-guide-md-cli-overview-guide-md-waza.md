@@ -20,13 +20,13 @@ specdojo:
 
 cli-overview-guide.mdをwaza-guide.mdへリネームし、id・frontmatter・H1(遂行の技活用ガイド/Waza Guide)を更新する。サイドバー表示名(遂行の技活用)と、約30ファイルに及ぶ相互参照リンクを追従修正する。
 
-SpecDojo は道場のメタファーとして、実践の型（rulebook/recipe/sample/template）を「Kata」、進め方（`approach`）を「Ryu」、`specdojo` CLI コマンド群を「Waza」と呼ぶ整理を採用した。既存の [[specdojo:cli-overview-guide]] は `specdojo` CLI 全体の入口ガイドであり、この「Waza」に相当するため、`waza-guide.md` へ改称し、id・H1 を Waza の枠組みに合わせて更新する。
+SpecDojo は道場のメタファーとして、実践の型（rulebook/recipe/sample/template）を「Kata」、進め方（`approach`）を「Ryu」、`specdojo` CLI コマンド群を「Waza」と呼ぶ整理を採用した。既存の `specdojo:cli-overview-guide` は `specdojo` CLI 全体の入口ガイドであり、この「Waza」に相当するため、`waza-guide.md` へ改称し、id・H1 を Waza の枠組みに合わせて更新する。
 
 ## 2. 完了条件
 
 - `docs/ja/specdojo/guides/cli-overview-guide.md` が `docs/ja/specdojo/guides/waza-guide.md` へリネームされ、frontmatter の `id` が `specdojo:waza-guide` になっている。
 - H1 が「遂行の技活用ガイド」、その直下の英語名行が「Waza Guide」になっている。
-- 本文の実質的な内容（CLIの役割、標準ディレクトリ構成、初期設定、project解決順序、代表フロー）は変更前の [[specdojo:cli-overview-guide]] の内容を維持している。
+- 本文の実質的な内容（CLIの役割、標準ディレクトリ構成、初期設定、project解決順序、代表フロー）は変更前の `specdojo:cli-overview-guide` の内容を維持している。
 - 冒頭付近に、「Waza」が説明用の愛称・分類であり、CLI コマンド名や frontmatter のフィールド名を変更するものではない旨の注記がある。
 - `.vitepress/sidebar-config.ts` の該当エントリが `guide("遂行の技活用", "waza-guide")` に更新され、「遂行体系で回す」グループ内の位置（先頭）が変わっていない。
 - リポジトリ内で `cli-overview-guide` を参照している既存ファイル（他ガイド・standard・template等、約30件）のリンク・id参照が新しいファイル名・idに追従修正されている。
@@ -54,7 +54,7 @@ SpecDojo は道場のメタファーとして、実践の型（rulebook/recipe/s
 
 ## 5. 関連ドキュメント
 
-- 変更対象: [[specdojo:cli-overview-guide]]（改称後は `specdojo:waza-guide`）
+- 変更対象: `specdojo:cli-overview-guide`（改称後は `specdojo:waza-guide`）
 - 対になるガイド: [[specdojo:kata-guide]]（Kata/Waza の対応関係）
 - 上位構成の根拠: [[specdojo:practice-system-composition-guide]]
 - サイドバー設定（`docs/` 外ファイル）: `.vitepress/sidebar-config.ts`

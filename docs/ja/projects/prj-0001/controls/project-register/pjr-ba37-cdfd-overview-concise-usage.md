@@ -103,6 +103,6 @@ cdfd-overview のプロセス領域の章を図と同じ系統の 6 節にして
 
 ## 6. 関連ドキュメント
 
-- [[prj-0001:cdfd-overview]]
+- [[cdfd-overview]]
 - [[specdojo:cdfd-overview-rulebook]]
 - [[specdojo:cdfd-d2-rulebook]]

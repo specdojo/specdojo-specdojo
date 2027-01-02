@@ -72,6 +72,6 @@ STSD の rulebook、sample、template、recipe を、状態一覧・状態遷移
 - [[specdojo:cdfd-rulebook]]
 - [[specdojo:cdfd-uc-rulebook]]
 - [[prj-0001:dct-data-model-stsd]]
-- [[prj-0001:cdfd-overview]]
+- [[cdfd-overview]]
 - [[prj-0001:pjr-zffz-cdfd-3-stsd-cstd]]
 - [[prj-0001:pjr-6pd7-cdfd-overview]]

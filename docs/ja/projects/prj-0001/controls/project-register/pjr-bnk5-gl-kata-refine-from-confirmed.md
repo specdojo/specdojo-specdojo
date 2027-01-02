@@ -73,7 +73,7 @@ specdojo:
 
 規範は [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]]、[[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]、[[specdojo:sample-authoring-standard|Sample 記述標準]]、[[specdojo:docs-structure-guide|ドキュメント構成ガイド]]、[[specdojo:ryu-guide|実践の進め方ガイド]] と `gl.schema.yaml` を確認した。finding の判定根拠には [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-qe-kata-conformance` と `vp-arc-conciseness` を用いた。
 
-実績は [[gl-common|共通]]、[[gl-planning|計画]]、[[gl-execution|実行]]、[[gl-quality|評価とレビュー]]、[[gl-register|登録簿]]、[[gl-setup|導入と設定]] の計 179 語、各用語集の最新 grade サイドカー（`execution/grade/results/gl-*.yaml`）、[[prj-0001:xrr-t-glossary-gl-common-090-20261111t204210z-9c30114d|共通用語集の retrofit review result]]、[[prj-0001:xrr-t-glossary-gl-register-090-20261111t214821z-fe70f290|登録簿用語集の retrofit review result]]、および [[prj-0001:pjr-2rhb-glossary-alignment-outside|確定レビューで決めた表記と注記の決まり]] を照合した。判断は次のとおりとした。
+実績は [[gl-common|共通]]、[[gl-planning|計画]]、[[gl-execution|実行]]、[[gl-quality|評価とレビュー]]、[[gl-register|登録簿]]、[[gl-setup|導入と設定]] の計 179 語、各用語集の最新 grade サイドカー（`execution/grade/results/gl-*.yaml`）、共通用語集の retrofit review result（`xrr-t-glossary-gl-common-090-20261111t204210z-9c30114d`。記録は片付け済み）、登録簿用語集の retrofit review result（`xrr-t-glossary-gl-register-090-20261111t214821z-fe70f290`。記録は片付け済み）、および [[prj-0001:pjr-2rhb-glossary-alignment-outside|確定レビューで決めた表記と注記の決まり]] を照合した。判断は次のとおりとした。
 
 - F001（`source=grade`）: schema は authority 付きの ID を許容するため、用語集 ID を `^([a-z0-9-]+:)?gl-[a-z0-9-]+$` に訂正した。`specdojo:gl-sample` を維持して内部矛盾を解消した。今回の plan に Kata 原因の finding・condense 記録はない。
 - ファイル名: 6 件すべてが locale を省略しているため、領域名を基本とし、翻訳版を併置するときだけ locale を付ける。日本語の定義に英語名・コマンド名を併記する実績を認め、「言語を混在させない」という一律禁止を定義の言語の区別に改めた。

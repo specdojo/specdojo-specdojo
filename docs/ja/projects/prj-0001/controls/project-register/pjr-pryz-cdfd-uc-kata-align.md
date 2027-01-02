@@ -116,4 +116,4 @@ SVG とプレビューは確認用の一時ファイルとして扱い、成果�
 - [[specdojo:cdfd-uc-template]]
 - [[specdojo:cdfd-d2-rulebook]]
 - [[specdojo:cdfd-overview-rulebook]]
-- [[prj-0001:cdfd-overview]]
+- [[cdfd-overview]]

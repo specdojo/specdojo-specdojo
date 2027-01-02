@@ -27,7 +27,7 @@ specdojo:
 ## 2. 入力
 
 - 2026-12-25 の [[prj-0001:pjr-gvmg-tza8-triage-docs]] の照合で、設計の未決の追跡先が無いことが分かり、起票した
-- 追跡の元: [[prj-0001:bds-progress-report]] の「記録欠落時の停止」
+- 追跡の元: [[bds-progress-report]] の「記録欠落時の停止」
 
 ## 3. 完了条件
 

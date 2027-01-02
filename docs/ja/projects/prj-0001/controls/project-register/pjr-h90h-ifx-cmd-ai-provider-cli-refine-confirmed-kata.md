@@ -19,7 +19,7 @@ specdojo:
   autopilot: approved
   approach: fully-guided
   targets:
-    - prj-0001:ifx-cmd-ai-provider-cli
+    - ifx-cmd-ai-provider-cli
 ---
 
 # PJR-H90H 代表の ifx-cmd-ai-provider-cli を、確定した型で磨き込む
@@ -35,7 +35,7 @@ business-specs-kata で確定した型（specdojo:ifx-cmd-rulebook と sample）
 
 ## 3. 完了条件
 
-- 代表の [[prj-0001:ifx-cmd-ai-provider-cli]] を、確定した型 [[specdojo:ifx-cmd-rulebook]] と [[specdojo:ifx-cmd-sample]] に合わせて磨き込んでいる。型の本文要件の章立て・必須の項目・記述ガイドの判断の基準に沿い、型が禁止することを書いていない。
+- 代表の [[ifx-cmd-ai-provider-cli]] を、確定した型 [[specdojo:ifx-cmd-rulebook]] と [[specdojo:ifx-cmd-sample]] に合わせて磨き込んでいる。型の本文要件の章立て・必須の項目・記述ガイドの判断の基準に沿い、型が禁止することを書いていない。
 - 冗長さを整理している（判断に要る背景・制約・例外と意味は保ち、新しい内容を足さない）。
 - 実装・schema・リファレンスと同じことを書かず、正本を参照する方針（PJR-2GD6）を保っている。
 - 決められない点は `_UNDECIDED_` か `_ASSUMPTION_` のまま、理由（どの成果物がない、誰の判断が要る）を書いて残してよい。依存の成果物がないことを理由に未完了としない。
@@ -61,7 +61,7 @@ business-specs-kata で確定した型（specdojo:ifx-cmd-rulebook と sample）
 
 ### 5.1. 実施内容・成果物
 
-[[prj-0001:ifx-cmd-ai-provider-cli|AI provider CLI 非対話起動のコマンド連携仕様]] の既存の章構成と契約を基礎に、確定した型の必須要素と禁止事項に関わる箇所を整理した。
+[[ifx-cmd-ai-provider-cli|AI provider CLI 非対話起動のコマンド連携仕様]] の既存の章構成と契約を基礎に、確定した型の必須要素と禁止事項に関わる箇所を整理した。
 
 - `command.reference` に起動設定の正本とシェル起動の管理・検証先を集め、展開変数の一覧を削除した。member の `command` を「テンプレートを持たない構成専用」とする制限は、exec設定ガイドの特殊構成向け上書きと実装エビデンスに合わせて修正した。
 - `streams.stdout` の報告フィールド一覧と `exit_codes` の検出パターン例、`authentication.log_policy` の秘匿対象一覧をガイド参照へ置き換えた。stderr の秘密値禁止は `log_policy` へ統合した。報告の抽出範囲、診断用途、保存前の秘匿処理は残した。
@@ -74,7 +74,7 @@ business-specs-kata で確定した型（specdojo:ifx-cmd-rulebook と sample）
 ### 5.2. 進め方と実践の型の適用
 
 - [[specdojo:ifx-cmd-rulebook|外部コマンド連携仕様作成ルール]] を構成・必須内容・禁止事項の基準、[[specdojo:ifx-cmd-recipe|外部コマンド連携仕様 作成レシピ]] を成功状態・分岐・回復条件を整理する手順として実際に読んだ。[[specdojo:ifx-cmd-sample|外部コマンド連携仕様サンプル]] はキー配置、コメント、同じ終了コードの条件分岐の形式だけに用い、業務内容・固有値は転記していない。型の欠落・基準としての不足や型間の矛盾はなかった。template は fully-guided の指定に従い読んでいない。
-- 根拠は [[specdojo:exec-config-guide|exec設定ガイド]]、[[prj-0001:sysd-agent-settings|エージェント実行・共通設計]]、[[prj-0001:opr-agent-cli-update|外部エージェントCLI更新]]。プロジェクトコンテキストの [[prj-0001:prj-overview|プロジェクト概要]] から、判断と実行境界を共有する正本分担を維持し、Why の全文は転載していない。`based_on` は増やしていない。
+- 根拠は [[specdojo:exec-config-guide|exec設定ガイド]]、[[sysd-agent-settings|エージェント実行・共通設計]]、[[opr-agent-cli-update|外部エージェントCLI更新]]。プロジェクトコンテキストの [[prj-0001:prj-overview|プロジェクト概要]] から、判断と実行境界を共有する正本分担を維持し、Why の全文は転載していない。`based_on` は増やしていない。
 - 読み取り専用エビデンス `src/exec/run/agent.ts` の起動・判定・再試行・環境分離と `src/exec/agent-config.ts` のコマンド・検出設定の解決箇所を参照し、ガイドと既存契約の事実を照合した。未宣言の実装、provider 別子設計、外部情報は探索していない。schema は型制約、共通規約 2 件と運用メモは実行・報告方法、`pm-review-viewpoints.yaml` の `vp-arc-conciseness` は冗長さの判断、package・設定・hook は検査の適用判定だけに用いた。
 - 既存の 8 つの本文キーを維持した。削除・統合は 5.1 に示す正本の再掲、重複、型不適合に限定し、認証プロファイルの参照名、利用枠消費、保護違反の停止、非決定性、既存の未決定事項は保持した。型 6.5 に従い、識別できない認証失敗を独立した自動分類にしないと executor が判断した。
 - owner ロールは plan で未指定のため補完していない。plan に展開された finding はない。過去 review の記録は宣言された参照範囲に含まれないため読まず、指摘の解消を推測で宣言しない。型から判断できる正本参照・分岐・責務境界は今回修正し、指摘との個別対応と多観点の検証は予定された後続 review に委ねる。
@@ -206,5 +206,5 @@ business-specs-kata で確定した型（specdojo:ifx-cmd-rulebook と sample）
 ## 6. 関連ドキュメント
 
 - 親: [[prj-0001:pjr-2gd6-business-specs-reps]]、[[prj-0001:pjr-t88p-business-specs-kata]]
-- 対象: [[prj-0001:ifx-cmd-ai-provider-cli]]
+- 対象: [[ifx-cmd-ai-provider-cli]]
 - 型: [[specdojo:ifx-cmd-rulebook]]

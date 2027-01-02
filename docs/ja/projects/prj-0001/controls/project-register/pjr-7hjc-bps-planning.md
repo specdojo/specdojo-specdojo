@@ -55,8 +55,8 @@ specdojo:
 
 ### 5.1. 実施内容・成果物
 
-- [[prj-0001:bps-planning-catalog-strategy-update|成果物カタログ定義]] を新設した。P-03 の管理対象判断から、成果物定義・完了条件・根拠参照の整備、検証、PM への引き渡しまでを記述した。
-- [[prj-0001:bps-planning-schedule-event-update|スケジュール計画展開]] を新設した。P-04 の戦略定義・Schedule 展開・必要時の plan 生成と実行受入への引き渡しを記述した。
+- [[bps-planning-catalog-strategy-update|成果物カタログ定義]] を新設した。P-03 の管理対象判断から、成果物定義・完了条件・根拠参照の整備、検証、PM への引き渡しまでを記述した。
+- [[bps-planning-schedule-event-update|スケジュール計画展開]] を新設した。P-04 の戦略定義・Schedule 展開・必要時の plan 生成と実行受入への引き渡しを記述した。
 - 両 BPS に、正常系・条件付き処理・主要例外の受入観点と復元根拠を記載した。実装は `src/catalog/`、`src/schedule/`、`src/exec/plans-generation.ts`、`src/exec/run/schedule-prepare.ts` の該当箇所を確認し、PJR-6MCW・PJR-STM9 の個票と実行結果を実績の根拠にした。
 
 ### 5.2. 決めた内容と理由
@@ -92,9 +92,9 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- 成果物: [[prj-0001:bps-planning-catalog-strategy-update|成果物カタログ定義]]、[[prj-0001:bps-planning-schedule-event-update|スケジュール計画展開]]
+- 成果物: [[bps-planning-catalog-strategy-update|成果物カタログ定義]]、[[bps-planning-schedule-event-update|スケジュール計画展開]]
 - 型: [[specdojo:bps-rulebook|BPS 作成ルール]]、[[specdojo:bps-template|BPS テンプレート]]
-- 領域・イベント・機能: [[prj-0001:cdfd-overview|CDFD 全体概要]]、[[prj-0001:cdfd-uc-schedule|schedule 系の横断フロー]]、[[prj-0001:bes-index|業務イベント一覧]]、[[prj-0001:sf-index|システム化機能一覧]]
-- 既存 BPS: [[prj-0001:bps-task-completion|タスク完了]]、[[prj-0001:bps-deliverable-evaluation|成果物評価]]
+- 領域・イベント・機能: [[cdfd-overview|CDFD 全体概要]]、[[cdfd-uc-schedule|schedule 系の横断フロー]]、[[bes-index|業務イベント一覧]]、[[sf-index|システム化機能一覧]]
+- 既存 BPS: [[bps-task-completion|タスク完了]]、[[bps-deliverable-evaluation|成果物評価]]
 - 実績: [[prj-0001:pjr-6mcw-catalog-uis-ifx-overview-align|PJR-6MCW]]、[[prj-0001:pjr-stm9-business-specs-reps-strategy|PJR-STM9]]
 - 後続照合: [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]

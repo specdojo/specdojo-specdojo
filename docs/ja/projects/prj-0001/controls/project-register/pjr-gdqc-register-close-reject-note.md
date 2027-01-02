@@ -58,5 +58,5 @@ PJR-ZFFZ で作成した `stsd-register-entry` は、この点を _UNDECIDED_（
 ## 6. 関連ドキュメント
 
 - [[specdojo:pjr-rulebook]]
-- [[prj-0001:stsd-register-entry]]
+- [[stsd-register-entry]]
 - PJR-ZFFZ、PJR-XW9M

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-yjh8-docs-dev-reload-product-repos
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T08:54:29Z"
+  completed_at: "2027-01-02T09:24:00Z"
+  conclusion: 文書サイトの dev で、別リポジトリのプロダクト文書の編集・追加・削除を、起動し直さずに反映するようにした
 ---
 
 # PJR-YJH8 文書サイトの dev で、別リポジトリのプロダクト文書の編集をその場で反映する
@@ -53,6 +55,18 @@ repos で宣言したプロダクト文書は起動時に 1 回写すだけで�
 - **自分のリポジトリの文書**: 写し方は変えていない。端末への案内も足していない。実行の記録が絶えず増え、案内が続くためである。
 - **`build`**: 起動時の写しと図の生成の処理は変えていない。足したのは `dev` だけで動く処理である。
 - **残る確認**: 実物の `specdojo-docs-site dev` をブラウザで見る確認は、executor の環境で起動の許可が無く、行っていない。監視と写しは、実物の Vite の監視を使うテストで確かめる。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+差分を読み、`repos` で別のリポジトリを宣言した使い捨ての構成で、実物の `specdojo-docs-site dev` を動かした。
+
+- 編集・追加・削除が、起動し直さずに反映された。ブラウザで開いたままの画面は、編集から約 0.4 秒で変わった。Mermaid の図も作り直された。
+- 入口のページは、`index.md` を足すとその内容になり、消すと自動で用意した内容へ戻った。
+- ドットで始まるファイルとシンボリックリンクは写らなかった。元のリポジトリには何も書き込まれなかった。
+- 自分のリポジトリの `docs/index.md` の編集も、今までどおり反映された。
+- ページの追加・削除と表示名・ID の変更では、サイドバーと `[[id]]` のリンクは起動し直すまで変わらず、端末に案内が出る。
+
+確かめていないこと: D2 の図の作り直し（テストだけ）、端末で `r` を押す起動し直し、`build` の結果の前後の比較（`build` の処理に差分が無いことは読んで確かめた）。cli の `develop` へ取り込む前に、全テストを流す。
 
 ## 6. 関連ドキュメント
 

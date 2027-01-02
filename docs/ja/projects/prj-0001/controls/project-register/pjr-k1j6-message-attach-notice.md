@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-k1j6-message-attach-notice
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T06:48:19Z"
+  completed_at: "2027-01-02T08:01:43Z"
+  conclusion: attach が、待ち受けの画面に伝言の件数と読むコマンドを 1 行で知らせるようにした。本物の Codex の画面で確かめた
   derived_from:
     - PJR-V63J
 ---

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-zgr2-security-exception-and-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T02:28:25Z"
+  completed_at: "2027-01-02T02:59:29Z"
+  conclusion: 安全性の例外を 2027-03-31 までの期限付きにし、無人で動かすときの推奨の環境をガイドに入れた
   derived_from:
     - PJR-R1YT
 ---

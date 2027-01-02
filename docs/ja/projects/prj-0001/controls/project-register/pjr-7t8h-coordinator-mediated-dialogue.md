@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-7t8h-coordinator-mediated-dialogue
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-12-31T23:39:35Z"
+  completed_at: "2027-01-02T02:25:31Z"
+  conclusion: CLI を問わない伝言の仕組みを SpecDojo の機能として作る。まず確認と設計を行い、実装は設計を見せてから決める
   derived_from:
     - PJR-M9H2
 ---

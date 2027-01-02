@@ -27,7 +27,7 @@ specdojo:
 
 - 決定と調査: PJR-7T8H の「決定内容」と「LLM を問わない運び方の見直し」
 - 今の土台: coordinator-orchestrator-guide の「register の変化の通知」、`cli:src/orchestrator/attach*.ts`、知らせの条件は PJR-S7N9、統括に許す操作は PJR-M9H2
-- 画面の見分けと利用条件の確認は PJR-S8J3 で並行して進める。Copilot と Antigravity は、見分けられる場合と見分けられない場合の両方で成り立つ設計にする
+- 画面の見分け・公式の入口・利用条件の途中の結果: PJR-S8J3 の対応結果。Copilot は画面を見分けられる。Antigravity は画面が未確認で、利用条件がはっきりしないため、区切りで読む方式を既定とする。codex queue や hook などの公式の入口を使う案も比べる
 
 ## 3. 完了条件
 

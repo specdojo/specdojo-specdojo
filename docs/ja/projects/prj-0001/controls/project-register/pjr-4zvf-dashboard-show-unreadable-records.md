@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-4zvf-dashboard-show-unreadable-records
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T00:26:58Z"
+  completed_at: "2027-01-02T01:47:15Z"
+  conclusion: 要対応の元になる記録を読めないとき、ダッシュボードに欠落を示すようにした
   derived_from:
     - PJR-M6XM
 ---
@@ -59,6 +61,12 @@ specdojo:
 残課題:
 
 - 実行中の epic の節は、`ready.json`・`state.json`・schedule が読めないとき、今までどおり次のタスクや進捗を「なし」と表示する。欠落は要対応の節だけに出る。この節にも出すかは、別の項目で決める。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。無い場合と読めない場合の見分け・「ありません」を出さない処理・`tasks` の無い `state.json`・読めない個票・実行記録・カタログの 7 か所を 1 つずつ外すと、対応するテストが落ちた。
+- 読めない個票を飛ばすのはダッシュボードだけで、ほかのコマンドは今までどおりエラーにする。
+- 変更は cli の `feature/business-flow-decisions` にある。全テストは `develop` へ取り込む前に流す。
 
 ## 6. 関連ドキュメント
 

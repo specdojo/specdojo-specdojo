@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-m2dy-three-element-method-wording
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2027-01-01T15:54:06Z"
   due_on: "2027-02-24"
+  completed_at: "2027-01-02T01:48:02Z"
+  conclusion: 三要素分析法の 3 つ目の要素を「機能モデル」に直した（日本語・英語）。0.24.0 で公開する
 ---
 
 # PJR-M2DY 成果物リファレンスの三要素分析法の説明を、提唱元の定義に合わせて直す
@@ -51,6 +53,12 @@ specdojo:
 - 変えていないもの: 業務仕様の成果物の分類・図・ID。
 - 残課題: なし。
 - 申し送り: 文書サイトのサイドバー（`cli:packages/docs-site/.vitepress/sidebar-kata-config.ts`）の分類名に「インターフェースモデル」が残る。三要素分析法を説明する記述ではなく完了条件の対象外のため、変えていない。リファレンスの「ユーザーインターフェースモデル」に表記をそろえるかは別に判断する。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 日本語版と英語版の差分を読み、3 つの要素・取り出した部分・分けた部分の説明が同じ内容であること、図・分類・ID を変えていないことを確かめた。
+- 「三要素分析」を日本語の文書で検索し、ほかに同じ手法を誤って説明する記述が無いことを確かめた。
+- 0.24.0 で公開する。文書サイトへは、その公開のときに出る。
 
 ## 6. 関連ドキュメント
 

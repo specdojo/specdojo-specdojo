@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-tqsn-in-place-stop-reason-order
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2027-01-02T01:17:33Z"
+  completed_at: "2027-01-02T03:10:17Z"
+  conclusion: 隔離しない実行でも、止まる理由が重なったら決めた順の最初の理由を残すようにした
   derived_from:
     - PJR-70QY
 ---
@@ -60,6 +62,12 @@ specdojo:
 - 文書: `cli:CHANGELOG.md` の未公開の節に 1 行足した。`br-execution-result-judgment` のメモから、実装が本書の順と異なるという記述を外した。`status` は変えていない。
 - 確認結果: executor は整形の検査だけを行った。足したテスト、型の検査、全テストは、executor では流さず親の検証で確かめる。
 - 再発防止策: 2 つの実行が同じ表のテストを使うため、片方だけ順が変わると失敗する。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。直しを 2 か所とも 1 つずつ外すと、足したテストが 12 件・15 件落ちた。統合先で対象のテスト 61 件が通った。
+- 型の整備の review のテストは、決めた順に合わせて期待を直した。実装は変えていない。
+- 残ること: `br-review-verdict` と `review-guide` が、対象の変更を先に置く説明のまま。どちらに合わせるかを indie に聞く。全テストは develop へ取り込む前に流す。
 
 ## 6. 関連ドキュメント
 

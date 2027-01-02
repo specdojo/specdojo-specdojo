@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QE
   registered_at: "2027-01-02T02:30:10Z"
+  completed_at: "2027-01-02T03:11:52Z"
+  conclusion: 22 文書のうち 17 が合格、5 が直せば合格。指摘 18 件と決めること 5 件をまとめた
   derived_from:
     - PJR-2F91
   read_only: true
@@ -154,6 +156,11 @@ specdojo:
 - F-14 は、project 側に 3 つの ID を書いたときの動きを実行して確かめていない。直す前に確かめる。
 - F-16 は PJR-4CHX の J-01 の決定を待つ。
 - この個票の「関連ドキュメント」の章は、executor が書ける範囲の外のため、記入案内のままである。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 22 文書の判定・指摘 18 件（重い 5）・決めること 5 件がそろっている。文書は変えていない。
+- 直しは後続の項目で行う。決めること（J-01〜J-05）は indie に聞く。
 
 ## 6. 関連ドキュメント
 

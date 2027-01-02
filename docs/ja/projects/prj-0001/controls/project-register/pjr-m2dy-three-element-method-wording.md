@@ -10,7 +10,9 @@ specdojo:
   item_status: open
   priority: medium
   difficulty: easy
+  owner: DEV
   registered_at: "2027-01-01T15:54:06Z"
+  due_on: "2027-02-24"
 ---
 
 # PJR-M2DY 成果物リファレンスの三要素分析法の説明を、提唱元の定義に合わせて直す

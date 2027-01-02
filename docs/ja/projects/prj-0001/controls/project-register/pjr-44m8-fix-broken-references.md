@@ -39,7 +39,7 @@ specdojo:
 
 | No  | 作業           | 担当                  | 状態 | メモ |
 | --- | -------------- | --------------------- | ---- | ---- |
-| 1   | 参照を直す     | specdojo-orchestrator | open | -    |
+| 1   | 参照を直す     | specdojo-orchestrator | done | -    |
 | 2   | 検査で確かめる | specdojo-orchestrator | open | -    |
 
 ## 5. 対応結果

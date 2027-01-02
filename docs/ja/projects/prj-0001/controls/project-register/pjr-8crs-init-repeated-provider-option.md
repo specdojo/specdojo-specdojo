@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-8crs-init-repeated-provider-option
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2027-01-02T12:14:52Z"
+  completed_at: "2027-01-02T12:57:19Z"
+  conclusion: --provider を繰り返して書いたとき、複数を受け取るコマンドはすべて使い、1 つだけのコマンドは何もせずに止まって書き方を示すようにした
 ---
 
 # PJR-8CRS init の --provider を 2 回書いたとき、最後の 1 つだけが黙って使われるのを直す

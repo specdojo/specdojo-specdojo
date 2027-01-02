@@ -65,6 +65,12 @@ schema の説明の配置、result の block_reason、plan の paths、project �
 
 - 全テスト・typecheck は親の検証で確かめる。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。schema の説明・項目、型、ID の一覧だけの変更で、実行の動きは変わらない。
+- 実装側で流せなかった既存の記録の検査を、新しい schema で全件流した。plan 1,234 件・result 1,297 件（`block_reason` を持つ 46 件を含む）で、違反は 0 件だった。
+- 全テストは親の検証で通っている。develop への取り込みは、ほかの直しとまとめて行う。
+
 ## 6. 関連ドキュメント
 
 - 決定: [[prj-0001:pjr-69mn-data-model-and-follow-up-decisions|PJR-69MN]]

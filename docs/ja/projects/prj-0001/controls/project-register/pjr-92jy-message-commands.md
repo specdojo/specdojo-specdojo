@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-92jy-message-commands
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T04:26:48Z"
+  completed_at: "2027-01-02T05:28:52Z"
+  conclusion: 伝言の 7 つのコマンドを、上限・期限・根拠・不在の検査とともに作った
   derived_from:
     - PJR-V63J
   depends_on:

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-krab-orchestrator-register-first
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T02:54:33Z"
+  completed_at: "2027-01-02T03:15:52Z"
+  conclusion: オーケストレーターが自分で作業するときも、先に起票し、経緯と結果を残す決まりを指示文に入れた
 ---
 
 # PJR-KRAB オーケストレーターが自分で作業するときも、先に起票し、経緯と結果を個票に残すようにする

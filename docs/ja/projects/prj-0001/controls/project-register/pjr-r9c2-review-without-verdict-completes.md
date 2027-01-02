@@ -64,6 +64,12 @@ schedule のレビューのタスクで verdict を読めないときは、完�
 - テスト: `cli:tests/src/exec/review-completion.test.ts` で理由の文と対象外の場合を、`cli:tests/src/exec/run/review-subject-recheck.test.ts` で、無い場合と知らない値の場合に完了を記録せず block を記帳することを確かめる。実行は親の検証に任せた。
 - 文書: `cli:CHANGELOG.md` の未公開の節に 1 行、レビューガイド（日本語・英語）に止まる条件を足した。業務の文書は変えていない。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。止める処理・読めなかった値の表示・schedule の外での扱いを 1 つずつ外すと、対応するテストが落ちた。
+- 隔離しない実行で、理由を上書きしない処理を外してもテストは落ちなかった。この経路のテストは PJR-TQSN の完了条件に足した。
+- 変更は cli の `feature/business-flow-decisions` にある。全テストは `develop` へ取り込む前に流す。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-m6xm-business-flow-decisions-2]]: 止めることを決めた D-05 の `U-02`

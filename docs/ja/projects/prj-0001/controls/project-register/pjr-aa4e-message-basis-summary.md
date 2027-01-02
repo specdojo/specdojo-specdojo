@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-aa4e-message-basis-summary
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T06:46:33Z"
+  completed_at: "2027-01-02T08:00:59Z"
+  conclusion: 伝言の返事と一緒に、根拠の題・状態・結論を Git から引いて出すようにし、下書きの置き場を tmp/ に決めた
   derived_from:
     - PJR-V63J
 ---

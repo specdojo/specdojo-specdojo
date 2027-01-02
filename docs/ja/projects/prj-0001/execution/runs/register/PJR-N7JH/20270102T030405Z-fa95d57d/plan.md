@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2027-01-02T03:25:01.799Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の `cli:lint-ts` がエラー 1 件で落ちた。`src/docs/broken-refs.ts` の 7 行目が `src/catalog` を読んでいる（`src/docs` から `src/catalog` への参照は禁止）。`collectBundledDocumentIds` を `src/docs` か `src/shared` へ移し、`src/catalog/known-document-ids.ts` はそこから読む。eslint の設定は緩めない。動きは変えない。ほかの直しはそのまま使う。報告には自分で流した検査だけを書く。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

@@ -78,6 +78,12 @@ indie が決めた 9 点のうち、文書に関わるものをデータモデ�
 - 検証結果のキーは、executor が同じコマンドを重ねて申告した行を区別しない。実装が重複を除かないためで、辞書にそのまま書いた。
 - lint・schema・テストは、親の検証で確かめる。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 14 文書の差分を読み、PJR-69MN の 1・2・4・5・6 が反映され、論点に PJR-5XVR・PJR-0CJZ の参照が付いたことを確かめた。文書の `status` は変わっていない。
+- 最初の一覧に無い 2 つの辞書（計画・運用設定）も、同じ規則で直っている。
+- `ready` にしてよいかは、Fable の見直しの後に indie に聞く。
+
 ## 6. 関連ドキュメント
 
 - 根拠: [[prj-0001:pjr-69mn-data-model-and-follow-up-decisions|PJR-69MN]]、[[prj-0001:pjr-qk63-fable-review-data-model-2|PJR-QK63]]、[[prj-0001:pjr-4chx-fable-review-data-model-1|PJR-4CHX]]、[[prj-0001:pjr-tqsn-in-place-stop-reason-order|PJR-TQSN]]

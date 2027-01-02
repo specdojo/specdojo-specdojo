@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-1tgz-align-integrity-acceptance
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T02:27:33Z"
+  completed_at: "2027-01-02T04:41:55Z"
+  conclusion: 完全性の 3 条件を、作った検査のコマンドで判定する形に直した
   derived_from:
     - PJR-R1YT
   depends_on:
@@ -86,6 +88,11 @@ nfr-integrity・sac-integrity・契約一覧などの「手段が無い」「未
 ### 5.5. CHANGELOG に書く事項
 
 なし（プロダクト文書だけの変更で、CLI の動きは変わらない）。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 3 文書の差分を読んだ。測り方が `index broken-refs` と `exec records audit` になり、見つけられない限界が要件に書いてある。余分な project 名の付いた参照を数えること（PJR-69MN の 9）も反映されている。合格とは書いていない。
+- 残ること: リリースの手順（保護された設定）に受入条件の判定の段を足す案は、indie の承認を得てから反映する。最初の判定の基準の commit は、0.24.0 の判定の前に決める。
 
 ## 6. 関連ドキュメント
 

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-yfva-align-plan-result-schema
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T04:15:22Z"
+  completed_at: "2027-01-02T04:40:39Z"
+  conclusion: 実行計画・結果の schema と型、親の検証の ID の一覧を、実装に合わせた
   derived_from:
     - PJR-69MN
 ---
@@ -64,6 +66,12 @@ schema の説明の配置、result の block_reason、plan の paths、project �
 ### 5.3. 残課題
 
 - 全テスト・typecheck は親の検証で確かめる。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。schema の説明・項目、型、ID の一覧だけの変更で、実行の動きは変わらない。
+- 実装側で流せなかった既存の記録の検査を、新しい schema で全件流した。plan 1,234 件・result 1,297 件（`block_reason` を持つ 46 件を含む）で、違反は 0 件だった。
+- 全テストは親の検証で通っている。develop への取り込みは、ほかの直しとまとめて行う。
 
 ## 6. 関連ドキュメント
 

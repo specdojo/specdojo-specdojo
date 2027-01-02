@@ -178,6 +178,12 @@ specdojo:
 - 起票されていない項目が 5 つある。隔離しない実行の停止の理由の順（D-05 の `U-03`）、事後レビューの既定の alias の設定化（D-04）、`bes-index` の事実データと QE の照合（D-07）、`bds-progress-report` の残る確認（過ぎた週で 1 回流す）、成果物カタログの `bes-routine-due` の改訂。起票するかは PM が決める。
 - `ready` にする人が知っておくとよい点: 実装との照合はコードの読みだけで、run を動かしていない。「今の実装のまま」の決定は前の見直しの結果を引き継いだ。`ready` の 19 文書は差分だけを見た。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 22 点の決定・14 文書・変えた文書の表がそろい、対象の文書を変えていないことを確かめた。
+- 「起票されていない」とある 5 件のうち 4 件は起票済みである（PJR-TQSN・PJR-FHYG・PJR-RG26・PJR-6AKE）。残るカタログの `bes-routine-due` の改訂は、N-01〜N-05 の直しと一緒に扱う。
+- 14 文書の `ready` は indie の承認を待つ。
+
 ## 6. 関連ドキュメント
 
 - 根拠: [[prj-0001:pjr-m6xm-business-flow-decisions-2|PJR-M6XM]]、[[prj-0001:pjr-8wp9-fable-recheck-business-flow-2-3|PJR-8WP9]]、[[prj-0001:pjr-v8pm-fable-recheck-business-flow-4|PJR-V8PM]]、[[prj-0001:pjr-70qy-reflect-decisions-business-flow-2-3|PJR-70QY]]、[[prj-0001:pjr-pz06-reflect-decisions-business-flow-4|PJR-PZ06]]

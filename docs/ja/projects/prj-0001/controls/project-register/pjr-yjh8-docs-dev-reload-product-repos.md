@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-yjh8-docs-dev-reload-product-repos
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T08:54:29Z"
+  completed_at: "2027-01-02T09:24:00Z"
+  conclusion: 文書サイトの dev で、別リポジトリのプロダクト文書の編集・追加・削除を、起動し直さずに反映するようにした
 ---
 
 # PJR-YJH8 文書サイトの dev で、別リポジトリのプロダクト文書の編集をその場で反映する

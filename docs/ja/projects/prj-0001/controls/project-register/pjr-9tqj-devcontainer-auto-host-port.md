@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9tqj-devcontainer-auto-host-port
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T05:07:22Z"
+  completed_at: "2027-01-02T06:58:28Z"
+  conclusion: 文書サイトのホスト側のポートを、コンテナを作るときに起動スクリプトが空きから選ぶようにした。Mac の Docker で確かめた
   derived_from:
     - PJR-MCVQ
 ---

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-r9c2-review-without-verdict-completes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-01T14:07:58Z"
+  completed_at: "2027-01-02T01:20:14Z"
+  conclusion: 判定の無い、または知らない値のレビューを、完了にせず中断にするようにした
   derived_from:
     - PJR-BDBK
 ---

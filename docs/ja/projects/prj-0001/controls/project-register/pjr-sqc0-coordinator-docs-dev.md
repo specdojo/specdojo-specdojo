@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-sqc0-coordinator-docs-dev
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T08:55:17Z"
+  completed_at: "2027-01-02T10:50:23Z"
+  conclusion: 統括の文書サイトの dev で、管理する全 project とプロダクトの文書をまとめて表示し、編集をその場で反映するようにした。公開用の build には載せない
   depends_on:
     - PJR-YJH8
 ---

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-f32e-fix-data-model-2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T03:12:38Z"
+  completed_at: "2027-01-02T03:25:08Z"
+  conclusion: データ項目などの 11 文書を、決定の要らない指摘 14 件に沿って直した
   derived_from:
     - PJR-QK63
 ---

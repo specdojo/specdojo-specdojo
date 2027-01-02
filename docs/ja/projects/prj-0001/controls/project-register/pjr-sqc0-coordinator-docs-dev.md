@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T08:55:17Z"
-  block_reason: "parent validation failed: cli:test-docs, cli:test-unit"
   depends_on:
     - PJR-YJH8
 ---
@@ -47,16 +46,54 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                          | 担当 | 状態 | メモ |
-| --- | --------------------------------------------- | ---- | ---- | ---- |
-| 1   | 管理する project とプロダクトの文書を取り込む | DEV  | open | -    |
-| 2   | メニュー・リンク・公開の除外を作る            | DEV  | open | -    |
-| 3   | 導入・テスト・説明を直す                      | DEV  | open | -    |
+| No  | 作業                                          | 担当 | 状態 | メモ                                                                          |
+| --- | --------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------- |
+| 1   | 管理する project とプロダクトの文書を取り込む | DEV  | done | `coordinator-docs.ts`・`docs-mount.ts`・`git-worktrees.ts` を追加             |
+| 2   | メニュー・リンク・公開の除外を作る            | DEV  | done | `coordinator-links.ts` を追加し、`config.mts` へつないだ                      |
+| 3   | 導入・テスト・説明を直す                      | DEV  | done | `docs:dev` の追加、単体・結合テスト、日英の説明。全テストは親の検証で確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+specdojo-cli の文書サイト（`packages/docs-site`）の `dev` が、統括の管理するすべての project の文書と、それぞれの `repos` のプロダクト文書を表示するようにした。
+
+- 表示する条件: 今の作業ツリーの project が `coordinator.manages` を持つときの `dev` だけ。`--without-managed-projects` で外せる。環境変数 `SPECDOJO_DOCS_SCOPE` が `projects` のときも表示せず、理由を端末に 1 行示す。
+- 置き場所: project は `/ja/projects/<manages の値>/`、プロダクトは `/ja/product/<name>/`。同じ名前が別のリポジトリにあるときは置き場所と見出しを分け、同じリポジトリは 1 つにまとめる。上のメニューの「プロジェクト」「プロダクト」から行き来する。
+- 読む場所: 同じリポジトリの project は統合ブランチの作業ツリー。`integration_branch` の宣言も作業ツリーも無いときだけ、今の作業ツリーを使う。別のリポジトリは統合ブランチの作業ツリー、無ければ宣言した場所。見つからない project は理由を示して除く。
+- リンク: wikilink は、書いた文書の project、その `repos`、同じリポジトリの project、宣言した `external_projects` の順に引く。1 つに決まらないときは決め打ちせず警告する。表示している project に文書が無いときは未解決とし、外の URL は、表示していない project を指す ID だけに使う。
+- 写すもの: Markdown・YAML・画像だけ。実行の記録・`trash/`・`.` で始まるファイル・認証情報のファイル・シンボリックリンクは写さない。
+- 公開用の `build`: 管理する project の文書・名前・パスを載せない。統括と同じリポジトリにある管理する project の文書も載らなくなる。
+- 導入: `config scaffold --coordinator` が npm script `docs:dev` を足す。文書サイトの package が無いときは足さずに入れ方を案内し、すでにある `docs:dev` は `--force` でも変えない。
+- 説明: 統括のガイド、設定リファレンス、コマンドリファレンス（日本語・英語）、README、`CHANGELOG.md` に書いた。
+
+### 5.2. 確かめたこと
+
+試験用の複数のリポジトリで実際に `dev` と `build` を流し、次を確かめた。
+
+- 別のリポジトリの同じ ID の project と、同じ名前のプロダクトが分かれて表示され、wikilink がそれぞれの側のページへつながる。
+- 文書の編集・追加・削除が、起動し直さずに反映される。
+- `dev` の後に流した `build` の結果に、管理する project の名前・内容・パスが 1 件も無い。
+
+### 5.3. 起動の時間とメモリの目安
+
+開発用コンテナ（Linux、arm64）で、管理する 2 つの project に文書を半分ずつ置いて測った。文書 1 件は 60 節・wikilink 60 個で、ほかに実行の記録のフォルダを 5000 件置いた。時間は最初のページを取れるまで、メモリは起動から約 20 秒後の常駐メモリ（全プロセスの合計）で、2 回の値を示す。SpecDojo の同梱の文書と図は含まない。
+
+| 文書の件数            | 起動の時間    | メモリ        | 編集が反映されるまで |
+| --------------------- | ------------- | ------------- | -------------------- |
+| 管理する project なし | 0.4 秒        | 244〜277 MB   | -                    |
+| 1000                  | 3.9〜4.0 秒   | 555〜661 MB   | 0.4 秒               |
+| 3000                  | 10.6〜10.9 秒 | 811〜824 MB   | 1.1 秒               |
+| 6000                  | 21.4〜21.9 秒 | 1194〜1353 MB | 2.2〜2.3 秒          |
+
+### 5.4. 制限と残課題
+
+- サイドバーと `[[id]]` の索引は起動時に作る。ページの追加・削除などをここへ反映するには起動し直しが要る。起動中に最新にする件は PJR-3124 で行う。
+- YAML の成果物は、管理する側に `generated/` の表示用のページがあるときだけ表示される。
+- 「プロジェクト」「プロダクト」のメニューは日本語の画面だけにある。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 説明: [[specdojo:coordinator-orchestrator-guide]]、[[specdojo:specdojo-config-reference]]、[[specdojo:command-reference-setup]]
+- 前提の項目: [[prj-0001:pjr-yjh8-docs-dev-reload-product-repos|PJR-YJH8]]、[[prj-0001:pjr-7jpw-coordinator-scaffold|PJR-7JPW]]
+- 後続の項目: [[prj-0001:pjr-3124-docs-dev-reload-navigation|PJR-3124]]

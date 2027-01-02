@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9x1j-message-brief-and-body
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T04:27:43Z"
+  completed_at: "2027-01-02T05:51:58Z"
+  conclusion: 作業の区切りで伝言を読む形を作り、本物の Claude どうしで 1 往復できた
   derived_from:
     - PJR-V63J
   depends_on:
@@ -39,11 +41,11 @@ orchestrator brief に伝言の件数を出し、オーケストレーターの�
 
 ## 4. 作業内容
 
-| No  | 作業                        | 担当                  | 状態 | メモ                                                                            |
-| --- | --------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------- |
-| 1   | brief に件数を出す          | DEV                   | done | `messages` の 3 つの件数と、注意 `messages` を足した                            |
-| 2   | 本文・skill・許可の案を書く | DEV                   | done | 「本文に入れる文の案」から「許可の雛形に足す行の案」まで                        |
-| 3   | 反映して 1 往復を試す       | specdojo-orchestrator | open | 保護された設定の反映が要り、executor は行えない。手順は「1 往復の確かめの手順」 |
+| No  | 作業                        | 担当                  | 状態 | メモ                                                     |
+| --- | --------------------------- | --------------------- | ---- | -------------------------------------------------------- |
+| 1   | brief に件数を出す          | DEV                   | done | `messages` の 3 つの件数と、注意 `messages` を足した     |
+| 2   | 本文・skill・許可の案を書く | DEV                   | done | 「本文に入れる文の案」から「許可の雛形に足す行の案」まで |
+| 3   | 反映して 1 往復を試す       | specdojo-orchestrator | done | Claude どうしで 1 往復した（確かめ）                     |
 
 ## 5. 対応結果
 
@@ -237,6 +239,20 @@ copilot（対話の許可の雛形が無いため、`src/shared/provider-scaffol
 ### 5.6. 検証
 
 追加したテストは、件数の数え方、`brief` を読んでも既読にならないこと、統括なしで出力が変わらないこと、`enabled: false` の出力が `messages` を書いていない設定と同じであること、`brief` の件数から読んで返す 1 往復（コマンドの入口での確かめ）を含む。型の検査と全件のテストは親の検証で確かめる。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- `brief` の差分を読み、統括を使わない project と、切っているときに出力が変わらないことを確かめた。
+- 本文・統括の skill・許可の雛形の案は、specdojo-orchestrator が cli の `feature/orchestrator-messages` に反映した（`bc744dcd`）。許可が広がるのは `orchestrator message` だけである。copilot の起動の引数は、全利用者の `package.json` に影響するため変えていない。関わるテスト 528 件が通った。develop と、手元の設定には入れていない。
+- 一時の project 2 つに、この変更を入れたパッケージを導入し、統括と個別の Claude（sonnet、画面を出さない起動）を動かした。画面の知らせなしで 1 往復した。個別が自分で統括に聞き、統括が決定済みの項目を見つけて根拠に付けて返し、個別が読んだ。どちらも、承認されていない実装・記帳・commit をしなかった。統括は、根拠の無い点（休業日の扱い）を推測せず、未決と答えた。
+
+試しで見つかった、直すとよい点:
+
+1. 別のリポジトリの統括が示した根拠を、個別は許可の範囲の外のため開けない。「根拠を開いて確かめる」が守れず、利用者に聞き直した。`message read` が、根拠の項目の題・状態・結論を一緒に出せば、許可を広げずに確かめられる。
+2. 本文のファイルの置き場を決めていないため、リポジトリの直下に一時のファイルが残った。`tmp/` に置くと決める。
+3. 起動時に読む `orchestrator brief` が許可の雛形に無く、画面の無い起動では断られた。対話では確認が出る見込みである。
+
+試していないこと: 画面を出した起動、Claude のほかの CLI、codex で受信箱に書けるか。続きは、この結果を見て indie が決める。
 
 ## 6. 関連ドキュメント
 

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -44,16 +44,40 @@ devcontainer.json にホスト側の番号を固定せず、コンテナを作�
 
 ## 4. 作業内容
 
-| No  | 作業                               | 担当  | 状態 | メモ |
-| --- | ---------------------------------- | ----- | ---- | ---- |
-| 1   | 生成する設定と起動スクリプトを直す | DEV   | open | -    |
-| 2   | テスト・ガイド・CHANGELOG を直す   | DEV   | open | -    |
-| 3   | Mac の実機で確かめる               | indie | open | -    |
+| No  | 作業                               | 担当  | 状態 | メモ                                                                                          |
+| --- | ---------------------------------- | ----- | ---- | --------------------------------------------------------------------------------------------- |
+| 1   | 生成する設定と起動スクリプトを直す | DEV   | done | `cli` の雛形・`scaffold`・起動スクリプトを直した                                              |
+| 2   | テスト・ガイド・CHANGELOG を直す   | DEV   | done | 日本語と英語の 3 文書ずつと `CHANGELOG.md` を直した。全テストは親の検証で確かめる             |
+| 3   | Mac の実機で確かめる               | indie | open | 実機の Docker がコンテナに無く、executor では行えない。手順は「Mac の実機での確かめ方」にある |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 番号の指定が無いとき、`devcontainer.json` の `appPort` を `127.0.0.1:${localEnv:SPECDOJO_DOCS_PORT:5173}:5173` にし、`portsAttributes` と `ssh-config.sample` にも番号を書かない。
+- `--devcontainer-port`・`--host-port` の番号は、今までどおり固定して書く。既存の固定の番号は `--force` でも保ち、切り替え方を画面に示す。`update` は番号の違いを差分に出さない。
+- 起動スクリプトは、コンテナを作るときに `SPECDOJO_DOCS_PORT` か、5173 から 5199 までの空いている番号を渡す。空きは `ss`、無ければ `netstat` と、全コンテナ（停止中を含む）の割り当てで調べる。どちらの道具も使えなければ、その旨を示して 5173 で続ける。
+- 起動スクリプトは、tmux に入る前に Docker が実際に公開している番号で URL を示す。SSH 越しなら `LocalForward` の行も示す。
+- 停止中のコンテナを起動できないときと `devcontainer up` が失敗したときは、理由と作り直しのコマンドを示して終わる。コンテナは消さない。
+- 環境の準備ガイド・常時稼働ホスト運用ガイド・コマンドリファレンス（日本語・英語）と `init` の説明を合わせ、既存の project の切り替え方と番号を固定する方法を書いた。`doctor` には番号の案内の文が無く、直していない。
+
+### 5.2. Mac の実機での確かめ方
+
+この確認が済むまで close しない。この変更を含む `specdojo` を入れた project を 2 つ（A と B）用意し、Mac の端末で行う。それぞれに、tmux を含む Dev Container の設定と文書サイトがあること。
+
+1. A と B の `.devcontainer/devcontainer.json` の `appPort` が、どちらも `127.0.0.1:${localEnv:SPECDOJO_DOCS_PORT:5173}:5173` であることを見る。固定の番号なら、環境の準備ガイドの「文書サイトのホスト側の番号」の手順で切り替える。コンテナがあれば、中の作業が終わっていることを確かめて消す。
+2. A で `/bin/bash .specdojo/host/devcontainer-tmux.sh .` を流す（macOS 標準の bash 3.2 を使う）。番号と URL が表示され、tmux に入る。中で `npx specdojo-docs-site dev . --host 0.0.0.0 --port 5173` を起動し、`Ctrl-b d` で抜ける。
+3. B でも同じことをする。A と違う番号が表示されることを見る。
+4. ブラウザで、表示された 2 つの URL を開き、A と B の文書サイトがそれぞれ出ることを見る。
+5. B のコンテナを `docker stop` で止め、B の番号を `python3 -m http.server <B の番号> --bind 127.0.0.1` などで埋めてから、B の起動スクリプトを流す。理由と作り直しのコマンドが出て、コンテナが残っていることを見る。終わったら番号を空け、もう一度流して入れることを見る。
+
+### 5.3. 残課題
+
+- 上の実機の確認（indie）。
+- VS Code から直接作るときに `SPECDOJO_DOCS_PORT` が渡るかは確かめていない。ガイドには、`devcontainer up` と同じ扱いとして書いた。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:environment-setup-guide|環境の準備ガイド]]
+- [[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]]
+- [[specdojo:command-reference-setup|CLIコマンドリファレンス（導入と設定）]]

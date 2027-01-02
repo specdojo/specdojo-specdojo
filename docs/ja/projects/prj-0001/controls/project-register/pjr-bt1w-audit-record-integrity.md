@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-bt1w-audit-record-integrity
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T02:26:42Z"
+  completed_at: "2027-01-02T04:11:39Z"
+  conclusion: 記録を通さない書き換え・削除と、記録の欠落を見つける `exec records audit` を作った
   derived_from:
     - PJR-R1YT
 ---

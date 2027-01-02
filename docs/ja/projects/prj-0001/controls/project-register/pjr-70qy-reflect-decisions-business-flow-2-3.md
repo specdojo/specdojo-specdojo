@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-70qy-reflect-decisions-business-flow-2-3
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T00:27:50Z"
+  completed_at: "2027-01-02T01:16:21Z"
+  conclusion: 決定 D-01〜D-14 と残る直し 3 点を cli の 27 文書に反映した
   derived_from:
     - PJR-M6XM
 ---
@@ -106,6 +108,11 @@ PJR-M6XM の決定を文書に書き、解けた未決の印を消す。承認�
 ### 5.6. 検証
 
 型（`docs/ja/specdojo`）と文書の `status` は変えていない。整形・履歴リンク・カタログの検査は executor の報告に、lint は親の検証に記録する。
+
+### 5.9. 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 決定ごとの表・差分を読み、型と `status` を変えていないこと、親の検証の合格を確かめた。中身は PJR-50ZM で Fable が見直す。
+- 変更は cli の `feature/business-flow-decisions` にあり、見直しの前に `develop` へ取り込む。
 
 ## 6. 関連ドキュメント
 

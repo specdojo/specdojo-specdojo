@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-r9c2-review-without-verdict-completes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-01T14:07:58Z"
+  completed_at: "2027-01-02T01:20:14Z"
+  conclusion: 判定の無い、または知らない値のレビューを、完了にせず中断にするようにした
   derived_from:
     - PJR-BDBK
 ---
@@ -63,6 +65,12 @@ schedule のレビューのタスクで verdict を読めないときは、完�
 - schedule に無いレビュー（`exec run --plan` に渡した plan など）は、課題の範囲外なので今までどおり完了にする。
 - テスト: `cli:tests/src/exec/review-completion.test.ts` で理由の文と対象外の場合を、`cli:tests/src/exec/run/review-subject-recheck.test.ts` で、無い場合と知らない値の場合に完了を記録せず block を記帳することを確かめる。実行は親の検証に任せた。
 - 文書: `cli:CHANGELOG.md` の未公開の節に 1 行、レビューガイド（日本語・英語）に止まる条件を足した。業務の文書は変えていない。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。止める処理・読めなかった値の表示・schedule の外での扱いを 1 つずつ外すと、対応するテストが落ちた。
+- 隔離しない実行で、理由を上書きしない処理を外してもテストは落ちなかった。この経路のテストは PJR-TQSN の完了条件に足した。
+- 変更は cli の `feature/business-flow-decisions` にある。全テストは `develop` へ取り込む前に流す。
 
 ## 6. 関連ドキュメント
 

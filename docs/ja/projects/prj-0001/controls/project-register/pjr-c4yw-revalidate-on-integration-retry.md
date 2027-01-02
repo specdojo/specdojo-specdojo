@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-c4yw-revalidate-on-integration-retry
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T00:26:07Z"
+  completed_at: "2027-01-02T01:21:19Z"
+  conclusion: schedule の統合だけの再開でも、統合先を取り込んだら検証を流し直すようにした
   derived_from:
     - PJR-M6XM
 ---
@@ -58,6 +60,12 @@ schedule のタスクの統合だけの再開で、統合先の新しい commit 
 
 - 前回の停止を runner が記帳した commit も、統合先の新しい commit に数える。このため、記帳の commit が入る通常の運用では、統合だけの再開のたびに検証が流れる。登録項目の再開と同じ判定にそろえた。減らすなら、両方の再開をまとめて変える別の項目にする。
 - 取り込みの後、検証が終わる前に runner が落ちた場合と、人が作業場所へ統合先を手で取り込んだ場合は、次の再開で取り込むものが無く、検証は流れない。コードを読んだ限り、登録項目の再開も同じである。直すなら別の項目にする。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。取り込んだときの流し直し・証跡が無いときの停止・落ちたときの停止・取り込みの有無の判定を 1 つずつ外すと、対応するテストが落ちた。
+- 前回落ちたときに「すべて」流す指定を外してもテストは落ちなかった。その場合も、落ちた検証があれば変更の種類で選んだ検証は流れる（`refreshParentValidationsForReporterResume`）ため、検証なしで統合されることは無い。
+- 変更は cli の `feature/business-flow-decisions` にある。全テストは `develop` へ取り込む前に流す。
 
 ## 6. 関連ドキュメント
 

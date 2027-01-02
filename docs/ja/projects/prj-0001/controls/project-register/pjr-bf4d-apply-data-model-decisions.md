@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-bf4d-apply-data-model-decisions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T04:14:19Z"
+  completed_at: "2027-01-02T04:53:38Z"
+  conclusion: データモデル・判定・ガイドの 14 文書に、9 点の決定を反映した
   derived_from:
     - PJR-69MN
 ---

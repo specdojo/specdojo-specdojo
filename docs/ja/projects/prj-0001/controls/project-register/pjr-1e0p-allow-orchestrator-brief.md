@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -37,14 +37,34 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                               | 担当 | 状態 | メモ |
-| --- | ---------------------------------- | ---- | ---- | ---- |
-| 1   | 雛形を直し、テストと変更履歴を足す | DEV  | open | -    |
+| No  | 作業                               | 担当 | 状態 | メモ                         |
+| --- | ---------------------------------- | ---- | ---- | ---------------------------- |
+| 1   | 雛形を直し、テストと変更履歴を足す | DEV  | done | 全テストは親の検証で確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+配る許可の雛形に、`specdojo orchestrator brief` と `npx specdojo orchestrator brief` の許可を足した。変更はすべて cli にある。
+
+| provider       | 個別のオーケストレーター                                                                                             | 統括                                                              |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Claude Code    | `templates/claude/settings.orchestrator.json` に足した                                                               | `templates/coordinator/claude/settings.coordinator.json` に足した |
+| Codex          | `templates/codex/rules/specdojo.rules` に足した                                                                      | `templates/coordinator/codex/coordinator.rules` に足した          |
+| Antigravity    | `templates/antigravity/settings.orchestrator.json` に足した（`request-review` のため、許可が無いと確認が出る）       | 統括の雛形は無い                                                  |
+| OpenCode       | `templates/opencode/agents/specdojo-orchestrator.md` に足した（`specdojo` の形は確認、`npx` の形は拒否になっていた） | 統括の雛形は無い                                                  |
+| GitHub Copilot | 直さない。オーケストレーター用の許可の設定ファイルを配っておらず、雛形の許可は exec の起動フラグだけのため           | 統括の雛形は無い                                                  |
+
+- 許す範囲: `orchestrator brief` だけ。`orchestrator handoff` などには許可を足していない。
+- `brief` の書き込みの確認: `src/orchestrator/brief.ts` と、そこから呼ぶ設定・登録簿・受信箱・お知らせ・配った写しの処理を読み、ファイルとブランチの書き込みも通信も無いことを確かめた。例外として、統括を宣言した設定で流す `git status` が Git の index の控えを書き直しうるため、`src/orchestrator/brief-setup.ts` で `--no-optional-locks` を付けた。
+- 届き方: 新しく導入する project には雛形から入る。既存の project の設定は自動では変わらず、`npx specdojo update --files-only` が示す差分を利用者が取り込む。`CHANGELOG.md` の `Unreleased` にも書いた。
+- 変えていないもの: このリポジトリで使っている `.claude/`・`.codex/`・`.specdojo/` と、cli のリポジトリの同じ設定。
+- テスト: `tests/src/orchestrator/brief-permissions.test.ts`（雛形が `brief` だけを許すこと）を新しく作り、`tests/src/orchestrator/brief.test.ts` に index を書き直さないことの確認を足した。executor では流しておらず、親の検証で確かめる。
+- 文書: コマンドリファレンス（日本語・英語）と、オーケストレーター・Claude の設定の設計書を合わせた。
+
+残る確認: Codex の rule を実物の `codex execpolicy check` で読ませる確認は、agent の許可の範囲で実行できなかった。人が流して確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-9x1j-message-brief-and-body]]: この項目の起票元
+- [[prj-0001:pjr-ew25-orchestrator-brief-command]]: `orchestrator brief` を作った項目
+- [[sysd-orchestrator-agent-settings]]: 許可の設計
+- [[specdojo:command-reference-orchestrator]]: コマンドの説明

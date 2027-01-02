@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-8wq9-message-inbox-core
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T04:25:33Z"
+  completed_at: "2027-01-02T04:51:09Z"
+  conclusion: 統括のリポジトリに置く受信箱・宛先の決め方・既定で切った設定を作った
   derived_from:
     - PJR-V63J
 ---

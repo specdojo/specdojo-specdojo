@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-eym2-orchestrator-messaging-design
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2027-01-02T02:31:54Z"
+  completed_at: "2027-01-02T03:05:46Z"
+  conclusion: 伝言の仕組みを設計した。統括のリポジトリの手元の受信箱に本文を置き、画面には決まった 1 行だけを入れる。実装は 9 つに分け、0.25.0 で既定は切りの案
   derived_from:
     - PJR-7T8H
   read_only: true

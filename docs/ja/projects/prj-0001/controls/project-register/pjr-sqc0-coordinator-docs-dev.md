@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-sqc0-coordinator-docs-dev
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T08:55:17Z"
+  completed_at: "2027-01-02T10:50:23Z"
+  conclusion: 統括の文書サイトの dev で、管理する全 project とプロダクトの文書をまとめて表示し、編集をその場で反映するようにした。公開用の build には載せない
   depends_on:
     - PJR-YJH8
 ---
@@ -91,6 +93,21 @@ specdojo-cli の文書サイト（`packages/docs-site`）の `dev` が、統括�
 - サイドバーと `[[id]]` の索引は起動時に作る。ページの追加・削除などをここへ反映するには起動し直しが要る。起動中に最新にする件は PJR-3124 で行う。
 - YAML の成果物は、管理する側に `generated/` の表示用のページがあるときだけ表示される。
 - 「プロジェクト」「プロダクト」のメニューは日本語の画面だけにある。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+差分を読み、使い捨ての統括で実物の `dev` と `build` を動かした。管理する project は、実際の大きな project 2 つ、ID が重なる小さな別リポジトリの project、同じリポジトリの別の作業ツリーの project、作業ツリーの無い project の 5 つとした。
+
+- 見つかる 4 つと、それぞれのプロダクト文書が表示された。無い 1 つは、理由が端末に出て除かれた。上のメニューと左のメニューに、別名・ID・リポジトリの名前が出た。
+- 同じ ID の project は別々に表示され、リンクはそれぞれ正しい文書へつながった。相手に無い文書を、同じ ID の別の project の文書へ向けなかった。
+- 別のリポジトリの project、隣の作業ツリーの project、プロダクトの文書の編集は、開いたままの画面に約 1.2 秒で出た。
+- 文書 3,420 件（5,200 を超えるファイルを持つ project を含む）で、初めての起動は 72 秒（図の生成を含む）、2 回目は 9 秒、メモリは約 840 MB だった。
+- `build` の結果に、管理する project の文書・本文・パスは無かった。
+- 実際のリポジトリには何も書き込まれなかった。
+
+確かめていないこと: `config scaffold --coordinator` が起動の script を足す実物の操作（テストだけ）、Dev Container の中での表示、D2 の図。
+
+残ること: 画面に出ている SpecDojo のガイドやリファレンスへの `[[specdojo:<id>]]` が、つながらない場合がある。この項目の前からの動きで、PJR-3124 で直す。
 
 ## 6. 関連ドキュメント
 

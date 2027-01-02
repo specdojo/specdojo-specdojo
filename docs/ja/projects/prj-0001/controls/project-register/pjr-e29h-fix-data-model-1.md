@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-e29h-fix-data-model-1
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T02:52:48Z"
+  completed_at: "2027-01-02T03:11:05Z"
+  conclusion: 状態とコードの定義の 8 文書を、指摘 19 件に沿って直した
   derived_from:
     - PJR-4CHX
 ---

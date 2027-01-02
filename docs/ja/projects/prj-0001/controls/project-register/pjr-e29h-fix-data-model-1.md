@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -39,15 +39,57 @@ PJR-4CHX の指摘 F-01〜F-19 を直す。人が決めること（J-01〜J-03�
 
 ## 4. 作業内容
 
-| No  | 作業                           | 担当 | 状態 | メモ |
-| --- | ------------------------------ | ---- | ---- | ---- |
-| 1   | 指摘を直す                     | DEV  | open | -    |
-| 2   | 関わる文書の食い違いを確かめる | DEV  | open | -    |
+| No  | 作業                           | 担当 | 状態 | メモ                                                                                  |
+| --- | ------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------- |
+| 1   | 指摘を直す                     | DEV  | done | F-01〜F-19 の 19 件を 8 文書に反映した                                                |
+| 2   | 関わる文書の食い違いを確かめる | DEV  | done | `src/`・業務ルール・CDFD・BPS・運用ガイド・型と照らした。`ready` の文書は変えていない |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 指摘 19 件をすべて直した。直す前に 1 件ずつ根拠の文書と `src/` の実装を読み、誤りの指摘は無かった。
+- 変えたのは specdojo-cli の `docs/ja/product/010-business-specs/020-data-model/` の 8 文書である。`cdt-deliverable-kind` と `cdt-role` は指摘が無いため変えていない。
+- 文書と型の `status`、`ready` の文書、`src/`、schema は変えていない。
+
+### 5.2. 指摘ごとの対応
+
+| No   | 直した文書と章                                                                                        | 対応                                                                                                                                                                                                                                       |
+| ---- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| F-01 | [[stsd-deliverable]] の「適用範囲」「未決事項」、[[stsd-register-entry]] の「状態の判定」「未決事項」 | 今の実装の動き（`register close` は `ready`、`register reject` は `deprecated`、`register reopen` は戻さない）を当面の扱いとして書いた。位置づけは両方に `_UNDECIDED_`（決める人: PO、決める時機: この 2 文書を `ready` にする前）で残した |
+| F-02 | `stsd-deliverable` の frontmatter と「未決事項」                                                      | `based_on` を `bdd-deliverable` にした。「未作成」を消し、残る論点を辞書の `_UNDECIDED_` と同じ「種類ごとの受入条件と、`ready` にした判断の証跡の残し方」にした。辞書の仕様策定時としていた決定時期も直した                                |
+| F-03 | `stsd-deliverable` の「未決事項」                                                                     | 決定時期を「降格・復帰・読み替えのいずれかが初めて必要になったとき」にした                                                                                                                                                                 |
+| F-04 | `stsd-deliverable` の「状態遷移」「未決事項」                                                         | agent による `ready` への昇格は commit の前に止まることを `T-02` に足し、検証の未決を人の直接の編集と `T-03`〜`T-06` に絞った                                                                                                              |
+| F-05 | [[stsd-task-execution]] の「状態遷移」の共通条件                                                      | 2 つの場合と verdict を読めない場合の列挙をやめ、runner が完了を止める条件は [[br-execution-result-judgment]] の `R-02`〜`R-04` を正本と書いた。人の確定のタスクの定義と、差し戻しの規則は残した                                           |
+| F-06 | `stsd-task-execution` の frontmatter                                                                  | `based_on` の 2 件から project の修飾を外した                                                                                                                                                                                              |
+| F-07 | `stsd-task-execution` の「状態の判定」（互換の扱い）                                                  | 図表にない並びの記録も、イベントの種類どおりに再生することを、種類ごとの結果とともに足した                                                                                                                                                 |
+| F-08 | [[stsd-job-run]] の「状態遷移」（結果の通知の規則）                                                   | 実行ロックの待ち時間を超えた場合の扱いを 1 行足した                                                                                                                                                                                        |
+| F-09 | `stsd-job-run` の「状態遷移」                                                                         | コマンドの作業の結果を選ぶファイルとして `src/exec/run/job-command.ts` を足した                                                                                                                                                            |
+| F-10 | `stsd-job-run` の「状態遷移」（表に現れない記録）と末尾のテストの一覧                                 | 止めた理由の追記の扱いと、`run-stop.test.ts` を足した                                                                                                                                                                                      |
+| F-11 | `stsd-job-run` の「再試行」                                                                           | 事前判定を再実施しないことを `T-06` の補足にも書いた                                                                                                                                                                                       |
+| F-12 | `stsd-register-entry` の「現行制約との対応」                                                          | `start`・`wait`・`review`・`reject`・`defer` が `handoff` を拒否することを足した。同じ検査が効く `reopen`（起票済み以外への再開を拒否）と、表の後の文の例外も合わせた                                                                      |
+| F-13 | [[stsd-routine-run]] の「busy の流し直し」                                                            | 流し直さないスキップに、実行ロックの待ち時間の超過を足した                                                                                                                                                                                 |
+| F-14 | `stsd-routine-run` の「due 判定と実行機会の選択」                                                     | 0.21.0 までの形式の lock は、更新が 1 時間止まったときに回収することを足した                                                                                                                                                               |
+| F-15 | `stsd-task-execution` の「決定事項」                                                                  | 古くなる行を消し、章名を「決定事項と確定の条件」から「決定事項」にした。この章名を指す文書は無い                                                                                                                                           |
+| F-16 | [[cdt-exec-mode]] の「概要」（適用範囲）                                                              | 同じ 2 値を登録項目の実行の plan と、agent が行う Job の `task.mode` でも使うことを足した                                                                                                                                                  |
+| F-17 | [[cdt-register-type]] の「概要」「関連仕様との関係」                                                  | 章番号の参照を、[[stsd-register-entry]] と [[bdd-register-entry]] へのリンクに直した                                                                                                                                                       |
+| F-18 | [[cdt-routine-action-kind]] の「処理の種類の選定」                                                    | 互換用の `commit` は新しい定義で使わないことを足した                                                                                                                                                                                       |
+| F-19 | `stsd-register-entry` の「後続検証へ渡す判定基準」                                                    | テストは遷移 ID と対応付けておらず、未照合の遷移があると分かる文にした                                                                                                                                                                     |
+
+### 5.3. 食い違いの確かめ
+
+- F-05: `br-execution-result-judgment` の `R-02`（評価の失敗、保留の verdict、`incomplete`、verdict が無いか読めない）・`R-03`・`R-04` と、`src/exec/review-completion.ts` に合う。`stsd-task-execution` の `T-06` を参照する [[bps-task-completion]] と [[cdfd-exec-cycle]] の記述とも食い違わない。
+- F-01: [[specdojo:pjr-rulebook]] の「個票 status の遷移基準」と [[specdojo:register-operation-guide]] の記述に合う。
+- F-08・F-13: [[br-routine-action-routing]] の `R-04` と判定例 3 に合う。
+- `specdojo catalog validate --project prj-0001` は成功した。出た警告は、廃止した文書を指すカタログの項目のもので、今回の変更とは関係しない。
+
+### 5.4. 残課題
+
+- PJR-4CHX の J-01・J-02 は `_UNDECIDED_` で残し、J-03（`M-01` の起票）も決めずに残した。J-01・J-02 が決まったら、F-01 で書いた 2 文書の当面の扱いと未決を直す。
+- F-19 の照合（どの遷移にテストが無いか）は別の項目で行う。
+- 対象外の `cdsd-execution` の `based_on` にも、F-06 と同じ、実在しない `prj-0001:bdd-*` の ID が 7 件ある。この項目では直していない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-4chx-fable-review-data-model-1]]、[[br-execution-result-judgment]]、[[br-routine-action-routing]]
+- 影響先: [[stsd-deliverable]]、[[stsd-job-run]]、[[stsd-register-entry]]、[[stsd-routine-run]]、[[stsd-task-execution]]、[[cdt-exec-mode]]、[[cdt-register-type]]、[[cdt-routine-action-kind]]

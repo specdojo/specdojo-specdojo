@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-eym2-orchestrator-messaging-design
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2027-01-02T02:31:54Z"
+  completed_at: "2027-01-02T03:05:46Z"
+  conclusion: 伝言の仕組みを設計した。統括のリポジトリの手元の受信箱に本文を置き、画面には決まった 1 行だけを入れる。実装は 9 つに分け、0.25.0 で既定は切りの案
   derived_from:
     - PJR-7T8H
   read_only: true
@@ -337,6 +339,12 @@ seen/<ラベル>.json                 各オーケストレーターが最後に
 - codex の sandbox から受信箱に書けるか、許可の rule で通るか。実装の 3 で確かめる。
 - ホストとコンテナの間の mount で、hard link と排他の作成が期待どおりに働くか。実装の 1 で確かめる。
 - ガイドへ入れる文は、承認の後に別の項目で書く。PJR-M9H2 の許す操作に「根拠のある返事」と「利用者の回答の記録」を足す見直しも、そのときに行う。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 完了条件（コマンド、置き場、宛先、知らせ、承認の線、上限と期限、残すもの、既存の動き、候補との比較、実装の分け方、決めること）が全部書いてあり、PJR-7T8H の決定と食い違わないことを読んで確かめた。コードと文書は変えていない。
+- 実機で確かめていない点（codex の sandbox、ホストとコンテナの間の書き込み）は「残る確かめ」にある。
+- 決めること 9 点は indie に聞く。それまで実装を始めない。
 
 ## 6. 関連ドキュメント
 

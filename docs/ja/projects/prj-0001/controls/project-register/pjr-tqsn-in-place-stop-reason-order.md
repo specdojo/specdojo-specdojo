@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-tqsn-in-place-stop-reason-order
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2027-01-02T01:17:33Z"
+  completed_at: "2027-01-02T03:10:17Z"
+  conclusion: 隔離しない実行でも、止まる理由が重なったら決めた順の最初の理由を残すようにした
   derived_from:
     - PJR-70QY
 ---

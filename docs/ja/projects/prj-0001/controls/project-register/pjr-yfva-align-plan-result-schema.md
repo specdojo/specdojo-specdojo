@@ -29,13 +29,18 @@ schema の説明の配置、result の block_reason、plan の paths、project �
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `exec-plan-frontmatter.schema.yaml` と `exec-result-frontmatter.schema.yaml` の説明の配置が、今の置き場に合っている。
+- result の schema に `block_reason`、型 `ExecPlanMeta` に `paths` があり、既存の記録（prj-0001 の plan・result）が引き続き検査を通る。
+- `specdojo-config.schema.yaml` の project 側の列挙に、実装が受け付ける `lint-fm-changed`・`lint-md-changed`・`test-docs` がある。共有の一覧とそろうことをテストで確かめている。
+- `bdd-exec-plan-result` と `bdd-project-config` の、この食い違いの印と説明を消してある。`status` は変えていない。
+- `CHANGELOG.md` の未公開の節に書いてある。全テストは親の検証で確かめる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                       | 担当 | 状態 | メモ |
+| --- | -------------------------- | ---- | ---- | ---- |
+| 1   | schema と型を直す          | DEV  | open | -    |
+| 2   | 既存の記録と文書に合わせる | DEV  | open | -    |
 
 ## 5. 対応結果
 

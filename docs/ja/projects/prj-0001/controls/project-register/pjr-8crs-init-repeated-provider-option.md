@@ -52,6 +52,17 @@ specdojo:
 - 文書は、コマンドリファレンス（日本語・英語）の setup・orchestrator・exec と `CHANGELOG.md` を更新した。
 - 残課題: `devcontainer scaffold` の `--editor` も、繰り返すと最後の 1 つだけが使われる。対象外のため直していない。直すかどうかは別の項目で決める。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+差分を読み、使い捨ての場所で実物を動かした。
+
+- `init --yes --provider claude --provider codex` は終了コード 0 で、両方の起動 script が入った。`claude,codex` との違いは、フォルダ名から決まる `worktree_base` だけだった。
+- `init --provider codex` では codex の分だけが入った。
+- `config scaffold` と `orchestrator launch` に 2 つ書くと、終了コード 1 で止まり、provider ごとに流すよう示した。
+- 全テスト・型検査・lint に合格した。
+
+`orchestrator attach`・`agent launch`・`devcontainer scaffold` はテストだけで、実物では動かしていない。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:command-reference-setup]]

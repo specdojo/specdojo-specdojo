@@ -19,7 +19,7 @@ specdojo:
   autopilot: approved
   approach: fully-guided
   targets:
-    - ifx-cmd-ai-provider-cli
+    - prj-0001:ifx-cmd-ai-provider-cli
 ---
 
 # PJR-H90H 代表の ifx-cmd-ai-provider-cli を、確定した型で磨き込む

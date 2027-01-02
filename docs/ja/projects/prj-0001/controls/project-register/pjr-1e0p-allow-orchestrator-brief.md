@@ -62,6 +62,12 @@ specdojo:
 
 残る確認: Codex の rule を実物の `codex execpolicy check` で読ませる確認は、agent の許可の範囲で実行できなかった。人が流して確かめる。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 雛形の差分を読み、足したのが `orchestrator brief` だけであることを確かめた。
+- 残っていた確認: 配る Codex の rule 2 つを `codex execpolicy check` で読ませた。`npx specdojo orchestrator brief` は `allow`、`orchestrator handoff` は当たる規則が無い（今までどおり確認が出る）。
+- 全テスト 12,799 件が通り、cli の `develop` に取り込んだ。このリポジトリで使う設定は変えていない。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-9x1j-message-brief-and-body]]: この項目の起票元

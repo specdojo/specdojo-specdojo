@@ -26,8 +26,9 @@ specdojo:
 
 - indie の依頼（2027-01-02）: 統括で `npm run docs:dev` を流すと、管理するすべての個別の project とプロダクトの文書を表示でき、編集がその場で反映されるようにする。0.24.0 に入れる
 - specdojo-orchestrator が決めた前提: 表示するのは `dev` だけで、公開用の `build` には含めない（公開しないリポジトリの文書が公開物に混ざるのを防ぐため）
-- `docs:dev` の script は、今は配る雛形に無い。統括の導入（`config scaffold --coordinator`）は起動用の script を `package.json` に足す
+- `docs:dev` の script は、今は配る雛形に無い。統括の導入（`config scaffold --coordinator`）は、利用者のリポジトリの npm の設定に起動用の script を足す。この項目はこのリポジトリ（specdojo-specdojo）の npm の設定を変えない
 - 個別の project は、別のリポジトリにある場合と、同じリポジトリの別の作業ツリー（統合ブランチ）にある場合がある。後者の文書は、統括の作業ツリーからは見えない
+- PJR-YJH8 が足した `packages/docs-site/.vitepress/staging-sources.ts` の `sources` に、元と写し先の組を足すと、監視・写し・図の作り直しを使える。左のメニューと `[[id]]` の索引を起動中に最新にする件は、後続の PJR-3124 で行う
 
 ## 3. 完了条件
 

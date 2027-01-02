@@ -60,6 +60,12 @@ specdojo:
 
 - 実行中の epic の節は、`ready.json`・`state.json`・schedule が読めないとき、今までどおり次のタスクや進捗を「なし」と表示する。欠落は要対応の節だけに出る。この節にも出すかは、別の項目で決める。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。無い場合と読めない場合の見分け・「ありません」を出さない処理・`tasks` の無い `state.json`・読めない個票・実行記録・カタログの 7 か所を 1 つずつ外すと、対応するテストが落ちた。
+- 読めない個票を飛ばすのはダッシュボードだけで、ほかのコマンドは今までどおりエラーにする。
+- 変更は cli の `feature/business-flow-decisions` にある。全テストは `develop` へ取り込む前に流す。
+
 ## 6. 関連ドキュメント
 
 - 決定: [[prj-0001:pjr-m6xm-business-flow-decisions-2|PJR-M6XM]]（J-05）

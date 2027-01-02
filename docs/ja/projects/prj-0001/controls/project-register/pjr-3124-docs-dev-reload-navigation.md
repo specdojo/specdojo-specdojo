@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-3124-docs-dev-reload-navigation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T09:32:45Z"
+  completed_at: "2027-01-02T11:57:10Z"
+  conclusion: 文書サイトの dev で、文書の追加・削除や表示名・ID の変更の後、画面のリロードだけで左のメニューと文書どうしのリンクが最新になるようにした
   depends_on:
     - PJR-SQC0
 ---

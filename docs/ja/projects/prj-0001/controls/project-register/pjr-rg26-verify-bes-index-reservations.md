@@ -24,6 +24,7 @@ bes-index は留保を制限事項として残して確定すると決めた（P
 ## 2. 入力
 
 - bes-index の「メモ / 将来課題」
+- 成果物カタログ（dct-business-model-bes.yaml）の `bes-routine-due` の `overview` に「期限または条件」が残り、直した本文と合わない（PJR-50ZM の確かめで見つけた）。この項目で一緒に直す
 
 ## 3. 完了条件
 

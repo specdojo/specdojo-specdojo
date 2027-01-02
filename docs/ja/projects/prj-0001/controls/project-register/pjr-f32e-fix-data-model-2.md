@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-f32e-fix-data-model-2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T03:12:38Z"
+  completed_at: "2027-01-02T03:25:08Z"
+  conclusion: データ項目などの 11 文書を、決定の要らない指摘 14 件に沿って直した
   derived_from:
     - PJR-QK63
 ---
@@ -80,6 +82,11 @@ PJR-QK63 の指摘 F-01〜F-18 を直す。人が決めること（J-01〜J-05�
 - J-01〜J-05 は人が決める。F-04・F-05・F-09・F-10 は、決まった後に直す。
 - F-17 と F-18 の時機は、指摘の直し方に沿って置いた案である。決める人（ARC・PO）が確かめる。
 - F-14 で分かった、設定の schema の列挙に 3 つの ID が無い食い違いは、schema を変えない範囲のため残した。直すなら別の項目を起こす。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 11 文書の差分を読み、指摘 14 件の対応と合うことを確かめた。残る 4 件（F-04・F-05・F-09・F-10）は indie の決定を待つ。`status`・型・schema・実装は変わっていない。
+- 決まった後の直しは別の項目で行う。
 
 ## 6. 関連ドキュメント
 

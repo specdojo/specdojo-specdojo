@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-a5ge-recheck-data-model
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QE
   registered_at: "2027-01-02T04:54:00Z"
+  completed_at: "2027-01-02T05:14:14Z"
+  conclusion: 前回の指摘 37 件はすべて直り、29 文書は ready にできる。残る 3 文書は、未決の印に決める人と時機を足せばできる
   derived_from:
     - PJR-2F91
 ---
@@ -177,6 +179,12 @@ N-01〜N-03 を major としたのは、完了条件の「決める人・時機�
 - N-07〜N-10 は、`ready` の前に直すなら別の項目で行う。どれも意味を変える直しのため、この項目では直していない。
 - `index broken-refs` は流せていない。`ready` に上げる前に、オーケストレーターが specdojo-cli で流して 0 件を確かめる。
 - `ready` への昇格は行っていない。承認の後に人が行う。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 判定と指摘 N-01〜N-10 を読み、未決の印の本文を自分でも確かめた。文書は変わっていない。
+- 実施できなかった `index broken-refs` を流した。データモデルの 32 文書に参照切れは無い。project 全体では 179 件（余分な project 名 141、指す先なし 38）で、PJR-44M8 で直す。
+- 次に、決める人と時機の案（N-01〜N-06）と、`ready` への昇格を indie に聞く。N-07〜N-10 の直しも、その反映と一緒に行う。
 
 ## 6. 関連ドキュメント
 

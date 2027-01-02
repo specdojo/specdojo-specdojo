@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-70qy-reflect-decisions-business-flow-2-3
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T00:27:50Z"
+  completed_at: "2027-01-02T01:16:21Z"
+  conclusion: 決定 D-01〜D-14 と残る直し 3 点を cli の 27 文書に反映した
   derived_from:
     - PJR-M6XM
 ---

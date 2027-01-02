@@ -26,7 +26,7 @@ specdojo:
     - PJR-FS9A
   approach: retrofit
   targets:
-    - stsd-routine-run
+    - prj-0001:stsd-routine-run
 ---
 
 # PJR-JWGN stsd-routine-run を新しい Kata に合わせる

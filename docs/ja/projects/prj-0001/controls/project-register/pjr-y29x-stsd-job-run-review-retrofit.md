@@ -26,7 +26,7 @@ specdojo:
     - PJR-FS9A
   approach: retrofit
   targets:
-    - stsd-job-run
+    - prj-0001:stsd-job-run
 ---
 
 # PJR-Y29X stsd-job-run を新しい Kata に合わせる

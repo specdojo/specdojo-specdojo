@@ -21,7 +21,7 @@ specdojo:
     - PJR-PT5N
   approach: retrofit
   targets:
-    - stsd-job-run
+    - prj-0001:stsd-job-run
 ---
 
 # PJR-PYCY stsd-job-run を確定した Kata と実装に合わせる（retrofit）

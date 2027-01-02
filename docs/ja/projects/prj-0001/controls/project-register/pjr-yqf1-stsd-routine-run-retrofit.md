@@ -21,7 +21,7 @@ specdojo:
     - PJR-PT5N
   approach: retrofit
   targets:
-    - stsd-routine-run
+    - prj-0001:stsd-routine-run
 ---
 
 # PJR-YQF1 stsd-routine-run を確定した Kata と実装に合わせる（retrofit）

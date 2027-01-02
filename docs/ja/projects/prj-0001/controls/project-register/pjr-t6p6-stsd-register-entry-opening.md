@@ -22,7 +22,7 @@ specdojo:
     - PJR-P9SW
   approach: fully-guided
   targets:
-    - stsd-register-entry
+    - prj-0001:stsd-register-entry
 ---
 
 # PJR-T6P6 stsd-register-entry の冒頭と図の表示名を新しい Kata に合わせる

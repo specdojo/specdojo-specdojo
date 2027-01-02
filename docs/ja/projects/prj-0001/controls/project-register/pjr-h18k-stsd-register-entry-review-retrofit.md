@@ -26,7 +26,7 @@ specdojo:
     - PJR-FS9A
   approach: retrofit
   targets:
-    - stsd-register-entry
+    - prj-0001:stsd-register-entry
 ---
 
 # PJR-H18K stsd-register-entry を新しい Kata に合わせる

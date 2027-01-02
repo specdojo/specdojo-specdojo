@@ -21,11 +21,11 @@ specdojo:
 
 ## 1. 確認事項
 
-規約の写し（execution/conventions/`<sha256>.txt`）は、テンプレートの置き場を cli:docs/... のパスで書く。exec のテンプレートに文書の ID を持たせ、`specdojo:xp-common-conventions-template` で参照する形に変えるかを決める。
+規約の写し（execution/conventions/`<sha256>.txt`）は、テンプレートの置き場を cli:docs/... のパスで書く。exec のテンプレートに文書の ID を持たせ、[[specdojo:xp-common-conventions-template]] で参照する形に変えるかを決める。
 
 ## 2. 入力
 
-- 2026-12-08 の対話で利用者が「xp-common-conventions-template であれば `specdojo:xp-common-conventions-template` で参照できるべきでは」と指摘した
+- 2026-12-08 の対話で利用者が「xp-common-conventions-template であれば [[specdojo:xp-common-conventions-template]] で参照できるべきでは」と指摘した
 - 現状: exec のテンプレートは plan に貼る断片で frontmatter と ID が無い。写しの参照は cli:src/shared/plan-templates.ts の conventionsResourceReference が、prj-0001 では working kata repo の cli:docs/... の形で書く。npm から導入した利用リポジトリではパッケージの中のパスになる
 - オーケストレーターの推奨: 別の todo として起票する。wikilink にすると写しがリポジトリの名前と置き場に依存しなくなる。ただし executor へ渡す前に expandPromptRefs がパスへ展開するため、PJR-A9S4 の判定の直しは別に要る（済み）。テンプレートに frontmatter を足すと、貼るときに取り除く処理が要る
 

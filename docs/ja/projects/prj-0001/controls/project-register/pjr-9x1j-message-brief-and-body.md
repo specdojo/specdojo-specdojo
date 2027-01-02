@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-9x1j-message-brief-and-body
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T04:27:43Z"
+  completed_at: "2027-01-02T05:51:58Z"
+  conclusion: 作業の区切りで伝言を読む形を作り、本物の Claude どうしで 1 往復できた
   derived_from:
     - PJR-V63J
   depends_on:

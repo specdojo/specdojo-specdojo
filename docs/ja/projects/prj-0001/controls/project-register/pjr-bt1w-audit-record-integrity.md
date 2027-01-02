@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-bt1w-audit-record-integrity
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T02:26:42Z"
+  completed_at: "2027-01-02T04:11:39Z"
+  conclusion: 記録を通さない書き換え・削除と、記録の欠落を見つける `exec records audit` を作った
   derived_from:
     - PJR-R1YT
 ---
@@ -83,6 +85,12 @@ CLI に `specdojo exec records audit --base <ref>` を足した。読み取り�
 - 表記だけの違いを除くため、文の項目の空白やバッククォートだけを変えた書き換えは違反にしない。
 - このリポジトリにはリリースのタグが無い。リリースごとの基準の commit を決める必要がある。
 - nfr と sac の文の直しは、前提のとおり別の項目で行う。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 実装を読んだ。この project の記録の写しで、`SAC-INT-08` の 6 つの場面（個票の状態・担当、登録簿の event の理由、実行 event の主体の書き換え、両方の event の削除）を 1 つずつ作り、すべて違反として出て、終了コードも 1 になった。何も変えないときは 0 件（1,339 件の変更、約 7 秒）。
+- 残る限界（run を伴わない変更の記録し忘れ、commit の前に消した event）は、出力と説明に書いてある。
+- 残ること: リリースごとの基準の commit を決める。全テストは develop へ取り込む前に流す。
 
 ## 6. 関連ドキュメント
 

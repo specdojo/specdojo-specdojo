@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-aa4e-message-basis-summary
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T06:46:33Z"
+  completed_at: "2027-01-02T08:00:59Z"
+  conclusion: 伝言の返事と一緒に、根拠の題・状態・結論を Git から引いて出すようにし、下書きの置き場を tmp/ に決めた
   derived_from:
     - PJR-V63J
 ---
@@ -98,6 +100,13 @@ specdojo:
 - 上の案の反映（specdojo-orchestrator）。
 - テストは書いたが、executor では実行していない。型の検査と全テストは親の検証で確かめる。
 - `specdojo init` が利用者の `.gitignore` に `tmp/` を足すかは、この項目では変えていない。`tmp/` を Git の対象外にしていない project では、下書きを誤って commit しないよう注意が要る。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。要点の値は根拠のリポジトリの Git から引き、無害化と長さの上限を通る。受信箱の形式と、送る側の検査は変わっていない。
+- PJR-GWRB の試しで残った本物の伝言を、この版で読んだ。通常は題・状態・結論が出た。根拠の項目を再開すると `decided → open` の注意が出た。根拠の項目を登録簿から外すと「読めません」と出て、本文は読めた。
+- 置き場と読み方の案を、オーケストレーターの本文・統括の skill に反映した（cli の `feature/orchestrator-messages`）。このリポジトリで使っている設定は変えていない。
+- cli の `develop` には、0.24.0 を出した後に取り込む。全テストはその前に流す。
 
 ## 6. 関連ドキュメント
 

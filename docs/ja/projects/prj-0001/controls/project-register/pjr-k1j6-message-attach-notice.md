@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-k1j6-message-attach-notice
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T06:48:19Z"
+  completed_at: "2027-01-02T08:01:43Z"
+  conclusion: attach が、待ち受けの画面に伝言の件数と読むコマンドを 1 行で知らせるようにした。本物の Codex の画面で確かめた
   derived_from:
     - PJR-V63J
 ---
@@ -72,6 +74,16 @@ attach が受信箱を確かめ、待ち受けのときだけ件数の 1 行を�
 - テストは書いたが、executor では流していない。単体・結合のテストは親の検証で確かめる。
 - 実物の CLI の画面では確かめていない。0.25.0 の前の試しで、知らせが入って読むコマンドが確認なしで流れるかを見る。
 - CHANGELOG は直していない。伝言の仕組みの項目がまだ無いため、`feature/orchestrator-messages` を取り込むときにまとめて書く。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分を読んだ。画面に入るのは件数と読むコマンドだけで、本文・送り主の書いた値は中継のプロセスに渡らない。
+- 守り 9 つ（知らせは 2 回まで・30 分待つ・前に切れた期限は知らせない・利用上限の間は入れない・未対応の画面と `--no-notify` では作らない・失敗しても続ける・確認の子を起動し直す・伝言を使わない project では何も出さない）を 1 つずつ外すと、どれもテストが落ちた。
+- 本物の Codex 0.180.0 を `attach` で起動し、統括の側から 2 通送った。1 通目は送ってから約 10 秒で 1 行が入り、Codex が確認なしで読んだ。2 通目は利用者の入力の途中に送り、20 秒の間は割り込まず、入力を消した後に入った。
+- 完了条件の「`orchestrator attach-status`」は私の書き誤りで、そのコマンドは無い。待ちと理由が `attach` の状態のファイルに出ることで満たすとみなした。
+- 本文の説明の案を、オーケストレーターの本文と統括の skill に反映した。このリポジトリで使っている設定は変えていない。
+- 本物の画面で試していないもの: Claude・opencode、30 分後の 2 回目の知らせ、期限切れの知らせ（どれもテストでは確かめている）。
+- cli の `develop` には、0.24.0 を出した後に取り込む。全テストはその前に流す。
 
 ## 6. 関連ドキュメント
 

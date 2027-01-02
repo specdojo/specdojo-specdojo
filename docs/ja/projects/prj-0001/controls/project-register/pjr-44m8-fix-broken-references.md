@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2027-01-02T04:16:24Z"
+  completed_at: "2027-01-02T07:21:02Z"
+  conclusion: 参照切れ 179 件をすべて直し、検査が 0 件になった
   derived_from:
     - PJR-69MN
 ---

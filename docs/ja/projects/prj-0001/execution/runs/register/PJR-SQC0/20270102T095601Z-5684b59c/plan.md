@@ -68,4 +68,14 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2027-01-02T10:32:22.620Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- specdojo-orchestrator が差分を読み、次の 3 点の直しを決めた。ほかの作りは変えない。
+  
+  1. 「tests/packages/docs-site/coordinator-docs.test.ts」の期待が正しく、実装の誤りとして直す。`[[<project>:<id>]]` の接頭辞が、書いた文書から見て画面に出している project（自分、同じリポジトリの project、宣言した別のリポジトリの project）を指すとき、その project に文書が無ければ「unresolved」とし、外の URL の表（`externalUrlOf`）を引かない。外の URL は、画面に出していない project を指す ID だけに使う。取り込んだプロダクトの文書から書いたリンクでも同じにし、テストを足す。
+  2. 英語の統括のガイドに残った日本語のメニューの名前を、日本語の文字を使わずに言い換える（例: the project menu and the product menu at the top）。検査の例外は足さない。「source_hash」は日本語版に合わせ直す。
+  3. 環境変数 `SPECDOJO_DOCS_SCOPE` が `projects` のときは、統括の `dev` でも管理する project を表示しない。この決まりが説明に無いため、日本語・英語の統括のガイドと設定リファレンスに 1 文ずつ足す。このとき `dev` の端末にも、表示しない理由を 1 行示す（`--without-managed-projects` を付けたときは示さない）。テストを足す。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

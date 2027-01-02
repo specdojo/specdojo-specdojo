@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-50zm-fable-recheck-decisions-reflected
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QA
   registered_at: "2027-01-02T00:30:44Z"
+  completed_at: "2027-01-02T02:17:06Z"
+  conclusion: 14 文書とも ready にできる。22 点の決定はすべて正しく入った。軽い指摘が 5 件ある
   derived_from:
     - PJR-2F91
   depends_on:

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-4zvf-dashboard-show-unreadable-records
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T00:26:58Z"
+  completed_at: "2027-01-02T01:47:15Z"
+  conclusion: 要対応の元になる記録を読めないとき、ダッシュボードに欠落を示すようにした
   derived_from:
     - PJR-M6XM
 ---

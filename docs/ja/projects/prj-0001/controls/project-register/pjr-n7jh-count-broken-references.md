@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-n7jh-count-broken-references
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T02:25:51Z"
+  completed_at: "2027-01-02T03:57:41Z"
+  conclusion: 指す先の無い文書の参照を全件数える `index broken-refs` を作った。今の参照切れは 189 件
   derived_from:
     - PJR-R1YT
 ---

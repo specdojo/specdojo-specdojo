@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-3124-docs-dev-reload-navigation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T09:32:45Z"
+  completed_at: "2027-01-02T11:57:10Z"
+  conclusion: 文書サイトの dev で、文書の追加・削除や表示名・ID の変更の後、画面のリロードだけで左のメニューと文書どうしのリンクが最新になるようにした
   depends_on:
     - PJR-SQC0
 ---
@@ -83,6 +85,17 @@ specdojo:
 - 設定（`repos`・`manages` など）の変更と、起動時に見つからなかったリポジトリは、起動し直すと反映される。
 - 画面の検索の索引は起動時にだけ作られる。増えた文書は、起動し直すまで検索に出ない。
 - ページの探し直しのまとめは VitePress 1.6.4 の内部の関数に依存する。VitePress の更新で見つからなくなると、まとめずに今までの動きへ戻る。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+差分を読み、統括の構成（文書 3,420 件）で実物の `dev` をブラウザから動かした。
+
+- 別のリポジトリの project、隣の作業ツリーの project、統括自身、プロダクトの文書で、追加・表示名の変更・ID の変更・削除の後にリロードすると、左のメニューと、内容を変えていない文書からの `[[id]]` が最新になった。リロードは約 1 秒。変更の直後のリロードでも最新が出た。画面は勝手に読み直されなかった。
+- 300 件を続けて足す間の最も遅い応答は 241 ms で、リロードの後に 300 件が並んだ。
+- `.specdojo/doc-index.json` が無い起動で、つながらないリンクは 1,928 か所から 57 か所に減った。残りは sample が YAML の型や廃止した文書など。
+- `build` の前後の比較は、cli のサイト（3,925 ファイル）と prj-0001 の公開サイト（9,166 ファイル）で、中身の違いが 0 件だった。
+
+確かめていないこと: 上のメニューの変化、YAML の成果物の表示用ページ、読めないファイルがあるとき（いずれもテストだけ）。新しい文書を画面の検索に出すには、起動し直しが要る。VitePress の内部の作りに頼る部分があり、版を上げるときは結合テストで確かめる。
 
 ## 6. 関連ドキュメント
 

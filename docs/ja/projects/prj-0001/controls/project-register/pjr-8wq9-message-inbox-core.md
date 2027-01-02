@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-8wq9-message-inbox-core
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T04:25:33Z"
+  completed_at: "2027-01-02T04:51:09Z"
+  conclusion: 統括のリポジトリに置く受信箱・宛先の決め方・既定で切った設定を作った
   derived_from:
     - PJR-V63J
 ---
@@ -68,6 +70,13 @@ specdojo:
 - ホストとコンテナの間の mount での hard link と排他の作成は、実機で確かめていない。この run の作業ツリーと一時ディレクトリはコンテナの中のファイルシステムにあるためである。統括のリポジトリの `.git` で、人かオーケストレーターが試す。
 - 本文の長さ・往復の上限・期限・返事が 1 つであることは、次のコマンドの作業で `appendMessage` に渡す関数で検査する。
 - `prune` と、30 日の保存も次の作業に残した。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 実装を全部読み、PJR-EYM2 の 5.3・5.4 と合うことを確かめた。今のコマンドからは呼ばれず、動きは変わらない。
+- 守りを 1 つずつ外した。同じ番号の上書き防止、同じ ID の別リポジトリの区別、切のときの拒否、両側の宣言の確認、知らない版への追記の拒否、権限、別の個別の追記の拒否の 7 つとも、テストが落ちた。
+- ホストと共有するフォルダ（コンテナの中から）で、4 つのプロセスが同じ件に 15 件ずつ書いた。61 件の通し番号に抜けも重複も無く、権限も 0700・0600 になった。ホストとコンテナから同時に書く試しは、していない。
+- 設計に無い 2 つの仮定（統括と個別を兼ねる project と、`coordinator` という別名は断る）は、安全な側なので、そのまま使う。
 
 ## 6. 関連ドキュメント
 

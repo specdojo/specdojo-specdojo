@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-yfva-align-plan-result-schema
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T04:15:22Z"
+  completed_at: "2027-01-02T04:40:39Z"
+  conclusion: 実行計画・結果の schema と型、親の検証の ID の一覧を、実装に合わせた
   derived_from:
     - PJR-69MN
 ---

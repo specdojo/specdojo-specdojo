@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-a5ge-recheck-data-model
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: QE
   registered_at: "2027-01-02T04:54:00Z"
+  completed_at: "2027-01-02T05:14:14Z"
+  conclusion: 前回の指摘 37 件はすべて直り、29 文書は ready にできる。残る 3 文書は、未決の印に決める人と時機を足せばできる
   derived_from:
     - PJR-2F91
 ---

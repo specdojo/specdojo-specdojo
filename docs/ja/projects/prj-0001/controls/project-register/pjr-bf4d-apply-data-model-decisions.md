@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -39,15 +39,46 @@ indie が決めた 9 点のうち、文書に関わるものをデータモデ�
 
 ## 4. 作業内容
 
-| No  | 作業                           | 担当 | 状態 | メモ |
-| --- | ------------------------------ | ---- | ---- | ---- |
-| 1   | 決定を反映する                 | DEV  | open | -    |
-| 2   | 関わる文書の食い違いを確かめる | DEV  | open | -    |
+| No  | 作業                           | 担当 | 状態 | メモ                                                                                               |
+| --- | ------------------------------ | ---- | ---- | -------------------------------------------------------------------------------------------------- |
+| 1   | 決定を反映する                 | DEV  | done | 決定 1・2・4・6 を、業務の 12 文書と日英の `review-guide` に反映した。決定 5 は反映済みだった      |
+| 2   | 関わる文書の食い違いを確かめる | DEV  | done | 16 の辞書のキーと、review の順を書く文書を確かめ、`bdd` 2 件と `bdd-register-entry` を足して直した |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 変えた文書と理由
+
+すべて `cli` リポジトリの文書である。
+
+| 文書                           | 変えたこと                                                                                                                  | 理由（PJR-69MN の決定） |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `stsd-deliverable`             | 個票の `status` をコマンドが変えることを正規の動きとし、基準を `pjr-rulebook` に置いた。未決の行を消した                    | 1                       |
+| `stsd-register-entry`          | 同上。`M-01` に PJR-0CJZ を付け、「起票は未設定」の記述を、決める人と時機に直した                                           | 1・4                    |
+| `bdd-register-entry`           | 文書成熟度の「今の実装では」「当面の扱い」を、正規の動きに直した                                                            | 1                       |
+| `bdd-derived-view`             | 登録簿一覧行のキーを `path`・`id` にした                                                                                    | 2                       |
+| `bdd-exec-evidence`            | 段の実行記録・検証結果・リポジトリ統合結果のキーに、親の `task_id`・`run_id` を足した。検証結果は `source`・`repo` も足した | 2                       |
+| `bdd-routine-definition`       | 委任処理の段のキーを、`kind` から `routine_id`・`index` にした                                                              | 2                       |
+| `bdd-schedule-track`           | 計画タスク・マイルストーンのキーに `project_id` を足し、`ccd-project-planning` の図と合わせた                               | 2（同じ形の辞書）       |
+| `bdd-operations-config`        | 人間メンバーに `project_id`、共通実行設定の中の 3 つ（承認・実行基盤別・難易度別）に `file_path` を足した                   | 2（同じ形の辞書）       |
+| `bdd-report-record`            | リスク課題事項の仮定に、PJR-5XVR と決める人・時機を書いた                                                                   | 4                       |
+| `ccd-sharing`                  | 未解決事項に PJR-5XVR と時機を書き、登録簿一覧行のキーの行を消した                                                          | 2・4                    |
+| `ccd-task-execution`           | 検証結果と委任処理の段のキーの仮定を外し、未解決事項の 2 行を消した                                                         | 2                       |
+| `br-review-verdict`            | 「runner の確認と書き換え」の節と判定例 15〜18 を足し、`E-03` の「対象の変更は常に `R-01`」を直した                         | 6                       |
+| `review-guide`（日本語・英語） | 対象の照合の節に、止まる理由を調べる順と、型の整備での動きを書いた。英語版の `source_hash` を更新した                       | 6                       |
+
+### 5.2. 確かめたこと
+
+- 決定 5: 待ち時間の超過は `bdd-routine-definition` に、統合先の既定の違いは `bdd-project-config` と `bdd-worktree-branch` にすでに書いてある。
+- ほかの辞書のキー: 残る辞書には、親のキーが欠けた行は無い。実行タスクや計算結果の `task_id`・`id` は、`ccd-task-execution` が一つの project の中で識別すると書いているため変えていない。
+- review の順: `src/exec/review-completion.ts`、`src/exec/run/schedule-task.ts`、`src/exec/run/in-place.ts` と照らした。review の担当が選ぶ順（`R-01` が先）は review plan の共通規約と同じなので変えず、runner が記録の後に調べる順を分けて書いた。
+- 型・文書の `status`・schema・実装は変えていない。
+
+### 5.3. 申し送り
+
+- 検証結果のキーは、executor が同じコマンドを重ねて申告した行を区別しない。実装が重複を除かないためで、辞書にそのまま書いた。
+- lint・schema・テストは、親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-69mn-data-model-and-follow-up-decisions|PJR-69MN]]、[[prj-0001:pjr-qk63-fable-review-data-model-2|PJR-QK63]]、[[prj-0001:pjr-4chx-fable-review-data-model-1|PJR-4CHX]]、[[prj-0001:pjr-tqsn-in-place-stop-reason-order|PJR-TQSN]]
+- 残る論点: [[prj-0001:pjr-5xvr-derived-and-report-identity|PJR-5XVR]]、[[prj-0001:pjr-0cjz-register-transitions-outside-diagram|PJR-0CJZ]]

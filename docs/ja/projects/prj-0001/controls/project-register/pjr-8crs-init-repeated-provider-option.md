@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -33,14 +33,27 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                   | 担当 | 状態 | メモ |
-| --- | ---------------------- | ---- | ---- | ---- |
-| 1   | 指定の受け取り方を直す | DEV  | open | -    |
+| No  | 作業                   | 担当 | 状態 | メモ                                                                                            |
+| --- | ---------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------- |
+| 1   | 指定の受け取り方を直す | DEV  | done | 実装・テスト・コマンドリファレンス・`CHANGELOG.md` を更新した。テストの実行は親の検証で確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+原因は、引数を読むライブラリ（commander）が、値を取るオプションの繰り返しを最後の値で上書きすることだった。受け取り方を `cli:src/shared/provider-option.ts` にまとめ、コマンドが受け取れる数で 2 つに分けた。
+
+| コマンド                                                                                                       | 繰り返したときの動き                                         | 理由                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `init`・`devcontainer scaffold`                                                                                | カンマ区切りと同じに扱い、すべて使う（重複は 1 つにする）    | もともと複数を受け取り、書いた意図が 1 通りに決まるため                                                  |
+| `config scaffold`・`orchestrator launch`・`orchestrator attach`・`agent launch`・`exec scaffold`（廃止の案内） | 何もせずに終了コード 1 で止まり、provider ごとに流すよう示す | 1 つだけを受け取り、カンマ区切りも使えないため。`config scaffold` は途中まで書いて失敗する形も避けられる |
+
+- `init` で `none` と provider 名を一緒に書いたときは、`none,codex` と同じく、何も書かずに終了コード 1 で止まる。
+- カンマ区切りと 1 つだけの指定は、値をそのまま渡すため変わらない。
+- テストは `cli:tests/src/shared/provider-option.test.ts` に足した。executor は `npm run build` の成功までを確かめ、テストは流していない（親の検証で確かめる）。
+- 文書は、コマンドリファレンス（日本語・英語）の setup・orchestrator・exec と `CHANGELOG.md` を更新した。
+- 残課題: `devcontainer scaffold` の `--editor` も、繰り返すと最後の 1 つだけが使われる。対象外のため直していない。直すかどうかは別の項目で決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference-setup]]
+- [[specdojo:command-reference-orchestrator]]
+- [[specdojo:command-reference-exec]]

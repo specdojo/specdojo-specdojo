@@ -89,6 +89,10 @@ PJR-4CHX の指摘 F-01〜F-19 を直す。人が決めること（J-01〜J-03�
 - F-19 の照合（どの遷移にテストが無いか）は別の項目で行う。
 - 対象外の `cdsd-execution` の `based_on` にも、F-06 と同じ、実在しない `prj-0001:bdd-*` の ID が 7 件ある。この項目では直していない。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 8 文書の差分を読み、指摘 19 件の対応と合うことを確かめた。J-01・J-02 は決めずに `_UNDECIDED_` で残っている。`status` と型は変わっていない。
+
 ## 6. 関連ドキュメント
 
 - 根拠: [[prj-0001:pjr-4chx-fable-review-data-model-1]]、[[br-execution-result-judgment]]、[[br-routine-action-routing]]

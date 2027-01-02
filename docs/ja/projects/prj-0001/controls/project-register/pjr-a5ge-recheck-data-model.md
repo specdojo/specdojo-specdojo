@@ -178,6 +178,12 @@ N-01〜N-03 を major としたのは、完了条件の「決める人・時機�
 - `index broken-refs` は流せていない。`ready` に上げる前に、オーケストレーターが specdojo-cli で流して 0 件を確かめる。
 - `ready` への昇格は行っていない。承認の後に人が行う。
 
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 判定と指摘 N-01〜N-10 を読み、未決の印の本文を自分でも確かめた。文書は変わっていない。
+- 実施できなかった `index broken-refs` を流した。データモデルの 32 文書に参照切れは無い。project 全体では 179 件（余分な project 名 141、指す先なし 38）で、PJR-44M8 で直す。
+- 次に、決める人と時機の案（N-01〜N-06）と、`ready` への昇格を indie に聞く。N-07〜N-10 の直しも、その反映と一緒に行う。
+
 ## 6. 関連ドキュメント
 
 - 前回の見直し: [[prj-0001:pjr-4chx-fable-review-data-model-1|PJR-4CHX]]、[[prj-0001:pjr-qk63-fable-review-data-model-2|PJR-QK63]]

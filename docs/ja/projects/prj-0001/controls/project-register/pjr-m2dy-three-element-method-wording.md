@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-m2dy-three-element-method-wording
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2027-01-01T15:54:06Z"
   due_on: "2027-02-24"
+  completed_at: "2027-01-02T01:48:02Z"
+  conclusion: 三要素分析法の 3 つ目の要素を「機能モデル」に直した（日本語・英語）。0.24.0 で公開する
 ---
 
 # PJR-M2DY 成果物リファレンスの三要素分析法の説明を、提唱元の定義に合わせて直す

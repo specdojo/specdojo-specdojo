@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -55,8 +55,16 @@ schedule のレビューのタスクで、result に verdict が無いか読め�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+schedule のレビューのタスクで verdict を読めないときは、完了を記録せず blocked にするようにした。
+
+- 判定: `cli:src/exec/review-completion.ts` が、verdict の行が無い・値が空なら `review result has no verdict`、6 値でなければ `review result has an unknown verdict: <値>` を理由にし、`need=` に次の操作（着手を解放し、有効な値を書くよう review を実行し直す）を付ける。worktree と in-place のどちらの実行でも止まる。後ろに人の確定のタスクがあっても止める。
+- in-place の実行（`cli:src/exec/run/in-place.ts`）: 雛形の `_TODO_` が残る場合も、この理由を「result が未記入」の理由で上書きしない。
+- 変えていないもの: 有効な verdict の扱い、`mode` が `review` でないタスク、`exec complete` による人の完了、登録項目の事後レビューと Job のレビュー（別の実装で、触れていない）。
+- schedule に無いレビュー（`exec run --plan` に渡した plan など）は、課題の範囲外なので今までどおり完了にする。
+- テスト: `cli:tests/src/exec/review-completion.test.ts` で理由の文と対象外の場合を、`cli:tests/src/exec/run/review-subject-recheck.test.ts` で、無い場合と知らない値の場合に完了を記録せず block を記帳することを確かめる。実行は親の検証に任せた。
+- 文書: `cli:CHANGELOG.md` の未公開の節に 1 行、レビューガイド（日本語・英語）に止まる条件を足した。業務の文書は変えていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-m6xm-business-flow-decisions-2]]: 止めることを決めた D-05 の `U-02`
+- [[specdojo:review-guide|レビューガイド]]: 止まる条件の説明

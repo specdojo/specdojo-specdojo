@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-m6xm-business-flow-decisions-2
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2027-01-01T17:00:29Z"
+  completed_at: "2027-01-02T00:25:48Z"
+  conclusion: 22 点ともお勧めの案にする。承認済みの 2 文書に残る古い記述も直す
   derived_from:
     - PJR-2F91
 ---

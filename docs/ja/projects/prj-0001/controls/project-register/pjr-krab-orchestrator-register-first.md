@@ -42,12 +42,10 @@ specdojo:
 
 | No  | 作業                      | 担当                  | 状態 | メモ |
 | --- | ------------------------- | --------------------- | ---- | ---- |
-| 1   | 本文・skill・ガイドを直す | DEV                   | open | -    |
-| 2   | 実際に立ち上げて確かめる  | specdojo-orchestrator | open | -    |
+| 1   | 本文・skill・ガイドを直す | DEV                   | done | -    |
+| 2   | 実際に立ち上げて確かめる  | specdojo-orchestrator | done | -    |
 
 ## 5. 対応結果
-
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
 ### 確かめ（specdojo-orchestrator、2027-01-02）
 
@@ -68,4 +66,5 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]
+- [[sysd-orchestrator-agent-settings|オーケストレーターの agent の設定]]

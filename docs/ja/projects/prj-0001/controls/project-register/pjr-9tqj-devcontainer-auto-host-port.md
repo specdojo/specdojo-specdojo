@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2027-01-02T05:07:22Z"
-  block_reason: "executor rate limit reached; rate limit fallback: opus-executor -> sonnet-executor at 2027-01-02T05:19:44.809Z"
   derived_from:
     - PJR-MCVQ
 ---

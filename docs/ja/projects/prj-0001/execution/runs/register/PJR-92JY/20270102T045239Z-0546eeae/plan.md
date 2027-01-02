@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2027-01-02T05:17:16.571Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- cli のコマンドリファレンス（日本語 `docs/ja/specdojo/references/command-reference-orchestrator.md` の 452 行、英語の同じ文書の 454 行）で、インラインコードの端に空白があり MD038 で止まった。空白を外に出すか言葉で書いて直し、英語版の `source_hash` を更新する。ほかの実装は変えない。あわせて、個票の対応結果が `_TODO_` のままなので、実施内容・設計に無い判断・残課題を書く。
+
 `共通規約 sha256:e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b` `docs/ja/projects/prj-0001/execution/conventions/e3bc58d86de8179ab115965f844b628c2076d4fb7bb0085f15137f779386e01b.txt`

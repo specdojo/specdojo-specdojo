@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-zgr2-security-exception-and-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2027-01-02T02:28:25Z"
+  completed_at: "2027-01-02T02:59:29Z"
+  conclusion: 安全性の例外を 2027-03-31 までの期限付きにし、無人で動かすときの推奨の環境をガイドに入れた
   derived_from:
     - PJR-R1YT
 ---
@@ -68,6 +70,13 @@ nfr-sec-ex-001 を 2027-03-31 までの例外とする決定を要件と受入�
 - 推奨の環境の実機の試しは [[prj-0001:pjr-mtkx-isolated-test-execution-design]] に残る。結果を見て、`PO` が 2027-03-31 までに隔離しての検証の形を決める。
 - 推奨の環境を用意するまで、このリポジトリの無人の実行では代わりの守りがそろっていない。用意する時期か、コードを実行する検査を親検証から外すかを `PO` が決める。
 - テスト方針は例外の記録を `decision` に残す定めだった。承認の記録が `question` の PJR-R1YT のため、それも認める形に広げた。別に `decision` を起票する運用がよければ、この 1 文を戻す。
+
+### 確かめ（specdojo-orchestrator、2027-01-02）
+
+- 差分をすべて読んだ。期限 2027-03-31・承認者・記録・代わりの守り・期限の後の扱いが要件に入り、受入条件の 2 つの未決が決定どおりに閉じている。`SAC-SEC-04` は不合格のままと書いてある。
+- ガイドは、設計の段階の案で実機で試していないこと、見本を配っていないことを書いている。未修正の弱点の再現の手順は無い。
+- 最初の親の検証で、英語のガイドに日本語の章名が残って落ち、直して通った。
+- 残ること: このリポジトリの無人の実行では、代わりの守りがまだそろっていない。用意する時期か、コードを実行する検査を親の検証から外すかを indie に聞く。
 
 ## 6. 関連ドキュメント
 

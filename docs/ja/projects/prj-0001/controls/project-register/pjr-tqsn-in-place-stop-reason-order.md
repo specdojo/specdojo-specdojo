@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: medium
   owner: DEV
   registered_at: "2027-01-02T01:17:33Z"
@@ -27,13 +27,13 @@ specdojo:
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                       |
+| ------------ | -------------------------------------------------------------------------- |
+| スコープ     | 隔離しない実行の review で、止まる理由が重なったときに残る理由だけが変わる |
+| スケジュール | なし                                                                       |
+| コスト       | なし                                                                       |
+| 品質         | 先に直すべき理由が記録に残る。blocked とする条件は変わらない               |
+| 関係者       | 停止の理由から次の手を選ぶ PM と task owner                                |
 
 ## 4. 対応方針
 
@@ -50,8 +50,18 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 解決内容: `cli:src/exec/run/in-place.ts` を、review の保留、review 中の対象の変更、result の未記入の順に調べ、止まった後は次を調べない形に直した。verdict を読めないときだけの特別な扱いは、この順に含まれるため外した。
+- 隔離した実行と同じになる点: review の保留で止まったときは対象の変更を調べない。そのため、対象も変わっていた場合でも、verdict は `changed-during-review` へ置き換わらない。
+- テスト: 保留の 6 通り（grade の失敗、`grade-stale`、`incomplete`、verdict なし、知らない値、`_TODO_` のまま）に、対象の変更と frontmatter の改変を重ねた表を `cli:tests/src/exec/run/review-stop-reason-cases.ts` に置いた。隔離しない実行（`inplace-stop-reason.test.ts`）と隔離した実行（`review-subject-recheck.test.ts`）が同じ表を使う。
+- 対象の変更だけが当たる場合: 理由が `changed-during-review` になることを、同じ表に足した。隔離しない実行では、この組み合わせのテストが無かった。
+- 型の整備の review: 隔離しない実行で型が review 中に変わると、型の grade も古くなるため、`changed-during-review` ではなく `grade-stale` の理由が残る。決めた順のとおりなので実装は変えず、`kata-review-stage.integration.test.ts` の期待とテスト名を直した。
+- 隔離した実行との違い（コードで確認）: 調べる順は同じだが、型の grade の鮮度は task worktree の内容で調べる。task worktree の型が変わった場合は、同じく `grade-stale` になる。統合先の型だけが変わった場合は、task worktree の grade が最新のままなので `changed-during-review` になる。上の結合テストと同じ場面（統合先の型の変更）では、理由が異なる。
+- 残る食い違い: `br-review-verdict` は、対象の変更（`R-01`）を `grade-stale`（`R-03`）より先に置き、`E-03` で「対象の変更は常に `R-01`」とする。`review-guide` も、対象が変われば verdict を `changed-during-review` に書き換えると説明する。どちらも、型の整備の review の上の結果と合わない。この項目では直していない。次の手は、決定（`U-03`）に合わせて 2 つの文書を直すかを PO が決めること。
+- 文書: `cli:CHANGELOG.md` の未公開の節に 1 行足した。`br-execution-result-judgment` のメモから、実装が本書の順と異なるという記述を外した。`status` は変えていない。
+- 確認結果: executor は整形の検査だけを行った。足したテスト、型の検査、全テストは、executor では流さず親の検証で確かめる。
+- 再発防止策: 2 つの実行が同じ表のテストを使うため、片方だけ順が変わると失敗する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-m6xm-business-flow-decisions-2|PJR-M6XM]]、[[br-execution-result-judgment|ビジネスルール（実行結果判定）]]
+- 関連: [[prj-0001:pjr-r9c2-review-without-verdict-completes|PJR-R9C2]]

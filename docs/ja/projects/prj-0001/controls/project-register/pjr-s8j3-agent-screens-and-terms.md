@@ -40,7 +40,7 @@ Copilot と Antigravity の画面を録って待ち受け・処理中・承認�
 
 | No  | 作業                          | 担当 | 状態 | メモ           |
 | --- | ----------------------------- | ---- | ---- | -------------- |
-| 1   | Copilot と codex の画面を録る | PM   | open | -              |
+| 1   | Copilot と codex の画面を録る | PM   | done | -              |
 | 2   | 利用条件を調べる              | PM   | open | -              |
 | 3   | Antigravity の画面を録る      | PM   | open | 上限の解除の後 |
 
